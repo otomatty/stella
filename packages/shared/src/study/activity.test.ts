@@ -8,6 +8,7 @@ import {
   studyActivityScore,
   studyDateStartMs,
   studyDateWeekday,
+  studyDayLevel,
   toStudyDate,
   toStudyHour,
   type StudyActivityDay,
@@ -40,6 +41,21 @@ describe("toStudyHour", () => {
     expect(toStudyHour(Date.parse("2026-08-07T14:59:59.999Z"))).toBe(23);
     expect(toStudyHour(Date.parse("2026-08-07T15:00:00.000Z"))).toBe(0);
     expect(toStudyHour(Date.parse("2026-08-07T18:00:00.000Z"))).toBe(3);
+  });
+});
+
+describe("studyDayLevel", () => {
+  it.each([
+    [0, 0, 0],
+    [1, 0, 1],
+    [0, 1, 1],
+    [601, 0, 2],
+    [300, 2, 2],
+    [301, 2, 3],
+    [1500, 2, 3],
+    [1501, 2, 4],
+  ])("視聴 %i 秒・完了 %i 件の段は %i", (watched_sec, completed_lessons, level) => {
+    expect(studyDayLevel({ watched_sec, completed_lessons })).toBe(level);
   });
 });
 

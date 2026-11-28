@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
+import { maxCompoundSelectTerms } from "../testing/compound-select.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { adminRoute, updateProfileAsAdmin } from "./admin.js";
@@ -48,6 +49,21 @@ describe("ユーザー管理", () => {
     it.each([overview, detail])("受講者は %s を参照できない", async (path) => {
       const studentToken = await signAccessToken(SECRET, "taken", "taken@example.test");
       expect((await request(app, env, path, { token: studentToken })).status).toBe(403);
+    });
+
+    it.each([
+      [overview, "user_stages as ("],
+      [detail, "user_stages as ("],
+      [`${detail}/activity-hours?weeks=12`, "event_times as ("],
+    ])("%s の SQL は複合 SELECT ごとに D1 の 5 項上限を守る", async (path, aggregate) => {
+      const prepare = vi.spyOn(db.binding, "prepare");
+      const response = await fetchAdmin(path);
+      expect(response.status).toBe(200);
+      const statements = prepare.mock.calls.map(([sql]) => sql);
+      expect(statements.some((sql) => sql.includes(aggregate))).toBe(true);
+      for (const sql of statements) {
+        expect(maxCompoundSelectTerms(sql), sql).toBeLessThanOrEqual(5);
+      }
     });
 
     it("詳細は存在しないユーザーに 404 を返す", async () => {
@@ -340,6 +356,9 @@ describe("ユーザー管理", () => {
         current_stage: "recent",
         current_stage_tasks: [],
       });
+
+      db.sqlite.exec("update task_help_opens set opened_at = 250 where user_id = 'taken'");
+      expect(await json(await fetchAdmin(detail))).toMatchObject({ current_stage: "focus" });
     });
   });
 

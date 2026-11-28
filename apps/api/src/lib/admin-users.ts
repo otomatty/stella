@@ -115,7 +115,8 @@ async function loadUserStages(
       ), stage_tasks as (
         select t.id, s.stage_id from sections s join tasks t on t.section_id = s.id
         where s.stage_id in (select stage_id from user_stages)
-      ), activity as (
+      ), lesson_and_task_activity as (
+        -- D1 の複合 SELECT は 5 項まで。小テスト・発見教材・ヒントは別の CTE にまとめる。
         select user_id, stage_id, last_at from lesson_progress_by_stage
         union all
         select us.user_id, us.stage_id, max(r.last_run_at)
@@ -134,8 +135,8 @@ async function loadUserStages(
         join submissions p on p.student_id = us.user_id and p.task_id = t.id
         where p.review_source is not 'manual'
         group by us.user_id, us.stage_id
-        union all
-        select us.user_id, us.stage_id, max(r.submitted_at)
+      ), quiz_discovery_and_hint_activity as (
+        select us.user_id, us.stage_id, max(r.submitted_at) last_at
         from user_stages us join stage_lessons l on l.stage_id = us.stage_id
         join quizzes q on q.lesson_id = l.id
         join quiz_attempts r on r.user_id = us.user_id and r.quiz_id = q.id
@@ -151,7 +152,13 @@ async function loadUserStages(
         join task_help_opens o on o.user_id = us.user_id and o.task_id = t.id
         group by us.user_id, us.stage_id
       ), latest_activity as (
-        select user_id, stage_id, max(last_at) last_at from activity group by user_id, stage_id
+        select user_id, stage_id, max(last_at) last_at
+        from (
+          select user_id, stage_id, last_at from lesson_and_task_activity
+          union all
+          select user_id, stage_id, last_at from quiz_discovery_and_hint_activity
+        )
+        group by user_id, stage_id
       )
       select us.user_id userId, us.stage_id stageId, s.title, us.enrolled_at enrolledAt,
         us.completed_at completedAt, us.completed, coalesce(f.active_stage_id = us.stage_id, 0) focused,

@@ -11,20 +11,18 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   MEMO_ACTION_LABELS,
-  MEMO_MESSAGE_MAX,
   type MemoAction,
   type MentorMemoView,
   materialFacts,
 } from "@stella/shared/mentoring/weekly-memo";
 import { addStudyDays } from "@stella/shared/study/activity";
 import { apiFetch } from "@/lib/api-client";
-import { ChevronLeft, ChevronRight, Send } from "@/lib/icons";
+import { ChevronLeft, ChevronRight } from "@/lib/icons";
 import { LearningPacePanel } from "@/components/learner/LearningPacePanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardActions, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { MemoMessage } from "./MemoMessage";
 import { memosForWeek, weeklyMemoIntro } from "./weekly-memo-view";
 
 interface MemoList {
@@ -146,22 +144,20 @@ function MemoItem({
   onChanged: (memo: MentorMemoView) => void;
 }) {
   const [open, setOpen] = useState<"message" | "pace" | null>(null);
-  const [message, setMessage] = useState(memo.messageDraft ?? "");
   const [saving, setSaving] = useState(false);
+  const [sendingMessage, setSendingMessage] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const act = async (kind: MemoAction, text?: string) => {
+  const act = async (kind: Exclude<MemoAction, "message">) => {
     setSaving(true);
     try {
       const result = await apiFetch<{ memo: MentorMemoView }>(
         `/api/mentor-memos/${encodeURIComponent(memo.id)}/actions`,
-        { method: "POST", body: { kind, ...(text === undefined ? {} : { message: text }) } },
+        { method: "POST", body: { kind } },
       );
       onChanged(result.memo);
       setError(null);
       setOpen(null);
-      toast.success(
-        kind === "message" ? "一言を送りました" : `「${MEMO_ACTION_LABELS[kind]}」を記録しました`,
-      );
+      toast.success(`「${MEMO_ACTION_LABELS[kind]}」を記録しました`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "対応を記録できませんでした");
     } finally {
@@ -228,48 +224,32 @@ function MemoItem({
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant={open === "message" ? "primary" : "default"}
-          onClick={() => setOpen(open === "message" ? null : "message")}
-        >
-          一言を送る
-        </Button>
+        <MemoMessage
+          memo={memo}
+          label="一言を送る"
+          open={open === "message"}
+          onOpenChange={(value) => setOpen(value ? "message" : null)}
+          onSent={onChanged}
+          onSendingChange={setSendingMessage}
+          disabled={saving}
+        />
         <Button
           size="sm"
           variant={open === "pace" ? "primary" : "default"}
+          disabled={sendingMessage}
           onClick={() => setOpen(open === "pace" ? null : "pace")}
         >
           ペースを調整する
         </Button>
-        <Button size="sm" variant="ghost" disabled={saving} onClick={() => void act("watch")}>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={saving || sendingMessage}
+          onClick={() => void act("watch")}
+        >
           様子見にする
         </Button>
       </div>
-      {open === "message" ? (
-        <form
-          className="space-y-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void act("message", message);
-          }}
-        >
-          <Label htmlFor={`memo-message-${memo.id}`}>受講者への一言</Label>
-          <Textarea
-            id={`memo-message-${memo.id}`}
-            value={message}
-            maxLength={MEMO_MESSAGE_MAX}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-          <p className="text-xs text-ink-3">
-            AI の案です。自分の言葉に直してから送ってください。受講者には通知として届きます。
-          </p>
-          <Button type="submit" size="sm" variant="primary" disabled={saving || !message.trim()}>
-            <Send size={12} />
-            {saving ? "送っています…" : "送る"}
-          </Button>
-        </form>
-      ) : null}
       {open === "pace" ? (
         <LearningPacePanel userId={memo.learnerId} onSaved={() => act("pace")} />
       ) : null}

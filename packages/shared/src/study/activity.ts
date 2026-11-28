@@ -181,3 +181,13 @@ export function computeStreaks(
 
   return { current, longest };
 }
+
+/** 日別の学習量を、学習なしを含む 5 段階にする。 */
+export function studyDayLevel({ watched_sec, completed_lessons }: Omit<StudyActivityDay, "date">) {
+  const score = studyActivityScore(watched_sec, completed_lessons, 0);
+  if (score <= 0) return 0;
+  if (score <= 2) return 1;
+  if (score <= 5) return 2;
+  if (score <= 9) return 3;
+  return 4;
+}
