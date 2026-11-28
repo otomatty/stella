@@ -14,6 +14,7 @@ import {
   Book,
   ClipboardList,
   Compass,
+  Coins,
   Edit,
   FileText,
   GraduationCap,
@@ -30,6 +31,7 @@ export type NavId =
   | "dash"
   | "stages"
   | "lesson"
+  | "exchange"
   | "cert"
   | "review-queue"
   | "gradebook"
@@ -57,6 +59,7 @@ const NAV: Record<Role, NavItem[]> = {
     { id: "dash", label: "ステージ一覧", icon: Compass },
     { id: "lesson", label: "現在の教材", icon: Play },
     { id: "learner-groups", label: "グループ", icon: Users },
+    { id: "exchange", label: "ポイント交換", icon: Coins },
     { id: "cert", label: "修了証", icon: Award },
   ],
   admin: [
@@ -76,6 +79,14 @@ const NAV: Record<Role, NavItem[]> = {
 };
 
 /** 表示するナビ項目。 */
-export function navForRole(role: Role, hasLearnerGroups = false): NavItem[] {
-  return NAV[role].filter((item) => item.id !== "learner-groups" || hasLearnerGroups);
+export function navForRole(
+  role: Role,
+  hasLearnerGroups = false,
+  hasStageOffers = false,
+): NavItem[] {
+  return NAV[role].filter(
+    (item) =>
+      (item.id !== "learner-groups" || hasLearnerGroups) &&
+      (item.id !== "exchange" || hasStageOffers),
+  );
 }

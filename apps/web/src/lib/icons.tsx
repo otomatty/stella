@@ -15,6 +15,7 @@ export {
   Check,
   CheckCircle2 as CheckCircle,
   Circle,
+  Coins,
   CircleDashed,
   Contrast,
   Compass,

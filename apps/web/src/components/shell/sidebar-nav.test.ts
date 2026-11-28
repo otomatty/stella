@@ -76,3 +76,11 @@ describe("navForRole", () => {
     }
   });
 });
+
+it("交換できるステージがあるとき、受講者画面にポイント交換を表示する", () => {
+  expect(navForRole("learner").some(({ id }) => id === "exchange")).toBe(false);
+  expect(navForRole("learner", false, true)).toContainEqual(
+    expect.objectContaining({ id: "exchange", label: "ポイント交換" }),
+  );
+  expect(navForRole("admin", false, true).some(({ id }) => id === "exchange")).toBe(false);
+});

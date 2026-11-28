@@ -24,6 +24,7 @@ import { DevModeFab } from "@/components/common/DevModeFab";
 import { TweaksPanel } from "@/components/common/TweaksPanel";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSubmissions";
+import { useStageOffers } from "@/hooks/useStageOffers";
 import { useMyGroups } from "@/hooks/useMyGroups";
 import { useMyCertificates } from "@/hooks/useMyCertificates";
 import { useNotifications } from "@/hooks/useNotifications";
@@ -93,6 +94,7 @@ const PATH_BY_PAGE: Record<string, string> = {
   stages: "/stages",
   "learner-groups": "/groups",
   cert: "/certificates",
+  exchange: "/exchange",
   "review-queue": "/review-queue",
   // デイリー復習 (SRS)。 未登録だと fallback でキーが "review" (添削詳細 = flush) に
   // 衝突し、 共通パディングが外れてしまう。
@@ -247,6 +249,11 @@ export function AppShell() {
   const myGroups = useMyGroups(
     effectiveRole === "learner" && profile?.role === "student" ? (session?.user.id ?? null) : null,
   );
+  const stageOffers = useStageOffers(
+    backendEnabled && effectiveRole === "learner" && profile ? (session?.user.id ?? null) : null,
+    page,
+  );
+  const { hasStageOffers } = stageOffers;
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
@@ -568,6 +575,7 @@ export function AppShell() {
     currentUserId: session?.user.id ?? null,
     backendEnabled,
     myGroups,
+    stageOffers,
     onOpenReview,
     studentName: effectiveUser.name,
     studentInitials: effectiveUser.initials,
@@ -594,6 +602,7 @@ export function AppShell() {
           user={effectiveUser}
           counts={sidebarCounts}
           hasLearnerGroups={myGroups.status === "ready" && myGroups.groups.length > 0}
+          hasStageOffers={hasStageOffers}
           profileRole={profile?.role}
           canSwitchToLearner={canSwitchToLearner}
           onSwitchToLearner={switchToLearnerView}

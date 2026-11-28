@@ -373,12 +373,7 @@ const StartableStages = ({ stageIds, ctx }: { stageIds: string[]; ctx: StepConte
     <GuideSection title="始められるステージ" meta={`${stageIds.length} 件`}>
       <div className="flex flex-col gap-3">
         <StageGroup label="Basic" stageIds={basic} ctx={ctx} />
-        <StageGroup
-          label="Extra"
-          note="管理者があなたに追加したステージです。"
-          stageIds={extra}
-          ctx={ctx}
-        />
+        <StageGroup label="Extra" note="追加で学べるステージです。" stageIds={extra} ctx={ctx} />
       </div>
     </GuideSection>
   );
