@@ -1508,9 +1508,11 @@ describe("グループ API (実 SQLite)", () => {
     it("スタンプの上限・冪等性・集計・取り消しを扱う", async () => {
       shareTimeline();
       await seedStages();
-      fixture.sqlite.exec(
-        "update group_members set peer_name = 'Mina' where group_id = 'shared' and profile_id = 'profile-peer-b'",
-      );
+      fixture.sqlite.exec(`
+        update group_members set peer_name = 'Mina'
+          where group_id = 'shared' and profile_id = 'profile-peer-b';
+        update profiles set avatar_url = '${GOOGLE_AVATAR}' where id = 'profile-me';
+      `);
       await getDb(env).insert(enrollments).values({ userId: "profile-peer-a", stageId: "stage-a" });
       const event = (await readTimeline()).events[0];
       if (!event) throw new Error("Expected peer start");
@@ -1518,12 +1520,16 @@ describe("グループ API (実 SQLite)", () => {
         expect(res.status).toBe(200);
         return (await json<Pick<GroupTimelineEvent, "reactions">>(res)).reactions;
       };
+      const zoe = { name: "Zoe", avatarUrl: GOOGLE_AVATAR };
+      const mina = { name: "Mina", avatarUrl: null };
       expect(await readReactions(await stamp(event.key, "👏"))).toEqual([
-        { emoji: "👏", count: 1, names: ["Zoe"], mine: true },
+        { emoji: "👏", count: 1, reactors: [zoe], mine: true },
       ]);
       expect(await readReactions(await stamp(event.key, "👏"))).toHaveLength(1);
       const peerToken = await signAccessToken(SECRET, "profile-peer-b", "peer-b@example.test");
-      expect((await stamp(event.key, "👏", peerToken)).status).toBe(200);
+      expect(await readReactions(await stamp(event.key, "👏", peerToken))).toEqual([
+        { emoji: "👏", count: 2, reactors: [zoe, mina], mine: true },
+      ]);
       for (const emoji of GROUP_REACTION_EMOJIS.slice(1, 10)) {
         expect((await stamp(event.key, emoji)).status).toBe(200);
       }
@@ -1533,12 +1539,12 @@ describe("グループ API (実 SQLite)", () => {
       expect(reactions?.map((reaction) => reaction.emoji)).toEqual(
         GROUP_REACTION_EMOJIS.slice(0, 10),
       );
-      expect(reactions?.[0]).toEqual({ emoji: "👏", count: 2, names: ["Zoe", "Mina"], mine: true });
+      expect(reactions?.[0]).toEqual({ emoji: "👏", count: 2, reactors: [zoe, mina], mine: true });
 
       const removed = await readReactions(
         await call(learner, reactionPath, "DELETE", { key: event.key, emoji: "👏" }),
       );
-      expect(removed[0]).toEqual({ emoji: "👏", count: 1, names: ["Mina"], mine: false });
+      expect(removed[0]).toEqual({ emoji: "👏", count: 1, reactors: [mina], mine: false });
       const query = new URLSearchParams({ key: event.key, emoji: "👏" });
       expect((await call(peerToken, `${reactionPath}?${query}`, "DELETE")).status).toBe(200);
       expect((await readTimeline()).events[0]?.reactions).toHaveLength(9);

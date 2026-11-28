@@ -180,9 +180,11 @@ function eventIdentity({ kind, ref, profileId }: EventIdentity) {
 async function eventReactions(db: Db, groupId: string, viewerId: string, events: EventIdentity[]) {
   const summaries = new Map<string, Map<string, Reaction>>();
   if (events.length === 0) return summaries;
-  const rows = await db.all<EventIdentity & { emoji: string; name: string; fromId: string }>(sql`
+  const rows = await db.all<
+    EventIdentity & Reaction["reactors"][number] & { emoji: string; fromId: string }
+  >(sql`
     select r.kind, r.ref, r.target_profile_id profileId, r.emoji, r.from_profile_id fromId,
-      coalesce(m.peer_name, p.display_name) name
+      coalesce(m.peer_name, p.display_name) name, p.avatar_url avatarUrl
     from json_each(${JSON.stringify(events.map(eventIdentity))}) requested
     join group_activity_reactions r on r.group_id = ${groupId}
       and r.kind = json_extract(requested.value, '$[0]')
@@ -200,12 +202,12 @@ async function eventReactions(db: Db, groupId: string, viewerId: string, events:
     const reaction = byEmoji.get(row.emoji) ?? {
       emoji: row.emoji,
       count: 0,
-      names: [],
+      reactors: [],
       mine: false,
     };
     byEmoji.set(row.emoji, reaction);
     reaction.count++;
-    reaction.names.push(row.name);
+    reaction.reactors.push({ name: row.name, avatarUrl: googleAvatarUrl(row.avatarUrl) });
     reaction.mine ||= row.fromId === viewerId;
   }
   return summaries;

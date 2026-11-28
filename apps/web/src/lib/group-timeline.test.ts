@@ -24,7 +24,9 @@ describe("applyTimelinePage", () => {
   const updated = {
     ...event,
     reflection: "見出しの順番を見直しました",
-    reactions: [{ emoji: "👍", count: 1, mine: false, names: ["すばる"] }],
+    reactions: [
+      { emoji: "👍", count: 1, mine: false, reactors: [{ name: "すばる", avatarUrl: null }] },
+    ],
   };
   const newest = { ...event, key: "newest" };
   const firstPage: GroupTimeline = {

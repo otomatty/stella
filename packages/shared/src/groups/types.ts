@@ -58,7 +58,12 @@ export interface GroupTimelineEvent {
   stage: { id: string; title: string } | null;
   task: { id: string; title: string } | null;
   reflection: string | null;
-  reactions: { emoji: string; count: number; names: string[]; mine: boolean }[];
+  reactions: {
+    emoji: string;
+    count: number;
+    reactors: { name: string; avatarUrl: string | null }[];
+    mine: boolean;
+  }[];
 }
 
 export interface GroupTimeline {

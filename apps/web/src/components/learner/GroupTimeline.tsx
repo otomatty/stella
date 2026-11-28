@@ -423,6 +423,7 @@ function ReactionChip({
   const touch = useRef(false);
   const longPressed = useRef(false);
   useEffect(() => () => clearTimeout(pressTimer.current), []);
+  const reactorOccurrences = new Map<string, number>();
 
   return (
     <Tooltip open={open} onOpenChange={setOpen}>
@@ -467,8 +468,28 @@ function ReactionChip({
           {reaction.emoji} {reaction.count}
         </button>
       </TooltipTrigger>
-      <TooltipContent className="max-w-[min(16rem,calc(100vw-1rem))] [overflow-wrap:anywhere]">
-        {reaction.names.join("、")}
+      <TooltipContent
+        collisionPadding={8}
+        className="max-h-[min(12rem,var(--radix-tooltip-content-available-height))] max-w-[min(16rem,calc(100vw-1rem))] overflow-y-auto overscroll-contain"
+      >
+        <ul className="space-y-1">
+          {reaction.reactors.map(({ name, avatarUrl }) => {
+            // 表示名と画像が同じ人もいるため、出現回数をキーに含める。
+            const identity = JSON.stringify([name, avatarUrl]);
+            const occurrence = (reactorOccurrences.get(identity) ?? 0) + 1;
+            reactorOccurrences.set(identity, occurrence);
+            return (
+              <li key={`${identity}:${occurrence}`} className="flex items-center gap-2">
+                <UserAvatar
+                  src={avatarUrl}
+                  size="sm"
+                  fallback={Array.from(name).slice(0, 2).join("")}
+                />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{name}</span>
+              </li>
+            );
+          })}
+        </ul>
       </TooltipContent>
     </Tooltip>
   );
