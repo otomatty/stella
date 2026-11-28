@@ -100,7 +100,11 @@ describe("ユーザーの一覧カード", () => {
       user_id: profile.id,
       level: { ...level, xp_total: 110 },
       current_stage: stage,
-      days: [{ date: "2026-11-27", watched_sec: 310, completed_lessons: 1 }],
+      days: [
+        // 土曜の今日を含む28日間の初日（日曜）は、図の左端の月曜より1日前。
+        { date: "2026-11-01", watched_sec: 60, completed_lessons: 0 },
+        { date: "2026-11-27", watched_sec: 310, completed_lessons: 1 },
+      ],
       last_study_date: "2026-11-27",
       streak_current: 1,
       pending_reviews: 0,
@@ -111,7 +115,7 @@ describe("ユーザーの一覧カード", () => {
       createElement(UserCard, { user, today: "2026-11-28", currentUserId: user.id }),
     );
     expect(html).toContain('href="/admin/users/test-user"');
-    expect(html).toContain('aria-label="4週間のうち 1 日 学習"');
+    expect(html).toContain('aria-label="3週前の月曜から今週までの学習。学習した日 1 日"');
     for (const value of [
       "山田 花子",
       "(あなた)",
@@ -120,7 +124,7 @@ describe("ユーザーの一覧カード", () => {
       "35%",
       "つまずき",
       "無効",
-      "4週で 1日 · 最終 1日前",
+      "4週で 2日 · 最終 1日前",
     ]) {
       expect(html).toContain(value);
     }

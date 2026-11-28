@@ -10,6 +10,8 @@ import type { AdminUserActivityHours } from "@/lib/admin-users-api";
 export const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
 export const HEAT_LEVELS = ["bg-muted", "bg-brand/30", "bg-brand/50", "bg-brand/75", "bg-brand"];
 
+// API の days.length（詳細の active_days_28）は東京の今日を含む直前28日間の学習日数。
+// 図は3週前の月曜から今週の日曜までの28マスを並べ、図の範囲内の学習日だけを数える。
 export function studyCalendar(days: readonly StudyActivityDay[], today: string) {
   const weekday = (studyDateWeekday(today) + 6) % 7;
   const sunday = addStudyDays(today, 6 - weekday);

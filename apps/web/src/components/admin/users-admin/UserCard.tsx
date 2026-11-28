@@ -24,7 +24,7 @@ export function UserCard({
   currentUserId: string | null;
 }) {
   const cells = studyCalendar(user.days, today);
-  const activeDays = cells.filter((cell) => cell.level > 0).length;
+  const calendarActiveDays = cells.filter((cell) => cell.level > 0).length;
   const lastDays = user.last_study_date
     ? Math.max(0, (studyDateStartMs(today) - studyDateStartMs(user.last_study_date)) / 86_400_000)
     : null;
@@ -54,7 +54,7 @@ export function UserCard({
       </div>
       <div
         role="img"
-        aria-label={`4週間のうち ${activeDays} 日 学習`}
+        aria-label={`3週前の月曜から今週までの学習。学習した日 ${calendarActiveDays} 日`}
         className={cn("grid grid-cols-7 gap-1", user.disabled && "opacity-75")}
       >
         {WEEKDAYS.map((day) => (
@@ -84,7 +84,7 @@ export function UserCard({
         <span className="ml-auto text-xs text-ink-3">
           {lastDays === null
             ? "学習の記録なし"
-            : `4週で ${activeDays}日 · 最終 ${lastDays === 0 ? "今日" : `${lastDays}日前`}`}
+            : `4週で ${user.days.length}日 · 最終 ${lastDays === 0 ? "今日" : `${lastDays}日前`}`}
         </span>
       </div>
     </Link>
