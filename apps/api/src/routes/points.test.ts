@@ -81,11 +81,22 @@ describe("GET /api/points/mine", () => {
       earned_total: 0,
       awarded: [],
       recent: [],
-      streak: { current: 1, next_milestone: { days: 3, points: 10 } },
+      streak: { current: 1, next_milestone: { days: 3, points: 10, days_remaining: 2 } },
     });
     expect(
       database.sqlite.prepare("SELECT user_id, started_on, created_at FROM point_accounts").all(),
     ).toEqual([{ user_id: "learner", started_on: today, created_at: now.getTime() }]);
+  });
+
+  it("385 日連続で学習している場合は次の節目まであと 5 日と返す", async () => {
+    for (let offset = 0; offset < 385; offset++) {
+      recordLesson(addStudyDays(today, -offset));
+    }
+
+    expect((await getPoints()).streak).toEqual({
+      current: 365,
+      next_milestone: { days: 390, points: 100, days_remaining: 5 },
+    });
   });
 
   it("管理者も本人の口座を作れる", async () => {

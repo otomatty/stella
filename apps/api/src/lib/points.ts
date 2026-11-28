@@ -272,9 +272,7 @@ export async function loadPointsMine(
   const reachesHistoryStart =
     current === POINT_STREAK_LOOKBACK_DAYS ||
     (current === POINT_STREAK_LOOKBACK_DAYS - 1 && !activeDays.has(today));
-  const { days, points } = nextStreakMilestone(
-    current + (reachesHistoryStart ? precedingStreak : 0),
-  );
+  const nextMilestone = nextStreakMilestone(current + (reachesHistoryStart ? precedingStreak : 0));
   const { balance, earned_total } = requireReturning(accounts, "ポイント口座");
   return {
     points: {
@@ -282,7 +280,7 @@ export async function loadPointsMine(
       earned_total,
       today,
       ...dailyMissionProgress(facts.get(today)),
-      streak: { current, next_milestone: { days, points } },
+      streak: { current, next_milestone: nextMilestone },
       awarded,
       recent: recent.map((row) => ({ ...row, created_at: row.created_at.toISOString() })),
     },

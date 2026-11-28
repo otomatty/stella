@@ -102,7 +102,7 @@ export function HomePointsDialog({
         <section>
           <h3 className="font-semibold">連続学習</h3>
           <p className="text-ink-3">
-            {current} 日続いています。次の節目まであと {next.days - current} 日で +{next.points}{" "}
+            {current} 日続いています。次の節目まであと {next.days_remaining} 日で +{next.points}{" "}
             pt。
           </p>
         </section>

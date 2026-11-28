@@ -57,7 +57,7 @@ export interface PointsMineResponse {
     balance: number;
     earned_total: number;
     today: string;
-    streak: { current: number; next_milestone: Milestone };
+    streak: { current: number; next_milestone: ReturnType<typeof nextStreakMilestone> };
     awarded: PointAward[];
     recent: RecentPointEntry[];
   };

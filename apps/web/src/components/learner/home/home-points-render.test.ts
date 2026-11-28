@@ -1,15 +1,25 @@
 import { dailyMissionProgress, type PointsMineResponse } from "@stella/shared/points";
-import { createElement } from "react";
+import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { HomeHud } from "./HomeHud";
+import { HomePointsDialog } from "./HomePoints";
+
+// 静的レンダリングでダイアログの本文を確認できるようにする。
+vi.mock("@/components/ui/dialog", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/components/ui/dialog")>()),
+  DialogContent: Fragment,
+  DialogDescription: Fragment,
+  DialogHeader: Fragment,
+  DialogTitle: Fragment,
+}));
 
 const points: PointsMineResponse["points"] = {
   ...dailyMissionProgress({ lesson: 1, review: 2, task: 0 }),
   balance: 120,
   earned_total: 120,
   today: "2026-11-28",
-  streak: { current: 1, next_milestone: { days: 3, points: 10 } },
+  streak: { current: 1, next_milestone: { days: 3, points: 10, days_remaining: 2 } },
   awarded: [],
   recent: [],
 };
@@ -42,4 +52,19 @@ it("ポイントが取得できない間はミッションを表示しない", (
   expect(markup).toContain("ポイント");
   expect(markup).toContain("—");
   expect(markup).not.toContain("今日のミッション");
+});
+
+it("次の節目までの日数はサーバーの値を表示する", () => {
+  const markup = renderToStaticMarkup(
+    createElement(HomePointsDialog, {
+      points: {
+        ...points,
+        streak: { current: 365, next_milestone: { days: 390, points: 100, days_remaining: 5 } },
+      },
+      hasStageOffers: false,
+      onCloseAutoFocus: vi.fn(),
+      onExchange: vi.fn(),
+    }),
+  );
+  expect(markup).toContain("365 日続いています。次の節目まであと 5 日で +100 pt。");
 });

@@ -17,7 +17,7 @@ function pointsAt(balance: number): PointsMineResponse {
       balance,
       earned_total: 620,
       today: "2026-11-19",
-      streak: { current: 1, next_milestone: { days: 3, points: 10 } },
+      streak: { current: 1, next_milestone: { days: 3, points: 10, days_remaining: 2 } },
       awarded: [],
       recent: [],
     },
