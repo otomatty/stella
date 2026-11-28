@@ -48,6 +48,7 @@
     "./skill-map/appearances": "./src/skill-map/appearances.ts",
     "./skill-map/xp": "./src/skill-map/xp.ts",
     "./skill-map/focus": "./src/skill-map/focus.ts",
+    "./points": "./src/points/index.ts",
     "./study/activity": "./src/study/activity.ts",
     "./study/first-steps": "./src/study/first-steps.ts",
     "./study/pace": "./src/study/pace.ts",

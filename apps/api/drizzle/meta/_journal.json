@@ -701,6 +701,20 @@
       "when": 1795046400018,
       "tag": "0102_group_weekly_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "6",
+      "when": 1795046400019,
+      "tag": "0103_points",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "6",
+      "when": 1795046400020,
+      "tag": "0104_stage_offers",
+      "breakpoints": true
     }
   ]
 }

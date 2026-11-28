@@ -32,6 +32,7 @@ function DashboardPage() {
       studentName={s.studentName}
       currentUserId={s.currentUserId}
       backendEnabled={s.backendEnabled}
+      hasStageOffers={s.stageOffers.hasStageOffers}
     />
   );
 }

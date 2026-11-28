@@ -81,6 +81,10 @@ vi.mock("../lib/stage-auto-complete.js", () => ({
   autoCompleteEligibleStages: vi.fn(async () => []),
 }));
 
+vi.mock("../lib/stage-offers.js", () => ({
+  acquireAutoStageOffers: vi.fn().mockResolvedValue(undefined),
+}));
+
 vi.mock("../lib/skill-map-data.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../lib/skill-map-data.js")>()),
   // 開発モードはテストでは常に無効 (本番挙動を検証する)。個別の describe で true にする。

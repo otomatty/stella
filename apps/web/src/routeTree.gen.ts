@@ -18,6 +18,7 @@ import { Route as AppAssignmentsRouteImport } from './routes/_app/assignments'
 import { Route as AppAuditRouteImport } from './routes/_app/audit'
 import { Route as AppDiscoveryRouteImport } from './routes/_app/discovery'
 import { Route as AppEnrollmentsRouteImport } from './routes/_app/enrollments'
+import { Route as AppExchangeRouteImport } from './routes/_app/exchange'
 import { Route as AppGradebookRouteImport } from './routes/_app/gradebook'
 import { Route as AppLibraryRouteImport } from './routes/_app/library'
 import { Route as AppRecordsRouteImport } from './routes/_app/records'
@@ -100,6 +101,11 @@ const AppDiscoveryRoute = AppDiscoveryRouteImport.update({
 const AppEnrollmentsRoute = AppEnrollmentsRouteImport.update({
   id: '/enrollments',
   path: '/enrollments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExchangeRoute = AppExchangeRouteImport.update({
+  id: '/exchange',
+  path: '/exchange',
   getParentRoute: () => AppRoute,
 } as any)
 const AppGradebookRoute = AppGradebookRouteImport.update({
@@ -311,6 +317,7 @@ export interface FileRoutesByFullPath {
   '/audit': typeof AppAuditRoute
   '/discovery': typeof AppDiscoveryRoute
   '/enrollments': typeof AppEnrollmentsRoute
+  '/exchange': typeof AppExchangeRoute
   '/gradebook': typeof AppGradebookRoute
   '/library': typeof AppLibraryRouteWithChildren
   '/records': typeof AppRecordsRoute
@@ -358,6 +365,7 @@ export interface FileRoutesByTo {
   '/audit': typeof AppAuditRoute
   '/discovery': typeof AppDiscoveryRoute
   '/enrollments': typeof AppEnrollmentsRoute
+  '/exchange': typeof AppExchangeRoute
   '/gradebook': typeof AppGradebookRoute
   '/library': typeof AppLibraryRouteWithChildren
   '/records': typeof AppRecordsRoute
@@ -409,6 +417,7 @@ export interface FileRoutesById {
   '/_app/audit': typeof AppAuditRoute
   '/_app/discovery': typeof AppDiscoveryRoute
   '/_app/enrollments': typeof AppEnrollmentsRoute
+  '/_app/exchange': typeof AppExchangeRoute
   '/_app/gradebook': typeof AppGradebookRoute
   '/_app/library': typeof AppLibraryRouteWithChildren
   '/_app/records': typeof AppRecordsRoute
@@ -461,6 +470,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/discovery'
     | '/enrollments'
+    | '/exchange'
     | '/gradebook'
     | '/library'
     | '/records'
@@ -508,6 +518,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/discovery'
     | '/enrollments'
+    | '/exchange'
     | '/gradebook'
     | '/library'
     | '/records'
@@ -558,6 +569,7 @@ export interface FileRouteTypes {
     | '/_app/audit'
     | '/_app/discovery'
     | '/_app/enrollments'
+    | '/_app/exchange'
     | '/_app/gradebook'
     | '/_app/library'
     | '/_app/records'
@@ -672,6 +684,13 @@ declare module '@tanstack/react-router' {
       path: '/enrollments'
       fullPath: '/enrollments'
       preLoaderRoute: typeof AppEnrollmentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/exchange': {
+      id: '/_app/exchange'
+      path: '/exchange'
+      fullPath: '/exchange'
+      preLoaderRoute: typeof AppExchangeRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/gradebook': {
@@ -999,6 +1018,7 @@ interface AppRouteChildren {
   AppAuditRoute: typeof AppAuditRoute
   AppDiscoveryRoute: typeof AppDiscoveryRoute
   AppEnrollmentsRoute: typeof AppEnrollmentsRoute
+  AppExchangeRoute: typeof AppExchangeRoute
   AppGradebookRoute: typeof AppGradebookRoute
   AppLibraryRoute: typeof AppLibraryRouteWithChildren
   AppRecordsRoute: typeof AppRecordsRoute
@@ -1033,6 +1053,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAuditRoute: AppAuditRoute,
   AppDiscoveryRoute: AppDiscoveryRoute,
   AppEnrollmentsRoute: AppEnrollmentsRoute,
+  AppExchangeRoute: AppExchangeRoute,
   AppGradebookRoute: AppGradebookRoute,
   AppLibraryRoute: AppLibraryRouteWithChildren,
   AppRecordsRoute: AppRecordsRoute,

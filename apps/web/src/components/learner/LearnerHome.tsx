@@ -30,6 +30,7 @@ import { useGuidedStages } from "@/hooks/useGuidedStages";
 import { useLessonProgressMap } from "@/hooks/useLessonProgress";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useMySubmissions } from "@/hooks/useMySubmissions";
+import { usePoints } from "@/hooks/usePoints";
 import { useSkillMap } from "@/hooks/useSkillMap";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
 import { useSrsToday } from "@/hooks/useSrsToday";
@@ -89,6 +90,7 @@ interface LearnerHomeProps {
   studentName: string;
   currentUserId: string | null;
   backendEnabled: boolean;
+  hasStageOffers: boolean;
 }
 
 export const LearnerHome = ({
@@ -101,6 +103,7 @@ export const LearnerHome = ({
   studentName,
   currentUserId,
   backendEnabled,
+  hasStageOffers,
 }: LearnerHomeProps) => {
   const navigate = useNavigate();
   const firstSteps = useFirstSteps(undefined, backendEnabled);
@@ -109,6 +112,7 @@ export const LearnerHome = ({
   const { submissions, error: submissionsError } = useMySubmissions(true);
   // 「今日の復習」(SRS) の残り問題数。カードが無い/今日ぶんゼロならプランに出さない。
   const { review, error: reviewError } = useSrsToday(currentUserId, backendEnabled);
+  const points = usePoints(currentUserId, backendEnabled);
   const skillMap = useSkillMap(currentUserId, backendEnabled);
   const guided = useGuidedStages(currentUserId);
   const treeRef = useRef<SkillTreeHandle | null>(null);
@@ -633,6 +637,8 @@ export const LearnerHome = ({
                     : null
                 }
                 loading={skillMap.loading}
+                points={points}
+                hasStageOffers={hasStageOffers}
               />
             ) : null}
           </section>
