@@ -1048,6 +1048,30 @@ describe("受講者の削除 (POST /api/admin/users/delete、実 SQLite)", () =>
     expectNotDeleted();
   }
 
+  it("受講者を削除すると本人が押したスタンプと本人宛てのスタンプだけが消える", async () => {
+    run("insert into groups (id, name, created_at, updated_at) values ('shared', 'Group', 1, 1)");
+    const otherStamper = "other-stamper";
+    run(
+      `insert into profiles (id, tenant_id, role, display_name, email, disabled, created_at)
+       values (?, 'ses', 'student', '別の送信者', 'other-stamper@example.com', 0, 1)`,
+      otherStamper,
+    );
+    const reaction = `insert into group_activity_reactions
+      (group_id, kind, target_profile_id, ref, from_profile_id, emoji, created_at)
+      values ('shared', 'ahead', ?, '2026-11-28', ?, '👏', 1)`;
+    run(reaction, LEARNER, OTHER);
+    run(reaction, OTHER, LEARNER);
+    run(reaction, OTHER, otherStamper);
+
+    const res = await remove({ userId: LEARNER, confirmEmail: "learner@example.com" });
+    expect(res.status).toBe(200);
+    expect(
+      database.sqlite
+        .prepare("select target_profile_id, from_profile_id from group_activity_reactions")
+        .all(),
+    ).toEqual([{ target_profile_id: OTHER, from_profile_id: otherStamper }]);
+  });
+
   it("受講者を消すと動画コメント・メンション・投稿記録と、消えたスレッドや返信の通知が消える", async () => {
     run(`INSERT INTO stages (id, tenant_id, slug, title, status, created_at, updated_at)
       VALUES ('video-stage', 'ses', 'video-stage', '動画ステージ', 'published', 1, 1)`);

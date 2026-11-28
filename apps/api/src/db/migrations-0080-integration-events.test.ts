@@ -4,32 +4,21 @@ import { expect, it } from "vitest";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import type { Env } from "../env.js";
 import { getDb } from "./client.js";
-import {
-  profiles,
-  stages,
-  sections,
-  tasks,
-  enrollments,
-  submissions,
-  integrationClients,
-} from "./schema.js";
+import { stages, sections, tasks, enrollments, integrationClients } from "./schema.js";
 
 it.each([true, false])(
   "0080 はグループの人だけ過去分を移し、個人の削除時に消す (グループあり: %s)",
   async (hasGroup) => {
     const fixture = sqliteD1({ beforeMigration: "0080_integration_events" });
     try {
-      fixture.sqlite.exec(
-        "INSERT INTO tenants(id,name,active_count,active,created_at,updated_at) VALUES ('ses','fixture',0,1,1,1)",
-      );
+      fixture.sqlite.exec(`
+        INSERT INTO tenants (id, name, active_count, active, created_at, updated_at)
+          VALUES ('ses', 'fixture', 0, 1, 1, 1);
+        INSERT INTO profiles (id, tenant_id, email, display_name, created_at)
+          VALUES ('fixture-user', 'ses', 'fixture-user@example.test', 'fixture-user', 1),
+                 ('outside', 'ses', 'outside@example.test', 'outside', 1);
+      `);
       const db = getDb({ DB: fixture.binding } as Env);
-      await db.insert(profiles).values(
-        ["fixture-user", "outside"].map((id) => ({
-          id,
-          email: `${id}@example.test`,
-          displayName: id,
-        })),
-      );
       if (hasGroup) {
         await db.insert(integrationClients).values({
           id: "client",
@@ -62,6 +51,12 @@ it.each([true, false])(
         definition: "{}",
         bundle: "{}",
       });
+      const insertSubmission = fixture.sqlite.prepare(`
+        insert into submissions
+          (id, tenant_id, student_id, task_id, stage_title, assignment_title, code, review_notes,
+           verdict, review_source, reviewed_at, submitted_at, attempt)
+        values (?, 'ses', ?, 'fixture-task', 'fixture', 'fixture', ?, ?, ?, ?, ?, 1, ?)
+      `);
       for (const userId of ["fixture-user", "outside"]) {
         await db.insert(enrollments).values({
           userId,
@@ -69,17 +64,16 @@ it.each([true, false])(
           enrolledAt: new Date(1000),
           completedAt: new Date(4000),
         });
-        await db.insert(submissions).values({
-          studentId: userId,
-          taskId: "fixture-task",
-          stageTitle: "fixture",
-          assignmentTitle: "fixture",
-          code: "PRIVATE CODE",
-          reviewNotes: "PRIVATE REVIEW",
-          verdict: "pass",
-          reviewSource: "human",
-          reviewedAt: new Date(3000),
-        });
+        insertSubmission.run(
+          `pass-${userId}`,
+          userId,
+          "PRIVATE CODE",
+          "PRIVATE REVIEW",
+          "pass",
+          "human",
+          3000,
+          1,
+        );
         // 0080 適用前の列だけで、当時の問題結果を作る。
         fixture.sqlite
           .prepare(`
@@ -88,16 +82,16 @@ it.each([true, false])(
           values (?, 'fixture-task', 'q1', 'current', 'manual', 'PRIVATE REASON', 'private.ts', 'PRIVATE CODE', 'hash', 2000, 2000)
         `)
           .run(userId);
-        await db.insert(submissions).values({
-          studentId: userId,
-          taskId: "fixture-task",
-          stageTitle: "fixture",
-          assignmentTitle: "fixture",
-          code: "PRIVATE RETURNED",
-          verdict: "resubmit",
-          reviewSource: "human",
-          reviewedAt: new Date(5000),
-        });
+        insertSubmission.run(
+          `return-${userId}`,
+          userId,
+          "PRIVATE RETURNED",
+          "",
+          "resubmit",
+          "human",
+          5000,
+          1,
+        );
       }
       fixture.sqlite.exec(
         readFileSync(new URL("../../drizzle/0080_integration_events.sql", import.meta.url), "utf8"),
@@ -133,18 +127,7 @@ it.each([true, false])(
           )
           .run(userId);
         fixture.sqlite.prepare("delete from task_problem_results where user_id=?").run(userId);
-        await db.insert(submissions).values({
-          id: `delete-${userId}`,
-          studentId: userId,
-          taskId: "fixture-task",
-          stageTitle: "fixture",
-          assignmentTitle: "fixture",
-          code: "PRIVATE",
-          verdict: "pass",
-          reviewSource: "manual",
-          attempt: 2,
-          reviewedAt: new Date(7000),
-        });
+        insertSubmission.run(`delete-${userId}`, userId, "PRIVATE", "", "pass", "manual", 7000, 2);
         fixture.sqlite.prepare("delete from submissions where id=?").run(`delete-${userId}`);
       }
       const revocations = fixture.sqlite
@@ -224,12 +207,12 @@ it.each([true, false])(
       fixture.sqlite.exec("delete from profiles where id='fixture-user'");
       expect(fixture.sqlite.prepare("select count(*) n from integration_events").get()?.n).toBe(0);
       if (hasGroup) {
-        await db
-          .insert(profiles)
-          .values({ id: "next-user", email: "next@example.test", displayName: "fixture" });
-        fixture.sqlite.exec(
-          "INSERT INTO integration_group_members (group_id, profile_id, joined_at) VALUES ('group', 'next-user', 1)",
-        );
+        fixture.sqlite.exec(`
+          INSERT INTO profiles (id, tenant_id, email, display_name, created_at)
+            VALUES ('next-user', 'ses', 'next@example.test', 'fixture', 1);
+          INSERT INTO integration_group_members (group_id, profile_id, joined_at)
+            VALUES ('group', 'next-user', 1);
+        `);
         await db
           .insert(enrollments)
           .values({ userId: "next-user", stageId: "fixture-stage", enrolledAt: new Date(1000) });

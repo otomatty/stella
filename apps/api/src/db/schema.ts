@@ -213,11 +213,16 @@ export const profiles = sqliteTable(
     disabled: integer("disabled", { mode: "boolean" }).notNull().default(false),
     weeklyHours: real("weekly_hours").notNull().default(35),
     learningStartDate: text("learning_start_date"),
+    hideGroupActivity: integer("hide_group_activity", { mode: "boolean" }).notNull().default(false),
     /** 教材の OS 別ブロック (07 §11) で既定に開く OS。null は端末から推定する。 */
     osPreference: text("os_preference", { enum: ["windows", "macos"] }),
     createdAt: tsNow("created_at"),
   },
   (t) => ({
+    hideGroupActivityCheck: check(
+      "profiles_hide_group_activity_check",
+      sql`${t.hideGroupActivity} IN (0, 1)`,
+    ),
     emailUnique: uniqueIndex("profiles_email_uq").on(t.email),
     tenantIdentity: uniqueIndex("profiles_tenant_id_uq").on(t.tenantId, t.id),
   }),
@@ -1594,6 +1599,8 @@ export const notifications = sqliteTable("notifications", {
       "lesson_comment",
       "lesson_comment_reply",
       "lesson_comment_mention",
+      "group_reactions",
+      "group_goal_achieved",
     ],
   }).notNull(),
   title: text("title").notNull().default(""),
@@ -1607,68 +1614,85 @@ export const notifications = sqliteTable("notifications", {
 // 課題提出 / 添削
 // ---------------------------------------------------------------
 
-export const submissions = sqliteTable("submissions", {
-  id: uuid(),
-  tenantId: text("tenant_id")
-    .notNull()
-    .references(() => tenants.id, { onDelete: "cascade" })
-    .$defaultFn(() => LEGACY_TENANT_ID),
-  studentId: text("student_id"),
-  lessonId: text("lesson_id"),
-  assignmentId: text("assignment_id"),
-  stageTitle: text("stage_title").notNull(),
-  sectionTitle: text("section_title"),
-  assignmentTitle: text("assignment_title").notNull(),
-  code: text("code").notNull(),
-  taskId: text("task_id"),
-  taskContentHash: text("task_content_hash"),
-  /** 提出を受け付けた時点の非公開の素材の版 (`task_private_versions`)。分からなければ null (0048)。 */
-  taskPrivateHash: text("task_private_hash"),
-  /**
-   * 提出を受け付けた時点のコーディング規則の版 (AI に渡す規則の本文のハッシュ)。今の版と違えば
-   * AI は判定せずに人に回す。0048 より前の提出 (規則の正本がまだ無かった) は null (0048)。
-   */
-  ruleSetHash: text("rule_set_hash"),
-  taskKind: text("task_kind"),
-  submissionMode: text("submission_mode"),
-  // 提出ごとの記録は壊れていても行を読めるようにする (`safeJson`)。壊れた記録の列名は
-  // `SUBMISSION_RECORD_COLUMNS` で `json_valid` を確かめて staff に返す。
-  localResult: safeJson<import("@stella/shared/tasks/run-result").RunResult>("local_result"),
-  testHashes: safeJson<import("@stella/shared/tasks/run-result").HashedFile[]>("test_hashes"),
-  explanation: text("explanation"),
-  debuggingRecord:
-    safeJson<import("@stella/shared/tasks/submission").DebuggingRecord>("debugging_record"),
-  supportLog: safeJson<import("@stella/shared/tasks/submission").SupportEvent[]>("support_log"),
-  machineCheck: safeJson<import("@stella/shared/tasks/submission").MachineCheck>("machine_check"),
-  taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskBundle>("task_snapshot"),
-  assessedSkills: json<string[]>("assessed_skills", []),
-  reviewTaskContentHash: text("review_task_content_hash"),
-  /** `tests` は問題のテストが揃った提出。AI の合格 (`ai`) とは別。 */
-  reviewSource: text("review_source", { enum: ["ai", "human", "tests", "manual"] }),
-  /** 新形式の提出の AI 一次レビューの状態 (0048)。旧形式の提出は null。 */
-  aiReviewStatus: text("ai_review_status", {
-    enum: ["queued", "confirmed", "escalated", "superseded", "human"],
+export const submissions = sqliteTable(
+  "submissions",
+  {
+    id: uuid(),
+    tenantId: text("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" })
+      .$defaultFn(() => LEGACY_TENANT_ID),
+    studentId: text("student_id"),
+    lessonId: text("lesson_id"),
+    assignmentId: text("assignment_id"),
+    stageTitle: text("stage_title").notNull(),
+    sectionTitle: text("section_title"),
+    assignmentTitle: text("assignment_title").notNull(),
+    code: text("code").notNull(),
+    taskId: text("task_id"),
+    taskContentHash: text("task_content_hash"),
+    /** 提出を受け付けた時点の非公開の素材の版 (`task_private_versions`)。分からなければ null (0048)。 */
+    taskPrivateHash: text("task_private_hash"),
+    /**
+     * 提出を受け付けた時点のコーディング規則の版 (AI に渡す規則の本文のハッシュ)。今の版と違えば
+     * AI は判定せずに人に回す。0048 より前の提出 (規則の正本がまだ無かった) は null (0048)。
+     */
+    ruleSetHash: text("rule_set_hash"),
+    taskKind: text("task_kind"),
+    submissionMode: text("submission_mode"),
+    // 提出ごとの記録は壊れていても行を読めるようにする (`safeJson`)。壊れた記録の列名は
+    // `SUBMISSION_RECORD_COLUMNS` で `json_valid` を確かめて staff に返す。
+    localResult: safeJson<import("@stella/shared/tasks/run-result").RunResult>("local_result"),
+    testHashes: safeJson<import("@stella/shared/tasks/run-result").HashedFile[]>("test_hashes"),
+    explanation: text("explanation"),
+    shareReflection: integer("share_reflection", { mode: "boolean" }).notNull().default(false),
+    reflectionHiddenAt: ts("reflection_hidden_at"),
+    reflectionHiddenBy: text("reflection_hidden_by").references(() => profiles.id, {
+      onDelete: "set null",
+    }),
+    debuggingRecord:
+      safeJson<import("@stella/shared/tasks/submission").DebuggingRecord>("debugging_record"),
+    supportLog: safeJson<import("@stella/shared/tasks/submission").SupportEvent[]>("support_log"),
+    machineCheck: safeJson<import("@stella/shared/tasks/submission").MachineCheck>("machine_check"),
+    taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskBundle>("task_snapshot"),
+    assessedSkills: json<string[]>("assessed_skills", []),
+    reviewTaskContentHash: text("review_task_content_hash"),
+    /** `tests` は問題のテストが揃った提出。AI の合格 (`ai`) とは別。 */
+    reviewSource: text("review_source", { enum: ["ai", "human", "tests", "manual"] }),
+    /** 新形式の提出の AI 一次レビューの状態 (0048)。旧形式の提出は null。 */
+    aiReviewStatus: text("ai_review_status", {
+      enum: ["queued", "confirmed", "escalated", "superseded", "human"],
+    }),
+    status: text("status", {
+      enum: ["pending", "passed", "resubmit", "failed"],
+    })
+      .notNull()
+      .default("pending"),
+    priority: text("priority", { enum: ["high", "normal", "low"] })
+      .notNull()
+      .default("normal"),
+    attempt: integer("attempt").notNull().default(1),
+    aiReady: integer("ai_ready", { mode: "boolean" }).notNull().default(false),
+    aiSuggestions: json<unknown[]>("ai_suggestions", []),
+    rubric: json<unknown[]>("rubric", []),
+    /** VS Code から引き継がれた提出のみ持つ採点失敗サマリ (Issue #9)。 Web 提出は null。 */
+    gradingSummary: safeJson<unknown>("grading_summary"),
+    reviewNotes: text("review_notes").notNull().default(""),
+    verdict: text("verdict", { enum: ["pass", "resubmit", "fail"] }),
+    submittedAt: tsNow("submitted_at"),
+    reviewedAt: ts("reviewed_at"),
+    reviewerId: text("reviewer_id"),
+  },
+  (t) => ({
+    sharedReflectionIndex: index("submissions_shared_reflection_idx")
+      .on(t.studentId, t.taskId, t.submittedAt, t.attempt, t.id)
+      .where(sql`${t.shareReflection} = 1`),
+    shareReflectionCheck: check(
+      "submissions_share_reflection_check",
+      sql`${t.shareReflection} in (0, 1)`,
+    ),
   }),
-  status: text("status", {
-    enum: ["pending", "passed", "resubmit", "failed"],
-  })
-    .notNull()
-    .default("pending"),
-  priority: text("priority", { enum: ["high", "normal", "low"] })
-    .notNull()
-    .default("normal"),
-  attempt: integer("attempt").notNull().default(1),
-  aiReady: integer("ai_ready", { mode: "boolean" }).notNull().default(false),
-  aiSuggestions: json<unknown[]>("ai_suggestions", []),
-  rubric: json<unknown[]>("rubric", []),
-  /** VS Code から引き継がれた提出のみ持つ採点失敗サマリ (Issue #9)。 Web 提出は null。 */
-  gradingSummary: safeJson<unknown>("grading_summary"),
-  reviewNotes: text("review_notes").notNull().default(""),
-  verdict: text("verdict", { enum: ["pass", "resubmit", "fail"] }),
-  submittedAt: tsNow("submitted_at"),
-  reviewedAt: ts("reviewed_at"),
-  reviewerId: text("reviewer_id"),
-});
+);
 
 /** 提出ごとの JSON の記録の列 (壊れていても行は読める。壊れているかは `json_valid` で見る)。 */
 export const SUBMISSION_RECORD_COLUMNS = [
@@ -2146,6 +2170,7 @@ export const groups = sqliteTable(
     clientId: text("client_id").references(() => integrationClients.id, { onDelete: "cascade" }),
     externalKey: text("external_key"),
     shareProgress: integer("share_progress", { mode: "boolean" }).notNull().default(false),
+    shareActivity: integer("share_activity", { mode: "boolean" }).notNull().default(false),
     createdBy: text("created_by").references(() => profiles.id, { onDelete: "set null" }),
     name: text("name").notNull(),
     createdAt: tsNow("created_at"),
@@ -2162,6 +2187,7 @@ export const groups = sqliteTable(
       sql`length(${t.externalKey}) BETWEEN 1 AND 100 AND ${t.externalKey} NOT GLOB '*[^A-Za-z0-9:_-]*'`,
     ),
     check("groups_share_progress_check", sql`${t.shareProgress} IN (0, 1)`),
+    check("groups_share_activity_check", sql`${t.shareActivity} IN (0, 1)`),
   ],
 );
 export const groupMembers = sqliteTable(
@@ -2201,6 +2227,69 @@ export const groupStages = sqliteTable(
   (t) => [
     primaryKey({ columns: [t.groupId, t.stageId] }),
     check("group_stages_exempt_check", sql`${t.exempt} IN (0, 1)`),
+  ],
+);
+
+export const groupWeeklyGoals = sqliteTable(
+  "group_weekly_goals",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+    weekStart: text("week_start").notNull(),
+    target: integer("target"),
+    setBy: text("set_by").references(() => profiles.id, { onDelete: "set null" }),
+    createdAt: tsNow("created_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.groupId, t.weekStart] }),
+    check("group_weekly_goals_target_check", sql`${t.target} BETWEEN 1 AND 1000`),
+  ],
+);
+
+export const groupWeeklyGoalResults = sqliteTable(
+  "group_weekly_goal_results",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+    weekStart: text("week_start").notNull(),
+    target: integer("target").notNull(),
+    count: integer("count").notNull(),
+    achievedAt: ts("achieved_at"),
+    closedAt: ts("closed_at"),
+  },
+  (t) => [primaryKey({ columns: [t.groupId, t.weekStart] })],
+);
+
+export const groupActivityReactions = sqliteTable(
+  "group_activity_reactions",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["stage_start", "stage_clear", "task_pass", "ahead"] }).notNull(),
+    targetProfileId: text("target_profile_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    ref: text("ref").notNull(),
+    fromProfileId: text("from_profile_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    emoji: text("emoji").notNull(),
+    createdAt: ts("created_at").notNull(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.groupId, t.kind, t.targetProfileId, t.ref, t.fromProfileId, t.emoji],
+    }),
+    // プロフィール削除時の CASCADE が target_profile_id で引く。
+    index("group_activity_reactions_target_created").on(t.targetProfileId, t.createdAt),
+    index("group_activity_reactions_created").on(t.createdAt),
+    check(
+      "group_activity_reactions_kind_check",
+      sql`${t.kind} IN ('stage_start', 'stage_clear', 'task_pass', 'ahead')`,
+    ),
   ],
 );
 

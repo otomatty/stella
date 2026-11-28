@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
+import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -167,9 +168,16 @@ export function GroupMembers({
                       key={profile.id}
                       className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
                     >
-                      <span className="min-w-0 break-all text-sm">
-                        {profile.display_name} <span className="text-ink-2">{profile.email}</span>
-                      </span>
+                      <div className="flex min-w-0 items-center gap-2">
+                        <UserAvatar
+                          src={profile.avatar_url}
+                          size="sm"
+                          fallback={Array.from(profile.display_name).slice(0, 2).join("")}
+                        />
+                        <span className="min-w-0 break-all text-sm">
+                          {profile.display_name} <span className="text-ink-2">{profile.email}</span>
+                        </span>
+                      </div>
                       <Button
                         className="min-h-11"
                         type="button"
@@ -249,7 +257,14 @@ export function GroupMembers({
                     </TableCell>
                   )}
                   <TableCell className="max-w-48 break-all font-medium">
-                    {member.displayName}
+                    <div className="flex items-center gap-2">
+                      <UserAvatar
+                        src={member.avatarUrl}
+                        size="sm"
+                        fallback={Array.from(member.displayName).slice(0, 2).join("")}
+                      />
+                      <span>{member.displayName}</span>
+                    </div>
                   </TableCell>
                   <TableCell className="max-w-56 break-all">{member.email ?? "—"}</TableCell>
                   <TableCell>

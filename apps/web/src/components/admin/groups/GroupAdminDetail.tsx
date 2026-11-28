@@ -9,6 +9,7 @@ import { groupRequest, type GroupDetail } from "@/lib/admin-groups-api";
 import { GroupKind } from "./group-display";
 import { GroupMembers } from "./GroupMembers";
 import { GroupOverview } from "./GroupOverview";
+import { GroupReflections } from "./GroupReflections";
 import { GroupProgress } from "./GroupProgress";
 import { GroupStages } from "./GroupStages";
 
@@ -22,6 +23,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
   const [progressVersion, setProgressVersion] = useState(0);
   const [stagesOpened, setStagesOpened] = useState(false);
   const [membersOpened, setMembersOpened] = useState(false);
+  const [reflectionsOpened, setReflectionsOpened] = useState(false);
   const back = (
     <Link
       className="inline-flex min-h-11 items-center underline underline-offset-2"
@@ -86,6 +88,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
           setTab(value);
           if (value === "members") setMembersOpened(true);
           if (value === "stages") setStagesOpened(true);
+          if (value === "reflections") setReflectionsOpened(true);
         }}
       >
         <TabsList aria-label="グループの設定と進捗" className="flex w-full">
@@ -100,6 +103,9 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
           </TabsTrigger>
           <TabsTrigger className="min-h-11" value="progress">
             進捗
+          </TabsTrigger>
+          <TabsTrigger className="min-h-11" value="reflections">
+            共有された振り返り
           </TabsTrigger>
         </TabsList>
         <TabsContent value="overview" forceMount className="data-[state=inactive]:hidden">
@@ -164,6 +170,13 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
           {tab === "progress" && (
             <GroupProgress key={progressVersion} stages={stages} request={request} />
           )}
+        </TabsContent>
+        <TabsContent
+          value="reflections"
+          forceMount
+          className="min-w-0 data-[state=inactive]:hidden"
+        >
+          {reflectionsOpened && <GroupReflections key={groupId} request={request} />}
         </TabsContent>
       </Tabs>
     </div>
