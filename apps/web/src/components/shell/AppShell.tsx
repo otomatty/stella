@@ -254,7 +254,7 @@ export function AppShell() {
     backendEnabled && effectiveRole === "learner" && profile ? (session?.user.id ?? null) : null,
     page,
   );
-  const { hasStageOffers } = stageOffers;
+  const { hasStageOffers, refetch: stageOffersRefetch } = stageOffers;
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
@@ -269,15 +269,14 @@ export function AppShell() {
   // userId を鍵に含め、 ユーザー切替時に前ユーザーの通知が残らないようにする。
   const notifications = useNotifications(session?.user.id ?? null, true);
 
-  // ステージの自動クリア (修了証の自動発行) を受けたら、受講ステージ一覧と修了証を
-  // 取り直す。取り直さないと、一覧・ダッシュボードの完了状態とサイドバーのバッジ件数が
-  // リロードまで古いままになる (enrollment / certificates はサーバ側で変わっている)。
+  // 自動修了後に受講ステージ一覧・修了証・交換一覧を取り直し、完了状態や交換の導線を更新する。
   const enrolledRefetch = enrolledStages.refetch;
   const certificatesRefetch = myCertificates.refetch;
   const onStageCleared = useCallback(() => {
     void enrolledRefetch();
     void certificatesRefetch();
-  }, [enrolledRefetch, certificatesRefetch]);
+    void stageOffersRefetch();
+  }, [enrolledRefetch, certificatesRefetch, stageOffersRefetch]);
 
   const openSubmissionResult = useCallback(
     (id: string) => {
