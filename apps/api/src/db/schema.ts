@@ -2272,3 +2272,50 @@ export const pointLedger = sqliteTable(
     ),
   ],
 );
+
+export const stageOffers = sqliteTable(
+  "stage_offers",
+  {
+    stageId: text("stage_id")
+      .primaryKey()
+      .references(() => stages.id, { onDelete: "cascade" }),
+    mode: text("mode", { enum: ["purchase", "auto"] }).notNull(),
+    price: integer("price").notNull(),
+    updatedBy: text("updated_by").references(() => profiles.id, { onDelete: "set null" }),
+    createdAt: tsNow("created_at"),
+    updatedAt: tsNow("updated_at"),
+  },
+  (t) => [
+    check(
+      "stage_offers_price_check",
+      sql`typeof(${t.price}) = 'integer' AND ((${t.mode} = 'auto' AND ${t.price} = 0) OR (${t.mode} = 'purchase' AND ${t.price} BETWEEN 1 AND 100000))`,
+    ),
+  ],
+);
+
+export const stageEntitlements = sqliteTable(
+  "stage_entitlements",
+  {
+    stageId: text("stage_id")
+      .notNull()
+      .references(() => stages.id, { onDelete: "cascade" }),
+    profileId: text("profile_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    source: text("source", { enum: ["purchase", "auto"] }).notNull(),
+    pricePaid: integer("price_paid").notNull().default(0),
+    acquiredAt: tsNow("acquired_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.stageId, t.profileId] }),
+    index("stage_entitlements_profile_idx").on(t.profileId),
+    check("stage_entitlements_source_check", sql`${t.source} IN ('purchase', 'auto')`),
+    check("stage_entitlements_price_check", sql`${t.pricePaid} >= 0`),
+  ],
+);
+
+export const effectiveStageAccess = sqliteView("effective_stage_access", {
+  stageId: text("stage_id").notNull(),
+  profileId: text("profile_id").notNull(),
+  source: text("source", { enum: ["grant", "group", "purchase", "auto"] }).notNull(),
+}).existing();

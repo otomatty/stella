@@ -175,3 +175,40 @@ export function pendingPointAwards(
   const keys = new Set(existing.map(({ kind, ref_key }) => `${kind}:${ref_key}`));
   return awards.filter(({ kind, ref_key }) => !keys.has(`${kind}:${ref_key}`));
 }
+
+export interface StagePurchaseOffer {
+  stage_id: string;
+  slug: string;
+  title: string;
+  category: string;
+  can_do: string | null;
+  color: string | null;
+  thumbnail_path: string | null;
+  has_thumbnail: boolean;
+  price: number;
+  affordable: boolean;
+}
+
+export interface StageOffersMineResponse {
+  stage_offers: { balance: number; offers: StagePurchaseOffer[] };
+}
+
+export interface StagePurchaseResponse {
+  purchase: { stage_id: string; price_paid: number; balance: number };
+}
+
+export interface AdminStageOffersResponse {
+  stage_offers: {
+    stage_id: string;
+    slug: string;
+    title: string;
+    status: "draft" | "published" | "archived";
+    mode: "purchase" | "auto";
+    price: number;
+    updated_by: string | null;
+    created_at: string;
+    updated_at: string;
+    purchase_count: number;
+    auto_count: number;
+  }[];
+}

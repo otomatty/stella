@@ -39,6 +39,7 @@ import {
   lessons,
   quizAttempts,
   sections,
+  effectiveStageAccess,
   effectiveStageGrants,
   stages,
   studyActivity,
@@ -191,6 +192,8 @@ export function wantsDevReveal(c: {
 export interface SkillMapLoadOptions {
   /** 島の表示条件を無視して全ステージを返す (開発モード)。 */
   showAllIslands?: boolean;
+  /** 購入・自動公開の可否を調べるときに、候補を 1 つだけ仮に加える。 */
+  additionalStageId?: string;
 }
 
 export interface SkillMapSource {
@@ -221,6 +224,29 @@ export async function loadSkillMapSource(
   caller: Caller,
   opts?: SkillMapLoadOptions,
 ): Promise<SkillMapSource> {
+  const { stagesFor, ...source } = await loadSkillMapInputs(db, caller);
+  const { clearedStageIds, unlockedStageIds } = source;
+  const enrolledStageIds = await loadEnrolledStageIds(db, caller);
+  const mapStages = stagesFor(opts);
+
+  const active = await resolveActiveStage(
+    db,
+    caller,
+    clearedStageIds,
+    enrolledStageIds,
+    selectableActiveStages(mapStages, clearedStageIds, unlockedStageIds, enrolledStageIds),
+  );
+
+  return {
+    stages: mapStages,
+    ...source,
+    enrolledStageIds,
+    ...(active.stageId ? { activeStageId: active.stageId, activeStageSource: active.source } : {}),
+  };
+}
+
+/** 同じ学習状況で候補を 1 つずつ加えて評価できるよう、D1 の入力をまとめて読む。 */
+export async function loadSkillMapInputs(db: Db, caller: Caller) {
   const stageRows = await db
     .select({
       id: stages.id,
@@ -238,56 +264,50 @@ export async function loadSkillMapSource(
     .where(eq(stages.status, "published"));
 
   // 公開外の Extra に受講登録が残っていても、通常の道の集約には混ぜない。
-  const grantRows = await db
-    .select({ stageId: effectiveStageGrants.stageId })
-    .from(effectiveStageGrants)
-    .innerJoin(stages, eq(stages.id, effectiveStageGrants.stageId))
-    .where(and(eq(effectiveStageGrants.profileId, caller.id), eq(stages.audience, "granted")));
-  const grantedStageIds = new Set(grantRows.map((row) => row.stageId));
-  const audienceRows = filterStagesByAudience(stageRows, grantedStageIds);
-
-  const clearedStageIds = await loadClearedStageIds(db, caller);
-  const enrolledStageIds = await loadEnrolledStageIds(db, caller);
-  const unlockedStageIds = await loadUnlockedStageIds(db, caller);
-
-  // 島 (資格 / Python / DevOps / 案件 / C# / 開発ラボG) は表示条件を満たすまで存在ごと返さない。ここ (評価器入力の
-  // 組み立て口) で落とすので、スキルマップ・開始・発見教材のどの API も
-  // 同じ星を同じ条件で伏せる — 経路ごとに緩みが生まれない。
-  // 開発モード (`showAllIslands`) だけは素通しにして、島の中身を作りながら確かめられるようにする。
-  const islandRows = opts?.showAllIslands
-    ? audienceRows
-    : filterIslandStages(audienceRows, clearedStageIds);
-  const visibleRows = dropOrphanGrantedStages(islandRows);
-
-  const mapStages: SkillMapStage[] = visibleRows.map((row) => ({
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    category: row.category ?? "",
-    prerequisites: parsePrerequisites(row.prerequisites),
-    ...(row.parent ? { parent: row.parent } : {}),
-    ...(row.canDo ? { canDo: row.canDo } : {}),
-    ...(row.theme ? { theme: row.theme } : {}),
-    ...(row.iconPath ? { iconPath: row.iconPath } : {}),
-    ...(row.audience === "granted" ? { audience: "granted" as const } : {}),
-  }));
-
-  const active = await resolveActiveStage(
-    db,
-    caller,
-    clearedStageIds,
-    enrolledStageIds,
-    selectableActiveStages(mapStages, clearedStageIds, unlockedStageIds, enrolledStageIds),
+  const accessRows = await db
+    .select({ stageId: effectiveStageAccess.stageId, source: effectiveStageAccess.source })
+    .from(effectiveStageAccess)
+    .innerJoin(stages, eq(stages.id, effectiveStageAccess.stageId))
+    .where(and(eq(effectiveStageAccess.profileId, caller.id), eq(stages.audience, "granted")));
+  const accessibleStageIds = new Set(accessRows.map((row) => row.stageId));
+  const guidedStageIds = new Set(
+    accessRows
+      .filter((row) => row.source === "grant" || row.source === "group")
+      .map((row) => row.stageId),
   );
 
-  return {
-    stages: mapStages,
-    guidedStageIds: grantedStageIds,
-    clearedStageIds,
-    enrolledStageIds,
-    unlockedStageIds,
-    ...(active.stageId ? { activeStageId: active.stageId, activeStageSource: active.source } : {}),
-  };
+  const clearedStageIds = await loadClearedStageIds(db, caller);
+  const unlockedStageIds = await loadUnlockedStageIds(db, caller);
+
+  function stagesFor(opts?: SkillMapLoadOptions): SkillMapStage[] {
+    const stageIds = opts?.additionalStageId
+      ? new Set(accessibleStageIds).add(opts.additionalStageId)
+      : accessibleStageIds;
+    const audienceRows = filterStagesByAudience(stageRows, stageIds);
+    // 島 (資格 / Python / DevOps / 案件 / C# / 開発ラボG) は表示条件を満たすまで存在ごと返さない。ここ (評価器入力の
+    // 組み立て口) で落とすので、スキルマップ・開始・発見教材のどの API も
+    // 同じ星を同じ条件で伏せる — 経路ごとに緩みが生まれない。
+    // 開発モード (`showAllIslands`) だけは素通しにして、島の中身を作りながら確かめられるようにする。
+    const islandRows = opts?.showAllIslands
+      ? audienceRows
+      : filterIslandStages(audienceRows, clearedStageIds);
+    const visibleRows = dropOrphanGrantedStages(islandRows);
+
+    return visibleRows.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      category: row.category ?? "",
+      prerequisites: parsePrerequisites(row.prerequisites),
+      ...(row.parent ? { parent: row.parent } : {}),
+      ...(row.canDo ? { canDo: row.canDo } : {}),
+      ...(row.theme ? { theme: row.theme } : {}),
+      ...(row.iconPath ? { iconPath: row.iconPath } : {}),
+      ...(row.audience === "granted" ? { audience: "granted" as const } : {}),
+    }));
+  }
+
+  return { stagesFor, guidedStageIds, clearedStageIds, unlockedStageIds };
 }
 
 /**

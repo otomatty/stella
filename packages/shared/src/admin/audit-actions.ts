@@ -35,6 +35,9 @@ const LABELS = {
   stage_unpublish: "ステージ非公開",
   stage_status_change: "ステージ状態変更",
   stage_delete: "ステージ削除",
+  stage_purchase: "ステージを購入",
+  stage_offer_update: "ステージの提供方法を更新",
+  stage_offer_delete: "ステージの提供を終了",
   lesson_comment_delete: "動画コメントの削除",
   // 受講登録 (#20)
   //

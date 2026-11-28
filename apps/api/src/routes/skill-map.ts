@@ -41,7 +41,6 @@
  */
 
 import { Hono } from "hono";
-import { RETIRED_STAGES } from "@stella/shared/curriculum/retired-stages";
 import { isDiscoveryVisible } from "@stella/shared/discovery/types";
 import { appearancePrerequisitesOf, appearancesOf } from "@stella/shared/skill-map/appearances";
 import { dropIslandsUnknownToClient } from "@stella/shared/skill-map/islands";
@@ -73,6 +72,8 @@ import {
   loadPassedDiscoveryCount,
   loadPassedDiscoveryIds,
 } from "../lib/discovery-data.js";
+import { isRetiredStage } from "../lib/stage-audience.js";
+import { acquireAutoStageOffers } from "../lib/stage-offers.js";
 import { autoCompleteEligibleStages } from "../lib/stage-auto-complete.js";
 import {
   SKILL_MAP_TIERS_PARAM,
@@ -348,6 +349,7 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
     // 埋めたぶんは応答の `cleared_stages` に載せ、画面がクリアの通知とシェル側の
     // 受講ステージ一覧の取り直しに使う。
     const clearedStages = await autoCompleteEligibleStages(db, caller, caller.id, clientIp(c));
+    await acquireAutoStageOffers(db, caller);
     const loaded = await loadSkillMapSource(db, caller, { showAllIslands: revealDev });
     const source = {
       ...loaded,
@@ -710,15 +712,9 @@ skillMapRoute.get("/api/skill-map/icons", async (c) => {
   }
 });
 
-/**
- * 退役ステージ (`tenant_id` + slug)。教材から消えた行で、管理盤面にも出さない。
- * CMS が別テナントで同じ slug を作った行はここには当たらない。
- */
-const RETIRED_STAGE_KEYS = new Set(RETIRED_STAGES.map((row) => `${row.tenantId}\0${row.slug}`));
-
 /** 応答に載せるステージ。公開状態は問わず、退役だけ落とす。 */
 function visibleStaffRows(rows: readonly StaffSkillMapStageRow[]): StaffSkillMapStageRow[] {
-  return rows.filter((row) => !RETIRED_STAGE_KEYS.has(`${row.tenantId}\0${row.slug}`));
+  return rows.filter((row) => !isRetiredStage(row));
 }
 
 /** ステージ管理の盤面の星。受講者の `SkillMapStagePayload` に管理用の項目を足す。 */
