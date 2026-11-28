@@ -1,6 +1,25 @@
-import type { GroupTimelineEvent } from "@stella/shared/groups/types";
+import type { GroupTimeline, GroupTimelineEvent } from "@stella/shared/groups/types";
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 import { formatWeekDate } from "./group-weekly-goal";
+
+export function mergeTimelineFirstPage(
+  previous: GroupTimeline | null,
+  firstPage: GroupTimeline,
+  hasLoadedMore: boolean,
+): GroupTimeline {
+  if (!previous || !hasLoadedMore) return firstPage;
+
+  const loadedKeys = new Set(previous.events.map((event) => event.key));
+  const refreshedEvents = new Map(firstPage.events.map((event) => [event.key, event]));
+  return {
+    ...firstPage,
+    events: [
+      ...firstPage.events.filter((event) => !loadedKeys.has(event.key)),
+      ...previous.events.map((event) => refreshedEvents.get(event.key) ?? event),
+    ],
+    nextCursor: previous.nextCursor,
+  };
+}
 
 export function timelineEventText({ member, kind, goal, stage, task }: GroupTimelineEvent): string {
   if (kind === "goal_achieved" && goal) {

@@ -1,6 +1,11 @@
-import type { GroupTimelineEvent } from "@stella/shared/groups/types";
+import type { GroupTimeline, GroupTimelineEvent } from "@stella/shared/groups/types";
 import { describe, expect, it } from "vitest";
-import { groupTimelineByDate, timelineDateHeading, timelineEventText } from "./group-timeline";
+import {
+  groupTimelineByDate,
+  mergeTimelineFirstPage,
+  timelineDateHeading,
+  timelineEventText,
+} from "./group-timeline";
 
 const event: GroupTimelineEvent = {
   key: "event",
@@ -13,6 +18,38 @@ const event: GroupTimelineEvent = {
   reflection: null,
   reactions: [],
 };
+
+describe("mergeTimelineFirstPage", () => {
+  const older = { ...event, key: "older", date: "2026-11-27" };
+  const updated = {
+    ...event,
+    reflection: "見出しの順番を見直しました",
+    reactions: [{ emoji: "👍", count: 1, mine: false, names: ["すばる"] }],
+  };
+  const newest = { ...event, key: "newest" };
+  const firstPage: GroupTimeline = {
+    group: { id: "group", name: "グループ" },
+    events: [newest, updated],
+    nextCursor: "refreshed-cursor",
+  };
+
+  it("1 ページ目だけを表示しているときは一覧とカーソルを置き換える", () => {
+    const previous = { ...firstPage, events: [event, older], nextCursor: "original-cursor" };
+    expect(mergeTimelineFirstPage(previous, firstPage, false)).toEqual(firstPage);
+  });
+
+  it.each(["loaded-cursor", null])(
+    "追加ページがあるときは新しい行を先頭に足し、同じ key の行を更新し、カーソル %s を保つ",
+    (nextCursor) => {
+      const previous = { ...firstPage, events: [event, older], nextCursor };
+      expect(mergeTimelineFirstPage(previous, firstPage, true)).toEqual({
+        ...firstPage,
+        events: [newest, updated, older],
+        nextCursor,
+      });
+    },
+  );
+});
 
 describe("timelineEventText", () => {
   it.each([

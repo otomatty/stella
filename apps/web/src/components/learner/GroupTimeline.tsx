@@ -16,7 +16,12 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ApiClientError } from "@/lib/api-client";
-import { groupTimelineByDate, timelineDateHeading, timelineEventText } from "@/lib/group-timeline";
+import {
+  groupTimelineByDate,
+  mergeTimelineFirstPage,
+  timelineDateHeading,
+  timelineEventText,
+} from "@/lib/group-timeline";
 import {
   addGroupReaction,
   getGroupTimeline,
@@ -26,6 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 
 type Reactions = GroupTimelineEvent["reactions"];
+type SaveEventUpdate = () => Promise<Partial<Pick<GroupTimelineEvent, "reactions" | "reflection">>>;
 
 export function GroupTimeline({
   groupId,
@@ -36,20 +42,30 @@ export function GroupTimeline({
 }) {
   const [timeline, setTimeline] = useState<Timeline | null>(null);
   const [error, setError] = useState<"unavailable" | "load-failed" | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<"page" | "refresh" | null>("page");
   const request = useRef<AbortController | null>(null);
+  const hasLoadedMore = useRef(false);
+  const mutations = useRef({ pending: 0, version: 0 });
 
   const loadTimeline = useCallback(
-    async (cursor?: string) => {
-      if (request.current) return;
+    async (cursor?: string, mode: "page" | "refresh" = "page") => {
+      const refreshing = mode === "refresh";
+      if (request.current || (refreshing && mutations.current.pending > 0)) return;
+      const mutationVersion = mutations.current.version;
       const controller = new AbortController();
       request.current = controller;
-      setLoading(true);
-      setError(null);
+      setLoading(mode);
+      if (!refreshing) setError(null);
       try {
         const page = await getGroupTimeline(groupId, cursor, controller.signal);
         if (controller.signal.aborted) return;
+        // 取得中に書き込みが始まった場合、この応答は書き込み前の行を含みうる。
+        if (refreshing && mutations.current.version !== mutationVersion) return;
+        const preserveLoadedPages = hasLoadedMore.current;
+        if (cursor) hasLoadedMore.current = true;
+        setError(null);
         setTimeline((previous) => {
+          if (refreshing) return mergeTimelineFirstPage(previous, page, preserveLoadedPages);
           if (!cursor || !previous) return page;
           const loaded = new Set(previous.events.map((event) => event.key));
           return {
@@ -61,15 +77,16 @@ export function GroupTimeline({
         if (controller.signal.aborted) return;
         const status = err instanceof ApiClientError ? err.status : undefined;
         if (status === 401 || status === 403 || status === 404) {
+          hasLoadedMore.current = false;
           setTimeline(null);
           setError("unavailable");
-        } else {
+        } else if (!refreshing) {
           setError("load-failed");
         }
       } finally {
         if (!controller.signal.aborted) {
           request.current = null;
-          setLoading(false);
+          setLoading(null);
         }
       }
     },
@@ -77,35 +94,34 @@ export function GroupTimeline({
   );
 
   useEffect(() => {
+    hasLoadedMore.current = false;
     void loadTimeline();
+    const refresh = () => void loadTimeline(undefined, "refresh");
+    window.addEventListener("focus", refresh);
     return () => {
+      window.removeEventListener("focus", refresh);
       request.current?.abort();
       request.current = null;
     };
   }, [loadTimeline]);
 
-  function replaceReactions(key: string, reactions: Reactions) {
-    setTimeline(
-      (previous) =>
-        previous && {
-          ...previous,
-          events: previous.events.map((event) =>
-            event.key === key ? { ...event, reactions } : event,
-          ),
-        },
-    );
-  }
-
-  function clearReflection(key: string) {
-    setTimeline(
-      (previous) =>
-        previous && {
-          ...previous,
-          events: previous.events.map((event) =>
-            event.key === key ? { ...event, reflection: null } : event,
-          ),
-        },
-    );
+  async function updateEvent(key: string, save: SaveEventUpdate) {
+    mutations.current.pending += 1;
+    mutations.current.version += 1;
+    try {
+      const changes = await save();
+      setTimeline(
+        (previous) =>
+          previous && {
+            ...previous,
+            events: previous.events.map((event) =>
+              event.key === key ? { ...event, ...changes } : event,
+            ),
+          },
+      );
+    } finally {
+      mutations.current.pending -= 1;
+    }
   }
 
   const now = Date.now();
@@ -126,15 +142,14 @@ export function GroupTimeline({
                   key={event.key}
                   groupId={groupId}
                   event={event}
-                  onReactions={replaceReactions}
-                  onReflectionRevoked={clearReflection}
+                  onUpdate={(save) => updateEvent(event.key, save)}
                 />
               ))}
             </ul>
           </div>
         ))}
       </TooltipProvider>
-      {loading && <SkeletonRows rows={timeline ? 1 : 3} />}
+      {loading === "page" && <SkeletonRows rows={timeline ? 1 : 3} />}
       {error && (
         <div className="flex flex-wrap items-center gap-3">
           <p role="alert">
@@ -159,7 +174,7 @@ export function GroupTimeline({
           type="button"
           variant="outline"
           className="min-h-11"
-          disabled={loading}
+          disabled={loading !== null}
           onClick={() => {
             if (timeline.nextCursor) void loadTimeline(timeline.nextCursor);
           }}
@@ -177,13 +192,11 @@ const chipClass =
 function TimelineRow({
   groupId,
   event,
-  onReactions,
-  onReflectionRevoked,
+  onUpdate,
 }: {
   groupId: string;
   event: GroupTimelineEvent;
-  onReactions: (key: string, reactions: Reactions) => void;
-  onReflectionRevoked: (key: string) => void;
+  onUpdate: (save: SaveEventUpdate) => Promise<void>;
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -201,8 +214,7 @@ function TimelineRow({
     const mine = event.reactions.some((reaction) => reaction.emoji === emoji && reaction.mine);
     try {
       const send = mine ? removeGroupReaction : addGroupReaction;
-      const { reactions } = await send(groupId, event.key, emoji);
-      onReactions(event.key, reactions);
+      await onUpdate(() => send(groupId, event.key, emoji));
     } catch (error) {
       const status = error instanceof ApiClientError ? error.status : undefined;
       if (status === 409) toast.error("1 つの節目に押せるスタンプは 10 種類までです");
@@ -229,10 +241,11 @@ function TimelineRow({
           text={event.reflection}
           onRevoke={
             isMe
-              ? async () => {
-                  await revokeGroupReflection(groupId, event.key);
-                  onReflectionRevoked(event.key);
-                }
+              ? () =>
+                  onUpdate(async () => {
+                    await revokeGroupReflection(groupId, event.key);
+                    return { reflection: null };
+                  })
               : undefined
           }
         />
