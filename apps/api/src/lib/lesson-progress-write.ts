@@ -22,6 +22,7 @@ import {
   loadProblemRevisionHashes,
   countableProblemResults,
   type ProblemHashCache,
+  submittedProblemImportSpecifiers,
 } from "./task-problem-hashes.js";
 import { buildStudyActivityHourIncrement, buildStudyActivityIncrement } from "./study-activity.js";
 
@@ -99,9 +100,11 @@ export async function loadCompletedProblemSteps(
   userIds: readonly string[],
   lessonIds?: readonly string[],
   cache?: ProblemHashCache,
+  options?: { deferCode?: boolean },
 ) {
   if (userIds.length === 0 || lessonIds?.length === 0) return [];
   const rows = await db.all<{
+    rowId: number;
     userId: string;
     lessonId: string | null;
     stageId: string | null;
@@ -113,11 +116,13 @@ export async function loadCompletedProblemSteps(
     updatedAt: number;
     source: "tests" | "manual";
     path: string;
-    code: string;
+    sha256: string;
+    code?: string | null;
+    importSpecifiers?: readonly string[] | null;
   }>(sql`
-    select r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
+    select r.rowid rowId, r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
       r.content_hash contentHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
-      r.source, r.path, r.code
+      r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code`}
     from task_problem_results r
     join tasks t on t.id = r.task_id
     left join lessons p on p.problem_task_id = r.task_id and p.problem_id = r.problem_id
@@ -143,13 +148,49 @@ export async function loadCompletedProblemSteps(
   }));
   const hashes = await loadProblemRevisionHashes(db, scopes, cache);
   const requested = lessonIds && new Set(lessonIds);
-  return scopes.flatMap(({ taskId, currentHash, taskPassed, rows }) =>
-    countableProblemResults(rows, currentHash, taskPassed, hashes.get(taskId)).flatMap((row) =>
-      row.lessonId && (!requested || requested.has(row.lessonId))
-        ? [{ ...row, lessonId: row.lessonId }]
-        : [],
-    ),
-  );
+  while (true) {
+    const needed = new Set<(typeof rows)[number]>();
+    const completed = scopes.flatMap(({ taskId, currentHash, taskPassed, rows }) =>
+      countableProblemResults(rows, currentHash, taskPassed, hashes.get(taskId), (row) =>
+        needed.add(row),
+      ).flatMap(({ userId, lessonId, stageId, updatedAt }) =>
+        lessonId && (!requested || requested.has(lessonId))
+          ? [{ userId, lessonId, stageId, updatedAt }]
+          : [],
+      ),
+    );
+    if (needed.size === 0) return completed;
+    // 旧版の照合に必要な本文だけを取得する。依存先が現行版でも照合の対象になる。
+    // 1 問 64 KiB のコードを 100 件ずつ読むと、JSON エスケープを含めても D1 の結果上限に収まる。
+    for (const batch of chunk([...needed], 100)) {
+      const keys = batch.map((row) => [
+        row.rowId,
+        row.userId,
+        row.taskId,
+        row.problemId,
+        row.contentHash,
+        row.updatedAt,
+        row.sha256,
+      ]);
+      const codes = await db.all<{ rowId: number; code: string }>(sql`
+        select r.rowid rowId, r.code
+        from json_each(${JSON.stringify(keys)}) k
+        join task_problem_results r on r.rowid = json_extract(k.value, '$[0]')
+          and r.user_id = json_extract(k.value, '$[1]')
+          and r.task_id = json_extract(k.value, '$[2]')
+          and r.problem_id = json_extract(k.value, '$[3]')
+          and r.content_hash = json_extract(k.value, '$[4]')
+          and r.updated_at = json_extract(k.value, '$[5]')
+          and r.sha256 = json_extract(k.value, '$[6]')
+      `);
+      const byId = new Map(codes.map((row) => [row.rowId, row.code]));
+      for (const row of batch) {
+        const code = byId.get(row.rowId);
+        row.importSpecifiers =
+          code === undefined ? null : submittedProblemImportSpecifiers(row.path, code);
+      }
+    }
+  }
 }
 
 type ProgressValue = {

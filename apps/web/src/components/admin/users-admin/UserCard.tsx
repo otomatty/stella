@@ -18,25 +18,24 @@ export function UserCard({
   user,
   today,
   currentUserId,
+  readOnly = false,
 }: {
   user: AdminUserCardData;
   today: string;
   currentUserId: string | null;
+  readOnly?: boolean;
 }) {
   const cells = studyCalendar(user.days, today);
   const calendarActiveDays = cells.filter((cell) => cell.level > 0).length;
   const lastDays = user.last_study_date
     ? Math.max(0, (studyDateStartMs(today) - studyDateStartMs(user.last_study_date)) / 86_400_000)
     : null;
-  return (
-    <Link
-      to="/admin/users/$userId"
-      params={{ userId: user.id }}
-      className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-3.5 text-foreground transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-        user.disabled && "bg-sunken",
-      )}
-    >
+  const className = cn(
+    "flex w-full min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-3.5 text-foreground",
+    user.disabled && "bg-sunken",
+  );
+  const content = (
+    <>
       <div className="flex items-center gap-2">
         <span className={cn("inline-flex", user.disabled && "opacity-70")}>
           <ProfileAvatar profile={user} />
@@ -46,6 +45,7 @@ export function UserCard({
           {user.id === currentUserId && (
             <span className="ml-1 text-xs font-normal text-ink-3">(あなた)</span>
           )}
+          {user.email && <div className="text-xs font-normal text-ink-3">{user.email}</div>}
         </div>
         <Badge variant="accent">Lv {user.level.level}</Badge>
       </div>
@@ -82,11 +82,26 @@ export function UserCard({
           </Badge>
         )}
         <span className="ml-auto text-xs text-ink-3">
-          {lastDays === null
+          {lastDays === null && user.days.length === 0
             ? "学習の記録なし"
-            : `4週で ${user.days.length}日 · 最終 ${lastDays === 0 ? "今日" : `${lastDays}日前`}`}
+            : `4週で ${user.days.length}日`}
+          {lastDays !== null && ` · 最終 ${lastDays === 0 ? "今日" : `${lastDays}日前`}`}
         </span>
       </div>
+    </>
+  );
+  return readOnly ? (
+    <div className={className}>{content}</div>
+  ) : (
+    <Link
+      to="/admin/users/$userId"
+      params={{ userId: user.id }}
+      className={cn(
+        className,
+        "transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+      )}
+    >
+      {content}
     </Link>
   );
 }
@@ -103,11 +118,13 @@ export function UserCardList({
   loading,
   today,
   currentUserId,
+  readOnly,
 }: {
   users: AdminUserCardData[] | null;
   loading?: boolean;
   today: string;
   currentUserId: string | null;
+  readOnly?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
@@ -177,8 +194,13 @@ export function UserCardList({
         (visible.length > 0 ? (
           <ul aria-label="ユーザーの一覧" className={grid}>
             {visible.map((user) => (
-              <li key={user.id} className="flex [&>a]:w-full">
-                <UserCard user={user} today={today} currentUserId={currentUserId} />
+              <li key={user.id} className="flex">
+                <UserCard
+                  user={user}
+                  today={today}
+                  currentUserId={currentUserId}
+                  readOnly={readOnly}
+                />
               </li>
             ))}
           </ul>

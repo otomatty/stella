@@ -142,6 +142,7 @@ export function countableProblemResults<T extends SavedProblemResult>(
   currentHash: string,
   taskPassed: boolean,
   revisions?: ProblemRevisionHashes,
+  onCodeNeeded?: (row: T) => void,
 ): T[] {
   if (taskPassed) return [...rows];
   const current = revisions?.get(currentHash);
@@ -155,7 +156,7 @@ export function countableProblemResults<T extends SavedProblemResult>(
     if (!sameProblemHash(row.problemId, current, original)) return false;
     if (row.source === "manual") return true;
     if (!current || !original) return false;
-    const pending: SavedProblemResult[] = [row];
+    const pending = [row];
     const visited = new Set([row.problemId]);
     for (const result of pending) {
       if (result.source === "manual") return false;
@@ -170,7 +171,10 @@ export function countableProblemResults<T extends SavedProblemResult>(
         if (specifiers === undefined) {
           specifiers = imports.get(result);
           if (specifiers === undefined) {
-            if (result.code == null) return false;
+            if (result.code == null) {
+              if (result.code === undefined) onCodeNeeded?.(result);
+              return false;
+            }
             specifiers = submittedProblemImportSpecifiers(result.path, result.code);
             imports.set(result, specifiers);
           }

@@ -80,7 +80,7 @@ function ActivityChart({ data }: { data: AdminUserActivityHours }) {
         {[
           { label: "よく学ぶ時間帯", value: summary.peak, tone: "bg-brand-soft" },
           { label: "週末", value: summary.weekend, tone: "bg-muted" },
-          { label: "0時をまたぐ日", value: summary.midnight, tone: "bg-warning-soft" },
+          { label: "0〜3時台に学習した日", value: summary.midnight, tone: "bg-warning-soft" },
         ].map(({ label, value, tone }) => (
           <div
             key={label}
@@ -93,7 +93,7 @@ function ActivityChart({ data }: { data: AdminUserActivityHours }) {
       </dl>
       <div
         role="img"
-        aria-label={`${data.weeks}週間の曜日と時間ごとの学習量。よく学ぶ時間帯は${summary.peak}。週末は${summary.weekend}。0時をまたぐ日は${data.midnight_days}日。`}
+        aria-label={`${data.weeks}週間の曜日と時間ごとの学習量。よく学ぶ時間帯は${summary.peak}。週末は${summary.weekend}。0〜3時台に学習した日は${data.midnight_days}日。`}
         className="grid grid-cols-[1rem_repeat(24,minmax(0,1fr))_minmax(2.5rem,11%)] items-center gap-px sm:gap-0.5"
       >
         <span />
@@ -152,12 +152,45 @@ function ActivityChart({ data }: { data: AdminUserActivityHours }) {
         </span>
         <span>時刻は日本時間</span>
       </div>
-      {recordedSince && recordedSince > data.from && (
+      <details className="text-xs text-ink-2">
+        <summary className="cursor-pointer">数値で見る</summary>
+        {data.cells.length ? (
+          <table className="mt-2 text-left">
+            <thead>
+              <tr>
+                <th scope="col" className="pr-4">
+                  曜日
+                </th>
+                <th scope="col" className="pr-4">
+                  時間帯
+                </th>
+                <th scope="col">学習量</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.cells.map(({ weekday, hour, score }) => (
+                <tr key={weekday * 24 + hour}>
+                  <td>{WEEKDAYS[weekday]}曜</td>
+                  <td>{hour}時台</td>
+                  <td className="text-right tabular-nums">{score}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="mt-2">この期間の学習の記録はありません。</p>
+        )}
+      </details>
+      {recordedSince === null ? (
+        <Notice tone="info">
+          動画・レッスンの時間帯の記録はまだありません (提出・小テスト・ヒントだけ)
+        </Notice>
+      ) : recordedSince > data.from ? (
         <Notice tone="info">
           {recordedSince.slice(5).replace("-", "/").replace(/\b0/g, "")}{" "}
           より前の動画・レッスンは時間帯の記録がありません (提出・小テスト・ヒントだけ)
         </Notice>
-      )}
+      ) : null}
     </div>
   );
 }

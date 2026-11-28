@@ -21,6 +21,7 @@ export interface StudyActivityDay {
   date: string;
   watched_sec: number;
   completed_lessons: number;
+  events?: number;
 }
 
 /** `GET /api/study-activity/mine` の戻り値。 */
@@ -127,6 +128,7 @@ export function buildStudySeries(
     if (!slot) continue;
     slot.watched_sec += row.watched_sec;
     slot.completed_lessons += row.completed_lessons;
+    if (row.events !== undefined) slot.events = (slot.events ?? 0) + row.events;
   }
   return [...byDate.values()];
 }
@@ -183,8 +185,12 @@ export function computeStreaks(
 }
 
 /** 日別の学習量を、学習なしを含む 5 段階にする。 */
-export function studyDayLevel({ watched_sec, completed_lessons }: Omit<StudyActivityDay, "date">) {
-  const score = studyActivityScore(watched_sec, completed_lessons, 0);
+export function studyDayLevel({
+  watched_sec,
+  completed_lessons,
+  events = 0,
+}: Omit<StudyActivityDay, "date">) {
+  const score = studyActivityScore(watched_sec, completed_lessons, events);
   if (score <= 0) return 0;
   if (score <= 2) return 1;
   if (score <= 5) return 2;

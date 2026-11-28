@@ -515,6 +515,7 @@ export async function loadPendingHumanReviewsByUser(db: Db, userIds: readonly st
     .where(
       and(
         sql`${submissions.studentId} in (select value from json_each(${JSON.stringify(userIds)}))`,
+        learnerOrUnknown(submissions.studentId),
         eq(submissions.status, "pending"),
         isNull(submissions.verdict),
         or(

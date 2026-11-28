@@ -57,6 +57,11 @@ describe("studyDayLevel", () => {
   ])("視聴 %i 秒・完了 %i 件の段は %i", (watched_sec, completed_lessons, level) => {
     expect(studyDayLevel({ watched_sec, completed_lessons })).toBe(level);
   });
+
+  it("出来事だけの日も数え、視聴と完了に出来事を加えて段を決める", () => {
+    expect(studyDayLevel({ watched_sec: 0, completed_lessons: 0, events: 1 })).toBe(1);
+    expect(studyDayLevel({ watched_sec: 301, completed_lessons: 1, events: 2 })).toBe(3);
+  });
 });
 
 describe("studyActivityScore", () => {

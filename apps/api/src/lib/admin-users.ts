@@ -1,7 +1,12 @@
 import { deriveUserStatus } from "@stella/shared/admin/user-status";
 import { stageProgressPercent } from "@stella/shared/progress/stage-progress";
 import { computeXp } from "@stella/shared/skill-map/xp";
-import { addStudyDays, computeStreaks, toStudyDate } from "@stella/shared/study/activity";
+import {
+  addStudyDays,
+  computeStreaks,
+  studyDateStartMs,
+  toStudyDate,
+} from "@stella/shared/study/activity";
 import { and, asc, desc, eq, isNull, max, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import {
@@ -32,6 +37,7 @@ import { skillProfileLevel, skillProfileView, STREAK_LOOKBACK_DAYS } from "./ski
 import { loadRecentStumbleConcerns } from "./stumble-alerts.js";
 import { stageTaskState, taskCountsByUserStage } from "./task-completion.js";
 import { recordedSupportCondition } from "./task-support.js";
+import type { ProblemHashCache } from "./task-problem-hashes.js";
 
 type Profile = typeof profiles.$inferSelect;
 
@@ -43,31 +49,80 @@ export function loadAdminUserProfiles(db: Db, groupId?: string) {
     .orderBy(asc(profiles.createdAt));
 }
 
-async function loadUserStudyDays(db: Db, userIds: readonly string[], from: string, today: string) {
+async function loadUserStudyDays(
+  db: Db,
+  userIds: readonly string[],
+  streakFrom: string,
+  from84: string,
+  today: string,
+) {
+  const startMs = studyDateStartMs(from84);
+  const endMs = studyDateStartMs(addStudyDays(today, 1));
   return db.all<{
     userId: string;
     date: string;
     watched_sec: number;
     completed_lessons: number;
+    events: number;
   }>(sql`
-    select user_id userId, date, watched_sec, completed_lessons
-    from study_activity
-    where user_id in (select value from json_each(${JSON.stringify(userIds)}))
-      and date between ${from} and ${today} and (watched_sec > 0 or completed_lessons > 0)
+    with users as (select value from json_each(${JSON.stringify(userIds)})), event_times as (
+      select student_id user_id, submitted_at at_ms from submissions
+      where student_id in users and submitted_at >= ${startMs} and submitted_at < ${endMs}
+        and review_source is not 'manual'
+      union all
+      select user_id, updated_at from task_problem_results
+      where user_id in users and updated_at >= ${startMs} and updated_at < ${endMs}
+        and source <> 'manual'
+      union all
+      select user_id, submitted_at from quiz_attempts
+      where user_id in users and submitted_at >= ${startMs} and submitted_at < ${endMs}
+      union all
+      select user_id, last_run_at from task_local_runs
+      where user_id in users and last_run_at >= ${startMs} and last_run_at < ${endMs}
+    ), daily as (
+      select user_id, date, watched_sec, completed_lessons, 0 events
+      from study_activity
+      where user_id in users and date between ${streakFrom} and ${today}
+        and (watched_sec > 0 or completed_lessons > 0)
+      union all
+      select user_id, date(at_ms / 1000, 'unixepoch', '+9 hours'), 0, 0, 1 from event_times
+    )
+    select user_id userId, date, sum(watched_sec) watched_sec,
+      sum(completed_lessons) completed_lessons, sum(events) events
+    from daily group by user_id, date
     order by user_id, date
   `);
 }
 
-/** 直近の学習がない人は、最終学習日だけを過去の記録から取得する。 */
-async function loadLastStudyDatesBefore(db: Db, userIds: readonly string[], from: string) {
-  if (userIds.length === 0) return new Map<string, string | null>();
-  const rows = await db.all<{ userId: string; date: string | null }>(sql`
-    select ids.value userId, (
-      select date from study_activity
-      where user_id = ids.value and date < ${from} and (watched_sec > 0 or completed_lessons > 0)
-      order by date desc limit 1
-    ) date
-    from json_each(${JSON.stringify(userIds)}) ids
+/** 停止検知と同じ記録に、問題の提出を加えて最終学習日を求める。 */
+async function loadLastStudyDates(db: Db, userIds: readonly string[], today: string) {
+  const endMs = studyDateStartMs(addStudyDays(today, 1));
+  const rows = await db.all<{ userId: string; date: string }>(sql`
+    with users as (select value from json_each(${JSON.stringify(userIds)})), latest_events as (
+      select user_id, max(last_run_at) at_ms from task_local_runs
+      where user_id in users and last_run_at < ${endMs} group by user_id
+      union all
+      select student_id, max(submitted_at) from submissions
+      where student_id in users and submitted_at < ${endMs} and review_source is not 'manual'
+      group by student_id
+      union all
+      select user_id, max(answered_at) from review_logs
+      where user_id in users and answered_at < ${endMs} group by user_id
+      union all
+      select user_id, max(enrolled_at) from enrollments
+      where user_id in users and enrolled_at < ${endMs} group by user_id
+      union all
+      select user_id, max(updated_at) from task_problem_results
+      where user_id in users and updated_at < ${endMs} and source <> 'manual' group by user_id
+    ), latest_days as (
+      select user_id, max(date) date from study_activity
+      where user_id in users and date <= ${today} and (watched_sec > 0 or completed_lessons > 0)
+      group by user_id
+      union all
+      select user_id, date(max(at_ms) / 1000, 'unixepoch', '+9 hours') from latest_events
+      group by user_id
+    )
+    select user_id userId, max(date) date from latest_days group by user_id
   `);
   return new Map(rows.map(({ userId, date }) => [userId, date]));
 }
@@ -228,24 +283,32 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
   const streakFrom = addStudyDays(today, 1 - STREAK_LOOKBACK_DAYS);
   const from28 = addStudyDays(today, -27);
   const from84 = addStudyDays(today, -83);
-  const steps = loadCompletedProblemSteps(db, userIds);
-  const [counts, discoveries, stages, study, reviews, concerns] = await Promise.all([
-    // ステージ進捗と XP で、同じ問題結果を 1 回だけ読み出す。
-    steps.then((rows) => loadSkillProfileCountsByUser(db, userIds, rows)),
-    loadPassedDiscoveryCountsByUser(db, userIds),
-    steps.then((rows) => loadUserStages(db, userIds, rows)),
-    loadUserStudyDays(db, userIds, streakFrom, today),
-    loadPendingHumanReviewsByUser(db, userIds),
-    loadRecentStumbleConcerns(db, userIds, now),
-  ]);
+  const steps = (async () => {
+    const rows = [];
+    const cache: ProblemHashCache = new Map();
+    // 旧版の依存関係を照合するコードは、D1 の応答上限に収まるよう小分けに読む。
+    for (const ids of chunk(userIds, 10)) {
+      rows.push(
+        ...(await loadCompletedProblemSteps(db, ids, undefined, cache, { deferCode: true })),
+      );
+    }
+    return rows;
+  })();
+  const [counts, discoveries, stages, study, lastStudyDates, reviews, concerns] = await Promise.all(
+    [
+      // ステージ進捗と XP で、同じ問題結果を 1 回だけ読み出す。
+      steps.then((rows) => loadSkillProfileCountsByUser(db, userIds, rows)),
+      loadPassedDiscoveryCountsByUser(db, userIds),
+      steps.then((rows) => loadUserStages(db, userIds, rows)),
+      loadUserStudyDays(db, userIds, streakFrom, from84, today),
+      loadLastStudyDates(db, userIds, today),
+      loadPendingHumanReviewsByUser(db, userIds),
+      loadRecentStumbleConcerns(db, userIds, now),
+    ],
+  );
   const stagesByUser = groupByUser(stages);
   const studyByUser = groupByUser(study);
   const concernsByUser = groupByUser(concerns);
-  const olderLastStudyDates = await loadLastStudyDatesBefore(
-    db,
-    userIds.filter((id) => !studyByUser.has(id)),
-    streakFrom,
-  );
   return users.map((user) => {
     const xp = computeXp({
       completedLessons: 0,
@@ -272,7 +335,7 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
     const recentConcerns = (concernsByUser.get(user.id) ?? []).map(
       ({ userId: _userId, ...row }) => row,
     );
-    const lastStudyDate = studyDays.at(-1)?.date ?? olderLastStudyDates.get(user.id) ?? null;
+    const lastStudyDate = lastStudyDates.get(user.id) ?? null;
     const pendingReviews = reviews.get(user.id) ?? 0;
     const stumbleSignals = recentConcerns.map((row) => row.signal);
     const status = deriveUserStatus({
@@ -363,7 +426,11 @@ async function loadCurrentStageTasks(db: Db, userId: string, stageId: string) {
     .leftJoin(taskProgress, and(eq(taskProgress.userId, userId), eq(taskProgress.taskId, tasks.id)))
     .leftJoin(
       taskLocalRuns,
-      and(eq(taskLocalRuns.userId, userId), eq(taskLocalRuns.taskId, tasks.id)),
+      and(
+        eq(taskLocalRuns.userId, userId),
+        eq(taskLocalRuns.taskId, tasks.id),
+        eq(taskLocalRuns.contentHash, tasks.contentHash),
+      ),
     )
     .where(and(eq(sections.stageId, stageId), eq(tasks.active, true), isNull(tasks.variantOf)))
     .orderBy(asc(sections.order), asc(tasks.order));

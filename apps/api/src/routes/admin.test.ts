@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
+import { loadCompletedProblemSteps } from "../lib/lesson-progress-write.js";
 import { maxCompoundSelectTerms } from "../testing/compound-select.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
@@ -52,15 +53,17 @@ describe("ユーザー管理", () => {
     });
 
     it.each([
-      [overview, "user_stages as ("],
-      [detail, "user_stages as ("],
-      [`${detail}/activity-hours?weeks=12`, "event_times as ("],
-    ])("%s の SQL は複合 SELECT ごとに D1 の 5 項上限を守る", async (path, aggregate) => {
+      [overview, ["user_stages as (", "event_times as (", "latest_events as ("]],
+      [detail, ["user_stages as (", "event_times as (", "latest_events as ("]],
+      [`${detail}/activity-hours?weeks=12`, ["event_times as ("]],
+    ])("%s の SQL は複合 SELECT ごとに D1 の 5 項上限を守る", async (path, aggregates) => {
       const prepare = vi.spyOn(db.binding, "prepare");
       const response = await fetchAdmin(path);
       expect(response.status).toBe(200);
       const statements = prepare.mock.calls.map(([sql]) => sql);
-      expect(statements.some((sql) => sql.includes(aggregate))).toBe(true);
+      for (const aggregate of aggregates) {
+        expect(statements.some((sql) => sql.includes(aggregate))).toBe(true);
+      }
       for (const sql of statements) {
         expect(maxCompoundSelectTerms(sql), sql).toBeLessThanOrEqual(5);
       }
@@ -161,6 +164,164 @@ describe("ユーザー管理", () => {
       expect(await json(res)).toMatchObject({ streak: { current: 0, longest: 2 } });
     });
 
+    it("課題と小テストの取り組みを東京の日付で数え、ストリークは日別ログだけで数える", async () => {
+      const yesterday = now - 1;
+      const earlier = now - 30 * 86_400_000;
+      db.sqlite.exec(`
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('stage', 'ses', 'stage', 'ステージ', 1, 1);
+        insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+          values ('enrollment', 'ses', 'taken', 'stage', 'active', 1);
+        insert into sections (id, stage_id, title, created_at) values ('unit', 'stage', '単元', 1);
+        insert into lessons (id, section_id, title, type, created_at, updated_at)
+          values ('lesson', 'unit', 'レッスン', 'text', 1, 1);
+        insert into quizzes (id, lesson_id, created_at, updated_at) values ('quiz', 'lesson', 1, 1);
+        insert into quiz_attempts (id, tenant_id, quiz_id, user_id, score, max_score, passed, submitted_at)
+          values ('q1', 'ses', 'quiz', 'taken', 1, 1, 1, ${earlier}),
+                 ('q2', 'ses', 'quiz', 'taken', 1, 1, 1, ${yesterday});
+        insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+          values ('task', 'unit', '課題', 'basic', 'p', '[]', 10, 0, 'current', '{}', '{}');
+        insert into task_local_runs
+          (user_id, task_id, tenant_id, content_hash, last_outcome, first_run_at, last_run_at)
+          values ('taken', 'task', 'ses', 'current', 'failed', ${earlier}, ${yesterday});
+        insert into task_problem_results
+          (user_id, task_id, problem_id, content_hash, path, code, sha256, source, first_passed_at, updated_at)
+          values ('taken', 'task', 'q01', 'current', 'src/q01.ts', '', 'sha', 'tests', ${now}, ${now}),
+                 ('admin', 'task', 'q01', 'current', 'src/q01.ts', '', 'sha', 'manual', ${now}, ${now});
+        insert into submissions
+          (id, tenant_id, student_id, stage_title, assignment_title, code, submitted_at, status, review_source)
+          values ('legacy', 'ses', 'taken', '旧ステージ', '旧課題', '', ${yesterday}, 'passed', null),
+                 ('manual', 'ses', 'taken', '旧ステージ', '旧課題', '', ${yesterday}, 'passed', 'manual'),
+                 ('admin-self', 'ses', 'admin', '旧ステージ', '旧課題', '', 1, 'pending', null);
+      `);
+      expect(await json(await fetchAdmin(overview))).toMatchObject({
+        rows: [
+          { user_id: "admin", days: [], last_study_date: "1970-01-01", pending_reviews: 0 },
+          {
+            user_id: "taken",
+            days: [
+              { date: "2026-11-27", watched_sec: 0, completed_lessons: 0, events: 3 },
+              { date: "2026-11-28", watched_sec: 0, completed_lessons: 0, events: 1 },
+            ],
+            last_study_date: "2026-11-28",
+            streak_current: 0,
+            status: { kind: "ok" },
+          },
+        ],
+      });
+      expect(await json(await fetchAdmin(detail))).toMatchObject({
+        active_days_28: 2,
+        active_days_84: 3,
+        streak: { current: 0, longest: 0 },
+      });
+    });
+
+    it("一覧の問題結果は10人ずつ読み、旧版の照合に必要なコードだけを取得する", async () => {
+      const paths = ["q01", "q02", "q03", "q04"];
+      const files = Object.fromEntries(paths.map((id) => [`src/${id}.ts`, ""]));
+      const currentHashes = Object.fromEntries(paths.map((id) => [id, "a".repeat(64)]));
+      const oldHashes = { ...currentHashes, q04: "b".repeat(64) };
+      db.sqlite.exec(`
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('stage', 'ses', 'stage', 'ステージ', 1, 1);
+        insert into sections (id, stage_id, title, created_at) values ('unit', 'stage', '単元', 1);
+        insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+          values ('task', 'unit', '課題', 'basic', 'p', '[]', 10, 0, 'current', '{}', '{}');
+      `);
+      const revision = db.sqlite.prepare(`insert into task_revisions
+        (task_id, content_hash, definition, bundle, created_at, problem_hashes)
+        values ('task', ?, '{}', ?, 1, ?)`);
+      revision.run(
+        "current",
+        JSON.stringify({ files }),
+        JSON.stringify({ version: 2, hashes: currentHashes }),
+      );
+      revision.run(
+        "old",
+        JSON.stringify({ files }),
+        JSON.stringify({ version: 2, hashes: oldHashes }),
+      );
+      for (const id of paths) {
+        db.sqlite
+          .prepare(`insert into lessons
+          (id, section_id, title, type, created_at, updated_at, problem_task_id, problem_id)
+          values (?, 'unit', ?, 'text', 1, 1, 'task', ?)`)
+          .run(id, id, id);
+      }
+      const users = ["taken", ...Array.from({ length: 20 }, (_, i) => `learner-${i}`)];
+      for (const [i, userId] of users.entries()) {
+        if (userId !== "taken") {
+          db.sqlite
+            .prepare(`insert into profiles (id, tenant_id, role, display_name, email, created_at)
+            values (?, 'ses', 'student', ?, ?, ?)`)
+            .run(userId, userId, `${userId}@example.test`, i + 3);
+        }
+        db.sqlite
+          .prepare(`insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+          values (?, 'ses', ?, 'stage', 'active', 1)`)
+          .run(`e-${userId}`, userId);
+        for (const id of paths) {
+          const old = userId === "taken" && (id === "q01" || id === "q04");
+          db.sqlite
+            .prepare(`insert into task_problem_results
+            (user_id, task_id, problem_id, content_hash, path, code, sha256, first_passed_at, updated_at)
+            values (?, 'task', ?, ?, ?, ?, 'sha', 1, 1)`)
+            .run(
+              userId,
+              id,
+              old ? "old" : "current",
+              `src/${id}.ts`,
+              id === "q01" ? 'import "./q02";' : "",
+            );
+        }
+      }
+      const single = await loadCompletedProblemSteps(getDb(env), ["taken"]);
+      expect(single.map((row) => row.lessonId).sort()).toEqual(["q01", "q02", "q03"]);
+
+      const scopes: string[][] = [];
+      const codeReads: string[] = [];
+      const prepare = db.binding.prepare.bind(db.binding);
+      vi.spyOn(db.binding, "prepare").mockImplementation((sql) => {
+        const statement = prepare(sql);
+        const bind = statement.bind.bind(statement);
+        vi.spyOn(statement, "bind").mockImplementation((...args) => {
+          if (
+            sql.includes("from task_problem_results r") &&
+            sql.includes("scope.problem_task_id")
+          ) {
+            expect(sql).not.toContain("r.code");
+            scopes.push(JSON.parse(args[0] as string));
+          }
+          if (sql.includes("select r.rowid rowId, r.code")) {
+            const keys = JSON.parse(args[0] as string) as [number, string, string, string][];
+            expect(new Set(keys.map((key) => key[1])).size).toBeLessThanOrEqual(10);
+            codeReads.push(...keys.map((key) => key[3]));
+          }
+          return bind(...args);
+        });
+        return statement;
+      });
+      const response = await fetchAdmin(overview);
+      expect(response.status).toBe(200);
+      expect(scopes.map((ids) => ids.length)).toEqual([10, 10, 2]);
+      expect(scopes.flat()).toEqual(["admin", ...users]);
+      expect(codeReads).toEqual(["q01", "q02"]);
+      const { rows } = await json<{
+        rows: {
+          user_id: string;
+          level: { xp_total: number };
+          current_stage: { progress_percent: number } | null;
+        }[];
+      }>(response);
+      expect(rows).toHaveLength(22);
+      for (const row of rows.filter(({ user_id }) => user_id !== "admin")) {
+        expect(row.level.xp_total, row.user_id).toBe(row.user_id === "taken" ? 30 : 40);
+        expect(row.current_stage?.progress_percent, row.user_id).toBe(
+          row.user_id === "taken" ? 60 : 80,
+        );
+      }
+    });
+
     it("一覧と詳細で学習状況を共有し、最新の通知と受講・課題の正本を返す", async () => {
       db.sqlite.exec(`
         insert into groups (id, name, created_at, updated_at) values ('group', '組', 1, 1);
@@ -215,7 +376,8 @@ describe("ユーザー管理", () => {
                  ('taken', 'stale', 'local-passed', 'old', 80);
         insert into task_local_runs
           (user_id, task_id, tenant_id, content_hash, failure_streak, last_outcome, first_run_at, last_run_at)
-          values ('taken', 'stale', 'ses', 'new', 3, 'failed', 4, 7);
+          values ('taken', 'stale', 'ses', 'new', 3, 'failed', 4, 7),
+                 ('taken', 'task', 'ses', 'old', 5, 'failed', 4, 7);
         insert into task_help_opens
           (tenant_id, user_id, task_id, item, level, content_hash, private_hash, opened_at)
           values ('ses', 'taken', 'task', 'hint', 1, 'old', 'private', 40);
@@ -261,9 +423,9 @@ describe("ユーザー管理", () => {
             level: { level: 3, xp_total: 270, xp_into_level: 20, xp_to_next_level: 200 },
             current_stage: { stage_id: "focus", title: "フォーカス", progress_percent: 33 },
             days: [
-              { date: "2026-11-01", watched_sec: 10, completed_lessons: 0 },
-              { date: "2026-11-27", watched_sec: 0, completed_lessons: 1 },
-              { date: "2026-11-28", watched_sec: 120, completed_lessons: 0 },
+              { date: "2026-11-01", watched_sec: 10, completed_lessons: 0, events: 0 },
+              { date: "2026-11-27", watched_sec: 0, completed_lessons: 1, events: 0 },
+              { date: "2026-11-28", watched_sec: 120, completed_lessons: 0, events: 0 },
             ],
             last_study_date: "2026-11-28",
             streak_current: 2,

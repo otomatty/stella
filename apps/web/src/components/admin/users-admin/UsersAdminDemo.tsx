@@ -76,7 +76,7 @@ export function UsersAdminDemo({ currentUserId }: { currentUserId: string | null
         バックエンド未設定のためデモデータを表示しています。招待するには{" "}
         <code>VITE_SERVER_URL</code> を設定してください。
       </Notice>
-      <UserCardList users={DEMO_CARDS} today={DEMO_TODAY} currentUserId={currentUserId} />
+      <UserCardList users={DEMO_CARDS} today={DEMO_TODAY} currentUserId={currentUserId} readOnly />
     </>
   );
 }

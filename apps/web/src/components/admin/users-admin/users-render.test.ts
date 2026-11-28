@@ -12,6 +12,7 @@ import type { AdminUserCardData, AdminUserDetailData } from "@/lib/admin-users-a
 import { UserCard } from "./UserCard";
 import { UserAdminDetail, UserDetailContent } from "./UserAdminDetail";
 import { UserStageList } from "./UserDetailSections";
+import { UsersAdminDemo } from "./UsersAdminDemo";
 
 async function render(view: ReactNode) {
   const root = createRootRoute();
@@ -115,9 +116,11 @@ describe("ユーザーの一覧カード", () => {
       createElement(UserCard, { user, today: "2026-11-28", currentUserId: user.id }),
     );
     expect(html).toContain('href="/admin/users/test-user"');
+    expect(html).toContain('aria-valuenow="35"');
     expect(html).toContain('aria-label="3週前の月曜から今週までの学習。学習した日 1 日"');
     for (const value of [
       "山田 花子",
+      "learner@example.test",
       "(あなた)",
       "Lv 2",
       "HTML の基礎",
@@ -130,6 +133,12 @@ describe("ユーザーの一覧カード", () => {
     }
     expect(html).not.toContain("<button");
     expect(html).not.toContain("いつ学んでいるか");
+  });
+
+  it("デモのカードはメールを表示し、詳細へのリンクを持たない", async () => {
+    const html = await render(createElement(UsersAdminDemo, { currentUserId: null }));
+    expect(html).toContain("tanaka@example.com");
+    expect(html).not.toContain('href="/admin/users/');
   });
 });
 

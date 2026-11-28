@@ -9,7 +9,7 @@ describe("studyCalendar", () => {
     const cells = studyCalendar(
       [
         { date: "2026-11-22", watched_sec: 1510, completed_lessons: 2 },
-        { date: "2026-11-23", watched_sec: 1, completed_lessons: 0 },
+        { date: "2026-11-23", watched_sec: 0, completed_lessons: 0, events: 1 },
         { date: "2026-11-24", watched_sec: 1, completed_lessons: 0 },
       ],
       today,
