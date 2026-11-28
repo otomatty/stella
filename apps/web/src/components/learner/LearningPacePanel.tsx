@@ -5,6 +5,7 @@ import { subscribeProgressSynced } from "@/lib/lesson-progress";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Notice } from "@/components/common/Notice";
 import { Label } from "@/components/ui/label";
 
 const hours = (minutes: number) =>
@@ -14,10 +15,12 @@ const date = (value: string | null) => value?.replaceAll("-", "/") ?? "開始後
 export function LearningPacePanel({
   userId,
   onSaved,
+  onPaceLoaded,
   className = "mb-5",
 }: {
   userId?: string;
   onSaved?: () => Promise<void>;
+  onPaceLoaded?: (pace: LearningPace | null) => void;
   /** 外側の余白。並べる側が gap で間を取るときは空にする。 */
   className?: string;
 }) {
@@ -39,6 +42,7 @@ export function LearningPacePanel({
         );
         if (signal?.aborted || id !== requestId.current) return;
         setPace(result.pace);
+        onPaceLoaded?.(result.pace);
         if (syncInputs || !inputsInitialized.current) {
           setWeeklyHours(String(result.pace.settings.weeklyHours));
           setStartDate(result.pace.settings.startDate ?? "");
@@ -46,11 +50,13 @@ export function LearningPacePanel({
         }
         setError(null);
       } catch (err) {
-        if (!signal?.aborted && id === requestId.current)
+        if (!signal?.aborted && id === requestId.current) {
+          onPaceLoaded?.(null);
           setError(err instanceof Error ? err.message : "学習ペースを取得できませんでした");
+        }
       }
     },
-    [userId],
+    [userId, onPaceLoaded],
   );
   useEffect(() => {
     const controller = new AbortController();
@@ -86,11 +92,7 @@ export function LearningPacePanel({
         <CardTitle>学習のペース</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {error ? (
-          <p role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
-        ) : null}
+        {error ? <Notice role="alert">{error}</Notice> : null}
         {!pace && !error ? <p className="text-sm text-ink-3">予定を計算しています…</p> : null}
         {pace ? (
           <>
