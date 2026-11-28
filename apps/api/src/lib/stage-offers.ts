@@ -226,7 +226,7 @@ export async function purchaseStageOffer(
           eq(pointLedger.refKey, stageId),
         ),
       );
-    if (previous) throw new ApiError("このステージは購入済みです", 409);
+    if (previous) throw new ApiError("このステージは交換済みです", 409);
     throw error;
   }
 

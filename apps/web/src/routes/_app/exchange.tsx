@@ -67,9 +67,7 @@ function ExchangeCatalog() {
     } catch (error) {
       if (!mounted.current) return;
       const message = error instanceof Error ? error.message : "交換に失敗しました";
-      toast.error(
-        message === "このステージは購入済みです" ? "このステージは交換済みです" : message,
-      );
+      toast.error(message);
       if (error instanceof ApiClientError && (error.status === 409 || error.status === 404)) {
         setSelected(null);
         await refetch();
