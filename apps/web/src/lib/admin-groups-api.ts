@@ -19,6 +19,7 @@ export interface GroupSummary {
 export interface GroupMember {
   id: string;
   displayName: string;
+  avatarUrl: string | null;
   email: string | null;
   peerName: string | null;
   externalId: string | null;

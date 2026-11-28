@@ -1,6 +1,7 @@
 import type { GroupReflections } from "@stella/shared/groups/types";
 import { sql, type SQL } from "drizzle-orm";
 import type { Db } from "../db/client.js";
+import { googleAvatarUrl } from "./auth-users.js";
 import { ApiError } from "./authz.js";
 import { decodePosition, encodePosition } from "./integration-read.js";
 import { learnerOnly } from "./learner-scope.js";
@@ -35,7 +36,8 @@ export async function loadGroupReflections(
 
   type Row = Omit<GroupReflections["reflections"][number], "hidden"> & { hidden: 0 | 1 };
   const rows = await db.all<Row>(sql`
-    select x.id submissionId, coalesce(m.peer_name, p.display_name) name, s.title stageTitle,
+    select x.id submissionId, coalesce(m.peer_name, p.display_name) name,
+      p.avatar_url avatarUrl, s.title stageTitle,
       t.title taskTitle, x.submitted_at submittedAt, x.explanation reflection,
       x.reflection_hidden_at is not null hidden
     from group_members m
@@ -55,7 +57,11 @@ export async function loadGroupReflections(
   const page = rows.slice(0, PAGE_SIZE);
   const last = page.at(-1);
   return {
-    reflections: page.map((row) => ({ ...row, hidden: row.hidden === 1 })),
+    reflections: page.map((row) => ({
+      ...row,
+      avatarUrl: googleAvatarUrl(row.avatarUrl),
+      hidden: row.hidden === 1,
+    })),
     nextCursor:
       rows.length > PAGE_SIZE && last
         ? encodePosition([groupId, last.submittedAt, last.submissionId])

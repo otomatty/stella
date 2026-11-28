@@ -2,6 +2,7 @@ import { GROUP_REACTION_EMOJIS } from "@stella/shared/groups/reactions";
 import type { GroupTimeline as Timeline, GroupTimelineEvent } from "@stella/shared/groups/types";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
+import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,7 +19,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { ApiClientError } from "@/lib/api-client";
 import {
   groupTimelineByDate,
-  mergeTimelineFirstPage,
+  applyTimelinePage,
   timelineDateHeading,
   timelineEventText,
 } from "@/lib/group-timeline";
@@ -44,7 +45,6 @@ export function GroupTimeline({
   const [error, setError] = useState<"unavailable" | "load-failed" | null>(null);
   const [loading, setLoading] = useState<"page" | "refresh" | null>("page");
   const request = useRef<AbortController | null>(null);
-  const hasLoadedMore = useRef(false);
   const mutations = useRef({ pending: 0, version: 0 });
 
   const loadTimeline = useCallback(
@@ -61,23 +61,12 @@ export function GroupTimeline({
         if (controller.signal.aborted) return;
         // 取得中に書き込みが始まった場合、この応答は書き込み前の行を含みうる。
         if (refreshing && mutations.current.version !== mutationVersion) return;
-        const preserveLoadedPages = hasLoadedMore.current;
-        if (cursor) hasLoadedMore.current = true;
         setError(null);
-        setTimeline((previous) => {
-          if (refreshing) return mergeTimelineFirstPage(previous, page, preserveLoadedPages);
-          if (!cursor || !previous) return page;
-          const loaded = new Set(previous.events.map((event) => event.key));
-          return {
-            ...page,
-            events: [...previous.events, ...page.events.filter((event) => !loaded.has(event.key))],
-          };
-        });
+        setTimeline((previous) => applyTimelinePage(previous, page, cursor));
       } catch (err) {
         if (controller.signal.aborted) return;
         const status = err instanceof ApiClientError ? err.status : undefined;
         if (status === 401 || status === 403 || status === 404) {
-          hasLoadedMore.current = false;
           setTimeline(null);
           setError("unavailable");
         } else if (!refreshing) {
@@ -94,7 +83,6 @@ export function GroupTimeline({
   );
 
   useEffect(() => {
-    hasLoadedMore.current = false;
     void loadTimeline();
     const refresh = () => void loadTimeline(undefined, "refresh");
     window.addEventListener("focus", refresh);
@@ -235,7 +223,16 @@ function TimelineRow({
           : "border-border bg-card",
       )}
     >
-      <p className="text-sm [overflow-wrap:anywhere]">{timelineEventText(event)}</p>
+      <div className="flex items-center gap-2">
+        {event.member && (
+          <UserAvatar
+            src={event.member.avatarUrl}
+            size="sm"
+            fallback={Array.from(event.member.name).slice(0, 2).join("")}
+          />
+        )}
+        <p className="min-w-0 text-sm [overflow-wrap:anywhere]">{timelineEventText(event)}</p>
+      </div>
       {event.kind === "task_pass" && event.reflection && (
         <TimelineReflection
           text={event.reflection}

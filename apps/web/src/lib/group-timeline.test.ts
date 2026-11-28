@@ -2,7 +2,7 @@ import type { GroupTimeline, GroupTimelineEvent } from "@stella/shared/groups/ty
 import { describe, expect, it } from "vitest";
 import {
   groupTimelineByDate,
-  mergeTimelineFirstPage,
+  applyTimelinePage,
   timelineDateHeading,
   timelineEventText,
 } from "./group-timeline";
@@ -11,7 +11,7 @@ const event: GroupTimelineEvent = {
   key: "event",
   kind: "task_pass",
   date: "2026-11-28",
-  member: { name: "ひかり", isMe: false },
+  member: { name: "ひかり", avatarUrl: null, isMe: false },
   stage: { id: "stage", title: "HTML の基礎" },
   task: { id: "task", title: "見出しを作る" },
   goal: null,
@@ -19,7 +19,7 @@ const event: GroupTimelineEvent = {
   reactions: [],
 };
 
-describe("mergeTimelineFirstPage", () => {
+describe("applyTimelinePage", () => {
   const older = { ...event, key: "older", date: "2026-11-27" };
   const updated = {
     ...event,
@@ -33,22 +33,22 @@ describe("mergeTimelineFirstPage", () => {
     nextCursor: "refreshed-cursor",
   };
 
-  it("1 ページ目だけを表示しているときは一覧とカーソルを置き換える", () => {
-    const previous = { ...firstPage, events: [event, older], nextCursor: "original-cursor" };
-    expect(mergeTimelineFirstPage(previous, firstPage, false)).toEqual(firstPage);
-  });
-
-  it.each(["loaded-cursor", null])(
-    "追加ページがあるときは新しい行を先頭に足し、同じ key の行を更新し、カーソル %s を保つ",
+  it.each(["original-cursor", "loaded-cursor", null])(
+    "先頭ページの取得で、以前のカーソル %s と消えた節目を置き換える",
     (nextCursor) => {
-      const previous = { ...firstPage, events: [event, older], nextCursor };
-      expect(mergeTimelineFirstPage(previous, firstPage, true)).toEqual({
-        ...firstPage,
-        events: [newest, updated, older],
-        nextCursor,
-      });
+      const hidden = { ...older, reflection: "非表示にした振り返り" };
+      const previous = { ...firstPage, events: [event, hidden], nextCursor };
+      expect(applyTimelinePage(previous, firstPage)).toEqual(firstPage);
     },
   );
+
+  it("続きのページでは重複を除いて節目を追加する", () => {
+    const nextPage = { ...firstPage, events: [updated, older], nextCursor: null };
+    expect(applyTimelinePage(firstPage, nextPage, firstPage.nextCursor ?? undefined)).toEqual({
+      ...nextPage,
+      events: [newest, updated, older],
+    });
+  });
 });
 
 describe("timelineEventText", () => {
@@ -63,7 +63,11 @@ describe("timelineEventText", () => {
 
   it("本人の行では「さん」のあとに「(あなた)」を入れる", () => {
     expect(
-      timelineEventText({ ...event, kind: "stage_start", member: { name: "すばる", isMe: true } }),
+      timelineEventText({
+        ...event,
+        kind: "stage_start",
+        member: { name: "すばる", avatarUrl: null, isMe: true },
+      }),
     ).toBe("すばるさん (あなた) が「HTML の基礎」を始めました");
   });
 

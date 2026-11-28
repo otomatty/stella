@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { groupActivityReactions } from "../db/schema.js";
 import { evaluateSkillMapFor } from "../routes/skill-map.js";
+import { googleAvatarUrl } from "./auth-users.js";
 import { ApiError, type Caller } from "./authz.js";
 import { hasReflectionText } from "./group-reflections.js";
 import { groupTaskPasses } from "./group-task-passes.js";
@@ -27,6 +28,7 @@ interface EventRow extends EventIdentity {
   at: number;
   memberRow: number;
   name: string | null;
+  avatarUrl: string | null;
   goalTarget: number | null;
   goalCount: number | null;
   stageId: string | null;
@@ -127,7 +129,7 @@ function timelineEvents(
       where g.id = ${groupId} and g.share_activity = 1 and mine.profile_id = ${viewerId}
         and viewer.disabled = 0 and ${learnerOnly(sql`viewer.id`)}
     ), members as (
-      select p.id, coalesce(m.peer_name, p.display_name) name, m.joined_at, m.rowid memberRow
+      select p.id, coalesce(m.peer_name, p.display_name) name, p.avatar_url avatarUrl, m.joined_at, m.rowid memberRow
       from shared_group g
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
@@ -224,11 +226,11 @@ export async function loadGroupTimeline(
   const rows = await db.all<EventRow>(sql`
     ${timelineEvents(group.id, viewer.id, ids)}
     , all_events as (
-      select e.*, m.name, null goalTarget, null goalCount, m.joined_at, m.memberRow
+      select e.*, m.name, m.avatarUrl, null goalTarget, null goalCount, m.joined_at, m.memberRow
       from visible_events e join members m on m.id = e.profileId
       union all
       select 'goal_achieved', r.week_start, 'group', r.achieved_at, null, null, null,
-        null, r.target, r.count, null, 0
+        null, null, r.target, r.count, null, 0
       from shared_group g join group_weekly_goal_results r on r.group_id = g.id
       where r.achieved_at is not null
     ), page as (
@@ -275,7 +277,14 @@ export async function loadGroupTimeline(
     key: `${row.kind}:${row.kind === "goal_achieved" ? "group" : handles.get(row.profileId)}:${row.ref}`,
     kind: row.kind,
     date: toStudyDate(row.at),
-    member: row.name === null ? null : { name: row.name, isMe: row.profileId === viewer.id },
+    member:
+      row.name === null
+        ? null
+        : {
+            name: row.name,
+            avatarUrl: googleAvatarUrl(row.avatarUrl),
+            isMe: row.profileId === viewer.id,
+          },
     goal:
       row.goalTarget === null || row.goalCount === null
         ? null

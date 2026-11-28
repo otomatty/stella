@@ -2,22 +2,17 @@ import type { GroupTimeline, GroupTimelineEvent } from "@stella/shared/groups/ty
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 import { formatWeekDate } from "./group-weekly-goal";
 
-export function mergeTimelineFirstPage(
+export function applyTimelinePage(
   previous: GroupTimeline | null,
-  firstPage: GroupTimeline,
-  hasLoadedMore: boolean,
+  page: GroupTimeline,
+  cursor?: string,
 ): GroupTimeline {
-  if (!previous || !hasLoadedMore) return firstPage;
+  if (!cursor || !previous) return page;
 
-  const loadedKeys = new Set(previous.events.map((event) => event.key));
-  const refreshedEvents = new Map(firstPage.events.map((event) => [event.key, event]));
+  const loaded = new Set(previous.events.map((event) => event.key));
   return {
-    ...firstPage,
-    events: [
-      ...firstPage.events.filter((event) => !loadedKeys.has(event.key)),
-      ...previous.events.map((event) => refreshedEvents.get(event.key) ?? event),
-    ],
-    nextCursor: previous.nextCursor,
+    ...page,
+    events: [...previous.events, ...page.events.filter((event) => !loaded.has(event.key))],
   };
 }
 

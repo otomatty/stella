@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
 import type { Env } from "../env.js";
+import { googleAvatarUrl } from "../lib/auth-users.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "../lib/enrollment-bulk.js";
 import {
@@ -69,6 +70,7 @@ interface PeerProgressRow {
   groupName: string;
   profileId: string;
   peerName: string;
+  avatarUrl: string | null;
   stageId: string | null;
   lessonsTotal: number;
   lessonsDone: number;
@@ -155,13 +157,14 @@ function buildPeerProgress(
   if (!first) throw new ApiError("Not found", 404);
   const members = new Map<
     string,
-    { name: string; isMe: boolean; activity: Map<string, StageActivity> }
+    { name: string; avatarUrl: string | null; isMe: boolean; activity: Map<string, StageActivity> }
   >();
   for (const row of rows) {
     let member = members.get(row.profileId);
     if (!member) {
       member = {
         name: row.peerName,
+        avatarUrl: googleAvatarUrl(row.avatarUrl),
         isMe: row.profileId === callerId,
         activity: new Map(),
       };
@@ -181,6 +184,7 @@ function buildPeerProgress(
     stages: visible,
     members: [...members.values()].map((member) => ({
       name: member.name,
+      avatarUrl: member.avatarUrl,
       isMe: member.isMe,
       ahead: !member.isMe && [...hiddenIds].some((id) => member.activity.get(id)?.started === true),
       stages: visible.map((stage) => {
@@ -208,7 +212,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       join group_members mine on mine.group_id = g.id
       where g.id = ${c.req.param("id")} and g.share_progress = 1 and mine.profile_id = ${caller.id}
     ), peers as (
-      select p.id, coalesce(m.peer_name, p.display_name) name
+      select p.id, coalesce(m.peer_name, p.display_name) name, p.avatar_url
       from shared_group g
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
@@ -254,7 +258,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       group by p.id, t.stage_id
     )
     select g.id groupId, g.name groupName, p.id profileId, p.name peerName,
-      s.id stageId,
+      p.avatar_url avatarUrl, s.id stageId,
       coalesce(lt.total, 0) lessonsTotal, coalesce(lc.done, 0) lessonsDone,
       coalesce(tt.total, 0) tasksTotal, coalesce(tc.passed, 0) tasksPassed,
       e.completed_at is not null cleared,

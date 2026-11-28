@@ -1,6 +1,7 @@
-import type { IntegrationProgress } from "@stella/shared/integrations/types";
+import type { AdminGroupProgress } from "@stella/shared/groups/types";
 import { useEffect, useRef, useState } from "react";
 import { Notice } from "@/components/common/Notice";
+import { UserAvatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,7 +16,7 @@ import {
 import type { GroupStage } from "@/lib/admin-group-stages";
 import type { GroupRequest } from "@/lib/admin-groups-api";
 
-type Member = IntegrationProgress["members"][number];
+type Member = AdminGroupProgress["members"][number];
 type StageProgress = Member["stages"][number];
 
 const STATUS = { assigned: "未着手", started: "受講中", cleared: "修了" };
@@ -37,7 +38,7 @@ export function GroupProgress({
   // biome-ignore lint/correctness/useExhaustiveDependencies: attempt は再読み込みのトリガー。
   useEffect(() => {
     const controller = new AbortController();
-    void request<IntegrationProgress>("/progress", { signal: controller.signal })
+    void request<AdminGroupProgress>("/progress", { signal: controller.signal })
       .then((page) => {
         setMembers(page.members);
         setNext(page.hasMore ? page.next : null);
@@ -61,7 +62,7 @@ export function GroupProgress({
     setBusy(true);
     setError(false);
     try {
-      const page = await request<IntegrationProgress>(
+      const page = await request<AdminGroupProgress>(
         `/progress?cursor=${encodeURIComponent(next)}`,
         {
           signal: controller.signal,
@@ -128,7 +129,14 @@ export function GroupProgress({
                         scope="row"
                         className="max-w-48 break-all border-b border-border px-4 py-3 text-left font-medium [tr:last-child_&]:border-b-0"
                       >
-                        {member.displayName}
+                        <div className="flex items-center gap-2">
+                          <UserAvatar
+                            src={member.avatarUrl}
+                            size="sm"
+                            fallback={Array.from(member.displayName).slice(0, 2).join("")}
+                          />
+                          <span>{member.displayName}</span>
+                        </div>
                       </th>
                       {stages.map((stage) => (
                         <TableCell key={stage.id}>

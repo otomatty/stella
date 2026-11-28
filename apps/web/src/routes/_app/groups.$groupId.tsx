@@ -6,6 +6,7 @@ import { GroupTimeline } from "@/components/learner/GroupTimeline";
 import { GroupWeeklyGoal } from "@/components/learner/GroupWeeklyGoal";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { RoleGuard } from "@/components/shell/RoleGuard";
+import { UserAvatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
@@ -273,8 +274,17 @@ function PeerBands({ progress }: { progress: GroupPeerProgress }) {
                   <div className="grid grid-cols-1 items-center gap-2 px-3 py-2 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3 sm:py-3">
                     <div className="flex min-w-0 items-center justify-between gap-2 max-sm:sticky max-sm:left-[17px] max-sm:max-w-[calc(100cqw-26px)] sm:justify-start">
                       <div className="flex min-w-0 items-center gap-2">
+                        <UserAvatar
+                          src={member.avatarUrl}
+                          size="sm"
+                          fallback={Array.from(member.name).slice(0, 2).join("")}
+                        />
                         <span className="truncate font-medium">{member.name}</span>
-                        {member.isMe ? <Badge variant="accent">あなた</Badge> : null}
+                        {member.isMe ? (
+                          <Badge variant="accent" className="shrink-0">
+                            あなた
+                          </Badge>
+                        ) : null}
                       </div>
                       <div className="max-w-[55%] shrink-0 text-xs sm:hidden">
                         <NowText now={now} />

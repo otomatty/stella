@@ -1,3 +1,5 @@
+import type { IntegrationProgress } from "../integrations/types.js";
+
 export interface LearnerGroup {
   id: string;
   name: string;
@@ -17,6 +19,7 @@ export interface GroupPeerProgress {
   hasHiddenStages: boolean;
   members: {
     name: string;
+    avatarUrl: string | null;
     isMe: boolean;
     /**
      * 見えないステージを始めている (受講登録・レッスン完了・課題合格のいずれか)。
@@ -50,7 +53,7 @@ export interface GroupTimelineEvent {
   kind: "stage_start" | "stage_clear" | "task_pass" | "ahead" | "goal_achieved";
   /** 日本時間の日付 (YYYY-MM-DD)。 */
   date: string;
-  member: { name: string; isMe: boolean } | null;
+  member: { name: string; avatarUrl: string | null; isMe: boolean } | null;
   goal: Pick<GroupWeeklyGoalResult, "weekStart" | "target" | "count"> | null;
   stage: { id: string; title: string } | null;
   task: { id: string; title: string } | null;
@@ -64,10 +67,15 @@ export interface GroupTimeline {
   nextCursor: string | null;
 }
 
+export interface AdminGroupProgress extends IntegrationProgress {
+  members: (IntegrationProgress["members"][number] & { avatarUrl: string | null })[];
+}
+
 export interface GroupReflections {
   reflections: {
     submissionId: string;
     name: string;
+    avatarUrl: string | null;
     stageTitle: string;
     taskTitle: string;
     submittedAt: number;

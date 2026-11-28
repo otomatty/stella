@@ -12,6 +12,7 @@ import {
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
+import { googleAvatarUrl } from "../lib/auth-users.js";
 import { ApiError, errorResponse, getCaller, requireAdmin, type Caller } from "../lib/authz.js";
 import { loadGroupReflections } from "../lib/group-reflections.js";
 import { readAdminWeeklyGoal, setGroupWeeklyGoal } from "../lib/group-weekly-goals.js";
@@ -159,6 +160,7 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
       .select({
         id: profiles.id,
         displayName: profiles.displayName,
+        avatarUrl: profiles.avatarUrl,
         email: profiles.email,
         peerName: groupMembers.peerName,
         externalId: groupMembers.externalId,
@@ -182,7 +184,11 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
       .where(eq(groupStages.groupId, id))
       .orderBy(stages.title, stages.id),
   ]);
-  return c.json({ group, members, stages: settings });
+  return c.json({
+    group,
+    members: members.map((member) => ({ ...member, avatarUrl: googleAvatarUrl(member.avatarUrl) })),
+    stages: settings,
+  });
 });
 
 adminGroupsRoute.patch(`${ROOT}/:id`, async (c) => {
@@ -275,6 +281,7 @@ adminGroupsRoute.get(`${ROOT}/:id/progress`, async (c) => {
   return c.json(
     await readGroupProgress(db, group.id, {
       stage: c.req.query("stage"),
+      includeAvatars: true,
       cursor: c.req.query("cursor"),
     }),
   );

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
 import { Badge } from "@/components/ui/badge";
+import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { type GroupRequest, setReflectionHidden } from "@/lib/admin-groups-api";
@@ -131,7 +132,14 @@ function ReflectionRow({
     <li className="space-y-2 py-3 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-1">
-          <p className="text-sm font-semibold">{row.name}</p>
+          <div className="flex items-center gap-2">
+            <UserAvatar
+              src={row.avatarUrl}
+              size="sm"
+              fallback={Array.from(row.name).slice(0, 2).join("")}
+            />
+            <p className="min-w-0 text-sm font-semibold">{row.name}</p>
+          </div>
           <p className="text-sm text-ink-2">
             {row.stageTitle} / {row.taskTitle}
           </p>

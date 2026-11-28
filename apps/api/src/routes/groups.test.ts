@@ -1,10 +1,13 @@
 import { GROUP_REACTION_EMOJIS } from "@stella/shared/groups/reactions";
 import type {
+  AdminGroupProgress,
   AdminGroupWeeklyGoal,
+  GroupPeerProgress,
   GroupReflections,
   GroupTimeline,
   GroupTimelineEvent,
 } from "@stella/shared/groups/types";
+import type { IntegrationProgress } from "@stella/shared/integrations/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../db/client.js";
 import {
@@ -38,6 +41,7 @@ import { integrationsRoute } from "./integrations.js";
 const ADMIN = "/api/admin/groups";
 const LEARNER = "/api/groups";
 const INTEGRATION = "/api/integrations/v1/groups/term";
+const GOOGLE_AVATAR = "https://lh3.googleusercontent.com/avatar";
 const SECRET = "groups-test-secret";
 
 describe("グループ API (実 SQLite)", () => {
@@ -70,6 +74,8 @@ describe("グループ API (実 SQLite)", () => {
         ('profile-peer-b', 'ses', 'Amy', 'peer-b@example.test', 'student', 0, 1),
         ('profile-disabled', 'ses', 'A Disabled', 'disabled@example.test', 'student', 1, 1),
         ('profile-outside', 'ses', 'Outside', 'outside@example.test', 'student', 0, 1);
+      update profiles set avatar_url = '${GOOGLE_AVATAR}' where id = 'profile-peer-a';
+      update profiles set avatar_url = 'https://example.test/avatar' where id = 'profile-peer-b';
     `);
     await getDb(env)
       .insert(integrationClients)
@@ -248,7 +254,7 @@ describe("グループ API (実 SQLite)", () => {
     }
   });
 
-  it("呼び名・進捗・修了だけを公開し、同名のときは内部 ID 順に並べる", async () => {
+  it("呼び名・アバター・進捗・修了を公開し、同名のときは内部 ID 順に並べる", async () => {
     await seedProgress();
     const res = await call(learner, `${LEARNER}/shared/peers`);
     expect(res.status).toBe(200);
@@ -265,6 +271,7 @@ describe("グループ API (実 SQLite)", () => {
       members: [
         {
           name: "Amy",
+          avatarUrl: GOOGLE_AVATAR,
           isMe: false,
           ahead: false,
           stages: [
@@ -274,6 +281,7 @@ describe("グループ API (実 SQLite)", () => {
         },
         {
           name: "Amy",
+          avatarUrl: null,
           isMe: false,
           ahead: false,
           stages: [
@@ -283,6 +291,7 @@ describe("グループ API (実 SQLite)", () => {
         },
         {
           name: "Zoe",
+          avatarUrl: null,
           isMe: true,
           ahead: false,
           stages: [
@@ -298,16 +307,18 @@ describe("グループ API (実 SQLite)", () => {
     addRoster();
     const res = await call(learner, `${LEARNER}/shared/peers`);
     expect(res.status).toBe(200);
-    const { members, stages, hasHiddenStages } = await json<{
-      members: { name: string }[];
-      stages: [];
-      hasHiddenStages: boolean;
-    }>(res);
+    const { members, stages, hasHiddenStages } = await json<GroupPeerProgress>(res);
     expect(stages).toEqual([]);
     expect(hasHiddenStages).toBe(false);
     expect(members).toHaveLength(200);
     expect(members.slice(0, 2).map((member) => member.name)).toEqual(["Amy", "Amy"]);
-    expect(members[199]).toEqual({ name: "Roster 198", isMe: false, ahead: false, stages: [] });
+    expect(members[199]).toEqual({
+      name: "Roster 198",
+      avatarUrl: null,
+      isMe: false,
+      ahead: false,
+      stages: [],
+    });
   });
 
   it("本人のステージ詳細と受講一覧で使うレッスン・課題を数える", async () => {
@@ -1160,13 +1171,18 @@ describe("グループ API (実 SQLite)", () => {
       expect(first.reflections[0]).toEqual({
         submissionId: "moderate",
         name: "Zoe",
+        avatarUrl: null,
         stageTitle: "Intro",
         taskTitle: "task-one",
         submittedAt: 120,
         reflection: "監査に残さない本文",
         hidden: false,
       });
-      expect(first.reflections[1]).toMatchObject({ submissionId: "peer-29", name: "Amy" });
+      expect(first.reflections[1]).toMatchObject({
+        submissionId: "peer-29",
+        name: "Amy",
+        avatarUrl: GOOGLE_AVATAR,
+      });
       expect(first.nextCursor).toBeTruthy();
       const next = await call(admin, `${url}?cursor=${first.nextCursor}`);
       expect(await json<GroupReflections>(next)).toMatchObject({
@@ -1335,7 +1351,7 @@ describe("グループ API (実 SQLite)", () => {
           kind: "ahead",
           goal: null,
           date,
-          member: { name: "Amy", isMe: false },
+          member: { name: "Amy", avatarUrl: GOOGLE_AVATAR, isMe: false },
           stage: null,
           task: null,
           reflection: null,
@@ -1698,6 +1714,7 @@ describe("グループ API (実 SQLite)", () => {
     expect(result.members).toContainEqual({
       id: "profile-peer-a",
       displayName: "Secret display name",
+      avatarUrl: GOOGLE_AVATAR,
       email: "peer-a@example.test",
       peerName: "Amy",
       externalId: "external-other",
@@ -1886,7 +1903,7 @@ describe("グループ API (実 SQLite)", () => {
     expect(audit).not.toContain("Evidence text");
   });
 
-  it("管理者の進捗は公開オフでも連携 API と同じ形で、ステージとカーソルを共有する", async () => {
+  it("管理者の進捗は公開オフでもアバターを返し、連携 API とステージとカーソルを共有する", async () => {
     await seedProgress();
     addRoster();
     expect((await call(admin, `${ADMIN}/shared`, "PATCH", { shareProgress: false })).status).toBe(
@@ -1897,19 +1914,26 @@ describe("グループ API (実 SQLite)", () => {
     const partner = await call(integration, `${INTEGRATION}/progress${query}`);
     expect(staff.status).toBe(200);
     expect(partner.status).toBe(200);
-    const page = await json<{
-      members: { stages: { slug: string }[] }[];
-      next: string;
-      hasMore: boolean;
-    }>(partner);
-    expect(await staff.json()).toEqual(page);
+    const withAvatars = (page: IntegrationProgress): AdminGroupProgress => ({
+      ...page,
+      members: page.members.map((member) => ({
+        ...member,
+        avatarUrl: member.id === "profile-peer-a" ? GOOGLE_AVATAR : null,
+      })),
+    });
+    const page = await json<IntegrationProgress>(partner);
+    expect(page.members.every((member) => !("avatarUrl" in member))).toBe(true);
+    expect(await staff.json()).toEqual(withAvatars(page));
     expect(page.hasMore).toBe(true);
     expect(page.members).toHaveLength(200);
     expect(page.members[0]?.stages.map((stage) => stage.slug)).toEqual(["extra-parent"]);
-    const cursor = `&cursor=${encodeURIComponent(page.next)}`;
+    expect(page.next).not.toBeNull();
+    const cursor = `&cursor=${encodeURIComponent(page.next ?? "")}`;
     const staffNext = await call(admin, `${ADMIN}/shared/progress${query}${cursor}`);
     const partnerNext = await call(integration, `${INTEGRATION}/progress${query}${cursor}`);
     expect(staffNext.status).toBe(200);
-    expect(await staffNext.json()).toEqual(await partnerNext.json());
+    expect(await staffNext.json()).toEqual(
+      withAvatars(await json<IntegrationProgress>(partnerNext)),
+    );
   });
 });
