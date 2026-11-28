@@ -3,41 +3,42 @@ import { URL } from "node:url";
 import { expect, it } from "vitest";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 
-const TAG = "0100_reflection_share";
+const TAG = "0100_group_activity";
 const migration = readFileSync(new URL(`../../drizzle/${TAG}.sql`, import.meta.url), "utf8");
 
-it("0100 は既存の振り返りを非共有にし、管理者の削除時は隠した日時を残す", () => {
+it("0100 は既存の進捗公開を保ち、タイムライン公開と節目の非表示を既定でオフにする", () => {
   const { sqlite } = sqliteD1({ beforeMigration: TAG });
   try {
     sqlite.exec(`
       insert into tenants (id, name, created_at, updated_at) values ('ses', 'SES', 1, 1);
-      insert into profiles (id, tenant_id, display_name, role, created_at)
-        values ('admin', 'ses', 'Admin', 'admin', 1);
-      insert into submissions
-        (id, tenant_id, stage_title, assignment_title, code, explanation, submitted_at)
-        values ('submission', 'ses', 'Stage', 'Task', '', '既存の振り返り', 1);
+      insert into profiles (id, tenant_id, display_name, created_at)
+        values ('target', 'ses', 'Target', 1), ('sender', 'ses', 'Sender', 1);
+      insert into groups (id, name, share_progress, created_at, updated_at)
+        values ('group', 'Group', 1, 1, 1);
     `);
     sqlite.exec(migration);
-    const row = sqlite.prepare(`
-      select explanation, share_reflection, reflection_hidden_at, reflection_hidden_by from submissions
-    `);
-    expect(row.get()).toEqual({
-      explanation: "既存の振り返り",
-      share_reflection: 0,
-      reflection_hidden_at: null,
-      reflection_hidden_by: null,
+    expect(sqlite.prepare("select share_progress, share_activity from groups").get()).toEqual({
+      share_progress: 1,
+      share_activity: 0,
     });
-    expect(() => sqlite.exec("update submissions set share_reflection = 2")).toThrow();
-    expect(() => sqlite.exec("update submissions set reflection_hidden_by = 'unknown'")).toThrow();
-    sqlite.exec(`
-      update submissions set share_reflection = 1, reflection_hidden_at = 42, reflection_hidden_by = 'admin';
-      delete from profiles where id = 'admin';
+    expect(sqlite.prepare("select distinct hide_group_activity from profiles").all()).toEqual([
+      { hide_group_activity: 0 },
+    ]);
+    expect(() => sqlite.exec("update groups set share_activity = 2")).toThrow();
+    expect(() => sqlite.exec("update profiles set hide_group_activity = 2")).toThrow();
+
+    const reaction = sqlite.prepare(`
+      insert into group_activity_reactions
+        (group_id, kind, target_profile_id, ref, from_profile_id, emoji, created_at)
+      values ('group', ?, 'target', '2026-11-28', 'sender', '👏', 1)
     `);
-    expect(row.get()).toMatchObject({
-      share_reflection: 1,
-      reflection_hidden_at: 42,
-      reflection_hidden_by: null,
-    });
+    expect(() => reaction.run("unknown")).toThrow();
+    reaction.run("ahead");
+    expect(() => reaction.run("ahead")).toThrow();
+    sqlite.exec("delete from groups where id = 'group'");
+    expect(sqlite.prepare("select count(*) total from group_activity_reactions").get()?.total).toBe(
+      0,
+    );
   } finally {
     sqlite.close();
   }

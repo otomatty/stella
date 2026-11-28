@@ -33,9 +33,10 @@ describe("navForRole", () => {
     expect(ids("learner")).not.toContain("review-queue");
   });
 
-  it("グループはユーザー管理の直後に出す", () => {
+  it("グループはユーザーの直後に出す", () => {
     const admin = navForRole("admin");
     const users = admin.findIndex((item) => item.id === "users");
+    expect(admin[users]).toMatchObject({ id: "users", label: "ユーザー" });
     expect(admin[users + 1]).toMatchObject({ id: "groups", label: "グループ" });
   });
 

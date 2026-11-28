@@ -21,7 +21,7 @@ export function linksForRole(role: Role, setPage: (page: string) => void): Statu
       return [
         { label: "ダッシュボード", icon: Home, onSelect: () => setPage("dash") },
         { label: "ステージ管理", icon: Book, onSelect: () => setPage("stages") },
-        { label: "ユーザー管理", icon: Users, onSelect: () => setPage("users") },
+        { label: "ユーザー", icon: Users, onSelect: () => setPage("users") },
       ];
     case "learner":
       return [

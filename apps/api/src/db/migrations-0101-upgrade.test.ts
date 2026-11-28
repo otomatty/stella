@@ -3,53 +3,41 @@ import { URL } from "node:url";
 import { expect, it } from "vitest";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 
-const TAG = "0101_group_weekly_goals";
+const TAG = "0101_reflection_share";
 const migration = readFileSync(new URL(`../../drizzle/${TAG}.sql`, import.meta.url), "utf8");
 
-it("0101 は既存グループを保ち、週次目標と結果の制約・削除を適用する", () => {
+it("0101 は既存の振り返りを非共有にし、管理者の削除時は隠した日時を残す", () => {
   const { sqlite } = sqliteD1({ beforeMigration: TAG });
   try {
     sqlite.exec(`
       insert into tenants (id, name, created_at, updated_at) values ('ses', 'SES', 1, 1);
       insert into profiles (id, tenant_id, display_name, role, created_at)
         values ('admin', 'ses', 'Admin', 'admin', 1);
-      insert into groups (id, name, share_activity, created_at, updated_at)
-        values ('group', 'Group', 1, 1, 1);
+      insert into submissions
+        (id, tenant_id, stage_title, assignment_title, code, explanation, submitted_at)
+        values ('submission', 'ses', 'Stage', 'Task', '', '既存の振り返り', 1);
     `);
     sqlite.exec(migration);
-    expect(sqlite.prepare("select id, share_activity from groups").get()).toEqual({
-      id: "group",
-      share_activity: 1,
-    });
-    expect(sqlite.prepare("select * from group_weekly_goals").all()).toEqual([]);
-    expect(sqlite.prepare("select * from group_weekly_goal_results").all()).toEqual([]);
-    sqlite.exec(`
-      insert into group_weekly_goals values ('group', '2026-11-23', 1000, 'admin', 1);
-      insert into group_weekly_goals values ('group', '2026-11-30', null, 'admin', 2);
-      insert into group_weekly_goal_results values ('group', '2026-11-23', 1000, 7, null, 2);
+    const row = sqlite.prepare(`
+      select explanation, share_reflection, reflection_hidden_at, reflection_hidden_by from submissions
     `);
-    for (const target of [0, 1001]) {
-      expect(() =>
-        sqlite.prepare("update group_weekly_goals set target = ?").run(target),
-      ).toThrow();
-    }
-    expect(() =>
-      sqlite.exec(`
-      insert into group_weekly_goals values ('group', '2026-11-23', 1, null, 1)
-    `),
-    ).toThrow();
-    expect(() =>
-      sqlite.exec(`
-      insert into group_weekly_goal_results values ('group', '2026-11-23', 1, 1, null, null)
-    `),
-    ).toThrow();
-    sqlite.exec("delete from profiles where id = 'admin'");
-    expect(sqlite.prepare("select distinct set_by from group_weekly_goals").all()).toEqual([
-      { set_by: null },
-    ]);
-    sqlite.exec("delete from groups where id = 'group'");
-    expect(sqlite.prepare("select * from group_weekly_goals").all()).toEqual([]);
-    expect(sqlite.prepare("select * from group_weekly_goal_results").all()).toEqual([]);
+    expect(row.get()).toEqual({
+      explanation: "既存の振り返り",
+      share_reflection: 0,
+      reflection_hidden_at: null,
+      reflection_hidden_by: null,
+    });
+    expect(() => sqlite.exec("update submissions set share_reflection = 2")).toThrow();
+    expect(() => sqlite.exec("update submissions set reflection_hidden_by = 'unknown'")).toThrow();
+    sqlite.exec(`
+      update submissions set share_reflection = 1, reflection_hidden_at = 42, reflection_hidden_by = 'admin';
+      delete from profiles where id = 'admin';
+    `);
+    expect(row.get()).toMatchObject({
+      share_reflection: 1,
+      reflection_hidden_at: 42,
+      reflection_hidden_by: null,
+    });
   } finally {
     sqlite.close();
   }
