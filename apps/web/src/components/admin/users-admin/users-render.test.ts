@@ -8,7 +8,12 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { describe, expect, it, vi } from "vitest";
-import type { AdminUserCardData, AdminUserDetailData } from "@/lib/admin-users-api";
+import type {
+  AdminUserActivityHours,
+  AdminUserCardData,
+  AdminUserDetailData,
+} from "@/lib/admin-users-api";
+import { ActivityChart } from "./UserActivityHours";
 import { UserCard } from "./UserCard";
 import { UserAdminDetail, UserDetailContent } from "./UserAdminDetail";
 import { UserStageList } from "./UserDetailSections";
@@ -143,6 +148,22 @@ describe("ユーザーの一覧カード", () => {
 });
 
 describe("ユーザーの詳細", () => {
+  it("時間帯の数値表の直前に、表に無い時間帯は 0 と示す", () => {
+    const data: AdminUserActivityHours = {
+      weeks: 12,
+      from: "2026-09-06",
+      to: "2026-11-28",
+      cells: [{ weekday: 0, hour: 0, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 }],
+      weekday_totals: [1, ...Array<number>(6).fill(0)],
+      hour_totals: [1, ...Array<number>(23).fill(0)],
+      active_days: 1,
+      midnight_days: 1,
+      hours_recorded_since: null,
+    };
+    const html = renderToStaticMarkup(createElement(ActivityChart, { data }));
+    expect(html).toMatch(/数値で見る<\/summary><p[^>]*>表に無い曜日・時間帯は 0 です。<\/p><table/);
+  });
+
   it("主要区画と対象者に対するアカウント操作を描画する", async () => {
     const html = await render(
       createElement(UserDetailContent, {

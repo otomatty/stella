@@ -67,7 +67,7 @@ export function UserActivityHours({ userId }: { userId: string }) {
   );
 }
 
-function ActivityChart({ data }: { data: AdminUserActivityHours }) {
+export function ActivityChart({ data }: { data: AdminUserActivityHours }) {
   const summary = activityHoursSummary(data);
   const scores = new Map(data.cells.map((cell) => [cell.weekday * 24 + cell.hour, cell.score]));
   const maxCell = Math.max(1, ...scores.values());
@@ -155,28 +155,31 @@ function ActivityChart({ data }: { data: AdminUserActivityHours }) {
       <details className="text-xs text-ink-2">
         <summary className="cursor-pointer">数値で見る</summary>
         {data.cells.length ? (
-          <table className="mt-2 text-left">
-            <thead>
-              <tr>
-                <th scope="col" className="pr-4">
-                  曜日
-                </th>
-                <th scope="col" className="pr-4">
-                  時間帯
-                </th>
-                <th scope="col">学習量</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.cells.map(({ weekday, hour, score }) => (
-                <tr key={weekday * 24 + hour}>
-                  <td>{WEEKDAYS[weekday]}曜</td>
-                  <td>{hour}時台</td>
-                  <td className="text-right tabular-nums">{score}</td>
+          <>
+            <p className="mt-2">表に無い曜日・時間帯は 0 です。</p>
+            <table className="mt-2 text-left">
+              <thead>
+                <tr>
+                  <th scope="col" className="pr-4">
+                    曜日
+                  </th>
+                  <th scope="col" className="pr-4">
+                    時間帯
+                  </th>
+                  <th scope="col">学習量</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.cells.map(({ weekday, hour, score }) => (
+                  <tr key={weekday * 24 + hour}>
+                    <td>{WEEKDAYS[weekday]}曜</td>
+                    <td>{hour}時台</td>
+                    <td className="text-right tabular-nums">{score}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
         ) : (
           <p className="mt-2">この期間の学習の記録はありません。</p>
         )}

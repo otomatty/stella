@@ -628,6 +628,14 @@ describe("ユーザー管理", () => {
           ('submit', 'ses', 'taken', 'ステージ', '課題', '', ${Date.parse("2026-11-27T19:00:00Z")}, null),
           ('after', 'ses', 'taken', 'ステージ', '課題', '', ${Date.parse("2026-11-28T15:00:00Z")}, null),
           ('manual', 'ses', 'taken', 'ステージ', '課題', '', ${monday}, 'manual');
+        insert into task_problem_results
+          (user_id, task_id, problem_id, content_hash, path, code, sha256, source, first_passed_at, updated_at)
+        values
+          ('taken', 'task', 'q01', 'hash', 'src/q01.ts', '', 'sha', 'tests', ${firstDay}, ${Date.parse("2026-11-23T16:00:00Z")}),
+          ('taken', 'task', 'q02', 'hash', 'src/q02.ts', '', 'sha', 'manual', ${monday}, ${monday}),
+          ('taken', 'task', 'q03', 'hash', 'src/q03.ts', '', 'sha', 'tests', ${firstDay - 1}, ${firstDay - 1}),
+          ('taken', 'task', 'q04', 'hash', 'src/q04.ts', '', 'sha', 'tests', ${monday}, ${Date.parse("2026-11-28T15:00:00Z")}),
+          ('admin', 'task', 'q01', 'hash', 'src/q01.ts', '', 'sha', 'tests', ${monday}, ${monday});
         insert into task_help_opens
           (tenant_id, user_id, task_id, item, level, content_hash, private_hash, opened_at)
           values ('ses', 'taken', 'task', 'hint', 1, 'hash', 'private', ${monday});
@@ -642,13 +650,14 @@ describe("ユーザー管理", () => {
         cells: [
           { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 2, score: 7 },
           { weekday: 0, hour: 3, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
+          { weekday: 1, hour: 1, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 5, hour: 4, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 6, hour: 0, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
         ],
-        weekday_totals: [8, 0, 0, 0, 0, 1, 1],
-        hour_totals: [8, 0, 0, 1, 1, ...Array(19).fill(0)],
-        active_days: 4,
-        midnight_days: 3,
+        weekday_totals: [8, 1, 0, 0, 0, 1, 1],
+        hour_totals: [8, 1, 0, 1, 1, ...Array(19).fill(0)],
+        active_days: 5,
+        midnight_days: 4,
         hours_recorded_since: "2026-08-01",
       });
     });
