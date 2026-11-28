@@ -93,7 +93,9 @@ export function studyDateWeekday(date: string): number {
 }
 
 /** その日に学習があったとみなすか (視聴秒数 or 完了レッスンのいずれかが正)。 */
-function isActive(day: Pick<StudyActivityDay, "watched_sec" | "completed_lessons">): boolean {
+export function isActive(
+  day: Pick<StudyActivityDay, "watched_sec" | "completed_lessons">,
+): boolean {
   return day.watched_sec > 0 || day.completed_lessons > 0;
 }
 
