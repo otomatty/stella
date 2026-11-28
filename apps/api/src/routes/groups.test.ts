@@ -1150,6 +1150,23 @@ describe("グループ API (実 SQLite)", () => {
       ]);
     });
 
+    it("グループに残ったメンバーが管理者に変わると共有された振り返りの一覧から外れる", async () => {
+      await seedProgress();
+      await insertReflection("learner");
+      await insertReflection("promoted", {
+        studentId: "profile-peer-a",
+        submittedAt: new Date(101),
+      });
+      const url = `${ADMIN}/shared/reflections`;
+      const before = await json<GroupReflections>(await call(admin, url));
+      expect(before.reflections.map((row) => row.submissionId)).toEqual(["promoted", "learner"]);
+
+      fixture.sqlite.exec("update profiles set role = 'admin' where id = 'profile-peer-a'");
+
+      const after = await json<GroupReflections>(await call(admin, url));
+      expect(after.reflections.map((row) => row.submissionId)).toEqual(["learner"]);
+    });
+
     it("参加後の通常の節目だけを出し、見えないステージは日本時間の日付ごとにまとめる", async () => {
       shareTimeline();
       await seedProgress();
