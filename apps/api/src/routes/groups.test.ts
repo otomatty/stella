@@ -1311,15 +1311,38 @@ describe("グループ API (実 SQLite)", () => {
         "",
         "%%%INVALID",
         btoa('{"at":1,"count":1}'),
-        btoa('{"at":1,"kind":"unknown","ref":"stage-a","count":1}'),
-        btoa('{"at":1,"kind":"stage_start","ref":"","count":1}'),
-        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","count":0}'),
+        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","count":1}'),
+        btoa('{"at":1,"kind":"unknown","ref":"stage-a","memberRow":1}'),
+        btoa('{"at":1,"kind":"stage_start","ref":"","memberRow":1}'),
+        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","memberRow":0}'),
+        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","memberRow":1.5}'),
         btoa("null"),
       ]) {
         expect((await call(learner, `${path}?cursor=${encodeURIComponent(cursor)}`)).status).toBe(
           400,
         );
       }
+    });
+
+    it("同時刻・同じ種類と対象の節目を 30 件取得したあと、そのうち 1 件が消えても残りの 2 件を返す", async () => {
+      shareTimeline();
+      await seedStages();
+      addRoster();
+      const at = Date.parse("2026-11-28T00:00:00Z");
+      fixture.sqlite.exec(`
+        insert into enrollments (id, tenant_id, user_id, stage_id, enrolled_at)
+        select id, 'ses', id, 'stage-a', ${at}
+        from profiles where id between 'roster-001' and 'roster-032';
+      `);
+      const first = await readTimeline();
+      expect(first.events).toHaveLength(30);
+      expect(first.events.at(-1)?.member?.name).toBe("Roster 030");
+      expect(first.nextCursor).toBeTruthy();
+
+      fixture.sqlite.exec("update profiles set hide_group_activity = 1 where id = 'roster-030'");
+      const next = await readTimeline(`?cursor=${first.nextCursor}`);
+      expect(next.events.map((event) => event.member?.name)).toEqual(["Roster 031", "Roster 032"]);
+      expect(next.nextCursor).toBeNull();
     });
 
     it("取得済みの別の種類・対象の節目が非表示になっても、同時刻の続きが欠けない", async () => {
@@ -1344,7 +1367,15 @@ describe("グループ API (実 SQLite)", () => {
       ]);
       expect(first.nextCursor).toBeTruthy();
       const cursor = atob(first.nextCursor?.replaceAll("-", "+").replaceAll("_", "/") ?? "");
-      expect(JSON.parse(cursor)).toEqual({ at, kind: "task_pass", ref: "task-two", count: 28 });
+      const member = fixture.sqlite
+        .prepare("select rowid memberRow from group_members where group_id = ? and profile_id = ?")
+        .get("shared", "roster-028");
+      expect(JSON.parse(cursor)).toEqual({
+        at,
+        kind: "task_pass",
+        ref: "task-two",
+        memberRow: member?.memberRow,
+      });
 
       fixture.sqlite.exec("update profiles set hide_group_activity = 1 where id = 'profile-me'");
       const next = await readTimeline(`?cursor=${first.nextCursor}`);

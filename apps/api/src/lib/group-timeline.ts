@@ -24,6 +24,7 @@ interface EventIdentity {
 
 interface EventRow extends EventIdentity {
   at: number;
+  memberRow: number;
   name: string | null;
   goalTarget: number | null;
   goalCount: number | null;
@@ -35,7 +36,7 @@ interface EventRow extends EventIdentity {
 
 interface Cursor extends Pick<EventIdentity, "kind" | "ref"> {
   at: number;
-  count: number;
+  memberRow: number;
 }
 
 const timelineKinds: ReadonlySet<string> = new Set<GroupTimelineEvent["kind"]>([
@@ -57,6 +58,7 @@ export function readTimelineCursor(value: string | undefined): Cursor | null {
     if (
       typeof raw === "object" &&
       raw !== null &&
+      Object.keys(raw).length === 4 &&
       "at" in raw &&
       typeof raw.at === "number" &&
       Number.isSafeInteger(raw.at) &&
@@ -65,12 +67,12 @@ export function readTimelineCursor(value: string | undefined): Cursor | null {
       "ref" in raw &&
       typeof raw.ref === "string" &&
       raw.ref.length > 0 &&
-      "count" in raw &&
-      typeof raw.count === "number" &&
-      Number.isSafeInteger(raw.count) &&
-      raw.count > 0
+      "memberRow" in raw &&
+      typeof raw.memberRow === "number" &&
+      Number.isSafeInteger(raw.memberRow) &&
+      (raw.kind === "goal_achieved" ? raw.memberRow === 0 : raw.memberRow > 0)
     ) {
-      return { at: raw.at, kind: raw.kind, ref: raw.ref, count: raw.count };
+      return { at: raw.at, kind: raw.kind, ref: raw.ref, memberRow: raw.memberRow };
     }
     throw new Error();
   } catch {
@@ -124,7 +126,7 @@ function timelineEvents(
       where g.id = ${groupId} and g.share_activity = 1 and mine.profile_id = ${viewerId}
         and viewer.disabled = 0 and ${learnerOnly(sql`viewer.id`)}
     ), members as (
-      select p.id, coalesce(m.peer_name, p.display_name) name, m.joined_at
+      select p.id, coalesce(m.peer_name, p.display_name) name, m.joined_at, m.rowid memberRow
       from shared_group g
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
@@ -213,34 +215,25 @@ export async function loadGroupTimeline(
   cursor: Cursor | null,
 ): Promise<GroupTimeline> {
   const ids = await visibleStageIds(db, viewer);
-  // OFFSET は同じ時刻・種類・対象の節目だけに適用する。
   const after = cursor
     ? sql`where at < ${cursor.at} or (
-        at = ${cursor.at} and (
-          (kind, ref) > (${cursor.kind}, ${cursor.ref}) or (
-            (kind, ref) = (${cursor.kind}, ${cursor.ref}) and profileId >= (
-              select profileId from all_events
-              where at = ${cursor.at} and kind = ${cursor.kind} and ref = ${cursor.ref}
-              order by profileId limit 1 offset ${cursor.count}
-            )
-          )
-        )
+        at = ${cursor.at} and (kind, ref, memberRow) > (${cursor.kind}, ${cursor.ref}, ${cursor.memberRow})
       )`
     : sql``;
   const rows = await db.all<EventRow>(sql`
     ${timelineEvents(group.id, viewer.id, ids)}
     , all_events as (
-      select e.*, m.name, null goalTarget, null goalCount, m.joined_at
+      select e.*, m.name, null goalTarget, null goalCount, m.joined_at, m.memberRow
       from visible_events e join members m on m.id = e.profileId
       union all
       select 'goal_achieved', r.week_start, 'group', r.achieved_at, null, null, null,
-        null, r.target, r.count, null
+        null, r.target, r.count, null, 0
       from shared_group g join group_weekly_goal_results r on r.group_id = g.id
       where r.achieved_at is not null
     ), page as (
       select * from all_events
       ${after}
-      order by at desc, kind, ref, profileId
+      order by at desc, kind, ref, memberRow
       limit ${PAGE_SIZE + 1}
     )
     select e.*, case when e.kind = 'task_pass' then (
@@ -253,20 +246,17 @@ export async function loadGroupTimeline(
           then coalesce(json_array_length(t.definition, '$.problems'), 0) = 0 else 0 end
       order by x.submitted_at desc, x.attempt desc, x.id desc limit 1
     ) end reflection
-    from page e order by at desc, kind, ref, profileId
+    from page e order by at desc, kind, ref, memberRow
   `);
   const page = rows.slice(0, PAGE_SIZE);
   const last = page.at(-1);
-  const samePosition = (row: Cursor | EventRow) =>
-    last !== undefined && row.at === last.at && row.kind === last.kind && row.ref === last.ref;
   const nextCursor =
     rows.length > PAGE_SIZE && last
       ? encodePosition({
           at: last.at,
           kind: last.kind,
           ref: last.ref,
-          count:
-            (cursor && samePosition(cursor) ? cursor.count : 0) + page.filter(samePosition).length,
+          memberRow: last.memberRow,
         } satisfies Cursor)
       : null;
 
