@@ -35,7 +35,7 @@ export function GroupTimeline({
   showHeading?: boolean;
 }) {
   const [timeline, setTimeline] = useState<Timeline | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"unavailable" | "load-failed" | null>(null);
   const [loading, setLoading] = useState(true);
   const request = useRef<AbortController | null>(null);
 
@@ -61,9 +61,10 @@ export function GroupTimeline({
         if (controller.signal.aborted) return;
         const status = err instanceof ApiClientError ? err.status : undefined;
         if (status === 401 || status === 403 || status === 404) {
-          setError("このグループは表示できません");
+          setTimeline(null);
+          setError("unavailable");
         } else {
-          setError("タイムラインを読み込めませんでした");
+          setError("load-failed");
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -136,8 +137,12 @@ export function GroupTimeline({
       {loading && <SkeletonRows rows={timeline ? 1 : 3} />}
       {error && (
         <div className="flex flex-wrap items-center gap-3">
-          <p role="alert">{error}</p>
-          {!timeline && (
+          <p role="alert">
+            {error === "unavailable"
+              ? "このグループは表示できません"
+              : "タイムラインを読み込めませんでした"}
+          </p>
+          {error === "load-failed" && !timeline && (
             <Button
               type="button"
               variant="outline"
