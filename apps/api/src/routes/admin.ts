@@ -22,6 +22,7 @@
 import { isAssignableProfileRole, validateInviteUsersRequest } from "@stella/shared/admin/types";
 import type { AssignableProfileRole, InviteResult } from "@stella/shared/admin/types";
 import { COMMENT_NOTIFICATION_TYPES } from "@stella/shared/lessons/comments";
+import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { and, count, eq, exists, inArray, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { Hono, type Context } from "hono";
@@ -53,6 +54,7 @@ import {
   STAFF_ROLES,
   type Caller,
 } from "../lib/authz.js";
+import { hasReflectionText } from "../lib/group-reflections.js";
 import { loadStudyActivityHours } from "../lib/study-activity.js";
 
 export const adminRoute = new Hono<{ Bindings: Env }>();
@@ -374,6 +376,43 @@ adminRoute.post("/api/admin/users/delete", async (c) => {
       }),
     ]);
     return c.json({ ok: true, deleted });
+  } catch (err) {
+    return errorResponse(c, err);
+  }
+});
+
+adminRoute.patch("/api/admin/submissions/:id/reflection", async (c) => {
+  try {
+    const { caller, db } = await requireAdminCtx(c);
+    const id = c.req.param("id");
+    const body = await c.req.json<{ hidden?: unknown }>().catch(() => null);
+    const hidden = body?.hidden;
+    if (typeof hidden !== "boolean") throw new ApiError("hidden は真偽値で指定してください", 400);
+
+    const eligible = and(
+      eq(submissions.id, id),
+      eq(submissions.shareReflection, true),
+      hasReflectionText(sql`${submissions.explanation}`),
+    );
+    const now = new Date();
+    const action = hidden ? "reflection_hide" : "reflection_unhide";
+    const [[updated]] = await db.batch([
+      db
+        .update(submissions)
+        .set({
+          reflectionHiddenAt: hidden ? now : null,
+          reflectionHiddenBy: hidden ? caller.id : null,
+        })
+        .where(eligible)
+        .returning({ id: submissions.id }),
+      db.insert(auditLogs).select(sql`
+        select ${crypto.randomUUID()}, ${LEGACY_TENANT_ID}, ${caller.id}, ${caller.name},
+          ${caller.role}, ${action}, 'submission', ${submissions.id}, ${clientIp(c)}, '{}', ${now.getTime()}
+        from ${submissions} where ${eligible}
+      `),
+    ]);
+    if (!updated) throw new ApiError("Not found", 404);
+    return c.json({ ok: true });
   } catch (err) {
     return errorResponse(c, err);
   }

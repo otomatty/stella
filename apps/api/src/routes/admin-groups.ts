@@ -12,7 +12,10 @@ import {
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
+import { googleAvatarUrl } from "../lib/auth-users.js";
 import { ApiError, errorResponse, getCaller, requireAdmin, type Caller } from "../lib/authz.js";
+import { loadGroupReflections } from "../lib/group-reflections.js";
+import { readAdminWeeklyGoal, setGroupWeeklyGoal } from "../lib/group-weekly-goals.js";
 import {
   createOrRenameGroup,
   deleteAdminGroup,
@@ -52,6 +55,7 @@ function groupSummaries(db: Db, filter?: SQL) {
         where ${groupMembers.groupId} = ${groups.id} and ${learnerOnly(groupMembers.profileId)})`,
       stageCount: sql<number>`(select count(*) from ${groupStages} where ${groupStages.groupId} = ${groups.id})`,
       shareProgress: groups.shareProgress,
+      shareActivity: groups.shareActivity,
       updatedAt: groups.updatedAt,
     })
     .from(groups)
@@ -138,6 +142,7 @@ adminGroupsRoute.post(ROOT, async (c) => {
         memberCount: 0,
         stageCount: 0,
         shareProgress: saved.shareProgress,
+        shareActivity: saved.shareActivity,
         updatedAt: saved.updatedAt,
       },
     },
@@ -155,6 +160,7 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
       .select({
         id: profiles.id,
         displayName: profiles.displayName,
+        avatarUrl: profiles.avatarUrl,
         email: profiles.email,
         peerName: groupMembers.peerName,
         externalId: groupMembers.externalId,
@@ -178,28 +184,41 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
       .where(eq(groupStages.groupId, id))
       .orderBy(stages.title, stages.id),
   ]);
-  return c.json({ group, members, stages: settings });
+  return c.json({
+    group,
+    members: members.map((member) => ({ ...member, avatarUrl: googleAvatarUrl(member.avatarUrl) })),
+    stages: settings,
+  });
 });
 
 adminGroupsRoute.patch(`${ROOT}/:id`, async (c) => {
   const db = c.get("db");
   const group = await requireGroup(db, c.req.param("id"));
-  const { name, shareProgress } = await readBody(c);
+  const { name, shareProgress, shareActivity } = await readBody(c);
   if (name !== undefined) requireAdminOwnedGroup(group);
   if (shareProgress !== undefined && typeof shareProgress !== "boolean")
     throw new ApiError("shareProgress は真偽値で指定してください", 400);
+  if (shareActivity !== undefined && typeof shareActivity !== "boolean")
+    throw new ApiError("shareActivity は真偽値で指定してください", 400);
   if (name !== undefined) {
     await createOrRenameGroup(db, {
       id: group.id,
       name: readName(name, 200, "グループ名"),
       shareProgress,
+      shareActivity,
     });
   } else if (shareProgress !== undefined) {
-    await createOrRenameGroup(db, { id: group.id, shareProgress });
+    await createOrRenameGroup(db, { id: group.id, shareProgress, shareActivity });
+  } else if (shareActivity !== undefined) {
+    await createOrRenameGroup(db, { id: group.id, shareActivity });
   } else {
     throw new ApiError("変更内容を指定してください", 400);
   }
-  await auditGroup(c, "group_update", group.id, { renamed: name !== undefined, shareProgress });
+  await auditGroup(c, "group_update", group.id, {
+    renamed: name !== undefined,
+    shareProgress,
+    shareActivity,
+  });
   return c.json({ ok: true });
 });
 
@@ -262,7 +281,36 @@ adminGroupsRoute.get(`${ROOT}/:id/progress`, async (c) => {
   return c.json(
     await readGroupProgress(db, group.id, {
       stage: c.req.query("stage"),
+      includeAvatars: true,
       cursor: c.req.query("cursor"),
     }),
   );
+});
+
+adminGroupsRoute.get(`${ROOT}/:id/weekly-goal`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  return c.json(await readAdminWeeklyGoal(db, group.id));
+});
+
+adminGroupsRoute.put(`${ROOT}/:id/weekly-goal`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  const { target } = await readBody(c);
+  if (
+    target !== null &&
+    (typeof target !== "number" || !Number.isInteger(target) || target < 1 || target > 1000)
+  ) {
+    throw new ApiError("目標は1〜1000の整数または null で指定してください", 400);
+  }
+  const now = new Date();
+  await setGroupWeeklyGoal(db, group.id, target, c.get("caller").id, now);
+  await auditGroup(c, "group_weekly_goal", group.id, { target });
+  return c.json(await readAdminWeeklyGoal(db, group.id, now));
+});
+
+adminGroupsRoute.get(`${ROOT}/:id/reflections`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  return c.json(await loadGroupReflections(db, group.id, c.req.query("cursor")));
 });
