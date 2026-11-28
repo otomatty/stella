@@ -1,98 +1,103 @@
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 
-const tag = "0100_stage_offers";
-const migration = readFileSync(new URL(`../../drizzle/${tag}.sql`, import.meta.url), "utf8");
+const TAG = "0100_points";
+const migration = readFileSync(new URL(`../../drizzle/${TAG}.sql`, import.meta.url), "utf8");
 let database: ReturnType<typeof sqliteD1>;
 
 beforeEach(() => {
-  database = sqliteD1({ beforeMigration: tag });
+  database = sqliteD1({ beforeMigration: TAG });
   database.sqlite.exec(`
     INSERT INTO tenants (id, name, created_at, updated_at) VALUES ('ses', 'SES', 1, 1);
-    INSERT INTO profiles (id, tenant_id, role, display_name, created_at) VALUES
-      ('learner', 'ses', 'student', '受講者', 1), ('admin', 'ses', 'admin', '管理者', 1);
-    INSERT INTO stages (id, tenant_id, slug, title, audience, created_at, updated_at) VALUES
-      ('extra', 'ses', 'extra', '追加', 'granted', 1, 1),
-      ('second', 'ses', 'second', '追加2', 'granted', 1, 1);
-    INSERT INTO stage_grants (id, tenant_id, stage_id, profile_id, message, granted_at)
-      VALUES ('grant', 'ses', 'extra', 'learner', '既存の案内', 1);
-    INSERT INTO groups (id, name, created_at, updated_at) VALUES ('group', 'Group', 1, 1);
-    INSERT INTO group_members (group_id, profile_id, joined_at) VALUES ('group', 'learner', 1);
-    INSERT INTO group_stages (group_id, stage_id) VALUES ('group', 'extra');
+    INSERT INTO profiles (id, tenant_id, display_name, created_at) VALUES
+      ('learner', 'ses', '受講者', 1), ('other', 'ses', '別の受講者', 1);
+    INSERT INTO stages (id, tenant_id, slug, title, created_at, updated_at)
+      VALUES ('stage', 'ses', 'test-stage', 'テスト', 1, 1);
   `);
+  database.sqlite.exec(migration);
 });
-
 afterEach(() => database.sqlite.close());
 
-it("0100: 既存の割り当てを保ったまま、4 種類の閲覧権限を返す", () => {
-  const { sqlite } = database;
-  const grants = sqlite.prepare("SELECT * FROM stage_grants").all();
-  sqlite.exec(migration);
-  expect(sqlite.prepare("SELECT * FROM stage_grants").all()).toEqual(grants);
-  sqlite.exec(`
-    INSERT INTO stage_entitlements (stage_id, profile_id, source, price_paid, acquired_at)
-      VALUES ('extra', 'learner', 'purchase', 500, 2), ('second', 'learner', 'auto', 0, 2);
+function createAccount() {
+  database.sqlite.exec(`
+    INSERT INTO point_accounts (user_id, started_on, created_at, updated_at)
+      VALUES ('learner', '2026-11-28', 1, 1);
   `);
-  expect(sqlite.prepare("SELECT * FROM effective_stage_access ORDER BY source").all()).toEqual([
-    { stage_id: "second", profile_id: "learner", source: "auto" },
-    { stage_id: "extra", profile_id: "learner", source: "grant" },
-    { stage_id: "extra", profile_id: "learner", source: "group" },
-    { stage_id: "extra", profile_id: "learner", source: "purchase" },
-  ]);
-  expect(sqlite.prepare("SELECT * FROM effective_stage_grants").all()).toHaveLength(2);
-});
+}
 
-it("0100: 提供方法・価格と取得の種別・支払額に CHECK が効く", () => {
-  const { sqlite } = database;
-  sqlite.exec(migration);
-  const offer = sqlite.prepare(`
-    INSERT INTO stage_offers (stage_id, mode, price, created_at, updated_at)
-      VALUES ('extra', ?, ?, 1, 1)
-  `);
-  for (const [mode, price] of [
-    ["purchase", 0],
-    ["purchase", 100001],
-    ["purchase", 1.5],
-    ["auto", 1],
-    ["other", 10],
-  ] as const) {
-    expect(() => offer.run(mode, price)).toThrow(/CHECK.*stage_offers_price_check/);
-  }
-  offer.run("purchase", 100000);
-  const entitlement = sqlite.prepare(`
-    INSERT INTO stage_entitlements (stage_id, profile_id, source, price_paid, acquired_at)
-      VALUES ('extra', 'learner', ?, ?, 2)
-  `);
-  expect(() => entitlement.run("grant", 0)).toThrow(/CHECK.*stage_entitlements_source_check/);
-  expect(() => entitlement.run("purchase", -1)).toThrow(/CHECK.*stage_entitlements_price_check/);
-  entitlement.run("purchase", 1);
-  expect(() => entitlement.run("auto", 0)).toThrow(/UNIQUE/);
-});
+const account = () =>
+  database.sqlite
+    .prepare(
+      "SELECT balance, earned_total, updated_at FROM point_accounts WHERE user_id = 'learner'",
+    )
+    .get();
 
-it("0100: ステージとプロフィールの削除に追随する", () => {
-  const { sqlite } = database;
-  sqlite.exec(migration);
-  sqlite.exec(`
-    INSERT INTO stage_offers (stage_id, mode, price, updated_by, created_at, updated_at)
-      VALUES ('extra', 'purchase', 500, 'admin', 1, 1), ('second', 'auto', 0, 'learner', 1, 1);
-    INSERT INTO stage_entitlements (stage_id, profile_id, source, acquired_at)
-      VALUES ('extra', 'admin', 'purchase', 2), ('second', 'learner', 'auto', 2);
-    DELETE FROM profiles WHERE id = 'learner';
-  `);
-  expect(sqlite.prepare("SELECT profile_id FROM stage_entitlements").all()).toEqual([
-    { profile_id: "admin" },
-  ]);
-  expect(
-    sqlite.prepare("SELECT updated_by FROM stage_offers WHERE stage_id = 'second'").get(),
-  ).toEqual({
-    updated_by: null,
+const insert = `INSERT INTO point_ledger (id, user_id, delta, kind, ref_key, created_at)
+  VALUES (?, ?, ?, ?, ?, ?)`;
+
+describe("0100: ポイント台帳", () => {
+  it("既存のプロフィールに口座を作らず、口座がない利用者への台帳 INSERT を拒否する", () => {
+    expect(database.sqlite.prepare("SELECT * FROM point_accounts").all()).toEqual([]);
+    expect(() =>
+      database.sqlite.prepare(insert).run("entry", "other", 10, "mission", "lesson", 2),
+    ).toThrow(/point account required/);
+    expect(database.sqlite.prepare("SELECT * FROM point_ledger").all()).toEqual([]);
   });
-  sqlite.exec("DELETE FROM stages WHERE id = 'extra'");
-  expect(sqlite.prepare("SELECT * FROM stage_entitlements").all()).toEqual([]);
-  expect(sqlite.prepare("SELECT stage_id FROM stage_offers").all()).toEqual([
-    { stage_id: "second" },
-  ]);
+
+  it("台帳に追記すると残高と獲得累計が動き、負の差分でも累計は減らない", () => {
+    createAccount();
+    database.sqlite.prepare(insert).run("earned", "learner", 10, "mission", "lesson", 2);
+    expect(account()).toEqual({ balance: 10, earned_total: 10, updated_at: 2 });
+    database.sqlite.prepare(insert).run("spent", "learner", -10, "purchase", "stage", 3);
+    expect(account()).toEqual({ balance: 0, earned_total: 10, updated_at: 3 });
+  });
+
+  it("同じ種別と参照は一意で、拒否した行は残高に反映されない", () => {
+    createAccount();
+    database.sqlite.prepare(insert).run("first", "learner", 10, "mission", "lesson", 2);
+    expect(() =>
+      database.sqlite.prepare(insert).run("duplicate", "learner", 10, "mission", "lesson", 3),
+    ).toThrow(/UNIQUE/);
+    expect(account()).toEqual({ balance: 10, earned_total: 10, updated_at: 2 });
+  });
+
+  it("残高不足の INSERT で先行する付与も含めて batch を巻き戻す", async () => {
+    createAccount();
+    await expect(
+      database.binding.batch([
+        database.binding.prepare(insert).bind("earned", "learner", 10, "mission", "lesson", 2),
+        database.binding.prepare(insert).bind("spent", "learner", -11, "purchase", "stage", 3),
+      ]),
+    ).rejects.toThrow(/CHECK.*point_accounts_balance_check/);
+    expect(account()).toEqual({ balance: 0, earned_total: 0, updated_at: 1 });
+    expect(database.sqlite.prepare("SELECT * FROM point_ledger").all()).toEqual([]);
+  });
+
+  it("ゼロの差分と未知の種別を拒否する", () => {
+    createAccount();
+    expect(() =>
+      database.sqlite.prepare(insert).run("zero", "learner", 0, "adjust", "ref", 2),
+    ).toThrow(/CHECK.*point_ledger_delta_check/);
+    expect(() =>
+      database.sqlite.prepare(insert).run("unknown", "learner", 10, "unknown", "ref", 2),
+    ).toThrow(/CHECK.*point_ledger_kind_check/);
+  });
+
+  it("ステージ削除で台帳の参照を外し、プロフィール削除で口座と台帳を削除する", () => {
+    createAccount();
+    database.sqlite.exec(`
+      INSERT INTO point_ledger (id, user_id, delta, kind, ref_key, stage_id, created_at)
+        VALUES ('clear', 'learner', 100, 'stage_clear', 'stage', 'stage', 2);
+      DELETE FROM stages WHERE id = 'stage';
+    `);
+    expect(database.sqlite.prepare("SELECT ref_key, stage_id FROM point_ledger").all()).toEqual([
+      { ref_key: "stage", stage_id: null },
+    ]);
+    database.sqlite.exec("DELETE FROM profiles WHERE id = 'learner'");
+    expect(database.sqlite.prepare("SELECT * FROM point_accounts").all()).toEqual([]);
+    expect(database.sqlite.prepare("SELECT * FROM point_ledger").all()).toEqual([]);
+  });
 });

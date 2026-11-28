@@ -5,9 +5,12 @@ import {
   buildStudySeries,
   computeStreaks,
   msUntilNextStudyDay,
+  studyActivityScore,
   studyDateStartMs,
   studyDateWeekday,
+  studyDayLevel,
   toStudyDate,
+  toStudyHour,
   type StudyActivityDay,
 } from "./activity.js";
 
@@ -30,6 +33,43 @@ describe("toStudyDate", () => {
   it("ミリ秒でも Date でも同じ結果になる", () => {
     const at = new Date("2026-01-01T12:00:00Z");
     expect(toStudyDate(at.getTime())).toBe(toStudyDate(at));
+  });
+});
+
+describe("toStudyHour", () => {
+  it("JST の日付境界で 23 時から 0 時に切り替わる", () => {
+    expect(toStudyHour(Date.parse("2026-08-07T14:59:59.999Z"))).toBe(23);
+    expect(toStudyHour(Date.parse("2026-08-07T15:00:00.000Z"))).toBe(0);
+    expect(toStudyHour(Date.parse("2026-08-07T18:00:00.000Z"))).toBe(3);
+  });
+});
+
+describe("studyDayLevel", () => {
+  it.each([
+    [0, 0, 0],
+    [1, 0, 1],
+    [0, 1, 1],
+    [601, 0, 2],
+    [300, 2, 2],
+    [301, 2, 3],
+    [1500, 2, 3],
+    [1501, 2, 4],
+  ])("視聴 %i 秒・完了 %i 件の段は %i", (watched_sec, completed_lessons, level) => {
+    expect(studyDayLevel({ watched_sec, completed_lessons })).toBe(level);
+  });
+
+  it("出来事だけの日も数え、視聴と完了に出来事を加えて段を決める", () => {
+    expect(studyDayLevel({ watched_sec: 0, completed_lessons: 0, events: 1 })).toBe(1);
+    expect(studyDayLevel({ watched_sec: 301, completed_lessons: 1, events: 2 })).toBe(3);
+  });
+});
+
+describe("studyActivityScore", () => {
+  it("視聴は 300 秒ごとに切り上げ、完了と出来事を加える", () => {
+    expect(studyActivityScore(0, 0, 0)).toBe(0);
+    expect(studyActivityScore(300, 0, 0)).toBe(1);
+    expect(studyActivityScore(300.1, 2, 3)).toBe(9);
+    expect(studyActivityScore(1200, 2, 3)).toBe(11);
   });
 });
 

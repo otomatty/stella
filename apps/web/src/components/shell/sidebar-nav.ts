@@ -70,7 +70,7 @@ const NAV: Record<Role, NavItem[]> = {
     { id: "review-queue", label: "レビュー", icon: Edit },
     { id: "enrollments", label: "受講状況", icon: ClipboardList },
     { id: "gradebook", label: "成績台帳", icon: GraduationCap },
-    { id: "users", label: "ユーザー管理", icon: Users },
+    { id: "users", label: "ユーザー", icon: Users },
     { id: "groups", label: "グループ", icon: Users },
     { id: "report", label: "レポート", icon: FileText },
     { id: "audit", label: "監査ログ", icon: Shield },

@@ -119,6 +119,7 @@ function pageKeyFromPath(path: string): string {
   }
   if (path.startsWith("/groups/")) return "learner-groups";
   if (path.startsWith("/admin/groups/")) return "groups";
+  if (path.startsWith("/admin/users/")) return "users";
   if (path.startsWith("/reviews/")) return "review";
   if (path.startsWith("/submissions/")) return "submission-result";
   // 一覧 (`/certificates`) と詳細 (`/certificates/$certId`) のどちらも「修了証」。

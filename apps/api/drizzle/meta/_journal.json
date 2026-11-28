@@ -678,14 +678,21 @@
       "idx": 97,
       "version": "6",
       "when": 1795046400015,
-      "tag": "0099_points",
+      "tag": "0099_study_activity_hours",
       "breakpoints": true
     },
     {
       "idx": 98,
       "version": "6",
       "when": 1795046400016,
-      "tag": "0100_stage_offers",
+      "tag": "0100_points",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "6",
+      "when": 1795046400017,
+      "tag": "0101_stage_offers",
       "breakpoints": true
     }
   ]

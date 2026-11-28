@@ -1,11 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
+import { loadCompletedProblemSteps } from "../lib/lesson-progress-write.js";
+import { maxCompoundSelectTerms } from "../testing/compound-select.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { adminRoute, updateProfileAsAdmin } from "./admin.js";
+import { skillMapRoute } from "./skill-map.js";
+import { tasksRoute } from "./tasks.js";
 
 describe("ユーザー管理", () => {
   const SECRET = "admin-test-secret";
@@ -23,11 +27,641 @@ describe("ユーザー管理", () => {
         ('taken', 'ses', 'student', '別', 'taken@example.test', 0, 'invite', 2);
     `);
     env = { DB: db.binding, AUTH_JWT_SECRET: SECRET } as Env;
-    app = mountTestApp(env, adminRoute).app;
+    app = mountTestApp(env, adminRoute, skillMapRoute, tasksRoute).app;
   });
-  afterEach(() => db.sqlite.close());
+  afterEach(() => {
+    vi.useRealTimers();
+    db.sqlite.close();
+  });
 
   const token = () => signAccessToken(SECRET, "admin", "admin@example.test");
+
+  describe("ユーザーの学習状況", () => {
+    const overview = "/api/admin/users/overview";
+    const detail = "/api/admin/users/taken";
+    const now = Date.parse("2026-11-27T15:00:00Z");
+    const fetchAdmin = async (path: string) => request(app, env, path, { token: await token() });
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(now);
+    });
+
+    it.each([overview, detail])("受講者は %s を参照できない", async (path) => {
+      const studentToken = await signAccessToken(SECRET, "taken", "taken@example.test");
+      expect((await request(app, env, path, { token: studentToken })).status).toBe(403);
+    });
+
+    it.each([
+      [overview, ["user_stages as (", "event_times as (", "latest_events as ("]],
+      [detail, ["user_stages as (", "event_times as (", "latest_events as ("]],
+      [`${detail}/activity-hours?weeks=12`, ["event_times as ("]],
+    ])("%s の SQL は複合 SELECT ごとに D1 の 5 項上限を守る", async (path, aggregates) => {
+      const prepare = vi.spyOn(db.binding, "prepare");
+      const response = await fetchAdmin(path);
+      expect(response.status).toBe(200);
+      const statements = prepare.mock.calls.map(([sql]) => sql);
+      for (const aggregate of aggregates) {
+        expect(statements.some((sql) => sql.includes(aggregate))).toBe(true);
+      }
+      for (const sql of statements) {
+        expect(maxCompoundSelectTerms(sql), sql).toBeLessThanOrEqual(5);
+      }
+    });
+
+    it("詳細は存在しないユーザーに 404 を返す", async () => {
+      expect((await fetchAdmin("/api/admin/users/missing")).status).toBe(404);
+    });
+
+    it("既存一覧と同じ集合を groupId で絞り、管理者も一覧に含める", async () => {
+      db.sqlite.exec(`
+        insert into groups (id, name, created_at, updated_at) values ('group', '組', 1, 1);
+        insert into group_members (group_id, profile_id, joined_at) values ('group', 'taken', 1);
+      `);
+      const all = await fetchAdmin(overview);
+      expect(all.status).toBe(200);
+      expect(await json(all)).toMatchObject({
+        rows: [
+          {
+            user_id: "admin",
+            level: { level: 1, xp_total: 0, xp_into_level: 0, xp_to_next_level: 100 },
+            current_stage: null,
+            days: [],
+            last_study_date: null,
+            streak_current: 0,
+            pending_reviews: 0,
+            stumble_signals: [],
+            status: { kind: "admin" },
+          },
+          { user_id: "taken", status: { kind: "ok" } },
+        ],
+      });
+      const old = await json<{ rows: { id: string }[] }>(
+        await fetchAdmin("/api/admin/users?groupId=group"),
+      );
+      const filtered = await json<{ rows: { user_id: string }[] }>(
+        await fetchAdmin(`${overview}?groupId=group`),
+      );
+      expect(old.rows.map((row) => row.id)).toEqual(["taken"]);
+      expect(filtered.rows.map((row) => row.user_id)).toEqual(old.rows.map((row) => row.id));
+      expect(await json(await fetchAdmin(`${overview}?groupId=missing`))).toEqual({ rows: [] });
+    });
+
+    it("100 人を超える一覧でもユーザーごとのクエリを発行せず、バインド上限を守る", async () => {
+      db.sqlite.exec(`
+        with recursive ids(n) as (select 1 union all select n + 1 from ids where n < 101)
+        insert into profiles (id, tenant_id, role, display_name, email, disabled, name_source, created_at)
+        select 'student-' || n, 'ses', 'student', '受講者', n || '@example.test', 0, 'invite', n + 2 from ids;
+      `);
+      const prepare = vi.spyOn(db.binding, "prepare");
+      const res = await fetchAdmin(overview);
+      expect(res.status).toBe(200);
+      expect((await json<{ rows: unknown[] }>(res)).rows).toHaveLength(103);
+      expect(prepare.mock.calls.length).toBeLessThan(40);
+    });
+
+    it("受講中のステージに活動がなければ最後に受講登録したものを返す", async () => {
+      db.sqlite.exec(`
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('older', 'ses', 'older', '先の登録', 1, 1),
+                 ('newer', 'ses', 'newer', '後の登録', 1, 1);
+        insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+          values ('new', 'ses', 'taken', 'newer', 'active', 20),
+                 ('old', 'ses', 'taken', 'older', 'active', 10);
+      `);
+      const list = await fetchAdmin(overview);
+      expect(list.status).toBe(200);
+      expect(await json(list)).toMatchObject({
+        rows: [
+          { user_id: "admin", current_stage: null },
+          { user_id: "taken", current_stage: { stage_id: "newer", title: "後の登録" } },
+        ],
+      });
+      const res = await fetchAdmin(detail);
+      expect(res.status).toBe(200);
+      expect(await json(res)).toMatchObject({ current_stage: "newer" });
+    });
+
+    it("ストリークは今日を含む365日で数え、それより古い最終学習日は表示する", async () => {
+      db.sqlite.exec(`
+        insert into study_activity
+          (id, tenant_id, user_id, date, watched_sec, completed_lessons, created_at, updated_at)
+          values ('old-admin', 'ses', 'admin', '2025-11-28', 10, 0, 1, 1),
+                 ('before', 'ses', 'taken', '2025-11-28', 10, 0, 1, 1),
+                 ('first', 'ses', 'taken', '2025-11-29', 10, 0, 1, 1),
+                 ('second', 'ses', 'taken', '2025-11-30', 10, 0, 1, 1);
+      `);
+      const list = await fetchAdmin(overview);
+      expect(list.status).toBe(200);
+      expect(await json(list)).toMatchObject({
+        rows: [
+          { user_id: "admin", last_study_date: "2025-11-28", days: [], streak_current: 0 },
+          { user_id: "taken", last_study_date: "2025-11-30", days: [], streak_current: 0 },
+        ],
+      });
+      const res = await fetchAdmin(detail);
+      expect(res.status).toBe(200);
+      expect(await json(res)).toMatchObject({ streak: { current: 0, longest: 2 } });
+    });
+
+    it("課題と小テストの取り組みを東京の日付で数え、ストリークは日別ログだけで数える", async () => {
+      const yesterday = now - 1;
+      const earlier = now - 30 * 86_400_000;
+      db.sqlite.exec(`
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('stage', 'ses', 'stage', 'ステージ', 1, 1);
+        insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+          values ('enrollment', 'ses', 'taken', 'stage', 'active', 1);
+        insert into sections (id, stage_id, title, created_at) values ('unit', 'stage', '単元', 1);
+        insert into lessons (id, section_id, title, type, created_at, updated_at)
+          values ('lesson', 'unit', 'レッスン', 'text', 1, 1);
+        insert into quizzes (id, lesson_id, created_at, updated_at) values ('quiz', 'lesson', 1, 1);
+        insert into quiz_attempts (id, tenant_id, quiz_id, user_id, score, max_score, passed, submitted_at)
+          values ('q1', 'ses', 'quiz', 'taken', 1, 1, 1, ${earlier}),
+                 ('q2', 'ses', 'quiz', 'taken', 1, 1, 1, ${yesterday});
+        insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+          values ('task', 'unit', '課題', 'basic', 'p', '[]', 10, 0, 'current', '{}', '{}');
+        insert into task_local_runs
+          (user_id, task_id, tenant_id, content_hash, last_outcome, first_run_at, last_run_at)
+          values ('taken', 'task', 'ses', 'current', 'failed', ${earlier}, ${yesterday});
+        insert into task_problem_results
+          (user_id, task_id, problem_id, content_hash, path, code, sha256, source, first_passed_at, updated_at)
+          values ('taken', 'task', 'q01', 'current', 'src/q01.ts', '', 'sha', 'tests', ${now}, ${now}),
+                 ('admin', 'task', 'q01', 'current', 'src/q01.ts', '', 'sha', 'manual', ${now}, ${now});
+        insert into submissions
+          (id, tenant_id, student_id, stage_title, assignment_title, code, submitted_at, status, review_source)
+          values ('legacy', 'ses', 'taken', '旧ステージ', '旧課題', '', ${yesterday}, 'passed', null),
+                 ('manual', 'ses', 'taken', '旧ステージ', '旧課題', '', ${yesterday}, 'passed', 'manual'),
+                 ('admin-self', 'ses', 'admin', '旧ステージ', '旧課題', '', 1, 'pending', null);
+      `);
+      expect(await json(await fetchAdmin(overview))).toMatchObject({
+        rows: [
+          { user_id: "admin", days: [], last_study_date: "1970-01-01", pending_reviews: 0 },
+          {
+            user_id: "taken",
+            days: [
+              { date: "2026-11-27", watched_sec: 0, completed_lessons: 0, events: 3 },
+              { date: "2026-11-28", watched_sec: 0, completed_lessons: 0, events: 1 },
+            ],
+            last_study_date: "2026-11-28",
+            streak_current: 0,
+            status: { kind: "ok" },
+          },
+        ],
+      });
+      expect(await json(await fetchAdmin(detail))).toMatchObject({
+        active_days_28: 2,
+        active_days_84: 3,
+        streak: { current: 0, longest: 0 },
+      });
+    });
+
+    it("一覧の問題結果は10人ずつ読み、旧版の照合に必要なコードだけを取得する", async () => {
+      const paths = ["q01", "q02", "q03", "q04"];
+      const files = Object.fromEntries(paths.map((id) => [`src/${id}.ts`, ""]));
+      const currentHashes = Object.fromEntries(paths.map((id) => [id, "a".repeat(64)]));
+      const oldHashes = { ...currentHashes, q04: "b".repeat(64) };
+      db.sqlite.exec(`
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('stage', 'ses', 'stage', 'ステージ', 1, 1);
+        insert into sections (id, stage_id, title, created_at) values ('unit', 'stage', '単元', 1);
+        insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+          values ('task', 'unit', '課題', 'basic', 'p', '[]', 10, 0, 'current', '{}', '{}');
+      `);
+      const revision = db.sqlite.prepare(`insert into task_revisions
+        (task_id, content_hash, definition, bundle, created_at, problem_hashes)
+        values ('task', ?, '{}', ?, 1, ?)`);
+      revision.run(
+        "current",
+        JSON.stringify({ files }),
+        JSON.stringify({ version: 2, hashes: currentHashes }),
+      );
+      revision.run(
+        "old",
+        JSON.stringify({ files }),
+        JSON.stringify({ version: 2, hashes: oldHashes }),
+      );
+      for (const id of paths) {
+        db.sqlite
+          .prepare(`insert into lessons
+          (id, section_id, title, type, created_at, updated_at, problem_task_id, problem_id)
+          values (?, 'unit', ?, 'text', 1, 1, 'task', ?)`)
+          .run(id, id, id);
+      }
+      const users = ["taken", ...Array.from({ length: 20 }, (_, i) => `learner-${i}`)];
+      for (const [i, userId] of users.entries()) {
+        if (userId !== "taken") {
+          db.sqlite
+            .prepare(`insert into profiles (id, tenant_id, role, display_name, email, created_at)
+            values (?, 'ses', 'student', ?, ?, ?)`)
+            .run(userId, userId, `${userId}@example.test`, i + 3);
+        }
+        db.sqlite
+          .prepare(`insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+          values (?, 'ses', ?, 'stage', 'active', 1)`)
+          .run(`e-${userId}`, userId);
+        for (const id of paths) {
+          const old = userId === "taken" && (id === "q01" || id === "q04");
+          db.sqlite
+            .prepare(`insert into task_problem_results
+            (user_id, task_id, problem_id, content_hash, path, code, sha256, first_passed_at, updated_at)
+            values (?, 'task', ?, ?, ?, ?, 'sha', 1, 1)`)
+            .run(
+              userId,
+              id,
+              old ? "old" : "current",
+              `src/${id}.ts`,
+              id === "q01" ? 'import "./q02";' : "",
+            );
+        }
+      }
+      const single = await loadCompletedProblemSteps(getDb(env), ["taken"]);
+      expect(single.map((row) => row.lessonId).sort()).toEqual(["q01", "q02", "q03"]);
+
+      const scopes: string[][] = [];
+      const codeReads: string[] = [];
+      const prepare = db.binding.prepare.bind(db.binding);
+      vi.spyOn(db.binding, "prepare").mockImplementation((sql) => {
+        const statement = prepare(sql);
+        const bind = statement.bind.bind(statement);
+        vi.spyOn(statement, "bind").mockImplementation((...args) => {
+          if (
+            sql.includes("from task_problem_results r") &&
+            sql.includes("scope.problem_task_id")
+          ) {
+            expect(sql).not.toContain("r.code");
+            scopes.push(JSON.parse(args[0] as string));
+          }
+          if (sql.includes("select r.rowid rowId, r.code")) {
+            const keys = JSON.parse(args[0] as string) as [number, string, string, string][];
+            expect(new Set(keys.map((key) => key[1])).size).toBeLessThanOrEqual(10);
+            codeReads.push(...keys.map((key) => key[3]));
+          }
+          return bind(...args);
+        });
+        return statement;
+      });
+      const response = await fetchAdmin(overview);
+      expect(response.status).toBe(200);
+      expect(scopes.map((ids) => ids.length)).toEqual([10, 10, 2]);
+      expect(scopes.flat()).toEqual(["admin", ...users]);
+      expect(codeReads).toEqual(["q01", "q02"]);
+      const { rows } = await json<{
+        rows: {
+          user_id: string;
+          level: { xp_total: number };
+          current_stage: { progress_percent: number } | null;
+        }[];
+      }>(response);
+      expect(rows).toHaveLength(22);
+      for (const row of rows.filter(({ user_id }) => user_id !== "admin")) {
+        expect(row.level.xp_total, row.user_id).toBe(row.user_id === "taken" ? 30 : 40);
+        expect(row.current_stage?.progress_percent, row.user_id).toBe(
+          row.user_id === "taken" ? 60 : 80,
+        );
+      }
+    });
+
+    it("一覧と詳細で学習状況を共有し、最新の通知と受講・課題の正本を返す", async () => {
+      db.sqlite.exec(`
+        insert into groups (id, name, created_at, updated_at) values ('group', '組', 1, 1);
+        insert into group_members (group_id, profile_id, joined_at) values ('group', 'taken', 1);
+        insert into auth_users (id, name, email, created_at, updated_at)
+          values ('taken', '別', 'taken@example.test', 1, 1);
+        insert into auth_sessions (id, user_id, token, expires_at, created_at, updated_at)
+          values ('session', 'taken', 'private-token', ${now + 1}, 20, 99),
+                 ('old-session', 'taken', 'old-token', ${now + 1}, 10, 100);
+        insert into auth_vscode_links (id, user_id, code_hash, expires_at, used_at, created_at)
+          values ('link', 'taken', 'private-code', ${now}, 30, 10),
+                 ('unused', 'taken', 'unused-code', ${now}, null, 40);
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('focus', 'ses', 'focus', 'フォーカス', 1, 1),
+                 ('recent', 'ses', 'recent', '直近', 1, 1),
+                 ('done', 'ses', 'done', '修了', 1, 1);
+        insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+          values ('e1', 'ses', 'taken', 'focus', 'active', 10),
+                 ('e2', 'ses', 'taken', 'recent', 'active', 20),
+                 ('e3', 'ses', 'taken', 'done', 'active', 30);
+        insert into certificates
+          (id, tenant_id, user_id, stage_id, cert_code, issued_at, recipient_name, stage_title, tenant_name)
+          values ('cert', 'ses', 'taken', 'done', 'cert-code', 50, '別', '修了', 'STELLA');
+        insert into learner_focus (user_id, tenant_id, active_stage_id, updated_at)
+          values ('taken', 'ses', 'focus', 1);
+        insert into sections (id, stage_id, title, created_at)
+          values ('unit', 'focus', '単元', 1), ('other-unit', 'recent', '別単元', 1);
+        insert into lessons (id, section_id, title, type, created_at, updated_at)
+          values ('lesson', 'unit', 'レッスン', 'text', 1, 1),
+                 ('other-lesson', 'other-unit', '別レッスン', 'text', 1, 1);
+        insert into lesson_progress (id, tenant_id, user_id, lesson_id, completed, updated_at)
+          values ('p1', 'ses', 'taken', 'lesson', 0, 10),
+                 ('p2', 'ses', 'taken', 'other-lesson', 1, 200);
+        insert into quizzes (id, lesson_id, created_at, updated_at)
+          values ('quiz', 'other-lesson', 1, 1);
+        insert into quiz_attempts (id, tenant_id, quiz_id, user_id, score, max_score, passed, submitted_at)
+          values ('q1', 'ses', 'quiz', 'taken', 1, 1, 1, 100),
+                 ('q2', 'ses', 'quiz', 'taken', 1, 1, 1, 150);
+        insert into discovery_materials (id, tenant_id, stage_id, title, created_at)
+          values ('material', 'ses', 'recent', '発見教材', 1);
+        insert into discovery_attempts
+          (id, tenant_id, user_id, material_id, score, max_score, percent, passed, submitted_at)
+          values ('d1', 'ses', 'taken', 'material', 1, 1, 100, 1, 100),
+                 ('d2', 'ses', 'taken', 'material', 1, 1, 100, 1, 150);
+        insert into tasks
+          (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, variant_of)
+          values ('task', 'unit', '課題', 'basic', 'p', '[]', 10, 0, 'new', '{}', '{}', null),
+                 ('variant', 'unit', '類題', 'basic', 'p', '[]', 10, 1, 'new', '{}', '{}', 'task'),
+                 ('stale', 'unit', '古い版', 'basic', 'p', '[]', 10, 2, 'new', '{}', '{}', null);
+        insert into task_progress (user_id, task_id, status, content_hash, updated_at)
+          values ('taken', 'task', 'passed', 'old', 80),
+                 ('taken', 'stale', 'local-passed', 'old', 80);
+        insert into task_local_runs
+          (user_id, task_id, tenant_id, content_hash, failure_streak, last_outcome, first_run_at, last_run_at)
+          values ('taken', 'stale', 'ses', 'new', 3, 'failed', 4, 7),
+                 ('taken', 'task', 'ses', 'old', 5, 'failed', 4, 7);
+        insert into task_help_opens
+          (tenant_id, user_id, task_id, item, level, content_hash, private_hash, opened_at)
+          values ('ses', 'taken', 'task', 'hint', 1, 'old', 'private', 40);
+        insert into study_activity
+          (id, tenant_id, user_id, date, watched_sec, completed_lessons, created_at, updated_at)
+          values ('today', 'ses', 'taken', '2026-11-28', 120, 0, 1, 1),
+                 ('yesterday', 'ses', 'taken', '2026-11-27', 0, 1, 1, 1),
+                 ('first', 'ses', 'taken', '2026-11-01', 10, 0, 1, 1),
+                 ('old', 'ses', 'taken', '2026-10-31', 10, 0, 1, 1),
+                 ('zero', 'ses', 'taken', '2026-11-26', 0, 0, 1, 1),
+                 ('future', 'ses', 'taken', '2026-11-29', 900, 0, 1, 1);
+        insert into submissions
+          (id, tenant_id, student_id, stage_title, assignment_title, code, submitted_at, task_id,
+           task_content_hash, status, verdict, ai_review_status)
+          values ('pass', 'ses', 'taken', 'フォーカス', '課題', 'SECRET_CODE', 50, 'task',
+                    'old', 'passed', 'pass', 'human'),
+                 ('legacy', 'ses', 'taken', '旧ステージ', '旧課題', '', 60, null, null, 'pending', null, null),
+                 ('escalated', 'ses', 'taken', '学習', '課題', '', 61, null, null, 'pending', null, 'escalated'),
+                 ('ai', 'ses', 'taken', '学習', '課題', '', 62, null, null, 'pending', null, 'queued'),
+                 ('replaced', 'ses', 'taken', '学習', '課題', '', 63, null, null, 'pending', null, 'superseded');
+        insert into notifications (id, user_id, tenant_id, type, title, body, payload, created_at)
+          values ('stumble-old', 'admin', 'ses', 'learner_stumble', '古い通知', '以前の本文',
+                    '{"learner_id":"taken","signal":"local-failures"}', ${now - 2}),
+                 ('stumble-latest', 'admin', 'ses', 'learner_stumble', '新しい通知', '最新の本文',
+                    '{"learner_id":"taken","signal":"local-failures"}', ${now - 1}),
+                 ('stumble-duplicate', 'taken', 'ses', 'learner_stumble', '新しい通知', '最新の本文',
+                    '{"learner_id":"taken","signal":"local-failures"}', ${now - 1}),
+                 ('stumble-expired', 'admin', 'ses', 'learner_stumble', '期間外', '期間外',
+                    '{"learner_id":"taken","signal":"idle"}', ${now - 14 * 86_400_000 - 1});
+        insert into mentor_memos
+          (id, tenant_id, learner_id, week_start, state, summary, next_attempt_at, created_at)
+          values ('memo1', 'ses', 'taken', '2026-11-09', 'ready', '前の週', 1, 1),
+                 ('memo2', 'ses', 'taken', '2026-11-16', 'ready', '最新のメモ', 2, 2);
+      `);
+
+      const list = await fetchAdmin(overview);
+      expect(list.status).toBe(200);
+      expect(await json(list)).toMatchObject({
+        rows: [
+          { user_id: "admin", pending_reviews: 0, stumble_signals: [] },
+          {
+            user_id: "taken",
+            level: { level: 3, xp_total: 270, xp_into_level: 20, xp_to_next_level: 200 },
+            current_stage: { stage_id: "focus", title: "フォーカス", progress_percent: 33 },
+            days: [
+              { date: "2026-11-01", watched_sec: 10, completed_lessons: 0, events: 0 },
+              { date: "2026-11-27", watched_sec: 0, completed_lessons: 1, events: 0 },
+              { date: "2026-11-28", watched_sec: 120, completed_lessons: 0, events: 0 },
+            ],
+            last_study_date: "2026-11-28",
+            streak_current: 2,
+            pending_reviews: 2,
+            stumble_signals: ["local-failures"],
+            status: { kind: "stumble" },
+          },
+        ],
+      });
+
+      const res = await fetchAdmin(detail);
+      expect(res.status).toBe(200);
+      const response = await json(res);
+      expect(response).toMatchObject({
+        profile: {
+          id: "taken",
+          display_name: "別",
+          role: "student",
+          groups: [{ id: "group", name: "組" }],
+          vscode_connected_at: new Date(30).toISOString(),
+          last_login_at: new Date(20).toISOString(),
+        },
+        level: {
+          xp: {
+            total: 270,
+            from_lessons: 10,
+            from_stages: 200,
+            from_quizzes: 30,
+            from_discoveries: 30,
+          },
+          level: { level: 3 },
+        },
+        streak: { current: 2, longest: 2 },
+        active_days_28: 3,
+        active_days_84: 4,
+        stages: [
+          { stage_id: "focus", status: "in_progress", progress_percent: 33 },
+          { stage_id: "recent", status: "in_progress", progress_percent: 100 },
+          { stage_id: "done", status: "completed", completed_at: new Date(50).toISOString() },
+        ],
+        current_stage: "focus",
+        current_stage_tasks: [
+          {
+            task_id: "task",
+            unit_title: "単元",
+            state: "passed",
+            assisted: true,
+            local_failure_streak: 0,
+          },
+          { task_id: "stale", state: "not-started", assisted: false, local_failure_streak: 3 },
+        ],
+        concerns: [
+          {
+            signal: "local-failures",
+            title: "新しい通知",
+            body: "最新の本文",
+            created_at: new Date(now - 1).toISOString(),
+          },
+        ],
+        mentor_memo: { id: "memo2", weekStart: "2026-11-16", summary: "最新のメモ" },
+        status: { kind: "stumble" },
+      });
+      expect(JSON.stringify(response)).not.toMatch(/SECRET_CODE|private-token|private-code/);
+
+      db.sqlite.exec("update stages set format = 2, status = 'published' where id = 'focus'");
+      const studentToken = await signAccessToken(SECRET, "taken", "taken@example.test");
+      const mine = await request(app, env, "/api/skill-profile/mine", { token: studentToken });
+      expect(mine.status).toBe(200);
+      const { skill_profile } = await json<{
+        skill_profile: { xp: unknown; level: unknown; generated_at: string };
+      }>(mine);
+      expect(response).toMatchObject({
+        level: {
+          ...skill_profile,
+          streak: { current: 2, longest: 2, today: "2026-11-28" },
+        },
+      });
+
+      const stageTasks = await request(app, env, "/api/tasks/for-stage/focus", {
+        token: studentToken,
+      });
+      expect(stageTasks.status).toBe(200);
+      const { tasks } = await json<{ tasks: { id: string; status: string }[] }>(stageTasks);
+      expect(response).toMatchObject({
+        current_stage_tasks: tasks.map(({ id, status }) => ({ task_id: id, state: status })),
+      });
+
+      db.sqlite.exec("update learner_focus set active_stage_id = 'done' where user_id = 'taken'");
+      expect(await json(await fetchAdmin(detail))).toMatchObject({
+        current_stage: "recent",
+        current_stage_tasks: [],
+      });
+
+      db.sqlite.exec("update task_help_opens set opened_at = 250 where user_id = 'taken'");
+      expect(await json(await fetchAdmin(detail))).toMatchObject({ current_stage: "focus" });
+    });
+  });
+
+  describe("GET /api/admin/users/:userId/activity-hours", () => {
+    const path = "/api/admin/users/taken/activity-hours";
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-11-27T15:00:00Z"));
+    });
+
+    it("受講者は参照できない", async () => {
+      const studentToken = await signAccessToken(SECRET, "taken", "taken@example.test");
+      const res = await request(app, env, path, { token: studentToken });
+      expect(res.status).toBe(403);
+    });
+
+    it("存在しないユーザーは 404", async () => {
+      const res = await request(app, env, "/api/admin/users/missing/activity-hours", {
+        token: await token(),
+      });
+      expect(res.status).toBe(404);
+    });
+
+    it.each(["", "8", "04", "12.0"])("weeks=%s は 400", async (weeks) => {
+      const res = await request(app, env, `${path}?weeks=${weeks}`, { token: await token() });
+      expect(res.status).toBe(400);
+    });
+
+    it.each([
+      [4, "2026-11-01"],
+      [26, "2026-05-31"],
+    ])("weeks=%s の空の集計を返す", async (weeks, from) => {
+      const res = await request(app, env, `${path}?weeks=${weeks}`, { token: await token() });
+      expect(res.status).toBe(200);
+      expect(await json(res)).toEqual({
+        weeks,
+        from,
+        to: "2026-11-28",
+        cells: [],
+        weekday_totals: Array(7).fill(0),
+        hour_totals: Array(24).fill(0),
+        active_days: 0,
+        midnight_days: 0,
+        hours_recorded_since: null,
+      });
+    });
+
+    it("管理者自身の時間帯ログと提出を集計する", async () => {
+      const at = Date.parse("2026-11-23T12:00:00Z");
+      db.sqlite.exec(`
+        insert into study_activity_hours
+          (id, tenant_id, user_id, date, hour, watched_sec, completed_lessons, created_at, updated_at)
+          values ('hour', 'ses', 'admin', '2026-11-23', 21, 300, 1, 1, 1);
+        insert into submissions
+          (id, tenant_id, student_id, stage_title, assignment_title, code, submitted_at)
+          values ('submit', 'ses', 'admin', 'ステージ', '課題', '', ${at});
+      `);
+      const res = await request(app, env, "/api/admin/users/admin/activity-hours", {
+        token: await token(),
+      });
+      expect(res.status).toBe(200);
+      expect(await json(res)).toMatchObject({
+        cells: [
+          { weekday: 0, hour: 21, watched_sec: 300, completed_lessons: 1, events: 1, score: 4 },
+        ],
+        active_days: 1,
+        midnight_days: 0,
+      });
+    });
+
+    it("全ソースを JST の曜日と時で合算し、活動日を重複なしで数える", async () => {
+      const monday = Date.parse("2026-11-22T15:00:00Z");
+      const firstDay = Date.parse("2026-09-05T15:00:00Z");
+      db.sqlite.exec(`
+        insert into stages (id, tenant_id, slug, title, created_at, updated_at)
+          values ('stage', 'ses', 'test-stage', 'ステージ', 1, 1);
+        insert into sections (id, stage_id, title, created_at) values ('unit', 'stage', '単元', 1);
+        insert into lessons (id, section_id, title, type, created_at, updated_at)
+          values ('lesson', 'unit', 'レッスン', 'quiz', 1, 1);
+        insert into quizzes (id, lesson_id, created_at, updated_at) values ('quiz', 'lesson', 1, 1);
+        insert into discovery_materials (id, tenant_id, stage_id, title, created_at)
+          values ('material', 'ses', 'stage', '教材', 1);
+        insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+          values ('task', 'unit', '課題', 'basic', 'p', '{}', 10, 0, 'hash', '{}', '{}');
+        insert into study_activity_hours
+          (id, tenant_id, user_id, date, hour, watched_sec, completed_lessons, created_at, updated_at)
+        values
+          ('a', 'ses', 'taken', '2026-11-23', 0, 100, 1, 1, 1),
+          ('b', 'ses', 'taken', '2026-11-16', 0, 150, 1, 1, 1),
+          ('zero', 'ses', 'taken', '2026-11-17', 1, 0, 0, 1, 1),
+          ('other', 'ses', 'admin', '2026-08-01', 0, 999, 9, 1, 1);
+        insert into quiz_attempts (id, tenant_id, quiz_id, user_id, score, max_score, passed, submitted_at)
+        values
+          ('monday', 'ses', 'quiz', 'taken', 1, 1, 1, ${monday}),
+          ('first', 'ses', 'quiz', 'taken', 1, 1, 1, ${firstDay}),
+          ('before', 'ses', 'quiz', 'taken', 1, 1, 1, ${firstDay - 1}),
+          ('other', 'ses', 'quiz', 'admin', 1, 1, 1, ${monday});
+        insert into discovery_attempts
+          (id, tenant_id, user_id, material_id, score, max_score, percent, passed, submitted_at)
+          values ('discovery', 'ses', 'taken', 'material', 1, 1, 100, 1, ${monday + 3 * 3_600_000});
+        insert into submissions
+          (id, tenant_id, student_id, stage_title, assignment_title, code, submitted_at, review_source)
+        values
+          ('submit', 'ses', 'taken', 'ステージ', '課題', '', ${Date.parse("2026-11-27T19:00:00Z")}, null),
+          ('after', 'ses', 'taken', 'ステージ', '課題', '', ${Date.parse("2026-11-28T15:00:00Z")}, null),
+          ('manual', 'ses', 'taken', 'ステージ', '課題', '', ${monday}, 'manual');
+        insert into task_problem_results
+          (user_id, task_id, problem_id, content_hash, path, code, sha256, source, first_passed_at, updated_at)
+        values
+          ('taken', 'task', 'q01', 'hash', 'src/q01.ts', '', 'sha', 'tests', ${firstDay}, ${Date.parse("2026-11-23T16:00:00Z")}),
+          ('taken', 'task', 'q02', 'hash', 'src/q02.ts', '', 'sha', 'manual', ${monday}, ${monday}),
+          ('taken', 'task', 'q03', 'hash', 'src/q03.ts', '', 'sha', 'tests', ${firstDay - 1}, ${firstDay - 1}),
+          ('taken', 'task', 'q04', 'hash', 'src/q04.ts', '', 'sha', 'tests', ${monday}, ${Date.parse("2026-11-28T15:00:00Z")}),
+          ('admin', 'task', 'q01', 'hash', 'src/q01.ts', '', 'sha', 'tests', ${monday}, ${monday});
+        insert into task_help_opens
+          (tenant_id, user_id, task_id, item, level, content_hash, private_hash, opened_at)
+          values ('ses', 'taken', 'task', 'hint', 1, 'hash', 'private', ${monday});
+      `);
+
+      const res = await request(app, env, path, { token: await token() });
+      expect(res.status).toBe(200);
+      expect(await json(res)).toEqual({
+        weeks: 12,
+        from: "2026-09-06",
+        to: "2026-11-28",
+        cells: [
+          { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 2, score: 7 },
+          { weekday: 0, hour: 3, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
+          { weekday: 1, hour: 1, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
+          { weekday: 5, hour: 4, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
+          { weekday: 6, hour: 0, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
+        ],
+        weekday_totals: [8, 1, 0, 0, 0, 1, 1],
+        hour_totals: [8, 1, 0, 1, 1, ...Array(19).fill(0)],
+        active_days: 5,
+        midnight_days: 4,
+        hours_recorded_since: "2026-08-01",
+      });
+    });
+  });
 
   it("招待前にログインした人のGoogle画像をプロフィールに保存し、ユーザー一覧に返す", async () => {
     const image = "https://lh3.googleusercontent.com/a/avatar";
@@ -492,6 +1126,12 @@ describe("受講者の削除 (POST /api/admin/users/delete、実 SQLite)", () =>
   });
 
   it("受講者を消すと提出・接続・認証が消え、監査の個人情報だけ外れる", async () => {
+    const activityHour = `INSERT INTO study_activity_hours
+      (id, tenant_id, user_id, date, hour, watched_sec, created_at, updated_at)
+      VALUES (?, 'ses', ?, '2026-11-28', 10, 300, 1, 1)`;
+    const countActivityHours = "SELECT count(*) AS n FROM study_activity_hours WHERE user_id = ?";
+    run(activityHour, "hour-learner", LEARNER);
+    run(activityHour, "hour-other", OTHER);
     const res = await remove({
       userId: LEARNER,
       confirmEmail: "  learner@example.com ",
@@ -503,6 +1143,8 @@ describe("受講者の削除 (POST /api/admin/users/delete、実 SQLite)", () =>
     });
 
     expect(countRows("SELECT count(*) AS n FROM profiles WHERE id = ?", LEARNER)).toBe(0);
+    expect(countRows(countActivityHours, LEARNER)).toBe(0);
+    expect(countRows(countActivityHours, OTHER)).toBe(1);
     expect(countRows("SELECT count(*) AS n FROM auth_users WHERE id = ?", LEARNER)).toBe(0);
     expect(countRows("SELECT count(*) AS n FROM auth_sessions WHERE user_id = ?", LEARNER)).toBe(0);
     expect(countRows("SELECT count(*) AS n FROM auth_accounts WHERE user_id = ?", LEARNER)).toBe(0);
