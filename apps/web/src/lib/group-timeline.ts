@@ -1,7 +1,11 @@
 import type { GroupTimelineEvent } from "@stella/shared/groups/types";
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 
-export function timelineEventText({ member, kind, stage, task }: GroupTimelineEvent): string {
+export function timelineEventText({ member, kind, goal, stage, task }: GroupTimelineEvent): string {
+  if (kind === "goal_achieved" && goal) {
+    return `グループで今週の目標「課題の合格 ${goal.target} 件」を達成しました 🎉`;
+  }
+  if (kind === "goal_achieved" || member === null) return "グループの週次目標を達成しました 🎉";
   const subject = `${member.name}さん${member.isMe ? " (あなた) " : ""}が`;
   switch (kind) {
     case "stage_start":

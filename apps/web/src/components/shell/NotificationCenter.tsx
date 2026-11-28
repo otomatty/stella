@@ -61,6 +61,7 @@ const TYPE_META: Record<NotificationType, { icon: typeof Bell; tone: string; lab
   lesson_comment_mention: { icon: MessageCircle, tone: "text-brand", label: "メンション" },
   stage_cleared: { icon: Sparkles, tone: "text-success", label: "ステージ完了" },
   group_reactions: { icon: Sticker, tone: "text-brand", label: "スタンプ" },
+  group_goal_achieved: { icon: Sparkles, tone: "text-success", label: "グループの目標" },
 };
 
 export const NotificationCenter = ({
@@ -174,7 +175,7 @@ export const NotificationCenter = ({
                       key={n.id}
                       onClick={() => {
                         if (!n.read) onMarkRead(n.id);
-                        if (n.type === "group_reactions") {
+                        if (n.type === "group_reactions" || n.type === "group_goal_achieved") {
                           const groupId = n.payload?.group_id;
                           void navigate(
                             typeof groupId === "string" && groupId

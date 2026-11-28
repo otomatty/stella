@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { GroupPeerProgress } from "@stella/shared/groups/types";
 import { AccessDeniedScreen } from "@/components/common/AccessDeniedScreen";
 import { GroupTimeline } from "@/components/learner/GroupTimeline";
+import { GroupWeeklyGoal } from "@/components/learner/GroupWeeklyGoal";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { RoleGuard } from "@/components/shell/RoleGuard";
 import { Badge } from "@/components/ui/badge";
@@ -50,6 +51,7 @@ function GroupProgressPage() {
         </header>
         {!unavailable && group ? (
           <div className="space-y-6" key={JSON.stringify([currentUserId, groupId])}>
+            {(group.shareProgress || group.shareActivity) && <GroupWeeklyGoal groupId={groupId} />}
             {group.shareProgress && group.shareActivity ? (
               <GroupTabs groupId={groupId} />
             ) : group.shareProgress ? (

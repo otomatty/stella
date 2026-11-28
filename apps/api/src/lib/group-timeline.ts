@@ -7,9 +7,9 @@ import type { Db } from "../db/client.js";
 import { evaluateSkillMapFor } from "../routes/skill-map.js";
 import { ApiError, type Caller } from "./authz.js";
 import { hasReflectionText } from "./group-reflections.js";
+import { groupTaskPasses } from "./group-task-passes.js";
 import { learnerOnly } from "./learner-scope.js";
 import { loadSkillMapSource } from "./skill-map-data.js";
-import { hasOnlyManualTaskPass } from "./task-pass-source.js";
 
 const PAGE_SIZE = 30;
 type TimelineGroup = GroupTimeline["group"];
@@ -23,7 +23,9 @@ interface EventIdentity {
 
 interface EventRow extends EventIdentity {
   at: number;
-  name: string;
+  name: string | null;
+  goalTarget: number | null;
+  goalCount: number | null;
   stageId: string | null;
   stageTitle: string | null;
   taskTitle: string | null;
@@ -134,13 +136,7 @@ function timelineEvents(
       from enrolled where completed_at >= joined_at
       union all
       select 'task_pass', t.id, m.id, tp.passed_at, s.id, s.title, t.title, s.visible
-      from members m
-      join task_progress tp on tp.user_id = m.id
-      join tasks t on t.id = tp.task_id and t.active = 1 and t.variant_of is null
-      join sections u on u.id = t.section_id
-      join published_stages s on s.id = u.stage_id
-      where tp.status in ('passed', 'ai-passed') and tp.passed_at >= m.joined_at
-        and not ${hasOnlyManualTaskPass(sql`tp.user_id`, sql`tp.task_id`)}
+      ${groupTaskPasses}
     ), visible_events(kind, ref, profileId, at, stageId, stageTitle, taskTitle) as (
       select kind, ref, profileId, at, stageId, stageTitle, taskTitle
       from milestones where visible
@@ -206,9 +202,16 @@ export async function loadGroupTimeline(
   const ids = await visibleStageIds(db, viewer);
   const rows = await db.all<EventRow>(sql`
     ${timelineEvents(group.id, viewer.id, ids)}
-    , page as (
-      select e.*, m.name from visible_events e
-      join members m on m.id = e.profileId
+    , all_events as (
+      select e.*, m.name, null goalTarget, null goalCount
+      from visible_events e join members m on m.id = e.profileId
+      union all
+      select 'goal_achieved', r.week_start, 'group', r.achieved_at, null, null, null,
+        null, r.target, r.count
+      from shared_group g join group_weekly_goal_results r on r.group_id = g.id
+      where r.achieved_at is not null
+    ), page as (
+      select * from all_events
       ${cursor ? sql`where at <= ${cursor.at}` : sql``}
       order by at desc, kind, ref, profileId
       limit ${PAGE_SIZE + 1} offset ${cursor?.count ?? 0}
@@ -236,19 +239,24 @@ export async function loadGroupTimeline(
         })
       : null;
 
-  const reactions = await eventReactions(db, group.id, viewer.id, page);
+  const memberEvents = page.filter((row) => row.kind !== "goal_achieved");
+  const reactions = await eventReactions(db, group.id, viewer.id, memberEvents);
   const handles = new Map(
     await Promise.all(
-      [...new Set(page.map((row) => row.profileId))].map(
+      [...new Set(memberEvents.map((row) => row.profileId))].map(
         async (id) => [id, await memberHandle(group.id, id)] as const,
       ),
     ),
   );
   const events: GroupTimelineEvent[] = page.map((row) => ({
-    key: `${row.kind}:${handles.get(row.profileId)}:${row.ref}`,
+    key: `${row.kind}:${row.kind === "goal_achieved" ? "group" : handles.get(row.profileId)}:${row.ref}`,
     kind: row.kind,
     date: toStudyDate(row.at),
-    member: { name: row.name, isMe: row.profileId === viewer.id },
+    member: row.name === null ? null : { name: row.name, isMe: row.profileId === viewer.id },
+    goal:
+      row.goalTarget === null || row.goalCount === null
+        ? null
+        : { weekStart: row.ref, target: row.goalTarget, count: row.goalCount },
     stage:
       row.stageId !== null && row.stageTitle !== null
         ? { id: row.stageId, title: row.stageTitle }

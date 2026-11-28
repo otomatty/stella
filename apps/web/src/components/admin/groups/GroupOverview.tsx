@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { GroupRequest, GroupSummary } from "@/lib/admin-groups-api";
+import { GroupWeeklyGoalAdmin } from "./GroupWeeklyGoalAdmin";
 
 const SHARE_DESCRIPTION =
   "オンにすると、このグループのメンバー同士で、表示名 (呼び名があれば呼び名)・修了したステージ・進捗の割合が見えます。";
@@ -224,6 +225,7 @@ export function GroupOverview({
             </div>
           );
         })}
+        <GroupWeeklyGoalAdmin key={group.id} request={request} />
         {group.kind === "admin" && (
           <Dialog
             open={dialog === "delete"}

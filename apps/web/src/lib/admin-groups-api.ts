@@ -1,3 +1,4 @@
+import type { AdminGroupWeeklyGoal } from "@stella/shared/groups/types";
 import { apiFetch, type ApiOptions } from "./api-client";
 import type { GroupStage } from "./admin-group-stages";
 
@@ -35,6 +36,20 @@ export type GroupRequest = <T>(suffix?: string, options?: ApiOptions) => Promise
 export function groupRequest(id: string): GroupRequest {
   return (suffix = "", options) =>
     apiFetch(`${ADMIN_GROUPS}/${encodeURIComponent(id)}${suffix}`, options);
+}
+
+export function getAdminGroupWeeklyGoal(
+  request: GroupRequest,
+  signal: AbortSignal,
+): Promise<AdminGroupWeeklyGoal> {
+  return request("/weekly-goal", { signal });
+}
+
+export function setAdminGroupWeeklyGoal(
+  request: GroupRequest,
+  target: number | null,
+): Promise<AdminGroupWeeklyGoal> {
+  return request("/weekly-goal", { method: "PUT", body: { target } });
 }
 
 export function setReflectionHidden(submissionId: string, hidden: boolean): Promise<{ ok: true }> {

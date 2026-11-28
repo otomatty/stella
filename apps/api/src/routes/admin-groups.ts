@@ -14,6 +14,7 @@ import type { Env } from "../env.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import { ApiError, errorResponse, getCaller, requireAdmin, type Caller } from "../lib/authz.js";
 import { loadGroupReflections } from "../lib/group-reflections.js";
+import { readAdminWeeklyGoal, setGroupWeeklyGoal } from "../lib/group-weekly-goals.js";
 import {
   createOrRenameGroup,
   deleteAdminGroup,
@@ -277,6 +278,28 @@ adminGroupsRoute.get(`${ROOT}/:id/progress`, async (c) => {
       cursor: c.req.query("cursor"),
     }),
   );
+});
+
+adminGroupsRoute.get(`${ROOT}/:id/weekly-goal`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  return c.json(await readAdminWeeklyGoal(db, group.id));
+});
+
+adminGroupsRoute.put(`${ROOT}/:id/weekly-goal`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  const { target } = await readBody(c);
+  if (
+    target !== null &&
+    (typeof target !== "number" || !Number.isInteger(target) || target < 1 || target > 1000)
+  ) {
+    throw new ApiError("目標は1〜1000の整数または null で指定してください", 400);
+  }
+  const now = new Date();
+  await setGroupWeeklyGoal(db, group.id, target, c.get("caller").id, now);
+  await auditGroup(c, "group_weekly_goal", group.id, { target });
+  return c.json(await readAdminWeeklyGoal(db, group.id, now));
 });
 
 adminGroupsRoute.get(`${ROOT}/:id/reflections`, async (c) => {

@@ -9,6 +9,7 @@ const event: GroupTimelineEvent = {
   member: { name: "ひかり", isMe: false },
   stage: { id: "stage", title: "HTML の基礎" },
   task: { id: "task", title: "見出しを作る" },
+  goal: null,
   reflection: null,
   reactions: [],
 };
@@ -27,6 +28,19 @@ describe("timelineEventText", () => {
     expect(
       timelineEventText({ ...event, kind: "stage_start", member: { name: "すばる", isMe: true } }),
     ).toBe("すばるさん (あなた) が「HTML の基礎」を始めました");
+  });
+
+  it("週次目標の達成では目標件数を表示する", () => {
+    expect(
+      timelineEventText({
+        ...event,
+        kind: "goal_achieved",
+        member: null,
+        goal: { weekStart: "2026-11-23", count: 21, target: 20 },
+        stage: null,
+        task: null,
+      }),
+    ).toBe("グループで今週の目標「課題の合格 20 件」を達成しました 🎉");
   });
 });
 

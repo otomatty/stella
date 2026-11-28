@@ -16,6 +16,7 @@ import {
   revokeTimelineReflection,
   updateTimelineReaction,
 } from "../lib/group-timeline.js";
+import { readLearnerWeeklyGoal } from "../lib/group-weekly-goals.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 import {
   isProblemTaskOverviewLesson,
@@ -283,6 +284,21 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
   const visibleIds = new Set(visible.map((stage) => stage.id));
   const hiddenIds = new Set([...publishedIds].filter((id) => !visibleIds.has(id)));
   return c.json(buildPeerProgress(rows, caller.id, visible, hiddenIds) satisfies GroupPeerProgress);
+});
+
+groupsRoute.get("/api/groups/:id/weekly-goal", async (c) => {
+  const { caller, db } = await getCaller(c);
+  const id = c.req.param("id");
+  const [group] = await db.all<{ id: string }>(sql`
+    select g.id from groups g
+    join group_members m on m.group_id = g.id
+    join profiles p on p.id = m.profile_id
+    where g.id = ${id} and m.profile_id = ${caller.id}
+      and (g.share_progress = 1 or g.share_activity = 1)
+      and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+  `);
+  if (!group) throw new ApiError("Not found", 404);
+  return c.json(await readLearnerWeeklyGoal(db, group.id));
 });
 
 groupsRoute.get("/api/groups/:id/timeline", async (c) => {

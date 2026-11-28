@@ -512,7 +512,8 @@ export type NotificationType =
   | "lesson_comment"
   | "lesson_comment_reply"
   | "lesson_comment_mention"
-  | "group_reactions";
+  | "group_reactions"
+  | "group_goal_achieved";
 
 /**
  * ユーザ個人宛のイベント通知。 本人のみ read/既読化できる。

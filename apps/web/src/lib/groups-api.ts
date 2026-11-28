@@ -3,6 +3,7 @@ import type {
   GroupTimeline,
   GroupTimelineEvent,
   LearnerGroup,
+  LearnerGroupWeeklyGoal,
 } from "@stella/shared/groups/types";
 import { apiFetch } from "./api-client";
 
@@ -15,6 +16,13 @@ export function getGroupPeers(groupId: string, signal: AbortSignal): Promise<Gro
   return apiFetch<GroupPeerProgress>(`/api/groups/${encodeURIComponent(groupId)}/peers`, {
     signal,
   });
+}
+
+export function getGroupWeeklyGoal(
+  groupId: string,
+  signal: AbortSignal,
+): Promise<LearnerGroupWeeklyGoal> {
+  return apiFetch(`/api/groups/${encodeURIComponent(groupId)}/weekly-goal`, { signal });
 }
 
 type ReactionResponse = { reactions: GroupTimelineEvent["reactions"] };

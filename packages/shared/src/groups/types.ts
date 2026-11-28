@@ -27,12 +27,31 @@ export interface GroupPeerProgress {
   }[];
 }
 
+export interface GroupWeeklyGoal {
+  weekStart: string;
+  target: number | null;
+  count: number;
+  achieved: boolean;
+}
+
+export type GroupWeeklyGoalResult = GroupWeeklyGoal & { target: number };
+
+export interface LearnerGroupWeeklyGoal extends GroupWeeklyGoal {
+  previous: GroupWeeklyGoalResult | null;
+}
+
+export interface AdminGroupWeeklyGoal extends GroupWeeklyGoal {
+  setThisWeek: boolean;
+  history: GroupWeeklyGoalResult[];
+}
+
 export interface GroupTimelineEvent {
   key: string;
-  kind: "stage_start" | "stage_clear" | "task_pass" | "ahead";
+  kind: "stage_start" | "stage_clear" | "task_pass" | "ahead" | "goal_achieved";
   /** 日本時間の日付 (YYYY-MM-DD)。 */
   date: string;
-  member: { name: string; isMe: boolean };
+  member: { name: string; isMe: boolean } | null;
+  goal: Pick<GroupWeeklyGoalResult, "weekStart" | "target" | "count"> | null;
   stage: { id: string; title: string } | null;
   task: { id: string; title: string } | null;
   reflection: string | null;

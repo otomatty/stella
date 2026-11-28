@@ -170,10 +170,13 @@ function TimelineRow({
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const pending = useRef(false);
-  const isMe = event.member.isMe;
+  const isGoal = event.kind === "goal_achieved";
+  const isMe = event.member?.isMe ?? false;
+  const showsReactions = event.member !== null && !isGoal;
+  const canReact = showsReactions && !isMe;
 
   async function toggleReaction(emoji: string) {
-    if (isMe || pending.current) return;
+    if (!canReact || pending.current) return;
     pending.current = true;
     setSending(true);
     setPickerOpen(false);
@@ -194,7 +197,14 @@ function TimelineRow({
   }
 
   return (
-    <li className="rounded-xl border border-border bg-card px-3 py-3">
+    <li
+      className={cn(
+        "rounded-xl border px-3 py-3",
+        isGoal
+          ? "border-success bg-success-soft font-semibold text-success"
+          : "border-border bg-card",
+      )}
+    >
       <p className="text-sm [overflow-wrap:anywhere]">{timelineEventText(event)}</p>
       {event.kind === "task_pass" && event.reflection && (
         <TimelineReflection
@@ -209,7 +219,7 @@ function TimelineRow({
           }
         />
       )}
-      {(!isMe || event.reactions.length > 0) && (
+      {showsReactions && (canReact || event.reactions.length > 0) && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {event.reactions.map((reaction) => (
             <ReactionChip
@@ -220,7 +230,7 @@ function TimelineRow({
               onToggle={() => void toggleReaction(reaction.emoji)}
             />
           ))}
-          {!isMe && (
+          {canReact && (
             <Popover
               open={pickerOpen}
               onOpenChange={(open) => setPickerOpen(open && !pending.current)}

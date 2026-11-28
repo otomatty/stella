@@ -1570,6 +1570,7 @@ export const notifications = sqliteTable("notifications", {
       "lesson_comment_reply",
       "lesson_comment_mention",
       "group_reactions",
+      "group_goal_achieved",
     ],
   }).notNull(),
   title: text("title").notNull().default(""),
@@ -2197,6 +2198,38 @@ export const groupStages = sqliteTable(
     primaryKey({ columns: [t.groupId, t.stageId] }),
     check("group_stages_exempt_check", sql`${t.exempt} IN (0, 1)`),
   ],
+);
+
+export const groupWeeklyGoals = sqliteTable(
+  "group_weekly_goals",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+    weekStart: text("week_start").notNull(),
+    target: integer("target"),
+    setBy: text("set_by").references(() => profiles.id, { onDelete: "set null" }),
+    createdAt: tsNow("created_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.groupId, t.weekStart] }),
+    check("group_weekly_goals_target_check", sql`${t.target} BETWEEN 1 AND 1000`),
+  ],
+);
+
+export const groupWeeklyGoalResults = sqliteTable(
+  "group_weekly_goal_results",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+    weekStart: text("week_start").notNull(),
+    target: integer("target").notNull(),
+    count: integer("count").notNull(),
+    achievedAt: ts("achieved_at"),
+    closedAt: ts("closed_at"),
+  },
+  (t) => [primaryKey({ columns: [t.groupId, t.weekStart] })],
 );
 
 export const groupActivityReactions = sqliteTable(
