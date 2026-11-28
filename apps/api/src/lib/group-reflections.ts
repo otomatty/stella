@@ -46,6 +46,7 @@ export async function loadGroupReflections(
     join group_stages gs on gs.group_id = m.group_id and gs.stage_id = u.stage_id
     join stages s on s.id = gs.stage_id
     where m.group_id = ${groupId} and x.share_reflection = 1
+      and x.submitted_at >= m.joined_at
       and ${learnerOnly(sql`p.id`)}
       and ${hasReflectionText(sql`x.explanation`)} ${before}
     order by x.submitted_at desc, x.id desc

@@ -23,6 +23,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
   const [progressVersion, setProgressVersion] = useState(0);
   const [stagesOpened, setStagesOpened] = useState(false);
   const [membersOpened, setMembersOpened] = useState(false);
+  const [reflectionsOpened, setReflectionsOpened] = useState(false);
   const back = (
     <Link
       className="inline-flex min-h-11 items-center underline underline-offset-2"
@@ -87,6 +88,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
           setTab(value);
           if (value === "members") setMembersOpened(true);
           if (value === "stages") setStagesOpened(true);
+          if (value === "reflections") setReflectionsOpened(true);
         }}
       >
         <TabsList aria-label="グループの設定と進捗" className="flex w-full">
@@ -169,8 +171,12 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
             <GroupProgress key={progressVersion} stages={stages} request={request} />
           )}
         </TabsContent>
-        <TabsContent value="reflections" className="min-w-0">
-          {tab === "reflections" && <GroupReflections key={groupId} request={request} />}
+        <TabsContent
+          value="reflections"
+          forceMount
+          className="min-w-0 data-[state=inactive]:hidden"
+        >
+          {reflectionsOpened && <GroupReflections key={groupId} request={request} />}
         </TabsContent>
       </Tabs>
     </div>

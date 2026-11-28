@@ -112,7 +112,8 @@ describe("節目の非表示設定 (hide_group_activity)", () => {
   });
 
   it.each([null, "true", 1])("真偽値でない値 (%j) を拒む", async (value) => {
+    expect((await write({ hide_group_activity: true })).status).toBe(200);
     expect((await write({ hide_group_activity: value })).status).toBe(400);
-    expect((await get()).profile.hide_group_activity).toBe(false);
+    expect((await get()).profile.hide_group_activity).toBe(true);
   });
 });

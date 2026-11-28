@@ -61,7 +61,6 @@ export function GroupTimeline({
         if (controller.signal.aborted) return;
         const status = err instanceof ApiClientError ? err.status : undefined;
         if (status === 401 || status === 403 || status === 404) {
-          setTimeline(null);
           setError("このグループは表示できません");
         } else {
           setError("タイムラインを読み込めませんでした");
@@ -135,7 +134,21 @@ export function GroupTimeline({
         ))}
       </TooltipProvider>
       {loading && <SkeletonRows rows={timeline ? 1 : 3} />}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="alert">{error}</p>
+          {!timeline && (
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-11"
+              onClick={() => void loadTimeline()}
+            >
+              再読み込み
+            </Button>
+          )}
+        </div>
+      )}
       {timeline?.nextCursor && (
         <Button
           type="button"

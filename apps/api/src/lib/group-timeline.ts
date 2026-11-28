@@ -8,6 +8,7 @@ import { evaluateSkillMapFor } from "../routes/skill-map.js";
 import { ApiError, type Caller } from "./authz.js";
 import { hasReflectionText } from "./group-reflections.js";
 import { groupTaskPasses } from "./group-task-passes.js";
+import { decodePosition, encodePosition } from "./integration-read.js";
 import { learnerOnly } from "./learner-scope.js";
 import { loadSkillMapSource } from "./skill-map-data.js";
 
@@ -32,37 +33,49 @@ interface EventRow extends EventIdentity {
   reflection: string | null;
 }
 
-interface Cursor {
+interface Cursor extends Pick<EventIdentity, "kind" | "ref"> {
   at: number;
   count: number;
+}
+
+const timelineKinds: ReadonlySet<string> = new Set<GroupTimelineEvent["kind"]>([
+  "stage_start",
+  "stage_clear",
+  "task_pass",
+  "ahead",
+  "goal_achieved",
+]);
+
+function isTimelineKind(value: unknown): value is GroupTimelineEvent["kind"] {
+  return typeof value === "string" && timelineKinds.has(value);
 }
 
 export function readTimelineCursor(value: string | undefined): Cursor | null {
   if (value === undefined) return null;
   try {
-    if (!/^[A-Za-z0-9_-]{1,100}$/.test(value)) throw new Error();
-    const raw: unknown = JSON.parse(atob(value.replaceAll("-", "+").replaceAll("_", "/")));
+    const raw = decodePosition(value);
     if (
       typeof raw === "object" &&
       raw !== null &&
       "at" in raw &&
       typeof raw.at === "number" &&
       Number.isSafeInteger(raw.at) &&
+      "kind" in raw &&
+      isTimelineKind(raw.kind) &&
+      "ref" in raw &&
+      typeof raw.ref === "string" &&
+      raw.ref.length > 0 &&
       "count" in raw &&
       typeof raw.count === "number" &&
       Number.isSafeInteger(raw.count) &&
       raw.count > 0
     ) {
-      return { at: raw.at, count: raw.count };
+      return { at: raw.at, kind: raw.kind, ref: raw.ref, count: raw.count };
     }
     throw new Error();
   } catch {
     throw new ApiError("カーソルが不正です", 400);
   }
-}
-
-function encodeCursor(cursor: Cursor): string {
-  return btoa(JSON.stringify(cursor)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
 export async function requireTimelineGroup(db: Db, groupId: string, viewerId: string) {
@@ -200,26 +213,41 @@ export async function loadGroupTimeline(
   cursor: Cursor | null,
 ): Promise<GroupTimeline> {
   const ids = await visibleStageIds(db, viewer);
+  // OFFSET は同じ時刻・種類・対象の節目だけに適用する。
+  const after = cursor
+    ? sql`where at < ${cursor.at} or (
+        at = ${cursor.at} and (
+          (kind, ref) > (${cursor.kind}, ${cursor.ref}) or (
+            (kind, ref) = (${cursor.kind}, ${cursor.ref}) and profileId >= (
+              select profileId from all_events
+              where at = ${cursor.at} and kind = ${cursor.kind} and ref = ${cursor.ref}
+              order by profileId limit 1 offset ${cursor.count}
+            )
+          )
+        )
+      )`
+    : sql``;
   const rows = await db.all<EventRow>(sql`
     ${timelineEvents(group.id, viewer.id, ids)}
     , all_events as (
-      select e.*, m.name, null goalTarget, null goalCount
+      select e.*, m.name, null goalTarget, null goalCount, m.joined_at
       from visible_events e join members m on m.id = e.profileId
       union all
       select 'goal_achieved', r.week_start, 'group', r.achieved_at, null, null, null,
-        null, r.target, r.count
+        null, r.target, r.count, null
       from shared_group g join group_weekly_goal_results r on r.group_id = g.id
       where r.achieved_at is not null
     ), page as (
       select * from all_events
-      ${cursor ? sql`where at <= ${cursor.at}` : sql``}
+      ${after}
       order by at desc, kind, ref, profileId
-      limit ${PAGE_SIZE + 1} offset ${cursor?.count ?? 0}
+      limit ${PAGE_SIZE + 1}
     )
     select e.*, case when e.kind = 'task_pass' then (
       select x.explanation from tasks t
       join submissions x on x.task_id = t.id and x.student_id = e.profileId
       where t.id = e.ref and x.share_reflection = 1 and x.reflection_hidden_at is null
+        and x.submitted_at >= e.joined_at
         and ${hasReflectionText(sql`x.explanation`)}
         and case when json_valid(t.definition)
           then coalesce(json_array_length(t.definition, '$.problems'), 0) = 0 else 0 end
@@ -229,14 +257,17 @@ export async function loadGroupTimeline(
   `);
   const page = rows.slice(0, PAGE_SIZE);
   const last = page.at(-1);
+  const samePosition = (row: Cursor | EventRow) =>
+    last !== undefined && row.at === last.at && row.kind === last.kind && row.ref === last.ref;
   const nextCursor =
     rows.length > PAGE_SIZE && last
-      ? encodeCursor({
+      ? encodePosition({
           at: last.at,
+          kind: last.kind,
+          ref: last.ref,
           count:
-            (cursor?.at === last.at ? cursor.count : 0) +
-            page.filter((row) => row.at === last.at).length,
-        })
+            (cursor && samePosition(cursor) ? cursor.count : 0) + page.filter(samePosition).length,
+        } satisfies Cursor)
       : null;
 
   const memberEvents = page.filter((row) => row.kind !== "goal_achieved");
@@ -332,12 +363,13 @@ export async function revokeTimelineReflection(
   const prefix = `task_pass:${handle}:`;
   if (!key.startsWith(prefix) || key.length === prefix.length) throw new ApiError("Not found", 404);
   const taskId = key.slice(prefix.length);
-  const ids = await visibleStageIds(db, viewer);
-  const [event] = await db.all<{ ref: string }>(sql`
-    ${timelineEvents(groupId, viewer.id, ids, viewer.id)}
-    select ref from visible_events where kind = 'task_pass' and ref = ${taskId} limit 1
+  const [submission] = await db.all<{ id: string }>(sql`
+    select x.id from group_members m
+    join submissions x on x.student_id = m.profile_id
+    where m.group_id = ${groupId} and m.profile_id = ${viewer.id} and x.task_id = ${taskId}
+    limit 1
   `);
-  if (!event) throw new ApiError("Not found", 404);
+  if (!submission) throw new ApiError("Not found", 404);
   await db.run(sql`
     update submissions set share_reflection = 0
     where student_id = ${viewer.id} and task_id = ${taskId} and share_reflection = 1

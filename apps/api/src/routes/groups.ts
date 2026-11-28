@@ -340,7 +340,6 @@ groupsRoute.on(["POST", "DELETE"], "/api/groups/:id/timeline/reactions", async (
 groupsRoute.delete("/api/groups/:id/timeline/reflection", async (c) => {
   const { caller, db } = await getCaller(c);
   if (caller.role !== "student") throw new ApiError("権限がありません", 403);
-  const group = await requireTimelineGroup(db, c.req.param("id"), caller.id);
   const query = c.req.query();
   const input: unknown = "key" in query ? query : await c.req.json().catch(() => null);
   if (
@@ -351,6 +350,6 @@ groupsRoute.delete("/api/groups/:id/timeline/reflection", async (c) => {
   )
     throw new ApiError("Not found", 404);
 
-  await revokeTimelineReflection(db, caller, group.id, input.key);
+  await revokeTimelineReflection(db, caller, c.req.param("id"), input.key);
   return c.json({ ok: true });
 });

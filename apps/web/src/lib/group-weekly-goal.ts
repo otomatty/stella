@@ -2,7 +2,7 @@ import { addStudyDays, studyDateWeekday } from "@stella/shared/study/activity";
 
 const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
 
-function formatWeekDate(date: string): string {
+export function formatWeekDate(date: string): string {
   const [, month, day] = date.split("-");
   return `${Number(month)}月${Number(day)}日 (${weekdays[studyDateWeekday(date)]})`;
 }

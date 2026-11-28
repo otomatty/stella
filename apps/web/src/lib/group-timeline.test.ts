@@ -30,17 +30,18 @@ describe("timelineEventText", () => {
     ).toBe("すばるさん (あなた) が「HTML の基礎」を始めました");
   });
 
-  it("週次目標の達成では目標件数を表示する", () => {
+  it("過去の週次目標の達成では週の開始日と目標件数を表示する", () => {
     expect(
       timelineEventText({
         ...event,
         kind: "goal_achieved",
+        date: "2026-11-29",
         member: null,
         goal: { weekStart: "2026-11-23", count: 21, target: 20 },
         stage: null,
         task: null,
       }),
-    ).toBe("グループで今週の目標「課題の合格 20 件」を達成しました 🎉");
+    ).toBe("グループで 11月23日 (月) からの週の目標「課題の合格 20 件」を達成しました 🎉");
   });
 });
 

@@ -1007,7 +1007,7 @@ describe("グループ API (実 SQLite)", () => {
       ]);
     });
 
-    it("本人はすべての提出の共有を取り消せ、ほかのグループからも消える", async () => {
+    it("本人は公開オフでもすべての提出の共有を取り消せ、ほかのグループからも消える", async () => {
       shareTimeline();
       await seedProgress();
       fixture.sqlite.exec(`
@@ -1029,6 +1029,7 @@ describe("グループ API (実 SQLite)", () => {
           .status,
       ).toBe(404);
       expect((await call(admin, url, "DELETE", { key: own.key })).status).toBe(403);
+      expect((await call(disabled, url, "DELETE", { key: own.key })).status).toBe(403);
       const another = `${LEARNER}/another/timeline`;
       expect(
         (await json<GroupTimeline>(await call(learner, another))).events.some(
@@ -1036,12 +1037,14 @@ describe("グループ API (実 SQLite)", () => {
         ),
       ).toBe(true);
 
+      fixture.sqlite.exec("update groups set share_activity = 0 where id = 'shared'");
       const removed = await call(learner, url, "DELETE", { key: own.key });
       expect(removed.status).toBe(200);
       expect(await removed.json()).toEqual({ ok: true });
       expect(
         (await call(learner, `${url}?${new URLSearchParams({ key: own.key })}`, "DELETE")).status,
       ).toBe(200);
+      shareTimeline();
       expect(
         (await readTimeline()).events.find((event) => event.key === own.key)?.reflection,
       ).toBeNull();
@@ -1057,14 +1060,18 @@ describe("グループ API (実 SQLite)", () => {
         { id: "later", share_reflection: 0 },
         { id: "peer", share_reflection: 1 },
       ]);
+      fixture.sqlite.exec(
+        "delete from group_members where group_id = 'shared' and profile_id = 'profile-me'",
+      );
+      expect((await call(learner, url, "DELETE", { key: own.key })).status).toBe(404);
     });
 
-    it("管理者は公開オフでも参加前の振り返りを含めて一覧し、隠す・戻す操作を監査する", async () => {
+    it("管理者は公開オフでも参加時刻以降の共有を一覧し、隠す・戻す操作を監査する", async () => {
       await seedProgress();
       fixture.sqlite.exec(`
         update task_progress set passed_at = 200;
         update group_members set joined_at = 50 where group_id = 'shared';
-        update group_members set joined_at = 130
+        update group_members set joined_at = 120
           where group_id = 'shared' and profile_id = 'profile-me';
       `);
       await insertReflection("moderate", {
@@ -1073,7 +1080,6 @@ describe("グループ API (実 SQLite)", () => {
       });
       await insertReflection("before-joining", {
         studentId: "profile-peer-a",
-        taskId: "task-two",
         submittedAt: new Date(49),
       });
       await insertReflection("non-member", { studentId: "profile-outside" });
@@ -1083,9 +1089,12 @@ describe("グループ API (実 SQLite)", () => {
       fixture.sqlite.exec(
         "update tasks set section_id = 'unshared-unit' where id = 'task-inactive'",
       );
-      await insertReflection("not-in-group", { taskId: "task-inactive" });
-      await insertReflection("blank", { explanation: "" });
-      await insertReflection("private", { shareReflection: false });
+      await insertReflection("not-in-group", {
+        taskId: "task-inactive",
+        submittedAt: new Date(130),
+      });
+      await insertReflection("blank", { explanation: "", submittedAt: new Date(130) });
+      await insertReflection("private", { shareReflection: false, submittedAt: new Date(130) });
       for (let i = 0; i < 30; i++) {
         await insertReflection(`peer-${String(i).padStart(2, "0")}`, {
           studentId: "profile-peer-a",
@@ -1115,11 +1124,18 @@ describe("グループ API (実 SQLite)", () => {
       expect(first.nextCursor).toBeTruthy();
       const next = await call(admin, `${url}?cursor=${first.nextCursor}`);
       expect(await json<GroupReflections>(next)).toMatchObject({
-        reflections: [{ submissionId: "peer-00" }, { submissionId: "before-joining" }],
+        reflections: [{ submissionId: "peer-00" }],
         nextCursor: null,
       });
 
       shareTimeline();
+      const peerPass = (await readTimeline()).events.find(
+        (event) =>
+          event.kind === "task_pass" &&
+          event.member?.name === "Amy" &&
+          event.task?.id === "task-one",
+      );
+      expect(peerPass).toMatchObject({ reflection: null });
       const ownPass = async () =>
         (await readTimeline()).events.find(
           (event) => event.member?.isMe && event.kind === "task_pass",
@@ -1291,11 +1307,54 @@ describe("グループ API (実 SQLite)", () => {
       expect(events.map((event) => event.member?.name)).toEqual(
         Array.from({ length: 61 }, (_, i) => `Roster ${String(i + 1).padStart(3, "0")}`),
       );
-      for (const cursor of ["", "%%%INVALID", btoa('{"at":1,"count":0}'), btoa("null")]) {
+      for (const cursor of [
+        "",
+        "%%%INVALID",
+        btoa('{"at":1,"count":1}'),
+        btoa('{"at":1,"kind":"unknown","ref":"stage-a","count":1}'),
+        btoa('{"at":1,"kind":"stage_start","ref":"","count":1}'),
+        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","count":0}'),
+        btoa("null"),
+      ]) {
         expect((await call(learner, `${path}?cursor=${encodeURIComponent(cursor)}`)).status).toBe(
           400,
         );
       }
+    });
+
+    it("取得済みの別の種類・対象の節目が非表示になっても、同時刻の続きが欠けない", async () => {
+      shareTimeline();
+      await seedProgress();
+      addRoster();
+      const at = Date.parse("2026-11-28T00:00:00Z");
+      fixture.sqlite.exec(`
+        update enrollments set enrolled_at = ${at} where stage_id = 'stage-a';
+        delete from enrollments where stage_id <> 'stage-a';
+        update task_progress set passed_at = null;
+        update task_progress set passed_at = ${at}
+          where user_id = 'profile-me' and task_id = 'task-one';
+        insert into task_progress (user_id, task_id, status, content_hash, passed_at, updated_at)
+        select id, 'task-two', 'passed', 'current', ${at}, ${at}
+        from profiles where id between 'roster-001' and 'roster-032';
+      `);
+      const first = await readTimeline();
+      expect(first.events.slice(0, 2).map(({ kind, task }) => [kind, task?.id])).toEqual([
+        ["stage_start", undefined],
+        ["task_pass", "task-one"],
+      ]);
+      expect(first.nextCursor).toBeTruthy();
+      const cursor = atob(first.nextCursor?.replaceAll("-", "+").replaceAll("_", "/") ?? "");
+      expect(JSON.parse(cursor)).toEqual({ at, kind: "task_pass", ref: "task-two", count: 28 });
+
+      fixture.sqlite.exec("update profiles set hide_group_activity = 1 where id = 'profile-me'");
+      const next = await readTimeline(`?cursor=${first.nextCursor}`);
+      expect(next.events.map((event) => event.member?.name)).toEqual([
+        "Roster 029",
+        "Roster 030",
+        "Roster 031",
+        "Roster 032",
+      ]);
+      expect(next.nextCursor).toBeNull();
     });
 
     it("一覧にある他の受講者の節目だけに押せる", async () => {
