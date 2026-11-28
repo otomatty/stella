@@ -4,6 +4,7 @@ import { isRevealOneAtATimeIsland, type SkillMapStage } from "@stella/shared/ski
 import { STUDY_TZ_OFFSET_MIN, toStudyDate } from "@stella/shared/study/activity";
 import { sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
+import { groupActivityReactions } from "../db/schema.js";
 import { evaluateSkillMapFor } from "../routes/skill-map.js";
 import { ApiError, type Caller } from "./authz.js";
 import { hasReflectionText } from "./group-reflections.js";
@@ -240,6 +241,7 @@ export async function loadGroupTimeline(
       select x.explanation from tasks t
       join submissions x on x.task_id = t.id and x.student_id = e.profileId
       where t.id = e.ref and x.share_reflection = 1 and x.reflection_hidden_at is null
+        and x.verdict = 'pass'
         and x.submitted_at >= e.joined_at
         and ${hasReflectionText(sql`x.explanation`)}
         and case when json_valid(t.definition)
@@ -326,20 +328,27 @@ export async function updateTimelineReaction(
       sql`delete from group_activity_reactions where ${ownReactions} and emoji = ${emoji}`,
     );
   } else {
-    // 上限の確認と INSERT を同じ文にまとめ、並行リクエストでも上限を守る。
-    await db.run(sql`
-      insert into group_activity_reactions
-        (group_id, kind, target_profile_id, ref, from_profile_id, emoji, created_at)
-      select ${groupId}, ${kind}, ${profileId}, ${ref}, ${viewer.id}, ${emoji}, ${Date.now()}
-      where (select count(*) from group_activity_reactions where ${ownReactions})
-        < ${MAX_REACTIONS_PER_EVENT_PER_USER}
-      on conflict do nothing
-    `);
+    // 押し済みの確認と追加を同じ batch で行い、成否を後続の集計に依存させない。
+    const [existing, inserted] = await db.batch([
+      db
+        .select({ emoji: groupActivityReactions.emoji })
+        .from(groupActivityReactions)
+        .where(sql`${ownReactions} and emoji = ${emoji}`),
+      db
+        .insert(groupActivityReactions)
+        .select(sql`
+          select ${groupId}, ${kind}, ${profileId}, ${ref}, ${viewer.id}, ${emoji}, ${Date.now()}
+          where (select count(*) from group_activity_reactions where ${ownReactions})
+            < ${MAX_REACTIONS_PER_EVENT_PER_USER}
+        `)
+        .onConflictDoNothing()
+        .returning({ emoji: groupActivityReactions.emoji }),
+    ]);
+    if (existing.length === 0 && inserted.length === 0)
+      throw new ApiError("1 つの節目に押せるスタンプは 10 種類までです", 409);
   }
   const summaries = await eventReactions(db, groupId, viewer.id, [event]);
   const reactions = summaries.get(JSON.stringify(eventIdentity(event)));
-  if (!remove && !reactions?.get(emoji)?.mine)
-    throw new ApiError("1 つの節目に押せるスタンプは 10 種類までです", 409);
   return [...(reactions?.values() ?? [])];
 }
 

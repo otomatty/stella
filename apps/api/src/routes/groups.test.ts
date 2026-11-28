@@ -24,6 +24,7 @@ import {
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import { runGroupWeeklyGoals } from "../lib/group-weekly-goals.js";
+import { encodePosition } from "../lib/integration-read.js";
 import { newIntegrationToken } from "../lib/integrations.js";
 import { json, mountTestApp, request, type RouteApp } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
@@ -873,6 +874,29 @@ describe("グループ API (実 SQLite)", () => {
       );
     });
 
+    it("週次目標を読む直前に公開がオフになると 404 を返す", async () => {
+      fixture.sqlite.exec(`
+        insert into group_weekly_goal_results (group_id, week_start, target, count)
+          values ('shared', '${previous}', 2, 1);
+      `);
+      const prepare = fixture.binding.prepare;
+      const spy = vi.spyOn(fixture.binding, "prepare").mockImplementation((query) => {
+        if (query.includes("group_weekly_goal_results")) {
+          fixture.sqlite.exec(
+            "update groups set share_progress = 0, share_activity = 0 where id = 'shared'",
+          );
+        }
+        return prepare(query);
+      });
+      try {
+        const res = await call(learner, learnerPath);
+        expect(res.status).toBe(404);
+        expect(await res.json()).toEqual({ error: "Not found" });
+      } finally {
+        spy.mockRestore();
+      }
+    });
+
     it("達成の節目は参加前でも並びに入り、スタンプ API では 404 になる", async () => {
       await seedProgress();
       const path = `${LEARNER}/shared/timeline`;
@@ -959,6 +983,7 @@ describe("グループ API (実 SQLite)", () => {
           assignmentTitle: "task-one",
           code: "",
           explanation: id,
+          verdict: "pass",
           shareReflection: true,
           submittedAt: new Date(100),
           ...options,
@@ -1005,6 +1030,22 @@ describe("グループ API (実 SQLite)", () => {
           reflection: original,
         },
       ]);
+    });
+
+    it("共有を選んだ提出が合格したときだけ、その振り返りを表示する", async () => {
+      shareTimeline();
+      await seedProgress();
+      fixture.sqlite.exec("update task_progress set passed_at = 200");
+      await insertReflection("shared-resubmit", { attempt: 1, verdict: "resubmit" });
+      await insertReflection("unshared-pass", { attempt: 2, shareReflection: false });
+      const ownPass = async () =>
+        (await readTimeline()).events.find(
+          (event) =>
+            event.kind === "task_pass" && event.member?.isMe && event.task?.id === "task-one",
+        );
+      expect(await ownPass()).toMatchObject({ reflection: null });
+      await insertReflection("shared-pass", { attempt: 3 });
+      expect(await ownPass()).toMatchObject({ reflection: "shared-pass" });
     });
 
     it("本人は公開オフでもすべての提出の共有を取り消せ、ほかのグループからも消える", async () => {
@@ -1099,6 +1140,7 @@ describe("グループ API (実 SQLite)", () => {
         await insertReflection(`peer-${String(i).padStart(2, "0")}`, {
           studentId: "profile-peer-a",
           taskId: "task-two",
+          verdict: "resubmit",
         });
       }
       const url = `${ADMIN}/shared/reflections`;
@@ -1106,6 +1148,10 @@ describe("グループ API (実 SQLite)", () => {
       expect((await call(learner, url)).status).toBe(403);
       expect((await call(learner, patch, "PATCH", { hidden: true })).status).toBe(403);
       expect((await call(admin, patch, "PATCH", { hidden: "true" })).status).toBe(400);
+      for (const id of ["missing", "private", "blank"]) {
+        const url = `/api/admin/submissions/${id}/reflection`;
+        expect((await call(admin, url, "PATCH", { hidden: true })).status).toBe(404);
+      }
       const result = await call(admin, url);
       expect(result.status).toBe(200);
       expect(result.headers.get("cache-control")).toBe("no-store");
@@ -1164,6 +1210,25 @@ describe("グループ API (実 SQLite)", () => {
         { action: "reflection_hide", target_id: "moderate", metadata: "{}" },
         { action: "reflection_unhide", target_id: "moderate", metadata: "{}" },
       ]);
+    });
+
+    it("監査ログを書けないと振り返りの表示設定も更新しない", async () => {
+      await seedProgress();
+      await insertReflection("moderate");
+      fixture.sqlite.exec(`
+        create trigger reject_reflection_audit before insert on audit_logs
+        when new.action = 'reflection_hide'
+        begin select raise(abort, 'audit insert failed'); end;
+      `);
+      const url = "/api/admin/submissions/moderate/reflection";
+      expect((await call(admin, url, "PATCH", { hidden: true })).status).toBe(500);
+      expect(
+        fixture.sqlite
+          .prepare(
+            "select reflection_hidden_at, reflection_hidden_by from submissions where id = 'moderate'",
+          )
+          .get(),
+      ).toEqual({ reflection_hidden_at: null, reflection_hidden_by: null });
     });
 
     it("グループに残ったメンバーが管理者に変わると共有された振り返りの一覧から外れる", async () => {
@@ -1307,20 +1372,26 @@ describe("グループ API (実 SQLite)", () => {
       expect(events.map((event) => event.member?.name)).toEqual(
         Array.from({ length: 61 }, (_, i) => `Roster ${String(i + 1).padStart(3, "0")}`),
       );
-      for (const cursor of [
-        "",
-        "%%%INVALID",
-        btoa('{"at":1,"count":1}'),
-        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","count":1}'),
-        btoa('{"at":1,"kind":"unknown","ref":"stage-a","memberRow":1}'),
-        btoa('{"at":1,"kind":"stage_start","ref":"","memberRow":1}'),
-        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","memberRow":0}'),
-        btoa('{"at":1,"kind":"stage_start","ref":"stage-a","memberRow":1.5}'),
-        btoa("null"),
-      ]) {
+      for (const cursor of ["", "%%%INVALID"]) {
         expect((await call(learner, `${path}?cursor=${encodeURIComponent(cursor)}`)).status).toBe(
           400,
         );
+      }
+      const valid = { at: 1, kind: "stage_start", ref: "stage-a", memberRow: 1 };
+      expect((await call(learner, `${path}?cursor=${encodePosition(valid)}`)).status).toBe(200);
+      for (const position of [
+        { at: 1, count: 1 },
+        { at: 1, kind: "stage_start", ref: "stage-a", count: 1 },
+        { ...valid, count: 1 },
+        { ...valid, unexpected: true },
+        { ...valid, kind: "unknown" },
+        { ...valid, ref: "" },
+        { ...valid, memberRow: 0 },
+        { ...valid, memberRow: 1.5 },
+        null,
+      ]) {
+        const res = await call(learner, `${path}?cursor=${encodePosition(position)}`);
+        expect(res.status, JSON.stringify(position)).toBe(400);
       }
     });
 
@@ -1467,6 +1538,41 @@ describe("グループ API (実 SQLite)", () => {
         (await readTimeline()).events[0]?.reactions.some((reaction) => reaction.emoji === "👏"),
       ).toBe(false);
     });
+
+    it.each([false, true])(
+      "集計前にスタンプが外れても追加は成功する (押し済み: %s)",
+      async (existing) => {
+        shareTimeline();
+        await seedStages();
+        await getDb(env)
+          .insert(enrollments)
+          .values({ userId: "profile-peer-a", stageId: "stage-a" });
+        const event = (await readTimeline()).events[0];
+        if (!event) throw new Error("Expected peer start");
+        if (existing) expect((await stamp(event.key, "👏")).status).toBe(200);
+
+        const prepare = fixture.binding.prepare;
+        let removed = 0;
+        const spy = vi.spyOn(fixture.binding, "prepare").mockImplementation((query) => {
+          if (query.includes("select r.kind, r.ref, r.target_profile_id profileId")) {
+            removed = Number(
+              fixture.sqlite
+                .prepare("delete from group_activity_reactions where emoji = ?")
+                .run("👏").changes,
+            );
+          }
+          return prepare(query);
+        });
+        try {
+          const res = await stamp(event.key, "👏");
+          expect(removed).toBe(1);
+          expect(res.status).toBe(200);
+          expect(await res.json()).toEqual({ reactions: [] });
+        } finally {
+          spy.mockRestore();
+        }
+      },
+    );
   });
 
   it("管理 API の全操作を管理者に限定する", async () => {

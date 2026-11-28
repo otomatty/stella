@@ -288,17 +288,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
 
 groupsRoute.get("/api/groups/:id/weekly-goal", async (c) => {
   const { caller, db } = await getCaller(c);
-  const id = c.req.param("id");
-  const [group] = await db.all<{ id: string }>(sql`
-    select g.id from groups g
-    join group_members m on m.group_id = g.id
-    join profiles p on p.id = m.profile_id
-    where g.id = ${id} and m.profile_id = ${caller.id}
-      and (g.share_progress = 1 or g.share_activity = 1)
-      and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
-  `);
-  if (!group) throw new ApiError("Not found", 404);
-  return c.json(await readLearnerWeeklyGoal(db, group.id));
+  return c.json(await readLearnerWeeklyGoal(db, c.req.param("id"), caller.id));
 });
 
 groupsRoute.get("/api/groups/:id/timeline", async (c) => {

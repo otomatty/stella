@@ -9,6 +9,7 @@ import { studyWeekStart } from "@stella/shared/study/pace";
 import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { groupWeeklyGoalResults, groupWeeklyGoals, notifications } from "../db/schema.js";
+import { ApiError } from "./authz.js";
 import { groupTaskPasses } from "./group-task-passes.js";
 import { learnerOnly } from "./learner-scope.js";
 
@@ -49,13 +50,15 @@ function asResult(row: ResultRow): GroupWeeklyGoalResult {
   return { ...row, achieved: row.achieved === 1 };
 }
 
-async function readCurrentGoal(db: Db, groupId: string, week: string) {
-  const [row] = await db.all<{
-    target: number | null;
-    count: number;
-    achieved: 0 | 1;
-    setThisWeek: 0 | 1;
-  }>(sql`
+type CurrentGoalRow = {
+  target: number | null;
+  count: number;
+  achieved: 0 | 1;
+  setThisWeek: 0 | 1;
+};
+
+function currentGoalQuery(groupId: string, week: string) {
+  return sql`
     with goal as (select ${effectiveTarget(sql`${groupId}`, week)} target)
     select goal.target,
       case when goal.target is null then 0
@@ -66,12 +69,20 @@ async function readCurrentGoal(db: Db, groupId: string, week: string) {
         and week_start = ${week}) setThisWeek
     from goal left join group_weekly_goal_results r
       on r.group_id = ${groupId} and r.week_start = ${week}
-  `);
+  `;
+}
+
+function currentGoalAchieved(row: CurrentGoalRow) {
+  return row.achieved === 1 || (row.target !== null && row.count >= row.target);
+}
+
+async function readCurrentGoal(db: Db, groupId: string, week: string) {
+  const [row] = await db.all<CurrentGoalRow>(currentGoalQuery(groupId, week));
   return {
     weekStart: week,
     target: row.target,
     count: row.count,
-    achieved: row.achieved === 1 || (row.target !== null && row.count >= row.target),
+    achieved: currentGoalAchieved(row),
     setThisWeek: row.setThisWeek === 1,
   };
 }
@@ -79,17 +90,44 @@ async function readCurrentGoal(db: Db, groupId: string, week: string) {
 export async function readLearnerWeeklyGoal(
   db: Db,
   groupId: string,
+  viewerId: string,
   now = new Date(),
 ): Promise<LearnerGroupWeeklyGoal> {
   const { current, previous } = weeksAt(now);
-  const [{ weekStart, target, count, achieved }, [result]] = await Promise.all([
-    readCurrentGoal(db, groupId, current),
-    db.all<ResultRow>(sql`
-      select week_start weekStart, target, count, achieved_at is not null achieved
-      from group_weekly_goal_results where group_id = ${groupId} and week_start = ${previous}
-    `),
-  ]);
-  return { weekStart, target, count, achieved, previous: result ? asResult(result) : null };
+  const [row] = await db.all<
+    CurrentGoalRow & {
+      previousTarget: number | null;
+      previousCount: number;
+      previousAchieved: 0 | 1;
+    }
+  >(sql`
+    select goal.*, r.target previousTarget, coalesce(r.count, 0) previousCount,
+      r.achieved_at is not null previousAchieved
+    from groups g
+    join group_members m on m.group_id = g.id
+    join profiles p on p.id = m.profile_id
+    cross join (${currentGoalQuery(groupId, current)}) goal
+    left join group_weekly_goal_results r on r.group_id = g.id and r.week_start = ${previous}
+    where g.id = ${groupId} and m.profile_id = ${viewerId}
+      and (g.share_progress = 1 or g.share_activity = 1)
+      and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+  `);
+  if (!row) throw new ApiError("Not found", 404);
+  return {
+    weekStart: current,
+    target: row.target,
+    count: row.count,
+    achieved: currentGoalAchieved(row),
+    previous:
+      row.previousTarget === null
+        ? null
+        : {
+            weekStart: previous,
+            target: row.previousTarget,
+            count: row.previousCount,
+            achieved: row.previousAchieved === 1,
+          },
+  };
 }
 
 export async function readAdminWeeklyGoal(
