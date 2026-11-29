@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-shorthand-property-names]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-shorthand-property-names, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-object-object-literal]
 id: 1-1-4
 title: 名前が同じなら省略して書く
 takeaway: "プロパティ名と変数名が同じなら、名前を 1 回だけ書けます。"

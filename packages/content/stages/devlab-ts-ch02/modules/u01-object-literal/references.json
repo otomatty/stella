@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u01-object-literal@3",
-  "contentHash": "75472234549e98055c40f0be725e89e8c46502aae08ed814bdd02c5e1d750a63",
+  "contentHash": "18c03071fcabb2eb7682ecb4a1df2c0f7831da92c8862d3eb6a6f1f8fea61dd4",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -43,8 +43,12 @@
     },
     {
       "contentId": "l1-object-literal/t4-shorthand/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-shorthand-property-names"],
-      "usedFor": "「名前が同じなら省略して書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
+      ],
+      "usedFor": "「名前が同じなら省略して書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
