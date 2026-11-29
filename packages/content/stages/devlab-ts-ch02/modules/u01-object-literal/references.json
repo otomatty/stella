@@ -1,9 +1,94 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u01-object-literal@3",
-  "contentHash": "7a0e20cf21383df4ec7c0c1621999ebc5025d6cea6bf05eaa25d96ee9c2ce17b",
+  "unitId": "devlab-ts-ch02/u01-object-literal@4",
+  "contentHash": "08616f1266909fa84f68956e2a92284cac1c4ca4bda59e0667427edcc60df709",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-object-literal/t1-object-values/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects"
+      ],
+      "usedFor": "「オブジェクトで値をまとめる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-object-literal/t2-object-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-functions-function-parameters"
+      ],
+      "usedFor": "「オブジェクトの型を引数に書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-object-literal/t3-return-object/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
+      "usedFor": "「オブジェクトを作って返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-object-literal/t4-shorthand/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
+      ],
+      "usedFor": "「名前が同じなら省略して書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-object-literal/t5-type-alias/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-type-alias",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
+      "usedFor": "「型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-object-literal/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-values-types-variables-type-alias"
+      ],
+      "usedFor": "オブジェクトの値と型、省略記法、型エイリアスの背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-object-literal/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-values-types-variables-type-alias"
+      ],
+      "usedFor": "オブジェクトの値と型、省略記法、型エイリアスを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",

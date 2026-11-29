@@ -1207,6 +1207,28 @@ describe("schema 2 のレッスン型", () => {
       );
   });
 
+  it.each([
+    ["オブジェクトの型", "オブジェクトのかた", true],
+    ["権限モード", "けんげんもーど", true],
+    ["かな", "カナ", true],
+    ["any", "エニー", true],
+    ["オブジェクトの型", "かた", false],
+    ["権限モード", "けんげんもど", false],
+    ["かな", "べつ", false],
+    ["型の", "の", false],
+  ] as const)("用語 %s のかなと読みの一致を検査する", (text, ruby, valid) => {
+    const storyboard = lesson();
+    Object.assign(storyboard.scenes[0].beats[0], { term: { text, ruby } });
+    const result = parseStoryboard(storyboard);
+    if (valid) expect(result.storyboard).toEqual(storyboard);
+    else
+      expect(result.issues).toContainEqual({
+        level: "error",
+        path: "scenes[0].beats[0].term.ruby",
+        message: "読みが用語のかなの部分と合いません (例: オブジェクトの型 → オブジェクトのかた)",
+      });
+  });
+
   it("term を schema 1 では拒み、schema 2 では3種類の場面で動きに数える", () => {
     fails((s) => {
       s.scenes[0].beats[0].term = { text: "値" };

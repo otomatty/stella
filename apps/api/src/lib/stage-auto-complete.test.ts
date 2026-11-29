@@ -191,6 +191,79 @@ describe("computeUserStageCompletions", () => {
       cert_code: null,
     });
   });
+  it("新形式は通常課題がすべて合格するまで修了せず、課題のないステージは 0 件として扱う", async () => {
+    for (const id of ["with-tasks", "without-tasks"]) {
+      await db.insert(stages).values({
+        id,
+        slug: id,
+        title: id,
+        format: 2,
+        ...ALL_REQUIRED,
+      });
+      await db.insert(sections).values({ id: `section-${id}`, stageId: id, title: "単元" });
+      await db.insert(lessons).values({
+        id: `lesson-${id}`,
+        sectionId: `section-${id}`,
+        title: "まとめ",
+        type: "text",
+      });
+      await db.insert(lessonProgress).values({
+        userId: "learner",
+        lessonId: `lesson-${id}`,
+        completed: true,
+      });
+    }
+    for (const [id, status] of [
+      ["passed-task", "passed"],
+      ["pending-task", "local-passed"],
+    ] as const) {
+      await db.insert(tasks).values({
+        id,
+        sectionId: "section-with-tasks",
+        title: id,
+        kind: "practice",
+        pattern: "p",
+        estimatedMinutes: 1,
+        order: 0,
+        contentHash: "h",
+        definition: "{}",
+        bundle: "{}",
+      });
+      await db
+        .insert(taskProgress)
+        .values({ userId: "learner", taskId: id, status, contentHash: "h" });
+    }
+    const stageRows = await db.select().from(stages);
+    const before = await computeUserStageCompletions(db, "learner", stageRows);
+    expect(before.find((row) => row.stage_id === "with-tasks")).toMatchObject({
+      total_assignments: 2,
+      passed_assignments: 1,
+      met: false,
+    });
+    expect(before.find((row) => row.stage_id === "without-tasks")).toMatchObject({
+      total_assignments: 0,
+      passed_assignments: 0,
+      met: true,
+    });
+    await db
+      .insert(taskProgress)
+      .values({
+        userId: "learner",
+        taskId: "pending-task",
+        status: "ai-passed",
+        contentHash: "h",
+      })
+      .onConflictDoUpdate({
+        target: [taskProgress.userId, taskProgress.taskId],
+        set: { status: "ai-passed" },
+      });
+    const after = await computeUserStageCompletions(db, "learner", stageRows);
+    expect(after.find((row) => row.stage_id === "with-tasks")).toMatchObject({
+      total_assignments: 2,
+      passed_assignments: 2,
+      met: true,
+    });
+  });
   it("対象ステージがなければ空配列", async () => {
     expect(await computeUserStageCompletions(db, "learner", [])).toEqual([]);
   });

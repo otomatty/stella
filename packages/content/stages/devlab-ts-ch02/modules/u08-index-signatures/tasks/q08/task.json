@@ -16,87 +16,108 @@
   "problems": [
     {
       "id": "q08-01-score-of",
-      "title": "scores から name の点数を返す"
+      "title": "scores から name の点数を返す",
+      "after": "8-1-2"
     },
     {
       "id": "q08-02-has-key",
-      "title": "key があれば true"
+      "title": "key があれば true",
+      "after": "8-1-2"
     },
     {
       "id": "q08-03-set-score",
-      "title": "name の点数を score にした、新しいオブジェクトを返す"
+      "title": "name の点数を score にした、新しいオブジェクトを返す",
+      "after": "8-1-3"
     },
     {
       "id": "q08-04-key-count",
-      "title": "キーの数を返す"
+      "title": "キーの数を返す",
+      "after": "8-2-1"
     },
     {
       "id": "q08-05-sum-values",
-      "title": "値の合計を返す"
+      "title": "値の合計を返す",
+      "after": "8-2-2"
     },
     {
       "id": "q08-06-increment",
-      "title": "key の値を1増やした、新しいオブジェクトを返す"
+      "title": "key の値を1増やした、新しいオブジェクトを返す",
+      "after": "8-2-2"
     },
     {
       "id": "q08-07-count-words",
-      "title": "単語ごとに、出てきた回数を数える"
+      "title": "単語ごとに、出てきた回数を数える",
+      "after": "8-2-3"
     },
     {
       "id": "q08-08-count-chars",
-      "title": "文字ごとに、出てきた回数を数える"
+      "title": "文字ごとに、出てきた回数を数える",
+      "after": "8-2-3"
     },
     {
       "id": "q08-09-keys-of",
-      "title": "キーを並べた配列を返す"
+      "title": "キーを並べた配列を返す",
+      "after": "8-2-3"
     },
     {
       "id": "q08-10-top-key",
-      "title": "値がいちばん大きいキーを返す"
+      "title": "値がいちばん大きいキーを返す",
+      "after": "8-2-5"
     },
     {
       "id": "q08-11-invert",
-      "title": "キーと値を入れ替えたオブジェクトを返す"
+      "title": "キーと値を入れ替えたオブジェクトを返す",
+      "after": "8-2-5"
     },
     {
       "id": "q08-12-pick-keys",
-      "title": "keys に含まれるキーだけを取り出した、新しいオブジェクトを返す"
+      "title": "keys に含まれるキーだけを取り出した、新しいオブジェクトを返す",
+      "after": "8-2-5"
     },
     {
       "id": "q08-13-remove-key",
-      "title": "key を除いた、新しいオブジェクトを返す"
+      "title": "key を除いた、新しいオブジェクトを返す",
+      "after": "8-2-5"
     },
     {
       "id": "q08-14-merge-counts",
-      "title": "2つの集計を合わせる"
+      "title": "2つの集計を合わせる",
+      "after": "8-2-5"
     },
     {
       "id": "q08-15-group-by-length",
-      "title": "単語を文字数ごとにまとめる"
+      "title": "単語を文字数ごとにまとめる",
+      "after": "8-3-1"
     },
     {
       "id": "q08-16-price-of",
-      "title": "価格表から item の価格を返す"
+      "title": "価格表から item の価格を返す",
+      "after": "8-3-1"
     },
     {
       "id": "q08-17-order-total",
-      "title": "価格表 prices と注文 orderから合計金額を返す"
+      "title": "価格表 prices と注文 orderから合計金額を返す",
+      "after": "8-3-1"
     },
     {
       "id": "q08-18-filter-at-least",
-      "title": "値が min 以上のキーだけを残した、新しいオブジェクトを返す"
+      "title": "値が min 以上のキーだけを残した、新しいオブジェクトを返す",
+      "after": "8-3-1"
     },
     {
       "id": "q08-19-entries-text",
-      "title": "「キー=値」を「, 」でつないだ文字列にする"
+      "title": "「キー=値」を「, 」でつないだ文字列にする",
+      "after": "8-3-2"
     },
     {
       "id": "q08-20-lookup-or",
-      "title": "key の値を返す"
+      "title": "key の値を返す",
+      "after": "8-3-2"
     },
     {
       "id": "q08-inventory",
-      "title": "在庫の集計（総合問題）"
+      "title": "在庫の集計（総合問題）",
+      "after": "8-3-3"
     }
   ],
   "submit": {

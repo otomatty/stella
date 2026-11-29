@@ -8,7 +8,50 @@ import {
   type Board,
   type Scene,
 } from "../../src/video-storyboard.js";
+import { markFontSize } from "./scene-code-html.js";
 import { sceneHtml, type ScenePageWindow } from "./scene-html.js";
+
+describe("行の印の文字サイズ", () => {
+  it.each([51, 54, 60])("行の高さが %i px なら従来の 34px を保つ", (lineHeight) => {
+    expect(markFontSize(lineHeight)).toBe(34);
+  });
+
+  it.each([
+    [50, 33],
+    [45, 30],
+    [30, 20],
+  ])("行の高さが %i px なら %i px に縮める", (lineHeight, size) => {
+    expect(markFontSize(lineHeight)).toBe(size);
+  });
+
+  it.each([
+    { length: 15, rows: 1, lineHeight: 54, size: 34 },
+    { length: 15, rows: 7, lineHeight: 45, size: 30 },
+    { length: 75, rows: 1, lineHeight: 30, size: 20 },
+  ])("生成する .mark に $size px / $lineHeight px を使う", ({ length, rows, lineHeight, size }) => {
+    const scene: CodeScene = {
+      kind: "code",
+      id: "marks",
+      title: "行の印",
+      code: Array.from({ length: rows }, () => `// ${"x".repeat(length - 3)}`),
+      panel: { kind: "values", items: ["value"] },
+      beats: [{ say: "印を見ます。", type: [0], mark: [{ line: 0, kind: "cross" }] }],
+    };
+    const html = sceneHtml({
+      schema: 2,
+      scene,
+      state: codeSceneState(scene),
+      board: { cols: 1, rows: 1, nodes: [] },
+      timing: sceneTimelines([scene], [[3]], undefined, 2)[0],
+      index: 0,
+      total: 1,
+    });
+    expect(html).toContain(`.line{height:${lineHeight}px;`);
+    expect(html).toContain(
+      `.mark{position:absolute;right:0;top:0;font:700 ${size}px/${lineHeight}px sans-serif}`,
+    );
+  });
+});
 
 it.each(["none", "values", "calls", "numberLine"] as const)(
   "schema 2 は役割なしのコードと %s パネルを検査して描ける",
@@ -1617,16 +1660,26 @@ it.each([1, 2] as const)("schema %i の下線・行の強調・丸い番号・�
       Number(match[1]),
     );
   await window.__setTime(timing.beats[0].start);
-  expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
+  expect(opacities()).toEqual([1, 1]);
   expect(numbered).toBe(schema === 1);
   expect(bubble).toBe("");
+  await window.__setTime(timing.beats[0].start + 0.15);
+  expect(opacities()[1]).toBeCloseTo(schema === 2 ? 1 + (0.38 - 1) * 0.875 : 1);
+  await window.__setTime(timing.beats[0].start + 0.3);
+  expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
   await window.__setTime(timing.beats[1].start - 0.1);
+  expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
+  await window.__setTime(timing.beats[1].start);
   expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
   await window.__setTime(timing.beats[1].start + 0.3);
   expect(opacities()).toEqual([0.38, 1]);
   expect(numbered).toBe(false);
   expect(bubble).toBe("足す");
   await window.__setTime(timing.beats[2].start);
+  expect(opacities()).toEqual([0.38, 1]);
+  await window.__setTime(timing.beats[2].start + 0.15);
+  expect(opacities()[0]).toBeCloseTo(0.38 + (1 - 0.38) * 0.875);
+  await window.__setTime(timing.beats[2].start + 0.3);
   expect(opacities()).toEqual([1, 1]);
 });
 

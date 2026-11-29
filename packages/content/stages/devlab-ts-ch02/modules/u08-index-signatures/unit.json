@@ -1,5 +1,5 @@
 {
-  "plannedHours": 1.25,
+  "plannedHours": 2,
   "skills": {
     "uses": ["devlab-ts-ch01"],
     "assesses": ["devlab-ts-ch02"]

@@ -14,6 +14,7 @@ import { parseVideoArt, type VideoArt } from "./video-art.js";
 import { SHOT_ID, type ShotRegion } from "./video-shots.js";
 import { estimateSpeechSeconds } from "./narration.js";
 import { sceneTimelines } from "./scene-timeline.js";
+import { termRubySegments } from "./term-ruby.js";
 
 export const VIDEO_ICONS = {
   browser: "panels-top-left",
@@ -741,8 +742,21 @@ export function parseStoryboard(
         if (!lesson) error(`${q}.term`, "term は schema 2 の文だけに指定できます");
         const term = obj(beat.term, `${q}.term`);
         oneLine(term.text, `${q}.term.text`, 12);
-        if (term.ruby !== undefined) reading(term.ruby, `${q}.term.ruby`);
-        else if (lesson && typeof term.text === "string" && /\p{Script=Han}/u.test(term.text))
+        if (term.ruby !== undefined) {
+          reading(term.ruby, `${q}.term.ruby`);
+          if (
+            typeof term.text === "string" &&
+            typeof term.ruby === "string" &&
+            termRubySegments(term.text, term.ruby).some(
+              (segment) =>
+                segment.ruby !== undefined && /[ぁ-ゖゝ-ゟァ-ヺヽ-ヿー]/u.test(segment.text),
+            )
+          )
+            error(
+              `${q}.term.ruby`,
+              "読みが用語のかなの部分と合いません (例: オブジェクトの型 → オブジェクトのかた)",
+            );
+        } else if (lesson && typeof term.text === "string" && /\p{Script=Han}/u.test(term.text))
           error(`${q}.term.ruby`, "漢字を含む用語には読みを書いてください");
         if (term.note !== undefined) oneLine(term.note, `${q}.term.note`, 16);
       }

@@ -1,0 +1,298 @@
+{
+  "schema": 2,
+  "summary": [
+    "戻り値の型に、オブジェクトの型を書きます。",
+    "return の後ろに、オブジェクトリテラルを書きます。",
+    "コロンの左がプロパティ名、右が入れる値です。"
+  ],
+  "brief": {
+    "goal": "戻り値の型にオブジェクトの型を書き、{ title: title, pages: pages } を返す関数を書ける。",
+    "stuck": "戻り値の型を書く場所と、title: title の左のプロパティ名と右の引数の値を混同する。",
+    "points": ["オブジェクトを返す関数は、戻り値の型にオブジェクトの型を書きます。"],
+    "leaveOut": ["省略記法", "型エイリアス", "戻り値の型が合わないときのエラー", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "signature",
+      "kind": "code",
+      "role": "syntax",
+      "title": "戻り値にオブジェクトの型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number): number {\n  return num + 1;\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 引数の値を、本のプロパティに入れて返す",
+        "  return { title: title, pages: pages };",
+        "}"
+      ],
+      "show": [0, 5],
+      "beats": [
+        {
+          "say": "buildBook の引数は、題名とページ数の二つです。",
+          "speech": "ビルドブックの引数は、題名とページ数の二つです。",
+          "type": [1, 2],
+          "part": {
+            "line": 1,
+            "text": "title: string, pages: number"
+          }
+        },
+        {
+          "say": "戻り値の型を書く位置は、これまでの関数と同じです。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "引数のかっこに続くコロンの後ろに、戻り値の型を書きます。",
+          "part": {
+            "line": 1,
+            "text": "):"
+          }
+        },
+        {
+          "say": "戻り値の型に、オブジェクトの型を書きます。",
+          "part": {
+            "line": 2,
+            "text": "{ title: string; pages: number }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "kind": "code",
+      "role": "syntax",
+      "title": "オブジェクトを作って返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 引数の値を、本のプロパティに入れて返す",
+        "  return { title: title, pages: pages };",
+        "}"
+      ],
+      "show": [0, 1, 2, 5],
+      "beats": [
+        {
+          "say": "return の後ろに、オブジェクトリテラルを書きます。",
+          "speech": "リターンの後ろに、オブジェクトリテラルを書きます。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "{ title: title, pages: pages }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "kind": "code",
+      "role": "syntax",
+      "title": "コロンの左と右",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 引数の値を、本のプロパティに入れて返す",
+        "  return { title: title, pages: pages };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "コロンの左がプロパティ名、右が入れる値です。",
+          "part": {
+            "line": 4,
+            "text": "title: title"
+          }
+        },
+        {
+          "say": "左の title は、本のプロパティ名です。",
+          "speech": "左のタイトルは、本のプロパティ名です。",
+          "part": {
+            "line": 4,
+            "text": "title: title",
+            "note": "左がプロパティ名"
+          }
+        },
+        {
+          "say": "右の title は、引数で受け取った題名の値です。",
+          "speech": "右のタイトルは、引数で受け取った題名の値です。",
+          "part": {
+            "line": 4,
+            "text": "title: title",
+            "note": "右が引数の値"
+          }
+        },
+        {
+          "say": "pages も同じように、引数の値をプロパティに入れます。",
+          "speech": "ページズも同じように、引数の値をプロパティに入れます。",
+          "part": {
+            "line": 4,
+            "text": "pages: pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "kind": "motion",
+      "role": "explain",
+      "title": "引数の値から本を作る",
+      "motion": "local:build-object",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number) {\n  return num + 1;\n}\nconst value = increment(1);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "buildBook に、題名とページ数を渡します。",
+          "speech": "ビルドブックに、題名とページ数を渡します。"
+        },
+        {
+          "say": "渡した値は、引数の title と pages に入ります。",
+          "speech": "渡した値は、引数のタイトルとページズに入ります。"
+        },
+        {
+          "say": "引数の値を、同じ名前のプロパティに入れます。"
+        },
+        {
+          "say": "できあがったオブジェクトが、関数の戻り値です。"
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "kind": "code",
+      "role": "apply",
+      "title": "返ってきた本を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number) {\n  return num + 1;\n}\nconst value = increment(1);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "object型の使用はお勧めしません。第1の理由は、object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティの値には、1や\"string\"のようなプリミティブ型や関数、そして、オブジェクトも入れることができます。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 引数の値を、本のプロパティに入れて返す",
+        "  return { title: title, pages: pages };",
+        "}",
+        "// 関数が返した本を受け取る",
+        "const book = buildBook(\"海の図鑑\", 240);",
+        "// 本の題名を表示する",
+        "console.log(book.title);",
+        "// 本のページ数を表示する",
+        "console.log(book.pages);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "book.title",
+            "result": "\"海の図鑑\""
+          },
+          {
+            "call": "book.pages",
+            "result": "240"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "buildBook が返した本を、book で受け取ります。",
+          "speech": "ビルドブックが返した本を、ブックで受け取ります。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "book"
+          }
+        },
+        {
+          "say": "book.title で取り出すのは、海の図鑑という文字列です。",
+          "speech": "ブックドットタイトルで取り出すのは、海の図鑑という文字列です。",
+          "type": [8, 9],
+          "part": {
+            "line": 9,
+            "text": "book.title"
+          },
+          "row": [0]
+        },
+        {
+          "say": "book.pages で取り出すのは、240 という数値です。",
+          "speech": "ブックドットページズで取り出すのは、二百四十という数値です。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "book.pages"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "cb71e9922ee6546529fc4685f795b7f14d2dc5fffe227c30dcf24c4f648d8dea"
+  }
+}
