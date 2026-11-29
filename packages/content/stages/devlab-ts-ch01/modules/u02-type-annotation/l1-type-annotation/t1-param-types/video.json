@@ -1,491 +1,240 @@
 {
   "schema": 2,
+  "summary": [
+    "引数の名前の後ろに、コロンと型を書きます。",
+    "文字列を受け取る引数には、string を書きます。",
+    "引数の型と合わない値を渡すと、エラーになります。"
+  ],
   "brief": {
-    "goal": "引数の名前の後ろに、コロンと型を書きます。",
-    "stuck": "受付の案内文を作るには、名前を関数に渡します。渡せる値の種類は、どこに書けばよいでしょうか。",
+    "goal": "受付の関数の引数を name: string と書き、名前の後ろに型を書く位置と、渡せる値の種類を結び付ける。",
+    "stuck": "引数の名前だけを書いてエラーになったとき、型をどこに書けばよいか分からない。",
     "points": ["引数の名前の後ろに、コロンと型を書きます。"],
-    "leaveOut": ["型が合わないときの詳しいエラー表示"]
-  },
-  "art": {
-    "parkcar": {
-      "prompt": "A compact blue car viewed from above. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "carbay": {
-      "prompt": "An overhead view of a wide parking bay with a compact blue car parked neatly inside. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "bikebay": {
-      "prompt": "An overhead view of a narrow parking bay with a small violet motorcycle parked inside. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "name": {
-      "prompt": "A hand holding a pen, writing on a blank rounded name tag sticker; two more blank label stickers lie beside it. The stickers show only one or two short placeholder lines. Drawn large and centered. No face, no letters, no digits, no symbols."
-    },
-    "rule": {
-      "prompt": "A thick closed rule book standing upright with a ribbon bookmark, and a round rubber stamp with a wooden handle beside it. Objects only, drawn large and centered. No people, no letters, no digits, no symbols."
-    },
-    "reception": {
-      "prompt": "A small reception desk with a blank badge resting on top. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "stockboxes": {
-      "prompt": "A few small cardboard cartons stacked on a warehouse shelf. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "notifytoggle": {
-      "prompt": "A smartphone showing a single toggle switch beside a simple bell silhouette. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "tasknumbers": {
-      "prompt": "Two small piles of coins set side by side. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "taskbrackets": {
-      "prompt": "Two blank rounded slots in a small violet form. Drawn large and centered. No letters, no digits, no logos."
-    },
-    "taskbadge": {
-      "prompt": "A plain blank name badge with a rounded clip. Drawn large and centered. No letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "example": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "a",
-          "label": "車",
-          "art": "parkcar",
-          "at": [1, 1]
-        },
-        {
-          "id": "b",
-          "label": "車用の区画",
-          "art": "carbay",
-          "at": [3, 1]
-        },
-        {
-          "id": "c",
-          "label": "バイク用の区画",
-          "art": "bikebay",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "ab",
-          "from": "a",
-          "to": "b"
-        },
-        {
-          "id": "bc",
-          "from": "b",
-          "to": "c"
-        }
-      ]
-    },
-    "model": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "a",
-          "label": "渡す値",
-          "art": "parkcar",
-          "at": [1, 1]
-        },
-        {
-          "id": "b",
-          "label": "引数の名前",
-          "art": "name",
-          "at": [3, 1]
-        },
-        {
-          "id": "c",
-          "label": "受け取る型",
-          "art": "carbay",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "ab",
-          "from": "a",
-          "to": "b"
-        },
-        {
-          "id": "bc",
-          "from": "b",
-          "to": "c"
-        }
-      ]
-    },
-    "parts": {
-      "cols": 2,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "a",
-          "label": "決まった書き方",
-          "art": "rule",
-          "at": [1, 1]
-        },
-        {
-          "id": "b",
-          "label": "自分で決める",
-          "art": "name",
-          "at": [2, 1]
-        }
-      ]
-    },
-    "uses": {
-      "cols": 3,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "a",
-          "label": "受付の名前",
-          "art": "reception",
-          "at": [1, 1]
-        },
-        {
-          "id": "b",
-          "label": "商品の個数",
-          "art": "stockboxes",
-          "at": [2, 1]
-        },
-        {
-          "id": "c",
-          "label": "通知の設定",
-          "art": "notifytoggle",
-          "at": [3, 1]
-        }
-      ]
-    },
-    "task": {
-      "cols": 3,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "a",
-          "label": "渡す数",
-          "art": "tasknumbers",
-          "at": [1, 1]
-        },
-        {
-          "id": "b",
-          "label": "引数のかっこ",
-          "art": "taskbrackets",
-          "at": [3, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "ab",
-          "from": "a",
-          "to": "b"
-        }
-      ]
-    },
-    "practice": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "a",
-          "label": "渡す値",
-          "art": "taskbadge",
-          "at": [1, 1]
-        },
-        {
-          "id": "b",
-          "label": "引数の名前",
-          "art": "name",
-          "at": [3, 1]
-        },
-        {
-          "id": "c",
-          "label": "引数の型",
-          "art": "rule",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "ab",
-          "from": "a",
-          "to": "b"
-        },
-        {
-          "id": "bc",
-          "from": "b",
-          "to": "c"
-        }
-      ]
-    }
+    "leaveOut": [
+      "戻り値の型注釈",
+      "複数の引数",
+      "any の使い分け",
+      "noImplicitAny 以外の設定項目",
+      "課題の解答"
+    ]
   },
   "scenes": [
     {
-      "id": "goal",
-      "kind": "motion",
-      "role": "goal",
-      "title": "この動画で学ぶこと",
-      "motion": "parking-slots",
-      "beats": [
-        {
-          "say": "この動画では、引数に型を書く方法を学びます。"
-        },
-        {
-          "say": "駐車場の区画にあるのは、車用とバイク用の印です。"
-        },
-        {
-          "say": "車は、車用の区画にだけ止められます。"
-        },
-        {
-          "pause": 1,
-          "say": "引数に付けるのも、受け取る値の種類を表す印です。"
-        }
-      ]
-    },
-    {
-      "id": "example",
-      "role": "example",
-      "title": "区画に止められる車",
-      "board": "example",
-      "beats": [
-        {
-          "say": "駐車場に、車がやってきました。",
-          "show": ["a"]
-        },
-        {
-          "say": "車が止められるのは、こちらの広い区画です。",
-          "show": ["b", "ab"],
-          "travel": {
-            "along": ["ab"]
-          }
-        },
-        {
-          "say": "バイク用の区画には、車を止められません。",
-          "show": ["c"],
-          "mark": [
-            {
-              "on": "c",
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "pause": 1,
-          "say": "区画の印で、どちらに止められるかが分かります。",
-          "pulse": ["b", "c"]
-        }
-      ]
-    },
-    {
-      "id": "syntax",
+      "id": "missing-type",
       "kind": "code",
-      "role": "syntax",
-      "title": "引数に型を書く",
+      "role": "example",
+      "title": "型を省いた引数のエラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "引数の型注釈を省略した場合、コンパイラーはany型と暗黙的に解釈します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-any",
+          "quote": "Parameter 'name' implicitly has an 'any' type."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-any",
+          "quote": "TypeScriptのany型は、どんな型でも代入を許す型です。"
+        }
+      ],
       "code": [
         "// 名前を受け取って、歓迎の文を返す関数",
-        "function welcome(name: string) {",
+        "function welcome(name) {",
         "  // 受け取った名前を歓迎の文に埋め込んで返す",
         "  return `ようこそ、${name}！`;",
-        "}"
+        "}",
+        "",
+        "// TypeScript のエラー",
+        "// Parameter 'name' implicitly has an 'any' type."
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "model"
-      },
-      "reset": true,
+      "show": [0, 1, 2, 3, 4],
       "beats": [
         {
-          "say": "かっこの中に、引数の名前と型を書きます。",
-          "part": {
-            "line": 1,
-            "text": "name: string"
-          },
-          "figure": {
-            "show": ["a", "b", "c", "ab", "bc"]
-          }
+          "say": "受付で名前を受け取り、歓迎の文を返す関数です。",
+          "focus": [0, 1]
         },
         {
-          "say": "name は名前を表す英語です。",
-          "speech": "ネームは名前を表す英語です。",
+          "say": "まだ name の後ろに型が書かれていません。",
+          "speech": "まだネームの後ろに型が書かれていません。",
           "part": {
             "line": 1,
             "text": "name",
-            "note": "名前"
-          },
-          "figure": {
-            "pulse": ["b"]
+            "note": "型がない"
           }
         },
         {
-          "say": "名前に続けて、コロンを書きましょう。",
-          "part": {
-            "line": 1,
-            "text": ":"
-          },
-          "figure": {
-            "travel": {
-              "along": ["bc"]
-            }
-          }
-        },
-        {
-          "pause": 1,
-          "say": "string は、文字列を受け取ることを表す型です。",
-          "speech": "ストリングは、文字列を受け取ることを表す型です。",
-          "part": {
-            "line": 1,
-            "text": "string"
-          },
-          "figure": {
-            "tag": {
-              "c": "string"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "parts",
-      "kind": "code",
-      "role": "note",
-      "title": "決まった書き方と自分で決める部分",
-      "code": [
-        "// 名前を受け取って、歓迎の文を返す関数",
-        "function welcome(name: string) {",
-        "  // 受け取った名前を歓迎の文に埋め込んで返す",
-        "  return `ようこそ、${name}！`;",
-        "}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "parts"
-      },
-      "beats": [
-        {
-          "say": "書き方を、二つの色に分けましょう。",
-          "figure": {
-            "show": ["a", "b"]
-          }
-        },
-        {
-          "say": "コロンと型のつづりは、決まった書き方です。",
-          "classify": {
-            "fixed": [
-              {
-                "line": 1,
-                "text": ": string"
-              }
-            ]
-          },
-          "figure": {
-            "tag": {
-              "a": "変えられない"
-            }
-          }
-        },
-        {
-          "pause": 1,
-          "say": "関数名と引数名は、書く人が付けます。",
-          "classify": {
-            "free": [
-              {
-                "line": 1,
-                "text": "welcome"
-              },
-              {
-                "line": 1,
-                "text": "name"
-              }
-            ]
-          },
-          "figure": {
-            "tag": {
-              "b": "変えてよい"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mistake",
-      "kind": "code",
-      "role": "note",
-      "title": "引数の型を書き忘れたとき",
-      "code": [
-        "// 名前を受け取る関数を、引数の型を書かずに作る",
-        "function welcome(name) {",
-        "  // 名前を埋め込んだ歓迎の文を返す",
-        "  return `ようこそ、${name}！`;",
-        "}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "model"
-      },
-      "reset": true,
-      "beats": [
-        {
-          "say": "引数の名前だけを書いた例を見ましょう。",
-          "part": {
-            "line": 1,
-            "text": "name"
-          },
-          "figure": {
-            "show": ["a", "b", "c", "ab", "bc"]
-          }
-        },
-        {
-          "say": "型を省くと、ここでは引数が自動で any になります。",
-          "speech": "型を省くと、ここでは引数が自動でエニーになります。",
-          "term": {
-            "text": "any",
-            "ruby": "エニー",
-            "note": "値の種類を問わない型"
-          },
-          "figure": {
-            "tag": {
-              "c": "any"
-            }
-          }
-        },
-        {
-          "say": "この課題では、型を省いて any になるとエラーです。",
-          "speech": "この課題では、型を省いてエニーになるとエラーです。",
+          "say": "TypeScript が、このエラーを出します。",
+          "speech": "タイプスクリプトが、このエラーを出します。",
+          "type": [6, 7],
+          "focus": [7],
           "mark": [
             {
               "line": 1,
               "kind": "cross"
             }
-          ],
-          "figure": {
-            "mark": [
-              {
-                "on": "c",
-                "kind": "cross"
-              }
-            ]
+          ]
+        },
+        {
+          "say": "name の型が、暗黙に any と解釈されたという意味です。",
+          "speech": "ネームの型が、暗黙にエニーと解釈されたという意味です。",
+          "part": {
+            "line": 7,
+            "text": "'any'"
           }
         },
         {
-          "pause": 1,
-          "say": "受け取る値の種類を、引数の名前の後ろに書きましょう。",
-          "part": {
-            "line": 1,
-            "text": "(name)"
-          },
-          "figure": {
-            "pulse": ["b"]
+          "say": "any は、どんな型の値でも入れられる型です。",
+          "speech": "エニーは、どんな型の値でも入れられる型です。",
+          "term": {
+            "text": "any",
+            "note": "どんな型でも入る型"
           }
         }
       ]
     },
     {
-      "id": "apply",
+      "id": "setting",
+      "kind": "code",
+      "role": "note",
+      "title": "暗黙の any を禁じる設定",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-any",
+          "quote": "このように暗黙のanyは型チェックをすり抜けて実行時エラーを引き起こす可能性があります。TypeScriptでは暗黙のanyを規制するオプションとして noImplicitAny が用意されています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-any",
+          "quote": "tsconfig.json にて noImplicitAny: true を設定することで、TypeScriptが型をany型と推測した場合にエラーが発生するようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "コンパイラーオプションのnoImplicitAnyをtrueに設定することで、引数の型注釈を必須にできます。"
+        }
+      ],
+      "code": [
+        "// 名前を受け取って、歓迎の文を返す関数",
+        "function welcome(name) {",
+        "  // 受け取った名前を歓迎の文に埋め込んで返す",
+        "  return `ようこそ、${name}！`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "暗黙の any は、型のチェックをすり抜けてしまいます。",
+          "speech": "暗黙のエニーは、型のチェックをすり抜けてしまいます。",
+          "part": {
+            "line": 1,
+            "text": "name"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "そこで、暗黙の any を禁止する設定が noImplicitAny です。",
+          "speech": "そこで、暗黙のエニーを禁止する設定がノーインプリシットエニーです。",
+          "focus": [1]
+        },
+        {
+          "say": "設定ファイルの tsconfig.json に、このように書きます。",
+          "speech": "設定ファイルのティーエスコンフィグドットジェイソンに、このように書きます。",
+          "dialog": {
+            "title": "tsconfig.json の設定",
+            "code": ["// 暗黙の any をエラーにする", "\"noImplicitAny\": true"]
+          }
+        },
+        {
+          "say": "この設定が有効なときに、先ほどのエラーが出ます。",
+          "focus": [1]
+        },
+        {
+          "say": "有効なあいだは、引数の型を省略できません。",
+          "part": {
+            "line": 1,
+            "text": "name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "annotate",
+      "kind": "code",
+      "role": "syntax",
+      "title": "名前の後ろに型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "function len(str: string) {"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "string型 (文字列型)"
+        }
+      ],
+      "code": [
+        "// 名前を受け取って、歓迎の文を返す関数",
+        "function welcome(name: string) {",
+        "  // 受け取った名前を歓迎の文に埋め込んで返す",
+        "  return `ようこそ、${name}！`;",
+        "}"
+      ],
+      "show": [0, 2, 3, 4],
+      "beats": [
+        {
+          "say": "引数の名前の後ろに、コロンと型を書きます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "name: string"
+          }
+        },
+        {
+          "say": "name のすぐ後ろに、コロンを置きます。",
+          "speech": "ネームのすぐ後ろに、コロンを置きます。",
+          "part": {
+            "line": 1,
+            "text": ":",
+            "note": "コロン"
+          }
+        },
+        {
+          "say": "文字列を受け取る引数には、string を書きます。",
+          "speech": "文字列を受け取る引数には、ストリングを書きます。",
+          "part": {
+            "line": 1,
+            "text": "string",
+            "note": "文字列"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call",
       "kind": "code",
       "role": "apply",
-      "title": "例を書いて確かめる",
+      "title": "文字列を渡して呼び出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "function len(str: string) {\n  return str.length;\n}\nlen(\"a\"); // OK"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "一方JavaScriptでは、ダブルクォートでもシングルクォートでもまったく同じstring型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
       "code": [
         "// 名前を受け取って、歓迎の文を返す関数",
         "function welcome(name: string) {",
@@ -497,275 +246,174 @@
       ],
       "show": [0, 1, 2, 3, 4],
       "panel": {
-        "kind": "figure",
-        "board": "model"
+        "kind": "values",
+        "items": ["name", "戻り値"]
       },
-      "reset": true,
       "beats": [
         {
-          "say": "受付で名前を受け取り、歓迎の文を作りましょう。",
+          "say": "この関数に、文字列のミオを渡します。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "\"ミオ\""
+          }
+        },
+        {
+          "say": "渡す値と、引数に書いた string の型が合っています。",
+          "speech": "渡す値と、引数に書いたストリングの型が合っています。",
           "part": {
             "line": 1,
-            "text": "welcome",
-            "note": "歓迎する"
+            "text": "string"
           },
-          "figure": {
-            "show": ["a", "b", "c", "ab", "bc"]
-          }
-        },
-        {
-          "say": "渡す「ミオ」は文字列です。",
-          "type": [5, 6],
-          "figure": {
-            "tag": {
-              "a": "ミオ"
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
             }
+          ]
+        },
+        {
+          "say": "呼び出すと、name にミオが入ります。",
+          "speech": "呼び出すと、ネームにミオが入ります。",
+          "part": {
+            "line": 1,
+            "text": "name"
+          },
+          "set": {
+            "name": "\"ミオ\""
           }
         },
         {
-          "say": "引数に入った名前を、文の中に埋め込みます。",
+          "say": "受け取った名前を、歓迎の文に埋め込みます。",
           "part": {
             "line": 3,
             "text": "${name}"
-          },
-          "figure": {
-            "travel": {
-              "along": ["ab"]
-            },
-            "tag": {
-              "b": "ミオ"
-            }
           }
         },
         {
-          "pause": 1,
-          "say": "名前に合った歓迎の文ができました。",
+          "say": "ようこそ、ミオ、という歓迎の文が戻り値です。",
           "part": {
             "line": 3,
-            "text": "ようこそ"
+            "text": "return"
           },
-          "figure": {
-            "tag": {
-              "c": "文字列"
-            }
+          "set": {
+            "戻り値": "ようこそ、ミオ！"
           }
         }
       ]
     },
     {
-      "id": "quiz",
-      "kind": "code",
-      "role": "quiz",
-      "title": "題名に数値を渡せる？",
-      "code": [
-        "// 本の題名を受け取って、案内文を返す関数",
-        "function bookNotice(title: string) {",
-        "  // 題名を案内文に埋め込んで返す",
-        "  return `新刊：${title}`;",
-        "}",
-        "// 題名の代わりに数値を渡す",
-        "bookNotice(67);"
+      "id": "match-types",
+      "kind": "motion",
+      "role": "explain",
+      "title": "渡す値と引数の型を比べる",
+      "motion": "local:argument-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "function len(str: string) {\n  return str.length;\n}\nlen(\"a\"); // OK\nlen(1); // エラー"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型は、1や-1などの整数と0.1などの小数を含めた数値の型です。"
+        }
       ],
-      "show": [0, 1, 2, 3, 4],
-      "panel": {
-        "kind": "figure",
-        "board": "practice"
-      },
-      "think": 8,
-      "reset": true,
       "beats": [
         {
-          "say": "本の題名を受け取る関数を作りました。",
+          "say": "実行前に、TypeScript が引数の型を確かめます。",
+          "speech": "実行前に、タイプスクリプトが引数の型を確かめます。"
+        },
+        {
+          "say": "引数の name が受け取るのは、string の値です。",
+          "speech": "引数のネームが受け取るのは、ストリングの値です。"
+        },
+        {
+          "say": "文字列のミオは型が合うので、渡せます。"
+        },
+        {
+          "say": "数値の 67 は、number 型です。",
+          "speech": "数値の六十七は、ナンバー型です。"
+        },
+        {
+          "say": "string と型が合わないので、エラーになります。",
+          "speech": "ストリングと型が合わないので、エラーになります。"
+        }
+      ]
+    },
+    {
+      "id": "wrong-type",
+      "kind": "code",
+      "role": "note",
+      "title": "数値を渡したときのエラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "Argument of type 'number' is not assignable to parameter of type 'string'."
+        }
+      ],
+      "code": [
+        "// 名前を受け取って、歓迎の文を返す関数",
+        "function welcome(name: string) {",
+        "  // 受け取った名前を歓迎の文に埋め込んで返す",
+        "  return `ようこそ、${name}！`;",
+        "}",
+        "// 名前を渡して、歓迎の文を作る",
+        "welcome(67);",
+        "",
+        "// TypeScript のエラー",
+        "// Argument of type 'number' is not assignable",
+        "// to parameter of type 'string'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "コードでも、渡す値を 67 に替えてみます。",
+          "speech": "コードでも、渡す値を六十七に替えてみます。",
           "part": {
-            "line": 1,
-            "text": "title",
-            "note": "題名"
-          },
-          "figure": {
-            "show": ["a", "b", "c", "ab", "bc"]
+            "line": 6,
+            "text": "67"
           }
         },
         {
-          "say": "題名の代わりに、数値の 67 を渡します。",
-          "speech": "題名の代わりに、数値のろくじゅうななを渡します。",
-          "type": [5, 6],
-          "figure": {
-            "tag": {
-              "a": "67"
-            }
-          }
-        },
-        {
-          "say": "この呼び出しは、型の確認を通るでしょうか？",
-          "figure": {
-            "mark": [
-              {
-                "on": "c",
-                "kind": "question"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "answer",
-      "kind": "code",
-      "role": "answer",
-      "title": "答え合わせ",
-      "code": [
-        "// 本の題名を受け取って、案内文を返す関数",
-        "function bookNotice(title: string) {",
-        "  // 題名を案内文に埋め込んで返す",
-        "  return `新刊：${title}`;",
-        "}",
-        "// 題名の代わりに数値を渡す",
-        "bookNotice(67);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "practice"
-      },
-      "beats": [
-        {
-          "pause": 1,
-          "say": "型の確認で、エラーになります。",
+          "say": "今度は、渡した値の型についてエラーが出ます。",
+          "type": [8, 9, 10],
+          "focus": [9, 10],
           "mark": [
             {
               "line": 6,
               "kind": "cross"
             }
-          ],
-          "figure": {
-            "mark": [
-              {
-                "on": "c",
-                "kind": "cross"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "why",
-      "kind": "code",
-      "role": "explain",
-      "title": "受け取れる値の種類",
-      "code": [
-        "// 本の題名を受け取って、案内文を返す関数",
-        "function bookNotice(title: string) {",
-        "  // 題名を案内文に埋め込んで返す",
-        "  return `新刊：${title}`;",
-        "}",
-        "// 題名の代わりに数値を渡す",
-        "bookNotice(67);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "practice"
-      },
-      "beats": [
+          ]
+        },
         {
-          "say": "引数の string は、文字列を受け取る印です。",
-          "speech": "引数のストリングは、文字列を受け取る印です。",
+          "say": "number は、渡した数値の型を指しています。",
+          "speech": "ナンバーは、渡した数値の型を指しています。",
+          "part": {
+            "line": 9,
+            "text": "'number'"
+          }
+        },
+        {
+          "say": "string の引数には渡せない、という意味です。",
+          "speech": "ストリングの引数には渡せない、という意味です。",
+          "part": {
+            "line": 10,
+            "text": "'string'"
+          }
+        },
+        {
+          "say": "引数の型と合わない値を渡すと、エラーになります。",
           "part": {
             "line": 1,
-            "text": "string"
-          },
-          "figure": {
-            "tag": {
-              "c": "string"
-            }
-          }
-        },
-        {
-          "say": "渡した 67 は数値なので、型が合いません。",
-          "speech": "渡したろくじゅうななは数値なので、型が合いません。",
-          "part": {
-            "line": 6,
-            "text": "67"
-          },
-          "figure": {
-            "pulse": ["a"]
-          }
-        },
-        {
-          "pause": 1,
-          "say": "本の題名を文字列で渡せば、この型に合います。",
-          "figure": {
-            "tag": {
-              "a": "青い鳥"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "role": "usage",
-      "title": "使う場面",
-      "board": "uses",
-      "beats": [
-        {
-          "say": "受付で集める名前には、文字列の型を使います。",
-          "show": ["a"]
-        },
-        {
-          "say": "在庫を更新するとき、商品の個数は数値です。",
-          "show": ["b"]
-        },
-        {
-          "pause": 1,
-          "say": "通知するかどうかも、引数の型で表せます。",
-          "show": ["c"]
-        }
-      ]
-    },
-    {
-      "id": "next",
-      "kind": "code",
-      "role": "next",
-      "title": "問1 で使う",
-      "code": [
-        "// 問1 a から b を引いた数を返す",
-        "//     例: subtract(5, 3) → 2",
-        "export function subtract() {}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "task"
-      },
-      "beats": [
-        {
-          "say": "問1では、引き算に使う数を受け取ります。",
-          "speech": "といいちでは、引き算に使う数を受け取ります。",
-          "figure": {
-            "show": ["a", "b", "ab"]
-          }
-        },
-        {
-          "say": "渡す値の数と順番は、呼び出し例のとおりです。",
-          "part": {
-            "line": 1,
-            "text": "subtract(5, 3)"
-          },
-          "figure": {
-            "pulse": ["a"]
-          }
-        },
-        {
-          "pause": 1,
-          "say": "かっこの中に、受け取る値の種類を書きましょう。",
-          "part": {
-            "line": 2,
-            "text": "()"
-          },
-          "figure": {
-            "pulse": ["b"]
+            "text": "name: string"
           }
         }
       ]
@@ -773,6 +421,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "fd3d7c1d687cd5d8d9e64de8d6f9d9d7e96f175f58af8060d427655753eff7fb"
+    "sayHash": "cd4b5c71639f1f53e14903d2c47406fa149a8fd912f6683ea5a24601ce603297"
   }
 }
