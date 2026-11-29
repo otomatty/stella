@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { IntegrationProgress, IntegrationEvent } from "@stella/shared/integrations/types";
+import { encodeProblemHashes } from "@stella/shared/tasks/problems";
 import { Hono } from "hono";
 import { getDb } from "../db/client.js";
 import {
@@ -246,10 +247,9 @@ describe("連携の読み取り (架空データ・実SQLite)", () => {
       const bundle = JSON.stringify({
         files: Object.fromEntries(ids.map((id) => [`src/${id}.ts`, ""])),
       });
-      const problemHashes = JSON.stringify({
-        version: 2,
-        hashes: Object.fromEntries(ids.map((id) => [id, "a".repeat(64)])),
-      });
+      const problemHashes = encodeProblemHashes(
+        Object.fromEntries(ids.map((id) => [id, "a".repeat(64)])),
+      );
       sqlite.sqlite.exec(`
         delete from task_problem_results where user_id='inside' and task_id='task-stage';
         delete from integration_events where user_id='inside' and task_id='task-stage' and problem_id is not null;
@@ -338,10 +338,7 @@ describe("連携の読み取り (架空データ・実SQLite)", () => {
       ],
     });
     const bundle = JSON.stringify({ files: { "src/q1.ts": "", "src/q2.ts": "" } });
-    const problemHashes = JSON.stringify({
-      version: 2,
-      hashes: { q1: "a".repeat(64), q2: "b".repeat(64) },
-    });
+    const problemHashes = encodeProblemHashes({ q1: "a".repeat(64), q2: "b".repeat(64) });
     const revisions = ["old", "current"].map((contentHash) => ({
       taskId,
       contentHash,
@@ -393,10 +390,9 @@ describe("連携の読み取り (架空データ・実SQLite)", () => {
       const bundle = JSON.stringify({
         files: Object.fromEntries(ids.map((id) => [`src/${id}.ts`, ""])),
       });
-      const problemHashes = JSON.stringify({
-        version: 2,
-        hashes: Object.fromEntries(ids.map((id) => [id, "a".repeat(64)])),
-      });
+      const problemHashes = encodeProblemHashes(
+        Object.fromEntries(ids.map((id) => [id, "a".repeat(64)])),
+      );
       sqlite.sqlite.exec(`
         delete from task_problem_results where user_id='inside' and task_id='task-stage';
         delete from integration_events where user_id='inside' and task_id='task-stage' and problem_id is not null;

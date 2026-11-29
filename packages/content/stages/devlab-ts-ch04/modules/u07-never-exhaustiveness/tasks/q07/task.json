@@ -14,7 +14,7 @@
     ]
   },
   "runner": "ts-test",
-  "environment": "ts-test-01",
+  "environment": "ts-test-02",
   "problems": [
     {
       "id": "q07-01-fruit-color",
@@ -122,11 +122,12 @@
     "package-lock.json",
     "tsconfig.json",
     "vitest.config.js",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "tests/**"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true

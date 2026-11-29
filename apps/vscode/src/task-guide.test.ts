@@ -418,10 +418,10 @@ describe("buildTaskGuideHtml", () => {
     expect(html).not.toMatch(/class="(?:tests-line|rest)"/);
   });
 
-  it("HTML の課題はブラウザーでの確認を、テストの課題は初回の準備と信頼を案内する", () => {
+  it("HTML の課題はブラウザーでの確認を、テストの課題は開いたときの準備と信頼を案内する", () => {
     const html = buildTaskGuideHtml(guide());
     expect(html).toContain("ブラウザーで開いて表示を確かめます");
-    expect(html).not.toContain("npm ci");
+    expect(html).not.toContain("必要なパッケージの準備");
 
     const node = buildTaskGuideHtml(
       guide({
@@ -432,7 +432,8 @@ describe("buildTaskGuideHtml", () => {
     expect(node).toContain(
       "提出の前に、テストと lint・整形の確認が自動で走ります。通らなければ何も送りません。",
     );
-    expect(node).toContain("npm ci");
+    expect(node).toContain("課題を開くと必要なパッケージの準備が始まります。");
+    expect(node).toContain("終わる前に確認すると、準備が終わるまで待ちます。");
     expect(node).toContain("信頼");
     expect(node).toContain("まだ無いファイル: <code>notes/*.md</code>");
     expect(node).not.toContain("ブラウザーで開いて");
@@ -446,7 +447,7 @@ describe("buildTaskGuideHtml", () => {
     expect(html).toContain("GitHub Actions の実行の URL と公開先の URL を尋ねます。");
   });
 
-  it("Git の課題はコミットを、C# の課題は NuGet とフォルダーの信頼を案内する", () => {
+  it("Git の課題はコミットを、C# の課題は開いたときの準備とフォルダーの信頼を案内する", () => {
     const git = buildTaskGuideHtml(
       guide({ manifest: { ...staticManifest, runner: "git-record" } }),
     );
@@ -457,9 +458,8 @@ describe("buildTaskGuideHtml", () => {
       guide({ manifest: { ...staticManifest, runner: "dotnet-test" } }),
     );
     expect(dotnet).toContain("C# のコードのビルドとテストが自動で走ります。");
-    expect(dotnet).toContain("NuGet から入れる (dotnet restore)");
+    expect(dotnet).toContain("課題を開くと必要なパッケージの準備が始まります。");
     expect(dotnet).toContain("VS Code にフォルダーを信頼するか尋ねられたら");
-    expect(dotnet).not.toContain("npm ci");
   });
 
   it("保存のキーは OS に合わせる", () => {

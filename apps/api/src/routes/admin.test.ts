@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { encodeProblemHashes } from "@stella/shared/tasks/problems";
 
 import { getDb } from "../db/client.js";
 import type { Env } from "../env.js";
@@ -231,16 +232,8 @@ describe("ユーザー管理", () => {
       const revision = db.sqlite.prepare(`insert into task_revisions
         (task_id, content_hash, definition, bundle, created_at, problem_hashes)
         values ('task', ?, '{}', ?, 1, ?)`);
-      revision.run(
-        "current",
-        JSON.stringify({ files }),
-        JSON.stringify({ version: 2, hashes: currentHashes }),
-      );
-      revision.run(
-        "old",
-        JSON.stringify({ files }),
-        JSON.stringify({ version: 2, hashes: oldHashes }),
-      );
+      revision.run("current", JSON.stringify({ files }), encodeProblemHashes(currentHashes));
+      revision.run("old", JSON.stringify({ files }), encodeProblemHashes(oldHashes));
       for (const id of paths) {
         db.sqlite
           .prepare(`insert into lessons

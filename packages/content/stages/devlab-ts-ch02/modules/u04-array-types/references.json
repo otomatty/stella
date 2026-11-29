@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u04-array-types@2",
-  "contentHash": "22bd64946296f790566c4abc33c5609c98f9544ecd63d62060c0385b2cf83866",
+  "unitId": "devlab-ts-ch02/u04-array-types@3",
+  "contentHash": "5852debb8c6bc5be8f6f219d50de31ab6f91ef788c9fae6f02116f28c600474a",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q04/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",

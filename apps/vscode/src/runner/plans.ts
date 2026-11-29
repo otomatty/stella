@@ -6,6 +6,7 @@ import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   browsersStep,
+  bunFormatStep,
   ciStep,
   depsStep,
   diagnoseStep,
@@ -16,6 +17,7 @@ import {
   gitRecordStep,
   lintStep,
   nextBuildStep,
+  oxlintStep,
   playwrightStep,
   type StepDefinition,
   staticStep,
@@ -25,8 +27,8 @@ import {
 
 export function buildPlan(manifest: TaskManifest): StepDefinition[] {
   const checks: StepDefinition[] = [];
-  if (manifest.checks.lint) checks.push(lintStep);
-  if (manifest.checks.format) checks.push(formatStep);
+  if (manifest.checks.lint) checks.push(manifest.toolchain === 2 ? oxlintStep : lintStep);
+  if (manifest.checks.format) checks.push(manifest.toolchain === 2 ? bunFormatStep : formatStep);
   switch (RUNNERS[manifest.runner].plan) {
     case "git":
       return [...(manifest.static?.checks.length ? [staticStep] : []), gitRecordStep];

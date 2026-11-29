@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u03-confirm-record@3",
-  "contentHash": "3a9d94dedee4267656dffe495072a36706d9e08cea1a7570b07a939d51362674",
+  "unitId": "devlab-training/u03-confirm-record@4",
+  "contentHash": "b8685bc1740e8c618353b61eb358de0e18cd9fb5ebc4ef5f98c3b28403816449",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -27,7 +27,7 @@
       "authorship": "original-exercise",
       "reuse": "original",
       "reviewStatus": "draft",
-      "environmentRef": "devlab-react-ts-01@1"
+      "environmentRef": "devlab-react-ts-02@1"
     }
   ]
 }

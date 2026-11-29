@@ -12,7 +12,7 @@
     ]
   },
   "runner": "ts-test",
-  "environment": "ts-test-01",
+  "environment": "ts-test-02",
   "submit": {
     "files": [
       "src/**/*.ts"
@@ -43,7 +43,7 @@
     "package-lock.json",
     "tsconfig.json",
     "vitest.config.js",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "tests/**",
@@ -51,6 +51,7 @@
     "src/format-record.ts",
     "src/demo.ts"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true

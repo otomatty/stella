@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u06-destructured-parameters@2",
-  "contentHash": "5fce40274542f3395b6fc2171d53f4996471406dae55c20c8067c23085abfeba",
+  "unitId": "devlab-ts-ch05/u06-destructured-parameters@3",
+  "contentHash": "90656bbcf2b4b2545a15b971e5e1de578581214437abc017e115fb30ffcd82f4",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q06/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-functions-destructuring-assignment-parameters",
         "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern"

@@ -73,6 +73,6 @@ readTag("翌月 5 日までです。", "answer"); // => null
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
 
 作ったプロンプトを本物の API に送り、答えが `<answer>` のタグの中に返るかを確かめるのは任意です(費用がかかります)。

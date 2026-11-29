@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dom-basics/u03-input-errors@3",
-  "contentHash": "63ea5820a3b2496d88a2215f11391066398c54a1aabef96f61a53cc80a163746",
+  "unitId": "dom-basics/u03-input-errors@4",
+  "contentHash": "b13e866ddb376613a46fcbb0eda6086e7e86e1957e5603066197f721b1b846da",
   "environmentRef": "dom-test-01@1",
   "uses": [
     {
@@ -126,6 +126,7 @@
     },
     {
       "contentId": "tasks/q01-read-values/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-input-value-20261119",
         "SRC-mdn-js-trim-20261119",
@@ -140,6 +141,7 @@
     },
     {
       "contentId": "tasks/q02-validators/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119",
@@ -155,6 +157,7 @@
     },
     {
       "contentId": "tasks/q03-show-errors/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-submit-event-20261119",
         "SRC-mdn-dom-prevent-default-20261119",
@@ -171,6 +174,7 @@
     },
     {
       "contentId": "tasks/q04-connect/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-input-value-20261119",
         "SRC-mdn-dom-submit-event-20261119",
@@ -190,6 +194,7 @@
     },
     {
       "contentId": "tasks/q05-independent/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-submit-event-20261119",
         "SRC-mdn-dom-prevent-default-20261119",
@@ -206,6 +211,7 @@
     },
     {
       "contentId": "tasks/q06-debug/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-submit-event-20261119",
         "SRC-mdn-dom-prevent-default-20261119",
@@ -222,6 +228,7 @@
     },
     {
       "contentId": "tasks/q07-check-a/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-submit-event-20261119",
         "SRC-mdn-dom-prevent-default-20261119",
@@ -238,6 +245,7 @@
     },
     {
       "contentId": "tasks/q08-check-b/README.md",
+      "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-submit-event-20261119",
         "SRC-mdn-dom-prevent-default-20261119",

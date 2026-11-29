@@ -23,6 +23,19 @@ function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
 }
 
 describe("requiredExtensionVersion", () => {
+  it("toolchain 2 は拡張 0.14.0 以上が要る", () => {
+    const task = manifest({
+      toolchain: 2,
+      checks: { lint: true, format: true },
+      problems: [{ id: "q01", title: "型を付ける" }],
+      problemSteps: true,
+    });
+    expect(requiredExtensionVersion(task)).toBe("0.14.0");
+    expect(requiredExtensionVersion(task, [".stella/task.json"])).toBe("0.14.0");
+    expect(extensionSatisfies("0.13.0", "0.14.0")).toBe(false);
+    expect(extensionSatisfies("0.14.0", "0.14.0")).toBe(true);
+  });
+
   it.each(["ts-test", "dotnet-test"] as const)("%s は 0.6.0 以上が要る", (runner) => {
     expect(requiredExtensionVersion(manifest({ runner }))).toBe("0.6.0");
   });

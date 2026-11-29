@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u07-callbacks@2",
-  "contentHash": "4e0225918467898937e673613dad32761b6162fc7281e9fe548a56fb5de6a538",
+  "unitId": "devlab-ts-ch05/u07-callbacks@3",
+  "contentHash": "093bb43284ec7fa3d3594b2361520055867492e0dea350163cd9d68fa78b54a0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q07/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-typescriptbook-functions-function-type-declaration"

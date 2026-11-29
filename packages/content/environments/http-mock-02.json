@@ -1,0 +1,21 @@
+{
+  "id": "http-mock-02",
+  "version": "1",
+  "runner": "http-mock",
+  "template": "templates/runners/http-mock",
+  "os": ["windows", "macos", "linux"],
+  "requirements": {
+    "node": {
+      "min": "22.13.0",
+      "majors": [22, 24]
+    },
+    "npm": {
+      "min": "10.0.0"
+    }
+  },
+  "libraries": {
+    "msw": "3.0.2",
+    "oxlint": "1.93.0",
+    "vitest": "5.0.3"
+  }
+}

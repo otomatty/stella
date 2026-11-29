@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u05-modules@2",
-  "contentHash": "80f7e54f0bdc4915ae0ca97f0ace34d83836afe09781202cfba84c91b32a5d59",
+  "unitId": "devlab-ts-ch09/u05-modules@3",
+  "contentHash": "cfc968e4837265fa6e96476e8b8e418c9dbe4b133002aa712f2dccf30c6959d7",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q05/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-import-export-require"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の組み込みの API とモジュールの範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

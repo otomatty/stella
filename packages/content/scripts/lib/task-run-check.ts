@@ -7,15 +7,31 @@
  */
 
 import { execFile } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { LEARNING_FOLDER_GITIGNORE } from "../../../shared/src/tasks/learning-folder.js";
 import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
 import type { RunResult } from "../../../shared/src/tasks/run-result.js";
 import { parseGitMutant, type TaskSeed } from "../../src/task-content.js";
 import { runTask } from "../../../../apps/vscode/src/runner/run-task.js";
+
+export const BUN_RESOURCES_DIR = fileURLToPath(
+  new URL("../../../../apps/vscode/resources/tools/bun/", import.meta.url),
+);
+let toolStorage: string | undefined;
+
+function sharedToolsForCheck() {
+  if (!toolStorage) {
+    const dir = mkdtempSync(join(tmpdir(), "stella-content-tools-"));
+    process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
+    toolStorage = dir;
+  }
+  return { storageDir: toolStorage, bunResourcesDir: BUN_RESOURCES_DIR };
+}
 
 /**
  * 課題ではなく検査の環境 (依存の取得・コンテナー) の問題で確かめられなかった。AI の下書きの検査では
@@ -125,6 +141,9 @@ async function runFiles(
       root,
       manifest: task.bundle.manifest,
       manifestSha256: "",
+      ...(task.bundle.manifest.toolchain === 2 && task.bundle.manifest.checks.format
+        ? { sharedTools: sharedToolsForCheck() }
+        : {}),
       ...(env ? { env } : {}),
     });
   } finally {

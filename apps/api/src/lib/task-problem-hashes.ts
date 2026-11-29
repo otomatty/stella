@@ -4,6 +4,7 @@ import {
   isProblemId,
   problemFingerprints,
   problemFiles,
+  PROBLEM_HASH_VERSION,
   readProblems,
   readRelativeImports,
   resolveRelativeImport,
@@ -211,14 +212,15 @@ interface RevisionScope {
   taskPassed?: boolean;
 }
 
-// 古い API は {version, hashes} を問題 ID の表として読み、64 桁が無いので空になり、前の版を数えない (安全側)。マイグレーションは足さない。
+// 版 2 の API は版 3 の指紋を使わず、配布一式から版 2 の指紋を求める。
+// 道具の差で指紋が一致しない間は、前の版の提出を数えない (安全側)。
 export function parseHashes(raw: string): ProblemHashes | undefined {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
     const record = parsed as { version?: unknown; hashes?: unknown };
     if (
-      record.version !== 2 ||
+      record.version !== PROBLEM_HASH_VERSION ||
       !record.hashes ||
       typeof record.hashes !== "object" ||
       Array.isArray(record.hashes)
@@ -253,7 +255,7 @@ async function computeRevisionHashes(row: {
   }
 }
 
-/** 必要な課題と版だけをまとめて読み、指紋のない版の配布一式だけを取得する。 */
+/** 必要な課題と版だけをまとめて読み、現行の指紋を使えない版の配布一式だけを取得する。 */
 export async function loadProblemRevisionHashes(
   db: Db,
   scopes: Iterable<RevisionScope>,
@@ -290,7 +292,7 @@ export async function loadProblemRevisionHashes(
     rev as (
       select r.task_id, r.content_hash, r.problem_hashes, r.definition, r.bundle,
         case when json_valid(r.problem_hashes)
-          and json_extract(r.problem_hashes, '$.version') = 2
+          and json_extract(r.problem_hashes, '$.version') = ${PROBLEM_HASH_VERSION}
           and json_type(r.problem_hashes, '$.hashes') = 'object'
           and not exists (
             select 1 from json_each(r.problem_hashes, '$.hashes') h

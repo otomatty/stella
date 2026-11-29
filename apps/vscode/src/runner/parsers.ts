@@ -1,11 +1,12 @@
 /**
- * 道具の出力 (Vitest・ESLint・Playwright の JSON、.NET の TRX と MSBuild、tsc) を、
+ * 道具の出力 (Vitest・ESLint・oxlint・Playwright の JSON、.NET の TRX と MSBuild、tsc) を、
  * 実行結果の形に読み替える。依存パッケージは足さず、正規表現で読む。
  * 形は各道具の実際の出力から取ったフィクスチャ (`__fixtures__/`) で確かめている。
  */
 
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { isSafeRelativePattern } from "@stella/shared/tasks/manifest";
 import type { LintFinding, StepStatus, TestCaseResult } from "@stella/shared/tasks/run-result";
 import { stripAnsi } from "./process.js";
 
@@ -252,6 +253,14 @@ export function parseEslintReport(
       });
     }
   }
+  return summarizeLint(lint);
+}
+
+export function summarizeLint(lint: LintFinding[]): {
+  status: StepStatus;
+  summary: string;
+  lint: LintFinding[];
+} {
   const errors = lint.filter((f) => f.severity === "error").length;
   const warnings = lint.length - errors;
   return {
@@ -264,6 +273,81 @@ export function parseEslintReport(
   };
 }
 
+/** 道具の出力に絶対パスが混ざっても、課題の中にあるファイルの相対パスだけを残す。 */
+function relativeToolPath(file: string, root: string): string | null {
+  const rel = relativePath(file, root).replace(/^\.\//, "");
+  return isSafeRelativePattern(rel) ? rel : null;
+}
+
+/** oxlint の `-f json`。読めなければ null。 */
+export function parseOxlintReport(stdout: string, root: string): LintFinding[] | null {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(stdout);
+  } catch {
+    return null;
+  }
+  if (!isObject(raw) || !Array.isArray(raw.diagnostics)) return null;
+  const lint: LintFinding[] = [];
+  for (const diagnostic of raw.diagnostics) {
+    if (
+      !isObject(diagnostic) ||
+      typeof diagnostic.filename !== "string" ||
+      typeof diagnostic.message !== "string" ||
+      (diagnostic.severity !== "error" && diagnostic.severity !== "warning")
+    ) {
+      return null;
+    }
+    const file = relativeToolPath(diagnostic.filename, root);
+    if (file === null) return null;
+    const label: unknown = Array.isArray(diagnostic.labels) ? diagnostic.labels[0] : undefined;
+    const span = isObject(label) && isObject(label.span) ? label.span : undefined;
+    lint.push({
+      file,
+      line: typeof span?.line === "number" ? span.line : 0,
+      column: typeof span?.column === "number" ? span.column : 0,
+      ruleId: typeof diagnostic.code === "string" ? diagnostic.code : null,
+      message: diagnostic.message,
+      severity: diagnostic.severity,
+    });
+  }
+  return lint;
+}
+
+/** lint の設定をソース内で切り替えるコメントを指摘する。 */
+export function findInlineLintConfig(source: string, file: string): LintFinding[] {
+  const lint: LintFinding[] = [];
+  let previous = 0;
+  let line = 1;
+  let column = 1;
+  // 引用符で囲まれた普通の文字列を読み飛ばし、URL 中の // をコメントの始まりと誤認しない。
+  const tokens =
+    /"(?:[^"\\\r\n]|\\[\s\S])*"|'(?:[^'\\\r\n]|\\[\s\S])*'|(\/\/[^\r\n\u2028\u2029]*|\/\*[\s\S]*?(?:\*\/|$))/g;
+  for (const token of source.matchAll(tokens)) {
+    const comment = token[1];
+    if (comment === undefined) continue;
+    for (const directive of comment.matchAll(
+      /(?<![\w-])(?:eslint|oxlint)-(?:disable|enable)(?:-next-line|-line)?(?![\w-])/g,
+    )) {
+      const offset = token.index + directive.index;
+      const lines = source.slice(previous, offset).split(/\r\n|[\r\n\u2028\u2029]/);
+      line += lines.length - 1;
+      column = lines.length === 1 ? column + lines[0].length : (lines.at(-1)?.length ?? 0) + 1;
+      previous = offset;
+      lint.push({
+        file,
+        line,
+        column,
+        ruleId: "stella/no-inline-config",
+        message:
+          "規則を切るコメント (eslint-disable・oxlint-disable) は使えません。コメントを消して、指摘された書き方を直してください",
+        severity: "error",
+      });
+    }
+  }
+  return lint;
+}
+
 /** Prettier の `--list-different` の出力 (整形が必要なファイルが 1 行ずつ)。 */
 export function parsePrettierList(stdout: string): string[] {
   return stripAnsi(stdout)
@@ -271,6 +355,14 @@ export function parsePrettierList(stdout: string): string[] {
     .split("\n")
     .map((line) => line.trim().replace(/^\.\//, ""))
     .filter((line) => line.length > 0 && !line.startsWith("["));
+}
+
+/** bun fmt の一覧は 1 行に 1 パス。ファイル名の空白や角括弧もそのまま読む。 */
+export function parseBunFormatList(stdout: string, root: string): string[] {
+  return stripAnsi(stdout)
+    .split(/\r?\n/)
+    .map((file) => relativeToolPath(file, root))
+    .filter((file) => file !== null);
 }
 
 const XML_ENTITY = /&(#x[0-9a-fA-F]+|#\d+|lt|gt|amp|quot|apos);/g;

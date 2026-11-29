@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m4-tools@1",
-  "contentHash": "a40f638c310e24ff81de066cecee6af7a64cc3eee392957c297f955eba62c9d3",
+  "unitId": "claude-developer-foundations/m4-tools@2",
+  "contentHash": "1db94f618080d05162c30f3d06f6a04e13e47309717936eda7841d6f9c684cd5",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -229,6 +229,7 @@
     },
     {
       "contentId": "tasks/q01-tool-loop/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
@@ -237,10 +238,11 @@
       "usedFor": "教材独自の課題。偽の送信の関数で、tool_use を実行して tool_result を返し、end_turn か上限まで繰り返すツール使用のループの受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-fix-tool-error/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-handle-tool-calls-20261031",
         "SRC-claude-docs-tool-errors-20261031"
@@ -248,7 +250,7 @@
       "usedFor": "教材独自の修正課題。ツールの例外と知らないツールで止まる不具合を、is_error 付きの tool_result を返す形に直す受入条件と修正記録の項目",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     }
   ]
 }

@@ -43,6 +43,7 @@ import {
   runTask,
   saveRunResult,
 } from "./runner/run-task.js";
+import type { SharedToolsPaths } from "./runner/shared-tools.js";
 import { isRunResult, type SupportEvent } from "@stella/shared/tasks/submission";
 import { readFileInRoot, resolveFileInRoot, writeStateFile } from "./runner/files.js";
 import type { CiRunInput } from "./runner/steps.js";
@@ -66,6 +67,11 @@ import {
   updateTaskPanelCheck,
   updateTaskReadmeCheck,
 } from "./task-panel.js";
+import {
+  holdTaskPreparation,
+  registerTaskPreparation,
+  waitForTaskPreparation,
+} from "./task-prepare.js";
 import {
   chooseProblem,
   nextUnsubmittedProblem,
@@ -295,21 +301,37 @@ async function confirmUnsaved(
 async function runWithProgress<T>(
   output: vscode.OutputChannel,
   title: string,
+  root: string,
   work: (
     signal: AbortSignal,
     log: (text: string) => void,
     onProgress: (event: RunProgress) => void,
   ) => Promise<T>,
 ): Promise<T | undefined> {
-  output.clear();
-  output.appendLine(`[${new Date().toLocaleString()}] ${title}`);
   const controller = new AbortController();
+  const release = holdTaskPreparation(root);
   activeRun = controller;
   try {
     return await vscode.window.withProgress(
       { location: vscode.ProgressLocation.Notification, title, cancellable: true },
       async (progress, token) => {
         token.onCancellationRequested(() => controller.abort());
+        const waiting = waitForTaskPreparation(root, controller.signal);
+        if (waiting) {
+          progress.report({ message: "依存パッケージを準備しています" });
+          await waiting;
+          if (
+            controller.signal.aborted ||
+            !vscode.workspace.isTrusted ||
+            !vscode.workspace.getWorkspaceFolder(vscode.Uri.file(root))
+          ) {
+            notify("cancelled", output);
+            return;
+          }
+        } else {
+          output.clear();
+        }
+        output.appendLine(`[${new Date().toLocaleString()}] ${title}`);
         let check = emptyCheckProgress();
         return work(
           controller.signal,
@@ -331,6 +353,7 @@ async function runWithProgress<T>(
     output.appendLine(message);
     void vscode.window.showErrorMessage(`確認を実行できませんでした: ${message}`);
   } finally {
+    release();
     if (activeRun === controller) activeRun = undefined;
   }
 }
@@ -401,6 +424,7 @@ async function askCiRun(root: string, manifest: TaskManifest): Promise<CiRunInpu
 
 async function runTaskCommand(
   output: vscode.OutputChannel,
+  sharedTools: SharedToolsPaths,
   requested?: unknown,
   requestedProblem?: unknown,
 ): Promise<void> {
@@ -424,6 +448,7 @@ async function runTaskCommand(
       return;
     }
     await checkTask(output, loaded, {
+      sharedTools,
       requested,
       ...(loaded.manifest.problemSteps ? { requestedProblem } : {}),
     });
@@ -476,6 +501,7 @@ async function checkTask(
   output: vscode.OutputChannel,
   loaded: Extract<LoadedTask, { ok: true }>,
   options: {
+    sharedTools: SharedToolsPaths;
     requested?: unknown;
     requestedProblem?: unknown;
     openPath?: string;
@@ -510,8 +536,9 @@ async function checkTask(
     ci = await askCiRun(root, manifest);
     if (!ci) return;
   }
-  const title = options.forSubmission ? "提出の前に確認しています" : "課題を確認しています";
-  return runWithProgress(output, `${title}: ${manifest.title}`, async (signal, log, onProgress) => {
+  const action = options.forSubmission ? "提出の前に確認しています" : "課題を確認しています";
+  const title = `${action}: ${manifest.title}`;
+  return runWithProgress(output, title, root, async (signal, log, onProgress) => {
     // 配布記録が壊れていても手元の確認は続ける (提出時の prepareTaskSubmission で改めて検証する)。
     const receipt = await readDistribution(root).catch((error: unknown) => {
       output.appendLine(
@@ -551,6 +578,7 @@ async function checkTask(
       root,
       manifest,
       manifestSha256,
+      sharedTools: options.sharedTools,
       signal,
       log,
       onProgress: (event) => {
@@ -674,7 +702,7 @@ async function diagnoseCommand(output: vscode.OutputChannel): Promise<void> {
     };
     const cwd = root ?? workspaceRoots()[0] ?? homedir();
     const title = RUNNERS["env-diagnose"].label;
-    await runWithProgress(output, title, async (signal, log, onProgress) => {
+    await runWithProgress(output, title, cwd, async (signal, log, onProgress) => {
       const result = await runTask({
         root: cwd,
         manifest,
@@ -697,6 +725,7 @@ const SUBMISSION_SESSION_CHANGED =
 
 async function submitTaskCommand(
   output: vscode.OutputChannel,
+  sharedTools: SharedToolsPaths,
   mode: "submit" | "consult",
   requestedRoot?: unknown,
   requestedProblem?: unknown,
@@ -744,6 +773,7 @@ async function submitTaskCommand(
         dirtyTaskDocuments(root).length > 0
       ) {
         const checked = await checkTask(output, loaded, {
+          sharedTools,
           forSubmission: true,
           openPath,
           requestedProblem,
@@ -1353,6 +1383,11 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
   registerTaskState(context, auth);
   registerSubmissionForms(context);
   const output = vscode.window.createOutputChannel("STELLA 実行ログ");
+  const sharedTools: SharedToolsPaths = {
+    storageDir: context.globalStorageUri.fsPath,
+    bunResourcesDir: path.join(context.extensionPath, "resources", "tools", "bun"),
+  };
+  registerTaskPreparation(context, output, sharedTools);
   context.subscriptions.push(
     output,
     onDidStartTaskCheck(({ root, title, target, note }) => {
@@ -1381,10 +1416,10 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
       void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
     }),
     vscode.commands.registerCommand("stella.submitTask", (root?: unknown, problemId?: unknown) =>
-      submitTaskCommand(output, "submit", root, problemId),
+      submitTaskCommand(output, sharedTools, "submit", root, problemId),
     ),
     vscode.commands.registerCommand("stella.consultTask", (root?: string, problemId?: unknown) =>
-      submitTaskCommand(output, "consult", root, problemId),
+      submitTaskCommand(output, sharedTools, "consult", root, problemId),
     ),
     vscode.window.onDidChangeWindowState(({ focused }) => {
       const root = taskReadmeRoot();
@@ -1398,7 +1433,7 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
       }
     }),
     vscode.commands.registerCommand("stella.runTask", (root?: unknown, problemId?: unknown) =>
-      runTaskCommand(output, root, problemId),
+      runTaskCommand(output, sharedTools, root, problemId),
     ),
     vscode.commands.registerCommand("stella.diagnoseEnvironment", () => diagnoseCommand(output)),
     vscode.commands.registerCommand("stella.showRunLog", () => output.show(true)),

@@ -38,6 +38,19 @@ describe("buildContentManifest", () => {
     expect(sample.title).toBe("Salesforce 開発 入門");
   });
 
+  it("新しい道具の指定を配布用 manifest に写し、指定のない課題は従来の形で配る", () => {
+    const modern = tasks.find(
+      ({ definition }) => definition.id === "devlab-ts-ch01/u01-let-const/q01",
+    );
+    expect(modern?.bundle.manifest).toMatchObject({
+      toolchain: 2,
+      protected: expect.arrayContaining([".oxlintrc.json"]),
+    });
+    const legacy = tasks.find(({ definition }) => definition.runner === "static-preview");
+    expect(legacy?.bundle.manifest).toBeDefined();
+    expect(legacy?.bundle.manifest).not.toHaveProperty("toolchain");
+  });
+
   it("動画のあとに出す課題は課題文レッスンを持たず、問題は動画順に置く", () => {
     const stage = stages.find((item) => item.id === "devlab-ts-ch01");
     const gated = tasks.filter(

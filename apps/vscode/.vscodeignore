@@ -9,5 +9,8 @@ node_modules/**
 # 拡張の動作確認用の見本 (受講者には配らない)
 samples/**
 scripts/**
+# 共有の bun を npm ci で用意するための定義
+!resources/tools/bun/package.json
+!resources/tools/bun/package-lock.json
 # 開発者向けの説明。Marketplace の説明は MARKETPLACE.md (`vsce package --readme-path`)
 README.md

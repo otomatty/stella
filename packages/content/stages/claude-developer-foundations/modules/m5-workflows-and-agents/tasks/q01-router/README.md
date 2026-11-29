@@ -36,6 +36,6 @@ parseCategory("refund", ["billing", "technical", "general"]); // => null
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません(テストは偽の `classify` と `send` を渡します)。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません(テストは偽の `classify` と `send` を渡します)。テストと設定のファイルは書き換えません。
 
 本物の `classify` を作るなら、構造化出力のスキーマで種類を `enum` に絞ると、形の崩れが減ります。それでも大文字と小文字は保証されないので、そろえる処理は残します(任意。費用がかかります)。

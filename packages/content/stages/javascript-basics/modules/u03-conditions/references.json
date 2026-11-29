@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "javascript-basics/u03-conditions@4",
-  "contentHash": "46b7d8bcc0e5ba21422f22bca66861959b7911941f352c8e07dddf3f715ea794",
+  "unitId": "javascript-basics/u03-conditions@5",
+  "contentHash": "a02d8287e5acf65f34147ace1f61e7cacb4f9a64c832c1c327dc66223b54e79a",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -108,6 +108,7 @@
     },
     {
       "contentId": "tasks/q01-compare/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-mdn-js-comparison-20261119", "SRC-mdn-js-equality-20261119"],
       "usedFor": "大小の比較、真偽値の戻り値、型を変えない等しさの比較を練習する自作の設問。",
       "authorship": "original-exercise",
@@ -116,6 +117,7 @@
     },
     {
       "contentId": "tasks/q02-ranges/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-mdn-js-comparison-20261119", "SRC-mdn-js-if-else-20261119"],
       "usedFor": "比較による境界の扱いと else if の判定順を練習する自作の設問。",
       "authorship": "original-exercise",
@@ -124,6 +126,7 @@
     },
     {
       "contentId": "tasks/q03-combine/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-equality-20261119",
@@ -140,6 +143,7 @@
     },
     {
       "contentId": "tasks/q04-connect/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-equality-20261119",
@@ -154,6 +158,7 @@
     },
     {
       "contentId": "tasks/q05-independent/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-if-else-20261119",
@@ -167,6 +172,7 @@
     },
     {
       "contentId": "tasks/q06-debug/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-equality-20261119",
@@ -180,6 +186,7 @@
     },
     {
       "contentId": "tasks/q07-check-a/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-if-else-20261119",
@@ -193,6 +200,7 @@
     },
     {
       "contentId": "tasks/q08-check-b/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-if-else-20261119",

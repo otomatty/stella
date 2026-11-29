@@ -5,6 +5,7 @@ import {
   type TaskSubmissionInput,
 } from "@stella/shared/tasks/submission";
 import { parseTaskManifest, type TaskManifest } from "@stella/shared/tasks/manifest";
+import { PROBLEM_HASH_VERSION } from "@stella/shared/tasks/problems";
 import type { TaskBundle, TaskSummary } from "@stella/shared/tasks/catalog";
 import type { GradebookEntry, StageCompletion } from "@stella/shared/cms/types";
 import { submissionFixture } from "@stella/shared/testing/task-submission";
@@ -2763,7 +2764,7 @@ describe("問題の提出", () => {
     expect(listed.passedProblems).toBe(0);
   });
 
-  it("行コメントと空行だけの前の版は受け、古い指紋は版2で書き戻す", async () => {
+  it("行コメントと空行だけの前の版は受け、古い指紋は現行の形式で書き戻す", async () => {
     const oldHash = "d".repeat(64);
     const same = await problemBundle(oldHash, PROBLEMS);
     const starterPath = "src/q01-add.ts";
@@ -2791,7 +2792,7 @@ describe("問題の提出", () => {
       .from(taskRevisions)
       .where(eq(taskRevisions.contentHash, oldHash));
     const parsed = JSON.parse(stored.problemHashes ?? "null");
-    expect(parsed.version).toBe(2);
+    expect(parsed.version).toBe(PROBLEM_HASH_VERSION);
     expect(Object.values(parsed.hashes)).not.toContain("a".repeat(64));
   });
 

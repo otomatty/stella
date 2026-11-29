@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   cleanMessage,
+  findInlineLintConfig,
   parseEslintReport,
   parseMsbuildDiagnostics,
+  parseOxlintReport,
   parsePlaywrightReport,
   parsePrettierList,
   parseTrxReport,
@@ -13,7 +15,7 @@ import {
   relativize,
 } from "./parsers.js";
 
-/** フィクスチャは各道具の実際の出力。採取した場所を /work/task に置き換えてある。 */
+/** フィクスチャのパスは相対パスか /work/task を使う。 */
 const ROOT = "/work/task";
 
 function fixture(name: string): unknown {
@@ -159,6 +161,86 @@ describe("parseEslintReport", () => {
       ROOT,
     );
     expect(parsed?.status).toBe("passed");
+  });
+});
+
+describe("parseOxlintReport", () => {
+  it("規則のエラー・警告と、規則名の無い構文の誤りを読む", () => {
+    expect(parseOxlintReport(textFixture("oxlint.json"), ROOT)).toEqual([
+      {
+        file: "src/bad.ts",
+        line: 1,
+        column: 22,
+        ruleId: "typescript(no-explicit-any)",
+        message: "Unexpected `any`. Specify a different type.",
+        severity: "error",
+      },
+      {
+        file: "src/unused.ts",
+        line: 2,
+        column: 7,
+        ruleId: "eslint(no-unused-vars)",
+        message: "Variable is declared but never used.",
+        severity: "warning",
+      },
+      {
+        file: "src/syntax.ts",
+        line: 3,
+        column: 1,
+        ruleId: null,
+        message: "Unexpected token",
+        severity: "error",
+      },
+    ]);
+  });
+
+  it("診断が空なら空の一覧を返す", () => {
+    expect(parseOxlintReport('{"diagnostics":[]}', ROOT)).toEqual([]);
+  });
+
+  it.each(["起動できません", "{}", '{"diagnostics":[{}]}'])(
+    "診断の形でない出力 %j を受け付けない",
+    (output) => expect(parseOxlintReport(output, ROOT)).toBeNull(),
+  );
+});
+
+describe("findInlineLintConfig", () => {
+  it("行とブロックのコメントにある規則の切り替えを位置つきで指摘する", () => {
+    const source = [
+      "  // eslint-disable-next-line no-unused-vars",
+      "use(); /* oxlint-disable-line no-unused-vars */",
+      "/*",
+      " * oxlint-disable typescript/no-explicit-any",
+      " * eslint-enable */ // oxlint-enable",
+    ].join("\r\n");
+    const findings = findInlineLintConfig(source, "src/a.ts");
+    expect(findings.map(({ line, column }) => [line, column])).toEqual([
+      [1, 6],
+      [2, 11],
+      [4, 4],
+      [5, 4],
+      [5, 24],
+    ]);
+    for (const finding of findings) {
+      expect(finding).toMatchObject({
+        file: "src/a.ts",
+        ruleId: "stella/no-inline-config",
+        severity: "error",
+        message:
+          "規則を切るコメント (eslint-disable・oxlint-disable) は使えません。コメントを消して、指摘された書き方を直してください",
+      });
+    }
+  });
+
+  it("コメントの外の文字列や、似た別の語は指摘しない", () => {
+    const source =
+      'const examples = ["eslint-disable", "// oxlint-enable"]; // sample-eslint-disable';
+    expect(findInlineLintConfig(source, "src/a.ts")).toEqual([]);
+  });
+
+  it("URL に続く複数行のコメントも確認する", () => {
+    const source = 'const url = "https://example.com"; /*\noxlint-disable no-unused-vars\n*/';
+    expect(findInlineLintConfig(source, "src/a.ts")).toMatchObject([{ line: 2, column: 1 }]);
   });
 });
 

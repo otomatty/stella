@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m0-exam-and-app@1",
-  "contentHash": "477ddca0349c5562b090c59aa46222de0b089a55f3955ed15a7877d921796904",
+  "unitId": "claude-developer-foundations/m0-exam-and-app@2",
+  "contentHash": "9e4ae3343a9b4ef2db17a68679f6a2aca5dbe31e35c57dbc082bafd28e6cc4dd",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -92,11 +92,12 @@
     },
     {
       "contentId": "tasks/q01-study-plan/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [],
       "usedFor": "教材独自の課題。試験の範囲ごとの配点に合わせて学習時間を配る関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "original",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     }
   ]
 }
