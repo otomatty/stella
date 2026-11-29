@@ -1,5 +1,20 @@
 /** 仲間の進捗の帯で使う、表示用の純関数。 */
 
+export function collapsedPeerMembers<T extends { isMe: boolean }>(
+  members: readonly T[],
+  { limit = 6, threshold = 8 }: { limit?: number; threshold?: number } = {},
+): { visible: T[]; hiddenCount: number } {
+  if (members.length <= threshold) return { visible: [...members], hiddenCount: 0 };
+
+  const visible = members.slice(0, limit);
+  const me = members.find((member) => member.isMe);
+  if (me && !visible.includes(me)) {
+    visible.pop();
+    visible.push(me);
+  }
+  return { visible, hiddenCount: members.length - visible.length };
+}
+
 export interface PeerStageSnapshot {
   title: string;
   percent: number;
