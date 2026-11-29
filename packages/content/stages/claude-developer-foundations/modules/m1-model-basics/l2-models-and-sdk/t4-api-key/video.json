@@ -1,749 +1,290 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "API キーをコードに直書きする問題を説明し、環境変数から SDK に読ませる書き方を選べる。",
-    "stuck": "動かすためにキーをコードへ書き、そのままコミットして秘密の文字列を履歴に残してしまう。",
+    "goal": "API キーを環境変数 ANTHROPIC_API_KEY から SDK に読ませる形に直し、コードに書いたキーを公開したときに起きることを説明できる。",
+    "stuck": "動作を急いで確かめるためにキーを文字列のままコードに書き、そのままコミットしてしまう。漏れたあとも、キーの行を消せば済むと考えてしまう。",
     "points": ["API キーはコードに書かず、環境変数 ANTHROPIC_API_KEY から SDK に読ませます。"],
     "leaveOut": [
-      "SDK のインストールと送り直しの設定",
       "環境変数を設定する OS ごとのコマンド",
-      "モデル ID とリクエストの組み立て",
-      "キーの発行画面と履歴の修正手順",
-      "課題の答えのコード"
+      ".env ファイルと .gitignore",
+      "キーの発行手順とコンソールの画面",
+      "キーの種類 (個人・サービスアカウント・ワークスペース)",
+      "キーをサーバーに置く構成 (9-2-1)",
+      "環境ごとにキーを分ける (9-2-3)",
+      "キーの定期的な入れ替えと使用量の監視 (9-2-5)",
+      "秘密を探す道具 (secret scanning・Gitleaks)"
     ]
   },
-  "art": {
-    "secret-key": {
-      "prompt": "A single blue metal key with a violet rounded bow and two simple teeth, representing a secret credential. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "code-laptop": {
-      "prompt": "An open violet laptop with a completely blank dark screen and a small blue key resting beside its keyboard. A conceptual object, no application interface. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "history-pages": {
-      "prompt": "Three overlapping white paper sheets held by a violet binder clip, with a small blue key visible on the oldest sheet. The sheets are white, not brown. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "env-pouch": {
-      "prompt": "An open blue fabric pouch holding a small blue key, clearly separate from a closed violet notebook. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "sdk-toolkit": {
-      "prompt": "An open violet tool case containing a blue wrench and a small white gear, representing a programming library. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "storage-locker": {
-      "prompt": "A freestanding light grey equipment locker with one open door and a blue padlock beside it. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "shared-guide": {
-      "prompt": "A white instruction leaflet held out by a staff member in a plain blue shirt, with simple facial features and short dark hair. The leaflet is blank white paper. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "music-school": {
-      "prompt": "A violet violin beside a blue metronome and an open white lesson notebook. Objects only; the notebook pages are blank white. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "code",
-          "label": "試し書き",
-          "art": "code-laptop",
-          "at": [1, 1]
-        },
-        {
-          "id": "history",
-          "label": "コミット履歴",
-          "art": "history-pages",
-          "at": [3, 1]
-        },
-        {
-          "id": "env",
-          "label": "環境変数",
-          "art": "env-pouch",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "locker": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "locker",
-          "label": "備品のロッカー",
-          "art": "storage-locker",
-          "at": [1, 1]
-        },
-        {
-          "id": "guide",
-          "label": "配る手引き",
-          "art": "shared-guide",
-          "at": [3, 1]
-        },
-        {
-          "id": "key",
-          "label": "別に保管",
-          "art": "secret-key",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "secret": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "key",
-          "label": "APIキー",
-          "art": "secret-key",
-          "at": [1, 1]
-        },
-        {
-          "id": "history",
-          "label": "履歴",
-          "art": "history-pages",
-          "at": [3, 1]
-        },
-        {
-          "id": "code",
-          "label": "コード",
-          "art": "code-laptop",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "read-env": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "env",
-          "label": "環境変数",
-          "art": "env-pouch",
-          "at": [1, 1]
-        },
-        {
-          "id": "sdk",
-          "label": "SDK",
-          "art": "sdk-toolkit",
-          "at": [3, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "read",
-          "from": "env",
-          "to": "sdk",
-          "label": "自動で読む"
-        }
-      ]
-    },
-    "leak": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "code",
-          "label": "キーの直書き",
-          "art": "code-laptop",
-          "at": [1, 1]
-        },
-        {
-          "id": "history",
-          "label": "履歴に残る",
-          "art": "history-pages",
-          "at": [3, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "commit",
-          "from": "code",
-          "to": "history",
-          "label": "コミット"
-        }
-      ]
-    },
-    "music": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "school",
-          "label": "楽器の教室",
-          "art": "music-school",
-          "at": [1, 1]
-        },
-        {
-          "id": "direct",
-          "label": "コードに書く",
-          "art": "code-laptop",
-          "at": [3, 1]
-        },
-        {
-          "id": "env",
-          "label": "環境変数",
-          "art": "env-pouch",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "reason": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "env",
-          "label": "環境変数",
-          "art": "env-pouch",
-          "at": [1, 1]
-        },
-        {
-          "id": "sdk",
-          "label": "SDK",
-          "art": "sdk-toolkit",
-          "at": [3, 1]
-        },
-        {
-          "id": "history",
-          "label": "コミット履歴",
-          "art": "history-pages",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "read",
-          "from": "env",
-          "to": "sdk",
-          "label": "自動で読む"
-        }
-      ]
-    },
-    "usage": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "code",
-          "label": "試すコード",
-          "art": "code-laptop",
-          "at": [1, 1]
-        },
-        {
-          "id": "history",
-          "label": "共有する履歴",
-          "art": "history-pages",
-          "at": [3, 1]
-        },
-        {
-          "id": "key",
-          "label": "漏れたキー",
-          "art": "secret-key",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "API キーは、Claude API を使うための秘密の文字列",
+    "キーは環境変数 ANTHROPIC_API_KEY に入れ、SDK に自動で読ませる",
+    "コードに書いたキーが漏れたら、削除して新しいキーに替える"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "キーの置き場所を選ぶ",
-      "board": "goal",
-      "beats": [
+      "id": "where-key",
+      "kind": "motion",
+      "motion": "local:where-key",
+      "title": "キーはどこから来るか",
+      "sources": [
         {
-          "say": "試しに動かすため、キーをコードへ書いたとします。",
-          "show": ["code"]
+          "ref": "SRC-claude-docs-api-overview-20261129",
+          "quote": "If you are using the Client SDKs, the SDK sends the authentication, version, and content-type headers automatically"
         },
         {
-          "say": "そのままコミットすると、キーも記録に残るのです。",
-          "show": ["history"]
+          "ref": "SRC-claude-docs-api-key-20261031",
+          "quote": "Direct HTTP requests send the key as Authorization: Bearer <key>."
         },
         {
-          "say": "キーを別に渡す方法を、ここで確かめましょう。",
-          "show": ["env"]
-        },
-        {
-          "say": "コードにキーを書かず、環境変数から SDK に読ませます。",
-          "speech": "コードにキーを書かず、環境変数からエスディーケーに読ませます。",
-          "pulse": ["env"],
-          "pause": 1
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "API keys enable access to the Claude API, but they can pose significant security risks if not handled properly."
         }
-      ]
-    },
-    {
-      "id": "locker-key",
-      "kind": "board",
-      "role": "example",
-      "title": "手引きと鍵を分ける",
-      "board": "locker",
-      "beats": [
-        {
-          "say": "備品のロッカーを開ける鍵を、思い浮かべてください。",
-          "show": ["locker"]
-        },
-        {
-          "say": "使い方の手引きは、みんなに配るものです。",
-          "show": ["guide"]
-        },
-        {
-          "say": "そこに鍵まで付けて配ると、受け取った人が開けられます。",
-          "show": ["key"],
-          "pulse": ["guide"],
-          "tag": {
-            "key": "配らない"
-          }
-        },
-        {
-          "say": "手引きと鍵は、分けて扱うと考えましょう。",
-          "pulse": ["key"],
-          "mark": [
-            {
-              "on": "key",
-              "kind": "check"
-            }
-          ],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "secret-and-history",
-      "kind": "board",
-      "role": "syntax",
-      "title": "秘密の文字列と履歴",
-      "board": "secret",
-      "beats": [
-        {
-          "say": "API キーは、API を使う権限を示す秘密の文字列です。",
-          "speech": "エーピーアイキーは、エーピーアイを使う権限を示す秘密の文字列です。",
-          "term": {
-            "text": "APIキー",
-            "note": "使う権限を示す秘密の文字列"
-          },
-          "show": ["key"]
-        },
-        {
-          "say": "さきほどの鍵と同じように、分けて扱います。",
-          "pulse": ["key"]
-        },
-        {
-          "say": "コミットに残した過去の記録が、ここでいう履歴です。",
-          "term": {
-            "text": "履歴",
-            "ruby": "りれき",
-            "note": "コミットに残した記録"
-          },
-          "show": ["history"]
-        },
-        {
-          "say": "コードに書いたキーは、この履歴から読まれてしまいます。",
-          "show": ["code"],
-          "pulse": ["history"],
-          "mark": [
-            {
-              "on": "history",
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "キーの文字列を、共有するコードに入れないでください。",
-          "pulse": ["code"],
-          "tag": {
-            "code": "直書きしない"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "environment-name",
-      "kind": "code",
-      "role": "syntax",
-      "title": "環境変数を読み込む",
-      "code": [
-        "// 環境変数 ANTHROPIC_API_KEY にキーを入れておく",
-        "// SDK が環境変数から読む",
-        "const client = new Anthropic();"
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "read-env"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "コードの外から値を渡すため、環境変数を使います。",
+          "say": "前の動画では、new Anthropic と書きました。",
+          "speech": "前の動画では、ニュー・アンソロピック と書きました。"
+        },
+        {
+          "say": "それだけで、SDK が認証のヘッダーを付けて送りました。",
+          "speech": "それだけで、エスディーケー が認証のヘッダーを付けて送りました。"
+        },
+        {
+          "say": "このヘッダーに入るのが、API キーです。",
+          "speech": "このヘッダーに入るのが、エーピーアイ キーです。"
+        },
+        {
+          "say": "API キーは、Claude API を使うための秘密の文字列です。",
+          "speech": "エーピーアイ キーは、Claude エーピーアイ を使うための秘密の文字列です。",
+          "term": {
+            "text": "API キー",
+            "note": "APIを使うための秘密の文字列"
+          },
+          "pause": 1
+        },
+        {
+          "say": "SDK は、このキーをどこから受け取るのでしょうか。",
+          "speech": "エスディーケー は、このキーをどこから受け取るのでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "env-var",
+      "kind": "motion",
+      "motion": "local:env-var",
+      "title": "環境変数から自動で読む",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-api-key-20261031",
+          "quote": "Set the key as an environment variable: export ANTHROPIC_API_KEY=\"sk-ant-api03-...\""
+        },
+        {
+          "ref": "SRC-claude-docs-api-key-20261031",
+          "quote": "The client SDK reads ANTHROPIC_API_KEY automatically."
+        },
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "A best practice for safely handling API keys is to use environment variables to securely inject and share environment variables."
+        }
+      ],
+      "beats": [
+        {
+          "say": "キーは、コードの外にある環境変数に入れておきます。",
           "term": {
             "text": "環境変数",
             "ruby": "かんきょうへんすう",
-            "note": "コードの外から渡す値"
-          },
-          "figure": {
-            "show": ["env"]
+            "note": "プログラムの外から渡す値"
           }
         },
         {
-          "say": "キーを入れる環境変数は、この名前です。",
-          "part": {
-            "line": 0,
-            "text": "ANTHROPIC_API_KEY",
-            "note": "キーの入れ先"
-          },
-          "figure": {
-            "pulse": ["env"]
-          }
+          "say": "名前は、ANTHROPIC_API_KEY です。",
+          "speech": "名前は、アンソロピック・エーピーアイ・キー です。"
         },
         {
-          "say": "この名前の環境変数に、使うキーを入れておきましょう。",
-          "focus": [0],
-          "figure": {
-            "tag": {
-              "env": "キーを入れる"
-            }
-          }
+          "say": "SDK は、この環境変数を自動で読みます。",
+          "speech": "エスディーケー は、この環境変数を自動で読みます。"
         },
         {
-          "say": "SDK は、その環境変数を自動で読みます。",
-          "speech": "エスディーケーは、その環境変数を自動で読みます。",
-          "part": {
-            "line": 1,
-            "text": "SDK"
-          },
-          "figure": {
-            "show": ["sdk", "read"],
-            "travel": {
-              "along": ["read"]
-            }
-          }
-        },
-        {
-          "say": "コードにキーを渡さない、この書き方でよいのです。",
-          "part": {
-            "line": 2,
-            "text": "new Anthropic()"
-          },
-          "figure": {
-            "mark": [
-              {
-                "on": "sdk",
-                "kind": "check"
-              }
-            ]
-          },
+          "say": "だから、コードにはキーが 1 文字も出てきません。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "direct-key",
-      "kind": "code",
-      "role": "apply",
-      "title": "直書きすると履歴に残る",
-      "code": [
-        "// やってはいけない例：キーをコードに直書きする",
-        "new Anthropic({ apiKey: \"sk-ant-...\" });"
+      "id": "default",
+      "kind": "motion",
+      "motion": "local:default",
+      "title": "省いた形は引数なし",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-ts-sdk-20261031",
+          "quote": "const client = new Anthropic({ apiKey: process.env[\"ANTHROPIC_API_KEY\"] // This is the default and can be omitted });"
+        },
+        {
+          "ref": "SRC-claude-docs-api-key-20261031",
+          "quote": "The client SDK reads ANTHROPIC_API_KEY automatically."
+        }
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "leak"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "試し書きの例では、この位置へキーを入れていました。",
-          "part": {
-            "line": 1,
-            "text": "\"sk-ant-...\"",
-            "note": "秘密の文字列"
-          },
-          "figure": {
-            "show": ["code"]
-          }
+          "say": "公式の例では、環境変数からキーを渡す形が、こう書かれています。"
         },
         {
-          "say": "apiKey の値として、キーを直接書いた形です。",
-          "speech": "エーピーアイキーの値として、キーを直接書いた形です。",
-          "part": {
-            "line": 1,
-            "text": "apiKey"
-          },
-          "figure": {
-            "pulse": ["code"]
-          }
+          "say": "これは SDK の既定の動きなので、省いてかまいません。",
+          "speech": "これは エスディーケー の既定の動きなので、省いてかまいません。"
         },
         {
-          "say": "このコードをコミットすると、キーも履歴に残ります。",
-          "focus": [1],
-          "figure": {
-            "show": ["history", "commit"],
-            "travel": {
-              "along": ["commit"],
-              "icon": "file"
-            }
-          }
-        },
-        {
-          "say": "履歴からほかの人に読まれるので、直書きは避けましょう。",
-          "mark": [
-            {
-              "line": 1,
-              "kind": "cross"
-            }
-          ],
-          "figure": {
-            "mark": [
-              {
-                "on": "history",
-                "kind": "cross"
-              }
-            ]
-          },
+          "say": "省くと、前の動画と同じ new Anthropic になります。",
+          "speech": "省くと、前の動画と同じ ニュー・アンソロピック になります。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "read-without-key",
-      "kind": "code",
-      "role": "apply",
-      "title": "キーを書かずに作る",
-      "code": [
-        "// 環境変数 ANTHROPIC_API_KEY にキーを入れておく",
-        "// SDK が環境変数から読む",
-        "const client = new Anthropic();"
+      "id": "hardcoded",
+      "kind": "motion",
+      "motion": "local:hardcoded",
+      "title": "コードに書くとどうなるか",
+      "sources": [
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "Developers often inadvertently commit plaintext API keys to public GitHub repositories or input them into third party tools, which can lead to unauthorized access and potential abuse of the associated accounts."
+        },
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "Much like a credit card number, if someone obtains and uses your API key, they incur charges on your behalf."
+        },
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "One of the most frequent causes of API key leaks is accidental exposure in public code repositories or third-party tools."
+        }
       ],
-      "show": [0, 1],
-      "panel": {
-        "kind": "figure",
-        "board": "read-env"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "同じ呼び出しで、キーの渡し方を変えましょう。",
-          "figure": {
-            "show": ["env"]
-          }
+          "say": "動作を急いで確かめたくて、キーを文字列のままコードに書いたとします。"
         },
         {
-          "say": "先に、この環境変数へキーを入れておきます。",
-          "part": {
-            "line": 0,
-            "text": "ANTHROPIC_API_KEY"
-          },
-          "figure": {
-            "tag": {
-              "env": "キーを用意"
-            }
-          }
+          "say": "このコードを公開リポジトリにコミットすると、だれでもキーを読めます。"
         },
         {
-          "say": "作るときのかっこの中は、何も指定しない形です。",
-          "type": [2],
-          "part": {
-            "line": 2,
-            "text": "new Anthropic()"
-          },
-          "figure": {
-            "show": ["sdk"]
-          }
+          "say": "キーを手に入れた人が API を使うと、料金はあなたのアカウントにかかります。",
+          "speech": "キーを手に入れた人が エーピーアイ を使うと、料金はあなたのアカウントにかかります。"
         },
         {
-          "say": "キーは、SDK が環境変数から読みます。",
-          "speech": "キーは、エスディーケーが環境変数から読みます。",
-          "figure": {
-            "show": ["read"],
-            "travel": {
-              "along": ["read"]
-            }
-          }
-        },
-        {
-          "say": "キーをコードに書かずに渡せることを、確かめてください。",
-          "focus": [2],
-          "figure": {
-            "mark": [
-              {
-                "on": "sdk",
-                "kind": "check"
-              }
-            ]
-          },
+          "say": "公開リポジトリにキーを載せてしまうのは、キーが漏れるよくある原因です。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "music-quiz",
-      "kind": "board",
+      "id": "leaked",
+      "kind": "motion",
+      "motion": "local:leaked",
+      "title": "漏れたキーは削除する",
+      "sources": [
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "If a Claude API key is detected in a public GitHub repository, GitHub immediately notifies Anthropic."
+        },
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "To prevent potential abuse, Anthropic automatically deactivates the exposed API key."
+        },
+        {
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "If you suspect that your API key may be compromised, we recommend revoking the key immediately."
+        }
+      ],
+      "beats": [
+        {
+          "say": "GitHub の公開リポジトリでキーが見つかったとします。",
+          "speech": "ギットハブの公開リポジトリでキーが見つかったとします。"
+        },
+        {
+          "say": "すると、GitHub が Anthropic に知らせます。",
+          "speech": "すると、ギットハブ が アンソロピック に知らせます。"
+        },
+        {
+          "say": "Anthropic は、悪用を防ぐため、そのキーを自動で無効にします。",
+          "speech": "アンソロピック は、悪用を防ぐため、そのキーを自動で無効にします。"
+        },
+        {
+          "say": "自分で漏れに気付いたときも、すぐにキーを削除します。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "漏れたら最初にやること",
       "role": "quiz",
-      "title": "教室のアプリで選ぶ",
-      "board": "music",
-      "beats": [
+      "think": 8,
+      "sources": [
         {
-          "say": "楽器の教室で、案内文を作るアプリを用意しました。",
-          "show": ["school"]
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "Developers often inadvertently commit plaintext API keys to public GitHub repositories or input them into third party tools, which can lead to unauthorized access and potential abuse of the associated accounts."
         },
         {
-          "say": "このアプリも、API を使うためのキーが必要です。",
-          "speech": "このアプリも、エーピーアイを使うためのキーが必要です。",
-          "pulse": ["school"]
-        },
-        {
-          "say": "担当者は、キーをコードに書いて渡そうとしています。",
-          "show": ["direct"],
-          "tag": {
-            "direct": "一つ目"
-          }
-        },
-        {
-          "say": "もう一つの案は、環境変数から読ませる方法です。",
-          "show": ["env"],
-          "tag": {
-            "env": "二つ目"
-          }
-        },
-        {
-          "say": "キーをコードに残さず渡すには、どちらを選ぶでしょうか。",
-          "pulse": ["direct", "env"],
-          "mark": [
-            {
-              "on": "direct",
-              "kind": "question"
-            },
-            {
-              "on": "env",
-              "kind": "question"
-            }
-          ]
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "If you suspect that your API key may be compromised, we recommend revoking the key immediately."
         }
       ],
-      "think": 8
+      "beats": [
+        {
+          "say": "注文サポートの公開リポジトリで、コミットが見つかりました。"
+        },
+        {
+          "say": "キーが、文字列のまま書かれていました。"
+        },
+        {
+          "say": "最初にやることは、どれでしょうか。"
+        }
+      ]
     },
     {
-      "id": "music-answer",
-      "kind": "board",
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:quiz-answer",
+      "title": "キーを削除して替える",
       "role": "answer",
-      "title": "環境変数から渡す",
-      "board": "music",
-      "beats": [
+      "sources": [
         {
-          "say": "答えは、環境変数から読ませる二つ目の案です。",
-          "mark": [
-            {
-              "on": "direct",
-              "kind": "cross"
-            },
-            {
-              "on": "env",
-              "kind": "check"
-            }
-          ],
-          "pulse": ["env"]
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "If you suspect that your API key may be compromised, we recommend revoking the key immediately."
         },
         {
-          "say": "教室のアプリでも、キーをコードへ直接書くのは避けましょう。",
-          "pulse": ["direct"],
-          "pause": 1
+          "ref": "SRC-claude-help-api-key-best-practices-20261130",
+          "quote": "Regularly rotate your API keys on a consistent schedule (for example, every 90 days) by creating new ones and deactivating old ones."
+        },
+        {
+          "ref": "SRC-claude-docs-api-key-20261031",
+          "quote": "The client SDK reads ANTHROPIC_API_KEY automatically."
         }
-      ]
-    },
-    {
-      "id": "music-reason",
-      "kind": "board",
-      "role": "explain",
-      "title": "キーが通る場所をたどる",
-      "board": "reason",
+      ],
       "beats": [
         {
-          "say": "二つ目の案では、キーを環境変数に用意します。",
-          "show": ["env"],
-          "tag": {
-            "env": "キーの入れ先"
-          }
+          "say": "答えは C です。"
         },
         {
-          "say": "そこからキーを読むのが、SDK です。",
-          "speech": "そこからキーを読むのが、エスディーケーです。",
-          "show": ["sdk", "read"],
-          "travel": {
-            "along": ["read"]
-          }
+          "say": "キーを削除して、新しいキーに替えます。"
         },
         {
-          "say": "自動で読むので、作るコードへキーを書く必要はありません。",
-          "pulse": ["sdk"],
-          "mark": [
-            {
-              "on": "sdk",
-              "kind": "check"
-            }
-          ]
+          "say": "A と B では、すでに読まれたキーが、使えるまま残ります。"
         },
         {
-          "say": "一つ目の案では、コミットした履歴にもキーが残ります。",
-          "show": ["history"],
-          "mark": [
-            {
-              "on": "history",
-              "kind": "cross"
-            }
-          ]
+          "say": "新しいキーは環境変数に入れます。"
         },
         {
-          "say": "使うアプリが変わっても、秘密の文字列の扱いは同じです。",
-          "pulse": ["env", "sdk"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "use-safely",
-      "kind": "board",
-      "role": "usage",
-      "title": "試すときも共有するときも",
-      "board": "usage",
-      "beats": [
-        {
-          "say": "手元で API を試すときから、環境変数でキーを渡します。",
-          "speech": "手元でエーピーアイを試すときから、環境変数でキーを渡します。",
-          "show": ["code"]
-        },
-        {
-          "say": "コードを共有する前も、直書きしたキーがないか確認しましょう。",
-          "show": ["history"]
-        },
-        {
-          "say": "すでに漏れたキーは、すぐに無効にして作り直します。",
-          "show": ["key"],
-          "mark": [
-            {
-              "on": "key",
-              "kind": "cross"
-            }
-          ],
-          "tag": {
-            "key": "無効にする"
-          }
-        },
-        {
-          "say": "これから書くコードには、キーを直接残さないでください。",
-          "pulse": ["code"],
-          "tag": {
-            "code": "環境変数から"
-          },
-          "pause": 1
+          "say": "コードは new Anthropic に直します。",
+          "speech": "コードは ニュー・アンソロピック に直します。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "4a29e42d2e14a68e3d600f642375624d6498e35205c3c1f6c3a7cb75877a7302"
+    "sayHash": "6c1429d77369335134e58fdc1da5a45d64263d9c4cd7ed19623a9caeb9dfd581"
   }
 }
