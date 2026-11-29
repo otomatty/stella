@@ -7026,6 +7026,23 @@
       }
     },
     {
+      "id": "SRC-claude-academy-making-a-request-20261129",
+      "title": "リクエストを送信する",
+      "publisher": "Anthropic",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/making-a-request",
+      "section": "Create関数",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-claude-developer-prep-mso-20261129",
       "title": "MSO Foundations",
       "publisher": "Anthropic",

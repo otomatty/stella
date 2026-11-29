@@ -13,6 +13,7 @@ import {
 } from "../src/video-sources.js";
 import type { StoryboardContext, VideoStoryboard } from "../src/video-storyboard.js";
 import { videoSourceEvidence } from "./lib/video-source-evidence.js";
+import { checkVideoWording } from "./lib/video-wording.js";
 
 export function checkVideoSources(
   root: string,
@@ -68,6 +69,7 @@ if (import.meta.main) {
       const result = parseStoryboard(json, assets.context);
       if (result.storyboard)
         result.issues.push(
+          ...checkVideoWording(dirname(resolve(root, file)), result.storyboard),
           ...checkVideoSources(root, file, result.storyboard, assets.context, registry, checks),
         );
       if (result.storyboard && result.storyboard.polish?.sayHash !== sayHash(result.storyboard))
