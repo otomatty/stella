@@ -88,6 +88,75 @@ it("同じページは一度取得し、場面の変更後だけAI判定を取�
   await verifyVideoSources(["topic"], { ...f.options, judge });
   expect(judge).toHaveBeenCalledTimes(3);
 });
+it("前の場面の引用と素材名を渡し、画像は再送せず、前の引用の変更で後続も再判定する", async () => {
+  const f = fixture();
+  const png = Buffer.from("89504e470d0a1a0a", "hex");
+  writeFileSync(join(f.root, "shots/claude/test.png"), png);
+  writeFileSync(
+    join(f.root, "shots/claude/test.json"),
+    JSON.stringify({ width: 1, height: 1, regions: {} }),
+  );
+  const ref = f.sb.scenes[0].sources[0].ref;
+  const sb = {
+    ...f.sb,
+    scenes: ["first", "second", "third"].map((id) => ({
+      ...f.sb.scenes[0],
+      id,
+      sources: [
+        { ref, quote: `${id} の引用。` },
+        ...(id === "first" ? [{ capture: "shot:claude/test" }] : []),
+      ],
+    })),
+  };
+  const save = () => writeFileSync(join(f.root, "topic/video.json"), JSON.stringify(sb));
+  save();
+  f.read.mockResolvedValue({
+    text: "first の引用。second の引用。third の引用。変更した引用。",
+    method: "fetch",
+  });
+  const judge = vi.fn(async (_request: SupportRequest) => ({ unsupported: [] }));
+  expect(await verifyVideoSources(["topic"], { ...f.options, judge })).toBe(0);
+  expect(judge).toHaveBeenCalledTimes(3);
+  const requests = judge.mock.calls.map(([request]) => request);
+  const url = readSourceRegistry(f.root).get(ref)?.url;
+  expect(JSON.parse(requests[0].user).previousSources).toEqual([]);
+  expect(JSON.parse(requests[1].user).previousSources).toEqual([
+    { ref, quote: "first の引用。", url },
+    { capture: "shot:claude/test" },
+  ]);
+  expect(JSON.parse(requests[2].user).previousSources).toEqual([
+    { ref, quote: "first の引用。", url },
+    { capture: "shot:claude/test" },
+    { ref, quote: "second の引用。", url },
+  ]);
+  expect(requests[1].user).not.toContain("third の引用。");
+  expect(requests.map((r) => r.images.length)).toEqual([1, 0, 0]);
+  const checks = () => readQuoteChecks(join(f.root, "sources/quote-checks.json"));
+  const oldHashes = checks().scenes.map((s) => s.contentHash);
+  await verifyVideoSources(["topic"], { ...f.options, judge });
+  expect(judge).toHaveBeenCalledTimes(3);
+  sb.scenes[0].sources[0] = { ref, quote: "変更した引用。" };
+  save();
+  expect(await verifyVideoSources(["topic"], { ...f.options, judge })).toBe(0);
+  expect(judge).toHaveBeenCalledTimes(6);
+  checks().scenes.forEach((s, i) => {
+    expect(s.contentHash).not.toBe(oldHashes[i]);
+  });
+});
+it("前の場面の引用を確認できないときは、後続の判定済み記録も再利用しない", async () => {
+  const f = fixture();
+  f.sb.scenes[1].sources[0].quote = "文を読みます。";
+  f.save();
+  const judge = vi.fn(async () => ({ unsupported: [] }));
+  f.read.mockResolvedValue({ text: "入力を確かめます。文を読みます。", method: "fetch" });
+  expect(await verifyVideoSources(["topic"], { ...f.options, judge })).toBe(0);
+  f.read.mockResolvedValue({ text: "文を読みます。", method: "fetch" });
+  expect(await verifyVideoSources(["topic"], { ...f.options, judge })).toBe(1);
+  expect(judge).toHaveBeenCalledTimes(2);
+  expect(
+    readQuoteChecks(join(f.root, "sources/quote-checks.json")).scenes.map((s) => s.result),
+  ).toEqual(["unjudged", "unjudged"]);
+});
 it("見つからない引用は場面・引用・近い文を報告し、AIを呼ばず失敗する", async () => {
   const f = fixture();
   f.read.mockResolvedValue({ text: "入力を確認します。", method: "fetch" });

@@ -41,12 +41,12 @@ Claude は入力をトークンに区切り、続きに来そうなトークン�
 
 案内が毎回正しいことを重視するなら、各ケースで k 回実行して、**k 回すべて成功したケースの割合**を見ます。1 回の成功率が 75% で各回が独立なら、3 回とも成功する確率は `0.75 × 0.75 × 0.75` で約 42% です。1 回の成功率だけでは、同じケースを繰り返して任せられるかを判断しにくいと分かります。
 
-モデル ID が指す重み（モデルの学習で得た値）は固定です。そのモデルを動かす基盤の更新で、振る舞いがわずかに変わることはあります。温度を指定できるモデルでも、`temperature: 0` で応答が毎回同じになる保証はありません。Claude 4.7 以降は、以前の API 版でも `temperature`・`top_p`・`top_k` に既定以外の値を付けると 400 になります。API 版 `2026-10-21` では、既定の値でもこれらを指定すると 400 になるため、リクエストから外します。
+モデル ID が指す重み（モデルの学習で得た値）は固定です。そのモデルを動かす基盤の更新で、振る舞いがわずかに変わることはあります。温度を指定できるモデルでも、`temperature: 0` で応答が毎回同じになる保証はありません。Claude 4.7 以降は、以前の API バージョンでも `temperature`・`top_p`・`top_k` に既定以外の値を付けると 400 になります。API バージョン `2026-10-21` では、既定の値でもこれらを指定すると 400 になるため、リクエストから外します。
 
 ## もっと知りたい人へ
 
 - [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) — 枠に数えるもの、モデルごとの大きさ、超えたときの動き(英語)
 - [同じケースを繰り返す評価の考え方（英語）](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
-- [API の版を上げるときに外す項目（英語）](https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters)
+- [API のバージョンを上げるときに外す項目（英語）](https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters)
 
 知識問題で、このレッスンの内容を確かめます。

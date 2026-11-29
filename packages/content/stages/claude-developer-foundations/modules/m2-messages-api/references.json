@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-messages-api@2",
-  "contentHash": "7c0c27d77da9e7cf214a9f3c2ccfeac9a24f5215b1a17dbc3210ddb11c21a1b4",
+  "unitId": "claude-developer-foundations/m2-messages-api@3",
+  "contentHash": "b2c442d7ed02785223903bda5b4a8cc5b60a9e3a3ac5f2f3546f7e747c1f407a",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

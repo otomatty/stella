@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m3-prompt-and-output@2",
-  "contentHash": "4247d88944438dc5418a1d8cc6e29d1695c72eab9dded882c94dca14ab787f1d",
+  "unitId": "claude-developer-foundations/m3-prompt-and-output@3",
+  "contentHash": "01fa6d2412ee6f6fa73e0c1b39db32df9fac481b6ff4d8fbbc8ad4287913fe41",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

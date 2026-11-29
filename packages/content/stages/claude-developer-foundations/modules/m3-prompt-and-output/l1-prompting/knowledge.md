@@ -78,8 +78,8 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 <!-- kind: single; skills: claude-prompt-design -->
 
 - A. 承認済みの条文で答えられる質問だけを増やし、引用の件数を比べる
-- B. 改訂版だけ検索件数を増やし、回答できた質問の数を数える
-- C. 同じ検索結果と質問を両版に渡し、根拠の一致と、根拠が無い場合に未確認と答えたかを照合する
+- B. 改訂したバージョンだけ検索件数を増やし、回答できた質問の数を数える
+- C. 同じ検索結果と質問を両方のバージョンに渡し、根拠の一致と、根拠が無い場合に未確認と答えたかを照合する
 
 <details>
 <summary>解答</summary>

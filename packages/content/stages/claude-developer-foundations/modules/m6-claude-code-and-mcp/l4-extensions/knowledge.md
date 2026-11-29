@@ -69,7 +69,7 @@ sourceRefs: [SRC-claude-code-skill-config-20261126, SRC-claude-code-extensions-2
 <details>
 <summary>解答</summary>
 
-**C** — 依存の範囲を指定すると、受け入れる版を 2.1 系に絞れます。自分のプラグインの版は、依存先の版の範囲とは別の指定です。
+**C** — 依存の範囲を指定すると、受け入れるバージョンを 2.1 系に絞れます。自分のプラグインのバージョンは、依存先のバージョンの範囲とは別の指定です。
 
 </details>
 
