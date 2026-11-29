@@ -20,7 +20,7 @@ describe("doc.md の台帳", () => {
   it("台帳に無いパスだけを警告にし、消えたファイルは返さない", () => {
     const message = docMdWarning("new/modules/m1/l1/doc.md");
     expect(message).toBe(
-      "新しい doc.md (まとめ) は足しません (#278)。OS 別の手順は課題文 (tasks/<課題>/README.md) に、解答の解説は課題の private/explanation.md に書きます: new/modules/m1/l1/doc.md",
+      "新しい doc.md (まとめ) は足しません (#278)。OS 別の手順は課題文 (tasks/<課題>/README.md) か、課題文の無い単元では手順 (steps.md) に書きます。解答の解説は課題の private/explanation.md に書きます: new/modules/m1/l1/doc.md",
     );
     expect(docMdWarnings(["kept/doc.md", "new/doc.md"], ["kept/doc.md"])).toEqual([
       docMdWarning("new/doc.md"),

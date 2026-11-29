@@ -464,7 +464,7 @@ function StarDetailCard({
             <dd>{content.units.toLocaleString("ja-JP")}</dd>
             <dt className="text-ink-3">レッスン</dt>
             <dd>
-              動画 {content.videos.toLocaleString("ja-JP")} · まとめ{" "}
+              動画 {content.videos.toLocaleString("ja-JP")} · 読み物{" "}
               {content.texts.toLocaleString("ja-JP")} · 知識問題{" "}
               {content.knowledge_questions.toLocaleString("ja-JP")} 問
             </dd>

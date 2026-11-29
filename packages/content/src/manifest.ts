@@ -8,6 +8,7 @@
  *   モジュール (m0..)            → Section
  *   トピック   (t1..)            → Lesson (type: "slides")
  *   レッスンの doc.md            → Lesson (type: "text")。無いレッスンはまとめを作らない
+ *   レッスンの steps.md          → Lesson (type: "text")。手順のページ
  *   レッスンの practice.md 確認クイズ → Lesson (type: "quiz") + QuizSeed
  */
 
@@ -18,6 +19,7 @@ import { fileURLToPath } from "node:url";
 
 import type { Stage, Lesson, Section } from "../../../apps/web/src/data/types.js";
 import {
+  firstMarkdownH1,
   publicReferences,
   referenceContentIds,
   readSourceRegistry,
@@ -376,7 +378,7 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
 /**
  * 相対画像パスを R2 の公開パスへ書き換える。
  *
- * doc.md はレッスンディレクトリから見た `t1-.../assets/x.svg` 形式、
+ * doc.md と steps.md はレッスンディレクトリから見た `t1-.../assets/x.svg` 形式、
  * slides.md はトピックディレクトリから見た `assets/x.svg` 形式で書かれている。
  * 前者は自分でトピックを名乗るので `topicDir` を渡さず、後者は呼び出し側が渡す。
  */
@@ -392,7 +394,7 @@ function rewriteImagePaths(stageSlug: string, markdown: string, topicDir?: strin
 }
 
 /**
- * doc.md 末尾の「演習は [practice.md](practice.md) にあります。」を落とす。
+ * 本文末尾の「演習は [practice.md](practice.md) にあります。」を落とす。
  *
  * LMS に practice.md というリソースは存在せず（中身は `quiz-<key>` レッスンになる）、
  * 演習への導線はレッスン一覧が出す。直前の水平線もこの一文のための区切りなので一緒に落とす。
@@ -696,6 +698,21 @@ function buildOneStage(
 
       const topicKey = lessonKey(topicIds);
       const docFile = join(lessonPath, "doc.md");
+      const stepsFile = join(lessonPath, "steps.md");
+      const hasDoc = existsSync(docFile);
+      const hasSteps = existsSync(stepsFile);
+      const lessonLocation = `${slug}/${moduleDir}/${lessonDir}`;
+      if (hasDoc && hasSteps) {
+        throw new Error(`${lessonLocation} には doc.md と steps.md の両方を置けません`);
+      }
+      const textFile = hasDoc ? docFile : hasSteps ? stepsFile : undefined;
+      const textSource = textFile
+        ? readFileSync(textFile, "utf8").replace(/\r\n/g, "\n")
+        : undefined;
+      const stepsTitle = hasSteps ? firstMarkdownH1(textSource ?? "") : undefined;
+      if (hasSteps && !stepsTitle) {
+        throw new Error(`${lessonLocation}/steps.md の先頭に「# 題」を書いてください`);
+      }
       const practiceName = config.format === 2 ? "knowledge.md" : "practice.md";
       const practiceFile = join(lessonPath, practiceName);
       const practiceContentId = `${lessonDir}/${practiceName}`;
@@ -704,34 +721,32 @@ function buildOneStage(
       // スライドを持たない format 2 では単元とレッスンのディレクトリを安定キーにする。
       const textOnly = config.format === 2 && !topicKey;
       const key = textOnly ? `${moduleDir}-${lessonDir}` : topicKey;
-      // doc.md があるときだけまとめのレッスンを作る。無いレッスンはエラーにしない
-      // (まとめは廃止予定 #278)。
-      // スライドの無い format 2 の題は doc.md の見出し。doc.md が無いときは
-      // 知識問題の題、単元の題、レッスンのディレクトリ名の順。
-      const docSource = existsSync(docFile)
-        ? readFileSync(docFile, "utf8").replace(/\r\n/g, "\n")
-        : undefined;
+      // 見出しの無い既存の doc.md は、従来どおり単元の題にフォールバックする。
+      const textTitle = hasDoc ? textSource?.match(/^# (.+)$/m)?.[1] : stepsTitle;
       const lessonTitle = textOnly
-        ? docSource !== undefined
-          ? (docSource.match(/^# (.+)$/m)?.[1] ?? moduleTitles[moduleDir] ?? lessonDir)
-          : (metadata.title ?? moduleTitles[moduleDir] ?? lessonDir)
+        ? (textTitle ??
+          (hasDoc ? undefined : metadata.title) ??
+          moduleTitles[moduleDir] ??
+          lessonDir)
         : key;
-      if (docSource !== undefined) {
-        const lessonId = `doc-${key}`;
-        refLessons.set(`${moduleDir}/${lessonDir}`, { lessonId, unitIndex });
+      if (hasDoc) {
+        refLessons.set(`${moduleDir}/${lessonDir}`, { lessonId: `doc-${key}`, unitIndex });
+      } else {
+        lessonsWithoutDoc.add(`${moduleDir}/${lessonDir}`);
+      }
+      if (textSource !== undefined) {
+        const textName = hasDoc ? "doc" : "steps";
         lessons.push({
-          id: lessonId,
-          title: `${lessonTitle} まとめ`,
+          id: `${textName}-${key}`,
+          title: stepsTitle ?? `${lessonTitle} まとめ`,
           type: "text",
           duration: "10分",
           status: "todo",
           ...(publicUnit ? { public: true } : {}),
           markdown: dropPracticeLink(
-            rewriteImagePaths(slug, renderContent(docSource, `${lessonDir}/doc.md`)),
+            rewriteImagePaths(slug, renderContent(textSource, `${lessonDir}/${textName}.md`)),
           ),
         });
-      } else {
-        lessonsWithoutDoc.add(`${moduleDir}/${lessonDir}`);
       }
 
       const questions =

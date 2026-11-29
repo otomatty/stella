@@ -25,7 +25,7 @@ export function listDocMd(stagesRoot: string): string[] {
 }
 
 export function docMdWarning(path: string): string {
-  return `新しい doc.md (まとめ) は足しません (#278)。OS 別の手順は課題文 (tasks/<課題>/README.md) に、解答の解説は課題の private/explanation.md に書きます: ${path}`;
+  return `新しい doc.md (まとめ) は足しません (#278)。OS 別の手順は課題文 (tasks/<課題>/README.md) か、課題文の無い単元では手順 (steps.md) に書きます。解答の解説は課題の private/explanation.md に書きます: ${path}`;
 }
 
 /** 台帳に無い doc.md の警告。消えたファイルは歓迎するので返さない。 */

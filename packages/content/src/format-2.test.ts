@@ -171,10 +171,34 @@ describe("format 2 の教材", () => {
       expect.objectContaining({ id: `quiz-${key}`, type: "quiz", title: "l2-drill 確認クイズ" }),
     ]);
   });
-  it("doc.md が無いレッスンはまとめを作らず、ディレクトリの手がかりは doc.md が無いと分かる", () => {
+  it("スライドの無いレッスンでは最初の手順の見出しを知識問題の題にも使う", () => {
+    const root = fixture();
+    const unit = join(root, "stages/dev-env-basics/modules/m0-first-page");
+    const lesson = join(unit, "l2-drill");
+    mkdirSync(lesson);
+    const source = readFileSync(join(unit, "l1-save-and-preview/knowledge.md"), "utf8");
+    writeFileSync(join(lesson, "knowledge.md"), source);
+    const steps = join(lesson, "steps.md");
+    writeFileSync(steps, "```bash\n# コマンドのコメント\n```\n\n# 保存の手順\n\n# 次の手順\n");
+    const key = "m0-first-page-l2-drill";
+    const manifest = buildContentManifest(join(root, "stages"));
+    const lessons = manifest.stages[0].sections?.find((s) => s.id === "m0-first-page")?.lessons;
+    expect(lessons?.filter((l) => l.id.endsWith(key))).toEqual([
+      expect.objectContaining({ id: `steps-${key}`, type: "text", title: "保存の手順" }),
+      expect.objectContaining({ id: `quiz-${key}`, type: "quiz", title: "保存の手順 確認クイズ" }),
+    ]);
+
+    writeFileSync(steps, "```bash\n# コマンドのコメント\n```\n\n## 手順\n");
+    expect(() => buildContentManifest(join(root, "stages"))).toThrow(
+      "dev-env-basics/m0-first-page/l2-drill/steps.md の先頭に「# 題」を書いてください",
+    );
+  });
+
+  it("手順のあるレッスンもディレクトリの手がかりには使えない", () => {
     const root = fixture();
     const unit = join(root, "stages/dev-env-basics/modules/m0-first-page");
     rmSync(join(unit, "l1-save-and-preview/doc.md"));
+    writeFileSync(join(unit, "l1-save-and-preview/steps.md"), "# 保存の手順\n");
     const taskFile = join(unit, "tasks/q01-first-page/task.json");
     const task = JSON.parse(readFileSync(taskFile, "utf8")) as { refs?: string[] };
     task.refs = ["0-1-1"];
@@ -183,6 +207,7 @@ describe("format 2 の教材", () => {
     const lessons =
       manifest.stages[0].sections?.find((section) => section.id === "m0-first-page")?.lessons ?? [];
     expect(lessons.some((lesson) => lesson.id === "doc-0-1")).toBe(false);
+    expect(lessons.some((lesson) => lesson.id === "steps-0-1")).toBe(true);
     expect(lessons.some((lesson) => lesson.id === "0-1-1" && lesson.type === "slides")).toBe(true);
     expect(
       manifest.tasks.find((item) => item.definition.id.endsWith("q01-first-page"))?.refs,

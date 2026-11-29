@@ -701,7 +701,7 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
     advanced: [{ label: "応用", style: "locked" }],
   });
   expect(problemRefText(notes)).toEqual({
-    title: "まとめ『<まとめ>』",
+    title: "読み物『<まとめ>』",
     suffix: "（『<他のステージ>』を受講すると見られます）",
   });
   expect(problemRefText(video).title).toBe("動画『変数と定数』");
@@ -716,7 +716,7 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
   expect(waiting).toContain("手がかり:");
   expect(waiting).toContain(">動画『変数と定数』</a>");
   expect(waiting).toContain(
-    "まとめ『&lt;まとめ&gt;』（『&lt;他のステージ&gt;』を受講すると見られます）",
+    "読み物『&lt;まとめ&gt;』（『&lt;他のステージ&gt;』を受講すると見られます）",
   );
   expect(waiting).toContain(" ✓");
   expect(waiting).not.toContain("全部の問題を提出しました");

@@ -386,14 +386,27 @@ export function referencesMarkdown(
 function markdownBody(source: string): string {
   return /^---\r?\n/.test(source) ? stripFrontMatter(source) : source;
 }
+/** 構文解析器は使い回す (教材全体の manifest で文書ごとに組み立て直すと重い)。 */
+const markdownParser = unified().use(remarkParse).use(remarkGfm).freeze();
+
+/** 本文に最初に現れる `# 題`。コード例の中や下線形式の見出しは除く。 */
+export function firstMarkdownH1(source: string): string | undefined {
+  const body = markdownBody(source);
+  for (const node of markdownParser.parse(body).children) {
+    const start = node.position?.start.offset;
+    if (node.type !== "heading" || node.depth !== 1 || start === undefined) continue;
+    const title = /^#[ \t]+([^\r\n]+)/.exec(body.slice(start))?.[1];
+    if (title) return title.replace(/[ \t]+#+[ \t]*$/, "").trim() || undefined;
+  }
+  return undefined;
+}
+
 /**
  * Markdown の画像の参照先。受講者の画面と同じ CommonMark + GFM の構文木で読むので、
  * alt のエスケープ (`![a\]b](...)`)・`<...>` 囲み・括弧・タイトル付きの参照先も、参照形式
  * (`![図][page]`・`![page][]`・`![page]` と `[page]: assets/page.svg`) の画像も拾う。
  * コード・HTML コメントの中の画像の書き方は画像として描かれないので数えない。
  */
-/** 構文解析器は使い回す (教材全体の manifest で文書ごとに組み立て直すと重い)。 */
-const markdownParser = unified().use(remarkParse).use(remarkGfm).freeze();
 export function markdownImageDestinations(source: string): string[] {
   // 画像の構文は必ず `![` を含むので、無い文書は解析しない。
   if (!source.includes("![")) return [];
@@ -482,7 +495,9 @@ export function publicContentFiles(directory: string): string[] {
       if (stat.isSymbolicLink()) throw new Error(`参照先にシンボリックリンクは使えません: ${rel}`);
       if (stat.isDirectory()) walk(path, rel);
       else if (
-        ["slides.md", "doc.md", "practice.md", "knowledge.md", "README.md"].includes(entry) ||
+        ["slides.md", "doc.md", "steps.md", "practice.md", "knowledge.md", "README.md"].includes(
+          entry,
+        ) ||
         /\/assets\/[^/]+\.(svg|png|webp|jpg)$/.test(rel)
       )
         files.push(rel);

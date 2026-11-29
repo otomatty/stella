@@ -39,13 +39,18 @@ describe("tutorial content checks", () => {
       mkdirSync(join(root, "scenarios"));
       writeFileSync(join(root, "scenarios/overview.ts"), 'export default { id: "overview" };');
       writeFileSync(join(modules, "u01/topic/doc.md"), ":::tutorial overview");
+      writeFileSync(join(modules, "u01/topic/steps.md"), ":::tutorial overview");
       writeFileSync(join(modules, "u01/topic/slides.md"), ":::tutorial overview");
       const results = checkTutorialBlocks(
         join(root, "stages"),
         join(root, "scenarios"),
         join(root, "manifest.json"),
       );
-      expect(results.map((d) => d.severity).sort()).toEqual(["error", "warning"]);
+      expect(results.map(({ file, severity }) => `${file}: ${severity}`).sort()).toEqual([
+        "demo/modules/u01/topic/doc.md: warning",
+        "demo/modules/u01/topic/slides.md: error",
+        "demo/modules/u01/topic/steps.md: warning",
+      ]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

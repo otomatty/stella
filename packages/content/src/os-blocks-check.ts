@@ -1,7 +1,8 @@
 /**
  * OS 別のブロック (`:::os windows` / `:::os macos`。07 §11) の公開前検査。`content:check` が使う。
  *
- * - 書けるのはまとめ (`<レッスン>/doc.md`) と課題文 (`tasks/<課題>/README.md`) だけ。
+ * - 課題文 (`tasks/<課題>/README.md`) と手順 (`<レッスン>/steps.md`) に書ける。
+ *   既存のまとめ (`<レッスン>/doc.md`) も移行まで対象にする。
  *   スライド・動画・pptx は OS に依存しない説明にする。ほかの教材に書くと、受講者に
  *   `:::os` がそのまま見える。
  * - 記法の誤り (閉じ忘れ・入れ子・未知の OS など) と、Windows・macOS の片方しか無い組を落とす。
@@ -44,8 +45,9 @@ export function osImageOf(destination: string): { stem: string; os: OsName; ext:
 /** OS 別のブロックを書ける場所か (modules/ からの相対パスで判定)。 */
 export function allowsOsBlocks(relFromModules: string): boolean {
   const parts = relFromModules.split("/");
-  // <単元>/<レッスン>/doc.md
-  if (parts.length === 3 && parts[2] === "doc.md" && parts[1] !== "tasks") return true;
+  // <単元>/<レッスン>/steps.md または移行前の doc.md
+  if (parts.length === 3 && parts[1] !== "tasks" && ["steps.md", "doc.md"].includes(parts[2]))
+    return true;
   // <単元>/tasks/<課題>/README.md
   return parts.length === 4 && parts[1] === "tasks" && parts[3] === "README.md";
 }
@@ -59,7 +61,7 @@ function walk(dir: string, visit: (file: string) => void): void {
   }
 }
 
-/** 1 つの教材ファイル (doc.md / README.md) の本文を検査する。 */
+/** 1 つの教材ファイル (README.md / steps.md / doc.md) の本文を検査する。 */
 export function checkOsBlockSource(file: string, source: string): OsBlockDiagnostic[] {
   const diagnostics: OsBlockDiagnostic[] = [];
   const { segments, issues } = parseOsBlocks(source);
@@ -130,7 +132,7 @@ export function checkOsAgnosticSource(file: string, source: string): OsBlockDiag
         file,
         line,
         message:
-          "OS 別のブロックは、まとめ (doc.md) と課題文 (README.md) にだけ書けます。スライド・知識問題・ヒントは OS に依存しない説明にします",
+          "OS 別のブロックは、課題文 (README.md) と手順 (steps.md) に書けます。スライド・知識問題・ヒントは OS に依存しない説明にします",
       });
   }
   for (const destination of markdownImageDestinations(source)) {
@@ -138,7 +140,7 @@ export function checkOsAgnosticSource(file: string, source: string): OsBlockDiag
       diagnostics.push({
         file,
         line: 0,
-        message: `OS ごとの画像 (${destination}) は、まとめ (doc.md) の \`:::os\` の中でだけ使えます`,
+        message: `OS ごとの画像 (${destination}) は、課題文 (README.md) と手順 (steps.md) の \`:::os\` の中でだけ使えます`,
       });
   }
   return diagnostics;

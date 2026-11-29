@@ -445,7 +445,7 @@ export function problemCellGroups(
 }
 
 export function problemRefText(ref: TaskRefSummary) {
-  const kind = ref.lessonType === "slides" || ref.lessonType === "video" ? "動画" : "まとめ";
+  const kind = ref.lessonType === "slides" || ref.lessonType === "video" ? "動画" : "読み物";
   return {
     title: `${kind}『${ref.title}』`,
     suffix: ref.accessible

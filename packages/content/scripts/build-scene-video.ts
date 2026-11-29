@@ -821,7 +821,6 @@ export function collectSceneTopics(selectors: string[]): NarrationTopic[] {
       topicDir,
       narrationFile: join(topicDir, "narration.json"),
       slidesSource,
-      docSection: "",
       readings: loadGlobalReadings(),
       priorVocabulary: [],
     });

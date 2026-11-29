@@ -26,10 +26,11 @@ const pair = (windows: string, macos: string) =>
   `:::os windows\n${windows}\n:::\n\n:::os macos\n${macos}\n:::\n`;
 
 describe("OS 別のブロックの検査", () => {
-  it("doc.md と課題文 README.md の正しいブロックは通す", () => {
+  it("手順と既存のまとめ、課題文の正しいブロックは通す", () => {
     const root = stages({
       "m0/l1/doc.md": `# まとめ\n\n${pair("PowerShell", "ターミナル")}`,
       "m0/l1/t1/slides.md": "# スライド",
+      "m0/l2/steps.md": `# 手順\n\n${pair("PowerShell", "ターミナル")}`,
       "m0/tasks/q01/README.md": pair("`npm.cmd`", "`npm`"),
     });
     expect(checkOsBlocks(root)).toEqual([]);
@@ -79,8 +80,10 @@ describe("OS 別のブロックの検査", () => {
     ]);
   });
 
-  it("書ける場所はレッスンの doc.md と課題直下の README.md だけ", () => {
+  it("レッスンの steps.md と doc.md、課題直下の README.md に書ける", () => {
     expect(allowsOsBlocks("m0/l1/doc.md")).toBe(true);
+    expect(allowsOsBlocks("m0/l1/steps.md")).toBe(true);
+    expect(allowsOsBlocks("m0/tasks/q01/steps.md")).toBe(false);
     expect(allowsOsBlocks("m0/tasks/q01/README.md")).toBe(true);
     expect(allowsOsBlocks("m0/tasks/q01/starter/README.md")).toBe(false);
     expect(allowsOsBlocks("m0/tasks/q01/tests/README.md")).toBe(false);
@@ -164,7 +167,7 @@ describe("OS ごとの画像", () => {
       "m0/l1/t1/assets/install.macos.png": "png",
     });
     expect(checkOsBlocks(root).map((d) => d.message)).toEqual([
-      "OS ごとの画像 (assets/install.windows.png) は、まとめ (doc.md) の `:::os` の中でだけ使えます",
+      "OS ごとの画像 (assets/install.windows.png) は、課題文 (README.md) と手順 (steps.md) の `:::os` の中でだけ使えます",
     ]);
   });
 });

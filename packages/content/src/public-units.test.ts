@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { checkSourceReferences, unitContentHash } from "./check-source-references.js";
 import { buildContentManifest } from "./manifest.js";
 
 /**
@@ -71,6 +72,63 @@ describe("ログインなしで読める単元", () => {
     );
     expect(lessons.length).toBeGreaterThan(0);
     expect(lessons.some((l) => "public" in l)).toBe(false);
+  });
+
+  it("手順をスライドと知識問題の間に公開し、単元の参照元を載せる", () => {
+    const { root, unit } = publicUnitFixture();
+    const before = unitContentHash(unit);
+    const lesson = join(unit, "l1-public");
+    const stepsFile = join(lesson, "steps.md");
+    const source = readFileSync(join(lesson, "doc.md"), "utf8").replace(
+      "# 公開のまとめ",
+      "# VS Code を設定する",
+    );
+    rmSync(join(lesson, "doc.md"));
+    writeFileSync(stepsFile, source);
+    const hash = unitContentHash(unit);
+    expect(hash).not.toBe(before);
+    writeFileSync(stepsFile, `${source}\n設定を保存する。\n`);
+    expect(unitContentHash(unit)).not.toBe(hash);
+    writeFileSync(stepsFile, source);
+    editJson(join(unit, "references.json"), (refs) => {
+      refs.contentHash = hash;
+      const use = (refs.uses as Record<string, unknown>[]).find(
+        (row) => row.contentId === "l1-public/doc.md",
+      );
+      if (!use) throw new Error("見本のまとめに対応する参照元がありません");
+      use.contentId = "l1-public/steps.md";
+    });
+    const diagnostics = () =>
+      checkSourceReferences(root).filter((d) => d.unitId === "dev-env-basics/u00-start");
+    expect(diagnostics()).toEqual([]);
+    writeFileSync(
+      stepsFile,
+      source.replace("sourceRefs: [SRC-mdn-html-20261005]", "sourceRefs: []"),
+    );
+    expect(unitContentHash(unit)).toBe(hash);
+    expect(diagnostics().map((d) => d.message)).toContain(
+      "l1-public/steps.md: sourceRefs と references.json の対応が一致しません",
+    );
+    writeFileSync(stepsFile, source);
+
+    const manifest = buildContentManifest(join(root, "stages"));
+    const lessons = manifest.stages[0].sections?.find((s) => s.id === "u00-start")?.lessons ?? [];
+    expect(lessons.map((l) => l.id)).toEqual([
+      "sample-public-slides",
+      "steps-sample-public",
+      "quiz-sample-public",
+    ]);
+    expect(lessons[1]).toMatchObject({ type: "text", title: "VS Code を設定する", public: true });
+    expect(lessons[1].markdown).toContain("単元の参照元");
+    expect(lessons[1].markdown).not.toContain("sourceRefs:");
+  });
+
+  it("同じレッスンにまとめと手順があるとエラーにする", () => {
+    const { root, unit } = publicUnitFixture();
+    writeFileSync(join(unit, "l1-public/steps.md"), "# 手順\n");
+    expect(() => buildContentManifest(join(root, "stages"))).toThrow(
+      "dev-env-basics/u00-start/l1-public には doc.md と steps.md の両方を置けません",
+    );
   });
 
   it("課題 (tasks/) のある単元には付けられない", () => {
