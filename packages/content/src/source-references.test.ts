@@ -889,6 +889,33 @@ describe("参照元の公開ゲートと表示", () => {
       "教材独自の課題・概念の参照 / 資料: 更新型 / 確認日: 2026-10-05 / 環境: static-web-01@1",
     );
   });
+  it("テキストレッスンが無い単元は、最後のスライドの末尾に参照元を足す", () => {
+    const { root, unit } = fixture();
+    const before = buildContentManifest(join(root, "stages"));
+    const beforeLessons = before.stages[0].sections?.[0].lessons ?? [];
+    const beforeSlides = beforeLessons.find((lesson) => lesson.type === "slides");
+    const beforeText = [...beforeLessons].reverse().find((lesson) => lesson.type === "text");
+    const marker = "\n\n## 単元の参照元\n";
+    if (!beforeSlides?.markdown || !beforeText?.markdown)
+      throw new Error("見本のレッスンがありません");
+    expect(beforeSlides.markdown).not.toContain("## 単元の参照元");
+    expect(beforeText.type).toBe("text");
+    const footer = beforeText.markdown.slice(beforeText.markdown.lastIndexOf(marker));
+    expect(footer.startsWith(marker)).toBe(true);
+
+    rmSync(join(unit, "l1-save-and-preview/doc.md"));
+    rmSync(join(unit, "tasks"), { recursive: true });
+    const afterLessons =
+      buildContentManifest(join(root, "stages")).stages[0].sections?.[0].lessons ?? [];
+    const afterSlides = afterLessons.find((lesson) => lesson.id === beforeSlides.id);
+    expect(afterLessons.some((lesson) => lesson.type === "text")).toBe(false);
+    expect(afterLessons.some((lesson) => lesson.id.startsWith("doc-"))).toBe(false);
+    expect(afterSlides?.totalPages).toBe(beforeSlides.totalPages);
+    expect(afterSlides?.markdown?.split("\n\n---\n\n")).toHaveLength(
+      beforeSlides.markdown.split("\n\n---\n\n").length,
+    );
+    expect(afterSlides?.markdown).toBe(beforeSlides.markdown + footer);
+  });
   it("知識問題の参照元は帰属表示が必要な資料だけを載せる", () => {
     const { root, unit } = fixture();
     const contentId = "l1-save-and-preview/knowledge.md";

@@ -44,13 +44,13 @@ modules/<unit>/
   unit.json
   references.json
   <lesson>/<topic>/slides.md
-  <lesson>/doc.md
   <lesson>/knowledge.md
   tasks/<task>/
 ```
 
+- まとめ (`doc.md`) は廃止予定 (#278) です。新しく足しません。
 - `unit.json` は `plannedHours`、`skills.uses` / `skills.assesses`、`reuses`。スキル ID は `skills.json` に `{ id, title }` で足してから指します。ログインなしで読める単元 (`public: true`) には課題を置けません。
-- `references.json` は参照元の使用箇所です。新形式は参照元の記録・整合性の検査が初回公開から必須です。承認待ちはマージ・公開を止めず、`content:check` の警告と CI の要約に出ます。AIは `approved` を付けません。台帳の作り方、`unitId` の版、`contentHash` は `SOURCE_GUIDE.md`。課題や本文を足したら、版を上げ、参照元を確かめ直し、`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>` の指紋を `contentHash` に書きます。資料の `review` と使用箇所の `reviewStatus` は `draft` までです。`approved` は講師が資料と本文の対応を確かめてから付けます。
+- `references.json` は参照元の使用箇所です。新形式は参照元の記録・整合性の検査が初回公開から必須です。承認待ちはマージ・公開を止めず、`content:check` の警告と CI の要約に出ます。AIは `approved` を付けません。台帳の作り方、`unitId` の版、`contentHash` は `SOURCE_GUIDE.md`。課題や本文を足したら、版を上げ、参照元を確かめ直し、`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>` の指紋を `contentHash` に書きます。資料の `review` と使用箇所の `reviewStatus` は `draft` までです。`approved` は講師が資料と本文の対応を確かめてから付けます。単元の参照元は、単元の最後のテキストレッスン (課題文など) の末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
 - 参照元の ID 自体は `sources/registry.json`。技術のトップページだけを根拠にしないでください。
 - 語彙台帳 (`slides.md` の `introduces` / `requires`) は学習順に検査されます。未導入の語が要るなら、語を足すよりトピックの順を直します。
 
@@ -83,12 +83,12 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題
 
 `task.json` に任意のコマンドは書けません。拡張が runner ごとの固定手順で実行します。
 
-## 5. 知識問題とまとめ
+## 5. 知識問題
 
-- 公開する解説は `doc.md`。解答の解説をここに混在させないでください。解答の解説は `private/explanation.md`。
+- まとめ (`doc.md`) は廃止予定 (#278) です。新しく足しません。解答の解説は `private/explanation.md` に書き、ヒント・解答の仕組みで出します。
 - 知識問題はレッスンの `knowledge.md`。設問の見出しは `### Q1. 設問文`、直後に `<!-- kind: single; skills: <スキルID> -->`。種別は `single` / `multiple` / `boolean`。選択肢と `<details>` の解答は `ADDING_STAGE.md` の見本に合わせます。正誤は `A. 正しい` / `B. 誤り` の 2 択、複数選択の正解は `**A, C** — 解説`。
 - format 2 では `practice.md` を配信しません。実装は課題、知識は `knowledge.md` に分けます。
-- Windows と macOS で手順が違う説明は、`doc.md` と課題文の `README.md` だけに `:::os` で書きます。スライド、動画、知識問題、ヒントは OS に依存しない文にします。記法は `STYLE_GUIDE.md` の「OS別の手順」。
+- Windows と macOS で手順が違う説明は、課題文の `README.md` に `:::os` で書きます。課題文の無い単元で OS 別の手順が要るときは、#278 の後続で「手順」のページができるまで、既存の `doc.md` に書きます。スライド、動画、知識問題、ヒントは OS に依存しない文にします。記法は `STYLE_GUIDE.md` の「OS別の手順」。
 - 図解は `.claude/skills/diagram-design/` の手順で作ります。人に見せたくない内容は図に入れないでください。図解とサムネイルは公開の R2 に置かれ、slug とファイル名から URL を組み立てられます。
 
 ## 6. 検査する

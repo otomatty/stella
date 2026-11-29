@@ -7,7 +7,7 @@
  *   stages/<slug>/stage.json   → Stage
  *   モジュール (m0..)            → Section
  *   トピック   (t1..)            → Lesson (type: "slides")
- *   レッスンの doc.md            → Lesson (type: "text")
+ *   レッスンの doc.md            → Lesson (type: "text")。無いレッスンはまとめを作らない
  *   レッスンの practice.md 確認クイズ → Lesson (type: "quiz") + QuizSeed
  */
 
@@ -538,6 +538,7 @@ function resolveTaskRefs(
   tasks: TaskSeed[],
   stages: Stage[],
   refLessonsByStage: Map<string, TaskRefLessons>,
+  lessonsWithoutDocByStage: Map<string, Set<string>>,
 ): void {
   const bySlug = new Map(stages.map((stage) => [stage.id, stage]));
   for (const task of tasks) {
@@ -568,7 +569,11 @@ function resolveTaskRefs(
         if (targetStageId !== stageId && !ancestors.has(targetStageId))
           throw new Error(`${at} は前提をたどって到達できるステージを指してください: ${ref}`);
         const target = lessons.get(key);
-        if (!target) throw new Error(`${at} が存在しないレッスンを指しています: ${ref}`);
+        if (!target) {
+          if (lessonsWithoutDocByStage.get(targetStageId)?.has(key))
+            throw new Error(`${at} が指すレッスンに doc.md がありません: ${ref}`);
+          throw new Error(`${at} が存在しないレッスンを指しています: ${ref}`);
+        }
         if (targetStageId === stageId && target.unitIndex > unitIndex)
           throw new Error(`${at} は同じ単元か前の単元のレッスンを指してください: ${ref}`);
         return { problemId, position, stageId: targetStageId, lessonId: target.lessonId };
@@ -588,6 +593,7 @@ function buildOneStage(
   tasks: TaskSeed[];
   units: UnitSeed[];
   refLessons: TaskRefLessons;
+  lessonsWithoutDoc: Set<string>;
 } {
   const sections: Section[] = [];
   const quizzes: QuizSeed[] = [];
@@ -599,6 +605,7 @@ function buildOneStage(
   const moduleTitles = config.modules ?? {};
   const usedExerciseKeys = new Set<string>();
   const refLessons: TaskRefLessons = new Map();
+  const lessonsWithoutDoc = new Set<string>();
 
   for (const moduleDir of dirsIn(modulesRoot)) {
     const modulePath = join(modulesRoot, moduleDir);
@@ -697,11 +704,17 @@ function buildOneStage(
       // スライドを持たない format 2 では単元とレッスンのディレクトリを安定キーにする。
       const textOnly = config.format === 2 && !topicKey;
       const key = textOnly ? `${moduleDir}-${lessonDir}` : topicKey;
-      // 題を明記した知識問題だけのレッスンは doc.md を省ける。それ以外は欠落をエラーにする。
-      const quizOnly = textOnly && metadata.title !== undefined && !existsSync(docFile);
-      const docSource = quizOnly ? undefined : readFileSync(docFile, "utf8").replace(/\r\n/g, "\n");
+      // doc.md があるときだけまとめのレッスンを作る。無いレッスンはエラーにしない
+      // (まとめは廃止予定 #278)。
+      // スライドの無い format 2 の題は doc.md の見出し。doc.md が無いときは
+      // 知識問題の題、単元の題、レッスンのディレクトリ名の順。
+      const docSource = existsSync(docFile)
+        ? readFileSync(docFile, "utf8").replace(/\r\n/g, "\n")
+        : undefined;
       const lessonTitle = textOnly
-        ? (docSource?.match(/^# (.+)$/m)?.[1] ?? moduleTitles[moduleDir] ?? lessonDir)
+        ? docSource !== undefined
+          ? (docSource.match(/^# (.+)$/m)?.[1] ?? moduleTitles[moduleDir] ?? lessonDir)
+          : (metadata.title ?? moduleTitles[moduleDir] ?? lessonDir)
         : key;
       if (docSource !== undefined) {
         const lessonId = `doc-${key}`;
@@ -717,6 +730,8 @@ function buildOneStage(
             rewriteImagePaths(slug, renderContent(docSource, `${lessonDir}/doc.md`)),
           ),
         });
+      } else {
+        lessonsWithoutDoc.add(`${moduleDir}/${lessonDir}`);
       }
 
       const questions =
@@ -784,8 +799,12 @@ function buildOneStage(
 
     if (referenceMap) {
       const lastText = [...lessons].reverse().find((lesson) => lesson.type === "text");
-      if (lastText?.markdown !== undefined)
-        lastText.markdown += referencesMarkdown(
+      // テキストレッスンが無い単元は、最後のスライドの末尾に同じ一覧を足す。
+      // `---` で新しいスライドは作らず、totalPages も変えない。
+      const referenceTarget =
+        lastText ?? [...lessons].reverse().find((lesson) => lesson.type === "slides");
+      if (referenceTarget?.markdown !== undefined)
+        referenceTarget.markdown += referencesMarkdown(
           publicReferences(referenceMap, sourceRegistry),
           "単元の参照元",
         );
@@ -858,6 +877,7 @@ function buildOneStage(
     tasks,
     units,
     refLessons,
+    lessonsWithoutDoc,
   };
 }
 
@@ -992,6 +1012,7 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
   const tasks: TaskSeed[] = [];
   const units: UnitSeed[] = [];
   const refLessonsByStage = new Map<string, TaskRefLessons>();
+  const lessonsWithoutDocByStage = new Map<string, Set<string>>();
 
   for (const slug of dirsIn(stagesRoot)) {
     const stageDir = join(stagesRoot, slug);
@@ -1004,13 +1025,14 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
     tasks.push(...built.tasks);
     units.push(...built.units);
     refLessonsByStage.set(slug, built.refLessons);
+    lessonsWithoutDocByStage.set(slug, built.lessonsWithoutDoc);
   }
 
   assertPrerequisiteTargets(stages);
   // 閉じた granted 鎖は、循環より先に「有効な根に着かない」として落とす。
   assertGrantedAudienceGraph(stages);
   assertPrerequisiteCycles(stages);
-  resolveTaskRefs(tasks, stages, refLessonsByStage);
+  resolveTaskRefs(tasks, stages, refLessonsByStage, lessonsWithoutDocByStage);
 
   // 課題が指すコーディング規則の存在・範囲・導入済みかを確かめる (07 §6.4.1)。
   // 前提は準備中のステージ (modules が無い) を経由しうるので、全ステージの stage.json から引く。
