@@ -5,11 +5,9 @@
   "scripts": {
     "test": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "oxlint --type-aware",
-    "format": "bun fmt"
+    "lint": "oxlint --type-aware"
   },
   "devDependencies": {
-    "bun": "1.4.4",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2007",
     "typescript": "7.0.2",

@@ -1,10 +1,18 @@
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import * as vscode from "vscode";
 import { loadTask, normalizeTaskRoot, prepareTaskDependencies } from "./runner/run-task.js";
+import type { SharedToolsPaths } from "./runner/shared-tools.js";
 
 const preparations = new Map<string, { controller: AbortController; promise: Promise<void> }>();
 const preparationHolds = new Map<string, number>();
-let ui: { output: vscode.OutputChannel; status: vscode.StatusBarItem; active: number } | undefined;
+let ui:
+  | {
+      output: vscode.OutputChannel;
+      status: vscode.StatusBarItem;
+      sharedTools: SharedToolsPaths;
+      active: number;
+    }
+  | undefined;
 
 function inWorkspace(root: string): boolean {
   return Boolean(vscode.workspace.getWorkspaceFolder(vscode.Uri.file(root)));
@@ -24,6 +32,7 @@ export function stopTaskPreparation(taskRoot: string): Promise<void> | undefined
 export function registerTaskPreparation(
   context: vscode.ExtensionContext,
   output: vscode.OutputChannel,
+  sharedTools: SharedToolsPaths,
 ): void {
   const status = vscode.window.createStatusBarItem(
     "stella.taskPreparation",
@@ -31,7 +40,7 @@ export function registerTaskPreparation(
   );
   status.name = "STELLA 依存パッケージの準備";
   status.text = "$(sync~spin) 依存パッケージを準備中…";
-  ui = { output, status, active: 0 };
+  ui = { output, status, sharedTools, active: 0 };
   context.subscriptions.push(
     vscode.workspace.onDidChangeWorkspaceFolders(() => {
       for (const [root, { controller }] of preparations) {
@@ -73,6 +82,7 @@ export function startTaskPreparation(taskRoot: string): Promise<void> | undefine
         await prepareTaskDependencies({
           root,
           manifest: loaded.manifest,
+          sharedTools: display.sharedTools,
           signal,
           log: (line) => {
             if (!signal.aborted) display.output.append(line);

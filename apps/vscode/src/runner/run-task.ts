@@ -43,7 +43,15 @@ import {
 import { protectedTaskFiles } from "../task-distribution.js";
 import { buildPlan } from "./plans.js";
 import { childEnv, type ProcessOutcome, type ProcessSpec, runProcess } from "./process.js";
-import { type CiRunInput, type StepContext, type StepDefinition, TIMEOUTS } from "./steps.js";
+import { prepareSharedBun, type SharedToolsPaths } from "./shared-tools.js";
+import {
+  bunFormatStep,
+  bunPreparationStep,
+  type CiRunInput,
+  type StepContext,
+  type StepDefinition,
+  TIMEOUTS,
+} from "./steps.js";
 import { findExecutable, type NpmInvocation, resolveDotnet, resolveNpm } from "./toolchain.js";
 
 export type LoadedTask =
@@ -132,6 +140,7 @@ export interface RunTaskOptions {
   env?: NodeJS.ProcessEnv;
   /** 道具の場所を差し替える (テスト用)。 */
   toolchain?: { node: string | null; npm: NpmInvocation | null; dotnet?: string | null };
+  sharedTools?: SharedToolsPaths;
   now?: () => Date;
   /** CI と公開の課題で、受講者が入力した実行・公開先の URL (07 §5.5)。 */
   ci?: CiRunInput;
@@ -326,14 +335,14 @@ export function sameTaskRoot(
 
 type PrepareTaskOptions = Pick<
   RunTaskOptions,
-  "root" | "manifest" | "signal" | "log" | "platform" | "env" | "toolchain"
+  "root" | "manifest" | "signal" | "log" | "platform" | "env" | "toolchain" | "sharedTools"
 >;
 
 async function createStepContext(
   options: PrepareTaskOptions & Pick<RunTaskOptions, "ci">,
   problem?: StepContext["problem"],
 ): Promise<StepContext> {
-  const { manifest } = options;
+  const { manifest, sharedTools } = options;
   const platform = options.platform ?? process.platform;
   const root = normalizeTaskRoot(options.root, platform);
   const env = childEnv(options.env ?? process.env);
@@ -378,6 +387,12 @@ async function createStepContext(
     node: toolchain.node,
     npm: toolchain.npm,
     dotnet: toolchain.dotnet,
+    ...(sharedTools
+      ? {
+          prepareBun: () =>
+            prepareSharedBun(sharedTools, { env, exec, npm: toolchain.npm, platform }),
+        }
+      : {}),
     submitFiles: [],
     ...(problem ? { problem } : {}),
     toolVersions,
@@ -454,7 +469,9 @@ async function executePlan(
 export async function prepareTaskDependencies(
   options: PrepareTaskOptions,
 ): Promise<RunStepResult[]> {
-  const plan = buildPlan(options.manifest).filter(({ id }) => id === "deps" || id === "browsers");
+  const runPlan = buildPlan(options.manifest);
+  const plan = runPlan.filter(({ id }) => id === "deps" || id === "browsers");
+  if (runPlan.includes(bunFormatStep)) plan.push(bunPreparationStep);
   if (plan.length === 0 || options.signal?.aborted) return [];
   return executePlan(plan, await createStepContext(options), options);
 }

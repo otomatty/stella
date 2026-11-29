@@ -11,7 +11,7 @@
  *   ロックできずに止まるので、コンテナーの中への書き込みは許す (ホストには残らない)。
  *   環境変数はロケールとプロキシ (認証情報なし) だけを渡す。
  * - 2 段で動かす。1 段目は依存のファイル (`package.json`・lockfile・`.npmrc`、どれも親の課題のもので
- *   AI は差し替えられない) だけを置いてネットワークありで依存とブラウザーを用意する。2 段目で AI が
+ *   AI は差し替えられない) だけを置いてネットワークありで依存・ブラウザー・Bun を用意する。2 段目で AI が
  *   書いたファイルを足し、**ネットワークなし** (`--network none`) で検査する (固定ランナーは用意済みの
  *   依存を飛ばす)。AI が書いたコードはクラウドのメタデータ (`169.254.169.254`) や LAN に届かない。
  *   1 段目のネットワークは `VARIANT_DRAFT_SANDBOX_NETWORK` (既定 bridge) で替えられる。
@@ -34,8 +34,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
-import type { RunResult } from "../../../shared/src/tasks/run-result.js";
-import { CheckEnvironmentError, scrubbedEnv } from "./task-run-check.js";
+import type { RunResult, RunStepResult } from "../../../shared/src/tasks/run-result.js";
+import { BUN_RESOURCES_DIR, CheckEnvironmentError, scrubbedEnv } from "./task-run-check.js";
 
 export const DEFAULT_SANDBOX_IMAGE = "mcr.microsoft.com/playwright:v1.63.0-noble";
 /** コンテナー 1 回 (依存の取得と検査) の上限。固定ランナーの手順ごとの上限より長くとる。 */
@@ -192,31 +192,43 @@ export function sandboxRunner(config: SandboxConfig) {
     const resultPath = join(workDir, "result.json");
     const id = randomBytes(6).toString("hex");
     try {
-      writeWorkFile(workDir, "job.json", Buffer.from(JSON.stringify({ manifest })));
-      // 1 段目: 依存のファイルだけで、ネットワークありで依存とブラウザーを用意する (結果は使わない)。
+      // 1 段目: ネットワークありで依存と道具を用意する。
       const deps = Object.entries(files).filter(([key]) => DEPENDENCY_FILES.has(key));
       if (deps.length > 0) {
+        writeWorkFile(
+          workDir,
+          "job.json",
+          Buffer.from(JSON.stringify({ manifest, prepare: true })),
+        );
+        if (manifest.toolchain === 2 && manifest.checks.format) {
+          for (const file of ["package.json", "package-lock.json"]) {
+            writeWorkFile(
+              workDir,
+              `bun-resources/${file}`,
+              readFileSync(join(BUN_RESOURCES_DIR, file)),
+            );
+          }
+        }
         for (const [key, value] of deps)
           writeWorkFile(workDir, `task/${key}`, Buffer.from(value, "base64"));
         const output = await runContainer(
           dockerArgs(config, `stella-deps-${id}`, workDir),
           `stella-deps-${id}`,
         );
-        // 依存やブラウザーを用意できなければ、ネットワークなしの 2 段目では取り戻せない。
+        // 依存や道具を用意できなければ、ネットワークなしの 2 段目では取り戻せない。
         // 下書きの誤りではないので、直させずに止める。
         const prepared = existsSync(resultPath)
-          ? (JSON.parse(readFileSync(resultPath, "utf8")) as RunResult)
+          ? (JSON.parse(readFileSync(resultPath, "utf8")) as RunStepResult[])
           : null;
-        const failed = prepared?.steps.find(
-          (step) => (step.id === "deps" || step.id === "browsers") && step.status === "error",
-        );
+        const failed = prepared?.find((step) => step.status === "error");
         if (!prepared || failed)
           throw new CheckEnvironmentError(
-            `検査の準備 (依存・ブラウザーの取得) に失敗しました: ${failed?.summary ?? output.slice(-2000)}`,
+            `検査の準備 (依存・道具の取得) に失敗しました: ${failed?.summary ?? output.slice(-2000)}`,
           );
         rmSync(resultPath, { force: true });
       }
       // 2 段目: AI が書いたファイルを足し、ネットワークなしで検査する。
+      writeWorkFile(workDir, "job.json", Buffer.from(JSON.stringify({ manifest })));
       for (const [key, value] of Object.entries(files))
         writeWorkFile(workDir, `task/${key}`, Buffer.from(value, "base64"));
       const name = `stella-check-${id}`;

@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { canSubmit, type RunStepResult } from "@stella/shared/tasks/run-result";
@@ -157,6 +158,60 @@ async function vitestTask(source: string): Promise<{ root: string; npmCli: strin
 }
 
 describe("prepareTaskDependencies", () => {
+  it("toolchain 2 は課題の依存を用意してから共有の bun を準備する", async () => {
+    const base = await mkdtemp(path.join(tmpdir(), "stella-prepare-bun-"));
+    const root = path.join(base, "task");
+    const storageDir = path.join(base, "storage");
+    const calls = path.join(base, "npm-calls.jsonl");
+    const npmCli = path.join(base, "npm-cli.cjs");
+    try {
+      await makeFile(root, "package.json", '{"name":"task","private":true}');
+      await makeFile(root, "package-lock.json", "{}");
+      await makeFile(root, "node_modules/vitest/package.json", "{}");
+      await writeFile(
+        npmCli,
+        `const fs = require("node:fs");
+fs.appendFileSync(${JSON.stringify(calls)}, JSON.stringify(process.argv.slice(2)) + "\\n");
+if (process.argv.includes("--ignore-scripts")) process.exitCode = 1;`,
+      );
+      const options = {
+        root,
+        manifest: manifest({ toolchain: 2, checks: { lint: false, format: true } }),
+        toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
+        sharedTools: {
+          storageDir,
+          bunResourcesDir: fileURLToPath(new URL("../../resources/tools/bun/", import.meta.url)),
+        },
+        platform: "linux" as const,
+      };
+      const steps = await prepareTaskDependencies(options);
+      expect(steps.map(({ id, status }) => [id, status])).toEqual([
+        ["deps", "passed"],
+        ["format", "error"],
+      ]);
+      expect(steps[1]?.summary).toContain("整形の道具 (bun) を準備できませんでした");
+      expect(
+        (await readFile(calls, "utf8"))
+          .trim()
+          .split("\n")
+          .map((line) => JSON.parse(line)),
+      ).toEqual([
+        ["ci", "--no-audit", "--no-fund", "--loglevel=error"],
+        ["ci", "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"],
+      ]);
+      const second = await prepareTaskDependencies({
+        ...options,
+        manifest: {
+          ...options.manifest,
+          checks: { lint: false, format: false },
+        },
+      });
+      expect(second.map(({ id, status }) => [id, status])).toEqual([["deps", "skipped"]]);
+    } finally {
+      await rm(base, { recursive: true, force: true });
+    }
+  });
+
   it("依存とブラウザだけを準備し、確認の結果は保存しない", async () => {
     const root = await makeTask({
       "package.json": JSON.stringify({ name: "task", private: true }),

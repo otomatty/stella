@@ -4,12 +4,10 @@
   "type": "module",
   "scripts": {
     "test": "vitest",
-    "lint": "oxlint",
-    "format": "bun fmt"
+    "lint": "oxlint"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.8",
-    "bun": "1.4.4",
     "oxlint": "1.93.0",
     "vitest": "5.0.3"
   }

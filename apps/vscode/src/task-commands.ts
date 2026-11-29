@@ -43,6 +43,7 @@ import {
   runTask,
   saveRunResult,
 } from "./runner/run-task.js";
+import type { SharedToolsPaths } from "./runner/shared-tools.js";
 import { isRunResult, type SupportEvent } from "@stella/shared/tasks/submission";
 import { readFileInRoot, resolveFileInRoot, writeStateFile } from "./runner/files.js";
 import type { CiRunInput } from "./runner/steps.js";
@@ -423,6 +424,7 @@ async function askCiRun(root: string, manifest: TaskManifest): Promise<CiRunInpu
 
 async function runTaskCommand(
   output: vscode.OutputChannel,
+  sharedTools: SharedToolsPaths,
   requested?: unknown,
   requestedProblem?: unknown,
 ): Promise<void> {
@@ -446,6 +448,7 @@ async function runTaskCommand(
       return;
     }
     await checkTask(output, loaded, {
+      sharedTools,
       requested,
       ...(loaded.manifest.problemSteps ? { requestedProblem } : {}),
     });
@@ -498,6 +501,7 @@ async function checkTask(
   output: vscode.OutputChannel,
   loaded: Extract<LoadedTask, { ok: true }>,
   options: {
+    sharedTools: SharedToolsPaths;
     requested?: unknown;
     requestedProblem?: unknown;
     openPath?: string;
@@ -574,6 +578,7 @@ async function checkTask(
       root,
       manifest,
       manifestSha256,
+      sharedTools: options.sharedTools,
       signal,
       log,
       onProgress: (event) => {
@@ -720,6 +725,7 @@ const SUBMISSION_SESSION_CHANGED =
 
 async function submitTaskCommand(
   output: vscode.OutputChannel,
+  sharedTools: SharedToolsPaths,
   mode: "submit" | "consult",
   requestedRoot?: unknown,
   requestedProblem?: unknown,
@@ -767,6 +773,7 @@ async function submitTaskCommand(
         dirtyTaskDocuments(root).length > 0
       ) {
         const checked = await checkTask(output, loaded, {
+          sharedTools,
           forSubmission: true,
           openPath,
           requestedProblem,
@@ -1376,7 +1383,11 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
   registerTaskState(context, auth);
   registerSubmissionForms(context);
   const output = vscode.window.createOutputChannel("STELLA 実行ログ");
-  registerTaskPreparation(context, output);
+  const sharedTools: SharedToolsPaths = {
+    storageDir: context.globalStorageUri.fsPath,
+    bunResourcesDir: path.join(context.extensionPath, "resources", "tools", "bun"),
+  };
+  registerTaskPreparation(context, output, sharedTools);
   context.subscriptions.push(
     output,
     onDidStartTaskCheck(({ root, title, target, note }) => {
@@ -1405,10 +1416,10 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
       void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
     }),
     vscode.commands.registerCommand("stella.submitTask", (root?: unknown, problemId?: unknown) =>
-      submitTaskCommand(output, "submit", root, problemId),
+      submitTaskCommand(output, sharedTools, "submit", root, problemId),
     ),
     vscode.commands.registerCommand("stella.consultTask", (root?: string, problemId?: unknown) =>
-      submitTaskCommand(output, "consult", root, problemId),
+      submitTaskCommand(output, sharedTools, "consult", root, problemId),
     ),
     vscode.window.onDidChangeWindowState(({ focused }) => {
       const root = taskReadmeRoot();
@@ -1422,7 +1433,7 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
       }
     }),
     vscode.commands.registerCommand("stella.runTask", (root?: unknown, problemId?: unknown) =>
-      runTaskCommand(output, root, problemId),
+      runTaskCommand(output, sharedTools, root, problemId),
     ),
     vscode.commands.registerCommand("stella.diagnoseEnvironment", () => diagnoseCommand(output)),
     vscode.commands.registerCommand("stella.showRunLog", () => output.show(true)),

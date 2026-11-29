@@ -83,6 +83,7 @@ export interface StepContext {
   node: string | null;
   npm: NpmInvocation | null;
   dotnet: string | null;
+  prepareBun?: () => Promise<string | null>;
   /** submit.files に当たったファイル (課題フォルダーからの相対パス)。 */
   submitFiles: readonly string[];
   /**
@@ -253,7 +254,7 @@ export function requiredPackages(manifest: TaskManifest): string[] {
     packages.push(modern ? "oxlint-tsgolint" : "typescript-eslint");
   }
   if (manifest.checks.lint) packages.push(modern ? "oxlint" : "eslint");
-  if (manifest.checks.format) packages.push(modern ? "bun" : "prettier");
+  if (manifest.checks.format && !modern) packages.push("prettier");
   return packages;
 }
 
@@ -549,6 +550,19 @@ export const formatStep: StepDefinition = {
   },
 };
 
+const BUN_PREPARATION_ERROR =
+  "整形の道具 (bun) を準備できませんでした。ネットワークの接続を確認してください";
+
+export const bunPreparationStep: StepDefinition = {
+  id: "format",
+  label: "整形の道具 (bun) の準備",
+  async run(ctx) {
+    return (await ctx.prepareBun?.())
+      ? { status: "passed", summary: "整形の道具 (bun) を用意しました" }
+      : errorOutcome(BUN_PREPARATION_ERROR);
+  },
+};
+
 export const bunFormatStep: StepDefinition = {
   id: "format",
   label: "整形 (bun fmt)",
@@ -557,13 +571,13 @@ export const bunFormatStep: StepDefinition = {
       const tooMany = tooManySubmitFiles(ctx);
       if (tooMany) return tooMany;
     }
-    const bin = await packageBin(ctx, "bun", "bun", "bun fmt");
-    if (isOutcome(bin)) return bin;
+    const bun = await ctx.prepareBun?.();
+    if (!bun) return errorOutcome(BUN_PREPARATION_ERROR);
     const targets = lintTargets(ctx);
     if (targets.length === 0)
       return { status: "skipped", summary: "整形の対象になるファイルがありません" };
     const out = await ctx.exec({
-      file: bin.file,
+      file: bun,
       args: [
         "fmt",
         "--list-different",

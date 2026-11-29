@@ -7,14 +7,19 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
-import { runTask } from "../../../../apps/vscode/src/runner/run-task.js";
+import { prepareTaskDependencies, runTask } from "../../../../apps/vscode/src/runner/run-task.js";
 
 const WORK = "/work";
 
-const job = JSON.parse(await readFile(`${WORK}/job.json`, "utf8")) as { manifest: TaskManifest };
-const result = await runTask({
+const job = JSON.parse(await readFile(`${WORK}/job.json`, "utf8")) as {
+  manifest: TaskManifest;
+  prepare?: boolean;
+};
+const options = {
   root: `${WORK}/task`,
   manifest: job.manifest,
   manifestSha256: "",
-});
+  sharedTools: { storageDir: `${WORK}/shared`, bunResourcesDir: `${WORK}/bun-resources` },
+};
+const result = job.prepare ? await prepareTaskDependencies(options) : await runTask(options);
 await writeFile(`${WORK}/result.json`, JSON.stringify(result));

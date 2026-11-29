@@ -132,7 +132,7 @@ modules/<unit>/
 
 知識問題は各設問の見出しを `### Q1. 設問文` とし、直後に `<!-- kind: single; skills: html-document -->` を書きます。種別は `single` / `multiple` / `boolean`、スキルはカンマ区切りです。選択肢と `<details>` の解答は旧クイズと同じ形で、複数選択の正解は `**A, C** — 解説` と書きます。正誤は `A. 正しい` / `B. 誤り` の2択です。新形式のSRSカードはこの知識問題だけから作り、設問のスキルIDを返します。
 
-`bun run content:check` はスキーマ・台帳の参照・配布ファイルを検査し、解答例を一時フォルダーに組み立てて **拡張と同じ固定ランナー** で実行します。新しい課題は runner ごとのひな形を使います。Node.js の道具を使う課題は `starter/` に固定版の道具を指定した `package.json`・`package-lock.json` と設定を含めてください。lint または整形を行う場合は、ひな形の `task-fields.json` から `"toolchain": 2` を `task.json` に写します。lint は oxlint (`ts-test` は型情報を使う規則も適用)、整形は `bun fmt`、`ts-test` の型の確認は TypeScript 7 で行います。ひな形と使い方は [`packages/content/templates/runners/`](templates/runners/README.md) を参照してください。`private/`・リンクファイル・依存パッケージの生成物は配布できません。
+`bun run content:check` はスキーマ・台帳の参照・配布ファイルを検査し、解答例を一時フォルダーに組み立てて **拡張と同じ固定ランナー** で実行します。新しい課題は runner ごとのひな形を使います。Node.js の道具を使う課題は `starter/` に固定版の道具を指定した `package.json`・`package-lock.json` と設定を含めてください。lint または整形を行う場合は、ひな形の `task-fields.json` から `"toolchain": 2` を `task.json` に写します。lint は oxlint (`ts-test` は型情報を使う規則も適用)、整形は `bun fmt`、`ts-test` の型の確認は TypeScript 7 で行います。整形用の Bun は拡張の保存領域に初回だけ取得し、全課題で共用します (実行ファイルは約 110 MB)。ひな形と使い方は [`packages/content/templates/runners/`](templates/runners/README.md) を参照してください。`private/`・リンクファイル・依存パッケージの生成物は配布できません。
 
 開発ラボG 研修の React 課題は `ts-test` を使います。`tsconfig.json` に `.ts` と `.tsx` を含め、`tsc --noEmit` のあとに Vitest と jsdom で画面を確かめます。提出には `src/**/*.ts` と `src/**/*.tsx` を指定し、テストと設定は `protected` に入れます。Hono の課題も `ts-test` を使い、Hono の版は研修の starter と環境台帳に記録します。
 

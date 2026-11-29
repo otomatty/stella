@@ -151,13 +151,8 @@ describe("lint・整形の道具の選択", () => {
       "typescript",
       "oxlint-tsgolint",
       "oxlint",
-      "bun",
     ]);
-    expect(requiredPackages({ ...current, runner: "node-test" })).toEqual([
-      "vitest",
-      "oxlint",
-      "bun",
-    ]);
+    expect(requiredPackages({ ...current, runner: "node-test" })).toEqual(["vitest", "oxlint"]);
     expect(requiredPackages({ ...current, checks: { lint: true, format: false } })).toEqual([
       "vitest",
       "typescript",
@@ -166,7 +161,7 @@ describe("lint・整形の道具の選択", () => {
     ]);
     expect(
       requiredPackages({ ...current, runner: "node-test", checks: { lint: false, format: true } }),
-    ).toEqual(["vitest", "bun"]);
+    ).toEqual(["vitest"]);
   });
 });
 
@@ -260,7 +255,8 @@ describe("bun fmt の手順", () => {
     ],
   ])("終了結果 %j を読む", async (outcome, expected) => {
     const { ctx, exec } = await context(outcome);
-    const bin = await installBin(ctx.root, "bun", "bin/bun.exe");
+    const bin = path.join(path.dirname(ctx.root), "stella-tools", "bun");
+    ctx.prepareBun = vi.fn().mockResolvedValue(bin);
     expect(await bunFormatStep.run(ctx)).toMatchObject(expected);
     expect(exec).toHaveBeenCalledExactlyOnceWith({
       file: bin,
@@ -278,9 +274,20 @@ describe("bun fmt の手順", () => {
     });
   });
 
-  it("構文エラーのログに課題フォルダーの絶対パスを残さない", async () => {
+  it("共有の道具を準備できないときは課題の bun を使わず、環境の問題にする", async () => {
     const { ctx, exec } = await context();
     await installBin(ctx.root, "bun", "bin/bun.exe");
+    ctx.prepareBun = vi.fn().mockResolvedValue(null);
+    expect(await bunFormatStep.run(ctx)).toEqual({
+      status: "error",
+      summary: "整形の道具 (bun) を準備できませんでした。ネットワークの接続を確認してください",
+    });
+    expect(exec).not.toHaveBeenCalled();
+  });
+
+  it("構文エラーのログに課題フォルダーの絶対パスを残さない", async () => {
+    const { ctx, exec } = await context();
+    ctx.prepareBun = vi.fn().mockResolvedValue("/shared/bun");
     exec.mockResolvedValueOnce(
       processOutcome({
         exitCode: 2,

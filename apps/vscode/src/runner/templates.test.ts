@@ -129,15 +129,16 @@ describe("runner ごとの課題テンプレート", () => {
       expect(Object.keys(deps)).toEqual(
         expect.arrayContaining(requiredPackages(manifest.manifest)),
       );
-      expect(deps).toMatchObject({ oxlint: "1.93.0", bun: "1.4.4" });
+      expect(deps).toMatchObject({ oxlint: "1.93.0" });
+      expect(deps).not.toHaveProperty("bun");
       const typeAware = RUNNERS[runner].plan === "typescript";
       if (typeAware) {
         expect(deps).toMatchObject({ typescript: "7.0.2", "oxlint-tsgolint": "7.0.2007" });
       }
       expect(pkg.scripts).toMatchObject({
         lint: typeAware ? "oxlint --type-aware" : "oxlint",
-        format: "bun fmt",
       });
+      expect(pkg.scripts).not.toHaveProperty("format");
     });
 
     it("手順に合う設定ファイルがあり、結果の出力形式を決めていない", async () => {

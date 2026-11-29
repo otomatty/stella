@@ -355,6 +355,8 @@ beforeEach(() => {
   initApi(auth, () => "https://stella.example");
   context = {
     extension: { id: "test-publisher.test-extension" },
+    extensionPath: path.resolve("apps/vscode"),
+    globalStorageUri: { fsPath: path.join(tmpdir(), "stella-task-commands-storage") },
     subscriptions: [],
   } as unknown as ExtensionContext;
   registerTaskCommands(context, auth);
