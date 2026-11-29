@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 
 </details>
 
-### Q4. API を 2026-10-21 版に替えたところ、以前の設定にある temperature: 0 を送る処理が 400 を返しました。一貫した動作を確認するには、どうしますか？
+### Q4. API をバージョン 2026-10-21 に替えたところ、以前の設定にある temperature: 0 を送る処理が 400 を返しました。一貫した動作を確認するには、どうしますか？
 <!-- kind: single; skills: claude-model-selection -->
 
 - A. temperature を外し、同じ入力を複数回試して必要な条件を満たすか確認する
@@ -56,6 +56,6 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 <details>
 <summary>解答</summary>
 
-**A** — この API 版では、値にかかわらず生成時のこれらの設定を付けると 400 になります。出力を繰り返し確かめて、条件を満たすか判断します。
+**A** — この API バージョンでは、値にかかわらず生成時のこれらの設定を付けると 400 になります。出力を繰り返し確かめて、条件を満たすか判断します。
 
 </details>

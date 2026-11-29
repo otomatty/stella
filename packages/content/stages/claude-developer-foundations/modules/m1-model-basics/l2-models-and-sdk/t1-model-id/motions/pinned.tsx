@@ -69,14 +69,14 @@ export default function Pinned({ beats }: MotionProps) {
       <Label x={700} y={165} style={{ opacity: returns, fontSize: 38 }}>
         自動では切り替わらない
       </Label>
-      <Label x={365} y={675} color={colors.current} style={{ opacity: fixed }}>
-        中身を固定した 1 つの版
+      <Label x={285} y={675} color={colors.current} style={{ opacity: fixed }}>
+        中身を固定した 1 つのバージョン
       </Label>
-      <Label x={435} y={795}>
-        いま使っている版
+      <Label x={348} y={795}>
+        いま使っているバージョン
       </Label>
-      <Label x={1300} y={795} color={colors.next} style={{ opacity: appears }}>
-        新しい版
+      <Label x={1252} y={795} color={colors.next} style={{ opacity: appears }}>
+        新しいバージョン
       </Label>
       <Label x={1700} y={795}>
         時間

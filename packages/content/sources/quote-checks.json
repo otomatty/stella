@@ -34,102 +34,6 @@
       "result": "found"
     },
     {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "b6c937aed7903a727eab413e0f888b931128a10f51ce1f56e3fdf0b139ec0011",
-      "checkedAt": "2026-11-29T09:53:24.592Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "fedbd9df2af851a97b7dd33ff98fb5927dfb7f135fa60312a5f902a1f1d3aa5b",
-      "checkedAt": "2026-11-29T09:53:24.593Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "06a448fc34b0ed21590e17bc27adbee60bed08f1ff85caff790507c3b35a2936",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "18a70ce523dfe9b8c8488afae426e7f01bb37c325b5741b3ba924895898c3c9b",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "30dba9d02d990b34bcb71efa04f72ba1fa5e2582763148bb6b5badcb7c289b39",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "74c340a650d02fba496d0835f9686151a9b2fbd8f34c5ceed1132a4c7a7e2ed2",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "1245f2cea1fab7d30c693ff4cfe413ca7ab458f4083f3d23579654751062d66a",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "2ab810a9c0ab1bbe5c6bcb70e81fad4f41d2600ada36edd99d0f2c9a6f28498c",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "0de39d14241d4dd54b85a4aad5234615c330fef300fe271fae4e5be237b1b8c8",
-      "checkedAt": "2026-11-29T09:53:24.594Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "9288365a266dfca21f9489c4e6cd590db8cd172da3b925111d136a8a3cff9352",
-      "checkedAt": "2026-11-29T09:53:24.595Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-model-ids-20261031",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
-      "quoteHash": "c0fa15a8b47c40bac768f256dae35ba18a418854f9a30f84ee8068ebec23563f",
-      "checkedAt": "2026-11-29T09:53:24.595Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-academy-making-a-request-20261129",
-      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/making-a-request",
-      "quoteHash": "be034d8b0e622dfccfe099753500c42698750724a146147d8afc4ded4ba74cbb",
-      "checkedAt": "2026-11-29T09:53:24.804Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
       "ref": "SRC-claude-academy-temperature-20261129",
       "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
       "quoteHash": "c06099eb898ddbbe97cc7a722f829b7c8e7dd56728f64c312392659931810925",
@@ -312,72 +216,105 @@
       "checkedAt": "2026-11-29T10:06:06.786Z",
       "method": "browser",
       "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "b6c937aed7903a727eab413e0f888b931128a10f51ce1f56e3fdf0b139ec0011",
+      "checkedAt": "2026-11-29T10:36:05.913Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "fedbd9df2af851a97b7dd33ff98fb5927dfb7f135fa60312a5f902a1f1d3aa5b",
+      "checkedAt": "2026-11-29T10:36:05.913Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "06a448fc34b0ed21590e17bc27adbee60bed08f1ff85caff790507c3b35a2936",
+      "checkedAt": "2026-11-29T10:36:05.913Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "18a70ce523dfe9b8c8488afae426e7f01bb37c325b5741b3ba924895898c3c9b",
+      "checkedAt": "2026-11-29T10:36:05.914Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "30dba9d02d990b34bcb71efa04f72ba1fa5e2582763148bb6b5badcb7c289b39",
+      "checkedAt": "2026-11-29T10:36:05.914Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "74c340a650d02fba496d0835f9686151a9b2fbd8f34c5ceed1132a4c7a7e2ed2",
+      "checkedAt": "2026-11-29T10:36:05.914Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "1245f2cea1fab7d30c693ff4cfe413ca7ab458f4083f3d23579654751062d66a",
+      "checkedAt": "2026-11-29T10:36:05.914Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "2ab810a9c0ab1bbe5c6bcb70e81fad4f41d2600ada36edd99d0f2c9a6f28498c",
+      "checkedAt": "2026-11-29T10:36:05.914Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "0de39d14241d4dd54b85a4aad5234615c330fef300fe271fae4e5be237b1b8c8",
+      "checkedAt": "2026-11-29T10:36:05.914Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "9288365a266dfca21f9489c4e6cd590db8cd172da3b925111d136a8a3cff9352",
+      "checkedAt": "2026-11-29T10:36:05.915Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "c0fa15a8b47c40bac768f256dae35ba18a418854f9a30f84ee8068ebec23563f",
+      "checkedAt": "2026-11-29T10:36:05.915Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-making-a-request-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/making-a-request",
+      "quoteHash": "be034d8b0e622dfccfe099753500c42698750724a146147d8afc4ded4ba74cbb",
+      "checkedAt": "2026-11-29T10:36:06.175Z",
+      "method": "browser",
+      "result": "found"
     }
   ],
   "scenes": [
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "model-field",
-      "contentHash": "4811cd7e591bedadbdc02a77c89e24cc6d9688a94ffb58d1466c1f801a2f928f",
-      "checkedAt": "2026-11-29T09:53:24.969Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "pinned",
-      "contentHash": "252a57016b4b19381f875c9e3bbbbfcbb6c4b965e536bbf32caf0178f2cdc063",
-      "checkedAt": "2026-11-29T09:53:34.357Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "alias",
-      "contentHash": "4ef725ac1f9733c0f4c03ff2ae3bc26adfd3f9d1f1e93f937123d0ad9dddd42f",
-      "checkedAt": "2026-11-29T09:53:41.102Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "guarantee",
-      "contentHash": "dbdd7770c0ab68784e56b23488dcb48ca65ba0a46ef7d975e623eb03c00ad565",
-      "checkedAt": "2026-11-29T09:53:51.396Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "lifecycle",
-      "contentHash": "89fa6bbea3674b76d21626c2494c38c80072c2b2d9e9f71b48ad17c36e53ca5e",
-      "checkedAt": "2026-11-29T09:54:00.462Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "quiz",
-      "contentHash": "1f1480021296fb30fd01015aae93a034cb2bfdd04d6d6bf5e428a7d0fff6e708",
-      "checkedAt": "2026-11-29T09:54:07.537Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
-    {
-      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
-      "scene": "answer",
-      "contentHash": "bcdeac06769ed19ee26b96edf80a6e9082c27d283d7f09cea54db410330d058f",
-      "checkedAt": "2026-11-29T09:54:13.717Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
-    },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
       "scene": "window",
@@ -491,6 +428,69 @@
       "scene": "answer",
       "contentHash": "492a2fd588f947be394037e9bc1f023a3c63178ed82fa00155c4ec3e47e2797c",
       "checkedAt": "2026-11-29T10:07:40.630Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "model-field",
+      "contentHash": "2f6ba7f0067241e669e4b3eb784f5c7077aa76f8742301395ba2905f44251ffc",
+      "checkedAt": "2026-11-29T10:36:06.279Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "pinned",
+      "contentHash": "01d04116ccff118622e01f4b5cb24b02d269d8c6ec664abb504d2d919cb43353",
+      "checkedAt": "2026-11-29T10:36:16.990Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "alias",
+      "contentHash": "6524f0a25670a12b1f433e0e14cfa2c952182965fc639856a3f333202c842261",
+      "checkedAt": "2026-11-29T10:36:26.170Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "guarantee",
+      "contentHash": "d5a023836fa58ccdf0458de317a612ce55ff89d31bd07661a8716d0680dbf28e",
+      "checkedAt": "2026-11-29T10:36:36.437Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "lifecycle",
+      "contentHash": "2cb4b6cd8be7bbc949efa398a6528563b494ec2fb0579a8172ca732689343af4",
+      "checkedAt": "2026-11-29T10:36:42.403Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "quiz",
+      "contentHash": "a27f0d553396a61f46535ee83c293ef5defcd6b3e10ed477c1419de1588e27bc",
+      "checkedAt": "2026-11-29T10:36:51.720Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t1-model-id/video.json",
+      "scene": "answer",
+      "contentHash": "07ca1d3ff09cb44227587f278d61759591012882576bbf8cfd40a0ffd5a5d1c7",
+      "checkedAt": "2026-11-29T10:36:59.284Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

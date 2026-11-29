@@ -36,7 +36,7 @@ export function AliasLayout({
         color={colors.ink}
         icon={<TagLock color={colors.ink} opacity={pinned} />}
       />
-      <Snapshot x={880} y={180} name="20251001 の版" color={colors.ink} width={400} />
+      <Snapshot x={880} y={180} name="20251001 のバージョン" color={colors.ink} width={440} />
       <Lines>
         <Arrow x1={760} y1={250} x2={880} y2={250} />
         <path
@@ -56,8 +56,8 @@ export function AliasLayout({
         />
         <Arrow x1={760} y1={575} x2={1420} y2={575} color={colors.alias} dashed opacity={mayMove} />
       </Lines>
-      <Label x={900} y={380} style={{ opacity: points * (1 - mayMove * 0.65) }}>
-        いちばん新しい日付の版
+      <Label x={880} y={380} style={{ opacity: points * (1 - mayMove * 0.65) }}>
+        いちばん新しい日付のバージョン
       </Label>
       <Label x={140} y={315} style={{ opacity: pinned }}>
         この ID の指す中身は変わらない
@@ -67,16 +67,16 @@ export function AliasLayout({
       </Label>
       <IdTag x={140} y={535} value={ids.alias} color={colors.alias} opacity={alias} />
       <Label x={1385} y={410} style={{ opacity: mayMove, fontSize: 30 }}>
-        新しい日付の版が出たら
+        新しい日付のバージョンが出たら
       </Label>
       <Snapshot
         x={1420}
         y={480}
-        name="新しい日付の版"
+        name="新しい日付のバージョン"
         color={colors.guide}
         dashed
         opacity={mayMove}
-        width={370}
+        width={400}
       />
       <Label x={880} y={615} color={colors.alias} style={{ opacity: mayMove }}>
         指す先が変わりうる

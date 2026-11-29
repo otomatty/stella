@@ -48,7 +48,7 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-anthropic-context-eng
 <!-- kind: single; skills: claude-context-management -->
 
 - A. 類似案件を全部残し、足りない条項は判断時に推測する
-- B. 購入時の規約の版・該当条項と商品状態を残し、類似案件は必要時に再取得する
+- B. 購入時の規約のバージョン・該当条項と商品状態を残し、類似案件は必要時に再取得する
 - C. 過去の類似案件と商品状態だけを残し、どの規約を使ったかは最新の規約から推定する
 
 <details>

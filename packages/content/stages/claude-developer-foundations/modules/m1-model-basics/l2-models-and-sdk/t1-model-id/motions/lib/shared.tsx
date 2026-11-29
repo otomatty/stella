@@ -263,7 +263,7 @@ function IdPart({ text, label, split }: { text: string; label?: string; split: n
               top: 110,
               transform: "translateX(-50%)",
               fontFamily: '"Noto Sans JP", sans-serif',
-              fontSize: 32,
+              fontSize: 30,
               lineHeight: 1.5,
               opacity: split,
             }}
@@ -353,7 +353,7 @@ export function Request({
             <IdPart text={'"'} split={split} />
             <IdPart text={ids.current.slice(0, -4)} label="名前" split={split} />
             <IdPart text="-" split={split} />
-            <IdPart text={ids.current.slice(-3)} label="版の番号" split={split} />
+            <IdPart text={ids.current.slice(-3)} label="バージョンの番号" split={split} />
             <IdPart text={'"'} split={split} />
           </span>
         </IdTag>

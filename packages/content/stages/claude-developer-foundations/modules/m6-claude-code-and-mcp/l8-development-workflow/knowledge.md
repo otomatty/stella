@@ -13,7 +13,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 <details>
 <summary>解答</summary>
 
-**C** — 別名の指す先は変わることがあります。前回実際に使った ID を渡し、比べるモデルの版をそろえます。
+**C** — 別名の指す先は変わることがあります。前回実際に使った ID を渡し、比べるモデルのバージョンをそろえます。
 
 </details>
 
@@ -31,7 +31,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 
 </details>
 
-### Q3. 確認済みのリポジトリの版で、夜間に在庫レポートを読み取って要約します。呼びかけを待たずに実行し、確認が必要な操作の許可は読み取りに絞りたいです。何を指定しますか？
+### Q3. 確認済みのリポジトリのバージョンで、夜間に在庫レポートを読み取って要約します。呼びかけを待たずに実行し、確認が必要な操作の許可は読み取りに絞りたいです。何を指定しますか？
 <!-- kind: single; skills: claude-code-config -->
 
 - A. シークレットを参照し、`prompt` を省いて `claude_args` で読み取りを許可する
@@ -45,7 +45,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 
 </details>
 
-### Q4. 倉庫データを読む MCP サーバーを手元だけに登録しています。確認済みの版を使う CI では、そのツールが見つかりません。どの対応を選びますか？
+### Q4. 倉庫データを読む MCP サーバーを手元だけに登録しています。確認済みのバージョンを使う CI では、そのツールが見つかりません。どの対応を選びますか？
 <!-- kind: single; skills: claude-code-config -->
 
 - A. CI の `prompt` にツールの名前を追記して同じジョブを実行する

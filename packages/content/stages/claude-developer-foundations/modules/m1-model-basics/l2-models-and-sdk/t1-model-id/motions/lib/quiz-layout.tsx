@@ -76,12 +76,12 @@ export function QuizLayout({
                   ✓ 正解
                 </Label>
                 <Label x={1140} y={65} style={{ opacity: reason, fontSize: 30 }}>
-                  ID が指す版のまま
+                  ID が指すバージョンのまま
                 </Label>
               </div>
             ) : (
               <Label x={1140} y={38} style={{ opacity: explanation, fontSize: 30 }}>
-                {id === "A" ? "よくある思い込み" : "ID は 1 つの版だけを指す"}
+                {id === "A" ? "よくある思い込み" : "ID は 1 つのバージョンだけを指す"}
               </Label>
             )}
           </div>
@@ -89,12 +89,12 @@ export function QuizLayout({
       })}
       <div style={{ opacity: rewrite }}>
         <Label x={140} y={892}>
-          新しい版を使うなら、自分で書き換える
+          新しいバージョンを使うなら、自分で書き換える
         </Label>
-        <Label x={840} y={892} style={{ fontFamily: mono, fontSize: idFontSize }}>
+        <Label x={900} y={892} style={{ fontFamily: mono, fontSize: idFontSize }}>
           model:
         </Label>
-        <IdTag x={1030} y={875} value={ids.next} color={colors.next} />
+        <IdTag x={1090} y={875} value={ids.next} color={colors.next} />
       </div>
     </Stage>
   );

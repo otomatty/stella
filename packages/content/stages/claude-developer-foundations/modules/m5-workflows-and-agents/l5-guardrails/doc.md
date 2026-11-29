@@ -100,7 +100,7 @@ TypeScript でそのモードを使うには `allowDangerouslySkipPermissions: t
 帳票の編集前に承認記録を調べるフックを考えます。
 関数が例外を投げると、既定では呼び出しが通常の権限判定へ進みます。
 承認記録を読めない場合も止めたいので、フックを登録する matcher に `onFailure: "block"` を指定します。
-この項目には、TypeScript 版の Agent SDK v0.3.317 以降が必要です。
+この項目には、TypeScript 用の Agent SDK v0.3.317 以降が必要です。
 
 ```ts
 query({ prompt: "承認された帳票を更新してください", options: {
