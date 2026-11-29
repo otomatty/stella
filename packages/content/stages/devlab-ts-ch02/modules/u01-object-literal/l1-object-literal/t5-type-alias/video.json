@@ -1,0 +1,247 @@
+{
+  "schema": 2,
+  "summary": [
+    "type の後ろに名前、イコールの右に型を書きます。",
+    "名前を付けた型を、型エイリアスと呼びます。",
+    "引数や戻り値の型に、型の名前を書けます。"
+  ],
+  "brief": {
+    "goal": "何度も書くオブジェクトの型に type で名前を付け、引数と戻り値の両方で使える。",
+    "stuck": "二つの関数に同じオブジェクトの型を書いているが、型に名前を付けて使う書き方が分からない。",
+    "points": ["type で、オブジェクトの型に名前を付けられます。"],
+    "leaveOut": ["interface", "ほかの型への名前付け", "export", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "repeat",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ型を何度も書いている",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 同じ名前の引数を使って、本を返す",
+        "  return { title, pages };",
+        "}",
+        "",
+        "// 本を受け取って、題名とページ数の案内文を返す関数",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "  // 本の二つの値を案内文に埋め込んで返す",
+        "  return `${book.title}は${book.pages}ページです`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二つの関数に、同じオブジェクトの型が書かれています。",
+          "focus": [1, 2, 8],
+          "pause": 2
+        },
+        {
+          "say": "buildBook では、戻り値の型に書いています。",
+          "speech": "ビルドブックでは、戻り値の型に書いています。",
+          "part": {
+            "line": 2,
+            "text": "{ title: string; pages: number }"
+          }
+        },
+        {
+          "say": "formatBook では、引数の型に書いています。",
+          "speech": "フォーマットブックでは、引数の型に書いています。",
+          "part": {
+            "line": 8,
+            "text": "{ title: string; pages: number }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "define",
+      "kind": "code",
+      "role": "syntax",
+      "title": "type で型に名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "TypeScriptでは、型に名前をつけられます。名前のついた型を型エイリアス(タイプエイリアス; type alias)と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type UserObject = { id: number; name: string };"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を持つ型に Book という名前を付ける",
+        "type Book = { title: string; pages: number };"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "type で、オブジェクトの型に名前を付けられます。",
+          "speech": "タイプで、オブジェクトの型に名前を付けられます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "type"
+          }
+        },
+        {
+          "say": "type の後ろに、Book という名前を書きます。",
+          "speech": "タイプの後ろに、ブックという名前を書きます。",
+          "part": {
+            "line": 1,
+            "text": "Book"
+          }
+        },
+        {
+          "say": "イコールの右に、名前を付ける型を書きます。",
+          "part": {
+            "line": 1,
+            "text": "{ title: string; pages: number }"
+          }
+        },
+        {
+          "say": "名前を付けた型を、型エイリアスと呼びます。",
+          "term": {
+            "text": "型エイリアス",
+            "ruby": "かたエイリアス",
+            "note": "名前を付けた型"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "kind": "code",
+      "role": "apply",
+      "title": "引数と戻り値に Book を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "type Box = { width: number; height: number };\nlet box: Box = { width: 1080, height: 720 };"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を持つ型に Book という名前を付ける",
+        "type Book = { title: string; pages: number };",
+        "// 戻り値の型を Book と書く",
+        "function buildBook(title: string, pages: number): Book {",
+        "  // 題名とページ数を持つ本を返す",
+        "  return { title, pages };",
+        "}",
+        "// 引数の型にも Book を使う",
+        "function formatBook(book: Book): string {",
+        "  // 本の二つの値を案内文に埋め込んで返す",
+        "  return `${book.title}は${book.pages}ページです`;",
+        "}",
+        "console.log(formatBook(buildBook(\"海の図鑑\", 240)));",
+        "// => \"海の図鑑は240ページです\""
+      ],
+      "show": [0, 1, 2, 4, 5, 6, 7, 9, 10, 11],
+      "beats": [
+        {
+          "say": "buildBook の戻り値の型に、Book と書きます。",
+          "speech": "ビルドブックの戻り値の型に、ブックと書きます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "): Book"
+          }
+        },
+        {
+          "say": "formatBook の引数の型にも、Book と書きます。",
+          "speech": "フォーマットブックの引数の型にも、ブックと書きます。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": ": Book"
+          }
+        },
+        {
+          "say": "どちらの Book も、ここに書いた同じ型を表します。",
+          "speech": "どちらのブックも、ここに書いた同じ型を表します。",
+          "part": {
+            "line": 1,
+            "text": "{ title: string; pages: number }"
+          }
+        },
+        {
+          "say": "海の図鑑は240ページです、という案内文が表示されます。",
+          "speech": "海の図鑑は二百四十ページです、という案内文が表示されます。",
+          "type": [12, 13],
+          "part": {
+            "line": 13,
+            "text": "\"海の図鑑は240ページです\""
+          },
+          "pause": 2
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "kind": "motion",
+      "role": "explain",
+      "title": "同じ型を指す名前",
+      "motion": "local:alias-same",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは同じ型を再利用したいときに使うと便利です。型の定義が一箇所になるため、保守性が向上します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "Book は、この型に付けた名前です。",
+          "speech": "ブックは、この型に付けた名前です。"
+        },
+        {
+          "say": "buildBook の戻り値の Book は、この型を指します。",
+          "speech": "ビルドブックの戻り値のブックは、この型を指します。"
+        },
+        {
+          "say": "formatBook の引数の Book も、同じ型を指します。",
+          "speech": "フォーマットブックの引数のブックも、同じ型を指します。"
+        },
+        {
+          "say": "型の中身は、type の 1 か所に書きます。",
+          "speech": "型の中身は、タイプの一か所に書きます。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "8e5079f7d1782598deb546024c691427cebc9976dea3a80f6b4c3779c21d22d0"
+  }
+}

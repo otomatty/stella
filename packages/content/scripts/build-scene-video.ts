@@ -322,6 +322,7 @@ function sceneGenerationCode(hasMotion = false): Record<string, string> {
     "./lib/scene-code-html.ts",
     "../src/scene-code.ts",
     "../src/scene-overlays.ts",
+    "../src/term-ruby.ts",
     "./lib/scene-encode.ts",
     "./lib/storyboard-assets.ts",
     "./lib/ffmpeg.ts",

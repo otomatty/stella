@@ -895,6 +895,15 @@ describe("用語とダイアログの描画", () => {
     );
   });
 
+  it.each(kinds)("%s の用語はかなをそのまま描き、漢字だけにフリガナを付ける", (kind) => {
+    const { html } = render(kind, {
+      term: { text: "オブジェクトの型", ruby: "オブジェクトのかた" },
+    });
+    expect(html).toContain(
+      '<div class="term-text">オブジェクトの<ruby>型<rt style="font-size:40px">かた</rt></ruby></div>',
+    );
+  });
+
   it.each(kinds)("%s の図・札・コードにフリガナを足さない", (kind) => {
     const { html } = render(kind);
     expect(html).not.toMatch(/id="(?:heading|caption)"/);

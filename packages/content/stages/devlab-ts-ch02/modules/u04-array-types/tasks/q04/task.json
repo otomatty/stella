@@ -16,87 +16,108 @@
   "problems": [
     {
       "id": "q04-01-sum-all",
-      "title": "合計を返す"
+      "title": "合計を返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-02-count-items",
-      "title": "要素の数を返す"
+      "title": "要素の数を返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-03-first-or-zero",
-      "title": "最初の要素を返す"
+      "title": "最初の要素を返す",
+      "after": "4-1-3"
     },
     {
       "id": "q04-04-last-item",
-      "title": "最後の要素を返す"
+      "title": "最後の要素を返す",
+      "after": "4-1-3"
     },
     {
       "id": "q04-05-double-each",
-      "title": "すべての要素を2倍にした新しい配列を返す"
+      "title": "すべての要素を2倍にした新しい配列を返す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-06-lengths",
-      "title": "それぞれの文字列の文字数を並べた配列を返す"
+      "title": "それぞれの文字列の文字数を並べた配列を返す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-07-evens",
-      "title": "偶数だけを集めた配列を返す"
+      "title": "偶数だけを集めた配列を返す",
+      "after": "4-2-3"
     },
     {
       "id": "q04-08-long-words",
-      "title": "min 文字以上の単語だけを集めた配列を返す"
+      "title": "min 文字以上の単語だけを集めた配列を返す",
+      "after": "4-2-3"
     },
     {
       "id": "q04-09-contains-item",
-      "title": "target が含まれていれば true"
+      "title": "target が含まれていれば true",
+      "after": "4-2-4"
     },
     {
       "id": "q04-10-position-of",
-      "title": "target が何番目にあるかを返す"
+      "title": "target が何番目にあるかを返す",
+      "after": "4-2-4"
     },
     {
       "id": "q04-11-join-with-comma",
-      "title": "要素を「, 」でつないだ文字列を返す"
+      "title": "要素を「, 」でつないだ文字列を返す",
+      "after": "4-2-5"
     },
     {
       "id": "q04-12-max-value",
-      "title": "最大値を返す"
+      "title": "最大値を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-13-min-value",
-      "title": "最小値を返す"
+      "title": "最小値を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-14-average-of",
-      "title": "平均を返す"
+      "title": "平均を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-15-upper-all",
-      "title": "すべての英字を大文字にした配列を返す"
+      "title": "すべての英字を大文字にした配列を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-16-count-positive",
-      "title": "0より大きい要素の数を返す"
+      "title": "0より大きい要素の数を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-17-range",
-      "title": "start 以上 end 未満の整数を順に並べた配列を返す"
+      "title": "start 以上 end 未満の整数を順に並べた配列を返す",
+      "after": "4-3-2"
     },
     {
       "id": "q04-18-repeat-item",
-      "title": "item を times 個並べた配列を返す"
+      "title": "item を times 個並べた配列を返す",
+      "after": "4-3-2"
     },
     {
       "id": "q04-19-sum-even-index",
-      "title": "0番目、2番目、4番目…の要素だけを合計する"
+      "title": "0番目、2番目、4番目…の要素だけを合計する",
+      "after": "4-3-3"
     },
     {
       "id": "q04-20-all-positive",
-      "title": "すべての要素が0より大きければ true"
+      "title": "すべての要素が0より大きければ true",
+      "after": "4-3-4"
     },
     {
       "id": "q04-array-type",
-      "title": "配列の型と読み取り専用の配列（応用問題）"
+      "title": "配列の型と読み取り専用の配列（応用問題）",
+      "after": "4-3-4"
     }
   ],
   "submit": {
