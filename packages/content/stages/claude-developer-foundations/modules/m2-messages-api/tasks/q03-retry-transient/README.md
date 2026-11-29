@@ -27,4 +27,4 @@ await withRetry(() => client.messages.create(request), { maxRetries: 3, baseDela
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません(テストは偽の送信の関数を渡します)。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません(テストは偽の送信の関数を渡します)。テストと設定のファイルは書き換えません。

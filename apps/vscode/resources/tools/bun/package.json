@@ -1,0 +1,8 @@
+{
+  "name": "stella-shared-bun",
+  "private": true,
+  "description": "STELLA の拡張が整形 (bun fmt) に使う bun。課題フォルダーには入れず、拡張の保存領域に 1 つだけ入れる。",
+  "dependencies": {
+    "bun": "1.4.4"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u03-destructuring-spread@3",
-  "contentHash": "d51478dd9ec3c1ef357a1dbd9ec7d98802741f211badc6c2aa6cabf92a2be889",
+  "unitId": "devlab-ts-ch02/u03-destructuring-spread@4",
+  "contentHash": "2304e7198e3073aaa9f5c9b05dbbfc9dd764f9e519268d5810736b88799074fe",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -74,6 +74,7 @@
     },
     {
       "contentId": "tasks/q03/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
         "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"

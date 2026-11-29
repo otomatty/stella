@@ -90,7 +90,7 @@ modules/<unit>/
 
 手がかりにする動画やまとめは、課題全体または各問題の `refs` に順番どおりに書けます（例 `"refs": ["1-2-3", "u01-let-const/l2-loops"]`）。動画は `slides.md` のトピック ID、まとめは `doc.md` の `<単元>/<レッスン>` です。同じステージではその単元か前の単元を参照できます。前提をさかのぼってたどれる別のステージは、`devlab-ts-ch01:1-2-3` のように先頭に `<ステージslug>:` を付けて指定します。空文字、同じ一覧での重複、その問題の `after` と同じ動画、類題の `refs` は使えません。
 
-問題つきの課題には `README.md` を置きません (置くと検査で止まります)。問題文、例、その問題の条件 (テスト・ESLint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます (類題では使えません)。`references.json` の出典の対応先は従来どおり `tasks/<課題>/README.md` です。
+問題つきの課題には `README.md` を置きません (置くと検査で止まります)。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます (類題では使えません)。`references.json` の出典の対応先は従来どおり `tasks/<課題>/README.md` です。
 
 - `submit`: `files`（相対glob）、`explanation`、`debuggingRecord`。自力・統合・確認は説明必須、修正は修正記録必須です。
 - `review`: `rules` に適用するコーディング規則 `{ id, required }`、`rubric` に課題固有の項目 `{ id, criterion, required }`、`escalateWhen` に人に回す追加条件 (`optional-unmet`・`major-finding`) を書きます。必須の項目は `rules` と `rubric` を合わせて1つ以上要ります。`criterion` は「関数名が戻り値の意味を表している」のようにコードを見て当否を決められる文にし、「1〜5で採点」のような尺度や問いにしません。
@@ -127,12 +127,12 @@ modules/<unit>/
   ```
   ````
 
-- `protected`・`checks`・`static` は拡張用manifestと同じ形です。`.stella/task.json` は生成時に環境要件を解決し、実行に必要な項目だけを取り出します。任意コマンドは定義できません。
+- `protected`・`toolchain`・`checks`・`static` は拡張用manifestと同じ形です。`.stella/task.json` は生成時に環境要件を解決し、実行に必要な項目だけを取り出します。任意コマンドは定義できません。
 - CI と公開の課題 (`"runner": "ci-deploy"`) は、確かめる GitHub Actions のワークフローを `"ci": { "workflow": ".github/workflows/deploy.yml" }` と書きます (必須。ほかの runner には書けません)。パスは受講者のリポジトリの一番上からで、`.github/workflows/` の下の `.yml`・`.yaml` に限り、`submit.files` か `protected` に当たるようにします (提出してレビューで読むか、配布して改変を照合する)。受講者は自分の公開リポジトリに push し、Actions の実行が成功したら拡張に実行の URL と公開先の URL を入力して提出します。提出を受けた API が GitHub の公開 API で、実行が成功で終わったこと・手元と同じコミットの実行であること・このワークフローの実行であることを確かめ、確かめられない・食い違う提出は講師の確認待ちにします (07 §5.5)。課題文には、公開リポジトリにすること・課題フォルダーをリポジトリの一番上にすること・Pages などの公開の設定を書きます。ひな形は `templates/runners/ci-deploy/` です。`content:check` は CI を動かさず、解答例を重ねた配布ファイルにワークフローがそろうことだけを確かめます。
 
 知識問題は各設問の見出しを `### Q1. 設問文` とし、直後に `<!-- kind: single; skills: html-document -->` を書きます。種別は `single` / `multiple` / `boolean`、スキルはカンマ区切りです。選択肢と `<details>` の解答は旧クイズと同じ形で、複数選択の正解は `**A, C** — 解説` と書きます。正誤は `A. 正しい` / `B. 誤り` の2択です。新形式のSRSカードはこの知識問題だけから作り、設問のスキルIDを返します。
 
-`bun run content:check` はスキーマ・台帳の参照・配布ファイルを検査し、解答例を一時フォルダーに組み立てて **拡張と同じ固定ランナー** で実行します。Node系の課題は starter に package.json・package-lock.json と固定版の道具を含めてください。runner ごとのひな形 (道具の版・lockfile・テストと lint・整形の設定・`task.json` に写す項目) は `templates/runners/<runner>/` にあり、使い方は同じフォルダーの README です。`private/`・リンクファイル・依存パッケージの生成物は配布できません。
+`bun run content:check` はスキーマ・台帳の参照・配布ファイルを検査し、解答例を一時フォルダーに組み立てて **拡張と同じ固定ランナー** で実行します。新しい課題は runner ごとのひな形を使います。Node.js の道具を使う課題は `starter/` に固定版の道具を指定した `package.json`・`package-lock.json` と設定を含めてください。lint または整形を行う場合は、ひな形の `task-fields.json` から `"toolchain": 2` を `task.json` に写します。lint は oxlint (`ts-test` は型情報を使う規則も適用)、整形は `bun fmt`、`ts-test` の型の確認は TypeScript 7 で行います。整形用の Bun は拡張の保存領域に初回だけ取得し、全課題で共用します (実行ファイルは約 110 MB)。ひな形と使い方は [`packages/content/templates/runners/`](templates/runners/README.md) を参照してください。`private/`・リンクファイル・依存パッケージの生成物は配布できません。
 
 開発ラボG 研修の React 課題は `ts-test` を使います。`tsconfig.json` に `.ts` と `.tsx` を含め、`tsc --noEmit` のあとに Vitest と jsdom で画面を確かめます。提出には `src/**/*.ts` と `src/**/*.tsx` を指定し、テストと設定は `protected` に入れます。Hono の課題も `ts-test` を使い、Hono の版は研修の starter と環境台帳に記録します。
 

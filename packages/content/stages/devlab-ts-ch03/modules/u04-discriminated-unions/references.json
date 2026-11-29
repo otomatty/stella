@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u04-discriminated-unions@2",
-  "contentHash": "45fb115a3c95bbc409d08d7c6269e8cc9f061b178445faa2cfb9ad9d08dce803",
+  "unitId": "devlab-ts-ch03/u04-discriminated-unions@3",
+  "contentHash": "b5bf146bf72866582614a0f7c7cc7645e62aa7a927c182bc1c9a579351020203",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q04/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-discriminated-union"],
       "usedFor": "教材独自の課題。サバイバルTypeScript のユニオン型とそのほかの型の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

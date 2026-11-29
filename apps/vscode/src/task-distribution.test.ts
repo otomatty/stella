@@ -374,6 +374,93 @@ describe("課題の配布", () => {
   );
 
   it.each([false, true])(
+    "設定の置き換えで旧版の保護ファイルを退避し、両版の編集対象を残す (更新再開 %s)",
+    async (resume) => {
+      const training = await root();
+      const oldManifest = {
+        ...bundle.manifest,
+        submit: { files: ["index.js", "old-edit.js"] },
+        protected: ["eslint.config.js", "new-edit.js"],
+      };
+      const old = {
+        ...nextBundle({
+          ".stella/task.json": JSON.stringify(oldManifest),
+          "eslint.config.js": "export default [];",
+          "old-edit.js": "old starter",
+          "new-edit.js": "old config",
+        }),
+        contentHash: bundle.contentHash,
+        manifest: oldManifest,
+      };
+      const manifest = {
+        ...bundle.manifest,
+        submit: { files: ["index.js", "new-edit.js"] },
+        protected: [".oxlintrc.json", "old-edit.js"],
+      };
+      const updated = {
+        ...nextBundle({ ".stella/task.json": JSON.stringify(manifest), ".oxlintrc.json": "{}" }),
+        manifest,
+      };
+      const taskRoot = await installTask(training, old);
+      await writeFile(path.join(taskRoot, "old-edit.js"), "learner code");
+
+      if (resume) {
+        const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+        vi.mocked(rename).mockImplementation(async (source, target) => {
+          if (
+            target === path.join(taskRoot, receiptPath) &&
+            path.basename(String(source)) !== "updating-receipt"
+          )
+            throw new Error("interrupted");
+          await actual.rename(source, target);
+        });
+        await expect(installTask(training, updated)).rejects.toThrow("interrupted");
+        expect(await readFile(path.join(taskRoot, ".stella/task.json"), "utf8")).toBe(
+          JSON.stringify(manifest),
+        );
+        expect(await readReceipt(taskRoot)).toMatchObject({ updatingTo: updated.contentHash });
+        vi.mocked(rename).mockReset();
+      }
+
+      await expect(installTask(training, updated)).resolves.toBe(taskRoot);
+      await expect(readFile(path.join(taskRoot, "eslint.config.js"))).rejects.toMatchObject({
+        code: "ENOENT",
+      });
+      const backup = path.join(taskRoot, ".stella/previous/aaaaaaaaaaaa");
+      expect(await readdir(backup)).toEqual(["eslint.config.js"]);
+      expect(await readFile(path.join(backup, "eslint.config.js"), "utf8")).toBe(
+        "export default [];",
+      );
+      expect(await readFile(path.join(taskRoot, ".oxlintrc.json"), "utf8")).toBe("{}");
+      expect(await readFile(path.join(taskRoot, "old-edit.js"), "utf8")).toBe("learner code");
+      expect(await readFile(path.join(taskRoot, "new-edit.js"), "utf8")).toBe("old config");
+      expect(await readReceipt(taskRoot)).not.toHaveProperty("updatingTo");
+    },
+  );
+
+  it("旧版の設定を照合できないときは新版の保護ファイルだけを退避する", async () => {
+    const training = await root();
+    const { old, updated } = testRenameBundles();
+    const manifest = { ...old.manifest, protected: ["retired.js"] };
+    const taskRoot = await installTask(training, {
+      ...old,
+      manifest,
+      files: {
+        ...old.files,
+        ".stella/task.json": Buffer.from(JSON.stringify(manifest)).toString("base64"),
+      },
+    });
+    await rm(path.join(taskRoot, ".stella/task.json"));
+
+    await expect(installTask(training, updated)).resolves.toBe(taskRoot);
+    await expect(readFile(path.join(taskRoot, retiredTest))).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+    expect(await readFile(path.join(taskRoot, retiredBackup), "utf8")).toBe("original test");
+    expect(await readFile(path.join(taskRoot, "retired.js"), "utf8")).toBe("old file");
+  });
+
+  it.each([false, true])(
     "退避途中で止まっても再試行できる (元ファイル削除済み %s)",
     async (removed) => {
       const training = await root();

@@ -23,4 +23,4 @@ allocateStudyHours(10, [
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。初回は道具の準備(`npm ci`)に少し時間がかかります。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。初回は道具の準備(`npm ci`)に少し時間がかかります。テストと設定のファイルは書き換えません。

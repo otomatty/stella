@@ -13,19 +13,20 @@
     "package.json",
     "package-lock.json",
     "playwright.config.js",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "index.html",
     "src/style.css",
     "tests/**"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
   },
   "environment": {
-    "id": "e2e-01@1",
+    "id": "e2e-02@1",
     "node": {
       "min": "22.13.0",
       "majors": [

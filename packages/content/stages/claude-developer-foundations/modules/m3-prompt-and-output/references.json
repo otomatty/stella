@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m3-prompt-and-output@2",
-  "contentHash": "39924c9bfc60442982a35f98a8f7766782b4dce865f10f64c2c884099c5df8eb",
+  "unitId": "claude-developer-foundations/m3-prompt-and-output@3",
+  "contentHash": "01fa6d2412ee6f6fa73e0c1b39db32df9fac481b6ff4d8fbbc8ad4287913fe41",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -206,14 +206,16 @@
     },
     {
       "contentId": "tasks/q01-tagged-prompt/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
       "usedFor": "教材独自の課題。資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作り、応答からタグの中身を取り出す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-extraction-schema/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-structured-outputs-20261031",
         "SRC-claude-docs-structured-considerations-20261031"
@@ -225,6 +227,7 @@
     },
     {
       "contentId": "tasks/q03-grounded-answer/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-citations-20261126"],
       "usedFor": "教材独自の課題。引用を有効にした文書と質問からリクエストを作り、引用の付いたテキストだけを残す関数の受入条件",
       "authorship": "original-exercise",

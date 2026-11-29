@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u03-property-modifiers@2",
-  "contentHash": "40fd39077f4d77e07c5bf45dfc5ba9e90a85414ff8fa49edecc7d262dffe9c1d",
+  "unitId": "devlab-ts-ch07/u03-property-modifiers@3",
+  "contentHash": "a77dbab27fbab0a47a16c6eb8d1034444d2bee0a390db165eef0b76488d3e81a",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q03/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-partial",
         "SRC-typescriptbook-type-reuse-utility-types-required",

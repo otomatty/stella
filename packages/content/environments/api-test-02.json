@@ -1,0 +1,22 @@
+{
+  "id": "api-test-02",
+  "version": "1",
+  "runner": "api-test",
+  "template": "templates/runners/api-test",
+  "os": ["windows", "macos", "linux"],
+  "requirements": {
+    "node": {
+      "min": "22.13.0",
+      "majors": [22, 24]
+    },
+    "npm": {
+      "min": "10.0.0"
+    }
+  },
+  "libraries": {
+    "@hono/node-server": "2.1.3",
+    "hono": "4.13.13",
+    "oxlint": "1.93.0",
+    "vitest": "5.0.3"
+  }
+}

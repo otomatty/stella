@@ -47,6 +47,6 @@ estimateCost({ input_tokens: 2000, output_tokens: 500 }, { input: 2, output: 10 
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
 
 本物の応答の `usage` と公式の料金のページの単価で、実際の費用を見積もってみるのは任意です(費用がかかります)。

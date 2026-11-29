@@ -10,6 +10,8 @@
 4. **実物を見せます。** リクエストと応答の JSON、ストリーミングのイベント、`CLAUDE.md` や `settings.json`、Claude Code と Claude Console の実際の画面を主役にします。動きはトピックごとにコードで書きます ([VIDEO_GUIDE.md](../../VIDEO_GUIDE.md))。
 5. **動画の中の問題は試験と同じ形にします。** 実務の場面を読み、対応を選び、症状だけを減らす選択肢がなぜ違うかまで確かめます。
 
+コード課題のひな形は `templates/runners/node-test/` です。「STELLA: 課題を確認する」でテスト (Vitest)・lint (oxlint)・整形 (bun fmt) を実行します。
+
 ## 公式の資料との対応
 
 | 章 | 公式準備講座 (Partner Academy、全 5 部) | 試験の領域 |

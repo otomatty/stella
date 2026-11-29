@@ -266,6 +266,7 @@ function main() {
     sources: picked.sources,
     estimatedMinutes: 45,
     protected: fields.protected,
+    ...(fields.toolchain === undefined ? {} : { toolchain: fields.toolchain }),
     checks: fields.checks,
     ...(fields.ci ? { ci: fields.ci } : {}),
   };

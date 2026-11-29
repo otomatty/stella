@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-messages-api@2",
-  "contentHash": "bb45689f6decfd0ecfe65b893d252a01c798d977e1d28c8d4cd452d59b75d2e0",
+  "unitId": "claude-developer-foundations/m2-messages-api@3",
+  "contentHash": "b2c442d7ed02785223903bda5b4a8cc5b60a9e3a3ac5f2f3546f7e747c1f407a",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -445,6 +445,7 @@
     },
     {
       "contentId": "tasks/q01-build-messages/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-messages-20261031",
         "SRC-claude-api-messages-create-20261031"
@@ -452,18 +453,20 @@
       "usedFor": "教材独自の課題。会話の履歴と新しい発言から Messages API のリクエストを組み立て、応答のテキストのブロックをつなぐ関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-route-stop-reason/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031", "SRC-claude-docs-refusals-20261031"],
       "usedFor": "教材独自の課題。応答の stop_reason の値ごとに、答え・途中で切れた応答・ツールの呼び出し・拒否・扱いを決めていない値を返す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q03-retry-transient/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-errors-20261031",
         "SRC-claude-docs-rate-limits-20261031",
@@ -472,10 +475,11 @@
       "usedFor": "教材独自の課題。429・500・529 だけを、retry-after か倍になる間隔で、上限の回数まで送り直す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q04-collect-stream/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031"
@@ -483,18 +487,20 @@
       "usedFor": "教材独自の課題。ストリーミングのイベントの列から、text_delta の本文と message_delta の止まった理由を組み立てる関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q05-batch-requests/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-batch-20261031", "SRC-claude-docs-batch-usage-20261031"],
       "usedFor": "教材独自の課題。問い合わせの一覧から custom_id 付きのバッチのリクエストを作り、結果を custom_id で引く関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q06-fix-stream-end/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031",

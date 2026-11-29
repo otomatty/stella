@@ -5,6 +5,7 @@ import {
   type SectionRow,
   type StageRow,
 } from "@stella/shared/cms/types";
+import { encodeProblemHashes } from "@stella/shared/tasks/problems";
 import { getDb } from "../db/client.js";
 import {
   enrollments,
@@ -218,14 +219,14 @@ describe("旧版のコードを読むあいだの再提出", () => {
           contentHash: CURRENT,
           definition,
           bundle: bundle(CURRENT),
-          problemHashes: JSON.stringify({ version: 2, hashes: { q1: FINGERPRINT } }),
+          problemHashes: encodeProblemHashes({ q1: FINGERPRINT }),
         },
         {
           taskId: "stage/unit/calc",
           contentHash: OLD,
           definition,
           bundle: bundle(OLD),
-          problemHashes: JSON.stringify({ version: 2, hashes: { q1: FINGERPRINT } }),
+          problemHashes: encodeProblemHashes({ q1: FINGERPRINT }),
         },
       ]),
       db.insert(taskProblemResults).values({

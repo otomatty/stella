@@ -37,6 +37,6 @@ permissionsFor({ jobs: ["read"], mcp: { github: ["list_issues"] } });
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
 
 返した設定を本物の `query()` に渡し、許可していないツールが断られることを確かめるのは任意です(費用がかかります)。

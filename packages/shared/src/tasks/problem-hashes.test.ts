@@ -54,15 +54,107 @@ describe("問題の指紋", () => {
     },
   );
 
-  it.each(["package.json", "src/shared/helpers.ts"])(
+  it.each(["package.json", "src/shared/helpers.ts", "vitest.config.js", "tsconfig.json"])(
     "共通の %s が変わると全問の指紋が変わる",
     async (path) => {
-      const original = await problemFingerprints(definition, files);
+      const original = await problemFingerprints(definition, { ...files, [path]: btoa("{}") });
       const changed = await problemFingerprints(definition, { ...files, [path]: btoa("changed") });
       expect(changed.q1).not.toBe(original.q1);
       expect(changed.q2).not.toBe(original.q2);
     },
   );
+
+  it("lint・整形・型の道具の入れ替えでは全問の指紋が変わらない", async () => {
+    const oldFiles = {
+      ...files,
+      "package.json": btoa(
+        JSON.stringify({
+          scripts: { lint: "eslint .", format: "prettier .", test: "vitest run" },
+          dependencies: { eslint: "9.0.0", "@eslint/js": "9.0.0", globals: "16.0.0" },
+          devDependencies: {
+            "typescript-eslint": "8.0.0",
+            prettier: "3.0.0",
+            typescript: "6.0.3",
+            vitest: "4.0.0",
+          },
+          engines: { node: ">=22", npm: ">=10" },
+        }),
+      ),
+      "package-lock.json": btoa("old lockfile"),
+      "eslint.config.js": btoa("old config"),
+      "config/ESLINT.CONFIG.MJS": btoa("old config"),
+      "config/eslint.config.cjs": btoa("old config"),
+      ".prettierrc": btoa("old config"),
+      "config/.PRETTIERRC.JSON": btoa("old config"),
+      ".prettierignore": btoa("old ignore"),
+    };
+    const newFiles = {
+      ...files,
+      "package.json": btoa(
+        JSON.stringify({
+          engines: { npm: ">=10", node: ">=22" },
+          devDependencies: {
+            vitest: "4.0.0",
+            oxlint: "1.0.0",
+            "oxlint-tsgolint": "0.1.0",
+            bun: "1.3.0",
+            typescript: "7.0.2",
+          },
+          scripts: {
+            test: "vitest run",
+            lint: "oxlint",
+            format: "bun fmt",
+            typecheck: "tsc --noEmit",
+          },
+        }),
+      ),
+      "package-lock.json": btoa("new lockfile"),
+      "config/.oxlintrc.json": btoa("new config"),
+    };
+    expect(await problemFingerprints(definition, newFiles)).toEqual(
+      await problemFingerprints(definition, oldFiles),
+    );
+  });
+
+  it("サブフォルダーの package.json でも Vitest の版は全問の指紋に含める", async () => {
+    const path = "config/Package.json";
+    const fingerprint = (vitest: string, typescript: string) =>
+      problemFingerprints(definition, {
+        ...files,
+        [path]: btoa(JSON.stringify({ devDependencies: { vitest, typescript } })),
+      });
+    const original = await fingerprint("4.0.0", "6.0.3");
+    expect(await fingerprint("4.0.0", "7.0.2")).toEqual(original);
+    const changed = await fingerprint("4.0.1", "7.0.2");
+    expect(changed.q1).not.toBe(original.q1);
+    expect(changed.q2).not.toBe(original.q2);
+  });
+
+  it("BOM 付きの package.json も JSON として読み、同じ指紋になる", async () => {
+    const manifest = '{"devDependencies":{"vitest":"4.0.0"}}';
+    const original = await problemFingerprints(definition, {
+      ...files,
+      "package.json": btoa(manifest),
+    });
+    const withBom = await problemFingerprints(definition, {
+      ...files,
+      "package.json": Buffer.from(`\uFEFF${manifest}`, "utf8").toString("base64"),
+    });
+    expect(withBom).toEqual(original);
+  });
+
+  it("JSON として読めない package.json は元の値を指紋に含める", async () => {
+    const original = await problemFingerprints(definition, {
+      ...files,
+      "package.json": btoa("{ invalid"),
+    });
+    const changed = await problemFingerprints(definition, {
+      ...files,
+      "package.json": btoa("{  invalid"),
+    });
+    expect(changed.q1).not.toBe(original.q1);
+    expect(changed.q2).not.toBe(original.q2);
+  });
 
   it.each(["src/q1.ts", "tests/q1.test.ts"])(
     "%s から依存する問題の雛形・テストも指紋に含める",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u02-optional-readonly@3",
-  "contentHash": "a106ccc0817ab5e8d3f4d4933d6f139ef8ab3d62de66a3fda24d9fa62bdc61e0",
+  "unitId": "devlab-ts-ch02/u02-optional-readonly@4",
+  "contentHash": "28920426abf02981b4bb29fc91197cb9d55c8d98d71fcf90e3fd985f83424575",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -76,6 +76,7 @@
     },
     {
       "contentId": "tasks/q02/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-property",
         "SRC-typescriptbook-values-types-variables-object-readonly-property"

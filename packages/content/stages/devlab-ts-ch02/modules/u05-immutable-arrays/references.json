@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u05-immutable-arrays@3",
-  "contentHash": "84e26c48f1c112f58a90620aeb1462f0911412f877f27f57f1fbaeb2b80e9805",
+  "unitId": "devlab-ts-ch02/u05-immutable-arrays@4",
+  "contentHash": "c739a39aaf5db0335cc3f0344b59b7ffcf1c0ec504bcf34385a89807eafdc057",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -130,6 +130,7 @@
     },
     {
       "contentId": "tasks/q05/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-array-operations",
         "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"

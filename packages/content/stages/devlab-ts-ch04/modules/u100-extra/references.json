@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u100-extra@3",
-  "contentHash": "781fefb7e623f6bf2b69a62cea7e8cae813f1ac7c4da87a27c54675abd639c31",
+  "unitId": "devlab-ts-ch04/u100-extra@4",
+  "contentHash": "8d4e6d463ba8e48d17d9c8983c3f5e3af5b053bcdeba0d38ddfc01cc17500cf6",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/extra/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-statements-exception"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の文と例外の範囲の発展問題の受入条件",
       "authorship": "original-exercise",

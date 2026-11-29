@@ -63,6 +63,7 @@ export interface TaskDefinition {
   sources: string[];
   estimatedMinutes: number;
   protected: string[];
+  toolchain?: TaskManifest["toolchain"];
   checks: TaskManifest["checks"];
   static?: TaskManifest["static"];
   git?: TaskManifest["git"];
@@ -327,6 +328,7 @@ export function toRuntimeManifest(
     runner: task.runner,
     submit: { files: task.submit.files },
     protected: task.protected,
+    ...(task.toolchain === undefined ? {} : { toolchain: task.toolchain }),
     checks: task.checks,
     environment,
     ...(task.git ? { git: task.git } : {}),
