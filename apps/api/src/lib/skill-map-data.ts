@@ -227,9 +227,11 @@ export async function loadSkillMapSource(
   caller: Caller,
   opts?: SkillMapLoadOptions,
 ): Promise<SkillMapSource> {
-  const { stagesFor, ...source } = await loadSkillMapInputs(db, caller);
+  const [{ stagesFor, ...source }, enrolledStageIds] = await Promise.all([
+    loadSkillMapInputs(db, caller),
+    loadEnrolledStageIds(db, caller),
+  ]);
   const { clearedStageIds, unlockedStageIds } = source;
-  const enrolledStageIds = await loadEnrolledStageIds(db, caller);
   const mapStages = stagesFor(opts);
 
   const active = await resolveActiveStage(
@@ -252,37 +254,38 @@ export async function loadSkillMapSource(
 
 /** 同じ学習状況で候補を 1 つずつ加えて評価できるよう、D1 の入力をまとめて読む。 */
 export async function loadSkillMapInputs(db: Db, caller: Caller) {
-  const stageRows = await db
-    .select({
-      id: stages.id,
-      slug: stages.slug,
-      title: stages.title,
-      category: stages.category,
-      prerequisites: stages.prerequisites,
-      parent: stages.parent,
-      canDo: stages.canDo,
-      theme: stages.theme,
-      iconPath: stages.iconPath,
-      audience: stages.audience,
-    })
-    .from(stages)
-    .where(eq(stages.status, "published"));
+  const [stageRows, accessRows, clearedStageIds, unlockedStageIds] = await Promise.all([
+    db
+      .select({
+        id: stages.id,
+        slug: stages.slug,
+        title: stages.title,
+        category: stages.category,
+        prerequisites: stages.prerequisites,
+        parent: stages.parent,
+        canDo: stages.canDo,
+        theme: stages.theme,
+        iconPath: stages.iconPath,
+        audience: stages.audience,
+      })
+      .from(stages)
+      .where(eq(stages.status, "published")),
 
-  // 公開外の Extra に受講登録が残っていても、通常の道の集約には混ぜない。
-  const accessRows = await db
-    .select({ stageId: effectiveStageAccess.stageId, source: effectiveStageAccess.source })
-    .from(effectiveStageAccess)
-    .innerJoin(stages, eq(stages.id, effectiveStageAccess.stageId))
-    .where(and(eq(effectiveStageAccess.profileId, caller.id), eq(stages.audience, "granted")));
+    // 公開外の Extra に受講登録が残っていても、通常の道の集約には混ぜない。
+    db
+      .select({ stageId: effectiveStageAccess.stageId, source: effectiveStageAccess.source })
+      .from(effectiveStageAccess)
+      .innerJoin(stages, eq(stages.id, effectiveStageAccess.stageId))
+      .where(and(eq(effectiveStageAccess.profileId, caller.id), eq(stages.audience, "granted"))),
+    loadClearedStageIds(db, caller),
+    loadUnlockedStageIds(db, caller),
+  ]);
   const accessibleStageIds = new Set(accessRows.map((row) => row.stageId));
   const guidedStageIds = new Set(
     accessRows
       .filter((row) => row.source === "grant" || row.source === "group")
       .map((row) => row.stageId),
   );
-
-  const clearedStageIds = await loadClearedStageIds(db, caller);
-  const unlockedStageIds = await loadUnlockedStageIds(db, caller);
 
   function stagesFor(opts?: SkillMapLoadOptions): SkillMapStage[] {
     const stageIds = opts?.additionalStageId
@@ -625,19 +628,22 @@ export async function loadClearedStageIdsByUser(
   const cleared = new Map<string, Set<string>>(ids.map((id) => [id, new Set()]));
   if (ids.length === 0) return cleared;
 
-  const rows: { userId: string; stageId: string }[] = [];
-  for (const part of chunk(ids, CLEARED_USER_IDS_PER_QUERY)) {
-    const completed = await db
-      .select({ userId: enrollments.userId, stageId: enrollments.stageId })
-      .from(enrollments)
-      .where(and(inArray(enrollments.userId, part), eq(enrollments.status, "completed")));
-    const certified = await db
-      .select({ userId: certificates.userId, stageId: certificates.stageId })
-      .from(certificates)
-      .where(and(inArray(certificates.userId, part), eq(certificates.revoked, false)));
-    rows.push(...completed, ...certified);
-  }
-  for (const row of rows) {
+  const chunks = await Promise.all(
+    chunk(ids, CLEARED_USER_IDS_PER_QUERY).map(async (part) => {
+      const [completed, certified] = await Promise.all([
+        db
+          .select({ userId: enrollments.userId, stageId: enrollments.stageId })
+          .from(enrollments)
+          .where(and(inArray(enrollments.userId, part), eq(enrollments.status, "completed"))),
+        db
+          .select({ userId: certificates.userId, stageId: certificates.stageId })
+          .from(certificates)
+          .where(and(inArray(certificates.userId, part), eq(certificates.revoked, false))),
+      ]);
+      return [...completed, ...certified];
+    }),
+  );
+  for (const row of chunks.flat()) {
     const set = cleared.get(row.userId) ?? new Set<string>();
     set.add(row.stageId);
     cleared.set(row.userId, set);
