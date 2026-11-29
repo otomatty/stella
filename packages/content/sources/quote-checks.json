@@ -760,6 +760,118 @@
       "checkedAt": "2026-11-29T13:43:07.529Z",
       "method": "browser",
       "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-key-20261031",
+      "url": "https://platform.claude.com/docs/en/get-api-key",
+      "quoteHash": "131b365bffcb2b1f3cfb3329d07b90cb3fac4e0859c8ef285b5c7733f8c9ce69",
+      "checkedAt": "2026-11-29T17:01:36.240Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-key-20261031",
+      "url": "https://platform.claude.com/docs/en/get-api-key",
+      "quoteHash": "c8ca0131120cf94a82fd21efbf43af8387b1a6cfc1a447d20482f38391799c30",
+      "checkedAt": "2026-11-29T17:01:36.240Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-key-20261031",
+      "url": "https://platform.claude.com/docs/en/get-api-key",
+      "quoteHash": "103133c39756cf327637db33ad1e75e1710f02ca31f67488cce17e563e935da7",
+      "checkedAt": "2026-11-29T17:01:36.240Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "e7096a38b97f9b6c0282985b54025c9d4c31919c5957d3a874ae32e8c9407155",
+      "checkedAt": "2026-11-29T17:01:36.678Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "807419181ebe74bc111c06dfceee88f7c2ca209b267677a2b66b12e0172a955c",
+      "checkedAt": "2026-11-29T17:01:36.855Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "e1f6710923634b041c514fabaea28ad57815b1b0b6595313e9035cb3b4c2b137",
+      "checkedAt": "2026-11-29T17:01:37.906Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "d84e29df72b7d4d29da71f82e995025cfa2ed5f3f0f74bf9612eb1ca6d3c5773",
+      "checkedAt": "2026-11-29T17:01:37.906Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "8b57749e3078e0144d5fdbeb86062f7dff755198dbb84a29a87b8350ae331b62",
+      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "4adb4c77e256886ada872c9d7213f06f747b2b0eb0b729bb479bed938ec90733",
+      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "604186e53be7ffe0dfddcd9803ef446380b8131da6bc60cbaaea96609bb8f8ac",
+      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "13775a527412e0510fb693abcc44e40d5a47e2752f98406ef9f144606fa39411",
+      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "65d8948da9bd11d61359924620b675f18dbfd30be8c8dbcee44cf074c72a710e",
+      "checkedAt": "2026-11-29T17:01:37.908Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "a7c3ab06e59d14af0ca288041e518ee979070b375073fdb522d1901eeb0d888d",
+      "checkedAt": "2026-11-29T17:01:37.908Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "787eace3d514bc586afee4d90554c99e110980fa84bf0cf0b8fb41010b23c840",
+      "checkedAt": "2026-11-29T17:01:37.908Z",
+      "method": "browser",
+      "result": "found"
     }
   ],
   "scenes": [
@@ -1254,6 +1366,69 @@
       "scene": "types",
       "contentHash": "abed3c0389a361687c201be63c8c24d5f777c714fcabaafe3cc0339b6feeedda",
       "checkedAt": "2026-11-29T13:43:07.642Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "where-key",
+      "contentHash": "e500c4237d2e8375c662d320163bf896dc9aa579cad924367c467f5e7d89d7c8",
+      "checkedAt": "2026-11-29T16:57:27.529Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "env-var",
+      "contentHash": "3bbd5d77549a46f46662ae364306bf791185b5eb0ada411093e249e55fa561e0",
+      "checkedAt": "2026-11-29T16:57:39.211Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "default",
+      "contentHash": "be4b354acd91a56b8974b4373192956273dbef75be5ab87429ba0a86084b67d6",
+      "checkedAt": "2026-11-29T16:57:49.713Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "leaked",
+      "contentHash": "de626be437cda1088bfe5ee36848aff068d7e7d3e4c933e6ad53f6f601dd0af7",
+      "checkedAt": "2026-11-29T16:58:06.326Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "quiz",
+      "contentHash": "858ed60d4a1781d6a2707e2f3180e1c9d91fcdb97f2de9b4a330304b9bb24ca4",
+      "checkedAt": "2026-11-29T16:58:13.274Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "answer",
+      "contentHash": "0010a763413a2330e6ff1fb7db6d49ace502dcd739b9353dbde042ebc0c45bc5",
+      "checkedAt": "2026-11-29T16:58:19.090Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
+      "scene": "hardcoded",
+      "contentHash": "1d13e8ab3b6fa2f51643f23fdd8c1f730d655b03c235a28b800cbc6eb4304907",
+      "checkedAt": "2026-11-29T17:01:38.068Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
