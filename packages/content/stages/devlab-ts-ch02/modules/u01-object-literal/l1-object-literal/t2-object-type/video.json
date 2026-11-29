@@ -33,8 +33,8 @@
           "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-          "quote": "let box: { width: number; height: number };"
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "function len(str: string) {"
         }
       ],
       "code": [
