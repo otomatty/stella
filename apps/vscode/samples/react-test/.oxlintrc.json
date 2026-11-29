@@ -95,7 +95,8 @@
         "preserve-caught-error": "error",
         "require-yield": "error",
         "use-isnan": "error",
-        "valid-typeof": "error"
+        "valid-typeof": "error",
+        "no-undef": "error"
       },
       "env": {
         "browser": true

@@ -4,9 +4,6 @@
   "categories": {
     "correctness": "off"
   },
-  "options": {
-    "typeAware": true
-  },
   "env": {
     "builtin": true
   },
@@ -178,7 +175,7 @@
         "typescript/unbound-method": "error",
         "typescript/unified-signatures": "error",
         "typescript/use-unknown-in-catch-callback-variable": "error",
-        "no-empty-function": "error",
+        "no-empty-function": "off",
         "typescript/adjacent-overload-signatures": "error",
         "typescript/array-type": "error",
         "typescript/ban-tslint-comment": "error",
@@ -198,6 +195,10 @@
         "typescript/prefer-nullish-coalescing": "error",
         "typescript/prefer-regexp-exec": "error",
         "typescript/prefer-string-starts-ends-with": "error",
+        "no-var": "error",
+        "prefer-const": "error",
+        "prefer-rest-params": "error",
+        "prefer-spread": "error",
         "react/rules-of-hooks": "error",
         "react/exhaustive-deps": "warn",
         "react/static-components": "error",
@@ -211,15 +212,34 @@
         "react/error-boundaries": "error",
         "react/purity": "error",
         "react/set-state-in-render": "error",
-        "react/unsupported-syntax": "warn",
-        "no-var": "error",
-        "prefer-const": "error",
-        "prefer-rest-params": "error",
-        "prefer-spread": "error"
+        "react/unsupported-syntax": "warn"
       },
       "plugins": [
         "typescript",
         "react"
+      ]
+    },
+    {
+      "files": [
+        "src/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "typescript/explicit-function-return-type": "error"
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "src/RecordList.tsx",
+        "src/App.tsx"
+      ],
+      "rules": {
+        "typescript/explicit-function-return-type": "off"
+      },
+      "plugins": [
+        "typescript"
       ]
     }
   ]

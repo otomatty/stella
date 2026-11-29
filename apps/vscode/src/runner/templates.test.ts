@@ -141,6 +141,11 @@ describe("runner ごとの課題テンプレート", () => {
       expect(pkg.scripts).not.toHaveProperty("format");
     });
 
+    it("学習フォルダーの入れ子でも oxlint の設定を読めるようにする", async () => {
+      const config = await readJson<unknown>(templateFile(runner, ".oxlintrc.json"));
+      expect(config).not.toHaveProperty("options");
+    });
+
     it("手順に合う設定ファイルがあり、結果の出力形式を決めていない", async () => {
       const files = await templateFiles(runner);
       const plan = RUNNERS[runner].plan;
