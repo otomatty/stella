@@ -24,8 +24,9 @@ import {
   sql,
 } from "drizzle-orm";
 import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
+import { findContinuationStageId } from "@stella/shared/skill-map/continuation";
 import { evaluateSkillMap, isSelectableVisibility } from "@stella/shared/skill-map/evaluate";
-import type { SkillMapStage } from "@stella/shared/skill-map/evaluate";
+import type { SkillMapStage, SkillMapState } from "@stella/shared/skill-map/evaluate";
 import type { FocusCompletion } from "@stella/shared/skill-map/focus";
 import { filterIslandStages } from "@stella/shared/skill-map/islands";
 import { toStudyDate } from "@stella/shared/study/activity";
@@ -204,9 +205,11 @@ export interface SkillMapSource {
   activeStageId?: string;
   /**
    * `activeStageId` の出どころ。`chosen` = 受講者が選んだ (learner_focus)、
-   * `derived` = 直近の進捗から導出。画面が「自動で選ばれています」と断るのに使う。
+   * `derived` = 選んでいた星の続き、または直近の進捗から導出。
    */
   activeStageSource?: "chosen" | "derived";
+  /** 選んでいた星をクリアしたあと、まだ受講登録がない続き。ホームで開始を案内する。 */
+  continuationStageId?: string;
   /** 受講登録があるステージ (道の上で「始められる星」を描き分けるのに使う)。 */
   enrolledStageIds?: Set<string>;
   /**
@@ -232,9 +235,10 @@ export async function loadSkillMapSource(
   const active = await resolveActiveStage(
     db,
     caller,
+    mapStages,
     clearedStageIds,
     enrolledStageIds,
-    selectableActiveStages(mapStages, clearedStageIds, unlockedStageIds, enrolledStageIds),
+    unlockedStageIds,
   );
 
   return {
@@ -242,6 +246,7 @@ export async function loadSkillMapSource(
     ...source,
     enrolledStageIds,
     ...(active.stageId ? { activeStageId: active.stageId, activeStageSource: active.source } : {}),
+    ...(active.continuationStageId ? { continuationStageId: active.continuationStageId } : {}),
   };
 }
 
@@ -391,32 +396,27 @@ export async function loadStaffSkillMapRows(db: Db): Promise<StaffSkillMapStageR
  * **その頃の `learner_focus` 行がそのまま残っている**。新しい規則では `fog` になる星を、
  * 古い行が `full` へ昇格させ続ける。
  *
- * そこで active を空にした地図を 1 度作り、そこで `full` の星だけを候補にする。
- * 「クリア済みのフォーカスは読み出し側で導出へ落とす」のと同じ、読み書きの規則を
- * 一致させるための判定。
+ * そこで active を空にした地図を必要になった時点で 1 度だけ作る。続きの候補には、
+ * 視界に加えて解放済みかも同じ地図で確かめる。
  */
 export function selectableActiveStages(
   mapStages: SkillMapStage[],
   clearedStageIds: Set<string>,
   unlockedStageIds: Set<string>,
   enrolledStageIds?: Set<string>,
-): (stageId: string) => boolean {
-  let allowed: Set<string> | undefined;
-  return (stageId: string): boolean => {
-    if (allowed === undefined) {
-      const base = evaluateSkillMap({
-        stages: mapStages,
-        clearedStageIds,
-        ...(enrolledStageIds ? { enrolledStageIds } : {}),
-        ...(unlockedStageIds.size > 0 ? { unlockedStageIds } : {}),
-      });
-      allowed = new Set(
-        [...base.visibility.entries()]
-          .filter(([, visibility]) => isSelectableVisibility(visibility))
-          .map(([id]) => id),
-      );
-    }
-    return allowed.has(stageId);
+): (stageId: string, requiredState?: SkillMapState) => boolean {
+  let base: ReturnType<typeof evaluateSkillMap> | undefined;
+  return (stageId, requiredState) => {
+    base ??= evaluateSkillMap({
+      stages: mapStages,
+      clearedStageIds,
+      ...(enrolledStageIds ? { enrolledStageIds } : {}),
+      ...(unlockedStageIds.size > 0 ? { unlockedStageIds } : {}),
+    });
+    return (
+      isSelectableVisibility(base.visibility.get(stageId) ?? "hidden") &&
+      (requiredState === undefined || base.states.get(stageId) === requiredState)
+    );
   };
 }
 
@@ -442,21 +442,9 @@ export async function loadEnrolledStageIds(db: Db, caller: Caller): Promise<Set<
 }
 
 /**
- * 「いま進めている星」を決める。**受講者が選んだ値が最優先**。
- *
- * 保存済みのフォーカス (`learner_focus`) を採るが、そのステージを既にクリアして
- * いたら導出へ落とす — クリアした星に張り付いたままだと、次の星へ進んだあとも
- * ホームが古い星を「続きから」と言い続けるため。明示的に null を保存している
- * (フォーカスを外した) 場合も導出に戻す。
- *
- * **いま読める受講登録が無いフォーカスは採らない。** 保存したあとに staff が登録を
- * 期限切れ / 削除にすると `learner_focus` の行だけが残る。それを `active` として
- * 返すと、教材 API は拒否するのにスキルマップだけが「進行中」と言い、そのステージの
- * 発見教材まで公開条件 (`active` または `cleared`) を満たしてしまう。
- */
-/**
  * 保存済みフォーカスの「読める登録があり、まだクリアしていない」判定。
  *
+ * 登録が期限切れになると、教材 API では読めず、`active` にすると発見教材まで公開されてしまう。
  * **視界の判定はここには無い** — 星の集合が要るので `selectableActiveStages` が担い、
  * `resolveActiveStage` が両方を AND で使う。
  */
@@ -472,22 +460,57 @@ export function isUsableFocus(
   return enrolledStageIds.has(chosen);
 }
 
+/**
+ * 「いま進めている星」を決める。**受講者が選んだ値が最優先**。
+ *
+ * 保存済みのフォーカス (`learner_focus`) を採るが、そのステージを既にクリアして
+ * いたら導出へ落とす — クリアした星に張り付いたままだと、次の星へ進んだあとも
+ * ホームが古い星を「続きから」と言い続けるため。明示的に null を保存している
+ * (フォーカスを外した) 場合も導出に戻す。
+ *
+ * **いま読める受講登録が無いフォーカスは採らない。** 保存したあとに staff が登録を
+ * 期限切れ / 削除にすると `learner_focus` の行だけが残る。それを `active` として
+ * 返すと、教材 API は拒否するのにスキルマップだけが「進行中」と言い、そのステージの
+ * 発見教材まで公開条件 (`active` または `cleared`) を満たしてしまう。
+ *
+ * 選んでいたフォーカスをクリアしたら、同じコースで線のつながる続きが 1 つに決まる
+ * ときはそれを優先する。受講済みなら現在地にし、未受講なら `continuationStageId`
+ * で案内する。通常の導出は Extra を外すが、続きは本人が前の星を選んでいたので Extra でもよい。
+ */
 async function resolveActiveStage(
   db: Db,
   caller: Caller,
+  mapStages: SkillMapStage[],
   clearedStageIds: Set<string>,
   enrolledStageIds: Set<string>,
-  /** 視界の規則で「進行中」に据えてよい星か (`selectableActiveStages`)。 */
-  isSelectable: (stageId: string) => boolean,
-): Promise<{ stageId?: string; source: "chosen" | "derived" }> {
+  unlockedStageIds: Set<string>,
+): Promise<{ stageId?: string; source: "chosen" | "derived"; continuationStageId?: string }> {
+  const isSelectable = selectableActiveStages(
+    mapStages,
+    clearedStageIds,
+    unlockedStageIds,
+    enrolledStageIds,
+  );
   const chosen = await loadFocusStageId(db, caller);
   if (isUsableFocus(chosen, clearedStageIds, enrolledStageIds) && isSelectable(chosen)) {
     return { stageId: chosen, source: "chosen" };
   }
+  const continuationStageId = chosen
+    ? findContinuationStageId(mapStages, chosen, clearedStageIds, (id) =>
+        isSelectable(id, "unlocked"),
+      )
+    : undefined;
+  if (continuationStageId && enrolledStageIds.has(continuationStageId)) {
+    return { stageId: continuationStageId, source: "derived" };
+  }
   // 視界の判定は候補を走査しながら掛ける — 先頭 1 件で打ち切ると、据えてよい古い星が
   // あっても「進行中なし」になる (`pickActiveStageId` の JSDoc)。
   const derived = await findActiveStageId(db, caller, clearedStageIds, isSelectable);
-  return { ...(derived !== undefined ? { stageId: derived } : {}), source: "derived" };
+  return {
+    ...(derived !== undefined ? { stageId: derived } : {}),
+    ...(continuationStageId !== undefined ? { continuationStageId } : {}),
+    source: "derived",
+  };
 }
 
 /** 保存済みのフォーカス (未設定 / 明示的な null なら undefined)。 */

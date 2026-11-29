@@ -268,6 +268,14 @@ describe("「進行中」に据えてよい星か (selectableActiveStages)", () 
     expect(selectable()("id-does-not-exist")).toBe(false);
   });
 
+  it("続きの候補は同じ地図で視界と解放状態を確かめる", () => {
+    const isSelectable = selectable();
+    expect(isSelectable(id_("a"), "unlocked")).toBe(true);
+    expect(isSelectable(id_("b"), "unlocked")).toBe(false); // full でも locked
+    expect(isSelectable(id_("c"), "locked")).toBe(false); // 状態が合っても視界の外
+    expect(isSelectable(id_("b"))).toBe(true);
+  });
+
   it("前提の免除などで開いた星は据えてよい (前提が未充足でも起点)", () => {
     const isSelectable = selectableActiveStages(line, new Set(), new Set([id_("d")]));
     expect(isSelectable(id_("d"))).toBe(true);
