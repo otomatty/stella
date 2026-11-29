@@ -1,7 +1,11 @@
+import type { IntegrationProgress } from "../integrations/types.js";
+
 export interface LearnerGroup {
   id: string;
   name: string;
   memberCount: number;
+  shareProgress: boolean;
+  shareActivity: boolean;
 }
 
 export interface GroupPeerProgress {
@@ -15,6 +19,7 @@ export interface GroupPeerProgress {
   hasHiddenStages: boolean;
   members: {
     name: string;
+    avatarUrl: string | null;
     isMe: boolean;
     /**
      * 見えないステージを始めている (受講登録・レッスン完了・課題合格のいずれか)。
@@ -23,4 +28,64 @@ export interface GroupPeerProgress {
     ahead: boolean;
     stages: { id: string; percent: number; cleared: boolean }[];
   }[];
+}
+
+export interface GroupWeeklyGoal {
+  weekStart: string;
+  target: number | null;
+  count: number;
+  achieved: boolean;
+}
+
+export type GroupWeeklyGoalResult = GroupWeeklyGoal & { target: number };
+
+export interface LearnerGroupWeeklyGoal extends GroupWeeklyGoal {
+  previous: GroupWeeklyGoalResult | null;
+}
+
+export interface AdminGroupWeeklyGoal extends GroupWeeklyGoal {
+  setThisWeek: boolean;
+  history: GroupWeeklyGoalResult[];
+}
+
+export interface GroupTimelineEvent {
+  key: string;
+  kind: "stage_start" | "stage_clear" | "task_pass" | "ahead" | "goal_achieved";
+  /** 日本時間の日付 (YYYY-MM-DD)。 */
+  date: string;
+  member: { name: string; avatarUrl: string | null; isMe: boolean } | null;
+  goal: Pick<GroupWeeklyGoalResult, "weekStart" | "target" | "count"> | null;
+  stage: { id: string; title: string } | null;
+  task: { id: string; title: string } | null;
+  reflection: string | null;
+  reactions: {
+    emoji: string;
+    count: number;
+    reactors: { name: string; avatarUrl: string | null }[];
+    mine: boolean;
+  }[];
+}
+
+export interface GroupTimeline {
+  group: Pick<LearnerGroup, "id" | "name">;
+  events: GroupTimelineEvent[];
+  nextCursor: string | null;
+}
+
+export interface AdminGroupProgress extends IntegrationProgress {
+  members: (IntegrationProgress["members"][number] & { avatarUrl: string | null })[];
+}
+
+export interface GroupReflections {
+  reflections: {
+    submissionId: string;
+    name: string;
+    avatarUrl: string | null;
+    stageTitle: string;
+    taskTitle: string;
+    submittedAt: number;
+    reflection: string;
+    hidden: boolean;
+  }[];
+  nextCursor: string | null;
 }

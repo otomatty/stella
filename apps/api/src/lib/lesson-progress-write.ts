@@ -2,7 +2,7 @@
  * レッスン進捗の upsert 文を D1 のバインド上限内に分割する。
  *
  * 1 文に 12 行以上を載せると `D1_ERROR: too many SQL variables` で 500 になる
- * (1 行 9 変数、 上限 100)。 日別ログの加算は更新前の `lesson_progress` を読むため、
+ * (1 行 9 変数、 上限 100)。 学習ログの加算は更新前の `lesson_progress` を読むため、
  * 同じチャンクの進捗 upsert より前に置き、 チャンクごとに batch する
  * (途中失敗して再送しても LWW で増分は 0 になる)。
  */
@@ -22,26 +22,25 @@ import {
   loadProblemRevisionHashes,
   countableProblemResults,
   type ProblemHashCache,
+  submittedProblemImportSpecifiers,
 } from "./task-problem-hashes.js";
-import { buildStudyActivityIncrement } from "./study-activity.js";
+import { buildStudyActivityHourIncrement, buildStudyActivityIncrement } from "./study-activity.js";
 
 /** D1 の Worker 1 呼び出しあたりのクエリ上限 (有料プラン)。 batch の各文が 1 カウント。 */
 export const D1_MAX_QUERIES_PER_INVOCATION = 1000;
-/** getCaller など進捗書き込み以外のクエリ。 */
+/** 認証・入力検証などに必要なクエリ枠。 */
 export const PROGRESS_WRITE_QUERY_HEADROOM = 20;
+const STAGE_LOOKUP_ROWS_PER_QUERY = 90;
 /**
- * 受付上限 `MAX_PROGRESS_SYNC_ROWS` (= 600) の根拠。 正本は `@stella/shared` に置く —
- * クライアント (進捗ストアの flush) が同じ値で分割送信するため。
- *
- * 最悪は全行が study_activity 対象。 1 チャンク = 行数ぶんの加算 + upsert 1 文。
- * 進捗 1 行は bind 9 個なので upsert は最大 11 行 (D1_MAX_BOUND_PARAMS=100)。
- *
- * 進捗の書き込み後に **修了条件の自動判定** (`stage-auto-complete.ts`) が同じ呼び出しの
- * 中で走るため、 その分のクエリも収支に入れる: レッスン→ステージ解決 ceil(N/90)、
- * 候補全ステージの達成判定の読み出し ~80、 発行 1 ステージあたりロック取得 (2) +
- * ロック内の再確認 (登録 1 + 再判定 ~5) + batch(2) + 監査 1 + クリア通知 1 + 解放 1
- * ≒ 13 で、 発行数は `MAX_ISSUES_PER_CALL` (15) で頭打ち → 判定側の最悪 ~275。
- * N + ceil(N/11) + ceil(N/90) + 275 + headroom <= 1000 → N <= 638。 余裕を見て 600。
+ * 自動判定には候補ステージの読み出し約 80 文と、発行 1 ステージあたり約 13 文
+ * (ロック取得・再判定・発行・監査・通知・解放) がかかる。発行は最大 15 ステージ。
+ */
+const AUTO_COMPLETION_QUERY_BUDGET = 275;
+/**
+ * 受付上限は 1 リクエスト 600 行。クライアントの進捗ストアが flush 時に同じ値で
+ * 分割送信するため、正本は `@stella/shared/study/progress-sync` に置く。
+ * 日別ログ・進捗 upsert・ステージ解決・修了の自動判定・認証に必要な文を先に確保する
+ * (`planLessonProgressWrites` のクエリ収支を参照)。
  */
 export { MAX_PROGRESS_SYNC_ROWS };
 
@@ -101,11 +100,14 @@ export async function loadCompletedProblemSteps(
   userIds: readonly string[],
   lessonIds?: readonly string[],
   cache?: ProblemHashCache,
+  options?: { deferCode?: boolean },
 ) {
   if (userIds.length === 0 || lessonIds?.length === 0) return [];
   const rows = await db.all<{
+    rowId: number;
     userId: string;
     lessonId: string | null;
+    stageId: string | null;
     taskId: string;
     problemId: string;
     contentHash: string;
@@ -114,14 +116,17 @@ export async function loadCompletedProblemSteps(
     updatedAt: number;
     source: "tests" | "manual";
     path: string;
-    code: string;
+    sha256: string;
+    code?: string | null;
+    importSpecifiers?: readonly string[] | null;
   }>(sql`
-    select r.user_id userId, p.id lessonId, r.task_id taskId, r.problem_id problemId,
+    select r.rowid rowId, r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
       r.content_hash contentHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
-      r.source, r.path, r.code
+      r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code`}
     from task_problem_results r
     join tasks t on t.id = r.task_id
     left join lessons p on p.problem_task_id = r.task_id and p.problem_id = r.problem_id
+    left join sections s on s.id = p.section_id
     left join task_progress tp on tp.task_id = r.task_id and tp.user_id = r.user_id
     where r.user_id in (select value from json_each(${JSON.stringify(userIds)}))
       and r.task_id in (select scope.problem_task_id from lessons scope
@@ -143,13 +148,49 @@ export async function loadCompletedProblemSteps(
   }));
   const hashes = await loadProblemRevisionHashes(db, scopes, cache);
   const requested = lessonIds && new Set(lessonIds);
-  return scopes.flatMap(({ taskId, currentHash, taskPassed, rows }) =>
-    countableProblemResults(rows, currentHash, taskPassed, hashes.get(taskId)).flatMap((row) =>
-      row.lessonId && (!requested || requested.has(row.lessonId))
-        ? [{ ...row, lessonId: row.lessonId }]
-        : [],
-    ),
-  );
+  while (true) {
+    const needed = new Set<(typeof rows)[number]>();
+    const completed = scopes.flatMap(({ taskId, currentHash, taskPassed, rows }) =>
+      countableProblemResults(rows, currentHash, taskPassed, hashes.get(taskId), (row) =>
+        needed.add(row),
+      ).flatMap(({ userId, lessonId, stageId, updatedAt }) =>
+        lessonId && (!requested || requested.has(lessonId))
+          ? [{ userId, lessonId, stageId, updatedAt }]
+          : [],
+      ),
+    );
+    if (needed.size === 0) return completed;
+    // 旧版の照合に必要な本文だけを取得する。依存先が現行版でも照合の対象になる。
+    // 1 問 64 KiB のコードを 100 件ずつ読むと、JSON エスケープを含めても D1 の結果上限に収まる。
+    for (const batch of chunk([...needed], 100)) {
+      const keys = batch.map((row) => [
+        row.rowId,
+        row.userId,
+        row.taskId,
+        row.problemId,
+        row.contentHash,
+        row.updatedAt,
+        row.sha256,
+      ]);
+      const codes = await db.all<{ rowId: number; code: string }>(sql`
+        select r.rowid rowId, r.code
+        from json_each(${JSON.stringify(keys)}) k
+        join task_problem_results r on r.rowid = json_extract(k.value, '$[0]')
+          and r.user_id = json_extract(k.value, '$[1]')
+          and r.task_id = json_extract(k.value, '$[2]')
+          and r.problem_id = json_extract(k.value, '$[3]')
+          and r.content_hash = json_extract(k.value, '$[4]')
+          and r.updated_at = json_extract(k.value, '$[5]')
+          and r.sha256 = json_extract(k.value, '$[6]')
+      `);
+      const byId = new Map(codes.map((row) => [row.rowId, row.code]));
+      for (const row of batch) {
+        const code = byId.get(row.rowId);
+        row.importSpecifiers =
+          code === undefined ? null : submittedProblemImportSpecifiers(row.path, code);
+      }
+    }
+  }
 }
 
 type ProgressValue = {
@@ -212,7 +253,11 @@ function buildProgressUpsert(db: Db, values: ProgressValue[]) {
 
 /**
  * 進捗行を D1 上限内の batch に分割する。 各 batch は
- * `[study_activity 加算…, lesson_progress upsert]` の順。
+ * `[日別・時間帯別の加算…, lesson_progress upsert]` の順。
+ *
+ * N = 600 で全行が学習ログ対象でも、日別 N + upsert ceil(N/11) +
+ * ステージ解決 ceil(N/90) + 自動判定 275 + その他 20 = 957 文で収まる。
+ * 時間帯別の加算には必要な文を確保したあとの枠を、対象行の先頭から使う。
  */
 export function planLessonProgressWrites(
   db: Db,
@@ -223,10 +268,25 @@ export function planLessonProgressWrites(
   const perInsert = rowsPerInsert((n) =>
     buildProgressUpsert(db, toValues(userId, rows.slice(0, n))),
   );
-  return chunk([...rows], perInsert).map((rowChunk) => {
+  const chunks = chunk([...rows], perInsert);
+  const dailyQueries = rows.filter((row) => row.countsTowardActivity).length;
+  const requiredQueries =
+    dailyQueries +
+    chunks.length +
+    Math.ceil(rows.length / STAGE_LOOKUP_ROWS_PER_QUERY) +
+    AUTO_COMPLETION_QUERY_BUDGET +
+    PROGRESS_WRITE_QUERY_HEADROOM;
+  let remainingHourlyQueries = D1_MAX_QUERIES_PER_INVOCATION - requiredQueries;
+
+  return chunks.map((rowChunk) => {
     const increments = rowChunk
       .filter((r) => r.countsTowardActivity)
-      .map((r) => buildStudyActivityIncrement(db, userId, r));
+      .flatMap((r) => {
+        const daily = buildStudyActivityIncrement(db, userId, r);
+        if (remainingHourlyQueries <= 0) return [daily];
+        remainingHourlyQueries -= 1;
+        return [daily, buildStudyActivityHourIncrement(db, userId, r)];
+      });
     return [...increments, buildProgressUpsert(db, toValues(userId, rowChunk))];
   });
 }

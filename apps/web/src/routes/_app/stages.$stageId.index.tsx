@@ -4,6 +4,7 @@ import { StageNotFoundNotice, EmptyStagesNotice } from "@/components/shell/AppSh
 import { RoleGuard } from "@/components/shell/RoleGuard";
 import { StageDetail, StageDetailSkeleton } from "@/components/learner/StageDetail";
 
+import { UnstartedStageDetail } from "@/components/learner/UnstartedStageDetail";
 import { StaffStageDetail } from "@/components/staff/StaffStageDetail";
 import { parseStaffStageTab } from "@/components/staff/staff-stage-detail";
 
@@ -18,6 +19,13 @@ function StageDetailPage() {
   const s = useAppShell();
   const { stageId } = Route.useParams();
   const target = s.stages.find((c) => c.id === stageId);
+  // 受講登録のない詳細 URL の既存の案内。交換で解放済みなら、開始前の概要を表示する。
+  const unavailable =
+    s.stages.length === 0 ? (
+      <EmptyStagesNotice setPage={s.setPage} />
+    ) : (
+      <StageNotFoundNotice setPage={s.setPage} />
+    );
   return (
     <RoleGuard allow={["learner", "admin"]}>
       {s.role !== "learner" ? (
@@ -32,11 +40,10 @@ function StageDetailPage() {
         />
       ) : s.stagesLoading ? (
         <StageDetailSkeleton onBack={() => s.setPage("dash")} />
-      ) : s.stages.length === 0 ? (
-        // 読み込み後に受講ステージが無いとき (旧挙動どおり)。見つからない表示も読み込み後だけ。
-        <EmptyStagesNotice setPage={s.setPage} />
+      ) : s.backendEnabled ? (
+        <UnstartedStageDetail key={stageId} stageId={stageId} fallback={unavailable} />
       ) : (
-        <StageNotFoundNotice setPage={s.setPage} />
+        unavailable
       )}
     </RoleGuard>
   );

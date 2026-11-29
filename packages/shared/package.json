@@ -15,6 +15,7 @@
     "./cms/certificate-achievement": "./src/cms/certificate-achievement.ts",
     "./cms/types": "./src/cms/types.ts",
     "./quiz/shuffle": "./src/quiz/shuffle.ts",
+    "./admin/user-status": "./src/admin/user-status.ts",
     "./admin/types": "./src/admin/types.ts",
     "./admin/parse-invite-csv": "./src/admin/parse-invite-csv.ts",
     "./admin/reports": "./src/admin/reports.ts",
@@ -47,6 +48,7 @@
     "./skill-map/appearances": "./src/skill-map/appearances.ts",
     "./skill-map/xp": "./src/skill-map/xp.ts",
     "./skill-map/focus": "./src/skill-map/focus.ts",
+    "./points": "./src/points/index.ts",
     "./study/activity": "./src/study/activity.ts",
     "./study/first-steps": "./src/study/first-steps.ts",
     "./study/pace": "./src/study/pace.ts",
@@ -88,6 +90,7 @@
     "./markdown/tutorial-blocks": "./src/markdown/tutorial-blocks.ts",
     "./markdown/os-blocks": "./src/markdown/os-blocks.ts",
     "./mentoring/weekly-memo": "./src/mentoring/weekly-memo.ts",
+    "./groups/reactions": "./src/groups/reactions.ts",
     "./groups/types": "./src/groups/types.ts",
     "./integrations/types": "./src/integrations/types.ts"
   },

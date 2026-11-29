@@ -33,9 +33,10 @@ describe("navForRole", () => {
     expect(ids("learner")).not.toContain("review-queue");
   });
 
-  it("グループはユーザー管理の直後に出す", () => {
+  it("グループはユーザーの直後に出す", () => {
     const admin = navForRole("admin");
     const users = admin.findIndex((item) => item.id === "users");
+    expect(admin[users]).toMatchObject({ id: "users", label: "ユーザー" });
     expect(admin[users + 1]).toMatchObject({ id: "groups", label: "グループ" });
   });
 
@@ -75,4 +76,12 @@ describe("navForRole", () => {
       }
     }
   });
+});
+
+it("交換できるステージがあるとき、受講者画面にポイント交換を表示する", () => {
+  expect(navForRole("learner").some(({ id }) => id === "exchange")).toBe(false);
+  expect(navForRole("learner", false, true)).toContainEqual(
+    expect.objectContaining({ id: "exchange", label: "ポイント交換" }),
+  );
+  expect(navForRole("admin", false, true).some(({ id }) => id === "exchange")).toBe(false);
 });

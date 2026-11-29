@@ -18,6 +18,7 @@ import { Route as AppAssignmentsRouteImport } from './routes/_app/assignments'
 import { Route as AppAuditRouteImport } from './routes/_app/audit'
 import { Route as AppDiscoveryRouteImport } from './routes/_app/discovery'
 import { Route as AppEnrollmentsRouteImport } from './routes/_app/enrollments'
+import { Route as AppExchangeRouteImport } from './routes/_app/exchange'
 import { Route as AppGradebookRouteImport } from './routes/_app/gradebook'
 import { Route as AppLibraryRouteImport } from './routes/_app/library'
 import { Route as AppRecordsRouteImport } from './routes/_app/records'
@@ -39,7 +40,6 @@ import { Route as AppAdminAuditRouteImport } from './routes/_app/admin/audit'
 import { Route as AppAdminEnrollmentsRouteImport } from './routes/_app/admin/enrollments'
 import { Route as AppAdminIntegrationsRouteImport } from './routes/_app/admin/integrations'
 import { Route as AppAdminReportRouteImport } from './routes/_app/admin/report'
-import { Route as AppAdminUsersRouteImport } from './routes/_app/admin/users'
 import { Route as AppCertificatesIndexRouteImport } from './routes/_app/certificates.index'
 import { Route as AppCertificatesCertIdRouteImport } from './routes/_app/certificates.$certId'
 import { Route as AppCoursesIndexRouteImport } from './routes/_app/courses.index'
@@ -51,6 +51,8 @@ import { Route as AppStagesIndexRouteImport } from './routes/_app/stages.index'
 import { Route as AppSubmissionsSubmissionIdRouteImport } from './routes/_app/submissions.$submissionId'
 import { Route as AppAdminGroupsIndexRouteImport } from './routes/_app/admin/groups.index'
 import { Route as AppAdminGroupsGroupIdRouteImport } from './routes/_app/admin/groups.$groupId'
+import { Route as AppAdminUsersIndexRouteImport } from './routes/_app/admin/users.index'
+import { Route as AppAdminUsersUserIdRouteImport } from './routes/_app/admin/users.$userId'
 import { Route as AppCoursesCourseIdIndexRouteImport } from './routes/_app/courses.$courseId.index'
 import { Route as AppStagesStageIdIndexRouteImport } from './routes/_app/stages.$stageId.index'
 import { Route as AppCoursesCourseIdLessonsLessonIdRouteImport } from './routes/_app/courses.$courseId.lessons.$lessonId'
@@ -99,6 +101,11 @@ const AppDiscoveryRoute = AppDiscoveryRouteImport.update({
 const AppEnrollmentsRoute = AppEnrollmentsRouteImport.update({
   id: '/enrollments',
   path: '/enrollments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExchangeRoute = AppExchangeRouteImport.update({
+  id: '/exchange',
+  path: '/exchange',
   getParentRoute: () => AppRoute,
 } as any)
 const AppGradebookRoute = AppGradebookRouteImport.update({
@@ -206,11 +213,6 @@ const AppAdminReportRoute = AppAdminReportRouteImport.update({
   path: '/report',
   getParentRoute: () => AppAdminRoute,
 } as any)
-const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AppAdminRoute,
-} as any)
 const AppCertificatesIndexRoute = AppCertificatesIndexRouteImport.update({
   id: '/certificates/',
   path: '/certificates/',
@@ -267,6 +269,16 @@ const AppAdminGroupsGroupIdRoute = AppAdminGroupsGroupIdRouteImport.update({
   path: '/groups/$groupId',
   getParentRoute: () => AppAdminRoute,
 } as any)
+const AppAdminUsersIndexRoute = AppAdminUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminUsersUserIdRoute = AppAdminUsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
+  getParentRoute: () => AppAdminRoute,
+} as any)
 const AppCoursesCourseIdIndexRoute = AppCoursesCourseIdIndexRouteImport.update({
   id: '/courses/$courseId/',
   path: '/courses/$courseId/',
@@ -305,6 +317,7 @@ export interface FileRoutesByFullPath {
   '/audit': typeof AppAuditRoute
   '/discovery': typeof AppDiscoveryRoute
   '/enrollments': typeof AppEnrollmentsRoute
+  '/exchange': typeof AppExchangeRoute
   '/gradebook': typeof AppGradebookRoute
   '/library': typeof AppLibraryRouteWithChildren
   '/records': typeof AppRecordsRoute
@@ -325,7 +338,6 @@ export interface FileRoutesByFullPath {
   '/admin/enrollments': typeof AppAdminEnrollmentsRoute
   '/admin/integrations': typeof AppAdminIntegrationsRoute
   '/admin/report': typeof AppAdminReportRoute
-  '/admin/users': typeof AppAdminUsersRoute
   '/certificates/$certId': typeof AppCertificatesCertIdRoute
   '/groups/$groupId': typeof AppGroupsGroupIdRoute
   '/library/$': typeof AppLibrarySplatRoute
@@ -337,7 +349,9 @@ export interface FileRoutesByFullPath {
   '/groups/': typeof AppGroupsIndexRoute
   '/stages/': typeof AppStagesIndexRoute
   '/admin/groups/$groupId': typeof AppAdminGroupsGroupIdRoute
+  '/admin/users/$userId': typeof AppAdminUsersUserIdRoute
   '/admin/groups/': typeof AppAdminGroupsIndexRoute
+  '/admin/users/': typeof AppAdminUsersIndexRoute
   '/courses/$courseId/': typeof AppCoursesCourseIdIndexRoute
   '/stages/$stageId/': typeof AppStagesStageIdIndexRoute
   '/courses/$courseId/lessons/$lessonId': typeof AppCoursesCourseIdLessonsLessonIdRoute
@@ -351,6 +365,7 @@ export interface FileRoutesByTo {
   '/audit': typeof AppAuditRoute
   '/discovery': typeof AppDiscoveryRoute
   '/enrollments': typeof AppEnrollmentsRoute
+  '/exchange': typeof AppExchangeRoute
   '/gradebook': typeof AppGradebookRoute
   '/library': typeof AppLibraryRouteWithChildren
   '/records': typeof AppRecordsRoute
@@ -372,7 +387,6 @@ export interface FileRoutesByTo {
   '/admin/enrollments': typeof AppAdminEnrollmentsRoute
   '/admin/integrations': typeof AppAdminIntegrationsRoute
   '/admin/report': typeof AppAdminReportRoute
-  '/admin/users': typeof AppAdminUsersRoute
   '/certificates/$certId': typeof AppCertificatesCertIdRoute
   '/groups/$groupId': typeof AppGroupsGroupIdRoute
   '/library/$': typeof AppLibrarySplatRoute
@@ -384,7 +398,9 @@ export interface FileRoutesByTo {
   '/groups': typeof AppGroupsIndexRoute
   '/stages': typeof AppStagesIndexRoute
   '/admin/groups/$groupId': typeof AppAdminGroupsGroupIdRoute
+  '/admin/users/$userId': typeof AppAdminUsersUserIdRoute
   '/admin/groups': typeof AppAdminGroupsIndexRoute
+  '/admin/users': typeof AppAdminUsersIndexRoute
   '/courses/$courseId': typeof AppCoursesCourseIdIndexRoute
   '/stages/$stageId': typeof AppStagesStageIdIndexRoute
   '/courses/$courseId/lessons/$lessonId': typeof AppCoursesCourseIdLessonsLessonIdRoute
@@ -401,6 +417,7 @@ export interface FileRoutesById {
   '/_app/audit': typeof AppAuditRoute
   '/_app/discovery': typeof AppDiscoveryRoute
   '/_app/enrollments': typeof AppEnrollmentsRoute
+  '/_app/exchange': typeof AppExchangeRoute
   '/_app/gradebook': typeof AppGradebookRoute
   '/_app/library': typeof AppLibraryRouteWithChildren
   '/_app/records': typeof AppRecordsRoute
@@ -422,7 +439,6 @@ export interface FileRoutesById {
   '/_app/admin/enrollments': typeof AppAdminEnrollmentsRoute
   '/_app/admin/integrations': typeof AppAdminIntegrationsRoute
   '/_app/admin/report': typeof AppAdminReportRoute
-  '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/certificates/$certId': typeof AppCertificatesCertIdRoute
   '/_app/groups/$groupId': typeof AppGroupsGroupIdRoute
   '/_app/library/$': typeof AppLibrarySplatRoute
@@ -434,7 +450,9 @@ export interface FileRoutesById {
   '/_app/groups/': typeof AppGroupsIndexRoute
   '/_app/stages/': typeof AppStagesIndexRoute
   '/_app/admin/groups/$groupId': typeof AppAdminGroupsGroupIdRoute
+  '/_app/admin/users/$userId': typeof AppAdminUsersUserIdRoute
   '/_app/admin/groups/': typeof AppAdminGroupsIndexRoute
+  '/_app/admin/users/': typeof AppAdminUsersIndexRoute
   '/_app/courses/$courseId/': typeof AppCoursesCourseIdIndexRoute
   '/_app/stages/$stageId/': typeof AppStagesStageIdIndexRoute
   '/_app/courses/$courseId/lessons/$lessonId': typeof AppCoursesCourseIdLessonsLessonIdRoute
@@ -452,6 +470,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/discovery'
     | '/enrollments'
+    | '/exchange'
     | '/gradebook'
     | '/library'
     | '/records'
@@ -472,7 +491,6 @@ export interface FileRouteTypes {
     | '/admin/enrollments'
     | '/admin/integrations'
     | '/admin/report'
-    | '/admin/users'
     | '/certificates/$certId'
     | '/groups/$groupId'
     | '/library/$'
@@ -484,7 +502,9 @@ export interface FileRouteTypes {
     | '/groups/'
     | '/stages/'
     | '/admin/groups/$groupId'
+    | '/admin/users/$userId'
     | '/admin/groups/'
+    | '/admin/users/'
     | '/courses/$courseId/'
     | '/stages/$stageId/'
     | '/courses/$courseId/lessons/$lessonId'
@@ -498,6 +518,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/discovery'
     | '/enrollments'
+    | '/exchange'
     | '/gradebook'
     | '/library'
     | '/records'
@@ -519,7 +540,6 @@ export interface FileRouteTypes {
     | '/admin/enrollments'
     | '/admin/integrations'
     | '/admin/report'
-    | '/admin/users'
     | '/certificates/$certId'
     | '/groups/$groupId'
     | '/library/$'
@@ -531,7 +551,9 @@ export interface FileRouteTypes {
     | '/groups'
     | '/stages'
     | '/admin/groups/$groupId'
+    | '/admin/users/$userId'
     | '/admin/groups'
+    | '/admin/users'
     | '/courses/$courseId'
     | '/stages/$stageId'
     | '/courses/$courseId/lessons/$lessonId'
@@ -547,6 +569,7 @@ export interface FileRouteTypes {
     | '/_app/audit'
     | '/_app/discovery'
     | '/_app/enrollments'
+    | '/_app/exchange'
     | '/_app/gradebook'
     | '/_app/library'
     | '/_app/records'
@@ -568,7 +591,6 @@ export interface FileRouteTypes {
     | '/_app/admin/enrollments'
     | '/_app/admin/integrations'
     | '/_app/admin/report'
-    | '/_app/admin/users'
     | '/_app/certificates/$certId'
     | '/_app/groups/$groupId'
     | '/_app/library/$'
@@ -580,7 +602,9 @@ export interface FileRouteTypes {
     | '/_app/groups/'
     | '/_app/stages/'
     | '/_app/admin/groups/$groupId'
+    | '/_app/admin/users/$userId'
     | '/_app/admin/groups/'
+    | '/_app/admin/users/'
     | '/_app/courses/$courseId/'
     | '/_app/stages/$stageId/'
     | '/_app/courses/$courseId/lessons/$lessonId'
@@ -660,6 +684,13 @@ declare module '@tanstack/react-router' {
       path: '/enrollments'
       fullPath: '/enrollments'
       preLoaderRoute: typeof AppEnrollmentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/exchange': {
+      id: '/_app/exchange'
+      path: '/exchange'
+      fullPath: '/exchange'
+      preLoaderRoute: typeof AppExchangeRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/gradebook': {
@@ -809,13 +840,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminReportRouteImport
       parentRoute: typeof AppAdminRoute
     }
-    '/_app/admin/users': {
-      id: '/_app/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AppAdminUsersRouteImport
-      parentRoute: typeof AppAdminRoute
-    }
     '/_app/certificates/': {
       id: '/_app/certificates/'
       path: '/certificates'
@@ -893,6 +917,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminGroupsGroupIdRouteImport
       parentRoute: typeof AppAdminRoute
     }
+    '/_app/admin/users/': {
+      id: '/_app/admin/users/'
+      path: '/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AppAdminUsersIndexRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/users/$userId': {
+      id: '/_app/admin/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AppAdminUsersUserIdRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
     '/_app/courses/$courseId/': {
       id: '/_app/courses/$courseId/'
       path: '/courses/$courseId'
@@ -937,10 +975,11 @@ interface AppAdminRouteChildren {
   AppAdminEnrollmentsRoute: typeof AppAdminEnrollmentsRoute
   AppAdminIntegrationsRoute: typeof AppAdminIntegrationsRoute
   AppAdminReportRoute: typeof AppAdminReportRoute
-  AppAdminUsersRoute: typeof AppAdminUsersRoute
   AppAdminIndexRoute: typeof AppAdminIndexRoute
   AppAdminGroupsGroupIdRoute: typeof AppAdminGroupsGroupIdRoute
+  AppAdminUsersUserIdRoute: typeof AppAdminUsersUserIdRoute
   AppAdminGroupsIndexRoute: typeof AppAdminGroupsIndexRoute
+  AppAdminUsersIndexRoute: typeof AppAdminUsersIndexRoute
 }
 
 const AppAdminRouteChildren: AppAdminRouteChildren = {
@@ -949,10 +988,11 @@ const AppAdminRouteChildren: AppAdminRouteChildren = {
   AppAdminEnrollmentsRoute: AppAdminEnrollmentsRoute,
   AppAdminIntegrationsRoute: AppAdminIntegrationsRoute,
   AppAdminReportRoute: AppAdminReportRoute,
-  AppAdminUsersRoute: AppAdminUsersRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,
   AppAdminGroupsGroupIdRoute: AppAdminGroupsGroupIdRoute,
+  AppAdminUsersUserIdRoute: AppAdminUsersUserIdRoute,
   AppAdminGroupsIndexRoute: AppAdminGroupsIndexRoute,
+  AppAdminUsersIndexRoute: AppAdminUsersIndexRoute,
 }
 
 const AppAdminRouteWithChildren = AppAdminRoute._addFileChildren(
@@ -978,6 +1018,7 @@ interface AppRouteChildren {
   AppAuditRoute: typeof AppAuditRoute
   AppDiscoveryRoute: typeof AppDiscoveryRoute
   AppEnrollmentsRoute: typeof AppEnrollmentsRoute
+  AppExchangeRoute: typeof AppExchangeRoute
   AppGradebookRoute: typeof AppGradebookRoute
   AppLibraryRoute: typeof AppLibraryRouteWithChildren
   AppRecordsRoute: typeof AppRecordsRoute
@@ -1012,6 +1053,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAuditRoute: AppAuditRoute,
   AppDiscoveryRoute: AppDiscoveryRoute,
   AppEnrollmentsRoute: AppEnrollmentsRoute,
+  AppExchangeRoute: AppExchangeRoute,
   AppGradebookRoute: AppGradebookRoute,
   AppLibraryRoute: AppLibraryRouteWithChildren,
   AppRecordsRoute: AppRecordsRoute,

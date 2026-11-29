@@ -29,6 +29,8 @@ import { onboardingRoute } from "./routes/onboarding.js";
 import { learningPaceRoute } from "./routes/learning-pace.js";
 import { notifyPaceDelays } from "./lib/learning-pace.js";
 import { notifyStumbles } from "./lib/stumble-alerts.js";
+import { notifyGroupReactionDigests } from "./lib/group-reaction-digest.js";
+import { runGroupWeeklyGoals } from "./lib/group-weekly-goals.js";
 import { runMentorMemoCron } from "./lib/mentor-memo.js";
 import { mentorMemosRoute } from "./routes/mentor-memos.js";
 import { notificationsRoute } from "./routes/notifications.js";
@@ -47,6 +49,8 @@ import { stageStartRoute } from "./routes/stage-start.js";
 import { taskManualCompletionRoute } from "./routes/task-manual-completion.js";
 import { stageGrantsRoute } from "./routes/stage-grants.js";
 import { srsRoute } from "./routes/srs.js";
+import { stageOffersRoute } from "./routes/stage-offers.js";
+import { pointsRoute } from "./routes/points.js";
 import { variantReviewsRoute } from "./routes/variant-reviews.js";
 import { studyActivityRoute } from "./routes/study-activity.js";
 import { submissionsRoute } from "./routes/submissions.js";
@@ -82,6 +86,8 @@ app.route("/", adminRoute);
 app.route("/", lessonProgressRoute);
 app.route("/", studyActivityRoute);
 app.route("/", srsRoute);
+app.route("/", pointsRoute);
+app.route("/", stageOffersRoute);
 app.route("/", variantReviewsRoute);
 app.route("/", meRoute);
 app.route("/", learningPaceRoute);
@@ -136,6 +142,16 @@ export default {
     ctx.waitUntil(
       notifyStumbles(getDb(env)).catch((e) => {
         console.error("[cron] stumble notification failed", e);
+      }),
+    );
+    ctx.waitUntil(
+      notifyGroupReactionDigests(getDb(env)).catch((e) => {
+        console.error("[cron] group reaction digest failed", e);
+      }),
+    );
+    ctx.waitUntil(
+      runGroupWeeklyGoals(getDb(env)).catch((e) => {
+        console.error("[cron] group weekly goals failed", e);
       }),
     );
     // 週次の育成メモ。前の週のぶんを積み、数件ずつ書く (受講者が待たないので急がない)。

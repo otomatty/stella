@@ -3,7 +3,7 @@ import { useAppShell } from "@/components/shell/app-shell-context";
 import { UsersAdmin } from "@/components/admin/UsersAdmin";
 
 // ロールチェックは親レイアウト `_app/admin.tsx` の RoleGuard が担う。
-export const Route = createFileRoute("/_app/admin/users")({
+export const Route = createFileRoute("/_app/admin/users/")({
   component: UsersPage,
 });
 

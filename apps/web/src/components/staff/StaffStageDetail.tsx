@@ -29,6 +29,7 @@ import { fetchStaffStageTasks } from "@/lib/staff-stage-api";
 import { VideoStatusBadge } from "./VideoStatusBadge";
 import { StaffEnrollButton } from "./StaffEnrollButton";
 import { StageGrantEditor } from "./StageGrantEditor";
+import { StageOfferEditor } from "./StageOfferEditor";
 import { stageAudienceLabel, stageStatusLabel } from "./stage-management";
 import {
   lessonVideoStatus,
@@ -205,6 +206,9 @@ export function StaffStageDetail({ stageId }: { stageId: string }) {
               </span>
             ) : null}
           </Card>
+          {node.audience === "granted" ? (
+            <StageOfferEditor key={stageId} stageId={stageId} />
+          ) : null}
           <Tabs
             value={tab}
             onValueChange={(value) => void navigate({ search: { tab: parseStaffStageTab(value) } })}

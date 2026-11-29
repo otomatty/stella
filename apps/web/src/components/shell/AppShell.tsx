@@ -24,6 +24,7 @@ import { DevModeFab } from "@/components/common/DevModeFab";
 import { TweaksPanel } from "@/components/common/TweaksPanel";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSubmissions";
+import { useStageOffers } from "@/hooks/useStageOffers";
 import { useMyGroups } from "@/hooks/useMyGroups";
 import { useMyCertificates } from "@/hooks/useMyCertificates";
 import { useNotifications } from "@/hooks/useNotifications";
@@ -93,6 +94,7 @@ const PATH_BY_PAGE: Record<string, string> = {
   stages: "/stages",
   "learner-groups": "/groups",
   cert: "/certificates",
+  exchange: "/exchange",
   "review-queue": "/review-queue",
   // デイリー復習 (SRS)。 未登録だと fallback でキーが "review" (添削詳細 = flush) に
   // 衝突し、 共通パディングが外れてしまう。
@@ -117,6 +119,7 @@ function pageKeyFromPath(path: string): string {
   }
   if (path.startsWith("/groups/")) return "learner-groups";
   if (path.startsWith("/admin/groups/")) return "groups";
+  if (path.startsWith("/admin/users/")) return "users";
   if (path.startsWith("/reviews/")) return "review";
   if (path.startsWith("/submissions/")) return "submission-result";
   // 一覧 (`/certificates`) と詳細 (`/certificates/$certId`) のどちらも「修了証」。
@@ -247,6 +250,11 @@ export function AppShell() {
   const myGroups = useMyGroups(
     effectiveRole === "learner" && profile?.role === "student" ? (session?.user.id ?? null) : null,
   );
+  const stageOffers = useStageOffers(
+    backendEnabled && effectiveRole === "learner" && profile ? (session?.user.id ?? null) : null,
+    page,
+  );
+  const { hasStageOffers, refetch: stageOffersRefetch } = stageOffers;
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
@@ -261,15 +269,14 @@ export function AppShell() {
   // userId を鍵に含め、 ユーザー切替時に前ユーザーの通知が残らないようにする。
   const notifications = useNotifications(session?.user.id ?? null, true);
 
-  // ステージの自動クリア (修了証の自動発行) を受けたら、受講ステージ一覧と修了証を
-  // 取り直す。取り直さないと、一覧・ダッシュボードの完了状態とサイドバーのバッジ件数が
-  // リロードまで古いままになる (enrollment / certificates はサーバ側で変わっている)。
+  // 自動修了後に受講ステージ一覧・修了証・交換一覧を取り直し、完了状態や交換の導線を更新する。
   const enrolledRefetch = enrolledStages.refetch;
   const certificatesRefetch = myCertificates.refetch;
   const onStageCleared = useCallback(() => {
     void enrolledRefetch();
     void certificatesRefetch();
-  }, [enrolledRefetch, certificatesRefetch]);
+    void stageOffersRefetch();
+  }, [enrolledRefetch, certificatesRefetch, stageOffersRefetch]);
 
   const openSubmissionResult = useCallback(
     (id: string) => {
@@ -568,6 +575,7 @@ export function AppShell() {
     currentUserId: session?.user.id ?? null,
     backendEnabled,
     myGroups,
+    stageOffers,
     onOpenReview,
     studentName: effectiveUser.name,
     studentInitials: effectiveUser.initials,
@@ -594,6 +602,7 @@ export function AppShell() {
           user={effectiveUser}
           counts={sidebarCounts}
           hasLearnerGroups={myGroups.status === "ready" && myGroups.groups.length > 0}
+          hasStageOffers={hasStageOffers}
           profileRole={profile?.role}
           canSwitchToLearner={canSwitchToLearner}
           onSwitchToLearner={switchToLearnerView}

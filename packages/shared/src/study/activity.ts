@@ -21,6 +21,7 @@ export interface StudyActivityDay {
   date: string;
   watched_sec: number;
   completed_lessons: number;
+  events?: number;
 }
 
 /** `GET /api/study-activity/mine` の戻り値。 */
@@ -52,6 +53,16 @@ function formatUtcDate(ms: number): string {
 export function toStudyDate(at: Date | number, offsetMin = STUDY_TZ_OFFSET_MIN): string {
   const ms = typeof at === "number" ? at : at.getTime();
   return formatUtcDate(ms + offsetMin * 60_000);
+}
+
+/** UTC ミリ秒をアプリ基準 TZ の時 (0〜23) に変換する。 */
+export function toStudyHour(ms: number): number {
+  return new Date(ms + STUDY_TZ_OFFSET_MIN * 60_000).getUTCHours();
+}
+
+/** 曜日・時間帯ごとの学習量を、集計した値から求める。 */
+export function studyActivityScore(watchedSec: number, completedLessons: number, events: number) {
+  return Math.ceil(watchedSec / 300) + completedLessons * 2 + events;
 }
 
 /**
@@ -93,7 +104,9 @@ export function studyDateWeekday(date: string): number {
 }
 
 /** その日に学習があったとみなすか (視聴秒数 or 完了レッスンのいずれかが正)。 */
-function isActive(day: Pick<StudyActivityDay, "watched_sec" | "completed_lessons">): boolean {
+export function isActive(
+  day: Pick<StudyActivityDay, "watched_sec" | "completed_lessons">,
+): boolean {
   return day.watched_sec > 0 || day.completed_lessons > 0;
 }
 
@@ -117,6 +130,7 @@ export function buildStudySeries(
     if (!slot) continue;
     slot.watched_sec += row.watched_sec;
     slot.completed_lessons += row.completed_lessons;
+    if (row.events !== undefined) slot.events = (slot.events ?? 0) + row.events;
   }
   return [...byDate.values()];
 }
@@ -170,4 +184,18 @@ export function computeStreaks(
   }
 
   return { current, longest };
+}
+
+/** 日別の学習量を、学習なしを含む 5 段階にする。 */
+export function studyDayLevel({
+  watched_sec,
+  completed_lessons,
+  events = 0,
+}: Omit<StudyActivityDay, "date">) {
+  const score = studyActivityScore(watched_sec, completed_lessons, events);
+  if (score <= 0) return 0;
+  if (score <= 2) return 1;
+  if (score <= 5) return 2;
+  if (score <= 9) return 3;
+  return 4;
 }

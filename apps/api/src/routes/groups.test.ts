@@ -1,3 +1,13 @@
+import { GROUP_REACTION_EMOJIS } from "@stella/shared/groups/reactions";
+import type {
+  AdminGroupProgress,
+  AdminGroupWeeklyGoal,
+  GroupPeerProgress,
+  GroupReflections,
+  GroupTimeline,
+  GroupTimelineEvent,
+} from "@stella/shared/groups/types";
+import type { IntegrationProgress } from "@stella/shared/integrations/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../db/client.js";
 import {
@@ -5,19 +15,24 @@ import {
   integrationClients,
   lessonProgress,
   lessons,
+  notifications,
   sections,
   stageGrants,
   stages,
+  submissions,
   taskProblemResults,
   taskProgress,
   tasks,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
+import { runGroupWeeklyGoals } from "../lib/group-weekly-goals.js";
+import { encodePosition } from "../lib/integration-read.js";
 import { newIntegrationToken } from "../lib/integrations.js";
 import { json, mountTestApp, request, type RouteApp } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { adminGroupsRoute } from "./admin-groups.js";
+import { adminRoute } from "./admin.js";
 import { cmsRoute } from "./cms.js";
 import { enrollmentsRoute } from "./enrollments.js";
 import { groupsRoute } from "./groups.js";
@@ -26,6 +41,7 @@ import { integrationsRoute } from "./integrations.js";
 const ADMIN = "/api/admin/groups";
 const LEARNER = "/api/groups";
 const INTEGRATION = "/api/integrations/v1/groups/term";
+const GOOGLE_AVATAR = "https://lh3.googleusercontent.com/avatar";
 const SECRET = "groups-test-secret";
 
 describe("グループ API (実 SQLite)", () => {
@@ -42,6 +58,7 @@ describe("グループ API (実 SQLite)", () => {
     env = { DB: fixture.binding, AUTH_JWT_SECRET: SECRET } as Env;
     app = mountTestApp(env, groupsRoute).app;
     app.route("/", adminGroupsRoute);
+    app.route("/", adminRoute);
     app.route("/", cmsRoute);
     app.route("/", enrollmentsRoute);
     app.route("/", integrationsRoute);
@@ -57,6 +74,8 @@ describe("グループ API (実 SQLite)", () => {
         ('profile-peer-b', 'ses', 'Amy', 'peer-b@example.test', 'student', 0, 1),
         ('profile-disabled', 'ses', 'A Disabled', 'disabled@example.test', 'student', 1, 1),
         ('profile-outside', 'ses', 'Outside', 'outside@example.test', 'student', 0, 1);
+      update profiles set avatar_url = '${GOOGLE_AVATAR}' where id = 'profile-peer-a';
+      update profiles set avatar_url = 'https://example.test/avatar' where id = 'profile-peer-b';
     `);
     await getDb(env)
       .insert(integrationClients)
@@ -64,7 +83,7 @@ describe("グループ API (実 SQLite)", () => {
         ...stored,
         id: "client",
         name: "Partner",
-        scopes: ["progress:read", "stages:write"],
+        scopes: ["progress:read", "stages:write", "groups:write"],
         allowedStagePrefixes: ["extra-"],
       });
     fixture.sqlite.exec(`
@@ -191,13 +210,33 @@ describe("グループ API (実 SQLite)", () => {
   }
 
   it("公開中の所属グループだけを名前順に返し、有効な受講者だけを数える", async () => {
+    fixture.sqlite.exec("update groups set share_activity = 1 where id in ('private', 'outside')");
     const res = await call(learner, `${LEARNER}/mine`);
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
     expect(await res.json()).toEqual({
       groups: [
-        { id: "another", name: "Art Group", memberCount: 1 },
-        { id: "shared", name: "Zoo Group", memberCount: 3 },
+        {
+          id: "another",
+          name: "Art Group",
+          memberCount: 1,
+          shareProgress: true,
+          shareActivity: false,
+        },
+        {
+          id: "private",
+          name: "Private Group",
+          memberCount: 1,
+          shareProgress: false,
+          shareActivity: true,
+        },
+        {
+          id: "shared",
+          name: "Zoo Group",
+          memberCount: 3,
+          shareProgress: true,
+          shareActivity: false,
+        },
       ],
     });
   });
@@ -215,7 +254,7 @@ describe("グループ API (実 SQLite)", () => {
     }
   });
 
-  it("呼び名・進捗・修了だけを公開し、同名のときは内部 ID 順に並べる", async () => {
+  it("呼び名・アバター・進捗・修了を公開し、同名のときは内部 ID 順に並べる", async () => {
     await seedProgress();
     const res = await call(learner, `${LEARNER}/shared/peers`);
     expect(res.status).toBe(200);
@@ -232,6 +271,7 @@ describe("グループ API (実 SQLite)", () => {
       members: [
         {
           name: "Amy",
+          avatarUrl: GOOGLE_AVATAR,
           isMe: false,
           ahead: false,
           stages: [
@@ -241,6 +281,7 @@ describe("グループ API (実 SQLite)", () => {
         },
         {
           name: "Amy",
+          avatarUrl: null,
           isMe: false,
           ahead: false,
           stages: [
@@ -250,6 +291,7 @@ describe("グループ API (実 SQLite)", () => {
         },
         {
           name: "Zoe",
+          avatarUrl: null,
           isMe: true,
           ahead: false,
           stages: [
@@ -265,16 +307,18 @@ describe("グループ API (実 SQLite)", () => {
     addRoster();
     const res = await call(learner, `${LEARNER}/shared/peers`);
     expect(res.status).toBe(200);
-    const { members, stages, hasHiddenStages } = await json<{
-      members: { name: string }[];
-      stages: [];
-      hasHiddenStages: boolean;
-    }>(res);
+    const { members, stages, hasHiddenStages } = await json<GroupPeerProgress>(res);
     expect(stages).toEqual([]);
     expect(hasHiddenStages).toBe(false);
     expect(members).toHaveLength(200);
     expect(members.slice(0, 2).map((member) => member.name)).toEqual(["Amy", "Amy"]);
-    expect(members[199]).toEqual({ name: "Roster 198", isMe: false, ahead: false, stages: [] });
+    expect(members[199]).toEqual({
+      name: "Roster 198",
+      avatarUrl: null,
+      isMe: false,
+      ahead: false,
+      stages: [],
+    });
   });
 
   it("本人のステージ詳細と受講一覧で使うレッスン・課題を数える", async () => {
@@ -535,6 +579,1024 @@ describe("グループ API (実 SQLite)", () => {
     }
   });
 
+  describe("グループの週次目標", () => {
+    const week = "2026-11-23";
+    const previous = "2026-11-16";
+    const next = "2026-11-30";
+    const start = Date.parse("2026-11-22T15:00:00Z");
+    const end = Date.parse("2026-11-29T15:00:00Z");
+    const now = new Date(start + 60_000);
+    const adminPath = `${ADMIN}/shared/weekly-goal`;
+    const learnerPath = `${LEARNER}/shared/weekly-goal`;
+
+    async function setDate(date: Date) {
+      vi.setSystemTime(date);
+      [admin, learner, disabled] = await Promise.all([
+        signAccessToken(SECRET, "profile-admin", "admin@example.test"),
+        signAccessToken(SECRET, "profile-me", "me@example.test"),
+        signAccessToken(SECRET, "profile-disabled", "disabled@example.test"),
+      ]);
+    }
+
+    beforeEach(async () => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      await setDate(now);
+    });
+    afterEach(() => vi.useRealTimers());
+
+    const read = async (token = learner, path = learnerPath) => {
+      const res = await call(token, path);
+      expect(res.status).toBe(200);
+      return res.json();
+    };
+    const put = (target: unknown) => call(admin, adminPath, "PUT", { target });
+
+    it("変更した週から引き継ぎ、null の行で止める", async () => {
+      expect(await read()).toEqual({
+        weekStart: week,
+        target: null,
+        count: 0,
+        achieved: false,
+        previous: null,
+      });
+      fixture.sqlite.exec(`
+        insert into group_weekly_goals (group_id, week_start, target, created_at) values
+          ('shared', '${previous}', 20, 1), ('shared', '${next}', 30, 1);
+      `);
+      expect(await read(admin, adminPath)).toMatchObject({ target: 20, setThisWeek: false });
+      expect((await put(null)).status).toBe(200);
+      expect(await read(admin, adminPath)).toMatchObject({ target: null, setThisWeek: true });
+      await setDate(new Date(end - 1));
+      expect(await read()).toMatchObject({ weekStart: week, target: null });
+      await setDate(new Date(end));
+      expect(await read()).toMatchObject({ weekStart: next, target: 30 });
+    });
+
+    it("参加後にグループの公開ステージで合格した有効な受講者を日本時間で集計する", async () => {
+      await seedProgress();
+      fixture.sqlite.exec(`
+        insert into group_weekly_goals (group_id, week_start, target, created_at) values
+          ('shared', '${previous}', 20, 1);
+        update profiles set hide_group_activity = 1 where id = 'profile-peer-b';
+        update group_members set joined_at = ${start + 1} where profile_id = 'profile-peer-a';
+        update task_progress set passed_at = ${start};
+        update task_progress set passed_at = ${start - 1}
+          where user_id = 'profile-peer-a' and task_id = 'task-two';
+        update task_progress set status = 'passed'
+          where user_id = 'profile-me' and task_id = 'task-two';
+        insert into submissions
+          (id, tenant_id, student_id, task_id, stage_title, assignment_title, code, verdict, review_source, submitted_at)
+          values ('manual', 'ses', 'profile-me', 'task-two', 'stage', 'task', '', 'pass', 'manual', ${start});
+        insert into task_progress (user_id, task_id, status, content_hash, updated_at, passed_at) values
+          ('profile-peer-b', 'task-one', 'passed', 'current', ${start}, ${start}),
+          ('profile-peer-b', 'task-two', 'passed', 'current', ${end}, ${end}),
+          ('profile-disabled', 'task-one', 'passed', 'current', ${start}, ${start}),
+          ('profile-admin', 'task-one', 'passed', 'current', ${start}, ${start}),
+          ('profile-outside', 'task-one', 'passed', 'current', ${start}, ${start});
+      `);
+      const db = getDb(env);
+      for (const stageId of ["stage-basic", "stage-z"]) {
+        await db.insert(sections).values({ id: stageId, stageId, title: stageId });
+        await db.insert(tasks).values({
+          id: stageId,
+          sectionId: stageId,
+          title: stageId,
+          kind: "practice",
+          pattern: "example",
+          estimatedMinutes: 5,
+          order: 1,
+          contentHash: "current",
+          definition: "{}",
+          bundle: "{}",
+        });
+        await db.insert(taskProgress).values({
+          userId: "profile-me",
+          taskId: stageId,
+          status: "passed",
+          contentHash: "current",
+          passedAt: new Date(start),
+        });
+      }
+      expect(await read()).toEqual({
+        weekStart: week,
+        target: 20,
+        count: 2,
+        achieved: false,
+        previous: null,
+      });
+      await setDate(new Date(end));
+      expect(await read()).toMatchObject({ weekStart: next, count: 1 });
+    });
+
+    it("今週の合格数が目標に届くと達成時刻の記録前でも両方の API が達成を返す", async () => {
+      await seedProgress();
+      fixture.sqlite.exec("update task_progress set passed_at = null");
+      const saved = await put(1);
+      expect(saved.status).toBe(200);
+      expect(await saved.json()).toMatchObject({ target: 1, count: 0, achieved: false });
+      fixture.sqlite.exec(`
+        update task_progress set passed_at = ${start}
+          where user_id = 'profile-me' and task_id = 'task-one';
+      `);
+
+      const expected = { weekStart: week, target: 1, count: 1, achieved: true };
+      expect(await read()).toMatchObject(expected);
+      expect(await read(admin, adminPath)).toMatchObject(expected);
+      expect(
+        fixture.sqlite
+          .prepare("select achieved_at from group_weekly_goal_results where group_id = 'shared'")
+          .get(),
+      ).toEqual({ achieved_at: null });
+      expect(await getDb(env).select().from(notifications)).toEqual([]);
+    });
+
+    it("cron は現在の有効な受講者全員に一度だけ通知し、先週の最終値を固定する", async () => {
+      await seedProgress();
+      addRoster();
+      const db = getDb(env);
+      fixture.sqlite.exec(`
+        update profiles set hide_group_activity = 1 where id = 'profile-peer-b';
+        insert into group_weekly_goals (group_id, week_start, target, created_at) values
+          ('shared', '${previous}', 1, 1), ('another', '${previous}', 2, 1);
+        update task_progress set passed_at = null;
+        update task_progress set passed_at = ${start}
+          where user_id = 'profile-me' and task_id = 'task-one';
+        insert into group_weekly_goal_results (group_id, week_start, target, count)
+          values ('another', '${previous}', 2, 999);
+        update task_progress set passed_at = ${start - 1}
+          where user_id = 'profile-peer-a' and task_id = 'task-one';
+      `);
+      await runGroupWeeklyGoals(db, now);
+      // 翌実行までに加わった人にも、達成済みの通知は送らない。
+      fixture.sqlite.exec(`
+        insert into group_members (group_id, profile_id, joined_at)
+          values ('shared', 'profile-outside', ${start});
+        delete from task_progress where user_id = 'profile-peer-a';
+      `);
+      await runGroupWeeklyGoals(db, new Date(now.getTime() + 900_000));
+      const notices = await db.select().from(notifications).orderBy(notifications.id);
+      expect(notices).toHaveLength(203);
+      expect(notices.slice(0, 3).map((n) => n.userId)).toEqual([
+        "profile-me",
+        "profile-peer-a",
+        "profile-peer-b",
+      ]);
+      expect(notices[0]).toMatchObject({
+        id: `group-goal:shared:${week}:profile-me`,
+        type: "group_goal_achieved",
+        title: "グループの週次目標を達成しました",
+        body: "今週の目標「課題の合格 1 件」をグループで達成しました 🎉",
+        payload: { group_id: "shared", week_start: week },
+      });
+      const rows = fixture.sqlite.prepare(`
+        select group_id, target, count, achieved_at, closed_at from group_weekly_goal_results
+        where week_start = ? order by group_id
+      `);
+      expect(rows.all(previous)).toEqual([
+        { group_id: "another", target: 2, count: 0, achieved_at: null, closed_at: now.getTime() },
+        {
+          group_id: "shared",
+          target: 1,
+          count: 1,
+          achieved_at: start - 1,
+          closed_at: now.getTime(),
+        },
+      ]);
+      await setDate(new Date(end));
+      await runGroupWeeklyGoals(db, new Date(end));
+      expect(await read()).toMatchObject({
+        previous: { weekStart: week, target: 1, count: 1, achieved: true },
+      });
+    });
+
+    it("進捗とタイムラインが両方非公開のグループは達成を記録するだけ", async () => {
+      await seedProgress();
+      fixture.sqlite.exec(`
+        update groups set share_progress = 0, share_activity = 0 where id = 'shared';
+        insert into group_weekly_goals (group_id, week_start, target, created_at)
+          values ('shared', '${week}', 1, 1);
+        update task_progress set passed_at = ${start}
+          where user_id = 'profile-me' and task_id = 'task-one';
+      `);
+      const db = getDb(env);
+      await runGroupWeeklyGoals(db, now);
+
+      expect(
+        fixture.sqlite
+          .prepare(
+            "select achieved_at from group_weekly_goal_results where group_id = 'shared' and week_start = ?",
+          )
+          .get(week),
+      ).toEqual({ achieved_at: now.getTime() });
+      expect(await db.select().from(notifications)).toHaveLength(0);
+    });
+
+    it("cron は 50 グループまで処理し、次の回に残りにも進む", async () => {
+      fixture.sqlite.exec(`
+        with recursive numbers(n) as (values (1) union all select n + 1 from numbers where n < 51)
+        insert into groups (id, name, created_at, updated_at)
+        select printf('batch-%02d', n), 'Batch', 1, 1 from numbers;
+        insert into group_weekly_goals (group_id, week_start, target, created_at)
+        select id, '${week}', 1, 1 from groups where id like 'batch-%';
+      `);
+      const db = getDb(env);
+      const slot = new Date(Math.floor(start / 1_800_000) * 1_800_000);
+      const rows = fixture.sqlite.prepare("select count(*) count from group_weekly_goal_results");
+      await runGroupWeeklyGoals(db, slot);
+      expect(rows.get()).toEqual({ count: 50 });
+      await runGroupWeeklyGoals(db, new Date(slot.getTime() + 900_000));
+      expect(rows.get()).toEqual({ count: 51 });
+    });
+
+    it("管理者が連携グループの今週を上書きし、目標を下げるとその場で達成する", async () => {
+      await seedProgress();
+      fixture.sqlite.exec(`
+        update task_progress set passed_at = null;
+        update task_progress set passed_at = ${start}
+          where user_id = 'profile-me' and task_id = 'task-one';
+        insert into group_weekly_goals (group_id, week_start, target, created_at)
+          values ('shared', '${previous}', 30, 1);
+      `);
+      for (const target of [0, -1, 1001, 1.5, "1", undefined, [], {}]) {
+        expect((await put(target)).status).toBe(400);
+      }
+      expect((await call(learner, adminPath)).status).toBe(403);
+      expect((await call(admin, `${ADMIN}/unknown/weekly-goal`)).status).toBe(404);
+      expect(await (await put(2)).json()).toMatchObject({
+        target: 2,
+        count: 1,
+        achieved: false,
+        setThisWeek: true,
+      });
+      expect((await put(null)).status).toBe(200);
+      const results = fixture.sqlite.prepare("select target, count from group_weekly_goal_results");
+      expect(results.all()).toEqual([]);
+      expect((await put(2)).status).toBe(200);
+      expect(await (await put(1)).json()).toMatchObject({ target: 1, count: 1, achieved: true });
+      expect(await getDb(env).select().from(notifications)).toHaveLength(3);
+      expect((await put(null)).status).toBe(200);
+      expect(results.all()).toEqual([{ target: 1, count: 1 }]);
+      expect(
+        fixture.sqlite
+          .prepare(`
+        select target, set_by from group_weekly_goals order by week_start
+      `)
+          .all(),
+      ).toEqual([
+        { target: 30, set_by: null },
+        { target: null, set_by: "profile-admin" },
+      ]);
+      expect(
+        fixture.sqlite
+          .prepare(`
+        select json_extract(metadata, '$.target') target from audit_logs
+        where action = 'group_weekly_goal' order by rowid
+      `)
+          .all(),
+      ).toEqual([2, null, 2, 1, null].map((target) => ({ target })));
+    });
+
+    it("受講者には公開中の所属グループと先週の結果、管理者には過去の直近 12 週を返す", async () => {
+      for (const id of ["outside", "private", "unknown"]) {
+        const res = await call(learner, `${LEARNER}/${id}/weekly-goal`);
+        expect(res.status).toBe(404);
+        expect(res.headers.get("cache-control")).toBe("no-store");
+      }
+      expect((await call(admin, learnerPath)).status).toBe(404);
+      expect((await call(disabled, learnerPath)).status).toBe(403);
+      fixture.sqlite.exec(`
+        update groups set share_progress = 0, share_activity = 1 where id = 'shared';
+        with recursive weeks(n, week) as (
+          values (0, '${week}') union all select n + 1, date(week, '-7 days') from weeks where n < 13
+        )
+        insert into group_weekly_goal_results (group_id, week_start, target, count, achieved_at)
+        select 'shared', week, 2, n, case when n = 1 then 42 end from weeks;
+      `);
+      expect(await read()).toEqual({
+        weekStart: week,
+        target: null,
+        count: 0,
+        achieved: false,
+        previous: { weekStart: previous, target: 2, count: 1, achieved: true },
+      });
+      const detail = await json<AdminGroupWeeklyGoal>(await call(admin, adminPath));
+      expect(detail.history.map((result) => result.count)).toEqual(
+        Array.from({ length: 12 }, (_, i) => i + 1),
+      );
+    });
+
+    it("週次目標を読む直前に公開がオフになると 404 を返す", async () => {
+      fixture.sqlite.exec(`
+        insert into group_weekly_goal_results (group_id, week_start, target, count)
+          values ('shared', '${previous}', 2, 1);
+      `);
+      const prepare = fixture.binding.prepare;
+      const spy = vi.spyOn(fixture.binding, "prepare").mockImplementation((query) => {
+        if (query.includes("group_weekly_goal_results")) {
+          fixture.sqlite.exec(
+            "update groups set share_progress = 0, share_activity = 0 where id = 'shared'",
+          );
+        }
+        return prepare(query);
+      });
+      try {
+        const res = await call(learner, learnerPath);
+        expect(res.status).toBe(404);
+        expect(await res.json()).toEqual({ error: "Not found" });
+      } finally {
+        spy.mockRestore();
+      }
+    });
+
+    it("達成の節目は参加前でも並びに入り、スタンプ API では 404 になる", async () => {
+      await seedProgress();
+      const path = `${LEARNER}/shared/timeline`;
+      fixture.sqlite.exec(`
+        delete from task_progress;
+        delete from enrollments where stage_id <> 'stage-a';
+        update group_members set joined_at = ${start + 1000} where profile_id = 'profile-me';
+        insert into group_weekly_goal_results (group_id, week_start, target, count, achieved_at)
+          values ('shared', '${week}', 3, 4, ${start});
+      `);
+      expect((await call(learner, path)).status).toBe(404);
+      fixture.sqlite.exec("update groups set share_activity = 1 where id = 'shared'");
+      const { events } = await json<GroupTimeline>(await call(learner, path));
+      expect(events.map((event) => event.kind)).toEqual(["stage_start", "goal_achieved"]);
+      expect(events[1]).toEqual({
+        key: `goal_achieved:group:${week}`,
+        kind: "goal_achieved",
+        date: week,
+        member: null,
+        goal: { weekStart: week, target: 3, count: 4 },
+        stage: null,
+        task: null,
+        reflection: null,
+        reactions: [],
+      });
+      for (const method of ["POST", "DELETE"]) {
+        const res = await call(learner, `${path}/reactions`, method, {
+          key: `goal_achieved:group:${week}`,
+          emoji: "👏",
+        });
+        expect(res.status).toBe(404);
+      }
+    });
+  });
+
+  describe("タイムラインとスタンプ", () => {
+    const path = `${LEARNER}/shared/timeline`;
+    const reactionPath = `${path}/reactions`;
+    const readTimeline = async (query = "") => {
+      const res = await call(learner, path + query);
+      expect(res.status).toBe(200);
+      return json<GroupTimeline>(res);
+    };
+    const stamp = (key: string, emoji: string, token = learner) =>
+      call(token, reactionPath, "POST", { key, emoji });
+
+    function shareTimeline() {
+      fixture.sqlite.exec("update groups set share_activity = 1 where id = 'shared'");
+    }
+
+    it("公開オフ・所属外・不存在は同じ 404。有効な受講者だけが使える", async () => {
+      fixture.sqlite.exec("update groups set share_activity = 1 where id = 'outside'");
+      for (const id of ["shared", "outside", "unknown"]) {
+        for (const [suffix, method] of [
+          ["", "GET"],
+          ["/reactions", "POST"],
+          ["/reactions", "DELETE"],
+          ["/reflection", "DELETE"],
+        ]) {
+          const res = await call(
+            learner,
+            `${LEARNER}/${id}/timeline${suffix}`,
+            method,
+            method === "GET" ? undefined : { key: "invalid", emoji: "👏" },
+          );
+          expect(res.status).toBe(404);
+          expect(res.headers.get("cache-control")).toBe("no-store");
+          expect(await res.json()).toEqual({ error: "Not found" });
+        }
+      }
+      shareTimeline();
+      expect((await call(admin, path)).status).toBe(403);
+      expect((await call(disabled, path)).status).toBe(403);
+    });
+
+    function insertReflection(id: string, options: Partial<typeof submissions.$inferInsert> = {}) {
+      return getDb(env)
+        .insert(submissions)
+        .values({
+          id,
+          studentId: "profile-me",
+          taskId: "task-one",
+          stageTitle: "Intro",
+          assignmentTitle: "task-one",
+          code: "",
+          explanation: id,
+          verdict: "pass",
+          shareReflection: true,
+          submittedAt: new Date(100),
+          ...options,
+        });
+    }
+
+    it("合格の節目に最新の共有を添え、空・非共有・非表示と問題つきの課題は除く", async () => {
+      shareTimeline();
+      await seedProgress();
+      fixture.sqlite.exec(`
+        update task_progress set passed_at = 200;
+        update tasks set definition = '{"problems":[{"id":"q01"}]}' where id = 'task-two';
+        update task_progress set status = 'local-passed'
+          where user_id = 'profile-me' and task_id = 'task-one';
+      `);
+      const original = "  1行目\n<em>2行目</em>  ";
+      await insertReflection("older-time", { attempt: 9, submittedAt: new Date(99) });
+      await insertReflection("older", { attempt: 1 });
+      await insertReflection("latest", { attempt: 2, explanation: original });
+      await insertReflection("unshared", { submittedAt: new Date(101), shareReflection: false });
+      await insertReflection("hidden", {
+        submittedAt: new Date(102),
+        reflectionHiddenAt: new Date(103),
+      });
+      await insertReflection("empty", { submittedAt: new Date(104), explanation: " \n\t　" });
+      await insertReflection("problem", { studentId: "profile-peer-a", taskId: "task-two" });
+
+      const before = await readTimeline();
+      expect(before.events.some((event) => event.member?.isMe && event.kind === "task_pass")).toBe(
+        false,
+      );
+      expect(before.events.every((event) => event.reflection === null)).toBe(true);
+
+      fixture.sqlite.exec(`
+        update task_progress set status = 'passed'
+          where user_id = 'profile-me' and task_id = 'task-one';
+      `);
+      const after = await readTimeline();
+      expect(after.events.filter((event) => event.reflection !== null)).toMatchObject([
+        {
+          kind: "task_pass",
+          member: { isMe: true },
+          task: { id: "task-one" },
+          reflection: original,
+        },
+      ]);
+    });
+
+    it("共有を選んだ提出が合格したときだけ、その振り返りを表示する", async () => {
+      shareTimeline();
+      await seedProgress();
+      fixture.sqlite.exec("update task_progress set passed_at = 200");
+      await insertReflection("shared-resubmit", { attempt: 1, verdict: "resubmit" });
+      await insertReflection("unshared-pass", { attempt: 2, shareReflection: false });
+      const ownPass = async () =>
+        (await readTimeline()).events.find(
+          (event) =>
+            event.kind === "task_pass" && event.member?.isMe && event.task?.id === "task-one",
+        );
+      expect(await ownPass()).toMatchObject({ reflection: null });
+      await insertReflection("shared-pass", { attempt: 3 });
+      expect(await ownPass()).toMatchObject({ reflection: "shared-pass" });
+    });
+
+    it("本人は公開オフでもすべての提出の共有を取り消せ、ほかのグループからも消える", async () => {
+      shareTimeline();
+      await seedProgress();
+      fixture.sqlite.exec(`
+        update task_progress set passed_at = 200;
+        update groups set share_activity = 1 where id = 'another';
+        insert into group_stages (group_id, stage_id) values ('another', 'stage-a');
+      `);
+      await insertReflection("earlier");
+      await insertReflection("later", { attempt: 2, reflectionHiddenAt: new Date(101) });
+      await insertReflection("peer", { studentId: "profile-peer-a" });
+      const { events } = await readTimeline();
+      const own = events.find((event) => event.reflection === "earlier");
+      const peer = events.find((event) => event.reflection === "peer");
+      if (!own || !peer) throw new Error("共有された節目がありません");
+      const url = `${path}/reflection`;
+      expect((await call(learner, url, "DELETE", { key: peer.key })).status).toBe(404);
+      expect(
+        (await call(learner, url, "DELETE", { key: own.key.replace(/task-one$/, "missing") }))
+          .status,
+      ).toBe(404);
+      expect((await call(admin, url, "DELETE", { key: own.key })).status).toBe(403);
+      expect((await call(disabled, url, "DELETE", { key: own.key })).status).toBe(403);
+      const another = `${LEARNER}/another/timeline`;
+      expect(
+        (await json<GroupTimeline>(await call(learner, another))).events.some(
+          (event) => event.reflection === "earlier",
+        ),
+      ).toBe(true);
+
+      fixture.sqlite.exec("update groups set share_activity = 0 where id = 'shared'");
+      const removed = await call(learner, url, "DELETE", { key: own.key });
+      expect(removed.status).toBe(200);
+      expect(await removed.json()).toEqual({ ok: true });
+      expect(
+        (await call(learner, `${url}?${new URLSearchParams({ key: own.key })}`, "DELETE")).status,
+      ).toBe(200);
+      shareTimeline();
+      expect(
+        (await readTimeline()).events.find((event) => event.key === own.key)?.reflection,
+      ).toBeNull();
+      expect(
+        (await json<GroupTimeline>(await call(learner, another))).events.every(
+          (event) => event.reflection === null,
+        ),
+      ).toBe(true);
+      expect(
+        fixture.sqlite.prepare("select id, share_reflection from submissions order by id").all(),
+      ).toEqual([
+        { id: "earlier", share_reflection: 0 },
+        { id: "later", share_reflection: 0 },
+        { id: "peer", share_reflection: 1 },
+      ]);
+      fixture.sqlite.exec(
+        "delete from group_members where group_id = 'shared' and profile_id = 'profile-me'",
+      );
+      expect((await call(learner, url, "DELETE", { key: own.key })).status).toBe(404);
+    });
+
+    it("管理者は公開オフでも参加時刻以降の共有を一覧し、隠す・戻す操作を監査する", async () => {
+      await seedProgress();
+      fixture.sqlite.exec(`
+        update task_progress set passed_at = 200;
+        update group_members set joined_at = 50 where group_id = 'shared';
+        update group_members set joined_at = 120
+          where group_id = 'shared' and profile_id = 'profile-me';
+      `);
+      await insertReflection("moderate", {
+        submittedAt: new Date(120),
+        explanation: "監査に残さない本文",
+      });
+      await insertReflection("before-joining", {
+        studentId: "profile-peer-a",
+        submittedAt: new Date(49),
+      });
+      await insertReflection("non-member", { studentId: "profile-outside" });
+      await getDb(env)
+        .insert(sections)
+        .values({ id: "unshared-unit", stageId: "stage-basic", title: "Unshared unit" });
+      fixture.sqlite.exec(
+        "update tasks set section_id = 'unshared-unit' where id = 'task-inactive'",
+      );
+      await insertReflection("not-in-group", {
+        taskId: "task-inactive",
+        submittedAt: new Date(130),
+      });
+      await insertReflection("blank", { explanation: "", submittedAt: new Date(130) });
+      await insertReflection("private", { shareReflection: false, submittedAt: new Date(130) });
+      for (let i = 0; i < 30; i++) {
+        await insertReflection(`peer-${String(i).padStart(2, "0")}`, {
+          studentId: "profile-peer-a",
+          taskId: "task-two",
+          verdict: "resubmit",
+        });
+      }
+      const url = `${ADMIN}/shared/reflections`;
+      const patch = "/api/admin/submissions/moderate/reflection";
+      expect((await call(learner, url)).status).toBe(403);
+      expect((await call(learner, patch, "PATCH", { hidden: true })).status).toBe(403);
+      expect((await call(admin, patch, "PATCH", { hidden: "true" })).status).toBe(400);
+      for (const id of ["missing", "private", "blank"]) {
+        const url = `/api/admin/submissions/${id}/reflection`;
+        expect((await call(admin, url, "PATCH", { hidden: true })).status).toBe(404);
+      }
+      const result = await call(admin, url);
+      expect(result.status).toBe(200);
+      expect(result.headers.get("cache-control")).toBe("no-store");
+      const first = await json<GroupReflections>(result);
+      expect(first.reflections).toHaveLength(30);
+      expect(first.reflections[0]).toEqual({
+        submissionId: "moderate",
+        name: "Zoe",
+        avatarUrl: null,
+        stageTitle: "Intro",
+        taskTitle: "task-one",
+        submittedAt: 120,
+        reflection: "監査に残さない本文",
+        hidden: false,
+      });
+      expect(first.reflections[1]).toMatchObject({
+        submissionId: "peer-29",
+        name: "Amy",
+        avatarUrl: GOOGLE_AVATAR,
+      });
+      expect(first.nextCursor).toBeTruthy();
+      const next = await call(admin, `${url}?cursor=${first.nextCursor}`);
+      expect(await json<GroupReflections>(next)).toMatchObject({
+        reflections: [{ submissionId: "peer-00" }],
+        nextCursor: null,
+      });
+
+      shareTimeline();
+      const peerPass = (await readTimeline()).events.find(
+        (event) =>
+          event.kind === "task_pass" &&
+          event.member?.name === "Amy" &&
+          event.task?.id === "task-one",
+      );
+      expect(peerPass).toMatchObject({ reflection: null });
+      const ownPass = async () =>
+        (await readTimeline()).events.find(
+          (event) => event.member?.isMe && event.kind === "task_pass",
+        )?.reflection;
+      expect(await ownPass()).toBe("監査に残さない本文");
+      expect((await call(admin, patch, "PATCH", { hidden: true })).status).toBe(200);
+      expect(await ownPass()).toBeNull();
+      expect((await json<GroupReflections>(await call(admin, url))).reflections[0]?.hidden).toBe(
+        true,
+      );
+      const hidden = fixture.sqlite.prepare(
+        "select reflection_hidden_at, reflection_hidden_by from submissions where id = 'moderate'",
+      );
+      expect(hidden.get()).toEqual({
+        reflection_hidden_at: expect.any(Number),
+        reflection_hidden_by: "profile-admin",
+      });
+      expect((await call(admin, patch, "PATCH", { hidden: false })).status).toBe(200);
+      expect(await ownPass()).toBe("監査に残さない本文");
+      expect(hidden.get()).toEqual({ reflection_hidden_at: null, reflection_hidden_by: null });
+      expect(
+        fixture.sqlite
+          .prepare("select action, target_id, metadata from audit_logs order by rowid")
+          .all(),
+      ).toEqual([
+        { action: "reflection_hide", target_id: "moderate", metadata: "{}" },
+        { action: "reflection_unhide", target_id: "moderate", metadata: "{}" },
+      ]);
+    });
+
+    it("監査ログを書けないと振り返りの表示設定も更新しない", async () => {
+      await seedProgress();
+      await insertReflection("moderate");
+      fixture.sqlite.exec(`
+        create trigger reject_reflection_audit before insert on audit_logs
+        when new.action = 'reflection_hide'
+        begin select raise(abort, 'audit insert failed'); end;
+      `);
+      const url = "/api/admin/submissions/moderate/reflection";
+      expect((await call(admin, url, "PATCH", { hidden: true })).status).toBe(500);
+      expect(
+        fixture.sqlite
+          .prepare(
+            "select reflection_hidden_at, reflection_hidden_by from submissions where id = 'moderate'",
+          )
+          .get(),
+      ).toEqual({ reflection_hidden_at: null, reflection_hidden_by: null });
+    });
+
+    it("グループに残ったメンバーが管理者に変わると共有された振り返りの一覧から外れる", async () => {
+      await seedProgress();
+      await insertReflection("learner");
+      await insertReflection("promoted", {
+        studentId: "profile-peer-a",
+        submittedAt: new Date(101),
+      });
+      const url = `${ADMIN}/shared/reflections`;
+      const before = await json<GroupReflections>(await call(admin, url));
+      expect(before.reflections.map((row) => row.submissionId)).toEqual(["promoted", "learner"]);
+
+      fixture.sqlite.exec("update profiles set role = 'admin' where id = 'profile-peer-a'");
+
+      const after = await json<GroupReflections>(await call(admin, url));
+      expect(after.reflections.map((row) => row.submissionId)).toEqual(["learner"]);
+    });
+
+    it("参加後の通常の節目だけを出し、見えないステージは日本時間の日付ごとにまとめる", async () => {
+      shareTimeline();
+      await seedProgress();
+      const boundary = Date.parse("2026-11-27T15:00:00Z");
+      const db = getDb(env);
+      fixture.sqlite.exec(`
+        update stages set title = 'Confidential stage' where id = 'stage-b';
+        update profiles set hide_group_activity = 1 where id = 'profile-peer-b';
+        update group_members set joined_at = ${boundary - 10}
+          where group_id = 'shared' and profile_id = 'profile-peer-a';
+        update enrollments set status = 'expired', completed_at = null, enrolled_at = ${boundary}
+          where user_id = 'profile-me';
+        update task_progress set passed_at = ${boundary};
+        update task_progress set status = 'passed'
+          where user_id = 'profile-me' and task_id = 'task-two';
+      `);
+      await db.insert(submissions).values({
+        studentId: "profile-me",
+        taskId: "task-two",
+        stageTitle: "Intro",
+        assignmentTitle: "task-two",
+        code: "",
+        status: "passed",
+        verdict: "pass",
+        reviewSource: "manual",
+      });
+      await db.insert(enrollments).values([
+        {
+          userId: "profile-peer-a",
+          stageId: "stage-a",
+          enrolledAt: new Date(boundary - 11),
+          completedAt: new Date(boundary),
+        },
+        {
+          userId: "profile-peer-a",
+          stageId: "stage-b",
+          enrolledAt: new Date(boundary - 1),
+          completedAt: new Date(boundary + 1),
+        },
+        { userId: "profile-peer-a", stageId: "stage-z", enrolledAt: new Date(boundary) },
+        { userId: "profile-peer-a", stageId: "stage-basic", enrolledAt: new Date(boundary) },
+        { userId: "profile-peer-b", stageId: "stage-a", enrolledAt: new Date(boundary) },
+        { userId: "profile-disabled", stageId: "stage-a", enrolledAt: new Date(boundary) },
+        { userId: "profile-admin", stageId: "stage-a", enrolledAt: new Date(boundary) },
+      ]);
+      await db
+        .insert(sections)
+        .values({ id: "hidden-unit", stageId: "stage-b", title: "Hidden unit" });
+      await db.insert(tasks).values({
+        id: "hidden-task",
+        sectionId: "hidden-unit",
+        title: "Confidential task",
+        kind: "practice",
+        pattern: "example",
+        estimatedMinutes: 5,
+        order: 1,
+        contentHash: "current",
+        definition: "{}",
+        bundle: "{}",
+      });
+      await db.insert(taskProgress).values({
+        userId: "profile-peer-a",
+        taskId: "hidden-task",
+        status: "passed",
+        contentHash: "current",
+        passedAt: new Date(boundary),
+      });
+
+      const { events, nextCursor } = await readTimeline();
+      expect(nextCursor).toBeNull();
+      expect(
+        events.map(({ kind, task, member, date }) => [kind, task?.id, member?.name, date]),
+      ).toEqual([
+        ["ahead", undefined, "Amy", "2026-11-28"],
+        ["stage_clear", undefined, "Amy", "2026-11-28"],
+        ["stage_start", undefined, "Zoe", "2026-11-28"],
+        ["task_pass", "task-one", "Zoe", "2026-11-28"],
+        ["task_pass", "task-one", "Amy", "2026-11-28"],
+        ["task_pass", "task-two", "Amy", "2026-11-28"],
+        ["ahead", undefined, "Amy", "2026-11-27"],
+      ]);
+      expect(events.filter((event) => event.kind === "ahead")).toEqual(
+        ["2026-11-28", "2026-11-27"].map((date) => ({
+          key: expect.stringMatching(new RegExp(`^ahead:[a-f0-9]{24}:${date}$`)),
+          kind: "ahead",
+          goal: null,
+          date,
+          member: { name: "Amy", avatarUrl: GOOGLE_AVATAR, isMe: false },
+          stage: null,
+          task: null,
+          reflection: null,
+          reactions: [],
+        })),
+      );
+      expect(JSON.stringify(events)).not.toMatch(
+        /profile-|@example\.test|stage-b|hidden-task|Confidential|Hidden draft|task-inactive|task-variant|Secret display name/,
+      );
+    });
+
+    it("同時刻が複数ページをまたいでも、古い節目まで重複や欠落なく返す", async () => {
+      shareTimeline();
+      await seedStages();
+      const at = Date.parse("2026-11-28T00:00:00Z");
+      const older = Date.parse("2001-01-01T00:00:00Z");
+      addRoster();
+      fixture.sqlite.exec(`
+        insert into enrollments (id, tenant_id, user_id, stage_id, enrolled_at)
+        select id, 'ses', id, 'stage-a', case when id = 'roster-061' then ${older} else ${at} end
+        from profiles where id between 'roster-001' and 'roster-061';
+      `);
+      const first = await readTimeline();
+      expect(first.events).toHaveLength(30);
+      expect(first.nextCursor).toMatch(/^[A-Za-z0-9_-]+$/);
+      const second = await readTimeline(`?cursor=${first.nextCursor}`);
+      expect(second.events).toHaveLength(30);
+      const third = await readTimeline(`?cursor=${second.nextCursor}`);
+      expect(third.events).toHaveLength(1);
+      expect(third.events[0]?.date).toBe("2001-01-01");
+      expect(third.nextCursor).toBeNull();
+      const events = [...first.events, ...second.events, ...third.events];
+      expect(new Set(events.map((event) => event.key)).size).toBe(61);
+      expect(events.map((event) => event.member?.name)).toEqual(
+        Array.from({ length: 61 }, (_, i) => `Roster ${String(i + 1).padStart(3, "0")}`),
+      );
+      for (const cursor of ["", "%%%INVALID"]) {
+        expect((await call(learner, `${path}?cursor=${encodeURIComponent(cursor)}`)).status).toBe(
+          400,
+        );
+      }
+      const valid = { at: 1, kind: "stage_start", ref: "stage-a", memberRow: 1 };
+      expect((await call(learner, `${path}?cursor=${encodePosition(valid)}`)).status).toBe(200);
+      for (const position of [
+        { at: 1, count: 1 },
+        { at: 1, kind: "stage_start", ref: "stage-a", count: 1 },
+        { ...valid, count: 1 },
+        { ...valid, unexpected: true },
+        { ...valid, kind: "unknown" },
+        { ...valid, ref: "" },
+        { ...valid, memberRow: 0 },
+        { ...valid, memberRow: 1.5 },
+        null,
+      ]) {
+        const res = await call(learner, `${path}?cursor=${encodePosition(position)}`);
+        expect(res.status, JSON.stringify(position)).toBe(400);
+      }
+    });
+
+    it("同時刻・同じ種類と対象の節目を 30 件取得したあと、そのうち 1 件が消えても残りの 2 件を返す", async () => {
+      shareTimeline();
+      await seedStages();
+      addRoster();
+      const at = Date.parse("2026-11-28T00:00:00Z");
+      fixture.sqlite.exec(`
+        insert into enrollments (id, tenant_id, user_id, stage_id, enrolled_at)
+        select id, 'ses', id, 'stage-a', ${at}
+        from profiles where id between 'roster-001' and 'roster-032';
+      `);
+      const first = await readTimeline();
+      expect(first.events).toHaveLength(30);
+      expect(first.events.at(-1)?.member?.name).toBe("Roster 030");
+      expect(first.nextCursor).toBeTruthy();
+
+      fixture.sqlite.exec("update profiles set hide_group_activity = 1 where id = 'roster-030'");
+      const next = await readTimeline(`?cursor=${first.nextCursor}`);
+      expect(next.events.map((event) => event.member?.name)).toEqual(["Roster 031", "Roster 032"]);
+      expect(next.nextCursor).toBeNull();
+    });
+
+    it("取得済みの別の種類・対象の節目が非表示になっても、同時刻の続きが欠けない", async () => {
+      shareTimeline();
+      await seedProgress();
+      addRoster();
+      const at = Date.parse("2026-11-28T00:00:00Z");
+      fixture.sqlite.exec(`
+        update enrollments set enrolled_at = ${at} where stage_id = 'stage-a';
+        delete from enrollments where stage_id <> 'stage-a';
+        update task_progress set passed_at = null;
+        update task_progress set passed_at = ${at}
+          where user_id = 'profile-me' and task_id = 'task-one';
+        insert into task_progress (user_id, task_id, status, content_hash, passed_at, updated_at)
+        select id, 'task-two', 'passed', 'current', ${at}, ${at}
+        from profiles where id between 'roster-001' and 'roster-032';
+      `);
+      const first = await readTimeline();
+      expect(first.events.slice(0, 2).map(({ kind, task }) => [kind, task?.id])).toEqual([
+        ["stage_start", undefined],
+        ["task_pass", "task-one"],
+      ]);
+      expect(first.nextCursor).toBeTruthy();
+      const cursor = atob(first.nextCursor?.replaceAll("-", "+").replaceAll("_", "/") ?? "");
+      const member = fixture.sqlite
+        .prepare("select rowid memberRow from group_members where group_id = ? and profile_id = ?")
+        .get("shared", "roster-028");
+      expect(JSON.parse(cursor)).toEqual({
+        at,
+        kind: "task_pass",
+        ref: "task-two",
+        memberRow: member?.memberRow,
+      });
+
+      fixture.sqlite.exec("update profiles set hide_group_activity = 1 where id = 'profile-me'");
+      const next = await readTimeline(`?cursor=${first.nextCursor}`);
+      expect(next.events.map((event) => event.member?.name)).toEqual([
+        "Roster 029",
+        "Roster 030",
+        "Roster 031",
+        "Roster 032",
+      ]);
+      expect(next.nextCursor).toBeNull();
+    });
+
+    it("一覧にある他の受講者の節目だけに押せる", async () => {
+      shareTimeline();
+      await seedStages();
+      await getDb(env)
+        .insert(enrollments)
+        .values([
+          { userId: "profile-me", stageId: "stage-a" },
+          { userId: "profile-peer-a", stageId: "stage-b" },
+        ]);
+      const { events } = await readTimeline();
+      const own = events.find((event) => event.member?.isMe);
+      const ahead = events.find((event) => event.kind === "ahead");
+      if (!own || !ahead) throw new Error("Expected own start and peer ahead");
+      const handle = ahead.key.split(":")[1];
+      expect((await stamp(ahead.key, "👎")).status).toBe(400);
+      expect((await stamp(own.key, "👏")).status).toBe(400);
+      for (const key of [
+        `stage_start:${handle}:stage-b`,
+        `task_pass:${handle}:missing`,
+        "invalid",
+      ]) {
+        expect((await stamp(key, "👏")).status).toBe(404);
+      }
+      expect((await stamp(ahead.key, "👏")).status).toBe(200);
+      fixture.sqlite.exec(
+        "update profiles set hide_group_activity = 1 where id = 'profile-peer-a'",
+      );
+      expect((await stamp(ahead.key, "👏")).status).toBe(404);
+    });
+
+    it("スタンプの上限・冪等性・集計・取り消しを扱う", async () => {
+      shareTimeline();
+      await seedStages();
+      fixture.sqlite.exec(`
+        update group_members set peer_name = 'Mina'
+          where group_id = 'shared' and profile_id = 'profile-peer-b';
+        update profiles set avatar_url = '${GOOGLE_AVATAR}' where id = 'profile-me';
+      `);
+      await getDb(env).insert(enrollments).values({ userId: "profile-peer-a", stageId: "stage-a" });
+      const event = (await readTimeline()).events[0];
+      if (!event) throw new Error("Expected peer start");
+      const readReactions = async (res: Response) => {
+        expect(res.status).toBe(200);
+        return (await json<Pick<GroupTimelineEvent, "reactions">>(res)).reactions;
+      };
+      const zoe = { name: "Zoe", avatarUrl: GOOGLE_AVATAR };
+      const mina = { name: "Mina", avatarUrl: null };
+      expect(await readReactions(await stamp(event.key, "👏"))).toEqual([
+        { emoji: "👏", count: 1, reactors: [zoe], mine: true },
+      ]);
+      expect(await readReactions(await stamp(event.key, "👏"))).toHaveLength(1);
+      const peerToken = await signAccessToken(SECRET, "profile-peer-b", "peer-b@example.test");
+      expect(await readReactions(await stamp(event.key, "👏", peerToken))).toEqual([
+        { emoji: "👏", count: 2, reactors: [zoe, mina], mine: true },
+      ]);
+      for (const emoji of GROUP_REACTION_EMOJIS.slice(1, 10)) {
+        expect((await stamp(event.key, emoji)).status).toBe(200);
+      }
+      expect((await stamp(event.key, "👏")).status).toBe(200);
+      expect((await stamp(event.key, GROUP_REACTION_EMOJIS[10])).status).toBe(409);
+      const reactions = (await readTimeline()).events[0]?.reactions;
+      expect(reactions?.map((reaction) => reaction.emoji)).toEqual(
+        GROUP_REACTION_EMOJIS.slice(0, 10),
+      );
+      expect(reactions?.[0]).toEqual({ emoji: "👏", count: 2, reactors: [zoe, mina], mine: true });
+
+      const removed = await readReactions(
+        await call(learner, reactionPath, "DELETE", { key: event.key, emoji: "👏" }),
+      );
+      expect(removed[0]).toEqual({ emoji: "👏", count: 1, reactors: [mina], mine: false });
+      const query = new URLSearchParams({ key: event.key, emoji: "👏" });
+      expect((await call(peerToken, `${reactionPath}?${query}`, "DELETE")).status).toBe(200);
+      expect((await readTimeline()).events[0]?.reactions).toHaveLength(9);
+      const concurrent = await Promise.all(
+        GROUP_REACTION_EMOJIS.slice(10, 12).map((emoji) => stamp(event.key, emoji)),
+      );
+      expect(concurrent.map((res) => res.status).sort()).toEqual([200, 409]);
+      expect((await stamp(event.key, "👏", peerToken)).status).toBe(200);
+      fixture.sqlite.exec(
+        "delete from group_members where group_id = 'shared' and profile_id = 'profile-peer-b'",
+      );
+      expect(
+        (await readTimeline()).events[0]?.reactions.some((reaction) => reaction.emoji === "👏"),
+      ).toBe(false);
+    });
+
+    it.each([false, true])(
+      "集計前にスタンプが外れても追加は成功する (押し済み: %s)",
+      async (existing) => {
+        shareTimeline();
+        await seedStages();
+        await getDb(env)
+          .insert(enrollments)
+          .values({ userId: "profile-peer-a", stageId: "stage-a" });
+        const event = (await readTimeline()).events[0];
+        if (!event) throw new Error("Expected peer start");
+        if (existing) expect((await stamp(event.key, "👏")).status).toBe(200);
+
+        const prepare = fixture.binding.prepare;
+        let removed = 0;
+        const spy = vi.spyOn(fixture.binding, "prepare").mockImplementation((query) => {
+          if (query.includes("select r.kind, r.ref, r.target_profile_id profileId")) {
+            removed = Number(
+              fixture.sqlite
+                .prepare("delete from group_activity_reactions where emoji = ?")
+                .run("👏").changes,
+            );
+          }
+          return prepare(query);
+        });
+        try {
+          const res = await stamp(event.key, "👏");
+          expect(removed).toBe(1);
+          expect(res.status).toBe(200);
+          expect(await res.json()).toEqual({ reactions: [] });
+        } finally {
+          spy.mockRestore();
+        }
+      },
+    );
+  });
+
   it("管理 API の全操作を管理者に限定する", async () => {
     for (const [method, suffix] of [
       ["GET", ""],
@@ -566,6 +1628,29 @@ describe("グループ API (実 SQLite)", () => {
       200,
     );
     expect((await call(learner, `${LEARNER}/shared/peers`)).status).toBe(404);
+    expect((await call(admin, `${ADMIN}/shared`, "PATCH", { shareActivity: "true" })).status).toBe(
+      400,
+    );
+    expect((await call(admin, `${ADMIN}/shared`, "PATCH", { shareActivity: true })).status).toBe(
+      200,
+    );
+    expect(await (await call(admin, `${ADMIN}/shared`)).json()).toMatchObject({
+      group: { shareProgress: false, shareActivity: true },
+    });
+    expect((await call(learner, `${LEARNER}/shared/timeline`)).status).toBe(200);
+    expect((await call(learner, `${LEARNER}/shared/peers`)).status).toBe(404);
+    expect(
+      (
+        await call(integration, INTEGRATION, "PUT", {
+          name: "Renamed by partner",
+          shareActivity: false,
+          shareProgress: true,
+        })
+      ).status,
+    ).toBe(200);
+    expect(await (await call(admin, `${ADMIN}/shared`)).json()).toMatchObject({
+      group: { name: "Renamed by partner", shareProgress: false, shareActivity: true },
+    });
     const path = `${ADMIN}/shared/members/profile-me`;
     expect((await call(admin, path, "PATCH", { peerName: " " })).status).toBe(400);
     expect((await call(admin, path, "PATCH", { peerName: "a".repeat(51) })).status).toBe(400);
@@ -590,6 +1675,11 @@ describe("グループ API (実 SQLite)", () => {
         .all(),
     );
     expect(audit).toContain("group_update");
+    const updates = fixture.sqlite
+      .prepare("select metadata from audit_logs where action = 'group_update'")
+      .all()
+      .map((row) => JSON.parse(String(row.metadata)));
+    expect(updates).toContainEqual({ renamed: false, shareActivity: true });
     expect(audit).toContain("group_peer_name_update");
     expect(audit).not.toMatch(/Chosen name|@example\.test/);
   });
@@ -620,6 +1710,7 @@ describe("グループ API (実 SQLite)", () => {
       memberCount: 4,
       stageCount: 3,
       shareProgress: true,
+      shareActivity: false,
       updatedAt: new Date(1).toISOString(),
     };
     expect(await filtered.json()).toEqual({ groups: [expected] });
@@ -629,6 +1720,7 @@ describe("グループ API (実 SQLite)", () => {
     expect(result.members).toContainEqual({
       id: "profile-peer-a",
       displayName: "Secret display name",
+      avatarUrl: GOOGLE_AVATAR,
       email: "peer-a@example.test",
       peerName: "Amy",
       externalId: "external-other",
@@ -817,7 +1909,7 @@ describe("グループ API (実 SQLite)", () => {
     expect(audit).not.toContain("Evidence text");
   });
 
-  it("管理者の進捗は公開オフでも連携 API と同じ形で、ステージとカーソルを共有する", async () => {
+  it("管理者の進捗は公開オフでもアバターを返し、連携 API とステージとカーソルを共有する", async () => {
     await seedProgress();
     addRoster();
     expect((await call(admin, `${ADMIN}/shared`, "PATCH", { shareProgress: false })).status).toBe(
@@ -828,19 +1920,26 @@ describe("グループ API (実 SQLite)", () => {
     const partner = await call(integration, `${INTEGRATION}/progress${query}`);
     expect(staff.status).toBe(200);
     expect(partner.status).toBe(200);
-    const page = await json<{
-      members: { stages: { slug: string }[] }[];
-      next: string;
-      hasMore: boolean;
-    }>(partner);
-    expect(await staff.json()).toEqual(page);
+    const withAvatars = (page: IntegrationProgress): AdminGroupProgress => ({
+      ...page,
+      members: page.members.map((member) => ({
+        ...member,
+        avatarUrl: member.id === "profile-peer-a" ? GOOGLE_AVATAR : null,
+      })),
+    });
+    const page = await json<IntegrationProgress>(partner);
+    expect(page.members.every((member) => !("avatarUrl" in member))).toBe(true);
+    expect(await staff.json()).toEqual(withAvatars(page));
     expect(page.hasMore).toBe(true);
     expect(page.members).toHaveLength(200);
     expect(page.members[0]?.stages.map((stage) => stage.slug)).toEqual(["extra-parent"]);
-    const cursor = `&cursor=${encodeURIComponent(page.next)}`;
+    expect(page.next).not.toBeNull();
+    const cursor = `&cursor=${encodeURIComponent(page.next ?? "")}`;
     const staffNext = await call(admin, `${ADMIN}/shared/progress${query}${cursor}`);
     const partnerNext = await call(integration, `${INTEGRATION}/progress${query}${cursor}`);
     expect(staffNext.status).toBe(200);
-    expect(await staffNext.json()).toEqual(await partnerNext.json());
+    expect(await staffNext.json()).toEqual(
+      withAvatars(await json<IntegrationProgress>(partnerNext)),
+    );
   });
 });

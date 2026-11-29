@@ -1,3 +1,4 @@
+import { Notice } from "@/components/common/Notice";
 import { useFirstSteps } from "@/hooks/useFirstSteps";
 import { FirstStepsCard } from "@/components/learner/FirstStepsCard";
 import { useCallback, useEffect, useState } from "react";
@@ -201,7 +202,7 @@ function DiagnosisForm({ userId, onChanged }: { userId: string; onChanged: () =>
 }
 
 /** 課題ごとの支援の記録 (#38)。受講者が自分の課題一覧で見るものと同じ内容。 */
-function TaskSupportPanel({ userId }: { userId: string }) {
+export function TaskSupportPanel({ userId }: { userId: string }) {
   const [records, setRecords] = useState<TaskSupportRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -219,6 +220,8 @@ function TaskSupportPanel({ userId }: { userId: string }) {
       });
     return () => controller.abort();
   }, [userId]);
+  if (error) return <Notice role="alert">{error}</Notice>;
+
   return (
     <details>
       <summary className="cursor-pointer text-sm font-semibold">課題ごとの支援の記録</summary>
@@ -226,11 +229,7 @@ function TaskSupportPanel({ userId }: { userId: string }) {
         ヒント・解答例・解説を開いた記録、提出に添えた支援、管理者への相談、人のレビュー、手元の確認の回数を表示します。
         支援を受けて合格した課題には「支援付き」と表示します。
       </p>
-      {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      ) : !records ? (
+      {!records ? (
         <p className="text-sm text-ink-3 mt-2">読み込んでいます</p>
       ) : records.length === 0 ? (
         <p className="text-sm text-ink-3 mt-2">まだ記録がありません</p>

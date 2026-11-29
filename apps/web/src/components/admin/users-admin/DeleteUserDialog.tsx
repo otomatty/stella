@@ -24,13 +24,13 @@ const DELETE_USER_DESCRIPTION =
   "提出のファイルは 24 時間以内に消えます。";
 
 interface DeleteUserDialogProps {
-  profile: AdminProfileRow | null;
+  profile: Pick<AdminProfileRow, "id" | "email" | "display_name"> | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onDeleted: (userId: string) => Promise<void> | void;
 }
 
-/** 一覧に出ているメールと、入力をサーバーと同じ規則で比べる。空のメールは一致させない。 */
+/** ユーザーのメールと、入力をサーバーと同じ規則で比べる。空のメールは一致させない。 */
 function emailsMatch(input: string, email: string | null): boolean {
   const expected = (email ?? "").trim().toLowerCase();
   if (!expected) return false;

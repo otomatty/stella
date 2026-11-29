@@ -1,16 +1,23 @@
 /**
- * スキルツリーのカタログ掲載範囲 (`stages.audience` + `effective_stage_grants`)。
+ * スキルツリーのカタログ掲載範囲 (`stages.audience` + `effective_stage_access`)。
  *
- * `catalog` = 全受講者のカタログ候補。`granted` = 割当がある受講者だけ。
- * 評価器の前でフィルタする — DEV_MODE でも未割り当ての専用星は出さない。
+ * `catalog` = 全受講者のカタログ候補。`granted` = 閲覧権限がある受講者だけ。
+ * 評価器の前でフィルタする — DEV_MODE でも閲覧権限のない専用星は出さない。
  */
 
 import { and, eq, inArray } from "drizzle-orm";
+import { RETIRED_STAGES } from "@stella/shared/curriculum/retired-stages";
 import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
 import { isIslandWithoutRequirements } from "@stella/shared/skill-map/islands";
 
 import type { Db } from "../db/client.js";
-import { enrollments, effectiveStageGrants, stages } from "../db/schema.js";
+import { enrollments, effectiveStageAccess, stages } from "../db/schema.js";
+
+const retiredStageKeys = new Set(RETIRED_STAGES.map((row) => `${row.tenantId}\0${row.slug}`));
+
+export function isRetiredStage({ tenantId, slug }: { tenantId: string; slug: string }): boolean {
+  return retiredStageKeys.has(`${tenantId}\0${slug}`);
+}
 
 export type StageAudience = "catalog" | "granted";
 
@@ -45,18 +52,18 @@ export function hasNoIslandPrerequisites(row: {
   );
 }
 
-/** caller に割り当てられた `audience = granted` ステージ id。 */
+/** caller に閲覧権限のある `audience = granted` ステージ id。 */
 export async function loadGrantedStageIds(db: Db, profileId: string): Promise<Set<string>> {
   const rows = await db
-    .select({ stageId: effectiveStageGrants.stageId })
-    .from(effectiveStageGrants)
-    .where(eq(effectiveStageGrants.profileId, profileId));
+    .select({ stageId: effectiveStageAccess.stageId })
+    .from(effectiveStageAccess)
+    .where(eq(effectiveStageAccess.profileId, profileId));
   return new Set(rows.map((r) => r.stageId));
 }
 
 /**
  * 受講者が専用星のメタデータ (題名・修了条件など) を見てよいか。
- * 割当がある、または読める enrollment があるときだけ true。
+ * 閲覧権限がある、または読める enrollment があるときだけ true。
  * staff は呼び出し側でこの判定をスキップする。
  */
 export function isGrantedStageVisibleToLearner(
@@ -71,14 +78,14 @@ export async function learnerCanSeeGrantedStage(
   userId: string,
   stageId: string,
 ): Promise<boolean> {
-  const grantRows = await db
-    .select({ stageId: effectiveStageGrants.stageId })
-    .from(effectiveStageGrants)
+  const accessRows = await db
+    .select({ stageId: effectiveStageAccess.stageId })
+    .from(effectiveStageAccess)
     .where(
-      and(eq(effectiveStageGrants.profileId, userId), eq(effectiveStageGrants.stageId, stageId)),
+      and(eq(effectiveStageAccess.profileId, userId), eq(effectiveStageAccess.stageId, stageId)),
     )
     .limit(1);
-  if (grantRows[0]) return true;
+  if (accessRows[0]) return true;
   const enrolled = await db
     .select({ id: enrollments.id })
     .from(enrollments)
@@ -102,15 +109,15 @@ export interface AudienceStageRow {
 }
 
 /**
- * `audience = granted` は grant がある行だけ残す。`catalog` は従来どおり全員。
+ * `audience = granted` は閲覧権限がある行だけ残す。`catalog` は従来どおり全員。
  */
 export function filterStagesByAudience<T extends AudienceStageRow>(
   rows: T[],
-  grantedStageIds: Set<string>,
+  accessibleStageIds: Set<string>,
 ): T[] {
   return rows.filter((row) => {
     if (isCatalogAudience(row.audience)) return true;
-    return grantedStageIds.has(row.id);
+    return accessibleStageIds.has(row.id);
   });
 }
 

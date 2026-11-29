@@ -39,6 +39,7 @@ import {
   lessons,
   quizAttempts,
   sections,
+  effectiveStageAccess,
   effectiveStageGrants,
   stages,
   studyActivity,
@@ -191,6 +192,8 @@ export function wantsDevReveal(c: {
 export interface SkillMapLoadOptions {
   /** 島の表示条件を無視して全ステージを返す (開発モード)。 */
   showAllIslands?: boolean;
+  /** 購入・自動公開の可否を調べるときに、候補を 1 つだけ仮に加える。 */
+  additionalStageId?: string;
 }
 
 export interface SkillMapSource {
@@ -221,6 +224,29 @@ export async function loadSkillMapSource(
   caller: Caller,
   opts?: SkillMapLoadOptions,
 ): Promise<SkillMapSource> {
+  const { stagesFor, ...source } = await loadSkillMapInputs(db, caller);
+  const { clearedStageIds, unlockedStageIds } = source;
+  const enrolledStageIds = await loadEnrolledStageIds(db, caller);
+  const mapStages = stagesFor(opts);
+
+  const active = await resolveActiveStage(
+    db,
+    caller,
+    clearedStageIds,
+    enrolledStageIds,
+    selectableActiveStages(mapStages, clearedStageIds, unlockedStageIds, enrolledStageIds),
+  );
+
+  return {
+    stages: mapStages,
+    ...source,
+    enrolledStageIds,
+    ...(active.stageId ? { activeStageId: active.stageId, activeStageSource: active.source } : {}),
+  };
+}
+
+/** 同じ学習状況で候補を 1 つずつ加えて評価できるよう、D1 の入力をまとめて読む。 */
+export async function loadSkillMapInputs(db: Db, caller: Caller) {
   const stageRows = await db
     .select({
       id: stages.id,
@@ -238,56 +264,50 @@ export async function loadSkillMapSource(
     .where(eq(stages.status, "published"));
 
   // 公開外の Extra に受講登録が残っていても、通常の道の集約には混ぜない。
-  const grantRows = await db
-    .select({ stageId: effectiveStageGrants.stageId })
-    .from(effectiveStageGrants)
-    .innerJoin(stages, eq(stages.id, effectiveStageGrants.stageId))
-    .where(and(eq(effectiveStageGrants.profileId, caller.id), eq(stages.audience, "granted")));
-  const grantedStageIds = new Set(grantRows.map((row) => row.stageId));
-  const audienceRows = filterStagesByAudience(stageRows, grantedStageIds);
-
-  const clearedStageIds = await loadClearedStageIds(db, caller);
-  const enrolledStageIds = await loadEnrolledStageIds(db, caller);
-  const unlockedStageIds = await loadUnlockedStageIds(db, caller);
-
-  // 島 (資格 / Python / DevOps / 案件 / C# / 開発ラボG) は表示条件を満たすまで存在ごと返さない。ここ (評価器入力の
-  // 組み立て口) で落とすので、スキルマップ・開始・発見教材のどの API も
-  // 同じ星を同じ条件で伏せる — 経路ごとに緩みが生まれない。
-  // 開発モード (`showAllIslands`) だけは素通しにして、島の中身を作りながら確かめられるようにする。
-  const islandRows = opts?.showAllIslands
-    ? audienceRows
-    : filterIslandStages(audienceRows, clearedStageIds);
-  const visibleRows = dropOrphanGrantedStages(islandRows);
-
-  const mapStages: SkillMapStage[] = visibleRows.map((row) => ({
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    category: row.category ?? "",
-    prerequisites: parsePrerequisites(row.prerequisites),
-    ...(row.parent ? { parent: row.parent } : {}),
-    ...(row.canDo ? { canDo: row.canDo } : {}),
-    ...(row.theme ? { theme: row.theme } : {}),
-    ...(row.iconPath ? { iconPath: row.iconPath } : {}),
-    ...(row.audience === "granted" ? { audience: "granted" as const } : {}),
-  }));
-
-  const active = await resolveActiveStage(
-    db,
-    caller,
-    clearedStageIds,
-    enrolledStageIds,
-    selectableActiveStages(mapStages, clearedStageIds, unlockedStageIds, enrolledStageIds),
+  const accessRows = await db
+    .select({ stageId: effectiveStageAccess.stageId, source: effectiveStageAccess.source })
+    .from(effectiveStageAccess)
+    .innerJoin(stages, eq(stages.id, effectiveStageAccess.stageId))
+    .where(and(eq(effectiveStageAccess.profileId, caller.id), eq(stages.audience, "granted")));
+  const accessibleStageIds = new Set(accessRows.map((row) => row.stageId));
+  const guidedStageIds = new Set(
+    accessRows
+      .filter((row) => row.source === "grant" || row.source === "group")
+      .map((row) => row.stageId),
   );
 
-  return {
-    stages: mapStages,
-    guidedStageIds: grantedStageIds,
-    clearedStageIds,
-    enrolledStageIds,
-    unlockedStageIds,
-    ...(active.stageId ? { activeStageId: active.stageId, activeStageSource: active.source } : {}),
-  };
+  const clearedStageIds = await loadClearedStageIds(db, caller);
+  const unlockedStageIds = await loadUnlockedStageIds(db, caller);
+
+  function stagesFor(opts?: SkillMapLoadOptions): SkillMapStage[] {
+    const stageIds = opts?.additionalStageId
+      ? new Set(accessibleStageIds).add(opts.additionalStageId)
+      : accessibleStageIds;
+    const audienceRows = filterStagesByAudience(stageRows, stageIds);
+    // 島 (資格 / Python / DevOps / 案件 / C# / 開発ラボG) は表示条件を満たすまで存在ごと返さない。ここ (評価器入力の
+    // 組み立て口) で落とすので、スキルマップ・開始・発見教材のどの API も
+    // 同じ星を同じ条件で伏せる — 経路ごとに緩みが生まれない。
+    // 開発モード (`showAllIslands`) だけは素通しにして、島の中身を作りながら確かめられるようにする。
+    const islandRows = opts?.showAllIslands
+      ? audienceRows
+      : filterIslandStages(audienceRows, clearedStageIds);
+    const visibleRows = dropOrphanGrantedStages(islandRows);
+
+    return visibleRows.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      category: row.category ?? "",
+      prerequisites: parsePrerequisites(row.prerequisites),
+      ...(row.parent ? { parent: row.parent } : {}),
+      ...(row.canDo ? { canDo: row.canDo } : {}),
+      ...(row.theme ? { theme: row.theme } : {}),
+      ...(row.iconPath ? { iconPath: row.iconPath } : {}),
+      ...(row.audience === "granted" ? { audience: "granted" as const } : {}),
+    }));
+  }
+
+  return { stagesFor, guidedStageIds, clearedStageIds, unlockedStageIds };
 }
 
 /**
@@ -679,40 +699,76 @@ export interface SkillProfileCounts {
 }
 
 /** XP の材料 (完了レッスン数 / 合格クイズ数 / クリアステージ数)。 */
-export async function loadSkillProfileCounts(db: Db, caller: Caller): Promise<SkillProfileCounts> {
-  // 問題のレッスンは提出が正本。lesson_progress に写しが残っていても、ここでは数えない。
-  // 通常のレッスンは DB で数え、問題のレッスンは提出から一意な件数だけを足す。
-  const [lessonCount] = await db
-    .select({ n: count() })
-    .from(lessonProgress)
-    .leftJoin(lessons, eq(lessons.id, lessonProgress.lessonId))
-    .where(
-      and(
-        eq(lessonProgress.userId, caller.id),
-        eq(lessonProgress.completed, true),
-        isNull(lessons.problemId),
-        sql`not ${isProblemTaskOverviewLesson(sql`lesson_progress.lesson_id`)}`,
-      ),
-    );
-  const problemLessonIds = new Set(
-    (await loadCompletedProblemSteps(db, [caller.id])).map((step) => step.lessonId),
+export async function loadSkillProfileCountsByUser(
+  db: Db,
+  userIds: readonly string[],
+  completedProblemSteps?: readonly { userId: string; lessonId: string }[],
+): Promise<Map<string, SkillProfileCounts>> {
+  const ids = [...new Set(userIds)];
+  const byUser = new Map<string, SkillProfileCounts>(
+    ids.map((id) => [id, { completedLessons: 0, passedQuizzes: 0, clearedStages: 0 }]),
   );
-  const passedOverviews = await loadPassedOverviewLessons(db, [caller.id], undefined, {
-    excludeManualOnly: true,
-  });
-  const completedLessons =
-    Number(lessonCount?.n ?? 0) + problemLessonIds.size + passedOverviews.length;
-  // クイズは「合格した設問セットの数」。同じクイズに何度合格しても 1 回ぶん。
-  const quizRows = await db
-    .select({ n: countDistinct(quizAttempts.quizId) })
-    .from(quizAttempts)
-    .where(and(eq(quizAttempts.userId, caller.id), eq(quizAttempts.passed, true)));
-  const clearedStageIds = await loadClearedStageIds(db, caller);
-  return {
-    completedLessons,
-    passedQuizzes: Number(quizRows[0]?.n ?? 0),
-    clearedStages: clearedStageIds.size,
-  };
+  if (ids.length === 0) return byUser;
+
+  const [problemSteps, passedOverviews, clearedByUser] = await Promise.all([
+    completedProblemSteps ?? loadCompletedProblemSteps(db, ids),
+    loadPassedOverviewLessons(db, ids, undefined, { excludeManualOnly: true }),
+    loadClearedStageIdsByUser(db, ids),
+  ]);
+  for (const [id, counts] of byUser) counts.clearedStages = clearedByUser.get(id)?.size ?? 0;
+
+  // 問題のレッスンは提出が正本。通常レッスンの集計では写しを除く。
+  const problemLessons = new Map<string, Set<string>>();
+  for (const step of problemSteps) {
+    const lessons = problemLessons.get(step.userId) ?? new Set<string>();
+    lessons.add(step.lessonId);
+    problemLessons.set(step.userId, lessons);
+  }
+  for (const [id, lessons] of problemLessons) {
+    const entry = byUser.get(id);
+    if (entry) entry.completedLessons += lessons.size;
+  }
+  for (const overview of passedOverviews) {
+    const entry = byUser.get(overview.userId);
+    if (entry) entry.completedLessons++;
+  }
+
+  for (const users of chunk(ids, CLEARED_USER_IDS_PER_QUERY)) {
+    const [lessonRows, quizRows] = await Promise.all([
+      db
+        .select({ userId: lessonProgress.userId, n: count() })
+        .from(lessonProgress)
+        .leftJoin(lessons, eq(lessons.id, lessonProgress.lessonId))
+        .where(
+          and(
+            inArray(lessonProgress.userId, users),
+            eq(lessonProgress.completed, true),
+            isNull(lessons.problemId),
+            sql`not ${isProblemTaskOverviewLesson(sql`lesson_progress.lesson_id`)}`,
+          ),
+        )
+        .groupBy(lessonProgress.userId),
+      db
+        .select({ userId: quizAttempts.userId, n: countDistinct(quizAttempts.quizId) })
+        .from(quizAttempts)
+        .where(and(inArray(quizAttempts.userId, users), eq(quizAttempts.passed, true)))
+        .groupBy(quizAttempts.userId),
+    ]);
+    for (const row of lessonRows) {
+      const entry = byUser.get(row.userId);
+      if (entry) entry.completedLessons += row.n;
+    }
+    for (const row of quizRows) {
+      const entry = byUser.get(row.userId);
+      if (entry) entry.passedQuizzes = row.n;
+    }
+  }
+  return byUser;
+}
+
+export async function loadSkillProfileCounts(db: Db, caller: Caller): Promise<SkillProfileCounts> {
+  const byUser = await loadSkillProfileCountsByUser(db, [caller.id]);
+  return byUser.get(caller.id) ?? { completedLessons: 0, passedQuizzes: 0, clearedStages: 0 };
 }
 
 /** ストリーク要約のための日別ログ (既存の `/api/study-activity/mine` と同じ読み方)。 */

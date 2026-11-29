@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { Stage, Role } from "@/data/types";
 import type { ProfileRole } from "@stella/shared/cms/types";
+import type { useStageOffers } from "@/hooks/useStageOffers";
 import type { MyGroups } from "@/hooks/useMyGroups";
 import type { Profile } from "@/lib/auth";
 
@@ -20,6 +21,7 @@ export interface AppShellValue {
   currentUserId: string | null;
   backendEnabled: boolean;
   myGroups: MyGroups;
+  stageOffers: ReturnType<typeof useStageOffers>;
   /** 添削対象を控える (直後の setPage('review') が参照する)。 */
   onOpenReview: (id: string) => void;
   studentName: string;

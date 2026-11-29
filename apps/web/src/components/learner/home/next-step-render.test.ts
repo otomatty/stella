@@ -186,6 +186,7 @@ describe("NextStep choose card", () => {
   it("一覧は Basic と Extra に分ける", () => {
     const markup = card(["html", "js", "aws"]);
     expect(markup).toContain("3 件");
+    expect(markup).toContain("追加で学べるステージです。");
     expect(markup.indexOf("Basic")).toBeLessThan(markup.indexOf("JavaScriptの値と制御"));
     expect(markup.indexOf("Extra")).toBeLessThan(markup.indexOf("AWS Cloud Practitioner 入門"));
     expect(markup.indexOf("JavaScriptの値と制御")).toBeLessThan(markup.indexOf("Extra"));

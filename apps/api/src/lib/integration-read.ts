@@ -1,3 +1,4 @@
+import type { AdminGroupProgress } from "@stella/shared/groups/types";
 import { sql, type SQL } from "drizzle-orm";
 import type {
   IntegrationProgress,
@@ -6,6 +7,7 @@ import type {
 } from "@stella/shared/integrations/types";
 import type { Db } from "../db/client.js";
 import { lastLearningDate } from "./last-learning-date.js";
+import { googleAvatarUrl } from "./auth-users.js";
 import { ApiError } from "./authz.js";
 import {
   loadProblemRevisionHashes,
@@ -167,11 +169,23 @@ const liveProblemCandidate = sql`r.user_id,r.task_id,r.problem_id problemId,r.co
   r.rowid resultRowId,r.updated_at resultUpdatedAt,r.sha256 resultSha256,
   ${problemCodeBytes(sql`r.source='tests' and r.content_hash<>t.content_hash and coalesce(tp.status,'') not in ('passed','ai-passed')`)} codeBytes`;
 
+type GroupProgressQuery = { stage?: string; at?: string; cursor?: string };
+
+export function readGroupProgress(
+  db: Db,
+  groupId: string,
+  query: GroupProgressQuery & { includeAvatars: true },
+): Promise<AdminGroupProgress>;
+export function readGroupProgress(
+  db: Db,
+  groupId: string,
+  query: GroupProgressQuery,
+): Promise<IntegrationProgress>;
 /** 各集計クエリで同じメンバーページとグループのステージを結合する。 */
 export async function readGroupProgress(
   db: Db,
   groupId: string,
-  query: { stage?: string; at?: string; cursor?: string },
+  query: GroupProgressQuery & { includeAvatars?: true },
 ): Promise<IntegrationProgress> {
   const at = parseIntegrationAt(query.at);
   let after = "";
@@ -197,8 +211,12 @@ export async function readGroupProgress(
     display_name: string;
     external_id: string | null;
     last_active: string;
+    avatar_url?: string | null;
   }>(
-    sql`select p.*, ${at === null ? lastLearningDate(sql`p.id`) : sql`null`} last_active from (${page}) p`,
+    sql`select p.*, ${at === null ? lastLearningDate(sql`p.id`) : sql`null`} last_active
+      ${query.includeAvatars ? sql`, profile.avatar_url` : sql``}
+      from (${page}) p
+      ${query.includeAvatars ? sql`join profiles profile on profile.id = p.id order by p.id` : sql``}`,
   );
   const stageRows = await db.all<{ id: string; slug: string }>(sql`${scope} order by s.slug,s.id`);
   const historicalPasses = sql`with history as (
@@ -339,6 +357,7 @@ export async function readGroupProgress(
       externalId: member.external_id,
       email: member.email,
       displayName: member.display_name,
+      ...(query.includeAvatars ? { avatarUrl: googleAvatarUrl(member.avatar_url) } : {}),
       ...(at === null ? { lastActiveDate: member.last_active || null } : {}),
       stages: stageRows.map((stage) => {
         const e = enrolled.find((r) => r.user_id === member.id && r.stage_id === stage.id);

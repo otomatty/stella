@@ -19,6 +19,7 @@ const LABELS = {
   group_delete: "グループの削除",
   group_members_update: "グループの所属を変更",
   group_peer_name_update: "グループ内の呼び名を変更",
+  group_weekly_goal: "グループの週次目標を変更",
   group_stages_replace: "グループのステージ設定を変更",
   // 認証
   login: "ログイン",
@@ -35,6 +36,9 @@ const LABELS = {
   stage_unpublish: "ステージ非公開",
   stage_status_change: "ステージ状態変更",
   stage_delete: "ステージ削除",
+  stage_purchase: "ステージをポイントと交換",
+  stage_offer_update: "ステージの提供方法を更新",
+  stage_offer_delete: "ステージの提供を終了",
   lesson_comment_delete: "動画コメントの削除",
   // 受講登録 (#20)
   //
@@ -52,6 +56,8 @@ const LABELS = {
   enrollment_preset_update: "割当プリセットの更新",
   enrollment_preset_delete: "割当プリセットの削除",
   // 課題・提出
+  reflection_hide: "共有された振り返りを隠す",
+  reflection_unhide: "共有された振り返りを表示に戻す",
   task_manual_complete: "課題・問題を手で済みにする",
   task_manual_revoke: "課題・問題の手で済みを取り消す",
   // 修了証 (#26)

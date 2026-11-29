@@ -41,7 +41,6 @@
  */
 
 import { Hono } from "hono";
-import { RETIRED_STAGES } from "@stella/shared/curriculum/retired-stages";
 import { isDiscoveryVisible } from "@stella/shared/discovery/types";
 import { appearancePrerequisitesOf, appearancesOf } from "@stella/shared/skill-map/appearances";
 import { dropIslandsUnknownToClient } from "@stella/shared/skill-map/islands";
@@ -58,7 +57,7 @@ import type {
   SkillMapVisibility,
 } from "@stella/shared/skill-map/evaluate";
 import { computeFocusBonus } from "@stella/shared/skill-map/focus";
-import { computeXp, levelProgress } from "@stella/shared/skill-map/xp";
+import { computeXp } from "@stella/shared/skill-map/xp";
 import {
   addStudyDays,
   computeStreaks,
@@ -73,6 +72,8 @@ import {
   loadPassedDiscoveryCount,
   loadPassedDiscoveryIds,
 } from "../lib/discovery-data.js";
+import { isRetiredStage } from "../lib/stage-audience.js";
+import { acquireAutoStageOffers } from "../lib/stage-offers.js";
 import { autoCompleteEligibleStages } from "../lib/stage-auto-complete.js";
 import {
   SKILL_MAP_TIERS_PARAM,
@@ -89,6 +90,7 @@ import {
   wantsDevReveal,
 } from "../lib/skill-map-data.js";
 import type { SkillMapSource, StaffSkillMapStageRow } from "../lib/skill-map-data.js";
+import { skillProfileView, STREAK_LOOKBACK_DAYS } from "../lib/skill-profile.js";
 import { loadStageContentSummaries } from "../lib/stage-content-summary.js";
 import type { StageContentSummary } from "../lib/stage-content-summary.js";
 import type { Env } from "../env.js";
@@ -109,9 +111,6 @@ export function evaluateSkillMapFor(source: SkillMapSource) {
     ...(source.unlockedStageIds ? { unlockedStageIds: source.unlockedStageIds } : {}),
   });
 }
-
-/** ストリーク算出のために遡る日数 (`/api/study-activity/mine` と同じ)。 */
-const STREAK_LOOKBACK_DAYS = 365;
 
 /**
  * 集中ボーナスの連続日数を数えるために遡る日数。
@@ -348,6 +347,7 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
     // 埋めたぶんは応答の `cleared_stages` に載せ、画面がクリアの通知とシェル側の
     // 受講ステージ一覧の取り直しに使う。
     const clearedStages = await autoCompleteEligibleStages(db, caller, caller.id, clientIp(c));
+    await acquireAutoStageOffers(db, caller);
     const loaded = await loadSkillMapSource(db, caller, { showAllIslands: revealDev });
     const source = {
       ...loaded,
@@ -710,15 +710,9 @@ skillMapRoute.get("/api/skill-map/icons", async (c) => {
   }
 });
 
-/**
- * 退役ステージ (`tenant_id` + slug)。教材から消えた行で、管理盤面にも出さない。
- * CMS が別テナントで同じ slug を作った行はここには当たらない。
- */
-const RETIRED_STAGE_KEYS = new Set(RETIRED_STAGES.map((row) => `${row.tenantId}\0${row.slug}`));
-
 /** 応答に載せるステージ。公開状態は問わず、退役だけ落とす。 */
 function visibleStaffRows(rows: readonly StaffSkillMapStageRow[]): StaffSkillMapStageRow[] {
-  return rows.filter((row) => !RETIRED_STAGE_KEYS.has(`${row.tenantId}\0${row.slug}`));
+  return rows.filter((row) => !isRetiredStage(row));
 }
 
 /** ステージ管理の盤面の星。受講者の `SkillMapStagePayload` に管理用の項目を足す。 */
@@ -940,38 +934,13 @@ skillMapRoute.get("/api/skill-profile/mine", async (c) => {
     // 同じ教材を何度合格しても 1 回ぶん。
     const passedDiscoveries = await loadPassedDiscoveryCount(db, caller);
     const xp = computeXp({ ...counts, passedDiscoveries });
-    const progress = levelProgress(xp.total);
 
     const today = toStudyDate(new Date());
     const days = await loadStudyDays(db, caller, addStudyDays(today, -(STREAK_LOOKBACK_DAYS - 1)));
     const streaks = computeStreaks(days, today);
 
     return c.json({
-      skill_profile: {
-        xp: {
-          total: xp.total,
-          completed_lessons: xp.completedLessons,
-          passed_quizzes: xp.passedQuizzes,
-          cleared_stages: xp.clearedStages,
-          passed_discoveries: xp.passedDiscoveries,
-          from_lessons: xp.fromLessons,
-          from_quizzes: xp.fromQuizzes,
-          from_stages: xp.fromStages,
-          from_discoveries: xp.fromDiscoveries,
-        },
-        level: {
-          level: progress.level,
-          xp_into_level: progress.xpIntoLevel,
-          xp_to_next_level: progress.xpToNextLevel,
-          next_level_at: progress.nextLevelAt,
-        },
-        streak: {
-          current: streaks.current,
-          longest: streaks.longest,
-          today,
-        },
-        generated_at: new Date().toISOString(),
-      },
+      skill_profile: skillProfileView(xp, { ...streaks, today }),
     });
   } catch (err) {
     return errorResponse(c, err);
