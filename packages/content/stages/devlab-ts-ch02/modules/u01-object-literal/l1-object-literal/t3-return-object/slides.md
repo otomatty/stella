@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-functions-function-declaration]
 id: 1-1-3
 title: オブジェクトを作って返す
 takeaway: "オブジェクトを返す関数は、戻り値の型にオブジェクトの型を書きます。"
