@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m6-agents@8",
-  "contentHash": "d44a90ef568e2488d6df39eb2e5f8046e11fac98d8d401922ce9199490635738",
+  "unitId": "claude-developer-foundations/m6-agents@9",
+  "contentHash": "f7b134e37460731e0a2e3ec0be3a16ad5221848b25509bb17361f706fdcd6697",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -192,19 +192,21 @@
     },
     {
       "contentId": "tasks/q01-router/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-anthropic-effective-agents-20261031"],
       "usedFor": "教材独自の課題。分類の結果をそろえて種類ごとのモデル・指示で答えさせ、当てはまらない分類を決めた行き先へ回すルーティングの受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-chain-with-gate/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-anthropic-effective-agents-20261031"],
       "usedFor": "教材独自の課題。段の出力をゲートで確かめ、条件を満たさなければ次の段へ進まず、回数を決めてやり直すプロンプトの連鎖の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l4-runtime-and-limits/t1-stop-conditions/slides.md",
@@ -434,6 +436,7 @@
     },
     {
       "contentId": "tasks/q03-stop-conditions/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-stop-reasons-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",

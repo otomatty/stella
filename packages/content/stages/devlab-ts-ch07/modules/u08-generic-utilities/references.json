@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u08-generic-utilities@2",
-  "contentHash": "60d82b83c20c50b3e9eea516a715989bda823998257fdef67953188e586283d7",
+  "unitId": "devlab-ts-ch07/u08-generic-utilities@3",
+  "contentHash": "0a327952a766286e7090da0b5fa725fee76f34ddb2c7e1f4f23203bd275a694c",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q08/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-generics",
         "SRC-typescriptbook-generics-type-variables",

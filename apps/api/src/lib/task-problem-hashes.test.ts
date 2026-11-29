@@ -4,7 +4,11 @@ import { getDb } from "../db/client.js";
 import { sections, stages, taskRevisions, tasks, tenants } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
-import { loadProblemRevisionHashes, parseHashes } from "./task-problem-hashes.js";
+import {
+  countableProblemResults,
+  loadProblemRevisionHashes,
+  parseHashes,
+} from "./task-problem-hashes.js";
 
 const TASK = "stage/unit/calc";
 const CURRENT = "c".repeat(64);
@@ -12,12 +16,16 @@ const OLD = "b".repeat(64);
 const KEPT = "a".repeat(64);
 
 describe("parseHashes", () => {
-  it("版 2 は全項目が 64 桁のときだけ使い、1 つでも壊れていたら捨てる", () => {
+  it("版 3 は全項目が 64 桁のときだけ使い、1 つでも壊れていたら捨てる", () => {
     expect(
-      parseHashes(JSON.stringify({ version: 2, hashes: { q1: "broken", q2: KEPT } })),
+      parseHashes(JSON.stringify({ version: 3, hashes: { q1: "broken", q2: KEPT } })),
     ).toBeUndefined();
-    expect(parseHashes(JSON.stringify({ version: 2, hashes: { q1: "broken" } }))).toBeUndefined();
-    expect(parseHashes(JSON.stringify({ version: 2, hashes: { q1: KEPT } }))).toEqual({ q1: KEPT });
+    expect(parseHashes(JSON.stringify({ version: 3, hashes: { q1: "broken" } }))).toBeUndefined();
+    expect(parseHashes(JSON.stringify({ version: 3, hashes: { q1: KEPT } }))).toEqual({ q1: KEPT });
+  });
+
+  it("版 2 は全項目が有効でも計算し直す", () => {
+    expect(parseHashes(JSON.stringify({ version: 2, hashes: { q1: KEPT } }))).toBeUndefined();
   });
 });
 
@@ -26,7 +34,16 @@ describe("loadProblemRevisionHashes", () => {
 
   afterEach(() => database?.sqlite.close());
 
-  async function seed(stored: string) {
+  async function seed(
+    stored: string,
+    {
+      oldFiles = {},
+      currentFiles = {},
+    }: {
+      oldFiles?: Record<string, string>;
+      currentFiles?: Record<string, string>;
+    } = {},
+  ) {
     database = sqliteD1();
     const db = getDb({ DB: database.binding } as Env);
     const problems = [{ id: "q1", title: "問1" }];
@@ -49,7 +66,10 @@ describe("loadProblemRevisionHashes", () => {
       problems,
       skills: { assesses: [] },
     });
-    const bundle = (hash: string) => JSON.stringify({ manifest, contentHash: hash, files });
+    const currentBundleFiles = { ...files, ...currentFiles };
+    const bundle = (hash: string, bundleFiles: Record<string, string>) =>
+      JSON.stringify({ manifest, contentHash: hash, files: bundleFiles });
+    const currentHashes = await problemFingerprints(manifest, currentBundleFiles);
     await db.batch([
       db.insert(tenants).values({ id: "ses", name: "テスト" }),
       db.insert(stages).values({
@@ -71,26 +91,26 @@ describe("loadProblemRevisionHashes", () => {
         order: 0,
         contentHash: CURRENT,
         definition,
-        bundle: bundle(CURRENT),
+        bundle: bundle(CURRENT, currentBundleFiles),
       }),
       db.insert(taskRevisions).values([
         {
           taskId: TASK,
           contentHash: CURRENT,
           definition,
-          bundle: bundle(CURRENT),
-          problemHashes: encodeProblemHashes({ q1: KEPT }),
+          bundle: bundle(CURRENT, currentBundleFiles),
+          problemHashes: encodeProblemHashes(currentHashes),
         },
         {
           taskId: TASK,
           contentHash: OLD,
           definition,
-          bundle: bundle(OLD),
+          bundle: bundle(OLD, { ...files, ...oldFiles }),
           problemHashes: stored,
         },
       ]),
     ]);
-    return { db, manifest, files };
+    return { db, manifest, files, currentHashes };
   }
 
   async function stored(db: ReturnType<typeof getDb>) {
@@ -98,9 +118,9 @@ describe("loadProblemRevisionHashes", () => {
     return rows.find((row) => row.contentHash === OLD)?.problemHashes;
   }
 
-  it("不正な項目だけの版 2 は配布一式から計算し直して書き戻す", async () => {
+  it("不正な項目だけの版 3 は配布一式から計算し直して書き戻す", async () => {
     const { db, manifest, files } = await seed(
-      JSON.stringify({ version: 2, hashes: { q1: "broken" } }),
+      JSON.stringify({ version: 3, hashes: { q1: "broken" } }),
     );
     const before = await stored(db);
     const cache = await loadProblemRevisionHashes(db, [
@@ -108,23 +128,55 @@ describe("loadProblemRevisionHashes", () => {
     ]);
     const expected = await problemFingerprints(manifest, files);
     expect(cache.get(TASK)?.get(OLD)?.hashes).toEqual(expected);
-    expect(JSON.parse((await stored(db)) ?? "null")).toEqual({ version: 2, hashes: expected });
+    expect(JSON.parse((await stored(db)) ?? "null")).toEqual({ version: 3, hashes: expected });
     expect(await stored(db)).not.toBe(before);
   });
 
-  it("有効と不正が混ざった版 2 も計算し直して書き戻す", async () => {
+  it("有効と不正が混ざった版 3 も計算し直して書き戻す", async () => {
     const { db, manifest, files } = await seed(
-      JSON.stringify({ version: 2, hashes: { q1: "broken", q2: KEPT } }),
+      JSON.stringify({ version: 3, hashes: { q1: "broken", q2: KEPT } }),
     );
     const cache = await loadProblemRevisionHashes(db, [
       { taskId: TASK, currentHash: CURRENT, rows: [{ contentHash: OLD }] },
     ]);
     const expected = await problemFingerprints(manifest, files);
     expect(cache.get(TASK)?.get(OLD)?.hashes).toEqual(expected);
-    expect(JSON.parse((await stored(db)) ?? "null")).toEqual({ version: 2, hashes: expected });
+    expect(JSON.parse((await stored(db)) ?? "null")).toEqual({ version: 3, hashes: expected });
   });
 
-  it("すべて有効な版 2 はそのまま使い、書き戻さない", async () => {
+  it("道具だけが変わった課題では版 2 の指紋を更新し、前の提出を数える", async () => {
+    const { db, currentHashes } = await seed(JSON.stringify({ version: 2, hashes: { q1: KEPT } }), {
+      oldFiles: {
+        "package.json": btoa('{"devDependencies":{"eslint":"9.0.0","vitest":"4.0.0"}}'),
+        "package-lock.json": btoa("old lockfile"),
+        "eslint.config.js": btoa("old config"),
+      },
+      currentFiles: {
+        "package.json": btoa('{"devDependencies":{"oxlint":"1.0.0","vitest":"4.0.0"}}'),
+        "package-lock.json": btoa("new lockfile"),
+        ".oxlintrc.json": btoa("new config"),
+      },
+    });
+    const rows = [
+      {
+        problemId: "q1",
+        contentHash: OLD,
+        source: "tests" as const,
+        path: "src/q1.ts",
+        code: "export const value = 1;",
+      },
+    ];
+    const cache = await loadProblemRevisionHashes(db, [
+      { taskId: TASK, currentHash: CURRENT, rows },
+    ]);
+    expect(countableProblemResults(rows, CURRENT, false, cache.get(TASK))).toEqual(rows);
+    expect(JSON.parse((await stored(db)) ?? "null")).toEqual({
+      version: 3,
+      hashes: currentHashes,
+    });
+  });
+
+  it("すべて有効な版 3 はそのまま使い、書き戻さない", async () => {
     const saved = encodeProblemHashes({ q1: KEPT });
     const { db } = await seed(saved);
     const seen: { definition: string | null; bundle: string | null; content_hash: string }[] = [];

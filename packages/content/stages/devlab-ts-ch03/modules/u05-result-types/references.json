@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u05-result-types@2",
-  "contentHash": "c7d169da399512008f58577bb731abf7e94535ad20c12ee122eea38feb519f95",
+  "unitId": "devlab-ts-ch03/u05-result-types@3",
+  "contentHash": "9b92c97f6317fd41d98a3d4af3b368d1c1f46be524f215993e3701536d1035fb",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q05/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-discriminated-union"],
       "usedFor": "教材独自の課題。サバイバルTypeScript のユニオン型とそのほかの型の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

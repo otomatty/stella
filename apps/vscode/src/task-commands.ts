@@ -67,6 +67,11 @@ import {
   updateTaskReadmeCheck,
 } from "./task-panel.js";
 import {
+  holdTaskPreparation,
+  registerTaskPreparation,
+  waitForTaskPreparation,
+} from "./task-prepare.js";
+import {
   chooseProblem,
   nextUnsubmittedProblem,
   prepareProblemSubmission,
@@ -295,21 +300,37 @@ async function confirmUnsaved(
 async function runWithProgress<T>(
   output: vscode.OutputChannel,
   title: string,
+  root: string,
   work: (
     signal: AbortSignal,
     log: (text: string) => void,
     onProgress: (event: RunProgress) => void,
   ) => Promise<T>,
 ): Promise<T | undefined> {
-  output.clear();
-  output.appendLine(`[${new Date().toLocaleString()}] ${title}`);
   const controller = new AbortController();
+  const release = holdTaskPreparation(root);
   activeRun = controller;
   try {
     return await vscode.window.withProgress(
       { location: vscode.ProgressLocation.Notification, title, cancellable: true },
       async (progress, token) => {
         token.onCancellationRequested(() => controller.abort());
+        const waiting = waitForTaskPreparation(root, controller.signal);
+        if (waiting) {
+          progress.report({ message: "依存パッケージを準備しています" });
+          await waiting;
+          if (
+            controller.signal.aborted ||
+            !vscode.workspace.isTrusted ||
+            !vscode.workspace.getWorkspaceFolder(vscode.Uri.file(root))
+          ) {
+            notify("cancelled", output);
+            return;
+          }
+        } else {
+          output.clear();
+        }
+        output.appendLine(`[${new Date().toLocaleString()}] ${title}`);
         let check = emptyCheckProgress();
         return work(
           controller.signal,
@@ -331,6 +352,7 @@ async function runWithProgress<T>(
     output.appendLine(message);
     void vscode.window.showErrorMessage(`確認を実行できませんでした: ${message}`);
   } finally {
+    release();
     if (activeRun === controller) activeRun = undefined;
   }
 }
@@ -510,8 +532,9 @@ async function checkTask(
     ci = await askCiRun(root, manifest);
     if (!ci) return;
   }
-  const title = options.forSubmission ? "提出の前に確認しています" : "課題を確認しています";
-  return runWithProgress(output, `${title}: ${manifest.title}`, async (signal, log, onProgress) => {
+  const action = options.forSubmission ? "提出の前に確認しています" : "課題を確認しています";
+  const title = `${action}: ${manifest.title}`;
+  return runWithProgress(output, title, root, async (signal, log, onProgress) => {
     // 配布記録が壊れていても手元の確認は続ける (提出時の prepareTaskSubmission で改めて検証する)。
     const receipt = await readDistribution(root).catch((error: unknown) => {
       output.appendLine(
@@ -674,7 +697,7 @@ async function diagnoseCommand(output: vscode.OutputChannel): Promise<void> {
     };
     const cwd = root ?? workspaceRoots()[0] ?? homedir();
     const title = RUNNERS["env-diagnose"].label;
-    await runWithProgress(output, title, async (signal, log, onProgress) => {
+    await runWithProgress(output, title, cwd, async (signal, log, onProgress) => {
       const result = await runTask({
         root: cwd,
         manifest,
@@ -1353,6 +1376,7 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
   registerTaskState(context, auth);
   registerSubmissionForms(context);
   const output = vscode.window.createOutputChannel("STELLA 実行ログ");
+  registerTaskPreparation(context, output);
   context.subscriptions.push(
     output,
     onDidStartTaskCheck(({ root, title, target, note }) => {

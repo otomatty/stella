@@ -227,7 +227,7 @@ describe("seed の書き込み行数", () => {
         );
         expect(fingerprints["q01-01-add-tax"]).toMatch(/^[0-9a-f]{64}$/);
         expect(JSON.parse(destination.problem_hashes)).toEqual({
-          version: 2,
+          version: 3,
           hashes: fingerprints,
         });
         db.prepare("delete from tasks where id = ?").run(to);

@@ -324,38 +324,19 @@ export function sameTaskRoot(
   );
 }
 
-export async function runTask(options: RunTaskOptions): Promise<RunResult> {
+type PrepareTaskOptions = Pick<
+  RunTaskOptions,
+  "root" | "manifest" | "signal" | "log" | "platform" | "env" | "toolchain"
+>;
+
+async function createStepContext(
+  options: PrepareTaskOptions & Pick<RunTaskOptions, "ci">,
+  problem?: StepContext["problem"],
+): Promise<StepContext> {
   const { manifest } = options;
   const platform = options.platform ?? process.platform;
   const root = normalizeTaskRoot(options.root, platform);
   const env = childEnv(options.env ?? process.env);
-  const log = options.log ?? (() => undefined);
-  const startedAt = (options.now ?? (() => new Date()))();
-  const selected = resolveRunProblem(manifest, options.problem);
-  if (!selected.ok) {
-    return {
-      schemaVersion: 1,
-      taskId: manifest.id,
-      runner: manifest.runner,
-      outcome: "error",
-      startedAt: startedAt.toISOString(),
-      durationMs: Date.now() - startedAt.getTime(),
-      platform,
-      toolVersions: {},
-      steps: [
-        {
-          id: "files",
-          label: "問題の指定",
-          status: "error",
-          summary: selected.summary,
-          durationMs: 0,
-        },
-      ],
-      files: [],
-      protected: [],
-      manifestSha256: options.manifestSha256,
-    };
-  }
   const runner = RUNNERS[manifest.runner];
 
   const toolchain = options.toolchain
@@ -375,7 +356,7 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
   ): Promise<ProcessOutcome> =>
     runProcess(
       { ...spec, env: spec.env ?? env },
-      { signal: options.signal, onOutput: log, platform },
+      { signal: options.signal, onOutput: options.log, platform },
     );
 
   const toolVersions: StepContext["toolVersions"] = {};
@@ -389,16 +370,7 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     if (out.exitCode === 0 && out.stdout.trim()) toolVersions.node = out.stdout.trim();
   }
 
-  let submitFiles: string[] = [];
-  if (manifest.submit.files.length > 0) {
-    try {
-      submitFiles = matchPatterns(await listFiles(root), manifest.submit.files).files;
-    } catch {
-      // 一覧の失敗は最後の「提出するファイルの確認」で報告する。
-    }
-  }
-
-  const ctx: StepContext = {
+  return {
     root,
     manifest,
     platform,
@@ -406,27 +378,21 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     node: toolchain.node,
     npm: toolchain.npm,
     dotnet: toolchain.dotnet,
-    submitFiles,
-    ...(selected.problem ? { problem: selected.problem } : {}),
+    submitFiles: [],
+    ...(problem ? { problem } : {}),
     toolVersions,
     ...(options.ci ? { ci: options.ci } : {}),
     outputs: {},
     exec,
   };
+}
 
-  const report = (event: RunProgress): void => {
-    try {
-      options.onProgress?.(event.type === "step-finish" ? structuredClone(event) : event);
-    } catch {
-      // 表示の例外で課題の確認を止めない。
-    }
-  };
-  const plan = buildPlan(manifest);
-  const hasFilesStep = manifest.submit.files.length > 0 || manifest.protected.length > 0;
-  const plannedSteps = plan.map(({ id, label }) => ({ id, label }));
-  if (hasFilesStep) plannedSteps.push({ ...FILES_STEP });
-  report({ type: "plan", steps: plannedSteps });
-
+async function executePlan(
+  plan: readonly StepDefinition[],
+  ctx: StepContext,
+  { log = () => undefined, signal }: Pick<RunTaskOptions, "log" | "signal">,
+  report: (event: RunProgress) => void = () => undefined,
+): Promise<RunStepResult[]> {
   const steps: RunStepResult[] = [];
   const finishStep = (step: RunStepResult): void => {
     const index = steps.length;
@@ -435,7 +401,7 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
   };
   let stopReason: string | null = null;
   for (const step of plan) {
-    if (stopReason === null && options.signal?.aborted) stopReason = "中断したため省略しました";
+    if (stopReason === null && signal?.aborted) stopReason = "中断したため省略しました";
     if (stopReason !== null) {
       finishStep({
         id: step.id,
@@ -475,19 +441,86 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     finishStep({ id: step.id, label: step.label, durationMs: Date.now() - started, ...outcome });
     log(`  → ${outcome.summary}\n`);
     if (outcome.status === "error") {
-      stopReason = options.signal?.aborted
+      stopReason = signal?.aborted
         ? "中断したため省略しました"
         : "前の手順が環境の問題で止まったため省略しました";
     }
   }
 
+  return steps;
+}
+
+/** 依存の準備だけを行い、確認の結果は保存しない。 */
+export async function prepareTaskDependencies(
+  options: PrepareTaskOptions,
+): Promise<RunStepResult[]> {
+  const plan = buildPlan(options.manifest).filter(({ id }) => id === "deps" || id === "browsers");
+  if (plan.length === 0 || options.signal?.aborted) return [];
+  return executePlan(plan, await createStepContext(options), options);
+}
+
+export async function runTask(options: RunTaskOptions): Promise<RunResult> {
+  const { manifest } = options;
+  const platform = options.platform ?? process.platform;
+  const root = normalizeTaskRoot(options.root, platform);
+  const startedAt = (options.now ?? (() => new Date()))();
+  const selected = resolveRunProblem(manifest, options.problem);
+  if (!selected.ok) {
+    return {
+      schemaVersion: 1,
+      taskId: manifest.id,
+      runner: manifest.runner,
+      outcome: "error",
+      startedAt: startedAt.toISOString(),
+      durationMs: Date.now() - startedAt.getTime(),
+      platform,
+      toolVersions: {},
+      steps: [
+        {
+          id: "files",
+          label: "問題の指定",
+          status: "error",
+          summary: selected.summary,
+          durationMs: 0,
+        },
+      ],
+      files: [],
+      protected: [],
+      manifestSha256: options.manifestSha256,
+    };
+  }
+  const ctx = await createStepContext(options, selected.problem);
+  if (manifest.submit.files.length > 0) {
+    try {
+      ctx.submitFiles = matchPatterns(await listFiles(root), manifest.submit.files).files;
+    } catch {
+      // 一覧の失敗は最後の「提出するファイルの確認」で報告する。
+    }
+  }
+
+  const report = (event: RunProgress): void => {
+    try {
+      options.onProgress?.(event.type === "step-finish" ? structuredClone(event) : event);
+    } catch {
+      // 表示の例外で課題の確認を止めない。
+    }
+  };
+  const plan = buildPlan(manifest);
+  const hasFilesStep = manifest.submit.files.length > 0 || manifest.protected.length > 0;
+  const plannedSteps = plan.map(({ id, label }) => ({ id, label }));
+  if (hasFilesStep) plannedSteps.push({ ...FILES_STEP });
+  report({ type: "plan", steps: plannedSteps });
+
+  const steps = await executePlan(plan, ctx, options, report);
   let files: HashedFile[] = [];
   let protectedFiles: HashedFile[] = [];
   let imported: HashedFile[] = [];
   if (hasFilesStep && !options.signal?.aborted) {
     report({ type: "step-start", index: steps.length });
     const collected = await collectFiles(root, manifest, selected.problem?.source);
-    finishStep(collected.step);
+    const index = steps.length;
+    steps.push(collected.step);
+    report({ type: "step-finish", index, step: collected.step });
     files = collected.files;
     protectedFiles = collected.protected;
     imported = collected.imported;
@@ -501,7 +534,7 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     startedAt: startedAt.toISOString(),
     durationMs: Date.now() - startedAt.getTime(),
     platform,
-    toolVersions,
+    toolVersions: ctx.toolVersions,
     steps,
     files,
     protected: protectedFiles,

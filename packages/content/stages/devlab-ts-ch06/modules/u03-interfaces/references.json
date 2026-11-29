@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u03-interfaces@2",
-  "contentHash": "1f9137deadeef6991e07755fc481b06f6abf4c2716ad441746b20f92b7c50133",
+  "unitId": "devlab-ts-ch06/u03-interfaces@3",
+  "contentHash": "c4f92a6e5c9456a3986cb458e896a95c3a285b67c630f81c378c1f093bcb5c43",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q03/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
         "SRC-typescriptbook-object-oriented-interface-interface-inheritance",

@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u06-tuples@2",
-  "contentHash": "ed57c201cec9bb3aca15241cc51d3d28df2b0c1bc2494ede4c933a13b6836792",
+  "unitId": "devlab-ts-ch02/u06-tuples@3",
+  "contentHash": "2d23ed1e3ae2fb1c17a76313740f18f1a80c73cdbb230c040be8adb0e3b8a5de",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q06/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-tuple",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"

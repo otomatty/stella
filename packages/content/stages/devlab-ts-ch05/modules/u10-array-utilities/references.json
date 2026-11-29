@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u10-array-utilities@2",
-  "contentHash": "8b18ac105c1c79d2adcb456a7f33a5fab0aa0433db6be816ca7cd899b0f6311b",
+  "unitId": "devlab-ts-ch05/u10-array-utilities@3",
+  "contentHash": "dfad4e77225f91d31ac7430afeed71592a3f9f2f81f3b61a699a8a56bbbcb181",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q10/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の関数の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

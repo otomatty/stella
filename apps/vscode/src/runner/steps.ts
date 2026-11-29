@@ -1,6 +1,6 @@
 /**
  * runner の各手順。どの手順も、起動するコマンドと引数をここで固定する。
- * 課題の定義 (`.stella/task.json`) が選べるのは runnerId と、lint・整形をするかだけ。
+ * 課題の定義 (`.stella/task.json`) は runnerId と、lint・整形の有無、道具の組を選ぶ。
  */
 
 import { createHash } from "node:crypto";
@@ -32,29 +32,43 @@ import {
 import { TASK_STATE_DIR, type TaskManifest } from "@stella/shared/tasks/manifest";
 import {
   isLintableFile,
+  type LintFinding,
   type RunStepId,
   type RunStepResult,
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
 import { RUNNERS } from "@stella/shared/tasks/runners";
-import { asCliPath, LIMITS, listFiles, matchPatterns, writeStateFile } from "./files.js";
 import {
+  asCliPath,
+  isFileInRoot,
+  LIMITS,
+  listFiles,
+  matchPatterns,
+  readFileInRoot,
+  writeStateFile,
+} from "./files.js";
+import {
+  findInlineLintConfig,
+  parseBunFormatList,
   parseEslintReport,
   parseMsbuildDiagnostics,
+  parseOxlintReport,
   parsePlaywrightReport,
   parsePrettierList,
   parseTrxReport,
   parseTscDiagnostics,
   parseVitestReport,
   redactLocalPaths,
+  summarizeLint,
 } from "./parsers.js";
 import type { ProcessOutcome, ProcessSpec } from "./process.js";
-import { tailLines } from "./process.js";
+import { stripAnsi, tailLines } from "./process.js";
 import {
   findExecutable,
   type NpmInvocation,
   resolveDotnet,
   resolvePackageBin,
+  resolveTsgolint,
 } from "./toolchain.js";
 import { runStaticChecks } from "./static-checks.js";
 
@@ -234,9 +248,12 @@ export function requiredPackages(manifest: TaskManifest): string[] {
   if (plan === "typescript") packages.push("typescript");
   if (plan === "playwright" || plan === "next") packages.push("@playwright/test");
   if (plan === "next") packages.push("next");
-  if (plan === "typescript" && manifest.checks.lint) packages.push("typescript-eslint");
-  if (manifest.checks.lint) packages.push("eslint");
-  if (manifest.checks.format) packages.push("prettier");
+  const modern = manifest.toolchain === 2;
+  if (plan === "typescript" && manifest.checks.lint) {
+    packages.push(modern ? "oxlint-tsgolint" : "typescript-eslint");
+  }
+  if (manifest.checks.lint) packages.push(modern ? "oxlint" : "eslint");
+  if (manifest.checks.format) packages.push(modern ? "bun" : "prettier");
   return packages;
 }
 
@@ -411,6 +428,104 @@ export const lintStep: StepDefinition = {
   },
 };
 
+async function runOxlint(ctx: StepContext): Promise<StepOutcome> {
+  if (!ctx.problem) {
+    const tooMany = tooManySubmitFiles(ctx);
+    if (tooMany) return tooMany;
+  }
+  if (!(await isFileInRoot(ctx.root, ".oxlintrc.json"))) {
+    return errorOutcome(".oxlintrc.json がありません。課題の配布ファイルが足りません");
+  }
+  const files = lintTargets(ctx).filter(isLintableFile);
+  if (files.length === 0) {
+    return { status: "skipped", summary: "lint の対象になるファイルがありません" };
+  }
+  const bin = await packageBin(ctx, "oxlint", "oxlint", "oxlint");
+  if (isOutcome(bin)) return bin;
+  const typeAware = RUNNERS[ctx.manifest.runner].plan === "typescript";
+  const tsgolint = typeAware ? await resolveTsgolint(ctx.root, ctx.platform) : null;
+  if (typeAware && !tsgolint) {
+    return errorOutcome(
+      "oxlint-tsgolint の実行ファイルがありません。依存パッケージの準備が終わっているか確認してください",
+    );
+  }
+
+  const inline: LintFinding[] = [];
+  for (const file of files) {
+    try {
+      const content = await readFileInRoot(ctx.root, file, LIMITS.fileBytes);
+      for (const finding of findInlineLintConfig(content.toString("utf8"), file)) {
+        inline.push(finding);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return errorOutcome(`lint の対象ファイルを読めませんでした (${file}): ${message}`);
+    }
+  }
+  const out = await ctx.exec({
+    file: ctx.node as string,
+    args: [
+      bin.file,
+      "-c",
+      ".oxlintrc.json",
+      "-f",
+      "json",
+      ...(typeAware ? ["--type-aware"] : []),
+      ...toolPaths(ctx, files),
+    ],
+    ...(tsgolint ? { env: { ...ctx.env, OXLINT_TSGOLINT_PATH: tsgolint } } : {}),
+    cwd: ctx.root,
+    timeoutMs: TIMEOUTS.lint,
+  });
+  const stopped = interrupted(out, "oxlint", "error");
+  if (stopped) return stopped;
+  if (out.exitCode !== 0 && out.exitCode !== 1) {
+    return errorOutcome("oxlint を実行できませんでした (設定ファイルを確認してください)", out);
+  }
+  const lint = parseOxlintReport(out.stdout, ctx.root);
+  if (lint === null) return errorOutcome("oxlint の結果を読めませんでした", out);
+  return summarizeLint(lint.concat(inline));
+}
+
+export const oxlintStep: StepDefinition = {
+  id: "lint",
+  label: "lint (oxlint)",
+  async run(ctx) {
+    return redactStepOutcome(await runOxlint(ctx), localPaths(ctx));
+  },
+};
+
+function formatOutcome(
+  out: ProcessOutcome,
+  tool: "Prettier" | "bun fmt",
+  root: string,
+): StepOutcome {
+  const stopped = interrupted(out, tool, "error");
+  if (stopped) return stopped;
+  if (out.exitCode === 0) return { status: "passed", summary: "整形済みです" };
+  if (out.exitCode === 1) {
+    const files =
+      tool === "Prettier" ? parsePrettierList(out.stdout) : parseBunFormatList(out.stdout, root);
+    return {
+      status: "failed",
+      summary: `整形が必要なファイルが ${files.length} 件あります。保存時の整形か「ドキュメントのフォーマット」で直してください`,
+      files,
+    };
+  }
+  const syntaxError =
+    tool === "Prettier"
+      ? /SyntaxError/.test(out.stderr)
+      : out.exitCode === 2 && /^error: .+\r?\n[ \t]+at .+:\d+:\d+\s*$/m.test(stripAnsi(out.stderr));
+  if (syntaxError) {
+    return {
+      status: "failed",
+      summary: "構文の誤りがあるため、整形を確かめられませんでした。エラーの行を直してください",
+      logTail: tailLines(out.stderr, 12),
+    };
+  }
+  return errorOutcome(`${tool} を実行できませんでした`, out);
+}
+
 export const formatStep: StepDefinition = {
   id: "format",
   label: "整形 (Prettier)",
@@ -430,26 +545,36 @@ export const formatStep: StepDefinition = {
       cwd: ctx.root,
       timeoutMs: TIMEOUTS.format,
     });
-    const stopped = interrupted(out, "Prettier", "error");
-    if (stopped) return stopped;
-    if (out.exitCode === 0) return { status: "passed", summary: "整形済みです" };
-    if (out.exitCode === 1) {
-      const files = parsePrettierList(out.stdout);
-      return {
-        status: "failed",
-        summary: `整形が必要なファイルが ${files.length} 件あります。保存時の整形か「ドキュメントのフォーマット」で直してください`,
-        files,
-      };
+    return formatOutcome(out, "Prettier", ctx.root);
+  },
+};
+
+export const bunFormatStep: StepDefinition = {
+  id: "format",
+  label: "整形 (bun fmt)",
+  async run(ctx) {
+    if (!ctx.problem) {
+      const tooMany = tooManySubmitFiles(ctx);
+      if (tooMany) return tooMany;
     }
-    // 受講者のファイルに構文の誤りがあると、Prettier は 2 で終わる。環境の問題ではない。
-    if (/SyntaxError/.test(out.stderr)) {
-      return {
-        status: "failed",
-        summary: "構文の誤りがあるため、整形を確かめられませんでした。エラーの行を直してください",
-        logTail: tailLines(out.stderr, 12),
-      };
-    }
-    return errorOutcome("Prettier を実行できませんでした", out);
+    const bin = await packageBin(ctx, "bun", "bun", "bun fmt");
+    if (isOutcome(bin)) return bin;
+    const targets = lintTargets(ctx);
+    if (targets.length === 0)
+      return { status: "skipped", summary: "整形の対象になるファイルがありません" };
+    const out = await ctx.exec({
+      file: bin.file,
+      args: [
+        "fmt",
+        "--list-different",
+        "--ignore-unknown",
+        "--no-script",
+        ...toolPaths(ctx, targets),
+      ],
+      cwd: ctx.root,
+      timeoutMs: TIMEOUTS.format,
+    });
+    return redactStepOutcome(formatOutcome(out, "bun fmt", ctx.root), localPaths(ctx));
   },
 };
 

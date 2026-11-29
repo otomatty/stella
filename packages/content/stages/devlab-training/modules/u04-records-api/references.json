@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u04-records-api@1",
-  "contentHash": "79271c876d605c544920471442a584d83b75672e5634cb588e285df36336d078",
+  "unitId": "devlab-training/u04-records-api@2",
+  "contentHash": "6fe85220fd53bc4c4981a2dd3e22de4486af489471e9b83264faa630d91829c3",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -43,7 +43,7 @@
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft",
-      "environmentRef": "devlab-hono-ts-01@1"
+      "environmentRef": "devlab-hono-ts-02@1"
     }
   ]
 }

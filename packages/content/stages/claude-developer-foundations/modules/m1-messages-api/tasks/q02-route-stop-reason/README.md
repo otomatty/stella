@@ -32,4 +32,4 @@ readReply({
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません。テストと設定のファイルは書き換えません。

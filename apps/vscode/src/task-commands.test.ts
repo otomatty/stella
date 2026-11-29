@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { DOTNET_PROTECTED_FILES } from "@stella/shared/tasks/dotnet";
 import type { RunResult } from "@stella/shared/tasks/run-result";
 import { type ExtensionContext, TabInputText, Uri } from "vscode";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -25,6 +26,8 @@ const state = vi.hoisted(() => ({
   handlers: new Map<string, () => Promise<void> | void>(),
   trusted: true,
   cancelProgress: false,
+  cancelProgressListener: undefined as (() => void) | undefined,
+  workspaceFoldersListener: undefined as (() => void) | undefined,
   activeFile: undefined as string | undefined,
   tabGroups: [] as { tabs: MockTab[] }[],
   folders: [] as string[],
@@ -177,6 +180,7 @@ vi.mock("vscode", () => ({
         { report: vscodeMock.reportProgress },
         {
           onCancellationRequested: (cancel: () => void) => {
+            state.cancelProgressListener = cancel;
             if (state.cancelProgress) cancel();
           },
         },
@@ -196,7 +200,16 @@ vi.mock("vscode", () => ({
     },
     openTextDocument: vscodeMock.openTextDocument,
     onDidSaveTextDocument: () => ({ dispose: () => undefined }),
-    onDidChangeWorkspaceFolders: () => ({ dispose: () => undefined }),
+    getWorkspaceFolder: ({ fsPath }: { fsPath: string }) => {
+      const folder = state.folders.find(
+        (root) => fsPath === root || fsPath.startsWith(root + path.sep),
+      );
+      return folder ? { uri: { fsPath: folder } } : undefined;
+    },
+    onDidChangeWorkspaceFolders: (listener: () => void) => {
+      state.workspaceFoldersListener = listener;
+      return { dispose: () => undefined };
+    },
     onDidGrantWorkspaceTrust: () => ({ dispose: () => undefined }),
   },
   commands: {
@@ -266,11 +279,15 @@ vi.mock("./runner/run-task.js", async (importOriginal) => {
   return {
     ...original,
     runTask: vi.fn(original.runTask),
+    prepareTaskDependencies: vi.fn(original.prepareTaskDependencies),
     saveRunResult: vi.fn(original.saveRunResult),
   };
 });
-const { loadTask, runTask, saveRunResult } = await import("./runner/run-task.js");
+const { loadTask, prepareTaskDependencies, runTask, saveRunResult } = await import(
+  "./runner/run-task.js"
+);
 const { registerTaskCommands } = await import("./task-commands.js");
+const { cancelTaskPreparations, startTaskPreparation } = await import("./task-prepare.js");
 
 async function makeTask(
   manifest: Record<string, unknown>,
@@ -316,6 +333,8 @@ beforeEach(() => {
   state.handlers.clear();
   state.trusted = true;
   state.cancelProgress = false;
+  state.cancelProgressListener = undefined;
+  state.workspaceFoldersListener = undefined;
   state.activeFile = undefined;
   state.tabGroups = [];
   state.folders = [];
@@ -352,6 +371,144 @@ async function run(command: string, ...args: unknown[]): Promise<void> {
     ...args,
   );
 }
+
+describe("課題を開いたときの依存パッケージの準備", () => {
+  async function taskRoot(runner = "node-test"): Promise<string> {
+    const { static: _static, ...base } = staticTask;
+    const manifest =
+      runner === "static-preview"
+        ? staticTask
+        : runner === "dotnet-test"
+          ? {
+              ...base,
+              runner,
+              submit: { files: ["src/**/*.cs"] },
+              protected: [...DOTNET_PROTECTED_FILES, "tests/**"],
+            }
+          : { ...base, runner };
+    const root = await makeTask(manifest, { "index.html": "<h1>今日の学習予定</h1>" });
+    expect(await loadTask(root)).toMatchObject({ ok: true });
+    state.folders = [path.dirname(root)];
+    state.activeFile = path.join(root, "index.html");
+    return root;
+  }
+
+  function holdPreparation() {
+    let resolve!: (steps: Awaited<ReturnType<typeof prepareTaskDependencies>>) => void;
+    let reject!: (error: Error) => void;
+    const pending = new Promise<Awaited<ReturnType<typeof prepareTaskDependencies>>>(
+      (done, fail) => {
+        resolve = done;
+        reject = fail;
+      },
+    );
+    vi.mocked(prepareTaskDependencies).mockReturnValueOnce(pending);
+    return { resolve, reject };
+  }
+
+  it.each(["node-test", "dotnet-test"])(
+    "%s の同じフォルダーで準備を 1 回だけ行う",
+    async (runner) => {
+      const root = await taskRoot(runner);
+      const pending = holdPreparation();
+      const preparing = startTaskPreparation(root);
+      const status = state.statusItems.find(({ id }) => id === "stella.taskPreparation");
+      try {
+        expect(preparing).toBeDefined();
+        expect(startTaskPreparation(root)).toBe(preparing);
+        await vi.waitFor(() => expect(prepareTaskDependencies).toHaveBeenCalledOnce());
+        expect(status?.visible).toBe(true);
+      } finally {
+        pending.resolve([]);
+        await preparing;
+      }
+      expect(status?.visible).toBe(false);
+      expect(saveRunResult).not.toHaveBeenCalled();
+      expect(apiRequest).not.toHaveBeenCalled();
+      expect(vscodeMock.showInformationMessage).not.toHaveBeenCalled();
+    },
+  );
+
+  it("信頼していないフォルダーや Node を使わない HTML の課題では準備しない", async () => {
+    const node = await taskRoot();
+    state.trusted = false;
+    expect(startTaskPreparation(node)).toBeUndefined();
+    state.trusted = true;
+    const html = await taskRoot("static-preview");
+    await startTaskPreparation(html);
+    expect(prepareTaskDependencies).not.toHaveBeenCalled();
+  });
+
+  it.each(["stella.runTask", "stella.submitTask", "stella.diagnoseEnvironment"])(
+    "%s は進捗を表示して準備を待ち、準備が失敗しても確認を始める",
+    async (command) => {
+      const root = await taskRoot();
+      const pending = holdPreparation();
+      const preparing = startTaskPreparation(root);
+      const actual =
+        await vi.importActual<typeof import("./runner/run-task.js")>("./runner/run-task.js");
+      vi.mocked(runTask).mockImplementationOnce((options) =>
+        actual.runTask({ ...options, toolchain: { node: null, npm: null } }),
+      );
+      const checking = run(command, root);
+      try {
+        await vi.waitFor(() => {
+          expect(prepareTaskDependencies).toHaveBeenCalledOnce();
+          expect(vscodeMock.reportProgress).toHaveBeenCalledWith({
+            message: "依存パッケージを準備しています",
+          });
+        });
+        expect(runTask).not.toHaveBeenCalled();
+      } finally {
+        if (vi.mocked(prepareTaskDependencies).mock.calls.length > 0)
+          pending.reject(new Error("準備のエラー"));
+        else pending.resolve([]);
+        await preparing;
+        await checking;
+      }
+      expect(runTask).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("準備を待っている確認を中断しても準備は続く", async () => {
+    const root = await taskRoot();
+    const pending = holdPreparation();
+    const preparing = startTaskPreparation(root);
+    const checking = run("stella.runTask", root);
+    try {
+      await vi.waitFor(() => expect(vscodeMock.reportProgress).toHaveBeenCalled());
+      state.cancelProgressListener?.();
+      await checking;
+      expect(runTask).not.toHaveBeenCalled();
+      expect(vscodeMock.showInformationMessage).toHaveBeenCalledWith("確認を中断しました");
+      expect(startTaskPreparation(root)).toBe(preparing);
+      expect(vi.mocked(prepareTaskDependencies).mock.calls[0]?.[0].signal?.aborted).toBe(false);
+    } finally {
+      pending.resolve([]);
+      await preparing;
+      await checking;
+    }
+  });
+
+  it.each(["フォルダーを閉じる", "拡張を終了する"])("%s と準備を中断する", async (action) => {
+    const root = await taskRoot();
+    const pending = holdPreparation();
+    const preparing = startTaskPreparation(root);
+    try {
+      await vi.waitFor(() => expect(prepareTaskDependencies).toHaveBeenCalledOnce());
+      if (action === "フォルダーを閉じる") {
+        state.folders = [];
+        state.workspaceFoldersListener?.();
+      } else {
+        cancelTaskPreparations();
+      }
+      expect(vi.mocked(prepareTaskDependencies).mock.calls[0]?.[0].signal?.aborted).toBe(true);
+    } finally {
+      pending.resolve([]);
+      await preparing;
+    }
+  });
+});
 
 const sessionChangedWarning =
   "LMS への接続が変わったため、提出をやめました。もう一度「提出する」を押してください";

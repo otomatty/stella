@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u08-remove-any@5",
-  "contentHash": "d0ddb8c43fdad45cb35b8b832351cdcffc4af14bf43854be27b24fa9c3c79a12",
+  "unitId": "devlab-ts-ch01/u08-remove-any@6",
+  "contentHash": "c494b48517cefe60732c245905a0749d16de8ad91b2d81aebe8af9023a574fb6",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -30,6 +30,7 @@
     },
     {
       "contentId": "tasks/q08/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-any"],
       "usedFor": "教材独自の課題。any を引数と戻り値に合う型へ直し、メソッド名・比較・数値変換・配列の扱いを修正する受入条件。",
       "authorship": "original-exercise",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u06-boolean@5",
-  "contentHash": "27b7b591ba101f0bfa8b4edcab64b34b36a3a331996ca69599a266c9b7a53d08",
+  "unitId": "devlab-ts-ch01/u06-boolean@6",
+  "contentHash": "301b99be9fda77a0ea447e7fd1aaec1bc40a85fd141a1cf2edfc25fecd93dc71",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -53,6 +53,7 @@
     },
     {
       "contentId": "tasks/q06/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-boolean",
         "SRC-typescriptbook-values-types-variables-truthy-falsy-values"

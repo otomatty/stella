@@ -1,0 +1,25 @@
+{
+  "id": "dom-test-02",
+  "version": "1",
+  "runner": "dom-test",
+  "template": "templates/runners/dom-test",
+  "os": ["windows", "macos", "linux"],
+  "requirements": {
+    "node": {
+      "min": "22.13.0",
+      "majors": [22, 24]
+    },
+    "npm": {
+      "min": "10.0.0"
+    }
+  },
+  "libraries": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/user-event": "14.6.7",
+    "bun": "1.4.4",
+    "jsdom": "29.1.1",
+    "oxlint": "1.93.0",
+    "vitest": "5.0.3"
+  }
+}

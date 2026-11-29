@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u03-null-undefined@2",
-  "contentHash": "024a54f01df56880d789a03e13f71eeec9232ce2beeaf45e6e188cabdd5d84ac",
+  "unitId": "devlab-ts-ch03/u03-null-undefined@3",
+  "contentHash": "5b33b722fa934bfe9cfd2afe3126831a1bb048428b89d5d32ef8136b2d10f521",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q03/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-undefined-vs-null",
         "SRC-typescriptbook-values-types-variables-object-optional-chaining"

@@ -1,0 +1,22 @@
+{
+  "id": "db-02",
+  "version": "1",
+  "runner": "db",
+  "template": "templates/runners/db",
+  "os": ["windows", "macos", "linux"],
+  "requirements": {
+    "node": {
+      "min": "22.13.0",
+      "majors": [22, 24]
+    },
+    "npm": {
+      "min": "10.0.0"
+    }
+  },
+  "libraries": {
+    "@electric-sql/pglite": "0.5.8",
+    "bun": "1.4.4",
+    "oxlint": "1.93.0",
+    "vitest": "5.0.3"
+  }
+}

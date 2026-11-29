@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m7-safety@8",
-  "contentHash": "78eaea626e91b143faedec696a6a90dd33e00f6939734d5f2b0df874563eb7a5",
+  "unitId": "claude-developer-foundations/m7-safety@9",
+  "contentHash": "8d5dd96175e84ef6f975a7dbf618287df7bd17b8124fba0110c36edf57203b78",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -121,6 +121,7 @@
     },
     {
       "contentId": "tasks/q01-wrap-untrusted/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-jailbreaks-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031"
@@ -128,10 +129,11 @@
       "usedFor": "教材独自の課題。外の内容を出どころと一緒に JSON にして tool_result に入れ、自分の指示を tool_result のあとの text ブロックで渡す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-least-privilege/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-code-sdk-permissions-20261031",
         "SRC-claude-code-sdk-permission-rules-20261031",
@@ -141,10 +143,11 @@
       "usedFor": "教材独自の課題。作業の種類から allowedTools を最小にし、Bash を決まったコマンドに絞り、MCP のツールを名前で許可し、dontAsk と disallowedTools でほかを断る設定の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q03-grounded-answer/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-citations-20261126"],
       "usedFor": "教材独自の課題。引用を有効にした文書と質問からリクエストを作り、引用の付いたテキストだけを残す関数の受入条件",
       "authorship": "original-exercise",

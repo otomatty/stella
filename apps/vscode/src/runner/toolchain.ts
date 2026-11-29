@@ -7,6 +7,7 @@
  */
 
 import { readFile, realpath, stat } from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
 
 export type FileExists = (file: string) => Promise<boolean>;
@@ -135,7 +136,7 @@ export async function resolveDotnet(
 
 /**
  * 課題フォルダーの node_modules に入ったパッケージの実行ファイル (package.json の bin)。
- * Node.js で直接動かす。`.bin` のシム (Windows では .cmd) を通さないため。
+ * JavaScript は Node.js で、ネイティブの実行ファイルはそのまま起動し、`.bin` のシムを通さない。
  */
 export async function resolvePackageBin(
   root: string,
@@ -155,4 +156,20 @@ export async function resolvePackageBin(
   if (!file.startsWith(packageDir + path.sep)) return null;
   if (!(await isFile(file))) return null;
   return { file, version: manifest.version ?? "" };
+}
+
+/** oxlint が型の確認に使う実行ファイル。npm の .cmd などを通さずに起動させる。 */
+export async function resolveTsgolint(
+  root: string,
+  platform: NodeJS.Platform,
+): Promise<string | null> {
+  const modules = path.join(root, "node_modules");
+  const require = createRequire(path.join(modules, "oxlint-tsgolint", "package.json"));
+  const name = platform === "win32" ? "tsgolint.exe" : "tsgolint";
+  try {
+    const file = require.resolve(`@oxlint-tsgolint/${platform}-${process.arch}/${name}`);
+    return file.startsWith((await realpath(modules)) + path.sep) ? file : null;
+  } catch {
+    return null;
+  }
 }

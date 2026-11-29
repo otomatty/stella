@@ -304,7 +304,7 @@ Using prompt caching with Message Batches に合わせ、バッチの中では�
 ## 手を動かす課題
 
 M0〜M8 と M10 に、VS Code 拡張の「STELLA: 課題を確認する」で確かめる課題を置きます(runner は `node-test`、環境は `node-test-01`)。
-ひな形は `templates/runners/node-test/` で、テスト(Vitest)・ESLint・Prettier を拡張と同じ固定の手順で動かします。
+ひな形は `templates/runners/node-test/` で、テスト(Vitest)・lint (oxlint)・整形 (bun fmt) を拡張と同じ固定の手順で動かします。
 
 - **API キーなしで解ける形にする。** 受講者の関数は Claude のクライアントを引数で受け取り、テストは Messages API の応答の形
   (content のブロック・stop_reason・usage など)を返す偽のクライアントを渡す。偽のクライアントは `tests/` に置き、`protected` にする

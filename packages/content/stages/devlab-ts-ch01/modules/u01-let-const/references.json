@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u01-let-const@16",
-  "contentHash": "f8ac398c462347f0f8717bd0da76f97a48a8a558dec62ad4badfd695e08bf02a",
+  "unitId": "devlab-ts-ch01/u01-let-const@17",
+  "contentHash": "e11cf04136b4414977135fee091355c6ab2190bc081012bff0e55b91720fcaf4",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -486,6 +486,7 @@
     },
     {
       "contentId": "tasks/q01/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-let-and-const",
         "SRC-typescriptbook-values-types-variables-vars-problems"

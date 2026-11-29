@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m3-models-and-cost@8",
-  "contentHash": "8dc70b93654167905073b004d7c709bac0cc7e7ec602dc57180e3db3a6c3025a",
+  "unitId": "claude-developer-foundations/m3-models-and-cost@9",
+  "contentHash": "cf2119b0b2bf0faf66704ccc5c08c2cd412be8bb9b6a9cf9aa4c0a2e8852226a",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -180,6 +180,7 @@
     },
     {
       "contentId": "tasks/q01-cache-friendly-prompt/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-prompt-caching-20261031",
         "SRC-claude-docs-caching-structure-20261031"
@@ -187,10 +188,11 @@
       "usedFor": "教材独自の課題。毎回同じ指示と資料を前に、時刻と質問を後ろに置き、毎回同じ部分の最後に cache_control を付けたリクエストを作り、usage からキャッシュの効き方を読む関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-estimate-cost/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-prompt-caching-20261031",
         "SRC-claude-docs-caching-structure-20261031",
@@ -199,7 +201,7 @@
       "usedFor": "教材独自の課題。usage の内訳と単価から費用を求め、キャッシュの有無とバッチの割引で費用を比べる関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l4-cost-diagnosis/t1-layered-breakpoints/slides.md",
@@ -355,6 +357,7 @@
     },
     {
       "contentId": "tasks/q03-place-breakpoints/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-prompt-caching-20261031",
         "SRC-claude-docs-caching-structure-20261031",

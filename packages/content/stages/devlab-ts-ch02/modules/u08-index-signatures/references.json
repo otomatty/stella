@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u08-index-signatures@2",
-  "contentHash": "883e4041887a101043b3504001d1001c370a12e7e05571aa847639c32743e5e5",
+  "unitId": "devlab-ts-ch02/u08-index-signatures@3",
+  "contentHash": "ddaea30caa570f6398eba1c479f68f3197c3017ae6a3d82b182640bd6d1b3154",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q08/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-index-signature",
         "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"

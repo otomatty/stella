@@ -209,7 +209,7 @@ export interface DraftFile {
 
 /** 親と同じものを自動で写す設定ファイル (AI には出力させない)。 */
 const CONFIG_FILE =
-  /^(?:package\.json|package-lock\.json|bun\.lockb?|\.npmrc|tsconfig(?:\.[\w-]+)?\.json|(?:vitest|vite|playwright|eslint|next)\.config\.[cm]?[jt]s|\.prettierrc(?:\.[\w]+)?|\.prettierignore|\.eslintrc(?:\.[\w]+)?)$/;
+  /^(?:package\.json|package-lock\.json|bun\.lockb?|\.npmrc|tsconfig(?:\.[\w-]+)?\.json|(?:vitest|vite|playwright|eslint|next)\.config\.[cm]?[jt]s|\.oxlintrc\.json|\.prettierrc(?:\.[\w]+)?|\.prettierignore|\.eslintrc(?:\.[\w]+)?)$/;
 
 export function isConfigFile(path: string): boolean {
   return CONFIG_FILE.test(path.split("/").at(-1) ?? "");

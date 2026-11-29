@@ -18,6 +18,8 @@ const state = vi.hoisted(() => ({
   windowListeners: [] as ((windowState: { focused: boolean }) => void)[],
   apiRequest: vi.fn(),
   isCompactTaskLayout: vi.fn(() => false),
+  startTaskPreparation: vi.fn<(root: string) => Promise<void>>(),
+  stopTaskPreparation: vi.fn<(root: string) => Promise<void> | undefined>(),
   executeCommand: vi.fn(async (..._args: unknown[]) => undefined),
   showTextDocument: vi.fn(async (..._args: unknown[]) => undefined),
   showQuickPick: vi.fn(),
@@ -35,6 +37,11 @@ vi.mock("node:os", async (importOriginal) => {
   return { ...actual, homedir: () => state.home };
 });
 vi.mock("./api.js", () => ({ apiRequest: state.apiRequest, apiSession: () => undefined }));
+vi.mock("./task-prepare.js", () => ({
+  holdTaskPreparation: () => () => undefined,
+  startTaskPreparation: state.startTaskPreparation,
+  stopTaskPreparation: state.stopTaskPreparation,
+}));
 vi.mock("./task-panel.js", () => ({ isCompactTaskLayout: state.isCompactTaskLayout }));
 vi.mock("vscode", () => ({
   Uri: { file: (fsPath: string) => ({ scheme: "file", fsPath }) },
@@ -447,6 +454,10 @@ describe("課題を開く", () => {
     await writeFile(receipt, JSON.stringify({ taskId, contentHash: old.contentHash }));
     await writeFile(path.join(task, "index.js"), "learner code");
     await writeFile(path.join(task, "README.md"), "learner notes");
+    const readmeBeforeUpdate: string[] = [];
+    state.stopTaskPreparation.mockImplementationOnce(async (root) => {
+      readmeBeforeUpdate.push(await readFile(path.join(root, "README.md"), "utf8"));
+    });
     state.apiRequest
       .mockResolvedValueOnce({
         bundle: {
@@ -457,6 +468,11 @@ describe("課題を開く", () => {
       })
       .mockResolvedValueOnce({ files: old.files });
     await openDistributedTask(context, taskId);
+    expect(readmeBeforeUpdate).toEqual(["learner notes"]);
+    expect(state.stopTaskPreparation).toHaveBeenCalledWith(task);
+    expect(state.startTaskPreparation.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+      state.stopTaskPreparation.mock.invocationCallOrder[0],
+    );
     expect(state.apiRequest).toHaveBeenLastCalledWith(
       `/api/tasks/revision-files?${new URLSearchParams({ taskId, contentHash: bundle.contentHash, extension: extensionVersion })}`,
       { signal: expect.any(AbortSignal) },
@@ -1075,6 +1091,7 @@ describe("課題を開いた画面", () => {
     async (compact) => {
       state.isCompactTaskLayout.mockReturnValueOnce(compact);
       state.folders = [training];
+      state.startTaskPreparation.mockReturnValueOnce(new Promise(() => undefined));
       await openDistributedTask(context, taskId);
 
       const readmeCallIndex = state.executeCommand.mock.calls.findIndex(
@@ -1083,6 +1100,10 @@ describe("課題を開いた画面", () => {
       const readmeCallOrder = state.executeCommand.mock.invocationCallOrder[readmeCallIndex];
       const editorCallOrder = state.showTextDocument.mock.invocationCallOrder;
       readmeOpened(taskRoot());
+      expect(state.startTaskPreparation).toHaveBeenLastCalledWith(taskRoot());
+      expect(state.startTaskPreparation.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+        readmeCallOrder,
+      );
       expect(editorCallOrder).toHaveLength(compact ? 2 : 1);
       expect(editorCallOrder[0]).toBeLessThan(readmeCallOrder);
       if (compact) {

@@ -728,11 +728,19 @@ async function planRetirements(
   bundle: TaskBundle,
   oldFiles: FileHashes,
   backupDir: string,
+  oldManifest: TaskManifest | undefined,
+  oldEditable: readonly string[] | undefined,
 ): Promise<DistributionChange[]> {
   const removed = Object.keys(oldFiles).filter((rel) => !Object.hasOwn(bundle.files, rel));
-  const retired = matchPatterns(removed, bundle.manifest.protected).files;
+  const protectedPatterns = [...(oldManifest?.protected ?? []), ...bundle.manifest.protected];
+  const retired = matchPatterns(removed, protectedPatterns).files;
+  const editable = new Set([
+    ...(oldEditable ?? []),
+    ...matchEditableFiles(removed, bundle.manifest).files,
+  ]);
   const writes: DistributionChange[] = [];
   for (const rel of retired) {
+    if (editable.has(rel)) continue;
     const before = await readExisting(root, rel);
     if (!before) continue;
     const backup = await backupPath(root, `${backupDir}/${rel}`, before);
@@ -792,9 +800,10 @@ async function updateDistribution(
   const backupDir = backupDirectory(receipt.contentHash);
   const resume = receipt.updatingTo === bundle.contentHash;
   const oldManifest = await verifiedOldManifest(root, oldFiles);
+  // 配布をやめた編集対象も、設定の置き換え後に再開したときに残せるよう控える。
   const oldEditable = oldManifest
     ? matchEditableFiles(
-        entries.map(([rel]) => rel),
+        [...new Set([...Object.keys(oldFiles), ...entries.map(([rel]) => rel)])],
         oldManifest,
       ).files
     : resume && Array.isArray(receipt.updatingEditable)
@@ -828,7 +837,14 @@ async function updateDistribution(
       codeHashes,
     });
   }
-  const retirements = await planRetirements(root, bundle, oldFiles, backupDir);
+  const retirements = await planRetirements(
+    root,
+    bundle,
+    oldFiles,
+    backupDir,
+    oldManifest,
+    oldEditable,
+  );
   await writeDistributionUpdate(
     base,
     root,

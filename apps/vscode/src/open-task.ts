@@ -34,6 +34,7 @@ import { resolveFileInRoot } from "./runner/files.js";
 import { taskBundleUrl, taskFixedStartUrl, taskRevisionFilesUrl } from "./task-bundle-url.js";
 import { OPEN_FILES_LIMIT, opensAsText, resolveEditFiles } from "./task-guide.js";
 import { isCompactTaskLayout } from "./task-panel.js";
+import { holdTaskPreparation, startTaskPreparation, stopTaskPreparation } from "./task-prepare.js";
 import { problemFileToOpen, type ProblemState } from "./task-problems.js";
 import {
   requireSavedTaskDocuments,
@@ -196,7 +197,9 @@ async function showTaskWorkspace(
   if (first && opened.length > 1) await openInLeftColumn(taskRoot, first);
   // 課題文 (進め方つき) の配置は課題文パネルが決める。
   await vscode.commands.executeCommand("stella.showTaskReadme", taskRoot).then(
-    () => undefined,
+    () => {
+      void startTaskPreparation(taskRoot);
+    },
     () => undefined,
   );
   if (first && isCompactTaskLayout()) await openInLeftColumn(taskRoot, first);
@@ -328,6 +331,7 @@ async function prepareAndOpen(
   const bundle = parsePublicTaskBundle(raw);
   if (bundle.manifest.id.split("/").length !== 3) throw new Error("配布する課題の定義が不正です");
   let taskRoot: string;
+  let releasePreparation: (() => void) | undefined;
   try {
     taskRoot = await installTask(trainingRoot, bundle, {
       variant,
@@ -339,7 +343,12 @@ async function prepareAndOpen(
           },
         );
       },
-      beforeUpdate: requireSavedTaskDocuments,
+      beforeUpdate: async (root) => {
+        await requireSavedTaskDocuments(root);
+        // 古い依存の準備に新しい lockfile の指紋を付けないよう、置き換える前に止める。
+        releasePreparation ??= holdTaskPreparation(root);
+        await stopTaskPreparation(root);
+      },
       beforeReplace: requireSavedTaskFile,
       onUpdated: (backupDir) => {
         const backup = backupDir ? ` 編集した配布ファイルの写しは ${backupDir} にあります。` : "";
@@ -347,7 +356,7 @@ async function prepareAndOpen(
           `課題を新しいバージョンにしました。あなたのコードはそのまま残しています。${backup}`,
         );
       },
-    });
+    }).finally(() => releasePreparation?.());
   } catch (error) {
     if (error instanceof TaskInstallConflict) {
       await showConflict(store, trainingRoot, error, problem);

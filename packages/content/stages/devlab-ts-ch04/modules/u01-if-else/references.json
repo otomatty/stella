@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u01-if-else@2",
-  "contentHash": "99cfd016bca860c6c902ba5ed2cc9c80df12383f7c85ee3428dd0efe928d4380",
+  "unitId": "devlab-ts-ch04/u01-if-else@3",
+  "contentHash": "1d7710619569eac002e1f19d30ab2f120a6f0ef1d52baf428b62a6a3724c90f8",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q01/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-statements-if-else",
         "SRC-typescriptbook-statements-ternary-operator"

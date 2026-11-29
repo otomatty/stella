@@ -165,11 +165,69 @@ const explanationFiles = new Set([
   ".stella/task.json",
 ]);
 
+// lint・整形・型の道具を入れ替えても、提出済みの問題を引き継げるようにする。
+const fingerprintTooling = {
+  files: new Set([
+    "package-lock.json",
+    "eslint.config.js",
+    "eslint.config.mjs",
+    "eslint.config.cjs",
+    ".oxlintrc.json",
+    ".prettierignore",
+  ]),
+  filePrefix: ".prettierrc",
+  packages: new Set([
+    "eslint",
+    "@eslint/js",
+    "typescript-eslint",
+    "globals",
+    "prettier",
+    "typescript",
+    "oxlint",
+    "oxlint-tsgolint",
+    "bun",
+  ]),
+  scripts: new Set(["lint", "format", "typecheck"]),
+};
+
 type ProblemHashDefinition = Pick<TaskManifest, "runner" | "problems" | "checks" | "environment">;
+
+export const PROBLEM_HASH_VERSION = 3;
 
 /** 保存する問題の指紋。古い形式は配布一式から計算し直す。 */
 export function encodeProblemHashes(hashes: Record<string, string>): string {
-  return JSON.stringify({ version: 2, hashes });
+  return JSON.stringify({ version: PROBLEM_HASH_VERSION, hashes });
+}
+
+function packageFingerprint(encoded: string): string {
+  try {
+    const bytes = Uint8Array.from(atob(encoded), (ch) => ch.charCodeAt(0));
+    const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
+    const manifest: unknown = JSON.parse(decoder.decode(bytes));
+    if (!isObject(manifest)) return encoded;
+    for (const field of ["dependencies", "devDependencies", "scripts"]) {
+      const entries = manifest[field];
+      if (!isObject(entries)) continue;
+      const ignored =
+        field === "scripts" ? fingerprintTooling.scripts : fingerprintTooling.packages;
+      for (const key of Object.keys(entries)) {
+        if (ignored.has(key)) delete entries[key];
+      }
+      // 道具だけの欄は、欄そのものが無い場合とそろえる。
+      if (Object.keys(entries).length === 0) delete manifest[field];
+    }
+    return JSON.stringify(manifest, (_key, value: unknown) =>
+      isObject(value)
+        ? Object.fromEntries(
+            Object.keys(value)
+              .sort()
+              .map((key) => [key, value[key]]),
+          )
+        : value,
+    );
+  } catch {
+    return encoded;
+  }
 }
 
 function starterFingerprint(encoded: string): string {
@@ -198,8 +256,18 @@ export async function problemFingerprints(
   const distributedPaths = new Set(Object.keys(files));
   const sharedFiles = Object.keys(files)
     .sort()
-    .filter((path) => !ownerByPath.has(path) && !explanationFiles.has(path.toLowerCase()))
-    .map((path) => [path, files[path]]);
+    .flatMap((path) => {
+      const lowerPath = path.toLowerCase();
+      const name = lowerPath.slice(lowerPath.lastIndexOf("/") + 1);
+      if (
+        ownerByPath.has(path) ||
+        explanationFiles.has(lowerPath) ||
+        fingerprintTooling.files.has(name) ||
+        name.startsWith(fingerprintTooling.filePrefix)
+      )
+        return [];
+      return [[path, name === "package.json" ? packageFingerprint(files[path]) : files[path]]];
+    });
   const dotnet = plan === "dotnet" ? definition.environment?.dotnet : undefined;
   const encoder = new TextEncoder();
   const sharedHash = await sha256Hex(

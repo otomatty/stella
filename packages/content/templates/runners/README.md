@@ -4,16 +4,16 @@ Node.js の道具を使う課題と、C# の課題 (`task.json` の `runner`) �
 
 | フォルダー | runner | 主な道具 | 環境台帳 | 使う講座 (07 §5.2) |
 | --- | --- | --- | --- | --- |
-| `node-test/` | `node-test` | Vitest | `node-test-01` | javascript-basics, javascript-data-basics, node-api-basics |
-| `ts-test/` | `ts-test` | TypeScript (tsc) + Vitest、ESLint は typescript-eslint | `ts-test-01` | Extra 講座の TypeScript の課題 |
-| `dom-test/` | `dom-test` | Vitest + jsdom + Testing Library | `dom-test-01` | dom-basics, ui-components-basics |
-| `http-mock/` | `http-mock` | Vitest + MSW (疑似応答) | `http-mock-01` | http-async-basics |
-| `react-test/` | `react-test` | Vitest + jsdom + React Testing Library、Vite | `react-test-01` | react-basics, react-ui-basics, ui-integration-basics |
-| `storybook/` | `storybook` | Storybook の状態見本を Vitest (jsdom) で表示・確認 | `storybook-01` | react-basics, react-ui-basics, ui-integration-basics |
-| `api-test/` | `api-test` | Vitest + Hono (`app.request()`) | `api-test-01` | node-api-basics, auth-basics |
-| `db/` | `db` | Vitest + PGlite (PostgreSQL) | `db-01` | sql-basics, auth-basics |
-| `e2e/` | `e2e` | Playwright + Vite | `e2e-01` | ui-integration-basics, nextjs-basics, deploy-ops-basics |
-| `next-app/` | `next-app` | Next.js (`next build`) + Playwright | `next-app-01` | nextjs-basics |
+| `node-test/` | `node-test` | Vitest | `node-test-02` | javascript-basics, javascript-data-basics, node-api-basics |
+| `ts-test/` | `ts-test` | TypeScript 7 (tsc) + Vitest、型情報を使う lint は oxlint | `ts-test-02` | Extra 講座の TypeScript の課題 |
+| `dom-test/` | `dom-test` | Vitest + jsdom + Testing Library | `dom-test-02` | dom-basics, ui-components-basics |
+| `http-mock/` | `http-mock` | Vitest + MSW (疑似応答) | `http-mock-02` | http-async-basics |
+| `react-test/` | `react-test` | Vitest + jsdom + React Testing Library、Vite | `react-test-02` | react-basics, react-ui-basics, ui-integration-basics |
+| `storybook/` | `storybook` | Storybook の状態見本を Vitest (jsdom) で表示・確認 | `storybook-02` | react-basics, react-ui-basics, ui-integration-basics |
+| `api-test/` | `api-test` | Vitest + Hono (`app.request()`) | `api-test-02` | node-api-basics, auth-basics |
+| `db/` | `db` | Vitest + PGlite (PostgreSQL) | `db-02` | sql-basics, auth-basics |
+| `e2e/` | `e2e` | Playwright + Vite | `e2e-02` | ui-integration-basics, nextjs-basics, deploy-ops-basics |
+| `next-app/` | `next-app` | Next.js (`next build`) + Playwright | `next-app-02` | nextjs-basics |
 | `ci-deploy/` | `ci-deploy` | GitHub Actions (`node --test`) + GitHub Pages | `ci-deploy-01` | deploy-ops-basics |
 | `dotnet-test/` | `dotnet-test` | .NET SDK 10 + xUnit | `dotnet-test-01` | C# の講座 (準備中) |
 
@@ -21,9 +21,9 @@ Node.js の道具を使う課題と、C# の課題 (`task.json` の `runner`) �
 
 ## 中身
 
-- `starter/` — 課題の `starter/` に写す。`package.json` は道具の版を固定し、`package-lock.json` は Windows・macOS・Linux のネイティブ部品をすべて含む。テストの設定 (`vitest.config.js` / `vite.config.js` / `playwright.config.js`)・`eslint.config.js`・`.prettierrc.json`・`.prettierignore` もここ。例の実装 (`src/` など) は、テストが通る「直した後」の形。
+- `starter/` — 課題の `starter/` に写す。`package.json` は道具の版を固定し、`package-lock.json` は Windows・macOS・Linux のネイティブ部品をすべて含む。テストの設定 (`vitest.config.js` / `vite.config.js` / `playwright.config.js`)・`.oxlintrc.json`・`.prettierrc.json`・`.prettierignore` もここ。例の実装 (`src/` など) は、テストが通る「直した後」の形。
 - `tests/` — 課題の `tests/` に写す。テストは `tests/` に置いたものだけを実行する。
-- `task-fields.json` — 課題の `task.json` に写す項目 (`runner`・`environment`・`submit`・`protected`・`checks`)。`protected` には道具の版・設定・テストを入れ、書き換えて通したことに提出時に気づけるようにしてある。
+- `task-fields.json` — 課題の `task.json` に写す項目 (`runner`・`environment`・`submit`・`protected`・`toolchain`・`checks`)。`protected` には道具の版・設定・テストを入れ、書き換えて通したことに提出時に気づけるようにしてある。
 
 ## 課題を作る
 
@@ -33,10 +33,11 @@ Node.js の道具を使う課題と、C# の課題 (`task.json` の `runner`) �
 
 ## 決めごと
 
-- **Node.js は 22.13 以上の 22 系と 24 系だけ。** 環境台帳の `requirements.node` は `{ "min": "22.13.0", "majors": [22, 24] }`。道具の多くが `^22.13.0 || >=24` のように奇数版 (23) を外しているので、`majors` で偶数の版だけを並べる (`maxMajor` だけでは 23 を通してしまう)。この要件で通る版が lockfile の全依存の `engines` を満たすことは `templates.test.ts` が確かめる。
-- **TypeScript は 6.0.3 に固定。** typescript-eslint 8.71 が `typescript <6.1.0` だけを受けるため。`tsconfig.json` は `protected` に入れ、型の確認 (`tsc --noEmit`) は `src/` と `tests/` を見るので `submit.files` に `src/**/*.ts` を入れる (型を確かめる src/ の .ts をすべて提出する)。`expectTypeOf` は tsc の手順で確かめる (Vitest の実行では何もしない)。ESLint は `noInlineConfig` で `eslint-disable` を効かなくする。
+- **Node.js は 22.13 以上の 22 系と 24 系だけ。** 環境台帳の `requirements.node` は `{ "min": "22.13.0", "majors": [22, 24] }`。道具の多くが `^22.13.0 || >=24` のように奇数版 (23) を外しているので、`majors` で偶数の版だけを並べる (`maxMajor` だけでは 23 を通してしまう)。この要件で通る版は、対応環境で入る lockfile の依存の `engines` を満たす。`templates.test.ts` では、Bun の配布がない 32 ビット Windows 専用の任意の依存を除いて確かめる。
+- **Node.js の課題の lint と整形は `toolchain: 2`。** `oxlint` 1.93.0 と `bun` 1.4.4 を課題の依存に固定する。VS Code 拡張は、lint の対象ファイルにある規則を無効にしたり変更したりするコメントを検出し、不合格にする。
+- **TypeScript は 7.0.2 に固定。** lint は `oxlint --type-aware` で、型情報を扱う `oxlint-tsgolint` は 7.0.2007 に固定する。`tsconfig.json` は `protected` に入れ、型の確認 (`tsc --noEmit`) は `src/` と `tests/` を見るので `submit.files` に `src/**/*.ts` を入れる (型を確かめる src/ の .ts をすべて提出する)。`expectTypeOf` は tsc の手順で確かめる (Vitest の実行では何もしない)。
 - **結果の形式はテンプレートで決めない。** 拡張が `--reporter=json` と出力先を引数で渡す。設定に `reporters`・`outputFile` を書くと結果を読めなくなる。
-- **整形の改行は `endOfLine: "auto"`。** Windows で作ったファイル (CRLF) を「整形が必要」と誤って判定しない。`.prettierignore` で `package-lock.json` と `.stella/` を外し、`npm run format` で配布ファイルの内容ハッシュを変えない。
+- **整形の改行は `endOfLine: "auto"`。** Windows で作ったファイル (CRLF) を「整形が必要」と誤って判定しない。`bun fmt` も `.prettierrc.json` と `.prettierignore` を読む。`.prettierignore` には `package-lock.json` と `.stella/` を指定し、`npm run format` の対象から外す。
 - **画面を開く道具は npm を通さずに起動する。** Playwright の `webServer` は `node node_modules/<道具>/...` で起動する (Windows でも同じ書き方で動く)。待ち受けは `127.0.0.1` に限り、Windows のファイアウォールの確認を出さない。
 - **ファイル名は英数字にする。** macOS で濁点の正規化が食い違い、提出の glob に当たらなくなるのを避ける。
 - **API は Hono。** `app.request()` でポートを開かずにテストでき、ポートの衝突や Windows のファイアウォールの確認が起きない。API の主教材は Express に決まったが (2026-11-16)、テンプレートは #224 (バックエンド 3 ステージ) で Express に作り直すまでは、表のとおり Hono のままとする。
@@ -61,7 +62,7 @@ Node.js の道具を使う課題と、C# の課題 (`task.json` の `runner`) �
 ## 道具の版を上げる
 
 1. `starter/package.json` の版を書き換え、`starter/` で `npm install --package-lock-only` を実行して lockfile を作り直す。
-2. 環境台帳に新しい ID (例 `node-test-02`) を作り、`libraries` を新しい版にする。新しい道具が求める Node.js の版 (`engines`) に合わせて `requirements.node` も見直す。古い台帳は残す (過去の課題の記録が参照する)。`task-fields.json` の `environment` を新しい ID にする。
+2. 環境台帳に新しい ID (例 `node-test-03`) を作り、`libraries` を新しい版にする。新しい道具が求める Node.js の版 (`engines`) に合わせて `requirements.node` も見直す。古い台帳は残す (過去の課題の記録が参照する)。`task-fields.json` の `environment` を新しい ID にする。
 3. `apps/vscode/samples/<runner>/` の見本も同じファイルに更新し、`bun run test` でテンプレートの検査 (`apps/vscode/src/runner/templates.test.ts`・`samples.test.ts`) を通す。
 4. 見本を Extension Development Host で開き、「課題を確認する」で最後まで通ることを確かめる (`apps/vscode/samples/README.md`)。
 
@@ -76,6 +77,6 @@ C# の課題は .NET SDK 10 と xUnit で確かめる。拡張の手順は `dotn
 - コンパイルするのは `src/` と `tests/` の `.cs` だけで、`src/` の `.cs` はすべて提出する。
 - **Console の出力は `ConsoleOutput.Capture` で確かめる。** `Console.SetOut` で差し替え、`\r\n` を `\n` にそろえる。出力を差し替えるテストが混ざらないよう、`tests/TestSettings.cs` で並列実行を止める。
 - **lockfile を作り直すとき (バージョンを上げるとき):** `starter/` を一時フォルダーに写し、そこで `Task.csproj` のバージョンを書き換えて `dotnet restore Task.csproj --force-evaluate` を実行し、できた `Task.csproj` と `packages.lock.json` を `starter/` に戻す。環境台帳の ID を上げる (例 `dotnet-test-02`)。古い台帳は残す。`task-fields.json` の `environment` を新しい ID にする。見本 (`apps/vscode/samples/dotnet-test/`) の同じファイルも更新する。
-- **lint・整形は使えない。** ESLint・Prettier は C# を検査しない。`checks.lint` と `checks.format` は `false`。
+- C# の確認には .NET の手順を使う。`checks.lint` と `checks.format` は `false`。
 
-テンプレートと見本は受講者向けの道具の設定 (ESLint・Prettier) に従うので、リポジトリの Biome の対象から外してある。
+テンプレートと見本は受講者向けの道具の設定 (oxlint・bun fmt など) に従うので、リポジトリの Biome の対象から外してある。

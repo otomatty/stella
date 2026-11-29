@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u100-extra@3",
-  "contentHash": "1c6999d0249a67f563e08e0fcad35926e08d69c04fd4005e362d1d0c42341edd",
+  "unitId": "devlab-ts-ch03/u100-extra@4",
+  "contentHash": "ff74efe3e7002a6dbeb7b0e5efa710589a7eb9ca94142e9df5b2788e5f2e802d",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/extra/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-satisfies",
         "SRC-typescriptbook-values-types-variables-enum"

@@ -12,6 +12,7 @@ import {
   importedEditableFiles,
   loadTask,
   normalizeTaskRoot,
+  prepareTaskDependencies,
   type RunProgress,
   runTask,
   sameTaskRoot,
@@ -154,6 +155,54 @@ async function vitestTask(source: string): Promise<{ root: string; npmCli: strin
   await writeFile(npmCli, FAKE_NPM);
   return { root, npmCli };
 }
+
+describe("prepareTaskDependencies", () => {
+  it("依存とブラウザだけを準備し、確認の結果は保存しない", async () => {
+    const root = await makeTask({
+      "package.json": JSON.stringify({ name: "task", private: true }),
+      "package-lock.json": "{}",
+      "npm-cli.cjs": FAKE_NPM,
+      ...fakePackage(
+        "@playwright/test",
+        "playwright",
+        'require("node:fs").writeFileSync("playwright-args.json", JSON.stringify(process.argv.slice(2)));',
+      ),
+    });
+    try {
+      const options = {
+        root,
+        manifest: manifest({ runner: "e2e", checks: { lint: false, format: false } }),
+        toolchain: {
+          node: NODE,
+          npm: { file: NODE, prefixArgs: [path.join(root, "npm-cli.cjs")] },
+        },
+      };
+      const steps = await prepareTaskDependencies(options);
+      expect(steps.map(({ id, status }) => [id, status])).toEqual([
+        ["deps", "passed"],
+        ["browsers", "passed"],
+      ]);
+      expect(JSON.parse(await readFile(path.join(root, "playwright-args.json"), "utf8"))).toEqual([
+        "install",
+        "chromium",
+      ]);
+      await expect(readFile(path.join(root, ".stella", "last-run.json"))).rejects.toMatchObject({
+        code: "ENOENT",
+      });
+
+      const checked = await runTask({ ...options, manifestSha256: "" });
+      expect(checked.steps.slice(0, 2)).toMatchObject([
+        { id: "deps", status: "skipped", summary: "準備済みです" },
+        { id: "browsers", status: "skipped", summary: "準備済みです" },
+      ]);
+      await writeFile(path.join(root, "package-lock.json"), "{\n}\n");
+      const updated = await prepareTaskDependencies(options);
+      expect(updated[0]).toMatchObject({ id: "deps", status: "passed" });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("runTask (Vitest の手順)", () => {
   it("依存の準備 → lint → 整形 → テスト → 提出ファイルの確認を通す", async () => {

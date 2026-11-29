@@ -8,7 +8,7 @@
     "assesses": ["claude-stop-reason"]
   },
   "runner": "node-test",
-  "environment": "node-test-01",
+  "environment": "node-test-02",
   "submit": {
     "files": ["src/reply.js"],
     "explanation": true,
@@ -43,11 +43,12 @@
     "package.json",
     "package-lock.json",
     "vitest.config.js",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "tests/**"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true

@@ -45,6 +45,7 @@ import { registerTaskCodeLens } from "./task-code-lens.js";
 import { registerTaskCommands } from "./task-commands.js";
 import { registerTaskDiagnostics } from "./task-diagnostics.js";
 import { registerTaskHelp } from "./task-help.js";
+import { cancelTaskPreparations } from "./task-prepare.js";
 import { registerTaskStatus } from "./task-status.js";
 import { registerTaskTests } from "./task-tests.js";
 import { setTaskBundleExtensionVersion } from "./task-bundle-url.js";
@@ -512,5 +513,5 @@ export function activate(context: vscode.ExtensionContext): void {
 }
 
 export function deactivate(): void {
-  return;
+  cancelTaskPreparations();
 }

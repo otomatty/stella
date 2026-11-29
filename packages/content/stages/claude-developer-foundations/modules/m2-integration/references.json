@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-integration@8",
-  "contentHash": "1d9c788bc4401c56689bf3e745ae998cb8af6a6c41660527d5b562e98e130841",
+  "unitId": "claude-developer-foundations/m2-integration@9",
+  "contentHash": "3b8ac82f8e75448d164697a88f9ec16208a2d69b8f6038ae6841bf6dec67a7bf",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -299,6 +299,7 @@
     },
     {
       "contentId": "tasks/q01-retry-transient/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-errors-20261031",
         "SRC-claude-docs-rate-limits-20261031",
@@ -307,10 +308,11 @@
       "usedFor": "教材独自の課題。429・500・529 だけを、retry-after か倍になる間隔で、上限の回数まで送り直す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-collect-stream/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031"
@@ -318,18 +320,20 @@
       "usedFor": "教材独自の課題。ストリーミングのイベントの列から、text_delta の本文と message_delta の止まった理由を組み立てる関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q03-batch-requests/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-batch-20261031", "SRC-claude-docs-batch-usage-20261031"],
       "usedFor": "教材独自の課題。問い合わせの一覧から custom_id 付きのバッチのリクエストを作り、結果を custom_id で引く関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q04-fix-stream-end/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031",

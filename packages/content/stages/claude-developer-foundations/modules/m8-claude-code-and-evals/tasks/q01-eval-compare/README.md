@@ -45,6 +45,6 @@ const diff = compareRuns(await runEval(cases, oldPrompt, exactMatch), await runE
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません(テストは偽の `generate` を渡します)。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません(テストは偽の `generate` を渡します)。テストと設定のファイルは書き換えません。
 
 `generate` に本物の API を呼ぶ関数を渡し、2 つのプロンプトを比べてみるのは任意です(費用がかかります)。

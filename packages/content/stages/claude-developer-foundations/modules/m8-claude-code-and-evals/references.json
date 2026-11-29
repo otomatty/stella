@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m8-claude-code-and-evals@12",
-  "contentHash": "d710b6c740361a4dc0257a49a50dad177a8cc9cda9e341254e4890b0fdcff382",
+  "unitId": "claude-developer-foundations/m8-claude-code-and-evals@13",
+  "contentHash": "572f933ad3e299336b05ec93d257d59ea18d4c6b60338f69456f478c1081acd0",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -112,11 +112,12 @@
     },
     {
       "contentId": "tasks/q01-eval-compare/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-docs-eval-grading-20261031"],
       "usedFor": "教材独自の課題。評価のケースをすべて回してコードで採点し合格率を出し、同じセットの前後を比べて悪化したケースと直ったケースを返す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l2-evals/t4-calibrate-judge/slides.md",
@@ -128,6 +129,7 @@
     },
     {
       "contentId": "tasks/q02-calibrate-judge/README.md",
+      "environmentRef": "node-test-02@1",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "sourceRefs": ["SRC-anthropic-agent-evals-20261118", "SRC-claude-docs-eval-grading-20261031"],
@@ -571,6 +573,7 @@
     },
     {
       "contentId": "tasks/q03-decide-tool-call/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-code-sdk-permissions-20261031",
         "SRC-claude-code-permission-rules-20261031",
@@ -584,6 +587,7 @@
     },
     {
       "contentId": "tasks/q04-triage-failures/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-errors-20261031",
         "SRC-claude-docs-stop-vs-errors-20261031",

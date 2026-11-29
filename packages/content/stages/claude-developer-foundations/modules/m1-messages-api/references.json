@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m1-messages-api@6",
-  "contentHash": "7243e9d2c7ea0ea7c0df2983225bf9e4e36aa5530a88a21bbd3f4412eb5ff890",
+  "unitId": "claude-developer-foundations/m1-messages-api@7",
+  "contentHash": "ec6c6ae2e30fa216f7007b1e723af4a32451c52f787475e1f881d964e8405079",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -162,6 +162,7 @@
     },
     {
       "contentId": "tasks/q01-build-messages/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-messages-20261031",
         "SRC-claude-api-messages-create-20261031"
@@ -169,15 +170,16 @@
       "usedFor": "教材独自の課題。会話の履歴と新しい発言から Messages API のリクエストを組み立て、応答のテキストのブロックをつなぐ関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/q02-route-stop-reason/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031", "SRC-claude-docs-refusals-20261031"],
       "usedFor": "教材独自の課題。応答の stop_reason の値ごとに、答え・途中で切れた応答・ツールの呼び出し・拒否・扱いを決めていない値を返す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     }
   ]
 }

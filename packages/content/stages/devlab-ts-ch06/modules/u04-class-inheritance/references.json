@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u04-class-inheritance@2",
-  "contentHash": "baa068e6caf95e1f4606c8ae790f61aadc302af3cd549afd10e0f3671aee7f17",
+  "unitId": "devlab-ts-ch06/u04-class-inheritance@3",
+  "contentHash": "f0f5d6f1d10f39b0cda505e8584b1e387c0d1d08690152fa6eefd0777517a2a9",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q04/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-class-inheritance",
         "SRC-typescriptbook-object-oriented-class-instanceof-operator"

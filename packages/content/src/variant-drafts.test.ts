@@ -150,12 +150,14 @@ describe("下書きのファイル", () => {
         ...complete,
         { path: "private/solution/package.json", content: "{}" },
         { path: "private/mutants/m01/eslint.config.js", content: "" },
+        { path: "private/mutants/m01/.oxlintrc.json", content: "{}" },
       ],
       context,
     );
     expect(errors).toEqual([
       "private/solution/package.json は置けません。設定ファイルは親の課題のものを使います",
       "private/mutants/m01/eslint.config.js は置けません。設定ファイルは親の課題のものを使います",
+      "private/mutants/m01/.oxlintrc.json は置けません。設定ファイルは親の課題のものを使います",
     ]);
   });
 

@@ -12,7 +12,7 @@
     ]
   },
   "runner": "ts-test",
-  "environment": "devlab-react-ts-01",
+  "environment": "devlab-react-ts-02",
   "submit": {
     "files": [
       "src/**/*.ts",
@@ -44,7 +44,7 @@
     "package-lock.json",
     "vitest.config.js",
     "vitest.setup.ts",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "tests/**",
@@ -56,6 +56,7 @@
     "tsconfig.json",
     "provided/types.ts"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
