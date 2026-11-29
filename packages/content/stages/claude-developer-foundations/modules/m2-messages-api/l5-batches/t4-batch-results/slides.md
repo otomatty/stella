@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-usage-2026103
 id: 2-5-4
 title: バッチの結果を受け取る
 takeaway: "バッチの結果は、すべて終わるか 24 時間たつと受け取れます。"
-introduces: [バッチの結果]
-requires: [バッチ, custom_id]
+introduces: []
+requires: [バッチ, custom_id, バッチの結果]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

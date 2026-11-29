@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-errors-202
 id: 2-2-4
 title: エラーではない止まり方
 takeaway: "stop_reason は成功した応答が止まった理由で、HTTP のエラーとは分けて扱います。"
-introduces: []
-requires: [stop_reason, HTTP ステータス, refusal, 途中で切れた応答, 送り直し]
+introduces: [HTTP ステータス]
+requires: [stop_reason, refusal, 途中で切れた応答, 送り直し]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -17,7 +17,7 @@ max_tokens で切れた応答と 529 のエラーを、同じ送り直しの処�
 ---
 # 分けて扱う
 stop_reason は成功した応答が止まった理由で、HTTP のエラーとは分けて扱います。
-<!-- ノート: stop_reason の応答には Claude の本文が入り、エラーの応答にはエラーの内容だけが入ります。 -->
+<!-- ノート: HTTP ステータスは、応答の結果を表す 3 けたの番号です。stop_reason の応答には Claude の本文が入り、エラーの応答にはエラーの内容だけが入ります。 -->
 ---
 # 違い
 | | stop_reason | HTTP のエラー |

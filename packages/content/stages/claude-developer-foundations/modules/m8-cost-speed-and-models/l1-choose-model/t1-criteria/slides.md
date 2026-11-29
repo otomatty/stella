@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-s
 id: 8-1-1
 title: 選ぶ基準を先に決める
 takeaway: "モデルは、性能・速度・費用のどれを優先するかを決めてから選びます。"
-introduces: [モデルの選択, 性能, 速度, 費用]
-requires: [モデル ID]
+introduces: [速度]
+requires: [モデル ID, モデルの選択, 費用, 性能]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

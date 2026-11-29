@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-messages-system-20261031, SRC-claude-api-messages-c
 id: 2-1-2
 title: 前提は system に書く
 takeaway: "最初から効かせる役割や前提は、messages ではなく system に書きます。"
-introduces: [system]
-requires: [messages, リクエスト]
+introduces: []
+requires: [messages, リクエスト, system]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-code-sdk-mcp-20261031, SRC-claude-docs-mcp-connector-202
 id: 6-5-1
 title: 共通の約束でつなぐ
 takeaway: "MCP は、ツールやデータを AI のアプリにつなぐための、公開された共通の規格です。"
-introduces: [MCP, MCP サーバー]
-requires: [ツール]
+introduces: [MCP]
+requires: [ツール, MCP サーバー]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

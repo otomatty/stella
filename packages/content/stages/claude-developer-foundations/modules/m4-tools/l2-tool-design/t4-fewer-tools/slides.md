@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-anthropic-writing-tools-20261031]
+sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-anthropic-writing-tools-20261031, SRC-anthropic-context-engineering-20261031]
 id: 4-2-4
 title: ツールは少数にまとめる
 takeaway: "似たツールを並べず、目的ごとに少数のツールにまとめます。"
-introduces: [ツールの名前空間]
-requires: [ツール, ツールの説明, コンテキスト]
+introduces: [ツールの名前空間, コンテキスト]
+requires: [ツール, ツールの説明]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -22,7 +22,7 @@ API の機能を 1 つずつツールにしたら 40 個になり、Claude が�
 # 名前と返す値
 - 名前の頭にサービス名を付ける(github_list_prs)
 - 返す値は、次の判断に要るものだけにする
-<!-- ノート: サービス名で分ける付け方を、名前空間と呼びます。意味の分かる名前や ID を返すと、Claude が扱いやすくなります。 -->
+<!-- ノート: コンテキストは、Claude が応答を作るときに使うトークンの集まりです。サービス名で分ける付け方を、名前空間と呼びます。意味の分かる名前や ID を返すと、Claude が扱いやすくなります。 -->
 ---
 <!-- _class: summary -->
 # まとめ

@@ -3,8 +3,8 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031]
 id: 5-2-1
 title: 段に分けてつなぐ
 takeaway: "大きな処理は、確かめやすい段に分けて順につなぎ、段の間で結果を確かめます。"
-introduces: [プロンプトの連鎖, ゲート]
-requires: [ワークフロー]
+introduces: [ゲート]
+requires: [ワークフロー, プロンプトの連鎖]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

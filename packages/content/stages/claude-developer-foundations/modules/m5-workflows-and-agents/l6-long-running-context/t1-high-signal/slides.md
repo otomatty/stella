@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-anthropic-context-eng
 id: 5-6-1
 title: 効く情報だけを入れる
 takeaway: "コンテキストには、結果に効く情報だけを、できるだけ少なく入れます。"
-introduces: [コンテキスト, コンテキストの劣化]
-requires: [コンテキストウィンドウ, トークン]
+introduces: []
+requires: [コンテキストウィンドウ, トークン, コンテキストの劣化, コンテキスト]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

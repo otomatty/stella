@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-agent-skills-20261118, SRC-claude-agent-skills-availabil
 id: 6-7-1
 title: 知識は Skill、接続は MCP
 takeaway: "手順や知識を足すなら Skill、外のシステムにつなぐなら MCP を選びます。"
-introduces: [Skill]
-requires: [Claude, MCP, ツール]
+introduces: []
+requires: [Claude, MCP, ツール, Skill]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

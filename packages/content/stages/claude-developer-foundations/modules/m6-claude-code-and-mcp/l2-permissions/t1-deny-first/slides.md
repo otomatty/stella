@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-code-permission-order-20261126, SRC-claude-code-permissi
 id: 6-2-1
 title: 拒否が先に決まる
 takeaway: "権限のルールは拒否・確認・許可の順に判定され、拒否が最優先です。"
-introduces: [権限のルール]
-requires: [設定ファイル, 管理された設定]
+introduces: []
+requires: [設定ファイル, 管理された設定, 権限のルール]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

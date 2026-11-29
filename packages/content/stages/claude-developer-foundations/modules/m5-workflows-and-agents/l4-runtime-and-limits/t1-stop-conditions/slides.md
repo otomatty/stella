@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-code-agent-loop-control-20261031]
+sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-docs-choosing-model-20261031]
 id: 5-4-1
 title: 止まる条件を決める
 takeaway: "エージェントには最大ターン数と予算の上限を決め、結果の種別を見てから結果を使います。"
-introduces: [maxTurns, maxBudgetUsd, subtype]
-requires: [Agent SDK, ResultMessage, 費用]
+introduces: [maxTurns, maxBudgetUsd, subtype, 費用]
+requires: [Agent SDK, ResultMessage]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -17,7 +17,7 @@ header: "Claude Developer資格対策"
 ---
 # 上限を決め、結果の種別を見る
 エージェントには最大ターン数と予算の上限を決め、結果の種別を見てから結果を使います。
-<!-- ノート: maxTurns でターン数、maxBudgetUsd で費用の上限を決めます。終了時は結果の種別に応じて表示を分けます。 -->
+<!-- ノート: 費用は、処理に使うトークンの料金です。maxTurns でターン数、maxBudgetUsd で費用の上限を決めます。終了時は結果の種別に応じて表示を分けます。 -->
 ---
 # 終了の記録を見分ける
 | 結果の種別 | 画面に出すこと |

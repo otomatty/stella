@@ -1,15 +1,12 @@
 {
   "plannedHours": 5.5,
   "skills": {
-    "uses": ["claude-messages-request", "claude-stop-reason", "claude-tool-use"],
+    "uses": [
+      "claude-messages-request",
+      "claude-stop-reason"
+    ],
     "assesses": [
-      "claude-api-errors",
-      "claude-batches",
       "claude-evals",
-      "claude-mcp",
-      "claude-prompt-caching",
-      "claude-stop-reason",
-      "claude-streaming",
       "claude-structured-output",
       "claude-tool-design",
       "claude-tool-use"

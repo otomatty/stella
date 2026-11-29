@@ -1,15 +1,15 @@
 ---
-sourceRefs: [SRC-claude-docs-model-ids-20261031]
+sourceRefs: [SRC-claude-docs-model-ids-20261031, SRC-claude-docs-messages-20261031]
 id: 1-2-1
 title: モデルを ID で指す
 takeaway: "モデル ID は決まったスナップショットを指し、新しい版は別の ID で出ます。"
-introduces: [モデル ID, スナップショット]
-requires: [リクエスト]
+introduces: [モデル ID, スナップショット, リクエスト]
+requires: []
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
 # モデルを ID で指す
-<!-- ノート: リクエストでモデルを指定する方法を確かめます。 -->
+<!-- ノート: リクエストは、アプリから API に送る依頼です。リクエストでモデルを指定する方法を確かめます。 -->
 ---
 # 気づかないうちに変わる?
 同じモデル名を書いておけば、最新の版に自動で切り替わると考えていました。

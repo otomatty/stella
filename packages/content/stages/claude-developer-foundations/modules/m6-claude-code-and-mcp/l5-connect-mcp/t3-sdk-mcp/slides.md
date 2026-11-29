@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-code-sdk-mcp-20261031]
 id: 6-5-3
 title: SDK から MCP を使う
 takeaway: "Agent SDK では、MCP サーバーを設定に足し、使うツールを allowedTools で許可します。"
-introduces: [mcpServers, allowedTools]
-requires: [Agent SDK, MCP サーバー]
+introduces: [mcpServers]
+requires: [Agent SDK, MCP サーバー, allowedTools]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

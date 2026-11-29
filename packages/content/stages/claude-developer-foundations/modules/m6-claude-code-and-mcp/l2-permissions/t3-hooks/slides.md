@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-code-hooks-guide-20261031, SRC-claude-code-memory-202610
 id: 6-2-3
 title: 必ず実行する処理
 takeaway: "必ず実行したい処理は、CLAUDE.md の指示ではなくフックで決めます。"
-introduces: [フック, PreToolUse, PostToolUse]
-requires: [CLAUDE.md]
+introduces: []
+requires: [CLAUDE.md, PreToolUse, PostToolUse, フック]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

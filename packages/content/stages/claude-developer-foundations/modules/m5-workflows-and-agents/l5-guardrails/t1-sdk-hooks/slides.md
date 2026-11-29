@@ -3,14 +3,14 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 id: 5-5-1
 title: 必ず止めたい呼び出しはフックで止める
 takeaway: "Agent SDK でも、必ず止めたい呼び出しは PreToolUse のフックで拒否します。"
-introduces: [ハーネス, matcher]
-requires: [Agent SDK, query, PreToolUse, PostToolUse, Skill]
+introduces: [ハーネス, matcher, PreToolUse, PostToolUse, フック]
+requires: [Agent SDK, query]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
 # 必ず止めたい呼び出しはフックで止める
 5-5-1
-<!-- ノート: 帳票を確認するエージェントで、編集が始まる前に止める仕組みを作ります。 -->
+<!-- ノート: フックは、ツール実行の前後など、決まった時点で動かす処理です。帳票を確認するエージェントで、編集が始まる前に止める仕組みを作ります。 -->
 ---
 # 閲覧するはずの帳票が変わった
 監査用の帳票を確認するエージェントに、帳票を変更しないよう伝えました。それでも編集を試みました。

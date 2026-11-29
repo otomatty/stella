@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-messages-20261031]
 id: 2-1-1
 title: 会話は毎回まとめて送る
 takeaway: "Messages API は会話を覚えないので、それまでのやり取りを messages の配列で毎回送ります。"
-introduces: [リクエスト, 応答, messages, role, 会話の履歴]
-requires: [Messages API]
+introduces: [応答, role, 会話の履歴]
+requires: [Messages API, messages, リクエスト]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

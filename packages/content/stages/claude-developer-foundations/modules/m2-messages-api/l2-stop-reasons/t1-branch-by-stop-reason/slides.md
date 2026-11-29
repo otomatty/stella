@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031]
 id: 2-2-1
 title: 止まった理由で分ける
 takeaway: "応答の処理は、stop_reason の値ごとに分けます。"
-introduces: [stop_reason, end_turn]
-requires: [応答]
+introduces: [end_turn]
+requires: [応答, stop_reason]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

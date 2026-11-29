@@ -4,7 +4,7 @@ id: 5-1-4
 title: 監査が要るなら手順を固定する
 takeaway: "監査や誤りの許容度が厳しい業務は、手順を固定したワークフローにします。"
 introduces: [監査]
-requires: [ワークフロー, エージェント, 並列化]
+requires: [ワークフロー, エージェント]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

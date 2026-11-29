@@ -1,15 +1,15 @@
 ---
-sourceRefs: [SRC-claude-code-settings-20261031, SRC-claude-code-platforms-20261126, SRC-claude-code-cloud-sessions-20261126, SRC-claude-code-server-managed-settings-20261126]
+sourceRefs: [SRC-claude-code-settings-20261031, SRC-claude-code-platforms-20261126, SRC-claude-code-cloud-sessions-20261126, SRC-claude-code-server-managed-settings-20261126, SRC-claude-code-headless-20261118]
 id: 6-1-5
 title: 設定が届く範囲
 takeaway: "リポジトリに入れた設定はチームと CI に届き、端末だけの設定はその端末に残ります。"
-introduces: [サーバーで管理する設定]
-requires: [設定ファイル, 管理された設定, CI, CLAUDE.md, MCP サーバー]
+introduces: [サーバーで管理する設定, CI]
+requires: [設定ファイル, 管理された設定, CLAUDE.md]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
 # 設定が届く範囲
-<!-- ノート: 手元と CI で結果が違うとき、設定の置き場所から調べます。 -->
+<!-- ノート: CI は、変更のたびにテストや検査を自動で行う仕組みです。手元と CI で結果が違うとき、設定の置き場所から調べます。 -->
 ---
 # 手元で動いたフックが CI で動かない
 ガイドの書式を確認するフックは、自分の端末では動きます。CI の実行記録には、その確認がありません。

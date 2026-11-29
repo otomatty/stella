@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-api-messages-create-20261031, SRC-claude-docs-stop-reaso
 id: 2-1-3
 title: 出力の上限を決める
 takeaway: "max_tokens は出力の上限で、届くと応答はそこで止まります。"
-introduces: [max_tokens, トークン]
-requires: [リクエスト, 応答]
+introduces: []
+requires: [リクエスト, 応答, トークン, max_tokens]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

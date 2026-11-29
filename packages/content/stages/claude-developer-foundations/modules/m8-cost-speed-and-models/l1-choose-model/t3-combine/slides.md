@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-cost-intel
 id: 8-1-3
 title: モデルを組み合わせる
 takeaway: "モデルの組み合わせは、1 つのモデルの effort を調整しても足りないときに考えます。"
-introduces: [モデルの組み合わせ, アドバイザー, オーケストレーター]
-requires: [effort, 評価, 費用]
+introduces: [モデルの組み合わせ, アドバイザー]
+requires: [effort, 評価, 費用, オーケストレーター]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

@@ -20,13 +20,13 @@ API の説明が古く、Agent SDK の仕様が見つからないこともあり
 - 出題の範囲と配点は、Partner Academy の試験ガイド
 - API の仕様は、Claude Developer Platform のドキュメント
 - Agent SDK と Claude Code の仕様は、Claude Code のドキュメント
-<!-- ノート: Partner Academy は試験ガイドや準備講座のある学習サイトです。公式ドキュメントは、Anthropic が公開している仕様の説明です。 -->
+<!-- ノート: Claude Code は、コードを調べたり変更したりする開発用のツールです。Partner Academy は試験ガイドや準備講座のある学習サイトです。公式ドキュメントは、Anthropic が公開している仕様の説明です。 -->
 ---
 # 範囲を決めて、該当ページを読む
 1. 試験ガイドで範囲と配点を確かめ、学習時間を仮に決める
 2. API は Features overview で機能を探し、該当ページの条件と制限を読む
 3. Agent SDK と Claude Code は、Claude Code のドキュメントで調べる
-<!-- ノート: Messages API のリクエストと応答は Using the Messages API で確かめます。Agent SDK は、エージェントを作るためのライブラリーです。 -->
+<!-- ノート: Messages API は、Claude にメッセージを送り、応答を受け取る API です。Messages API のリクエストと応答は Using the Messages API で確かめます。Agent SDK は、エージェントを作るためのライブラリーです。 -->
 ---
 # 注文サポートで調べ分ける
 | 確かめたいこと | 開く資料 |

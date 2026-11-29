@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-code-permission-modes-20261126]
+sourceRefs: [SRC-claude-code-permission-modes-20261126, SRC-claude-code-sdk-permissions-20261031]
 id: 6-2-2
 title: 権限モードを選ぶ
 takeaway: "権限モードは、作業の危険度に合わせて選びます。"
-introduces: [権限モード]
-requires: [permissionMode, 最小権限, 権限のルール, フック]
+introduces: [最小権限]
+requires: [権限のルール, フック, 権限モード]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -13,7 +13,7 @@ header: "Claude Developer資格対策"
 ---
 # 同じ設定で作業を続けていた
 まずコードを調査し、方針を見てもらったあとで実装します。調査中から編集を許してもよいでしょうか。
-<!-- ノート: 作業の段階によって、Claude に任せたい操作が変わります。 -->
+<!-- ノート: 最小権限は、使えるツールと権限を作業に要るものだけに絞る考え方です。作業の段階によって、Claude に任せたい操作が変わります。 -->
 ---
 # 作業の危険度に合わせる
 権限モードは、作業の危険度に合わせて選びます。

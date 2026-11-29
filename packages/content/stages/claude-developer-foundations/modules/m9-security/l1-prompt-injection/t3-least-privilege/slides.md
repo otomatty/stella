@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-permi
 id: 9-1-3
 title: 権限を絞る
 takeaway: "エージェントが使えるツールと権限は、作業に要るものだけに絞ります。"
-introduces: [最小権限, permissionMode, disallowedTools]
-requires: [allowedTools, Agent SDK, プロンプトインジェクション]
+introduces: [permissionMode, disallowedTools]
+requires: [allowedTools, Agent SDK, プロンプトインジェクション, 最小権限]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

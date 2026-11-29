@@ -3,8 +3,8 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 id: 5-2-4
 title: 指揮役が仕事を配る
 takeaway: "分け方が前もって決まらない仕事は、指揮役が分けて配ります。"
-introduces: [作業役]
-requires: [オーケストレーター, 並列化]
+introduces: [作業役, オーケストレーター]
+requires: [並列化]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

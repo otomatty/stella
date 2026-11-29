@@ -9,7 +9,6 @@
       "claude-structured-output"
     ],
     "assesses": [
-      "claude-code-config",
       "claude-context-management",
       "claude-evals",
       "claude-model-selection",

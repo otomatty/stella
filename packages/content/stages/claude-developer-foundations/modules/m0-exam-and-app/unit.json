@@ -2,7 +2,10 @@
   "plannedHours": 2,
   "skills": {
     "uses": [],
-    "assesses": ["claude-cert-exam-plan", "claude-official-sources"]
+    "assesses": [
+      "claude-cert-exam-plan",
+      "claude-official-sources"
+    ]
   },
   "reuses": []
 }

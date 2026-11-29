@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-temperature-20261126, SRC-claude-docs-sampling-remo
 id: 1-1-3
 title: 同じ入力でも出力は変わる
 takeaway: "同じ入力でも出力は毎回同じとは限らないので、複数回の結果で判断します。"
-introduces: [出力の揺れ]
-requires: [リクエスト, 応答, 評価のセット, モデル ID]
+introduces: [サンプリング, temperature]
+requires: [トークン]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

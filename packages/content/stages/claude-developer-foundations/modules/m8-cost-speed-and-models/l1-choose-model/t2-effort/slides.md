@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-effort-202
 id: 8-1-2
 title: かける量を決める
 takeaway: "effort で、1 つのモデルが応答にかけるトークンの量を調整します。"
-introduces: [effort, output_config]
-requires: [モデルの選択, トークン, 評価]
+introduces: [effort]
+requires: [モデルの選択, トークン, 評価, output_config]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-claude-docs-choosing-start-20261031]
 id: 5-1-2
 title: 単純な作りから始める
 takeaway: "まず単純な作りで試し、効果が確かめられたときだけ複雑にします。"
-introduces: [フレームワーク]
-requires: [ワークフロー, 評価]
+introduces: [フレームワーク, 評価]
+requires: [ワークフロー]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -21,7 +21,7 @@ header: "Claude Developer資格対策"
 ---
 # 複雑にする順
 1 回の呼び出し → ワークフロー → エージェント
-<!-- ノート: 手順が決まった仕事はワークフロー、柔軟さが要る仕事はエージェントを選びます。どの段でも、評価のセットで効果を確かめます。 -->
+<!-- ノート: 評価は、自分の課題で答えの正しさや質を確かめることです。手順が決まった仕事はワークフロー、柔軟さが要る仕事はエージェントを選びます。どの段でも、評価のセットで効果を確かめます。 -->
 ---
 # フレームワークの注意
 フレームワークは始めやすい反面、中のプロンプトと応答を見えにくくします。

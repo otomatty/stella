@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-structured-considerations-20261031]
+sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-effort-set-20261031]
 id: 3-2-1
 title: 決まった形の JSON
 takeaway: "決まった形の JSON が要るときは、構造化出力でスキーマを渡します。"
-introduces: [構造化出力, JSON スキーマ]
-requires: [output_config, コンテンツブロック, 指示]
+introduces: [構造化出力, JSON スキーマ, output_config]
+requires: [コンテンツブロック, 指示]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -25,7 +25,7 @@ output_config: {
   format: { type: "json_schema", schema },
 },
 ```
-<!-- ノート: JSON は、応答の text ブロックに入って返ります。 -->
+<!-- ノート: output_config は、出力の設定をまとめる項目です。JSON は、応答の text ブロックに入って返ります。 -->
 ---
 # スキーマの決まり
 - オブジェクトには additionalProperties: false を書く

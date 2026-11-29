@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031]
 id: 8-2-1
 title: 同じ前半を使い回す
 takeaway: "毎回同じ前半のプロンプトは、プロンプトキャッシュで使い回します。"
-introduces: [プロンプトキャッシュ, cache_control, キャッシュの書き込み, キャッシュの読み込み]
-requires: [リクエスト, system, トークン, 費用]
+introduces: [cache_control, キャッシュの書き込み, キャッシュの読み込み]
+requires: [リクエスト, system, トークン, 費用, プロンプトキャッシュ]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

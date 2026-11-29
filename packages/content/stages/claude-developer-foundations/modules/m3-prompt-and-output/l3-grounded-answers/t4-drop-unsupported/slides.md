@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-docs-citations-20261126, SRC-claude-docs-hallucination-advanced-20261031]
+sourceRefs: [SRC-claude-docs-citations-20261126, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-choosing-start-20261031]
 id: 3-3-4
 title: 引用のない主張を外す
 takeaway: "資料の引用が付かない主張は、答えから外すか「資料にない」と返します。"
-introduces: [回答不能]
-requires: [citations, ハルシネーション, 評価のセット]
+introduces: [回答不能, 評価のセット]
+requires: [citations, ハルシネーション]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -27,7 +27,7 @@ Claude は耐荷重には出典を付けました。屋外でも使えるとい�
 ---
 # 回答不能を同じ形で返す
 根拠を示せるブロックが一つもなければ、決まった返事だけを表示します。
-<!-- ノート: 評価のセットで、裏付けのない問いに決まった返事を返せた回数を数えられます。 -->
+<!-- ノート: 評価のセットは、実際のプロンプトとデータに、期待する答えを添えた例の集まりです。評価のセットで、裏付けのない問いに決まった返事を返せた回数を数えられます。 -->
 ---
 <!-- _class: summary -->
 # まとめ

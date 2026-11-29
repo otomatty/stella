@@ -1,15 +1,15 @@
 ---
-sourceRefs: [SRC-claude-docs-choosing-start-20261031]
+sourceRefs: [SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-choosing-model-20261031]
 id: 7-1-2
 title: 評価のセットを作る
 takeaway: "候補のモデルは、自分の課題で作った評価のセットで比べます。"
-introduces: [評価, 評価のセット]
-requires: [モデルの選択, 性能, 費用]
+introduces: [性能]
+requires: [モデルの選択, 費用, 評価のセット, 評価]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
 # 評価のセットを作る
-<!-- ノート: 候補のモデルが、自分の用途に足りるかを確かめる方法です。 -->
+<!-- ノート: 性能は、モデルが解ける課題の難しさです。候補のモデルが、自分の用途に足りるかを確かめる方法です。 -->
 ---
 # 評判で決めた
 「新しいモデルは賢い」と聞いて切り替えました。自分の問い合わせでは、分類の誤りが増えていました。

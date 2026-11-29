@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-batch-20261031]
 id: 2-5-3
 title: バッチの料金
 takeaway: "Message Batches API の料金は、通常の半額です。"
-introduces: [バッチの料金]
-requires: [Message Batches API]
+introduces: []
+requires: [Message Batches API, バッチの料金]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

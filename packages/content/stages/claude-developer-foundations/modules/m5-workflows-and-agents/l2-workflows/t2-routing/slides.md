@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-choosing-model-20261031]
 id: 5-2-2
 title: 入力で振り分ける
 takeaway: "入力の種類で、扱う指示やモデルを振り分けます。"
-introduces: [ルーティング]
-requires: [ワークフロー, モデルの選択]
+introduces: [モデルの選択]
+requires: [ワークフロー, ルーティング]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -17,7 +17,7 @@ header: "Claude Developer資格対策"
 ---
 # 種類で振り分ける
 入力の種類で、扱う指示やモデルを振り分けます。
-<!-- ノート: 最初に入力を分類し、種類ごとの指示・ツール・モデルへ回します。これをルーティングと呼びます。 -->
+<!-- ノート: モデルの選択では、性能・速度・費用のどれを優先するかを決めます。最初に入力を分類し、種類ごとの指示・ツール・モデルへ回します。これをルーティングと呼びます。 -->
 ---
 # 振り分けの例
 - 請求 → 請求の手順を書いた指示

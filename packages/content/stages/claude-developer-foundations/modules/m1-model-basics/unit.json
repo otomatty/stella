@@ -2,7 +2,11 @@
   "plannedHours": 1.5,
   "skills": {
     "uses": [],
-    "assesses": ["claude-context-management", "claude-model-selection", "claude-sdk-setup"]
+    "assesses": [
+      "claude-context-management",
+      "claude-model-selection",
+      "claude-sdk-setup"
+    ]
   },
   "reuses": []
 }

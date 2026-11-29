@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-code-sdk-permissions-20261031]
+sourceRefs: [SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-permission-rules-20261031, SRC-claude-code-permission-modes-20261126]
 id: 5-5-2
 title: 許可は順に判定される
 takeaway: "ツールの許可は、フック・拒否・確認・権限モード・許可ルール・canUseTool の順に判定します。"
-introduces: [canUseTool]
-requires: [PreToolUse, 権限のルール, 権限モード, allowedTools]
+introduces: [canUseTool, 権限のルール, 権限モード]
+requires: [PreToolUse]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -14,11 +14,11 @@ header: "Claude Developer資格対策"
 ---
 # フックは許可を返した
 フックは帳票の編集を許可しました。チームの拒否ルールは、監査用の帳票の編集を止めます。
-<!-- ノート: 一つの呼び出しに許可と拒否が重なっています。判定はどこで決まるでしょうか。 -->
+<!-- ノート: 権限のルールは、ツールの呼び出しを拒否・確認・許可する決まりです。一つの呼び出しに許可と拒否が重なっています。判定はどこで決まるでしょうか。 -->
 ---
 # 判定の順をたどる
 ツールの許可は、フック・拒否・確認・権限モード・許可ルール・canUseTool の順に判定します。
-<!-- ノート: canUseTool は、承認が必要な呼び出しをアプリが審査する関数です。各段階で、続けるか、その場で止めるかが決まります。 -->
+<!-- ノート: 権限モードは、人の確認を待つ操作の基本方針です。canUseTool は、承認が必要な呼び出しをアプリが審査する関数です。各段階で、続けるか、その場で止めるかが決まります。 -->
 ---
 # 拒否の段階で止まる
 1. フックが `allow` を返す

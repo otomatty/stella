@@ -3,8 +3,8 @@ sourceRefs: [SRC-claude-docs-errors-20261031]
 id: 2-3-1
 title: 送り直せるエラー
 takeaway: "429 と 529 は、時間を置いて送り直すと通ることがあるエラーです。"
-introduces: [HTTP ステータス, 429, 529]
-requires: [送り直し, リクエスト]
+introduces: [429, 529]
+requires: [送り直し, リクエスト, HTTP ステータス]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->

@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-caching-20261031]
+sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-caching-20261031, SRC-claude-docs-batch-usage-20261031]
 id: 2-5-1
 title: 待つ人がいるかで選ぶ
 takeaway: "人が応答を待つならストリーミング、急がない大量の処理ならバッチで送ります。"
-introduces: []
-requires: [ストリーミング, Message Batches API, バッチの料金, バッチの結果]
+introduces: [Message Batches API, バッチ, バッチの料金, バッチの結果]
+requires: [ストリーミング]
 header: "Claude Developer資格対策"
 ---
 <!-- _class: lead -->
@@ -13,7 +13,7 @@ header: "Claude Developer資格対策"
 ---
 # どちらも長い処理向き?
 長い回答の表示にも、夜間の大量の要約にも、ストリーミングとバッチの両方が候補に見えます。
-<!-- ノート: 違いは、結果を待っている人がいるかどうかです。 -->
+<!-- ノート: バッチは、まとめて送って非同期に処理させるリクエストの束です。Message Batches API は、大量のリクエストをまとめて送る API です。違いは、結果を待っている人がいるかどうかです。 -->
 ---
 # 待つ人がいるか
 人が応答を待つならストリーミング、急がない大量の処理ならバッチで送ります。
