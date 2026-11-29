@@ -112,6 +112,102 @@
       "checkedAt": "2026-11-29T06:46:21.978Z",
       "method": "browser",
       "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "38b13a4fb4edf30d1607e5932106c25a58765a7bcf32066e93aec6ba6cec1ab5",
+      "checkedAt": "2026-11-29T08:29:14.006Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "389fbd21e2584f31d0806cdb2378ab905d7ff4b57f2efb6b3a45099c79f1a61d",
+      "checkedAt": "2026-11-29T08:29:14.006Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "bbe7d87948dbdb4b5e5b7d83979d065d355ea5ad708bce67c16dbaab84668d4d",
+      "checkedAt": "2026-11-29T08:29:14.006Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "3c165486d1ff5cab9aedfc096e449ae4c67e338c63420287f907e660784cdb81",
+      "checkedAt": "2026-11-29T08:29:14.007Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "a3e04ae69274d04e111e043f1f6097cace07eaae391ae3bb5781083756289fe8",
+      "checkedAt": "2026-11-29T08:29:14.007Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "77fb020c5cc80f603b8a21000f23147bcc48ca1c8f9900e97f9e65f07a6e5d8b",
+      "checkedAt": "2026-11-29T08:29:14.007Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-overflow-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "0d6f606bed05eee3ec24c8191a15537e53c8e2163714c7c231c46a1b3244b174",
+      "checkedAt": "2026-11-29T08:29:14.008Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "23a28954c5efcc5efb94e3bc30d84db7b51f4bcdf73146d19fa594fde9fedd33",
+      "checkedAt": "2026-11-29T08:29:14.008Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-windows-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "ff9980686c8705d8f610e90160eeb858ce851b40c0ed004e62302da6d5e4b203",
+      "checkedAt": "2026-11-29T08:29:14.009Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-overflow-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "3fc54baf7688835c587173e6b507cfac0804fa10f840797f40f9fb8eb242c4cb",
+      "checkedAt": "2026-11-29T08:29:14.010Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-context-overflow-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "quoteHash": "644e9673da37b549370e3c44dbd25566c0884480ebc75cac73522761de8f6996",
+      "checkedAt": "2026-11-29T08:29:14.010Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-working-memory-20261129",
+      "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/working-memory",
+      "quoteHash": "1a6d3f2fb6e7b50184bdd11efc75e4120dd674b717e864084568fb67b60a02d1",
+      "checkedAt": "2026-11-29T08:29:14.108Z",
+      "method": "browser",
+      "result": "found"
     }
   ],
   "scenes": [
@@ -174,6 +270,60 @@
       "scene": "check",
       "contentHash": "619dca1e090d4823b2da12e8d0c699959938ca824ede3d759a9d7c6695b8fdf7",
       "checkedAt": "2026-11-29T05:56:25.404Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
+      "scene": "quiz",
+      "contentHash": "7b69ddb04dadffef57fcc4c54c87380335ad5ec8e2ca4d173a33049f5a5a58bc",
+      "checkedAt": "2026-11-29T08:17:07.504Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
+      "scene": "answer",
+      "contentHash": "43960935a073a1d1c1b6d55e442dc251251a00e704804aa388ff9455aeecb682",
+      "checkedAt": "2026-11-29T08:17:14.083Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
+      "scene": "window",
+      "contentHash": "850e12f57b6df81e68eb7e132a4e7f43fc03de2ee32b90b513a05a726a2dc201",
+      "checkedAt": "2026-11-29T08:27:55.187Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
+      "scene": "grows",
+      "contentHash": "bec33835354e570eb8dd607be9d298059a82f0ade73d010c69d6a6ee2049b51a",
+      "checkedAt": "2026-11-29T08:28:01.511Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
+      "scene": "overflow",
+      "contentHash": "fa18af4aa96cfa1413f66e53d241a703ea9f677b34ae84c70e08955004774540",
+      "checkedAt": "2026-11-29T08:29:14.229Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t2-context-window/video.json",
+      "scene": "before-send",
+      "contentHash": "2864e28414edc6870d63efa9cbbfb701c2f2d143b6e5fe0cbc8934ee256632fd",
+      "checkedAt": "2026-11-29T08:29:20.247Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
