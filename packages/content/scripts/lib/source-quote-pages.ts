@@ -36,7 +36,7 @@ export function createQuotePageReader(): QuotePageReader {
           // biome-ignore lint/performance/useDomNodeTextContent: 非表示の文字を引用の証拠にしないため innerText が必要。
           staticText = await page.locator("body").innerText({ timeout: SOURCE_TIMEOUT_MS });
           const changesVisibility = await page
-            .locator("script, link[rel=stylesheet], input[type=password]")
+            .locator("script, noscript, link[rel=stylesheet], input[type=password]")
             .count();
           if (!changesVisibility && quotes.every((quote) => containsQuote(staticText, quote)))
             return { text: staticText, method: "fetch" };
@@ -52,11 +52,13 @@ export function createQuotePageReader(): QuotePageReader {
         try {
           const page = await context.newPage();
           const response = await page.goto(url, {
-            waitUntil: "networkidle",
+            waitUntil: "domcontentloaded",
             timeout: SOURCE_TIMEOUT_MS,
           });
           if (!response?.ok())
             throw new Error(`公開ページを開けません (HTTP ${response?.status() ?? "不明"})`);
+          if (!isPublicSourceUrl(page.url()))
+            throw new Error("転送先は公開の HTTP(S) URL ではありません");
           try {
             await page.waitForFunction(
               (expected) => {
@@ -71,6 +73,8 @@ export function createQuotePageReader(): QuotePageReader {
           } catch {
             // 引用が無い場合も本文を返して近い文を報告する。
           }
+          if (!isPublicSourceUrl(page.url()))
+            throw new Error("転送先は公開の HTTP(S) URL ではありません");
           if (
             (await page.locator("input[type=password]:visible").count()) ||
             /\/(?:login|sign-in|signin)(?:[/?#]|$)/i.test(page.url())

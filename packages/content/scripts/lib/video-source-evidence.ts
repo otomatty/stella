@@ -32,6 +32,7 @@ export function videoSourceEvidence(
   root: string,
   topic: string,
   sb: VideoStoryboard,
+  captureImages = new Map<string, string>(),
 ): Record<string, SceneEvidence> {
   return Object.fromEntries(
     sb.scenes.map((scene) => {
@@ -39,21 +40,22 @@ export function videoSourceEvidence(
       const captureHashes: Record<string, string> = {};
       for (const source of scene.sources ?? []) {
         if (!("capture" in source) || !source.capture.startsWith("shot:")) continue;
-        const data = readFileSync(join(root, "shots", `${source.capture.slice(5)}.png`));
-        if (data.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a")
-          throw new Error(`PNG ではありません: ${source.capture}`);
-        captureHashes[source.capture] = quoteHash(data.toString("base64"));
+        let encoded = captureImages.get(source.capture);
+        if (encoded === undefined) {
+          const data = readFileSync(join(root, "shots", `${source.capture.slice(5)}.png`));
+          if (data.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a")
+            throw new Error(`PNG ではありません: ${source.capture}`);
+          encoded = data.toString("base64");
+          captureImages.set(source.capture, encoded);
+        }
+        captureHashes[source.capture] = quoteHash(encoded);
       }
       const motionSources: Record<string, string> = {};
-      if (scene.kind === "motion") {
-        const local = scene.motion.startsWith("local:");
-        const source = localMotionSource(
-          root,
-          local ? topic : join(root, "remotion"),
-          local ? scene.motion.slice(6) : scene.motion,
-        );
+      // 組み込みは共通実装を参照するため、トピック境界を持つ収集器には渡さない。
+      if (scene.kind === "motion" && scene.motion.startsWith("local:")) {
+        const source = localMotionSource(root, topic, scene.motion.slice(6));
         for (const file of source.files) {
-          if (/\.tsx?$/.test(file))
+          if (/\.[cm]?[jt]sx?$/i.test(file))
             motionSources[relative(root, file).replaceAll("\\", "/")] = readFileSync(file, "utf8");
           else
             captureHashes[relative(root, file).replaceAll("\\", "/")] = quoteHash(

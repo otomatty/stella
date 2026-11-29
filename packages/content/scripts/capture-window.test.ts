@@ -1,5 +1,9 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { link, rename } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   assertCaptureDestination,
@@ -13,7 +17,96 @@ import {
   escapeFilterValue,
   hasGfxcapture,
   parseCaptureArgs,
+  saveCapturePair,
 } from "./capture-window";
+
+describe("メディアと JSON の保存", () => {
+  it.each([false, true])("force=%s: 両方の保存が終わったら新しい一組になる", async (force) => {
+    const dir = mkdtempSync(join(tmpdir(), "capture-pair-"));
+    try {
+      const source = { media: join(dir, "new.png"), json: join(dir, "new.json") };
+      const destination = { media: join(dir, "out.png"), json: join(dir, "out.json") };
+      for (const key of ["media", "json"] as const) {
+        writeFileSync(source[key], `new ${key}`);
+        if (force) writeFileSync(destination[key], `old ${key}`);
+      }
+      await saveCapturePair(source, destination, force);
+      for (const key of ["media", "json"] as const)
+        expect(readFileSync(destination[key], "utf8")).toBe(`new ${key}`);
+      expect(readdirSync(dir).some((name) => name.startsWith(".capture"))).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it.each([false, true].flatMap((force) => [1, 2].map((failAt) => ({ force, failAt }))))(
+    "$force: $failAt 番目の公開に失敗したら元へ戻す",
+    async ({ force, failAt }) => {
+      const dir = mkdtempSync(join(tmpdir(), "capture-rollback-"));
+      try {
+        const source = { media: join(dir, "new.png"), json: join(dir, "new.json") };
+        const destination = { media: join(dir, "out.png"), json: join(dir, "out.json") };
+        for (const key of ["media", "json"] as const) {
+          writeFileSync(source[key], `new ${key}`);
+          if (force) writeFileSync(destination[key], `old ${key}`);
+        }
+        let calls = 0;
+        await expect(
+          saveCapturePair(source, destination, force, {
+            rename,
+            link: async (from, to) => {
+              if (++calls === failAt) throw new Error("保存失敗");
+              await link(from, to);
+            },
+          }),
+        ).rejects.toThrow("保存失敗");
+        for (const key of ["media", "json"] as const) {
+          if (force) expect(readFileSync(destination[key], "utf8")).toBe(`old ${key}`);
+          else expect(existsSync(destination[key])).toBe(false);
+        }
+        expect(readdirSync(dir).some((name) => name.startsWith(".capture"))).toBe(false);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+  it("撮影中に別の JSON が保存されても、それを消さず今回のメディアだけ取り消す", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "capture-exclusive-"));
+    try {
+      const source = { media: join(dir, "new.png"), json: join(dir, "new.json") };
+      const destination = { media: join(dir, "out.png"), json: join(dir, "out.json") };
+      writeFileSync(source.media, "new media");
+      writeFileSync(source.json, "new json");
+      writeFileSync(destination.json, "other json");
+      await expect(saveCapturePair(source, destination, false)).rejects.toThrow();
+      expect(existsSync(destination.media)).toBe(false);
+      expect(readFileSync(destination.json, "utf8")).toBe("other json");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it("2つ目の退避に失敗しても、先に退避したメディアを戻す", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "capture-backup-"));
+    try {
+      const source = { media: join(dir, "new.png"), json: join(dir, "new.json") };
+      const destination = { media: join(dir, "out.png"), json: join(dir, "out.json") };
+      writeFileSync(destination.media, "old media");
+      writeFileSync(destination.json, "old json");
+      await expect(
+        saveCapturePair(source, destination, true, {
+          link,
+          rename: async (from, to) => {
+            if (from === destination.json) throw new Error("退避失敗");
+            await rename(from, to);
+          },
+        }),
+      ).rejects.toThrow("退避失敗");
+      expect(readFileSync(destination.media, "utf8")).toBe("old media");
+      expect(readFileSync(destination.json, "utf8")).toBe("old json");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
 
 function capture(extra: string[] = []) {
   const result = parseCaptureArgs([

@@ -26,42 +26,10 @@
       "result": "found"
     },
     {
-      "ref": "SRC-claude-docs-eval-reliability-20261126",
-      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
-      "quoteHash": "17d9d15ed6e441a6c2483abe6204f924b5b83753f6503c1cc2bcf7413d37ba83",
-      "checkedAt": "2026-11-29T03:33:36.234Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
-      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
-      "quoteHash": "0edbf55c3f922ea2f03f279f65057cb7db93bfb0f63ed3022feb83d70eeaf3fb",
-      "checkedAt": "2026-11-29T03:33:38.520Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
-      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
-      "quoteHash": "3079b0b8177bb2b255ecc3094e940d432f51db0c8b6e1cbce437fddba6a8546c",
-      "checkedAt": "2026-11-29T03:33:38.520Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
-      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
-      "quoteHash": "48c5fffe4e7387cd610251f6ae7b221071debcdf4f9a53a199f3ee2b6bdcfebd",
-      "checkedAt": "2026-11-29T03:33:38.520Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
       "ref": "SRC-claude-academy-next-token-prediction-20261129",
       "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/next-token-prediction",
       "quoteHash": "4e66de94549837d66d72859907560344b0187a0316b5cef29c6c01eecd22ca43",
-      "checkedAt": "2026-11-29T03:33:38.748Z",
+      "checkedAt": "2026-11-29T06:27:32.005Z",
       "method": "browser",
       "result": "found"
     },
@@ -69,7 +37,39 @@
       "ref": "SRC-claude-academy-next-token-prediction-20261129",
       "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/next-token-prediction",
       "quoteHash": "bf2ecbc0ad4e2d19bda7d35039c699d57f02b2be3322d5fcd25cfae54368ab58",
-      "checkedAt": "2026-11-29T03:33:38.749Z",
+      "checkedAt": "2026-11-29T06:27:32.005Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-eval-reliability-20261126",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "quoteHash": "17d9d15ed6e441a6c2483abe6204f924b5b83753f6503c1cc2bcf7413d37ba83",
+      "checkedAt": "2026-11-29T06:27:32.018Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "quoteHash": "0edbf55c3f922ea2f03f279f65057cb7db93bfb0f63ed3022feb83d70eeaf3fb",
+      "checkedAt": "2026-11-29T06:27:32.260Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "quoteHash": "3079b0b8177bb2b255ecc3094e940d432f51db0c8b6e1cbce437fddba6a8546c",
+      "checkedAt": "2026-11-29T06:27:32.260Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "quoteHash": "48c5fffe4e7387cd610251f6ae7b221071debcdf4f9a53a199f3ee2b6bdcfebd",
+      "checkedAt": "2026-11-29T06:27:32.260Z",
       "method": "browser",
       "result": "found"
     },
@@ -77,7 +77,7 @@
       "ref": "SRC-claude-academy-temperature-20261129",
       "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
       "quoteHash": "c06099eb898ddbbe97cc7a722f829b7c8e7dd56728f64c312392659931810925",
-      "checkedAt": "2026-11-29T03:33:38.797Z",
+      "checkedAt": "2026-11-29T06:27:32.397Z",
       "method": "browser",
       "result": "found"
     },
@@ -85,7 +85,7 @@
       "ref": "SRC-claude-academy-temperature-20261129",
       "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
       "quoteHash": "ffec52bedab12f2f1be28f865dc14ddf18986d99b50dfb9190a1411757b0d7ef",
-      "checkedAt": "2026-11-29T03:33:38.797Z",
+      "checkedAt": "2026-11-29T06:27:32.397Z",
       "method": "browser",
       "result": "found"
     },
@@ -93,7 +93,7 @@
       "ref": "SRC-claude-academy-temperature-20261129",
       "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
       "quoteHash": "28ae7c333f382494c0d0267f77e8d3df0e233f9e9ab89a87c45e00430124061f",
-      "checkedAt": "2026-11-29T03:33:38.797Z",
+      "checkedAt": "2026-11-29T06:27:32.397Z",
       "method": "browser",
       "result": "found"
     },
@@ -101,7 +101,7 @@
       "ref": "SRC-claude-academy-temperature-20261129",
       "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
       "quoteHash": "7959d70e9f6d375eb30c6bc801338b7febc507cdcdf8848e74f35ffd7f0bf6b8",
-      "checkedAt": "2026-11-29T03:33:38.797Z",
+      "checkedAt": "2026-11-29T06:27:32.398Z",
       "method": "browser",
       "result": "found"
     },
@@ -109,7 +109,7 @@
       "ref": "SRC-claude-academy-temperature-20261129",
       "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
       "quoteHash": "a078f0fc9069a7dda489b6d217127b6affd30642fdb3caa58db5d25ea9fe7869",
-      "checkedAt": "2026-11-29T03:33:38.798Z",
+      "checkedAt": "2026-11-29T06:27:32.398Z",
       "method": "browser",
       "result": "found"
     }

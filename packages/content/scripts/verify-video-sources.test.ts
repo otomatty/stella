@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
-import { readQuoteChecks } from "../src/video-sources.js";
+import { quoteHash, readQuoteChecks, sceneSupportHash } from "../src/video-sources.js";
 import { parseStoryboard } from "../src/video-storyboard.js";
 import type { SupportRequest } from "../src/video-sources.js";
 import { checkVideoSources } from "./check-video.js";
@@ -176,6 +176,44 @@ it("撮影のPNGをbase64で送り、画像の変更でAI判定とvideo:checkを
   expect(check().some((i) => i.message.includes("判定が"))).toBe(true);
   await verifyVideoSources(["topic"], { ...f.options, judge });
   expect(judge).toHaveBeenCalledTimes(2);
+});
+
+it("引用の取得中に PNG が変わっても、判定画像と記録ハッシュには同じ読み込みを使う", async () => {
+  const f = fixture();
+  const file = join(f.root, "shots/claude/test.png");
+  const png = Buffer.from("89504e470d0a1a0a", "hex");
+  writeFileSync(file, png);
+  writeFileSync(
+    join(f.root, "shots/claude/test.json"),
+    JSON.stringify({ width: 1, height: 1, regions: {} }),
+  );
+  const sb = {
+    ...f.sb,
+    scenes: [
+      { ...f.sb.scenes[0], sources: [...f.sb.scenes[0].sources, { capture: "shot:claude/test" }] },
+    ],
+  };
+  writeFileSync(join(f.root, "topic/video.json"), JSON.stringify(sb));
+  f.read.mockImplementation(async () => {
+    writeFileSync(file, Buffer.concat([png, Buffer.from("changed")]));
+    return { text: "入力を確かめます。", method: "fetch" };
+  });
+  const judge = vi.fn(async (_request: SupportRequest) => ({ unsupported: [] }));
+  expect(await verifyVideoSources(["topic"], { ...f.options, judge })).toBe(0);
+  const request = judge.mock.calls[0][0];
+  expect(request.images).toEqual([{ mimeType: "image/png", data: png.toString("base64") }]);
+  const evidence = JSON.parse(request.user);
+  expect(evidence.captureHashes["shot:claude/test"]).toBe(quoteHash(request.images[0].data));
+  const parsed = parseStoryboard(sb).storyboard;
+  if (!parsed) throw new Error("絵コンテを読めません");
+  const expectedHash = sceneSupportHash(parsed, parsed.scenes[0], readSourceRegistry(f.root), {
+    captureHashes: evidence.captureHashes,
+    motionSources: evidence.motionSources,
+    motionText: evidence.motionText,
+  });
+  expect(readQuoteChecks(join(f.root, "sources/quote-checks.json")).scenes[0].contentHash).toBe(
+    expectedHash,
+  );
 });
 
 it("引用3件と撮影3件を、PNGの本体も含めてAIのHTTP要求に渡す", async () => {

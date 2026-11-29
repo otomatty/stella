@@ -26,6 +26,7 @@ export interface SourceLinkResult {
 export type FetchSource = (url: string, init: RequestInit) => Promise<Response>;
 
 export const SOURCE_TIMEOUT_MS = 10_000;
+export const SOURCE_MAX_REDIRECTS = 5;
 export const SOURCE_CONCURRENCY = 4;
 export async function mapSourcePages<T, R>(
   items: readonly T[],
@@ -51,13 +52,27 @@ async function sourceResponse(
   signal: AbortSignal,
   fetcher: FetchSource,
 ) {
-  if (!isPublicSourceUrl(url)) throw new Error("参照元に公開資料の HTTP(S) URL が必要です");
-  let response = await fetcher(url, { method, redirect: "follow", signal });
+  const request = async (method: "HEAD" | "GET") => {
+    let current = url;
+    for (let redirects = 0; ; redirects++) {
+      if (!isPublicSourceUrl(current)) throw new Error("参照元に公開資料の HTTP(S) URL が必要です");
+      const response = await fetcher(current, { method, redirect: "manual", signal });
+      if (![301, 302, 303, 307, 308].includes(response.status))
+        return { response, finalUrl: response.url || current };
+      await response.body?.cancel();
+      const location = response.headers.get("location");
+      if (!location) throw new Error("転送先の URL がありません");
+      if (redirects >= SOURCE_MAX_REDIRECTS) throw new Error("参照元の転送回数が上限を超えました");
+      current = new URL(location, current).href;
+    }
+  };
+  const result = await request(method);
+  const { response } = result;
   if (method === "HEAD" && [405, 501].includes(response.status)) {
     await response.body?.cancel();
-    response = await fetcher(url, { method: "GET", redirect: "follow", signal });
+    return request("GET");
   }
-  return response;
+  return result;
 }
 /** 本文を読み終わるまで、リンク検査と同じタイムアウトを適用する。手動の確認には頼らない。 */
 export async function fetchSourceHtml(
@@ -67,7 +82,7 @@ export async function fetchSourceHtml(
 ): Promise<string> {
   const timeout = sourceTimeout(timeoutMs);
   try {
-    const response = await sourceResponse(url, "GET", timeout.signal, fetcher);
+    const { response } = await sourceResponse(url, "GET", timeout.signal, fetcher);
     if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) {
       await response.body?.cancel();
       throw new Error(`公開の HTML 本文を取得できません (HTTP ${response.status})`);
@@ -139,13 +154,13 @@ export async function checkSourceLink(
   try {
     const url = new URL(source.url);
     const readsBody = Boolean(url.hash) || sections.length > 0;
-    const response = await sourceResponse(
+    const { response, finalUrl } = await sourceResponse(
       source.url,
       readsBody ? "GET" : "HEAD",
       timeout.signal,
       fetcher,
     );
-    const details = { ...base, httpStatus: response.status, finalUrl: response.url || source.url };
+    const details = { ...base, httpStatus: response.status, finalUrl };
     if ([404, 410].includes(response.status)) {
       await response.body?.cancel();
       return {

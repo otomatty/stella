@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   checkSourceLink,
+  fetchSourceHtml,
+  SOURCE_MAX_REDIRECTS,
   type FetchSource,
   findManualConfirmation,
   missingSourceSections,
@@ -9,6 +11,68 @@ import {
   sourceSections,
 } from "./source-links.js";
 const source = { id: "SRC-test", url: "https://example.org/docs/specific-page" };
+describe("公開ページの転送", () => {
+  const html = () => new Response("公開の本文", { headers: { "content-type": "text/html" } });
+  it.each([301, 302, 303, 307, 308])("HTTP %s の相対転送をたどる", async (status) => {
+    const fetcher = vi
+      .fn<FetchSource>()
+      .mockResolvedValueOnce(new Response(null, { status, headers: { location: "../next" } }))
+      .mockResolvedValueOnce(html());
+    expect(await fetchSourceHtml(source.url, fetcher)).toBe("公開の本文");
+    expect(fetcher.mock.calls.map(([url, init]) => [url, init.method, init.redirect])).toEqual([
+      [source.url, "GET", "manual"],
+      ["https://example.org/next", "GET", "manual"],
+    ]);
+  });
+  it.each([
+    "http://localhost/private",
+    "http://127.0.0.1/private",
+    "file:///private",
+    "https://user:password@example.org/private",
+  ])("転送先 %s には通信しない", async (url) => {
+    const fetcher = vi
+      .fn<FetchSource>()
+      .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: "/next" } }))
+      .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: url } }));
+    await expect(fetchSourceHtml(source.url, fetcher)).rejects.toThrow("公開資料");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+  it("循環する転送には上限を設ける", async () => {
+    const fetcher = vi.fn<FetchSource>(
+      async () => new Response(null, { status: 302, headers: { location: source.url } }),
+    );
+    await expect(fetchSourceHtml(source.url, fetcher)).rejects.toThrow("上限");
+    expect(fetcher).toHaveBeenCalledTimes(SOURCE_MAX_REDIRECTS + 1);
+  });
+  it("転送先で HEAD が拒まれたら GET でも検査し、最終 URL を記録する", async () => {
+    const fetcher = vi.fn<FetchSource>(async (url, init) => {
+      if (url === source.url)
+        return new Response(null, { status: 302, headers: { location: "/next" } });
+      return init.method === "HEAD" ? new Response(null, { status: 405 }) : html();
+    });
+    expect(await checkSourceLink(source, fetcher)).toMatchObject({
+      status: "available",
+      finalUrl: "https://example.org/next",
+    });
+    expect(fetcher.mock.calls.map(([, init]) => init.method)).toEqual([
+      "HEAD",
+      "HEAD",
+      "GET",
+      "GET",
+    ]);
+  });
+  it("公開でない転送先はリンク検査でも成功にしない", async () => {
+    const fetcher = vi.fn<FetchSource>(
+      async () =>
+        new Response(null, { status: 302, headers: { location: "http://localhost/private" } }),
+    );
+    expect(await checkSourceLink(source, fetcher)).toMatchObject({
+      status: "manual-confirmation",
+      reason: "network-error",
+    });
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
+});
 describe("参照元のリンク確認", () => {
   it.each([404, 410])("HTTP %s は削除として記録する", async (status) => {
     expect(await checkSourceLink(source, async () => new Response(null, { status }))).toMatchObject(

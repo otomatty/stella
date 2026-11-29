@@ -367,6 +367,7 @@ export function judgeRewrites(
     ...allLabels(storyboard),
   ];
   const tokens = (s: string, regex: RegExp) => s.match(regex) ?? [];
+  let acceptedStoryboard = structuredClone(storyboard);
   return linesOf(storyboard).map(({ id, beat, sceneIndex, beatIndex }) => {
     const line = byId.get(id) ?? {
       id,
@@ -380,7 +381,9 @@ export function judgeRewrites(
       const rewrite = line.rewrite ?? "";
       if (rewrite === beat.say) reasons.push("元の文と同じです");
       if (beat.speech !== undefined) reasons.push("speechで読みを指定した文です");
-      const candidate = structuredClone(storyboard);
+      const candidate = structuredClone(acceptedStoryboard);
+      if (sceneIndex === -1 && candidate.summary?.some((item) => item.trim() === rewrite.trim()))
+        reasons.push("現在のまとめと同じ文です");
       if (sceneIndex === -1 && candidate.summary) candidate.summary[beatIndex] = rewrite;
       else candidate.scenes[sceneIndex].beats[beatIndex].say = rewrite;
       const path = sceneIndex === -1 ? "summary" : `scenes[${sceneIndex}].beats[${beatIndex}].say`;
@@ -402,6 +405,7 @@ export function judgeRewrites(
         const added = [...new Set(tokens(rewrite, regex))].filter((t) => !allowed.has(t));
         if (added.length) reasons.push(`元の文・brief・ラベルにない${name}: ${added.join("、")}`);
       }
+      if (reasons.length === 0) acceptedStoryboard = candidate;
     }
     return {
       ...line,
