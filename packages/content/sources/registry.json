@@ -7077,6 +7077,23 @@
       }
     },
     {
+      "id": "SRC-claude-docs-api-overview-20261129",
+      "title": "API overview",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "section": "Authentication / Client SDKs",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-claude-academy-making-a-request-20261129",
       "title": "リクエストを送信する",
       "publisher": "Anthropic",
