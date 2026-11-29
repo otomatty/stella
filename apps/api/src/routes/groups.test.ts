@@ -29,6 +29,7 @@ import { signAccessToken } from "../lib/auth-jwt.js";
 import { runGroupWeeklyGoals } from "../lib/group-weekly-goals.js";
 import { encodePosition } from "../lib/integration-read.js";
 import { newIntegrationToken } from "../lib/integrations.js";
+import { manualTaskPassWrites } from "../lib/task-problem-submission.js";
 import { json, mountTestApp, request, type RouteApp } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { adminGroupsRoute } from "./admin-groups.js";
@@ -508,6 +509,67 @@ describe("グループ API (実 SQLite)", () => {
         member.stages.map((stage) => stage.percent),
       );
     }
+  });
+
+  it("管理者だけが済みにした課題と問題一覧レッスンは合計の進捗に数える", async () => {
+    await seedStages();
+    const db = getDb(env);
+    fixture.sqlite.exec("update groups set share_activity = 1 where id = 'shared'");
+    await db.insert(sections).values({ id: "unit-manual", stageId: "stage-a", title: "Manual" });
+    await db
+      .insert(lessons)
+      .values({ id: "overview", sectionId: "unit-manual", title: "問題の一覧", type: "text" });
+    const task = {
+      sectionId: "unit-manual",
+      kind: "practice",
+      pattern: "example",
+      estimatedMinutes: 5,
+      order: 1,
+      contentHash: "current",
+      bundle: "{}",
+    } as const;
+    await db.insert(tasks).values([
+      { ...task, id: "regular-task", title: "通常課題", definition: "{}" },
+      {
+        ...task,
+        id: "problem-task",
+        title: "問題つき課題",
+        definition: '{"problems":[{}]}',
+        lessonId: "overview",
+      },
+    ]);
+    const recent = new Date(Date.now() - 60_000);
+    for (const taskId of ["regular-task", "problem-task"]) {
+      await db.batch(
+        manualTaskPassWrites(
+          db,
+          "profile-me",
+          taskId,
+          {
+            taskContentHash: task.contentHash,
+            taskKind: task.kind,
+            stageTitle: "Intro",
+            sectionTitle: "Manual",
+            assignmentTitle: taskId,
+          },
+          "profile-admin",
+          "引き継ぎ",
+          recent,
+        ),
+      );
+    }
+
+    const res = await call(learner, `${LEARNER}/shared/peers`);
+    expect(res.status).toBe(200);
+    const { members } = await json<GroupPeerProgress>(res);
+    const self = members.find((member) => member.isMe);
+    expect(self?.recent).toEqual({ lessons: 0, problems: 0, tasks: 0 });
+    expect(self?.stages).toContainEqual({
+      id: "stage-a",
+      percent: 100,
+      percentDayAgo: 100,
+      cleared: false,
+    });
   });
 
   it("見えないステージの題名と割合は返さず、先に進んだ人だけ ahead にする", async () => {

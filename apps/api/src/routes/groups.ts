@@ -25,6 +25,7 @@ import {
   problemTaskOverviewTasks,
 } from "../lib/lesson-progress-write.js";
 import { loadSkillMapSource } from "../lib/skill-map-data.js";
+import { hasOnlyManualTaskPass } from "../lib/task-pass-source.js";
 import { evaluateSkillMapFor } from "./skill-map.js";
 
 export const groupsRoute = new Hono<{ Bindings: Env }>();
@@ -264,6 +265,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
   const source = await loadSkillMapSource(db, caller);
   const evaluated = evaluateSkillMapFor(source);
   const visibleCandidates = source.stages.filter((stage) => peerStageVisible(stage, evaluated));
+  const countsAsTaskActivity = sql`not ${hasOnlyManualTaskPass(sql`tp.user_id`, sql`tp.task_id`)}`;
 
   // 公開・所属の確認と進捗の読み取りを同じ文にまとめる。
   // CMS のステージ詳細と同じく、対象セクション内の全レッスンを数える。
@@ -312,7 +314,8 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       where not ${isProblemTaskOverviewLesson(sql`l.id`)}
       union all
       select p.id, l.stage_id, l.id,
-        case when count(tp.passed_at) = count(*) then min(tp.passed_at) end
+        case when count(*) filter (where tp.passed_at is null and ${countsAsTaskActivity}) = 0
+          then min(tp.passed_at) filter (where ${countsAsTaskActivity}) end
       from peers p
       join task_progress tp on tp.user_id = p.id and tp.status in ('passed', 'ai-passed')
       join (${problemTaskOverviewTasks}) t on t.id = tp.task_id
@@ -330,7 +333,8 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
     ), task_counts as (
       select p.id profile_id, t.stage_id, count(*) passed,
         sum(case when p.shares_recent and rs.id is not null
-          and tp.passed_at between rw.start and rw.end then 1 else 0 end) recent
+          and tp.passed_at between rw.start and rw.end
+          and ${countsAsTaskActivity} then 1 else 0 end) recent
       from peers p
       join task_progress tp on tp.user_id = p.id and tp.status in ('passed', 'ai-passed')
       join stage_tasks t on t.id = tp.task_id
