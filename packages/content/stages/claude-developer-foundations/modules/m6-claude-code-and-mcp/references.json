@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@1",
+  "contentHash": "aa729ac612b5869eb4951632f45c00327bbbcde2b455da4e1d4e09503aaaaa88",
+  "environmentRef": "node-test-01@1",
+  "uses": [
+    {
+      "contentId": "l1-project-instructions/doc.md",
+      "sourceRefs": [
+        "SRC-claude-code-memory-20261031",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-context-window-20261126",
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-extensions-20261118",
+        "SRC-claude-code-skills-20261118",
+        "SRC-claude-code-plugins-20261118",
+        "SRC-claude-code-headless-20261118",
+        "SRC-claude-code-platforms-20261126",
+        "SRC-claude-code-cloud-sessions-20261126",
+        "SRC-claude-code-server-managed-settings-20261126"
+      ],
+      "usedFor": "レッスン6-1のまとめ。毎回効かせる約束・CLAUDE.md は重ねて読まれる・ファイルで絞る約束・共有する設定の置き場所・設定が届く範囲の説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-project-instructions/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-code-memory-20261031",
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-context-window-20261126",
+        "SRC-claude-code-platforms-20261126",
+        "SRC-claude-code-cloud-sessions-20261126",
+        "SRC-claude-code-server-managed-settings-20261126"
+      ],
+      "usedFor": "レッスン6-1の知識問題。毎回効かせる約束・共有する設定の置き場所・CLAUDE.md は重ねて読まれる・ファイルで絞る約束・設定が届く範囲を確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-permissions/doc.md",
+      "sourceRefs": [
+        "SRC-claude-code-permission-order-20261126",
+        "SRC-claude-code-permission-rules-20261031",
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-permission-modes-20261126",
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-memory-20261031"
+      ],
+      "usedFor": "レッスン6-2のまとめ。拒否が先に決まる・権限モードを選ぶ・必ず実行する処理の説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-permissions/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-memory-20261031",
+        "SRC-claude-code-permission-order-20261126",
+        "SRC-claude-code-permission-rules-20261031",
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-permission-modes-20261126"
+      ],
+      "usedFor": "レッスン6-2の知識問題。必ず実行する処理・拒否が先に決まる・権限モードを選ぶを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-run-and-sessions/doc.md",
+      "sourceRefs": [
+        "SRC-claude-code-headless-20261118",
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-cli-reference-20261126",
+        "SRC-claude-code-sessions-20261126",
+        "SRC-claude-code-best-practices-20261126",
+        "SRC-claude-code-checkpointing-20261126"
+      ],
+      "usedFor": "レッスン6-3のまとめ。対話なしで実行する・作業の区切りで会話を分けるの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-run-and-sessions/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-code-headless-20261118",
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-cli-reference-20261126",
+        "SRC-claude-code-sessions-20261126",
+        "SRC-claude-code-best-practices-20261126",
+        "SRC-claude-code-checkpointing-20261126"
+      ],
+      "usedFor": "レッスン6-3の知識問題。対話なしで実行する・作業の区切りで会話を分けるを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-extensions/doc.md",
+      "sourceRefs": [
+        "SRC-claude-code-skills-20261118",
+        "SRC-claude-code-skill-config-20261126",
+        "SRC-claude-code-extensions-20261118",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-best-practices-extension-20261126",
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-hook-types-20261126",
+        "SRC-claude-code-plugins-20261118",
+        "SRC-claude-code-plugin-manifest-20261126",
+        "SRC-claude-code-plugin-create-20261126",
+        "SRC-claude-code-plugin-dependencies-20261126",
+        "SRC-claude-code-plugin-loading-20261126",
+        "SRC-claude-code-plugin-install-20261126",
+        "SRC-claude-code-marketplace-file-20261126"
+      ],
+      "usedFor": "レッスン6-4のまとめ。繰り返す手順を Skill にする・仕組みを選ぶ・まとめて配るの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-extensions/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-code-skill-config-20261126",
+        "SRC-claude-code-extensions-20261118",
+        "SRC-claude-code-hook-types-20261126",
+        "SRC-claude-code-plugin-manifest-20261126",
+        "SRC-claude-code-plugin-create-20261126",
+        "SRC-claude-code-plugin-dependencies-20261126",
+        "SRC-claude-code-plugin-install-20261126"
+      ],
+      "usedFor": "レッスン6-4の知識問題。繰り返す手順を Skill にする・仕組みを選ぶ・まとめて配るを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-connect-mcp/doc.md",
+      "sourceRefs": [
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-claude-docs-mcp-connector-20261031",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-mcp-connector-usage-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
+      ],
+      "usedFor": "レッスン6-5のまとめ。共通の約束でつなぐ・API から MCP を使う・SDK から MCP を使う・MCP をつなぐ場所の説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-connect-mcp/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-mcp-connector-20261031",
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-mcp-connector-usage-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
+      ],
+      "usedFor": "レッスン6-5の知識問題。MCP をつなぐ場所・共通の約束でつなぐ・API から MCP を使う・SDK から MCP を使うを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-build-mcp-server/doc.md",
+      "sourceRefs": [
+        "SRC-mcp-architecture-20261126",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-mcp-resources-spec-20260728",
+        "SRC-mcp-prompts-20261126",
+        "SRC-claude-code-mcp-20261126",
+        "SRC-mcp-stdio-20261126",
+        "SRC-mcp-streamable-http-20261126",
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-claude-docs-mcp-connector-usage-20261031",
+        "SRC-mcp-stateless-20261126",
+        "SRC-mcp-authorization-20261126",
+        "SRC-claude-sdk-mcp-oauth-20261126"
+      ],
+      "usedFor": "レッスン6-6のまとめ。サーバーが出す 3 つ・つなぎ方を選ぶ・離れたサーバーを守るの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-build-mcp-server/knowledge.md",
+      "sourceRefs": [
+        "SRC-mcp-architecture-20261126",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-mcp-resources-spec-20260728",
+        "SRC-mcp-prompts-20261126",
+        "SRC-claude-code-mcp-20261126",
+        "SRC-mcp-stdio-20261126",
+        "SRC-mcp-streamable-http-20261126",
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-claude-docs-mcp-connector-usage-20261031",
+        "SRC-mcp-authorization-20261126",
+        "SRC-claude-sdk-mcp-oauth-20261126"
+      ],
+      "usedFor": "レッスン6-6の知識問題。サーバーが出す 3 つ・つなぎ方を選ぶ・離れたサーバーを守るを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-choose-integration/doc.md",
+      "sourceRefs": [
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-agent-skills-availability-20261126",
+        "SRC-claude-code-skills-20261118",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-docs-tool-search-20261126"
+      ],
+      "usedFor": "レッスン6-7のまとめ。知識は Skill、接続は MCP・置き場所と持ち主で選ぶの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-choose-integration/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-agent-skills-availability-20261126",
+        "SRC-claude-code-skills-20261118",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-docs-tool-search-20261126"
+      ],
+      "usedFor": "レッスン6-7の知識問題。知識は Skill、接続は MCP・置き場所と持ち主で選ぶを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-development-workflow/doc.md",
+      "sourceRefs": [
+        "SRC-claude-code-model-config-20261126",
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-code-github-actions-20261126",
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-settings-20261031"
+      ],
+      "usedFor": "レッスン6-8のまとめ。モデルを固定する・CI で動かすの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-development-workflow/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-code-model-config-20261126",
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-code-github-actions-20261126",
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-settings-20261031"
+      ],
+      "usedFor": "レッスン6-8の知識問題。モデルを固定する・CI で動かすを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-project-instructions/t1-claude-md/slides.md",
+      "sourceRefs": ["SRC-claude-code-memory-20261031"],
+      "usedFor": "毎回読み込まれる CLAUDE.md に約束を短く具体的に書くこと、確かめられる書き方と 200 行の目安、自動メモリーとの違い、指示として読まれるだけであること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-project-instructions/t2-claude-md-layers/slides.md",
+      "sourceRefs": ["SRC-claude-code-memory-20261031", "SRC-claude-code-memory-load-20261126"],
+      "usedFor": "複数の CLAUDE.md の読み込み順と、サブディレクトリの読み込み時点",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-project-instructions/t3-path-rules/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-context-window-20261126"
+      ],
+      "usedFor": "パス指定によるルールの読み込みと圧縮後にルールが戻る条件",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-project-instructions/t4-settings/slides.md",
+      "sourceRefs": ["SRC-claude-code-settings-20261031", "SRC-claude-code-hooks-guide-20261031"],
+      "usedFor": "チームの設定をプロジェクトの .claude/settings.json に置くこと、4 つの置き場所と強く効く順、一覧の項目が足し合わされること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-project-instructions/t5-where-config-reaches/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-platforms-20261126",
+        "SRC-claude-code-cloud-sessions-20261126",
+        "SRC-claude-code-server-managed-settings-20261126",
+        "SRC-claude-code-headless-20261118"
+      ],
+      "usedFor": "リポジトリで共有する設定と端末設定の違い、クラウドに届く管理設定。CI の意味と、別の作業環境でリポジトリを取得して実行すること。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-permissions/t1-deny-first/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-permission-order-20261126",
+        "SRC-claude-code-permission-rules-20261031",
+        "SRC-claude-code-settings-20261031"
+      ],
+      "usedFor": "拒否・確認・許可の優先順、狭い許可との衝突、ツール名だけの拒否",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-permissions/t2-permission-modes/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-permission-modes-20261126",
+        "SRC-claude-code-sdk-permissions-20261031"
+      ],
+      "usedFor": "権限モードの用途と、分類による自動判断と固定の拒否との違い。作業に要るツールと権限に絞る最小権限の説明。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-permissions/t3-hooks/slides.md",
+      "sourceRefs": ["SRC-claude-code-hooks-guide-20261031", "SRC-claude-code-memory-20261031"],
+      "usedFor": "必ず実行したい処理を CLAUDE.md ではなくフックで決めること、PreToolUse と PostToolUse、終了コード 2 で止めて理由を伝えること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-run-and-sessions/t1-non-interactive/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-headless-20261118",
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-cli-reference-20261126",
+        "SRC-claude-code-sdk-permissions-20261031",
+        "SRC-claude-code-sdk-mcp-20261031"
+      ],
+      "usedFor": "非対話実行の起動とツール許可、対話なしで読み込まれるリポジトリの構成。allowedTools と MCP サーバーの意味の説明。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-run-and-sessions/t2-clear-or-resume/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-sessions-20261126",
+        "SRC-claude-code-best-practices-20261126"
+      ],
+      "usedFor": "関係のない作業での /clear と、同じ作業を続ける再開操作",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-extensions/t1-skills/slides.md",
+      "sourceRefs": ["SRC-claude-code-skills-20261118", "SRC-claude-code-skill-config-20261126"],
+      "usedFor": "Skill の配置、説明と本文を読む時点、手動呼び出しの指定",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-extensions/t2-choose-mechanism/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-extensions-20261118",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-best-practices-extension-20261126",
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-hook-types-20261126"
+      ],
+      "usedFor": "作業の範囲、指示の読み込み、処理を実行する時点に応じた機能の選択",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-extensions/t3-plugins/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-plugins-20261118",
+        "SRC-claude-code-plugin-manifest-20261126",
+        "SRC-claude-code-plugin-create-20261126",
+        "SRC-claude-code-plugin-dependencies-20261126"
+      ],
+      "usedFor": "プラグインにまとめる部品、マニフェストの場所、依存先の版の範囲",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-connect-mcp/t1-what-is-mcp/slides.md",
+      "sourceRefs": ["SRC-claude-code-sdk-mcp-20261031", "SRC-claude-docs-mcp-connector-20261031"],
+      "usedFor": "MCP がツールやデータを AI のアプリにつなぐ公開の共通規格であること、MCP サーバーの動かし方",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-connect-mcp/t2-mcp-connector/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-mcp-connector-20261031",
+        "SRC-claude-docs-mcp-connector-usage-20261031"
+      ],
+      "usedFor": "MCP コネクターで Messages API からリモートの MCP サーバーを使うこと、mcp_servers と mcp_toolset、ツールの呼び出しだけ・公開された HTTP だけという制限",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l5-connect-mcp/t3-sdk-mcp/slides.md",
+      "sourceRefs": ["SRC-claude-code-sdk-mcp-20261031"],
+      "usedFor": "Agent SDK で mcpServers か .mcp.json にサーバーを書き、mcp__サーバー名__ツール名 を allowedTools で許可すること、stdio と HTTP・SSE のつなぎ方",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-connect-mcp/t4-connector-or-sdk/slides.md",
+      "sourceRefs": ["SRC-claude-docs-mcp-connector-20261031", "SRC-claude-code-sdk-mcp-20261031"],
+      "usedFor": "公開された MCP サーバーは MCP コネクター、手元の stdio のサーバーは Agent SDK でつなぐこと、書く場所・つなげるサーバー・ツールの許可の比較、MCP コネクターの制限",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l6-build-mcp-server/t1-three-primitives/slides.md",
+      "sourceRefs": [
+        "SRC-mcp-architecture-20261126",
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-mcp-resources-spec-20260728",
+        "SRC-mcp-prompts-20261126",
+        "SRC-claude-code-mcp-20261126"
+      ],
+      "usedFor": "MCP の役割分担、提供する機能の選び方、ツール実行と通信のエラー",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-build-mcp-server/t2-choose-transport/slides.md",
+      "sourceRefs": [
+        "SRC-mcp-stdio-20261126",
+        "SRC-mcp-streamable-http-20261126",
+        "SRC-claude-code-mcp-20261126",
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-claude-docs-mcp-connector-usage-20261031"
+      ],
+      "usedFor": "stdio と Streamable HTTP の選択、標準出力と標準エラー、クライアントへの登録",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-build-mcp-server/t3-protect-remote-server/slides.md",
+      "sourceRefs": ["SRC-mcp-authorization-20261126", "SRC-claude-sdk-mcp-oauth-20261126"],
+      "usedFor": "HTTP の認可、Bearer ヘッダー、自分あてのトークンの検査",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-choose-integration/t1-skill-or-mcp/slides.md",
+      "sourceRefs": [
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-agent-skills-availability-20261126",
+        "SRC-claude-code-skills-20261118",
+        "SRC-mcp-server-concepts-20261118"
+      ],
+      "usedFor": "Skill の構成と MCP との分担、利用面ごとの配布",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-choose-integration/t2-where-it-lives/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-docs-tool-search-20261126",
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-code-skills-20261118"
+      ],
+      "usedFor": "4 つの提供手段の実行場所、保守、見つけ方、文脈の使用量",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-development-workflow/t1-pin-model/slides.md",
+      "sourceRefs": ["SRC-claude-code-model-config-20261126", "SRC-claude-docs-model-ids-20261031"],
+      "usedFor": "Claude Code のモデル別名と完全なモデル ID による固定",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-development-workflow/t2-ci-secrets/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-github-actions-20261126",
+        "SRC-claude-code-headless-unattended-20261126"
+      ],
+      "usedFor": "GitHub Actions の起動条件、キーを渡す入力、モデルとツールの指定",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q01-mcp-catalog/README.md",
+      "sourceRefs": ["SRC-mcp-tools-spec-20260728", "SRC-mcp-resources-spec-20260728"],
+      "usedFor": "MCP 2026-07-28 の一覧、資料読み取り、ツール結果とエラーの区別に沿って、架空の倉庫で検査するサーバー側の関数の仕様を作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q02-decide-tool-call/README.md",
+      "sourceRefs": [
+        "SRC-claude-code-sdk-permissions-20261031",
+        "SRC-claude-code-permission-rules-20261031",
+        "SRC-claude-sdk-hook-callbacks-20261126",
+        "SRC-claude-sdk-hook-failure-20261126"
+      ],
+      "usedFor": "権限の判定順、ルールの対象、フックの一致と例外時の扱いを簡略化した設定で確かめる自作課題",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

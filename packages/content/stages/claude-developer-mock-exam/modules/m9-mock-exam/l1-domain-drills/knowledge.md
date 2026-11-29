@@ -14,7 +14,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 二重に再試行すると、画面が create を呼ぶたびに SDK の再試行も始まります。ボタンを無効にするだけでは連打を防げても内部の呼び出しを制限できません。ログでは同じ操作からの create 回数を確かめます。(範囲: Applications and Integration。復習: 1-2-1・TypeScript SDK)
+**B** — 二重に再試行すると、画面が create を呼ぶたびに SDK の再試行も始まります。ボタンを無効にするだけでは連打を防げても内部の呼び出しを制限できません。ログでは同じ操作からの create 回数を確かめます。(範囲: Applications and Integration。復習: 1-2-3・TypeScript SDK)
 
 </details>
 
@@ -27,7 +27,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — max_tokens は出力の上限です。入力と出力を合わせた量は、コンテキストウィンドウに収めます。(範囲: Applications and Integration。復習: 1-1-3・4-3-1・Messages(API reference))
+**B** — max_tokens は出力の上限です。入力と出力を合わせた量は、コンテキストウィンドウに収めます。(範囲: Applications and Integration。復習: 2-1-3・1-1-2・Messages(API reference))
 
 </details>
 
@@ -41,7 +41,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**A** — 長く待つ通信は、途中のネットワークで切られることがあります。公式ドキュメントは、長いリクエストではストリーミングかバッチを使うよう案内しています。(範囲: Applications and Integration。復習: 2-2-1・Claude API errors の Long requests)
+**A** — 長く待つ通信は、途中のネットワークで切られることがあります。公式ドキュメントは、長いリクエストではストリーミングかバッチを使うよう案内しています。(範囲: Applications and Integration。復習: 2-4-1・Claude API errors の Long requests)
 
 </details>
 
@@ -54,7 +54,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 考える過程も出力に数えるので、考える量が増えると答えに回る分が減り、答えが途中で切れることがあります。(範囲: Model Selection and Optimization。復習: 3-3-2・Thinking)
+**B** — 考える過程も出力に数えるので、考える量が増えると答えに回る分が減り、答えが途中で切れることがあります。(範囲: Model Selection and Optimization。復習: 8-4-2・Thinking)
 
 </details>
 
@@ -68,7 +68,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**C** — 手引きを先頭に固定すると、同じ前半を再利用でき、ヒット時の手引き分は 1.25 + 0.10 = 1.35 です。問い合わせを前置きすると先頭から異なり、翌日に送ると書き込んだ内容が翌日まで保たれません。区切りと有効時間の両方が条件です。(範囲: Model Selection and Optimization。復習: 3-2-1・Prompt caching)
+**C** — 手引きを先頭に固定すると、同じ前半を再利用でき、ヒット時の手引き分は 1.25 + 0.10 = 1.35 です。問い合わせを前置きすると先頭から異なり、翌日に送ると書き込んだ内容が翌日まで保たれません。区切りと有効時間の両方が条件です。(範囲: Model Selection and Optimization。復習: 8-2-1・Prompt caching)
 
 </details>
 
@@ -82,7 +82,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — input_tokens は、最後のキャッシュの区切りより後ろの部分だけです。(範囲: Model Selection and Optimization。復習: 3-2-3・Prompt caching)
+**B** — input_tokens は、最後のキャッシュの区切りより後ろの部分だけです。(範囲: Model Selection and Optimization。復習: 8-2-3・Prompt caching)
 
 </details>
 
@@ -96,7 +96,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 互いに独立した処理は並べて同時に行います。同じ仕事を何度か行って結果を比べる形を、投票と呼びます。(範囲: Agents and Workflows。復習: 6-2-3・Building effective agents)
+**B** — 互いに独立した処理は並べて同時に行います。同じ仕事を何度か行って結果を比べる形を、投票と呼びます。(範囲: Agents and Workflows。復習: 5-2-3・Building effective agents)
 
 </details>
 
@@ -110,7 +110,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 修正に使える指摘が返り、同じ基準で直ったかを確かめられます。多数決では全案が同じ誤訳をする場合に気づけません。文章の長さも合否の根拠にはなりません。(範囲: Agents and Workflows。復習: 6-2-5・Building effective agents)
+**B** — 修正に使える指摘が返り、同じ基準で直ったかを確かめられます。多数決では全案が同じ誤訳をする場合に気づけません。文章の長さも合否の根拠にはなりません。(範囲: Agents and Workflows。復習: 5-2-5・Building effective agents)
 
 </details>
 
@@ -125,7 +125,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**A, B, D** — 上限に届くと、subtype が error_max_turns や error_max_budget_usd の ResultMessage で止まります。指示だけでは上限になりません。(範囲: Agents and Workflows。復習: 6-3-1・How the agent loop works)
+**A, B, D** — 上限に届くと、subtype が error_max_turns や error_max_budget_usd の ResultMessage で止まります。指示だけでは上限になりません。(範囲: Agents and Workflows。復習: 5-3-1・How the agent loop works)
 
 </details>
 
@@ -139,7 +139,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 理由が分かると、Claude は書かれていない場面にも広げて当てはめます。(範囲: Prompt and Context Engineering。復習: 4-1-1・Prompting best practices)
+**B** — 理由が分かると、Claude は書かれていない場面にも広げて当てはめます。(範囲: Prompt and Context Engineering。復習: 3-1-1・Prompting best practices)
 
 </details>
 
@@ -153,7 +153,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 出力の書き方は、禁止ではなく、してほしいことで頼みます。(範囲: Prompt and Context Engineering。復習: 4-2-3・Prompting best practices)
+**B** — 出力の書き方は、禁止ではなく、してほしいことで頼みます。(範囲: Prompt and Context Engineering。復習: 3-2-3・Prompting best practices)
 
 </details>
 
@@ -167,7 +167,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**A** — 必要なのは今回の注文にどの版を適用するかです。版を混ぜて日付を消すと条項の由来が消えます。注文情報を消すと適用条件が分かりません。(範囲: Prompt and Context Engineering。復習: 4-3-2・Effective context engineering for AI agents)
+**A** — 必要なのは今回の注文にどの版を適用するかです。版を混ぜて日付を消すと条項の由来が消えます。注文情報を消すと適用条件が分かりません。(範囲: Prompt and Context Engineering。復習: 5-6-1・Effective context engineering for AI agents)
 
 </details>
 
@@ -181,7 +181,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 結果の到着順で対応を決めると、別の注文を回答に使うことがあります。元の応答の ID ごとに結果をそろえ、失敗も 1 件として返せば、続きの判断ができます。(範囲: Tools and MCPs。復習: 5-1-2・Handle tool calls)
+**B** — 結果の到着順で対応を決めると、別の注文を回答に使うことがあります。元の応答の ID ごとに結果をそろえ、失敗も 1 件として返せば、続きの判断ができます。(範囲: Tools and MCPs。復習: 4-1-2・Handle tool calls)
 
 </details>
 
@@ -195,7 +195,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — none はツールを使わせず、auto(既定)は使うかを Claude が決めます。any は必ず使わせる指定で、Claude Opus 5.5 などでは 400 のエラーになります。(範囲: Tools and MCPs。復習: 5-2-2・Define tools)
+**B** — none はツールを使わせず、auto(既定)は使うかを Claude が決めます。any は必ず使わせる指定で、Claude Opus 5.5 などでは 400 のエラーになります。(範囲: Tools and MCPs。復習: 4-2-2・Define tools)
 
 </details>
 
@@ -210,7 +210,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**A, B, C** — 説明は、Claude がツールを選び、使い方を決める手がかりなので、詳しく書きます。(範囲: Tools and MCPs。復習: 5-2-1・Define tools)
+**A, B, C** — 説明は、Claude がツールを選び、使い方を決める手がかりなので、詳しく書きます。(範囲: Tools and MCPs。復習: 4-2-1・Define tools)
 
 </details>
 
@@ -224,7 +224,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 外の文章は JSON にして tool_result の中に入れ、指示ではなくデータとして渡します。(範囲: Security and Safety。復習: 7-1-1・Mitigate jailbreaks and prompt injections)
+**B** — 外の文章は JSON にして tool_result の中に入れ、指示ではなくデータとして渡します。(範囲: Security and Safety。復習: 9-1-1・Mitigate jailbreaks and prompt injections)
 
 </details>
 
@@ -238,7 +238,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — エージェントは秘密なしでリクエストを送り、守りの外にあるプロキシが秘密を足して転送します。プロキシで、送ってよい宛先だけを通すこともできます。(範囲: Security and Safety。復習: 7-2-3・Securely deploying AI agents)
+**B** — エージェントは秘密なしでリクエストを送り、守りの外にあるプロキシが秘密を足して転送します。プロキシで、送ってよい宛先だけを通すこともできます。(範囲: Security and Safety。復習: 9-2-2・Securely deploying AI agents)
 
 </details>
 
@@ -252,7 +252,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**C** — JSON の形が合っていても、承認した人の記録にはなりません。先に返金すると後の照合で未承認と分かった時点で、お金はすでに動いています。テストでは、照会が失敗したケースの返金関数の呼び出しが 0 回で、担当者に届くことを確かめます。(範囲: Security and Safety。復習: 7-1-3・Securely deploying AI agents)
+**C** — JSON の形が合っていても、承認した人の記録にはなりません。先に返金すると後の照合で未承認と分かった時点で、お金はすでに動いています。テストでは、照会が失敗したケースの返金関数の呼び出しが 0 回で、担当者に届くことを確かめます。(範囲: Security and Safety。復習: 9-1-3・Securely deploying AI agents)
 
 </details>
 
@@ -266,7 +266,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 個人用のプロジェクト設定が、この単一の値を上書きしています。共有設定やユーザー設定に書き足しても上書き元は残ります。配列の設定は項目によって結合されるため、同じ判断をすべての設定には広げません。(範囲: Claude Code。復習: 8-1-3・Settings files and precedence)
+**B** — 個人用のプロジェクト設定が、この単一の値を上書きしています。共有設定やユーザー設定に書き足しても上書き元は残ります。配列の設定は項目によって結合されるため、同じ判断をすべての設定には広げません。(範囲: Claude Code。復習: 6-1-4・Settings files and precedence)
 
 </details>
 
@@ -281,7 +281,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**A, C, D** — 手順の長いものや一部にしか関わらないものは、スキルやフォルダーごとの決まりに移します。(範囲: Claude Code。復習: 8-1-1・How Claude remembers your project)
+**A, C, D** — 手順の長いものや一部にしか関わらないものは、スキルやフォルダーごとの決まりに移します。(範囲: Claude Code。復習: 6-1-1・How Claude remembers your project)
 
 </details>
 
@@ -295,7 +295,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 終了コード 2 で止まり、標準エラーの理由が Claude に伝わります。PreToolUse で 0 を返しても許可したことにはならず、ふつうの権限の確認に進みます。(範囲: Claude Code。復習: 8-1-2・Automate actions with hooks)
+**B** — 終了コード 2 で止まり、標準エラーの理由が Claude に伝わります。PreToolUse で 0 を返しても許可したことにはならず、ふつうの権限の確認に進みます。(範囲: Claude Code。復習: 6-2-3・Automate actions with hooks)
 
 </details>
 
@@ -309,7 +309,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**B** — 成功の基準は、具体的で測れる形にします。(範囲: Eval, Testing, and Debugging。復習: 8-2-1・Define success criteria and build evaluations)
+**B** — 成功の基準は、具体的で測れる形にします。(範囲: Eval, Testing, and Debugging。復習: 7-1-1・Define success criteria and build evaluations)
 
 </details>
 
@@ -323,7 +323,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**C** — 1 件ずつ期待値と照合すれば、同じ 10 件でも別の注文を人に回した場合に気づけます。両群を分けると、通常件の成績が重大な見落としを隠すこともありません。(範囲: Eval, Testing, and Debugging。復習: 8-2-2・Define success criteria and build evaluations)
+**C** — 1 件ずつ期待値と照合すれば、同じ 10 件でも別の注文を人に回した場合に気づけます。両群を分けると、通常件の成績が重大な見落としを隠すこともありません。(範囲: Eval, Testing, and Debugging。復習: 7-1-3・Define success criteria and build evaluations)
 
 </details>
 
@@ -337,6 +337,6 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <details>
 <summary>解答</summary>
 
-**A** — 別のツールが呼ばれるのは、説明があいまいなことが多いからです。直したら、同じ評価のセットで誤用が減ったかを確かめます。(範囲: Eval, Testing, and Debugging。復習: 8-2-3・Troubleshooting tool use)
+**A** — 別のツールが呼ばれるのは、説明があいまいなことが多いからです。直したら、同じ評価のセットで誤用が減ったかを確かめます。(範囲: Eval, Testing, and Debugging。復習: 4-3-4・Troubleshooting tool use)
 
 </details>

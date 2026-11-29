@@ -1,0 +1,13 @@
+{
+  "plannedHours": 7.5,
+  "skills": {
+    "uses": ["claude-batches", "claude-messages-request"],
+    "assesses": [
+      "claude-batches",
+      "claude-model-selection",
+      "claude-prompt-caching",
+      "claude-token-cost"
+    ]
+  },
+  "reuses": []
+}

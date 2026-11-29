@@ -672,11 +672,11 @@ describe("課題のリポジトリ内のパス", () => {
   it("3 要素の課題 ID を課題フォルダーにする", () => {
     expect(
       staffTaskSourcePath(
-        "claude-developer-foundations/m5-tools-and-mcp/q01-tool-loop",
+        "claude-developer-foundations/m4-tools/q01-tool-loop",
         "claude-developer-foundations",
       ),
     ).toBe(
-      "packages/content/stages/claude-developer-foundations/modules/m5-tools-and-mcp/tasks/q01-tool-loop",
+      "packages/content/stages/claude-developer-foundations/modules/m4-tools/tasks/q01-tool-loop",
     );
   });
   it.each([

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "claude-developer-foundations/m4-tools@1",
+  "contentHash": "a40f638c310e24ff81de066cecee6af7a64cc3eee392957c297f955eba62c9d3",
+  "environmentRef": "node-test-01@1",
+  "uses": [
+    {
+      "contentId": "l1-tool-loop/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-define-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-errors-20261031"
+      ],
+      "usedFor": "レッスン4-1の4トピック（ツールを実行するのはアプリ・結果を返す・失敗を返す・Anthropic 側で動くツール）の読み物",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-tool-loop/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-define-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-errors-20261031"
+      ],
+      "usedFor": "ツールのループを確かめる教材独自の知識問題5問の正答と解説",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-tool-loop/t1-app-runs-tools/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-define-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
+      "usedFor": "自分で定義したツールは Claude が呼び出しを求めアプリが実行すること、tools の name・description・input_schema、stop_reason の tool_use と tool_use ブロック",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-tool-loop/t2-return-results/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-use-20261031"
+      ],
+      "usedFor": "tool_result を tool_use_id で結び、次の user の発言で返すこと、置く位置と並べ方、複数の呼び出しの結果をまとめること、end_turn まで繰り返すこととツールランナー",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-tool-loop/t3-return-errors/slides.md",
+      "sourceRefs": ["SRC-claude-docs-tool-errors-20261031"],
+      "usedFor": "ツールの失敗を is_error 付きの tool_result で返すこと、何が起き次に何をすればよいかを書くこと、正しくない呼び出しを返すと呼び直されること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-tool-loop/t4-server-tools/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-errors-20261031"
+      ],
+      "usedFor": "クライアントツールとサーバーツールの違い、Anthropic が形を決めたクライアントツール、サーバーツールのエラーを返す必要がないこと",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l2-tool-design/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-claude-docs-tool-use-when-20261031",
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-docs-structured-combined-20261031"
+      ],
+      "usedFor": "レッスン4-2の5トピック（説明に書くこと・ツールを使う場面を決める・ツールの入力を守らせる・ツールは少数にまとめる・スキーマをかける場所）の読み物",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tool-design/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-claude-docs-tool-use-when-20261031",
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-docs-structured-combined-20261031"
+      ],
+      "usedFor": "ツールの設計を確かめる教材独自の知識問題7問の正答と解説",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tool-design/t1-description/slides.md",
+      "sourceRefs": ["SRC-claude-docs-tool-choice-20261031"],
+      "usedFor": "ツールの説明を性能に最も効くものとし、何をし・いつ使い・何を返すかと入力の意味・注意を 3〜4 文以上で書くこと、input_examples",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l2-tool-design/t2-tool-choice/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-when-20261031",
+        "SRC-claude-docs-tool-choice-20261031"
+      ],
+      "usedFor": "tool_choice の auto・any・tool・none と、最新のモデルで any・tool が 400 エラーになること、system の指示でツールを使う場面を調整すること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l2-tool-design/t3-strict/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-docs-structured-considerations-20261031"
+      ],
+      "usedFor": "strict: true で tool_use の input が input_schema どおりになること、スキーマの決まりが構造化出力と同じこと、構造化出力との違い",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l2-tool-design/t4-fewer-tools/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-anthropic-context-engineering-20261031"
+      ],
+      "usedFor": "似たツールを目的ごとに少数へまとめること、サービス名の名前空間、次の判断に要る値だけを返すこと",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tool-design/t5-format-or-strict/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-combined-20261031",
+        "SRC-claude-docs-strict-tool-use-20261031"
+      ],
+      "usedFor": "構造化出力が答えの本文の形を、strict がツールの入力の形を決めること、書く場所の違い、同じリクエストで両方を使えること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l3-results-and-approval/doc.md",
+      "sourceRefs": [
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-claude-docs-tool-runner-20261126",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-code-sdk-permissions-20261031",
+        "SRC-claude-managed-agent-permission-policies-20261126",
+        "SRC-claude-docs-tool-troubleshooting-20261031"
+      ],
+      "usedFor": "レッスン4-3の4トピック（結果を絞って返す・次の一手が分かるエラー・実行前に承認を取る・ツールの誤用を直す）の読み物",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-results-and-approval/knowledge.md",
+      "sourceRefs": [
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-troubleshooting-20261031"
+      ],
+      "usedFor": "結果の形と承認を確かめる教材独自の知識問題4問の正答と解説",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-results-and-approval/t1-shape-the-result/slides.md",
+      "sourceRefs": ["SRC-anthropic-writing-tools-20261031"],
+      "usedFor": "ツール結果の項目選択、名前、絞り込みと打ち切り",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-results-and-approval/t2-actionable-error/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-choice-20261031",
+        "SRC-anthropic-writing-tools-20261031"
+      ],
+      "usedFor": "無効な入力を特定し、次の行動を案内するエラー",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-results-and-approval/t3-approve-before-run/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-runner-20261126",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-code-sdk-permissions-20261031",
+        "SRC-claude-managed-agent-permission-policies-20261126"
+      ],
+      "usedFor": "実行前の承認の位置、拒否時のツール結果と実行環境ごとの確認",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-results-and-approval/t4-tool-misuse/slides.md",
+      "sourceRefs": ["SRC-claude-docs-tool-troubleshooting-20261031"],
+      "usedFor": "ツールの誤用を説明・スキーマ・strict から直すこと、症状ごとの直し方",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "tasks/q01-tool-loop/README.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-errors-20261031"
+      ],
+      "usedFor": "教材独自の課題。偽の送信の関数で、tool_use を実行して tool_result を返し、end_turn か上限まで繰り返すツール使用のループの受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "tasks/q02-fix-tool-error/README.md",
+      "sourceRefs": [
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-tool-errors-20261031"
+      ],
+      "usedFor": "教材独自の修正課題。ツールの例外と知らないツールで止まる不具合を、is_error 付きの tool_result を返す形に直す受入条件と修正記録の項目",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    }
+  ]
+}

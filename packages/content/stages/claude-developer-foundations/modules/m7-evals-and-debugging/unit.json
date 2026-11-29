@@ -1,0 +1,21 @@
+{
+  "plannedHours": 6,
+  "skills": {
+    "uses": [
+      "claude-api-errors",
+      "claude-evals",
+      "claude-model-selection",
+      "claude-stop-reason",
+      "claude-structured-output"
+    ],
+    "assesses": [
+      "claude-context-management",
+      "claude-evals",
+      "claude-model-selection",
+      "claude-prompt-design",
+      "claude-stop-reason",
+      "claude-structured-output"
+    ]
+  },
+  "reuses": []
+}

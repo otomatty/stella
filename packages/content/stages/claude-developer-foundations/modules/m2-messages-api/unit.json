@@ -1,0 +1,16 @@
+{
+  "plannedHours": 13,
+  "skills": {
+    "uses": [],
+    "assesses": [
+      "claude-api-errors",
+      "claude-app-boundary",
+      "claude-batches",
+      "claude-files-and-media",
+      "claude-messages-request",
+      "claude-stop-reason",
+      "claude-streaming"
+    ]
+  },
+  "reuses": []
+}
