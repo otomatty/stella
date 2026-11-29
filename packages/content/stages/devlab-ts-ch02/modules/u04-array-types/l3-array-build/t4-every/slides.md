@@ -2,7 +2,7 @@
 sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
 id: 4-3-4
 title: すべての要素が条件に合うかを調べる
-takeaway: "every は、すべての要素で関数が true を返すときだけ true になります。"
+takeaway: "every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。"
 introduces: ["every"]
 requires: ["アロー関数", "要素"]
 header: "開発ラボG 事前課題 第1部"
@@ -26,7 +26,7 @@ header: "開発ラボG 事前課題 第1部"
 
 # 覚えること
 
-every は、すべての要素で関数が true を返すときだけ true になります。
+every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。
 
 <!-- ノート: every に、true か false を返すアロー関数を渡します。すべての要素が条件に合えば true、false になる要素が一つでもあれば false です。 -->
 
@@ -56,6 +56,11 @@ console.log(isBusyEveryDay([12, 8, 15]));
 先ほどの `isBusyEveryDay` に、2 日目を 11 冊に変えた記録を渡します。
 
 ```ts
+// すべての日の貸出が 10 冊以上かを返す関数
+function isBusyEveryDay(counts: readonly number[]): boolean {
+  // 各日の冊数が 10 以上かを調べ、全体の結果を返す
+  return counts.every((count) => count >= 10);
+}
 // すべての日が 10 冊以上の記録で確かめる
 console.log(isBusyEveryDay([12, 11, 15]));
 // => true
@@ -72,6 +77,6 @@ console.log(isBusyEveryDay([12, 11, 15]));
 <!-- _class: summary -->
 # まとめ
 
-every は、すべての要素で関数が true を返すときだけ true になります。
+every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。
 
-<!-- ノート: every は、すべての要素で関数が true を返すときだけ true になります。 -->
+<!-- ノート: every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。 -->

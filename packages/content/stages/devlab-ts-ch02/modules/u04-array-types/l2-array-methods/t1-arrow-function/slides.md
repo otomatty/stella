@@ -62,6 +62,8 @@ console.log(toStamps(12));
 - `count * 2` は、返す値を求める式です。
 
 ```ts
+// 冊数からスタンプの数を求める関数を変数に入れる
+const toStamps = (count: number) => count * 2;
 // 同じ関数に 8 冊を渡して、スタンプの数を表示する
 console.log(toStamps(8));
 // => 16

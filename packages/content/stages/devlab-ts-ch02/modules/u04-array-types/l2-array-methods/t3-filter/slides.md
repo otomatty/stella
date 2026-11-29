@@ -2,7 +2,7 @@
 sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
 id: 4-2-3
 title: 条件に合う要素だけを残す
-takeaway: "filter は、関数が true を返した要素だけの新しい配列を作ります。"
+takeaway: "filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。"
 introduces: ["filter"]
 requires: ["アロー関数", "要素"]
 header: "開発ラボG 事前課題 第1部"
@@ -30,7 +30,7 @@ const counts = [12, 8, 15];
 
 # 覚えること
 
-filter は、関数が true を返した要素だけの新しい配列を作ります。
+filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。
 
 <!-- ノート: filter に、true か false を返す関数を渡します。それぞれの要素で関数を呼び、true になった要素だけを元の順番で残します。 -->
 
@@ -58,7 +58,14 @@ console.log(busyCounts([12, 8, 15]));
 `12 >= 10` は `true`、`8 >= 10` は `false`、`15 >= 10` は `true` です。
 
 ```ts
-// 先ほどの配列から、条件に合った冊数を表示する
+// 3 日間の貸出冊数を用意する
+const counts = [12, 8, 15];
+// 貸出冊数を受け取って、10 冊以上の冊数だけを返す関数
+function busyCounts(counts: readonly number[]): number[] {
+  // 条件に合った要素だけの新しい配列を返す
+  return counts.filter((count) => count >= 10);
+}
+// 条件に合った冊数を表示する
 console.log(busyCounts(counts));
 // => [12, 15]
 // 元の貸出冊数が変わらないことを確かめる
@@ -77,6 +84,6 @@ console.log(counts);
 <!-- _class: summary -->
 # まとめ
 
-filter は、関数が true を返した要素だけの新しい配列を作ります。
+filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。
 
-<!-- ノート: filter は、関数が true を返した要素だけの新しい配列を作ります。 -->
+<!-- ノート: filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。 -->

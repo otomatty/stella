@@ -104,6 +104,8 @@ counts.forEach((count, i) => {
 波かっこの中には `if` の文も書けます。先ほどの `counts` を使い、2 日目以降の冊数を、外で用意した `later` に足してみます。
 
 ```ts
+// 3 日間の貸出冊数を用意する
+const counts = [12, 8, 15];
 // 2 日目以降の合計を入れる変数を用意する
 let later = 0;
 // 冊数と位置を受け取ってくり返す
@@ -125,7 +127,7 @@ console.log(later);
 
 ## 4-3-4 すべての要素が条件に合うかを調べる
 
-> **every は、すべての要素で関数が true を返すときだけ true になります。**
+> **every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。**
 
 3 日間とも貸出が 10 冊以上あったかを調べます。`every` に、条件に合えば `true`、合わなければ `false` を返すアロー関数を渡します。1 つでも条件に合わない要素があれば、全体の結果は `false` です。
 
@@ -145,6 +147,11 @@ console.log(isBusyEveryDay([12, 8, 15]));
 同じ関数に、2 日目を 11 冊に変えた記録を渡します。
 
 ```ts
+// すべての日の貸出が 10 冊以上かを返す関数
+function isBusyEveryDay(counts: readonly number[]): boolean {
+  // 各日の冊数が 10 以上かを調べ、全体の結果を返す
+  return counts.every((count) => count >= 10);
+}
 // すべての日が 10 冊以上の記録で確かめる
 console.log(isBusyEveryDay([12, 11, 15]));
 // => true
@@ -155,6 +162,8 @@ console.log(isBusyEveryDay([12, 11, 15]));
 このあと、問20と応用問題を解きます。
 
 ## もっと知りたい人へ
+
+説明とコード例は教材用に作成しています。
 
 - [サバイバルTypeScript: 配列の破壊的操作](https://typescriptbook.jp/reference/values-types-variables/array/array-operations)
 - [サバイバルTypeScript: 配列の型注釈](https://typescriptbook.jp/reference/values-types-variables/array/type-annotation-of-array)

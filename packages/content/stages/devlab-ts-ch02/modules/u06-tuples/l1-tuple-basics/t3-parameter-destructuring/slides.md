@@ -25,6 +25,9 @@ function describeEntry(entry: [string, number]): string {
   // 題名と貸出回数を案内文にして返す
   return `${title}は${loans}回貸し出されました`;
 }
+// 組を渡して、案内文を表示する
+console.log(describeEntry(["海の図鑑", 12]));
+// => "海の図鑑は12回貸し出されました"
 ```
 
 関数の中で使うのは、分けたあとの `title` と `loans` です。

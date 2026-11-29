@@ -122,6 +122,8 @@ console.log(stock);
 
 ## もっと知りたい人へ
 
+説明とコード例は教材用に作成しています。
+
 - [サバイバルTypeScript: インデックス型](https://typescriptbook.jp/reference/values-types-variables/object/index-signature)
 
 [知識問題](knowledge.md)で理解を確かめてから、レッスン8-2 に進みます。

@@ -67,6 +67,11 @@ console.log(toPoints([12, 8, 15]));
 ```ts
 // 3 日間の貸出冊数を用意する
 const counts = [12, 8, 15];
+// 貸出冊数を受け取って、日ごとのポイントを返す関数
+function toPoints(counts: readonly number[]): number[] {
+  // 各日の冊数に 10 を掛けた新しい配列を返す
+  return counts.map((count) => count * 10);
+}
 // ポイントの配列を受け取る
 const points = toPoints(counts);
 // 元の貸出冊数を表示する
@@ -82,6 +87,8 @@ console.log(points.length);
 数値を文字列に変えることもできます。次は、同じ `counts` の各要素に「冊」を付ける例です。
 
 ```ts
+// 3 日間の貸出冊数を用意する
+const counts = [12, 8, 15];
 // 各日の冊数を、単位の付いた文字列に変える
 const labels = counts.map((count) => `${count}冊`);
 // 文字列の配列を表示する
@@ -95,7 +102,7 @@ console.log(labels);
 
 ## 4-2-3 条件に合う要素だけを残す
 
-> **filter は、関数が true を返した要素だけの新しい配列を作ります。**
+> **filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。**
 
 貸出が 10 冊以上あった日の冊数だけを取り出します。`filter` には、`true` か `false` を返すアロー関数を渡します。
 
@@ -115,6 +122,11 @@ console.log(busyCounts([12, 8, 15]));
 ```ts
 // 3 日間の貸出冊数を用意する
 const counts = [12, 8, 15];
+// 貸出冊数を受け取って、10 冊以上の冊数だけを返す関数
+function busyCounts(counts: readonly number[]): number[] {
+  // 条件に合った要素だけの新しい配列を返す
+  return counts.filter((count) => count >= 10);
+}
 // 条件に合った冊数を表示する
 console.log(busyCounts(counts));
 // => [12, 15]
@@ -149,6 +161,8 @@ console.log(titles.indexOf("山の図鑑"));
 配列では、要素全体が同じかを調べます。文字列の中を探す場合と比べてみます。
 
 ```ts
+// 新着の本の題名を用意する
+const titles = ["海の図鑑", "山の図鑑", "星の図鑑"];
 // 配列に「山」という要素があるかを表示する
 console.log(titles.includes("山"));
 // => false
@@ -181,6 +195,8 @@ console.log(titles.join("、"));
 戻り値の型は `string` です。区切りは要素同士の間にだけ入り、先頭と最後には付きません。元の `titles` の題名は変わらず、配列のままです。
 
 ```ts
+// 新着の本の題名を用意する
+const titles = ["海の図鑑", "山の図鑑", "星の図鑑"];
 // 区切りを、前後に空白のあるスラッシュに変える
 console.log(titles.join(" / "));
 // => "海の図鑑 / 山の図鑑 / 星の図鑑"
@@ -194,6 +210,8 @@ console.log(["海の図鑑"].join("、"));
 このあと、問11を解きます。
 
 ## もっと知りたい人へ
+
+説明とコード例は教材用に作成しています。
 
 - [サバイバルTypeScript: アロー関数](https://typescriptbook.jp/reference/functions/arrow-functions)
 - [サバイバルTypeScript: 配列をループする方法](https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array)

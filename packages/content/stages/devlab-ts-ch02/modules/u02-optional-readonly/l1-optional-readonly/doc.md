@@ -165,6 +165,8 @@ console.log(returnedLoan.returnedOn);
 
 ## もっと知りたい人へ
 
+説明とコード例は教材用に作成しています。
+
 - [サバイバルTypeScript: オブジェクトの型のオプションプロパティ](https://typescriptbook.jp/reference/values-types-variables/object/optional-property)
 - [サバイバルTypeScript: オブジェクトの型のreadonlyプロパティ](https://typescriptbook.jp/reference/values-types-variables/object/readonly-property)
 - [サバイバルTypeScript: undefinedとnullの違い](https://typescriptbook.jp/reference/values-types-variables/undefined-vs-null)

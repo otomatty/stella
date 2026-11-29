@@ -162,6 +162,8 @@ describeEntry(["海の図鑑"]);
 
 ## もっと知りたい人へ
 
+説明とコード例は教材用に作成しています。
+
 - [サバイバルTypeScript: タプル](https://typescriptbook.jp/reference/values-types-variables/tuple)
 - [サバイバルTypeScript: 配列の分割代入](https://typescriptbook.jp/reference/values-types-variables/array/destructuring-assignment-from-array)
 - [サバイバルTypeScript: 分割代入引数](https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters)

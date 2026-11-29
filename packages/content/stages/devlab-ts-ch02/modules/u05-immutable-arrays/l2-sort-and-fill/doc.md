@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-values-types-variables-array-readonly-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-array-from]
 ---
 
 # レッスン5-2 並べ替える・書き込む
@@ -228,22 +228,21 @@ function emptySeats(seats: number): string[] {
 }
 ```
 
-`{ length: seats }` は、`length` プロパティに引数 `seats` の値を入れています。変数名も `length` なら、省略記法を使えます。
+`{ length: seats }` は、`length` プロパティに引数 `seats` の値を入れています。変数で長さを用意するときも、同じように書きます。
 
 ```ts
-// 閲覧席が四席ある場合の一覧を表示する
-console.log(emptySeats(4));
-// => ["空き", "空き", "空き", "空き"]
-// 配列の長さを同じ名前の変数で用意する
-const length = 4;
-// length: length を省略して、四席ぶんを表示する
-console.log(Array.from({ length }, () => "空き"));
+// 配列の長さを変数で用意する
+const size = 4;
+// length に size の値を入れ、四席ぶんを表示する
+console.log(Array.from({ length: size }, () => "空き"));
 // => ["空き", "空き", "空き", "空き"]
 ```
 
-`{ length }` は `{ length: length }` と同じです。
+`{ length: size }` は、`length` プロパティに変数 `size` の値を入れています。
 
 長さが四なら、関数を四回呼びます。毎回「空き」を返すので、同じ文字列が四つ並びます。
+
+参考資料: [MDN Web Docs: Array.from()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from) の説明と「連番の生成」の例。
 
 このあと、問19・問20を解きます。
 
@@ -288,6 +287,8 @@ console.log(books.map((book) => book.title));
 このあと、応用問題を解きます。
 
 ## もっと知りたい人へ
+
+説明とコード例は教材用に作成しています。
 
 - [サバイバルTypeScript: 配列の破壊的操作](https://typescriptbook.jp/reference/values-types-variables/array/array-operations)
 - [サバイバルTypeScript: 配列のスプレッド構文](https://typescriptbook.jp/reference/values-types-variables/array/spread-syntax-for-array)

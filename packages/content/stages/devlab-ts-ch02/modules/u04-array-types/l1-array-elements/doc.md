@@ -138,6 +138,8 @@ function firstTitle(titles: readonly string[]): string {
 
 ## もっと知りたい人へ
 
+説明とコード例は教材用に作成しています。
+
 - [サバイバルTypeScript: 配列の型注釈](https://typescriptbook.jp/reference/values-types-variables/array/type-annotation-of-array)
 - [サバイバルTypeScript: 読み取り専用の配列](https://typescriptbook.jp/reference/values-types-variables/array/readonly-array)
 - [サバイバルTypeScript: 配列をループする方法](https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array)

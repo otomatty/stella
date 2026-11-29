@@ -60,6 +60,13 @@ console.log(toPoints([12, 8, 15]));
 先ほどの `counts` を `toPoints` に渡します。
 
 ```ts
+// 3 日間の貸出冊数を用意する
+const counts = [12, 8, 15];
+// 貸出冊数を受け取って、日ごとのポイントを返す関数
+function toPoints(counts: readonly number[]): number[] {
+  // 各日の冊数に 10 を掛けた新しい配列を返す
+  return counts.map((count) => count * 10);
+}
 // ポイントの配列を受け取る
 const points = toPoints(counts);
 // 元の貸出冊数を表示する

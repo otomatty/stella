@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-from]
 id: 5-2-5
 title: 同じ値を並べた配列を作る
 takeaway: "Array.from に長さと関数を渡すと、決まった長さの配列を作れます。"
@@ -50,24 +50,21 @@ function emptySeats(seats: number): string[] {
 
 ---
 
-# 同じ名前なら省略して書ける
+# 変数で長さを指定する
 
 ```ts
-// 閲覧席が四席ある場合の一覧を表示する
-console.log(emptySeats(4));
-// => ["空き", "空き", "空き", "空き"]
-// 配列の長さを同じ名前の変数で用意する
-const length = 4;
-// length: length を省略して、四席ぶんを表示する
-console.log(Array.from({ length }, () => "空き"));
+// 配列の長さを変数で用意する
+const size = 4;
+// length に size の値を入れ、四席ぶんを表示する
+console.log(Array.from({ length: size }, () => "空き"));
 // => ["空き", "空き", "空き", "空き"]
 ```
 
-`{ length }` は `{ length: length }` と同じです。
+`{ length: size }` は、`length` プロパティに変数 `size` の値を入れています。
 
-参考資料は[サバイバルTypeScript: 配列の破壊的操作](https://typescriptbook.jp/reference/values-types-variables/array/array-operations)です。説明とコード例は教材用に作成しています。
+参考資料は[サバイバルTypeScript: 配列の破壊的操作](https://typescriptbook.jp/reference/values-types-variables/array/array-operations)、[MDN: Array.from()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from)です。説明とコード例は教材用に作成しています。
 
-<!-- ノート: プロパティ名と変数名が両方 length なら、省略記法で一回だけ書けます。seats という引数名の場合は、プロパティ名と違うので length コロン seats と書きます。 -->
+<!-- ノート: size に席の数を入れ、length コロン size と書いて配列の長さを指定します。size が四なので、空きという文字列が四つ並びます。 -->
 
 ---
 

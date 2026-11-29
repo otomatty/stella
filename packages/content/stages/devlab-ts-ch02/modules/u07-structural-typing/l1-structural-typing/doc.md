@@ -179,6 +179,8 @@ console.log(shelfLabel({ title: "海の図鑑" }));
 
 ## もっと知りたい人へ
 
+説明とコード例は教材用に作成しています。
+
 - [サバイバルTypeScript: TypeScriptと構造的型付け](https://typescriptbook.jp/reference/values-types-variables/structural-subtyping)
 - [サバイバルTypeScript: 配列の分割代入](https://typescriptbook.jp/reference/values-types-variables/array/destructuring-assignment-from-array)
 - [サバイバルTypeScript: 余剰プロパティチェック](https://typescriptbook.jp/reference/values-types-variables/object/excess-property-checking)

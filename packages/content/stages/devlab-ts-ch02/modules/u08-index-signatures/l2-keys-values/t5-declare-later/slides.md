@@ -33,75 +33,50 @@ const stock: { [title: string]: number } = { 海の図鑑: 2, 星の地図: 0, �
 
 あとで値を入れる変数は、let に型を書いて先に用意します。
 
-<!-- ノート: let fewest の後ろに string と undefined のユニオン型を書き、初期値は書きません。最初の値は undefined です。冊数を比べる変数 least は Infinity で始めると、最初の本の冊数で必ず入れ替わります。 -->
+<!-- ノート: let fewest の後ろに string と undefined のユニオン型を書き、初期値は書きません。最初の値は undefined です。あとから題名の文字列を入れられます。 -->
 
 ---
 
-# 少ない冊数を見つけたら入れ直す
+# 型を決めて、あとから題名を入れる
 
 ```ts
-// 在庫がいちばん少ない題名を返す関数
-function fewestTitle(stock: { [title: string]: number }): string | undefined {
-  // 題名が決まるまで undefined の変数を用意する
-  let fewest: string | undefined;
-  // どの冊数よりも大きい値から比較を始める
-  let least = Infinity;
-  // 題名と冊数を順に取り出す
-  for (const [title, count] of Object.entries(stock)) {
-    // これまでより少ない冊数かを調べる
-    if (count < least) {
-      // 少ないほうの題名を覚える
-      fewest = title;
-      // 比較に使う冊数も更新する
-      least = count;
-    }
-  }
-  // 見つかった題名、または undefined を返す
-  return fewest;
-}
-// 先ほどの在庫で、いちばん少ない題名を表示する
-console.log(fewestTitle(stock));
-// => "星の地図"
-// 空の在庫でも確かめる
-console.log(fewestTitle({}));
+// 題名が決まるまで undefined の変数を用意する
+let fewest: string | undefined;
+// 値を入れる前の状態を表示する
+console.log(fewest);
 // => undefined
+// 見つけた題名を入れる
+fewest = "星の地図";
+// 値を入れたあとの題名を表示する
+console.log(fewest);
+// => "星の地図"
 ```
 
-<!-- ノート: 最初は 2 が Infinity より小さいので海の図鑑を覚えます。次の 0 は 2 より小さいので星の地図に替え、最後の 5 では替えません。空の在庫ではループが一度も回らず、undefined のまま返ります。 -->
+<!-- ノート: 宣言した直後は undefined と表示されます。そのあと星の地図を代入すると、次の表示は星の地図になります。在庫を比べて題名を選ぶ関数全体は、まとめで確認できます。 -->
 
 ---
 
 # 題名を入れないまま終わる場合もある
 
-先ほどの関数で、宣言を `let fewest: string;` に変えた場合です。
-ループ内の代入はそのままでも、最後の行でエラーになります。
+`string` だけを型にすると、値を入れる前には使えません。
+次のコメントの 2 行は、型のエラーになる例です。
 
 ```ts
-// 在庫がいちばん少ない題名を返す関数
-function fewestTitle(stock: { [title: string]: number }): string | undefined {
-  // undefined を型に含めず、初期値も書かずに用意する
-  let fewest: string;
-  // 比較を始める値を用意する
-  let least = Infinity;
-  // 題名と冊数を順に取り出す
-  for (const [title, count] of Object.entries(stock)) {
-    // 少ない冊数が見つかったか調べる
-    if (count < least) {
-      // 見つけた題名を入れる
-      fewest = title;
-      // 比較する冊数を更新する
-      least = count;
-    }
-  }
-  // 未代入の可能性がある変数を返そうとする
-  return fewest;
-  // エラー: Variable 'fewest' is used before being assigned.
-}
+// undefined を型に含めず、初期値も書かずに用意する例
+// let fewest: string;
+// 値を入れる前に表示しようとする例
+// console.log(fewest);
+// エラー: Variable 'fewest' is used before being assigned.
+// 値を入れない場合も表せる型で用意する
+let fewest: string | undefined;
+// 値を入れる前の状態を表示する
+console.log(fewest);
+// => undefined
 ```
 
 参考資料は[サバイバルTypeScript: オブジェクトをループする方法](https://typescriptbook.jp/reference/values-types-variables/object/how-to-loop-an-object)です。説明とコード例は教材用に作成しています。
 
-<!-- ノート: 空の在庫ではループが一度も回りません。string だけでは、値を入れないまま返す場合を表せません。undefined も型に含めます。いちばん大きいものを探すときは、どんな数よりも小さい -Infinity から始めます。 -->
+<!-- ノート: 値を入れない場合もある変数には、undefined も型に含めます。コメントの 2 行を試すときは、下の 2 行と置き換えます。string だけでは、代入前に表示しようとすると型のエラーになります。 -->
 
 ---
 

@@ -162,6 +162,8 @@ console.log(soldOutTitles(stock));
 比較する冊数は `Infinity` から始めます。この例のような有限の冊数より大きい値なので、最初の本で必ず入れ替わります。
 
 ```ts
+// 題名ごとの在庫を用意する
+const stock: { [title: string]: number } = { 海の図鑑: 2, 星の地図: 0, 森の手紙: 5 };
 // 在庫がいちばん少ない題名を返す関数
 function fewestTitle(stock: { [title: string]: number }): string | undefined {
   // 題名が決まるまで undefined の変数を用意する
@@ -221,6 +223,8 @@ function fewestTitle(stock: { [title: string]: number }): string | undefined {
 このあと、問10〜問14を解きます。
 
 ## もっと知りたい人へ
+
+説明とコード例は教材用に作成しています。
 
 - [サバイバルTypeScript: オブジェクトをループする方法](https://typescriptbook.jp/reference/values-types-variables/object/how-to-loop-an-object)
 - [サバイバルTypeScript: インデックス型](https://typescriptbook.jp/reference/values-types-variables/object/index-signature)

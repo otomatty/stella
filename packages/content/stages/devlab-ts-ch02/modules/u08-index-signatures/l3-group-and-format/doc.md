@@ -103,6 +103,8 @@ console.log(stockText(stock));
 `forEach` に渡した波かっこの関数は、値を返しませんでした。`map` に渡す関数は、新しい配列の要素になる値を毎回返します。
 
 ```ts
+// 題名ごとの在庫を用意する
+const stock: { [title: string]: number } = { 海の図鑑: 2, 星の地図: 0, 森の手紙: 5 };
 // 冊数に応じた案内文の配列を返す関数
 function stockLines(stock: { [title: string]: number }): string[] {
   // 組を一つずつ案内文に変えた配列を返す
@@ -146,6 +148,8 @@ function stockLines(stock: { [title: string]: number }): string[] {
 このあと、総合問題を解きます。
 
 ## もっと知りたい人へ
+
+説明とコード例は教材用に作成しています。
 
 - [サバイバルTypeScript: インデックス型](https://typescriptbook.jp/reference/values-types-variables/object/index-signature)
 - [サバイバルTypeScript: オブジェクトをループする方法](https://typescriptbook.jp/reference/values-types-variables/object/how-to-loop-an-object)

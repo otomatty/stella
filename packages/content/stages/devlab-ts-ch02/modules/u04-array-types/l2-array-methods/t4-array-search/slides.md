@@ -52,6 +52,8 @@ console.log(titles.indexOf("山の図鑑"));
 # 要素全体が同じかを確かめる
 
 ```ts
+// 新着の本の題名を用意する
+const titles = ["海の図鑑", "山の図鑑", "星の図鑑"];
 // 配列に「山」という要素があるかを表示する
 console.log(titles.includes("山"));
 // => false

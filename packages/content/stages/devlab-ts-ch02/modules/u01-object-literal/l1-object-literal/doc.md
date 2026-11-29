@@ -155,6 +155,8 @@ console.log(formatBook(buildBook("海の図鑑", 240)));
 
 ## もっと知りたい人へ
 
+説明とコード例は教材用に作成しています。
+
 - [サバイバルTypeScript: オブジェクトの型注釈](https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects)
 - [サバイバルTypeScript: Shorthand property names](https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names)
 - [サバイバルTypeScript: 型エイリアス](https://typescriptbook.jp/reference/values-types-variables/type-alias)
