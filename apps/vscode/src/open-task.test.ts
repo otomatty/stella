@@ -46,6 +46,7 @@ vi.mock("./task-panel.js", () => ({ isCompactTaskLayout: state.isCompactTaskLayo
 vi.mock("vscode", () => ({
   Uri: { file: (fsPath: string) => ({ scheme: "file", fsPath }) },
   ViewColumn: { One: 1, Two: 2 },
+  extensions: { getExtension: () => undefined },
   window: {
     get activeTextEditor() {
       return state.activeFile
@@ -300,9 +301,49 @@ describe("課題を開く", () => {
     expect(await pendingFiles()).toEqual(["pending-task-open.json"]);
     // 読み込み直したウィンドウ (学習フォルダーが唯一のフォルダー) で拡張が起動する。
     state.folders = [training];
-    await resumePendingTaskOpen(pendingDir);
+    await resumePendingTaskOpen(context);
     readmeOpened(taskRoot());
     expect(await pendingFiles()).toEqual([]);
+  });
+  it("課題文を開いたあとに oxlint 拡張を案内し、返事を待たずに依存を準備する", async () => {
+    const modernManifest = { ...manifest, toolchain: 2, checks: { lint: true, format: false } };
+    state.apiRequest.mockResolvedValueOnce({
+      bundle: {
+        ...bundle,
+        manifest: modernManifest,
+        files: {
+          ...bundle.files,
+          ".stella/task.json": Buffer.from(JSON.stringify(modernManifest)).toString("base64"),
+        },
+      },
+      fixedStart: false,
+    });
+    await openDistributedTask(context, taskId);
+    expect(state.showInformationMessage).not.toHaveBeenCalled();
+
+    state.folders = [training];
+    let closePrompt: () => void = () => undefined;
+    const reply = new Promise<void>((resolve) => {
+      closePrompt = resolve;
+    });
+    state.showInformationMessage.mockReturnValueOnce(reply);
+    try {
+      await resumePendingTaskOpen(context);
+      readmeOpened(taskRoot());
+      expect(state.startTaskPreparation).toHaveBeenCalledWith(taskRoot());
+      expect(state.startTaskPreparation).toHaveBeenCalledBefore(state.showInformationMessage);
+      expect(state.executeCommand).toHaveBeenLastCalledWith("stella.showTaskReadme", taskRoot());
+      expect(state.executeCommand.mock.invocationCallOrder.at(-1)).toBeLessThan(
+        state.showInformationMessage.mock.invocationCallOrder[0],
+      );
+      expect(state.showInformationMessage).toHaveBeenCalledWith(
+        expect.stringContaining("oxlint"),
+        "入れる",
+        "今後表示しない",
+      );
+    } finally {
+      closePrompt();
+    }
   });
   it("このウィンドウが学習フォルダーを開いていれば、読み込み直さずにそのまま課題文を開く", async () => {
     state.folders = [training];
@@ -349,7 +390,7 @@ describe("課題を開く", () => {
     );
     expect(openedFolder()?.[2]).toEqual({ forceNewWindow: true });
     // 元のウィンドウは課題フォルダーを含まないので、控えを消費しない。
-    await resumePendingTaskOpen(pendingDir);
+    await resumePendingTaskOpen(context);
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(await pendingFiles()).toEqual(["pending-task-open.json"]);
   });
@@ -388,7 +429,7 @@ describe("課題を開く", () => {
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(await pendingFiles()).toEqual([]);
     await writeFile(path.join(pendingDir, "pending-task-open.json"), "{broken");
-    await resumePendingTaskOpen(pendingDir);
+    await resumePendingTaskOpen(context);
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(await pendingFiles()).toEqual([]);
   });
