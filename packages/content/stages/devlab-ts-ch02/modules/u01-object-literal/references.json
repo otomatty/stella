@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u01-object-literal@3",
-  "contentHash": "18c03071fcabb2eb7682ecb4a1df2c0f7831da92c8862d3eb6a6f1f8fea61dd4",
+  "contentHash": "b92824b928c6a24f6bc3e2a6c18d51d16355f005423a44831ddb80d191e21a61",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -55,8 +55,12 @@
     },
     {
       "contentId": "l1-object-literal/t5-type-alias/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-alias"],
-      "usedFor": "「型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-type-alias",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
+      "usedFor": "「型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

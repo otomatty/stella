@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-type-alias]
+sourceRefs: [SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-functions-function-declaration]
 id: 1-1-5
 title: 型に名前を付ける
 takeaway: "type で、オブジェクトの型に名前を付けられます。"
