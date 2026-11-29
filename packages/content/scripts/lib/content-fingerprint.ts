@@ -52,6 +52,7 @@ export const SEED_INPUT_PATHS = [
   "packages/content/src/scene-view.ts",
   "packages/content/src/view-chrome.ts",
   "packages/content/src/scene-code.ts",
+  "packages/content/src/term-ruby.ts",
   "packages/content/src/video-art.ts",
   "packages/content/src/video-shots.ts",
   "packages/content/src/video-storyboard.ts",
