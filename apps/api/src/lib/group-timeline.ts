@@ -33,6 +33,8 @@ interface EventRow extends EventIdentity {
   goalCount: number | null;
   stageId: string | null;
   stageTitle: string | null;
+  stageColor: string | null;
+  stageThumbnailPath: string | null;
   taskTitle: string | null;
   reflection: string | null;
 }
@@ -136,7 +138,8 @@ function timelineEvents(
       where p.disabled = 0 and p.hide_group_activity = 0 and ${learnerOnly(sql`p.id`)}
         ${targetId === undefined ? sql`` : sql`and p.id = ${targetId}`}
     ), published_stages as (
-      select s.id, s.title, s.id in (select value from json_each(${JSON.stringify(visibleIds)})) visible
+      select s.id, s.title, s.color, s.thumbnail_path,
+        s.id in (select value from json_each(${JSON.stringify(visibleIds)})) visible
       from shared_group g
       join group_stages gs on gs.group_id = g.id
       join stages s on s.id = gs.stage_id and s.status = 'published'
@@ -241,7 +244,8 @@ export async function loadGroupTimeline(
       order by at desc, kind, ref, memberRow
       limit ${PAGE_SIZE + 1}
     )
-    select e.*, case when e.kind = 'task_pass' then (
+    select e.*, s.color stageColor, s.thumbnail_path stageThumbnailPath,
+    case when e.kind = 'task_pass' then (
       select x.explanation from tasks t
       join submissions x on x.task_id = t.id and x.student_id = e.profileId
       where t.id = e.ref and x.share_reflection = 1 and x.reflection_hidden_at is null
@@ -252,7 +256,9 @@ export async function loadGroupTimeline(
           then coalesce(json_array_length(t.definition, '$.problems'), 0) = 0 else 0 end
       order by x.submitted_at desc, x.attempt desc, x.id desc limit 1
     ) end reflection
-    from page e order by at desc, kind, ref, memberRow
+    from page e
+    left join published_stages s on s.id = e.stageId and s.visible
+    order by at desc, kind, ref, memberRow
   `);
   const page = rows.slice(0, PAGE_SIZE);
   const last = page.at(-1);
@@ -278,6 +284,7 @@ export async function loadGroupTimeline(
   const events: GroupTimelineEvent[] = page.map((row) => ({
     key: `${row.kind}:${row.kind === "goal_achieved" ? "group" : handles.get(row.profileId)}:${row.ref}`,
     kind: row.kind,
+    at: row.at,
     date: toStudyDate(row.at),
     member:
       row.name === null
@@ -293,7 +300,12 @@ export async function loadGroupTimeline(
         : { weekStart: row.ref, target: row.goalTarget, count: row.goalCount },
     stage:
       row.stageId !== null && row.stageTitle !== null
-        ? { id: row.stageId, title: row.stageTitle }
+        ? {
+            id: row.stageId,
+            title: row.stageTitle,
+            color: row.stageColor ?? "indigo",
+            thumbnailPath: row.stageThumbnailPath,
+          }
         : null,
     task: row.taskTitle === null ? null : { id: row.ref, title: row.taskTitle },
     reflection: row.reflection,

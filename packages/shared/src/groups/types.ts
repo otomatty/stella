@@ -61,11 +61,13 @@ export interface AdminGroupWeeklyGoal extends GroupWeeklyGoal {
 export interface GroupTimelineEvent {
   key: string;
   kind: "stage_start" | "stage_clear" | "task_pass" | "ahead" | "goal_achieved";
+  /** 出来事の時刻 (Unix ミリ秒)。 */
+  at: number;
   /** 日本時間の日付 (YYYY-MM-DD)。 */
   date: string;
   member: { name: string; avatarUrl: string | null; isMe: boolean } | null;
   goal: Pick<GroupWeeklyGoalResult, "weekStart" | "target" | "count"> | null;
-  stage: { id: string; title: string } | null;
+  stage: { id: string; title: string; color: string; thumbnailPath: string | null } | null;
   task: { id: string; title: string } | null;
   reflection: string | null;
   reactions: {

@@ -1028,6 +1028,7 @@ describe("グループ API (実 SQLite)", () => {
       expect(events[1]).toEqual({
         key: `goal_achieved:group:${week}`,
         kind: "goal_achieved",
+        at: start,
         date: week,
         member: null,
         goal: { weekStart: week, target: 3, count: 4 },
@@ -1373,7 +1374,9 @@ describe("グループ API (実 SQLite)", () => {
       const boundary = Date.parse("2026-11-27T15:00:00Z");
       const db = getDb(env);
       fixture.sqlite.exec(`
-        update stages set title = 'Confidential stage' where id = 'stage-b';
+        update stages set title = 'Confidential stage', color = 'private-color',
+          thumbnail_path = 'private-thumb.webp' where id = 'stage-b';
+        update stages set color = 'amber', thumbnail_path = 'visible-thumb.webp' where id = 'stage-a';
         update profiles set hide_group_activity = 1 where id = 'profile-peer-b';
         update group_members set joined_at = ${boundary - 10}
           where group_id = 'shared' and profile_id = 'profile-peer-a';
@@ -1449,9 +1452,10 @@ describe("グループ API (実 SQLite)", () => {
         ["ahead", undefined, "Amy", "2026-11-27"],
       ]);
       expect(events.filter((event) => event.kind === "ahead")).toEqual(
-        ["2026-11-28", "2026-11-27"].map((date) => ({
+        ["2026-11-28", "2026-11-27"].map((date, i) => ({
           key: expect.stringMatching(new RegExp(`^ahead:[a-f0-9]{24}:${date}$`)),
           kind: "ahead",
+          at: i === 0 ? boundary + 1 : boundary - 1,
           goal: null,
           date,
           member: { name: "Amy", avatarUrl: GOOGLE_AVATAR, isMe: false },
@@ -1461,8 +1465,17 @@ describe("グループ API (実 SQLite)", () => {
           reactions: [],
         })),
       );
+      for (const event of events.filter((event) => event.kind !== "ahead")) {
+        expect(event.at).toBe(boundary);
+        expect(event.stage).toEqual({
+          id: "stage-a",
+          title: "Intro",
+          color: "amber",
+          thumbnailPath: "visible-thumb.webp",
+        });
+      }
       expect(JSON.stringify(events)).not.toMatch(
-        /profile-|@example\.test|stage-b|hidden-task|Confidential|Hidden draft|task-inactive|task-variant|Secret display name/,
+        /profile-|@example\.test|stage-b|hidden-task|Confidential|private-color|private-thumb|Hidden draft|task-inactive|task-variant|Secret display name/,
       );
     });
 
@@ -1485,6 +1498,12 @@ describe("グループ API (実 SQLite)", () => {
       const third = await readTimeline(`?cursor=${second.nextCursor}`);
       expect(third.events).toHaveLength(1);
       expect(third.events[0]?.date).toBe("2001-01-01");
+      expect(third.events[0]?.at).toBe(older);
+      expect(third.events[0]?.stage).toMatchObject({
+        id: "stage-a",
+        color: "indigo",
+        thumbnailPath: null,
+      });
       expect(third.nextCursor).toBeNull();
       const events = [...first.events, ...second.events, ...third.events];
       expect(new Set(events.map((event) => event.key)).size).toBe(61);
