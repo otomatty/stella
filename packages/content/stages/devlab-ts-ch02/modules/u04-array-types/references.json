@@ -17,9 +17,7 @@
     },
     {
       "contentId": "l1-array-elements/t2-array-for-of/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"],
       "usedFor": "「配列の要素を順に取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -27,9 +25,7 @@
     },
     {
       "contentId": "l1-array-elements/t3-array-index/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"],
       "usedFor": "「番号で要素を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -61,9 +57,7 @@
     },
     {
       "contentId": "l2-array-methods/t1-arrow-function/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-functions-arrow-functions"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-functions-arrow-functions"],
       "usedFor": "「短い関数をその場で書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -82,9 +76,7 @@
     },
     {
       "contentId": "l2-array-methods/t3-filter/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "「条件に合う要素だけを残す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -92,9 +84,7 @@
     },
     {
       "contentId": "l2-array-methods/t4-array-search/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "「配列の中を探す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -102,9 +92,7 @@
     },
     {
       "contentId": "l2-array-methods/t5-join/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "「要素をつないで文字列にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -136,9 +124,7 @@
     },
     {
       "contentId": "l3-array-build/t1-spread-arguments/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "「配列を引数に広げて渡す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -157,9 +143,7 @@
     },
     {
       "contentId": "l3-array-build/t3-for-each/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"],
       "usedFor": "「位置も受け取ってくり返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -167,9 +151,7 @@
     },
     {
       "contentId": "l3-array-build/t4-every/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "「すべての要素が条件に合うかを調べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",

@@ -6,7 +6,9 @@
   "uses": [
     {
       "contentId": "l1-destructuring-spread/t1-object-destructuring/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"
+      ],
       "usedFor": "「プロパティを変数に取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -38,7 +40,9 @@
     },
     {
       "contentId": "l1-destructuring-spread/t5-rename/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"
+      ],
       "usedFor": "「取り出すときに名前を付け替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
