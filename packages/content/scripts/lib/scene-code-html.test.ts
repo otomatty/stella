@@ -1617,16 +1617,26 @@ it.each([1, 2] as const)("schema %i の下線・行の強調・丸い番号・�
       Number(match[1]),
     );
   await window.__setTime(timing.beats[0].start);
-  expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
+  expect(opacities()).toEqual([1, 1]);
   expect(numbered).toBe(schema === 1);
   expect(bubble).toBe("");
+  await window.__setTime(timing.beats[0].start + 0.15);
+  expect(opacities()[1]).toBeCloseTo(schema === 2 ? 1 + (0.38 - 1) * 0.875 : 1);
+  await window.__setTime(timing.beats[0].start + 0.3);
+  expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
   await window.__setTime(timing.beats[1].start - 0.1);
+  expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
+  await window.__setTime(timing.beats[1].start);
   expect(opacities()).toEqual([1, schema === 2 ? 0.38 : 1]);
   await window.__setTime(timing.beats[1].start + 0.3);
   expect(opacities()).toEqual([0.38, 1]);
   expect(numbered).toBe(false);
   expect(bubble).toBe("足す");
   await window.__setTime(timing.beats[2].start);
+  expect(opacities()).toEqual([0.38, 1]);
+  await window.__setTime(timing.beats[2].start + 0.15);
+  expect(opacities()[0]).toBeCloseTo(0.38 + (1 - 0.38) * 0.875);
+  await window.__setTime(timing.beats[2].start + 0.3);
   expect(opacities()).toEqual([1, 1]);
 });
 
