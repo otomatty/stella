@@ -283,20 +283,15 @@
     },
     {
       "contentId": "l1-project-instructions/t1-claude-md/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-memory-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-code-memory-20261031"],
       "usedFor": "毎回読み込まれる CLAUDE.md に約束を短く具体的に書くこと、確かめられる書き方と 200 行の目安、自動メモリーとの違い、指示として読まれるだけであること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-project-instructions/t2-claude-md-layers/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-memory-20261031",
-        "SRC-claude-code-memory-load-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-code-memory-20261031", "SRC-claude-code-memory-load-20261126"],
       "usedFor": "複数の CLAUDE.md の読み込み順と、サブディレクトリの読み込み時点",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -315,14 +310,11 @@
     },
     {
       "contentId": "l1-project-instructions/t4-settings/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-settings-20261031",
-        "SRC-claude-code-hooks-guide-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-code-settings-20261031", "SRC-claude-code-hooks-guide-20261031"],
       "usedFor": "チームの設定をプロジェクトの .claude/settings.json に置くこと、4 つの置き場所と強く効く順、一覧の項目が足し合わされること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-project-instructions/t5-where-config-reaches/slides.md",
@@ -363,10 +355,7 @@
     },
     {
       "contentId": "l2-permissions/t3-hooks/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-hooks-guide-20261031",
-        "SRC-claude-code-memory-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-code-hooks-guide-20261031", "SRC-claude-code-memory-20261031"],
       "usedFor": "必ず実行したい処理を CLAUDE.md ではなくフックで決めること、PreToolUse と PostToolUse、終了コード 2 で止めて理由を伝えること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -399,10 +388,7 @@
     },
     {
       "contentId": "l4-extensions/t1-skills/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-skills-20261118",
-        "SRC-claude-code-skill-config-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-code-skills-20261118", "SRC-claude-code-skill-config-20261126"],
       "usedFor": "Skill の配置、説明と本文を読む時点、手動呼び出しの指定",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -438,10 +424,7 @@
     },
     {
       "contentId": "l5-connect-mcp/t1-what-is-mcp/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-sdk-mcp-20261031",
-        "SRC-claude-docs-mcp-connector-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-code-sdk-mcp-20261031", "SRC-claude-docs-mcp-connector-20261031"],
       "usedFor": "MCP がツールやデータを AI のアプリにつなぐ公開の共通規格であること、MCP サーバーの動かし方",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -456,13 +439,11 @@
       "usedFor": "MCP コネクターで Messages API からリモートの MCP サーバーを使うこと、mcp_servers と mcp_toolset、ツールの呼び出しだけ・公開された HTTP だけという制限",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l5-connect-mcp/t3-sdk-mcp/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-sdk-mcp-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-code-sdk-mcp-20261031"],
       "usedFor": "Agent SDK で mcpServers か .mcp.json にサーバーを書き、mcp__サーバー名__ツール名 を allowedTools で許可すること、stdio と HTTP・SSE のつなぎ方",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -470,14 +451,11 @@
     },
     {
       "contentId": "l5-connect-mcp/t4-connector-or-sdk/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-mcp-connector-20261031",
-        "SRC-claude-code-sdk-mcp-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-mcp-connector-20261031", "SRC-claude-code-sdk-mcp-20261031"],
       "usedFor": "公開された MCP サーバーは MCP コネクター、手元の stdio のサーバーは Agent SDK でつなぐこと、書く場所・つなげるサーバー・ツールの許可の比較、MCP コネクターの制限",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l6-build-mcp-server/t1-three-primitives/slides.md",
@@ -510,10 +488,7 @@
     },
     {
       "contentId": "l6-build-mcp-server/t3-protect-remote-server/slides.md",
-      "sourceRefs": [
-        "SRC-mcp-authorization-20261126",
-        "SRC-claude-sdk-mcp-oauth-20261126"
-      ],
+      "sourceRefs": ["SRC-mcp-authorization-20261126", "SRC-claude-sdk-mcp-oauth-20261126"],
       "usedFor": "HTTP の認可、Bearer ヘッダー、自分あてのトークンの検査",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -549,10 +524,7 @@
     },
     {
       "contentId": "l8-development-workflow/t1-pin-model/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-model-config-20261126",
-        "SRC-claude-docs-model-ids-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-code-model-config-20261126", "SRC-claude-docs-model-ids-20261031"],
       "usedFor": "Claude Code のモデル別名と完全なモデル ID による固定",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -571,10 +543,7 @@
     },
     {
       "contentId": "tasks/q01-mcp-catalog/README.md",
-      "sourceRefs": [
-        "SRC-mcp-tools-spec-20260728",
-        "SRC-mcp-resources-spec-20260728"
-      ],
+      "sourceRefs": ["SRC-mcp-tools-spec-20260728", "SRC-mcp-resources-spec-20260728"],
       "usedFor": "MCP 2026-07-28 の一覧、資料読み取り、ツール結果とエラーの区別に沿って、架空の倉庫で検査するサーバー側の関数の仕様を作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

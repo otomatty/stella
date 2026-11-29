@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m1-model-basics@1",
-  "contentHash": "70c53eba82accc3db198abef828980af91744b16d23ff5a33884c5bc3f34cb49",
+  "contentHash": "aa904a2013049ff1026585b817af544579cb978fb6a8cd1303b943b5543b4ed6",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -13,9 +13,12 @@
         "SRC-claude-docs-sampling-removal-20261126",
         "SRC-claude-docs-eval-reliability-20261126",
         "SRC-claude-docs-model-serving-20261126",
-        "SRC-claude-docs-structured-outputs-20261031"
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-academy-next-token-prediction-20261129",
+        "SRC-claude-academy-temperature-20261129",
+        "SRC-claude-academy-prompt-evaluation-20261129"
       ],
-      "usedFor": "レッスン1-1の2トピック（枠に収める・同じ入力でも出力は変わる）の読み物",
+      "usedFor": "レッスン1-1の2トピック（枠に収める・同じ入力でも出力は変わる）の読み物。1-1-3は注文の問い合わせの撮影例と予測・サンプリングに合わせました。k回すべて成功した割合、temperatureとAPIの版、構造化出力の説明は既存の出典に基づきます。場面 ask・three-replies は、新しいチャット3つに同じ注文の問い合わせを送った2026-11-29の撮影（shots/claude/order-chat-{1,2,3}.pngと-text.png）と次トークン予測の比較方法を使います。why はトークン化・予測・サンプリングの繰り返し、setting は temperature と Claude 4.7 以降の既定値1.0の制約、check は複数の結果を条件で採点する方法、quiz・answer は1回の成功で判断しないことと設定の制約に基づく教材独自の問題です。図の候補・トークンの区切り・棒の長さは説明用で、内部の確率や生成過程の測定値ではありません。採点条件は教材で設け、「2文で書く」は元の依頼の指示、「おわびを入れる」は確認時に加えた条件です。おわびは3回中2回、2文は3回中0回で、撮影した3件だけの結果です。",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -51,11 +54,12 @@
     {
       "contentId": "l1-tokens-and-context/t3-outputs-vary/slides.md",
       "sourceRefs": [
-        "SRC-claude-docs-temperature-20261126",
-        "SRC-claude-docs-sampling-removal-20261126",
+        "SRC-claude-academy-next-token-prediction-20261129",
+        "SRC-claude-academy-temperature-20261129",
+        "SRC-claude-academy-prompt-evaluation-20261129",
         "SRC-claude-docs-eval-reliability-20261126"
       ],
-      "usedFor": "出力の揺れ、生成時の設定の制約、複数試行すべてが成功する割合",
+      "usedFor": "場面 ask・three-replies は、新しいチャット3つに同じ注文の問い合わせを送った2026-11-29の撮影（shots/claude/order-chat-{1,2,3}.pngと-text.png）と次トークン予測の比較方法を使います。why はトークン化・予測・サンプリングの繰り返し、setting は temperature と Claude 4.7 以降の既定値1.0の制約、check は複数の結果を条件で採点する方法、quiz・answer は1回の成功で判断しないことと設定の制約に基づく教材独自の問題です。図の候補・トークンの区切り・棒の長さは説明用で、内部の確率や生成過程の測定値ではありません。採点条件は教材で設け、「2文で書く」は元の依頼の指示、「おわびを入れる」は確認時に加えた条件です。おわびは3回中2回、2文は3回中0回で、撮影した3件だけの結果です。",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -88,10 +92,7 @@
     },
     {
       "contentId": "l2-models-and-sdk/t1-model-id/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-model-ids-20261031",
-        "SRC-claude-docs-messages-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-model-ids-20261031", "SRC-claude-docs-messages-20261031"],
       "usedFor": "4.6 世代以降のモデル ID が固定のスナップショットを指し、新しい版が別の ID で出ること。リクエストの導入説明",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -99,24 +100,19 @@
     },
     {
       "contentId": "l2-models-and-sdk/t3-official-sdk/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-ts-sdk-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-ts-sdk-20261031"],
       "usedFor": "TypeScript の SDK の使い方と、既定で 2 回まで自動で送り直すエラーの種類",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-models-and-sdk/t4-api-key/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-api-key-20261031",
-        "SRC-claude-docs-ts-sdk-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-api-key-20261031", "SRC-claude-docs-ts-sdk-20261031"],
       "usedFor": "API キーを環境変数 ANTHROPIC_API_KEY に入れ、SDK が自動で読むこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     }
   ]
 }

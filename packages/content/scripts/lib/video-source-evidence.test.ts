@@ -16,15 +16,17 @@ it("JSXと選択肢の文字列を読み、importやコメントは文字に数�
   ).toEqual(["選択肢A", "本文"]);
 });
 
-it("試作の全場面の根拠と素材が有効で、選択肢を相対import先から収集する", () => {
+it("1-1-3の全場面の根拠と素材が有効で、選択肢を相対import先から収集する", () => {
   const root = resolve(import.meta.dirname, "../..");
-  const file = "prototypes/1-1-3-outputs-vary/video.json";
-  const topic = join(root, "prototypes/1-1-3-outputs-vary");
+  const topicPath =
+    "stages/claude-developer-foundations/modules/m1-model-basics/l1-tokens-and-context/t3-outputs-vary";
+  const file = `${topicPath}/video.json`;
+  const topic = join(root, topicPath);
   const raw = JSON.parse(readFileSync(join(root, file), "utf8"));
   const assets = storyboardAssets(root, topic, raw);
   const parsed = parseStoryboard(raw, assets.context);
   expect(parsed.issues.filter((i) => i.level === "error")).toEqual([]);
-  if (!parsed.storyboard) throw new Error("試作を読めません");
+  if (!parsed.storyboard) throw new Error("1-1-3の絵コンテを読めません");
   const evidence = videoSourceEvidence(root, topic, parsed.storyboard);
   expect(evidence.quiz.motionText).toContain("同じ入力を何回も送り、条件を満たした割合で決める");
   expect(

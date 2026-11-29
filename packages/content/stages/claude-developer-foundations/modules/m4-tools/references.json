@@ -40,7 +40,7 @@
       "usedFor": "自分で定義したツールは Claude が呼び出しを求めアプリが実行すること、tools の name・description・input_schema、stop_reason の tool_use と tool_use ブロック",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-tool-loop/t2-return-results/slides.md",
@@ -51,17 +51,15 @@
       "usedFor": "tool_result を tool_use_id で結び、次の user の発言で返すこと、置く位置と並べ方、複数の呼び出しの結果をまとめること、end_turn まで繰り返すこととツールランナー",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-tool-loop/t3-return-errors/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-tool-errors-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-tool-errors-20261031"],
       "usedFor": "ツールの失敗を is_error 付きの tool_result で返すこと、何が起き次に何をすればよいかを書くこと、正しくない呼び出しを返すと呼び直されること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-tool-loop/t4-server-tools/slides.md",
@@ -73,7 +71,7 @@
       "usedFor": "クライアントツールとサーバーツールの違い、Anthropic が形を決めたクライアントツール、サーバーツールのエラーを返す必要がないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-tool-design/doc.md",
@@ -107,13 +105,11 @@
     },
     {
       "contentId": "l2-tool-design/t1-description/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-tool-choice-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-tool-choice-20261031"],
       "usedFor": "ツールの説明を性能に最も効くものとし、何をし・いつ使い・何を返すかと入力の意味・注意を 3〜4 文以上で書くこと、input_examples",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-tool-design/t2-tool-choice/slides.md",
@@ -124,7 +120,7 @@
       "usedFor": "tool_choice の auto・any・tool・none と、最新のモデルで any・tool が 400 エラーになること、system の指示でツールを使う場面を調整すること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-tool-design/t3-strict/slides.md",
@@ -135,7 +131,7 @@
       "usedFor": "strict: true で tool_use の input が input_schema どおりになること、スキーマの決まりが構造化出力と同じこと、構造化出力との違い",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-tool-design/t4-fewer-tools/slides.md",
@@ -158,7 +154,7 @@
       "usedFor": "構造化出力が答えの本文の形を、strict がツールの入力の形を決めること、書く場所の違い、同じリクエストで両方を使えること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l3-results-and-approval/doc.md",
@@ -191,9 +187,7 @@
     },
     {
       "contentId": "l3-results-and-approval/t1-shape-the-result/slides.md",
-      "sourceRefs": [
-        "SRC-anthropic-writing-tools-20261031"
-      ],
+      "sourceRefs": ["SRC-anthropic-writing-tools-20261031"],
       "usedFor": "ツール結果の項目選択、名前、絞り込みと打ち切り",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -227,13 +221,11 @@
     },
     {
       "contentId": "l3-results-and-approval/t4-tool-misuse/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-tool-troubleshooting-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-tool-troubleshooting-20261031"],
       "usedFor": "ツールの誤用を説明・スキーマ・strict から直すこと、症状ごとの直し方",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "tasks/q01-tool-loop/README.md",

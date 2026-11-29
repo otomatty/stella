@@ -30,9 +30,12 @@ const transferredExamLessons = new Set([
 ]);
 
 export function lessonNamespace(stageId: string, lessonId: string): string {
-  return stageId === "claude-developer-mock-exam" && transferredExamLessons.has(lessonId)
-    ? "claude-developer-foundations"
-    : stageId;
+  if (transferredExamLessons.has(lessonId)) {
+    if (stageId === "claude-developer-mock-exam") return "claude-developer-foundations";
+    // 模試へ移した UUID は保持し、基礎で再利用する ID だけ別の名前空間にする。
+    if (stageId === "claude-developer-foundations") return "claude-developer-foundations@2";
+  }
+  return stageId;
 }
 
 /** レッスン ID はステージ内で一意。セクションをキーに含めると移動時に履歴が切れる。 */

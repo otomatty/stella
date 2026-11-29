@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m0-exam-and-app@1",
-  "contentHash": "32efe235a9230397d9aa34c1bf090248ec699ab6c7f2b755616c56f9f38498d9",
+  "contentHash": "2bde0d65caedb5cdf502661ceb5b67202f6136bc0bc9673005c4258cfa88c345",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -55,9 +55,7 @@
     },
     {
       "contentId": "l1-exam-and-app/t2-exam-format/slides.md",
-      "sourceRefs": [
-        "SRC-claude-developer-guide-v11-ja-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-developer-guide-v11-ja-20261126"],
       "usedFor": "場面に基づく選択問題の数と持ち時間、選ぶ数、全問に答える理由、換算スコアと分野別の正答率の見方",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -65,9 +63,7 @@
     },
     {
       "contentId": "l1-exam-and-app/t3-spot-wrong-answers/slides.md",
-      "sourceRefs": [
-        "SRC-claude-developer-guide-v11-ja-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-developer-guide-v11-ja-20261126"],
       "usedFor": "サンプル問題の誤答解説を手がかりに教材独自に整理した、原因と条件に合う対応の見分け方。窓の例は自作",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -88,9 +84,7 @@
     },
     {
       "contentId": "l1-exam-and-app/t6-self-assess/slides.md",
-      "sourceRefs": [
-        "SRC-claude-developer-guide-v11-ja-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-developer-guide-v11-ja-20261126"],
       "usedFor": "出題目標ごとの自己評価。3 段階の評価と、弱いスキルに練習時間を配る手順は教材独自",
       "authorship": "summary",
       "reuse": "concept-reference",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m8-cost-speed-and-models@1",
-  "contentHash": "0827006aa6e76a4459466187b5a04d0d21b1f85eeca7f7bbe7efa4b8b3b567ec",
+  "contentHash": "c251a50070940dc7195954e060253a9f7816ffdc4b65d00e41688ebe3ff5104d",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -208,9 +208,7 @@
     },
     {
       "contentId": "l2-prompt-caching/t1-reuse-prefix/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-prompt-caching-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-prompt-caching-20261031"],
       "usedFor": "毎回同じ前半を使い回す仕組み、cache_control、5 分の期限と使うたびの延長、書き込み 1.25 倍・読み込み 0.1 倍の倍率",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -225,23 +223,19 @@
       "usedFor": "tools・system・messages の順の前半の一致で決まること、毎回同じ部分の最後に区切りを置くこと、毎回変わるブロックに区切りを置くと毎回書き込みになること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-prompt-caching/t3-check-usage/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-caching-structure-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-caching-structure-20261031"],
       "usedFor": "usage の 3 つの入力の値、入力の合計が 3 つの和であること、どちらも 0 ならキャッシュされていないこと、モデルごとの最低の長さ",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l3-cache-breakpoints/t1-layered-breakpoints/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-cache-prefix-checking-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-docs-cache-prefix-checking-20261126"],
       "usedFor": "更新頻度の異なる指示と資料の区切り、資料更新時に読み直せる範囲",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -271,34 +265,27 @@
     },
     {
       "contentId": "l4-tokens-and-speed/t1-count-tokens/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-token-counting-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-token-counting-20261031"],
       "usedFor": "トークン数を数える API(countTokens)の入力と返る値、無料であること、見積もりであること、モデルごとに数え直すこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l4-tokens-and-speed/t2-thinking-limit/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-thinking-20261031",
-        "SRC-claude-docs-effort-set-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-thinking-20261031", "SRC-claude-docs-effort-set-20261031"],
       "usedFor": "考える過程が既定で使われ thinking ブロックが答えより前に並ぶこと、考えた分も出力として課金され max_tokens に数えること、effort は目安で max_tokens は厳密な上限であること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l4-tokens-and-speed/t3-latency/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-latency-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-latency-20261031"],
       "usedFor": "遅延と最初のトークンまでの時間、速いモデルと低い effort・短いプロンプトと出力・ストリーミングの 3 つの見直し",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l5-cost-diagnosis/t1-biggest-cost-first/slides.md",
@@ -321,7 +308,7 @@
       "usedFor": "キャッシュとバッチの割引が重なること、バッチの中のキャッシュは当たるとは限らないこと、同じ cache_control のブロックと 1 時間のキャッシュで当たりやすくすること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l6-model-updates/t1-models-retire/slides.md",

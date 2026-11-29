@@ -1,11 +1,7 @@
 {
   "plannedHours": 11,
   "skills": {
-    "uses": [
-      "claude-messages-request",
-      "claude-model-selection",
-      "claude-tool-use"
-    ],
+    "uses": ["claude-messages-request", "claude-model-selection", "claude-tool-use"],
     "assesses": [
       "claude-agent-sdk",
       "claude-agentic-choice",

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-temperature-20261126, SRC-claude-docs-sampling-removal-20261126, SRC-claude-docs-eval-reliability-20261126, SRC-claude-docs-model-serving-20261126, SRC-claude-docs-structured-outputs-20261031]
+sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-temperature-20261126, SRC-claude-docs-sampling-removal-20261126, SRC-claude-docs-eval-reliability-20261126, SRC-claude-docs-model-serving-20261126, SRC-claude-docs-structured-outputs-20261031, SRC-claude-academy-next-token-prediction-20261129, SRC-claude-academy-temperature-20261129, SRC-claude-academy-prompt-evaluation-20261129]
 ---
 # レッスン1-1 トークン・コンテキスト・出力の揺れ
 
@@ -33,9 +33,11 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 
 ## 1-1-3 同じ入力でも出力は変わる
 
-> **同じ入力でも出力は毎回同じとは限らないので、複数回の結果で判断します。**
+> **同じ入力でも出力は変わるので、良し悪しは何回かの結果を条件で確かめて決める。**
 
-予約変更のチャットに同じ質問を 3 回送ると、1 回だけ締切の案内が抜けました。言い回しには幅があっても、締切と手順は毎回正しく伝える必要があります。必要な条件を決めて、同じケースを複数回実行します。出力の形をそろえたいときは構造化出力（3-2-1）を使い、値の正しさは評価で確かめます。
+オンライン書店に届いた注文の問い合わせへの返信を、新しいチャット3つで試します。同じ依頼文を1回ずつ送ると、注文番号を聞き、確認でき次第連絡する点は同じでした。書き出しと言い回しが変わり、3回目にはおわびがありませんでした。この教材では「おわびを入れる」「2文で書く」の条件で採点します。おわびは3回中2回、2文で書けた返信は3回中0回でした。「おわびを入れる」は確認時に加えた条件で、元の依頼にある指示は「2文で書く」です。この数は撮影した3件だけの結果です。出力の形をそろえたいときは構造化出力（3-2-1）を使い、値の正しさは評価で確かめます。
+
+Claude は入力をトークンに区切り、続きに来そうなトークンの確率を出します。その確率に従って1つを選ぶことをサンプリングと呼びます。選んだら、また次を予測して選び、返信を作ります。1回の結果だけで決めず、何回かの結果を条件で採点します。
 
 案内が毎回正しいことを重視するなら、各ケースで k 回実行して、**k 回すべて成功したケースの割合**を見ます。1 回の成功率が 75% で各回が独立なら、3 回とも成功する確率は `0.75 × 0.75 × 0.75` で約 42% です。1 回の成功率だけでは、同じケースを繰り返して任せられるかを判断しにくいと分かります。
 

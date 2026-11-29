@@ -73,17 +73,15 @@
       "usedFor": "間接のプロンプトインジェクション、外の文章を tool_result の中だけに入れること、JSON にして包むこと、system に方針を書き自分の指示を tool_result に書かないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-prompt-injection/t2-screen-inputs/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-jailbreaks-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-jailbreaks-20261031"],
       "usedFor": "ジェイルブレイク、小さいモデルと構造化出力で入力をふるい分けること、ふるい分けの refusal を問題ありとして扱うこと、ツールの出力のふるい分けと繰り返す利用者への対応",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-prompt-injection/t3-least-privilege/slides.md",
@@ -117,7 +115,7 @@
       "usedFor": "秘密をエージェントに渡さず外側のプロキシで付け足すこと、プロキシの利点、要らない秘密を渡さないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-api-keys/t3-workspace-per-env/slides.md",

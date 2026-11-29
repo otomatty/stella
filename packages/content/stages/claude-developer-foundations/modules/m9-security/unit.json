@@ -1,14 +1,8 @@
 {
   "plannedHours": 4,
   "skills": {
-    "uses": [
-      "claude-agent-sdk",
-      "claude-mcp",
-      "claude-tool-use"
-    ],
-    "assesses": [
-      "claude-safety"
-    ]
+    "uses": ["claude-agent-sdk", "claude-mcp", "claude-tool-use"],
+    "assesses": ["claude-safety"]
   },
   "reuses": []
 }

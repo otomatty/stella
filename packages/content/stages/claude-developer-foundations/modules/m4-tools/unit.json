@@ -1,10 +1,7 @@
 {
   "plannedHours": 5.5,
   "skills": {
-    "uses": [
-      "claude-messages-request",
-      "claude-stop-reason"
-    ],
+    "uses": ["claude-messages-request", "claude-stop-reason"],
     "assesses": [
       "claude-evals",
       "claude-structured-output",

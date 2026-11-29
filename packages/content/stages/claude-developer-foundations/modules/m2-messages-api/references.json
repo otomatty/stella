@@ -31,9 +31,7 @@
     },
     {
       "contentId": "l1-request-response/t1-send-history/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-messages-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-messages-20261031"],
       "usedFor": "Messages API がステートレスで、続けてやり取りするときはそれまでの会話を messages に入れて毎回送ること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -70,7 +68,7 @@
       "usedFor": "応答の content が type で形の決まるブロックの配列で、テキストを type で選んでつなぐこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-stop-reasons/doc.md",
@@ -100,9 +98,7 @@
     },
     {
       "contentId": "l2-stop-reasons/t1-branch-by-stop-reason/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-stop-reasons-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031"],
       "usedFor": "stop_reason の主な値と、値ごとに処理を分けること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -110,31 +106,23 @@
     },
     {
       "contentId": "l2-stop-reasons/t2-max-tokens-stop/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-stop-reasons-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031"],
       "usedFor": "max_tokens で止まった応答が途中で切れていて、上限を上げるか続きを書かせること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-stop-reasons/t3-refusal/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-refusals-20261031",
-        "SRC-claude-docs-stop-reasons-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-refusals-20261031", "SRC-claude-docs-stop-reasons-20261031"],
       "usedFor": "拒否が HTTP 200 の応答で stop_reason が refusal になり、stop_details に理由が入ること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l2-stop-reasons/t4-stop-reason-or-error/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-stop-vs-errors-20261031",
-        "SRC-claude-docs-errors-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-stop-vs-errors-20261031", "SRC-claude-docs-errors-20261031"],
       "usedFor": "stop_reason は成功した応答の値で HTTP のエラーと別に扱うこと、届くもの・例・扱いの違い、refusal と max_tokens のよくある取り違え",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -169,9 +157,7 @@
     },
     {
       "contentId": "l3-errors-and-retries/t1-retryable-errors/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-errors-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-errors-20261031"],
       "usedFor": "429・529 が時間を置いて送り直すと通ることがあるエラーで、400・401 と利用額の上限に届いた 429 は送り直しても通らないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -187,27 +173,23 @@
       "usedFor": "間隔を倍にする送り直し、retry-after に従うこと、SDK が既定で 2 回まで送り直すこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l3-errors-and-retries/t3-request-id/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-errors-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-errors-20261031"],
       "usedFor": "request-id ヘッダーと SDK の _request_id、問い合わせに request ID を添えること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l3-errors-and-retries/t4-rate-limit-headers/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-rate-limits-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-rate-limits-20261031"],
       "usedFor": "レート制限の決まり方と、残りを示すレスポンスヘッダー",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l3-errors-and-retries/t5-do-not-retry/slides.md",
@@ -261,7 +243,7 @@
       "usedFor": "SDK の stream で届いた文字を表示すること、max_tokens の大きいリクエストでストリーミングかバッチを使うこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l4-streaming/t2-delta-events/slides.md",
@@ -272,24 +254,19 @@
       "usedFor": "イベントの流れと text_delta の差分、知らないイベントを読み飛ばすこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l4-streaming/t3-final-message/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-streaming-deltas-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-streaming-deltas-20261031"],
       "usedFor": "SDK の finalMessage で messages.create と同じ形の応答を受け取ること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l4-streaming/t4-terminal-event/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-streaming-20261031",
-        "SRC-claude-docs-stop-reasons-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-streaming-20261031", "SRC-claude-docs-stop-reasons-20261031"],
       "usedFor": "イベントを読み切り、出力の上限に届いた応答を確定しないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -346,10 +323,7 @@
     },
     {
       "contentId": "l5-batches/t2-batch-when/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-batch-20261031",
-        "SRC-claude-docs-batch-usage-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-batch-20261031", "SRC-claude-docs-batch-usage-20261031"],
       "usedFor": "Message Batches API に向く処理と、custom_id と params を持つリクエストの束",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -357,9 +331,7 @@
     },
     {
       "contentId": "l5-batches/t3-batch-price/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-batch-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-batch-20261031"],
       "usedFor": "Message Batches API の料金が通常の 50% であること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -367,10 +339,7 @@
     },
     {
       "contentId": "l5-batches/t4-batch-results/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-batch-20261031",
-        "SRC-claude-docs-batch-usage-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-batch-20261031", "SRC-claude-docs-batch-usage-20261031"],
       "usedFor": "結果を受け取れる時期、結果の 4 つの種類、custom_id で結ぶこと",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -402,24 +371,19 @@
     },
     {
       "contentId": "l6-files-and-media/t1-files-api/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-files-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-files-20261031"],
       "usedFor": "Files API にファイルを上げて file_id で指すこと、file_id を利用者から受け取らないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l6-files-and-media/t2-images-and-pdf/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-vision-20261031",
-        "SRC-claude-docs-pdf-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-vision-20261031", "SRC-claude-docs-pdf-20261031"],
       "usedFor": "画像を image ブロック、PDF を document ブロックで渡すことと、source の 3 つの渡し方",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l7-app-boundary/doc.md",
@@ -454,9 +418,7 @@
     },
     {
       "contentId": "l7-app-boundary/t1-operator-and-user/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-mid-conversation-system-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-docs-mid-conversation-system-20261126"],
       "usedFor": "運用者の指示と利用者の発言の優先順",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -475,10 +437,7 @@
     },
     {
       "contentId": "l7-app-boundary/t3-append-only-history/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-messages-20261031",
-        "SRC-claude-docs-files-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-messages-20261031", "SRC-claude-docs-files-20261031"],
       "usedFor": "会話を追記で保存することと、利用者の履歴とファイルを対応付けること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -497,10 +456,7 @@
     },
     {
       "contentId": "tasks/q02-route-stop-reason/README.md",
-      "sourceRefs": [
-        "SRC-claude-docs-stop-reasons-20261031",
-        "SRC-claude-docs-refusals-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031", "SRC-claude-docs-refusals-20261031"],
       "usedFor": "教材独自の課題。応答の stop_reason の値ごとに、答え・途中で切れた応答・ツールの呼び出し・拒否・扱いを決めていない値を返す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
@@ -531,10 +487,7 @@
     },
     {
       "contentId": "tasks/q05-batch-requests/README.md",
-      "sourceRefs": [
-        "SRC-claude-docs-batch-20261031",
-        "SRC-claude-docs-batch-usage-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-batch-20261031", "SRC-claude-docs-batch-usage-20261031"],
       "usedFor": "教材独自の課題。問い合わせの一覧から custom_id 付きのバッチのリクエストを作り、結果を custom_id で引く関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

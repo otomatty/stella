@@ -7,11 +7,7 @@
       "claude-stop-reason",
       "claude-tool-design"
     ],
-    "assesses": [
-      "claude-api-errors",
-      "claude-structured-output",
-      "claude-tool-use"
-    ]
+    "assesses": ["claude-api-errors", "claude-structured-output", "claude-tool-use"]
   },
   "reuses": []
 }

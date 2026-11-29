@@ -1,394 +1,537 @@
-# Claude Certified Developer – Foundations 対策
+# Claude の基礎と API 開発 — カリキュラム
 
-Claude を初めて使うところから、開発者向け資格 CCDV-F の受験までを扱います。「STELLAの使い方」を修了した受講者に、基礎・一問一答・模擬試験の3ステージを順に割り当てます。目安は合計74時間です。演習用の原文、回答例、テストデータが付いているので、有料の契約やAPIキーは不要です。
+現在の教材は146本、予約トピックは8本です。11単元・42レッスン・課題26件で、予定時間は合計67.5時間です。予約分を含めた完成時のトピック数は154本です。第10章のレッスン10-1は予約中で、現在の42レッスンには含めていません。
 
-## 試験の形式と公式の準備講座
+## 作り方の方針
 
-この講座は2026年12月7日適用の CCDV-F 試験ガイド Version 1.1 に沿っています。本番では実務場面に基づく70問を120分で解きます。採点対象は60問で、採点対象外の10問は受験中には区別できません。合格点は100〜1,000の尺度で720点です。[公式試験ガイド（日本語PDF）](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf)
+1. **講座全体で 1 つのアプリを育てます。** 架空のネット書店の「注文サポート」です。問い合わせに答える 1 回の API 呼び出しから始め、章ごとに機能を足して、最後にテストと実行記録で説明できる形にします。動画の例・動画の中の問題・コード課題は、このアプリの場面で作ります。
+2. **動画 1 本にゴールを 1 つ決めます。** 下の表の「ゴール」がそれです。ゴールは作る側の目標で、**受講者には見せません。** 絵コンテ (`video.json`) の `brief.goal` に写し、動画がそのゴールに届いているかで出来を判断します。受講者に見せるのは、動画の冒頭に出るテーマ (表の「テーマ」= トピックのタイトル) だけです。
+3. **ゴールは前の動画の上に積みます。** 各章の最初に「この章が終わるとアプリにできること」を書きました。動画のゴールは、その章のアプリの状態を 1 段ずつ進める順に並べてあります。絵コンテを書くときは、前後の動画のゴールを読み、すでに身に付けたことを説明し直さず、次の動画の内容を先取りしません。
+4. **実物を見せます。** リクエストと応答の JSON、ストリーミングのイベント、`CLAUDE.md` や `settings.json`、Claude Code と Claude Console の実際の画面を主役にします。動きはトピックごとにコードで書きます ([VIDEO_GUIDE.md](../../VIDEO_GUIDE.md))。
+5. **動画の中の問題は試験と同じ形にします。** 実務の場面を読み、対応を選び、症状だけを減らす選択肢がなぜ違うかまで確かめます。
 
-Partner Academy の公式準備講座は全5部です。モデルの基礎は M1・M3、プロンプト・ツール・エージェントの実装は M4〜M6、Claude Code と MCP の統合は M5・M8、本番運用・評価・安全性は M2・M7・M8 に対応します。最後の部で扱う成果物の再利用と引き継ぎは、M10 の実行記録を使って説明する練習につなげます。[Developer – Foundations の公式準備講座](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations)
+## 公式の資料との対応
 
-## 3ステージの順序
-
-| ステージ | 目安 | 学ぶことと次に進む目安 |
-| --- | ---: | --- |
-| [Claude の基礎と API 開発](./stage.json) | 69時間 | 最初に研修案内を読み、Claude への依頼を書き、回答中の日時と持ち物が原文にあるかを調べます。その後、API・ツール・エージェントへ進み、26件のコード課題で実行結果を確かめます。 |
-| [Claude Developer 実務一問一答](../claude-developer-practice/stage.json) | 2時間 | 8領域を各3問、1問ずつ解きます。回答のたびに採点し、条件を一つ変えたら判断も変わるかを解説で確かめます。 |
-| [Claude Developer 模擬試験](../claude-developer-mock-exam/stage.json) | 3時間 | 分野名の付いた予備演習で弱点を確認してから、初見の70問を120分で通して解きます。採点後は誤答に加え、根拠を説明できなかった正答も復習します。 |
-
-## 領域から練習を選ぶ
-
-配点は試験ガイドが示す各領域の割合の目安です。「できた証拠」は STELLA の課題と模試で確かめるために設けた目安です。
-
-| 領域 | 配点 | 戻る単元と、できた証拠 |
-| --- | ---: | --- |
-| D1 エージェントとワークフロー | 17% | M6・M10。実行記録から止める条件を特定し、固定手順・動的な分岐・人の承認の担当を決める |
-| D2 アプリへの組み込み | 20% | M1・M2・M8。入力、モデルとプロンプトの版、終了理由、画面表示をたどり、失敗した層に修正を入れる |
-| D3 Claude Code | 8% | M8。共有設定、個人設定、組織の制約を区別し、繰り返す手順の置き場所と配り方を選ぶ |
-| D4 評価・テスト・デバッグ | 10% | M8。人が付けた正解と採点器の判定を照合し、公開を止めるべき誤合格をケース ID で示す |
-| D5 モデル選択と最適化 | 12% | M3。品質・遅延・費用を同じ評価セットで比較し、条件を一つ変えて採用候補を選び直す |
-| D6 プロンプトとコンテキスト | 15% | M4・M7。回答の根拠を資料までたどり、情報がない場合と出力が壊れた場合を別々に処理する |
-| D7 セキュリティと安全性 | 8% | M7・M10。入力・鍵・実行権限の境界を確かめ、許可されない呼び出しで副作用が起きないことを示す |
-| D8 ツールと MCP | 10% | M5・M10。ツール呼び出しと結果を ID で対応づけ、共有する機能に合う接続方法を選ぶ |
-
-## 進め方と受験前の確認
-
-| 段階 | 単元と目安 | 受講者が残すもの |
+| 章 | 公式準備講座 (Partner Academy、全 5 部) | 試験の領域 |
 | --- | --- | --- |
-| 計画 | M0（2時間） | 24 スキルの自己評価を記録し、分野ごとの配点と照らして復習時間を決める |
-| API とモデル | M1（5時間）、M2（9時間）、M3（9時間） | 応答の履歴、失敗したリクエストの扱い、採用モデルを変える条件 |
-| プロンプトと実行 | M4（4時間）、M5（7時間）、M6（10時間）、M7（7時間） | 入力の根拠、ツール結果、ループが終了した理由、許可範囲を確認できるテスト |
-| 運用と評価・診断 | M8（14時間） | 設定の共有範囲、権限判定で止まる条件、失敗の原因と修正箇所、変更前後の評価 |
-| 基礎の総合演習 | M10（2時間） | 確認Aの実行結果と、失敗が混じった問い合わせをどう扱ったかの説明 |
-| 一問一答 | 第2ステージ（2時間） | 各領域の3問で判断を分けた条件 |
-| 模擬試験 | 第3ステージ（3時間） | 予備演習、120分の初見結果、誤答の根拠と次に戻る領域 |
+| 0 試験と作るアプリ | — (試験ガイド §6 の自己評価) | — |
+| 1 モデルの基礎 | 第 1 部 MSO Foundations | D5 |
+| 2 Messages API で骨組みを作る | 第 2 部 Production-Grade Prompting, Agents & Tool Use | D2 |
+| 3 プロンプトと出力の設計 | 第 2 部 | D6 |
+| 4 ツール | 第 2 部 | D8 |
+| 5 ワークフローとエージェント | 第 2 部 | D1・D6・D7 |
+| 6 Claude Code と MCP | 第 3 部 Claude Code, MCP & Integration | D3・D8・D2 |
+| 7 評価とデバッグ | 第 4 部 Production Engineering, Evals & Security | D4・D6 |
+| 8 費用・速度・モデルの更新 | 第 4 部 | D5 |
+| 9 セキュリティ | 第 4 部 | D7 |
+| 10 仕上げ | 第 5 部 Accelerators & IP Contribution | D1・D2 |
 
-本講座の目安は、模擬試験の初見で8割（56/70）に届き、誤答と根拠が曖昧だった正答を別の条件で説明し直せることです。点数が届いても単一領域の誤答が続けば、その領域の課題へ戻ります。確認Aでは、手元のテストと提出時の説明で実装を確かめます。知識問題は Web、コード課題は VS Code の「課題を確認する」から開きます。
+公式の前提講座 (Claude 101、Claude Code 101、Claude Platform 101、Claude Code in Action、Building with the Claude API、Introduction to Model Context Protocol、Model Context Protocol: Advanced Topics、AI Fluency: Framework & Foundations、AI Capabilities and Limitations) の内容は作り直しません。第 0 章で、足りない人が先に見る講座として案内します。
 
-## takeaway 一覧
+## 表の読み方
 
-基礎ステージの単元は M0〜M8 と総合演習（M10）です。配布済みの教材・課題を同じIDで参照できるよう、既存の番号を使います。
-takeaway は公式ドキュメントの見出しの範囲で確かめてから確定しました。試験ガイドが改訂されたら、試験時間と問題数、領域と課題の対応、模試の順に見直します。
+IDは章・レッスン・トピックの順です。パスは各章の `modules/<単元>/` からの相対パスです。導入する語と前提の語は、現在の `slides.md` の `introduces`・`requires` を写しています。予約トピックはファイルがないため、パスと語の欄を空にしています。旧 ID は模擬試験や過去の記録との照合に使います。
 
-### M0 Claude の基礎と学習の進め方
+動画の「新方式」は新しい制作規則で作った1-1-3、「作り直し待ち」は構成に合わせて移した動画、「未作成」は予約トピックです。テーマは受講者に見せる題で、ゴールは制作者が使う目標です。
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 0-0-1 | `l0-first-conversation/t1-first-request` | Claude に初めて頼む | 使う資料と作ってほしいものを一緒に伝えます。 | Claude, チャット | — |
-| 0-0-2 | `l0-first-conversation/t2-check-answer` | 回答を原文で確かめる | 答えに含まれる事実を原文と照らし、根拠が見つからない項目を区別します。 | 原文との照合 | Claude |
-| 0-0-3 | `l0-first-conversation/t3-choose-interface` | ウェブで試した依頼をアプリから送る | 手作業で試した依頼は、Claude API を通じて自分のアプリから送れます。 | Claude API | Claude, チャット |
-| 0-1-1 | `l1-exam-overview/t1-developer-cert` | Developer 資格が測るもの | Developer: Foundations は、Claude でアプリを作るエンジニアの資格です。 | 認定試験, Developer資格, ツール使用, エージェント | Claude API |
-| 0-1-4 | `l1-exam-overview/t2-exam-format` | 場面を読んで選ぶ試験 | 本番は、実務の場面を読んで対応を選ぶ問題を、120 分で 70 問解きます。 | 選択問題, 換算スコア | 認定試験 |
-| 0-1-5 | `l1-exam-overview/t3-spot-wrong-answers` | 誤りの選択肢を見分ける | 誤りの選択肢の多くは、症状を減らすだけか、原因から離れた場所を直します。 | — | 選択問題 |
-| 0-2-1 | `l2-official-sources/t1-exam-guide` | 範囲は試験ガイドで確かめる | 出題の範囲と配点は、Partner Academy の試験ガイドで確かめます。 | 試験ガイド, 出題範囲, 配点, Partner Academy | 認定試験 |
-| 0-2-2 | `l2-official-sources/t2-platform-docs` | API の仕様は公式ドキュメントで確かめる | API の動きは、公式ドキュメントの該当ページで確かめます。 | 公式ドキュメント, Messages API | Claude API |
-| 0-2-3 | `l2-official-sources/t3-code-docs` | Agent SDK の仕様は Claude Code のドキュメントにある | Agent SDK の仕様は、Claude Code のドキュメントで確かめます。 | Agent SDK, Claude Code | 公式ドキュメント, エージェント |
-| 0-2-4 | `l2-official-sources/t4-no-leaked-questions` | 本番の問題を写した教材は使わない | 本番の問題を写したとされる問題集は、学習に使いません。 | 非公式の問題集 | 試験ガイド |
-| 0-2-5 | `l2-official-sources/t5-self-assess` | スキルごとに現状を確かめる | 学習の前に、試験ガイドのスキルを 1 つずつ説明できるか確かめ、弱い分野に時間を配ります。 | 自己評価 | 試験ガイド, 配点 |
+## 第 0 章 試験と、この講座で作るアプリ
 
-### M1 Messages API の基本(本文・課題あり)
+この章が終わると、受講者は試験が何を測るかを知り、講座で育てる注文サポートの全体像と、自分がどの領域に時間を使うかを決めています。
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 1-1-1 | `l1-request-response/t1-send-history` | 会話は毎回まとめて送る | Messages API は会話を覚えないので、それまでのやり取りを messages の配列で毎回送ります。 | リクエスト, 応答, messages, role, 会話の履歴 | Messages API |
-| 1-1-2 | `l1-request-response/t2-system` | 前提は system に書く | 最初から効かせる役割や前提は、messages ではなく system に書きます。 | system | messages, リクエスト |
-| 1-1-3 | `l1-request-response/t3-max-tokens` | 出力の上限を決める | max_tokens は出力の上限で、届くと応答はそこで止まります。 | max_tokens, トークン | リクエスト, 応答 |
-| 1-1-4 | `l1-request-response/t4-content-blocks` | 応答はブロックの配列 | 応答の content は、type で形の決まるブロックの配列です。 | content, コンテンツブロック, type | 応答 |
-| 1-2-1 | `l2-sdk/t1-official-sdk` | SDK で呼ぶ | API は公式の SDK から呼び、一時的なエラーの送り直しを SDK に任せます。 | SDK, 送り直し | Claude API, リクエスト |
-| 1-2-2 | `l2-sdk/t2-api-key` | API キーをコードに書かない | API キーはコードに書かず、環境変数 ANTHROPIC_API_KEY から SDK に読ませます。 | API キー, 環境変数, ANTHROPIC_API_KEY | SDK |
-| 1-2-3 | `l2-sdk/t3-model-id` | モデルを ID で指す | モデル ID は決まったスナップショットを指し、新しい版は別の ID で出ます。 | モデル ID, スナップショット | リクエスト |
-| 1-3-1 | `l3-stop-reasons/t1-branch-by-stop-reason` | 止まった理由で分ける | 応答の処理は、stop_reason の値ごとに分けます。 | stop_reason, end_turn | 応答 |
-| 1-3-2 | `l3-stop-reasons/t2-max-tokens-stop` | 上限で切れた応答 | stop_reason が max_tokens の応答は、途中で切れています。 | 途中で切れた応答 | stop_reason, max_tokens |
-| 1-3-3 | `l3-stop-reasons/t3-refusal` | 拒否された応答 | stop_reason が refusal の応答は、エラーではなく拒否として扱います。 | refusal, 拒否 | stop_reason |
+単元は `m0-exam-and-app`、予定時間は2時間です。
 
-### M2 アプリに組み込む(本文・課題あり)
+### レッスン 0-1 試験と注文サポートの全体像
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 2-1-1 | `l1-errors/t1-retryable-errors` | 送り直せるエラー | 429 と 529 は、時間を置いて送り直すと通ることがあるエラーです。 | HTTP ステータス, 429, 529 | 送り直し, リクエスト |
-| 2-1-2 | `l1-errors/t2-backoff` | 送り直しの間隔 | 送り直しは、間隔を広げながら回数の上限を決めて行います。 | 指数バックオフ, retry-after | 429, 529, SDK |
-| 2-1-3 | `l1-errors/t3-request-id` | request ID を控える | 調査と問い合わせのために、応答の request ID を記録します。 | request ID | 応答, SDK |
-| 2-1-4 | `l1-errors/t4-rate-limit-headers` | 制限の残りを見る | 応答のヘッダーで、レート制限の残りを確かめます。 | レート制限, レスポンスヘッダー | 429, 応答 |
-| 2-1-5 | `l1-errors/t5-do-not-retry` | 送り直さないエラー | 400 と 413 は送り直しても通らないので、リクエストを直します。 | 400, 413 | HTTP ステータス, 送り直し, リクエスト |
-| 2-2-1 | `l2-streaming/t1-show-as-it-arrives` | 届いた順に表示する | 長い応答は、ストリーミングで届いた順に表示します。 | ストリーミング | 応答, max_tokens, SDK |
-| 2-2-2 | `l2-streaming/t2-delta-events` | 差分のイベント | ストリーミングでは、本文が差分のイベントとして順に届きます。 | イベント, text_delta, message_delta | ストリーミング, stop_reason, コンテンツブロック |
-| 2-2-3 | `l2-streaming/t3-final-message` | まとめた応答を受け取る | イベントを1つずつ扱わなくても、SDK で最後にまとめた応答を受け取れます。 | finalMessage | イベント, SDK |
-| 2-2-4 | `l2-streaming/t4-terminal-event` | 応答の終わりを見分ける | content_block_stop はブロックの終わりで、応答の終わりは message_stop です。 | content_block_stop, message_stop | イベント, コンテンツブロック, message_delta, stop_reason, max_tokens |
-| 2-2-5 | `l2-streaming/t5-stream-error` | 途中で届くエラー | ストリームの途中のエラーは error イベントで届くので、イベントの種類で分けます。 | error イベント | ストリーミング, イベント, HTTP ステータス, SDK, message_stop |
-| 2-3-1 | `l3-batches/t1-batch-when` | 急がない大量の処理 | 急がない大量の処理は、Message Batches API にまとめて送ります。 | Message Batches API, バッチ, custom_id | リクエスト, Messages API |
-| 2-3-2 | `l3-batches/t2-batch-price` | バッチの料金 | Message Batches API の料金は、通常の半額です。 | バッチの料金 | Message Batches API |
-| 2-3-3 | `l3-batches/t3-batch-results` | バッチの結果を受け取る | バッチの結果は、すべて終わるか 24 時間たつと受け取れます。 | バッチの結果 | バッチ, custom_id |
-| 2-4-1 | `l4-files-and-media/t1-files-api` | 何度も使うファイル | 何度も使うファイルは、Files API に上げて ID で指します。 | Files API, file_id | コンテンツブロック, リクエスト |
-| 2-4-2 | `l4-files-and-media/t2-images-and-pdf` | 画像と PDF を渡す | 画像と PDF は、content のブロックとして渡します。 | image ブロック, document ブロック | content, file_id |
-| 2-5-1 | `l5-app-boundary/t1-operator-and-user` | system は運用者の指示 | system は運用者の指示、user の発言は利用者の言葉として読まれ、食い違えば system が優先されます。 | 運用者 | system, role, messages |
-| 2-5-2 | `l5-app-boundary/t2-api-is-not-the-app` | API にアプリの前提はない | claude.ai のアプリが持つ指示や機能は、API のリクエストには付きません。 | — | Claude API, チャット, system, リクエスト |
-| 2-5-3 | `l5-app-boundary/t3-append-only-history` | 履歴は足すだけにする | 会話の履歴は書き換えずに後ろへ足し、利用者ごとに保存場所を分けます。 | 追記 | 会話の履歴, messages, system, file_id |
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0-1-1 | `l1-exam-and-app/t1-developer-cert` | Developer 資格が測るもの | この資格が、Claude でアプリを作って出す開発者の判断を測ることと、8 つの領域の名前を言えます。 | 認定試験・Developer資格・ツール使用・エージェント・Claude・Claude API | — | 作り直し待ち | 0-1-1 |
+| 0-1-2 | `l1-exam-and-app/t2-exam-format` | 場面を読んで選ぶ試験 | 120 分 70 問、場面を読んで対応を選ぶ形式だと知り、1 問にかけられる時間を計算できます。 | 選択問題・換算スコア | 認定試験 | 作り直し待ち | 0-1-4 |
+| 0-1-3 | `l1-exam-and-app/t3-spot-wrong-answers` | 誤りの選択肢を見分ける | 選択肢を「原因を直す」「症状だけ減らす」「原因と違う場所を直す」に分けられます。 | — | 選択問題 | 作り直し待ち | 0-1-5 |
+| 0-1-4 | `l1-exam-and-app/t4-exam-guide` | 範囲と仕様を公式の資料で確かめる | 出題の範囲は試験ガイド、API は Claude Developer Platform のドキュメント、Agent SDK と Claude Code は Claude Code のドキュメントで確かめる、と使い分けられます。 | 試験ガイド・出題範囲・配点・Partner Academy・公式ドキュメント・Messages API・Agent SDK・Claude Code | 認定試験・Claude API・エージェント | 作り直し待ち | 0-2-1・0-2-2・0-2-3 |
+| 0-1-5 |  | この講座で作る注文サポート | 講座で育てるアプリの完成形 (問い合わせに答える・注文を調べる・資料に基づいて答える・危ない操作を止める) を図で説明し、どの章で何を足すかを言えます。 |  |  | 未作成 | — |
+| 0-1-6 | `l1-exam-and-app/t6-self-assess` | スキルごとに現状を確かめる | 試験ガイドのスキルを 1 つずつ説明できるか確かめ、配点と照らして復習の時間を配れます。 | 自己評価 | 試験ガイド・配点 | 作り直し待ち | 0-2-5 |
 
-### M3 モデルの選択と費用・速度の調整(本文・課題あり)
+課題は次のとおりです。
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 3-1-1 | `l1-choose-model/t1-criteria` | 選ぶ基準を先に決める | モデルは、性能・速度・費用のどれを優先するかを決めてから選びます。 | モデルの選択, 性能, 速度, 費用 | モデル ID |
-| 3-1-2 | `l1-choose-model/t2-evaluate` | 自分の課題で比べる | 候補のモデルは、自分の課題で作った評価のセットで比べます。 | 評価, 評価のセット | モデルの選択, 性能, 費用 |
-| 3-1-3 | `l1-choose-model/t3-effort` | かける量を決める | effort で、1 つのモデルが応答にかけるトークンの量を調整します。 | effort, output_config | モデルの選択, トークン, 評価 |
-| 3-1-4 | `l1-choose-model/t4-combine` | モデルを組み合わせる | モデルの組み合わせは、1 つのモデルの effort を調整しても足りないときに考えます。 | モデルの組み合わせ, アドバイザー, オーケストレーター | effort, 評価, 費用 |
-| 3-2-1 | `l2-prompt-caching/t1-reuse-prefix` | 同じ前半を使い回す | 毎回同じ前半のプロンプトは、プロンプトキャッシュで使い回します。 | プロンプトキャッシュ, cache_control, キャッシュの書き込み, キャッシュの読み込み | リクエスト, system, トークン, 費用 |
-| 3-2-2 | `l2-prompt-caching/t2-stable-first` | 変わる部分は後ろに置く | キャッシュは前から一致した部分に効くので、変わる部分は後ろに置きます。 | キャッシュの区切り | プロンプトキャッシュ, cache_control, messages |
-| 3-2-3 | `l2-prompt-caching/t3-check-usage` | キャッシュの効きを確かめる | キャッシュが効いたかは、応答の usage の値で確かめます。 | usage, cache_read_input_tokens, cache_creation_input_tokens, input_tokens | プロンプトキャッシュ, 応答, キャッシュの区切り |
-| 3-3-1 | `l3-tokens-and-speed/t1-count-tokens` | 送る前に量を数える | 入力のトークン数は、送る前にトークン数を数える API で確かめます。 | トークン数を数える API, countTokens | トークン, リクエスト, SDK, 費用 |
-| 3-3-2 | `l3-tokens-and-speed/t2-thinking-limit` | 考える過程も出力に数える | 考える過程のトークンも出力に数えるので、出力の上限は max_tokens で決めます。 | 考える過程, thinking ブロック | effort, max_tokens, コンテンツブロック, 途中で切れた応答 |
-| 3-3-3 | `l3-tokens-and-speed/t3-latency` | 応答を速くする | 応答を速くするには、モデル・トークンの量・ストリーミングの 3 つを見直します。 | 遅延, 最初のトークンまでの時間 | 速度, ストリーミング, effort, max_tokens |
-| 3-4-1 | `l4-cost-diagnosis/t1-layered-breakpoints` | 変わる頻度で区切る | 変わる頻度の違う部分は、それぞれの終わりにキャッシュの区切りを置きます。 | 階層型の区切り | キャッシュの区切り, キャッシュの読み込み, system, messages |
-| 3-4-2 | `l4-cost-diagnosis/t2-rolling-breakpoint` | 伸びる会話を追いかける | 伸びていく会話では、最後のブロックに区切りを置いて、前のターンまでを読み込みます。 | ローリングの区切り, 自動キャッシュ | キャッシュの区切り, コンテンツブロック, 会話の履歴, cache_control |
-| 3-4-3 | `l4-cost-diagnosis/t3-find-cache-miss` | 外れた原因を探す | キャッシュが読まれないときは、区切りより前に毎回変わる値がないかを先に調べます。 | キャッシュの診断 | キャッシュの区切り, usage, cache_read_input_tokens, system |
-| 3-4-4 | `l4-cost-diagnosis/t4-biggest-cost-first` | いちばん大きい費用から直す | 使用量の内訳でいちばん大きい項目を見つけ、その項目に効く手段を選びます。 | — | usage, input_tokens, cache_creation_input_tokens, cache_read_input_tokens, バッチ, effort, 費用 |
-| 3-5-1 | `l5-release-planning/t1-outputs-vary` | 同じ入力でも出力は変わる | 同じ入力でも出力は毎回同じとは限らないので、複数回の結果で判断します。 | 出力の揺れ | リクエスト, 応答, 評価のセット, モデル ID |
-| 3-5-2 | `l5-release-planning/t2-models-retire` | モデルには終わりがある | モデルは予告のあとに廃止されるので、廃止日より前に次のモデルで評価します。 | モデルの廃止 | モデル ID, スナップショット, 評価のセット, HTTP ステータス |
-| 3-5-3 | `l5-release-planning/t3-regression-before-switch` | 替える前に同じ評価を回す | モデルを替える前に、同じ評価のセットで品質・速度・費用を比べ直します。 | 回帰評価 | 評価のセット, モデルの廃止, effort, 遅延, 費用, countTokens |
+- `q01-study-plan`
 
-書く前の一覧(9 トピック)から、公式ドキュメントに合わせて次を変えました。effort をモデル選びのレッスンへ移し、
-組み合わせは「1 つのモデルの effort を調整してから考える」順番として書きました(Optimizing for cost and intelligence の Combine models)。
-キャッシュの効きを usage で確かめるトピックを足しました。「考えさせる」は、Claude 5 以降は考える過程が既定で使われるため、
-考えた分が max_tokens に数えることと effort・max_tokens の使い分けに書き直しました。「速さが要るとき」は、
-公式の 3 つの見直し(モデル・トークンの量・ストリーミング)を 1 つの takeaway にしました。
+## 第 1 章 モデルの基礎
 
-### M4 プロンプトとコンテキストの設計(本文・課題あり)
+この章が終わると、受講者は 1 回の呼び出しで何が起きるかを、トークン・コンテキストウィンドウ・出力の揺れ・モデルの違いで説明でき、SDK から安全に呼ぶ準備ができています。アプリはまだありません。
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 4-1-1 | `l1-prompting/t1-be-specific` | 具体的に頼む | やってほしいことは、理由を添えて具体的に書きます。 | プロンプト, 指示 | system, messages |
-| 4-1-2 | `l1-prompting/t2-examples` | 例で形を伝える | 期待する出力の形は、実際の用途に近く種類の違う例を 3〜5 個示します。 | 例, few-shot | プロンプト, 指示 |
-| 4-1-3 | `l1-prompting/t3-xml-tags` | タグで区切る | 指示・資料・例は、それぞれ XML のタグで包んで区切ります。 | XML タグ | 指示, 例 |
-| 4-1-4 | `l1-prompting/t4-long-documents` | 長い資料は先に置く | 長い資料はプロンプトの先頭に置き、質問は最後に書きます。 | 長い資料 | XML タグ, 指示 |
-| 4-2-1 | `l2-output-format/t1-structured-outputs` | 決まった形の JSON | 決まった形の JSON が要るときは、構造化出力でスキーマを渡します。 | 構造化出力, JSON スキーマ | output_config, コンテンツブロック, 指示 |
-| 4-2-2 | `l2-output-format/t2-check-before-parse` | 止まった理由を先に見る | 構造化出力の応答は、stop_reason を確かめてから JSON として読みます。 | スキーマに合わない出力 | 構造化出力, stop_reason, refusal, 途中で切れた応答 |
-| 4-2-3 | `l2-output-format/t3-say-what-to-do` | してほしい形で頼む | 出力の書き方は、禁止ではなく、してほしい形で指示します。 | 出力の書き方 | 指示, XML タグ |
-| 4-3-1 | `l3-context/t1-context-window` | 枠に収める | 入力と出力は、合わせてコンテキストウィンドウに収めます。 | コンテキストウィンドウ, model_context_window_exceeded | system, messages, max_tokens, stop_reason |
-| 4-3-2 | `l3-context/t2-high-signal` | 効く情報だけを入れる | コンテキストには、結果に効く情報だけを、できるだけ少なく入れます。 | コンテキスト, コンテキストの劣化 | コンテキストウィンドウ, トークン |
-| 4-3-3 | `l3-context/t3-compaction` | 長い会話を縮める | 長い会話は、圧縮で古いやり取りを要約に置き換えて続けます。 | 圧縮, コンテキストの編集 | コンテキストウィンドウ, 会話の履歴, コンテキストの劣化 |
+単元は `m1-model-basics`、予定時間は1.5時間です。
 
-書く前の一覧(8 トピック)から、公式ドキュメントに合わせて次を変えました。長い資料の並べ方(Prompting best practices の
-Long context prompting)を足しました。「ツールの入力を守らせる(strict)」は、ツールの定義(`input_schema`・`tool_use`)を
-習う前だと読めないので、M5 へ移しました。その代わりに、構造化出力でも `refusal`・`max_tokens` の応答はスキーマどおりとは
-限らないこと(Important considerations の Invalid outputs)と、出力の書き方の指示(Output and formatting の
-Control the format of responses)を足しました。prefill が Claude 4.6 以降で使えないことは、4-2-1 のまとめに書きました。
+### レッスン 1-1 トークン・コンテキスト・出力の揺れ
 
-### M5 ツール使用と MCP(本文・課題あり)
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1-1-1 |  | 量はトークンで数える | 入力と出力の量、料金、上限がどれもトークンで数えられることを、注文の問い合わせ 1 件の例で説明できます。 |  |  | 未作成 | — |
+| 1-1-2 | `l1-tokens-and-context/t2-context-window` | 枠に収める | 指示・履歴・資料・出力が 1 つのコンテキストウィンドウを分け合うことを図で示し、収まらないときに何が起きるかを言えます。 | コンテキストウィンドウ・model_context_window_exceeded・チャット・トークン・system・messages・max_tokens・stop_reason | — | 作り直し待ち | 4-3-1 |
+| 1-1-3 | `l1-tokens-and-context/t3-outputs-vary` | 同じ入力でも出力は変わる | 同じ問い合わせを 3 回送った応答の違いを見て、1 回の結果で良し悪しを決めてはいけない理由を説明できます。 | サンプリング・temperature | トークン | 新方式 | 3-5-1 |
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 5-1-1 | `l1-tool-loop/t1-app-runs-tools` | ツールを実行するのはアプリ | 自分で定義したツールは、Claude が呼び出しを求め、アプリが実行します。 | ツール, tools, input_schema, tool_use | ツール使用, stop_reason, リクエスト, JSON スキーマ |
-| 5-1-2 | `l1-tool-loop/t2-return-results` | 結果を返す | ツールの結果は tool_result にして、次のリクエストの user の発言で返します。 | tool_result, tool_use_id, ツール使用のループ | tool_use, 会話の履歴, end_turn |
-| 5-1-3 | `l1-tool-loop/t3-return-errors` | 失敗を返す | ツールが失敗したら、is_error を付けた結果で、何が起きたかを返します。 | is_error | tool_result, ツール使用のループ |
-| 5-1-4 | `l1-tool-loop/t4-server-tools` | Anthropic 側で動くツール | サーバーツールは Anthropic の側で実行され、アプリが結果を返す処理は要りません。 | サーバーツール, クライアントツール | ツール, tool_result |
-| 5-2-1 | `l2-tool-design/t1-description` | 説明に書くこと | ツールの説明には、何をし、いつ使い、何を返すかを詳しく書きます。 | ツールの説明 | ツール, input_schema |
-| 5-2-2 | `l2-tool-design/t2-tool-choice` | ツールを使う場面を決める | ツールを使うかどうかは、tool_choice と system の指示で調整します。 | tool_choice | ツール, system |
-| 5-2-3 | `l2-tool-design/t3-strict` | ツールの入力を守らせる | ツールの入力をスキーマどおりにさせるには、strict: true を指定します。 | strict | input_schema, tool_use, JSON スキーマ |
-| 5-2-4 | `l2-tool-design/t4-fewer-tools` | ツールは少数にまとめる | 似たツールを並べず、目的ごとに少数のツールにまとめます。 | ツールの名前空間 | ツール, ツールの説明, コンテキスト |
-| 5-3-1 | `l3-mcp/t1-what-is-mcp` | 共通の約束でつなぐ | MCP は、ツールやデータを AI のアプリにつなぐための、公開された共通の規格です。 | MCP, MCP サーバー | ツール |
-| 5-3-2 | `l3-mcp/t2-mcp-connector` | API から MCP を使う | MCP コネクターを使うと、Messages API からリモートの MCP サーバーのツールを使えます。 | MCP コネクター, mcp_servers, mcp_toolset | MCP サーバー, Messages API, tools |
-| 5-3-3 | `l3-mcp/t3-sdk-mcp` | SDK から MCP を使う | Agent SDK では、MCP サーバーを設定に足し、使うツールを allowedTools で許可します。 | mcpServers, allowedTools | Agent SDK, MCP サーバー |
-| 5-4-1 | `l4-build-mcp-server/t1-three-primitives` | サーバーが出す 3 つ | MCP サーバーは、ツール・リソース・プロンプトの 3 つを出します。 | MCP ホスト, MCP クライアント, リソース | MCP サーバー, ツール, プロンプト |
-| 5-4-2 | `l4-build-mcp-server/t2-choose-transport` | つなぎ方を選ぶ | 手元の 1 つのアプリ向けなら stdio、離れた場所から複数で使うなら HTTP でつなぎます。 | stdio, Streamable HTTP | MCP クライアント, MCP コネクター |
-| 5-4-3 | `l4-build-mcp-server/t3-protect-remote-server` | 離れたサーバーを守る | HTTP の MCP サーバーは、トークンをヘッダーで受け取り、自分あてのものかを確かめます。 | 認可, audience | Streamable HTTP, MCP サーバー, レスポンスヘッダー |
-| 5-5-1 | `l5-shape-and-select/t1-shape-the-result` | 結果を絞って返す | ツールの結果は、次の判断に要る項目だけに絞って返します。 | ページ分割 | ツール, tool_result, コンテキスト |
-| 5-5-2 | `l5-shape-and-select/t2-actionable-error` | 次の一手が分かるエラー | ツールのエラーには、何が違い、どう直せばよいかを書きます。 | — | is_error, ツールの説明 |
-| 5-5-3 | `l5-shape-and-select/t3-approve-before-run` | 実行前に承認を取る | 取り消せない操作のツールは、実行の前にアプリが人の承認を取ります。 | 実行前の承認 | tool_use, tool_result, ツール使用のループ |
-| 5-5-4 | `l5-shape-and-select/t4-skill-or-mcp` | 知識は Skill、接続は MCP | 手順や知識を足すなら Skill、外のシステムにつなぐなら MCP を選びます。 | Skill | Claude, MCP, ツール |
-| 5-5-5 | `l5-shape-and-select/t5-where-it-lives` | 置き場所と持ち主で選ぶ | 機能の出し方は、どこで動かし、誰が直し、Claude がどう見つけるかで選びます。 | — | サーバーツール, クライアントツール, MCP サーバー, Skill, コンテキスト |
+### レッスン 1-2 モデルを選んで SDK から呼ぶ
 
-書く前の一覧から、公式ドキュメントに合わせて次を変えました。「ツールを使わせる」(tool_choice で必ず使わせる)は、
-Claude Opus 5.5・Claude Sonnet 5.5・Claude Fable 5.1 で `any`・`tool` が 400 エラーになる(Define tools の Forcing tool use)ため、
-「ツールを使う場面を決める」(tool_choice と system の指示で調整する)に書き直しました。「Anthropic 側で動くツール」には、
-結果を返す処理が要らないことまでを takeaway に入れました。「SDK から MCP を使う」には、MCP のツールは許可するまで使えないこと
-(Allow MCP tools)を入れました。MCP の仕様のサイトは執筆環境から届かないため、MCP の説明は Anthropic と Claude Code の
-ドキュメントに書かれた範囲にとどめました。
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1-2-1 | `l2-models-and-sdk/t1-model-id` | モデルを ID で指す | モデル ID が決まったスナップショットを指すことと、別名を使うと中身が変わりうることを説明できます。 | モデル ID・スナップショット・リクエスト | — | 作り直し待ち | 1-2-3 |
+| 1-2-2 |  | モデルの大きさを見分ける | 大・中・小のモデルを、性能・速度・費用の違いで説明し、注文サポートの各処理にどれが向くかの見当を付けられます。 |  |  | 未作成 | — |
+| 1-2-3 | `l2-models-and-sdk/t3-official-sdk` | SDK で呼ぶ | 同じリクエストを REST と SDK で見比べ、SDK が引き受けてくれること (送り直し・型・ストリームの組み立て) を挙げられます。 | SDK・送り直し | Claude API・リクエスト | 作り直し待ち | 1-2-1 |
+| 1-2-4 | `l2-models-and-sdk/t4-api-key` | API キーをコードに書かない | API キーを環境変数から SDK に読ませる形に直し、コードに書いた場合に起きることを説明できます。 | API キー・環境変数・ANTHROPIC_API_KEY | SDK | 作り直し待ち | 1-2-2 |
 
-### M6 ワークフローとエージェント(本文・課題あり)
+この章に課題はありません。
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 6-1-1 | `l1-agentic-systems/t1-who-decides` | 手順を決めるのは誰か | 手順をコードで決める仕組みがワークフローで、手順を Claude に任せる仕組みがエージェントです。 | ワークフロー | エージェント, ツール |
-| 6-1-2 | `l1-agentic-systems/t2-start-simple` | 単純な作りから始める | まず単純な作りで試し、効果が確かめられたときだけ複雑にします。 | フレームワーク | ワークフロー, 評価 |
-| 6-2-1 | `l2-workflows/t1-chaining` | 段に分けてつなぐ | 大きな処理は、確かめやすい段に分けて順につなぎ、段の間で結果を確かめます。 | プロンプトの連鎖, ゲート | ワークフロー |
-| 6-2-2 | `l2-workflows/t2-routing` | 入力で振り分ける | 入力の種類で、扱う指示やモデルを振り分けます。 | ルーティング | ワークフロー, モデルの選択 |
-| 6-2-3 | `l2-workflows/t3-parallel` | 並べて同時に処理する | 互いに独立した部分は、並べて同時に処理します。 | 並列化, 分割, 投票 | ワークフロー |
-| 6-2-4 | `l2-workflows/t4-orchestrator` | 指揮役が仕事を配る | 分け方が前もって決まらない仕事は、指揮役が分けて配ります。 | 作業役 | オーケストレーター, 並列化 |
-| 6-2-5 | `l2-workflows/t5-evaluator` | 評価役に直させる | 評価の基準がはっきりした仕事は、評価役の指摘で直させます。 | 評価役, 生成役 | ワークフロー, 評価 |
-| 6-3-1 | `l3-agent-sdk/t1-agent-loop` | エージェントのループ | Agent SDK は、ツールの実行と結果の受け渡しを繰り返すループを持っています。 | query, ResultMessage | Agent SDK, ツール使用のループ |
-| 6-3-2 | `l3-agent-sdk/t2-subagents` | サブエージェントに渡す | サブエージェントは自分の会話で動くので、要る情報をプロンプトに書いて渡します。 | サブエージェント | query, コンテキスト |
-| 6-3-3 | `l3-agent-sdk/t3-sessions` | 作業を再開する | 続きの作業は、セッションの ID を控えておき、resume で再開します。 | セッション, resume | query, ResultMessage |
-| 6-4-1 | `l4-runtime-and-limits/t1-stop-conditions` | 止まる条件を決める | エージェントには最大ターン数と予算の上限を決め、結果の種別を見てから結果を使います。 | maxTurns, maxBudgetUsd, subtype | Agent SDK, ResultMessage, 費用 |
-| 6-4-2 | `l4-runtime-and-limits/t2-choose-runtime` | 動かす場所を選ぶ | 自分で運用するなら Agent SDK、長時間の作業を任せるなら Managed Agents を選びます。 | Managed Agents, サンドボックス | Agent SDK, Messages API, セッション, イベント |
-| 6-4-3 | `l4-runtime-and-limits/t3-fixed-steps-for-audit` | 監査が要るなら手順を固定する | 監査や誤りの許容度が厳しい業務は、手順を固定したワークフローにします。 | 監査 | ワークフロー, エージェント, 並列化 |
-| 6-5-1 | `l5-long-running/t1-prune-tool-results` | 古いツール結果を減らす | 古いツール結果が溜まったら、コンテキストの編集で古い結果から外します。 | ツール検索 | コンテキストの編集, 圧縮, プロンプトキャッシュ, tools |
-| 6-5-2 | `l5-long-running/t2-isolate-research` | 調べものを切り離す | 文脈を埋める調べものはサブエージェントに任せ、親は要約だけを受け取ります。 | — | サブエージェント, コンテキスト, 並列化 |
-| 6-5-3 | `l5-long-running/t3-start-fresh` | 新しく始める基準 | 2 回直しても直らないときと、関係のない作業に移るときは、新しいセッションで始めます。 | — | セッション, resume, 圧縮 |
-| 6-5-4 | `l5-long-running/t4-persist-memory` | セッションをまたいで覚える | セッションをまたいで要る情報は、ファイルやメモリーに書き出します。 | メモリーツール, メモリーストア | セッション, コンテキストの編集, resume |
-| 6-6-1 | `l6-diagnose/t1-read-the-trace` | トレースで原因を探す | エージェントの不具合は、実行の記録を順に読み、どの設計が欠けているかで分けます。 | トレース | tool_use, tool_result, stop_reason, コンテキスト |
-| 6-6-2 | `l6-diagnose/t2-endless-loop` | 終わらないループ | 終わらないループには、止まる条件と回数の上限を足します。 | — | ツール使用のループ, stop_reason, is_error, maxTurns, maxBudgetUsd |
-| 6-6-3 | `l6-diagnose/t3-paused-turn` | 途中で返ってきた応答 | stop_reason が pause_turn の応答は、内容を変えずに送り直して続きを受け取ります。 | pause_turn | stop_reason, サーバーツール, messages, content, tools |
+## 第 2 章 Messages API で注文サポートの骨組みを作る
 
-書く前の一覧から、公式ドキュメントに合わせて次を変えました。「段に分けてつなぐ」には、段の間のゲート(Building effective agents の
-Prompt chaining)を takeaway に入れました。「サブエージェントに渡す」は、親から渡るのが呼び出すときのプロンプトだけ(What subagents
-inherit)なので、「プロンプトに書いて渡す」と具体にしました。「作業を再開する」は、ResultMessage の session_id を控えて resume に
-渡す(Work with sessions)と具体にしました。オーケストレーターは M3 で導入した語を使い、6-2-4 では作業役を足しました。
-Building effective agents は 2024 年 12 月の記事で、冒頭に道具の状況が変わった注記があるため、本文では形と考え方だけを扱いました。
+この章が終わると、注文サポートは問い合わせに答え、会話を続け、途中で切れた応答や拒否を見分け、失敗を送り直し、長い答えを届いた順に表示できます。夜間のまとめ処理と、資料のファイルも扱えます。
 
-### M7 安全性とセキュリティ(本文・課題あり)
+単元は `m2-messages-api`、予定時間は13時間です。
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 7-1-1 | `l1-prompt-injection/t1-untrusted-as-data` | 外の文章は指示ではない | ツールで取った外の文章は、tool_result の中にデータとして入れて渡します。 | プロンプトインジェクション, 信頼できない内容 | tool_result, system |
-| 7-1-2 | `l1-prompt-injection/t2-screen-inputs` | 危ない入力をふるい分ける | 危ない入力は、本処理の前に小さいモデルでふるい分けます。 | ふるい分け, ジェイルブレイク | 構造化出力, refusal, プロンプトインジェクション |
-| 7-1-3 | `l1-prompt-injection/t3-least-privilege` | 権限を絞る | エージェントが使えるツールと権限は、作業に要るものだけに絞ります。 | 最小権限, permissionMode, disallowedTools | allowedTools, Agent SDK, プロンプトインジェクション |
-| 7-2-1 | `l2-reliable-answers/t1-allow-unknown` | 分からないと言わせる | 分からないときは分からないと答えてよい、と指示に書きます。 | ハルシネーション | 指示 |
-| 7-2-2 | `l2-reliable-answers/t2-quote-first` | 引用から答えさせる | 長い資料の事実は、先に引用を抜き出させてから答えさせます。 | 根拠の引用 | 長い資料, ハルシネーション |
-| 7-2-3 | `l2-reliable-answers/t3-hide-secrets` | 秘密を見せない | API キーなどの秘密はエージェントに渡さず、外側のプロキシで付け足します。 | プロキシ | API キー, エージェント, 最小権限 |
-| 7-3-1 | `l3-grounding/t1-citations` | 出典を付けて返す | 資料に基づく回答は、引用の機能で出典の位置を付けて返します。 | 引用の機能, citations | 根拠の引用, コンテンツブロック, Messages API |
-| 7-3-2 | `l3-grounding/t2-drop-unsupported` | 引用のない主張を外す | 資料の引用が付かない主張は、答えから外すか「資料にない」と返します。 | 回答不能 | citations, ハルシネーション, 評価のセット |
-| 7-3-3 | `l3-grounding/t3-full-or-retrieve` | 全部入れるか、探して入れるか | 資料が小さく変わらないなら全文を入れ、大きいか変わりやすいなら要る部分だけを探して入れます。 | search_result, BM25 | プロンプトキャッシュ, コンテキストの劣化, tool_result, citations |
-| 7-4-1 | `l4-keys/t1-server-side-key` | キーはサーバーに置く | API キーは画面のコードに入れず、自分のサーバーから Claude を呼びます。 | — | API キー, SDK, 環境変数 |
-| 7-4-2 | `l4-keys/t2-workspace-per-env` | 環境ごとに分ける | 開発と本番はワークスペースを分け、キーも使用量も別にします。 | ワークスペース, サービスアカウント | API キー, Files API, バッチ, プロンプトキャッシュ |
-| 7-4-3 | `l4-keys/t3-admin-key` | 管理用のキーは別物 | Admin キーは組織の管理のためのキーで、Claude の呼び出しには使いません。 | Admin キー, Admin API | API キー, Messages API, ワークスペース |
-| 7-4-4 | `l4-keys/t4-rotate-and-watch` | 入れ替えて見張る | キーには期限を付けて定期的に入れ替え、使用量をキーごとに見張ります。 | キーの入れ替え | API キー, ワークスペース, Admin API, HTTP ステータス |
+### レッスン 2-1 リクエストと応答
 
-書く前の一覧から、公式ドキュメントに合わせて次を変えました。「外の文章は指示ではない」は、Mitigate jailbreaks and prompt
-injections の Indirect prompt injection に合わせ、外の文章を tool_result の中に入れる(JSON にして包む)と具体にしました。タグで包む
-だけでは、本文でタグを閉じて抜け出せるためです。「危ない入力をふるい分ける」には小さいモデルを使うことを入れました。「権限を絞る」は
-ツールだけでなく権限のモードも絞る(allowedTools はほかのツールを消さない)と書きました。「秘密を残さない」は、プロンプトとログの扱いに
-ついての公式の節が見つからなかったため、Securely deploying AI agents の Credential management に合わせて「秘密を見せない」
-(外側のプロキシで付け足す)にしました。
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-1-1 | `l1-request-response/t1-send-history` | 会話は毎回まとめて送る | 2 往復目の問い合わせで、それまでのやり取りを messages に入れて送る理由を説明し、配列を組み立てられます。 | 応答・role・会話の履歴 | Messages API・messages・リクエスト | 作り直し待ち | 1-1-1 |
+| 2-1-2 | `l1-request-response/t2-system` | 前提は system に書く | 「書店のサポート担当として答える」という前提を system に置き、messages に書いた場合との違いを言えます。 | — | messages・リクエスト・system | 作り直し待ち | 1-1-2 |
+| 2-1-3 | `l1-request-response/t3-max-tokens` | 出力の上限を決める | max_tokens を小さくした応答が途中で止まるのを見て、処理に合う上限の決め方を説明できます。 | — | リクエスト・応答・トークン・max_tokens | 作り直し待ち | 1-1-3 |
+| 2-1-4 | `l1-request-response/t4-content-blocks` | 応答はブロックの配列 | 応答の content から type を見てテキストを取り出し、先頭の要素を決め打ちで読むコードの問題を指摘できます。 | content・コンテンツブロック・type | 応答 | 作り直し待ち | 1-1-4 |
 
-### M8. Claude Code の運用と評価・診断(本文・課題あり)
+### レッスン 2-2 止まった理由
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 8-1-1 | `l1-claude-code/t1-claude-md` | 毎回効かせる約束 | 毎回効かせたいプロジェクトの約束は、CLAUDE.md に短く具体的に書きます。 | CLAUDE.md, 自動メモリー | Claude Code, 指示 |
-| 8-1-2 | `l1-claude-code/t2-hooks` | 必ず実行する処理 | 必ず実行したい処理は、CLAUDE.md の指示ではなくフックで決めます。 | フック, PreToolUse, PostToolUse | CLAUDE.md |
-| 8-1-3 | `l1-claude-code/t3-settings` | 共有する設定の置き場所 | チームで共有する設定は、プロジェクトの .claude/settings.json に置いてリポジトリに入れます。 | 設定ファイル, 管理された設定 | フック |
-| 8-2-1 | `l2-evals/t1-success-criteria` | 成功の基準を先に決める | 作る前に、具体的で測れる成功の基準を決めます。 | 成功の基準 | 評価 |
-| 8-2-2 | `l2-evals/t2-compare-evals` | 同じ評価で比べる | プロンプトを変えたら、同じ評価のセットを自動で採点して前と比べます。 | 採点, LLM による採点 | 評価のセット, 成功の基準 |
-| 8-2-3 | `l2-evals/t3-tool-misuse` | ツールの誤用を直す | ツールの誤用は、ツールの説明・スキーマ・strict から直します。 | ツールの誤用 | ツールの説明, strict, input_schema |
-| 8-2-4 | `l2-evals/t4-calibrate-judge` | 採点器の見逃しを調べる | 人の判定と採点器の判定を同じ回答で照合し、誤って通した回答を特定します。 | 誤合格, 校正用データ | LLM による採点, 評価のセット |
-| 8-3-1 | `l3-instructions-and-permissions/t1-claude-md-layers` | CLAUDE.md は重ねて読まれる | 複数の場所にある CLAUDE.md は、広い範囲から順に重ねて読み込まれます。 | — | CLAUDE.md, 指示 |
-| 8-3-2 | `l3-instructions-and-permissions/t2-path-rules` | ファイルで絞る約束 | 特定のファイルにだけ効かせたい約束は、パスを指定したルールファイルに書きます。 | ルールファイル, パス指定 | CLAUDE.md, 圧縮 |
-| 8-3-3 | `l3-instructions-and-permissions/t3-deny-first` | 拒否が先に決まる | 権限のルールは拒否・確認・許可の順に判定され、拒否が最優先です。 | 権限のルール | 設定ファイル, 管理された設定 |
-| 8-3-4 | `l3-instructions-and-permissions/t4-permission-modes` | 権限モードを選ぶ | 権限モードは、作業の危険度に合わせて選びます。 | 権限モード | permissionMode, 最小権限, 権限のルール, フック |
-| 8-4-1 | `l4-run-and-sessions/t1-non-interactive` | 対話なしで実行する | スクリプトや CI からは -p で対話なしに実行し、許可するツールを指定します。 | 対話なしの実行, CI | 権限モード, allowedTools, disallowedTools, 最小権限, フック, MCP サーバー |
-| 8-4-2 | `l4-run-and-sessions/t2-clear-or-resume` | 作業の区切りで会話を分ける | 関係のない作業に移るときは会話を消し、同じ作業の続きはセッションを再開します。 | チェックポイント | セッション, resume, 圧縮 |
-| 8-4-3 | `l4-run-and-sessions/t3-where-config-reaches` | 設定が届く範囲 | リポジトリに入れた設定はチームと CI に届き、端末だけの設定はその端末に残ります。 | サーバーで管理する設定 | 設定ファイル, 管理された設定, CI, CLAUDE.md, MCP サーバー |
-| 8-5-1 | `l5-extend/t1-skills` | 繰り返す手順を Skill にする | 繰り返し使う手順や知識は、Skill にして必要なときだけ読み込ませます。 | SKILL.md | Claude Code, CLAUDE.md, Skill |
-| 8-5-2 | `l5-extend/t2-choose-mechanism` | 仕組みを選ぶ | 常に効かせるなら CLAUDE.md、繰り返すなら Skill、必ず実行するならフックを選びます。 | — | CLAUDE.md, ルールファイル, Skill, フック, PreToolUse, PostToolUse, サブエージェント, MCP サーバー |
-| 8-5-3 | `l5-extend/t3-plugins` | まとめて配る | 複数のリポジトリで使う設定は、プラグインにまとめ、依存の版の範囲を決めて配ります。 | プラグイン, マニフェスト, 依存の版の範囲 | Skill, フック |
-| 8-6-1 | `l6-config-sdlc/t1-pin-model` | モデルを固定する | 再現性が要る実行では、別名ではなく完全なモデル ID で固定します。 | モデルの別名 | Claude Code, モデル ID, スナップショット, CI |
-| 8-6-2 | `l6-config-sdlc/t2-ci-secrets` | CI で動かす | CI では、秘密の値をシークレットに置き、許可するツールを絞って実行します。 | シークレット | CI, 対話なしの実行, 最小権限, 権限モード, allowedTools, モデル ID |
-| 8-6-3 | `l6-config-sdlc/t3-version-prompts` | プロンプトを版で管理する | プロンプトと設定はリポジトリで版を管理し、変えるたびに同じ評価を回します。 | プロンプトの版管理 | プロンプト, 設定ファイル, 評価のセット, モデル ID |
-| 8-7-1 | `l7-agent-guardrails/t1-sdk-hooks` | SDK でもフックで止める | Agent SDK でも、必ず止めたい呼び出しは PreToolUse のフックで拒否します。 | ハーネス, matcher | Agent SDK, query, PreToolUse, PostToolUse, Skill |
-| 8-7-2 | `l7-agent-guardrails/t2-decision-order` | 許可は順に判定される | ツールの許可は、フック・拒否・確認・権限モード・許可ルール・canUseTool の順に判定します。 | canUseTool | PreToolUse, 権限のルール, 権限モード, allowedTools |
-| 8-7-3 | `l7-agent-guardrails/t3-hook-failure` | フックが失敗したとき | フックが失敗しても操作を止めるには、失敗時に遮断する設定を付けます。 | onFailure | PreToolUse, matcher |
-| 8-8-1 | `l8-failure-modes/t1-which-layer` | どの層の失敗かを分ける | 失敗は、まず HTTP のエラーか、成功した応答の中身かで分けます。 | 障害モード | HTTP ステータス, stop_reason, 拒否, ハルシネーション |
-| 8-8-2 | `l8-failure-modes/t2-under-acting` | 提案で終わってしまう | 実行してほしいときは、依頼に実行する操作を明記します。 | 行動不足 | プロンプト, 指示, ツール |
-| 8-8-3 | `l8-failure-modes/t3-context-loss` | 前の指示を忘れる | 途中の指示が消えたら、圧縮や削除で外れていないかを履歴で確かめます。 | コンテキストの喪失 | 圧縮, コンテキストの編集, 会話の履歴, ハーネス |
-| 8-8-4 | `l8-failure-modes/t4-format-drift` | 形が崩れてくる | 出力の形が崩れるなら、構造化出力で必要な形を指定します。 | フォーマットのドリフト | 構造化出力, JSON スキーマ, stop_reason |
-| 8-8-5 | `l8-failure-modes/t5-fix-the-cause` | 原因のある場所を直す | 対策は、失敗の原因がある場所に合わせて選びます。 | トランスクリプト | 障害モード, 拒否, 評価のセット, 採点 |
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-2-1 | `l2-stop-reasons/t1-branch-by-stop-reason` | 止まった理由で分ける | stop_reason の値ごとに、注文サポートが次にすることを分けられます。 | end_turn | 応答・stop_reason | 作り直し待ち | 1-3-1 |
+| 2-2-2 | `l2-stop-reasons/t2-max-tokens-stop` | 上限で切れた応答 | stop_reason が max_tokens の応答を「完了」と表示しないよう直せます。 | 途中で切れた応答 | stop_reason・max_tokens | 作り直し待ち | 1-3-2 |
+| 2-2-3 | `l2-stop-reasons/t3-refusal` | 拒否された応答 | stop_reason が refusal の応答を、エラーと分けて利用者に伝える処理を選べます。 | refusal・拒否 | stop_reason | 作り直し待ち | 1-3-3 |
+| 2-2-4 | `l2-stop-reasons/t4-stop-reason-or-error` | エラーではない止まり方 | 「HTTP は成功、stop_reason は max_tokens」の記録を読み、送り直しでは直らないと判断できます。 | HTTP ステータス | stop_reason・refusal・途中で切れた応答・送り直し | 作り直し待ち | 10-1-4 |
 
-書く前の一覧から、公式ドキュメントに合わせて次を具体にしました。CLAUDE.md は「短く具体的に」(How Claude remembers your project
-の Write effective instructions)、設定は置き場所を `.claude/settings.json` と名指し(Settings files and precedence)、評価は
-「自動で採点して」(Define success criteria and build evaluations の Grade your evaluations)、ツールの誤用は strict まで
-(Troubleshooting tool use)を takeaway に入れました。フックは、CLAUDE.md が指示として読まれるだけで必ず守られる設定ではない
-こと(CLAUDE.md vs auto memory)と対にして書きました。
+### レッスン 2-3 エラーと送り直し
 
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-3-1 | `l3-errors-and-retries/t1-retryable-errors` | 送り直せるエラー | 429 と 529 を、時間を置けば通りうるエラーとして見分けられます。 | 429・529 | 送り直し・リクエスト・HTTP ステータス | 作り直し待ち | 2-1-1 |
+| 2-3-2 | `l3-errors-and-retries/t2-backoff` | 送り直しの間隔 | 間隔を広げ、回数の上限を決めた送り直しを書き、retry-after があるときの扱いを言えます。 | 指数バックオフ・retry-after | 429・529・SDK | 作り直し待ち | 2-1-2 |
+| 2-3-3 | `l3-errors-and-retries/t3-request-id` | request ID を控える | 失敗したリクエストの request ID を記録し、調査でどう使うかを説明できます。 | request ID | 応答・SDK | 作り直し待ち | 2-1-3 |
+| 2-3-4 | `l3-errors-and-retries/t4-rate-limit-headers` | 制限の残りを見る | 応答のヘッダーからレート制限の残りを読み、送る量を抑える判断ができます。 | レート制限・レスポンスヘッダー | 429・応答 | 作り直し待ち | 2-1-4 |
+| 2-3-5 | `l3-errors-and-retries/t5-do-not-retry` | 送り直さないエラー | 400 と 413 は送り直さずリクエストを直す、と判断し、送り直しの対象から外せます。 | 400・413 | HTTP ステータス・送り直し・リクエスト | 作り直し待ち | 2-1-5 |
 
-### M10 基礎の総合演習
+### レッスン 2-4 ストリーミング
 
-| ID | ディレクトリ | タイトル | takeaway | introduces | requires |
-| --- | --- | --- | --- | --- | --- |
-| 10-1-1 | `l1-api-distinctions/t1-stream-or-batch` | 待つ人がいるかで選ぶ | 人が応答を待つならストリーミング、急がない大量の処理ならバッチで送ります。 | — | ストリーミング, Message Batches API, バッチの料金, バッチの結果 |
-| 10-1-2 | `l1-api-distinctions/t2-cache-and-batch` | 割引を重ねる | キャッシュとバッチの割引は重ねられますが、バッチの中のキャッシュは当たるとは限りません。 | — | プロンプトキャッシュ, cache_control, Message Batches API, バッチの料金 |
-| 10-1-3 | `l1-api-distinctions/t3-format-or-strict` | スキーマをかける場所 | 応答の形は構造化出力で、ツールの入力の形は strict で決め、両方を同じリクエストで使えます。 | — | 構造化出力, output_config, strict, tool_use, JSON スキーマ |
-| 10-1-4 | `l1-api-distinctions/t4-stop-reason-or-error` | エラーではない止まり方 | stop_reason は成功した応答が止まった理由で、HTTP のエラーとは分けて扱います。 | — | stop_reason, HTTP ステータス, refusal, 途中で切れた応答, 送り直し |
-| 10-2-1 | `l2-agent-distinctions/t1-connector-or-sdk` | MCP をつなぐ場所 | 公開された MCP サーバーは MCP コネクターで API から使い、手元で動く stdio のサーバーは Agent SDK でつなぎます。 | — | MCP サーバー, MCP コネクター, mcp_servers, Agent SDK, mcpServers |
-| 10-2-2 | `l2-agent-distinctions/t2-workflow-or-agent` | 手順を前もって書けるか | 手順を前もって書ける仕事はワークフローで、柔軟な判断が要る仕事はエージェントで作ります。 | — | ワークフロー, エージェント, プロンプトの連鎖, ルーティング |
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-4-1 | `l4-streaming/t1-show-as-it-arrives` | 届いた順に表示する | 長い回答を待たせずに見せるために、ストリーミングを選ぶ場面を言えます。 | ストリーミング | 応答・max_tokens・SDK | 作り直し待ち | 2-2-1 |
+| 2-4-2 | `l4-streaming/t2-delta-events` | 差分のイベント | イベントの並びを読み、本文の差分と止まった理由がどのイベントで届くかを指せます。 | イベント・text_delta・message_delta | ストリーミング・stop_reason・コンテンツブロック | 作り直し待ち | 2-2-2 |
+| 2-4-3 | `l4-streaming/t3-final-message` | まとめた応答を受け取る | イベントを 1 つずつ扱わずに、SDK から最後の応答を受け取る書き方を選べます。 | finalMessage | イベント・SDK | 作り直し待ち | 2-2-3 |
+| 2-4-4 | `l4-streaming/t4-terminal-event` | 応答の終わりを見分ける | content_block_stop で受信を終えてしまうコードを直し、message_stop と stop_reason で表示を決められます。 | content_block_stop・message_stop | イベント・コンテンツブロック・message_delta・stop_reason・max_tokens | 作り直し待ち | 2-2-4 |
+| 2-4-5 | `l4-streaming/t5-stream-error` | 途中で届くエラー | ストリームの途中の error イベントを見分け、表示済みの本文をどう扱うかを決められます。 | error イベント | ストリーミング・イベント・HTTP ステータス・SDK・message_stop | 作り直し待ち | 2-2-5 |
 
-書く前の一覧から、公式ドキュメントに合わせて次を変えました。切り分けは、API の機能(10-1)とエージェントの作り(10-2)の
-2 レッスンに分け、Stop reasons and fallback の Stop reasons versus errors に合わせて「stop_reason とエラー」(10-1-4)を足しました。
-確認A で stop_reason の分岐とエラーの扱いを分けて書くためです。比べる 2 つの機能はどちらも導入済みなので、切り分けのトピックは
-新しい語を導入しません(タイトルに「と」を入れず、選ぶ条件を題にしました)。「キャッシュとバッチ」は、Batch processing の
-Using prompt caching with Message Batches に合わせ、バッチの中ではキャッシュが当たるとは限らないことまでを takeaway に入れました。
-「構造化出力と strict」は、Structured outputs の Using both features together に合わせ、同じリクエストで両方を使えることを入れました。
-### 実務一問一答と模擬試験
+### レッスン 2-5 急がない処理
 
-第2ステージは、1回の採点で1問の解説を開く24問です。第3ステージでは、場面の条件を拾う練習（10-4-1）、分野の手がかりがある別の24問（10-3-1）、分野を伏せた70問の模試（9-1-1）の順に取り組みます。模試の各問には、採点後に出題領域と復習先が表示されます。
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-5-1 | `l5-batches/t1-stream-or-batch` | 待つ人がいるかで選ぶ | 画面の回答はストリーミング、夜間の問い合わせの分類はバッチ、と処理ごとに選べます。 | Message Batches API・バッチ・バッチの料金・バッチの結果 | ストリーミング | 作り直し待ち | 10-1-1 |
+| 2-5-2 | `l5-batches/t2-batch-when` | 急がない大量の処理 | 1 日分の問い合わせを Message Batches API にまとめ、custom_id で結果と対応づけられます。 | custom_id | リクエスト・Messages API・Message Batches API・バッチ | 作り直し待ち | 2-3-1 |
+| 2-5-3 | `l5-batches/t3-batch-price` | バッチの料金 | 同じ処理を通常とバッチで送ったときの料金の差を計算できます。 | — | Message Batches API・バッチの料金 | 作り直し待ち | 2-3-2 |
+| 2-5-4 | `l5-batches/t4-batch-results` | バッチの結果を受け取る | 終わる条件と期限を踏まえ、成功・失敗・期限切れが混ざった結果を処理できます。 | — | バッチ・custom_id・バッチの結果 | 作り直し待ち | 2-3-3 |
 
-## 手を動かす課題
+### レッスン 2-6 ファイルと画像
 
-M0〜M8 と M10 に、VS Code 拡張の「STELLA: 課題を確認する」で確かめる課題を置きます(runner は `node-test`、環境は `node-test-01`)。
-ひな形は `templates/runners/node-test/` で、テスト(Vitest)・ESLint・Prettier を拡張と同じ固定の手順で動かします。
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-6-1 | `l6-files-and-media/t1-files-api` | 何度も使うファイル | 返品の規約の PDF を Files API に上げ、file_id で何度も指せます。 | Files API・file_id | コンテンツブロック・リクエスト | 作り直し待ち | 2-4-1 |
+| 2-6-2 | `l6-files-and-media/t2-images-and-pdf` | 画像と PDF を渡す | 届いた商品の写真と PDF を、content のブロックとして渡せます。 | image ブロック・document ブロック | content・file_id | 作り直し待ち | 2-4-2 |
 
-- **API キーなしで解ける形にする。** 受講者の関数は Claude のクライアントを引数で受け取り、テストは Messages API の応答の形
-  (content のブロック・stop_reason・usage など)を返す偽のクライアントを渡す。偽のクライアントは `tests/` に置き、`protected` にする
-- 応答の形は公式ドキュメント(Using the Messages API・Handle tool calls・Streaming messages など)の例に合わせ、課題文に出典を付ける
-- 本物の API で試すのは任意の発展とし、課題文の末尾に書くだけにする(費用がかかるため完走条件にしない)
-- 種別ごとのヒント・解答例の出し方は ADDING_STAGE.md の表に従う。基礎はヒント 2 段、自力はヒント 2 段 + 挑戦 5 回で解答例
+### レッスン 2-7 アプリの境界
 
-| 単元 | 課題 | 種別 | 作るもの(テストが確かめること) |
-| --- | --- | --- | --- |
-| M0 | `q01-study-plan` 配点に合わせて学習時間を配る(**実装済み**) | 基礎 | 配点の合計に対する割合で時間を配り、0.5 時間単位に丸める |
-| M1 | `q01-build-messages` 会話の履歴を組み立てる(**実装済み**) | 基礎 | これまでのやり取りと新しい発言から、system と messages を持つリクエストを作り(履歴の配列は書き換えない)、応答のテキストのブロックをつなぐ |
-| M1 | `q02-route-stop-reason` 止まった理由で処理を分ける(**実装済み**) | 自力 | stop_reason ごとに、答え・途中で切れた応答・ツールの呼び出し・拒否(表示用の説明)を返し、表にない値は扱いを決めていない値として返す(説明欄あり) |
-| M2 | `q01-retry-transient` 送り直せるエラーだけを送り直す(**実装済み**) | 自力 | 429・500・529 だけを、retry-after か倍になる間隔で、上限の回数まで送り直す(待ち時間の関数は引数で受け取る。説明欄あり) |
-| M2 | `q02-collect-stream` ストリームから本文を組み立てる(**実装済み**) | 基礎 | イベントの列から text_delta の差分だけをつなぎ、message_delta の stop_reason を返す(知らないイベントは読み飛ばす) |
-| M2 | `q03-batch-requests` バッチのリクエストを組み立てる(**実装済み**) | 基礎 | 問い合わせの一覧から custom_id の重ならないリクエストの束を作り、結果を custom_id で引く |
-| M2 | `q04-fix-stream-end` 途中で切れた回答を完了と表示するのを直す(**実装済み**) | 修正 | 2-2-4・2-2-5 のあとに、障害の報告とイベントの記録から、応答の終端・停止理由・途中のエラーを区別する処理に直す(修正記録あり) |
-| M3 | `q01-cache-friendly-prompt` キャッシュが効く順に並べる(**実装済み**) | 基礎 | 変わらない指示と資料を system に、変わる時刻と質問を messages に置き、毎回同じ部分の最後のブロックにだけ cache_control を付ける。usage の 3 つの値から入力の合計と、読み込み・書き込み・キャッシュなしを返す |
-| M3 | `q02-estimate-cost` 費用を見積もる(**実装済み**) | 自力 | usage の内訳と単価(引数、100 万トークンあたり)から費用を求め、キャッシュの有無(1 回目は書き込み・最低の長さ)とバッチの割引で比べる(説明欄あり) |
-| M3 | `q03-place-breakpoints` 変わる頻度に合わせてキャッシュを区切る(**実装済み**) | 自力 | 3-4 のあとに、共通の指示と資料に区切りを置き、今回の最後の区切りまでで最初に違う層を返す(説明欄あり) |
-| M4 | `q01-tagged-prompt` 指示と資料を分ける(**実装済み**) | 基礎 | 資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作る。応答からタグの中身を取り出し、なければ null を返す |
-| M4 | `q02-extraction-schema` 抽出のスキーマを書く(**実装済み**) | 自力 | メールの欠損値を表す構造化出力を作る。保存済みの応答を読み直し、不正な JSON、型の違い、デモ希望と希望日の矛盾を区別する。日程未定の希望を受け付ける例と、登録を止める例を提出する |
-| M5 | `q01-tool-loop` ツール使用のループを回す(**実装済み**) | 自力 | 偽の送信の関数で、tool_use を実行して tool_use_id で結んだ tool_result を 1 つの user の発言で返し、end_turn か maxTurns まで繰り返す。知らないツールは is_error で返す(説明欄あり) |
-| M5 | `q02-fix-tool-error` ツールの失敗で止まるのを直す(**実装済み**) | 修正 | 障害の報告とログから、ツールの例外と知らないツールで止まる不具合を、is_error を付けた結果を返す形に直す(修正記録あり。CR-DEBUG-01 は導入が javascript-basics でこのステージの前提にないため任意にし、同じ観点をルーブリックに書いた) |
-| M5 | `q03-mcp-catalog` MCP で品目表と在庫検索を提供する | 自力 | 品目表を読むリソースと在庫を調べるツールを、公開する情報と権限の境界に沿って実装する |
-| M6 | `q01-router` 入力で振り分ける(**実装済み**) | 自力 | 分類の結果の空白・大文字と小文字・末尾の句読点をそろえ、種類ごとのモデル・指示・上限で答えさせる。当てはまらない分類は fallback に回し fellBack で示す(説明欄あり) |
-| M6 | `q02-chain-with-gate` 段に分けてつなぐ(**実装済み**) | 自力 | 段の出力をゲートで確かめ、条件を満たさないか例外なら次の段へ進まずに止まった段と理由を返す。retries の回数まで、ゲートの理由を feedback にしてやり直す(説明欄あり) |
-| M6 | `q03-stop-conditions` 止まる条件のあるループを書く(**実装済み**) | 自力 | 6-4 と 6-6 のあとに、回数・予算・一時停止・同じツールの失敗で止まる条件を付け、終了の種別と実行履歴を返す(説明欄あり) |
-| M7 | `q01-wrap-untrusted` 外の文章をデータとして渡す(**実装済み**) | 基礎 | ツールで取った内容を出どころと一緒に JSON にして tool_result に入れ(タグで包まない)、アプリの指示は tool_result のあとの text ブロックで渡す |
-| M7 | `q02-least-privilege` 要るツールだけを許可する(**実装済み**) | 自力 | 作業の種類から allowedTools を最小にし(Bash は npm test だけ、MCP は名前で 1 つずつ)、dontAsk と、Bash の要らない作業では disallowedTools の Bash でほかを断る(説明欄あり) |
-| M7 | `q03-grounded-answer` 資料に基づく回答だけを返す(**実装済み**) | 自力 | 7-3 のあとに、引用を有効にした文書と質問からリクエストを作り、引用の付いたテキストだけを残す(説明欄あり) |
-| M8 | `q01-eval-compare` 評価のセットで比べる(**実装済み**) | 自力 | 評価のケースをすべて回してコードで採点し合格率を出す(生成の失敗は不合格として残す)。同じセットの前後を比べ、合格率の差と、悪化したケース・直ったケースを返す(説明欄あり) |
-| M8 | `q02-calibrate-judge` 採点器の見逃しを調べる | 自力 | 人と採点器の判定を突き合わせ、誤合格・誤不合格を ID で残し、受入基準で採用か再調整かを決める |
-| M8 | `q03-decide-tool-call` ツールの呼び出しを順に判定する(**実装済み**) | 自力 | 8-3 と 8-7 のあとに、フック・拒否・確認・モード・許可・追加の判定を順に調べ、判定とその理由を返す(説明欄あり) |
-| M8 | `q04-triage-failures` 失敗の記録を層と原因に分ける(**実装済み**) | 自力 | 8-8 のあとに、HTTP ステータス、停止理由、応答の中身の順に層と次の操作を返す(説明欄あり) |
-| M10 | `q01-support-assistant` 問い合わせに答えるアシスタント(**実装済み**) | 確認A | 複数の注文を照会し、成功・失敗が混じった結果と再照会の履歴をツール ID で追う。取り消しを実行させず、回答に不要な注文データを除く。拒否・応答の中断・SDK の再試行後の障害を区別し、提出時に実行記録を説明する |
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2-7-1 | `l7-app-boundary/t1-operator-and-user` | system は運用者の指示 | system と利用者の発言が食い違う記録を読み、どちらが優先されるかを説明できます。 | 運用者 | system・role・messages | 作り直し待ち | 2-5-1 |
+| 2-7-2 | `l7-app-boundary/t2-api-is-not-the-app` | API にアプリの前提はない | claude.ai で試したときと API で呼んだときの違いを挙げ、足りない前提を自分のリクエストに足せます。 | — | Claude API・チャット・system・リクエスト | 作り直し待ち | 2-5-2 |
+| 2-7-3 | `l7-app-boundary/t3-append-only-history` | 履歴は足すだけにする | 履歴を書き換えずに後ろへ足し、利用者ごとに保存を分ける設計を選べます。 | 追記 | 会話の履歴・messages・system・file_id | 作り直し待ち | 2-5-3 |
 
-M1〜M8 の課題は、リクエスト・応答・イベント・結果・usage・権限の設定・評価のケースの形をした値や、偽の送信・分類・段・生成の関数を扱う関数なので、クライアントは使いません。M10 の確認Aだけが `client.messages.create(本文, 設定)` の形のクライアントを受け取り、テストは SDK が送り直したあとの結果を返す偽のクライアント(`tests/fake-client.js`)を渡します。
+課題は次のとおりです。
 
-確認Aの「送り直し」は、書く前の一覧では自分で送り直す処理を想定していましたが、M1(1-2-1)と M2(2-1-2)で「送り直しは SDK に任せ、足りるかを先に考える」と教えたので、リクエストごとに `maxRetries` を渡し、SDK が送り直したあとのエラーをアプリで重ねて送り直さない形にしました。ツール使用で thinking ブロックを返すこと(Thinking の Preserving thinking blocks)も、Claude 5 のモデルが考える過程を既定で使うため(3-3-2)、仕様に入れました。
+- `q01-build-messages`
+- `q02-route-stop-reason`
+- `q03-retry-transient`
+- `q04-collect-stream`
+- `q05-batch-requests`
+- `q06-fix-stream-end`
 
-## 試験ガイド v1.1 に合わせた追加(計画)
+## 第 3 章 プロンプトと出力の設計
 
-2026-12-07 適用の CCDV-F 試験ガイドに合わせて追加します。対応スキルの番号は分野とその中の順番です。
+この章が終わると、注文サポートは問い合わせを決まった形の JSON に直し、返品の規約に基づいて出典つきで答え、規約にないことは「資料にない」と返します。
 
-| 単元 | レッスン(ディレクトリ) | トピック(タイトル — takeaway) | 対応スキル | 状態 |
-| --- | --- | --- | --- | --- |
-| M8 | `l3-instructions-and-permissions` | 上の takeaway 一覧の 8-3-1〜8-3-4 | 3-1 | 済 |
-| M8 | `l4-run-and-sessions` | 上の takeaway 一覧の 8-4-1〜8-4-3 | 3-1、2-3 | 済 |
-| M8 | `l5-extend` | 上の takeaway 一覧の 8-5-1〜8-5-3 | 3-2、2-3 | 済 |
-| M8 | `l6-config-sdlc` | 上の takeaway 一覧の 8-6-1〜8-6-3 | 2-3 | 済 |
-| M8 | `l7-agent-guardrails` | 上の takeaway 一覧の 8-7-1〜8-7-3 | 1-2、7-2 | 済 |
-| M8 | `l8-failure-modes` | 上の takeaway 一覧の 8-8-1〜8-8-5 | 4-2 | 済 |
-| M2 | `l1-errors`(追加)、`l2-streaming`(追加) | 送り直さないエラー — 400 と 413 は送り直しても通らないので、リクエストを直します。<br>応答の終わりを見分ける — content_block_stop はブロックの終わりで、応答の終わりは message_stop です。<br>途中で届くエラー — ストリームの途中のエラーは error イベントで届くので、イベントの種類で分けます。 | 2-4 | 済 |
-| M2 | `l5-app-boundary` | system は運用者の指示 — system は運用者の指示、user の発言は利用者の言葉として読まれ、食い違えば system が優先されます。<br>API にアプリの前提はない — claude.ai のアプリが持つ指示や機能は、API のリクエストには付きません。<br>履歴は足すだけにする — 会話の履歴は書き換えずに後ろへ足し、利用者ごとに保存場所を分けます。 | 2-2 | 済 |
-| M3 | `l4-cost-diagnosis` | 変わる頻度で区切る — 変わる頻度の違う部分は、それぞれの終わりにキャッシュの区切りを置きます。<br>伸びる会話を追いかける — 伸びていく会話では、最後のブロックに区切りを置いて、前のターンまでを読み込みます。<br>外れた原因を探す — キャッシュが読まれないときは、区切りより前に毎回変わる値がないかを先に調べます。<br>いちばん大きい費用から直す — 使用量の内訳でいちばん大きい項目を見つけ、その項目に効く手段を選びます。 | 5-3 | 済 |
-| M3 | `l5-release-planning` | 同じ入力でも出力は変わる — 同じ入力でも出力は毎回同じとは限らないので、複数回の結果で判断します。<br>モデルには終わりがある — モデルは予告のあとに廃止されるので、廃止日より前に次のモデルで評価します。<br>替える前に同じ評価を回す — モデルを替える前に、同じ評価のセットで品質・速度・費用を比べ直します。 | 5-1、5-2 | 済 |
-| M5 | `l4-build-mcp-server` | サーバーが出す 3 つ — MCP サーバーは、ツール・リソース・プロンプトの 3 つを出します。<br>つなぎ方を選ぶ — 手元の 1 つのアプリ向けなら stdio、離れた場所から複数で使うなら HTTP でつなぎます。<br>離れたサーバーを守る — HTTP の MCP サーバーは、トークンをヘッダーで受け取り、自分あてのものかを確かめます。 | 8-2 | 済 |
-| M5 | `l5-shape-and-select` | 結果を絞って返す — ツールの結果は、次の判断に要る項目だけに絞って返します。<br>次の一手が分かるエラー — ツールのエラーには、何が違い、どう直せばよいかを書きます。<br>実行前に承認を取る — 取り消せない操作のツールは、実行の前にアプリが人の承認を取ります。<br>知識は Skill、接続は MCP — 手順や知識を足すなら Skill、外のシステムにつなぐなら MCP を選びます。<br>置き場所と持ち主で選ぶ — 機能の出し方は、どこで動かし、誰が直し、Claude がどう見つけるかで選びます。 | 8-1、8-3 | 済 |
-| M6 | `l4-runtime-and-limits` | 止まる条件を決める — エージェントには最大ターン数と予算の上限を決め、結果の種別を見てから結果を使います。<br>動かす場所を選ぶ — 自分で運用するなら Agent SDK、長時間の作業を任せるなら Managed Agents を選びます。<br>監査が要るなら手順を固定する — 監査や誤りの許容度が厳しい業務は、手順を固定したワークフローにします。 | 済 |
-| M6 | `l5-long-running` | 古いツール結果を減らす — 古いツール結果が溜まったら、コンテキストの編集で古い結果から外します。<br>調べものを切り離す — 文脈を埋める調べものはサブエージェントに任せ、親は要約だけを受け取ります。<br>新しく始める基準 — 2 回直しても直らないときと、関係のない作業に移るときは、新しいセッションで始めます。<br>セッションをまたいで覚える — セッションをまたいで要る情報は、会話ではなくファイルやメモリーに書き出します。 | 済 |
-| M6 | `l6-diagnose` | トレースで原因を探す — エージェントの不具合は、実行の記録を順に読み、どの設計が欠けているかで分けます。<br>終わらないループ — 終わらないループには、止まる条件と回数の上限を足します。<br>途中で返ってきた応答 — stop_reason が pause_turn の応答は、内容を変えずに送り直して続きを受け取ります。 | 済 |
-| M7 | `l3-grounding` | 出典を付けて返す — 資料に基づく回答は、引用の機能で出典の位置を付けて返します。<br>引用のない主張を外す — 資料の引用が付かない主張は、答えから外すか「資料にない」と返します。<br>全部入れるか、探して入れるか — 資料が小さく変わらないなら全文を入れ、大きいか変わりやすいなら要る部分だけを探して入れます。 | 6-4 | 済 |
-| M7 | `l4-keys` | キーはサーバーに置く — API キーは画面のコードに入れず、自分のサーバーから Claude を呼びます。<br>環境ごとに分ける — 開発と本番はワークスペースを分け、キーも使用量も別にします。<br>管理用のキーは別物 — Admin キーは組織の管理のためのキーで、Claude の呼び出しには使いません。<br>入れ替えて見張る — キーには期限を付けて定期的に入れ替え、使用量をキーごとに見張ります。 | 7-3 | 済 |
-| M0 | `l1-exam-overview`(改訂)、`l2-official-sources`(追加) | 上の takeaway 一覧の 0-1-4・0-1-5・0-2-5 | — | 済 |
+単元は `m3-prompt-and-output`、予定時間は6.5時間です。
 
-### 追加する課題
+### レッスン 3-1 プロンプト
 
-状態はこの計画での作業について記します。
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3-1-1 | `l1-prompting/t1-be-specific` | 具体的に頼む | あいまいな指示で外れた回答を見て、理由を添えた具体的な指示に書き直せます。 | プロンプト・指示 | system・messages | 作り直し待ち | 4-1-1 |
+| 3-1-2 | `l1-prompting/t2-examples` | 例で形を伝える | 回答の形がそろわないときに、種類の違う例を 3〜5 個選んで足せます。 | 例・few-shot | プロンプト・指示 | 作り直し待ち | 4-1-2 |
+| 3-1-3 | `l1-prompting/t3-xml-tags` | タグで区切る | 指示・規約・問い合わせを XML のタグで区切り、問い合わせの文が指示として読まれるのを防げます。 | XML タグ | 指示・例 | 作り直し待ち | 4-1-3 |
+| 3-1-4 | `l1-prompting/t4-long-documents` | 長い資料は先に置く | 長い規約と質問の並べ方を選び、その理由を言えます。 | 長い資料 | XML タグ・指示 | 作り直し待ち | 4-1-4 |
 
-- M2 `q04-fix-stream-end`（修正・済、2-4）
-- M3 `q03-place-breakpoints`（自力・済、5-3）
-- M5 `q03-mcp-catalog`（計画済みの課題を実装・未着手）。課題フォルダーは既存です。
-- M6 `q03-stop-conditions`（自力・済、1-2、1-3）
-- M7 `q03-grounded-answer`（自力・済、6-4）
-- M8 `q02-calibrate-judge`（計画済みの課題を実装・未着手）。課題フォルダーは既存です。
-- M8 `q03-decide-tool-call`（自力・済、1-2、7-2、3-1）
-- M8 `q04-triage-failures`（自力・済、4-2）
+### レッスン 3-2 出力の形
 
-## クレジット(原典)
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3-2-1 | `l2-output-format/t1-structured-outputs` | 決まった形の JSON | 問い合わせから注文番号と用件を取り出すスキーマを書き、構造化出力で受け取れます。 | 構造化出力・JSON スキーマ・output_config | コンテンツブロック・指示 | 作り直し待ち | 4-2-1 |
+| 3-2-2 | `l2-output-format/t2-check-before-parse` | 止まった理由を先に見る | JSON として読む前に stop_reason を確かめ、切れた応答と拒否を分けて扱えます。 | スキーマに合わない出力 | 構造化出力・stop_reason・refusal・途中で切れた応答 | 作り直し待ち | 4-2-2 |
+| 3-2-3 | `l2-output-format/t3-say-what-to-do` | してほしい形で頼む | 「〜しないで」と書いた指示を、してほしい形の指示に書き換えられます。 | 出力の書き方 | 指示・XML タグ | 作り直し待ち | 4-2-3 |
+| 3-2-4 |  | 自由な文の応答を守って読む | 構造化出力を使えない応答を読むときに、形を確かめてから後ろの処理へ渡す読み取りを書けます。 |  |  | 未作成 | — |
 
-このステージは、公式ドキュメントと Anthropic の記事を **材料として参照し、社内エンジニア向けに順序・粒度を組み直した独自教材**です。
-翻訳・転載ではなく、本文・図解・知識問題はすべて自作します。資料と使用箇所の対応は単元の `references.json` に記録し、
-各トピック・まとめ・知識問題の出典表示はそこから生成します。
+### レッスン 3-3 資料に基づいて答える
 
-- 公式ドキュメントの文章・図・コード例はそのまま使いません。コード例は教材用に書きます
-- 試験ガイド・準備の講座・サンプル問題は Partner Academy の利用条件の下にあるので、教材に写しません
-- Claude / Claude Code / Agent SDK / MCP は製品名・仕様名として本文で使います。公式のロゴは使いません
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3-3-1 | `l3-grounded-answers/t1-allow-unknown` | 分からないと言わせる | 規約にない質問に、作り話ではなく「資料にない」と答えさせる指示を書けます。 | ハルシネーション | 指示 | 作り直し待ち | 7-2-1 |
+| 3-3-2 | `l3-grounded-answers/t2-quote-first` | 引用から答えさせる | 先に該当する箇所を抜き出させてから答えさせる流れを組めます。 | 根拠の引用 | 長い資料・ハルシネーション | 作り直し待ち | 7-2-2 |
+| 3-3-3 | `l3-grounded-answers/t3-citations` | 出典を付けて返す | 引用の機能を使い、回答のどの文が規約のどこに基づくかを画面に出せます。 | 引用の機能・citations | 根拠の引用・コンテンツブロック・Messages API | 作り直し待ち | 7-3-1 |
+| 3-3-4 | `l3-grounded-answers/t4-drop-unsupported` | 引用のない主張を外す | 引用の付かない文を回答から外すか「資料にない」に置き換える処理を選べます。 | 回答不能・評価のセット | citations・ハルシネーション | 作り直し待ち | 7-3-2 |
+| 3-3-5 | `l3-grounded-answers/t5-full-or-retrieve` | 全部入れるか、探して入れるか | 資料の大きさ・費用・変わりやすさから、全文を入れるか要る部分だけ探して入れるかを選べます。 | search_result・BM25・プロンプトキャッシュ・コンテキストの劣化 | citations | 作り直し待ち | 7-3-3 |
+
+課題は次のとおりです。
+
+- `q01-tagged-prompt`
+- `q02-extraction-schema`
+- `q03-grounded-answer`
+
+## 第 4 章 ツール
+
+この章が終わると、注文サポートは `get_order_status` で実際の注文を調べ、失敗を立て直し、取り消せない操作の前に人の承認を取ります。
+
+単元は `m4-tools`、予定時間は5.5時間です。
+
+### レッスン 4-1 ツールのループ
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 4-1-1 | `l1-tool-loop/t1-app-runs-tools` | ツールを実行するのはアプリ | Claude が呼び出しを求め、アプリが実行する、という役割の分かれ方を記録の上で指せます。 | ツール・tools・input_schema・tool_use | ツール使用・stop_reason・リクエスト・JSON スキーマ | 作り直し待ち | 5-1-1 |
+| 4-1-2 | `l1-tool-loop/t2-return-results` | 結果を返す | tool_use と tool_result を ID で対応づけ、次のリクエストを組み立てられます。 | tool_result・tool_use_id・ツール使用のループ | tool_use・会話の履歴・end_turn | 作り直し待ち | 5-1-2 |
+| 4-1-3 | `l1-tool-loop/t3-return-errors` | 失敗を返す | 注文が見つからないときに、is_error を付けた結果を返す処理を書けます。 | is_error | tool_result・ツール使用のループ | 作り直し待ち | 5-1-3 |
+| 4-1-4 | `l1-tool-loop/t4-server-tools` | Anthropic 側で動くツール | 自分で実行するツールとサーバーツールを見分け、結果を返す処理が要るかを判断できます。 | サーバーツール・クライアントツール | ツール・tool_result | 作り直し待ち | 5-1-4 |
+
+### レッスン 4-2 ツールの設計
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 4-2-1 | `l2-tool-design/t1-description` | 説明に書くこと | 「注文を調べる」としか書いていない説明を、何をし・いつ使い・何を返すかまで書き直せます。 | ツールの説明 | ツール・input_schema | 作り直し待ち | 5-2-1 |
+| 4-2-2 | `l2-tool-design/t2-tool-choice` | ツールを使う場面を決める | tool_choice と system の指示のどちらで調整するかを、場面から選べます。 | tool_choice | ツール・system | 作り直し待ち | 5-2-2 |
+| 4-2-3 | `l2-tool-design/t3-strict` | ツールの入力を守らせる | strict: true で入力をスキーマどおりにさせ、効く範囲を説明できます。 | strict | input_schema・tool_use・JSON スキーマ | 作り直し待ち | 5-2-3 |
+| 4-2-4 | `l2-tool-design/t4-fewer-tools` | ツールは少数にまとめる | 似たツールが並んだ一覧を、目的ごとの少数のツールにまとめ直せます。 | ツールの名前空間・コンテキスト | ツール・ツールの説明 | 作り直し待ち | 5-2-4 |
+| 4-2-5 | `l2-tool-design/t5-format-or-strict` | スキーマをかける場所 | 応答の形は構造化出力、ツールの入力の形は strict、と使い分けられます。 | — | 構造化出力・output_config・strict・tool_use・JSON スキーマ | 作り直し待ち | 10-1-3 |
+
+### レッスン 4-3 結果の形と承認
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 4-3-1 | `l3-results-and-approval/t1-shape-the-result` | 結果を絞って返す | 注文の全項目を返すツールを、次の判断に要る項目だけ返す形に直せます。 | ページ分割 | ツール・tool_result・コンテキスト | 作り直し待ち | 5-5-1 |
+| 4-3-2 | `l3-results-and-approval/t2-actionable-error` | 次の一手が分かるエラー | 「エラー」とだけ返す結果を、何が違いどう直すかが分かる文に直せます。 | — | is_error・ツールの説明 | 作り直し待ち | 5-5-2 |
+| 4-3-3 | `l3-results-and-approval/t3-approve-before-run` | 実行前に承認を取る | 返金のような取り消せない操作で、アプリが人の承認を取る場所を決められます。 | 実行前の承認 | tool_use・tool_result・ツール使用のループ | 作り直し待ち | 5-5-3 |
+| 4-3-4 | `l3-results-and-approval/t4-tool-misuse` | ツールの誤用を直す | 名前で注文を調べようとして失敗する記録を読み、直す場所が説明・スキーマ・strict であると判断できます。 | ツールの誤用 | ツールの説明・strict・input_schema | 作り直し待ち | 8-2-3 |
+
+課題は次のとおりです。
+
+- `q01-tool-loop`
+- `q02-fix-tool-error`
+
+## 第 5 章 ワークフローとエージェント
+
+この章が終わると、注文サポートは問い合わせを種類で振り分け、決まった手順は固定し、判断が要る調査はエージェントに任せます。止まる条件があり、必ず止めたい操作はフックで止まり、長い作業でも文脈が埋まりません。
+
+単元は `m5-workflows-and-agents`、予定時間は11時間です。
+
+### レッスン 5-1 手順を決めるのは誰か
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-1-1 | `l1-who-decides/t1-who-decides` | 手順を決めるのは誰か | ワークフローとエージェントを、手順をコードが決めるか Claude が決めるかで見分けられます。 | ワークフロー | エージェント・ツール | 作り直し待ち | 6-1-1 |
+| 5-1-2 | `l1-who-decides/t2-start-simple` | 単純な作りから始める | 複雑な構成の案に対し、先に試す単純な作りと、複雑にしてよい条件を言えます。 | フレームワーク・評価 | ワークフロー | 作り直し待ち | 6-1-2 |
+| 5-1-3 | `l1-who-decides/t3-workflow-or-agent` | 手順を前もって書けるか | 注文サポートの処理を、前もって手順を書けるものと判断が要るものに分けられます。 | プロンプトの連鎖・ルーティング | ワークフロー・エージェント | 作り直し待ち | 10-2-2 |
+| 5-1-4 | `l1-who-decides/t4-fixed-steps-for-audit` | 監査が要るなら手順を固定する | 返金の審査のように監査と誤りの許容度が厳しい業務で、固定した手順を選ぶ理由を説明できます。 | 監査 | ワークフロー・エージェント | 作り直し待ち | 6-4-3 |
+
+### レッスン 5-2 ワークフローの型
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-2-1 | `l2-workflows/t1-chaining` | 段に分けてつなぐ | 問い合わせの処理を確かめやすい段に分け、段の間で結果を確かめる場所を置けます。 | ゲート | ワークフロー・プロンプトの連鎖 | 作り直し待ち | 6-2-1 |
+| 5-2-2 | `l2-workflows/t2-routing` | 入力で振り分ける | 問い合わせの種類で、指示とモデルを振り分ける設計を書けます。 | モデルの選択 | ワークフロー・ルーティング | 作り直し待ち | 6-2-2 |
+| 5-2-3 | `l2-workflows/t3-parallel` | 並べて同時に処理する | 互いに独立した確認を見分け、同時に処理する形にできます。 | 並列化・分割・投票 | ワークフロー | 作り直し待ち | 6-2-3 |
+| 5-2-4 | `l2-workflows/t4-orchestrator` | 指揮役が仕事を配る | 分け方が前もって決まらない調査で、指揮役が分けて配る型を選べます。 | 作業役・オーケストレーター | 並列化 | 作り直し待ち | 6-2-4 |
+| 5-2-5 | `l2-workflows/t5-evaluator` | 評価役に直させる | 基準がはっきりした下書きで、評価役の指摘で直させる型と、やめる条件を決められます。 | 評価役・生成役 | ワークフロー・評価 | 作り直し待ち | 6-2-5 |
+
+### レッスン 5-3 Agent SDK
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-3-1 | `l3-agent-sdk/t1-agent-loop` | エージェントのループ | 第 4 章で自分で書いたループと Agent SDK のループを見比べ、SDK が引き受ける部分を言えます。 | query・ResultMessage | Agent SDK・ツール使用のループ | 作り直し待ち | 6-3-1 |
+| 5-3-2 | `l3-agent-sdk/t2-subagents` | サブエージェントに渡す | サブエージェントが親の会話を見られないことを踏まえ、要る情報をプロンプトに書いて渡せます。 | サブエージェント | query・コンテキスト | 作り直し待ち | 6-3-2 |
+| 5-3-3 | `l3-agent-sdk/t3-sessions` | 作業を再開する | セッションの ID を控え、resume で続きから再開できます。 | セッション・resume | query・ResultMessage | 作り直し待ち | 6-3-3 |
+
+### レッスン 5-4 動かし方と止め方
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-4-1 | `l4-runtime-and-limits/t1-stop-conditions` | 止まる条件を決める | 最大ターン数と予算の上限を決め、結果の種別を見てから結果を使う処理を書けます。 | maxTurns・maxBudgetUsd・subtype・費用 | Agent SDK・ResultMessage | 作り直し待ち | 6-4-1 |
+| 5-4-2 | `l4-runtime-and-limits/t2-choose-runtime` | 動かす場所を選ぶ | 自分で運用する Agent SDK と、長時間の作業を任せる Managed Agents を、要件から選べます。 | Managed Agents・サンドボックス | Agent SDK・Messages API・セッション・イベント | 作り直し待ち | 6-4-2 |
+| 5-4-3 | `l4-runtime-and-limits/t3-paused-turn` | 途中で返ってきた応答 | stop_reason が pause_turn の応答を、内容を変えずに送り直して続けられます。 | pause_turn | stop_reason・サーバーツール・messages・content・tools | 作り直し待ち | 6-6-3 |
+
+### レッスン 5-5 必ず守らせる
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-5-1 | `l5-guardrails/t1-sdk-hooks` | 必ず止めたい呼び出しはフックで止める | 「返金は実行しないで」という指示では止まらない記録を見て、PreToolUse のフックで拒否する形に直せます。 | ハーネス・matcher・PreToolUse・PostToolUse・フック | Agent SDK・query | 作り直し待ち | 8-7-1 |
+| 5-5-2 | `l5-guardrails/t2-decision-order` | 許可は順に判定される | ツールの許可が判定される順番をたどり、ある呼び出しが通るか止まるかを言えます。 | canUseTool・権限のルール・権限モード | PreToolUse | 作り直し待ち | 8-7-2 |
+| 5-5-3 | `l5-guardrails/t3-hook-failure` | フックが失敗したとき | フック自体が失敗したときにも操作が止まる設定を選べます。 | onFailure | PreToolUse・matcher | 作り直し待ち | 8-7-3 |
+
+### レッスン 5-6 長い作業のコンテキスト
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-6-1 | `l6-long-running-context/t1-high-signal` | 効く情報だけを入れる | 何でも入れたコンテキストで答えが悪くなる例を見て、結果に効く情報だけに絞れます。 | — | コンテキストウィンドウ・トークン・コンテキストの劣化・コンテキスト | 作り直し待ち | 4-3-2 |
+| 5-6-2 | `l6-long-running-context/t2-compaction` | 長い会話を縮める | 長い会話を圧縮で続ける仕組みと、圧縮で失われうるものを説明できます。 | 圧縮・コンテキストの編集 | コンテキストウィンドウ・会話の履歴・コンテキストの劣化 | 作り直し待ち | 4-3-3 |
+| 5-6-3 | `l6-long-running-context/t3-prune-tool-results` | 古いツール結果を減らす | 古いツール結果が枠を埋めている記録を見て、コンテキストの編集で古い結果から外す設定を選べます。 | ツール検索 | コンテキストの編集・圧縮・プロンプトキャッシュ・tools | 作り直し待ち | 6-5-1 |
+| 5-6-4 | `l6-long-running-context/t4-isolate-research` | 調べものを切り離す | 文脈を埋める調べものをサブエージェントに任せ、親は要約だけを受け取る形にできます。 | — | サブエージェント・コンテキスト・並列化 | 作り直し待ち | 6-5-2 |
+| 5-6-5 | `l6-long-running-context/t5-start-fresh` | 新しく始める基準 | 続けるか新しいセッションで始めるかを、直らない回数と作業の関係の有無で判断できます。 | — | セッション・resume・圧縮 | 作り直し待ち | 6-5-3 |
+| 5-6-6 | `l6-long-running-context/t6-persist-memory` | セッションをまたいで覚える | 次のセッションでも要る情報を、ファイルやメモリーに書き出す設計を選べます。 | メモリーツール・メモリーストア | セッション・コンテキストの編集・resume | 作り直し待ち | 6-5-4 |
+
+### レッスン 5-7 エージェントの不具合を読む
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5-7-1 | `l7-agent-debugging/t1-read-the-trace` | トレースで原因を探す | 実行の記録を順に読み、欠けている設計 (止まる条件・切り離し・記憶・文脈の管理) のどれかを指せます。 | トレース | tool_use・tool_result・stop_reason・コンテキスト | 作り直し待ち | 6-6-1 |
+| 5-7-2 | `l7-agent-debugging/t2-endless-loop` | 終わらないループ | 同じツールを呼び続ける記録を読み、止まる条件と回数の上限を足す場所を決められます。 | — | ツール使用のループ・stop_reason・is_error・maxTurns・maxBudgetUsd | 作り直し待ち | 6-6-2 |
+
+課題は次のとおりです。
+
+- `q01-router`
+- `q02-chain-with-gate`
+- `q03-stop-conditions`
+
+## 第 6 章 Claude Code と MCP
+
+この章が終わると、受講者は注文サポートのリポジトリを Claude Code で開発する設定をチームと CI に配り、繰り返す手順を Skill にし、注文のデータを MCP サーバーとして出せます。
+
+単元は `m6-claude-code-and-mcp`、予定時間は9時間です。
+
+### レッスン 6-1 Claude Code に約束を渡す
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-1-1 | `l1-project-instructions/t1-claude-md` | 毎回効かせる約束 | 注文サポートのリポジトリに、短く具体的な CLAUDE.md を書けます。 | CLAUDE.md・自動メモリー | Claude Code・指示 | 作り直し待ち | 8-1-1 |
+| 6-1-2 | `l1-project-instructions/t2-claude-md-layers` | CLAUDE.md は重ねて読まれる | 複数の場所にある CLAUDE.md が読まれる順番を言い、食い違う指示の結果を予測できます。 | — | CLAUDE.md・指示 | 作り直し待ち | 8-3-1 |
+| 6-1-3 | `l1-project-instructions/t3-path-rules` | ファイルで絞る約束 | テストのファイルにだけ効かせたい約束を、パスを指定したルールファイルに書けます。 | ルールファイル・パス指定 | CLAUDE.md・圧縮 | 作り直し待ち | 8-3-2 |
+| 6-1-4 | `l1-project-instructions/t4-settings` | 共有する設定の置き場所 | チームで共有する設定と個人の設定を、置き場所で分けられます。 | 設定ファイル・管理された設定 | フック | 作り直し待ち | 8-1-3 |
+| 6-1-5 | `l1-project-instructions/t5-where-config-reaches` | 設定が届く範囲 | ある設定の変更がチーム・CI・自分の端末のどこに届くかを、置いたファイルから判断できます。 | サーバーで管理する設定・CI | 設定ファイル・管理された設定・CLAUDE.md | 作り直し待ち | 8-4-3 |
+
+### レッスン 6-2 権限
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-2-1 | `l2-permissions/t1-deny-first` | 拒否が先に決まる | 拒否・確認・許可のルールが重なった設定を読み、あるコマンドがどう扱われるかを言えます。 | — | 設定ファイル・管理された設定・権限のルール | 作り直し待ち | 8-3-3 |
+| 6-2-2 | `l2-permissions/t2-permission-modes` | 権限モードを選ぶ | 作業の危険度から権限モードを選び、その理由を言えます。 | 最小権限 | 権限のルール・フック・権限モード | 作り直し待ち | 8-3-4 |
+| 6-2-3 | `l2-permissions/t3-hooks` | 必ず実行する処理 | 第 5 章のフックと同じ考え方で、Claude Code の PreToolUse と PostToolUse に置く処理を決められます。 | — | CLAUDE.md・PreToolUse・PostToolUse・フック | 作り直し待ち | 8-1-2 |
+
+### レッスン 6-3 動かし方
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-3-1 | `l3-run-and-sessions/t1-non-interactive` | 対話なしで実行する | スクリプトから -p で実行し、許可するツールを絞る指定を書けます。 | 対話なしの実行・allowedTools・MCP サーバー | 権限モード・最小権限・フック・CI | 作り直し待ち | 8-4-1 |
+| 6-3-2 | `l3-run-and-sessions/t2-clear-or-resume` | 作業の区切りで会話を分ける | 会話を消すか再開するかを、次の作業が今の作業の続きかどうかで判断できます。 | チェックポイント | セッション・resume・圧縮 | 作り直し待ち | 8-4-2 |
+
+### レッスン 6-4 広げる
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-4-1 | `l4-extensions/t1-skills` | 繰り返す手順を Skill にする | リリース前の確認のような繰り返す手順を Skill にし、必要なときだけ読み込まれる利点を説明できます。 | SKILL.md・Skill | Claude Code・CLAUDE.md | 作り直し待ち | 8-5-1 |
+| 6-4-2 | `l4-extensions/t2-choose-mechanism` | 仕組みを選ぶ | 常に効かせる・繰り返す・必ず実行する、の違いから CLAUDE.md・Skill・フックを選べます。 | — | CLAUDE.md・ルールファイル・Skill・フック・PreToolUse・PostToolUse・サブエージェント・MCP サーバー | 作り直し待ち | 8-5-2 |
+| 6-4-3 | `l4-extensions/t3-plugins` | まとめて配る | 複数のリポジトリで使う設定をプラグインにまとめ、依存の版の範囲を決めて配れます。 | プラグイン・マニフェスト・依存の版の範囲 | Skill・フック | 作り直し待ち | 8-5-3 |
+
+### レッスン 6-5 MCP をつなぐ
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-5-1 | `l5-connect-mcp/t1-what-is-mcp` | 共通の約束でつなぐ | 第 4 章のツールと比べ、MCP にすると何が共通になるかを説明できます。 | MCP | ツール・MCP サーバー | 作り直し待ち | 5-3-1 |
+| 6-5-2 | `l5-connect-mcp/t2-mcp-connector` | API から MCP を使う | MCP コネクターで、Messages API からリモートの MCP サーバーのツールを使う指定を書けます。 | MCP コネクター・mcp_servers・mcp_toolset | MCP サーバー・Messages API・tools | 作り直し待ち | 5-3-2 |
+| 6-5-3 | `l5-connect-mcp/t3-sdk-mcp` | SDK から MCP を使う | Agent SDK の設定に MCP サーバーを足し、使うツールを allowedTools で許可できます。 | mcpServers | Agent SDK・MCP サーバー・allowedTools | 作り直し待ち | 5-3-3 |
+| 6-5-4 | `l5-connect-mcp/t4-connector-or-sdk` | MCP をつなぐ場所 | 公開されたサーバーと手元で動く stdio のサーバーで、つなぐ場所を使い分けられます。 | — | MCP サーバー・MCP コネクター・mcp_servers・Agent SDK・mcpServers | 作り直し待ち | 10-2-1 |
+
+### レッスン 6-6 MCP サーバーを作る
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-6-1 | `l6-build-mcp-server/t1-three-primitives` | サーバーが出す 3 つ | 注文のデータを、ツール・リソース・プロンプトのどれで出すかを決められます。 | MCP ホスト・MCP クライアント・リソース | MCP サーバー・ツール・プロンプト | 作り直し待ち | 5-4-1 |
+| 6-6-2 | `l6-build-mcp-server/t2-choose-transport` | つなぎ方を選ぶ | 使う人と場所から stdio か HTTP かを選べます。 | stdio・Streamable HTTP | MCP クライアント・MCP コネクター | 作り直し待ち | 5-4-2 |
+| 6-6-3 | `l6-build-mcp-server/t3-protect-remote-server` | 離れたサーバーを守る | HTTP の MCP サーバーで、トークンをヘッダーで受け取り、自分あてかを確かめる処理を説明できます。 | 認可・audience | Streamable HTTP・MCP サーバー・レスポンスヘッダー | 作り直し待ち | 5-4-3 |
+
+### レッスン 6-7 機能の出し方を選ぶ
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-7-1 | `l7-choose-integration/t1-skill-or-mcp` | 知識は Skill、接続は MCP | 足したいものが手順や知識か、外のシステムへの接続かで、Skill と MCP を選べます。 | — | Claude・MCP・ツール・Skill | 作り直し待ち | 5-5-4 |
+| 6-7-2 | `l7-choose-integration/t2-where-it-lives` | 置き場所と持ち主で選ぶ | 組み込みのツール・自作のツール・Skill・MCP を、どこで動かし誰が直し Claude がどう見つけるかで選べます。 | — | サーバーツール・クライアントツール・MCP サーバー・Skill・コンテキスト | 作り直し待ち | 5-5-5 |
+
+### レッスン 6-8 開発の流れに組み込む
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6-8-1 | `l8-development-workflow/t1-pin-model` | モデルを固定する | 再現性が要る実行で、別名ではなく完全なモデル ID を指定する理由を説明できます。 | モデルの別名 | Claude Code・モデル ID・スナップショット・CI | 作り直し待ち | 8-6-1 |
+| 6-8-2 | `l8-development-workflow/t2-ci-secrets` | CI で動かす | CI で秘密の値をシークレットに置き、許可するツールを絞って実行する設定を書けます。 | シークレット | CI・対話なしの実行・最小権限・権限モード・allowedTools・モデル ID | 作り直し待ち | 8-6-2 |
+
+課題は次のとおりです。
+
+- `q01-mcp-catalog`
+- `q02-decide-tool-call`
+
+`q02-decide-tool-call` は、参照するレッスンがM5・M6にあるため、M6に置いています。
+
+## 第 7 章 評価とデバッグ
+
+この章が終わると、注文サポートには「できた」を決める評価のセットと、人の判定に合わせた採点器があります。受講者は失敗の記録から原因のある層を特定し、プロンプトを直して同じ評価で確かめられます。
+
+単元は `m7-evals-and-debugging`、予定時間は6時間です。
+
+### レッスン 7-1 評価を作る
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 7-1-1 | `l1-build-evals/t1-success-criteria` | 成功の基準を先に決める | 「いい回答」を、具体的で測れる成功の基準に書き直せます。 | 成功の基準 | 評価 | 作り直し待ち | 8-2-1 |
+| 7-1-2 | `l1-build-evals/t2-evaluate` | 評価のセットを作る | 注文サポートの実際の問い合わせから、正解の付いた評価のセットを作る手順を言えます。 | 性能 | モデルの選択・費用・評価のセット・評価 | 作り直し待ち | 3-1-2 |
+| 7-1-3 | `l1-build-evals/t3-compare-evals` | 同じ評価で比べる | プロンプトを変える前後を、同じ評価のセットの自動採点で比べられます。 | 採点・LLM による採点 | 評価のセット・成功の基準 | 作り直し待ち | 8-2-2 |
+| 7-1-4 | `l1-build-evals/t4-calibrate-judge` | 採点器の見逃しを調べる | 人の判定と採点器の判定を照らし、誤って通した回答をケースの ID で示せます。 | 誤合格・校正用データ | LLM による採点・評価のセット | 作り直し待ち | 8-2-4 |
+
+### レッスン 7-2 評価で直す
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 7-2-1 |  | 評価で見つかった差をプロンプトで埋める | 評価で落ちたケースから、指示の明確さ・system と user の置き場所・例・出力の制約のどれを直すかを選び、直したあと同じ評価で確かめられます。 |  |  | 未作成 | — |
+| 7-2-2 | `l2-improve-with-evals/t2-version-prompts` | プロンプトを版で管理する | プロンプトと設定をリポジトリで版管理し、変えるたびに同じ評価を回す流れを組めます。 | プロンプトの版管理 | プロンプト・設定ファイル・評価のセット・モデル ID | 作り直し待ち | 8-6-3 |
+
+### レッスン 7-3 失敗の原因を分ける
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 7-3-1 | `l3-failure-modes/t1-which-layer` | どの層の失敗かを分ける | 失敗の記録を、HTTP のエラーか成功した応答の中身かで最初に分けられます。 | 障害モード | HTTP ステータス・stop_reason・拒否・ハルシネーション | 作り直し待ち | 8-8-1 |
+| 7-3-2 | `l3-failure-modes/t2-under-acting` | 提案で終わってしまう | 実行せずに提案で終わる記録を読み、依頼に実行する操作を明記する形に直せます。 | 行動不足 | プロンプト・指示・ツール | 作り直し待ち | 8-8-2 |
+| 7-3-3 | `l3-failure-modes/t3-context-loss` | 前の指示を忘れる | 途中の指示が効かなくなった記録で、圧縮や削除で外れていないかを履歴から確かめられます。 | コンテキストの喪失 | 圧縮・コンテキストの編集・会話の履歴・ハーネス | 作り直し待ち | 8-8-3 |
+| 7-3-4 | `l3-failure-modes/t4-format-drift` | 形が崩れてくる | 出力の形が崩れてくる記録を読み、構造化出力で形を指定する対策を選べます。 | フォーマットのドリフト | 構造化出力・JSON スキーマ・stop_reason | 作り直し待ち | 8-8-4 |
+| 7-3-5 | `l3-failure-modes/t5-fix-the-cause` | 原因のある場所を直す | 失敗の種類 (作り話・拒否・実行不足・文脈の喪失・形の崩れ・結果の揺れ) ごとに、症状ではなく原因のある場所に効く対策を選べます。 | トランスクリプト | 障害モード・拒否・評価のセット・採点 | 作り直し待ち | 8-8-5 |
+
+課題は次のとおりです。
+
+- `q01-eval-compare`
+- `q02-calibrate-judge`
+- `q03-triage-failures`
+
+## 第 8 章 費用・速度・モデルの更新
+
+この章が終わると、受講者は注文サポートの使用量の内訳からいちばん大きい費用を見つけ、キャッシュ・バッチ・モデルと effort の見直しのどれが効くかを選び、第 7 章の評価で品質が落ちていないことを確かめられます。
+
+単元は `m8-cost-speed-and-models`、予定時間は7.5時間です。
+
+### レッスン 8-1 モデルを選ぶ
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8-1-1 | `l1-choose-model/t1-criteria` | 選ぶ基準を先に決める | 性能・速度・費用のどれを優先するかを要件から決め、第 7 章の評価で候補を比べる計画を立てられます。 | 速度 | モデル ID・モデルの選択・費用・性能 | 作り直し待ち | 3-1-1 |
+| 8-1-2 | `l1-choose-model/t2-effort` | かける量を決める | effort で 1 つのモデルが応答にかける量を調整し、評価の結果と費用の変化を説明できます。 | effort | モデルの選択・トークン・評価・output_config | 作り直し待ち | 3-1-3 |
+| 8-1-3 | `l1-choose-model/t3-combine` | モデルを組み合わせる | effort の調整で足りないときに限り、小さいモデルと大きいモデルの組み合わせを選べます。 | モデルの組み合わせ・アドバイザー | effort・評価・費用・オーケストレーター | 作り直し待ち | 3-1-4 |
+
+### レッスン 8-2 プロンプトキャッシュ
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8-2-1 | `l2-prompt-caching/t1-reuse-prefix` | 同じ前半を使い回す | 毎回同じ指示とツールの定義に cache_control を置き、書き込みと読み込みの料金の違いを言えます。 | cache_control・キャッシュの書き込み・キャッシュの読み込み | リクエスト・system・トークン・費用・プロンプトキャッシュ | 作り直し待ち | 3-2-1 |
+| 8-2-2 | `l2-prompt-caching/t2-stable-first` | 変わる部分は後ろに置く | 先頭に日時を入れてキャッシュが効かないプロンプトを、変わる部分が後ろに来るよう並べ替えられます。 | キャッシュの区切り | プロンプトキャッシュ・cache_control・messages | 作り直し待ち | 3-2-2 |
+| 8-2-3 | `l2-prompt-caching/t3-check-usage` | キャッシュの効きを確かめる | 応答の usage の値から、キャッシュが効いたかどうかを判断できます。 | usage・cache_read_input_tokens・cache_creation_input_tokens・input_tokens | プロンプトキャッシュ・応答・キャッシュの区切り | 作り直し待ち | 3-2-3 |
+
+### レッスン 8-3 区切りの置き方
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8-3-1 | `l3-cache-breakpoints/t1-layered-breakpoints` | 変わる頻度で区切る | 指示・顧客ごとの資料・質問のように変わる頻度が違う部分に、段ごとの区切りを置けます。 | 階層型の区切り | キャッシュの区切り・キャッシュの読み込み・system・messages | 作り直し待ち | 3-4-1 |
+| 8-3-2 | `l3-cache-breakpoints/t2-rolling-breakpoint` | 伸びる会話を追いかける | 伸びていく会話で、区切りを最後のブロックに動かしていく置き方を選べます。 | ローリングの区切り・自動キャッシュ | キャッシュの区切り・コンテンツブロック・会話の履歴・cache_control | 作り直し待ち | 3-4-2 |
+| 8-3-3 | `l3-cache-breakpoints/t3-find-cache-miss` | 外れた原因を探す | キャッシュが読まれない記録で、区切りより前に毎回変わる値がないかを調べられます。 | キャッシュの診断 | キャッシュの区切り・usage・cache_read_input_tokens・system | 作り直し待ち | 3-4-3 |
+
+### レッスン 8-4 トークンと速度
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8-4-1 | `l4-tokens-and-speed/t1-count-tokens` | 送る前に量を数える | 送る前に入力のトークン数を数え、枠と費用の見積もりに使えます。 | トークン数を数える API・countTokens | トークン・リクエスト・SDK・費用 | 作り直し待ち | 3-3-1 |
+| 8-4-2 | `l4-tokens-and-speed/t2-thinking-limit` | 考える過程も出力に数える | 考える過程のトークンが出力に数えられることを踏まえ、max_tokens と effort を決められます。 | 考える過程・thinking ブロック | effort・max_tokens・コンテンツブロック・途中で切れた応答 | 作り直し待ち | 3-3-2 |
+| 8-4-3 | `l4-tokens-and-speed/t3-latency` | 応答を速くする | 遅いという報告に対し、モデル・トークンの量・ストリーミングのどれを見直すかを選べます。 | 遅延・最初のトークンまでの時間 | 速度・ストリーミング・effort・max_tokens | 作り直し待ち | 3-3-3 |
+
+### レッスン 8-5 費用を診断する
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8-5-1 | `l5-cost-diagnosis/t1-biggest-cost-first` | いちばん大きい費用から直す | 使用量の内訳からいちばん大きい項目を見つけ、その項目に効く手段を選び、効果を数字で見積もれます。 | — | usage・input_tokens・cache_creation_input_tokens・cache_read_input_tokens・バッチ・effort・費用 | 作り直し待ち | 3-4-4 |
+| 8-5-2 | `l5-cost-diagnosis/t2-cache-and-batch` | 割引を重ねる | キャッシュとバッチを重ねたときの料金と、バッチの中でキャッシュが当たるとは限らない理由を説明できます。 | — | プロンプトキャッシュ・cache_control・Message Batches API・バッチの料金 | 作り直し待ち | 10-1-2 |
+
+### レッスン 8-6 モデルの更新に備える
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8-6-1 | `l6-model-updates/t1-models-retire` | モデルには終わりがある | 廃止の予告を受けて、廃止日より前に次のモデルで評価する計画を立てられます。 | モデルの廃止 | モデル ID・スナップショット・評価のセット・HTTP ステータス | 作り直し待ち | 3-5-2 |
+| 8-6-2 | `l6-model-updates/t2-regression-before-switch` | 替える前に同じ評価を回す | モデルを替える前に、同じ評価のセットで品質・速度・費用を比べ直し、替えるかどうかを決められます。 | 回帰評価 | 評価のセット・モデルの廃止・effort・遅延・費用・countTokens | 作り直し待ち | 3-5-3 |
+
+課題は次のとおりです。
+
+- `q01-cache-friendly-prompt`
+- `q02-estimate-cost`
+- `q03-place-breakpoints`
+
+## 第 9 章 セキュリティ
+
+この章が終わると、注文サポートは外から来た文章を指示として扱わず、エージェントの権限は作業に要るものだけで、API キーは外に出ません。第 5 章のフックと合わせて、悪意のある指示が来ても取り消せない操作は実行されません。
+
+単元は `m9-security`、予定時間は4時間です。
+
+### レッスン 9-1 プロンプトインジェクション
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 9-1-1 | `l1-prompt-injection/t1-untrusted-as-data` | 外の文章は指示ではない | 問い合わせの本文に指示が紛れた例を見て、外の文章を tool_result の中のデータとして渡す形に直せます。 | プロンプトインジェクション・信頼できない内容 | tool_result・system | 作り直し待ち | 7-1-1 |
+| 9-1-2 | `l1-prompt-injection/t2-screen-inputs` | 危ない入力をふるい分ける | 本処理の前に小さいモデルでふるい分ける段を足し、それだけでは足りない理由を言えます。 | ふるい分け・ジェイルブレイク | 構造化出力・refusal・プロンプトインジェクション | 作り直し待ち | 7-1-2 |
+| 9-1-3 | `l1-prompt-injection/t3-least-privilege` | 権限を絞る | エージェントのツールと権限を作業に要るものだけに絞り、指示・ふるい分け・権限・フックを重ねた守りを説明できます。 | permissionMode・disallowedTools | allowedTools・Agent SDK・プロンプトインジェクション・最小権限 | 作り直し待ち | 7-1-3 |
+
+### レッスン 9-2 鍵の扱い
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 9-2-1 | `l2-api-keys/t1-server-side-key` | キーはサーバーに置く | 画面のコードに API キーを入れた構成を、自分のサーバーから呼ぶ構成に直せます。 | — | API キー・SDK・環境変数 | 作り直し待ち | 7-4-1 |
+| 9-2-2 | `l2-api-keys/t2-hide-secrets` | 秘密を見せない | エージェントに秘密を渡さず、外側のプロキシで付け足す構成を選べます。 | プロキシ | API キー・エージェント・最小権限 | 作り直し待ち | 7-2-3 |
+| 9-2-3 | `l2-api-keys/t3-workspace-per-env` | 環境ごとに分ける | 開発と本番でワークスペースとキーを分け、分けない場合に起きることを言えます。 | ワークスペース・サービスアカウント | API キー・Files API・バッチ・プロンプトキャッシュ | 作り直し待ち | 7-4-2 |
+| 9-2-4 | `l2-api-keys/t4-admin-key` | 管理用のキーは別物 | Admin キーとワークスペースのキーの役割を分け、Claude の呼び出しに使うキーを選べます。 | Admin キー・Admin API | API キー・Messages API・ワークスペース | 作り直し待ち | 7-4-3 |
+| 9-2-5 | `l2-api-keys/t5-rotate-and-watch` | 入れ替えて見張る | キーの入れ替えと、キーごとの使用量の監視を運用に入れられます。 | キーの入れ替え | API キー・ワークスペース・Admin API・HTTP ステータス | 作り直し待ち | 7-4-4 |
+
+課題は次のとおりです。
+
+- `q01-wrap-untrusted`
+- `q02-least-privilege`
+
+## 第 10 章 仕上げ
+
+この章が終わると、受講者は注文サポートをほかの人が使い回せる形にまとめ、どこで動かすかを選び、テストと実行記録で設計を説明できます。
+
+単元は `m10-final-review`、予定時間は1.5時間です。
+
+### レッスン 10-1 注文サポートを仕上げる
+
+| ID | パス | テーマ（題） | ゴール | 導入する語 | 前提の語 | 動画 | 旧 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 10-1-1 |  | どこで動かすかを選ぶ | Anthropic の API とクラウド基盤 (Amazon Bedrock など) で使える機能が違いうることを踏まえ、要件から動かす場所を選べます。 |  |  | 未作成 | — |
+| 10-1-2 |  | 使い回せる形にまとめる | 動いた成果物を、設定・Skill・評価のセット・手順書をそろえたプラグインとして配れる形にまとめられます。 |  |  | 未作成 | — |
+| 10-1-3 |  | 実行記録で設計を説明する | 失敗が混じった問い合わせの実行記録を使い、どこで止め、どこで人に渡したかを説明できます。 |  |  | 未作成 | — |
+
+課題は次のとおりです。
+
+- `q01-support-assistant`
+
+## これから
+
+- 予約の8本は、出典を確かめながら1本ずつ作ります。
+- 動画は1本ずつ、絵コンテ → `video:verify-sources` → 静止画 → 動画 → アップロードの順で作り直します。
+- 予約トピックを作るときに、語の導入を本来の位置へ戻します。トークンは1-1-1、モデルの選択・性能・費用は1-2-2、チャットは0-1-5です。
+- 語の説明をノートに1文足しただけのトピックは、動画を作り直すときに本文へ入れます。

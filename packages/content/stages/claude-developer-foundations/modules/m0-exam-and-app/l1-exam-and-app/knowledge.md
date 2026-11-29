@@ -92,8 +92,8 @@ sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-developer-guide-v11-ja-2
 <!-- kind: single; skills: claude-cert-exam-plan -->
 
 - A. アプリへの組み込み（20%）の M2 に戻り、逆順の結果でも依頼 ID と正しく対応付けられるか試す
-- B. モデル選択（12%）の M3 に戻り、すでに説明できた候補の費用をもう一度計算する
-- C. 評価・テスト・デバッグ（10%）の M8 に戻り、採点器の一致率をもう一度求める
+- B. モデル選択（12%）の M8「費用・速度・モデルの更新」に戻り、すでに説明できた候補の費用をもう一度計算する
+- C. 評価・テスト・デバッグ（10%）の M7「評価とデバッグ」に戻り、採点器の一致率をもう一度求める
 
 <details>
 <summary>解答</summary>
@@ -106,7 +106,7 @@ sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-developer-guide-v11-ja-2
 <!-- kind: single; skills: claude-cert-exam-plan -->
 
 - A. 組み込みの配点が最大なので、追加練習はすべて組み込みに充てる
-- B. 組み込みの復習は予定に残し、M8 で回答 ID ごとに人と採点器の不一致を探す時間を加える
+- B. 組み込みの復習は予定に残し、M7「評価とデバッグ」で回答 ID ごとに人と採点器の不一致を探す時間を加える
 - C. 領域ごとの配点と今回の誤答はいったん外し、8領域を同じ時間ずつ読み直す
 
 <details>

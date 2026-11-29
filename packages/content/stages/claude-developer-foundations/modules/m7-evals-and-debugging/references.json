@@ -45,10 +45,7 @@
     },
     {
       "contentId": "l2-improve-with-evals/knowledge.md",
-      "sourceRefs": [
-        "SRC-claude-docs-evals-20261031",
-        "SRC-claude-code-memory-load-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-code-memory-load-20261126"],
       "usedFor": "レッスン7-2の知識問題。プロンプトを版で管理するを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
@@ -94,13 +91,11 @@
     },
     {
       "contentId": "l1-build-evals/t1-success-criteria/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-evals-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-evals-20261031"],
       "usedFor": "作る前に具体的で測れる成功の基準を決めること、よい基準の 4 つの条件、安全性を数で表す例",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
+      "reviewStatus": "approved"
     },
     {
       "contentId": "l1-build-evals/t2-evaluate/slides.md",
@@ -129,9 +124,7 @@
       "contentId": "l1-build-evals/t4-calibrate-judge/slides.md",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "sourceRefs": [
-        "SRC-anthropic-agent-evals-20261118"
-      ],
+      "sourceRefs": ["SRC-anthropic-agent-evals-20261118"],
       "usedFor": "人と採点器で合格件数が一致したときも、回答単位で誤合格を見分ける手順",
       "reviewStatus": "draft"
     },
@@ -162,9 +155,7 @@
     },
     {
       "contentId": "l3-failure-modes/t2-under-acting/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-prompt-tool-usage-20261126"
-      ],
+      "sourceRefs": ["SRC-claude-docs-prompt-tool-usage-20261126"],
       "usedFor": "操作を明示する依頼",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -195,10 +186,7 @@
     },
     {
       "contentId": "l3-failure-modes/t5-fix-the-cause/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-stop-reasons-20261031",
-        "SRC-anthropic-agent-evals-20261118"
-      ],
+      "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031", "SRC-anthropic-agent-evals-20261118"],
       "usedFor": "終了理由と実行結果の診断",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -206,10 +194,7 @@
     },
     {
       "contentId": "tasks/q01-eval-compare/README.md",
-      "sourceRefs": [
-        "SRC-claude-docs-evals-20261031",
-        "SRC-claude-docs-eval-grading-20261031"
-      ],
+      "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-docs-eval-grading-20261031"],
       "usedFor": "教材独自の課題。評価のケースをすべて回してコードで採点し合格率を出し、同じセットの前後を比べて悪化したケースと直ったケースを返す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
@@ -219,10 +204,7 @@
       "contentId": "tasks/q02-calibrate-judge/README.md",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
-      "sourceRefs": [
-        "SRC-anthropic-agent-evals-20261118",
-        "SRC-claude-docs-eval-grading-20261031"
-      ],
+      "sourceRefs": ["SRC-anthropic-agent-evals-20261118", "SRC-claude-docs-eval-grading-20261031"],
       "usedFor": "照合と採用基準、独立した事例で採点器を再評価する課題の受入条件",
       "reviewStatus": "draft"
     },
