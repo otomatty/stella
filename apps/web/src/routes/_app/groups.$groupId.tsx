@@ -7,8 +7,7 @@ import { GroupWeeklyGoal } from "@/components/learner/GroupWeeklyGoal";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { RoleGuard } from "@/components/shell/RoleGuard";
 import { UserAvatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { FadeMore } from "@/components/ui/fade-more";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
 import { ApiClientError } from "@/lib/api-client";
@@ -28,19 +27,72 @@ export const Route = createFileRoute("/_app/groups/$groupId")({
   component: GroupProgressPage,
 });
 
+const groupSections = [
+  { id: "group-progress", label: "進捗" },
+  { id: "group-timeline", label: "タイムライン" },
+] as const;
+
+const sectionScrollMargin =
+  "scroll-mt-[calc(var(--shell-header-height)+var(--group-header-height,0px)+1rem)]";
+
 function GroupProgressPage() {
   const { groupId } = Route.useParams();
   const { backendEnabled, currentUserId, myGroups, profileRole } = useAppShell();
-  if (profileRole === "admin") return <AccessDeniedScreen allow={["learner"]} />;
+  const page = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLElement>(null);
+  const [timelineSection, setTimelineSection] = useState<HTMLDivElement | null>(null);
+  const [activeSection, setActiveSection] =
+    useState<(typeof groupSections)[number]["id"]>("group-progress");
   const group =
     myGroups.status === "ready" ? myGroups.groups.find((group) => group.id === groupId) : undefined;
   const showBackLink = !(myGroups.status === "ready" && myGroups.groups.length === 1);
   const unavailable = !backendEnabled || currentUserId === null || profileRole !== "student";
   const showSharedSections = !unavailable && group?.shareProgress && group.shareActivity;
 
+  useEffect(() => {
+    if (!showSharedSections || !timelineSection) return;
+    const pageElement = page.current;
+    const heading = header.current;
+    const progressSection = progress.current;
+    if (!pageElement || !heading || !progressSection) return;
+
+    const updateActiveSection = () => {
+      const timelineTop = timelineSection.getBoundingClientRect().top;
+      const headerBottom = heading.getBoundingClientRect().bottom;
+      const scroller = document.scrollingElement;
+      const atBottom =
+        scroller &&
+        scroller.scrollTop > 0 &&
+        scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      const scrollMargin = Number.parseFloat(getComputedStyle(timelineSection).scrollMarginTop);
+      const seesTimeline =
+        timelineTop <= Math.max(headerBottom, scrollMargin) + 1 ||
+        (atBottom &&
+          progressSection.getBoundingClientRect().top < headerBottom &&
+          timelineTop < window.innerHeight);
+      setActiveSection(seesTimeline ? "group-timeline" : "group-progress");
+    };
+    const measure = () => {
+      pageElement.style.setProperty("--group-header-height", `${heading.offsetHeight}px`);
+      updateActiveSection();
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(pageElement);
+    observer.observe(heading);
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
+    };
+  }, [showSharedSections, timelineSection]);
+
+  if (profileRole === "admin") return <AccessDeniedScreen allow={["learner"]} />;
+
   return (
     <RoleGuard allow={["learner"]}>
-      <div className="mx-auto min-w-0 max-w-6xl space-y-5">
+      <div ref={page} className="mx-auto min-w-0 max-w-6xl space-y-5">
         {showBackLink && (
           <Link
             to="/groups"
@@ -50,20 +102,25 @@ function GroupProgressPage() {
           </Link>
         )}
         <header
-          className={cn(
-            showSharedSections &&
-              "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between",
-          )}
+          ref={header}
+          className="sticky top-[var(--shell-header-height)] z-[9] border-b border-border bg-background/90 pt-2 backdrop-blur"
         >
-          <h1 className="min-w-0 break-words text-2xl font-bold">{group?.name ?? "グループ"}</h1>
+          <h1 className="min-w-0 break-words pb-2 text-2xl font-bold">
+            {group?.name ?? "グループ"}
+          </h1>
           {showSharedSections && (
-            <nav aria-label="このページの中" className="flex flex-wrap gap-2">
-              <Button asChild className="min-h-11 border-border bg-card">
-                <a href="#group-progress">進捗</a>
-              </Button>
-              <Button asChild className="min-h-11 border-border bg-card">
-                <a href="#group-timeline">タイムライン</a>
-              </Button>
+            <nav aria-label="このページの中" className="flex flex-wrap gap-x-5">
+              {groupSections.map(({ id, label }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? "location" : undefined}
+                  className="inline-flex min-h-11 items-center border-b-2 border-transparent text-sm font-medium text-ink-3 hover:text-ink-2 aria-[current=location]:border-brand aria-[current=location]:text-ink"
+                  onClick={() => setActiveSection(id)}
+                >
+                  {label}
+                </a>
+              ))}
             </nav>
           )}
         </header>
@@ -74,17 +131,19 @@ function GroupProgressPage() {
               <>
                 <section
                   id="group-progress"
+                  ref={progress}
                   aria-labelledby="group-progress-heading"
-                  className="scroll-mt-[calc(var(--shell-header-height)+1rem)] space-y-3"
+                  className={cn(sectionScrollMargin, "space-y-3")}
                 >
                   <h2 id="group-progress-heading" className="text-lg font-semibold">
                     仲間の進捗
                   </h2>
-                  <GroupProgress groupId={groupId} collapsible />
+                  <GroupProgress groupId={groupId} />
                 </section>
                 <div
                   id="group-timeline"
-                  className="scroll-mt-[calc(var(--shell-header-height)+1rem)] border-t border-border pt-6"
+                  ref={setTimelineSection}
+                  className={cn(sectionScrollMargin, "border-t border-border pt-6")}
                 >
                   <GroupTimeline groupId={groupId} />
                 </div>
@@ -113,13 +172,7 @@ function GroupProgressPage() {
 
 type PeerResult = { data: GroupPeerProgress } | { error: string };
 
-function GroupProgress({
-  groupId,
-  collapsible = false,
-}: {
-  groupId: string;
-  collapsible?: boolean;
-}) {
+function GroupProgress({ groupId }: { groupId: string }) {
   const [result, setResult] = useState<PeerResult | null>(null);
   useEffect(() => {
     let request: AbortController | undefined;
@@ -154,7 +207,7 @@ function GroupProgress({
 
   if (!result) return <PeerBandsSkeleton />;
   if ("error" in result) return <p role="alert">{result.error}</p>;
-  return <PeerBands progress={result.data} collapsible={collapsible} />;
+  return <PeerBands progress={result.data} />;
 }
 
 function PeerBandsSkeleton() {
@@ -220,6 +273,7 @@ interface DisplayStage {
   title: string;
   short: string;
   percent: number;
+  percentDayAgo: number;
   cleared: boolean;
 }
 
@@ -243,18 +297,13 @@ const HATCH: CSSProperties = {
     "repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--line-strong) 3px, var(--line-strong) 4px)",
 };
 
-function PeerBands({
-  progress,
-  collapsible,
-}: {
-  progress: GroupPeerProgress;
-  collapsible: boolean;
-}) {
+function PeerBands({ progress }: { progress: GroupPeerProgress }) {
   const [expanded, setExpanded] = useState(false);
-  const { visible, hiddenCount } =
-    collapsible && !expanded
-      ? collapsedPeerMembers(progress.members)
-      : { visible: progress.members, hiddenCount: 0 };
+  const { visible, hiddenCount } = collapsedPeerMembers(progress.members);
+  const showsRecent = progress.showsRecent;
+  const gridColumns = showsRecent
+    ? "sm:grid-cols-[200px_200px_76px_minmax(0,1fr)]"
+    : "sm:grid-cols-[200px_200px_minmax(0,1fr)]";
   const titles = progress.stages.map((stage) => stage.title);
   const displayTitles = stripSharedTitlePrefix(titles);
   const shorts = peerStageShortLabels(titles);
@@ -269,88 +318,137 @@ function PeerBands({
   const segmentsWidth = 24 * stages.length + (hasHiddenStages ? 16 : 0);
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto p-1 [container-type:inline-size]">
-        <div
-          className="min-w-[calc(var(--band-width)+26px)] space-y-2 [--band-gap:3px] sm:min-w-[calc(var(--band-width)+450px)] sm:[--band-gap:4px]"
-          style={
-            {
-              "--band-width": `calc(${segmentsWidth}px + ${Math.max(0, segmentCount - 1)} * var(--band-gap))`,
-            } as CSSProperties
-          }
-        >
-          <div className="grid items-end border border-transparent px-3 text-xs text-ink-3 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3">
-            <div className="hidden sm:block">メンバー</div>
-            <div className="hidden sm:block">いま</div>
-            <BandLabels stages={stages} hasHiddenStages={hasHiddenStages} />
+      <FadeMore
+        expanded={expanded}
+        moreLabel={hiddenCount > 0 ? `もっと見る（ほか ${hiddenCount} 人）` : undefined}
+        onToggle={() => setExpanded((value) => !value)}
+      >
+        <div className="overflow-x-auto p-1 [container-type:inline-size]">
+          <div
+            className={cn(
+              "min-w-[calc(var(--band-width)+26px)] space-y-2 [--band-gap:3px] sm:[--band-gap:4px]",
+              showsRecent
+                ? "sm:min-w-[calc(var(--band-width)+538px)]"
+                : "sm:min-w-[calc(var(--band-width)+450px)]",
+            )}
+            style={
+              {
+                "--band-width": `calc(${segmentsWidth}px + ${Math.max(0, segmentCount - 1)} * var(--band-gap))`,
+              } as CSSProperties
+            }
+          >
+            <div
+              className={cn(
+                "grid items-end border border-transparent px-3 text-xs text-ink-3 sm:gap-3",
+                gridColumns,
+              )}
+            >
+              <div className="hidden sm:block">メンバー</div>
+              <div className="hidden sm:block">いま</div>
+              {showsRecent && <div className="hidden sm:block">24時間</div>}
+              <BandLabels stages={stages} hasHiddenStages={hasHiddenStages} />
+            </div>
+            <ul className="space-y-2">
+              {(expanded ? progress.members : visible).map((member) => {
+                const occurrence = (occurrences.get(member.name) ?? 0) + 1;
+                occurrences.set(member.name, occurrence);
+                const byId = new Map(member.stages.map((stage) => [stage.id, stage]));
+                const snapshots: DisplayStage[] = stages.map((stage) => {
+                  const row = byId.get(stage.id);
+                  return {
+                    ...stage,
+                    percent: row?.percent ?? 0,
+                    percentDayAgo: row?.percentDayAgo ?? row?.percent ?? 0,
+                    cleared: row?.cleared ?? false,
+                  };
+                });
+                const now = peerNow(snapshots, member.ahead, hasHiddenStages);
+                return (
+                  <li
+                    key={JSON.stringify([member.name, occurrence])}
+                    className={cn(
+                      "rounded-xl border border-border",
+                      member.isMe ? "bg-brand-soft" : "bg-card",
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        "grid grid-cols-1 items-center gap-2 px-3 py-2 sm:gap-3 sm:py-3",
+                        gridColumns,
+                      )}
+                    >
+                      <div className="flex min-w-0 items-center justify-between gap-2 max-sm:sticky max-sm:left-[17px] max-sm:max-w-[calc(100cqw-26px)] sm:justify-start">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <UserAvatar
+                            src={member.avatarUrl}
+                            size="sm"
+                            fallback={Array.from(member.name).slice(0, 2).join("")}
+                          />
+                          <span className="truncate font-medium">{member.name}</span>
+                        </div>
+                        <div className="flex max-w-[65%] min-w-0 items-center gap-2 text-xs sm:hidden">
+                          <NowText now={now} />
+                          {showsRecent && <RecentCount recent={member.recent} />}
+                        </div>
+                      </div>
+                      <div className="hidden min-w-0 sm:block">
+                        <NowLines now={now} />
+                      </div>
+                      {showsRecent && (
+                        <div className="hidden text-sm sm:block">
+                          <RecentCount recent={member.recent} />
+                        </div>
+                      )}
+                      <Band
+                        stages={snapshots}
+                        ahead={member.ahead}
+                        hasHiddenStages={hasHiddenStages}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <ul className="space-y-2">
-            {visible.map((member) => {
-              const occurrence = (occurrences.get(member.name) ?? 0) + 1;
-              occurrences.set(member.name, occurrence);
-              const byId = new Map(member.stages.map((stage) => [stage.id, stage]));
-              const snapshots: DisplayStage[] = stages.map((stage) => {
-                const row = byId.get(stage.id);
-                return {
-                  ...stage,
-                  percent: row?.percent ?? 0,
-                  cleared: row?.cleared ?? false,
-                };
-              });
-              const now = peerNow(snapshots, member.ahead, hasHiddenStages);
-              return (
-                <li
-                  key={JSON.stringify([member.name, occurrence])}
-                  className={cn(
-                    "rounded-xl border border-border",
-                    member.isMe ? "bg-brand-soft" : "bg-card",
-                  )}
-                >
-                  <div className="grid grid-cols-1 items-center gap-2 px-3 py-2 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3 sm:py-3">
-                    <div className="flex min-w-0 items-center justify-between gap-2 max-sm:sticky max-sm:left-[17px] max-sm:max-w-[calc(100cqw-26px)] sm:justify-start">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <UserAvatar
-                          src={member.avatarUrl}
-                          size="sm"
-                          fallback={Array.from(member.name).slice(0, 2).join("")}
-                        />
-                        <span className="truncate font-medium">{member.name}</span>
-                        {member.isMe ? (
-                          <Badge variant="accent" className="shrink-0">
-                            あなた
-                          </Badge>
-                        ) : null}
-                      </div>
-                      <div className="max-w-[55%] shrink-0 text-xs sm:hidden">
-                        <NowText now={now} />
-                      </div>
-                    </div>
-                    <div className="hidden min-w-0 sm:block">
-                      <NowLines now={now} />
-                    </div>
-                    <Band
-                      stages={snapshots}
-                      ahead={member.ahead}
-                      hasHiddenStages={hasHiddenStages}
-                    />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
         </div>
-      </div>
-      {hiddenCount > 0 && (
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11"
-          onClick={() => setExpanded(true)}
-        >
-          ほかの {hiddenCount} 人を表示
-        </Button>
-      )}
-      <PeerLegend hasHiddenStages={hasHiddenStages} />
+      </FadeMore>
+      <PeerLegend hasHiddenStages={hasHiddenStages} showsRecent={showsRecent} />
     </div>
+  );
+}
+
+function RecentCount({ recent }: { recent: GroupPeerProgress["members"][number]["recent"] }) {
+  if (!recent) {
+    return (
+      <span role="img" aria-label="非公開" title="非公開" className="shrink-0 text-ink-3">
+        —
+      </span>
+    );
+  }
+  const total = recent.lessons + recent.problems + recent.tasks;
+  if (total === 0) {
+    return (
+      <span role="img" aria-label="直近24時間に 0 件" className="shrink-0 text-ink-3">
+        —
+      </span>
+    );
+  }
+  const breakdown = [
+    recent.lessons > 0 ? `レッスン ${recent.lessons}` : "",
+    recent.problems > 0 ? `問題 ${recent.problems}` : "",
+    recent.tasks > 0 ? `課題 ${recent.tasks}` : "",
+  ]
+    .filter(Boolean)
+    .join("・");
+  return (
+    <span
+      role="img"
+      aria-label={`直近24時間に ${total} 件 (${breakdown})`}
+      title={breakdown}
+      className="shrink-0 whitespace-nowrap font-bold text-recent tabular-nums"
+    >
+      +{total} <span className="text-[10px] font-medium">件</span>
+    </span>
   );
 }
 
@@ -417,6 +515,7 @@ function Band({
           label={peerStageBubble(stage)}
           kind={stage.cleared ? "cleared" : stage.percent > 0 ? "progress" : "idle"}
           percent={stage.percent}
+          percentDayAgo={stage.percentDayAgo}
         />
       ))}
       {hasHiddenStages ? (
@@ -430,11 +529,13 @@ function SegmentButton({
   label,
   kind,
   percent = 0,
+  percentDayAgo = percent,
   wide = false,
 }: {
   label: string;
   kind: "cleared" | "progress" | "idle" | "hidden" | "ahead";
   percent?: number;
+  percentDayAgo?: number;
   wide?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -501,9 +602,15 @@ function SegmentButton({
             {kind === "progress" ? (
               <span
                 className="absolute inset-y-0 left-0 bg-brand"
-                style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+                style={{ width: `${Math.min(percentDayAgo, percent)}%` }}
               />
             ) : null}
+            {percent > percentDayAgo && (
+              <span
+                className="absolute inset-y-0 bg-recent"
+                style={{ left: `${percentDayAgo}%`, width: `${percent - percentDayAgo}%` }}
+              />
+            )}
           </span>
         </button>
       </PopoverAnchor>
@@ -527,7 +634,13 @@ function SegmentButton({
   );
 }
 
-function PeerLegend({ hasHiddenStages }: { hasHiddenStages: boolean }) {
+function PeerLegend({
+  hasHiddenStages,
+  showsRecent,
+}: {
+  hasHiddenStages: boolean;
+  showsRecent: boolean;
+}) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-2">
       <li className="flex items-center gap-1.5">
@@ -543,6 +656,18 @@ function PeerLegend({ hasHiddenStages }: { hasHiddenStages: boolean }) {
         </span>
         受講中
       </li>
+      {showsRecent && (
+        <li className="flex items-center gap-1.5">
+          <span
+            className="relative h-3 w-5 overflow-hidden rounded-[4px] bg-brand-soft"
+            aria-hidden="true"
+          >
+            <span className="absolute inset-y-0 left-0 w-1/4 bg-brand" />
+            <span className="absolute inset-y-0 left-1/4 w-1/2 bg-recent" />
+          </span>
+          直近24時間の進み
+        </li>
+      )}
       <li className="flex items-center gap-1.5">
         <span className="h-3 w-5 rounded-[4px] border border-border bg-card" aria-hidden="true" />
         未着手

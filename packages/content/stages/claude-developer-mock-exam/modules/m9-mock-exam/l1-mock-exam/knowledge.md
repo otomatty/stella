@@ -125,13 +125,13 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 </details>
 
-### Q9. 分類サービスのモデルを更新します。公開のベンチマークでは新版が優勢ですが、自社には略称を含む返品依頼が多くあります。切り替えを判断できる比較はどれですか。
+### Q9. 分類サービスのモデルを更新します。公開のベンチマークでは新しいバージョンが優勢ですが、自社には略称を含む返品依頼が多くあります。切り替えを判断できる比較はどれですか。
 <!-- kind: single; skills: claude-evals, claude-model-selection -->
 
-- A. 新版を 1 日使い、前日の旧版の全体平均と比べる
-- B. 同じラベル付きの通常例・略称例に両版をかけ、正解数と処理時間・費用を比べる
-- C. 略称例を追加した新版を、通常例だけで測った旧版と比べる
-- D. 失敗した略称例だけで新版を評価する
+- A. 新しいバージョンを 1 日使い、前のバージョンで得た前日の全体平均と比べる
+- B. 同じラベル付きの通常例・略称例に両方のバージョンをかけ、正解数と処理時間・費用を比べる
+- C. 略称例を追加した新しいバージョンを、通常例だけで測った前のバージョンと比べる
+- D. 失敗した略称例だけで新しいバージョンを評価する
 
 <details>
 <summary>解答</summary>
@@ -265,13 +265,13 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 - A. 評価環境と本番の両方を先に更新し、問題が起きたら比較する
 - B. 本番のモデル ID を記録し、新しい ID で同じ入力を評価してから設定を切り替える
-- C. モデル名をプロンプトに記入し、同じ API リクエストで 2 つの版に答えさせる
-- D. モデル名だけを固定し、個別の版は評価後に調べる
+- C. モデル名をプロンプトに記入し、同じ API リクエストで 2 つのバージョンに答えさせる
+- D. モデル名だけを固定し、個別のバージョンは評価後に調べる
 
 <details>
 <summary>解答</summary>
 
-**B** — 呼び出し先はリクエストのモデル ID で指定します。比較した版を記録して設定を切り替えれば、挙動が変わった時点を追えます。（範囲 D4 Eval, Testing, and Debugging。復習 1-2-1・7-1-3・Model IDs and versioning / Define success criteria and build evaluations）
+**B** — 呼び出し先はリクエストのモデル ID で指定します。比較したバージョンを記録して設定を切り替えれば、挙動が変わった時点を追えます。（範囲 D4 Eval, Testing, and Debugging。復習 1-2-1・7-1-3・Model IDs and versioning / Define success criteria and build evaluations）
 
 </details>
 
@@ -410,10 +410,10 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 </details>
 
-### Q28. 固定の 40 件でプロンプトを比較しました。通常の 30 件は旧版 27・新版 30 件正解、根拠不足の 10 件は旧版 9・新版 6 件正解です。運用条件は根拠不足の正解が 8 件以上です。どの判断が妥当ですか。
+### Q28. 固定の 40 件でプロンプトを比較しました。通常の 30 件では、前のバージョンは 27 件、新しいバージョンは 30 件正解でした。根拠不足の 10 件では、前のバージョンは 9 件、新しいバージョンは 6 件正解でした。運用条件は根拠不足の正解が 8 件以上です。どの判断が妥当ですか。
 <!-- kind: single; skills: claude-evals -->
 
-- A. 全体の正解数が同じなので新版をそのまま採用する
+- A. 全体の正解数が同じなので新しいバージョンをそのまま採用する
 - B. 通常の正解率が上がったので根拠不足の例を評価から外す
 - C. 採用を保留し、根拠不足で外した例を調べる
 - D. 評価セット全体で正解数の減少がなければ配備し、根拠不足の 10 件に限っては配備後に追加評価する
@@ -421,7 +421,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — どちらも全体では 36/40 です。ただし新版は根拠不足の群で 6/10 に落ち、採用条件に届きません。該当する入力の出力を見比べると、直すべき失敗を絞れます。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-1・7-1-3・Define success criteria and build evaluations）
+**C** — どちらも全体では 36/40 です。ただし新しいバージョンは根拠不足の群で 6/10 に落ち、採用条件に届きません。該当する入力の出力を見比べると、直すべき失敗を絞れます。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-1・7-1-3・Define success criteria and build evaluations）
 
 </details>
 
@@ -620,7 +620,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 </details>
 
-### Q42. コードを整形するフックが作者の端末だけで動きます。チームの全員が同じリポジトリを取得して使う前提で、版管理する場所を選んでください。
+### Q42. コードを整形するフックが作者の端末だけで動きます。チームの全員が同じリポジトリを取得して使う前提で、バージョン管理する場所を選んでください。
 <!-- kind: single; skills: claude-code-config -->
 
 - A. 各人のホームディレクトリの .claude/settings.json
@@ -631,7 +631,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 個人設定やローカル用の上書きでは、チーム全員が同じ定義を取得できません。共有するフックとその実装を一緒に版管理します。（範囲 D3 Claude Code。復習 6-1-4・Settings files and precedence / Automate actions with hooks）
+**B** — 個人設定やローカル用の上書きでは、チーム全員が同じ定義を取得できません。共有するフックとその実装を一緒にバージョン管理します。（範囲 D3 Claude Code。復習 6-1-4・Settings files and precedence / Automate actions with hooks）
 
 </details>
 
@@ -901,7 +901,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — プラグインはスキルやフック、MCP サーバーの定義をまとめて配れます。どの版を使っているかを記録すると、複数のリポジトリで更新を追えます。（範囲 D3 Claude Code。復習 8-1（まとめ）・Plugins overview）
+**C** — プラグインはスキルやフック、MCP サーバーの定義をまとめて配れます。どのバージョンを使っているかを記録すると、複数のリポジトリで更新を追えます。（範囲 D3 Claude Code。復習 8-1（まとめ）・Plugins overview）
 
 </details>
 
@@ -935,18 +935,18 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 </details>
 
-### Q63. 規程の照会で、回答には根拠の文と節番号を付けています。点検すると、引用文は正確でも失効した旧版でした。次に加える確認はどれですか。
+### Q63. 規程の照会で、回答には根拠の文と節番号を付けています。点検すると、引用文は正確でも失効した前のバージョンでした。次に加える確認はどれですか。
 <!-- kind: single; skills: claude-grounding -->
 
 - A. 引用を 1 文から 3 文に増やす
-- B. 依頼の対象日と施行日・失効日を照合し、有効な版で裏付けられなければ案内を保留する
+- B. 依頼の対象日と施行日・失効日を照合し、有効なバージョンで裏付けられなければ案内を保留する
 - C. 引用の確信度をモデルに数字で書かせ、その数字だけを採用条件にする
 - D. 別モデルが引用と回答の一致を認めるかを調べる
 
 <details>
 <summary>解答</summary>
 
-**B** — 実在する引用でも、時点が合わなければ根拠になりません。日付や版を記録すると、どの規程を適用したか後から確認できます。（範囲 D7 Security and Safety。復習 3-3-1・3-3-2・Reduce hallucinations）
+**B** — 実在する引用でも、時点が合わなければ根拠になりません。日付やバージョンを記録すると、どの規程を適用したか後から確認できます。（範囲 D7 Security and Safety。復習 3-3-1・3-3-2・Reduce hallucinations）
 
 </details>
 
@@ -955,8 +955,8 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 - A. 結論の多数決ができるよう、賛成か反対だけ返す
 - B. 全員の作業ログを連結し、結論は最も長いログから選ぶ
-- C. 各結論に資料名・版・該当箇所と未確認事項を添え、親が矛盾する根拠を突き合わせる
-- D. 全担当に要約の長さだけをそろえてもらい、根拠の版を突き合わせる作業は各担当の内部に任せる
+- C. 各結論に資料名・バージョン・該当箇所と未確認事項を添え、親が矛盾する根拠を突き合わせる
+- D. 全担当に要約の長さだけをそろえてもらい、根拠のバージョンを突き合わせる作業は各担当の内部に任せる
 
 <details>
 <summary>解答</summary>
@@ -980,13 +980,13 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 </details>
 
-### Q66. 要約の不具合を調べています。旧版からプロンプト、モデル、検索条件を同時に変えた後、正解数が減りました。どの変更が効いたかを切り分ける次の実験はどれですか。
+### Q66. 要約の不具合を調べています。前のバージョンからプロンプト、モデル、検索条件を同時に変えた後、正解数が減りました。どの変更が効いたかを切り分ける次の実験はどれですか。
 <!-- kind: single; skills: claude-evals -->
 
-- A. 新版を使って新しい入力だけを増やし、正解数の合計を旧版と比べる
-- B. 同じ入力で旧版を基準に 1 か所ずつ変えて比べる
+- A. 新しいバージョンを使って新しい入力だけを増やし、正解数の合計を前のバージョンと比べる
+- B. 同じ入力で前のバージョンを基準に 1 か所ずつ変えて比べる
 - C. 失敗例を除外してから 3 つの変更を同時にやり直す
-- D. 同じモデルでプロンプトと検索条件をまとめて前の版に戻し、改善すれば片方だけが原因だったと結論づける
+- D. 同じモデルでプロンプトと検索条件をまとめて前のバージョンに戻し、改善すれば片方だけが原因だったと結論づける
 
 <details>
 <summary>解答</summary>
@@ -995,13 +995,13 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 </details>
 
-### Q67. 回答用のコンテキストに、同じ規程の古い下書きが 6 件と承認済みの現行版 1 件を入れています。モデルは古い案を選びがちです。先に変えるべき点はどれですか。
+### Q67. 回答用のコンテキストに、同じ規程の古い下書きが 6 件と承認済みの現行のバージョン 1 件を入れています。モデルは古い案を選びがちです。先に変えるべき点はどれですか。
 <!-- kind: single; skills: claude-context-management -->
 
 - A. すべての下書きを残し、読み飛ばさないようそれぞれ 2 回載せる
 - B. 出力の上限を増やし、全資料を詳しく比較してもらう
-- C. 対象日と承認状態で根拠にできる資料を絞り、版と出所を添えて渡す
-- D. 版の日付を外して 7 件を短い一覧に圧縮し、同じ結論を書いている資料の多さを現行版の判定に使う
+- C. 対象日と承認状態で根拠にできる資料を絞り、バージョンと出所を添えて渡す
+- D. バージョンの日付を外して 7 件を短い一覧に圧縮し、同じ結論を書いている資料の多さを現行のバージョンの判定に使う
 
 <details>
 <summary>解答</summary>
@@ -1045,7 +1045,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 
 - A. 担当者の個人用メモに書き、時々チャットに貼る
 - B. 毎回のツール実行を止めるフックに、命名規則をコメントとして書く
-- C. チームの CLAUDE.md に書き、版管理する
+- C. チームの CLAUDE.md に書き、バージョン管理する
 - D. 個人用設定に同じ規則を貼り付け、誰かが命名規則を更新したときは各自が次回の作業時に個別に更新する
 
 <details>

@@ -25,6 +25,7 @@ import {
   problemTaskOverviewTasks,
 } from "../lib/lesson-progress-write.js";
 import { loadSkillMapSource } from "../lib/skill-map-data.js";
+import { hasOnlyManualTaskPass } from "../lib/task-pass-source.js";
 import { evaluateSkillMapFor } from "./skill-map.js";
 
 export const groupsRoute = new Hono<{ Bindings: Env }>();
@@ -65,6 +66,8 @@ groupsRoute.get("/api/groups/mine", async (c) => {
   });
 });
 
+type PeerRecent = GroupPeerProgress["members"][number]["recent"];
+
 interface PeerProgressRow {
   groupId: string;
   groupName: string;
@@ -76,12 +79,18 @@ interface PeerProgressRow {
   lessonsDone: number;
   tasksTotal: number;
   tasksPassed: number;
-  cleared: 0 | 1;
+  completedAt: number | null;
+  shareActivity: 0 | 1;
+  sharesRecent: 0 | 1;
+  recentLessons: number;
+  recentProblems: number;
+  recentTasks: number;
   enrolled: 0 | 1;
 }
 
 interface StageActivity {
   percent: number;
+  percentDayAgo: number;
   cleared: boolean;
   started: boolean;
 }
@@ -116,7 +125,13 @@ function orderVisibleStages(stages: SkillMapStage[]): { id: string; title: strin
 }
 
 /** 問題のレッスンは提出が正本。所属と公開ステージの範囲は呼び出し側の行に残っている。 */
-async function addCompletedProblemLessons(db: Db, rows: PeerProgressRow[]): Promise<void> {
+async function addCompletedProblemLessons(
+  db: Db,
+  rows: PeerProgressRow[],
+  visibleIds: ReadonlySet<string>,
+  dayAgo: number,
+  now: number,
+): Promise<void> {
   const peerIds = [...new Set(rows.map((row) => row.profileId))];
   const stageIds = [...new Set(rows.flatMap((row) => (row.stageId === null ? [] : [row.stageId])))];
   if (peerIds.length === 0 || stageIds.length === 0) return;
@@ -131,6 +146,10 @@ async function addCompletedProblemLessons(db: Db, rows: PeerProgressRow[]): Prom
   const stageByLesson = new Map(problemLessons.map((lesson) => [lesson.lessonId, lesson.stageId]));
   const lessonIds = [...stageByLesson.keys()];
   const done = new Map<string, Set<string>>();
+  const recent = new Map<string, Set<string>>();
+  const sharingPeerIds = new Set(
+    rows.filter((row) => row.sharesRecent).map((row) => row.profileId),
+  );
   for (const ids of chunk(peerIds, D1_MAX_BOUND_PARAMS - 10)) {
     for (const step of await loadCompletedProblemSteps(db, ids, lessonIds)) {
       const stageId = stageByLesson.get(step.lessonId);
@@ -139,11 +158,24 @@ async function addCompletedProblemLessons(db: Db, rows: PeerProgressRow[]): Prom
       const lessons = done.get(key) ?? new Set<string>();
       lessons.add(step.lessonId);
       done.set(key, lessons);
+      if (
+        visibleIds.has(stageId) &&
+        sharingPeerIds.has(step.userId) &&
+        step.source !== "manual" &&
+        step.firstPassedAt >= dayAgo &&
+        step.firstPassedAt <= now
+      ) {
+        const recentLessons = recent.get(key) ?? new Set<string>();
+        recentLessons.add(step.lessonId);
+        recent.set(key, recentLessons);
+      }
     }
   }
   for (const row of rows) {
     if (row.stageId === null) continue;
-    row.lessonsDone += done.get(`${row.profileId}\0${row.stageId}`)?.size ?? 0;
+    const key = `${row.profileId}\0${row.stageId}`;
+    row.lessonsDone += done.get(key)?.size ?? 0;
+    row.recentProblems = recent.get(key)?.size ?? 0;
   }
 }
 
@@ -152,12 +184,19 @@ function buildPeerProgress(
   callerId: string,
   visible: { id: string; title: string }[],
   hiddenIds: ReadonlySet<string>,
+  dayAgo: number,
 ): GroupPeerProgress {
   const first = rows[0];
   if (!first) throw new ApiError("Not found", 404);
   const members = new Map<
     string,
-    { name: string; avatarUrl: string | null; isMe: boolean; activity: Map<string, StageActivity> }
+    {
+      name: string;
+      avatarUrl: string | null;
+      isMe: boolean;
+      recent: PeerRecent;
+      activity: Map<string, StageActivity>;
+    }
   >();
   for (const row of rows) {
     let member = members.get(row.profileId);
@@ -166,14 +205,29 @@ function buildPeerProgress(
         name: row.peerName,
         avatarUrl: googleAvatarUrl(row.avatarUrl),
         isMe: row.profileId === callerId,
+        recent: row.sharesRecent ? { lessons: 0, problems: 0, tasks: 0 } : null,
         activity: new Map(),
       };
       members.set(row.profileId, member);
     }
     if (row.stageId === null) continue;
-    const cleared = row.cleared === 1;
+    const cleared = row.completedAt !== null;
+    const percent = stageProgressPercent({ ...row, completed: cleared });
+    let percentDayAgo = percent;
+    if (member.recent && !hiddenIds.has(row.stageId)) {
+      member.recent.lessons += row.recentLessons;
+      member.recent.problems += row.recentProblems;
+      member.recent.tasks += row.recentTasks;
+      percentDayAgo = stageProgressPercent({
+        ...row,
+        completed: row.completedAt !== null && row.completedAt < dayAgo,
+        lessonsDone: Math.max(0, row.lessonsDone - row.recentLessons - row.recentProblems),
+        tasksPassed: Math.max(0, row.tasksPassed - row.recentTasks),
+      });
+    }
     member.activity.set(row.stageId, {
-      percent: stageProgressPercent({ ...row, completed: cleared }),
+      percent,
+      percentDayAgo,
       cleared,
       started: row.enrolled === 1 || row.lessonsDone > 0 || row.tasksPassed > 0,
     });
@@ -181,17 +235,20 @@ function buildPeerProgress(
   return {
     group: { id: first.groupId, name: first.groupName },
     hasHiddenStages: hiddenIds.size > 0,
+    showsRecent: first.shareActivity === 1,
     stages: visible,
     members: [...members.values()].map((member) => ({
       name: member.name,
       avatarUrl: member.avatarUrl,
       isMe: member.isMe,
+      recent: member.recent,
       ahead: !member.isMe && [...hiddenIds].some((id) => member.activity.get(id)?.started === true),
       stages: visible.map((stage) => {
         const activity = member.activity.get(stage.id);
         return {
           id: stage.id,
           percent: activity?.percent ?? 0,
+          percentDayAgo: activity?.percentDayAgo ?? 0,
           cleared: activity?.cleared ?? false,
         };
       }),
@@ -200,19 +257,27 @@ function buildPeerProgress(
 }
 
 groupsRoute.get("/api/groups/:id/peers", async (c) => {
+  const now = Date.now();
+  const dayAgo = now - 24 * 60 * 60 * 1000;
   const { caller, db } = await getCaller(c);
   if (caller.role !== "student") throw new ApiError("権限がありません", 403);
+
+  const source = await loadSkillMapSource(db, caller);
+  const evaluated = evaluateSkillMapFor(source);
+  const visibleCandidates = source.stages.filter((stage) => peerStageVisible(stage, evaluated));
+  const countsAsTaskActivity = sql`not ${hasOnlyManualTaskPass(sql`tp.user_id`, sql`tp.task_id`)}`;
 
   // 公開・所属の確認と進捗の読み取りを同じ文にまとめる。
   // CMS のステージ詳細と同じく、対象セクション内の全レッスンを数える。
   // 課題は taskCountsForUser と同じ有効な通常課題・合格状態を数える。
   const rows = await db.all<PeerProgressRow>(sql`
     with shared_group as (
-      select g.id, g.name from groups g
+      select g.id, g.name, g.share_activity from groups g
       join group_members mine on mine.group_id = g.id
       where g.id = ${c.req.param("id")} and g.share_progress = 1 and mine.profile_id = ${caller.id}
     ), peers as (
-      select p.id, coalesce(m.peer_name, p.display_name) name, p.avatar_url
+      select p.id, coalesce(m.peer_name, p.display_name) name, p.avatar_url,
+        g.share_activity = 1 and (p.id = ${caller.id} or p.hide_group_activity = 0) shares_recent
       from shared_group g
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
@@ -224,6 +289,10 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       join group_stages gs on gs.group_id = g.id
       join stages s on s.id = gs.stage_id
       where s.status = 'published'
+    ), recent_stages as (
+      select value id from json_each(${JSON.stringify(visibleCandidates.map((stage) => stage.id))})
+    ), recent_window as (
+      select ${dayAgo} start, ${now} end
     ), stage_lessons as (
       select l.id, u.stage_id from published_stages s
       join sections u on u.stage_id = s.id
@@ -238,30 +307,47 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
     ), task_totals as (
       select stage_id, count(*) total from stage_tasks group by stage_id
     ), completed_lessons as (
-      select p.id profile_id, l.stage_id, l.id lesson_id from peers p
+      select p.id profile_id, l.stage_id, l.id lesson_id, lp.completed_at from peers p
       join lesson_progress lp on lp.user_id = p.id and lp.completed = 1
       join stage_lessons l on l.id = lp.lesson_id
       join lessons lesson on lesson.id = l.id and lesson.problem_id is null
       where not ${isProblemTaskOverviewLesson(sql`l.id`)}
-      union
-      select p.id, l.stage_id, l.id from peers p
+      union all
+      select p.id, l.stage_id, l.id,
+        case when count(*) filter (where tp.passed_at is null and ${countsAsTaskActivity}) = 0
+          then min(tp.passed_at) filter (where ${countsAsTaskActivity}) end
+      from peers p
       join task_progress tp on tp.user_id = p.id and tp.status in ('passed', 'ai-passed')
       join (${problemTaskOverviewTasks}) t on t.id = tp.task_id
       join stage_lessons l on l.id = t.lesson_id
+      group by p.id, l.stage_id, l.id
     ), lesson_counts as (
-      select profile_id, stage_id, count(*) done from completed_lessons
-      group by profile_id, stage_id
+      select l.profile_id, l.stage_id, count(*) done,
+        sum(case when p.shares_recent and rs.id is not null
+          and l.completed_at between rw.start and rw.end then 1 else 0 end) recent
+      from completed_lessons l
+      join peers p on p.id = l.profile_id
+      left join recent_stages rs on rs.id = l.stage_id
+      cross join recent_window rw
+      group by l.profile_id, l.stage_id
     ), task_counts as (
-      select p.id profile_id, t.stage_id, count(*) passed from peers p
+      select p.id profile_id, t.stage_id, count(*) passed,
+        sum(case when p.shares_recent and rs.id is not null
+          and tp.passed_at between rw.start and rw.end
+          and ${countsAsTaskActivity} then 1 else 0 end) recent
+      from peers p
       join task_progress tp on tp.user_id = p.id and tp.status in ('passed', 'ai-passed')
       join stage_tasks t on t.id = tp.task_id
+      left join recent_stages rs on rs.id = t.stage_id
+      cross join recent_window rw
       group by p.id, t.stage_id
     )
     select g.id groupId, g.name groupName, p.id profileId, p.name peerName,
       p.avatar_url avatarUrl, s.id stageId,
       coalesce(lt.total, 0) lessonsTotal, coalesce(lc.done, 0) lessonsDone,
       coalesce(tt.total, 0) tasksTotal, coalesce(tc.passed, 0) tasksPassed,
-      e.completed_at is not null cleared,
+      e.completed_at completedAt, g.share_activity shareActivity, p.shares_recent sharesRecent,
+      coalesce(lc.recent, 0) recentLessons, coalesce(tc.recent, 0) recentTasks, 0 recentProblems,
       e.id is not null enrolled
     from shared_group g cross join peers p
     left join published_stages s on true
@@ -274,20 +360,14 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
   `);
   const first = rows[0];
   if (!first) throw new ApiError("Not found", 404);
-  await addCompletedProblemLessons(db, rows);
-
   const publishedIds = new Set(rows.flatMap((row) => (row.stageId === null ? [] : [row.stageId])));
-  const source = await loadSkillMapSource(db, caller);
-  const evaluated = evaluateSkillMapFor(source);
-  const byId = new Map(source.stages.map((stage) => [stage.id, stage]));
-  const visibleStages = [...publishedIds].flatMap((id) => {
-    const stage = byId.get(id);
-    return stage !== undefined && peerStageVisible(stage, evaluated) ? [stage] : [];
-  });
-  const visible = orderVisibleStages(visibleStages);
+  const visible = orderVisibleStages(
+    visibleCandidates.filter((stage) => publishedIds.has(stage.id)),
+  );
   const visibleIds = new Set(visible.map((stage) => stage.id));
   const hiddenIds = new Set([...publishedIds].filter((id) => !visibleIds.has(id)));
-  return c.json(buildPeerProgress(rows, caller.id, visible, hiddenIds) satisfies GroupPeerProgress);
+  await addCompletedProblemLessons(db, rows, visibleIds, dayAgo, now);
+  return c.json(buildPeerProgress(rows, caller.id, visible, hiddenIds, dayAgo));
 });
 
 groupsRoute.get("/api/groups/:id/weekly-goal", async (c) => {

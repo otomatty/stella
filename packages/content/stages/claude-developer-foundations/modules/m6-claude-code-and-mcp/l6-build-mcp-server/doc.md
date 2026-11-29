@@ -73,6 +73,6 @@ Agent SDK は対話での OAuth を行いません。アプリが取得したト
 - [手元での送受信](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio) と [HTTP での送受信](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) — 通信とログの経路（英語）
 - [接続を登録して使う手順](https://code.claude.com/docs/en/mcp) — 登録範囲、リソースの参照、プロンプトの選び方（英語）
 - [HTTP の認可の手順](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) — トークンの取得と検査（英語）
-- [通信の版による違い](https://modelcontextprotocol.io/specification/2026-07-28/changelog) — 2025-11-25 までの版は接続時に初期化して機能を伝え合います。2026-07-28 版は通信の状態を各リクエストの間で持たず、初期化の手順を廃止しています（英語）。
+- [通信のバージョンによる違い](https://modelcontextprotocol.io/specification/2026-07-28/changelog) — 2025-11-25 までのバージョンは接続時に初期化して機能を伝え合います。バージョン 2026-07-28は通信の状態を各リクエストの間で持たず、初期化の手順を廃止しています（英語）。
 
 知識問題で、使い始める人・つなぐ場所・トークンのあて先から、サーバーの実装を選びます。
