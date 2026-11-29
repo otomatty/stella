@@ -6,6 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 # saedgewell@gmail.com's Account
 account_id = "175c04a4465bcc9815b21176a852f0c0"
 
+# D1 へのクエリが多いため、Worker を D1 の近くで動かす。
+[placement]
+mode = "smart"
+
 [vars]
 ANTHROPIC_MODEL = "claude-sonnet-4-6"
 # 一次レビューの接続先。OpenAI では AI_REVIEW_MODEL も明示し、OPENAI_API_KEY を Secret に置く。

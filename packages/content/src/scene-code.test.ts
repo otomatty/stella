@@ -73,12 +73,12 @@ describe("コードの状態とコマ", () => {
       state = codeSceneState(scene);
     const at = (i: number, elapsed: number) =>
       codeFrame(scene, state, timing, timing.beats[i].start + elapsed);
-    expect(at(1, 1).lines[0].dim).toBe(true);
+    expect(at(1, 1).lines[0].opacity).toBe(0.38);
     expect(at(1, 1).part).toEqual({ line: 1, text: "=" });
     expect(at(2, 0).resultProgress).toBe(0);
     expect(at(2, 0).calc?.expr).toBe("1200 + 500");
     expect(at(2, 1.2).resultProgress).toBe(1);
-    expect(at(2, 1.2).lines.every((l) => !l.dim)).toBe(true);
+    expect(at(2, 1.2).lines.every((l) => l.opacity === 1)).toBe(true);
     expect(at(3, 0.1).oldValues.price).toBe("1200");
     expect(at(3, 1).values.price).toBe("980");
     expect(at(0, 0).values.total).toBeUndefined();
@@ -90,6 +90,43 @@ describe("コードの状態とコマ", () => {
       beats: [{ say: "結果を見ます。", row: [0] }],
     };
     expect(codeSceneState(scene).end.rows).toEqual([0]);
+  });
+  it("注目行の切り替えと解除を文の開始から0.3秒でフェードする", () => {
+    const scene: CodeScene = {
+      ...sample(),
+      show: true,
+      beats: [
+        { say: "価格を見ます。", focus: [1] },
+        { say: "合計を見ます。", focus: [3] },
+        { say: "同じ行を見ます。", focus: [3] },
+        { say: "全体に戻ります。" },
+      ],
+    };
+    const original = structuredClone(scene);
+    const state = codeSceneState(scene);
+    const timing = sceneTimelines([scene], [[2, 2, 2, 2]])[0];
+    const at = (index: number, elapsed: number) =>
+      codeFrame(scene, state, timing, timing.beats[index].start + elapsed).lines.map(
+        (line) => line.opacity,
+      );
+    expect(at(0, -0.1)).toEqual([1, 1, 1, 1]);
+    expect(at(0, 0)).toEqual([1, 1, 1, 1]);
+    expect(at(0, 0.001)[0]).toBeGreaterThan(0.99);
+    expect(at(0, 0.001)[0]).toBeLessThan(1);
+    expect(at(0, 0.15)[0]).toBeCloseTo(1 + (0.38 - 1) * 0.875);
+    expect(at(0, 0.3)).toEqual([0.38, 1, 0.38, 0.38]);
+    expect(at(1, 0)).toEqual([0.38, 1, 0.38, 0.38]);
+    expect(at(1, 0.001)[3]).toBeGreaterThan(0.38);
+    expect(at(1, 0.001)[3]).toBeLessThan(0.39);
+    expect(at(1, 0.3)).toEqual([0.38, 0.38, 0.38, 1]);
+    for (const elapsed of [0, 0.001, 0.15, 0.3, 1])
+      expect(at(2, elapsed)).toEqual([0.38, 0.38, 0.38, 1]);
+    expect(at(3, 0)).toEqual([0.38, 0.38, 0.38, 1]);
+    expect(at(3, 0.001)[0]).toBeLessThan(0.39);
+    expect(at(3, 0.3)).toEqual([1, 1, 1, 1]);
+    // 後ろを描いたあとも、同じ時刻なら同じ値を返す。
+    expect(at(0, 0.15)[0]).toBeCloseTo(1 + (0.38 - 1) * 0.875);
+    expect(scene).toEqual(original);
   });
   it("全角換算はUnicode文字単位で数える", () => {
     expect(codeLineWidth("abcあ😀")).toBe(3.5);

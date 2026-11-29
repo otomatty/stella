@@ -1,9 +1,77 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u03-destructuring-spread@4",
-  "contentHash": "63189c8b3fda43fe0319e79e8c87006a6f1c298acefe76a5f169b75862563fa0",
+  "unitId": "devlab-ts-ch02/u03-destructuring-spread@5",
+  "contentHash": "dfa64a7f8e0c1adc115a7641542a34943653e230d903fd5a51f6d9bfa39d3c7b",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-destructuring-spread/t1-object-destructuring/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"
+      ],
+      "usedFor": "「プロパティを変数に取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructuring-spread/t2-object-spread/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"],
+      "usedFor": "「一部だけ変えたコピーを作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructuring-spread/t3-spread-order/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"],
+      "usedFor": "「後ろに書いたものが優先される」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructuring-spread/t4-parameter-destructuring/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-destructuring-assignment-parameters"],
+      "usedFor": "「引数の位置で取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructuring-spread/t5-rename/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"
+      ],
+      "usedFor": "「取り出すときに名前を付け替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructuring-spread/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+      ],
+      "usedFor": "分割代入、スプレッド構文と上書きの順番、分割代入引数、変数名の付け替えの背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructuring-spread/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+      ],
+      "usedFor": "分割代入、スプレッド構文と上書きの順番、分割代入引数、変数名の付け替えを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",

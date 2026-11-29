@@ -1,9 +1,162 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u08-index-signatures@4",
-  "contentHash": "e130a8c01a73d1b82b57e9ee6d3a5c671ef0552a0dbce963ee812290b00da46a",
+  "unitId": "devlab-ts-ch02/u08-index-signatures@5",
+  "contentHash": "5176e6460d0e87b6f52f1d3dcb91ea79e2d22bfa544feefb8b02241444b19a92",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-index-signature/t1-index-signature/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "「キーを決めずに値を持つ型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-index-signature/t2-read-by-key/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "「変数のキーで値を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-index-signature/t3-computed-key/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "「変数をキーにしてプロパティを書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-index-signature/doc.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "インデックスシグネチャ、変数のキーでの読み取り、角かっこのキーの背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-index-signature/knowledge.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "インデックスシグネチャ、変数のキーでの読み取り、角かっこのキーを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/t1-object-keys/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
+      "usedFor": "「キーの一覧を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/t2-object-values/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
+      "usedFor": "「値の一覧を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/t3-write-by-key/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "「空のオブジェクトに書き足す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/t4-object-entries/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
+      "usedFor": "「キーと値を組で取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/t5-declare-later/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
+      "usedFor": "「あとで入れる変数に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-object-index-signature"
+      ],
+      "usedFor": "キー・値・組の取り出し、空のオブジェクトへの代入、あとで値を入れる変数の背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-keys-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-object-index-signature"
+      ],
+      "usedFor": "キー・値・組の取り出し、空のオブジェクトへの代入、あとで値を入れる変数を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-group-and-format/t1-array-values/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
+      "usedFor": "「値に配列を持たせる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-group-and-format/t2-entries-to-text/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-functions-arrow-functions"
+      ],
+      "usedFor": "「組を文字列にしてつなぐ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-group-and-format/t3-arrow-block/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-arrow-functions"],
+      "usedFor": "「アロー関数の中で場合を分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-group-and-format/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-functions-arrow-functions"
+      ],
+      "usedFor": "配列を値に持つ型、組の文字列化、アロー関数の本体の背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-group-and-format/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-functions-arrow-functions"
+      ],
+      "usedFor": "配列を値に持つ型、組の文字列化、アロー関数の本体を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q08/README.md",
       "environmentRef": "ts-test-02@1",
