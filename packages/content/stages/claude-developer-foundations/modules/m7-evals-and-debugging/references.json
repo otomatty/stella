@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "claude-developer-foundations/m7-evals-and-debugging@2",
+  "contentHash": "aaf308bf85a19d5d9199b00b0114dd2714c48e35894999148122747f53d04898",
+  "environmentRef": "node-test-01@1",
+  "uses": [
+    {
+      "contentId": "l1-build-evals/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-docs-choosing-start-20261031",
+        "SRC-claude-docs-eval-grading-20261031",
+        "SRC-anthropic-agent-evals-20261118"
+      ],
+      "usedFor": "レッスン7-1のまとめ。成功の基準を先に決める・評価のセットを作る・同じ評価で比べる・採点器の見逃しを調べるの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-build-evals/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-docs-eval-grading-20261031",
+        "SRC-anthropic-agent-evals-20261118",
+        "SRC-claude-docs-choosing-start-20261031"
+      ],
+      "usedFor": "レッスン7-1の知識問題。成功の基準を先に決める・同じ評価で比べる・採点器の見逃しを調べる・評価のセットを作るを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-improve-with-evals/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-best-practices-extension-20261126",
+        "SRC-claude-code-memory-rules-20261126"
+      ],
+      "usedFor": "レッスン7-2のまとめ。プロンプトを版で管理するの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-improve-with-evals/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-code-memory-load-20261126"],
+      "usedFor": "レッスン7-2の知識問題。プロンプトを版で管理するを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-stop-vs-errors-20261031",
+        "SRC-claude-docs-errors-20261031",
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-hallucinations-20261031",
+        "SRC-claude-docs-prompt-tool-usage-20261126",
+        "SRC-claude-docs-compaction-on-demand-20261126",
+        "SRC-claude-docs-context-editing-20261126",
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-output-consistency-20261126",
+        "SRC-anthropic-agent-evals-20261118",
+        "SRC-claude-docs-refusal-manual-retry-20261126",
+        "SRC-claude-docs-refusals-20261031"
+      ],
+      "usedFor": "レッスン7-3のまとめ。どの層の失敗かを分ける・提案で終わってしまう・前の指示を忘れる・形が崩れてくる・原因のある場所を直すの説明と事例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-stop-vs-errors-20261031",
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-prompt-tool-usage-20261126",
+        "SRC-claude-docs-compaction-on-demand-20261126",
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-anthropic-agent-evals-20261118",
+        "SRC-claude-docs-refusal-manual-retry-20261126"
+      ],
+      "usedFor": "レッスン7-3の知識問題。どの層の失敗かを分ける・提案で終わってしまう・前の指示を忘れる・形が崩れてくる・原因のある場所を直すを確かめる既存の自作問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-build-evals/t1-success-criteria/slides.md",
+      "sourceRefs": ["SRC-claude-docs-evals-20261031"],
+      "usedFor": "作る前に具体的で測れる成功の基準を決めること、よい基準の 4 つの条件、安全性を数で表す例",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-build-evals/t2-evaluate/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-choosing-start-20261031",
+        "SRC-claude-docs-choosing-model-20261031"
+      ],
+      "usedFor": "自分の用途の評価のセットを作ることを最も大切な手順とし、実際のプロンプトとデータで正しさ・質・例外的な入力の扱いと費用を比べること。性能がモデルの解ける課題の難しさを表すことの説明。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-build-evals/t3-compare-evals/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-docs-eval-grading-20261031",
+        "SRC-anthropic-agent-evals-20261118"
+      ],
+      "usedFor": "同じ評価セットで変更前後を比べる手順と、人が付けた判定の使い方",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-build-evals/t4-calibrate-judge/slides.md",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "sourceRefs": ["SRC-anthropic-agent-evals-20261118"],
+      "usedFor": "人と採点器で合格件数が一致したときも、回答単位で誤合格を見分ける手順",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-improve-with-evals/t2-version-prompts/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-best-practices-extension-20261126"
+      ],
+      "usedFor": "指示と設定を版で追い、同じ評価で比較する運用の組み立て",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/t1-which-layer/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-stop-vs-errors-20261031",
+        "SRC-claude-docs-errors-20261031",
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-hallucinations-20261031"
+      ],
+      "usedFor": "HTTP エラーと終了理由の区別",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/t2-under-acting/slides.md",
+      "sourceRefs": ["SRC-claude-docs-prompt-tool-usage-20261126"],
+      "usedFor": "操作を明示する依頼",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/t3-context-loss/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-compaction-on-demand-20261126",
+        "SRC-claude-docs-context-editing-20261126"
+      ],
+      "usedFor": "圧縮後に残す履歴",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/t4-format-drift/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-output-consistency-20261126"
+      ],
+      "usedFor": "出力形式の指定",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-failure-modes/t5-fix-the-cause/slides.md",
+      "sourceRefs": ["SRC-claude-docs-stop-reasons-20261031", "SRC-anthropic-agent-evals-20261118"],
+      "usedFor": "終了理由と実行結果の診断",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q01-eval-compare/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-docs-eval-grading-20261031"],
+      "usedFor": "教材独自の課題。評価のケースをすべて回してコードで採点し合格率を出し、同じセットの前後を比べて悪化したケースと直ったケースを返す関数の受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q02-calibrate-judge/README.md",
+      "environmentRef": "node-test-02@1",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "sourceRefs": ["SRC-anthropic-agent-evals-20261118", "SRC-claude-docs-eval-grading-20261031"],
+      "usedFor": "照合と採用基準、独立した事例で採点器を再評価する課題の受入条件",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q03-triage-failures/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": [
+        "SRC-claude-docs-errors-20261031",
+        "SRC-claude-docs-stop-vs-errors-20261031",
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-structured-outputs-20261031"
+      ],
+      "usedFor": "教材独自の課題。HTTP ステータス、停止理由、応答の中身の順に失敗の層と次の操作を返す関数の受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

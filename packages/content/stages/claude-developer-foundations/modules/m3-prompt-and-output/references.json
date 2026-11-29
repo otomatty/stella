@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "claude-developer-foundations/m3-prompt-and-output@2",
+  "contentHash": "4247d88944438dc5418a1d8cc6e29d1695c72eab9dded882c94dca14ab787f1d",
+  "environmentRef": "node-test-01@1",
+  "uses": [
+    {
+      "contentId": "l1-prompting/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-hallucinations-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
+      ],
+      "usedFor": "レッスン3-1の4トピック（具体的に頼む・例で形を伝える・タグで区切る・長い資料は先に置く）の読み物",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-prompting/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-hallucinations-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
+      ],
+      "usedFor": "プロンプトを確かめる教材独自の知識問題7問の正答と解説",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-prompting/t1-be-specific/slides.md",
+      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
+      "usedFor": "出力の形と条件を具体的に書き、理由を添えると広げて当てはめること、事情を知らない同僚に見せて確かめること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-prompting/t2-examples/slides.md",
+      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
+      "usedFor": "few-shot の例を、実際の用途に近く種類の違う 3〜5 個にし、タグで包んで指示と区別すること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-prompting/t3-xml-tags/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-anthropic-context-engineering-20261031"
+      ],
+      "usedFor": "指示・資料・例を XML のタグで包んで区切ること、タグの名前をそろえ入れ子にすること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l1-prompting/t4-long-documents/slides.md",
+      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
+      "usedFor": "長い資料を先頭に置き質問を最後に書くと答えの質が上がること、document・source のタグと、引用させてから答えさせる方法",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l2-output-format/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
+      ],
+      "usedFor": "レッスン3-2の3トピック（決まった形の JSON・止まった理由を先に見る・してほしい形で頼む）の読み物",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-output-format/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
+      ],
+      "usedFor": "出力の形を確かめる教材独自の知識問題6問の正答と解説",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-output-format/t1-structured-outputs/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-effort-set-20261031"
+      ],
+      "usedFor": "構造化出力で output_config.format に JSON スキーマを渡すこと、JSON が text ブロックで返ること、additionalProperties: false と使えない制限",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-output-format/t2-check-before-parse/slides.md",
+      "sourceRefs": ["SRC-claude-docs-structured-considerations-20261031"],
+      "usedFor": "refusal と max_tokens で止まった応答はスキーマどおりとは限らないので、stop_reason を確かめてから読むこと",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l2-output-format/t3-say-what-to-do/slides.md",
+      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
+      "usedFor": "出力の書き方は禁止ではなくしてほしい形で指示すること、タグで包ませること、プロンプトの書き方を出力に似せること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l3-grounded-answers/doc.md",
+      "sourceRefs": [
+        "SRC-claude-docs-hallucinations-20261031",
+        "SRC-claude-docs-hallucination-advanced-20261031",
+        "SRC-claude-docs-citations-20261126",
+        "SRC-claude-docs-search-results-20261126",
+        "SRC-claude-docs-structured-combined-20261031",
+        "SRC-claude-contextual-retrieval-20261126",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-embeddings-20261126"
+      ],
+      "usedFor": "レッスン3-3の5トピック（分からないと言わせる・引用から答えさせる・出典を付けて返す・引用のない主張を外す・全部入れるか、探して入れるか）の読み物",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-grounded-answers/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-hallucinations-20261031",
+        "SRC-claude-docs-hallucination-advanced-20261031",
+        "SRC-claude-docs-citations-20261126",
+        "SRC-claude-docs-search-results-20261126",
+        "SRC-claude-docs-structured-combined-20261031",
+        "SRC-claude-contextual-retrieval-20261126",
+        "SRC-anthropic-context-engineering-20261031"
+      ],
+      "usedFor": "資料に基づいて答えるを確かめる教材独自の知識問題10問の正答と解説",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-grounded-answers/t1-allow-unknown/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-hallucinations-20261031",
+        "SRC-claude-docs-hallucination-advanced-20261031"
+      ],
+      "usedFor": "ハルシネーション、分からないと答えてよいと許すこと、渡した資料の情報だけを使わせること、なくなりはしないので人が確かめること",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l3-grounded-answers/t2-quote-first/slides.md",
+      "sourceRefs": ["SRC-claude-docs-hallucinations-20261031"],
+      "usedFor": "長い資料では先に一字一句の引用を抜き出させて答えさせること、主張ごとの根拠の引用と見つからない主張の取り下げ",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "approved"
+    },
+    {
+      "contentId": "l3-grounded-answers/t3-citations/slides.md",
+      "sourceRefs": ["SRC-claude-docs-citations-20261126"],
+      "usedFor": "文書ごとの引用設定、資料の種類に応じた位置、応答の引用と cited_text",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-grounded-answers/t4-drop-unsupported/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-citations-20261126",
+        "SRC-claude-docs-hallucination-advanced-20261031",
+        "SRC-claude-docs-choosing-start-20261031"
+      ],
+      "usedFor": "裏付けがない主張の取り下げと、応答の引用を使った表示の判断",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-grounded-answers/t5-full-or-retrieve/slides.md",
+      "sourceRefs": [
+        "SRC-claude-contextual-retrieval-20261126",
+        "SRC-claude-docs-search-results-20261126",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-prompt-caching-20261031"
+      ],
+      "usedFor": "資料の量と鮮度による選択、検索の組み合わせと検索結果の渡し方",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q01-tagged-prompt/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
+      "usedFor": "教材独自の課題。資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作り、応答からタグの中身を取り出す関数の受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q02-extraction-schema/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031"
+      ],
+      "usedFor": "教材独自の課題。書かれていない値を null と unknown で表す抽出の JSON スキーマを書き、構造化出力のリクエストを作り、stop_reason を確かめてから応答を読む関数の受入条件。保存済み応答の形と台帳の項目間の矛盾を別々に検出する受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q03-grounded-answer/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": ["SRC-claude-docs-citations-20261126"],
+      "usedFor": "教材独自の課題。引用を有効にした文書と質問からリクエストを作り、引用の付いたテキストだけを残す関数の受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

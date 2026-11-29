@@ -15,6 +15,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { splitSqlStatements } from "../../../apps/api/scripts/lib/d1-remote.js";
+import { lessonUuid } from "./seed-ids.js";
 
 function stableUuid(key: string): string {
   const h = createHash("sha1").update(key).digest();
@@ -81,10 +82,70 @@ describe("export-seed-sql (sqlite)", () => {
     expect(sql).toContain("'salesforce-dev-basics'");
   });
 
+  it.each([
+    ["9-1-1", "07bde9df-db83-549f-ad27-34d093d81153"],
+    ["doc-9-1", "f9c1df87-a2e4-5b7a-9a10-559fbf031cc8"],
+    ["quiz-9-1", "eb34e55f-9470-5045-b2fd-123b2cfbcdc7"],
+  ])("模試の %s は配布済み UUID を保持する", (id, expected) => {
+    expect(lessonUuid("ses", "claude-developer-mock-exam", id)).toBe(expected);
+    expect(lessonUuid("ses", "claude-developer-foundations", id)).not.toBe(expected);
+    expect(sql).toContain(expected);
+  });
+
+  it.each([
+    "9-1-1",
+    "doc-9-1",
+    "quiz-9-1",
+    "10-3-1",
+    "doc-10-3",
+    "quiz-10-3",
+    "10-4-1",
+    "doc-10-4",
+    "quiz-10-4",
+  ])("基礎が再利用する %s は模試と別の UUID を使う", (id) => {
+    for (const revision of [undefined, 2]) {
+      const key = revision === undefined ? id : `${id}@r${revision}`;
+      const examId = lessonUuid("ses", "claude-developer-mock-exam", id, revision);
+      const foundationsId = lessonUuid("ses", "claude-developer-foundations", id, revision);
+      expect(examId).toBe(stableUuid(`lesson:ses:claude-developer-foundations:${key}`));
+      expect(foundationsId).toBe(stableUuid(`lesson:ses:claude-developer-foundations@2:${key}`));
+      expect(foundationsId).not.toBe(examId);
+    }
+  });
+
+  it.each(["1-1-3", "9-1-1", "doc-1-1", "quiz-1-1", "task-m10-final-review-q01-support-assistant"])(
+    "基礎の %s は古い進捗を引き継がない UUID で seed する",
+    (id) => {
+      for (const revision of [undefined, 2]) {
+        const key = revision === undefined ? id : `${id}@r${revision}`;
+        const uuid = lessonUuid("ses", "claude-developer-foundations", id, revision);
+        expect(uuid).not.toBe(stableUuid(`lesson:ses:claude-developer-foundations:${key}`));
+        expect(uuid).toBe(stableUuid(`lesson:ses:claude-developer-foundations@2:${key}`));
+      }
+      const uuid = lessonUuid("ses", "claude-developer-foundations", id);
+      expect(statements.some((s) => s.startsWith("insert into lessons ") && s.includes(uuid))).toBe(
+        true,
+      );
+    },
+  );
+
+  it.each([
+    ["dev-env-basics", "0-1-1"],
+    ["claude-developer-practice", "1-1-1"],
+    ["salesforce-dev-basics", "9-1-1"],
+    ["claude-developer-mock-exam", "1-1-3"],
+  ])("%s の %s は従来の名前空間を使う", (stage, id) => {
+    for (const revision of [undefined, 2]) {
+      const key = revision === undefined ? id : `${id}@r${revision}`;
+      expect(lessonUuid("ses", stage, id, revision)).toBe(stableUuid(`lesson:ses:${stage}:${key}`));
+    }
+  });
+
   it("Claude 講座の分割で旧レッスンの履歴と受験記録を引き継ぎ、割り当ては1回だけ配る", () => {
     const original = "claude-developer-foundations";
     const stageId = stableUuid(`course:ses:${original}`);
     const migration = "0083_split_claude_developer_stages.sql";
+    const resetMigration = "0105_reset_claude_developer_foundations.sql";
     const sqlite = new DatabaseSync(":memory:");
     try {
       applyMigrations(sqlite, { before: migration });
@@ -146,7 +207,16 @@ describe("export-seed-sql (sqlite)", () => {
           )
           .get(),
       ).toEqual({ n: 2 });
-      applyMigrations(sqlite, { after: migration });
+      applyMigrations(sqlite, { after: migration, before: resetMigration });
+      // 本番では分割後の seed で模試へ移動済み。その後に基礎だけをリセットする。
+      sqlite.exec(sql);
+      sqlite.exec(
+        readFileSync(
+          new URL(`../../../apps/api/drizzle/${resetMigration}`, import.meta.url),
+          "utf8",
+        ),
+      );
+      applyMigrations(sqlite, { after: resetMigration });
       sqlite.exec(sql);
       const grants =
         sqlite.prepare(`select s.slug from stage_grants g join stages s on s.id = g.stage_id

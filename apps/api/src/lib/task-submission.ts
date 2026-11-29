@@ -36,6 +36,7 @@ import {
   tasks,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
+import { lessonCompletionTime, updatedLessonCompletedAt } from "./lesson-progress-write.js";
 import { ApiError, type Caller } from "./authz.js";
 import { checkCiRun } from "./ci-run-check.js";
 import { withResourceLock } from "./resource-lock.js";
@@ -1161,10 +1162,15 @@ export async function syncReviewedLesson(db: Db, row: typeof submissions.$inferS
       userId: row.studentId,
       lessonId: lesson.id,
       completed: sql<boolean>`exists ${passed}`,
+      completedAt: sql`case when exists ${passed} then ${lessonCompletionTime} end`,
       updatedAt: new Date(),
     })
     .onConflictDoUpdate({
       target: [lessonProgress.userId, lessonProgress.lessonId],
-      set: { completed: sql`excluded.completed`, updatedAt: sql`excluded.updated_at` },
+      set: {
+        completed: sql`excluded.completed`,
+        completedAt: updatedLessonCompletedAt(sql`excluded.completed`),
+        updatedAt: sql`excluded.updated_at`,
+      },
     });
 }

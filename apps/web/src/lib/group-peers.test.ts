@@ -16,27 +16,27 @@ describe("collapsedPeerMembers", () => {
       isMe: index + 1 === myNumber,
     }));
 
-  it.each([7, 8])("%i 人なら全員を元の順で表示する", (count) => {
+  it.each([7, 8, 9, 10])("%i 人なら全員を元の順で表示する", (count) => {
     const peers = members(count, count);
     expect(collapsedPeerMembers(peers)).toEqual({ visible: peers, hiddenCount: 0 });
   });
 
-  it("本人が先頭にいれば先頭の 6 人を表示する", () => {
-    const peers = members(9, 1);
-    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers.slice(0, 6), hiddenCount: 3 });
+  it("本人が先頭10人にいればその順を変えない", () => {
+    const peers = members(12, 10);
+    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers.slice(0, 10), hiddenCount: 2 });
   });
 
-  it("本人が後ろにいれば先頭の 5 人に続けて本人を表示する", () => {
-    const peers = members(10, 8);
+  it("本人が11人目以降なら8人目に差し込み、元の10人目を落とす", () => {
+    const peers = members(13, 12);
     expect(collapsedPeerMembers(peers)).toEqual({
-      visible: [...peers.slice(0, 5), peers[7]],
-      hiddenCount: 4,
+      visible: [...peers.slice(0, 7), peers[11], ...peers.slice(7, 9)],
+      hiddenCount: 3,
     });
   });
 
-  it("本人がいなければ先頭の 6 人を表示する", () => {
-    const peers = members(9);
-    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers.slice(0, 6), hiddenCount: 3 });
+  it("本人がいなければ先頭の10人を表示する", () => {
+    const peers = members(11);
+    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers.slice(0, 10), hiddenCount: 1 });
   });
 
   it("指定した上限と閾値を使う", () => {
@@ -154,6 +154,16 @@ describe("吹き出し", () => {
   it("修了は割合の代わりに修了と読む", () => {
     expect(peerStageBubble(stage("06章 クラス", 100, true))).toBe("06章 クラス 修了");
     expect(peerStageBubble(stage("06章 クラス", 45))).toBe("06章 クラス 45%");
+  });
+
+  it("進んだ割合を修了と受講中の吹き出しに足す", () => {
+    expect(peerStageBubble({ ...stage("06章", 100, true), percentDayAgo: 70 })).toBe(
+      "06章 修了（24時間で +30%）",
+    );
+    expect(peerStageBubble({ ...stage("06章", 50), percentDayAgo: 35 })).toBe(
+      "06章 50%（24時間で +15%）",
+    );
+    expect(peerStageBubble({ ...stage("06章", 50), percentDayAgo: 50 })).toBe("06章 50%");
   });
 
   it("その先は題名を出さない", () => {

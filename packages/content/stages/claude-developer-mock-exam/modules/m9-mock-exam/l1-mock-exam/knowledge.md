@@ -16,7 +16,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 「青い方」は前の応答にある候補を指します。この呼び出し方ではサーバー側で履歴を組み直す必要があります。応答の id だけでは候補の中身が届きません。（範囲 D2 Applications and Integration。復習 1-1-1・Using the Messages API）
+**B** — 「青い方」は前の応答にある候補を指します。この呼び出し方ではサーバー側で履歴を組み直す必要があります。応答の id だけでは候補の中身が届きません。（範囲 D2 Applications and Integration。復習 2-1-1・Using the Messages API）
 
 </details>
 
@@ -31,7 +31,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 振り分け案は正解数と待ち時間の両方を満たします。小型モデルだけでは 3 件、大型モデルだけでは 1.1 秒、条件に届きません。（範囲 D5 Model Selection and Optimization。復習 3-1-1・Choosing the right model）
+**C** — 振り分け案は正解数と待ち時間の両方を満たします。小型モデルだけでは 3 件、大型モデルだけでは 1.1 秒、条件に届きません。（範囲 D5 Model Selection and Optimization。復習 8-1-1・Choosing the right model）
 
 </details>
 
@@ -46,7 +46,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 検査が翻訳の前提で、失敗した段階の記録も必要です。段を分けたワークフローなら、検査に通らない記事をその時点で止められます。（範囲 D1 Agents and Workflows。復習 6-1-1・Building effective agents）
+**B** — 検査が翻訳の前提で、失敗した段階の記録も必要です。段を分けたワークフローなら、検査に通らない記事をその時点で止められます。（範囲 D1 Agents and Workflows。復習 5-1-1・Building effective agents）
 
 </details>
 
@@ -61,7 +61,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A, C** — 見分けたいのは「返品」という語の有無より、相談者が何を希望するかです。判断の境目をまたぐ入力と正しい出力を対で示すと、既存の例に足りない条件を補えます。（範囲 D6 Prompt and Context Engineering。復習 4-1-1・4-1-2・Prompting best practices）
+**A, C** — 見分けたいのは「返品」という語の有無より、相談者が何を希望するかです。判断の境目をまたぐ入力と正しい出力を対で示すと、既存の例に足りない条件を補えます。（範囲 D6 Prompt and Context Engineering。復習 3-1-1・3-1-2・Prompting best practices）
 
 </details>
 
@@ -76,7 +76,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 到着順は注文との対応を表しません。各 tool_use に割り当てられた id を結果にも付け、両方の呼び出しに応えた履歴を送ります。（範囲 D8 Tools and MCP。復習 5-1-1・5-1-2・Handle tool calls / Tool use with Claude）
+**C** — 到着順は注文との対応を表しません。各 tool_use に割り当てられた id を結果にも付け、両方の呼び出しに応えた履歴を送ります。（範囲 D8 Tools and MCP。復習 4-1-1・4-1-2・Handle tool calls / Tool use with Claude）
 
 </details>
 
@@ -91,7 +91,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 文体は運営者の共通指示です。本文を system に混ぜると、誰の指示かを区別しにくくなります。Messages API の system は messages 配列の外に置きます。（範囲 D2 Applications and Integration。復習 1-1-2・Using the Messages API）
+**C** — 文体は運営者の共通指示です。本文を system に混ぜると、誰の指示かを区別しにくくなります。Messages API の system は messages 配列の外に置きます。（範囲 D2 Applications and Integration。復習 2-1-2・Using the Messages API）
 
 </details>
 
@@ -106,7 +106,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A, D** — メールの差出人にアプリの操作を指示する権限はありません。本文の出所を保ち、要約に不要な操作も実行できない構成にします。文字を囲むだけでは権限を制限できません。（範囲 D7 Security and Safety。復習 7-1-1・Mitigate jailbreaks and prompt injections / Handle tool calls）
+**A, D** — メールの差出人にアプリの操作を指示する権限はありません。本文の出所を保ち、要約に不要な操作も実行できない構成にします。文字を囲むだけでは権限を制限できません。（範囲 D7 Security and Safety。復習 9-1-1・Mitigate jailbreaks and prompt injections / Handle tool calls）
 
 </details>
 
@@ -121,7 +121,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 出力トークンの上限に達しています。括弧だけを補っても未生成の項目は復元できません。完全な応答を得て検証してから保存します。（範囲 D6 Prompt and Context Engineering。復習 4-2-2・1-3-2・Structured outputs / Stop reasons and fallback）
+**B** — 出力トークンの上限に達しています。括弧だけを補っても未生成の項目は復元できません。完全な応答を得て検証してから保存します。（範囲 D6 Prompt and Context Engineering。復習 3-2-2・2-2-2・Structured outputs / Stop reasons and fallback）
 
 </details>
 
@@ -136,7 +136,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 入力の内訳を固定すると、難しい依頼がたまたま多かった日の影響を除けます。略称のある群も分けて、採用条件を満たしたか確かめます。（範囲 D4 Eval, Testing, and Debugging。復習 3-1-2・8-2-2・Choosing the right model / Define success criteria and build evaluations）
+**B** — 入力の内訳を固定すると、難しい依頼がたまたま多かった日の影響を除けます。略称のある群も分けて、採用条件を満たしたか確かめます。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-2・7-1-3・Choosing the right model / Define success criteria and build evaluations）
 
 </details>
 
@@ -151,7 +151,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 手元に根拠がそろう仕事なら、まず回答を作る段階の失敗を特定できます。追加の探索が必要な例が見つかれば、その例で追加の処理の効果を測れます。（範囲 D1 Agents and Workflows。復習 6-1-2・Building effective agents）
+**B** — 手元に根拠がそろう仕事なら、まず回答を作る段階の失敗を特定できます。追加の探索が必要な例が見つかれば、その例で追加の処理の効果を測れます。（範囲 D1 Agents and Workflows。復習 5-1-2・Building effective agents）
 
 </details>
 
@@ -166,7 +166,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 先頭だけでも最後だけでも文が欠けます。tool_use は別の処理に渡し、表示用のブロックだけを元の順に集めます。（範囲 D2 Applications and Integration。復習 1-1-4・Using the Messages API）
+**C** — 先頭だけでも最後だけでも文が欠けます。tool_use は別の処理に渡し、表示用のブロックだけを元の順に集めます。（範囲 D2 Applications and Integration。復習 2-1-4・Using the Messages API）
 
 </details>
 
@@ -181,7 +181,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — どの文書のどの記述を使ったか追える入力が必要です。名前と本文の対応を残し、長い資料を読んだ後で答える問いをはっきり指定します。（範囲 D6 Prompt and Context Engineering。復習 4-1-3・4-1-4・Prompting best practices）
+**B** — どの文書のどの記述を使ったか追える入力が必要です。名前と本文の対応を残し、長い資料を読んだ後で答える問いをはっきり指定します。（範囲 D6 Prompt and Context Engineering。復習 3-1-3・3-1-4・Prompting best practices）
 
 </details>
 
@@ -196,7 +196,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 0 件という結果と、確かめられなかった状態は異なります。失敗した呼び出しにも結果を返すと、モデルは確認できた範囲で回答できます。（範囲 D8 Tools and MCP。復習 5-1-3・Handle tool calls）
+**B** — 0 件という結果と、確かめられなかった状態は異なります。失敗した呼び出しにも結果を返すと、モデルは確認できた範囲で回答できます。（範囲 D8 Tools and MCP。復習 4-1-3・Handle tool calls）
 
 </details>
 
@@ -211,7 +211,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 変更を阻止するには、ツールが動く前に対象を照合して拒否します。事後の通知が届いたときには、すでにファイルに変更が入っています。（範囲 D3 Claude Code。復習 8-1-1・8-1-2・How Claude remembers your project / Automate actions with hooks）
+**C** — 変更を阻止するには、ツールが動く前に対象を照合して拒否します。事後の通知が届いたときには、すでにファイルに変更が入っています。（範囲 D3 Claude Code。復習 6-1-1・6-2-3・How Claude remembers your project / Automate actions with hooks）
 
 </details>
 
@@ -226,7 +226,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — ブラウザーに配った値は、ビルド時に埋め込んでも最初の通信だけで返しても取得できます。サーバーにキーを保持すると利用者の端末に渡さず呼び出せます。（範囲 D2 Applications and Integration。復習 1-2-2・Get your Claude API key）
+**B** — ブラウザーに配った値は、ビルド時に埋め込んでも最初の通信だけで返しても取得できます。サーバーにキーを保持すると利用者の端末に渡さず呼び出せます。（範囲 D2 Applications and Integration。復習 1-2-4・Get your Claude API key）
 
 </details>
 
@@ -241,7 +241,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 安くなるだけでは採用条件を満たしません。測定値では effort を下げた案だけが品質と応答時間の両方を保っています。（範囲 D5 Model Selection and Optimization。復習 3-1-3・Choosing the right model / Effort）
+**B** — 安くなるだけでは採用条件を満たしません。測定値では effort を下げた案だけが品質と応答時間の両方を保っています。（範囲 D5 Model Selection and Optimization。復習 8-1-2・Choosing the right model / Effort）
 
 </details>
 
@@ -256,7 +256,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 本文作成前に確認できる機械的な条件です。中間結果の検査をここに置けば、不備を残したまま本文の生成費用が発生するのを防げます。（範囲 D1 Agents and Workflows。復習 6-2-1・Building effective agents）
+**C** — 本文作成前に確認できる機械的な条件です。中間結果の検査をここに置けば、不備を残したまま本文の生成費用が発生するのを防げます。（範囲 D1 Agents and Workflows。復習 5-2-1・Building effective agents）
 
 </details>
 
@@ -271,7 +271,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 呼び出し先はリクエストのモデル ID で指定します。比較した版を記録して設定を切り替えれば、挙動が変わった時点を追えます。（範囲 D4 Eval, Testing, and Debugging。復習 1-2-3・8-2-2・Model IDs and versioning / Define success criteria and build evaluations）
+**B** — 呼び出し先はリクエストのモデル ID で指定します。比較した版を記録して設定を切り替えれば、挙動が変わった時点を追えます。（範囲 D4 Eval, Testing, and Debugging。復習 1-2-1・7-1-3・Model IDs and versioning / Define success criteria and build evaluations）
 
 </details>
 
@@ -286,7 +286,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 確認を通過させるには明示的な許可が必要です。refusal は判定が得られなかったことを示すので、原稿を不適切と断定する必要もありません。（範囲 D7 Security and Safety。復習 7-1-2・Mitigate jailbreaks and prompt injections）
+**C** — 確認を通過させるには明示的な許可が必要です。refusal は判定が得られなかったことを示すので、原稿を不適切と断定する必要もありません。（範囲 D7 Security and Safety。復習 9-1-2・Mitigate jailbreaks and prompt injections）
 
 </details>
 
@@ -301,7 +301,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 甲では API から完了した応答があり、モデルの停止理由を扱います。乙はサービスの過負荷です。HTTP ステータスと stop_reason を別々に見ると対応を選べます。（範囲 D2 Applications and Integration。復習 1-3-3・Refusals and fallback / Stop reasons and fallback）
+**B** — 甲では API から完了した応答があり、モデルの停止理由を扱います。乙はサービスの過負荷です。HTTP ステータスと stop_reason を別々に見ると対応を選べます。（範囲 D2 Applications and Integration。復習 2-2-3・Refusals and fallback / Stop reasons and fallback）
 
 </details>
 
@@ -316,7 +316,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 主な仕事が通常のモデルで終わる場合、例外だけを相談すれば追加費用の対象を絞れます。効果は例外の正答数と、助言を呼ぶ回数を記録して確かめます。（範囲 D5 Model Selection and Optimization。復習 3-1-4・Optimizing for cost and intelligence）
+**B** — 主な仕事が通常のモデルで終わる場合、例外だけを相談すれば追加費用の対象を絞れます。効果は例外の正答数と、助言を呼ぶ回数を記録して確かめます。（範囲 D5 Model Selection and Optimization。復習 8-1-3・Optimizing for cost and intelligence）
 
 </details>
 
@@ -331,7 +331,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — スキーマに沿った文字列でも、実在する機器を指すとは限りません。台帳にあることは、受け取り側が実データと照合して確認できます。（範囲 D6 Prompt and Context Engineering。復習 4-2-1・Structured outputs）
+**B** — スキーマに沿った文字列でも、実在する機器を指すとは限りません。台帳にあることは、受け取り側が実データと照合して確認できます。（範囲 D6 Prompt and Context Engineering。復習 3-2-1・Structured outputs）
 
 </details>
 
@@ -346,7 +346,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — ツールの種類で実行元が変わります。自社の在庫照会の tool_use は要求を表すので、実行せずに結果を確定することはできません。（範囲 D8 Tools and MCP。復習 5-1-4・Tool use with Claude / Handle tool calls）
+**C** — ツールの種類で実行元が変わります。自社の在庫照会の tool_use は要求を表すので、実行せずに結果を確定することはできません。（範囲 D8 Tools and MCP。復習 4-1-4・Tool use with Claude / Handle tool calls）
 
 </details>
 
@@ -361,7 +361,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 分類から実行先への対応はコード側で決められます。未知の値を分けて扱うと、想定外の分類を請求処理に通さずに済みます。（範囲 D1 Agents and Workflows。復習 6-2-2・Building effective agents）
+**B** — 分類から実行先への対応はコード側で決められます。未知の値を分けて扱うと、想定外の分類を請求処理に通さずに済みます。（範囲 D1 Agents and Workflows。復習 5-2-2・Building effective agents）
 
 </details>
 
@@ -376,7 +376,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C, D** — 送信量やサーバー負荷は時間とともに変わります。入力の形式や資格情報に問題がある場合は、原因を直してから送ります。再試行は回数や期限を決めて行います。（範囲 D2 Applications and Integration。復習 2-1-1・Claude API errors）
+**C, D** — 送信量やサーバー負荷は時間とともに変わります。入力の形式や資格情報に問題がある場合は、原因を直してから送ります。再試行は回数や期限を決めて行います。（範囲 D2 Applications and Integration。復習 2-3-1・Claude API errors）
 
 </details>
 
@@ -391,7 +391,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 再試行可能になるのは処理期限の後です。待機時間と期限を照合すれば、使われない応答への課金と再試行の集中を防げます。（範囲 D2 Applications and Integration。復習 2-1-2・Claude API errors / Rate limits / TypeScript SDK）
+**C** — 再試行可能になるのは処理期限の後です。待機時間と期限を照合すれば、使われない応答への課金と再試行の集中を防げます。（範囲 D2 Applications and Integration。復習 2-3-2・Claude API errors / Rate limits / TypeScript SDK）
 
 </details>
 
@@ -406,7 +406,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — キャッシュは一致する入力の先頭部分を再利用します。手引きより前に可変な値を入れると、その値より後ろの入力まで同じ接頭部として扱えません。（範囲 D5 Model Selection and Optimization。復習 3-2-1・Prompt caching）
+**B** — キャッシュは一致する入力の先頭部分を再利用します。手引きより前に可変な値を入れると、その値より後ろの入力まで同じ接頭部として扱えません。（範囲 D5 Model Selection and Optimization。復習 8-2-1・Prompt caching）
 
 </details>
 
@@ -421,7 +421,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — どちらも全体では 36/40 です。ただし新版は根拠不足の群で 6/10 に落ち、採用条件に届きません。該当する入力の出力を見比べると、直すべき失敗を絞れます。（範囲 D4 Eval, Testing, and Debugging。復習 8-2-1・8-2-2・Define success criteria and build evaluations）
+**C** — どちらも全体では 36/40 です。ただし新版は根拠不足の群で 6/10 に落ち、採用条件に届きません。該当する入力の出力を見比べると、直すべき失敗を絞れます。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-1・7-1-3・Define success criteria and build evaluations）
 
 </details>
 
@@ -436,7 +436,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — request-id は個々の呼び出しを識別します。再実行では別の id になるため、障害の起きた呼び出しの記録を使います。（範囲 D4 Eval, Testing, and Debugging。復習 2-1-3・Claude API errors）
+**B** — request-id は個々の呼び出しを識別します。再実行では別の id になるため、障害の起きた呼び出しの記録を使います。（範囲 D4 Eval, Testing, and Debugging。復習 2-3-3・Claude API errors）
 
 </details>
 
@@ -451,7 +451,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 2 件は互いの結果を必要としないので並列に実行できます。表示は判定結果に依存します。生成と表示を分けてこの条件を守ります。（範囲 D1 Agents and Workflows。復習 6-2-3・Building effective agents）
+**B** — 2 件は互いの結果を必要としないので並列に実行できます。表示は判定結果に依存します。生成と表示を分けてこの条件を守ります。（範囲 D1 Agents and Workflows。復習 5-2-3・Building effective agents）
 
 </details>
 
@@ -466,7 +466,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 拒否や出力上限による中断では、期待した JSON がそろうとは限りません。停止理由を先に残すと、業務上の拒否と出力の打ち切りを区別できます。（範囲 D6 Prompt and Context Engineering。復習 4-2-2・Structured outputs）
+**C** — 拒否や出力上限による中断では、期待した JSON がそろうとは限りません。停止理由を先に残すと、業務上の拒否と出力の打ち切りを区別できます。（範囲 D6 Prompt and Context Engineering。復習 3-2-2・Structured outputs）
 
 </details>
 
@@ -481,7 +481,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 制約をかけたいのは回答文ではなくツールの引数です。ツールを必ず呼ばせるかどうかは別に決められます。（範囲 D8 Tools and MCP。復習 5-2-2・5-2-3・Define tools / Strict tool use / Tool use with Claude）
+**B** — 制約をかけたいのは回答文ではなくツールの引数です。ツールを必ず呼ばせるかどうかは別に決められます。（範囲 D8 Tools and MCP。復習 4-2-2・4-2-3・Define tools / Strict tool use / Tool use with Claude）
 
 </details>
 
@@ -496,7 +496,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 書き込みが起きているので、まず区切りまでの差を調べます。毎回変わる時刻を先頭に置くと、その後ろの手引きが同じでも先頭からの一致が途切れます。（範囲 D5 Model Selection and Optimization。復習 3-2-2・Prompt caching）
+**B** — 書き込みが起きているので、まず区切りまでの差を調べます。毎回変わる時刻を先頭に置くと、その後ろの手引きが同じでも先頭からの一致が途切れます。（範囲 D5 Model Selection and Optimization。復習 8-2-2・Prompt caching）
 
 </details>
 
@@ -511,7 +511,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 件数が同じでも、相談が長ければ使うトークンは増えます。どの枠の残りが減ったかを時刻とともに記録すれば、送る量を調整できます。（範囲 D2 Applications and Integration。復習 2-1-4・Rate limits）
+**B** — 件数が同じでも、相談が長ければ使うトークンは増えます。どの枠の残りが減ったかを時刻とともに記録すれば、送る量を調整できます。（範囲 D2 Applications and Integration。復習 2-3-4・Rate limits）
 
 </details>
 
@@ -526,7 +526,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 指示違反が一度あっても書き換えが起きない構成にします。提供するツールと、プロセスに与えるファイル権限の両方を点検します。（範囲 D7 Security and Safety。復習 7-1-3・Configure permissions）
+**B** — 指示違反が一度あっても書き換えが起きない構成にします。提供するツールと、プロセスに与えるファイル権限の両方を点検します。（範囲 D7 Security and Safety。復習 9-1-3・Configure permissions）
 
 </details>
 
@@ -541,7 +541,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 読み始めるまでの時間と、全文が確定する時点は違います。途中の表示を許しつつ、切断・エラーなら完了記録を残さない設計にします。（範囲 D2 Applications and Integration。復習 2-2-1・Streaming messages / Claude API errors）
+**B** — 読み始めるまでの時間と、全文が確定する時点は違います。途中の表示を許しつつ、切断・エラーなら完了記録を残さない設計にします。（範囲 D2 Applications and Integration。復習 2-4-1・Streaming messages / Claude API errors）
 
 </details>
 
@@ -556,7 +556,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 判断材料は実行中に得られます。全体を担当する処理がその材料から必要な作業を決めると、対象の製品だけを別々に調査できます。（範囲 D1 Agents and Workflows。復習 6-2-4・Building effective agents）
+**C** — 判断材料は実行中に得られます。全体を担当する処理がその材料から必要な作業を決めると、対象の製品だけを別々に調査できます。（範囲 D1 Agents and Workflows。復習 5-2-4・Building effective agents）
 
 </details>
 
@@ -571,7 +571,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A** — 一度も書き込まれていないので、先にキャッシュを作れる長さかを確かめます。区切りより後ろに別の質問が来ても、固定部分の再利用はできます。（範囲 D5 Model Selection and Optimization。復習 3-2-3・Prompt caching）
+**A** — 一度も書き込まれていないので、先にキャッシュを作れる長さかを確かめます。区切りより後ろに別の質問が来ても、固定部分の再利用はできます。（範囲 D5 Model Selection and Optimization。復習 8-2-3・Prompt caching）
 
 </details>
 
@@ -586,7 +586,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 本文の区切りは回答の完了を表しません。終盤の停止理由を保存して、通信が途中で切れた場合も別の状態として扱います。（範囲 D2 Applications and Integration。復習 2-2-2・Streaming messages）
+**B** — 本文の区切りは回答の完了を表しません。終盤の停止理由を保存して、通信が途中で切れた場合も別の状態として扱います。（範囲 D2 Applications and Integration。復習 2-4-2・Streaming messages）
 
 </details>
 
@@ -601,7 +601,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A, C** — キャッシュで同じ入力の処理を再利用しても、その内容をモデルが使うことは変わりません。入力全体と必要な出力を合わせて枠を見積もります。（範囲 D6 Prompt and Context Engineering。復習 4-3-1・Context windows）
+**A, C** — キャッシュで同じ入力の処理を再利用しても、その内容をモデルが使うことは変わりません。入力全体と必要な出力を合わせて枠を見積もります。（範囲 D6 Prompt and Context Engineering。復習 1-1-2・Context windows）
 
 </details>
 
@@ -616,7 +616,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 利用者の仕事とツールの粒度が合っていません。必要な照会をまとめて用途をはっきりさせると、選び間違いが減るかを同じ依頼で再評価できます。（範囲 D8 Tools and MCP。復習 5-2-1・5-2-4・Define tools / Writing effective tools for agents）
+**B** — 利用者の仕事とツールの粒度が合っていません。必要な照会をまとめて用途をはっきりさせると、選び間違いが減るかを同じ依頼で再評価できます。（範囲 D8 Tools and MCP。復習 4-2-1・4-2-4・Define tools / Writing effective tools for agents）
 
 </details>
 
@@ -631,7 +631,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 個人設定やローカル用の上書きでは、チーム全員が同じ定義を取得できません。共有するフックとその実装を一緒に版管理します。（範囲 D3 Claude Code。復習 8-1-3・Settings files and precedence / Automate actions with hooks）
+**B** — 個人設定やローカル用の上書きでは、チーム全員が同じ定義を取得できません。共有するフックとその実装を一緒に版管理します。（範囲 D3 Claude Code。復習 6-1-4・Settings files and precedence / Automate actions with hooks）
 
 </details>
 
@@ -646,7 +646,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 過去分は非同期処理を待てます。バッチの完了時刻には幅があるため、新着への即時応答は別経路で維持します。（範囲 D2 Applications and Integration。復習 2-3-1・2-3-2・Batch processing）
+**B** — 過去分は非同期処理を待てます。バッチの完了時刻には幅があるため、新着への即時応答は別経路で維持します。（範囲 D2 Applications and Integration。復習 2-5-2・2-5-3・Batch processing）
 
 </details>
 
@@ -661,7 +661,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 担当は親とは別のコンテキストで作業します。対象と根拠を明示すると、同じ名前の別ファイルを使った報告を避けられます。（範囲 D1 Agents and Workflows。復習 6-3-2・Subagents in the SDK）
+**B** — 担当は親とは別のコンテキストで作業します。対象と根拠を明示すると、同じ名前の別ファイルを使った報告を避けられます。（範囲 D1 Agents and Workflows。復習 5-3-2・Subagents in the SDK）
 
 </details>
 
@@ -676,7 +676,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A, C** — 入力には本文以外の定義も含まれ、モデルによって数え方が異なる場合があります。見積もりには余裕を持たせ、実際に使ったトークン数と突き合わせます。（範囲 D5 Model Selection and Optimization。復習 3-3-1・Token counting）
+**A, C** — 入力には本文以外の定義も含まれ、モデルによって数え方が異なる場合があります。見積もりには余裕を持たせ、実際に使ったトークン数と突き合わせます。（範囲 D5 Model Selection and Optimization。復習 8-4-1・Token counting）
 
 </details>
 
@@ -691,7 +691,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 結果の並びは入力順とは限りません。id で結べば途中の失敗も正しい対象に対応し、成功した項目を重ねて処理せずに済みます。（範囲 D2 Applications and Integration。復習 2-3-3・Batch processing）
+**C** — 結果の並びは入力順とは限りません。id で結べば途中の失敗も正しい対象に対応し、成功した項目を重ねて処理せずに済みます。（範囲 D2 Applications and Integration。復習 2-5-4・Batch processing）
 
 </details>
 
@@ -706,7 +706,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A, C** — 金額が引用できても、その規程の対象が質問と違えば根拠にはできません。適用対象も確認し、資料から決められないときに進む手順を用意します。（範囲 D7 Security and Safety。復習 7-2-1・7-2-2・Reduce hallucinations）
+**A, C** — 金額が引用できても、その規程の対象が質問と違えば根拠にはできません。適用対象も確認し、資料から決められないときに進む手順を用意します。（範囲 D7 Security and Safety。復習 3-3-1・3-3-2・Reduce hallucinations）
 
 </details>
 
@@ -721,7 +721,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 再利用するのはアップロード済みのファイルです。リクエストの本文から PDF の再送を省けます。入力トークンにかかる費用は別に見積もります。（範囲 D2 Applications and Integration。復習 2-4-1・Files API）
+**B** — 再利用するのはアップロード済みのファイルです。リクエストの本文から PDF の再送を省けます。入力トークンにかかる費用は別に見積もります。（範囲 D2 Applications and Integration。復習 2-6-1・Files API）
 
 </details>
 
@@ -736,7 +736,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A** — 要約された文脈を使うと、元の発言の細部が省かれることがあります。残すべき条件を先に決めて照合し、必要な材料だけ再び渡します。（範囲 D6 Prompt and Context Engineering。復習 4-3-2・4-3-3・Compaction overview / Context windows / Effective context engineering for AI agents）
+**A** — 要約された文脈を使うと、元の発言の細部が省かれることがあります。残すべき条件を先に決めて照合し、必要な材料だけ再び渡します。（範囲 D6 Prompt and Context Engineering。復習 5-6-1・5-6-2・Compaction overview / Context windows / Effective context engineering for AI agents）
 
 </details>
 
@@ -751,7 +751,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B, C** — stdio は手元でプロセスを起動する接続です。Messages API からは到達できるリモートサーバーを指定します。接続元を先に決めると設定を選べます。（範囲 D8 Tools and MCP。復習 5-3-2・5-3-3・MCP connector / Connect to external tools with MCP）
+**B, C** — stdio は手元でプロセスを起動する接続です。Messages API からは到達できるリモートサーバーを指定します。接続元を先に決めると設定を選べます。（範囲 D8 Tools and MCP。復習 6-5-2・6-5-3・MCP connector / Connect to external tools with MCP）
 
 </details>
 
@@ -766,7 +766,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 上限で止まった結果は完成報告ではありません。既存のセッションを再開すれば、作業の手がかりを保ったまま、追加の調査にも上限を設けられます。（範囲 D1 Agents and Workflows。復習 6-3-1・6-3-3・How the agent loop works / Work with sessions）
+**C** — 上限で止まった結果は完成報告ではありません。既存のセッションを再開すれば、作業の手がかりを保ったまま、追加の調査にも上限を設けられます。（範囲 D1 Agents and Workflows。復習 5-3-1・5-3-3・How the agent loop works / Work with sessions）
 
 </details>
 
@@ -781,7 +781,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**A, B** — ストリーミングなら全文がそろう前に読み始められます。必要な項目を保ったまま生成する文字量を減らすと、完了までの時間も短くできるかを測れます。（範囲 D5 Model Selection and Optimization。復習 3-3-2・3-3-3・Reducing latency / Thinking / Effort）
+**A, B** — ストリーミングなら全文がそろう前に読み始められます。必要な項目を保ったまま生成する文字量を減らすと、完了までの時間も短くできるかを測れます。（範囲 D5 Model Selection and Optimization。復習 8-4-2・8-4-3・Reducing latency / Thinking / Effort）
 
 </details>
 
@@ -796,7 +796,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 写真と PDF では対応するコンテンツブロックが違います。どの資料を比較するかを質問文に添えると、複数の資料を同じ依頼に含められます。（範囲 D2 Applications and Integration。復習 2-4-2・PDF support / Vision）
+**C** — 写真と PDF では対応するコンテンツブロックが違います。どの資料を比較するかを質問文に添えると、複数の資料を同じ依頼に含められます。（範囲 D2 Applications and Integration。復習 2-6-2・PDF support / Vision）
 
 </details>
 
@@ -811,7 +811,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 手元の条件で見つけられなかったことと、申請が存在しないことは別です。上限で試行を終え、次に結果が変わり得る情報を依頼します。（範囲 D1 Agents and Workflows。復習 6-3-1・How the agent loop works）
+**B** — 手元の条件で見つけられなかったことと、申請が存在しないことは別です。上限で試行を終え、次に結果が変わり得る情報を依頼します。（範囲 D1 Agents and Workflows。復習 5-3-1・How the agent loop works）
 
 </details>
 
@@ -841,7 +841,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 採点器自体にも誤りがあります。人の判定と食い違った具体例から基準の曖昧さを見つけ、直すときに使わなかった例で確かめます。（範囲 D4 Eval, Testing, and Debugging。復習 8-2-4・Define success criteria and build evaluations）
+**B** — 採点器自体にも誤りがあります。人の判定と食い違った具体例から基準の曖昧さを見つけ、直すときに使わなかった例で確かめます。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-4・Define success criteria and build evaluations）
 
 </details>
 
@@ -856,7 +856,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 「未記入」と「記載された 0 円」は意味が違います。境目を定義し、片方ずつ例で示すと、必要な区別を失わずに抽出できます。（範囲 D6 Prompt and Context Engineering。復習 4-1-2・Prompting best practices）
+**B** — 「未記入」と「記載された 0 円」は意味が違います。境目を定義し、片方ずつ例で示すと、必要な区別を失わずに抽出できます。（範囲 D6 Prompt and Context Engineering。復習 3-1-2・Prompting best practices）
 
 </details>
 
@@ -871,7 +871,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 原因の調査に必要な情報を先に決めれば、個人情報や認証情報をログへ広げずに処理の経路を追えます。（範囲 D7 Security and Safety。復習 7-2-3・2-1-3・Claude API errors）
+**B** — 原因の調査に必要な情報を先に決めれば、個人情報や認証情報をログへ広げずに処理の経路を追えます。（範囲 D7 Security and Safety。復習 9-2-2・2-3-3・Claude API errors）
 
 </details>
 
@@ -886,7 +886,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 採点結果が次の修正に使えるので、評価役と生成役を分ける価値があります。合格時と上限到達時の両方の終了条件をあらかじめ決めます。（範囲 D1 Agents and Workflows。復習 6-2-5・Building effective agents）
+**B** — 採点結果が次の修正に使えるので、評価役と生成役を分ける価値があります。合格時と上限到達時の両方の終了条件をあらかじめ決めます。（範囲 D1 Agents and Workflows。復習 5-2-5・Building effective agents）
 
 </details>
 
@@ -916,7 +916,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 回答文もツールの呼び出し回数も、保存結果を保証しません。求めた結果を評価環境で直接検査すれば、重複した作成も見つけられます。（範囲 D4 Eval, Testing, and Debugging。復習 8-2-1・Define success criteria and build evaluations）
+**C** — 回答文もツールの呼び出し回数も、保存結果を保証しません。求めた結果を評価環境で直接検査すれば、重複した作成も見つけられます。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-1・Define success criteria and build evaluations）
 
 </details>
 
@@ -931,7 +931,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — どの形にするかと、その具体例を示すと、評価する条件と指示が一致します。文字量を減らすだけでは根拠の項目を残せません。（範囲 D6 Prompt and Context Engineering。復習 4-2-3・4-1-2・Prompting best practices）
+**B** — どの形にするかと、その具体例を示すと、評価する条件と指示が一致します。文字量を減らすだけでは根拠の項目を残せません。（範囲 D6 Prompt and Context Engineering。復習 3-2-3・3-1-2・Prompting best practices）
 
 </details>
 
@@ -946,7 +946,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 実在する引用でも、時点が合わなければ根拠になりません。日付や版を記録すると、どの規程を適用したか後から確認できます。（範囲 D7 Security and Safety。復習 7-2-1・7-2-2・Reduce hallucinations）
+**B** — 実在する引用でも、時点が合わなければ根拠になりません。日付や版を記録すると、どの規程を適用したか後から確認できます。（範囲 D7 Security and Safety。復習 3-3-1・3-3-2・Reduce hallucinations）
 
 </details>
 
@@ -961,7 +961,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — サブエージェントの結果をまとめるには、主張と出所の対応が必要です。古い資料と適用範囲の違いも、根拠があれば区別できます。（範囲 D1 Agents and Workflows。復習 6-3-2・Subagents in the SDK）
+**C** — サブエージェントの結果をまとめるには、主張と出所の対応が必要です。古い資料と適用範囲の違いも、根拠があれば区別できます。（範囲 D1 Agents and Workflows。復習 5-3-2・Subagents in the SDK）
 
 </details>
 
@@ -991,7 +991,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 入力と基準を固定して変更箇所を減らすと、どの段階から誤りが生じたかを調べられます。複数の変更を組み合わせた場合だけの失敗も最後に確認します。（範囲 D4 Eval, Testing, and Debugging。復習 8-2-2・Define success criteria and build evaluations）
+**B** — 入力と基準を固定して変更箇所を減らすと、どの段階から誤りが生じたかを調べられます。複数の変更を組み合わせた場合だけの失敗も最後に確認します。（範囲 D4 Eval, Testing, and Debugging。復習 7-1-3・Define success criteria and build evaluations）
 
 </details>
 
@@ -1006,7 +1006,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — 古い案が混ざったままでは、回答を長くしても参照先の混同は解消しません。問いに使える根拠を選ぶところから直します。（範囲 D6 Prompt and Context Engineering。復習 4-3-2・Effective context engineering for AI agents）
+**C** — 古い案が混ざったままでは、回答を長くしても参照先の混同は解消しません。問いに使える根拠を選ぶところから直します。（範囲 D6 Prompt and Context Engineering。復習 5-6-1・Effective context engineering for AI agents）
 
 </details>
 
@@ -1021,7 +1021,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 利用目的に合うツールを接続時に絞り、サービス側でも権限を確認します。名前の変更やプロンプトだけでは、許可された操作の範囲は変わりません。（範囲 D8 Tools and MCP。復習 5-3-2・7-1-3・MCP connector）
+**B** — 利用目的に合うツールを接続時に絞り、サービス側でも権限を確認します。名前の変更やプロンプトだけでは、許可された操作の範囲は変わりません。（範囲 D8 Tools and MCP。復習 6-5-2・9-1-3・MCP connector）
 
 </details>
 
@@ -1036,7 +1036,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**B** — 根拠の有無を中間結果で判定できます。答えを裏付ける資料がない場合の出口を設けると、その後の呼び出しを省けます。（範囲 D1 Agents and Workflows。復習 6-2-1・Building effective agents）
+**B** — 根拠の有無を中間結果で判定できます。答えを裏付ける資料がない場合の出口を設けると、その後の呼び出しを省けます。（範囲 D1 Agents and Workflows。復習 5-2-1・Building effective agents）
 
 </details>
 
@@ -1051,6 +1051,6 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 <details>
 <summary>解答</summary>
 
-**C** — CLAUDE.md はプロジェクトの指示をセッションに渡すのに使えます。命名を必ず検査したい場合は、別に lint などで検証できるようにします。（範囲 D3 Claude Code。復習 8-1-1・How Claude remembers your project）
+**C** — CLAUDE.md はプロジェクトの指示をセッションに渡すのに使えます。命名を必ず検査したい場合は、別に lint などで検証できるようにします。（範囲 D3 Claude Code。復習 6-1-1・How Claude remembers your project）
 
 </details>

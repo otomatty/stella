@@ -16,8 +16,6 @@
     "stages/**/motions/**/*.ts",
     "stages/**/motions/**/*.tsx",
     "templates/video-motion/motions/**/*.ts",
-    "templates/video-motion/motions/**/*.tsx",
-    "prototypes/**/motions/**/*.ts",
-    "prototypes/**/motions/**/*.tsx"
+    "templates/video-motion/motions/**/*.tsx"
   ]
 }

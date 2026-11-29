@@ -83,6 +83,8 @@ seed は `packages/content/stages/<slug>/` を正本として各ステージを 
 
 教材の配布 PDF の廃止 (2026-11-26) に伴い、D1 の `lesson_materials` と `lesson_material_versions` は migrate の `0098_drop_lesson_materials` で削除する。その直前の `retire-lesson-pdfs.ts` が公開 R2 `stella-materials-public` の `lesson-pdf/` だけを一覧し、自動生成以外の行か `lesson-pdf/` 以外のパスが 1 件でもあればライフサイクルを書かずに失敗する。問題がなければ既存のルールを残したまま、そのプレフィックスのオブジェクトと未完了のマルチパートアップロードを 1 日で消すルールを足す。バケット自体は消さない。この step に `continue-on-error` は無く、失敗したら migration は走らない。プレフィックスが空になったら step とスクリプトを削除してよい。
 
+2026-11-29 のオーナー決定により、`0105_reset_claude_developer_foundations` は tenant `ses` の講座 `claude-developer-foundations` の単元以下の教材・進捗・提出・関連通知を seed より前に一度だけ削除し、別の内容で再利用するレッスン ID に古い動画参照や進捗が残ることを防ぐ。ブラウザーに残った進捗の再同期を防ぐため、基礎の全レッスンの UUID は名前空間 `claude-developer-foundations@2` で作り直し、模擬試験へ移した9件の UUID は元の名前空間で保持する。ステージ本体・受講登録・割り当て・前提の免除・修了証・監査ログと他講座のデータは保持し、未出題の類題予約は他講座と共有しない pattern のものだけを削除する。R2 の提出ファイルは migration では削除せず、既存の `runSubmissionOrphanCleanup` が `submissions/<利用者>/<UUID>/<数字>` の形式で索引のないオブジェクトを、アップロードから 24 時間経過後に 15 分 cron の巡回で回収する。
+
 ## 教材動画の公開
 
 教材動画は deploy では作らない。作業用の PC から、動画・字幕・ポスターを公開 R2 に上げ、既存のレッスンに登録する。ffmpeg と Playwright Chromium (`bunx --bun playwright install chromium`) を用意する。

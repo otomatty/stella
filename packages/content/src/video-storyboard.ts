@@ -740,7 +740,7 @@ export function parseStoryboard(
       if (beat.term !== undefined) {
         if (!lesson) error(`${q}.term`, "term は schema 2 の文だけに指定できます");
         const term = obj(beat.term, `${q}.term`);
-        oneLine(term.text, `${q}.term.text`, 10);
+        oneLine(term.text, `${q}.term.text`, 12);
         if (term.ruby !== undefined) reading(term.ruby, `${q}.term.ruby`);
         else if (lesson && typeof term.text === "string" && /\p{Script=Han}/u.test(term.text))
           error(`${q}.term.ruby`, "漢字を含む用語には読みを書いてください");

@@ -6958,6 +6958,23 @@
       }
     },
     {
+      "id": "SRC-claude-academy-working-memory-20261129",
+      "title": "ワーキングメモリ",
+      "publisher": "Anthropic",
+      "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/working-memory",
+      "section": "重要なポイント",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-claude-academy-next-token-prediction-20261129",
       "title": "次トークン予測",
       "publisher": "Anthropic",

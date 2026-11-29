@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch09/u04-error@3",
-  "contentHash": "88aa7391efaafd8a9109aa2bac580cfbf94bb37202a5a8709a665d72f577ccdf",
+  "contentHash": "9456a58f7d97449d0a706235de7e35508e305a4fae82dfc8e427913347fcae08",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

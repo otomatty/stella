@@ -1,0 +1,240 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "指示・履歴・資料・出力が 1 つのコンテキストウィンドウを分け合うことを図で示し、収まらないときに何が起きるかを言える。",
+    "stuck": "送る文だけが枠を使うと思い、これまでの会話や、これから作る出力を数え忘れる。",
+    "points": ["入力と出力は、合わせてコンテキストウィンドウに収めます。"],
+    "leaveOut": [
+      "キャッシュと枠の関係",
+      "考える過程 (thinking) の数え方",
+      "圧縮や要約で枠を空ける方法",
+      "入れすぎで精度が落ちること"
+    ]
+  },
+  "summary": [
+    "入力と出力は、同じコンテキストウィンドウを分け合う",
+    "会話が続くと、前のやり取りが積み重なる",
+    "入力だけで超えるとエラー、出力の途中で届くと止まる"
+  ],
+  "scenes": [
+    {
+      "id": "window",
+      "kind": "motion",
+      "motion": "local:window",
+      "title": "1 つの枠を分け合う",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "refers to all the text a language model can reference when generating a response, including the response itself."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Everything in the request counts toward the context window: the system prompt, every message in messages (including tool results, images, and documents), and your tool definitions."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "The context window (up to 1M tokens, depending on the model) holds the conversation history plus the new output Claude generates."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文の問い合わせに、Claude が返信を書く場面です。"
+        },
+        {
+          "say": "Claude に渡すのは、問い合わせの文だけではありません。"
+        },
+        {
+          "say": "店の決まりを書いた指示、これまでの会話、注文の記録などの資料も渡します。"
+        },
+        {
+          "say": "これから書く返信も、同じ枠の中に入ります。"
+        },
+        {
+          "say": "返信を作るときに Claude が見られる文章の全体です。"
+        },
+        {
+          "say": "これを、コンテキストウィンドウと呼びます。",
+          "term": {
+            "text": "コンテキストウィンドウ",
+            "note": "出力も含む、見られる全体"
+          },
+          "pause": 1
+        },
+        {
+          "say": "量は、トークンという単位で数えます。"
+        },
+        {
+          "say": "枠の大きさはモデルによって違い、最大で 100 万トークンです。"
+        }
+      ]
+    },
+    {
+      "id": "grows",
+      "kind": "motion",
+      "motion": "local:grows",
+      "title": "会話が続くと積み重なる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "As the conversation advances through turns, each user message and assistant response accumulates within the context window, and previous turns are preserved completely."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Contains all previous conversation history plus the current user message"
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Generates a text response that becomes part of the input for the next turn"
+        }
+      ],
+      "beats": [
+        {
+          "say": "1 回目は、指示と問い合わせを送り、返信が返ります。"
+        },
+        {
+          "say": "2 回目は、1 回目のやり取りをすべて含めて送ります。"
+        },
+        {
+          "say": "3 回目は、さらにそれまでの全部が加わります。"
+        },
+        {
+          "say": "前のやり取りは、消えずに積み重なっていきます。"
+        },
+        {
+          "say": "会話が続くほど、新しく使える空きは減っていきます。"
+        }
+      ]
+    },
+    {
+      "id": "overflow",
+      "kind": "motion",
+      "motion": "local:overflow",
+      "title": "枠を超えたとき",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If the input alone already exceeds the model’s context window, the API returns a 400 invalid_request_error (“prompt is too long”) on every model."
+        },
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If generation then reaches the context window limit, it stops with stop_reason: \"model_context_window_exceeded\"."
+        }
+      ],
+      "beats": [
+        {
+          "say": "枠に収まらないときに起きることは、2 通りあります。"
+        },
+        {
+          "say": "入力だけで枠を超えると、エラーが返ります。"
+        },
+        {
+          "say": "このとき、返信は作られません。"
+        },
+        {
+          "say": "入力は収まっても、返信を書いている途中で枠に届くことがあります。"
+        },
+        {
+          "say": "このときは、返信がそこで止まります。"
+        }
+      ]
+    },
+    {
+      "id": "before-send",
+      "kind": "motion",
+      "motion": "local:before-send",
+      "title": "送る前に確かめる",
+      "sources": [
+        {
+          "ref": "SRC-claude-academy-working-memory-20261129",
+          "quote": "サイレントな切り捨てが失敗モードであり、常に警告があるとは限りません。"
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Chat interfaces such as claude.ai can also manage the context window on a rolling “first in, first out” basis."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "To stay within context window limits, use the token counting API to estimate token usage before sending messages to Claude."
+        }
+      ],
+      "beats": [
+        {
+          "say": "チャットの画面では、古いやり取りが自動で外れることがあります。"
+        },
+        {
+          "say": "警告が出るとは限りません。"
+        },
+        {
+          "say": "API を使うアプリでは、送る前にトークンを数えます。"
+        },
+        {
+          "say": "枠を超えそうなら、送る内容を減らしてから送ります。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "次にすること",
+      "role": "quiz",
+      "think": 6,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If the input alone already exceeds the model’s context window, the API returns a 400 invalid_request_error (“prompt is too long”) on every model."
+        },
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "On Claude 4.5 models and newer, if input tokens plus max_tokens exceeds the context window size, the API accepts the request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートで、長く続いた会話に配送規約の PDF を足して送りました。"
+        },
+        {
+          "say": "すると、prompt is too long のエラーが返りました。"
+        },
+        {
+          "say": "次にすることとして、適切なのはどれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:quiz-answer",
+      "title": "入力を減らす",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If the input alone already exceeds the model’s context window, the API returns a 400 invalid_request_error (“prompt is too long”) on every model."
+        },
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "On Claude 4.5 models and newer, if input tokens plus max_tokens exceeds the context window size, the API accepts the request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは C です。"
+        },
+        {
+          "say": "このエラーは、入力だけで枠を超えたときに返ります。"
+        },
+        {
+          "say": "A は出力の上限を変えるだけなので、入力は減りません。"
+        },
+        {
+          "say": "B は同じ入力なので、同じエラーになります。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3b2a0e54c82391b71a566f1de17ae485e851aa3b19b2db8e4b52f7fec7254fb4"
+  }
+}

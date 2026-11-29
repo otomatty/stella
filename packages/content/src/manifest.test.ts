@@ -1027,7 +1027,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     const foundations = stages.find((stage) => stage.id === "claude-developer-foundations");
     const practice = stages.find((stage) => stage.id === "claude-developer-practice");
     const exam = stages.find((stage) => stage.id === "claude-developer-mock-exam");
-    expect(foundations?.sections?.[0]?.lessons?.[0]?.title).toBe("Claude に初めて頼む");
+    expect(foundations?.sections?.[0]?.lessons?.[0]?.title).toBe("Developer 資格が測るもの");
     expect(practice?.prerequisites).toEqual([foundations?.id]);
     expect(exam?.prerequisites).toEqual([practice?.id]);
     const practiceQuizzes = quizzes.filter((quiz) => quiz.stageId === practice?.id);

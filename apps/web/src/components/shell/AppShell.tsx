@@ -626,7 +626,13 @@ export function AppShell() {
             }}
           />
           <div
-            className={isFlush ? "flex-1 min-w-0" : "p-4 sm:p-7 flex-1 min-w-0 overflow-x-hidden"}
+            className={
+              isFlush
+                ? "flex-1 min-w-0"
+                : pathname.startsWith("/groups/")
+                  ? "p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
+                  : "p-4 sm:p-7 flex-1 min-w-0 overflow-x-hidden"
+            }
           >
             <AppShellContext.Provider value={shellValue}>
               <Outlet />

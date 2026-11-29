@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u05-immutable-arrays@3",
-  "contentHash": "dd23ba61b3ba596e04131d308706f3b4bdd1685a1a5baa5989eaf421f721584f",
+  "contentHash": "044fab59a4e4d32b61b05fdc1f30ad1357c34de546a3713a204d87015413b101",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

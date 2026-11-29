@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { eq } from "drizzle-orm";
+import { eq, getTableColumns } from "drizzle-orm";
 import { getDb } from "./client.js";
 import {
   auditLogs,
@@ -27,6 +27,7 @@ const SQL = readFileSync(
   "utf8",
 );
 const OLD = new Date("2026-01-01T00:00:00Z");
+const { completedAt: _completedAt, ...progressColumns } = getTableColumns(lessonProgress);
 
 describe("0046: 既存の自己申告完了をレビュー合格に移行する (実SQLite)", () => {
   let database: ReturnType<typeof sqliteD1>;
@@ -63,18 +64,6 @@ describe("0046: 既存の自己申告完了をレビュー合格に移行する 
         status: "completed",
         completedAt: OLD,
       }),
-      db.insert(lessonProgress).values(
-        ["code", "text"].map((lessonId) => ({
-          tenantId: "ses",
-          userId: "learner",
-          lessonId,
-          completed: true,
-          lastPage: 3,
-          viewedPages: [0, 1, 2, 3],
-          watchedSec: 30,
-          updatedAt: OLD,
-        })),
-      ),
       db.insert(certificates).values({
         id: "certificate",
         tenantId: "ses",
@@ -93,13 +82,39 @@ describe("0046: 既存の自己申告完了をレビュー合格に移行する 
         watchedSec: 30,
       }),
     ]);
+    seedLessonProgress("learner", "code", true);
+    seedLessonProgress("learner", "text", true);
     token = await signAccessToken("test-secret", "learner", "learner@example.com");
   });
   afterEach(() => database.sqlite.close());
 
+  // 0046 の前後に存在する列だけで進捗を読み書きする。
+  function seedLessonProgress(userId: string, lessonId: string, withDetails = false) {
+    database.sqlite
+      .prepare(
+        `insert into lesson_progress
+          (id, tenant_id, user_id, lesson_id, completed, last_page, viewed_pages, watched_sec, updated_at)
+         values (?, 'ses', ?, ?, 1, ?, ?, ?, ?)`,
+      )
+      .run(
+        crypto.randomUUID(),
+        userId,
+        lessonId,
+        withDetails ? 3 : null,
+        withDetails ? "[0,1,2,3]" : "[]",
+        withDetails ? 30 : null,
+        OLD.getTime(),
+      );
+  }
+
   const migrate = () => database.sqlite.exec(SQL);
   const progress = async () =>
-    (await db.select().from(lessonProgress).where(eq(lessonProgress.lessonId, "code")))[0];
+    (
+      await db
+        .select(progressColumns)
+        .from(lessonProgress)
+        .where(eq(lessonProgress.lessonId, "code"))
+    )[0];
   const enrollment = async () => (await db.select().from(enrollments))[0];
   async function pass(overrides: Partial<typeof submissions.$inferInsert> = {}) {
     const row = {
@@ -238,15 +253,9 @@ describe("0046: 既存の自己申告完了をレビュー合格に移行する 
   });
 
   it("全受講者の既存行を訂正し、再適用しても学習ログや監査を増やさない", async () => {
-    await db.insert(lessonProgress).values({
-      tenantId: "ses",
-      userId: "other",
-      lessonId: "code",
-      completed: true,
-      updatedAt: OLD,
-    });
+    seedLessonProgress("other", "code");
     migrate();
-    const once = await db.select().from(lessonProgress);
+    const once = await db.select(progressColumns).from(lessonProgress);
     expect(once.filter((r) => r.lessonId === "code").every((r) => !r.completed)).toBe(true);
     expect(once.find((r) => r.lessonId === "text")?.completed).toBe(true);
     const audits = await db.select().from(auditLogs);
@@ -261,7 +270,7 @@ describe("0046: 既存の自己申告完了をレビュー合格に移行する 
       },
     });
     migrate();
-    expect(await db.select().from(lessonProgress)).toEqual(once);
+    expect(await db.select(progressColumns).from(lessonProgress)).toEqual(once);
     expect(await db.select().from(auditLogs)).toEqual(audits);
     expect(database.sqlite.prepare("pragma foreign_key_check").all()).toEqual([]);
   });

@@ -30,9 +30,13 @@ const transferredExamLessons = new Set([
 ]);
 
 export function lessonNamespace(stageId: string, lessonId: string): string {
-  return stageId === "claude-developer-mock-exam" && transferredExamLessons.has(lessonId)
-    ? "claude-developer-foundations"
-    : stageId;
+  // 2026-11 の組み直しで ID を別の内容に使い回すため、基礎の UUID を作り直す。
+  // ブラウザーに残った古い進捗が、新しい内容へ再同期されるのを防ぐ。
+  if (stageId === "claude-developer-foundations") return "claude-developer-foundations@2";
+  if (stageId === "claude-developer-mock-exam" && transferredExamLessons.has(lessonId)) {
+    return "claude-developer-foundations";
+  }
+  return stageId;
 }
 
 /** レッスン ID はステージ内で一意。セクションをキーに含めると移動時に履歴が切れる。 */

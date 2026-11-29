@@ -155,6 +155,7 @@
 {
   "group": { "id": "sample-group", "name": "サンプルのグループ" },
   "hasHiddenStages": true,
+  "showsRecent": true,
   "stages": [{ "id": "sample-stage", "title": "はじめのステージ" }],
   "members": [
     {
@@ -162,14 +163,16 @@
       "avatarUrl": null,
       "isMe": true,
       "ahead": false,
-      "stages": [{ "id": "sample-stage", "percent": 100, "cleared": true }]
+      "recent": { "lessons": 3, "problems": 2, "tasks": 1 },
+      "stages": [{ "id": "sample-stage", "percent": 100, "percentDayAgo": 80, "cleared": true }]
     },
     {
       "name": "ひかり",
       "avatarUrl": "https://lh3.googleusercontent.com/avatar",
       "isMe": false,
       "ahead": true,
-      "stages": [{ "id": "sample-stage", "percent": 42, "cleared": false }]
+      "recent": null,
+      "stages": [{ "id": "sample-stage", "percent": 42, "percentDayAgo": 42, "cleared": false }]
     }
   ]
 }
@@ -179,6 +182,13 @@
 - `avatarUrl` は検査済みの Google のアバター URL で、画像が未設定か Google 以外の URL の場合は `null` です。
 - メンバーが200人を超えるときは、この並び順の先頭200人だけを返します。
 - 各メンバーの `stages` は、見えるステージだけの `percent` と `cleared` です。`cleared` は受講登録の修了記録で判定します。
+- `showsRecent` はグループの `share_activity = 1` のときだけ `true` です。オフのとき、または本人以外のメンバーが `profiles.hide_group_activity = 1` のときは `recent` が `null` で、`percentDayAgo` は現在の `percent` と同じです。
+- `recent` はリクエスト時のサーバー時刻までの直近24時間をずらし窓で集計し、閲覧者に見えるグループステージの成果だけを数えます。
+  - `lessons` は問題以外のレッスンの完了です。通常は新たに完了した時点の `lesson_progress.completed_at`、問題つき課題の一覧レッスンは `task_progress.passed_at` を使います。完了時刻を持たない既存行は期間内の完了に含めません。
+  - `problems` は完了している問題レッスンのうち、`task_problem_results.first_passed_at` が期間内のものです。管理者が手動で済みにした `source = 'manual'` は集計しません。
+  - `tasks` は有効な通常課題のうち、状態が `passed` または `ai-passed` で `task_progress.passed_at` が期間内のものです。
+  - 管理者が手動で済みにした合格 (`review_source = 'manual'`) しかない課題と、その課題の合格による問題一覧レッスンの完了は、直近24時間の件数から除きます。現在の進捗割合には含めます。
+- `percentDayAgo` は現在の完了数から期間内のレッスン・問題・課題を引き、24時間前より前に記録された受講修了を反映して同じ式で求めた割合です。
 - `hasHiddenStages` は、公開中のグループステージのうち見えないものが 1 つ以上あるとき `true` です。見えないステージが無ければ `false` です。
 - `ahead` は、見えないステージのどれかに受講登録がある、レッスンを 1 つ以上完了している、または課題に合格しているとき `true` です。見ている本人は常に `false` です。見えないステージの ID・題名・数・割合・修了は応答に含めません。
 - メール、外部 ID、プロフィール ID、最後の活動日、未着手と開始済みの区別、課題ごとの状態、提出、確認待ち、支援付きかどうか、ヒントを開いたかどうかは返しません。
@@ -221,7 +231,8 @@
 
 - 現在所属する有効な受講者について、参加時刻以降に起きた、グループで設定した公開中のステージの開始 (`stage_start`)・修了 (`stage_clear`)・課題合格 (`task_pass`) を既存の記録から求めます。合格は有効な通常課題が対象で、手で済みにしただけの合格は除きます。
 - ステージの公開範囲は「仲間の進捗」と同じです。見えないステージの節目は、他のメンバー 1 人・日本時間の 1 日につき 1 件の `ahead` にまとめます。その日の最後の節目で並べ、ステージ・課題・元の種類・件数は返しません。本人の `ahead` は表示しません。
-- 日付は日本時間の `YYYY-MM-DD` です。節目は新しい順に 30 件ずつ返し、過去の期間に上限は設けません。名前にはグループの呼び名 (`peer_name`) があれば使い、無ければ表示名を使います。
+- 各節目の `at` は、並び順に使う出来事の時刻 (Unix ミリ秒) です。`date` はその時刻の日本時間の日付 (`YYYY-MM-DD`) です。節目は新しい順に 30 件ずつ返し、過去の期間に上限は設けません。名前にはグループの呼び名 (`peer_name`) があれば使い、無ければ表示名を使います。
+- 閲覧者に見えるステージの節目には、`stage.id`・`stage.title` と、表示用の `stage.color` (文字列。未設定なら `indigo`)・`stage.thumbnailPath` (R2 のパス。未設定なら `null`) を返します。`ahead` と `goal_achieved` の `stage` は `null` です。
 - 同時刻の節目は種類・対象・メンバー行の内部番号 (`group_members.rowid`) の昇順で並べます。週次目標の達成には内部番号 0 を使います。カーソルは最後に返した節目の `at`・`kind`・`ref`・`memberRow` を持ち、プロフィール ID は含みません。取得済みの節目が消えても、その位置より後の節目を取得できます。
 - 個人の節目の `key` は `<kind>:<memberHandle>:<ref>` です。ハンドルはグループ ID とプロフィール ID を NUL で連結した値の SHA-256 の先頭 24 桁です。`ref` は対象のステージ ID、課題 ID、または `ahead` の日付です。
 
