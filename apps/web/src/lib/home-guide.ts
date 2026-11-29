@@ -21,6 +21,7 @@
  *   (期限なしは最後、同順は API 順)。進行中はガイドの続き・仕上げに使い、
  *   始められる星は続きのレッスンと同じ位置に置く。開始・表示でフォーカスは変えない (06 §11.1)。
  * - 古い API の応答では従来の項目で判断する。
+ * - 選んだ現在地をクリアしたあとの未登録の続きは、組み上がった手順の先頭に出す。
  */
 
 import type { GuidedStage } from "@stella/shared/stage-grants/types";
@@ -31,6 +32,7 @@ export type GuideStep =
   | { kind: "setup-vscode" }
   /** 初回に始められる星が Basic の 1 つだけ — その場で始める。 */
   | { kind: "first-stage"; stageId: string }
+  | { kind: "continue-stage"; stageId: string }
   | { kind: "start-guided"; stage: GuidedStage }
   /** 今日のプランの 1 項目 (復習 / 続きのレッスン / つまずきの見直し)。 */
   | { kind: "plan"; item: TodayPlanItem }
@@ -58,6 +60,8 @@ export interface HomeGuideInput {
   activeWithoutLesson: boolean;
   /** 案内から選んだ星。進行中の星は本人の受講一覧にあるときだけ渡す。 */
   guidedStage?: GuidedStage;
+  /** 選んでいた現在地をクリアしたあとの未登録の続き。 */
+  continuationStageId?: string;
   /** 今すぐ始められる星 (`startableStageIds` の戻り値)。 */
   startableStageIds: string[];
   /** 星の audience。未指定は Basic として扱う。 */
@@ -162,11 +166,29 @@ export function buildHomeGuide(input: HomeGuideInput): HomeGuide {
     steps.splice(Math.min(Math.max(1, guidedIndex + 1), steps.length), 0, { kind: "setup-vscode" });
   }
 
-  return { steps, idle: input.reviewDone ? "done" : "empty" };
+  const idle = input.reviewDone ? "done" : "empty";
+  const continuationStageId = input.continuationStageId;
+  if (!continuationStageId) return { steps, idle };
+
+  const remaining = steps.flatMap((step): GuideStep[] => {
+    if (step.kind === "choose") {
+      const stageIds = step.stageIds.filter((id) => id !== continuationStageId);
+      return stageIds.length > 0 ? [{ ...step, stageIds }] : [];
+    }
+    if (
+      (step.kind === "first-stage" && step.stageId === continuationStageId) ||
+      (step.kind === "start-guided" && step.stage.stage_id === continuationStageId)
+    ) {
+      return [];
+    }
+    return [step];
+  });
+  return { steps: [{ kind: "continue-stage", stageId: continuationStageId }, ...remaining], idle };
 }
 
 /** 第1段の集約値をホームの入力へ。古い API では従来の振る舞いを保つ。 */
 export function homeGuideStageInput(map: SkillMapMine | null, nodes: SkillMapStageNode[]) {
+  const continuation = nodes.find((node) => node.id === map?.continuation_stage_id);
   return {
     hasEnrollment:
       map?.has_unguided_enrollment ??
@@ -175,6 +197,10 @@ export function homeGuideStageInput(map: SkillMapMine | null, nodes: SkillMapSta
     hasVisibleExtra:
       map?.unguided_next_stage_ids === undefined &&
       nodes.some((node) => node.audience === "granted"),
+    continuationStageId:
+      continuation?.visibility === "full" && continuation.state === "unlocked" && continuation.title
+        ? continuation.id
+        : undefined,
     startableStageIds: startableStageIds(
       nodes,
       map?.unguided_next_stage_ids ?? map?.next_stage_ids ?? [],
