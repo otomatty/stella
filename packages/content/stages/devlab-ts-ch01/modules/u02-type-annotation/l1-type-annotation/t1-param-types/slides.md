@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation]
+sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-any, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-values-types-variables-number]
 id: 2-1-1
 title: 引数に型を書く
 progressRevision: 2

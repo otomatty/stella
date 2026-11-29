@@ -40,6 +40,12 @@ export const highlightCode = (code: string) =>
   hljs.highlight(code, { language: "typescript" }).value;
 export { codeColorsCss, codeTextWidth } from "../../src/scene-overlays.js";
 
+// Chromium での実測では、印の文字の箱の高さは文字サイズの 1.5 倍。
+// __overflows がこの箱を行と比べるため、箱が行に収まるサイズにする。
+export function markFontSize(lineHeight: number): number {
+  return Math.min(34, Math.floor(lineHeight / 1.5));
+}
+
 interface CodeRenderData {
   scene: CodeScene;
   state: CodeSceneState;
@@ -771,7 +777,7 @@ export function codeHtml(input: SceneHtmlInput): string {
   *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;color:#16161a;font:500 30px 'Noto Sans JP',sans-serif}
   #content{position:absolute;left:84px;top:480px;transform:translateY(-50%);width:1752px;height:682px;display:flex;align-items:center;gap:36px}
   #code{position:relative;width:${codeWidth}px;flex-shrink:0;height:${codeHeight}px;padding:28px 24px;background:#16161a;border-radius:12px;color:#f4f4f6;font:400 ${fontSize}px/${lineHeight}px 'JetBrains Mono',ui-monospace,monospace;overflow:hidden}
-  .line{height:${lineHeight}px;position:relative;white-space:pre;padding-right:38px}.source{white-space:pre}.mark{position:absolute;right:0;top:0;font:700 34px/${lineHeight}px sans-serif}.part{border-bottom:3px solid #b6a9ff}.numbered{position:relative}.numbered:after{content:'1';position:absolute;right:-10px;top:-16px;width:20px;height:20px;border-radius:50%;background:#5749db;color:white;text-align:center;font:500 14px/20px sans-serif}
+  .line{height:${lineHeight}px;position:relative;white-space:pre;padding-right:38px}.source{white-space:pre}.mark{position:absolute;right:0;top:0;font:700 ${markFontSize(lineHeight)}px/${lineHeight}px sans-serif}.part{border-bottom:3px solid #b6a9ff}.numbered{position:relative}.numbered:after{content:'1';position:absolute;right:-10px;top:-16px;width:20px;height:20px;border-radius:50%;background:#5749db;color:white;text-align:center;font:500 14px/20px sans-serif}
   ${codeColorsCss}
   #panel{flex:1;min-width:0;max-height:100%;display:flex;flex-direction:column;gap:16px;justify-content:center;overflow:hidden}
   .number-line{width:100%;height:auto;flex-shrink:0;overflow:hidden;margin-bottom:32px}

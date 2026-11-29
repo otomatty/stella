@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@7",
-  "contentHash": "4fb8029e5e5a42b3acbb3a99c334d9e4e04be265145f0123f09eff8402fa1616",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@8",
+  "contentHash": "01c3f36c8bdfe9857c462107681c7d33b85c63d482cac6be8ff76c3680718cef",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -20,8 +20,15 @@
     },
     {
       "contentId": "l1-type-annotation/t1-param-types/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-annotation"],
-      "usedFor": "「引数に型を書く」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-type-annotation",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-any",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "「引数に型を書く」で扱う、引数の型注釈の書き方、型を省いたときの any と noImplicitAny、型が合わない値を渡したときのエラーの背景。動画の場面ごとに短い引用を根拠として video.json の sources に記録。説明、例、図は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
