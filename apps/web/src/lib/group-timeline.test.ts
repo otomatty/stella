@@ -63,14 +63,14 @@ describe("timelineEventText", () => {
     expect(timelineEventText({ ...event, kind })).toBe(expected);
   });
 
-  it("本人の行では「さん」のあとに「(あなた)」を入れる", () => {
+  it("本人の行も名前と敬称で表示する", () => {
     expect(
       timelineEventText({
         ...event,
         kind: "stage_start",
         member: { name: "すばる", avatarUrl: null, isMe: true },
       }),
-    ).toBe("すばるさん (あなた) が「HTML の基礎」を始めました");
+    ).toBe("すばるさんが「HTML の基礎」を始めました");
   });
 
   it("過去の週次目標の達成では週の開始日と目標件数を表示する", () => {

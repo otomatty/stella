@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { FadeMore, MoreButton } from "@/components/ui/fade-more";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -41,6 +42,7 @@ export function GroupTimeline({
   groupId: string;
   showHeading?: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const [timeline, setTimeline] = useState<Timeline | null>(null);
   const [error, setError] = useState<"unavailable" | "load-failed" | null>(null);
   const [loading, setLoading] = useState<"page" | "refresh" | null>("page");
@@ -112,32 +114,52 @@ export function GroupTimeline({
     }
   }
 
+  const events = timeline?.events ?? [];
+  const canExpand = events.length > 10;
+  const visibleEvents = expanded ? events : events.slice(0, 10);
+  const nextCursor = timeline?.nextCursor;
   const now = Date.now();
   const DateHeading = showHeading ? "h3" : "h2";
   return (
     <section aria-label={showHeading ? "タイムライン" : undefined} className="min-w-0 space-y-4">
       {showHeading && <h2 className="text-lg font-semibold">タイムライン</h2>}
-      {timeline?.events.length === 0 && <p className="text-sm text-ink-3">まだ節目はありません</p>}
-      <TooltipProvider>
-        {groupTimelineByDate(timeline?.events ?? []).map(([date, events]) => (
-          <div key={date} className="space-y-2">
-            <DateHeading className="text-sm font-semibold text-ink-3">
-              <time dateTime={date}>{timelineDateHeading(date, now)}</time>
-            </DateHeading>
-            <ul className="space-y-2">
-              {events.map((event) => (
-                <TimelineRow
-                  key={event.key}
-                  groupId={groupId}
-                  event={event}
-                  onUpdate={(save) => updateEvent(event.key, save)}
-                />
-              ))}
-            </ul>
-          </div>
-        ))}
-      </TooltipProvider>
-      {loading === "page" && <SkeletonRows rows={timeline ? 1 : 3} />}
+      {timeline ? (
+        <FadeMore
+          className="space-y-4"
+          expanded={expanded}
+          moreLabel={canExpand ? "もっと見る" : undefined}
+          onToggle={() => setExpanded((value) => !value)}
+        >
+          {events.length === 0 && <p className="text-sm text-ink-3">まだ節目はありません</p>}
+          <TooltipProvider>
+            {groupTimelineByDate(visibleEvents).map(([date, events]) => (
+              <div key={date} className="space-y-2">
+                <DateHeading className="text-sm font-semibold text-ink-3">
+                  <time dateTime={date}>{timelineDateHeading(date, now)}</time>
+                </DateHeading>
+                <ul className="space-y-2">
+                  {events.map((event) => (
+                    <TimelineRow
+                      key={event.key}
+                      groupId={groupId}
+                      event={event}
+                      onUpdate={(save) => updateEvent(event.key, save)}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </TooltipProvider>
+          {loading === "page" && <SkeletonRows rows={1} />}
+          {nextCursor && (expanded || !canExpand) && (
+            <MoreButton disabled={loading !== null} onClick={() => void loadTimeline(nextCursor)}>
+              もっと見る
+            </MoreButton>
+          )}
+        </FadeMore>
+      ) : (
+        loading === "page" && <SkeletonRows rows={3} />
+      )}
       {error && (
         <div className="flex flex-wrap items-center gap-3">
           <p role="alert">
@@ -156,19 +178,6 @@ export function GroupTimeline({
             </Button>
           )}
         </div>
-      )}
-      {timeline?.nextCursor && (
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11"
-          disabled={loading !== null}
-          onClick={() => {
-            if (timeline.nextCursor) void loadTimeline(timeline.nextCursor);
-          }}
-        >
-          もっと見る
-        </Button>
       )}
     </section>
   );

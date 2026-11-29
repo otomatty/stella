@@ -155,6 +155,7 @@
 {
   "group": { "id": "sample-group", "name": "サンプルのグループ" },
   "hasHiddenStages": true,
+  "showsRecent": true,
   "stages": [{ "id": "sample-stage", "title": "はじめのステージ" }],
   "members": [
     {
@@ -162,14 +163,16 @@
       "avatarUrl": null,
       "isMe": true,
       "ahead": false,
-      "stages": [{ "id": "sample-stage", "percent": 100, "cleared": true }]
+      "recent": { "lessons": 3, "problems": 2, "tasks": 1 },
+      "stages": [{ "id": "sample-stage", "percent": 100, "percentDayAgo": 80, "cleared": true }]
     },
     {
       "name": "ひかり",
       "avatarUrl": "https://lh3.googleusercontent.com/avatar",
       "isMe": false,
       "ahead": true,
-      "stages": [{ "id": "sample-stage", "percent": 42, "cleared": false }]
+      "recent": null,
+      "stages": [{ "id": "sample-stage", "percent": 42, "percentDayAgo": 42, "cleared": false }]
     }
   ]
 }
@@ -179,6 +182,12 @@
 - `avatarUrl` は検査済みの Google のアバター URL で、画像が未設定か Google 以外の URL の場合は `null` です。
 - メンバーが200人を超えるときは、この並び順の先頭200人だけを返します。
 - 各メンバーの `stages` は、見えるステージだけの `percent` と `cleared` です。`cleared` は受講登録の修了記録で判定します。
+- `showsRecent` はグループの `share_activity = 1` のときだけ `true` です。オフのとき、または本人以外のメンバーが `profiles.hide_group_activity = 1` のときは `recent` が `null` で、`percentDayAgo` は現在の `percent` と同じです。
+- `recent` はリクエスト時のサーバー時刻までの直近24時間をずらし窓で集計し、閲覧者に見えるグループステージの成果だけを数えます。
+  - `lessons` は問題以外のレッスンの完了です。通常は新たに完了した時点の `lesson_progress.completed_at`、問題つき課題の一覧レッスンは `task_progress.passed_at` を使います。完了時刻を持たない既存行は期間内の完了に含めません。
+  - `problems` は完了している問題レッスンのうち、`task_problem_results.first_passed_at` が期間内のものです。管理者が手動で済みにした `source = 'manual'` は集計しません。
+  - `tasks` は有効な通常課題のうち、状態が `passed` または `ai-passed` で `task_progress.passed_at` が期間内のものです。
+- `percentDayAgo` は現在の完了数から期間内のレッスン・問題・課題を引き、24時間前より前に記録された受講修了を反映して同じ式で求めた割合です。
 - `hasHiddenStages` は、公開中のグループステージのうち見えないものが 1 つ以上あるとき `true` です。見えないステージが無ければ `false` です。
 - `ahead` は、見えないステージのどれかに受講登録がある、レッスンを 1 つ以上完了している、または課題に合格しているとき `true` です。見ている本人は常に `false` です。見えないステージの ID・題名・数・割合・修了は応答に含めません。
 - メール、外部 ID、プロフィール ID、最後の活動日、未着手と開始済みの区別、課題ごとの状態、提出、確認待ち、支援付きかどうか、ヒントを開いたかどうかは返しません。

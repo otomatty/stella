@@ -21,7 +21,7 @@ export function timelineEventText({ member, kind, goal, stage, task }: GroupTime
     return `グループで ${formatWeekDate(goal.weekStart)} からの週の目標「課題の合格 ${goal.target} 件」を達成しました 🎉`;
   }
   if (kind === "goal_achieved" || member === null) return "グループの週次目標を達成しました 🎉";
-  const subject = `${member.name}さん${member.isMe ? " (あなた) " : ""}が`;
+  const subject = `${member.name}さんが`;
   switch (kind) {
     case "stage_start":
       return `${subject}「${stage?.title ?? "ステージ"}」を始めました`;
