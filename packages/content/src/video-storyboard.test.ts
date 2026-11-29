@@ -1165,7 +1165,8 @@ describe("schema 2 のレッスン型", () => {
     [null, "term"],
     [{}, "term.text"],
     [{ text: " " }, "term.text"],
-    [{ text: "長".repeat(11) }, "term.text"],
+    [{ text: "ア".repeat(13) }, "term.text"],
+    [{ text: "a".repeat(13) }, "term.text"],
     [{ text: "改\n行" }, "term.text"],
     [{ text: "引数", note: 1 }, "term.note"],
     [{ text: "引数", note: "長".repeat(17) }, "term.note"],
@@ -1177,6 +1178,15 @@ describe("schema 2 のレッスン型", () => {
       expect.objectContaining({ level: "error", path: `scenes[0].beats[0].${path}` }),
     );
   });
+
+  it.each(["ア".repeat(10), "コンテキストウィンドウ", "temperature", "ア".repeat(12)])(
+    "12字までの用語を受け付ける (%s)",
+    (text) => {
+      const storyboard = lesson();
+      Object.assign(storyboard.scenes[0].beats[0], { term: { text } });
+      expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
+    },
+  );
 
   it.each([
     [{ text: "引数" }, false],
