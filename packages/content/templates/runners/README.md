@@ -27,15 +27,16 @@ Node.js の道具を使う課題と、C# の課題 (`task.json` の `runner`) �
 
 ## 課題を作る
 
-1. `starter/` を課題の `starter/` に、`tests/` を課題の `tests/` に写し、例の実装とテストを課題の内容に書き換える。
+1. `starter/` のうち生成物の `.oxlintrc.json` を除いたファイルを課題の `starter/` に、`tests/` を課題の `tests/` に写し、例の実装とテストを課題の内容に書き換える。
 2. `task-fields.json` の項目を課題の `task.json` に写す。提出ファイル (`submit.files`) と配布ファイル (`protected`) は課題に合わせて直す。lint・整形をしない課題は `checks` を `false` にする。
-3. `private/solution/` に解答例を置き、`bun run content:check` で手元のランナーに通ることを確かめる。Node 系の課題では、この検査が実際に `npm ci` (e2e・next-app はブラウザーの準備も) をする。
+3. oxlint の規則は `packages/content/lint/` で定義し、`bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出す。生成物は手で直さない。
+4. `private/solution/` に解答例を置き、`bun run content:check` で手元のランナーに通ることを確かめる。Node 系の課題では、この検査が実際に `npm ci` (e2e・next-app はブラウザーの準備も) をする。
 
 ## 決めごと
 
 - **Node.js は 22.13 以上の 22 系と 24 系だけ。** 環境台帳の `requirements.node` は `{ "min": "22.13.0", "majors": [22, 24] }`。道具の多くが `^22.13.0 || >=24` のように奇数版 (23) を外しているので、`majors` で偶数の版だけを並べる (`maxMajor` だけでは 23 を通してしまう)。この要件で通る版は、対応環境で入る lockfile の依存の `engines` を満たす。`templates.test.ts` では、Bun の配布がない 32 ビット Windows 専用の任意の依存を除いて確かめる。
 - **Node.js の課題の lint と整形は `toolchain: 2`。** `oxlint` 1.93.0 を課題の依存に固定する。Bun の版は拡張に同梱する [道具の定義](../../../../apps/vscode/resources/tools/bun/package.json) で固定する。拡張の保存領域に初回だけ取得し、全課題で共用する (実行ファイルは約 110 MB)。VS Code 拡張は、lint の対象ファイルにある規則を無効にしたり変更したりするコメントを検出し、不合格にする。
-- **TypeScript は 7.0.2 に固定。** lint は `oxlint --type-aware` で、型情報を扱う `oxlint-tsgolint` は 7.0.2007 に固定する。`tsconfig.json` は `protected` に入れ、型の確認 (`tsc --noEmit`) は `src/` と `tests/` を見るので `submit.files` に `src/**/*.ts` を入れる (型を確かめる src/ の .ts をすべて提出する)。`expectTypeOf` は tsc の手順で確かめる (Vitest の実行では何もしない)。
+- **TypeScript は 7.0.2 に固定。** lint はコマンドの `oxlint --type-aware` で型情報を有効にする。VS Code が学習フォルダー内の設定を読めるよう、生成する `.oxlintrc.json` の `options` は省く。型情報を扱う `oxlint-tsgolint` は 7.0.2007 に固定する。`tsconfig.json` は `protected` に入れ、型の確認 (`tsc --noEmit`) は `src/` と `tests/` を見るので `submit.files` に `src/**/*.ts` を入れる (型を確かめる src/ の .ts をすべて提出する)。`expectTypeOf` は tsc の手順で確かめる (Vitest の実行では何もしない)。
 - **結果の形式はテンプレートで決めない。** 拡張が `--reporter=json` と出力先を引数で渡す。設定に `reporters`・`outputFile` を書くと結果を読めなくなる。
 - **整形の改行は `endOfLine: "auto"`。** Windows で作ったファイル (CRLF) を「整形が必要」と誤って判定しない。`bun fmt` も `.prettierrc.json` と `.prettierignore` を読む。`.prettierignore` には `package-lock.json` と `.stella/` を指定し、`bun fmt` の対象から外す。
 - **画面を開く道具は npm を通さずに起動する。** Playwright の `webServer` は `node node_modules/<道具>/...` で起動する (Windows でも同じ書き方で動く)。待ち受けは `127.0.0.1` に限り、Windows のファイアウォールの確認を出さない。

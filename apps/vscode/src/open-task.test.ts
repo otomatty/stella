@@ -70,6 +70,7 @@ vi.mock("vscode", () => ({
     },
   },
   workspace: {
+    isTrusted: true,
     get textDocuments() {
       return state.dirtyFiles.map((fsPath) => ({ isDirty: true, uri: { scheme: "file", fsPath } }));
     },
@@ -163,6 +164,7 @@ beforeEach(async () => {
   context = {
     globalState: memento,
     globalStorageUri: { fsPath: pendingDir },
+    extensionPath: path.join(state.home, "extension"),
     subscriptions: [],
   } as unknown as ExtensionContext;
   state.apiRequest.mockResolvedValue({ bundle, fixedStart: false });

@@ -4,9 +4,6 @@
   "categories": {
     "correctness": "off"
   },
-  "options": {
-    "typeAware": true
-  },
   "env": {
     "builtin": true
   },
@@ -176,7 +173,7 @@
         "typescript/unbound-method": "error",
         "typescript/unified-signatures": "error",
         "typescript/use-unknown-in-catch-callback-variable": "error",
-        "no-empty-function": "error",
+        "no-empty-function": "off",
         "typescript/adjacent-overload-signatures": "error",
         "typescript/array-type": "error",
         "typescript/ban-tslint-comment": "error",
@@ -200,6 +197,17 @@
         "prefer-const": "error",
         "prefer-rest-params": "error",
         "prefer-spread": "error"
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "src/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "typescript/explicit-function-return-type": "error"
       },
       "plugins": [
         "typescript"

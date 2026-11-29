@@ -50,14 +50,22 @@ type StateStore = Pick<vscode.Memento, "get" | "update">;
 /** 課題を開く処理が使う保存先。学習フォルダーの場所は globalState、開く課題の控えはファイル。 */
 interface TaskOpenStore {
   state: StateStore;
-  /** 開く課題の控えを置くフォルダー (globalStorageUri。全ウィンドウで共有)。 */
-  pendingDir: string;
+  /** 課題の控えと共有の道具を置くフォルダー (globalStorageUri)。 */
+  storageDir: string;
+  extensionPath: string;
 }
 
-type TaskOpenContext = Pick<vscode.ExtensionContext, "globalState" | "globalStorageUri">;
+type TaskOpenContext = Pick<
+  vscode.ExtensionContext,
+  "globalState" | "globalStorageUri" | "extensionPath"
+>;
 
 function storeOf(context: TaskOpenContext): TaskOpenStore {
-  return { state: context.globalState, pendingDir: context.globalStorageUri.fsPath };
+  return {
+    state: context.globalState,
+    storageDir: context.globalStorageUri.fsPath,
+    extensionPath: context.extensionPath,
+  };
 }
 
 let output: vscode.OutputChannel | undefined;
@@ -170,7 +178,7 @@ async function openInLeftColumn(taskRoot: string, rel: string): Promise<vscode.U
  * 課題文のパネル (進め方つき) の配置は task-panel が決める。
  */
 async function showTaskWorkspace(
-  state: StateStore,
+  store: TaskOpenStore,
   taskRoot: string,
   trainingRoot: string | undefined,
   problem?: string,
@@ -201,7 +209,8 @@ async function showTaskWorkspace(
   await vscode.commands.executeCommand("stella.showTaskReadme", taskRoot).then(
     () => {
       void startTaskPreparation(taskRoot);
-      if (loaded.ok) void suggestOxlintExtension(loaded.manifest, state).catch(() => undefined);
+      if (loaded.ok)
+        void suggestOxlintExtension(loaded.manifest, store.state, store).catch(() => undefined);
     },
     () => undefined,
   );
@@ -221,7 +230,7 @@ async function openTaskInWindow(
 ): Promise<void> {
   const folders = workspaceFolders();
   if (await windowIsTrainingRoot(folders, trainingRoot)) {
-    await showTaskWorkspace(store.state, taskRoot, trainingRoot, problem);
+    await showTaskWorkspace(store, taskRoot, trainingRoot, problem);
     return;
   }
   let forceNewWindow = false;
@@ -241,7 +250,7 @@ async function openTaskInWindow(
     forceNewWindow = choice === other;
   }
   // 控えは openFolder より前に書き終える。切り替わった先のウィンドウがすぐ読めるように。
-  await savePendingTaskOpen(store.pendingDir, {
+  await savePendingTaskOpen(store.storageDir, {
     trainingRoot,
     taskRoot,
     ...(problem === undefined ? {} : { problem }),
@@ -261,12 +270,12 @@ async function openTaskInWindow(
 export async function resumePendingTaskOpen(context: TaskOpenContext): Promise<void> {
   const folders = workspaceFolders();
   if (folders.length !== 1) return;
-  const { pendingDir, state } = storeOf(context);
-  const pending = await takePendingTaskOpen(pendingDir, (p) =>
+  const store = storeOf(context);
+  const pending = await takePendingTaskOpen(store.storageDir, (p) =>
     windowIsTrainingRoot(folders, p.trainingRoot),
   );
   if (pending)
-    await showTaskWorkspace(state, pending.taskRoot, pending.trainingRoot, pending.problem);
+    await showTaskWorkspace(store, pending.taskRoot, pending.trainingRoot, pending.problem);
 }
 
 const CONFLICT_GUIDANCE: Record<TaskInstallConflict["reason"], string> = {
