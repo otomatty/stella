@@ -140,10 +140,10 @@
           "focus": [1]
         },
         {
-          "say": "設定ファイルの tsconfig.json に、このように書きます。",
-          "speech": "設定ファイルのティーエスコンフィグドットジェイソンに、このように書きます。",
+          "say": "設定ファイルの tsconfig.json で、この項目を true にします。",
+          "speech": "設定ファイルのティーエスコンフィグドットジェイソンで、この項目をトゥルーにします。",
           "dialog": {
-            "title": "tsconfig.json の設定",
+            "title": "tsconfig.json の設定項目",
             "code": ["// 暗黙の any をエラーにする", "\"noImplicitAny\": true"]
           }
         },
@@ -421,6 +421,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "cd4b5c71639f1f53e14903d2c47406fa149a8fd912f6683ea5a24601ce603297"
+    "sayHash": "02ec4521e456a6f0c87f0c1398b69b662d99be20bf725056a9707cfa339131c9"
   }
 }
