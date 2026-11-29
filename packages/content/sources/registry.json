@@ -1722,6 +1722,40 @@
       }
     },
     {
+      "id": "SRC-typescriptbook-values-types-variables-object-object-literal",
+      "title": "サバイバルTypeScript: オブジェクトリテラル (object-literal)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
+      "section": "/reference/values-types-variables/object/object-literal",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+      "title": "サバイバルTypeScript: オブジェクトのプロパティ (properties-of-objects)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
+      "section": "/reference/values-types-variables/object/properties-of-objects",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "title": "サバイバルTypeScript: オブジェクトの型 (type-annotation-of-objects)",
       "publisher": "サバイバルTypeScript",

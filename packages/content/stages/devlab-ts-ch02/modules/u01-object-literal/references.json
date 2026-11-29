@@ -1,13 +1,17 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u01-object-literal@3",
-  "contentHash": "257d917d08a8af5f7585d0544ffb6169b46634e89c315a7451e4b571eb318ca6",
+  "contentHash": "a3b43bea257e7d3aa7df95520bd3c105a906c96366847a7dd61228eb02178076",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-object-literal/t1-object-values/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"],
-      "usedFor": "「オブジェクトで値をまとめる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects"
+      ],
+      "usedFor": "「オブジェクトで値をまとめる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

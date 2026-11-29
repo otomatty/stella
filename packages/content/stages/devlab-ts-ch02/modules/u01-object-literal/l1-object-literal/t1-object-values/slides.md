@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-values-types-variables-object-properties-of-objects]
 id: 1-1-1
 title: オブジェクトで値をまとめる
 takeaway: "オブジェクトにまとめた値は、ドットとプロパティ名で取り出します。"
