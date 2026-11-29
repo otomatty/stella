@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch00/u00-setup@6",
-  "contentHash": "79ad989877967cf751e1a882c7cc13fe8f37220a58b7adb2ce0c72f222e79dd4",
+  "unitId": "devlab-ts-ch00/u00-setup@7",
+  "contentHash": "cb4eade7e2052c26f8493bc21e9fdf228308596c68f1fa651d6ed46a1b691e2a",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q01/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [],
       "usedFor": "教材独自の練習の課題。手元の確認と提出のしかたを確かめる",
       "authorship": "original-exercise",

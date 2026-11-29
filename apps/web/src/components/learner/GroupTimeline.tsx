@@ -1,7 +1,9 @@
 import { GROUP_REACTION_EMOJIS } from "@stella/shared/groups/reactions";
 import type { GroupTimeline as Timeline, GroupTimelineEvent } from "@stella/shared/groups/types";
+import { Check, ChevronsRight, Flag, Play, Star } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
+import { StageThumb } from "@/components/common/StageThumb";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,15 +15,22 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { FadeMore, MoreButton } from "@/components/ui/fade-more";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ApiClientError } from "@/lib/api-client";
 import {
-  groupTimelineByDate,
   applyTimelinePage,
+  groupTimelineByDate,
+  groupTimelineItems,
+  summarizeTimelineReactions,
+  type TimelineItem,
   timelineDateHeading,
   timelineEventText,
+  timelineStageLabels,
+  timelineTaskLabel,
+  timelineTime,
 } from "@/lib/group-timeline";
 import {
   addGroupReaction,
@@ -29,10 +38,12 @@ import {
   removeGroupReaction,
   revokeGroupReflection,
 } from "@/lib/groups-api";
+import { getSkillMapIcons } from "@/lib/skill-map-api";
 import { cn } from "@/lib/utils";
 
 type Reactions = GroupTimelineEvent["reactions"];
 type SaveEventUpdate = () => Promise<Partial<Pick<GroupTimelineEvent, "reactions" | "reflection">>>;
+type UpdateEvent = (key: string, save: SaveEventUpdate) => Promise<void>;
 
 export function GroupTimeline({
   groupId,
@@ -41,6 +52,8 @@ export function GroupTimeline({
   groupId: string;
   showHeading?: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const [now, setNow] = useState(Date.now);
   const [timeline, setTimeline] = useState<Timeline | null>(null);
   const [error, setError] = useState<"unavailable" | "load-failed" | null>(null);
   const [loading, setLoading] = useState<"page" | "refresh" | null>("page");
@@ -84,10 +97,15 @@ export function GroupTimeline({
 
   useEffect(() => {
     void loadTimeline();
-    const refresh = () => void loadTimeline(undefined, "refresh");
+    const refresh = () => {
+      setNow(Date.now());
+      void loadTimeline(undefined, "refresh");
+    };
+    const clock = window.setInterval(() => setNow(Date.now()), 30_000);
     window.addEventListener("focus", refresh);
     return () => {
       window.removeEventListener("focus", refresh);
+      window.clearInterval(clock);
       request.current?.abort();
       request.current = null;
     };
@@ -112,32 +130,65 @@ export function GroupTimeline({
     }
   }
 
-  const now = Date.now();
+  const events = timeline?.events ?? [];
+  const stageLabels = timelineStageLabels(events);
+  const items = groupTimelineItems(events);
+  const canExpand = items.length > 10;
+  const visibleItems = expanded ? items : items.slice(0, 10);
+  const needsStageIcons = items.some(
+    ([event]) => event.kind === "stage_clear" && event.stage && !event.stage.thumbnailPath,
+  );
+  const stageIcons = useTimelineStageIcons(needsStageIcons);
+  const nextCursor = timeline?.nextCursor;
   const DateHeading = showHeading ? "h3" : "h2";
   return (
     <section aria-label={showHeading ? "タイムライン" : undefined} className="min-w-0 space-y-4">
       {showHeading && <h2 className="text-lg font-semibold">タイムライン</h2>}
-      {timeline?.events.length === 0 && <p className="text-sm text-ink-3">まだ節目はありません</p>}
-      <TooltipProvider>
-        {groupTimelineByDate(timeline?.events ?? []).map(([date, events]) => (
-          <div key={date} className="space-y-2">
-            <DateHeading className="text-sm font-semibold text-ink-3">
-              <time dateTime={date}>{timelineDateHeading(date, now)}</time>
-            </DateHeading>
-            <ul className="space-y-2">
-              {events.map((event) => (
-                <TimelineRow
-                  key={event.key}
-                  groupId={groupId}
-                  event={event}
-                  onUpdate={(save) => updateEvent(event.key, save)}
-                />
-              ))}
-            </ul>
-          </div>
-        ))}
-      </TooltipProvider>
-      {loading === "page" && <SkeletonRows rows={timeline ? 1 : 3} />}
+      {timeline ? (
+        <FadeMore
+          className="space-y-4"
+          expanded={expanded}
+          moreLabel={canExpand ? "もっと見る" : undefined}
+          onToggle={() => setExpanded((value) => !value)}
+        >
+          {items.length === 0 ? (
+            <p className="text-sm text-ink-3">まだ節目はありません</p>
+          ) : (
+            <TooltipProvider>
+              <div className="relative space-y-5 before:absolute before:inset-y-0 before:left-[19px] before:w-0.5 before:bg-border">
+                {groupTimelineByDate(visibleItems).map(([date, dayItems]) => (
+                  <div key={date} className="relative space-y-3">
+                    <DateHeading className="w-fit rounded-md border border-border bg-card px-2 py-0.5 text-xs font-semibold text-ink-2">
+                      <time dateTime={date}>{timelineDateHeading(date, now)}</time>
+                    </DateHeading>
+                    <ul className="space-y-4">
+                      {dayItems.map((item) => (
+                        <TimelineRow
+                          key={item[0].key}
+                          groupId={groupId}
+                          item={item}
+                          now={now}
+                          stageTitle={stageLabels.get(item[0].stage?.id ?? "")}
+                          iconUrl={stageIcons.get(item[0].stage?.id ?? "")}
+                          onUpdate={updateEvent}
+                        />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </TooltipProvider>
+          )}
+          {loading === "page" && <SkeletonRows rows={1} />}
+          {nextCursor && (expanded || !canExpand) && (
+            <MoreButton disabled={loading !== null} onClick={() => void loadTimeline(nextCursor)}>
+              もっと見る
+            </MoreButton>
+          )}
+        </FadeMore>
+      ) : (
+        loading === "page" && <SkeletonRows rows={3} />
+      )}
       {error && (
         <div className="flex flex-wrap items-center gap-3">
           <p role="alert">
@@ -157,19 +208,6 @@ export function GroupTimeline({
           )}
         </div>
       )}
-      {timeline?.nextCursor && (
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11"
-          disabled={loading !== null}
-          onClick={() => {
-            if (timeline.nextCursor) void loadTimeline(timeline.nextCursor);
-          }}
-        >
-          もっと見る
-        </Button>
-      )}
     </section>
   );
 }
@@ -177,14 +215,236 @@ export function GroupTimeline({
 const chipClass =
   "inline-flex min-h-8 min-w-8 items-center justify-center gap-1 rounded-full border border-border bg-sunken px-2 text-sm focus-visible:outline-2 focus-visible:outline-brand aria-disabled:opacity-70";
 
+const eventBadge = {
+  stage_start: { Icon: Play, color: "border-brand bg-card text-brand" },
+  task_pass: { Icon: Check, color: "border-success bg-card text-success" },
+  stage_clear: { Icon: Flag, color: "border-success bg-success text-slate-950" },
+  goal_achieved: { Icon: Star, color: "border-recent bg-recent text-white dark:text-slate-950" },
+  ahead: { Icon: ChevronsRight, color: "border-dashed border-brand bg-card text-brand" },
+} satisfies Record<GroupTimelineEvent["kind"], { Icon: typeof Check; color: string }>;
+
+const labelClass =
+  "inline-flex max-w-full rounded-md border border-border bg-card px-2 py-0.5 text-xs text-ink-2 [overflow-wrap:anywhere]";
+
+function useTimelineStageIcons(needed: boolean) {
+  const [urls, setUrls] = useState(() => new Map<string, string>());
+  useEffect(() => {
+    if (!needed) return;
+    const controller = new AbortController();
+    const created = new Map<string, string>();
+    void getSkillMapIcons(controller.signal)
+      .then((icons) => {
+        if (controller.signal.aborted) return;
+        for (const [id, svg] of Object.entries(icons)) {
+          created.set(id, URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
+        }
+        setUrls(created);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setUrls(new Map());
+      });
+    return () => {
+      controller.abort();
+      for (const url of created.values()) URL.revokeObjectURL(url);
+      setUrls(new Map());
+    };
+  }, [needed]);
+  return urls;
+}
+
 function TimelineRow({
+  groupId,
+  item,
+  now,
+  stageTitle,
+  iconUrl,
+  onUpdate,
+}: {
+  groupId: string;
+  item: TimelineItem;
+  now: number;
+  stageTitle?: string;
+  iconUrl?: string;
+  onUpdate: UpdateEvent;
+}) {
+  const [event] = item;
+  const { Icon, color } = eventBadge[event.kind];
+  const grouped = item.length > 1;
+  const { name, action, count, detail } = timelineEventText(event, item.length);
+  const isClear = event.kind === "stage_clear";
+  const isGoal = event.kind === "goal_achieved";
+  const headline = isClear ? stageTitle : detail;
+  const time = Number.isFinite(event.at) ? timelineTime(event.at, now) : null;
+  const stage = isClear ? event.stage : null;
+  const stageColor = stage?.color;
+
+  return (
+    <li className="grid grid-cols-[40px_minmax(0,1fr)] items-start gap-2 sm:gap-3">
+      <span
+        aria-hidden="true"
+        className={cn("grid size-10 place-items-center rounded-full border-2", color)}
+      >
+        <Icon className="size-5" />
+      </span>
+      <div
+        className={cn(
+          "min-w-0",
+          isClear || isGoal ? "rounded-[14px] border p-3" : "pt-2",
+          isClear && "border-success/30 bg-success-soft sm:flex sm:items-start sm:gap-3",
+          isGoal && "border-recent/30 bg-recent/10",
+        )}
+      >
+        {stage && (
+          <div aria-hidden="true" className="relative mb-3 w-full shrink-0 sm:mb-0 sm:w-44">
+            <StageThumb
+              className="rounded-lg border-0"
+              color={
+                stageColor === "green" || stageColor === "amber" || stageColor === "slate"
+                  ? stageColor
+                  : "indigo"
+              }
+              thumbnailPath={stage.thumbnailPath}
+            />
+            {!stage.thumbnailPath && iconUrl && (
+              <span className="absolute inset-0 grid place-items-center text-white">
+                <span
+                  className="size-11 bg-current mask-contain mask-center mask-no-repeat"
+                  style={{ maskImage: `url("${iconUrl}")` }}
+                />
+              </span>
+            )}
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-x-2">
+            <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+              {event.member && (
+                <UserAvatar
+                  src={event.member.avatarUrl}
+                  size="sm"
+                  fallback={Array.from(event.member.name).slice(0, 2).join("")}
+                />
+              )}
+              <p className="min-w-0 text-sm text-ink-2 [overflow-wrap:anywhere]">
+                {name && <strong className="font-bold text-ink">{name}</strong>}
+                {action}
+                {count && (
+                  <>
+                    <strong className="text-ink">{count}</strong>合格しました
+                  </>
+                )}
+              </p>
+              {event.kind === "stage_start" && stageTitle && (
+                <span className={labelClass}>{stageTitle}</span>
+              )}
+              {event.kind === "task_pass" &&
+                item.map((pass, index) => (
+                  <span key={pass.key} className={labelClass}>
+                    {timelineTaskLabel(pass, stageTitle, index === 0)}
+                  </span>
+                ))}
+            </div>
+            {time && (
+              <time
+                dateTime={time.dateTime}
+                title={time.title}
+                className="shrink-0 pt-1 text-xs tabular-nums text-ink-2"
+              >
+                {time.label}
+              </time>
+            )}
+          </div>
+          {headline && (
+            <p className="mt-1 text-base font-bold text-ink [overflow-wrap:anywhere]">{headline}</p>
+          )}
+          {event.kind === "task_pass" && event.reflection && (
+            <TimelineReflection
+              text={event.reflection}
+              onRevoke={
+                event.member?.isMe
+                  ? () =>
+                      onUpdate(event.key, async () => {
+                        await revokeGroupReflection(groupId, event.key);
+                        return { reflection: null };
+                      })
+                  : undefined
+              }
+            />
+          )}
+          {grouped ? (
+            <TimelineReactionDetails
+              groupId={groupId}
+              item={item}
+              stageTitle={stageTitle}
+              onUpdate={onUpdate}
+            />
+          ) : (
+            <TimelineReactions groupId={groupId} event={event} onUpdate={onUpdate} />
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function TimelineReactionDetails({
+  groupId,
+  item,
+  stageTitle,
+  onUpdate,
+}: {
+  groupId: string;
+  item: TimelineItem;
+  stageTitle?: string;
+  onUpdate: UpdateEvent;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const summaries = summarizeTimelineReactions(item);
+
+  return (
+    <div className="mt-1">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {summaries.map(({ emoji, count, mine }) => (
+          <span key={emoji} className={cn(chipClass, mine && "border-brand bg-brand-soft")}>
+            {emoji} {count}
+            {mine && <span className="sr-only"> (自分も押しました)</span>}
+          </span>
+        ))}
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="min-h-11 min-w-11 px-2 text-brand hover:underline"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((value) => !value)}
+        >
+          内訳
+        </Button>
+      </div>
+      <div id={id} hidden={!open}>
+        <ul className="space-y-2 border-l border-border pl-3">
+          {item.map((event) => (
+            <li key={event.key} className="flex flex-wrap items-center gap-x-2">
+              <span className={labelClass}>{timelineTaskLabel(event, stageTitle, false)}</span>
+              <TimelineReactions groupId={groupId} event={event} onUpdate={onUpdate} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function TimelineReactions({
   groupId,
   event,
   onUpdate,
 }: {
   groupId: string;
   event: GroupTimelineEvent;
-  onUpdate: (save: SaveEventUpdate) => Promise<void>;
+  onUpdate: UpdateEvent;
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -202,7 +462,7 @@ function TimelineRow({
     const mine = event.reactions.some((reaction) => reaction.emoji === emoji && reaction.mine);
     try {
       const send = mine ? removeGroupReaction : addGroupReaction;
-      await onUpdate(() => send(groupId, event.key, emoji));
+      await onUpdate(event.key, () => send(groupId, event.key, emoji));
     } catch (error) {
       const status = error instanceof ApiClientError ? error.status : undefined;
       if (status === 409) toast.error("1 つの節目に押せるスタンプは 10 種類までです");
@@ -214,89 +474,52 @@ function TimelineRow({
     }
   }
 
+  if (!showsReactions || (!canReact && event.reactions.length === 0)) return null;
   return (
-    <li
-      className={cn(
-        "rounded-xl border px-3 py-3",
-        isGoal
-          ? "border-success bg-success-soft font-semibold text-success"
-          : "border-border bg-card",
-      )}
-    >
-      <div className="flex items-center gap-2">
-        {event.member && (
-          <UserAvatar
-            src={event.member.avatarUrl}
-            size="sm"
-            fallback={Array.from(event.member.name).slice(0, 2).join("")}
-          />
-        )}
-        <p className="min-w-0 text-sm [overflow-wrap:anywhere]">{timelineEventText(event)}</p>
-      </div>
-      {event.kind === "task_pass" && event.reflection && (
-        <TimelineReflection
-          text={event.reflection}
-          onRevoke={
-            isMe
-              ? () =>
-                  onUpdate(async () => {
-                    await revokeGroupReflection(groupId, event.key);
-                    return { reflection: null };
-                  })
-              : undefined
-          }
+    <div className="mt-2 flex flex-wrap gap-1.5">
+      {event.reactions.map((reaction) => (
+        <ReactionChip
+          key={reaction.emoji}
+          reaction={reaction}
+          readOnly={isMe}
+          sending={sending}
+          onToggle={() => void toggleReaction(reaction.emoji)}
         />
-      )}
-      {showsReactions && (canReact || event.reactions.length > 0) && (
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {event.reactions.map((reaction) => (
-            <ReactionChip
-              key={reaction.emoji}
-              reaction={reaction}
-              readOnly={isMe}
-              sending={sending}
-              onToggle={() => void toggleReaction(reaction.emoji)}
-            />
-          ))}
-          {canReact && (
-            <Popover
-              open={pickerOpen}
-              onOpenChange={(open) => setPickerOpen(open && !pending.current)}
+      ))}
+      {canReact && (
+        <Popover open={pickerOpen} onOpenChange={(open) => setPickerOpen(open && !pending.current)}>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              aria-label="スタンプを押す"
+              aria-disabled={sending}
+              className={cn(chipClass, "hover:border-brand")}
             >
-              <PopoverTrigger asChild>
-                <button
-                  type="button"
-                  aria-label="スタンプを押す"
-                  aria-disabled={sending}
-                  className={cn(chipClass, "hover:border-brand")}
-                >
-                  ＋
-                </button>
-              </PopoverTrigger>
-              <PopoverContent
-                aria-label="スタンプを選ぶ"
-                align="start"
-                className="grid w-60 max-w-[calc(100vw-1rem)] grid-cols-5 gap-1 p-2"
+              ＋
+            </button>
+          </PopoverTrigger>
+          <PopoverContent
+            aria-label="スタンプを選ぶ"
+            align="start"
+            className="grid w-64 max-w-[calc(100vw-1rem)] grid-cols-5 gap-1 p-2"
+          >
+            {GROUP_REACTION_EMOJIS.map((emoji) => (
+              <button
+                key={emoji}
+                type="button"
+                aria-pressed={event.reactions.some(
+                  (reaction) => reaction.emoji === emoji && reaction.mine,
+                )}
+                className="min-h-11 rounded-md text-lg hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand aria-pressed:bg-brand-soft"
+                onClick={() => void toggleReaction(emoji)}
               >
-                {GROUP_REACTION_EMOJIS.map((emoji) => (
-                  <button
-                    key={emoji}
-                    type="button"
-                    aria-pressed={event.reactions.some(
-                      (reaction) => reaction.emoji === emoji && reaction.mine,
-                    )}
-                    className="min-h-9 rounded-md text-lg hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand aria-pressed:bg-brand-soft"
-                    onClick={() => void toggleReaction(emoji)}
-                  >
-                    {emoji}
-                  </button>
-                ))}
-              </PopoverContent>
-            </Popover>
-          )}
-        </div>
+                {emoji}
+              </button>
+            ))}
+          </PopoverContent>
+        </Popover>
       )}
-    </li>
+    </div>
   );
 }
 
@@ -336,17 +559,19 @@ function TimelineReflection({ text, onRevoke }: { text: string; onRevoke?: () =>
   }
 
   return (
-    <div className="mt-2">
-      <blockquote
-        id={id}
-        ref={quote}
-        className={cn(
-          "border-l-2 border-border pl-3 text-sm leading-6 text-ink-2 whitespace-pre-wrap [overflow-wrap:anywhere]",
-          !expanded && "line-clamp-6",
-        )}
-      >
-        {text}
-      </blockquote>
+    <div className="mt-3">
+      <div className="relative rounded-xl border border-border bg-card px-3 py-2 before:absolute before:-top-1.5 before:left-4 before:size-2.5 before:rotate-45 before:border-l before:border-t before:border-border before:bg-card">
+        <blockquote
+          id={id}
+          ref={quote}
+          className={cn(
+            "text-sm leading-6 text-ink-2 whitespace-pre-wrap [overflow-wrap:anywhere]",
+            !expanded && "line-clamp-6",
+          )}
+        >
+          {text}
+        </blockquote>
+      </div>
       {(long || expanded || onRevoke) && (
         <div className="flex flex-wrap gap-x-2">
           {(long || expanded) && (
@@ -354,6 +579,7 @@ function TimelineReflection({ text, onRevoke }: { text: string; onRevoke?: () =>
               type="button"
               variant="ghost"
               size="sm"
+              className="min-h-11"
               aria-controls={id}
               aria-expanded={expanded}
               onClick={() => setExpanded((value) => !value)}
@@ -369,7 +595,7 @@ function TimelineReflection({ text, onRevoke }: { text: string; onRevoke?: () =>
               }}
             >
               <DialogTrigger asChild>
-                <Button type="button" variant="ghost" size="sm">
+                <Button type="button" variant="ghost" size="sm" className="min-h-11">
                   共有をやめる
                 </Button>
               </DialogTrigger>

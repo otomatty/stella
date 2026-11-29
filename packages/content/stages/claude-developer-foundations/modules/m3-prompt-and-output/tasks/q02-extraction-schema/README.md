@@ -52,6 +52,6 @@ readInquiry({ stop_reason: "max_tokens", content: [{ type: "text", text: '{"name
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません。テストは、代表的な出力がスキーマに合うか・合わないかも確かめます。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません。テストは、代表的な出力がスキーマに合うか・合わないかも確かめます。テストと設定のファイルは書き換えません。
 
 作ったリクエストを本物の API に送り、いくつかのメールで出力を確かめるのは任意です(費用がかかります)。

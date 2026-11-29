@@ -166,6 +166,7 @@ export async function verifyVideoSources(
       : undefined);
   for (const job of jobs)
     for (const scene of job.sb.scenes) {
+      const input = sceneSupportInput(job.sb, scene, registry, job.evidence[scene.id]);
       const contentHash = sceneSupportHash(job.sb, scene, registry, job.evidence[scene.id]);
       const base = { storyboard: job.file, scene: scene.id, contentHash, checkedAt: now() };
       let check: SceneCheck = { ...base, result: "unjudged", unsupported: [] };
@@ -176,7 +177,11 @@ export async function verifyVideoSources(
       if (!sources.length) check.reason = "sources がありません";
       else if (sources.some((s) => "capture" in s && s.capture.startsWith("clip:")))
         check.reason = "動画素材 clip は判定の対象外です";
-      else if (sources.some((s) => "ref" in s && !quoteIsVerified(s, registry, checks)))
+      else if (
+        [...sources, ...input.previousSources].some(
+          (s) => "ref" in s && !quoteIsVerified(s, registry, checks),
+        )
+      )
         check.reason = "引用の存在を確認できませんでした";
       else if (
         previous?.contentHash === contentHash &&
@@ -202,9 +207,7 @@ export async function verifyVideoSources(
           const judgment = await judgeSceneSupport(
             {
               system: SUPPORT_SYSTEM,
-              user: JSON.stringify(
-                sceneSupportInput(job.sb, scene, registry, job.evidence[scene.id]),
-              ),
+              user: JSON.stringify(input),
               images,
             },
             judge,

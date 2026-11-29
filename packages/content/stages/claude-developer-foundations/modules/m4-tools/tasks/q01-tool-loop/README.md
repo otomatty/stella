@@ -37,6 +37,6 @@ result.turns; // => 2
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません(テストは偽の `send` を渡します)。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません(テストは偽の `send` を渡します)。テストと設定のファイルは書き換えません。
 
 `send` に SDK の `client.messages.create` を渡し、本物の API で動かしてみるのは任意です(費用がかかります)。

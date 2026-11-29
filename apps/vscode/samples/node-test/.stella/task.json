@@ -13,17 +13,18 @@
     "package.json",
     "package-lock.json",
     "vitest.config.js",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "tests/**"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
   },
   "environment": {
-    "id": "node-test-01@1",
+    "id": "node-test-02@1",
     "node": {
       "min": "22.13.0",
       "majors": [

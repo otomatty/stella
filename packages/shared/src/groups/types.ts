@@ -10,6 +10,8 @@ export interface LearnerGroup {
 
 export interface GroupPeerProgress {
   group: Pick<LearnerGroup, "id" | "name">;
+  /** グループが活動を共有しているときだけ直近24時間を表示する。 */
+  showsRecent: boolean;
   /**
    * 見ている本人のスキルツリーに出る公開中のグループステージ。
    * 親 (`stages.parent`) が先、同じ段は題名順。
@@ -26,7 +28,15 @@ export interface GroupPeerProgress {
      * 見ている本人は常に false。見えないステージの ID・題名・割合は付けない。
      */
     ahead: boolean;
-    stages: { id: string; percent: number; cleared: boolean }[];
+    /** 見えるステージで直近24時間に完了した数。活動を共有しない場合は null。 */
+    recent: { lessons: number; problems: number; tasks: number } | null;
+    stages: {
+      id: string;
+      percent: number;
+      cleared: boolean;
+      /** 24時間前の割合。recent が null の場合は percent と同じ。 */
+      percentDayAgo: number;
+    }[];
   }[];
 }
 
@@ -51,11 +61,13 @@ export interface AdminGroupWeeklyGoal extends GroupWeeklyGoal {
 export interface GroupTimelineEvent {
   key: string;
   kind: "stage_start" | "stage_clear" | "task_pass" | "ahead" | "goal_achieved";
+  /** 出来事の時刻 (Unix ミリ秒)。 */
+  at: number;
   /** 日本時間の日付 (YYYY-MM-DD)。 */
   date: string;
   member: { name: string; avatarUrl: string | null; isMe: boolean } | null;
   goal: Pick<GroupWeeklyGoalResult, "weekStart" | "target" | "count"> | null;
-  stage: { id: string; title: string } | null;
+  stage: { id: string; title: string; color: string; thumbnailPath: string | null } | null;
   task: { id: string; title: string } | null;
   reflection: string | null;
   reactions: {

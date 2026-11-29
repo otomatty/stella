@@ -198,22 +198,45 @@ describe("確認結果の診断", () => {
     ]);
   });
 
-  it("失敗した整形のファイルの先頭だけに整形の警告を出す", async () => {
+  it("oxlint の規則名と規則を切るコメントの位置を出す", async () => {
     await finish([
-      step("files", "提出物", { files: ["missing.ts"] }),
-      step("format", "整形 (Prettier)", { status: "error", files: ["error.ts"] }),
-      step("format", "整形 (Prettier)", { files: ["src.ts"] }),
+      step("lint", "lint (oxlint)", {
+        lint: [
+          lint("src.ts", { ruleId: "typescript(no-explicit-any)" }),
+          lint("src.ts", { line: 1, column: 4, ruleId: "stella/no-inline-config" }),
+        ],
+      }),
     ]);
-    expect(state.diagnostics.size).toBe(1);
     expect(forFile("src.ts")).toMatchObject([
+      { source: "STELLA (lint)", code: "typescript(no-explicit-any)", severity: 0 },
       {
-        source: "STELLA (整形)",
-        message: "整形が必要です。保存時の整形か「ドキュメントのフォーマット」で直してください",
-        severity: 1,
-        range: fileStart,
+        source: "STELLA (lint)",
+        code: "stella/no-inline-config",
+        severity: 0,
+        range: { start: { line: 0, character: 3 } },
       },
     ]);
   });
+
+  it.each(["整形 (Prettier)", "整形 (bun fmt)"])(
+    "%s が失敗したファイルの先頭に警告を出す",
+    async (label) => {
+      await finish([
+        step("files", "提出物", { files: ["missing.ts"] }),
+        step("format", label, { status: "error", files: ["error.ts"] }),
+        step("format", label, { files: ["src.ts"] }),
+      ]);
+      expect(state.diagnostics.size).toBe(1);
+      expect(forFile("src.ts")).toMatchObject([
+        {
+          source: "STELLA (整形)",
+          message: "整形が必要です。保存時の整形か「ドキュメントのフォーマット」で直してください",
+          severity: 1,
+          range: fileStart,
+        },
+      ]);
+    },
+  );
 
   it("失敗したテストの行と期待・実際を出し、行が分からない場合は先頭に出す", async () => {
     await writeFile(path.join(root, "sample.test.ts"), '// テスト\ntest("add", fn);');

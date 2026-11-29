@@ -133,7 +133,7 @@ npm -v
 - VS Code の設定で `chat.disableAIFeatures` を検索し、チェックを入れます。
 - Copilot などの拡張機能は無効にします。
 - `tests/` と設定ファイルを書き換えません。書き換えると提出できません。
-- 設定ファイルには `package.json`、`tsconfig.json`、`eslint.config.js` などがあります。
+- 設定ファイルには `package.json`、`tsconfig.json`、`.oxlintrc.json` などがあります。
 - テストが通ったら、なぜそう書くのかを自分の言葉で説明できるか確かめます。
 - 「説明すること」は、そのすぐ下に `//` のコメントで書きます。
 

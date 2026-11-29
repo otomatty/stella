@@ -1,0 +1,22 @@
+{
+  "id": "e2e-02",
+  "version": "1",
+  "runner": "e2e",
+  "template": "templates/runners/e2e",
+  "os": ["windows", "macos", "linux"],
+  "browser": "Playwright 1.63.0 の Chromium (課題の確認で自動的に入れる)",
+  "requirements": {
+    "node": {
+      "min": "22.13.0",
+      "majors": [22, 24]
+    },
+    "npm": {
+      "min": "10.0.0"
+    }
+  },
+  "libraries": {
+    "@playwright/test": "1.63.0",
+    "oxlint": "1.93.0",
+    "vite": "8.3.2"
+  }
+}

@@ -114,6 +114,7 @@ export async function loadCompletedProblemSteps(
     currentHash: string;
     status: string | null;
     updatedAt: number;
+    firstPassedAt: number;
     source: "tests" | "manual";
     path: string;
     sha256: string;
@@ -122,7 +123,7 @@ export async function loadCompletedProblemSteps(
   }>(sql`
     select r.rowid rowId, r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
       r.content_hash contentHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
-      r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code`}
+      r.first_passed_at firstPassedAt, r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code`}
     from task_problem_results r
     join tasks t on t.id = r.task_id
     left join lessons p on p.problem_task_id = r.task_id and p.problem_id = r.problem_id
@@ -153,9 +154,9 @@ export async function loadCompletedProblemSteps(
     const completed = scopes.flatMap(({ taskId, currentHash, taskPassed, rows }) =>
       countableProblemResults(rows, currentHash, taskPassed, hashes.get(taskId), (row) =>
         needed.add(row),
-      ).flatMap(({ userId, lessonId, stageId, updatedAt }) =>
+      ).flatMap(({ userId, lessonId, stageId, updatedAt, firstPassedAt, source }) =>
         lessonId && (!requested || requested.has(lessonId))
-          ? [{ userId, lessonId, stageId, updatedAt }]
+          ? [{ userId, lessonId, stageId, updatedAt, firstPassedAt, source }]
           : [],
       ),
     );
@@ -197,17 +198,31 @@ type ProgressValue = {
   userId: string;
   lessonId: string;
   completed: boolean;
+  completedAt: SQL;
   lastPage: number | null;
   viewedPages: number[];
   watchedSec: number | null;
   updatedAt: Date;
 };
 
+// SQLite のサーバー時刻。バインドを追加せずミリ秒まで記録する。
+export const lessonCompletionTime = sql`cast(strftime('%s', 'now') as integer) * 1000
+  + cast(substr(strftime('%f', 'now'), 4) as integer)`;
+
+export function updatedLessonCompletedAt(completed: SQL) {
+  return sql`case
+    when not (${completed}) then null
+    when ${lessonProgress.completed} = 1 then ${lessonProgress.completedAt}
+    else ${lessonCompletionTime}
+  end`;
+}
+
 function toValues(userId: string, rows: readonly NormalizedProgressRow[]): ProgressValue[] {
   return rows.map((r) => ({
     userId,
     lessonId: r.lessonId,
     completed: r.completed,
+    completedAt: r.completed ? lessonCompletionTime : sql`null`,
     lastPage: r.lastPage,
     viewedPages: r.viewedPages,
     watchedSec: r.watchedSec,
@@ -242,6 +257,7 @@ function buildProgressUpsert(db: Db, values: ProgressValue[]) {
       target: [lessonProgress.userId, lessonProgress.lessonId],
       set: {
         completed: reviewedCompleted,
+        completedAt: updatedLessonCompletedAt(reviewedCompleted),
         lastPage: sql`case when ${newer} then excluded.last_page else ${lessonProgress.lastPage} end`,
         viewedPages: sql`case when ${newer} then excluded.viewed_pages else ${lessonProgress.viewedPages} end`,
         watchedSec: sql`case when ${newer} then excluded.watched_sec else ${lessonProgress.watchedSec} end`,

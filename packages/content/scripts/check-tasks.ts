@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildContentManifest } from "../src/manifest.js";
 import { parsePublicTaskBundle } from "../../shared/src/tasks/catalog.js";
 import { directoryFingerprint, taskCheckCacheKey } from "./lib/task-check-cache.js";
-import { mutantsFail, solutionPasses } from "./lib/task-run-check.js";
+import { BUN_RESOURCES_DIR, mutantsFail, solutionPasses } from "./lib/task-run-check.js";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const args = process.argv.slice(2);
@@ -35,6 +35,7 @@ const noCache = process.env.TASK_CHECK_NO_CACHE === "1";
 const cacheDir = join(repoRoot, ".task-check-cache");
 const toolFingerprint = directoryFingerprint([
   { root: join(repoRoot, "apps/vscode/src/runner"), base: repoRoot },
+  { root: BUN_RESOURCES_DIR, base: repoRoot },
   { root: join(repoRoot, "packages/content/templates/runners"), base: repoRoot },
   { root: join(repoRoot, "packages/shared/src/tasks"), base: repoRoot },
 ]);

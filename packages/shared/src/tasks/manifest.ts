@@ -115,8 +115,10 @@ export interface TaskManifest {
   };
   /** 配布したテスト・設定の glob。内容ハッシュを結果に添え、改変を照合する。 */
   protected: string[];
-  /** 手元の実行で lint と整形の検査もするか。道具は課題の配布ファイルが持つ。 */
+  /** 手元の実行で lint と整形の検査もするか。 */
   checks: { lint: boolean; format: boolean };
+  /** 2 は oxlint・bun fmt。省略時は ESLint・Prettier。 */
+  toolchain?: 2;
   references?: PublicSourceReference[];
   environment?: EnvironmentRequirement;
   static?: { checks: StaticCheck[] };
@@ -305,6 +307,20 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
+  if (raw.toolchain !== undefined) {
+    if (raw.toolchain !== 2) {
+      errors.push("toolchain は数値の 2 で書いてください");
+    } else if (
+      !isRunnerId(raw.runner) ||
+      !RUNNERS[raw.runner].requiresNode ||
+      (!checks.lint && !checks.format)
+    ) {
+      errors.push(
+        "toolchain は Node.js を使い、checks.lint または checks.format が true の課題だけに書けます",
+      );
+    }
+  }
+
   if (raw.environment !== undefined) {
     errors.push(...validateEnvironmentRequirement(raw.environment, "environment"));
   }
@@ -349,17 +365,18 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   }
 
   if (raw.runner === "ts-test") {
-    // any や @ts-ignore で型を逃げる書き方は、tsc では止まらない。ESLint で止める。
+    // any や @ts-ignore で型を逃げる書き方は、tsc では止まらない。lint で止める。
+    const linter = raw.toolchain === 2 ? "oxlint" : "ESLint";
     if (!checks.lint) {
       errors.push(
-        "runner が ts-test の課題では checks.lint を true にしてください (any や @ts-ignore による型の逃げを ESLint で止めるため)",
+        `runner が ts-test の課題では checks.lint を true にしてください (any や @ts-ignore による型の逃げを ${linter} で止めるため)`,
       );
     }
     for (const file of [
       "package.json",
       "package-lock.json",
       "tsconfig.json",
-      "eslint.config.js",
+      raw.toolchain === 2 ? ".oxlintrc.json" : "eslint.config.js",
       "vitest.config.js",
     ]) {
       if (!protectedPatterns.some((pattern) => picomatch(pattern, { dot: true })(file))) {
@@ -484,5 +501,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   if (ci) manifest.ci = ci;
   if (problems.problems) manifest.problems = problems.problems;
   if (raw.problemSteps === true) manifest.problemSteps = true;
+  if (raw.toolchain === 2) manifest.toolchain = 2;
   return { ok: true, manifest };
 }

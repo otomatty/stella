@@ -37,6 +37,6 @@ const result = await runChain("経費の申請", [
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません(テストは偽の段の関数を渡します)。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません(テストは偽の段の関数を渡します)。テストと設定のファイルは書き換えません。
 
 段の `run` で本物の API を呼び、構成と本文を作ってみるのは任意です(費用がかかります)。

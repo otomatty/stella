@@ -27,6 +27,7 @@ import {
 } from "@stella/shared/tasks/catalog";
 import * as vscode from "vscode";
 import { apiRequest } from "./api.js";
+import { suggestOxlintExtension } from "./oxlint-extension.js";
 import { savePendingTaskOpen, takePendingTaskOpen } from "./pending-task-open.js";
 import { findTaskRoot, loadTask } from "./runner/run-task.js";
 import { installTask, TaskInstallConflict, type TaskVariant } from "./task-distribution.js";
@@ -34,6 +35,7 @@ import { resolveFileInRoot } from "./runner/files.js";
 import { taskBundleUrl, taskFixedStartUrl, taskRevisionFilesUrl } from "./task-bundle-url.js";
 import { OPEN_FILES_LIMIT, opensAsText, resolveEditFiles } from "./task-guide.js";
 import { isCompactTaskLayout } from "./task-panel.js";
+import { holdTaskPreparation, startTaskPreparation, stopTaskPreparation } from "./task-prepare.js";
 import { problemFileToOpen, type ProblemState } from "./task-problems.js";
 import {
   requireSavedTaskDocuments,
@@ -168,6 +170,7 @@ async function openInLeftColumn(taskRoot: string, rel: string): Promise<vscode.U
  * 課題文のパネル (進め方つき) の配置は task-panel が決める。
  */
 async function showTaskWorkspace(
+  state: StateStore,
   taskRoot: string,
   trainingRoot: string | undefined,
   problem?: string,
@@ -196,7 +199,10 @@ async function showTaskWorkspace(
   if (first && opened.length > 1) await openInLeftColumn(taskRoot, first);
   // 課題文 (進め方つき) の配置は課題文パネルが決める。
   await vscode.commands.executeCommand("stella.showTaskReadme", taskRoot).then(
-    () => undefined,
+    () => {
+      void startTaskPreparation(taskRoot);
+      if (loaded.ok) void suggestOxlintExtension(loaded.manifest, state).catch(() => undefined);
+    },
     () => undefined,
   );
   if (first && isCompactTaskLayout()) await openInLeftColumn(taskRoot, first);
@@ -215,7 +221,7 @@ async function openTaskInWindow(
 ): Promise<void> {
   const folders = workspaceFolders();
   if (await windowIsTrainingRoot(folders, trainingRoot)) {
-    await showTaskWorkspace(taskRoot, trainingRoot, problem);
+    await showTaskWorkspace(store.state, taskRoot, trainingRoot, problem);
     return;
   }
   let forceNewWindow = false;
@@ -252,13 +258,15 @@ async function openTaskInWindow(
  * 拡張の起動時 (読み込み直したウィンドウ) と、ウィンドウが前面に来たとき (すでに学習
  * フォルダーを開いていたウィンドウへ切り替わったとき) に呼ぶ。別のウィンドウ向けの控えは残す。
  */
-export async function resumePendingTaskOpen(pendingDir: string): Promise<void> {
+export async function resumePendingTaskOpen(context: TaskOpenContext): Promise<void> {
   const folders = workspaceFolders();
   if (folders.length !== 1) return;
+  const { pendingDir, state } = storeOf(context);
   const pending = await takePendingTaskOpen(pendingDir, (p) =>
     windowIsTrainingRoot(folders, p.trainingRoot),
   );
-  if (pending) await showTaskWorkspace(pending.taskRoot, pending.trainingRoot, pending.problem);
+  if (pending)
+    await showTaskWorkspace(state, pending.taskRoot, pending.trainingRoot, pending.problem);
 }
 
 const CONFLICT_GUIDANCE: Record<TaskInstallConflict["reason"], string> = {
@@ -328,6 +336,7 @@ async function prepareAndOpen(
   const bundle = parsePublicTaskBundle(raw);
   if (bundle.manifest.id.split("/").length !== 3) throw new Error("配布する課題の定義が不正です");
   let taskRoot: string;
+  let releasePreparation: (() => void) | undefined;
   try {
     taskRoot = await installTask(trainingRoot, bundle, {
       variant,
@@ -339,7 +348,12 @@ async function prepareAndOpen(
           },
         );
       },
-      beforeUpdate: requireSavedTaskDocuments,
+      beforeUpdate: async (root) => {
+        await requireSavedTaskDocuments(root);
+        // 古い依存の準備に新しい lockfile の指紋を付けないよう、置き換える前に止める。
+        releasePreparation ??= holdTaskPreparation(root);
+        await stopTaskPreparation(root);
+      },
       beforeReplace: requireSavedTaskFile,
       onUpdated: (backupDir) => {
         const backup = backupDir ? ` 編集した配布ファイルの写しは ${backupDir} にあります。` : "";
@@ -347,7 +361,7 @@ async function prepareAndOpen(
           `課題を新しいバージョンにしました。あなたのコードはそのまま残しています。${backup}`,
         );
       },
-    });
+    }).finally(() => releasePreparation?.());
   } catch (error) {
     if (error instanceof TaskInstallConflict) {
       await showConflict(store, trainingRoot, error, problem);
@@ -435,8 +449,8 @@ async function reportErrors(work: () => Promise<void>): Promise<void> {
 
 /** 受け取りはウィンドウの中で 1 つずつ行う (前面に来るたびに呼ばれても重ならない)。 */
 let resuming: Promise<void> = Promise.resolve();
-function scheduleResume(pendingDir: string): void {
-  resuming = resuming.then(() => reportErrors(() => resumePendingTaskOpen(pendingDir)));
+function scheduleResume(context: TaskOpenContext): void {
+  resuming = resuming.then(() => reportErrors(() => resumePendingTaskOpen(context)));
 }
 /** 予約した受け取りが終わるまで待つ (テスト用)。 */
 export function settledTaskOpening(): Promise<void> {
@@ -460,8 +474,8 @@ export function registerTaskOpening(context: vscode.ExtensionContext): void {
     ),
     // 学習フォルダーをすでに開いていたウィンドウは読み込み直されず、前面に来るだけ。
     vscode.window.onDidChangeWindowState((windowState) => {
-      if (windowState.focused) scheduleResume(storeOf(context).pendingDir);
+      if (windowState.focused) scheduleResume(context);
     }),
   );
-  scheduleResume(storeOf(context).pendingDir);
+  scheduleResume(context);
 }

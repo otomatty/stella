@@ -266,11 +266,12 @@ function firstRunInstructions(manifest: TaskManifest): string {
   const lines = [
     `提出の前に、${what[plan]}${extraChecks}が自動で走ります。通らなければ何も送りません。`,
   ];
-  if (requiresNode) lines.push("初回は必要なパッケージを入れる (npm ci) ので数分かかります。");
-  if (plan === "dotnet")
-    lines.push("初回はテストの道具を NuGet から入れる (dotnet restore) ので 1 分ほどかかります。");
-  if (requiresNode || plan === "dotnet")
-    lines.push("VS Code にフォルダーを信頼するか尋ねられたら、信頼すると実行できます。");
+  if (requiresNode || plan === "dotnet") {
+    lines.push(
+      "課題を開くと必要なパッケージの準備が始まります。終わる前に確認すると、準備が終わるまで待ちます。",
+      "VS Code にフォルダーを信頼するか尋ねられたら、信頼すると実行できます。",
+    );
+  }
   if (plan === "ci") lines.push("GitHub Actions の実行の URL と公開先の URL を尋ねます。");
   return `<p class="first">${lines.join("")}</p>`;
 }

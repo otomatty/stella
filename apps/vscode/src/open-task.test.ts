@@ -18,6 +18,8 @@ const state = vi.hoisted(() => ({
   windowListeners: [] as ((windowState: { focused: boolean }) => void)[],
   apiRequest: vi.fn(),
   isCompactTaskLayout: vi.fn(() => false),
+  startTaskPreparation: vi.fn<(root: string) => Promise<void>>(),
+  stopTaskPreparation: vi.fn<(root: string) => Promise<void> | undefined>(),
   executeCommand: vi.fn(async (..._args: unknown[]) => undefined),
   showTextDocument: vi.fn(async (..._args: unknown[]) => undefined),
   showQuickPick: vi.fn(),
@@ -35,10 +37,16 @@ vi.mock("node:os", async (importOriginal) => {
   return { ...actual, homedir: () => state.home };
 });
 vi.mock("./api.js", () => ({ apiRequest: state.apiRequest, apiSession: () => undefined }));
+vi.mock("./task-prepare.js", () => ({
+  holdTaskPreparation: () => () => undefined,
+  startTaskPreparation: state.startTaskPreparation,
+  stopTaskPreparation: state.stopTaskPreparation,
+}));
 vi.mock("./task-panel.js", () => ({ isCompactTaskLayout: state.isCompactTaskLayout }));
 vi.mock("vscode", () => ({
   Uri: { file: (fsPath: string) => ({ scheme: "file", fsPath }) },
   ViewColumn: { One: 1, Two: 2 },
+  extensions: { getExtension: () => undefined },
   window: {
     get activeTextEditor() {
       return state.activeFile
@@ -293,9 +301,49 @@ describe("課題を開く", () => {
     expect(await pendingFiles()).toEqual(["pending-task-open.json"]);
     // 読み込み直したウィンドウ (学習フォルダーが唯一のフォルダー) で拡張が起動する。
     state.folders = [training];
-    await resumePendingTaskOpen(pendingDir);
+    await resumePendingTaskOpen(context);
     readmeOpened(taskRoot());
     expect(await pendingFiles()).toEqual([]);
+  });
+  it("課題文を開いたあとに oxlint 拡張を案内し、返事を待たずに依存を準備する", async () => {
+    const modernManifest = { ...manifest, toolchain: 2, checks: { lint: true, format: false } };
+    state.apiRequest.mockResolvedValueOnce({
+      bundle: {
+        ...bundle,
+        manifest: modernManifest,
+        files: {
+          ...bundle.files,
+          ".stella/task.json": Buffer.from(JSON.stringify(modernManifest)).toString("base64"),
+        },
+      },
+      fixedStart: false,
+    });
+    await openDistributedTask(context, taskId);
+    expect(state.showInformationMessage).not.toHaveBeenCalled();
+
+    state.folders = [training];
+    let closePrompt: () => void = () => undefined;
+    const reply = new Promise<void>((resolve) => {
+      closePrompt = resolve;
+    });
+    state.showInformationMessage.mockReturnValueOnce(reply);
+    try {
+      await resumePendingTaskOpen(context);
+      readmeOpened(taskRoot());
+      expect(state.startTaskPreparation).toHaveBeenCalledWith(taskRoot());
+      expect(state.startTaskPreparation).toHaveBeenCalledBefore(state.showInformationMessage);
+      expect(state.executeCommand).toHaveBeenLastCalledWith("stella.showTaskReadme", taskRoot());
+      expect(state.executeCommand.mock.invocationCallOrder.at(-1)).toBeLessThan(
+        state.showInformationMessage.mock.invocationCallOrder[0],
+      );
+      expect(state.showInformationMessage).toHaveBeenCalledWith(
+        expect.stringContaining("oxlint"),
+        "入れる",
+        "今後表示しない",
+      );
+    } finally {
+      closePrompt();
+    }
   });
   it("このウィンドウが学習フォルダーを開いていれば、読み込み直さずにそのまま課題文を開く", async () => {
     state.folders = [training];
@@ -342,7 +390,7 @@ describe("課題を開く", () => {
     );
     expect(openedFolder()?.[2]).toEqual({ forceNewWindow: true });
     // 元のウィンドウは課題フォルダーを含まないので、控えを消費しない。
-    await resumePendingTaskOpen(pendingDir);
+    await resumePendingTaskOpen(context);
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(await pendingFiles()).toEqual(["pending-task-open.json"]);
   });
@@ -381,7 +429,7 @@ describe("課題を開く", () => {
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(await pendingFiles()).toEqual([]);
     await writeFile(path.join(pendingDir, "pending-task-open.json"), "{broken");
-    await resumePendingTaskOpen(pendingDir);
+    await resumePendingTaskOpen(context);
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(await pendingFiles()).toEqual([]);
   });
@@ -447,6 +495,10 @@ describe("課題を開く", () => {
     await writeFile(receipt, JSON.stringify({ taskId, contentHash: old.contentHash }));
     await writeFile(path.join(task, "index.js"), "learner code");
     await writeFile(path.join(task, "README.md"), "learner notes");
+    const readmeBeforeUpdate: string[] = [];
+    state.stopTaskPreparation.mockImplementationOnce(async (root) => {
+      readmeBeforeUpdate.push(await readFile(path.join(root, "README.md"), "utf8"));
+    });
     state.apiRequest
       .mockResolvedValueOnce({
         bundle: {
@@ -457,6 +509,11 @@ describe("課題を開く", () => {
       })
       .mockResolvedValueOnce({ files: old.files });
     await openDistributedTask(context, taskId);
+    expect(readmeBeforeUpdate).toEqual(["learner notes"]);
+    expect(state.stopTaskPreparation).toHaveBeenCalledWith(task);
+    expect(state.startTaskPreparation.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+      state.stopTaskPreparation.mock.invocationCallOrder[0],
+    );
     expect(state.apiRequest).toHaveBeenLastCalledWith(
       `/api/tasks/revision-files?${new URLSearchParams({ taskId, contentHash: bundle.contentHash, extension: extensionVersion })}`,
       { signal: expect.any(AbortSignal) },
@@ -1075,6 +1132,7 @@ describe("課題を開いた画面", () => {
     async (compact) => {
       state.isCompactTaskLayout.mockReturnValueOnce(compact);
       state.folders = [training];
+      state.startTaskPreparation.mockReturnValueOnce(new Promise(() => undefined));
       await openDistributedTask(context, taskId);
 
       const readmeCallIndex = state.executeCommand.mock.calls.findIndex(
@@ -1083,6 +1141,10 @@ describe("課題を開いた画面", () => {
       const readmeCallOrder = state.executeCommand.mock.invocationCallOrder[readmeCallIndex];
       const editorCallOrder = state.showTextDocument.mock.invocationCallOrder;
       readmeOpened(taskRoot());
+      expect(state.startTaskPreparation).toHaveBeenLastCalledWith(taskRoot());
+      expect(state.startTaskPreparation.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+        readmeCallOrder,
+      );
       expect(editorCallOrder).toHaveLength(compact ? 2 : 1);
       expect(editorCallOrder[0]).toBeLessThan(readmeCallOrder);
       if (compact) {

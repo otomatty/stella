@@ -29,6 +29,33 @@ describe("parseTaskManifest", () => {
         checks: { lint: false, format: false },
       },
     });
+    if (result.ok) expect(result.manifest).not.toHaveProperty("toolchain");
+  });
+
+  it.each([{ lint: true }, { format: true }])("toolchain の 2 を読む (checks: %j)", (checks) => {
+    expect(parseTaskManifest(base({ toolchain: 2, checks }))).toMatchObject({
+      ok: true,
+      manifest: { toolchain: 2 },
+    });
+  });
+
+  it.each([0, 1, 3, 2.5, "2", null, true])("toolchain の値 %j を受け付けない", (toolchain) => {
+    expect(parseTaskManifest(base({ toolchain, checks: { lint: true } }))).toEqual({
+      ok: false,
+      errors: ["toolchain は数値の 2 で書いてください"],
+    });
+  });
+
+  it.each([
+    { checks: { lint: false, format: false } },
+    { runner: "env-diagnose", checks: { lint: true, format: true } },
+  ])("toolchain を使えない課題を受け付けない (%j)", (overrides) => {
+    expect(parseTaskManifest(base({ toolchain: 2, ...overrides }))).toEqual({
+      ok: false,
+      errors: [
+        "toolchain は Node.js を使い、checks.lint または checks.format が true の課題だけに書けます",
+      ],
+    });
   });
 
   it("protected・checks・environment を読む", () => {
@@ -343,6 +370,28 @@ describe("parseTaskManifest (TypeScript の課題)", () => {
 
   it("ts-test の定義を通す", () => {
     expect(parseTaskManifest(typescript()).ok).toBe(true);
+  });
+
+  it("toolchain 2 の ts-test は .oxlintrc.json を保護する", () => {
+    expect(parseTaskManifest(typescript({ toolchain: 2 }))).toEqual({
+      ok: false,
+      errors: ["runner が ts-test の課題では protected に .oxlintrc.json を入れてください"],
+    });
+    expect(
+      parseTaskManifest(
+        typescript({
+          toolchain: 2,
+          protected: [
+            "package.json",
+            "package-lock.json",
+            "tsconfig.json",
+            ".oxlintrc.json",
+            "vitest.config.js",
+            "tests/**",
+          ],
+        }),
+      ).ok,
+    ).toBe(true);
   });
 
   it("checks.lint は true にする", () => {

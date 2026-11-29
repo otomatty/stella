@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m10-final-review@1",
-  "contentHash": "7170c4d04680d34b92b2de983999846bd68617e312f3d06425f7833494f74a67",
+  "unitId": "claude-developer-foundations/m10-final-review@2",
+  "contentHash": "c79abe0025421ca4294bf1faa5463a8b76d89fbf68264010b893a6ac8c20dccd",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q01-support-assistant/README.md",
+      "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-handle-tool-calls-20261031",
         "SRC-claude-docs-tool-errors-20261031",

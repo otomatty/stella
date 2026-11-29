@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u05-record@2",
-  "contentHash": "6ea76deebac41a54e348fffd58007ea49decdc66349cd6f99f652bfd35c8bb65",
+  "unitId": "devlab-ts-ch07/u05-record@3",
+  "contentHash": "02daa2110f4e2846b0cbc5bd936b8e70d8377a54bbcfabdca5a25ba2e731e0cb",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q05/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-type-reuse-utility-types-record"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の型の再利用とジェネリクスの範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

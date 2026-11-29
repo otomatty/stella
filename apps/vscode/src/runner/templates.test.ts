@@ -49,6 +49,7 @@ const EXACT_VERSION = /^\d+\.\d+\.\d+$/;
 interface PackageJson {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  scripts?: Record<string, string>;
 }
 
 interface LockEntry {
@@ -57,6 +58,8 @@ interface LockEntry {
   integrity?: string;
   link?: boolean;
   optional?: boolean;
+  cpu?: string[];
+  os?: string[];
   engines?: { node?: string };
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
@@ -78,6 +81,7 @@ describe("runner ごとの課題テンプレート", () => {
       expect(fields.runner).toBe(runner);
       const parsed = parseTaskManifest(await templateManifest(runner));
       expect(parsed.ok ? [] : parsed.errors).toEqual([]);
+      expect(parsed.ok && parsed.manifest.toolchain).toBe(2);
     });
 
     it("提出・配布のパターンが、テンプレートのファイルに当たる", async () => {
@@ -87,7 +91,7 @@ describe("runner ごとの課題テンプレート", () => {
       expect(matchPatterns(files, fields.protected).unmatched).toEqual([]);
       // 道具の版・設定・テストを書き換えて通したことに、提出時に気づけるようにする。
       const prot = matchPatterns(files, fields.protected).files;
-      for (const required of ["package.json", "package-lock.json", "eslint.config.js"]) {
+      for (const required of ["package.json", "package-lock.json", ".oxlintrc.json"]) {
         expect(prot).toContain(required);
       }
       if (RUNNERS[runner].plan === "typescript") {
@@ -125,6 +129,16 @@ describe("runner ごとの課題テンプレート", () => {
       expect(Object.keys(deps)).toEqual(
         expect.arrayContaining(requiredPackages(manifest.manifest)),
       );
+      expect(deps).toMatchObject({ oxlint: "1.93.0" });
+      expect(deps).not.toHaveProperty("bun");
+      const typeAware = RUNNERS[runner].plan === "typescript";
+      if (typeAware) {
+        expect(deps).toMatchObject({ typescript: "7.0.2", "oxlint-tsgolint": "7.0.2007" });
+      }
+      expect(pkg.scripts).toMatchObject({
+        lint: typeAware ? "oxlint --type-aware" : "oxlint",
+      });
+      expect(pkg.scripts).not.toHaveProperty("format");
     });
 
     it("手順に合う設定ファイルがあり、結果の出力形式を決めていない", async () => {
@@ -215,10 +229,12 @@ describe("runner ごとの課題テンプレート", () => {
       const lock = await readJson<{ packages: Record<string, LockEntry> }>(
         path.join(dir, "starter", "package-lock.json"),
       );
-      // 他の OS 用の任意の依存は、合わなければ npm が入れずに飛ばすので除く。
-      const ranges = Object.entries(lock.packages).flatMap(([key, entry]) =>
-        entry.engines?.node && !entry.optional ? [[key, entry.engines.node] as const] : [],
-      );
+      // 他の OS 向けの任意の依存も含める。Bun の配布がない 32 ビット Windows 用の部品は除く。
+      const ranges = Object.entries(lock.packages).flatMap(([key, entry]) => {
+        const windows32 =
+          entry.optional && entry.os?.join() === "win32" && entry.cpu?.join() === "ia32";
+        return entry.engines?.node && !windows32 ? [[key, entry.engines.node] as const] : [];
+      });
       // 各 major の最初と最後の版、よく境目になる minor、要件の min ちょうどを試す。
       const probes: Version[] = [];
       for (let major = 16; major <= 30; major++) {
@@ -282,9 +298,7 @@ describe("CI と公開のテンプレート (ci-deploy)", () => {
   });
 
   it("依存パッケージを持たず、npm test は Node.js のテストランナーを使う (CI に lockfile が要らない)", async () => {
-    const pkg = await readJson<PackageJson & { scripts?: Record<string, string> }>(
-      templateFile(runner, "package.json"),
-    );
+    const pkg = await readJson<PackageJson>(templateFile(runner, "package.json"));
     expect(pkg.dependencies ?? {}).toEqual({});
     expect(pkg.devDependencies ?? {}).toEqual({});
     expect(pkg.scripts?.test).toBe('node --test "tests/**/*.test.js"');

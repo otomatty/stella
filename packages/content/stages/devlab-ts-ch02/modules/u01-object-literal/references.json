@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u01-object-literal@2",
-  "contentHash": "a80fbc68a85a2625e293af554e2e6202689505b1c22068afc0055845617bf5d0",
+  "unitId": "devlab-ts-ch02/u01-object-literal@3",
+  "contentHash": "7a0e20cf21383df4ec7c0c1621999ebc5025d6cea6bf05eaa25d96ee9c2ce17b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q01/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
         "SRC-typescriptbook-values-types-variables-object-shorthand-property-names"

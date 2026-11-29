@@ -101,8 +101,9 @@ describe("scaffold.mjs", () => {
     expect(nodeTask).toMatchObject({
       id: "demo/m0/q01-greet",
       runner: "node-test",
-      environment: "node-test-01",
+      environment: "node-test-02",
       pattern: "html-page",
+      toolchain: 2,
       checks: { lint: true, format: true },
       support: { hintLevels: 2, solutionUnlock: "after-hints" },
     });

@@ -41,4 +41,4 @@ textOf({ content: [{ type: "text", text: "注文 A-1024 は" }, { type: "text", 
 
 ## 確かめ方
 
-VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・ESLint・Prettier を実行します。API キーは要りません(テストは応答の形をした値を渡します)。テストと設定のファイルは書き換えません。
+VS Code の「STELLA: 課題を確認する」で、テスト(`tests/`)・lint (oxlint)・整形 (bun fmt) を実行します。API キーは要りません(テストは応答の形をした値を渡します)。テストと設定のファイルは書き換えません。

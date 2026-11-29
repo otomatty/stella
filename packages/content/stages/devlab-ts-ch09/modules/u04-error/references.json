@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u04-error@2",
-  "contentHash": "9d4b4a9b646fcfb94403cd758663b50251fc6299ca96b354b8157b4108b0c4c5",
+  "unitId": "devlab-ts-ch09/u04-error@3",
+  "contentHash": "9456a58f7d97449d0a706235de7e35508e305a4fae82dfc8e427913347fcae08",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q04/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": [
         "SRC-typescriptbook-builtin-api-error",
         "SRC-typescriptbook-statements-exception"

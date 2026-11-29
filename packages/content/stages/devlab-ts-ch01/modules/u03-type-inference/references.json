@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u03-type-inference@7",
-  "contentHash": "45659426bb4d9a6a853a57a387682d7073a6351b164d23ba4f83817f909a232a",
+  "unitId": "devlab-ts-ch01/u03-type-inference@8",
+  "contentHash": "48cd94b899fc295d8b0b647636a9a185a1757528e4b753dc95fac2b2a92f1677",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -86,6 +86,7 @@
     },
     {
       "contentId": "tasks/q03/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-inference"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の値・型・変数の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

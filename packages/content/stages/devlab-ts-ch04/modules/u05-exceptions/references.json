@@ -1,11 +1,12 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u05-exceptions@2",
-  "contentHash": "165a7b25f2cea8db0e59ca0d7283fa76dcdc606af729d77ece05da0f6c16e397",
+  "unitId": "devlab-ts-ch04/u05-exceptions@3",
+  "contentHash": "97fb838a9f7a796a114cd2d42333e0e982f33bdeb149ab2bea27e87cd8d0b3cd",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "tasks/q05/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-statements-exception"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の文と例外の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

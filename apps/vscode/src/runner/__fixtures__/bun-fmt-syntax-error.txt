@@ -1,0 +1,4 @@
+1 | const =
+          ^
+error: Variable declaration expected.
+    at bad.ts:1:7

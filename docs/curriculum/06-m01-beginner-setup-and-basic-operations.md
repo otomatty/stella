@@ -450,7 +450,7 @@ Workspace Trustは、自分で作った練習フォルダーや、出所を確�
 
 ## 15 VS Code拡張の選定と段階的な導入
 
-初日の標準構成は日本語表示とSTELLA拡張にする。M02でPrettier、M03でESLintを追加し、通信・テスト等の拡張はその操作を学ぶ単元で導入する。拡張の導入と使い方は、必要となる教材の時間へ含め、M01の4時間にすべてを詰め込まない。
+初日の標準構成は日本語表示とSTELLA拡張にする。M02でPrettier、M03でlintの拡張を追加し、通信・テスト等の拡張はその操作を学ぶ単元で導入する。新しい道具を使う課題（`toolchain: 2`）でlintが有効なら、課題を開いたときにSTELLA拡張がoxlint拡張の有無を確かめる。未導入なら案内を出し、受講者が「入れる」を選ぶ。旧形式の課題ではESLint拡張を使う。拡張の導入と使い方は、必要となる教材の時間へ含め、M01の4時間にすべてを詰め込まない。
 
 以下は2026年10月4日に公式資料・各拡張の配布元を確認した選定案である。拡張のIDは似た名称の拡張を区別するために記載する。実際の採用版と教材環境との互換性は、研修側の端末で確認してから確定する。
 
@@ -461,13 +461,14 @@ Workspace Trustは、自分で作った練習フォルダーや、出所を確�
 | [Japanese Language Pack](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja) | MS-CEINTL.vscode-language-pack-ja | M01 U01 | メニューを日本語で表示する。再起動後に教材の画面と照合する |
 | [STELLA拡張](https://marketplace.visualstudio.com/items?itemName=saedgewell.stella-lms) | saedgewell.stella-lms | M01 U01 | Visual Studio Marketplaceから入れる。Webの「VS Code で開く」で課題を開き、確認・提出・再開する。発行者はsaedgewellである |
 | [Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) | esbenp.prettier-vscode | M02 | HTML・CSSの整形から始め、JS・TSへ継続する。手動で整形し、前後の差分と読みやすさを確かめる |
-| [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) | dbaeumer.vscode-eslint | M03 | 未使用の変数等、教えた規則に対する診断を表示する。メッセージを読み、自分で原因を直す |
+| oxlint | oxc.oxc-vscode | M03（`toolchain: 2`） | 入力中に診断を表示する。STELLA拡張の案内から導入し、メッセージを読んで自分で原因を直す |
+| [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) | dbaeumer.vscode-eslint | M03（旧形式の課題） | 未使用の変数等、教えた規則に対する診断を表示する。メッセージを読み、自分で原因を直す |
 
-Prettierは記述形式を整える道具、ESLintは設定した規則でコードを検査する道具として区別する。どちらも、仕様どおりに動くことを保証するテストとは別に扱う。導入するだけで規則や対象コードが整うとは説明しない。
+Prettierは記述形式を整える道具、oxlintとESLintは設定した規則でコードを検査する道具として区別する。いずれも、仕様どおりに動くことを保証するテストとは別に扱う。導入するだけで規則や対象コードが整うとは説明しない。
 
-PrettierとESLintの実行用パッケージ・設定・lockfileは、教材のスターターに用意する。VS Code拡張の版と、プロジェクト内のPrettier・ESLintの版を別々に記録する。ローカルの実行パッケージと設定で、エディタ、STELLAの確認、CIのチェックを対応付ける。参照元は[Prettierの導入](https://prettier.io/docs/install)と[ESLintの導入](https://eslint.org/docs/latest/use/getting-started)とする。
+実行用パッケージ・設定・lockfileは、教材のスターターに用意する。VS Code拡張の版と、プロジェクト内の実行用パッケージの版を別々に記録する。ローカルの実行パッケージと設定で、エディタ、STELLAの確認、CIのチェックを対応付ける。Prettierと旧形式の課題のESLintの参照元は[Prettierの導入](https://prettier.io/docs/install)と[ESLintの導入](https://eslint.org/docs/latest/use/getting-started)とする。
 
-最初は手動整形を練習し、保存と整形の役割を確認してから保存時の整形へ進む。ESLintもメッセージの理由を読むところから始め、自動修正を扱う際は差分を確認する。Reactのアクセシビリティでは、必要な段階で[eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y)等のプロジェクト側の規則を追加できる。これは追加のVS Code拡張とは区別する。
+最初は手動整形を練習し、保存と整形の役割を確認してから保存時の整形へ進む。lintもメッセージの理由を読むところから始め、自動修正を扱う際は差分を確認する。ESLintを使う旧形式の課題では、Reactのアクセシビリティを学ぶ段階で[eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y)等のプロジェクト側の規則を追加できる。これは追加のVS Code拡張とは区別する。
 
 ### 学習段階で追加する候補
 
@@ -493,13 +494,14 @@ HTML・CSS・JavaScript・TypeScriptの言語支援、Emmet、Gitの基本操作
 
 ### 教材の推奨一覧と設定例
 
-教材のスターターには、段階ごとの.vscode/extensions.jsonを同梱する。次はM02の公開済み拡張の推薦例であり、STELLA拡張も含める。
+教材のスターターには、段階ごとの.vscode/extensions.jsonを同梱する。次はM03で新しい道具を使う課題（`toolchain: 2`）の推薦例である。M02ではoxlint拡張の行を省き、M03の旧形式の課題ではその行を`dbaeumer.vscode-eslint`に替える。
 
 ```json
 {
   "recommendations": [
     "MS-CEINTL.vscode-language-pack-ja",
     "saedgewell.stella-lms",
+    "oxc.oxc-vscode",
     "esbenp.prettier-vscode"
   ]
 }

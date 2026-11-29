@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@7",
-  "contentHash": "c41f87b36493ab29d6e294980562af3be94dfed58fc72e2a25b45a4c5d239614",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@8",
+  "contentHash": "01c3f36c8bdfe9857c462107681c7d33b85c63d482cac6be8ff76c3680718cef",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -108,6 +108,7 @@
     },
     {
       "contentId": "tasks/q02/README.md",
+      "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-annotation"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の値・型・変数の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",

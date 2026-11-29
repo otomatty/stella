@@ -13,6 +13,7 @@ import {
   quoteHash,
   readQuoteChecks,
   sceneSupportHash,
+  sceneSupportInput,
   writeQuoteChecks,
 } from "./video-sources.js";
 import type { StoryboardContext, VideoStoryboard } from "./video-storyboard.js";
@@ -110,6 +111,14 @@ describe("場面の引用", () => {
     sb.scenes[0].sources = sources as (typeof sb.scenes)[0]["sources"];
     expect(checkSceneSources(sb, registry, context).some((i) => i.level === "error")).toBe(true);
   });
+  it("前の場面の sources が不正でも、後続の検査を止めずエラーを返す", () => {
+    const sb = storyboard();
+    sb.scenes.push({ ...structuredClone(sb.scenes[0]), id: "two" });
+    sb.scenes[0].sources = [null, "不正な根拠"] as unknown as (typeof sb.scenes)[0]["sources"];
+    expect(
+      checkSceneSources(sb, registry, context).filter((i) => i.level === "error"),
+    ).toHaveLength(2);
+  });
   it("省略は警告、schema 1 は対象外、実在する素材と上限内の引用は有効", () => {
     const sb = storyboard();
     delete sb.scenes[0].sources;
@@ -205,6 +214,58 @@ describe("場面の引用", () => {
     if (!sb.boards) throw new Error("fixture に図がありません");
     sb.boards.main.nodes[0].label = "新しい表示";
     expect(sceneSupportHash(sb, sb.scenes[0], registry)).not.toBe(original);
+  });
+  it("前の場面の根拠だけを渡し、引用・出典URL・素材名の変更で後続の記録を古くする", () => {
+    const sb = storyboard();
+    sb.scenes = ["one", "two", "three"].map((id) => ({
+      ...structuredClone(sb.scenes[0]),
+      id,
+      sources: [{ ref: `SRC-${id}`, quote: `${id} の引用` }],
+    }));
+    sb.scenes[0].sources?.push({ capture: "shot:claude/test" });
+    const refs = new Map(
+      sb.scenes.map((s) => [`SRC-${s.id}`, { url: `https://example.com/${s.id}` }]),
+    );
+    const current = sb.scenes[1];
+    expect(sceneSupportInput(sb, sb.scenes[0], refs).previousSources).toEqual([]);
+    expect(sceneSupportInput(sb, current, refs).previousSources).toEqual([
+      { ref: "SRC-one", quote: "one の引用", url: "https://example.com/one" },
+      { capture: "shot:claude/test" },
+    ]);
+    const checks = emptyQuoteChecks();
+    const original = sceneSupportHash(sb, current, refs);
+    checks.scenes.push({
+      storyboard: "topic/video.json",
+      scene: current.id,
+      contentHash: original,
+      checkedAt: new Date().toISOString(),
+      model: "test",
+      result: "passed",
+      unsupported: [],
+    });
+    const stale = () =>
+      checkSceneSources(sb, refs, context, checks, "topic/video.json").some(
+        (i) => i.path === "scenes[1].sources" && i.message.includes("判定が"),
+      );
+    expect(stale()).toBe(false);
+    sb.scenes[2].sources = [{ ref: "SRC-three", quote: "あとの場面の変更" }];
+    expect(sceneSupportHash(sb, current, refs)).toBe(original);
+    expect(stale()).toBe(false);
+    const previousSources = structuredClone(sb.scenes[0].sources);
+    sb.scenes[0].sources = [
+      { ref: "SRC-one", quote: "前の場面の変更" },
+      { capture: "shot:claude/test" },
+    ];
+    expect(stale()).toBe(true);
+    sb.scenes[0].sources = previousSources;
+    refs.set("SRC-one", { url: "https://example.com/changed" });
+    expect(stale()).toBe(true);
+    refs.set("SRC-one", { url: "https://example.com/one" });
+    sb.scenes[0].sources = [
+      { ref: "SRC-one", quote: "one の引用" },
+      { capture: "clip:claude/test#first" },
+    ];
+    expect(stale()).toBe(true);
   });
   it("AI呼び出しを差し替え、主張があれば不合格・空なら合格にする", async () => {
     const request = { system: "検査", user: "場面", images: [] };

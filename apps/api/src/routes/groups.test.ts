@@ -29,6 +29,7 @@ import { signAccessToken } from "../lib/auth-jwt.js";
 import { runGroupWeeklyGoals } from "../lib/group-weekly-goals.js";
 import { encodePosition } from "../lib/integration-read.js";
 import { newIntegrationToken } from "../lib/integrations.js";
+import { manualTaskPassWrites } from "../lib/task-problem-submission.js";
 import { json, mountTestApp, request, type RouteApp } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { adminGroupsRoute } from "./admin-groups.js";
@@ -263,6 +264,7 @@ describe("グループ API (実 SQLite)", () => {
     expect(payload).not.toMatch(/@example\.test|profile-|external-|Secret display name/);
     expect(JSON.parse(payload)).toEqual({
       group: { id: "shared", name: "Zoo Group" },
+      showsRecent: false,
       hasHiddenStages: false,
       stages: [
         { id: "stage-a", title: "Intro" },
@@ -274,9 +276,10 @@ describe("グループ API (実 SQLite)", () => {
           avatarUrl: GOOGLE_AVATAR,
           isMe: false,
           ahead: false,
+          recent: null,
           stages: [
-            { id: "stage-a", percent: 100, cleared: false },
-            { id: "stage-b", percent: 0, cleared: false },
+            { id: "stage-a", percent: 100, percentDayAgo: 100, cleared: false },
+            { id: "stage-b", percent: 0, percentDayAgo: 0, cleared: false },
           ],
         },
         {
@@ -284,9 +287,10 @@ describe("グループ API (実 SQLite)", () => {
           avatarUrl: null,
           isMe: false,
           ahead: false,
+          recent: null,
           stages: [
-            { id: "stage-a", percent: 0, cleared: false },
-            { id: "stage-b", percent: 0, cleared: false },
+            { id: "stage-a", percent: 0, percentDayAgo: 0, cleared: false },
+            { id: "stage-b", percent: 0, percentDayAgo: 0, cleared: false },
           ],
         },
         {
@@ -294,9 +298,10 @@ describe("グループ API (実 SQLite)", () => {
           avatarUrl: null,
           isMe: true,
           ahead: false,
+          recent: null,
           stages: [
-            { id: "stage-a", percent: 50, cleared: false },
-            { id: "stage-b", percent: 100, cleared: true },
+            { id: "stage-a", percent: 50, percentDayAgo: 50, cleared: false },
+            { id: "stage-b", percent: 100, percentDayAgo: 100, cleared: true },
           ],
         },
       ],
@@ -317,6 +322,7 @@ describe("グループ API (実 SQLite)", () => {
       avatarUrl: null,
       isMe: false,
       ahead: false,
+      recent: null,
       stages: [],
     });
   });
@@ -345,6 +351,7 @@ describe("グループ API (実 SQLite)", () => {
     expect(members.find((member) => member.isMe)?.stages).toContainEqual({
       id: "stage-a",
       percent: 50,
+      percentDayAgo: 50,
       cleared: false,
     });
   });
@@ -401,6 +408,166 @@ describe("グループ API (実 SQLite)", () => {
     expect(members.find((member) => member.isMe)?.stages).toContainEqual({
       id: "stage-a",
       percent: 100,
+      percentDayAgo: 100,
+      cleared: false,
+    });
+  });
+
+  it("活動共有の設定に従って直近24時間の完了と前日の割合を返す", async () => {
+    await seedProgress();
+    const db = getDb(env);
+    const now = Date.now();
+    const recent = now - 60_000;
+    const old = now - 25 * 60 * 60 * 1000;
+    const future = now + 60_000;
+    fixture.sqlite.exec(`
+      update groups set share_activity = 1 where id = 'shared';
+      update profiles set hide_group_activity = 1 where id in ('profile-me', 'profile-peer-a');
+      update lesson_progress set completed_at = ${recent}
+        where lesson_id in ('lesson-slides', 'lesson-removed');
+      update task_progress set passed_at = ${recent};
+      update task_progress set passed_at = ${future}
+        where user_id = 'profile-peer-a' and task_id = 'task-two';
+    `);
+    await db.insert(lessons).values([
+      { id: "overview", sectionId: "unit-two", title: "問題の一覧", type: "text" },
+      ...["q01", "q02", "q03"].map((id) => ({
+        id,
+        sectionId: "unit-two",
+        title: id,
+        type: "text" as const,
+        problemTaskId: "problem-task",
+        problemId: id,
+      })),
+    ]);
+    await db.insert(tasks).values({
+      id: "problem-task",
+      sectionId: "unit-two",
+      title: "問題つき課題",
+      kind: "practice",
+      pattern: "example",
+      estimatedMinutes: 5,
+      order: 1,
+      contentHash: "current",
+      definition: '{"problems":[{}]}',
+      bundle: "{}",
+      lessonId: "overview",
+    });
+    await db.insert(taskProgress).values({
+      userId: "profile-me",
+      taskId: "problem-task",
+      status: "passed",
+      contentHash: "current",
+      passedAt: new Date(recent),
+    });
+    await db.insert(taskProblemResults).values(
+      ["q01", "q02", "q03"].map((id) => ({
+        userId: "profile-me",
+        taskId: "problem-task",
+        problemId: id,
+        contentHash: "current",
+        path: `src/${id}.ts`,
+        code: "code",
+        sha256: "sha",
+        source: id === "q02" ? ("manual" as const) : ("tests" as const),
+        firstPassedAt: new Date(id === "q03" ? old : recent),
+        updatedAt: new Date(recent),
+      })),
+    );
+    await db.insert(enrollments).values({
+      userId: "profile-peer-b",
+      stageId: "stage-b",
+      status: "completed",
+      completedAt: new Date(recent),
+    });
+
+    const read = async () => {
+      const response = await call(learner, `${LEARNER}/shared/peers`);
+      expect(response.status).toBe(200);
+      return json<GroupPeerProgress>(response);
+    };
+    const shared = await read();
+    expect(shared.showsRecent).toBe(true);
+    const [privatePeer, peer, self] = shared.members;
+    expect(privatePeer?.recent).toBeNull();
+    expect(privatePeer?.stages[0]).toMatchObject({ percent: 44, percentDayAgo: 44 });
+    expect(peer?.recent).toEqual({ lessons: 0, problems: 0, tasks: 0 });
+    expect(peer?.stages[1]).toMatchObject({ cleared: true, percent: 100, percentDayAgo: 0 });
+    expect(self?.recent).toEqual({ lessons: 2, problems: 1, tasks: 2 });
+    expect(self?.stages[0]).toMatchObject({ percent: 77, percentDayAgo: 22 });
+    expect(self?.stages[1]).toMatchObject({ cleared: true, percent: 100, percentDayAgo: 100 });
+
+    fixture.sqlite.exec("update profiles set hide_group_activity = 0 where id = 'profile-peer-a'");
+    expect((await read()).members[0]?.recent).toEqual({ lessons: 1, problems: 0, tasks: 1 });
+
+    fixture.sqlite.exec("update groups set share_activity = 0 where id = 'shared'");
+    const paused = await read();
+    expect(paused.showsRecent).toBe(false);
+    for (const member of paused.members) {
+      expect(member.recent).toBeNull();
+      expect(member.stages.map((stage) => stage.percentDayAgo)).toEqual(
+        member.stages.map((stage) => stage.percent),
+      );
+    }
+  });
+
+  it("管理者だけが済みにした課題と問題一覧レッスンは合計の進捗に数える", async () => {
+    await seedStages();
+    const db = getDb(env);
+    fixture.sqlite.exec("update groups set share_activity = 1 where id = 'shared'");
+    await db.insert(sections).values({ id: "unit-manual", stageId: "stage-a", title: "Manual" });
+    await db
+      .insert(lessons)
+      .values({ id: "overview", sectionId: "unit-manual", title: "問題の一覧", type: "text" });
+    const task = {
+      sectionId: "unit-manual",
+      kind: "practice",
+      pattern: "example",
+      estimatedMinutes: 5,
+      order: 1,
+      contentHash: "current",
+      bundle: "{}",
+    } as const;
+    await db.insert(tasks).values([
+      { ...task, id: "regular-task", title: "通常課題", definition: "{}" },
+      {
+        ...task,
+        id: "problem-task",
+        title: "問題つき課題",
+        definition: '{"problems":[{}]}',
+        lessonId: "overview",
+      },
+    ]);
+    const recent = new Date(Date.now() - 60_000);
+    for (const taskId of ["regular-task", "problem-task"]) {
+      await db.batch(
+        manualTaskPassWrites(
+          db,
+          "profile-me",
+          taskId,
+          {
+            taskContentHash: task.contentHash,
+            taskKind: task.kind,
+            stageTitle: "Intro",
+            sectionTitle: "Manual",
+            assignmentTitle: taskId,
+          },
+          "profile-admin",
+          "引き継ぎ",
+          recent,
+        ),
+      );
+    }
+
+    const res = await call(learner, `${LEARNER}/shared/peers`);
+    expect(res.status).toBe(200);
+    const { members } = await json<GroupPeerProgress>(res);
+    const self = members.find((member) => member.isMe);
+    expect(self?.recent).toEqual({ lessons: 0, problems: 0, tasks: 0 });
+    expect(self?.stages).toContainEqual({
+      id: "stage-a",
+      percent: 100,
+      percentDayAgo: 100,
       cleared: false,
     });
   });
@@ -408,6 +575,7 @@ describe("グループ API (実 SQLite)", () => {
   it("見えないステージの題名と割合は返さず、先に進んだ人だけ ahead にする", async () => {
     await seedProgress();
     const db = getDb(env);
+    const recent = new Date(Date.now() - 60_000);
     await db.insert(stages).values({
       id: "stage-locked",
       slug: "extra-locked",
@@ -418,6 +586,8 @@ describe("グループ API (実 SQLite)", () => {
       prerequisites: '["extra-parent"]',
     });
     fixture.sqlite.exec(`
+      update task_progress set passed_at = 1 where status in ('passed', 'ai-passed');
+      update groups set share_activity = 1 where id = 'shared';
       insert into group_stages (group_id, stage_id) values ('shared', 'stage-locked');
       insert into profiles (id, tenant_id, display_name, email, role, disabled, created_at) values
         ('profile-lesson', 'ses', 'Lesson Person', 'lesson@example.test', 'student', 0, 1),
@@ -439,6 +609,7 @@ describe("グループ API (実 SQLite)", () => {
       userId: "profile-lesson",
       lessonId: "lesson-locked",
       completed: true,
+      completedAt: recent,
     });
     await db.insert(tasks).values({
       id: "task-locked",
@@ -457,6 +628,7 @@ describe("グループ API (実 SQLite)", () => {
       userId: "profile-task",
       taskId: "task-locked",
       status: "passed",
+      passedAt: recent,
       contentHash: "current",
     });
     await db.insert(enrollments).values({ userId: "profile-peer-a", stageId: "stage-locked" });
@@ -468,19 +640,12 @@ describe("グループ API (実 SQLite)", () => {
     expect(payload).not.toContain("Locked Title XYZ");
     expect(payload).not.toContain("lesson@example.test");
     expect(payload).not.toContain("task@example.test");
-    const body = JSON.parse(payload) as {
-      hasHiddenStages: boolean;
-      stages: { id: string }[];
-      members: {
-        name: string;
-        isMe: boolean;
-        ahead: boolean;
-        stages: { id: string; percent: number }[];
-      }[];
-    };
+    const body = JSON.parse(payload) as GroupPeerProgress;
+    expect(body.showsRecent).toBe(true);
     expect(body.hasHiddenStages).toBe(true);
     expect(body.stages.map((stage) => stage.id)).toEqual(["stage-a", "stage-b"]);
     for (const member of body.members) {
+      expect(member.recent).toEqual({ lessons: 0, problems: 0, tasks: 0 });
       expect(member.stages.map((stage) => stage.id)).toEqual(["stage-a", "stage-b"]);
     }
     const enrolled = body.members.find(
@@ -925,6 +1090,7 @@ describe("グループ API (実 SQLite)", () => {
       expect(events[1]).toEqual({
         key: `goal_achieved:group:${week}`,
         kind: "goal_achieved",
+        at: start,
         date: week,
         member: null,
         goal: { weekStart: week, target: 3, count: 4 },
@@ -1270,7 +1436,9 @@ describe("グループ API (実 SQLite)", () => {
       const boundary = Date.parse("2026-11-27T15:00:00Z");
       const db = getDb(env);
       fixture.sqlite.exec(`
-        update stages set title = 'Confidential stage' where id = 'stage-b';
+        update stages set title = 'Confidential stage', color = 'private-color',
+          thumbnail_path = 'private-thumb.webp' where id = 'stage-b';
+        update stages set color = 'amber', thumbnail_path = 'visible-thumb.webp' where id = 'stage-a';
         update profiles set hide_group_activity = 1 where id = 'profile-peer-b';
         update group_members set joined_at = ${boundary - 10}
           where group_id = 'shared' and profile_id = 'profile-peer-a';
@@ -1346,9 +1514,10 @@ describe("グループ API (実 SQLite)", () => {
         ["ahead", undefined, "Amy", "2026-11-27"],
       ]);
       expect(events.filter((event) => event.kind === "ahead")).toEqual(
-        ["2026-11-28", "2026-11-27"].map((date) => ({
+        ["2026-11-28", "2026-11-27"].map((date, i) => ({
           key: expect.stringMatching(new RegExp(`^ahead:[a-f0-9]{24}:${date}$`)),
           kind: "ahead",
+          at: i === 0 ? boundary + 1 : boundary - 1,
           goal: null,
           date,
           member: { name: "Amy", avatarUrl: GOOGLE_AVATAR, isMe: false },
@@ -1358,8 +1527,17 @@ describe("グループ API (実 SQLite)", () => {
           reactions: [],
         })),
       );
+      for (const event of events.filter((event) => event.kind !== "ahead")) {
+        expect(event.at).toBe(boundary);
+        expect(event.stage).toEqual({
+          id: "stage-a",
+          title: "Intro",
+          color: "amber",
+          thumbnailPath: "visible-thumb.webp",
+        });
+      }
       expect(JSON.stringify(events)).not.toMatch(
-        /profile-|@example\.test|stage-b|hidden-task|Confidential|Hidden draft|task-inactive|task-variant|Secret display name/,
+        /profile-|@example\.test|stage-b|hidden-task|Confidential|private-color|private-thumb|Hidden draft|task-inactive|task-variant|Secret display name/,
       );
     });
 
@@ -1382,6 +1560,12 @@ describe("グループ API (実 SQLite)", () => {
       const third = await readTimeline(`?cursor=${second.nextCursor}`);
       expect(third.events).toHaveLength(1);
       expect(third.events[0]?.date).toBe("2001-01-01");
+      expect(third.events[0]?.at).toBe(older);
+      expect(third.events[0]?.stage).toMatchObject({
+        id: "stage-a",
+        color: "indigo",
+        thumbnailPath: null,
+      });
       expect(third.nextCursor).toBeNull();
       const events = [...first.events, ...second.events, ...third.events];
       expect(new Set(events.map((event) => event.key)).size).toBe(61);

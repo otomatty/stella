@@ -1,0 +1,24 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unexpected `any`. Specify a different type.",
+      "code": "typescript(no-explicit-any)",
+      "severity": "error",
+      "filename": "src/bad.ts",
+      "labels": [{ "span": { "offset": 21, "length": 3, "line": 1, "column": 22 } }]
+    },
+    {
+      "message": "Variable is declared but never used.",
+      "code": "eslint(no-unused-vars)",
+      "severity": "warning",
+      "filename": "src/unused.ts",
+      "labels": [{ "span": { "offset": 15, "length": 1, "line": 2, "column": 7 } }]
+    },
+    {
+      "message": "Unexpected token",
+      "severity": "error",
+      "filename": "src/syntax.ts",
+      "labels": [{ "span": { "offset": 12, "length": 1, "line": 3, "column": 1 } }]
+    }
+  ]
+}

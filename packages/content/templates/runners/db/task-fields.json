@@ -1,6 +1,6 @@
 {
   "runner": "db",
-  "environment": "db-01",
+  "environment": "db-02",
   "submit": {
     "files": [
       "src/todos.js"
@@ -10,12 +10,13 @@
     "package.json",
     "package-lock.json",
     "vitest.config.js",
-    "eslint.config.js",
+    ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
     "db/schema.sql",
     "tests/**"
   ],
+  "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true

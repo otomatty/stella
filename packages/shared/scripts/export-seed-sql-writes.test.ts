@@ -227,7 +227,7 @@ describe("seed の書き込み行数", () => {
         );
         expect(fingerprints["q01-01-add-tax"]).toMatch(/^[0-9a-f]{64}$/);
         expect(JSON.parse(destination.problem_hashes)).toEqual({
-          version: 2,
+          version: 3,
           hashes: fingerprints,
         });
         db.prepare("delete from tasks where id = ?").run(to);
@@ -640,8 +640,15 @@ describe("seed の書き込み行数", () => {
 
   it(
     "大きな配布一式も断片から組み立て、途中で止まった seed は次の seed が続きから埋める",
-    () => {
+    async () => {
       const id = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
+      const fixtureFile = Buffer.alloc(64_000, "a").toString("base64");
+      // 教材の lockfile が小さくなっても、配布一式が複数の断片になる条件を保つ。
+      const largeSql = await exportSql((manifest) => {
+        const task = manifest.tasks.find((entry) => entry.definition.id === id);
+        if (!task) throw new Error("変える課題が見つかりません");
+        task.bundle.files["fixture.txt"] = fixtureFile;
+      });
       const bundleOf = (db: DatabaseSync) =>
         db
           .prepare(
@@ -651,7 +658,7 @@ describe("seed の書き込み行数", () => {
       const db = migratedDb();
       try {
         // 版の記録の先頭の断片を書いたところで止まった seed (続きの断片と差し替えが流れていない)。
-        const stopped = splitSqlStatements(sql)
+        const stopped = splitSqlStatements(largeSql)
           .filter(
             (s) =>
               !s.startsWith("update task_revisions set bundle = bundle ||") &&
@@ -664,7 +671,7 @@ describe("seed の書き込み行数", () => {
           active: 0,
           bundle: "",
         });
-        apply(db, sql);
+        apply(db, largeSql);
         const row = bundleOf(db);
         expect(Buffer.byteLength(row.bundle)).toBeGreaterThan(80_000);
         expect(row.bundle).toBe(row.revision);
@@ -674,8 +681,9 @@ describe("seed の書き込み行数", () => {
         };
         expect(bundle.contentHash).toBe(row.hash);
         expect(Object.keys(bundle.files)).toContain("package-lock.json");
+        expect(bundle.files["fixture.txt"]).toBe(fixtureFile);
         expect(db.prepare("select active from tasks where id = ?").get(id)).toEqual({ active: 1 });
-        expect(apply(db, sql)).toEqual({});
+        expect(apply(db, largeSql)).toEqual({});
       } finally {
         db.close();
       }
