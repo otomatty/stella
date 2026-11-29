@@ -6,6 +6,7 @@ import { LoginMilkyWay } from "@/components/shell/LoginMilkyWay";
 import { Button } from "@/components/ui/button";
 import { usePublicUnits } from "@/hooks/usePublicContent";
 import { isApiConfigured } from "@/lib/api-client";
+import { APP_COMMIT, APP_VERSION, formatAppVersion } from "@/lib/app-version";
 import { isBackendConfigured } from "@/lib/backend";
 import { signInWithGoogle } from "@/lib/auth";
 
@@ -67,6 +68,9 @@ export const LoginScreen = ({ onMockLogin }: LoginScreenProps) => {
               サポート
             </Link>
             までお問い合わせください。
+          </p>
+          <p className="mt-6 text-center text-[11.5px] text-ink-3 tabular-nums">
+            STELLA {formatAppVersion(APP_VERSION, APP_COMMIT)}
           </p>
         </div>
       </div>
