@@ -8,11 +8,12 @@ import { useAppShell } from "@/components/shell/app-shell-context";
 import { RoleGuard } from "@/components/shell/RoleGuard";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ApiClientError } from "@/lib/api-client";
 import {
+  collapsedPeerMembers,
   peerHiddenBubble,
   peerNow,
   peerStageBubble,
@@ -35,6 +36,7 @@ function GroupProgressPage() {
     myGroups.status === "ready" ? myGroups.groups.find((group) => group.id === groupId) : undefined;
   const showBackLink = !(myGroups.status === "ready" && myGroups.groups.length === 1);
   const unavailable = !backendEnabled || currentUserId === null || profileRole !== "student";
+  const showSharedSections = !unavailable && group?.shareProgress && group.shareActivity;
 
   return (
     <RoleGuard allow={["learner"]}>
@@ -47,14 +49,46 @@ function GroupProgressPage() {
             グループ一覧に戻る
           </Link>
         )}
-        <header>
-          <h1 className="break-words text-2xl font-bold">{group?.name ?? "グループ"}</h1>
+        <header
+          className={cn(
+            showSharedSections &&
+              "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between",
+          )}
+        >
+          <h1 className="min-w-0 break-words text-2xl font-bold">{group?.name ?? "グループ"}</h1>
+          {showSharedSections && (
+            <nav aria-label="このページの中" className="flex flex-wrap gap-2">
+              <Button asChild className="min-h-11 border-border bg-card">
+                <a href="#group-progress">進捗</a>
+              </Button>
+              <Button asChild className="min-h-11 border-border bg-card">
+                <a href="#group-timeline">タイムライン</a>
+              </Button>
+            </nav>
+          )}
         </header>
         {!unavailable && group ? (
           <div className="space-y-6" key={JSON.stringify([currentUserId, groupId])}>
             {(group.shareProgress || group.shareActivity) && <GroupWeeklyGoal groupId={groupId} />}
-            {group.shareProgress && group.shareActivity ? (
-              <GroupTabs groupId={groupId} />
+            {showSharedSections ? (
+              <>
+                <section
+                  id="group-progress"
+                  aria-labelledby="group-progress-heading"
+                  className="scroll-mt-[calc(var(--shell-header-height)+1rem)] space-y-3"
+                >
+                  <h2 id="group-progress-heading" className="text-lg font-semibold">
+                    仲間の進捗
+                  </h2>
+                  <GroupProgress groupId={groupId} collapsible />
+                </section>
+                <div
+                  id="group-timeline"
+                  className="scroll-mt-[calc(var(--shell-header-height)+1rem)] border-t border-border pt-6"
+                >
+                  <GroupTimeline groupId={groupId} />
+                </div>
+              </>
             ) : group.shareProgress ? (
               <section className="space-y-3" aria-label="仲間の進捗">
                 <GroupProgress groupId={groupId} />
@@ -77,26 +111,15 @@ function GroupProgressPage() {
   );
 }
 
-function GroupTabs({ groupId }: { groupId: string }) {
-  return (
-    <Tabs defaultValue="timeline" className="min-w-0">
-      <TabsList aria-label="グループの共有内容">
-        <TabsTrigger value="timeline">タイムライン</TabsTrigger>
-        <TabsTrigger value="progress">進捗</TabsTrigger>
-      </TabsList>
-      <TabsContent value="timeline" forceMount className="data-[state=inactive]:hidden">
-        <GroupTimeline groupId={groupId} showHeading={false} />
-      </TabsContent>
-      <TabsContent value="progress">
-        <GroupProgress groupId={groupId} />
-      </TabsContent>
-    </Tabs>
-  );
-}
-
 type PeerResult = { data: GroupPeerProgress } | { error: string };
 
-function GroupProgress({ groupId }: { groupId: string }) {
+function GroupProgress({
+  groupId,
+  collapsible = false,
+}: {
+  groupId: string;
+  collapsible?: boolean;
+}) {
   const [result, setResult] = useState<PeerResult | null>(null);
   useEffect(() => {
     let request: AbortController | undefined;
@@ -131,7 +154,7 @@ function GroupProgress({ groupId }: { groupId: string }) {
 
   if (!result) return <PeerBandsSkeleton />;
   if ("error" in result) return <p role="alert">{result.error}</p>;
-  return <PeerBands progress={result.data} />;
+  return <PeerBands progress={result.data} collapsible={collapsible} />;
 }
 
 function PeerBandsSkeleton() {
@@ -220,7 +243,18 @@ const HATCH: CSSProperties = {
     "repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--line-strong) 3px, var(--line-strong) 4px)",
 };
 
-function PeerBands({ progress }: { progress: GroupPeerProgress }) {
+function PeerBands({
+  progress,
+  collapsible,
+}: {
+  progress: GroupPeerProgress;
+  collapsible: boolean;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const { visible, hiddenCount } =
+    collapsible && !expanded
+      ? collapsedPeerMembers(progress.members)
+      : { visible: progress.members, hiddenCount: 0 };
   const titles = progress.stages.map((stage) => stage.title);
   const displayTitles = stripSharedTitlePrefix(titles);
   const shorts = peerStageShortLabels(titles);
@@ -250,7 +284,7 @@ function PeerBands({ progress }: { progress: GroupPeerProgress }) {
             <BandLabels stages={stages} hasHiddenStages={hasHiddenStages} />
           </div>
           <ul className="space-y-2">
-            {progress.members.map((member) => {
+            {visible.map((member) => {
               const occurrence = (occurrences.get(member.name) ?? 0) + 1;
               occurrences.set(member.name, occurrence);
               const byId = new Map(member.stages.map((stage) => [stage.id, stage]));
@@ -305,6 +339,16 @@ function PeerBands({ progress }: { progress: GroupPeerProgress }) {
           </ul>
         </div>
       </div>
+      {hiddenCount > 0 && (
+        <Button
+          type="button"
+          variant="outline"
+          className="min-h-11"
+          onClick={() => setExpanded(true)}
+        >
+          ほかの {hiddenCount} 人を表示
+        </Button>
+      )}
       <PeerLegend hasHiddenStages={hasHiddenStages} />
     </div>
   );

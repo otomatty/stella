@@ -1,12 +1,56 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  collapsedPeerMembers,
   peerHiddenBubble,
   peerNow,
   peerStageBubble,
   peerStageShortLabels,
   stripSharedTitlePrefix,
 } from "./group-peers";
+
+describe("collapsedPeerMembers", () => {
+  const members = (count: number, myNumber?: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      number: index + 1,
+      isMe: index + 1 === myNumber,
+    }));
+
+  it.each([7, 8])("%i 人なら全員を元の順で表示する", (count) => {
+    const peers = members(count, count);
+    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers, hiddenCount: 0 });
+  });
+
+  it("本人が先頭にいれば先頭の 6 人を表示する", () => {
+    const peers = members(9, 1);
+    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers.slice(0, 6), hiddenCount: 3 });
+  });
+
+  it("本人が後ろにいれば先頭の 5 人に続けて本人を表示する", () => {
+    const peers = members(10, 8);
+    expect(collapsedPeerMembers(peers)).toEqual({
+      visible: [...peers.slice(0, 5), peers[7]],
+      hiddenCount: 4,
+    });
+  });
+
+  it("本人がいなければ先頭の 6 人を表示する", () => {
+    const peers = members(9);
+    expect(collapsedPeerMembers(peers)).toEqual({ visible: peers.slice(0, 6), hiddenCount: 3 });
+  });
+
+  it("指定した上限と閾値を使う", () => {
+    const peers = members(5, 4);
+    expect(collapsedPeerMembers(peers, { limit: 2, threshold: 5 })).toEqual({
+      visible: peers,
+      hiddenCount: 0,
+    });
+    expect(collapsedPeerMembers(peers, { limit: 2, threshold: 4 })).toEqual({
+      visible: [peers[0], peers[3]],
+      hiddenCount: 3,
+    });
+  });
+});
 
 const stage = (title: string, percent: number, cleared = false) => ({ title, percent, cleared });
 
