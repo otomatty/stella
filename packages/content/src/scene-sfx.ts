@@ -1,3 +1,4 @@
+import type { CaptureMetadata } from "./view-chrome.js";
 import { viewTransition, type SceneTimeline, type TextScene } from "./scene-timeline.js";
 import { addsCodeClassification, codeSceneState } from "./scene-code.js";
 import type {
@@ -36,12 +37,13 @@ export function sceneSfxCues(
   previousImage?: string,
   schema: VideoStoryboard["schema"] = 1,
   state?: StoryboardSceneState,
+  images: CaptureMetadata = {},
 ): SceneSfxCue[] {
-  if (scene.kind === "text") return [{ kind: scene.id, at: 0.1 }];
+  if (scene.kind === "text") return [{ kind: "title", at: 0.1 }];
   if (schema === 1 && scene.kind !== "view") return [];
   const cues: SceneSfxCue[] = [];
   let image = scene.kind === "view" ? scene.image : undefined;
-  const openingSwitch = image !== undefined && viewTransition(previousImage, image) === 1;
+  const openingSwitch = image !== undefined && viewTransition(previousImage, image, images) === 1;
   if (openingSwitch) cues.push({ kind: "switch", at: 0 });
   if (schema === 2) {
     if (scene.role === "quiz") cues.push({ kind: "quiz", at: 0 });
@@ -64,7 +66,7 @@ export function sceneSfxCues(
     if (scene.kind === "view") {
       const { clip, image: nextImage } = scene.beats[i];
       const next = clip ? `clip:${clip}` : (nextImage ?? image ?? scene.image);
-      const switching = viewTransition(image, next) === 1;
+      const switching = viewTransition(image, next, images) === 1;
       image = next;
       if (switching) {
         cues.push({ kind: "switch", at });

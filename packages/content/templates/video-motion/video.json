@@ -1,0 +1,41 @@
+{
+  "schema": 2,
+  "summary": [
+    "文の開始に合わせて入力や線を出す",
+    "六つの要素を順番に出す",
+    "粒の位置を時刻から求める"
+  ],
+  "brief": {
+    "goal": "文の開始に合わせて動きを書けます。",
+    "stuck": "動きと読み上げがずれます。",
+    "points": ["文の開始を使います。"],
+    "leaveOut": ["立体の表現"]
+  },
+  "scenes": [
+    {
+      "kind": "motion",
+      "id": "sample",
+      "title": "文に合わせる",
+      "motion": "local:sample",
+      "beats": [
+        { "say": "最初の文で入力を出します。" },
+        { "say": "次の文で流れを線にします。" },
+        { "say": "最後の文で数を増やします。" }
+      ]
+    },
+    {
+      "kind": "motion",
+      "id": "sample-gsap",
+      "title": "順に出す",
+      "motion": "local:sample-gsap",
+      "beats": [{ "say": "六つの要素を順番に出します。" }]
+    },
+    {
+      "kind": "motion",
+      "id": "sample-canvas",
+      "title": "粒を流す",
+      "motion": "local:sample-canvas",
+      "beats": [{ "say": "粒の位置を時刻から求めます。" }]
+    }
+  ]
+}

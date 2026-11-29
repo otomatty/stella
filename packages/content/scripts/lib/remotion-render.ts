@@ -1,3 +1,4 @@
+import { motionEntry } from "./motion-entry.js";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -190,29 +191,37 @@ export async function runRemotion(request: RemotionRequest): Promise<void> {
 }
 
 let bundlePromise: Promise<string> | undefined;
-async function bundleMotion(): Promise<string> {
+const topicBundles = new Map<string, Promise<string>>();
+async function bundleMotion(topic?: string): Promise<string> {
+  const entry = motionEntry(resolve(motionRoot, ".."), topic);
   const outDir = mkdtempSync(join(tmpdir(), "stella-remotion-"));
-  const clean = () => rmSync(outDir, { recursive: true, force: true });
+  const clean = () => {
+    rmSync(outDir, { recursive: true, force: true });
+  };
   try {
     await runRemotion({
       action: "bundle",
-      entryPoint: join(motionRoot, "index.ts"),
+      entryPoint: entry.entryPoint,
       rootDir: resolve(motionRoot, ".."),
       outDir,
     });
   } catch (error) {
     clean();
-    bundlePromise = undefined;
+    if (topic) topicBundles.delete(topic);
+    else bundlePromise = undefined;
     throw error;
+  } finally {
+    if (entry.directory) rmSync(entry.directory, { recursive: true, force: true });
   }
   process.once("exit", clean);
   return outDir;
 }
 
-async function renderOptions(inputProps: MotionSceneProps, output: string) {
-  bundlePromise ??= bundleMotion();
+async function renderOptions(inputProps: MotionSceneProps, output: string, topic?: string) {
+  if (topic && !topicBundles.has(topic)) topicBundles.set(topic, bundleMotion(topic));
+  if (!topic) bundlePromise ??= bundleMotion();
   return {
-    serveUrl: await bundlePromise,
+    serveUrl: (await (topic ? topicBundles.get(topic) : bundlePromise)) as string,
     id: MOTION_COMPOSITION_ID,
     inputProps,
     browserExecutable: remotionBrowser(),
@@ -224,8 +233,9 @@ async function renderOptions(inputProps: MotionSceneProps, output: string) {
 export async function renderMotionFrames(
   props: MotionSceneProps,
   work: string,
+  topic?: string,
 ): Promise<SceneFrames> {
-  await runRemotion({ ...(await renderOptions(props, work)), action: "frames" });
+  await runRemotion({ ...(await renderOptions(props, work, topic)), action: "frames" });
   const frames = readdirSync(work)
     .flatMap((name) => {
       const match = /^frame-(\d+)\.jpe?g$/.exec(name);
@@ -241,9 +251,10 @@ export async function renderMotionStill(
   props: MotionSceneProps,
   time: number,
   output: string,
+  topic?: string,
 ): Promise<void> {
   await runRemotion({
-    ...(await renderOptions(props, output)),
+    ...(await renderOptions(props, output, topic)),
     action: "still",
     frame: Math.max(0, Math.min(props.durationInFrames - 1, Math.round(time * VIDEO_FPS))),
   });

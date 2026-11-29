@@ -2,8 +2,72 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { codeSceneState, type CodeScene } from "../../src/scene-code.js";
 import { sceneTimelines } from "../../src/scene-timeline.js";
-import { storyboardStates, type Board, type Scene } from "../../src/video-storyboard.js";
+import {
+  parseStoryboard,
+  storyboardStates,
+  type Board,
+  type Scene,
+} from "../../src/video-storyboard.js";
 import { sceneHtml, type ScenePageWindow } from "./scene-html.js";
+
+it.each(["none", "values", "calls", "numberLine"] as const)(
+  "schema 2 は役割なしのコードと %s パネルを検査して描ける",
+  async (kind) => {
+    const scene: CodeScene = {
+      kind: "code",
+      id: "code",
+      title: "値を見る",
+      code: ["const value = 1;"],
+      beats: [{ say: "値を見ます。", type: [0] }],
+    };
+    if (kind === "values") {
+      scene.panel = { kind, items: ["value"] };
+      scene.beats[0].set = { value: "123" };
+    } else if (kind === "calls") {
+      scene.panel = { kind, rows: [{ call: "read()", result: "123" }] };
+      scene.beats[0].row = [0];
+    } else if (kind === "numberLine") {
+      scene.panel = { kind, from: 0, to: 2 };
+      scene.beats[0].plot = { at: 1, label: "位置" };
+    }
+    const storyboard = {
+      schema: 2,
+      brief: { goal: "値を読む", stuck: "値の読み方", points: ["値"], leaveOut: ["型"] },
+      scenes: [scene],
+    };
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
+    const timing = sceneTimelines([scene], [[3]], undefined, 2)[0];
+    expect(timing.think).toBeUndefined();
+    const html = sceneHtml({
+      schema: 2,
+      scene,
+      state: codeSceneState(scene),
+      board: { cols: 1, rows: 1, nodes: [] },
+      timing,
+      index: 0,
+      total: 1,
+    });
+    const elements = new Map(
+      ["code", "panel", "content"].map((id) => [id, { innerHTML: "", style: {} }]),
+    );
+    const window = {} as ScenePageWindow;
+    const context = {
+      window,
+      document: { getElementById: (id: string) => elements.get(id), querySelectorAll: () => [] },
+    };
+    for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))
+      runInNewContext(script, context);
+    await window.__setTime(timing.beats[0].end);
+    expect(elements.get("code")?.innerHTML).toContain("value");
+    const panel = elements.get("panel")?.innerHTML;
+    if (kind === "none") {
+      expect(html).toContain('id="panel" style="display:none"');
+      expect(panel).toBe("");
+    } else {
+      expect(panel).toContain(kind === "numberLine" ? "位置" : "123");
+    }
+  },
+);
 
 it("コードのHTMLを時刻から描き、打ち込み途中・計算途中・印と撮影区間を出す", async () => {
   const scene: CodeScene = {

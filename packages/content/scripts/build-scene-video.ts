@@ -22,6 +22,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
+import { parseSlides } from "../src/parse-slides.js";
 import { pathToFileURL } from "node:url";
 import { chromium, type Browser } from "playwright";
 import { estimateSpeechSeconds, speechOf } from "../src/narration.js";
@@ -53,6 +54,8 @@ import {
 import {
   collectNarrationTopics,
   contentRoot,
+  loadGlobalReadings,
+  type NarrationTopic,
   selectTopicsById,
   topicIdsFromArgs,
 } from "./lib/narration-topics.js";
@@ -114,8 +117,6 @@ export function argumentsOf(args: string[]) {
           `--refresh-audio にカンマ区切りの場面のidを指定してください。${REFRESH_AUDIO_SCOPE}`,
         );
       const ids = value.split(",").map((id) => id.trim());
-      if (ids.includes("summary"))
-        throw new Error("summary の場面は廃止されました。--refresh-audio には指定できません");
       refreshAudio.push(...ids);
     } else if (a === "--topics") {
       i += 1;
@@ -171,10 +172,11 @@ export function sceneTopicTtsSpeeches(
   const sequence = sceneVideoSequence(
     storyboard.scenes,
     estimates,
-    topic,
+    { ...topic, summary: storyboard.summary },
     assets.context.clips,
     undefined,
     storyboard.schema,
+    assets.images,
   );
   const speeches = sequence.map(({ scene }) => sceneSpeeches(scene, topic.readings));
   return unit === "topic" ? [topicSpeech(speeches)] : speeches.flat();
@@ -328,11 +330,15 @@ function sceneGenerationCode(hasMotion = false): Record<string, string> {
     "../src/scene-timeline.ts",
     "../src/scene-sfx.ts",
     "../src/scene-view.ts",
+    "../src/view-chrome.ts",
     "../src/video-storyboard.ts",
     "../src/video-art.ts",
     "../src/video-shots.ts",
     "../src/narration.ts",
     "../src/narration-split.ts",
+    "../src/local-motions.ts",
+    "../src/local-motion-id.ts",
+    "./lib/motion-entry.ts",
   ];
   if (hasMotion) files.push("./lib/remotion-render.ts", "./lib/remotion-runtime.mjs");
   return {
@@ -411,6 +417,11 @@ export async function buildSceneTopic(
       (url) => url.protocol !== "file:",
       (route) => route.abort(),
     );
+    const motionTopic = storyboard.scenes.some(
+      (scene) => scene.kind === "motion" && scene.motion.startsWith("local:"),
+    )
+      ? topic.topicDir
+      : undefined;
     const states = storyboardStates(storyboard);
     // Layout を先に確認する。はみ出す図のために API を呼ばない。
     const estimates = storyboard.scenes.map((s) =>
@@ -421,10 +432,11 @@ export async function buildSceneTopic(
     let sequence = sceneVideoSequence(
       storyboard.scenes,
       estimates,
-      topic,
+      { ...topic, summary: storyboard.summary },
       assets.context.clips,
       undefined,
       storyboard.schema,
+      assets.images,
     );
     const sceneBoard = (i: number) => {
       const name = sceneBoardName(storyboard.scenes[i]);
@@ -442,6 +454,7 @@ export async function buildSceneTopic(
             ]
           : sceneBoard(i).nodes.flatMap((n) => (n.art ? [`art:${n.art}`] : [])),
       );
+      if (scene.kind === "motion") refs.add(scene.motion);
       const previous = states[i - 1];
       if (scene.kind === "view" && previous?.kind === "view") refs.add(previous.end.image);
       return {
@@ -474,7 +487,7 @@ export async function buildSceneTopic(
       }
       const html =
         scene.kind === "text"
-          ? textSceneHtml(scene)
+          ? textSceneHtml(scene, timing)
           : sceneHtml({
               board: sceneBoard(sourceIndex),
               schema: storyboard.schema,
@@ -538,14 +551,22 @@ export async function buildSceneTopic(
           scene.kind === "motion" ? motionSceneProps(scene, timing, sourceIndex === 0) : undefined;
         const samples =
           scene.kind === "text"
-            ? [{ time: timing.duration / 2, label: scene.title }]
+            ? [
+                {
+                  time:
+                    scene.id === "summary"
+                      ? (timing.fadeOut?.start ?? timing.duration)
+                      : timing.duration / 2,
+                  label: scene.title,
+                },
+              ]
             : timing.beats.map((beat, j) => ({
                 time: beat.end - 1 / 30,
                 label: `${j + 1}　${beat.say}`,
               }));
         for (const [j, sample] of samples.entries()) {
           const name = `scene-${i + 1}-beat-${j + 1}.png`;
-          if (motion) await renderMotionStill(motion, sample.time, join(dir, name));
+          if (motion) await renderMotionStill(motion, sample.time, join(dir, name), motionTopic);
           else {
             await page.evaluate(
               (t) => (window as unknown as ScenePageWindow).__setTime(t),
@@ -589,12 +610,17 @@ export async function buildSceneTopic(
       sequence.flatMap(({ scene }, i) =>
         scene.kind === "text" ? [] : [pcms[i].map((p) => p.length / AUDIO_RATE)],
       ),
-      topic,
+      { ...topic, summary: storyboard.summary },
       assets.context.clips,
       {
         title: pcms[0][0].length / AUDIO_RATE,
+        summary:
+          sequence.at(-1)?.scene.id === "summary"
+            ? pcms.at(-1)?.map((p) => p.length / AUDIO_RATE)
+            : undefined,
       },
       storyboard.schema,
+      assets.images,
     );
     boundaryFrames.clear();
     const code = sceneGenerationCode();
@@ -616,6 +642,7 @@ export async function buildSceneTopic(
         previous?.kind === "view" ? previous.end.image : undefined,
         storyboard.schema,
         state,
+        assets.images,
       );
       const sourceHash = sceneCacheHash({
         schema: storyboard.schema,
@@ -678,7 +705,7 @@ export async function buildSceneTopic(
         if (motion) {
           const frameDir = mkdtempSync(join(work, "motion-"));
           try {
-            const frames = await renderMotionFrames(motion, frameDir);
+            const frames = await renderMotionFrames(motion, frameDir, motionTopic);
             await encodeSceneFrames(
               frames,
               frameDir,
@@ -691,7 +718,7 @@ export async function buildSceneTopic(
           } finally {
             rmSync(frameDir, { recursive: true, force: true });
           }
-          await renderMotionStill(motion, posterTime, poster);
+          await renderMotionStill(motion, posterTime, poster, motionTopic);
         } else {
           shots = await encodeScene(page, timing.duration, audio, pending, timing.fadeOut);
           await page.evaluate(
@@ -771,9 +798,40 @@ export async function buildSceneTopic(
     rmSync(work, { recursive: true, force: true });
   }
 }
+export function collectSceneTopics(selectors: string[]): NarrationTopic[] {
+  const topics = collectNarrationTopics(selectors);
+  for (const selector of selectors) {
+    const topicDir = existsSync(resolve(selector))
+      ? resolve(selector)
+      : resolve(contentRoot, selector);
+    if (topics.some((topic) => topic.topicDir === topicDir)) continue;
+    const slidesFile = join(topicDir, "slides.md");
+    if (!existsSync(slidesFile) || !existsSync(join(topicDir, "video.json"))) continue;
+    const slidesSource = readFileSync(slidesFile, "utf8");
+    const fm = parseSlides(slidesSource);
+    topics.push({
+      stageSlug: "preview",
+      courseTitle: fm.title,
+      id: fm.id,
+      title: fm.title,
+      header: fm.header,
+      takeaway: fm.takeaway,
+      introduces: fm.introduces,
+      requires: fm.requires,
+      topicDir,
+      narrationFile: join(topicDir, "narration.json"),
+      slidesSource,
+      docSection: "",
+      readings: loadGlobalReadings(),
+      priorVocabulary: [],
+    });
+  }
+  return topics;
+}
+
 export async function buildSceneVideos(args: string[]) {
   const options = argumentsOf(args);
-  const listed = collectNarrationTopics(options.selectors);
+  const listed = collectSceneTopics(options.selectors);
   const selected = options.topicIds ? selectTopicsById(listed, options.topicIds) : listed;
   const topics = selected.filter((topic) => existsSync(join(topic.topicDir, "video.json")));
   if (options.topicIds) {
@@ -790,7 +848,11 @@ export async function buildSceneVideos(args: string[]) {
         );
         if (!storyboard)
           throw new Error(`絵コンテの検査エラー: ${issues.map((i) => i.message).join(" / ")}`);
-        return ["title", ...storyboard.scenes.map((scene) => scene.id)];
+        return [
+          "title",
+          ...(storyboard.summary ? ["summary"] : []),
+          ...storyboard.scenes.map((scene) => scene.id),
+        ];
       }),
     );
     for (const id of options.refreshAudio)

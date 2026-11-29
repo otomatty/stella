@@ -1,0 +1,224 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  checkSceneSources,
+  closestSentence,
+  containsQuote,
+  emptyQuoteChecks,
+  judgeSceneSupport,
+  normalizeQuote,
+  parseQuoteChecks,
+  quoteHash,
+  readQuoteChecks,
+  sceneSupportHash,
+  writeQuoteChecks,
+} from "./video-sources.js";
+import type { StoryboardContext, VideoStoryboard } from "./video-storyboard.js";
+
+const registry = new Map([["SRC-test", { url: "https://example.com/page" }]]);
+const context: StoryboardContext = {
+  shots: { "claude/test": { width: 1, height: 1, regions: {} } },
+  artFiles: new Set(),
+  clips: {
+    "claude/test": {
+      video: "clips/test.mp4",
+      width: 1,
+      height: 1,
+      fps: 30,
+      duration: 2,
+      marks: { first: [0, 1] },
+      regions: {},
+    },
+  },
+};
+const storyboard = (): VideoStoryboard => ({
+  schema: 2,
+  brief: { goal: "目標", stuck: "迷い", points: ["要点"], leaveOut: [] },
+  boards: { main: { cols: 1, rows: 1, nodes: [{ id: "a", label: "入力", at: [1, 1] }] } },
+  scenes: [
+    {
+      id: "one",
+      title: "入力",
+      board: "main",
+      beats: [{ say: "入力を確かめます。" }],
+      sources: [{ ref: "SRC-test", quote: "入力を確かめます。" }],
+    },
+  ],
+});
+describe("場面の引用", () => {
+  it("NFKC・空白・括弧をそろえ、語句・句読点・英字の大小は変えない", () => {
+    expect(normalizeQuote(" Ａ（１）　\n  B ")).toBe("A(1) B");
+    expect(containsQuote("前文。Ａ（１）　\n B。後文。", "A(1) B。")).toBe(true);
+    expect(containsQuote("A(1) B。", "a(1) B。")).toBe(false);
+    expect(containsQuote("A(1) B。", "A(1) B！")).toBe(false);
+    expect(containsQuote("入力を確認します。", "入力を確かめます。")).toBe(false);
+    expect(containsQuote("本文", " \n")).toBe(false);
+    expect(closestSentence("今日は晴れです。入力を確認します。", "入力を確かめます。")).toBe(
+      "入力を確認します。",
+    );
+  });
+  it("未確認・URLや原文の変更・失敗した記録は警告になる", () => {
+    const sb = storyboard(),
+      checks = emptyQuoteChecks();
+    const warnings = () => checkSceneSources(sb, registry, context, checks, "topic/video.json");
+    expect(warnings().filter((i) => i.level === "warning")).toHaveLength(2);
+    checks.quotes.push({
+      ref: "SRC-test",
+      url: "https://example.com/page",
+      quoteHash: quoteHash("入力を確かめます。"),
+      checkedAt: new Date().toISOString(),
+      method: "fetch",
+      result: "found",
+    });
+    checks.scenes.push({
+      storyboard: "topic/video.json",
+      scene: "one",
+      contentHash: sceneSupportHash(sb, sb.scenes[0], registry),
+      checkedAt: new Date().toISOString(),
+      model: "test",
+      result: "passed",
+      unsupported: [],
+    });
+    expect(warnings()).toEqual([]);
+    checks.quotes[0].url += "/changed";
+    expect(warnings().some((i) => i.message.includes("引用をまだ"))).toBe(true);
+    checks.quotes[0].url = "https://example.com/page";
+    checks.quotes[0].quoteHash = quoteHash("別の文");
+    expect(warnings().some((i) => i.message.includes("引用をまだ"))).toBe(true);
+    checks.quotes[0].quoteHash = quoteHash("入力を確かめます。");
+    checks.quotes[0].result = "missing";
+    expect(warnings().some((i) => i.message.includes("引用をまだ"))).toBe(true);
+    sb.scenes[0].beats[0].say = "別の説明です。";
+    expect(warnings().some((i) => i.message.includes("判定が"))).toBe(true);
+  });
+  it.each([
+    [],
+    [{ ref: "absent", quote: "文" }],
+    [{ ref: "SRC-test", quote: " " }],
+    [{ ref: "SRC-test", quote: "あ".repeat(121) }],
+    [{ ref: "SRC-test", quote: "a".repeat(301) }],
+    [{ capture: "shot:claude/absent" }],
+    [{ capture: "clip:claude/test#absent" }],
+    [{ capture: "art:test" }],
+    [{ capture: "shot:claude/test", quote: "文" }],
+    Array.from({ length: 4 }, () => ({ capture: "shot:claude/test" })),
+  ])("不正な sources をエラーにする: %j", (...sources) => {
+    const sb = storyboard();
+    // it.each の各行を sources 配列として検査する。
+    sb.scenes[0].sources = sources as (typeof sb.scenes)[0]["sources"];
+    expect(checkSceneSources(sb, registry, context).some((i) => i.level === "error")).toBe(true);
+  });
+  it("省略は警告、schema 1 は対象外、実在する素材と上限内の引用は有効", () => {
+    const sb = storyboard();
+    delete sb.scenes[0].sources;
+    expect(checkSceneSources(sb, registry, context)[0].level).toBe("warning");
+    sb.schema = 1;
+    expect(checkSceneSources(sb, registry, context)).toEqual([]);
+    sb.schema = 2;
+    for (const sources of [
+      [{ capture: "shot:claude/test" }],
+      [{ capture: "clip:claude/test#first" }],
+      [{ capture: "clip:claude/test" }],
+      [{ ref: "SRC-test", quote: "a".repeat(300) }],
+      [{ ref: "SRC-test", quote: "あ".repeat(120) }],
+    ]) {
+      sb.scenes[0].sources = sources;
+      expect(checkSceneSources(sb, registry, context).filter((i) => i.level === "error")).toEqual(
+        [],
+      );
+    }
+  });
+  it.each([
+    { quotes: 3, captures: 0, error: undefined },
+    { quotes: 0, captures: 3, error: undefined },
+    { quotes: 3, captures: 3, error: undefined },
+    { quotes: 4, captures: 2, error: "引用 (ref + quote) は1場面3件まで" },
+    { quotes: 2, captures: 4, error: "撮影 (capture) は1場面3件まで" },
+    { quotes: 3, captures: 4, error: "sources は1〜6件" },
+  ])("引用$quotes件・撮影$captures件の上限を検査する", ({ quotes, captures, error }) => {
+    const sb = storyboard();
+    sb.scenes[0].sources = [
+      ...Array.from({ length: quotes }, () => ({ ref: "SRC-test", quote: "入力を確かめます。" })),
+      ...Array.from({ length: captures }, () => ({ capture: "shot:claude/test" })),
+    ];
+    const errors = checkSceneSources(sb, registry, context).filter((i) => i.level === "error");
+    if (error) expect(errors.some((i) => i.message.includes(error))).toBe(true);
+    else expect(errors).toEqual([]);
+  });
+  it("記録を読み書きし、手動の記録や不整合な合格は受け付けない", () => {
+    const dir = mkdtempSync(join(tmpdir(), "quote-checks-"));
+    try {
+      const file = join(dir, "quote-checks.json");
+      expect(readQuoteChecks(file)).toEqual(emptyQuoteChecks());
+      const checks = emptyQuoteChecks();
+      checks.quotes.push({
+        ref: "SRC-test",
+        url: "https://example.com",
+        quoteHash: quoteHash("文"),
+        method: "browser",
+        checkedAt: new Date().toISOString(),
+        result: "found",
+      });
+      writeQuoteChecks(file, checks);
+      expect(readQuoteChecks(file)).toEqual(checks);
+      expect(() =>
+        parseQuoteChecks({ ...checks, quotes: [{ ...checks.quotes[0], method: "manual" }] }),
+      ).toThrow();
+      expect(() =>
+        parseQuoteChecks({
+          ...checks,
+          scenes: [
+            {
+              storyboard: "a",
+              scene: "b",
+              contentHash: quoteHash("x"),
+              checkedAt: new Date().toISOString(),
+              result: "passed",
+              model: "test",
+              unsupported: [{ claim: "文", reason: "根拠なし" }],
+            },
+          ],
+        }),
+      ).toThrow();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it("場面・表示文字・引用先・撮影・motionの変更で判定を更新する", () => {
+    const sb = storyboard();
+    const original = sceneSupportHash(sb, sb.scenes[0], registry);
+    expect(
+      sceneSupportHash(
+        sb,
+        sb.scenes[0],
+        new Map([["SRC-test", { url: "https://example.com/new" }]]),
+      ),
+    ).not.toBe(original);
+    expect(
+      sceneSupportHash(sb, sb.scenes[0], registry, { captureHashes: { shot: "changed" } }),
+    ).not.toBe(original);
+    expect(
+      sceneSupportHash(sb, sb.scenes[0], registry, { motionSources: { motion: "新しい選択肢" } }),
+    ).not.toBe(original);
+    if (!sb.boards) throw new Error("fixture に図がありません");
+    sb.boards.main.nodes[0].label = "新しい表示";
+    expect(sceneSupportHash(sb, sb.scenes[0], registry)).not.toBe(original);
+  });
+  it("AI呼び出しを差し替え、主張があれば不合格・空なら合格にする", async () => {
+    const request = { system: "検査", user: "場面", images: [] };
+    expect(await judgeSceneSupport(request, async () => ({ unsupported: [] }))).toEqual({
+      result: "passed",
+      unsupported: [],
+    });
+    expect(
+      (
+        await judgeSceneSupport(request, async () => ({
+          unsupported: [{ claim: "必ず同じになる", reason: "保証は引用にない" }],
+        }))
+      ).result,
+    ).toBe("failed");
+    await expect(judgeSceneSupport(request, async () => ({}))).rejects.toThrow();
+  });
+});

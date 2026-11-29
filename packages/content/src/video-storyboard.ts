@@ -1,4 +1,5 @@
 import { MOTIONS, type MotionId } from "../remotion/motions/manifest.js";
+import { LOCAL_MOTION } from "./local-motion-id.js";
 export type { CodeScene, CodeBeat } from "./scene-code.js";
 import {
   codeSceneState,
@@ -68,17 +69,6 @@ export interface Board {
   links?: Link[];
 }
 export type MarkKind = "check" | "cross" | "question" | "redo";
-const LESSON_SEQUENCE: readonly Exclude<keyof typeof LESSON_ROLE_LABELS, "note">[] = [
-  "goal",
-  "example",
-  "syntax",
-  "apply",
-  "quiz",
-  "answer",
-  "explain",
-  "usage",
-  "next",
-] as const;
 const LESSON_ROLE_LABELS = {
   goal: "学ぶこと",
   example: "身近な例",
@@ -102,7 +92,7 @@ export function sceneRoleLabel(scene: Pick<Scene, "role" | "kind"> & { point?: n
     case "recap":
       return "問題へ";
     default:
-      return LESSON_ROLE_LABELS[scene.role];
+      return scene.role === undefined ? "" : LESSON_ROLE_LABELS[scene.role];
   }
 }
 
@@ -126,10 +116,12 @@ export interface NarratedBeat {
   dialog?: { title: string; code: string[] };
 }
 export interface Beat extends BoardMotion, NarratedBeat {}
+export type SceneSource = { ref: string; quote: string } | { capture: string };
 export interface BoardScene {
+  sources?: SceneSource[];
   kind?: "board";
   id: string;
-  role: SceneRole;
+  role?: SceneRole;
   think?: number;
   point?: number;
   title: string;
@@ -161,9 +153,10 @@ export interface ViewBeat extends NarratedBeat {
   click?: string;
 }
 export interface ViewScene {
+  sources?: SceneSource[];
   kind: "view";
   id: string;
-  role: SceneRole;
+  role?: SceneRole;
   think?: number;
   point?: number;
   title: string;
@@ -171,12 +164,14 @@ export interface ViewScene {
   beats: ViewBeat[];
 }
 export interface MotionScene {
+  sources?: SceneSource[];
   kind: "motion";
   id: string;
-  role: SceneRole;
+  role?: SceneRole;
+  think?: number;
   point?: number;
   title: string;
-  motion: MotionId;
+  motion: MotionId | `local:${string}`;
   beats: NarratedBeat[];
 }
 export type Scene = BoardScene | ViewScene | CodeScene | MotionScene;
@@ -190,12 +185,22 @@ export function figureNodes(board: Board): Node[] {
   return [...board.nodes].sort((a, b) => a.at[1] - b.at[1] || a.at[0] - b.at[0]);
 }
 export interface StoryboardContext {
+  localMotions?: ReadonlySet<string>;
   clips?: Record<string, ClipInfo>;
-  shots: Record<string, { width: number; height: number; regions: Record<string, ShotRegion> }>;
+  shots: Record<
+    string,
+    {
+      width: number;
+      height: number;
+      regions: Record<string, ShotRegion>;
+      browser?: { tab: string; address: string };
+    }
+  >;
   artFiles: Set<string>;
 }
 export interface VideoStoryboard {
   schema: 1 | 2;
+  summary?: string[];
   polish?: { model: string; sayHash: string };
   brief: { goal: string; stuck: string; points: string[]; leaveOut: string[] };
   art?: Record<string, Omit<VideoArt, "aspect"> & { aspect?: VideoArt["aspect"] }>;
@@ -498,6 +503,23 @@ export function parseStoryboard(
     return { issues };
   }
   const lesson = root.schema === 2;
+  if (Object.hasOwn(root, "summary")) {
+    if (!lesson) error("summary", "summary は schema 2 だけに書けます");
+    const seen = new Set<string>();
+    arr(root.summary, "summary", 2, 3).forEach((item, i) => {
+      str(item, `summary[${i}]`);
+      if (typeof item === "string") {
+        if (seen.has(item.trim())) error(`summary[${i}]`, "まとめの項目が重複しています");
+        seen.add(item.trim());
+      }
+    });
+  } else if (lesson) {
+    issues.push({
+      level: "warning",
+      path: "summary",
+      message: "最後のまとめ (`summary`) がありません",
+    });
+  }
   const inSeconds = (v: unknown, min: number, max: number) =>
     typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
   const oneLine = (v: unknown, p: string, max: number) => {
@@ -541,6 +563,12 @@ export function parseStoryboard(
     usable = false;
   }
   const art = record(root.art) ? root.art : {};
+  if (lesson && Object.keys(art).length >= 3)
+    issues.push({
+      level: "warning",
+      path: "art",
+      message: `Gemini のイラストが ${Object.keys(art).length} 枚あります。コードで描ける絵は motion の部品で描いてください`,
+    });
   const boards = root.boards === undefined ? {} : obj(root.boards, "boards");
   for (const [name, value] of Object.entries(boards)) {
     str(name, "boardsの名前");
@@ -592,12 +620,13 @@ export function parseStoryboard(
       });
     }
   }
-  arr(root.scenes, "scenes", lesson ? 9 : 3, lesson ? 18 : 6).forEach((value, i) => {
+  arr(root.scenes, "scenes", lesson ? 1 : 3, lesson ? 40 : 6).forEach((value, i) => {
     const p = `scenes[${i}]`,
       s = obj(value, p);
     str(s.id, `${p}.id`);
     if (s.id === "title") error(`${p}.id`, "title は自動で入るタイトルの場面に使うidです");
-    if (s.id === "summary") error(`${p}.id`, "summary は廃止した場面のidなので使えません");
+    if (s.id === "summary")
+      error(`${p}.id`, "summary は自動で入るまとめの場面の id なので使えません");
     str(s.title, `${p}.title`, 16);
     if (
       s.kind !== undefined &&
@@ -611,7 +640,7 @@ export function parseStoryboard(
     else if (s.kind === "motion") {
       for (const key of Object.keys(s))
         if (
-          !["kind", "id", "role", "title", "motion", "beats"].includes(key) &&
+          !["kind", "id", "role", "title", "motion", "beats", "think", "sources"].includes(key) &&
           !(!lesson && key === "point")
         )
           error(`${p}.${key}`, "motion の場面では指定できない項目です");
@@ -619,8 +648,23 @@ export function parseStoryboard(
         typeof s.motion === "string" && Object.hasOwn(MOTIONS, s.motion)
           ? MOTIONS[s.motion as MotionId]
           : undefined;
-      if (!motion) error(`${p}.motion`, `${Object.keys(MOTIONS).join("・")}から選んでください`);
+      const local = typeof s.motion === "string" ? LOCAL_MOTION.exec(s.motion) : null;
+      if (local && context && !context.localMotions?.has(local[1]))
+        error(`${p}.motion`, `ローカルの部品がありません: ${local[1]}`);
+      if (
+        local &&
+        Array.isArray(s.beats) &&
+        !s.beats.some(
+          (beat) => record(beat) && beat.term === undefined && beat.dialog === undefined,
+        )
+      )
+        error(`${p}.beats`, "通常の読み上げを1文以上書いてください（term・dialog の文を除く）");
+      if (!local && typeof s.motion === "string" && s.motion.startsWith("local:"))
+        error(`${p}.motion`, "local:<名前> の名前は英小文字・数字・ハイフンにしてください");
+      else if (!motion && !local)
+        error(`${p}.motion`, `${Object.keys(MOTIONS).join("・")}から選んでください`);
       else if (
+        motion &&
         Array.isArray(s.beats) &&
         s.beats.filter(
           (beat) => record(beat) && beat.term === undefined && beat.dialog === undefined,
@@ -631,19 +675,15 @@ export function parseStoryboard(
     if (s.kind === "code") {
       const codeIssues = validateCodeScene(s, p, lesson ? 2 : 1);
       issues.push(...codeIssues);
-      if (codeIssues.length) usable = false;
-      if (lesson && (!record(s.panel) || s.panel.kind !== "figure"))
-        error(
-          `${p}.panel`,
-          "コードだけの場面は作れません。panel に figure を指定して、概念図を横に出してください",
-        );
+      if (codeIssues.some((issue) => issue.level === "error")) usable = false;
     }
     if (lesson) {
-      if (typeof s.role !== "string" || !Object.hasOwn(LESSON_ROLE_LABELS, s.role))
+      if (
+        s.role !== undefined &&
+        (typeof s.role !== "string" || !Object.hasOwn(LESSON_ROLE_LABELS, s.role))
+      )
         error(`${p}.role`, `${Object.keys(LESSON_ROLE_LABELS).join("・")}から選んでください`);
       if (s.point !== undefined) error(`${p}.point`, "schema 2 の場面から point を外してください");
-      if (s.kind === "code" && (s.role === "goal" || s.role === "example" || s.role === "usage"))
-        error(`${p}.kind`, "実際の画面か概念図・イラストで見せてください");
     } else {
       if (typeof s.role !== "string" || !["hook", "point", "recap"].includes(s.role))
         error(`${p}.role`, "hook・point・recapから選んでください");
@@ -651,7 +691,7 @@ export function parseStoryboard(
         integer(s.point, `${p}.point`, 1, Array.isArray(brief.points) ? brief.points.length : 3);
       else if (s.point !== undefined) error(`${p}.point`, "pointの場面だけに指定してください");
     }
-    if (s.kind !== "motion" && s.think !== undefined) {
+    if (s.think !== undefined) {
       if (!lesson || s.role !== "quiz")
         error(`${p}.think`, "think は schema 2 の quiz の場面だけに指定できます");
       else if (!inSeconds(s.think, 3, 15)) error(`${p}.think`, "think は3〜15秒にしてください");
@@ -663,20 +703,27 @@ export function parseStoryboard(
       typeof s.reset !== "boolean"
     )
       error(`${p}.reset`, "真偽値にしてください");
-    let previousEnding: string | undefined;
     arr(
       s.beats,
       `${p}.beats`,
       1,
-      s.kind === "motion" ? Infinity : s.kind === "code" ? 6 : 5,
+      s.kind === "motion" ? Infinity : lesson ? 12 : s.kind === "code" ? 6 : 5,
     ).forEach((value, j) => {
       const q = `${p}.beats[${j}]`,
         beat = obj(value, q);
       str(beat.say, `${q}.say`, 40);
+      // schema 2 は API などの識別子を字幕に原文で出す。装飾用の _ は引き続き拒む。
+      const prose =
+        lesson && typeof beat.say === "string"
+          ? beat.say.replace(
+              /\b[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\b/g,
+              "identifier",
+            )
+          : beat.say;
       if (
         typeof beat.say === "string" &&
         (!/^[^。?？]*[。?？]$/.test(beat.say) ||
-          /[\r\n()[\]{}（）『』【】<>*_`#~|→/…\\]/u.test(beat.say) ||
+          /[\r\n()[\]{}（）『』【】<>*_`#~|→/…\\]/u.test(prose as string) ||
           /^\s*(?:[-+>]|\d+[.)])\s/u.test(beat.say))
       )
         error(`${q}.say`, "文末を1つにした1文にし、括弧・改行・Markdown・禁止記号を除いてください");
@@ -686,14 +733,6 @@ export function parseStoryboard(
             `${q}.say`,
             "くだけた文末 (〜ね・〜よ・〜んです) は使いません。丁寧な説明の文末にしてください",
           );
-        const ending =
-          typeof beat.say === "string" && /[。？?]$/u.test(beat.say)
-            ? Array.from(beat.say.slice(0, -1)).slice(-2)
-            : [];
-        const currentEnding = ending.length === 2 ? ending.join("") : undefined;
-        if (currentEnding !== undefined && currentEnding === previousEnding)
-          error(`${q}.say`, `同じ文末 (〜${currentEnding}) が続いています。言い方を変えてください`);
-        previousEnding = currentEnding;
       }
       if (beat.speech !== undefined) str(beat.speech, `${q}.speech`);
       if (beat.classify !== undefined && s.kind !== "code" && s.kind !== "motion")
@@ -849,32 +888,9 @@ export function parseStoryboard(
     });
   }
   const pointNumbers: number[] = [];
-  const lessonRoles = new Set<SceneRole>();
-  let lastRoleIndex = -1;
   sb.scenes.forEach((s, i) => {
     const p = `scenes[${i}]`;
-    if (lesson) {
-      if (s.role === "note") {
-        if (lessonRoles.has("next")) error(`${p}.role`, "next のあとには next だけを置けます");
-        else if (i === 0 || i === sb.scenes.length - 1 || sb.scenes[i - 1]?.role === "quiz")
-          error(`${p}.role`, "note は最初・最後・quiz の直後を避けて置いてください");
-      } else {
-        const index = (LESSON_SEQUENCE as readonly SceneRole[]).indexOf(s.role);
-        if (index >= 0) {
-          if (s.role === "next" && !lessonRoles.has("usage"))
-            error(`${p}.role`, "next は usage のあとに置いてください");
-          else if (index < lastRoleIndex)
-            error(`${p}.role`, `場面は ${LESSON_SEQUENCE.join(" → ")} の順に並べてください`);
-          lastRoleIndex = Math.max(lastRoleIndex, index);
-        }
-        if (
-          (s.role === "goal" || s.role === "quiz" || s.role === "answer") &&
-          lessonRoles.has(s.role)
-        )
-          error(`${p}.role`, `${s.role} は1場面にしてください`);
-        lessonRoles.add(s.role);
-      }
-    } else {
+    if (!lesson) {
       const expected = i === 0 ? "hook" : i === sb.scenes.length - 1 ? "recap" : "point";
       if (s.role !== expected) error(`${p}.role`, `${expected}の場面にしてください`);
       if (s.point !== undefined) pointNumbers.push(s.point);
@@ -949,11 +965,7 @@ export function parseStoryboard(
       });
     });
   });
-  if (lesson) {
-    for (const role of LESSON_SEQUENCE)
-      if (role !== "next" && !lessonRoles.has(role))
-        error("scenes", `${role} の場面を入れてください`);
-  } else {
+  if (!lesson) {
     sb.brief.points.forEach((_, i) => {
       if (!pointNumbers.includes(i + 1)) error("scenes", `要点${i + 1}の場面がありません`);
     });
@@ -1010,7 +1022,11 @@ export function parseStoryboard(
         b.travel !== undefined ||
         (b.zoom !== undefined && JSON.stringify(state.before.zoom) !== JSON.stringify(b.zoom));
       if (s.kind !== "code" && !change && !s.beats[j].term && !s.beats[j].dialog)
-        error(q, "絵が変わる動きを指定してください（空振りです）");
+        issues.push({
+          level: lesson ? "warning" : "error",
+          path: q,
+          message: "絵が変わる動きを指定してください（空振りです）",
+        });
       const links = b.travel?.along.map((id) =>
         analysisBoards[name].links?.find((l) => l.id === id),
       );
@@ -1022,7 +1038,8 @@ export function parseStoryboard(
       });
       return change;
     });
-    if (s.kind === "code") issues.push(...validateCodeMotion(s, `scenes[${i}]`, changes));
+    if (s.kind === "code")
+      issues.push(...validateCodeMotion(s, `scenes[${i}]`, changes, sb.schema));
   });
   const last = sb.scenes.length - 1;
   const finalScene = sb.scenes[last];
@@ -1041,18 +1058,51 @@ export function parseStoryboard(
       path: `scenes[${last}]`,
       message: "まとめの終わりで全ノードが出ていません",
     });
+  if (lesson) {
+    const shapeOf = (scene: Scene): string | undefined => {
+      if (scene.kind === "code") return undefined;
+      if (scene.kind === "motion") return `motion:${scene.motion}`;
+      if (scene.kind === "view") return `view:${scene.image}`;
+      const board = analysisBoards[scene.board];
+      return `board:${board.nodes.length}:${board.cols}:${board.links?.length ?? 0}`;
+    };
+    let start = 0;
+    let previous: string | undefined;
+    for (let i = 0; i <= sb.scenes.length; i++) {
+      const shape = i < sb.scenes.length ? shapeOf(sb.scenes[i]) : undefined;
+      if (shape !== previous || shape === undefined) {
+        if (previous !== undefined && i - start >= 3)
+          issues.push({
+            level: "warning",
+            path: `scenes[${start}]`,
+            message: `同じ形の場面が ${i - start} つ続いています (${sb.scenes[start].id}〜${sb.scenes[i - 1].id})。新しく伝えることがあるか、同じ場面の中で動かせないかを見直してください`,
+          });
+        start = i;
+        previous = shape;
+      }
+    }
+  }
+  const captureMetadata = Object.fromEntries([
+    ...Object.entries(context?.shots ?? {}).map(([id, shot]) => [`shot:${id}`, shot] as const),
+    ...Object.entries(context?.clips ?? {}).flatMap(([id, clip]) =>
+      Object.keys(clip.marks).map((mark) => [`clip:${id}#${mark}`, clip] as const),
+    ),
+  ]);
   const seconds = sceneTimelines(
     sb.scenes,
     sb.scenes.map((s) => s.beats.map((b) => estimateSpeechSeconds(b.speech ?? b.say))),
     context?.clips,
     sb.schema,
+    captureMetadata,
   ).reduce((n, s) => n + s.duration, 0);
-  const [min, max, limit] = lesson ? [180, 480, 600] : [80, 200, 300];
+  const [min, max, limit] = lesson ? [0, 480, 900] : [80, 200, 300];
   if (seconds < min || seconds > max)
     issues.push({
       level: seconds > limit ? "error" : "warning",
       path: "scenes",
-      message: `推定時間${seconds.toFixed(1)}秒は${min}〜${max}秒の範囲外です`,
+      message: lesson
+        ? `推定時間${seconds.toFixed(1)}秒は${seconds > limit ? limit : max}秒を超えています`
+        : `推定時間${seconds.toFixed(1)}秒は${min}〜${max}秒の範囲外です`,
     });
   return { storyboard: issues.some((i) => i.level === "error") ? undefined : sb, issues };
 }
@@ -1166,7 +1216,12 @@ function validateView(
       beat.click !== undefined ||
       (beat.zoom !== undefined && beat.zoom !== zoom) ||
       (j === 0 && scene.image !== previousImage);
-    if (!change) error(p, "絵が変わる動きを指定してください（空振りです）");
+    if (!change)
+      issues.push({
+        level: sb.schema === 2 ? "warning" : "error",
+        path: p,
+        message: "絵が変わる動きを指定してください（空振りです）",
+      });
     zoom = beat.zoom ?? zoom;
   });
 }

@@ -28,9 +28,10 @@ export interface CodeBeat extends NarratedBeat {
   figure?: Omit<BoardMotion, "zoom">;
 }
 export interface CodeScene {
+  sources?: import("./video-storyboard.js").SceneSource[];
   kind: "code";
   id: string;
-  role: SceneRole;
+  role?: SceneRole;
   think?: number;
   point?: number;
   title: string;
@@ -435,7 +436,7 @@ export function validateCodeScene(
       `${path}.code`,
       "コメントと空行だけのコードの場面です。操作は実画面（view）、関係や流れ、ルールは概念図（board）で見せてください",
     );
-  if (scene.panel?.kind !== "figure") issues.push(...validateCodeMotion(scene, path));
+  if (scene.panel?.kind !== "figure") issues.push(...validateCodeMotion(scene, path, [], schema));
   return issues;
 }
 
@@ -444,6 +445,7 @@ export function validateCodeMotion(
   scene: CodeScene,
   path: string,
   figureChanged: boolean[] = [],
+  schema: 1 | 2 = 1,
 ): Issue[] {
   const issues: Issue[] = [];
   const error = (path: string, message: string) => issues.push({ level: "error", path, message });
@@ -482,7 +484,11 @@ export function validateCodeMotion(
       !beat.dialog &&
       !figureChanged[i]
     )
-      error(p, "絵が変わる動きを指定してください（空振りです）");
+      issues.push({
+        level: schema === 2 ? "warning" : "error",
+        path: p,
+        message: "絵が変わる動きを指定してください（空振りです）",
+      });
   });
   return issues;
 }

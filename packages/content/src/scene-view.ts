@@ -1,3 +1,4 @@
+import { viewChrome } from "./view-chrome.js";
 import type { Box } from "./scene-layout.js";
 import { viewTransition, type SceneTimeline } from "./scene-timeline.js";
 import type { ViewSceneState, ViewState } from "./video-storyboard.js";
@@ -29,6 +30,7 @@ export function viewFrame(
   time: number,
   transition = viewTransition,
   groups = SHOT_GROUPS,
+  chrome = viewChrome,
 ) {
   const { state, timing, images } = input;
   const clamp = (n: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
@@ -42,7 +44,7 @@ export function viewFrame(
     // box は中身の座標。ブラウザーの2段はこの上に、表示座標で固定して置く。
     const top =
       24 +
-      (image.startsWith("art:") ? 0 : (groups[image.slice(5).split("/")[0]]?.chromeHeight ?? 0));
+      (image.startsWith("art:") ? 0 : (groups[chrome(image, images) ?? ""]?.chromeHeight ?? 0));
     const height = 990 - top;
     const s = Math.min(1800 / img.width, height / img.height);
     const w = img.width * s,
@@ -162,7 +164,7 @@ export function viewFrame(
     prior && prior.image !== current.image
       ? { image: prior.image, box: base(prior.image), camera: camera(prior) }
       : undefined;
-  const seconds = transition(old?.image, current.image);
+  const seconds = transition(old?.image, current.image, images, chrome);
   const fade = old ? clamp((time - fadeStart) / seconds) : 1;
   const switching = seconds === 1;
   const transitionTime = time - fadeStart;

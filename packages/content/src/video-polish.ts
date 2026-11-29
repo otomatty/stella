@@ -70,14 +70,22 @@ export const polishResponseSchema = {
 };
 
 function linesOf(storyboard: VideoStoryboard) {
-  return storyboard.scenes.flatMap((scene, sceneIndex) =>
-    scene.beats.map((beat, beatIndex) => ({
-      id: `${scene.id}#${beatIndex + 1}`,
-      beat,
-      sceneIndex,
+  return [
+    ...storyboard.scenes.flatMap((scene, sceneIndex) =>
+      scene.beats.map((beat, beatIndex) => ({
+        id: `${scene.id}#${beatIndex + 1}`,
+        beat,
+        sceneIndex,
+        beatIndex,
+      })),
+    ),
+    ...(storyboard.summary ?? []).map((say, beatIndex) => ({
+      id: `summary#${beatIndex + 1}`,
+      beat: { say, speech: undefined },
+      sceneIndex: -1,
       beatIndex,
     })),
-  );
+  ];
 }
 function labelsOf(board: Board): string[] {
   return [...(board.zones ?? []), ...board.nodes, ...(board.links ?? [])].flatMap((el) =>
@@ -194,6 +202,8 @@ export function excerptPolishGuide(guideText: string): string {
     const end = lines.findIndex((line, i) => i > start && /^#{1,2}\s/.test(line));
     return lines.slice(start, end < 0 ? undefined : end);
   };
+  const policy = section("## 何を映すか");
+  const continuity = section("## 動画を通して筋を通す");
   const writing = section("## 書く順番");
   const lesson = section("## レッスン型の動画 (schema 2)");
   const narration = section("## 読み上げ 1 文 (`beats`) のルール");
@@ -201,19 +211,20 @@ export function excerptPolishGuide(guideText: string): string {
     const end = sectionLines.findIndex((line, i) => i > start && !line.startsWith("|"));
     return end < 0 ? sectionLines.length : end;
   };
-  const roleTable = lesson.findIndex((line) => line.startsWith("| `role` |"));
   const subsection = lesson.findIndex((line) => /^###\s/.test(line));
-  if (roleTable < 0 || (subsection >= 0 && roleTable > subsection))
-    throw new Error("VIDEO_GUIDE.md のレッスン型の節に role の表がありません");
-  const soundEffects = narration.findIndex((line) => line.startsWith("- タイトルと Web アプリ"));
+  const soundEffects = narration.findIndex(
+    (line) => line.startsWith("- タイトルと") && line.includes("効果音"),
+  );
   if (soundEffects < 0) throw new Error("VIDEO_GUIDE.md の読み上げの節に効果音の項目がありません");
   const soundTable = narration.findIndex(
     (line, i) => i > soundEffects && line.startsWith("| タイミング | 効果音 |"),
   );
   if (soundTable < 0) throw new Error("VIDEO_GUIDE.md の読み上げの節に効果音の表がありません");
   return [
+    policy,
+    continuity,
     writing,
-    lesson.slice(0, tableEnd(lesson, roleTable)),
+    lesson.slice(0, subsection < 0 ? undefined : subsection),
     [...narration.slice(0, soundEffects), ...narration.slice(tableEnd(narration, soundTable))],
   ]
     .map((part) => part.join("\n").trimEnd())
@@ -221,16 +232,19 @@ export function excerptPolishGuide(guideText: string): string {
 }
 
 export function buildPolishRequest(storyboard: VideoStoryboard, guideExcerpt: string) {
-  const system = `あなたは未経験者向け研修動画の台本の校正者です。次のガイドの抜粋に従ってください。\n\n${guideExcerpt}\n\n見る観点:
+  const system = `あなたは教材動画の台本の校正者です。講座の受講者に合わせ、次のガイドの抜粋に従ってください。\n\n${guideExcerpt}\n\n見る観点:
 unnatural: 不自然な日本語
 wordy: 冗長
 written: 書き言葉や硬い言い回し
-hard-word: 初学者に難しい語
+hard-word: その講座の受講者に説明が必要な語
 repeats-picture: 絵を見れば分かることの繰り返し
 off-point: 学習設計 brief.points に無い話
 
 意味を変えず、事実や数字を足さないでください。画面のラベルと同じ言葉は言い換えないでください。
-1文40字まで、です・ます調の話し言葉にし、ボタンの名前の「」以外の括弧や記号を使わず、文末に句点か疑問符を1つ置いてください。
+同じものを場面によって別の名前で呼んでいる文や、画面のコード・数値と食い違う文があれば、画面の表記と動画全体の説明にそろえて直してください。
+まとめの項目が、動画の中で見せたこと・読み上げた言葉と食い違っていないか、新しいことを足していないかを確かめてください。
+1文40字まで、です・ます調の話し言葉にし、文末に句点か疑問符を1つ置いてください。ボタンの名前の「」と、schema 2 の識別子内の _ 以外は、括弧や装飾の記号を使わないでください。
+summary# の項目は画面に出す短い文なので、全角36字以内を目安にし、です・ます調や句点は必須にしません。
 直す提案がある文だけを lines に入れてください。返さないIDは keep として扱います。提案がなければ lines は空配列にしてください。
 verdict は rewrite または cut にしてください。rewrite のときは rewrite に言い換えの全文を必ず入れ、cut は削除の提案にしてください。
 kinds は上記6種類から選び、reason は日本語にしてください。summary は全体の講評を2〜3文で、missing は points のうち伝わっていないもの、offPoint は points に無いのに話していることを挙げてください。`;
@@ -240,6 +254,7 @@ kinds は上記6種類から選び、reason は日本語にしてください。
     {
       brief: storyboard.brief,
       labels: allLabels(storyboard),
+      summary: (storyboard.summary ?? []).map((say, i) => ({ id: `summary#${i + 1}`, say })),
       scenes: storyboard.scenes.map((scene, si) => ({
         role: scene.role,
         title: scene.title,
@@ -352,6 +367,7 @@ export function judgeRewrites(
     ...allLabels(storyboard),
   ];
   const tokens = (s: string, regex: RegExp) => s.match(regex) ?? [];
+  let acceptedStoryboard = structuredClone(storyboard);
   return linesOf(storyboard).map(({ id, beat, sceneIndex, beatIndex }) => {
     const line = byId.get(id) ?? {
       id,
@@ -365,12 +381,19 @@ export function judgeRewrites(
       const rewrite = line.rewrite ?? "";
       if (rewrite === beat.say) reasons.push("元の文と同じです");
       if (beat.speech !== undefined) reasons.push("speechで読みを指定した文です");
-      const candidate = structuredClone(storyboard);
-      candidate.scenes[sceneIndex].beats[beatIndex].say = rewrite;
-      const path = `scenes[${sceneIndex}].beats[${beatIndex}].say`;
+      const candidate = structuredClone(acceptedStoryboard);
+      if (sceneIndex === -1 && candidate.summary?.some((item) => item.trim() === rewrite.trim()))
+        reasons.push("現在のまとめと同じ文です");
+      if (sceneIndex === -1 && candidate.summary) candidate.summary[beatIndex] = rewrite;
+      else candidate.scenes[sceneIndex].beats[beatIndex].say = rewrite;
+      const path = sceneIndex === -1 ? "summary" : `scenes[${sceneIndex}].beats[${beatIndex}].say`;
       reasons.push(
         ...parseStoryboard(candidate)
-          .issues.filter((i) => i.level === "error" && i.path === path)
+          .issues.filter(
+            (i) =>
+              i.level === "error" &&
+              (i.path === path || (sceneIndex === -1 && i.path.startsWith("summary["))),
+          )
           .map((i) => i.message),
       );
       const sources = [beat.say, ...context];
@@ -382,6 +405,7 @@ export function judgeRewrites(
         const added = [...new Set(tokens(rewrite, regex))].filter((t) => !allowed.has(t));
         if (added.length) reasons.push(`元の文・brief・ラベルにない${name}: ${added.join("、")}`);
       }
+      if (reasons.length === 0) acceptedStoryboard = candidate;
     }
     return {
       ...line,
@@ -401,8 +425,12 @@ export function applyPolish(
       .map((j) => [j.id, j.rewrite as string]),
   );
   const result = structuredClone(storyboard);
-  for (const { id, beat } of linesOf(result))
-    if (rewrites.has(id)) beat.say = rewrites.get(id) as string;
+  for (const { id, beat, sceneIndex, beatIndex } of linesOf(result))
+    if (rewrites.has(id)) {
+      if (sceneIndex === -1 && result.summary)
+        result.summary[beatIndex] = rewrites.get(id) as string;
+      else beat.say = rewrites.get(id) as string;
+    }
   return result;
 }
 export function sayHash(storyboard: VideoStoryboard): string {

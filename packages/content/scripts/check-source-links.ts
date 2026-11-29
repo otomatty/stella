@@ -7,6 +7,7 @@ import {
   findManualConfirmation,
   parseManualLinkChecks,
   type SourceLinkResult,
+  mapSourcePages,
 } from "../src/source-links.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,13 +16,11 @@ const sources = [...registry.values()];
 const manualChecks = parseManualLinkChecks(
   JSON.parse(readFileSync(join(root, "sources/link-checks.json"), "utf8")),
 );
-const results: SourceLinkResult[] = [];
+const results: SourceLinkResult[] = await mapSourcePages(sources, (source) =>
+  checkSourceLink(source),
+);
 // 同時接続を4件に抑え、タイムアウトは資料ごとに記録する。台帳の読む節 (section) も渡し、
 // ページが残っていても節の見出しが消えていれば手動確認に回す。
-for (let i = 0; i < sources.length; i += 4)
-  results.push(
-    ...(await Promise.all(sources.slice(i, i + 4).map((source) => checkSourceLink(source)))),
-  );
 const manual = results
   .filter((r) => r.status === "manual-confirmation")
   .map((result) => {

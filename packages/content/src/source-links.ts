@@ -25,6 +25,74 @@ export interface SourceLinkResult {
 }
 export type FetchSource = (url: string, init: RequestInit) => Promise<Response>;
 
+export const SOURCE_TIMEOUT_MS = 10_000;
+export const SOURCE_MAX_REDIRECTS = 5;
+export const SOURCE_CONCURRENCY = 4;
+export async function mapSourcePages<T, R>(
+  items: readonly T[],
+  run: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results: R[] = [];
+  for (let i = 0; i < items.length; i += SOURCE_CONCURRENCY)
+    results.push(...(await Promise.all(items.slice(i, i + SOURCE_CONCURRENCY).map(run))));
+  return results;
+}
+function sourceTimeout(timeoutMs: number) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  return { signal: controller.signal, expired: () => timedOut, close: () => clearTimeout(timer) };
+}
+async function sourceResponse(
+  url: string,
+  method: "HEAD" | "GET",
+  signal: AbortSignal,
+  fetcher: FetchSource,
+) {
+  const request = async (method: "HEAD" | "GET") => {
+    let current = url;
+    for (let redirects = 0; ; redirects++) {
+      if (!isPublicSourceUrl(current)) throw new Error("参照元に公開資料の HTTP(S) URL が必要です");
+      const response = await fetcher(current, { method, redirect: "manual", signal });
+      if (![301, 302, 303, 307, 308].includes(response.status))
+        return { response, finalUrl: response.url || current };
+      await response.body?.cancel();
+      const location = response.headers.get("location");
+      if (!location) throw new Error("転送先の URL がありません");
+      if (redirects >= SOURCE_MAX_REDIRECTS) throw new Error("参照元の転送回数が上限を超えました");
+      current = new URL(location, current).href;
+    }
+  };
+  const result = await request(method);
+  const { response } = result;
+  if (method === "HEAD" && [405, 501].includes(response.status)) {
+    await response.body?.cancel();
+    return request("GET");
+  }
+  return result;
+}
+/** 本文を読み終わるまで、リンク検査と同じタイムアウトを適用する。手動の確認には頼らない。 */
+export async function fetchSourceHtml(
+  url: string,
+  fetcher: FetchSource = fetch,
+  timeoutMs = SOURCE_TIMEOUT_MS,
+): Promise<string> {
+  const timeout = sourceTimeout(timeoutMs);
+  try {
+    const { response } = await sourceResponse(url, "GET", timeout.signal, fetcher);
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) {
+      await response.body?.cancel();
+      throw new Error(`公開の HTML 本文を取得できません (HTTP ${response.status})`);
+    }
+    return await response.text();
+  } finally {
+    timeout.close();
+  }
+}
+
 /** 台帳の `section` は読む節を ` / ` で区切る。`Request/Response` のような節名は割らない。 */
 export function sourceSections(section: string | undefined): string[] {
   return (section ?? "")
@@ -76,35 +144,23 @@ export function missingSourceSections(html: string, sections: readonly string[])
 export async function checkSourceLink(
   source: { id: string; url: string; section?: string; kind?: string },
   fetcher: FetchSource = fetch,
-  timeoutMs = 10_000,
+  timeoutMs = SOURCE_TIMEOUT_MS,
   now = new Date(),
 ): Promise<SourceLinkResult> {
   const base = { sourceRef: source.id, url: source.url, checkedAt: now.toISOString() };
   if (!isPublicSourceUrl(source.url)) throw new Error("参照元に公開資料の HTTP(S) URL が必要です");
   const sections = source.kind === "book" ? [] : sourceSections(source.section);
-  const controller = new AbortController();
-  let timedOut = false;
-  const timer = setTimeout(() => {
-    timedOut = true;
-    controller.abort();
-  }, timeoutMs);
+  const timeout = sourceTimeout(timeoutMs);
   try {
     const url = new URL(source.url);
     const readsBody = Boolean(url.hash) || sections.length > 0;
-    let response = await fetcher(source.url, {
-      method: readsBody ? "GET" : "HEAD",
-      redirect: "follow",
-      signal: controller.signal,
-    });
-    if ([405, 501].includes(response.status)) {
-      await response.body?.cancel();
-      response = await fetcher(source.url, {
-        method: "GET",
-        redirect: "follow",
-        signal: controller.signal,
-      });
-    }
-    const details = { ...base, httpStatus: response.status, finalUrl: response.url || source.url };
+    const { response, finalUrl } = await sourceResponse(
+      source.url,
+      readsBody ? "GET" : "HEAD",
+      timeout.signal,
+      fetcher,
+    );
+    const details = { ...base, httpStatus: response.status, finalUrl };
     if ([404, 410].includes(response.status)) {
       await response.body?.cancel();
       return {
@@ -158,10 +214,10 @@ export async function checkSourceLink(
     return {
       ...base,
       status: "manual-confirmation",
-      reason: timedOut ? "timeout" : "network-error",
+      reason: timeout.expired() ? "timeout" : "network-error",
     };
   } finally {
-    clearTimeout(timer);
+    timeout.close();
   }
 }
 

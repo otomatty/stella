@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   casualEnding,
+  sceneRoleLabel,
   expandFocus,
   normalizeStoryboard,
   parseStoryboard,
@@ -30,8 +31,44 @@ function fails(edit: (s: BoardStoryboard) => void, path: string) {
   ).toBe(true);
 }
 describe("絵コンテ", () => {
+  it.each([
+    [["入力は同じ", "出力は変わる"], true],
+    [["入力は同じ", "出力は変わる", "条件で採点する"], true],
+    [["一つだけ"], false],
+    [["一", "二", "三", "四"], false],
+    [["", "出力は変わる"], false],
+    [["  ", "出力は変わる"], false],
+    [["入力は同じ", "入力は同じ"], false],
+    [["入力は同じ", " 入力は同じ "], false],
+    [["長".repeat(50), "文字数でなく描画の幅で検査する"], true],
+  ])("summary %j の妥当性は %s", (summary, valid) => {
+    const s = fresh();
+    s.schema = 2;
+    s.brief.points = [s.brief.points[0]];
+    for (const scene of s.scenes) {
+      delete scene.role;
+      delete scene.point;
+    }
+    s.summary = summary as string[];
+    const result = parseStoryboard(s);
+    expect(result.issues.filter((i) => i.level === "error").length === 0).toBe(valid);
+    expect(result.issues.some((i) => i.path === "summary" && i.level === "warning")).toBe(false);
+  });
+  it("summary がない schema 2 に警告を1件出し、schema 1 の指定を拒む", () => {
+    const s = fresh();
+    s.schema = 2;
+    expect(parseStoryboard(s).issues.filter((i) => i.path === "summary")).toEqual([
+      { level: "warning", path: "summary", message: "最後のまとめ (`summary`) がありません" },
+    ]);
+    s.schema = 1;
+    expect(parseStoryboard(s).issues.filter((i) => i.path === "summary")).toEqual([]);
+    s.summary = ["入力は同じ", "出力は変わる"];
+    expect(parseStoryboard(s).issues).toContainEqual(
+      expect.objectContaining({ level: "error", path: "summary" }),
+    );
+  });
   it.each(["title", "summary"])(
-    "自動タイトル・廃止した場面のid (%s) を絵コンテに書かせない",
+    "自動タイトル・まとめの場面のid (%s) を絵コンテに書かせない",
     (id) => {
       fails((s) => {
         s.scenes[0].id = id;
@@ -762,6 +799,87 @@ describe("schema 2 のレッスン型", () => {
       beats: [{ say: "値を比べます。", show: ["read"] }],
     })),
   });
+  it("役割を省略した場面だけで通り、入力を補完しない", () => {
+    const storyboard = lesson();
+    for (const scene of storyboard.scenes) delete scene.role;
+    const before = JSON.stringify(storyboard);
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
+    expect(JSON.stringify(storyboard)).toBe(before);
+    expect(sceneRoleLabel(storyboard.scenes[0])).toBe("");
+    const legacy = fresh();
+    delete legacy.scenes[0].role;
+    expect(parseStoryboard(legacy).storyboard).toBeUndefined();
+    storyboard.scenes[0].think = 6;
+    expect(parseStoryboard(storyboard).issues).toContainEqual(
+      expect.objectContaining({ level: "error", path: "scenes[0].think" }),
+    );
+  });
+  it("場面は1つでも通り、0個は拒む", () => {
+    const storyboard = lesson();
+    storyboard.scenes = storyboard.scenes.slice(0, 1);
+    delete storyboard.scenes[0].role;
+    expect(parseStoryboard(storyboard)).toEqual({
+      storyboard,
+      issues: [
+        { level: "warning", path: "summary", message: "最後のまとめ (`summary`) がありません" },
+      ],
+    });
+    storyboard.scenes = [];
+    expect(parseStoryboard(storyboard).storyboard).toBeUndefined();
+  });
+  it("識別子は字幕に原文で書けるが、Markdown の装飾は拒む", () => {
+    const storyboard = lesson();
+    storyboard.scenes[0].beats[0].say = "max_tokensとstop_reasonを確認します。";
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
+    const legacy = fresh();
+    legacy.scenes[0].beats[0].say = storyboard.scenes[0].beats[0].say;
+    expect(parseStoryboard(legacy).storyboard).toBeUndefined();
+    for (const say of ["_max_tokens_を確認します。", "__値__を確認します。"]) {
+      storyboard.scenes[0].beats[0].say = say;
+      expect(parseStoryboard(storyboard).storyboard).toBeUndefined();
+    }
+  });
+  it.each(["board", "view", "code"] as const)("%s は12文まで通り、空振りは警告にする", (kind) => {
+    const scene = {
+      ...lesson().scenes[0],
+      reset: undefined,
+      role: undefined,
+      kind,
+      image: "shot:web/sample",
+      code: ["const value = 1;"],
+      show: true,
+      beats: Array.from({ length: 12 }, () => ({ say: "値を比べます。" })),
+    };
+    const storyboard = { ...lesson(), scenes: [scene] };
+    const result = parseStoryboard(storyboard);
+    expect(result.storyboard).toEqual(storyboard);
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({ level: "warning", message: expect.stringContaining("空振り") }),
+    );
+    expect(result.issues.some((issue) => issue.level === "error")).toBe(false);
+    scene.beats.push({ say: "値を比べます。" });
+    expect(parseStoryboard(storyboard).issues).toContainEqual(
+      expect.objectContaining({ level: "error", path: "scenes[0].beats" }),
+    );
+  });
+  it.each([
+    [480, undefined],
+    [500, "warning"],
+    [900, "warning"],
+    [902, "error"],
+  ] as const)("推定時間 %i 秒の境界を検査する", (seconds, level) => {
+    const storyboard = lesson();
+    storyboard.scenes = storyboard.scenes.slice(0, 1);
+    const beat = storyboard.scenes[0].beats[0];
+    // 読み上げは毎秒5.5字。前後の間3.2秒と pause 0.8秒を加える。
+    beat.speech = "あ".repeat((seconds - 4) * 5.5);
+    beat.pause = 0.8;
+    const result = parseStoryboard(storyboard);
+    const issue = result.issues.find((issue) => issue.message.startsWith("推定時間"));
+    expect(issue?.level).toBe(level);
+    if (level) expect(issue?.message).toContain(`推定時間${seconds.toFixed(1)}秒`);
+    expect(result.storyboard !== undefined).toBe(level !== "error");
+  });
   it.each([
     "係がすることは、さっきと同じですね。",
     "見終えると、形が分かるようになりますよ。",
@@ -807,21 +925,15 @@ describe("schema 2 のレッスン型", () => {
     expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
   });
   it.each([
-    ["値です。", "名前です。", "です"],
-    ["どちらでしょうか？", "どの値でしょうか?", "うか"],
-  ])("続く文の末尾が同じなら、後ろの文でエラーにする (%s %s)", (first, second, ending) => {
+    ["値です。", "名前です。"],
+    ["どちらでしょうか？", "どの値でしょうか?"],
+  ])("続く文の末尾が同じでも通る (%s %s)", (first, second) => {
     const storyboard = lesson();
     storyboard.scenes[0].beats = [
       { say: first, show: ["read"] },
       { say: second, show: ["quiz"] },
     ];
-    expect(parseStoryboard(storyboard).issues.filter((issue) => issue.level === "error")).toEqual([
-      {
-        level: "error",
-        path: "scenes[0].beats[1].say",
-        message: `同じ文末 (〜${ending}) が続いています。言い方を変えてください`,
-      },
-    ]);
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
   });
   it("同じ文末でも、間に違う文末があるか場面が変われば通る", () => {
     const storyboard = lesson();
@@ -846,10 +958,15 @@ describe("schema 2 のレッスン型", () => {
     const result = parseStoryboard(storyboard);
     expect(result.storyboard).toEqual(storyboard);
     expect(result.issues).toEqual([
-      expect.objectContaining({ level: "warning", message: expect.stringContaining("180〜480秒") }),
+      { level: "warning", path: "summary", message: "最後のまとめ (`summary`) がありません" },
+      expect.objectContaining({
+        level: "warning",
+        path: "scenes[0]",
+        message: expect.stringContaining("同じ形の場面が 9 つ"),
+      }),
     ]);
   });
-  it.each([17, 18, 19])("%d場面を検査する", (count) => {
+  it.each([39, 40, 41])("%d場面を検査する", (count) => {
     const storyboard = lesson();
     const note = storyboard.scenes[4];
     storyboard.scenes.splice(
@@ -861,18 +978,18 @@ describe("schema 2 のレッスン型", () => {
       })),
     );
     const result = parseStoryboard(storyboard);
-    if (count <= 18) expect(result.storyboard).toEqual(storyboard);
+    if (count <= 40) expect(result.storyboard).toEqual(storyboard);
     else {
       expect(result.storyboard).toBeUndefined();
       expect(result.issues).toContainEqual(
         expect.objectContaining({
           path: "scenes",
-          message: expect.stringContaining("9〜18"),
+          message: expect.stringContaining("1〜40"),
         }),
       );
     }
   });
-  const invalid = [
+  const unrestricted = [
     [
       "順序",
       (s: BoardStoryboard) => s.scenes.splice(2, 2, s.scenes[3], s.scenes[2]),
@@ -907,27 +1024,6 @@ describe("schema 2 のレッスン型", () => {
       "scenes[7].role",
     ],
     [
-      "旧role",
-      (s: BoardStoryboard) => {
-        s.scenes[0].role = "hook";
-      },
-      "scenes[0].role",
-    ],
-    [
-      "要点の数",
-      (s: BoardStoryboard) => {
-        s.brief.points.push("別の要点。");
-      },
-      "brief.points",
-    ],
-    [
-      "要点の番号",
-      (s: BoardStoryboard) => {
-        s.scenes[1].point = 1;
-      },
-      "scenes[1].point",
-    ],
-    [
       "場面数",
       (s: BoardStoryboard) => {
         s.scenes.splice(4, 1);
@@ -956,6 +1052,35 @@ describe("schema 2 のレッスン型", () => {
       },
       "scenes[5].role",
     ],
+  ] as const;
+  it.each(unrestricted)("%sは構成の制約にしない", (_name, edit) => {
+    const storyboard = lesson();
+    edit(storyboard);
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
+  });
+  const invalid = [
+    [
+      "旧role",
+      (s: BoardStoryboard) => {
+        s.scenes[0].role = "hook";
+      },
+      "scenes[0].role",
+    ],
+    [
+      "要点の数",
+      (s: BoardStoryboard) => {
+        s.brief.points.push("別の要点。");
+      },
+      "brief.points",
+    ],
+    [
+      "要点の番号",
+      (s: BoardStoryboard) => {
+        s.scenes[1].point = 1;
+      },
+      "scenes[1].point",
+    ],
+
     [
       "間が短い",
       (s: BoardStoryboard) => {
@@ -999,17 +1124,16 @@ describe("schema 2 のレッスン型", () => {
     expect(result.storyboard).toBeUndefined();
     expect(result.issues).toContainEqual(expect.objectContaining({ level: "error", path }));
   });
-  it.each([0, 1, 8])("コードを出せない場面 %i を検査する", (index) => {
+  it.each([0, 1, 8])("役割にかかわらず panel なしのコードを受け付ける (%i)", (index) => {
     const storyboard = lesson();
     const scene = storyboard.scenes[index];
     Object.assign(scene, {
       kind: "code",
+      reset: undefined,
       code: ["// 値を比べる", "const larger = 2 > 1;"],
       beats: [{ say: "値を比べます。", type: [0, 1] }],
     });
-    expect(parseStoryboard(storyboard).issues).toContainEqual(
-      expect.objectContaining({ level: "error", path: `scenes[${index}].kind` }),
-    );
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
   });
   it("schema 1 では新しいrole・pause・thinkを拒む", () => {
     fails((s) => {
@@ -1022,7 +1146,7 @@ describe("schema 2 のレッスン型", () => {
       s.scenes[0].think = 6;
     }, "scenes[0].think");
   });
-  it("next は usage のあとに複数並べられる", () => {
+  it("next は任意の位置に複数並べられる", () => {
     const storyboard = lesson();
     const next = { ...storyboard.scenes[0], id: "next-board", role: "next" } as const;
     storyboard.scenes.push(next, { ...next, id: "next-again" });
@@ -1030,18 +1154,10 @@ describe("schema 2 のレッスン型", () => {
     for (const role of ["usage", "note"] as const) {
       const misplaced = structuredClone(storyboard);
       misplaced.scenes.push({ ...next, role, id: "misplaced" });
-      expect(parseStoryboard(misplaced).issues).toContainEqual(
-        expect.objectContaining({ level: "error", path: "scenes[11].role" }),
-      );
+      expect(parseStoryboard(misplaced).storyboard).toEqual(misplaced);
     }
     storyboard.scenes.splice(7, 0, { ...next, id: "early" });
-    expect(parseStoryboard(storyboard).issues).toContainEqual(
-      expect.objectContaining({
-        level: "error",
-        path: "scenes[7].role",
-        message: "next は usage のあとに置いてください",
-      }),
-    );
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
   });
 
   it.each([
@@ -1203,12 +1319,12 @@ describe("schema 2 のレッスン型", () => {
     expect(parseStoryboard(mixed).storyboard).toEqual(mixed);
   });
 
-  it("間だけの文は空振りになる", () => {
+  it("間だけの文は空振りの警告になる", () => {
     const storyboard = lesson();
     storyboard.scenes[0].beats = [{ say: "値を比べます。", pause: 1 }];
     expect(parseStoryboard(storyboard).issues).toContainEqual(
       expect.objectContaining({
-        level: "error",
+        level: "warning",
         path: "scenes[0].beats[0]",
         message: expect.stringContaining("空振り"),
       }),
@@ -1221,7 +1337,7 @@ describe("schema 2 のレッスン型", () => {
   ] as const)("読み上げの長さに応じて推定時間を検査する（%i文字）", (chars, level) => {
     const storyboard = lesson();
     for (const scene of storyboard.scenes) scene.beats[0].speech = "あ".repeat(chars);
-    const issue = parseStoryboard(storyboard).issues.find((i) => i.message.includes("180〜480秒"));
+    const issue = parseStoryboard(storyboard).issues.find((i) => i.message.includes("推定時間"));
     expect(issue?.level).toBe(level);
   });
   it("schema 2 は空の pulse を受け付け、schema 1 は個数で拒む", () => {
@@ -1248,7 +1364,7 @@ describe("schema 2 のレッスン型", () => {
       const storyboard = lesson();
       storyboard.scenes[0].beats = beats;
       return parseStoryboard(storyboard).issues.filter(
-        (issue) => issue.level === "error" && issue.message.includes("空振り"),
+        (issue) => issue.level === "warning" && issue.message.includes("空振り"),
       );
     };
     const at = expect.objectContaining({ path: "scenes[0].beats[1]" });
@@ -1672,7 +1788,7 @@ describe("コードの横の概念図", () => {
     },
   );
 
-  it("schema 2 の書き方の場面に figure パネルが必要", () => {
+  it("schema 2 でも values パネルを使える", () => {
     const { storyboard, code } = fixture();
     storyboard.schema = 2;
     const example = storyboard.scenes[0] as BoardScene;
@@ -1691,13 +1807,7 @@ describe("コードの横の概念図", () => {
       panel: { kind: "values" as const, items: ["price"] },
       beats: [{ say: "価格に名前を付けます。", type: [0] }],
     };
-    expect(parseStoryboard(storyboard).issues).toContainEqual(
-      expect.objectContaining({
-        level: "error",
-        path: "scenes[2].panel",
-        message: expect.stringContaining("コードだけの場面は作れません"),
-      }),
-    );
+    expect(parseStoryboard(storyboard).storyboard).toEqual(storyboard);
   });
 
   it("figure があるコード場面で色分けだけの文を schema 2 の動きに数える", () => {
@@ -1908,7 +2018,7 @@ describe("motion の場面", () => {
     ],
     [
       "scenes[0].think",
-      "指定できない",
+      "quiz の場面だけ",
       (json) => {
         json.scenes[0].think = 6;
       },

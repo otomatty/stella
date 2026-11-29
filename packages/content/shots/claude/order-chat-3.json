@@ -1,0 +1,14 @@
+{
+  "source": "capture:claude.ai (2026-11-29、新しいチャット)",
+  "width": 1500,
+  "height": 812,
+  "browser": {
+    "tab": "Claude",
+    "address": "claude.ai"
+  },
+  "regions": {
+    "prompt": [487, 88, 668, 78],
+    "reply": [355, 203, 745, 100],
+    "title": [48, 6, 300, 36]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "quotes": [
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "0bea9be0f52cb31427a3df18aa3a9a04bd90c027fd49e5e3850a7c7fc5e32ee8",
+      "checkedAt": "2026-11-29T01:55:50.252Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "a0d517c8414558803a34fdda990ea06136f2c7688ac7355e8f5c1b168348904f",
+      "checkedAt": "2026-11-29T01:55:50.252Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "ce989f229a3fbf217875f67b4a795a11794c88b5822e12c174a2d5cdef60d656",
+      "checkedAt": "2026-11-29T01:55:50.252Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-next-token-prediction-20261129",
+      "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "quoteHash": "4e66de94549837d66d72859907560344b0187a0316b5cef29c6c01eecd22ca43",
+      "checkedAt": "2026-11-29T06:27:32.005Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-next-token-prediction-20261129",
+      "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "quoteHash": "bf2ecbc0ad4e2d19bda7d35039c699d57f02b2be3322d5fcd25cfae54368ab58",
+      "checkedAt": "2026-11-29T06:27:32.005Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-eval-reliability-20261126",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "quoteHash": "17d9d15ed6e441a6c2483abe6204f924b5b83753f6503c1cc2bcf7413d37ba83",
+      "checkedAt": "2026-11-29T06:27:32.018Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "quoteHash": "0edbf55c3f922ea2f03f279f65057cb7db93bfb0f63ed3022feb83d70eeaf3fb",
+      "checkedAt": "2026-11-29T06:27:32.260Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "quoteHash": "3079b0b8177bb2b255ecc3094e940d432f51db0c8b6e1cbce437fddba6a8546c",
+      "checkedAt": "2026-11-29T06:27:32.260Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-prompt-evaluation-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "quoteHash": "48c5fffe4e7387cd610251f6ae7b221071debcdf4f9a53a199f3ee2b6bdcfebd",
+      "checkedAt": "2026-11-29T06:27:32.260Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "c06099eb898ddbbe97cc7a722f829b7c8e7dd56728f64c312392659931810925",
+      "checkedAt": "2026-11-29T06:27:32.397Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "ffec52bedab12f2f1be28f865dc14ddf18986d99b50dfb9190a1411757b0d7ef",
+      "checkedAt": "2026-11-29T06:27:32.397Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "28ae7c333f382494c0d0267f77e8d3df0e233f9e9ab89a87c45e00430124061f",
+      "checkedAt": "2026-11-29T06:27:32.397Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "7959d70e9f6d375eb30c6bc801338b7febc507cdcdf8848e74f35ffd7f0bf6b8",
+      "checkedAt": "2026-11-29T06:27:32.398Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-academy-temperature-20261129",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "quoteHash": "a078f0fc9069a7dda489b6d217127b6affd30642fdb3caa58db5d25ea9fe7869",
+      "checkedAt": "2026-11-29T06:27:32.398Z",
+      "method": "browser",
+      "result": "found"
+    }
+  ],
+  "scenes": [
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "ask",
+      "contentHash": "b3bde795f167aad3a30c8acc1263a1ee46e797e52fab66dfb36e99491d35ec86",
+      "checkedAt": "2026-11-29T03:09:04.935Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "three-replies",
+      "contentHash": "b15e09c4b7f1e6bf00589e0d20fc8647f6639ccf75ae6783136720098d423ff1",
+      "checkedAt": "2026-11-29T03:16:50.052Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "setting",
+      "contentHash": "3e78b6ce8402e4b0a6026554fdcedae1a5561c24593a33668aae8efab59a3b98",
+      "checkedAt": "2026-11-29T03:17:13.993Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "check",
+      "contentHash": "890a9c8ccddffdd43c02cfe704aea642dda68a1fb9f961b83511f857f55e2916",
+      "checkedAt": "2026-11-29T03:17:21.651Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "quiz",
+      "contentHash": "2e07e23a0bf04c966c1ae0456908def7f1dc86f22e99bbed4fab978e31b8d16c",
+      "checkedAt": "2026-11-29T03:17:33.119Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "answer",
+      "contentHash": "b9598e4fef50eae1ae9b72d063e726d2cbfd8d12436e4dead62514ca62a3b97f",
+      "checkedAt": "2026-11-29T03:17:40.055Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "prototypes/1-1-3-outputs-vary/video.json",
+      "scene": "why",
+      "contentHash": "bd9c9ad595e0e47390e7abd136ce5ce0cbd1399b134b37ebf092fc6a7ce8dfac",
+      "checkedAt": "2026-11-29T03:33:38.913Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    }
+  ]
+}

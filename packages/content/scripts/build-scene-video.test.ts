@@ -115,6 +115,39 @@ afterEach(() => {
 });
 describe("場面音声の作り直し", () => {
   it.each(["topic", "cue"] as const)(
+    "%s方式でまとめも共通の音声処理に通し、summaryを再合成できる",
+    async (unit) => {
+      const sequence = sceneVideoSequence(
+        [],
+        [],
+        { title: "学ぶ流れ", takeaway: "読まない", summary: ["STELLAで読む", "条件で確かめる"] },
+        {},
+        undefined,
+        2,
+      );
+      const readings = { STELLA: "ステラ" };
+      const speeches = sequence.flatMap(({ scene }) => sceneSpeeches(scene, readings));
+      vi.mocked(decodePcm).mockResolvedValue(spokenPcm(speeches.join("\n\n")));
+      if (unit === "cue")
+        for (const speech of speeches)
+          vi.mocked(decodeTrimmedPcm).mockResolvedValueOnce(spokenPcm(speech));
+      const { refreshAudio } = argumentsOf(["--refresh-audio", "summary"]);
+      const result = await topicAudio(
+        sequence.map(({ scene }) => scene),
+        readings,
+        provider(unit),
+        "/tmp/fixture-cache",
+        refreshAudio,
+      );
+      expect(result.map((group) => group.length)).toEqual([1, 3]);
+      expect(vi.mocked(synthesizeCached).mock.calls.map((call) => [call[1], call[3]])).toEqual(
+        unit === "topic"
+          ? [[speeches.join("\n\n"), true]]
+          : speeches.map((speech, i) => [speech, i > 0]),
+      );
+    },
+  );
+  it.each(["topic", "cue"] as const)(
     "%s方式でタイトルだけを辞書を通して合成し、takeawayは合成しない",
     async (unit) => {
       const readings = { STELLA: "ステラ", "Ctrl + S（Mac は ⌘ + S）": "保存のキーを押します" };
@@ -161,7 +194,6 @@ describe("場面音声の作り直し", () => {
       ["--refresh-audio"],
       ["--refresh-audio", "--tts"],
       ["--refresh-audio", "hook,"],
-      ["--refresh-audio", "title,summary"],
       ["--refresh-audio", ""],
       ["--stills", "--refresh-audio", "hook"],
       ["--refresh-audio", "hook", "--stills"],
@@ -581,6 +613,88 @@ describe("音声モデルと日次上限", () => {
     );
     return { root, browser, context, topics, storyboard, page };
   }
+
+  it.each(["stills", "video"])(
+    "%s にまとめを含め、末尾のフェード・字幕・ポスターを保つ",
+    async (mode) => {
+      const { root, storyboard, topics, page } = fixture();
+      try {
+        storyboard.schema = 2;
+        storyboard.summary = ["STELLAで読む", "結果を確かめる"];
+        for (const scene of storyboard.scenes) {
+          delete scene.role;
+          delete scene.point;
+        }
+        writeFileSync(join(root, "video.json"), JSON.stringify(storyboard));
+        vi.mocked(collectNarrationTopics).mockReturnValue(topics.slice(0, 1));
+        topics[0].readings = { STELLA: "ステラ" };
+        vi.mocked(createTtsProvider).mockReturnValue(provider("topic"));
+        vi.mocked(decodePcm).mockImplementation(async () =>
+          spokenPcm(vi.mocked(synthesizeCached).mock.calls.at(-1)?.[1] ?? ""),
+        );
+        const summaryFrames: number[] = [];
+        let summaryPage = false;
+        let time = 0;
+        let summaryHtml = "";
+        let sheet = "";
+        page.goto.mockImplementation(async (url: string) => {
+          const html = readFileSync(fileURLToPath(url), "utf8");
+          summaryPage = html.includes('id="summary-0"');
+          if (summaryPage) summaryHtml = html;
+          if (html.includes("<figcaption>")) sheet = html;
+        });
+        page.evaluate.mockImplementation(async (callback, value?: number) => {
+          if (value !== undefined) time = value;
+          return String(callback).includes("__overflows") ? [] : undefined;
+        });
+        page.screenshot.mockImplementation(async (args) => {
+          if (summaryPage) summaryFrames.push(time);
+          if (args?.path) writeFileSync(args.path, "poster");
+          return Buffer.from("poster");
+        });
+        const out = join(root, "out");
+        await buildSceneVideos([
+          "fixture",
+          "--out",
+          out,
+          ...(mode === "stills" ? ["--stills"] : ["--tts", "gemini", "--refresh-audio", "summary"]),
+        ]);
+        expect(summaryHtml).toContain("<h1>まとめ</h1>");
+        expect(summaryHtml).not.toContain('id="caption"');
+        if (mode === "stills") {
+          const last = sceneVideoSequence(
+            storyboard.scenes,
+            storyboard.scenes.map((s) => s.beats.map((b) => estimateSpeechSeconds(b.say))),
+            { ...topics[0], summary: storyboard.summary },
+            {},
+            undefined,
+            2,
+          ).at(-1);
+          expect(summaryFrames).toEqual([last?.timing.fadeOut?.start]);
+          expect(sheet).toContain("summary · まとめ");
+          expect(synthesizeCached).not.toHaveBeenCalled();
+        } else {
+          expect(synthesizeCached).toHaveBeenCalledTimes(1);
+          expect(vi.mocked(synthesizeCached).mock.calls[0][1]).toContain(
+            "まとめです。\n\nステラで読む\n\n結果を確かめる",
+          );
+          expect(vi.mocked(synthesizeCached).mock.calls[0][3]).toBe(true);
+          const calls = vi.mocked(encodeScene).mock.calls;
+          expect(calls).toHaveLength(storyboard.scenes.length + 2);
+          expect(calls.slice(0, -1).every((call) => call[4] === undefined)).toBe(true);
+          expect(calls.at(-1)?.[4]).toMatchObject({ duration: 0.8 });
+          const report = JSON.parse(readFileSync(join(out, "fixture/first/report.json"), "utf8"));
+          expect(report.scenes.at(-1).id).toBe("summary");
+          expect(vi.mocked(toPosterJpeg).mock.calls[0][0]).toContain(report.scenes.at(-2).hash);
+          expect(readFileSync(join(out, "fixture/first/captions.vtt"), "utf8")).not.toContain(
+            "まとめです",
+          );
+        }
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    },
+  );
 
   it.each([undefined, "gemini", "openjtalk", "fake"] as const)(
     "video:scenes の読み上げ指定 %s を解決する",

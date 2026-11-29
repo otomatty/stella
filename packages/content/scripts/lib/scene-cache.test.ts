@@ -10,9 +10,10 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { BoardScene, BoardState } from "../../src/video-storyboard.js";
+import { storyboardStates, type BoardScene, type BoardState } from "../../src/video-storyboard.js";
 import { SCENE_PACING, sceneSpeeches, sceneVideoSequence } from "../../src/scene-timeline.js";
 import { describe, expect, it } from "vitest";
+import { sceneHtml } from "./scene-html.js";
 import {
   beginVideoCacheRun,
   pruneVideoCache,
@@ -42,6 +43,97 @@ const plan = (): SceneCacheInput<BoardScene, BoardState> => ({
   code: { renderer: "v1", encoder: "v1" },
 });
 describe("場面キャッシュ", () => {
+  it("sources の追加・修正は場面と動画のキャッシュを変えない", () => {
+    const input = plan();
+    const storyboard = {
+      schema: 2 as const,
+      brief: { goal: "目標", stuck: "迷い", points: [], leaveOut: [] },
+      boards: { main: input.board },
+      scenes: [input.scene],
+    };
+    const html = () =>
+      sceneHtml({
+        board: input.board,
+        scene: input.scene,
+        timing: input.timing,
+        index: 0,
+        total: 1,
+        state: storyboardStates(storyboard)[0],
+      });
+    input.html = html();
+    const originalHtml = input.html;
+    const original = sceneCacheHash(input);
+    const sourceInput = {
+      version: 1,
+      title: "題",
+      takeaway: "要点",
+      readings: {},
+      voice: "fake",
+      assets: {},
+      code: {},
+      storyboard,
+    };
+    const videoHash = sceneVideoSourceHash(sourceInput);
+    input.scene.sources = [{ ref: "SRC-test", quote: "引用の追加" }];
+    input.html = html();
+    expect(input.html).toBe(originalHtml);
+    expect(sceneCacheHash(input)).toBe(original);
+    expect(sceneVideoSourceHash(sourceInput)).toBe(videoHash);
+    input.scene.sources = [{ capture: "shot:claude/test" }];
+    input.html = html();
+    expect(input.html).toBe(originalHtml);
+    expect(sceneCacheHash(input)).toBe(original);
+    expect(sceneVideoSourceHash(sourceInput)).toBe(videoHash);
+  });
+  it("まとめの文・読み・描画コードを配信ハッシュと場面キャッシュに含める", () => {
+    const summary = ["STELLAで読む", "結果を確かめる"];
+    const source = {
+      version: 1,
+      title: "題",
+      takeaway: "読まない",
+      readings: {},
+      voice: "fake",
+      assets: {},
+      code: { "scene-html.ts": "v1", "scene-timeline.ts": "v1" },
+      storyboard: {
+        schema: 2 as const,
+        brief: { goal: "目標", stuck: "迷い", points: ["要点"], leaveOut: [] },
+        scenes: [],
+        summary,
+      },
+    };
+    const hash = sceneVideoSourceHash(source);
+    for (const changed of [
+      { ...source, storyboard: { ...source.storyboard, summary: ["STELLAで学ぶ", summary[1]] } },
+      { ...source, readings: { STELLA: "ステラ" } },
+      { ...source, code: { ...source.code, "scene-html.ts": "v2" } },
+      { ...source, code: { ...source.code, "scene-timeline.ts": "v2" } },
+    ])
+      expect(sceneVideoSourceHash(changed)).not.toBe(hash);
+    const { scene, timing } = sceneVideoSequence(
+      [],
+      [],
+      { ...source, summary },
+      {},
+      undefined,
+      2,
+    )[1];
+    const input: SceneCacheInput = {
+      ...plan(),
+      board: undefined,
+      start: undefined,
+      scene,
+      timing,
+      speeches: sceneSpeeches(scene, {}),
+      code: source.code,
+    };
+    expect(
+      sceneCacheHash({ ...input, speeches: sceneSpeeches(scene, { STELLA: "ステラ" }) }),
+    ).not.toBe(sceneCacheHash(input));
+    expect(sceneCacheHash({ ...input, code: { ...source.code, "scene-html.ts": "v2" } })).not.toBe(
+      sceneCacheHash(input),
+    );
+  });
   it("効果音の時刻・音の種類・合成コードが変われば作り直す", () => {
     const input: SceneCacheInput = { ...plan(), sfx: [{ kind: "switch", at: 1 }] };
     const hash = sceneCacheHash(input);

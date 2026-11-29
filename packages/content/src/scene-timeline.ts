@@ -1,3 +1,4 @@
+import { viewChrome, type CaptureMetadata } from "./view-chrome.js";
 import type { ClipInfo, Scene, VideoStoryboard } from "./video-storyboard.js";
 import { estimateSpeechSeconds, speechOf } from "./narration.js";
 
@@ -29,17 +30,16 @@ export interface SceneTimeline {
   duration: number;
   beats: TimedBeat[];
   think?: { start: number; duration: number };
-  /** 最後の絵コンテ場面だけ、通常の余韻のあとに追加する。 */
+  /** 動画の最後の場面に、通常の余韻のあとに追加する。 */
   fadeOut?: { start: number; duration: number };
 }
 /** 絵コンテには書かない、ビルドが追加する文字だけの場面。 */
-export interface TextScene {
+export type TextScene = {
   kind: "text";
-  id: "title";
   title: string;
   header?: string;
   duration: number;
-}
+} & ({ id: "title" } | { id: "summary"; items: string[] });
 export interface SceneVideoEntry {
   scene: Scene | TextScene;
   timing: SceneTimeline;
@@ -50,18 +50,28 @@ export function sceneSpeeches(
   scene: Scene | TextScene,
   readings: Record<string, string>,
 ): string[] {
-  // タイトルの読みも読み辞書を通す。
+  // 自動の場面の読みも読み辞書を通す。
   const beats: { say: string; speech?: string }[] =
-    scene.kind === "text" ? [{ say: scene.title }] : scene.beats;
+    scene.kind === "text" ? textSceneLines(scene).map((say) => ({ say })) : scene.beats;
   return beats.map((b) => speechOf({ text: b.say, speech: b.speech }, readings));
+}
+export function textSceneLines(scene: TextScene): string[] {
+  return scene.id === "summary" ? ["まとめです。", ...scene.items] : [scene.title];
 }
 export function sceneVideoSequence(
   scenes: Scene[],
   durations: number[][],
-  topic: { title: string; header?: string; takeaway: string; readings?: Record<string, string> },
+  topic: {
+    title: string;
+    header?: string;
+    takeaway: string;
+    readings?: Record<string, string>;
+    summary?: string[];
+  },
   clips: Record<string, ClipInfo> = {},
-  textDurations?: Record<TextScene["id"], number>,
+  textDurations?: { title?: number; summary?: number[] },
   schema: Schema = 1,
+  images: CaptureMetadata = {},
 ): SceneVideoEntry[] {
   const title: TextScene = {
     kind: "text",
@@ -70,31 +80,31 @@ export function sceneVideoSequence(
     header: topic.header,
     duration: 2.6,
   };
-  const timings = sceneTimelines(scenes, durations, clips, schema);
+  const timings = sceneTimelines(scenes, durations, clips, schema, images);
   const textTiming = (scene: TextScene): SceneTimeline => {
-    const speech =
-      textDurations?.[scene.id] ??
-      estimateSpeechSeconds(sceneSpeeches(scene, topic.readings ?? {})[0]);
     const lead = 0.6;
-    const tail = 0.8;
+    const tail = scene.id === "summary" ? 1.4 : 0.8;
+    const speeches = sceneSpeeches(scene, topic.readings ?? {});
+    const measured = scene.id === "summary" ? textDurations?.summary : [textDurations?.title];
+    let time = lead;
+    const beats = textSceneLines(scene).map((say, i) => {
+      const start = time;
+      const end = start + (measured?.[i] ?? estimateSpeechSeconds(speeches[i]));
+      time = end + SCENE_PACING[schema].between;
+      return { start, end, say };
+    });
     scene.duration =
-      Math.ceil((Math.max(scene.duration, lead + speech + tail) - 1e-9) * SCENE_TIMING.fps) /
-      SCENE_TIMING.fps;
+      Math.ceil(
+        (Math.max(scene.duration, (beats.at(-1)?.end ?? lead) + tail) - 1e-9) * SCENE_TIMING.fps,
+      ) / SCENE_TIMING.fps;
     return {
       start: 0,
       duration: scene.duration,
-      beats: [{ start: lead, end: lead + speech, say: scene.title }],
+      beats,
     };
   };
   const titleTiming = textTiming(title);
-  const last = timings.at(-1);
-  if (last) {
-    last.fadeOut = { start: last.duration, duration: SCENE_TIMING.fadeOut };
-    last.duration =
-      Math.ceil((last.duration + SCENE_TIMING.fadeOut - 1e-9) * SCENE_TIMING.fps) /
-      SCENE_TIMING.fps;
-  }
-  return [
+  const sequence: SceneVideoEntry[] = [
     { scene: title, timing: titleTiming, sourceIndex: -1 },
     ...scenes.map((scene, i) => ({
       scene,
@@ -102,6 +112,28 @@ export function sceneVideoSequence(
       sourceIndex: i,
     })),
   ];
+  if (schema === 2 && topic.summary) {
+    const summary: TextScene = {
+      kind: "text",
+      id: "summary",
+      title: "まとめ",
+      items: topic.summary,
+      duration: 0,
+    };
+    const timing = textTiming(summary);
+    timing.start = sequence.reduce((sum, entry) => sum + entry.timing.duration, 0);
+    sequence.push({ scene: summary, timing, sourceIndex: -1 });
+  }
+  const lastEntry = sequence.length > 1 ? sequence.at(-1) : undefined;
+  const last = lastEntry?.timing;
+  if (last) {
+    last.fadeOut = { start: last.duration, duration: SCENE_TIMING.fadeOut };
+    last.duration =
+      Math.ceil((last.duration + SCENE_TIMING.fadeOut - 1e-9) * SCENE_TIMING.fps) /
+      SCENE_TIMING.fps;
+    if (lastEntry?.scene.kind === "text") lastEntry.scene.duration = last.duration;
+  }
+  return sequence;
 }
 /** 場面内の時刻で、読み上げ中の文だけを返す。操作・強調の待ち時間には出さない。 */
 export function sceneCaptionAt(timing: SceneTimeline, time: number): string {
@@ -169,9 +201,14 @@ export function sceneCaptionsVtt(
   return `WEBVTT\n\n${blocks.join("")}`;
 }
 /** 別アプリの窓は入れ替え、それ以外はクロスフェード。 */
-export function viewTransition(from: string | undefined, to: string): number {
+export function viewTransition(
+  from: string | undefined,
+  to: string,
+  images: CaptureMetadata = {},
+  chrome = viewChrome,
+): number {
   if (!from || from === to) return 0;
-  const group = (s: string) => /^(?:shot|clip):(web|vscode)\//.exec(s)?.[1];
+  const group = (s: string) => chrome(s, images);
   return group(from) && group(to) && group(from) !== group(to) ? 1 : 0.4;
 }
 /** フレーム境界へ丸め、連結のたびに端数が蓄積しないようにする。 */
@@ -180,6 +217,7 @@ export function sceneTimelines(
   durations: number[][],
   clips: Record<string, ClipInfo> = {},
   schema: Schema = 1,
+  images: CaptureMetadata = {},
 ): SceneTimeline[] {
   const pacing = SCENE_PACING[schema === 2 ? 2 : 1];
   let offset = 0;
@@ -187,14 +225,14 @@ export function sceneTimelines(
   return scenes.map((scene, i) => {
     let t: number = SCENE_TIMING.lead;
     let image = scene.kind === "view" ? scene.image : undefined;
-    const opening = image ? viewTransition(previous, image) : 0;
+    const opening = image ? viewTransition(previous, image, images) : 0;
     const beats = scene.beats.map((beat, j) => {
       const start = t;
       const viewBeat = scene.kind === "view" ? scene.beats[j] : undefined;
       const next = viewBeat?.clip ? `clip:${viewBeat.clip}` : (viewBeat?.image ?? image);
       // opening は lead 中の切り替えなので、文の start から動く切り替えだけを遅らせる。
       const speechStart =
-        next && viewTransition(image, next) === 1
+        next && viewTransition(image, next, images) === 1
           ? start + SCENE_TIMING.switchSpeechDelay
           : undefined;
       const speechEnd = (speechStart ?? start) + durations[i][j];
@@ -209,7 +247,7 @@ export function sceneTimelines(
           const range = clips[id]?.marks[mark];
           if (range && range[1] > range[0]) {
             const clipStart = Math.max(
-              start + viewTransition(image, next as string),
+              start + viewTransition(image, next as string, images),
               j === 0 ? opening : 0,
             );
             playback = {
@@ -242,9 +280,7 @@ export function sceneTimelines(
         ? {
             start: lastBeat.end + SCENE_PACING[2].beforeThink,
             duration:
-              scene.kind !== "motion" &&
-              typeof scene.think === "number" &&
-              Number.isFinite(scene.think)
+              typeof scene.think === "number" && Number.isFinite(scene.think)
                 ? scene.think
                 : SCENE_PACING[2].defaultThink,
           }

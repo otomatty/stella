@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { speechOf } from "../../src/narration.js";
 import { createHash } from "node:crypto";
 import type { SceneTimeline, TextScene } from "../../src/scene-timeline.js";
-import { SCENE_PACING, SCENE_TIMING } from "../../src/scene-timeline.js";
+import { SCENE_PACING, SCENE_TIMING, sceneSpeeches } from "../../src/scene-timeline.js";
 import type { SceneSfxCue } from "../../src/scene-sfx.js";
 import {
   normalizeStoryboard,
@@ -45,6 +45,7 @@ export function sceneCacheHash({ schema, ...input }: SceneCacheInput): string {
   return digest(
     normalizeStoryboard({
       ...input,
+      scene: Object.fromEntries(Object.entries(input.scene).filter(([key]) => key !== "sources")),
       assetRoot: undefined,
       html: input.assetRoot
         ? input.html?.replaceAll(input.assetRoot, "file:///__scene_work__")
@@ -74,7 +75,8 @@ export function sceneVideoSourceHash(input: {
     normalizeStoryboard({
       ...rest,
       boards: storyboard.boards,
-      scenes: storyboard.scenes,
+      scenes: storyboard.scenes.map(({ sources: _sources, ...scene }) => scene),
+      summary: storyboard.summary,
       art: Object.fromEntries(
         Object.entries(storyboard.art ?? {}).map(([id, art]) => [id, { regions: art.regions }]),
       ),
@@ -83,6 +85,20 @@ export function sceneVideoSourceHash(input: {
         ...storyboard.scenes.map((s) =>
           s.beats.map((b) => speechOf({ text: b.say, speech: b.speech }, readings)),
         ),
+        ...(storyboard.summary
+          ? [
+              sceneSpeeches(
+                {
+                  kind: "text",
+                  id: "summary",
+                  title: "まとめ",
+                  items: storyboard.summary,
+                  duration: 0,
+                },
+                readings,
+              ),
+            ]
+          : []),
       ],
       timing: SCENE_TIMING,
       ...(storyboard.schema === 2 ? { pacing: SCENE_PACING[2] } : {}),

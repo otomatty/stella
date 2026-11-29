@@ -8,5 +8,16 @@
     "allowImportingTsExtensions": false,
     "jsx": "react-jsx"
   },
-  "include": ["src/**/*.ts", "scripts/**/*.ts", "remotion/**/*.ts", "remotion/**/*.tsx"]
+  "include": [
+    "src/**/*.ts",
+    "scripts/**/*.ts",
+    "remotion/**/*.ts",
+    "remotion/**/*.tsx",
+    "stages/**/motions/**/*.ts",
+    "stages/**/motions/**/*.tsx",
+    "templates/video-motion/motions/**/*.ts",
+    "templates/video-motion/motions/**/*.tsx",
+    "prototypes/**/motions/**/*.ts",
+    "prototypes/**/motions/**/*.tsx"
+  ]
 }

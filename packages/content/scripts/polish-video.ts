@@ -22,6 +22,7 @@ import { collectNarrationTopics, contentRoot } from "./lib/narration-topics.js";
 import { geminiCreditsError, RetryableError, withRetry } from "./lib/tts.js";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
+export const DEFAULT_VIDEO_REVIEW_MODEL = "gemini-4-neon";
 // Gemini 4 Neon は 1 回の応答に 3〜4 分かかることがある。
 const GEMINI_REQUEST_TIMEOUT_MS = 600_000;
 const THINKING_LEVELS = ["minimal", "low", "medium", "high"] as const;
@@ -73,7 +74,7 @@ function argumentsOf(args: string[]) {
   const selection: PolishSelection = {};
   let apply = false,
     dryRun = false,
-    model = process.env.VIDEO_POLISH_MODEL || "gemini-4-neon",
+    model = process.env.VIDEO_POLISH_MODEL || DEFAULT_VIDEO_REVIEW_MODEL,
     thinkingValue = process.env.VIDEO_POLISH_THINKING;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -117,11 +118,13 @@ function argumentsOf(args: string[]) {
     selection,
   };
 }
-async function generate(
+export async function generate(
   model: string,
   key: string,
   request: ReturnType<typeof buildPolishRequest>,
   thinkingLevel: ThinkingLevel | undefined,
+  responseSchema: unknown = polishResponseSchema,
+  images: readonly { mimeType: "image/png"; data: string }[] = [],
 ): Promise<{ rawResponse: unknown; usage: PolishUsage }> {
   return withRetry("video:polish", async () => {
     let res: Response;
@@ -134,12 +137,17 @@ async function generate(
           signal: AbortSignal.timeout(GEMINI_REQUEST_TIMEOUT_MS),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: request.system }] },
-            contents: [{ role: "user", parts: [{ text: request.user }] }],
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: request.user }, ...images.map((inlineData) => ({ inlineData }))],
+              },
+            ],
             generationConfig: {
               temperature: 0.2,
               ...(thinkingLevel === undefined ? {} : { thinkingConfig: { thinkingLevel } }),
               responseMimeType: "application/json",
-              responseSchema: polishResponseSchema,
+              responseSchema,
             },
           }),
         },

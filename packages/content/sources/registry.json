@@ -6956,6 +6956,74 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-claude-academy-next-token-prediction-20261129",
+      "title": "次トークン予測",
+      "publisher": "Anthropic",
+      "url": "https://academy.claude.com/ja/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "section": "重要なポイント / 演習 検証テスト (プローブ 3 実際に働くサンプリング)",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-academy-temperature-20261129",
+      "title": "Temperature",
+      "publisher": "Anthropic",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/temperature",
+      "section": "Claudeがテキストを生成する仕組み / Temperatureの働き / まとめ / 冒頭の注記 (Claude 4.7 以降)",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-academy-prompt-evaluation-20261129",
+      "title": "プロンプト評価",
+      "publisher": "Anthropic",
+      "url": "https://academy.claude.com/ja/courses/building-with-the-claude-api/prompt-evaluation",
+      "section": "プロンプトを書いた後の3つの道筋",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-developer-prep-mso-20261129",
+      "title": "MSO Foundations",
+      "publisher": "Anthropic",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations",
+      "section": "Learning objectives",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
