@@ -1,6 +1,17 @@
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { expect, it } from "vitest";
-import { narrationOnlyFiles } from "./check-video.js";
+import { narrationOnlyFiles, videoCheckFiles } from "./check-video.js";
+
+it("通常の検査にステージの絵コンテと motion の見本だけを含める", () => {
+  const files = videoCheckFiles(resolve(import.meta.dirname, ".."));
+  expect(files).toContain(join("templates", "video-motion", "video.json"));
+  expect(
+    files.some((file) => file.startsWith(`stages${process.platform === "win32" ? "\\" : "/"}`)),
+  ).toBe(true);
+  expect(files.filter((file) => file.startsWith("templates"))).toEqual([
+    join("templates", "video-motion", "video.json"),
+  ]);
+});
 
 it("絵コンテも収録も同じフォルダーにない台本だけを返す", () => {
   const slides = join("slides", "narration.json");

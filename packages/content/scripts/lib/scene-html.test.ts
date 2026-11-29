@@ -15,6 +15,53 @@ const sampleJson = readFileSync(
   "utf8",
 );
 const sample = JSON.parse(sampleJson) as BoardStoryboard;
+it("まとめは読み上げで項目を順に出して残し、字幕を出さず幅のはみ出しを報告する", async () => {
+  const entry = sceneVideoSequence(
+    [],
+    [],
+    { title: "題", takeaway: "読まない", summary: ["入力<同じ>", "結果を確かめる"] },
+    {},
+    { summary: [1, 2, 3] },
+    2,
+  )[1];
+  if (entry.scene.kind !== "text" || !entry.timing.fadeOut)
+    throw new Error("まとめの場面ではありません");
+  const html = textSceneHtml(entry.scene, entry.timing);
+  expect(html).toContain("<h1>まとめ</h1>");
+  expect(html).toContain("<span>1</span>入力&lt;同じ&gt;");
+  expect(html).not.toContain('id="caption"');
+  const elements = new Map(
+    ["text-scene", "white", "summary-0", "summary-1"].map((id) => [
+      id,
+      {
+        style: {} as Record<string, string>,
+        scrollHeight: 300,
+        scrollWidth: 1680,
+        clientWidth: 1680,
+      },
+    ]),
+  );
+  const window = {} as ScenePageWindow;
+  runInNewContext(/<script>([\s\S]*)<\/script>/.exec(html)?.[1] ?? "", {
+    window,
+    document: { getElementById: (id: string) => elements.get(id) },
+  });
+  await window.__setTime(entry.timing.beats[1].start + 0.4);
+  expect(Number(elements.get("summary-0")?.style.opacity)).toBeCloseTo(1);
+  expect(Number(elements.get("summary-1")?.style.opacity)).toBe(0);
+  await window.__setTime(entry.timing.beats[2].end);
+  expect(Number(elements.get("summary-0")?.style.opacity)).toBe(1);
+  expect(Number(elements.get("summary-1")?.style.opacity)).toBe(1);
+  await window.__setTime(entry.timing.fadeOut.start);
+  expect(Number(elements.get("text-scene")?.style.opacity)).toBe(1);
+  await window.__setTime(0);
+  expect(Number(elements.get("summary-0")?.style.opacity)).toBe(0);
+  expect(window.__overflows()).toEqual([]);
+  const item = elements.get("summary-1");
+  if (!item) throw new Error("項目がありません");
+  item.scrollWidth = 1800;
+  expect(window.__overflows()).toEqual(["summary[1]: 項目が1行に収まりません"]);
+});
 it("文字だけのタイトルは字幕なしで中央に出し、前後0.4秒でフェードする", async () => {
   const html = textSceneHtml({
     kind: "text",

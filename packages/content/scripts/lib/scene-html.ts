@@ -75,32 +75,61 @@ export interface ScenePageWindow extends Window {
   __busyRanges: [number, number][];
   __overflows: () => string[];
 }
-function textRuntime(scene: TextScene) {
+function textRuntime(scene: TextScene, timing?: SceneTimeline) {
   const win = window as unknown as ScenePageWindow;
   const content = document.getElementById("text-scene") as HTMLElement;
   const white = document.getElementById("white") as HTMLElement;
   const fadeOut = 0.4;
   const clamp = (value: number) => Math.max(0, Math.min(1, value));
+  const items =
+    scene.id === "summary"
+      ? scene.items.map((_, i) => document.getElementById(`summary-${i}`) as HTMLElement)
+      : [];
   win.__busyRanges = [
     [0, 0.4],
-    [scene.duration - fadeOut, scene.duration],
+    ...(scene.id === "summary"
+      ? (timing?.beats.slice(1).map((beat): [number, number] => [beat.start, beat.start + 0.4]) ??
+        [])
+      : [[scene.duration - fadeOut, scene.duration] as [number, number]]),
   ];
   win.__setTime = async (time) => {
-    content.style.opacity = String(clamp(Math.min(time / 0.4, (scene.duration - time) / fadeOut)));
+    content.style.opacity = String(
+      clamp(
+        scene.id === "summary"
+          ? time / 0.4
+          : Math.min(time / 0.4, (scene.duration - time) / fadeOut),
+      ),
+    );
     white.style.opacity = String(clamp(1 - time / 0.4));
+    items.forEach((item, i) => {
+      item.style.opacity = String(clamp((time - (timing?.beats[i + 1].start ?? 0)) / 0.4));
+    });
   };
   win.__overflows = () => {
+    if (scene.id === "summary")
+      return [
+        ...(content.scrollHeight > 900 ? ["まとめが画面に収まりません"] : []),
+        ...items.flatMap((item, i) =>
+          item.scrollWidth > item.clientWidth ? [`summary[${i}]: 項目が1行に収まりません`] : [],
+        ),
+      ];
     return content.scrollHeight > 900 ? ["タイトルが画面に収まりません"] : [];
   };
   win.__setTime(0);
 }
-/** タイトルは中央の文を読むため、音声があっても字幕を重ねない。 */
-export function textSceneHtml(scene: TextScene): string {
+/** 自動の場面は画面の文を読むため字幕を重ねない。末尾の白フェードは動画のエンコードで行う。 */
+export function textSceneHtml(scene: TextScene, timing?: SceneTimeline): string {
   const data = JSON.stringify(scene).replace(/</g, "\\u003c");
+  const clock = JSON.stringify(timing ? { ...timing, start: 0 } : null).replace(/</g, "\\u003c");
+  const summary =
+    scene.id === "summary"
+      ? `<ol>${scene.items.map((item, i) => `<li id="summary-${i}"><span>${i + 1}</span>${escapeHtml(item)}</li>`).join("")}</ol>`
+      : "";
   return `<!doctype html><html lang="ja"><meta charset="utf-8"><style>${sceneFontCss}
   *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;color:#0E0E10;font-family:'Noto Sans JP',sans-serif;font-weight:500}
   body{display:flex;align-items:center;justify-content:center}#text-scene{width:1680px;text-align:center;overflow-wrap:anywhere;opacity:0}#text-scene header{font-size:32px;color:#5C5C66;margin-bottom:24px}#text-scene h1{font-size:80px;font-weight:700;line-height:1.4;margin:0}#accent{width:96px;height:6px;background:#E62F9A;margin:40px auto 0}#white{position:absolute;inset:0;background:white;pointer-events:none}
-  </style><main id="text-scene">${scene.header ? `<header>${escapeHtml(scene.header)}</header>` : ""}<h1>${escapeHtml(scene.title)}</h1><div id="accent"></div></main><div id="white"></div><script>(${textRuntime.toString()})(${data});</script></html>`;
+  .summary{align-self:flex-start;margin-top:150px}.summary h1{text-align:left}.summary #accent{margin:28px 0 60px}.summary ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:48px}.summary li{font-size:42px;line-height:1.6;text-align:left;white-space:nowrap;overflow-wrap:normal;opacity:0}.summary li span{display:inline-block;width:72px;color:#E62F9A}
+  </style><main id="text-scene"${scene.id === "summary" ? ' class="summary"' : ""}>${scene.header ? `<header>${escapeHtml(scene.header)}</header>` : ""}<h1>${escapeHtml(scene.title)}</h1><div id="accent"></div>${summary}</main><div id="white"></div><script>(${textRuntime.toString()})(${data},${clock});</script></html>`;
 }
 function runtime(data: RenderData, interpolate: typeof travelPoint) {
   const win = window as unknown as ScenePageWindow;

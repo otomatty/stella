@@ -9,6 +9,7 @@ import {
 } from "./scene-timeline.js";
 import type { Scene, ViewBeat } from "./video-storyboard.js";
 import { viewBusyRanges } from "./scene-view.js";
+import { sceneSfxCues } from "./scene-sfx.js";
 const scenes = [0, 1, 2].map(
   (_, i): Scene => ({
     id: String(i),
@@ -18,6 +19,43 @@ const scenes = [0, 1, 2].map(
     beats: [{ say: "文です。" }, { say: "次です。" }],
   }),
 );
+it.each([2, 3])("%s項目のまとめを最後に入れ、実測音声・間隔・余韻の後にフェードする", (count) => {
+  const summary = ["STELLAで読む", "条件で確かめる", "結果を比べる"].slice(0, count);
+  const speech = [1.013, 2.017, 3.013, 4.017].slice(0, count + 1);
+  const sequence = sceneVideoSequence(
+    scenes,
+    scenes.map(() => [1, 2]),
+    { title: "題", takeaway: "読まない", summary },
+    {},
+    { title: 1, summary: speech },
+    2,
+  );
+  const last = sequence.at(-1);
+  if (!last?.timing.fadeOut) throw new Error("まとめのフェードがありません");
+  expect(last.scene).toMatchObject({ kind: "text", id: "summary", items: summary });
+  expect(last.sourceIndex).toBe(-1);
+  expect(sequence.slice(0, -1).every((entry) => !entry.timing.fadeOut)).toBe(true);
+  expect(last.timing.start).toBeCloseTo(
+    sequence.slice(0, -1).reduce((n, entry) => n + entry.timing.duration, 0),
+  );
+  expect(last.timing.beats[0].start).toBe(0.6);
+  last.timing.beats.forEach((beat, i) => {
+    expect(beat.end - beat.start).toBeCloseTo(speech[i]);
+    if (i) expect(beat.start - last.timing.beats[i - 1].end).toBeCloseTo(1.6);
+  });
+  const end = last.timing.beats[count].end;
+  expect(last.timing.fadeOut.start - end).toBeGreaterThanOrEqual(1.4 - 1e-9);
+  expect(last.timing.fadeOut.start - end).toBeLessThan(1.4 + 1 / 30);
+  expect(last.timing.duration).toBeCloseTo(last.timing.fadeOut.start + 0.8);
+  expect(last.timing.duration * 30).toBeCloseTo(Math.round(last.timing.duration * 30));
+  expect(sceneSpeeches(last.scene, { STELLA: "ステラ" })).toEqual([
+    "まとめです。",
+    ...summary.map((s) => s.replace("STELLA", "ステラ")),
+  ]);
+  expect(sceneSfxCues(last.scene, last.timing)).toEqual(
+    sceneSfxCues(sequence[0].scene, sequence[0].timing),
+  );
+});
 it.each([1, 2] as const)(
   "schema %s の motion は図解と同じ場面時刻・タイトル・字幕になる",
   (schema) => {

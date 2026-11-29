@@ -149,7 +149,10 @@ export function MotionScene({
   const code = overlays
     .flatMap(({ dialog }) => dialog?.lines.flat().map(({ text }) => text) ?? [])
     .join("");
-  useSceneFonts(text + overlayText + code + (think ? "考える時間0123456789" : ""), code);
+  useSceneFonts(
+    text + overlayText + code + (think ? "考える時間0123456789" : ""),
+    motion.startsWith("local:") ? text + code : code,
+  );
 
   const { index, opacity, scale } = beatOverlayFrame(overlays, time, OVERLAY_FADE_SECONDS);
   const overlay = overlays[index];

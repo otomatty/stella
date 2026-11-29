@@ -252,7 +252,7 @@ it("web の browser を画像とハッシュに載せ、空の tab と vscode �
       JSON.stringify({ ...definition, browser: { tab: "", address: "local/index.html" } }),
     );
     expect(() => storyboardAssets(root, root, sb)).toThrow(
-      "クリップの browser が不正です: web/action",
+      "キャプチャの browser が不正です: web/action",
     );
     writeFileSync(json, JSON.stringify(definition));
     mkdirSync(join(root, "clips/vscode"), { recursive: true });
@@ -261,7 +261,7 @@ it("web の browser を画像とハッシュに載せ、空の tab と vscode �
       JSON.stringify({ ...definition, browser: { tab: "Code", address: "file" } }),
     );
     expect(() => storyboardAssets(root, root, sb)).toThrow(
-      "browser は web のクリップだけに書けます: vscode/tool",
+      "browser は vscode 以外の組に書けます: vscode/tool",
     );
   } finally {
     rmSync(root, { recursive: true, force: true });

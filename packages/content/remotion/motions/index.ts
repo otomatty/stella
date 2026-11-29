@@ -91,7 +91,10 @@ export type MotionProps = {
   duration: number;
 };
 
-export const motionComponents = {
+export const motionComponents: Record<
+  string,
+  { Component: ComponentType<MotionProps>; text: string }
+> = {
   "drill-folder": { Component: DrillFolder, text: drillFolderText },
   "drill-one-file": { Component: DrillOneFile, text: drillOneFileText },
   "drill-check-loop": { Component: DrillCheckLoop, text: drillCheckLoopText },

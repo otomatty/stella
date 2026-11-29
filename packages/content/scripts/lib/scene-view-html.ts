@@ -1,3 +1,4 @@
+import { viewChrome } from "../../src/view-chrome.js";
 import { WHITE_FADE_SECONDS } from "../../src/scene-overlays.js";
 import { viewTransition } from "../../src/scene-timeline.js";
 import {
@@ -16,6 +17,7 @@ function runtime(
   groups: typeof SHOT_GROUPS,
   transition: typeof viewTransition,
   whiteFadeSeconds: number,
+  chrome: typeof viewChrome,
 ) {
   const win = window as unknown as ScenePageWindow;
   const safe = (s: string) =>
@@ -29,7 +31,7 @@ function runtime(
   let overflows: string[] = [];
   win.__busyRanges = busy(data.timing);
   win.__setTime = async (time) => {
-    const f = frame(data, time, transition, groups),
+    const f = frame(data, time, transition, groups, chrome),
       b = f.box;
     const imageLayer = (
       id: string,
@@ -41,7 +43,7 @@ function runtime(
       dim = 0,
     ) => {
       const shot = !id.startsWith("art:");
-      const group = shot ? id.slice(5).split("/")[0] : undefined;
+      const group = chrome(id, data.images);
       const chromeHeight = groups[group ?? ""]?.chromeHeight ?? 0;
       const top = box.y - chromeHeight,
         height = box.h + chromeHeight;
@@ -159,5 +161,5 @@ export function viewHtml(input: SceneHtmlInput): string {
     .map((img) => `<img hidden src="${safe(img.url)}">`)
     .join(
       "",
-    )}<svg id="surface" viewBox="0 0 1920 1080"></svg><div id="white"></div><script>(${runtime.toString()})(${data}, ${viewFrame.toString()}, ${viewBusyRanges.toString()}, ${JSON.stringify(SHOT_GROUPS)}, ${viewTransition.toString()}, ${WHITE_FADE_SECONDS});</script></html>`;
+    )}<svg id="surface" viewBox="0 0 1920 1080"></svg><div id="white"></div><script>(${runtime.toString()})(${data}, ${viewFrame.toString()}, ${viewBusyRanges.toString()}, ${JSON.stringify(SHOT_GROUPS)}, ${viewTransition.toString()}, ${WHITE_FADE_SECONDS}, ${viewChrome.toString()});</script></html>`;
 }

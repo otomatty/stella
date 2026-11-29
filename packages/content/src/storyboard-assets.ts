@@ -1,3 +1,4 @@
+import { localMotionNames, localMotionSource, LOCAL_MOTION } from "./local-motions.js";
 import { createHash } from "node:crypto";
 import { existsSync, globSync, readFileSync, openSync, readSync, closeSync } from "node:fs";
 import { join } from "node:path";
@@ -51,9 +52,9 @@ export function videoContentHash(file: string, fresh = false): string {
   return value;
 }
 
-function clipBrowser(id: string, meta: Record<string, unknown>) {
+function captureBrowser(id: string, meta: Record<string, unknown>) {
   if (!Object.hasOwn(meta, "browser")) return undefined;
-  if (!id.startsWith("web/")) throw new Error(`browser は web のクリップだけに書けます: ${id}`);
+  if (id.startsWith("vscode/")) throw new Error(`browser は vscode 以外の組に書けます: ${id}`);
   const browser = meta.browser;
   if (
     !isRecord(browser) ||
@@ -66,7 +67,7 @@ function clipBrowser(id: string, meta: Record<string, unknown>) {
     browser.address.length > 70 ||
     /[\r\n]/.test(browser.address)
   )
-    throw new Error(`クリップの browser が不正です: ${id}`);
+    throw new Error(`キャプチャの browser が不正です: ${id}`);
   return { tab: browser.tab, address: browser.address };
 }
 
@@ -81,12 +82,22 @@ export function storyboardAssets(
     freshVideoHashes?: boolean;
   } = {},
 ) {
-  const context: StoryboardContext = { shots: {}, clips: {}, artFiles: new Set() };
+  const context: StoryboardContext = {
+    shots: {},
+    clips: {},
+    artFiles: new Set(),
+    localMotions: localMotionNames(topic),
+  };
   const images: Record<string, ViewImage> = {};
   const hashes: Record<string, string> = {};
   const sb = json as VideoStoryboard;
   const refs = new Set<string>();
   for (const scene of sb.scenes ?? []) {
+    if (scene.kind === "motion") {
+      const local = LOCAL_MOTION.exec(scene.motion);
+      if (local && context.localMotions?.has(local[1]) && !hashes[scene.motion])
+        hashes[scene.motion] = localMotionSource(root, topic, local[1]).hash;
+    }
     if (scene.kind === "view") {
       refs.add(scene.image);
       for (const b of scene.beats ?? []) {
@@ -140,7 +151,7 @@ export function storyboardAssets(
       if (options.allowMissingClips) continue;
       throw new Error(`クリップの動画がありません: ${id} (${meta.video})`);
     }
-    const browser = clipBrowser(id, meta as Record<string, unknown>);
+    const browser = captureBrowser(id, meta as Record<string, unknown>);
     const clip = meta as unknown as ClipInfo;
     if (browser) clip.browser = browser;
     if (context.clips) context.clips[id] = clip;
@@ -180,7 +191,11 @@ export function storyboardAssets(
       )
     )
       throw new Error(`ショットの領域が不正です: ${file}`);
-    const shot = meta as unknown as StoryboardContext["shots"][string];
+    const browser = captureBrowser(id, meta);
+    const shot = {
+      ...meta,
+      ...(browser ? { browser } : {}),
+    } as unknown as StoryboardContext["shots"][string];
     context.shots[id] = shot;
     if (refs.has(`shot:${id}`)) {
       images[`shot:${id}`] = { ...shot, url: pathToFileURL(png).href };

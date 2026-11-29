@@ -102,9 +102,17 @@ Python 3 と `pip install python-pptx pygments playwright` / `playwright install
 
 ### 教材動画 (生成と配信)
 
-**説明の優先順位**は実際の画面のキャプチャ → 概念図・イラストのアニメーションです (2026-11-20、オーナー決定)。書き方・考え方を教える動画はレッスン型 (schema 2) にし、動画 1 本で要点を 1 つだけ扱います。コードやテキストだけの場面は作らず、コードは概念図と並べます。詳しくは [VIDEO_GUIDE.md の「何を映すか」](VIDEO_GUIDE.md#何を映すか) と [「レッスン型の動画 (schema 2)」](VIDEO_GUIDE.md#レッスン型の動画-schema-2) を参照してください。読み上げ文は丁寧な説明にし、最初のイラストは動画ごとにその具体例が伝わる絵にします (2026-11-21、オーナー決定)。
+試験や実務で名前を覚えておく専門用語は、仕組みや実物を見せたあと、動画で初めて名前を出す文に `term` を付けます（`slides.md` の `introduces` を目安に、動画 1 本に 1〜2 個まで）。
 
-**新方式:** トピックに絵コンテ `video.json` を置くと、スライドを映さず、場面ごとのクリップをつないだ動画を作れます (`bun run --filter=@stella/content video:scenes`)。実際に画面を操作している動画 (`packages/content/clips/`) を主役にし、静止画 (`packages/content/shots/`) とイラスト (`assets/art/`) で補います。VS Code の操作は Windows の手元で撮ります。手引きは [docs/video-local-recording.md](../../docs/video-local-recording.md) にあります。書き方と素材の作り方は [VIDEO_GUIDE.md](VIDEO_GUIDE.md)。先に学習設計 (`brief`) を書き、読み上げ文は `video:polish` (既定は Gemini 4 Neon、考える量は `low`) で磨きます。ガイドの抜粋を送り、受け取った修正案と使用トークン数・料金の目安を報告します。`video.json` のあるトピックは、手動の `video:sync` が新方式で作ります。台帳に同じ内容ハッシュの動画があれば作らず、変わったトピックだけ作り直します。Gemini の音声は動画ごと、映像は場面ごとに `dist/video-cache` で使い回します。Gemini は動画 1 本を 1 回で読み、無音の位置で文ごとに切ります。読み上げを 1 文でも直すと音声を作り直し、全場面を描き直します。無ければ収録版 (`screen.*`)、次にスライド版 (`narration.json`) を使います。`video.json` のあるトピックは `video:check` で検査し、使わない `narration.json` は `narration:check` の検査から外します。新方式の字幕は `captions.vtt` に文ごとの読み上げ時刻で書き、プレイヤーが動画に重ねます。画面が暗い文には `<c.on-dark>` を付けます。動くイラストの場面 (`motion`) は Remotion と GSAP で描きます。`video:studio` で動きを確かめられます。以下は旧方式の説明です。
+schema 2 の各場面には、公開ページを自分で開いて写した引用か撮影素材を `sources` に書き、`video:verify-sources` で引用の存在と説明の根拠を確かめます ([根拠を引用する](VIDEO_GUIDE.md#根拠を引用する))。
+
+schema 2 の絵コンテは最上位の `summary` に、動画で見せたことを動画と同じ言葉で 2〜3 項目に分けて書き、最後の自動のまとめに使います（新しいこと・達成の宣言・`brief.goal` の写しは書きません）。
+
+ふだん使いのデスクトップアプリの窓は Windows の `video:capture` で撮り、公開前に写った情報を確かめます ([窓の撮影手順](VIDEO_GUIDE.md#デスクトップアプリの窓を撮る-videocapture))。
+
+動画 1 本のゴールをステージの `CURRICULUM.md` で決め、絵コンテの `brief.goal` に書きます。ゴールは作る側の目標で、画面や読み上げには出しません。冒頭のテーマは自動のタイトルで伝えます。schema 2 の構成と表現は、受講者とゴールに合わせて選びます。題材は実務の場面から選び、たとえ話は実物より分かりやすくなるときだけ使います (2026-11-28、オーナー決定)。詳しくは [VIDEO_GUIDE.md](VIDEO_GUIDE.md) を参照してください。読み上げ文は丁寧な説明にします。
+
+**新方式:** トピックに絵コンテ `video.json` を置くと、スライドを映さず、場面ごとのクリップをつないだ動画を作れます (`bun run --filter=@stella/content video:scenes`)。実際の画面 (`packages/content/clips/`・`packages/content/shots/`) やコード、ローカルの motion、文字とアイコンの図から、内容に合う見せ方を選びます。絵が要るときは、まずコードで描けないかを考えます。Gemini のイラスト (`video:art`・`assets/art/`・`art:`) は、コードで描くより細かい挿絵が要るときだけ使います。動画 1 本に 0 枚がふつうで、使っても 1〜2 枚を目安にします。VS Code の操作は Windows の手元で撮ります。手引きは [docs/video-local-recording.md](../../docs/video-local-recording.md) にあります。書き方と素材の作り方は [VIDEO_GUIDE.md](VIDEO_GUIDE.md)。先に学習設計 (`brief`) を書き、読み上げ文は `video:polish` (既定は Gemini 4 Neon、考える量は `low`) で磨きます。ガイドの抜粋を送り、受け取った修正案と使用トークン数・料金の目安を報告します。`video.json` のあるトピックは、手動の `video:sync` が新方式で作ります。台帳に同じ内容ハッシュの動画があれば作らず、変わったトピックだけ作り直します。Gemini の音声は動画ごと、映像は場面ごとに `dist/video-cache` で使い回します。Gemini は動画 1 本を 1 回で読み、無音の位置で文ごとに切ります。読み上げを 1 文でも直すと音声を作り直し、全場面を描き直します。無ければ収録版 (`screen.*`)、次にスライド版 (`narration.json`) を使います。`video.json` のあるトピックは `video:check` で検査し、使わない `narration.json` は `narration:check` の検査から外します。新方式の字幕は `captions.vtt` に文ごとの読み上げ時刻で書き、プレイヤーが動画に重ねます。画面が暗い文には `<c.on-dark>` を付けます。コードで書くアニメーション (`motion`) はトピックの `motions/<名前>.tsx` に置き、`local:<名前>` で指定します。Remotion のコマの関数を既定にし、複雑な順序は GSAP、多数の粒は Canvas 2D で描きます。実画面のキャプチャは `shots/claude/`・`shots/claude-code/`・`shots/claude-console/`、収録動画は `clips/<組>/` に置き、ブラウザーの枠は素材の `browser` で指定します。`video:studio` で動きを確かめられます。以下は旧方式の説明です。
 
 管理者はステージ詳細の構成タブとレッスン画面で、動画の状態 (公開中・前の版を公開中・未作成) と理由を確かめられます。
 

@@ -17,6 +17,8 @@ const sample = JSON.parse(
 const fresh = () => structuredClone(sample);
 const guide = readFileSync(new URL("../VIDEO_GUIDE.md", import.meta.url), "utf8");
 const guideHeadings = [
+  "## 何を映すか",
+  "## 動画を通して筋を通す",
   "## 書く順番",
   "## レッスン型の動画 (schema 2)",
   "## 読み上げ 1 文 (`beats`) のルール",
@@ -48,12 +50,56 @@ function rewrite(text: string, sb = fresh()) {
   return { sb, response, judgments: judgeRewrites(sb, response) };
 }
 describe("台本校正の要求", () => {
-  it("ガイドの抜粋は指定の3節と役割表を含み、表の後の説明・小見出し・効果音を除く", () => {
+  it("まとめも推敲・採否・反映・ハッシュの対象にし、重複への書き換えを拒む", () => {
+    const sb = fresh();
+    sb.schema = 2;
+    sb.summary = ["入力は同じでも出力は変わる", "結果を条件で確かめる"];
+    const request = buildPolishRequest(sb, "ガイド");
+    expect(JSON.parse(request.user).summary).toEqual(
+      sb.summary.map((say, i) => ({ id: `summary#${i + 1}`, say })),
+    );
+    expect(request.system).toContain("新しいことを足していないか");
+    const response = responseFor(sb);
+    response.lines = [
+      {
+        id: "summary#1",
+        verdict: "rewrite",
+        rewrite: "同じ入力でも出力は変わる",
+        kinds: ["wordy"],
+        reason: "短くします",
+      },
+    ];
+    expect(parsePolishResponse(response, sb).issues).toEqual([]);
+    const judgments = judgeRewrites(sb, response);
+    expect(judgments.find((line) => line.id === "summary#1")?.accepted).toBe(true);
+    const result = applyPolish(sb, judgments);
+    expect(result.summary).toEqual(["同じ入力でも出力は変わる", sb.summary[1]]);
+    expect(sb.summary[0]).toBe("入力は同じでも出力は変わる");
+    expect(sayHash(result)).not.toBe(sayHash(sb));
+    response.lines[0].rewrite = sb.summary[1];
+    expect(judgeRewrites(sb, response).find((line) => line.id === "summary#1")?.accepted).toBe(
+      false,
+    );
+  });
+  it("ガイドの抜粋は冒頭の方針・任意の役割・読み上げを含み、小見出し・効果音を除く", () => {
     const excerpt = excerptPolishGuide(guide);
     expect(excerpt.match(/^## .+$/gm)).toEqual(guideHeadings);
-    for (const text of ["`leaveOut`", "| `next` |", "声に出して読み"])
+    for (const text of [
+      "`leaveOut`",
+      "`role` は任意の目印",
+      "声に出して読み",
+      "ゴールは作る側の目標",
+      "CURRICULUM.md",
+      "max_tokens",
+      "問題は任意",
+      "同じリクエスト・値・ファイル名",
+      "画面の数値・コード・実際の画面のキャプチャ",
+      "同じ図に 1 つ足すだけなら",
+      "40 字",
+      "くだけた文末",
+    ])
       expect(excerpt).toContain(text);
-    for (const text of ["####", "### ", "効果音", "## 素材を作る", "9〜18 場面"])
+    for (const text of ["####", "### コードのダイアログ", "効果音", "## 素材を作る", "9〜18 場面"])
       expect(excerpt).not.toContain(text);
   });
   it.each(guideHeadings)("ガイドに %s が無ければエラーにする", (heading) => {
@@ -93,6 +139,8 @@ describe("台本校正の要求", () => {
       "意味を変えず",
       "40字",
       "ラベル",
+      "同じものを場面によって別の名前",
+      "画面のコード・数値と食い違う文",
     ])
       expect(request.system).toContain(term);
     const user = JSON.parse(request.user);

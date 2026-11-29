@@ -20,7 +20,7 @@ export type BeatOverlay = {
 );
 
 export type MotionSceneProps = MotionProps & {
-  motion: MotionId;
+  motion: MotionId | `local:${string}`;
   durationInFrames: number;
   fadeFromBackground: boolean;
   overlays: BeatOverlay[];
