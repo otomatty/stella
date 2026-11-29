@@ -16,8 +16,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { evaluateSkillMap } from "@stella/shared/skill-map/evaluate";
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 
+import { getDb } from "../db/client.js";
+import {
+  enrollments,
+  learnerFocus,
+  lessonProgress,
+  lessons,
+  profiles,
+  sections,
+  stageGrants,
+  stages,
+  tenants,
+} from "../db/schema.js";
 import type { Env } from "../env.js";
-import { ApiError, type Caller } from "../lib/authz.js";
+import { ApiError, getCaller, type Caller } from "../lib/authz.js";
 import {
   loadFocusCompletions,
   loadSkillMapSource,
@@ -31,6 +43,8 @@ import {
   loadStageContentSummaries,
   type StageContentSummary,
 } from "../lib/stage-content-summary.js";
+import { json, request } from "../testing/route-harness.js";
+import { sqliteD1 } from "../testing/sqlite-d1.js";
 import {
   skillMapRoute,
   type SkillMapStagePayload as StagePayload,
@@ -885,6 +899,131 @@ describe("GET /api/skill-map/mine", () => {
     expect(body.skill_map.next_stage_ids).toEqual(["id-b"]);
     expect(body.skill_map.cleared_count).toBe(1);
     expect(body.skill_map.active_stage_id).toBeNull();
+  });
+
+  describe("選んでいた現在地の続き", () => {
+    const origin = "devlab-ts-ch01";
+    const continuation = "devlab-ts-ch02";
+    const other = "html-css-basics";
+    const branch = "devlab-ts-branch";
+    const labStage = (id: string) => ({
+      id,
+      slug: id,
+      title: id,
+      category: "開発ラボG",
+      status: "published" as const,
+      audience: "granted" as const,
+    });
+
+    it.each([
+      { name: "未受講の続きは案内に出す", active: other, next: continuation },
+      { name: "受講済みの続きは現在地になる", enrolled: true, active: continuation, next: null },
+      { name: "未クリアなら選んだ現在地を保つ", uncleared: true, active: origin, next: null },
+      { name: "続きが二つなら案内に出さない", branched: true, active: other, next: null },
+      { name: "島を配信しない旧画面には案内を出さない", tiers: 6, active: other, next: null },
+    ])("$name", async ({ enrolled, uncleared, branched, tiers, active, next }) => {
+      const fixture = sqliteD1();
+      const bindings = { DB: fixture.binding } as Env;
+      const db = getDb(bindings);
+      try {
+        await db.batch([
+          db.insert(tenants).values({ id: "ses", name: "テスト" }),
+          db.insert(profiles).values({ id: CALLER.id, displayName: CALLER.name, role: "student" }),
+          db
+            .insert(stages)
+            .values([
+              labStage(origin),
+              { ...labStage(continuation), prerequisites: JSON.stringify([origin]) },
+              ...(branched
+                ? [{ ...labStage(branch), prerequisites: JSON.stringify([origin]) }]
+                : []),
+              { id: other, slug: other, title: "HTML/CSS 入門", status: "published" },
+            ]),
+          db.insert(stageGrants).values(
+            [origin, continuation, ...(branched ? [branch] : [])].map((stageId) => ({
+              stageId,
+              profileId: CALLER.id,
+            })),
+          ),
+          db
+            .insert(enrollments)
+            .values([
+              { userId: CALLER.id, stageId: origin, status: uncleared ? "active" : "completed" },
+              { userId: CALLER.id, stageId: other },
+              ...(enrolled ? [{ userId: CALLER.id, stageId: continuation }] : []),
+            ]),
+          db.insert(learnerFocus).values({ userId: CALLER.id, activeStageId: origin }),
+          db.insert(sections).values({ id: "unit-html", stageId: other, title: "単元" }),
+          db
+            .insert(lessons)
+            .values({ id: "lesson-html", sectionId: "unit-html", title: "レッスン", type: "text" }),
+          db.insert(lessonProgress).values({ userId: CALLER.id, lessonId: "lesson-html" }),
+        ]);
+        const actual = await vi.importActual<typeof import("../lib/skill-map-data.js")>(
+          "../lib/skill-map-data.js",
+        );
+        vi.mocked(getCaller).mockResolvedValueOnce({ caller: CALLER, db });
+        vi.mocked(loadSkillMapSource).mockImplementationOnce(actual.loadSkillMapSource);
+        const prepare = vi.spyOn(fixture.binding, "prepare");
+
+        const res = await request(app, bindings, `/api/skill-map/mine?tiers=${tiers ?? 7}`, {
+          token: "test",
+        });
+        expect(res.status).toBe(200);
+        expect(await json(res)).toMatchObject({
+          skill_map: {
+            active_stage_id: active,
+            active_stage_source: uncleared ? "chosen" : "derived",
+            continuation_stage_id: next,
+          },
+        });
+        const queries = prepare.mock.calls.map(([sql]) => sql);
+        expect(queries.some((sql) => /^\s*(insert|update|delete)\b/i.test(sql))).toBe(false);
+        expect(queries.some((sql) => sql.includes('from "lesson_progress"'))).toBe(
+          !enrolled && !uncleared,
+        );
+      } finally {
+        fixture.sqlite.close();
+      }
+    });
+
+    it("配信された候補でも最終状態が locked なら案内に出さない", async () => {
+      vi.mocked(loadSkillMapSource).mockResolvedValueOnce({
+        ...lineSource(),
+        continuationStageId: "id-c",
+      });
+      const res = await get("/api/skill-map/mine");
+      expect(res.status).toBe(200);
+      expect(await json(res)).toMatchObject({
+        skill_map: {
+          stages: expect.arrayContaining([
+            expect.objectContaining({ id: "id-c", state: "locked", visibility: "full" }),
+          ]),
+          continuation_stage_id: null,
+        },
+      });
+    });
+
+    it("開発者表示で配信された章でも最終視界が hidden なら案内に出さない", async () => {
+      const source = lineSource();
+      vi.mocked(wantsDevReveal).mockReturnValueOnce(true);
+      vi.mocked(loadSkillMapSource).mockResolvedValueOnce({
+        ...source,
+        stages: source.stages.map((stage) => ({ ...stage, category: "開発ラボG" })),
+        unlockedStageIds: new Set(["id-c"]),
+        continuationStageId: "id-c",
+      });
+      const res = await get("/api/skill-map/mine");
+      expect(res.status).toBe(200);
+      expect(await json(res)).toMatchObject({
+        skill_map: {
+          stages: expect.arrayContaining([
+            expect.objectContaining({ id: "id-c", state: "unlocked", visibility: "hidden" }),
+          ]),
+          continuation_stage_id: null,
+        },
+      });
+    });
   });
 
   it("受講登録の有無を霧の外の星にだけ載せる (霧には個人の割当を漏らさない)", async () => {

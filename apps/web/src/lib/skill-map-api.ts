@@ -115,8 +115,10 @@ export interface SkillMapMine extends Partial<UnguidedHomeFields> {
   discoveries?: DiscoveryNode[];
   next_stage_ids: string[];
   active_stage_id: string | null;
-  /** `chosen` = 受講者が選んだ / `derived` = 直近の進捗から導出。 */
+  /** `chosen` = 受講者が選んだ / `derived` = 選んだステージの続きや直近の進捗から導出。 */
   active_stage_source: "chosen" | "derived";
+  /** 選んだ現在地をクリアしたあとの未登録の続き。古い API では省略される。 */
+  continuation_stage_id?: string | null;
   cleared_count: number;
   /**
    * 受講登録が 1 つでもあるか (どの星かは伏せたまま)。
