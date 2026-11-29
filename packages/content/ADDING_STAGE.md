@@ -91,6 +91,8 @@ modules/<unit>/
 
 問題つきの課題には `README.md` を置きません (置くと検査で止まります)。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます (類題では使えません)。`references.json` の出典の対応先は従来どおり `tasks/<課題>/README.md` です。
 
+`problem-hints/<問題ID>.md` に、問題ごとの公開ヒントを Markdown で書けます。課題パネルの「この問題のヒント」で読め、開いても支援の記録に残りません。画像と OS 別ブロック (`:::os`) は使えず、類題には置けません。解放条件と閲覧記録がある課題全体のヒントは `hints.md` に書きます。
+
 - `submit`: `files`（相対glob）、`explanation`、`debuggingRecord`。自力・統合・確認は説明必須、修正は修正記録必須です。
 - `review`: `rules` に適用するコーディング規則 `{ id, required }`、`rubric` に課題固有の項目 `{ id, criterion, required }`、`escalateWhen` に人に回す追加条件 (`optional-unmet`・`major-finding`) を書きます。必須の項目は `rules` と `rubric` を合わせて1つ以上要ります。`criterion` は「関数名が戻り値の意味を表している」のようにコードを見て当否を決められる文にし、「1〜5で採点」のような尺度や問いにしません。
 

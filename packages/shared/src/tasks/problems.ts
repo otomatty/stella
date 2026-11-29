@@ -15,7 +15,10 @@ export interface TaskProblem {
   id: string;
   title: string;
   after?: string;
+  hint?: string;
 }
+
+const PROBLEM_HINT_MAX_LENGTH = 4000;
 
 export function isProblemId(value: string): boolean {
   return PROBLEM_ID_PATTERN.test(value);
@@ -79,8 +82,15 @@ export function readProblems(
     if (item.after !== undefined && !after) {
       errors.push(`${at}.after は空でないトピック ID で書いてください`);
     }
+    // 古い拡張の readProblems は未知の項目を捨てるので、hint に最低拡張版は設けない。
+    const hint = typeof item.hint === "string" ? item.hint.trim() : "";
+    if (item.hint !== undefined && (!hint || hint.length > PROBLEM_HINT_MAX_LENGTH)) {
+      errors.push(
+        `${at}.hint は空でない ${PROBLEM_HINT_MAX_LENGTH} 文字以内の文字列で書いてください`,
+      );
+    }
     if (isProblemId(id) && title.length > 0 && !problems.some((problem) => problem.id === id)) {
-      problems.push({ id, title, ...(after ? { after } : {}) });
+      problems.push({ id, title, ...(after ? { after } : {}), ...(hint ? { hint } : {}) });
     }
   }
   if (problems.some((problem) => problem.after) && problems.some((problem) => !problem.after)) {
@@ -245,6 +255,7 @@ export async function problemFingerprints(
 ): Promise<Record<string, string>> {
   if (!definition.problems?.length) return {};
   const plan = RUNNERS[definition.runner].plan;
+  // hint は実行に影響しないため、配布用の .stella/task.json と同様に指紋に含めない。
   const problems = definition.problems.map(({ id, title }) => {
     const paths = problemFiles(plan, id);
     if (!paths) throw new Error(`問題のファイル名が不正です: ${id}`);

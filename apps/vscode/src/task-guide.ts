@@ -18,7 +18,7 @@ import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks
 import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
 import { isRunResult } from "@stella/shared/tasks/submission";
 import type { OsName } from "@stella/shared/markdown/os-blocks";
-import { escapeHtml } from "./markdown-html.js";
+import { escapeHtml, markdownToHtml } from "./markdown-html.js";
 import { checkProgressHtml, type TaskCheckView } from "./task-check-progress-view.js";
 import { listFiles, matchEditableFiles, readFileInRoot } from "./runner/files.js";
 import {
@@ -742,6 +742,7 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
   const { root, manifest, problemResults, helpLabel } = input;
   const items = guideProblems(input);
   const now = problemNow(input, items);
+  const hint = manifest.problems?.find(({ id }) => id === now.current?.id)?.hint;
   const activeId = now.current?.id ?? (now.kind === "video" ? now.item.id : undefined);
   const refs = problemResults?.problems.find(({ id }) => id === activeId)?.refs;
   const help = helpLabel ? `${link("stella.showTaskHelp", [root], escapeHtml(helpLabel))} ・ ` : "";
@@ -752,6 +753,9 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
     checkProgressSlot(input.check),
     problemNowHtml(input, now),
     problemTestExamplesHtml(input, now),
+    hint
+      ? `<details class="problem-hint"><summary>この問題のヒント</summary>${markdownToHtml(hint)}</details>`
+      : "",
     input.releaseError ? `<p>${escapeHtml(input.releaseError)}</p>` : "",
     problemRefsHtml(refs),
     `<footer><p class="help">${help}${consultLink(root, now.current?.id)} ・ ${logLink()}</p>${problemRefsHtml(problemResults?.refs)}</footer>`,
@@ -916,6 +920,8 @@ export const GUIDE_CSS = `
     }
     .test-examples code, .test-example-types code { overflow-wrap: anywhere; }
     .test-example-types, .test-examples-more { margin: 0.25rem 0 0.6rem; }
+    .problem-hint { margin: 0.6rem 0; }
+    .problem-hint summary { cursor: pointer; font-weight: 600; }
     .problem-guide footer { border-top: 1px solid var(--vscode-panel-border); padding-top: 0.4rem; }
     .help { margin: 0.5rem 0 0.25rem; }
     .readme-title { margin-top: 1.5rem; }`;

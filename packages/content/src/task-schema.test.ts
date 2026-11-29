@@ -62,6 +62,13 @@ describe("課題の AI への相談", () => {
 });
 
 describe("問題つきの課題の定義", () => {
+  it.each([null, 123, ["ヒント"]])("文字列でない hint (%j) を拒む", (hint) => {
+    const [first, second] = problemTask().problems;
+    expect(() =>
+      parseTaskDefinition(problemTask({ problems: [{ ...first, hint }, second] }), {}),
+    ).toThrow(/problems\[0\]\.hint/);
+  });
+
   it("課題と問題で手がかりを書け、実行用 manifest からは外す", () => {
     const refs = ["1-2-3", "u01-let-const/l2-loops", "other:1-2-3", "other:u01-let-const/l2-loops"];
     const problems = problemTask().problems.map((problem) => ({ ...problem, refs }));
@@ -240,6 +247,64 @@ describe("問題つきの課題のファイル", () => {
   function build(root: string) {
     return buildContentManifest(join(root, "stages"));
   }
+
+  it("問題の公開ヒントは配布 manifest に入り、提出を引き継ぐ指紋は変わらない", async () => {
+    const root = place({});
+    const findTask = () => build(root).tasks.find((t) => t.definition.id === problemTask().id);
+    const before = findTask();
+    const dir = join(root, unit, "problem-hints");
+    mkdirSync(dir);
+    const hint = "**ヒント**\n\n`Math.floor` を使います。";
+    writeFileSync(join(dir, "q01-add-tax.md"), `\n${hint}\n`);
+    const after = findTask();
+    if (!before || !after) throw new Error("見本の課題がありません");
+    expect(after.bundle.manifest.problems).toEqual([
+      { ...before.bundle.manifest.problems?.[0], hint },
+      before.bundle.manifest.problems?.[1],
+    ]);
+    const manifestFile = after.bundle.files[".stella/task.json"];
+    expect(JSON.parse(Buffer.from(manifestFile, "base64").toString("utf8"))).toEqual(
+      after.bundle.manifest,
+    );
+    expect(after.bundle.files).toEqual({
+      ...before.bundle.files,
+      ".stella/task.json": manifestFile,
+    });
+    expect(after.bundle.contentHash).not.toBe(before.bundle.contentHash);
+    expect(after.privateFiles).toEqual(before.privateFiles);
+    expect(await problemFingerprints(after.bundle.manifest, after.bundle.files)).toEqual(
+      await problemFingerprints(before.bundle.manifest, before.bundle.files),
+    );
+  });
+
+  it.each([
+    ["unknown.md", "ヒント", /問題 ID と一致/],
+    ["q01-add-tax.txt", "ヒント", /問題 ID と一致/],
+    ["q01-add-tax.md/extra.md", "ヒント", /問題 ID と一致/],
+    ["q01-add-tax.md", " \n\t", /problems\[0\]\.hint/],
+    ["q01-add-tax.md", "字".repeat(4001), /problems\[0\]\.hint/],
+    ["q01-add-tax.md", "![図](https://example.com/figure.svg)", /画像は書けません/],
+    ["q01-add-tax.md", "![図]()", /画像は書けません/],
+    ["q01-add-tax.md", ":::os windows\nヒント\n:::", /:::os は書けません/],
+  ])("problem-hints/%s の不正なファイルや本文を拒む", (path, hint, error) => {
+    expect(() => build(place({ [`problem-hints/${path}`]: hint }))).toThrow(error);
+  });
+
+  it("問題の無い課題に problem-hints/ を置けない", () => {
+    const root = place({});
+    mkdirSync(join(root, unit, "../q01-first-page/problem-hints"));
+    expect(() => build(root)).toThrow(/問題つきの課題だけに置けます/);
+  });
+
+  it("類題に problem-hints/ を置けない", () => {
+    const root = place({
+      "private/variants/v01/problem-hints/q01-add-tax.md": "ヒント",
+      "private/variants/v01/task.json": JSON.stringify(
+        problemTask({ id: "dev-env-basics/u02-first-task/v01" }),
+      ),
+    });
+    expect(() => build(root)).toThrow(/類題には problem-hints\/ を置けません/);
+  });
 
   it("同じ単元と前の単元の手がかりを順番に解決し、配布物と指紋を保つ", async () => {
     const root = place({});

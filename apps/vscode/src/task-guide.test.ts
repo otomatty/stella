@@ -524,7 +524,7 @@ describe("buildTaskGuideHtml", () => {
     const manifest: TaskManifest = {
       ...staticManifest,
       runner: "ts-test",
-      problems: [{ id: "q01-add", title: "<足す>" }],
+      problems: [{ id: "q01-add", title: "<足す>", hint: "**ヒント**\n\n<script>危険</script>" }],
     };
     const item = { id: "q01-add", title: "<足す>", source: "src/<q01-add>.ts" };
     const input = guide({ manifest, problems: [{ ...item, status: "not-submitted" }] });
@@ -535,6 +535,10 @@ describe("buildTaskGuideHtml", () => {
       "<code>src/&lt;q01-add&gt;.ts</code></a> に書いて保存したら、確認して提出します。",
     );
     expect(html).not.toMatch(/<足す>|<q01-add>/);
+    expect(html).toContain('<details class="problem-hint"><summary>この問題のヒント</summary>');
+    expect(html).toContain("<strong>ヒント</strong>");
+    expect(html).toContain("&lt;script&gt;危険&lt;/script&gt;");
+    expect(html).not.toContain("<script>");
     expect(commandArgs(html, "stella.openTaskFile")).toEqual([[input.root, item.source]]);
 
     const completed = buildTaskGuideHtml(
@@ -543,6 +547,30 @@ describe("buildTaskGuideHtml", () => {
     expect(completed).toContain('<h2 class="now-title">全部の問題を提出しました</h2>');
     expect(completed).toContain('aria-label="1 問中 1 問を提出済み"');
     expect(completed).not.toMatch(/class="(?:button|current)"|command:stella.submitTask/);
+    expect(completed).not.toContain("この問題のヒント");
+  });
+
+  it("いまの問題にヒントが無ければほかの問題のヒントは表示しない", () => {
+    const manifest: TaskManifest = {
+      ...staticManifest,
+      runner: "ts-test",
+      problems: [
+        { id: "q01-add", title: "足す", hint: "足し算のヒント" },
+        { id: "q02-sub", title: "引く" },
+      ],
+    };
+    const html = buildTaskGuideHtml(
+      guide({
+        manifest,
+        problems: [
+          { id: "q01-add", title: "足す", source: "src/q01-add.ts", status: "submitted" },
+          { id: "q02-sub", title: "引く", source: "src/q02-sub.ts", status: "not-submitted" },
+        ],
+      }),
+    );
+    expect(html).toContain("問2 引く");
+    expect(html).not.toContain("この問題のヒント");
+    expect(html).not.toContain("足し算のヒント");
   });
 
   it("ヒントの無い種別では「レビューの結果」とだけ出す", () => {
@@ -618,7 +646,7 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
     problemSteps: true,
     problems: [
       { id: "q01", title: "最初の問題" },
-      { id: "q02", title: "次の問題" },
+      { id: "q02", title: "次の問題", hint: "次の問題のヒント" },
       { id: "q03", title: "その次の問題" },
       { id: "extra", title: "最後の応用問題" },
       { id: "more", title: "前の問題が必要" },
@@ -681,6 +709,8 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
   const waiting = buildTaskGuideHtml(shared);
   expect(waiting).toContain("動画『変数と定数』を見る");
   expect(waiting).toContain("問2『次の問題』がここに出ます");
+  expect(waiting).not.toContain("この問題のヒント");
+  expect(waiting).not.toContain("次の問題のヒント");
   expect(waiting).not.toContain("問2〜3・応用問題");
   expect(waiting).not.toContain("動画のあとに出る");
   expect(waiting).toContain("手がかり:");
