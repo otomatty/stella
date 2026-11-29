@@ -1,691 +1,240 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "入力と出力を同じ枠に数え、入力だけで超える場合と出力中に届く場合の違いを説明できる。",
-    "stuck": "送る文章だけが枠を使うと思い、作る出力やキャッシュした資料を数え忘れる。",
+    "goal": "指示・履歴・資料・出力が 1 つのコンテキストウィンドウを分け合うことを図で示し、収まらないときに何が起きるかを言える。",
+    "stuck": "送る文だけが枠を使うと思い、これまでの会話や、これから作る出力を数え忘れる。",
     "points": ["入力と出力は、合わせてコンテキストウィンドウに収めます。"],
     "leaveOut": [
-      "結果に効く情報の選び方とコンテキストの劣化",
-      "会話の圧縮とコンテキストの編集",
-      "モデルごとの上限値と出力上限の設定",
-      "停止理由の識別子の綴り",
-      "トークン数を数えるAPIの呼び出し方"
+      "キャッシュと枠の関係",
+      "考える過程 (thinking) の数え方",
+      "圧縮や要約で枠を空ける方法",
+      "入れすぎで精度が落ちること"
     ]
   },
-  "art": {
-    "conversation-notes": {
-      "prompt": "A thick stack of white conversation notes held by a blue binder clip, with alternating violet and blue tabs and two empty speech bubbles above the stack. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "document-case": {
-      "prompt": "An open light grey expanding document case with a blue clasp, shown from the front so its limited interior space and a few white sheets inside are clearly visible. The case is a physical stationery object. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "reply-draft": {
-      "prompt": "A white reply sheet with a violet fountain pen and a small rolled white draft beside it, representing a response still being written. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "rule-book": {
-      "prompt": "An open blue handbook with completely blank white pages and a violet ribbon bookmark, representing instructions used for the current request. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "attached-materials": {
-      "prompt": "A white document folder containing a white photograph of a blue bicycle and several blank white sheets with blue tabs, representing images and documents supplied with a conversation. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "tool-manual": {
-      "prompt": "A small blue wrench beside a white folded instruction leaflet and one blank white result slip, representing tool definitions and their returned results. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "used-books": {
-      "prompt": "Three worn books with blue, violet and light grey covers and white pages, beside a blank white appraisal slip and a magnifying glass, representing a secondhand book purchase inquiry. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "counting-beads": {
-      "prompt": "A small blue counting abacus with violet and light grey beads arranged on horizontal rods, representing counting the amount of material before sending it. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "opening": {
-      "cols": 5,
-      "rows": 1,
-      "zones": [
-        {
-          "id": "window",
-          "label": "入力と出力の枠",
-          "tone": "blue",
-          "cells": [1, 1, 5, 1]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "history",
-          "label": "長い会話",
-          "art": "conversation-notes",
-          "at": [1, 1]
-        },
-        {
-          "id": "material",
-          "label": "追加する資料",
-          "art": "attached-materials",
-          "at": [3, 1]
-        },
-        {
-          "id": "reply",
-          "label": "これからの出力",
-          "art": "reply-draft",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "case": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "case",
-          "label": "書類ケース",
-          "art": "document-case",
-          "at": [1, 1]
-        },
-        {
-          "id": "material",
-          "label": "読む資料",
-          "art": "attached-materials",
-          "at": [3, 1]
-        },
-        {
-          "id": "draft",
-          "label": "書く返事",
-          "art": "reply-draft",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "shared-window": {
-      "cols": 5,
-      "rows": 1,
-      "zones": [
-        {
-          "id": "window",
-          "label": "共通の枠",
-          "tone": "blue",
-          "cells": [1, 1, 5, 1]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "input",
-          "label": "入力",
-          "art": "conversation-notes",
-          "at": [1, 1]
-        },
-        {
-          "id": "output",
-          "label": "出力",
-          "art": "reply-draft",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "input-parts": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "system",
-          "label": "system",
-          "art": "rule-book",
-          "at": [1, 1]
-        },
-        {
-          "id": "messages",
-          "label": "全発言",
-          "art": "conversation-notes",
-          "at": [3, 1]
-        },
-        {
-          "id": "materials",
-          "label": "画像と文書",
-          "art": "attached-materials",
-          "at": [5, 1]
-        },
-        {
-          "id": "results",
-          "label": "ツールの結果",
-          "art": "tool-manual",
-          "at": [5, 2]
-        },
-        {
-          "id": "definitions",
-          "label": "ツールの定義",
-          "art": "tool-manual",
-          "at": [3, 2]
-        }
-      ]
-    },
-    "output-parts": {
-      "cols": 5,
-      "rows": 1,
-      "zones": [
-        {
-          "id": "window",
-          "label": "すべて枠に数える",
-          "tone": "blue",
-          "cells": [1, 1, 5, 1]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "thinking",
-          "label": "考える過程",
-          "art": "reply-draft",
-          "at": [1, 1]
-        },
-        {
-          "id": "response",
-          "label": "回答",
-          "art": "reply-draft",
-          "at": [3, 1]
-        },
-        {
-          "id": "cached",
-          "label": "キャッシュ",
-          "art": "rule-book",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "input-overflow": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "history",
-          "label": "会話の履歴",
-          "art": "conversation-notes",
-          "at": [1, 1]
-        },
-        {
-          "id": "materials",
-          "label": "追加の資料",
-          "art": "attached-materials",
-          "at": [3, 1]
-        },
-        {
-          "id": "error",
-          "label": "入力の超過",
-          "art": "document-case",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "output-overflow": {
-      "cols": 5,
-      "rows": 1,
-      "zones": [
-        {
-          "id": "window",
-          "label": "入力と出力の枠",
-          "tone": "blue",
-          "cells": [1, 1, 5, 1]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "input",
-          "label": "受け取った入力",
-          "art": "conversation-notes",
-          "at": [1, 1]
-        },
-        {
-          "id": "reply",
-          "label": "作成中の出力",
-          "art": "reply-draft",
-          "at": [3, 1]
-        },
-        {
-          "id": "stop",
-          "label": "枠に届いて停止",
-          "art": "document-case",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "book-quiz": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "books",
-          "label": "買い取りの相談",
-          "art": "used-books",
-          "at": [1, 1]
-        },
-        {
-          "id": "cached",
-          "label": "保存済みの基準",
-          "art": "rule-book",
-          "at": [3, 1]
-        },
-        {
-          "id": "reply",
-          "label": "作る返事",
-          "art": "reply-draft",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "book-reason": {
-      "cols": 5,
-      "rows": 1,
-      "zones": [
-        {
-          "id": "window",
-          "label": "合わせて同じ枠",
-          "tone": "blue",
-          "cells": [1, 1, 5, 1]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "cached",
-          "label": "保存済みの基準",
-          "art": "rule-book",
-          "at": [1, 1]
-        },
-        {
-          "id": "question",
-          "label": "本の状態と質問",
-          "art": "used-books",
-          "at": [3, 1]
-        },
-        {
-          "id": "reply",
-          "label": "作る返事",
-          "art": "reply-draft",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "before-send": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "history",
-          "label": "長い会話",
-          "art": "conversation-notes",
-          "at": [1, 1]
-        },
-        {
-          "id": "counter",
-          "label": "送る前に数える",
-          "art": "counting-beads",
-          "at": [3, 1]
-        },
-        {
-          "id": "output",
-          "label": "出力の余地",
-          "art": "reply-draft",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "入力と出力は、同じコンテキストウィンドウを分け合う",
+    "会話が続くと、前のやり取りが積み重なる",
+    "入力だけで超えるとエラー、出力の途中で届くと止まる"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "資料を足す前に",
-      "board": "opening",
-      "beats": [
+      "id": "window",
+      "kind": "motion",
+      "motion": "local:window",
+      "title": "1 つの枠を分け合う",
+      "sources": [
         {
-          "say": "長く続いた会話に、資料を足して送る場面です。",
-          "show": ["history"]
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "refers to all the text a language model can reference when generating a response, including the response itself."
         },
         {
-          "say": "これまでのやり取りに、新しい資料が加わります。",
-          "show": ["material"]
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Everything in the request counts toward the context window: the system prompt, every message in messages (including tool results, images, and documents), and your tool definitions."
         },
         {
-          "say": "このあと作る回答の量も、忘れずに考えましょう。",
-          "show": ["reply"]
-        },
-        {
-          "say": "入力と出力は、合わせてコンテキストウィンドウに収めます。",
-          "show": ["window"],
-          "pulse": ["window"]
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "The context window (up to 1M tokens, depending on the model) holds the conversation history plus the new output Claude generates."
         }
-      ]
-    },
-    {
-      "id": "case-example",
-      "kind": "board",
-      "role": "example",
-      "title": "ケースの空きを考える",
-      "board": "case",
+      ],
       "beats": [
         {
-          "say": "書類ケースに、作業中の紙をまとめるとしましょう。",
-          "show": ["case"]
+          "say": "注文の問い合わせに、Claude が返信を書く場面です。"
         },
         {
-          "say": "まず入れるのは、返事を書くために読む資料です。",
-          "show": ["material"]
+          "say": "Claude に渡すのは、問い合わせの文だけではありません。"
         },
         {
-          "say": "書きかけの返事も、同じケースに入れます。",
-          "show": ["draft"]
+          "say": "店の決まりを書いた指示、これまでの会話、注文の記録などの資料も渡します。"
         },
         {
-          "say": "資料でいっぱいなら、返事の紙を足す余地がありません。",
-          "pulse": ["case"],
-          "mark": [
-            {
-              "on": "draft",
-              "kind": "cross"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "shared-window",
-      "kind": "board",
-      "role": "syntax",
-      "title": "入力と出力の共通の枠",
-      "board": "shared-window",
-      "beats": [
+          "say": "これから書く返信も、同じ枠の中に入ります。"
+        },
         {
-          "say": "送る側が渡す情報を、ここでは入力と呼びます。",
+          "say": "返信を作るときに Claude が見られる文章の全体です。"
+        },
+        {
+          "say": "これを、コンテキストウィンドウと呼びます。",
           "term": {
-            "text": "入力",
-            "ruby": "にゅうりょく",
-            "note": "今回のリクエストで渡す情報"
-          }
-        },
-        {
-          "say": "会話の履歴や資料は、入力の側です。",
-          "show": ["input"]
-        },
-        {
-          "say": "その回に作るものを、出力と呼びます。",
-          "term": {
-            "text": "出力",
-            "ruby": "しゅつりょく",
-            "note": "その回に作るもの"
+            "text": "コンテキストウィンドウ",
+            "note": "出力も含む、見られる全体"
           },
-          "show": ["output"]
+          "pause": 1
         },
         {
-          "say": "入力と出力を数える枠が、コンテキストウィンドウです。",
-          "term": {
-            "text": "共通の枠",
-            "ruby": "きょうつうのわく",
-            "note": "コンテキストウィンドウ"
-          },
-          "show": ["window"]
+          "say": "量は、トークンという単位で数えます。"
         },
         {
-          "say": "この囲み全体で、扱うトークンの量を考えましょう。",
-          "pulse": ["window"]
+          "say": "枠の大きさはモデルによって違い、最大で 100 万トークンです。"
         }
       ]
     },
     {
-      "id": "count-input",
-      "kind": "board",
-      "role": "syntax",
-      "title": "入力に数えるもの",
-      "board": "input-parts",
+      "id": "grows",
+      "kind": "motion",
+      "motion": "local:grows",
+      "title": "会話が続くと積み重なる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "As the conversation advances through turns, each user message and assistant response accumulates within the context window, and previous turns are preserved completely."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Contains all previous conversation history plus the current user message"
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Generates a text response that becomes part of the input for the next turn"
+        }
+      ],
       "beats": [
         {
-          "say": "system の指示も、入力の量に数えます。",
-          "speech": "システムの指示も、入力の量に数えます。",
-          "show": ["system"]
+          "say": "1 回目は、指示と問い合わせを送り、返信が返ります。"
         },
         {
-          "say": "messages のすべての発言も対象です。",
-          "speech": "メッセージズのすべての発言も対象です。",
-          "show": ["messages"]
+          "say": "2 回目は、1 回目のやり取りをすべて含めて送ります。"
         },
         {
-          "say": "発言に含めた画像や文書も、枠を使います。",
-          "show": ["materials"]
+          "say": "3 回目は、さらにそれまでの全部が加わります。"
         },
         {
-          "say": "ツールから返った結果も、枠から外れません。",
-          "show": ["results"]
+          "say": "前のやり取りは、消えずに積み重なっていきます。"
         },
         {
-          "say": "ツールの定義も、忘れずに数えましょう。",
-          "show": ["definitions"]
+          "say": "会話が続くほど、新しく使える空きは減っていきます。"
         }
       ]
     },
     {
-      "id": "count-output",
-      "kind": "board",
-      "role": "syntax",
-      "title": "出力とキャッシュも数える",
-      "board": "output-parts",
-      "beats": [
+      "id": "overflow",
+      "kind": "motion",
+      "motion": "local:overflow",
+      "title": "枠を超えたとき",
+      "sources": [
         {
-          "say": "その回の出力には、考える過程も含みます。",
-          "show": ["thinking", "window"]
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If the input alone already exceeds the model’s context window, the API returns a 400 invalid_request_error (“prompt is too long”) on every model."
         },
         {
-          "say": "利用者が読む回答も、もちろん同じ枠の中です。",
-          "show": ["response"]
-        },
-        {
-          "say": "キャッシュで読み込んだ前半も、枠を使います。",
-          "show": ["cached"]
-        },
-        {
-          "say": "料金が変わっても、枠からは外れません。",
-          "pulse": ["cached"],
-          "mark": [
-            {
-              "on": "cached",
-              "kind": "check"
-            }
-          ]
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If generation then reaches the context window limit, it stops with stop_reason: \"model_context_window_exceeded\"."
         }
-      ]
-    },
-    {
-      "id": "input-too-long",
-      "kind": "board",
-      "role": "apply",
-      "title": "入力だけで超えた場合",
-      "board": "input-overflow",
+      ],
       "beats": [
         {
-          "say": "最初の例では、会話の履歴が積み重なっていました。",
-          "show": ["history"]
+          "say": "枠に収まらないときに起きることは、2 通りあります。"
         },
         {
-          "say": "そこへ資料を加えると、入力だけで枠を超えます。",
-          "show": ["materials"]
+          "say": "入力だけで枠を超えると、エラーが返ります。"
         },
         {
-          "say": "この場合、返るのは400のエラーです。",
-          "speech": "この場合、返るのは四百のエラーです。",
-          "show": ["error"],
-          "tag": {
-            "error": "400エラー"
-          }
+          "say": "このとき、返信は作られません。"
         },
         {
-          "say": "エラーの文を見ると、入力が長すぎると分かります。",
-          "pulse": ["error"],
-          "mark": [
-            {
-              "on": "error",
-              "kind": "cross"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "output-reaches-limit",
-      "kind": "board",
-      "role": "apply",
-      "title": "出力の途中で届いた場合",
-      "board": "output-overflow",
-      "beats": [
-        {
-          "say": "今度は、入力が枠の中に収まった場合です。",
-          "show": ["window", "input"]
+          "say": "入力は収まっても、返信を書いている途中で枠に届くことがあります。"
         },
         {
-          "say": "回答を作るにつれて、出力も同じ枠を使います。",
-          "show": ["reply"]
-        },
-        {
-          "say": "出力の途中で枠に届くと、それ以上は続きません。",
-          "show": ["stop"],
-          "mark": [
-            {
-              "on": "stop",
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "この場合の停止理由は、枠を超えたことを示す値です。",
-          "pulse": ["stop"]
-        }
-      ]
-    },
-    {
-      "id": "book-quiz",
-      "kind": "board",
-      "role": "quiz",
-      "title": "何を枠に数えるか",
-      "board": "book-quiz",
-      "think": 8,
-      "beats": [
-        {
-          "say": "古本の買い取りについて、返事を作る場面です。",
-          "show": ["books"]
-        },
-        {
-          "say": "店の買い取り基準は、キャッシュから読み込みます。",
-          "show": ["cached"]
-        },
-        {
-          "say": "利用者は、本の状態と質問を新しく送りました。",
-          "tag": {
-            "books": "状態と質問"
-          },
-          "pulse": ["books"]
-        },
-        {
-          "say": "これから作る返事も、長くなりそうです。",
-          "show": ["reply"],
-          "pulse": []
-        },
-        {
-          "say": "枠に数えるのは、新しい質問だけでよいでしょうか。",
-          "mark": [
-            {
-              "on": "books",
-              "kind": "question"
-            },
-            {
-              "on": "cached",
-              "kind": "question"
-            },
-            {
-              "on": "reply",
-              "kind": "question"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "book-answer",
-      "kind": "board",
-      "role": "answer",
-      "title": "質問だけでは足りない",
-      "board": "book-quiz",
-      "beats": [
-        {
-          "say": "いいえ、基準や本の状態と質問、作る返事を数えます。",
-          "mark": [
-            {
-              "on": "books",
-              "kind": "check"
-            },
-            {
-              "on": "cached",
-              "kind": "check"
-            },
-            {
-              "on": "reply",
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "この図の三つとも、同じ枠に入るものです。",
-          "pulse": ["books", "cached", "reply"]
-        }
-      ]
-    },
-    {
-      "id": "book-explain",
-      "kind": "board",
-      "role": "explain",
-      "title": "保存済みでも枠を使う",
-      "board": "book-reason",
-      "beats": [
-        {
-          "say": "キャッシュした基準も、今回読む資料です。",
-          "show": ["cached", "window"]
-        },
-        {
-          "say": "新しく送る本の状態と質問も、入力として数えます。",
-          "show": ["question"]
-        },
-        {
-          "say": "返事を書くための出力も、枠の外ではありません。",
-          "show": ["reply"]
-        },
-        {
-          "say": "どれかを数え忘れると、必要な量を少なく見積もってしまいます。",
-          "pulse": ["window"]
+          "say": "このときは、返信がそこで止まります。"
         }
       ]
     },
     {
       "id": "before-send",
-      "kind": "board",
-      "role": "usage",
-      "title": "送る前に量を確かめる",
-      "board": "before-send",
+      "kind": "motion",
+      "motion": "local:before-send",
+      "title": "送る前に確かめる",
+      "sources": [
+        {
+          "ref": "SRC-claude-academy-working-memory-20261129",
+          "quote": "サイレントな切り捨てが失敗モードであり、常に警告があるとは限りません。"
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "Chat interfaces such as claude.ai can also manage the context window on a rolling “first in, first out” basis."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "To stay within context window limits, use the token counting API to estimate token usage before sending messages to Claude."
+        }
+      ],
       "beats": [
         {
-          "say": "会話を続けて資料を足すときに、この考え方を使います。",
-          "show": ["history"]
+          "say": "チャットの画面では、古いやり取りが自動で外れることがあります。"
         },
         {
-          "say": "送る前に、トークン数を数えるAPIで調べましょう。",
-          "speech": "送る前に、トークン数を数えるエーピーアイで調べましょう。",
-          "show": ["counter"]
+          "say": "警告が出るとは限りません。"
         },
         {
-          "say": "確かめたいのは、入力と出力が合わせて収まるかです。",
-          "show": ["output"]
+          "say": "API を使うアプリでは、送る前にトークンを数えます。"
         },
         {
-          "say": "入力の量を確かめ、出力に使う余地も見ておきましょう。",
-          "pulse": ["counter", "output"]
+          "say": "枠を超えそうなら、送る内容を減らしてから送ります。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "次にすること",
+      "role": "quiz",
+      "think": 6,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If the input alone already exceeds the model’s context window, the API returns a 400 invalid_request_error (“prompt is too long”) on every model."
+        },
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "On Claude 4.5 models and newer, if input tokens plus max_tokens exceeds the context window size, the API accepts the request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートで、長く続いた会話に配送規約の PDF を足して送りました。"
+        },
+        {
+          "say": "すると、prompt is too long のエラーが返りました。"
+        },
+        {
+          "say": "次にすることとして、適切なのはどれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:quiz-answer",
+      "title": "入力を減らす",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "If the input alone already exceeds the model’s context window, the API returns a 400 invalid_request_error (“prompt is too long”) on every model."
+        },
+        {
+          "ref": "SRC-claude-docs-context-overflow-20261031",
+          "quote": "On Claude 4.5 models and newer, if input tokens plus max_tokens exceeds the context window size, the API accepts the request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは C です。"
+        },
+        {
+          "say": "このエラーは、入力だけで枠を超えたときに返ります。"
+        },
+        {
+          "say": "A は出力の上限を変えるだけなので、入力は減りません。"
+        },
+        {
+          "say": "B は同じ入力なので、同じエラーになります。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "6293e482e509128c94134fe78eb9618bffe09545a54ec6cfbde1b5953949ed45"
+    "sayHash": "3b2a0e54c82391b71a566f1de17ae485e851aa3b19b2db8e4b52f7fec7254fb4"
   }
 }
