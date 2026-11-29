@@ -312,6 +312,150 @@
       "checkedAt": "2026-11-29T10:36:06.175Z",
       "method": "browser",
       "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "639577d50f97bd04c5fbddfbfc093ae8331e252ab26c559af2435e2d8bc14610",
+      "checkedAt": "2026-11-29T13:20:59.770Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "66132595fcd551edb8dc09d2bb77d3c370f911831415a989d2f85fc06f01a08c",
+      "checkedAt": "2026-11-29T13:20:59.771Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "d012eef973048641ca7faa0571cdea456412ce3fad745bdc2ff817563c39be89",
+      "checkedAt": "2026-11-29T13:33:31.323Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "9c66626bec9bcb550782486469f3fb1939b76bca56c99b5dedc153dc7de784c5",
+      "checkedAt": "2026-11-29T13:33:31.323Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "caa781931746b1e15b866770961c54499cc410d8081713d1f0cf3834741f68f8",
+      "checkedAt": "2026-11-29T13:43:07.499Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "7f99ad601f821df5bde4f4160582ca6ebab38db182792c8e0a4f879b594438d3",
+      "checkedAt": "2026-11-29T13:43:07.500Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "caa4eb30b1bf4a330511d4ff17adc8d4d862dfed66d2aa0bea473f7d4927c4f3",
+      "checkedAt": "2026-11-29T13:43:07.500Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "a3ad2cf68bde97761f68839bfb6a4a0ec092b25a3e25f9eb4b20fb332f329213",
+      "checkedAt": "2026-11-29T13:43:07.501Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "4c25648d27004be095341be60d57c7210f02b9664a47cc6463bd0d3f269c9464",
+      "checkedAt": "2026-11-29T13:43:07.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "87373b03e13b4b06f393ec22fdf166e3a9a51e5dc30154debe4bf3ea685a58f9",
+      "checkedAt": "2026-11-29T13:43:07.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-ts-sdk-20261031",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+      "quoteHash": "533b602c85f12ff610e32527c995cb129282a01bbc02eb7e1440a7583c87e82f",
+      "checkedAt": "2026-11-29T13:43:07.503Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "c8f595063ca980bf6ff15dd493c35b509e2ac47aa1fc4490a67c68046a6fc7cd",
+      "checkedAt": "2026-11-29T13:43:07.526Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "7d7784cdaf0676dd6bae2a98f103c90d118357554bc9bf3dca2edb714c3ccadb",
+      "checkedAt": "2026-11-29T13:43:07.527Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "d025e755e0b3b12e5618a90f2812d9f2f06b21977dbd39bddaefb60372c43794",
+      "checkedAt": "2026-11-29T13:43:07.528Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "094d7a8641ec4a497a9564f8a5c5a3d01fe9369030ade929921a4afda073832f",
+      "checkedAt": "2026-11-29T13:43:07.528Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "1b8e336fad9e30c0726a8469f8af802ce69dbc55f79e40ae5cf0d11cebb970c4",
+      "checkedAt": "2026-11-29T13:43:07.529Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "a2c3f2774ecaa5307a271bfc2c14656cf8d3260c0f6fc52ccde2bcb7db9c15d2",
+      "checkedAt": "2026-11-29T13:43:07.529Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "682cd0e84e45db0d5fba805f227d684156767838d8b24c5fcb2e768640df10bf",
+      "checkedAt": "2026-11-29T13:43:07.529Z",
+      "method": "browser",
+      "result": "found"
     }
   ],
   "scenes": [
@@ -491,6 +635,78 @@
       "scene": "answer",
       "contentHash": "07ca1d3ff09cb44227587f278d61759591012882576bbf8cfd40a0ffd5a5d1c7",
       "checkedAt": "2026-11-29T10:36:59.284Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "two-ways",
+      "contentHash": "eae34fea2e31a5142486ffcaa877fbbb7a9bca68e2bf5c26b8d141c549907d4c",
+      "checkedAt": "2026-11-29T13:39:26.547Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "same-request",
+      "contentHash": "84aec02714e84b0be54852f72c16ad162fd60d8eb9d5cf6f15c4dfb437820756",
+      "checkedAt": "2026-11-29T13:39:33.527Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "headers",
+      "contentHash": "b3156058e0fd349eb31d314e7f0a5c858dff9d0eb9923bf431e93d8d14c85b4e",
+      "checkedAt": "2026-11-29T13:39:46.270Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "retry",
+      "contentHash": "cc96c551f743fc9ca0dcf6c7e5ce4dab95328a96dc6e6641dfc3d4d12c91b802",
+      "checkedAt": "2026-11-29T13:39:56.294Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "http-retry",
+      "contentHash": "026876275ba3f54ee8e102473290ac4ea6b83b57516c1be797b0174f2446d00b",
+      "checkedAt": "2026-11-29T13:40:04.439Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "quiz",
+      "contentHash": "bbb1853206abb9d8d33195e8a975a6f876341dc290a94f93cf53db3d4daba000",
+      "checkedAt": "2026-11-29T13:40:22.106Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "answer",
+      "contentHash": "7c5cbcc063ae57cb5b01cd64d3cbb9d5044e6d1eb6aef877c16fff14251d1f88",
+      "checkedAt": "2026-11-29T13:40:28.188Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t3-official-sdk/video.json",
+      "scene": "types",
+      "contentHash": "abed3c0389a361687c201be63c8c24d5f777c714fcabaafe3cc0339b6feeedda",
+      "checkedAt": "2026-11-29T13:43:07.642Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
