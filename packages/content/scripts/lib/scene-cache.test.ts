@@ -10,9 +10,10 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { BoardScene, BoardState } from "../../src/video-storyboard.js";
+import { storyboardStates, type BoardScene, type BoardState } from "../../src/video-storyboard.js";
 import { SCENE_PACING, sceneSpeeches, sceneVideoSequence } from "../../src/scene-timeline.js";
 import { describe, expect, it } from "vitest";
+import { sceneHtml } from "./scene-html.js";
 import {
   beginVideoCacheRun,
   pruneVideoCache,
@@ -44,6 +45,23 @@ const plan = (): SceneCacheInput<BoardScene, BoardState> => ({
 describe("場面キャッシュ", () => {
   it("sources の追加・修正は場面と動画のキャッシュを変えない", () => {
     const input = plan();
+    const storyboard = {
+      schema: 2 as const,
+      brief: { goal: "目標", stuck: "迷い", points: [], leaveOut: [] },
+      boards: { main: input.board },
+      scenes: [input.scene],
+    };
+    const html = () =>
+      sceneHtml({
+        board: input.board,
+        scene: input.scene,
+        timing: input.timing,
+        index: 0,
+        total: 1,
+        state: storyboardStates(storyboard)[0],
+      });
+    input.html = html();
+    const originalHtml = input.html;
     const original = sceneCacheHash(input);
     const sourceInput = {
       version: 1,
@@ -53,17 +71,17 @@ describe("場面キャッシュ", () => {
       voice: "fake",
       assets: {},
       code: {},
-      storyboard: {
-        schema: 2 as const,
-        brief: { goal: "目標", stuck: "迷い", points: [], leaveOut: [] },
-        scenes: [input.scene],
-      },
+      storyboard,
     };
     const videoHash = sceneVideoSourceHash(sourceInput);
     input.scene.sources = [{ ref: "SRC-test", quote: "引用の追加" }];
+    input.html = html();
+    expect(input.html).toBe(originalHtml);
     expect(sceneCacheHash(input)).toBe(original);
     expect(sceneVideoSourceHash(sourceInput)).toBe(videoHash);
     input.scene.sources = [{ capture: "shot:claude/test" }];
+    input.html = html();
+    expect(input.html).toBe(originalHtml);
     expect(sceneCacheHash(input)).toBe(original);
     expect(sceneVideoSourceHash(sourceInput)).toBe(videoHash);
   });

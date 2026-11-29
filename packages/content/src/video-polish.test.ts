@@ -50,6 +50,46 @@ function rewrite(text: string, sb = fresh()) {
   return { sb, response, judgments: judgeRewrites(sb, response) };
 }
 describe("台本校正の要求", () => {
+  it("採用したまとめ案と同じ文になる次の案は、前後の空白を除いて拒む", () => {
+    const sb = fresh();
+    sb.schema = 2;
+    sb.summary = ["入力は同じでも出力は変わる", "結果を条件で確かめる"];
+    const response = responseFor(sb);
+    response.lines = ["同じ入力でも出力は変わる", " 同じ入力でも出力は変わる "].map((text, i) => ({
+      id: `summary#${i + 1}`,
+      verdict: "rewrite",
+      rewrite: text,
+      kinds: ["wordy"],
+      reason: "短くします",
+    }));
+    const judgments = judgeRewrites(sb, response);
+    expect(judgments.find((j) => j.id === "summary#1")?.accepted).toBe(true);
+    expect(judgments.find((j) => j.id === "summary#2")).toMatchObject({
+      accepted: false,
+      rejection: expect.stringContaining("同じ文"),
+    });
+    expect(applyPolish(sb, judgments).summary).toEqual([response.lines[0].rewrite, sb.summary[1]]);
+    expect(sb.summary).toEqual(["入力は同じでも出力は変わる", "結果を条件で確かめる"]);
+  });
+
+  it("不採用のまとめ案は次の案の検証に混ぜない", () => {
+    const sb = fresh();
+    sb.schema = 2;
+    sb.summary = ["入力を確かめる", "結果を確かめる"];
+    const response = responseFor(sb);
+    response.lines = ["結果を確かめる", "入力を確かめる"].map((text, i) => ({
+      id: `summary#${i + 1}`,
+      verdict: "rewrite",
+      rewrite: text,
+      kinds: [],
+      reason: "直します",
+    }));
+    expect(
+      judgeRewrites(sb, response)
+        .filter((j) => j.id.startsWith("summary#"))
+        .every((j) => !j.accepted),
+    ).toBe(true);
+  });
   it("まとめも推敲・採否・反映・ハッシュの対象にし、重複への書き換えを拒む", () => {
     const sb = fresh();
     sb.schema = 2;

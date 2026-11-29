@@ -23,6 +23,40 @@ function inside(root: string, file: string): boolean {
   return path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path);
 }
 
+/** from 単体は調べず、import/export の節か import()/require() の引数だけを読む。 */
+function moduleSpecifiers(code: string[]): string[] {
+  const result: string[] = [];
+  for (let i = 0; i < code.length; i++) {
+    const token = code[i];
+    if (code[i - 1] === ".") continue;
+    let j = i + 1;
+    if ((token === "import" || token === "require") && code[j] === "(") {
+      if ([")", ","].includes(code[j + 2])) result.push(code[j + 1]);
+      continue;
+    }
+    if (token !== "import" && token !== "export") continue;
+    if (token === "import" && /^["']/.test(code[j] ?? "")) {
+      result.push(code[j]);
+      continue;
+    }
+    if (code[j] === "type" && code[j + 1] !== "from") j++;
+    // default import の名前と、任意の named/namespace import。
+    if (token === "import" && /^[a-zA-Z_$][\w$]*$/.test(code[j] ?? "")) {
+      j++;
+      if (code[j] === ",") j++;
+    }
+    if (code[j] === "{") {
+      while (j < code.length && code[j] !== "}") j++;
+      j++;
+    } else if (code[j] === "*") {
+      j++;
+      if (code[j] === "as") j += 2;
+    }
+    if (code[j] === "from" && /^["']/.test(code[j + 1] ?? "")) result.push(code[j + 1]);
+  }
+  return result;
+}
+
 /** 相対 import / re-export をたどる。コメント内の import は依存にしない。 */
 export function localMotionSource(root: string, topic: string, name: string) {
   if (!MOTION_NAME.test(name)) throw new Error(`不正なローカル motion: ${name}`);
@@ -32,7 +66,7 @@ export function localMotionSource(root: string, topic: string, name: string) {
     if (files.has(file)) return;
     const bytes = readFileSync(file);
     files.set(file, bytes);
-    if (!/\.tsx?$/.test(file)) return;
+    if (!/\.[cm]?[jt]sx?$/i.test(file)) return;
     const source = bytes.toString("utf8");
     sources.push(source);
     // 文字列・コメントを一つの token にして、本文中の import を拾わない。
@@ -49,22 +83,18 @@ export function localMotionSource(root: string, topic: string, name: string) {
       throw new Error(
         `${relative(root, file)}: CSS のアニメーションはコマの時刻に合いません。interpolate・spring・useTimeline を使ってください`,
       );
-    for (let i = 0; i < code.length; i++) {
-      const token = code[i];
-      const specifier =
-        token === "from" || token === "import"
-          ? code[i + 1] === "("
-            ? code[i + 2]
-            : code[i + 1]
-          : token === "require" && code[i + 1] === "("
-            ? code[i + 2]
-            : undefined;
+    for (const specifier of moduleSpecifiers(code)) {
       if (specifier && /^["']\./.test(specifier)) {
         const request = specifier.slice(1, -1);
         const base = resolve(dirname(file), request);
-        const candidates = /\.js$/.test(base)
-          ? [base.replace(/\.js$/, ".ts"), base.replace(/\.js$/, ".tsx"), base]
-          : [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")];
+        const extensions = [".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"];
+        const candidates = /\.[cm]?jsx?$/.test(base)
+          ? [base.replace(/(\.[cm]?)j(sx?)$/, "$1t$2"), base.replace(/\.js$/, ".tsx"), base]
+          : [
+              base,
+              ...extensions.map((ext) => base + ext),
+              ...extensions.map((ext) => join(base, `index${ext}`)),
+            ];
         const target = candidates.find(
           (candidate) => existsSync(candidate) && statSync(candidate).isFile(),
         );

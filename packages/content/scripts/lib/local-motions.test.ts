@@ -63,6 +63,68 @@ const board = {
 };
 
 describe("ローカル motion", () => {
+  it.each(["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"])(
+    "%s の先の依存もハッシュと本文に含める",
+    (ext) => {
+      const { root, topic, write } = fixture();
+      rmSync(join(topic, "motions/labels.ts"));
+      rmSync(join(topic, "motions/nested.ts"));
+      write(join(topic, "motions/sample.tsx"), `import './labels.${ext}';`);
+      write(join(topic, `motions/labels.${ext}`), `export { label } from './nested.${ext}';`);
+      write(join(topic, `motions/nested.${ext}`), 'export const label = "変更前";');
+      const before = localMotionSource(root, topic, "sample");
+      expect(before.files).toContain(join(topic, `motions/nested.${ext}`));
+      write(join(topic, `motions/nested.${ext}`), 'export const label = "変更後";');
+      const after = localMotionSource(root, topic, "sample");
+      expect(after.hash).not.toBe(before.hash);
+      expect(after.text).toContain("後");
+    },
+  );
+
+  it("from や import/require というメソッド・文字列・コメントを依存と誤認しない", () => {
+    const { root, topic, write } = fixture();
+    write(
+      join(topic, "motions/sample.tsx"),
+      `
+      labels.from("./missing"); labels.import("./missing"); labels.require("./missing");
+      labels?.from("./missing"); const text = 'import "./missing"';
+      // export { x } from "./missing";
+      /* require("./missing") */
+      export default () => null;
+    `,
+    );
+    expect(localMotionSource(root, topic, "sample").files).toHaveLength(1);
+  });
+
+  it.each([
+    'import "./nested";',
+    'import { label as from } from "./nested";',
+    'import label from "./nested";',
+    'import * as labels from "./nested";',
+    'import label, { other } from "./nested";',
+    'export { label } from "./nested";',
+    'export * from "./nested";',
+    'export * as labels from "./nested";',
+    'import("./nested");',
+    'require("./nested");',
+  ])("依存の構文を拾う: %s", (source) => {
+    const { root, topic, write } = fixture();
+    write(join(topic, "motions/sample.tsx"), source);
+    expect(localMotionSource(root, topic, "sample").files).toContain(
+      join(topic, "motions/nested.ts"),
+    );
+  });
+
+  it("JS の先でもトピック外への import を拒む", () => {
+    const { root, topic, write } = fixture();
+    rmSync(join(topic, "motions/nested.ts"));
+    write(join(topic, "motions/sample.tsx"), 'import "./labels.js";');
+    write(join(topic, "motions/labels.ts"), 'export { label } from "./nested.js";');
+    write(join(topic, "motions/nested.js"), 'import "../../outside.js";');
+    write(resolve(topic, "../outside.js"), 'export const label = "外部";');
+    expect(() => localMotionSource(root, topic, "sample")).toThrow("トピック内");
+  });
+
   it("形・存在を検査し、文の数を固定しない", () => {
     const context: StoryboardContext = {
       shots: {},

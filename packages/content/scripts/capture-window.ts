@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
-import { constants, existsSync } from "node:fs";
-import { copyFile, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { link, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -257,6 +257,45 @@ export function captureFailure(error: unknown): string {
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
 
+/** 同じボリュームの完成済みファイルを公開し、片方の失敗では元の一組へ戻す。 */
+export async function saveCapturePair(
+  source: { media: string; json: string },
+  destination: { media: string; json: string },
+  force: boolean,
+  operations = { link, rename },
+) {
+  const backup = await mkdtemp(join(dirname(destination.media), ".capture-backup-"));
+  const saved: { target: string; backup: string }[] = [];
+  const published: string[] = [];
+  let cleanup = true;
+  try {
+    if (force) {
+      for (const key of ["media", "json"] as const) {
+        if (!existsSync(destination[key])) continue;
+        const file = join(backup, key);
+        await operations.rename(destination[key], file);
+        saved.push({ target: destination[key], backup: file });
+      }
+    }
+    for (const key of ["media", "json"] as const) {
+      // link は既存ファイルを上書きせず、書きかけのファイルも作らない。
+      await operations.link(source[key], destination[key]);
+      published.push(destination[key]);
+    }
+  } catch (error) {
+    try {
+      for (const file of published) await rm(file);
+      for (const file of saved) await operations.rename(file.backup, file.target);
+    } catch (rollbackError) {
+      cleanup = false;
+      throw new AggregateError([error, rollbackError], `復元できない素材を残しました: ${backup}`);
+    }
+    throw error;
+  } finally {
+    if (cleanup) await rm(backup, { recursive: true, force: true });
+  }
+}
+
 async function main() {
   if (process.platform !== "win32") throw new Error("Windows 専用です");
   const options = parseCaptureArgs(process.argv.slice(2));
@@ -304,14 +343,11 @@ async function main() {
     const json = join(temp, "capture.json");
     await writeFile(json, `${JSON.stringify(meta, null, 2)}\n`);
     assertCaptureDestination(options, existing());
-    if (options.force) {
-      await rename(media, join(root, paths.media));
-      await rename(json, join(root, paths.json));
-    } else {
-      // 撮影中に別の実行が保存した素材も上書きしない。
-      await copyFile(media, join(root, paths.media), constants.COPYFILE_EXCL);
-      await copyFile(json, join(root, paths.json), constants.COPYFILE_EXCL);
-    }
+    await saveCapturePair(
+      { media, json },
+      { media: join(root, paths.media), json: join(root, paths.json) },
+      options.force,
+    );
     console.log(`出力: ${join(root, paths.media)}\n付帯情報: ${join(root, paths.json)}`);
     console.log(
       `${meta.width}×${meta.height}${"duration" in meta ? ` / ${meta.duration} 秒` : ""}`,

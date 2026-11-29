@@ -414,6 +414,8 @@ export function mark(only?: MarkKind): string {
   return `<g${only ? "" : ' class="mark"'}>${(["check", "cross", "question", "redo"] as const).map((kind, i) => (only && kind !== only ? "" : `<g data-kind="${kind}"><circle r="28" fill="${["#16A34A", "#E5342B", "#5C5C66", "#E62F9A"][i]}" stroke="white" stroke-width="3"/><g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${symbols[kind]}</g></g>`)).join("")}</g>`;
 }
 export function sceneHtml(input: SceneHtmlInput): string {
+  const { sources: _sources, ...scene } = input.scene;
+  input = { ...input, scene };
   if (input.scene.kind === "motion" || input.state.kind === "motion")
     throw new Error(`HTML の場面を作れません: ${input.scene.id}`);
   if (input.schema === 2 && input.previousFrame) input = { ...input, previousFrame: undefined };

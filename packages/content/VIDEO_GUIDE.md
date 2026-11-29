@@ -212,6 +212,8 @@ CSS のアニメーションはコマ単位の書き出し時刻に合わせら�
 
 見本は `packages/content/templates/video-motion/` です。部品と `video.json` をトピックへ写し、共通ライブラリへの相対パスを直してください。`bun run --filter=@stella/content video:check` は見本も検査します。`bun run --filter=@stella/content video:scenes -- <トピック> --stills --tts fake` で描画を確かめます。見本は `<トピック>` に `templates/video-motion` を指定します。描画には Node.js が必要です。
 
+`video:studio` は `remotion/index.ts` を開く、組み込みの motion の確認用です。ローカルの motion (`local:<名前>`) は登録されません。トピックごとの入口を使う `video:scenes -- <トピック> --stills --tts fake` で確かめます。
+
 共通の部品は既存の動画のために残しています。複数の動画で同じ動きを使うときだけ追加します。全件は `remotion/motions/manifest.ts` を参照してください。
 
 ## コードの場面 (`code`)

@@ -80,10 +80,12 @@ export async function verifyVideoSources(
     );
     if (errors.length)
       throw new Error(`${file}: ${errors.map((i) => `${i.path}: ${i.message}`).join(" / ")}`);
+    const captureImages = new Map<string, string>();
     return {
       sb,
       file: relative(root, file).replaceAll("\\", "/"),
-      evidence: videoSourceEvidence(root, dirname(file), sb),
+      evidence: videoSourceEvidence(root, dirname(file), sb, captureImages),
+      captureImages,
     };
   });
   const byUrl = new Map<string, { ref: string; quote: string; location: string }[]>();
@@ -192,9 +194,7 @@ export async function verifyVideoSources(
               ? [
                   {
                     mimeType: "image/png" as const,
-                    data: readFileSync(join(root, "shots", `${s.capture.slice(5)}.png`)).toString(
-                      "base64",
-                    ),
+                    data: job.captureImages.get(s.capture) as string,
                   },
                 ]
               : [],

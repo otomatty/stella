@@ -113,10 +113,32 @@ describe("export-seed-sql (sqlite)", () => {
     }
   });
 
-  it("基礎の模試へ移していない ID は従来の UUID を使う", () => {
-    expect(lessonUuid("ses", "claude-developer-foundations", "1-1-3")).toBe(
-      stableUuid("lesson:ses:claude-developer-foundations:1-1-3"),
-    );
+  it.each(["1-1-3", "9-1-1", "doc-1-1", "quiz-1-1", "task-m10-final-review-q01-support-assistant"])(
+    "基礎の %s は古い進捗を引き継がない UUID で seed する",
+    (id) => {
+      for (const revision of [undefined, 2]) {
+        const key = revision === undefined ? id : `${id}@r${revision}`;
+        const uuid = lessonUuid("ses", "claude-developer-foundations", id, revision);
+        expect(uuid).not.toBe(stableUuid(`lesson:ses:claude-developer-foundations:${key}`));
+        expect(uuid).toBe(stableUuid(`lesson:ses:claude-developer-foundations@2:${key}`));
+      }
+      const uuid = lessonUuid("ses", "claude-developer-foundations", id);
+      expect(statements.some((s) => s.startsWith("insert into lessons ") && s.includes(uuid))).toBe(
+        true,
+      );
+    },
+  );
+
+  it.each([
+    ["dev-env-basics", "0-1-1"],
+    ["claude-developer-practice", "1-1-1"],
+    ["salesforce-dev-basics", "9-1-1"],
+    ["claude-developer-mock-exam", "1-1-3"],
+  ])("%s の %s は従来の名前空間を使う", (stage, id) => {
+    for (const revision of [undefined, 2]) {
+      const key = revision === undefined ? id : `${id}@r${revision}`;
+      expect(lessonUuid("ses", stage, id, revision)).toBe(stableUuid(`lesson:ses:${stage}:${key}`));
+    }
   });
 
   it("Claude 講座の分割で旧レッスンの履歴と受験記録を引き継ぎ、割り当ては1回だけ配る", () => {
