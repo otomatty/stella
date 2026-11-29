@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u01-object-literal@3",
-  "contentHash": "a3b43bea257e7d3aa7df95520bd3c105a906c96366847a7dd61228eb02178076",
+  "contentHash": "2708cf629d2d84c90a5a287730cb3cd2b9417895e79d1045ec00689d2fa26b32",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -18,8 +18,12 @@
     },
     {
       "contentId": "l1-object-literal/t2-object-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"],
-      "usedFor": "「オブジェクトの型を引数に書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-functions-function-parameters"
+      ],
+      "usedFor": "「オブジェクトの型を引数に書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

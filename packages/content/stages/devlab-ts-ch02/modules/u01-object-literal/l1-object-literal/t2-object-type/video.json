@@ -1,0 +1,313 @@
+{
+  "schema": 2,
+  "summary": [
+    "オブジェクトの型は、波かっこの中に書きます。",
+    "プロパティ名と型を、セミコロンで区切って並べます。",
+    "型に書いたプロパティが足りないと、エラーになります。"
+  ],
+  "brief": {
+    "goal": "引数の型に { title: string; pages: number } を書き、プロパティが足りない値を渡すとエラーになることを説明できる。",
+    "stuck": "引数にオブジェクトを受け取るときの型の書き方と、渡し忘れたプロパティをエラーの文から読み取る方法が分からない。",
+    "points": ["オブジェクトの型は、波かっこの中にプロパティ名と型を並べて書きます。"],
+    "leaveOut": [
+      "型エイリアス",
+      "省略記法",
+      "戻り値にオブジェクトの型を書く",
+      "余分なプロパティがあるとき",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "annotate",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引数にオブジェクトの型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        }
+      ],
+      "code": [
+        "// 本を受け取って、題名とページ数の案内文を返す関数",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "  // 本の二つの値を案内文に埋め込んで返す",
+        "  return `${book.title}は${book.pages}ページです`;",
+        "}"
+      ],
+      "show": [0, 2, 3, 4],
+      "beats": [
+        {
+          "say": "引数 book のコロンの後ろに、型を書きます。",
+          "speech": "引数ブックのコロンの後ろに、型を書きます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "book: { title: string; pages: number }"
+          }
+        },
+        {
+          "say": "オブジェクトの型は、波かっこの中に書きます。",
+          "term": {
+            "text": "オブジェクトの型",
+            "ruby": "オブジェクトのかた",
+            "note": "プロパティ名と型の並び"
+          },
+          "part": {
+            "line": 1,
+            "text": "{ title: string; pages: number }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "kind": "code",
+      "role": "syntax",
+      "title": "プロパティ名と型を並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "プロパティの区切り文字には、オブジェクトリテラルのようにカンマ,も使えますが、セミコロン;を用いるほうを推奨します。"
+        }
+      ],
+      "code": [
+        "// 本を受け取って、題名とページ数の案内文を返す関数",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "  // 本の二つの値を案内文に埋め込んで返す",
+        "  return `${book.title}は${book.pages}ページです`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "title の型には、string を書きます。",
+          "speech": "タイトルの型には、ストリングを書きます。",
+          "part": {
+            "line": 1,
+            "text": "title: string"
+          }
+        },
+        {
+          "say": "pages の型には、number を書きます。",
+          "speech": "ページズの型には、ナンバーを書きます。",
+          "part": {
+            "line": 1,
+            "text": "pages: number"
+          }
+        },
+        {
+          "say": "プロパティ名と型を、セミコロンで区切って並べます。",
+          "part": {
+            "line": 1,
+            "text": ";",
+            "note": "セミコロン"
+          }
+        },
+        {
+          "say": "値を書くオブジェクトリテラルでは、カンマで区切りました。",
+          "part": {
+            "line": 1,
+            "text": "{ title: string; pages: number }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "kind": "code",
+      "role": "apply",
+      "title": "型に合う本を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "// 本を受け取って、題名とページ数の案内文を返す関数",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "  // 本の二つの値を案内文に埋め込んで返す",
+        "  return `${book.title}は${book.pages}ページです`;",
+        "}",
+        "// 題名とページ数を渡して、案内文を表示する",
+        "console.log(formatBook({ title: \"海の図鑑\", pages: 240 }));",
+        "// => \"海の図鑑は240ページです\""
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "formatBook に、題名とページ数を持つ本を渡します。",
+          "speech": "フォーマットブックに、題名とページ数を持つ本を渡します。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "{ title: \"海の図鑑\", pages: 240 }"
+          }
+        },
+        {
+          "say": "型に書いた二つのプロパティを、どちらも持っています。",
+          "part": {
+            "line": 1,
+            "text": "{ title: string; pages: number }"
+          }
+        },
+        {
+          "say": "受け取った本の題名とページ数を、案内文に埋め込みます。",
+          "part": {
+            "line": 3,
+            "text": "`${book.title}は${book.pages}ページです`"
+          }
+        },
+        {
+          "say": "海の図鑑は240ページです、という案内文が表示されます。",
+          "speech": "海の図鑑は二百四十ページです、という案内文が表示されます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "\"海の図鑑は240ページです\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "kind": "motion",
+      "role": "explain",
+      "title": "型と本を照らし合わせる",
+      "motion": "local:object-type-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        }
+      ],
+      "beats": [
+        {
+          "say": "TypeScript は、渡す本を引数の型と照らし合わせます。",
+          "speech": "タイプスクリプトは、渡す本を引数の型と照らし合わせます。"
+        },
+        {
+          "say": "型に title があり、渡す本にも title があります。",
+          "speech": "型にタイトルがあり、渡す本にもタイトルがあります。"
+        },
+        {
+          "say": "pages も、型と渡す本の両方にあります。",
+          "speech": "ページズも、型と渡す本の両方にあります。"
+        },
+        {
+          "say": "次に、ページ数を書かずに本を渡します。"
+        },
+        {
+          "say": "型にある pages が、渡す本にありません。",
+          "speech": "型にあるページズが、渡す本にありません。"
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "kind": "code",
+      "role": "note",
+      "title": "ページ数が足りないエラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        }
+      ],
+      "code": [
+        "// 本を受け取って、題名とページ数の案内文を返す関数",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "  // 本の二つの値を案内文に埋め込んで返す",
+        "  return `${book.title}は${book.pages}ページです`;",
+        "}",
+        "// ページ数のない本を渡す",
+        "formatBook({ title: \"海の図鑑\" });",
+        "",
+        "// TypeScript のエラー",
+        "// Property 'pages' is missing",
+        "// in type '{ title: string; }'",
+        "// but required in type",
+        "// '{ title: string; pages: number; }'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "今度は、題名だけの本を formatBook に渡します。",
+          "speech": "今度は、題名だけの本をフォーマットブックに渡します。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "{ title: \"海の図鑑\" }"
+          }
+        },
+        {
+          "say": "TypeScript が、このエラーを出します。",
+          "speech": "タイプスクリプトが、このエラーを出します。",
+          "type": [8, 9, 10, 11, 12],
+          "focus": [9, 10, 11, 12]
+        },
+        {
+          "say": "エラーの文に、足りないプロパティの pages が出ています。",
+          "speech": "エラーの文に、足りないプロパティのページズが出ています。",
+          "part": {
+            "line": 9,
+            "text": "'pages'"
+          }
+        },
+        {
+          "say": "missing は、そのプロパティが無いという意味です。",
+          "speech": "ミッシングは、そのプロパティが無いという意味です。",
+          "part": {
+            "line": 9,
+            "text": "missing"
+          }
+        },
+        {
+          "say": "型に書いたプロパティが足りないと、エラーになります。",
+          "part": {
+            "line": 1,
+            "text": "pages: number"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "8c382b588c667a214f752806b18e69176b7e57f066382dad8b78ab37b2117723"
+  }
+}

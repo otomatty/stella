@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-functions-function-parameters]
 id: 1-1-2
 title: オブジェクトの型を引数に書く
 takeaway: "オブジェクトの型は、波かっこの中にプロパティ名と型を並べて書きます。"
