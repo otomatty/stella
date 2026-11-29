@@ -1061,6 +1061,219 @@ it("レッスン型はコードの前後をカットにし、冒頭だけ背景�
   }
 });
 
+it.each([
+  { nth: undefined, nodeIndex: 2 },
+  { nth: 1, nodeIndex: 2 },
+  { nth: 2, nodeIndex: 4 },
+])("nth=$nth のHTMLで指定した一致だけに下線を引く", async ({ nth, nodeIndex }) => {
+  const scene: CodeScene = {
+    kind: "code",
+    id: "nth",
+    title: "プロパティ名と値",
+    code: ["return { title: title, pages: pages };"],
+    show: true,
+    beats: [{ say: "値を見ます。", part: { line: 0, text: "title", nth, note: "値" } }],
+  };
+  const timing = sceneTimelines([scene], [[2]], undefined, 2)[0];
+  const html = sceneHtml({
+    schema: 2,
+    scene,
+    timing,
+    state: codeSceneState(scene),
+    board: { cols: 1, rows: 1, nodes: [] },
+    index: 0,
+    total: 1,
+  });
+  // 色付けでテキストノードが分かれていても、行全体で何番目かを数える。
+  const nodes = ["return", " { ", "title", ": ", "title", ", pages: pages };"].map(
+    (textContent) => ({ textContent, length: textContent.length }),
+  );
+  const ranges: { node: unknown; start: number; end: number }[] = [];
+  const code = {
+    innerHTML: "",
+    children: [{ querySelector: () => ({}) }],
+    querySelector: () => null,
+  };
+  const window = {} as ScenePageWindow;
+  const context = {
+    window,
+    NodeFilter: { SHOW_TEXT: 4 },
+    document: {
+      getElementById: (id: string) => (id === "code" ? code : { innerHTML: "", style: {} }),
+      createTreeWalker: () => {
+        let index = -1;
+        return {
+          get currentNode() {
+            return nodes[index];
+          },
+          nextNode: () => ++index < nodes.length,
+        };
+      },
+      createRange: () => {
+        const selected = { node: undefined as unknown, start: 0, end: 0 };
+        return {
+          setStart: (node: unknown, offset: number) => {
+            selected.node = node;
+            selected.start = offset;
+          },
+          setEnd: (_node: unknown, offset: number) => {
+            selected.end = offset;
+          },
+          surroundContents: () => ranges.push(selected),
+        };
+      },
+      createElement: () => ({ className: "", classList: { add: () => undefined } }),
+    },
+  };
+  for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))
+    runInNewContext(script, context);
+  ranges.length = 0;
+  await window.__setTime(timing.beats[0].end);
+  expect(ranges).toEqual([{ node: nodes[nodeIndex], start: 0, end: 5 }]);
+  expect(html).toContain('"html":"値"');
+});
+
+it("吹き出しの重なり検査は空白と消えた行を除き、色分けと既存の検査も残す", () => {
+  const scene: CodeScene = {
+    kind: "code",
+    id: "note-overlap",
+    title: "名前を見る",
+    code: ["  ab   cd  "],
+    show: true,
+    beats: [
+      {
+        say: "名前を見ます。",
+        part: { line: 0, text: "ab", note: "名前" },
+        classify: { free: [{ line: 0, text: "ab" }] },
+      },
+    ],
+  };
+  const html = sceneHtml({
+    schema: 2,
+    scene,
+    timing: sceneTimelines([scene], [[2]], undefined, 2)[0],
+    state: codeSceneState(scene),
+    board: { cols: 1, rows: 1, nodes: [] },
+    index: 0,
+    total: 1,
+  });
+  let box = { left: 120, right: 140, top: 100, bottom: 120 };
+  const bubble = {
+    textContent: "名前",
+    style: { opacity: "1" },
+    getBoundingClientRect: () => box,
+  };
+  const source = { textContent: scene.code[0] };
+  const mark = {
+    style: { opacity: "1" },
+    getBoundingClientRect: () => ({
+      left: 300,
+      right: 320,
+      top: 100,
+      bottom: 120,
+      width: 20,
+      height: 20,
+    }),
+  };
+  const line = {
+    style: { opacity: "0.38" },
+    querySelector: () => source,
+    querySelectorAll: () => [mark],
+  };
+  const bounds = { left: 0, right: 600, top: 0, bottom: 400 };
+  let legendRight = 610;
+  const legend = {
+    getBoundingClientRect: () => ({ ...bounds, top: 350 }),
+    children: [{ getBoundingClientRect: () => ({ ...bounds, top: 350, right: legendRight }) }],
+    contains: () => true,
+  };
+  const code = {
+    getBoundingClientRect: () => bounds,
+    querySelector: (selector: string) => (selector === ".part-note" ? bubble : legend),
+    querySelectorAll: (selector: string) => (selector === ".line" ? [line] : []),
+  };
+  const window = {
+    __busyRanges: [] as [number, number][],
+    __setTime: async () => undefined,
+    __overflows: () => ["既存の検査"],
+  };
+  const measured: string[] = [];
+  const context = {
+    window,
+    NodeFilter: { SHOW_TEXT: 4 },
+    getComputedStyle: (element: { style: { opacity: string } }) => element.style,
+    document: {
+      getElementById: () => code,
+      createTreeWalker: () => {
+        let visited = false;
+        return {
+          currentNode: source,
+          nextNode: () => {
+            if (visited) return false;
+            visited = true;
+            return true;
+          },
+        };
+      },
+      createRange: () => {
+        let start = 0,
+          end = 0;
+        return {
+          setStart: (_node: unknown, offset: number) => {
+            start = offset;
+          },
+          setEnd: (_node: unknown, offset: number) => {
+            end = offset;
+          },
+          getClientRects: () => {
+            measured.push(source.textContent.slice(start, end));
+            return [
+              {
+                left: 100 + start * 10,
+                right: 100 + end * 10,
+                top: 100,
+                bottom: 120,
+                width: (end - start) * 10,
+                height: 20,
+              },
+            ];
+          },
+        };
+      },
+    },
+  };
+  // 生成された順番で包み、どちらの検査結果も失われないことを確かめる。
+  for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))
+    if (
+      script.includes("function partNoteRuntime(") ||
+      script.includes("function classificationRuntime(")
+    )
+      runInNewContext(script, context);
+  const noteError = "コードの場面で吹き出しがコードの文字を隠しています: 名前";
+  const legendError = "コードの場面で色分けまたは凡例が枠に収まっていません";
+  expect(window.__overflows()).toEqual(["既存の検査", noteError, legendError]);
+  expect(measured).toEqual(["ab", "cd"]);
+  box = { left: 140, right: 170, top: 100, bottom: 120 };
+  expect(window.__overflows()).toEqual(["既存の検査", legendError]);
+  box.left = 139;
+  expect(window.__overflows()).not.toContain(noteError);
+  box.left = 138.5;
+  expect(window.__overflows()).toContain(noteError);
+  box = { left: 120, right: 140, top: 119, bottom: 139 };
+  expect(window.__overflows()).not.toContain(noteError);
+  box.top = 118.5;
+  expect(window.__overflows()).toContain(noteError);
+  line.style.opacity = "0";
+  expect(window.__overflows()).not.toContain(noteError);
+  line.style.opacity = "1";
+  box = { left: 300, right: 320, top: 100, bottom: 120 };
+  expect(window.__overflows()).toContain(noteError);
+  bubble.style.opacity = "0";
+  expect(window.__overflows()).not.toContain(noteError);
+  legendRight = 590;
+  expect(window.__overflows()).toEqual(["既存の検査"]);
+});
+
 it("意味の吹き出しはフリガナなしで出て番号を消し、次の文で消える", async () => {
   const scene: CodeScene = {
     kind: "code",
@@ -1120,6 +1333,7 @@ it("意味の吹き出しはフリガナなしで出て番号を消し、次の�
     clientHeight: 365,
     getBoundingClientRect: () => ({ left: 0, top: 0 }),
     querySelector: () => span,
+    querySelectorAll: () => [],
     append: () => {
       drawn = true;
     },
@@ -1539,6 +1753,7 @@ it("schema 2 の吹き出しは 0.94 から等倍へフェードする", async (
     clientHeight: 365,
     getBoundingClientRect: () => ({ left: 0, top: 0 }),
     querySelector: () => span,
+    querySelectorAll: () => [],
     append: () => undefined,
   };
   const window = { __busyRanges: [] as [number, number][], __setTime: async () => undefined };
@@ -1607,6 +1822,7 @@ it.each([1, 2] as const)("schema %i の下線・行の強調・丸い番号・�
       bubble = "";
     },
     querySelector: (selector: string) => (selector === ".part" || numbered ? span : null),
+    querySelectorAll: () => [],
     getBoundingClientRect: () => ({ left: 0, top: 0 }),
     clientWidth: 1010,
     clientHeight: 365,
