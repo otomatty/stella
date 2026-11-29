@@ -1,4 +1,4 @@
-import { taskCompletionCounts } from "./task-completion.js";
+import { taskCountsForUser } from "./task-completion.js";
 /**
  * 修了条件を満たしたステージの修了証を**自動発行**する (受講者の手動発行の置き換え)。
  *
@@ -69,11 +69,9 @@ async function selectChunked<R>(
   ids: readonly string[],
   run: (slice: string[]) => Promise<R[]>,
 ): Promise<R[]> {
-  const out: R[] = [];
-  for (const slice of chunk([...ids], IDS_PER_QUERY)) {
-    out.push(...(await run(slice)));
-  }
-  return out;
+  // 同時に取得しても、連結順は入力のチャンク順に保つ。
+  const rows = await Promise.all(chunk([...ids], IDS_PER_QUERY).map(run));
+  return rows.flat();
 }
 
 /** 自動クリアになったステージ (レスポンスに載せて画面がダイアログを出す)。 */
@@ -312,24 +310,22 @@ async function runAutoComplete(
 
   // 対象は公開済み・自動発行のステージだけ。講師承認ステージは staff の
   // 発行 (POST /api/certificates/issue) がクリアのトリガのまま。
-  const stageRows = await selectChunked(candidateIds, (slice) =>
-    db
-      .select()
-      .from(stages)
-      .where(
-        and(
-          inArray(stages.id, slice),
-          eq(stages.status, "published"),
-          eq(stages.autoIssueCertificate, true),
+  const [stageRows, enrolledRows, certRows] = await Promise.all([
+    selectChunked(candidateIds, (slice) =>
+      db
+        .select()
+        .from(stages)
+        .where(
+          and(
+            inArray(stages.id, slice),
+            eq(stages.status, "published"),
+            eq(stages.autoIssueCertificate, true),
+          ),
         ),
-      ),
-  );
-  if (stageRows.length === 0) return [];
+    ),
 
-  // アクティブな受講登録があるステージだけ (期限切れの登録を勝手に修了へ進めない)。
-  const enrolledRows = await selectChunked(
-    stageRows.map((s) => s.id),
-    (slice) =>
+    // アクティブな受講登録があるステージだけ (期限切れの登録を勝手に修了へ進めない)。
+    selectChunked(candidateIds, (slice) =>
       db
         .select({ stageId: enrollments.stageId })
         .from(enrollments)
@@ -340,18 +336,21 @@ async function runAutoComplete(
             eq(enrollments.status, "active"),
           ),
         ),
-  );
-  const enrolledIds = new Set(enrolledRows.map((row) => row.stageId));
+    ),
 
-  // 既に修了証があるステージはクリア済み (revoked も一意索引 (user, stage) で再発行不可)。
-  const certRows = await selectChunked(candidateIds, (slice) =>
-    db
-      .select({ stageId: certificates.stageId })
-      .from(certificates)
-      .where(and(eq(certificates.userId, userId), inArray(certificates.stageId, slice))),
-  );
+    // 既に修了証があるステージはクリア済み (revoked も一意索引 (user, stage) で再発行不可)。
+    selectChunked(candidateIds, (slice) =>
+      db
+        .select({ stageId: certificates.stageId })
+        .from(certificates)
+        .where(and(eq(certificates.userId, userId), inArray(certificates.stageId, slice))),
+    ),
+  ]);
+  if (stageRows.length === 0) return [];
+  const enrolledIds = new Set(enrolledRows.map((row) => row.stageId));
   const certifiedIds = new Set(certRows.map((row) => row.stageId));
 
+  // 受講登録は候補全体から取るが、発行対象は公開・自動発行のステージとの共通部分だけ。
   const targets = stageRows.filter((s) => enrolledIds.has(s.id) && !certifiedIds.has(s.id));
   if (targets.length === 0) return [];
 
@@ -537,27 +536,32 @@ async function batchComputeCounts(
   userId: string,
   taskStageIds: string[] = [],
 ): Promise<Map<string, CompletionCounts>> {
-  const lessonRows = await selectChunked(stageIds, (slice) =>
-    db
-      .select({
-        stageId: sections.stageId,
-        lessonId: lessons.id,
-        type: lessons.type,
-        problemStep: isProblemStepLesson(sql`lessons.id`),
-        problemOverview: isProblemTaskOverviewLesson(sql`lessons.id`),
-      })
-      .from(lessons)
-      .innerJoin(sections, eq(sections.id, lessons.sectionId))
-      .where(inArray(sections.stageId, slice)),
-  );
-  const quizRows = await selectChunked(stageIds, (slice) =>
-    db
-      .select({ stageId: sections.stageId, quizId: quizzes.id })
-      .from(quizzes)
-      .innerJoin(lessons, eq(lessons.id, quizzes.lessonId))
-      .innerJoin(sections, eq(sections.id, lessons.sectionId))
-      .where(inArray(sections.stageId, slice)),
-  );
+  const [lessonRows, quizRows, taskCounts] = await Promise.all([
+    selectChunked(stageIds, (slice) =>
+      db
+        .select({
+          stageId: sections.stageId,
+          lessonId: lessons.id,
+          type: lessons.type,
+          problemStep: isProblemStepLesson(sql`lessons.id`),
+          problemOverview: isProblemTaskOverviewLesson(sql`lessons.id`),
+        })
+        .from(lessons)
+        .innerJoin(sections, eq(sections.id, lessons.sectionId))
+        .where(inArray(sections.stageId, slice)),
+    ),
+    selectChunked(stageIds, (slice) =>
+      db
+        .select({ stageId: sections.stageId, quizId: quizzes.id })
+        .from(quizzes)
+        .innerJoin(lessons, eq(lessons.id, quizzes.lessonId))
+        .innerJoin(sections, eq(sections.id, lessons.sectionId))
+        .where(inArray(sections.stageId, slice)),
+    ),
+    taskStageIds.length > 0
+      ? taskCountsForUser(db, userId, taskStageIds)
+      : new Map<string, { total: number; passed: number }>(),
+  ]);
 
   const lessonIds = lessonRows
     .filter((row) => !row.problemStep && !row.problemOverview)
@@ -567,9 +571,9 @@ async function batchComputeCounts(
     .filter((row) => row.type === "assignment" || row.type === "code")
     .map((row) => row.lessonId);
 
-  const doneLessonIds = new Set(
-    (
-      await selectChunked(lessonIds, (slice) =>
+  const [doneLessons, completedSteps, passedOverviews, passedQuizzes, passedAssignments] =
+    await Promise.all([
+      selectChunked(lessonIds, (slice) =>
         db
           .select({ lessonId: lessonProgress.lessonId })
           .from(lessonProgress)
@@ -580,26 +584,18 @@ async function batchComputeCounts(
               inArray(lessonProgress.lessonId, slice),
             ),
           ),
-      )
-    ).map((row) => row.lessonId),
-  );
-  for (const step of await loadCompletedProblemSteps(
-    db,
-    [userId],
-    lessonRows.filter((row) => row.problemStep).map((row) => row.lessonId),
-  )) {
-    doneLessonIds.add(step.lessonId);
-  }
-  for (const overview of await loadPassedOverviewLessons(
-    db,
-    [userId],
-    lessonRows.filter((row) => row.problemOverview).map((row) => row.lessonId),
-  )) {
-    doneLessonIds.add(overview.lessonId);
-  }
-  const passedQuizIds = new Set(
-    (
-      await selectChunked(quizIds, (slice) =>
+      ),
+      loadCompletedProblemSteps(
+        db,
+        [userId],
+        lessonRows.filter((row) => row.problemStep).map((row) => row.lessonId),
+      ),
+      loadPassedOverviewLessons(
+        db,
+        [userId],
+        lessonRows.filter((row) => row.problemOverview).map((row) => row.lessonId),
+      ),
+      selectChunked(quizIds, (slice) =>
         db
           .select({ quizId: quizAttempts.quizId })
           .from(quizAttempts)
@@ -610,12 +606,8 @@ async function batchComputeCounts(
               inArray(quizAttempts.quizId, slice),
             ),
           ),
-      )
-    ).map((row) => row.quizId),
-  );
-  const passedAssignmentLessonIds = new Set(
-    (
-      await selectChunked(assignmentLessonIds, (slice) =>
+      ),
+      selectChunked(assignmentLessonIds, (slice) =>
         db
           .select({ lessonId: submissions.lessonId })
           .from(submissions)
@@ -628,9 +620,13 @@ async function batchComputeCounts(
               passCountsForLesson(),
             ),
           ),
-      )
-    ).map((row) => row.lessonId),
-  );
+      ),
+    ]);
+  const doneLessonIds = new Set(doneLessons.map((row) => row.lessonId));
+  for (const step of completedSteps) doneLessonIds.add(step.lessonId);
+  for (const overview of passedOverviews) doneLessonIds.add(overview.lessonId);
+  const passedQuizIds = new Set(passedQuizzes.map((row) => row.quizId));
+  const passedAssignmentLessonIds = new Set(passedAssignments.map((row) => row.lessonId));
 
   const counts = new Map<string, CompletionCounts>();
   const of = (stageId: string): CompletionCounts => {
@@ -654,11 +650,12 @@ async function batchComputeCounts(
     c.totalQuizzes += 1;
     if (passedQuizIds.has(row.quizId)) c.passedQuizzes += 1;
   }
-  for (const stageId of taskStageIds) {
-    const taskCounts = await taskCompletionCounts(db, stageId, [userId]);
-    const c = of(stageId);
-    c.totalAssignments += taskCounts.total;
-    c.passedAssignments += taskCounts.passed.get(userId)?.size ?? 0;
+  if (taskStageIds.length > 0) {
+    for (const stageId of taskStageIds) {
+      const c = of(stageId);
+      c.totalAssignments += taskCounts.get(stageId)?.total ?? 0;
+      c.passedAssignments += taskCounts.get(stageId)?.passed ?? 0;
+    }
   }
   return counts;
 }
