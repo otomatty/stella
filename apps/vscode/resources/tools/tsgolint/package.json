@@ -1,0 +1,8 @@
+{
+  "name": "stella-shared-tsgolint",
+  "private": true,
+  "description": "Oxc 拡張が型を使う lint に使う tsgolint。STELLA 拡張の保存領域で共用する。",
+  "dependencies": {
+    "oxlint-tsgolint": "7.0.2007"
+  }
+}
