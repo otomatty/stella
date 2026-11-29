@@ -548,6 +548,7 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
     );
     // 前提の免除があっても、通常表示で伏せた章は候補の ID にも載せない。
     const nextStageIds = result.nextStageIds.filter((id) => delivered.has(id));
+    const { continuationStageId } = source;
 
     return c.json({
       // 入口のバックフィルで **この呼び出しが新しくクリアにした** ステージ。画面は
@@ -590,7 +591,15 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
          */
         stage_count: source.stages.length,
         active_stage_id: source.activeStageId ?? null,
-        // `chosen` = 受講者が選んだ / `derived` = 直近の進捗から導出。
+        /** 選んでいた現在地をクリアしたあとの、まだ始めていない続きのステージ。画面はガイドの先頭で名指しする。 */
+        continuation_stage_id:
+          continuationStageId !== undefined &&
+          delivered.has(continuationStageId) &&
+          result.visibility.get(continuationStageId) === "full" &&
+          result.states.get(continuationStageId) === "unlocked"
+            ? continuationStageId
+            : null,
+        // `chosen` = 受講者が選んだ / `derived` = 続きまたは直近の進捗から導出。
         active_stage_source: source.activeStageSource ?? "derived",
         /**
          * 盤面の「修了 x / y」の分子。分母と同じ配信集合で数える。

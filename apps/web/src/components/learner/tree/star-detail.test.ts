@@ -116,14 +116,19 @@ describe("describeStar のボタン", () => {
     });
   });
 
-  it("解放済みには着手を出す。レッスン一覧は受講登録がある星だけ", () => {
+  it("受講済みで現在地でない星には「続きから」とレッスン一覧を出す", () => {
     expect(describe1({ enrolled: true }).actions).toEqual({
-      resume: false,
-      start: true,
+      resume: true,
+      start: false,
       openStage: true,
       clearedNote: false,
     });
-    expect(describe1({ enrolled: false }).actions.openStage).toBe(false);
+    expect(describe1({ enrolled: false }).actions).toEqual({
+      resume: false,
+      start: true,
+      openStage: false,
+      clearedNote: false,
+    });
   });
 
   it("進行中の星は着手の代わりに「続きから」を出す", () => {

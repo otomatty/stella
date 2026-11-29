@@ -64,6 +64,7 @@ import {
 import { Sparkles } from "@/lib/icons";
 import { findNextLesson, loadMap, whenProgressReady } from "@/lib/lesson-progress";
 import { startStage as startGuidedStage } from "@/lib/skill-map-api";
+import { shouldSaveFocus } from "@/lib/skill-map-optimistic";
 import { buildTodayPlan } from "@/lib/today-plan";
 import { cn } from "@/lib/utils";
 import { openInVscode } from "@/lib/vscode-launch";
@@ -126,6 +127,7 @@ export const LearnerHome = ({
   const [courseKey, setCourseKey] = useState<string | null>(null);
   const closeCourse = useCallback(() => setCourseKey(null), []);
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
+  const [openingStageId, setOpeningStageId] = useState<string | null>(null);
   useEffect(() => {
     try {
       localStorage.setItem("stella_home_view_v1", homeView);
@@ -158,7 +160,7 @@ export const LearnerHome = ({
   }, [stages]);
 
   /**
-   * いま進める星。**サーバの学習フォーカスをそのまま採る**。
+   * いま進める星。学習フォーカスを使い、切り替えは保存前に地図へ反映される。
    *
    * サーバが星を指しているのに自分のステージ一覧から引けない (割当が外れた等) とき、
    * 別の星に読み替えない — ツリーに描く「現在地」と「続きから」がずれ、押した先が
@@ -173,7 +175,8 @@ export const LearnerHome = ({
    */
   const serverActiveStageId = skillMap.map?.active_stage_id ?? null;
   const serverActiveStage = serverActiveStageId ? stageById(serverActiveStageId) : undefined;
-  const focusLost = Boolean(serverActiveStageId) && !serverActiveStage;
+  const focusLost =
+    Boolean(serverActiveStageId) && !serverActiveStage && serverActiveStageId !== openingStageId;
   const guessActive = !backendEnabled || (skillMap.map === null && skillMap.error !== null);
   const fallbackStage = guessActive
     ? (stages.find((c) => !c.completed && c.progress > 0) ??
@@ -238,6 +241,7 @@ export const LearnerHome = ({
       hasVisibleExtra: ordinaryGuide.hasVisibleExtra,
       activeWithoutLesson: Boolean(guideStage && !guideStage.completed && !nextLesson),
       guidedStage,
+      continuationStageId: ordinaryGuide.continuationStageId,
       startableStageIds: ordinaryGuide.startableStageIds,
       stageAudienceById: Object.fromEntries(nodes.map((node) => [node.id, node.audience])),
       reviewDone,
@@ -253,6 +257,7 @@ export const LearnerHome = ({
     recentMiss,
     skillMap.map,
     hasEnrollment,
+    ordinaryGuide.continuationStageId,
     ordinaryGuide.hasVisibleExtra,
     ordinaryGuide.startableStageIds,
     nodes,
@@ -263,13 +268,19 @@ export const LearnerHome = ({
   const later = guide.steps.slice(1);
   const firstStep = guide.steps[0];
   const firstStageId = firstStep?.kind === "first-stage" ? firstStep.stageId : null;
+  const continuationStageId = firstStep?.kind === "continue-stage" ? firstStep.stageId : null;
   const initialGuidedStageId =
     guidedStage && isGuidedStageStep(firstStep, guidedStage) ? guidedStage.stage_id : null;
-  const initialGuideStageId = initialGuidedStageId ?? firstStageId;
+  const initialGuideStageId = continuationStageId ?? initialGuidedStageId ?? firstStageId;
   const firstStageFocusAttempted = useRef(false);
   const guidedFocusAttempted = useRef(false);
+  const continuationFocusAttempted = useRef(false);
   useEffect(() => {
-    const attempted = initialGuidedStageId ? guidedFocusAttempted : firstStageFocusAttempted;
+    const attempted = continuationStageId
+      ? continuationFocusAttempted
+      : initialGuidedStageId
+        ? guidedFocusAttempted
+        : firstStageFocusAttempted;
     if (homeView !== "tree" || pendingFocusId || !initialGuideStageId || attempted.current) return;
     // 既存の初期フォーカスは止め、描画後にこの星へ 1 回だけ寄せる。
     // まだ描画前なら、次のフレームで 1 回だけ試し直す。
@@ -285,14 +296,14 @@ export const LearnerHome = ({
       cancelAnimationFrame(frame);
       if (retryFrame !== undefined) cancelAnimationFrame(retryFrame);
     };
-  }, [initialGuideStageId, initialGuidedStageId, homeView, pendingFocusId]);
+  }, [initialGuideStageId, initialGuidedStageId, continuationStageId, homeView, pendingFocusId]);
 
   // ----- 星を始める / 開く -----
 
   /**
    * 開始の版番号と、この画面がまだ生きているか。
    *
-   * 「ここから始める」は開始 → 一覧の取り直し → 進捗の決着待ちと最大数秒かかる。
+   * 受講登録がないステージは開始・一覧の取り直し・進捗の決着を待つ。
    * その間に受講者がサイドバーやブラウザの戻るで別の画面へ移ったり、別の星を
    * 押し直したりしたら、あとから届く遷移は **受講者が選んだ行き先への割り込み**
    * になる。押した時点の版を控えておき、着地の直前に照合して捨てる。
@@ -306,33 +317,47 @@ export const LearnerHome = ({
     };
   }, []);
   /**
-   * 星を始めて、そのまま最初のレッスン (一度始めた星なら続き) を開く (Phase 3b)。
-   *
-   * 開始 (受講登録) → フォーカス → **一覧の取り直し** → 開くレッスンの決定。
-   * 失敗は必ず文字にする — 投げっぱなしにすると画面上は「押しても何も起きない」になる。
+   * 現在地を切り替え、そのままレッスンを開く。新規登録時は一覧を取り直してから開く。
    */
   const startStage = (stageId: string) => {
     const seq = ++startSeqRef.current;
-    void (async () => {
+    const node = nodeById.get(stageId);
+    const enrolled = node?.enrolled === true;
+    setOpeningStageId(enrolled ? null : stageId);
+    // 失敗は必ずトーストに出す。投げっぱなしでは「押しても何も起きない」ように見える。
+    const reportError = (err: unknown) => {
+      toast.error(err instanceof Error ? err.message : "ステージを始められませんでした");
+    };
+    const openAfterEnrollment = async () => {
       try {
-        await skillMap.startStage(stageId);
         const nextStages = await refetchStages();
-        const title = nodeById.get(stageId)?.title;
-        toast.success(`${title ?? "このステージ"} を進行中にしました`);
-        // 進捗は **この時点の値** を読む。描画時の値を閉じ込めると、サーバ進捗の
-        // 取り込みが決着する前に押した手が古い地図で遷移先を決めてしまい、
-        // 途中まで進めてある星を先頭レッスンへ引き戻す。
+        // 進捗の取り込みが決着してから、その時点の値を読む。期限切れから始め直す星などを
+        // 描画時の古い進捗で判定すると、途中まで進めていても先頭レッスンへ戻してしまう。
         await whenProgressReady();
-        // 押したあとに画面を離れた / 別の星を押し直したなら、ここでの遷移は捨てる
-        // (開始自体は済んでいるので、上のトーストとツリーの現在地に残る)。
+        // 画面を離れたか別の星を押し直したなら遷移を捨てる。開始の結果はトーストとツリーの現在地に残る。
         if (!mountedRef.current || seq !== startSeqRef.current) return;
-        // 開くレッスンが決まらない星 (準備中のステージなど) はホームに留まる。
+        // 開くレッスンが決まらない星 (準備中など) はホームに留まる。
         const target = startDestination(nextStages, stageId, loadMap());
         if (target) onOpenLesson(target.stage, target.lessonId);
-      } catch (err) {
-        toast.error(err instanceof Error ? err.message : "ステージを始められませんでした");
+      } finally {
+        if (mountedRef.current && seq === startSeqRef.current) setOpeningStageId(null);
       }
-    })();
+    };
+    const save = skillMap.startStage(
+      stageId,
+      enrolled ? undefined : () => void openAfterEnrollment().catch(reportError),
+    );
+    void save
+      .then(() => toast.success(`${node?.title ?? "このステージ"} を進行中にしました`))
+      .catch((err: unknown) => {
+        if (mountedRef.current && seq === startSeqRef.current) setOpeningStageId(null);
+        reportError(err);
+      });
+    if (enrolled) {
+      // 通信を待たず、resumeStage と同じく手元の一覧と進捗から開く。
+      const target = startDestination(stages, stageId, progressMap);
+      if (target) onOpenLesson(target.stage, target.lessonId);
+    }
   };
 
   /** ステージ詳細 (レッスン一覧)。受講中の一覧から引くので、登録のある星だけが開ける。 */
@@ -375,8 +400,26 @@ export const LearnerHome = ({
     }
   };
 
+  const saveFocusOnResume = (stageId: string) => {
+    if (
+      shouldSaveFocus({
+        node: nodeById.get(stageId),
+        activeStageId: serverActiveStageId,
+        activeStageSource: skillMap.map?.active_stage_source,
+      })
+    ) {
+      void skillMap.setActiveStage(stageId).catch((err: unknown) => {
+        toast.error(err instanceof Error ? err.message : "ステージの切り替えに失敗しました");
+      });
+    }
+  };
+
   /** その星の続き (未完了の先頭、無ければ読み返しの先頭) を開く。開けなければ詳細へ。 */
   const resumeStage = (stageId: string) => {
+    if (openingStageId === stageId && !stageById(stageId)) return;
+    ++startSeqRef.current;
+    setOpeningStageId(null);
+    saveFocusOnResume(stageId);
     if (activeStage?.id === stageId && problemLessons.size > 0) {
       const lessonId = nextLesson?.lesson.id ?? wrapup?.nextLesson?.id;
       if (lessonId) {
@@ -398,6 +441,7 @@ export const LearnerHome = ({
   const handheld = useIsHandheld();
   const openPendingTask = () => {
     if (!guideStage || !wrapup) return;
+    if (guideStage.id === serverActiveStageId) saveFocusOnResume(guideStage.id);
     if (wrapup.nextLesson) {
       onOpenLesson(guideStage, wrapup.nextLesson.id);
       return;
@@ -415,6 +459,7 @@ export const LearnerHome = ({
     if (homeView === "lanes") {
       firstStageFocusAttempted.current = true;
       guidedFocusAttempted.current = true;
+      if (stageId === continuationStageId) continuationFocusAttempted.current = true;
       setPendingFocusId(stageId);
       setHomeView("tree");
       return;
@@ -428,7 +473,9 @@ export const LearnerHome = ({
     onStartStage: startStage,
     onStartReview: () => setPage("daily-review"),
     onResumeLesson: () => {
-      if (guideStage && nextLesson) onOpenLesson(guideStage, nextLesson.lesson.id);
+      if (!guideStage || !nextLesson) return;
+      if (guideStage.id === serverActiveStageId) saveFocusOnResume(guideStage.id);
+      onOpenLesson(guideStage, nextLesson.lesson.id);
     },
     onOpenMiss: () => {
       if (recentMiss) onOpenSubmission(recentMiss.id);

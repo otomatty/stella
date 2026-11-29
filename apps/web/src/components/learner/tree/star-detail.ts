@@ -72,6 +72,9 @@ export function describeStar({ node, isActive, revealDev }: StarDetailInput): St
   const obscured = nameObscured(node, revealDev);
   const cleared = node.state === "cleared";
   const locked = node.state === "locked";
+  // 修了した星には着手の導線を出さない。サーバも現在地の切り替えを 400 で断る。
+  const canProgress = !locked && !cleared;
+  const started = isActive || node.enrolled === true;
 
   const stateText =
     beyond && !revealDev
@@ -111,12 +114,11 @@ export function describeStar({ node, isActive, revealDev }: StarDetailInput): St
         clearedNote: false,
       }
     : {
-        // 進行中の星は「始める」の代わりに「続きから」(開始は済んでいる)。
-        resume: isActive && !cleared,
-        // 修了した星に着手の導線は出さない (サーバも切り替えを 400 で断る)。
-        // 解放済みなら **割り当ての有無によらず** 始められる (Phase 3b) —
-        // 受講登録は「ここから始める」を押した時点で自分で作る。
-        start: !locked && !cleared && !isActive,
+        // 進行中・受講済みの星は開始が済んでいるので「続きから」。押すとその星が現在地になる。
+        resume: canProgress && started,
+        // 解放済みなら割り当ての有無によらず始められる (Phase 3b)。
+        // 「ここから始める」を押した時点で自分の受講登録を作る。
+        start: canProgress && !started,
         // 修了した星も読み返せるように出す。ロック星は開いてもレッスンが閉じている。
         openStage: !locked && node.enrolled === true,
         clearedNote: cleared,

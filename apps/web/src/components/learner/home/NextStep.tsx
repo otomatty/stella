@@ -187,6 +187,39 @@ const HeroStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
       </HeroFrame>
     );
   }
+  if (step.kind === "continue-stage") {
+    const title = ctx.nodeOf(step.stageId)?.title ?? "次のステージ";
+    return (
+      <HeroFrame eyebrow="次にやること">
+        <h2 className="flex items-start gap-2 text-[17px] font-semibold leading-snug tracking-tight">
+          <Compass size={16} className="mt-1 shrink-0 text-brand" />
+          <span className="min-w-0">『{title}』に進みましょう</span>
+        </h2>
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-3">
+          クリアしたステージの続きです。
+        </p>
+        <Button
+          size="full"
+          variant="accent"
+          className="mt-4"
+          data-testid="guide-continue-stage"
+          onClick={() => ctx.onStartStage(step.stageId)}
+        >
+          <Play size={14} />
+          このステージを始める
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="mt-1.5 self-center"
+          onClick={() => ctx.onShowInTree(step.stageId)}
+        >
+          <Network size={12} />
+          ツリーで見る
+        </Button>
+      </HeroFrame>
+    );
+  }
   if (step.kind === "first-stage") {
     const title = ctx.nodeOf(step.stageId)?.title ?? "最初のステージ";
     return (
@@ -454,6 +487,8 @@ export const LaterSteps = ({ steps, ...ctx }: LaterStepsProps) => {
 };
 
 function stepKey(step: GuideStep): string {
+  if (step.kind === "first-stage" || step.kind === "continue-stage")
+    return `${step.kind}:${step.stageId}`;
   return step.kind === "plan" ? `plan:${step.item.kind}` : step.kind;
 }
 
@@ -484,7 +519,8 @@ const LaterStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
       </div>
     );
   }
-  if (step.kind === "first-stage") return <HeroStep step={step} ctx={ctx} />;
+  if (step.kind === "first-stage" || step.kind === "continue-stage")
+    return <HeroStep step={step} ctx={ctx} />;
   const guided = step.kind === "start-guided" ? guidedStartCopy(step, ctx) : null;
   const row = guided
     ? { ...guided, icon: Play, meta: "" }

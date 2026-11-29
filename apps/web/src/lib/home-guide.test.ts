@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import type { SkillMapStageNode } from "@/lib/skill-map-api";
+import type { SkillMapMine, SkillMapStageNode } from "@/lib/skill-map-api";
 
 import {
   buildHomeGuide,
+  homeGuideStageInput,
   isGuidedStageStep,
   pickGuidedStage,
   startableStageIds,
@@ -233,6 +234,98 @@ describe("buildHomeGuide", () => {
   it("何も無い日は空の手順と、言い分けだけを返す", () => {
     expect(buildHomeGuide(base)).toEqual({ steps: [], idle: "empty" });
     expect(buildHomeGuide({ ...base, reviewDone: true })).toEqual({ steps: [], idle: "done" });
+  });
+});
+
+describe("クリアした現在地の続き", () => {
+  const guidedStage = {
+    stage_id: "next",
+    title: "続きのステージ",
+    status: "available",
+    source_name: null,
+    message: null,
+    due_at: null,
+    prerequisite_titles: [],
+    progress: { unit: "tasks", passed: 0, total: 1 },
+  } as const;
+  const plan = buildTodayPlan({ srsDueCount: 3 });
+  const continuation = { kind: "continue-stage", stageId: "next" };
+
+  it("復習と案内より先に出し、VS Code の準備の位置を保ち、選択肢の重複を除く", () => {
+    const input = {
+      ...base,
+      plan,
+      guidedStage: { ...guidedStage, stage_id: "guided", prerequisite_titles: [] },
+      startableStageIds: ["next", "other"],
+      connectedVscode: false,
+      firstStageStarted: false,
+    };
+    const legacy = buildHomeGuide(input);
+    expect(legacy.steps.map((step) => step.kind)).toEqual([
+      "plan",
+      "start-guided",
+      "setup-vscode",
+      "choose",
+    ]);
+    expect(buildHomeGuide({ ...input, continuationStageId: "next" }).steps).toEqual([
+      continuation,
+      ...legacy.steps.slice(0, -1),
+      { kind: "choose", welcome: false, stageIds: ["other"] },
+    ]);
+  });
+
+  it("同じステージの案内された開始と空になった選択肢を除く", () => {
+    const guide = buildHomeGuide({
+      ...base,
+      plan,
+      guidedStage: { ...guidedStage, prerequisite_titles: [] },
+      startableStageIds: ["next"],
+      continuationStageId: "next",
+      connectedVscode: false,
+      firstStageStarted: false,
+    });
+    expect(guide.steps).toEqual([
+      continuation,
+      { kind: "plan", item: plan.items[0] },
+      { kind: "setup-vscode" },
+    ]);
+  });
+
+  it("同じステージの初回案内を除く", () => {
+    const guide = buildHomeGuide({
+      ...base,
+      plan,
+      hasEnrollment: false,
+      startableStageIds: ["next"],
+      continuationStageId: "next",
+    });
+    expect(guide.steps).toEqual([continuation, { kind: "plan", item: plan.items[0] }]);
+  });
+
+  it("地図上で表示できる解放済みのステージだけを渡す", () => {
+    const map: SkillMapMine = {
+      stages: [],
+      active_stage_id: null,
+      active_stage_source: "derived",
+      continuation_stage_id: "next",
+      next_stage_ids: [],
+      cleared_count: 1,
+      focus_bonus: { streak_days: 0, multiplier: 1, next_tier_days: null, next_multiplier: null },
+      generated_at: "2026-11-29T00:00:00Z",
+    };
+    const next = node("next");
+    expect(homeGuideStageInput(map, [next]).continuationStageId).toBe("next");
+    expect(
+      homeGuideStageInput({ ...map, continuation_stage_id: undefined }, [next]).continuationStageId,
+    ).toBeUndefined();
+    for (const stages of [
+      [],
+      [node("next", { state: "locked" })],
+      [node("next", { visibility: "fog" })],
+      [node("next", { title: undefined })],
+    ]) {
+      expect(homeGuideStageInput(map, stages).continuationStageId).toBeUndefined();
+    }
   });
 });
 
