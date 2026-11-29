@@ -16,87 +16,108 @@
   "problems": [
     {
       "id": "q01-01-get-name",
-      "title": "利用者 { name, age } の name を返す"
+      "title": "利用者 { name, age } の name を返す",
+      "after": "1-1-2"
     },
     {
       "id": "q01-02-get-age",
-      "title": "利用者 { name, age } の age を返す"
+      "title": "利用者 { name, age } の age を返す",
+      "after": "1-1-2"
     },
     {
       "id": "q01-03-make-point",
-      "title": "x と y から、座標のオブジェクト { x, y } を作る"
+      "title": "x と y から、座標のオブジェクト { x, y } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-04-point-text",
-      "title": "座標 { x, y } を「」の文字列にする"
+      "title": "座標 { x, y } を「」の文字列にする",
+      "after": "1-1-4"
     },
     {
       "id": "q01-05-make-user",
-      "title": "name と age から、利用者のオブジェクト { name, age } を作る"
+      "title": "name と age から、利用者のオブジェクト { name, age } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-06-is-adult-user",
-      "title": "利用者 { name, age } が18歳以上なら true"
+      "title": "利用者 { name, age } が18歳以上なら true",
+      "after": "1-1-4"
     },
     {
       "id": "q01-07-book-label",
-      "title": "本 { title, price } を「タイトル」にする"
+      "title": "本 { title, price } を「タイトル」にする",
+      "after": "1-1-4"
     },
     {
       "id": "q01-08-make-book",
-      "title": "title と price から、本のオブジェクト { title, price } を作る"
+      "title": "title と price から、本のオブジェクト { title, price } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-09-subtotal",
-      "title": "注文 { price, quantity } の小計を返す"
+      "title": "注文 { price, quantity } の小計を返す",
+      "after": "1-1-4"
     },
     {
       "id": "q01-10-rect-area",
-      "title": "長方形 { width, height } の面積を返す"
+      "title": "長方形 { width, height } の面積を返す",
+      "after": "1-1-4"
     },
     {
       "id": "q01-11-make-rect",
-      "title": "width と height から、長方形のオブジェクト { width, height } を作る"
+      "title": "width と height から、長方形のオブジェクト { width, height } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-12-full-name-of",
-      "title": "人 { firstName, lastName } を「姓 名」の順に半角スペースでつなぐ"
+      "title": "人 { firstName, lastName } を「姓 名」の順に半角スペースでつなぐ",
+      "after": "1-1-4"
     },
     {
       "id": "q01-13-make-person",
-      "title": "firstName と lastName から、人のオブジェクト { firstName, lastName } を作る"
+      "title": "firstName と lastName から、人のオブジェクト { firstName, lastName } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-14-measure-text",
-      "title": "測定値 { value, unit } を、値と単位をつないだ文字列にする"
+      "title": "測定値 { value, unit } を、値と単位をつないだ文字列にする",
+      "after": "1-1-4"
     },
     {
       "id": "q01-15-is-same-name",
-      "title": "2つのオブジェクト { name } の name が同じなら true"
+      "title": "2つのオブジェクト { name } の name が同じなら true",
+      "after": "1-1-4"
     },
     {
       "id": "q01-16-score-total",
-      "title": "成績 { math, english, science } の合計点を返す"
+      "title": "成績 { math, english, science } の合計点を返す",
+      "after": "1-1-4"
     },
     {
       "id": "q01-17-make-score",
-      "title": "3教科の点数から、成績のオブジェクト { math, english, science } を作る"
+      "title": "3教科の点数から、成績のオブジェクト { math, english, science } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-18-color-text",
-      "title": "色 { r, g, b } を「rgb」の文字列にする"
+      "title": "色 { r, g, b } を「rgb」の文字列にする",
+      "after": "1-1-4"
     },
     {
       "id": "q01-19-make-color",
-      "title": "r、g、b から、色のオブジェクト { r, g, b } を作る"
+      "title": "r、g、b から、色のオブジェクト { r, g, b } を作る",
+      "after": "1-1-4"
     },
     {
       "id": "q01-20-middle-of",
-      "title": "区間 { start, end } の真ん中の値を返す"
+      "title": "区間 { start, end } の真ん中の値を返す",
+      "after": "1-1-4"
     },
     {
       "id": "q01-object-type",
-      "title": "オブジェクトの型（応用問題）"
+      "title": "オブジェクトの型（応用問題）",
+      "after": "1-1-5"
     }
   ],
   "submit": {
