@@ -1,9 +1,67 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u07-structural-typing@2",
-  "contentHash": "65294e4db8677ef9e21e1c05692d0dbda0181f0dacc851560e5839c7befe8d7c",
+  "unitId": "devlab-ts-ch02/u07-structural-typing@3",
+  "contentHash": "7ea27c4bc7a60caa5426179d0efe76bc5cd0a001a9955181655b15e15a887487",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-structural-typing/t1-shape-not-name/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-structural-subtyping"],
+      "usedFor": "「型は形で決まる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-structural-typing/t2-object-array-type/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-structural-subtyping"],
+      "usedFor": "「オブジェクトの配列の型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-structural-typing/t3-rest-elements/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"
+      ],
+      "usedFor": "「先頭と残りに分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-structural-typing/t4-excess-property/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-excess-property-checking"],
+      "usedFor": "「その場で書いたオブジェクトは厳しく確かめられる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-structural-typing/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-structural-subtyping",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-object-excess-property-checking"
+      ],
+      "usedFor": "構造的型付け、オブジェクトの配列の型、分割代入の残り、余剰プロパティチェックの背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-structural-typing/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-structural-subtyping",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-object-excess-property-checking"
+      ],
+      "usedFor": "構造的型付け、オブジェクトの配列の型、分割代入の残り、余剰プロパティチェックを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q07/README.md",
       "sourceRefs": [

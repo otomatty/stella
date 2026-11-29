@@ -1,9 +1,113 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u06-tuples@2",
-  "contentHash": "ed57c201cec9bb3aca15241cc51d3d28df2b0c1bc2494ede4c933a13b6836792",
+  "unitId": "devlab-ts-ch02/u06-tuples@3",
+  "contentHash": "e74643ccc165047ea1762b33f909b21aa6f9c980fdd79cb4a523e2c7cd19c2fc",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-tuple-basics/t1-tuple-type/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-tuple"],
+      "usedFor": "「並び順と型が決まった配列」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-tuple-basics/t2-array-destructuring/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-tuple"
+      ],
+      "usedFor": "「配列を変数に分けて取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-tuple-basics/t3-parameter-destructuring/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-destructuring-assignment-parameters"],
+      "usedFor": "「引数の位置で配列を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-tuple-basics/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+      ],
+      "usedFor": "タプルの型、配列の分割代入、引数の位置での分割代入の背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-tuple-basics/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+      ],
+      "usedFor": "タプルの型、配列の分割代入、引数の位置での分割代入を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tuple-applications/t1-split/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"
+      ],
+      "usedFor": "「文字列を区切って配列にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tuple-applications/t2-destructuring-default/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+      ],
+      "usedFor": "「取り出せないときの値を決める」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tuple-applications/t3-arrow-return-type/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-tuple"],
+      "usedFor": "「アロー関数の戻り値に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tuple-applications/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-tuple"
+      ],
+      "usedFor": "split、分割代入の既定値、アロー関数の戻り値の型の背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-tuple-applications/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-tuple"
+      ],
+      "usedFor": "split、分割代入の既定値、アロー関数の戻り値の型を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q06/README.md",
       "sourceRefs": [
