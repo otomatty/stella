@@ -2,15 +2,15 @@
 
 export function collapsedPeerMembers<T extends { isMe: boolean }>(
   members: readonly T[],
-  { limit = 6, threshold = 8 }: { limit?: number; threshold?: number } = {},
+  { limit = 10, threshold = 10 }: { limit?: number; threshold?: number } = {},
 ): { visible: T[]; hiddenCount: number } {
   if (members.length <= threshold) return { visible: [...members], hiddenCount: 0 };
 
   const visible = members.slice(0, limit);
   const me = members.find((member) => member.isMe);
-  if (me && !visible.includes(me)) {
+  if (limit > 0 && me && !visible.includes(me)) {
     visible.pop();
-    visible.push(me);
+    visible.splice(7, 0, me);
   }
   return { visible, hiddenCount: members.length - visible.length };
 }
@@ -91,8 +91,10 @@ export function stripSharedTitlePrefix(titles: readonly string[]): string[] {
 }
 
 /** 段の吹き出しと読み上げ。修了は割合の代わりに「修了」。 */
-export function peerStageBubble(stage: PeerStageSnapshot): string {
-  return stage.cleared ? `${stage.title} 修了` : `${stage.title} ${stage.percent}%`;
+export function peerStageBubble(stage: PeerStageSnapshot & { percentDayAgo?: number }): string {
+  const label = stage.cleared ? `${stage.title} 修了` : `${stage.title} ${stage.percent}%`;
+  const gain = stage.percent - (stage.percentDayAgo ?? stage.percent);
+  return gain > 0 ? `${label}（24時間で +${gain}%）` : label;
 }
 
 /** 「その先」の吹き出し。題名は出さない。 */

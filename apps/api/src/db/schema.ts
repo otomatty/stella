@@ -956,6 +956,7 @@ export const lessonProgress = sqliteTable(
       .references(() => profiles.id, { onDelete: "cascade" }),
     lessonId: text("lesson_id").notNull(),
     completed: integer("completed", { mode: "boolean" }).notNull().default(false),
+    completedAt: ts("completed_at"),
     lastPage: integer("last_page"),
     viewedPages: json<number[]>("viewed_pages", []),
     watchedSec: real("watched_sec"),
