@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,8 +12,30 @@ import { noPrivateContent } from "./vite-plugins/no-private-content.js";
 import { securityHeaders } from "./vite-plugins/security-headers.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const { version } = JSON.parse(readFileSync(path.join(__dirname, "package.json"), "utf8"));
+
+function readAppCommit(): string {
+  const githubSha = process.env.GITHUB_SHA?.trim();
+  if (githubSha) return githubSha.slice(0, 7);
+
+  try {
+    return execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+      cwd: __dirname,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .trim()
+      .slice(0, 7);
+  } catch {
+    return "";
+  }
+}
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(version),
+    __APP_COMMIT__: JSON.stringify(readAppCommit()),
+  },
   plugins: [
     noPrivateContent(),
     // autoCodeSplitting は無効: 下記 manualChunks / lazy 設計に干渉させない。

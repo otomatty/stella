@@ -23,6 +23,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { APP_COMMIT, APP_VERSION, formatAppVersion } from "@/lib/app-version";
 import { updateMyDisplayName, updateMyHideGroupActivity, type Profile } from "@/lib/auth";
 import { detectBrowserOs, setViewOs, updateMyOsPreference } from "@/lib/os-preference";
 import { cn } from "@/lib/utils";
@@ -72,6 +73,23 @@ export const SettingsPage = ({
         <LearningPacePanel key={profile.id} onSaved={onProfileUpdated} />
       ) : null}
       {backendEnabled && role === "admin" ? <LearningPaceManager /> : null}
+      <Card>
+        <CardHeader>
+          <CardTitle>バージョン情報</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[12.5px] text-ink-3">
+            <dt>Web アプリ</dt>
+            <dd className="tabular-nums">{formatAppVersion(APP_VERSION, null)}</dd>
+            {APP_COMMIT ? (
+              <>
+                <dt>ビルド</dt>
+                <dd className="tabular-nums">{APP_COMMIT}</dd>
+              </>
+            ) : null}
+          </dl>
+        </CardContent>
+      </Card>
     </div>
   </>
 );
