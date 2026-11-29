@@ -442,7 +442,7 @@ describe("seed の書き込み行数", () => {
   let revised = "";
   let references = "";
   const referencesStage = "claude-developer-foundations";
-  const referencesUnit = "m8-claude-code-and-evals";
+  const referencesUnit = "m6-claude-code-and-mcp";
   const referencesSection = stableUuid(`section:ses:${referencesStage}:${referencesUnit}`);
   const findReferencesUnit = (manifest: Manifest) => {
     const unit = manifest.units.find(
@@ -454,7 +454,7 @@ describe("seed の書き込み行数", () => {
   const readUnitReferences = (db: DatabaseSync) =>
     db.prepare('select "references" from content_units where section_id = ?').get(referencesSection)
       ?.references;
-  const revisedTask = "claude-developer-foundations/m0-exam-and-sources/q01-study-plan";
+  const revisedTask = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
   const lessonId = stableUuid(`lesson:ses:${COURSE}:${LESSON}`);
   const questionId = stableUuid(`quiz-q:ses:${COURSE}:${QUIZ_LESSON}:0`);
   const optionId = stableUuid(`quiz-o:ses:${COURSE}:${QUIZ_LESSON}:0:0`);
@@ -641,7 +641,7 @@ describe("seed の書き込み行数", () => {
   it(
     "大きな配布一式も断片から組み立て、途中で止まった seed は次の seed が続きから埋める",
     () => {
-      const id = "claude-developer-foundations/m0-exam-and-sources/q01-study-plan";
+      const id = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
       const bundleOf = (db: DatabaseSync) =>
         db
           .prepare(
@@ -854,7 +854,7 @@ describe("seed の書き込み行数", () => {
 });
 
 describe("大きな非公開素材の seed", () => {
-  const taskId = "claude-developer-foundations/m0-exam-and-sources/q01-study-plan";
+  const taskId = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
   const privateFiles = { "hints.md": "あ".repeat(30_000) };
   const changedFiles = { "hints.md": `${"あ".repeat(20_000)}い${"あ".repeat(9_999)}` };
   const privateJson = JSON.stringify(privateFiles);

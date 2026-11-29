@@ -1,0 +1,19 @@
+{
+  "plannedHours": 7.5,
+  "skills": {
+    "uses": ["claude-batches", "claude-messages-request", "claude-prompt-caching"],
+    "assesses": [
+      "claude-api-errors",
+      "claude-batches",
+      "claude-model-selection",
+      "claude-prompt-caching",
+      "claude-stop-reason",
+      "claude-streaming",
+      "claude-structured-output",
+      "claude-token-cost",
+      "claude-tool-design",
+      "claude-tool-use"
+    ]
+  },
+  "reuses": []
+}

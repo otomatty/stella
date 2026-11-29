@@ -1,0 +1,16 @@
+{
+  "plannedHours": 9,
+  "skills": {
+    "uses": ["claude-tool-design", "claude-tool-use"],
+    "assesses": [
+      "claude-agentic-choice",
+      "claude-code-config",
+      "claude-evals",
+      "claude-mcp",
+      "claude-safety",
+      "claude-tool-design",
+      "claude-tool-use"
+    ]
+  },
+  "reuses": []
+}

@@ -27,7 +27,7 @@ Claude Certified Developer: Foundations の実務判断を練習する、STELLA 
 | D1 Agents and Workflows | 12 | M6「段に分けてつなぐ」で、中間の検査に落ちたときに次の段が呼ばれないことを確認する |
 | D2 Applications and Integration | 14 | M1「止まった理由で処理を分ける」と M2「送り直せるエラーだけを送り直す」で、拒否と過負荷をそれぞれ入力する |
 | D3 Claude Code | 6 | M8 のレッスン 8-1 で、常に読む指示・必要なときだけ使う手順・実行前に止めるフックを用途ごとに選ぶ |
-| D4 Eval, Testing, and Debugging | 7 | M8「評価のセットで比べる」で全体の正解率と個々の後退を照合し、8-2-4 で人の判定と採点器を比べる |
+| D4 Eval, Testing, and Debugging | 7 | M8「評価のセットで比べる」で全体の正解率と個々の後退を照合し、7-1-4 で人の判定と採点器を比べる |
 | D5 Model Selection and Optimization | 8 | M3「費用を見積もる」で入出力を変えて比較し、品質と応答時間の採用条件も確認する |
 | D6 Prompt and Context Engineering | 10 | M4「抽出のスキーマを書く」で、デモを希望して日付が空欄の入力と、希望していないのに日付がある入力を比べる |
 | D7 Security and Safety | 6 | M7「要るツールだけを許可する」で、読み取りだけの担当が記録を更新できないことを確認する |
