@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u03-null-undefined@8",
-  "contentHash": "50803bd42983ba60f2663eeed161a47eef529af1a82edc2b737b651ebff980b3",
+  "unitId": "devlab-ts-ch03/u03-null-undefined@9",
+  "contentHash": "d4b120ed6ad2cbfb50ac98b89fdf170cb6c2106fc192409224e5b351f1958fa8",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -92,7 +92,11 @@
       "contentId": "l2-return-and-check/t2-check-both/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-undefined-vs-null",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-mdn-js-string-touppercase",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-logical-and-20261119"
       ],
       "usedFor": "「null と undefined の両方を確かめる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -105,7 +109,11 @@
         "SRC-typescriptbook-values-types-variables-union",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-values-types-variables-array-array-operations",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-array-filter",
+        "SRC-mdn-js-array-join"
       ],
       "usedFor": "「無いかもしれない要素の配列を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -117,7 +125,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-builtin-api-date",
         "SRC-mdn-js-date-to-isostring",
-        "SRC-typescriptbook-values-types-variables-object-optional-chaining"
+        "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+        "SRC-mdn-js-date",
+        "SRC-mdn-js-string-slice",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
       "usedFor": "「日付を「年-月-日」の文字列にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",

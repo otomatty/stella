@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptlang-handbook-everyday-types-20261130, SRC-mdn-js-string-touppercase, SRC-mdn-js-logical-or-20261119, SRC-mdn-js-logical-and-20261119]
 id: 3-2-2
 title: null と undefined の両方を確かめる
 takeaway: "null と undefined の場合を先に return すると、そのあとは値がある型として扱えます。"
