@@ -157,7 +157,14 @@ export default function ReturnCheck({ beats }: MotionProps) {
         fill={green}
       >
         {/* ○ と説明を横に並べ、組全体の中央を写しの中央にそろえます。 */}
-        <circle cx={-matchWidth / 2 + 26} cy={-16} r={26} fill="none" stroke={green} strokeWidth={5} />
+        <circle
+          cx={-matchWidth / 2 + 26}
+          cy={-16}
+          r={26}
+          fill="none"
+          stroke={green}
+          strokeWidth={5}
+        />
         <text x={-matchWidth / 2 + 26 * 2 + 26} y={0} fontSize={44}>
           型が合う
         </text>
