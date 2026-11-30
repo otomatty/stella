@@ -90,7 +90,8 @@ export function startAppUpdateWatch(router: Pick<AnyRouter, "subscribe">): void 
     }
   });
 
-  window.addEventListener("vite:preloadError", (event) => {
+  window.addEventListener("vite:preloadError", async () => {
+    if (!(await checkForUpdate({ force: true }))) return;
     const now = Date.now();
     try {
       const stored = window.sessionStorage.getItem(AUTO_RELOAD_KEY);
@@ -100,7 +101,6 @@ export function startAppUpdateWatch(router: Pick<AnyRouter, "subscribe">): void 
       // 保存できない環境では連発を防げないため、通常のエラー画面に任せる。
       return;
     }
-    event.preventDefault();
     window.location.reload();
   });
 }

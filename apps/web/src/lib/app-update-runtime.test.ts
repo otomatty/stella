@@ -168,11 +168,60 @@ describe("画面の監視", () => {
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
-  it("チャンクの失敗では時刻を保存して再読み込みし、再起動後も 1 分は繰り返さない", async () => {
+  it("チャンクの失敗では直前の確認にかかわらず新しい版の確認を待って再読み込みする", async () => {
+    runtime.startAppUpdateWatch(router);
+    expect(await runtime.checkForUpdate()).toBe(false);
+    let respond: (response: Response) => void = vi.fn();
+    fetchMock.mockReturnValueOnce(
+      new Promise((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const event = new Event("vite:preloadError", { cancelable: true });
+    const preventDefault = vi.spyOn(event, "preventDefault");
+    browser.dispatchEvent(event);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+    expect(preventDefault).not.toHaveBeenCalled();
+    respond(Response.json(latest));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(storage.setItem).toHaveBeenCalledExactlyOnceWith(
+      "stella_app_auto_reload_at_v1",
+      "1000000",
+    );
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(storage.setItem.mock.invocationCallOrder[0]).toBeLessThan(
+      reload.mock.invocationCallOrder[0],
+    );
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  it.each([
+    ["同じ版", async () => Response.json(current)],
+    ["通信失敗", () => Promise.reject(new Error("offline"))],
+  ])("チャンクの失敗でも %s なら再読み込みせず、元のエラーを残す", async (_name, response) => {
+    fetchMock.mockImplementationOnce(response);
+    runtime.startAppUpdateWatch(router);
+    const event = new Event("vite:preloadError", { cancelable: true });
+    const preventDefault = vi.spyOn(event, "preventDefault");
+    browser.dispatchEvent(event);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/version.json", { cache: "no-store" });
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  it("新しい版があっても自動再読み込みから 1 分は、再起動後も繰り返さない", async () => {
+    fetchMock.mockImplementation(async () => Response.json(latest));
     runtime.startAppUpdateWatch(router);
     const event = new Event("vite:preloadError", { cancelable: true });
     browser.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(event.defaultPrevented).toBe(false);
     expect(storage.setItem).toHaveBeenCalledWith("stella_app_auto_reload_at_v1", "1000000");
     expect(reload).toHaveBeenCalledTimes(1);
     // モジュールとウィンドウを作り直しても sessionStorage の記録は残る。
@@ -188,23 +237,35 @@ describe("画面の監視", () => {
       }),
     );
     runtime.startAppUpdateWatch(router);
+    await vi.advanceTimersByTimeAsync(AUTO_RELOAD_GUARD_MS - 1);
     const repeated = new Event("vite:preloadError", { cancelable: true });
     browser.dispatchEvent(repeated);
+    await vi.advanceTimersByTimeAsync(0);
     expect(repeated.defaultPrevented).toBe(false);
+    expect(storage.setItem).toHaveBeenCalledTimes(1);
     expect(reload).toHaveBeenCalledTimes(1);
-    await vi.advanceTimersByTimeAsync(AUTO_RELOAD_GUARD_MS);
+    await vi.advanceTimersByTimeAsync(1);
     browser.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
+    await vi.advanceTimersByTimeAsync(0);
     expect(reload).toHaveBeenCalledTimes(2);
   });
 
-  it("時刻を保存できない環境では元のエラーを残す", () => {
-    storage.setItem.mockImplementation(() => {
-      throw new Error("storage unavailable");
-    });
-    runtime.startAppUpdateWatch(router);
-    const event = new Event("vite:preloadError", { cancelable: true });
-    browser.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(false);
-    expect(reload).not.toHaveBeenCalled();
-  });
+  it.each(["getItem", "setItem"] as const)(
+    "新しい版があっても sessionStorage.%s が使えない環境では元のエラーを残す",
+    async (method) => {
+      fetchMock.mockResolvedValueOnce(Response.json(latest));
+      storage[method].mockImplementation(() => {
+        throw new Error("storage unavailable");
+      });
+      runtime.startAppUpdateWatch(router);
+      const event = new Event("vite:preloadError", { cancelable: true });
+      const preventDefault = vi.spyOn(event, "preventDefault");
+      browser.dispatchEvent(event);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(storage[method]).toHaveBeenCalled();
+      expect(preventDefault).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+      expect(reload).not.toHaveBeenCalled();
+    },
+  );
 });

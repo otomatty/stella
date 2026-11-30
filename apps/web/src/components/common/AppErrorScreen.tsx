@@ -72,10 +72,10 @@ export const AppErrorScreen = ({ error, reset }: ErrorComponentProps) => {
       standalone={!shell}
       code="ERROR"
       icon={AlertTriangle}
-      title={updateAvailable ? "新しい版が公開されています" : "予期しないエラーが発生しました"}
+      title="予期しないエラーが発生しました"
       description={
         updateAvailable
-          ? "開いていた画面が古い版のままだったため、 表示できませんでした。 ページを再読み込みすると直ります。"
+          ? "新しい版の STELLA が公開されています。 ページを再読み込みして、 新しい版で開き直してください。"
           : "画面の描画中に問題が発生しました。 再試行しても直らない場合は、 ページを再読み込みしてください。"
       }
       actions={
