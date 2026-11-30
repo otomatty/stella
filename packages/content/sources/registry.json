@@ -7366,6 +7366,40 @@
       }
     },
     {
+      "id": "SRC-mdn-js-string-indexof-20261130",
+      "title": "String.prototype.indexOf()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf",
+      "section": "String.prototype.indexOf() の説明 / 返値",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+      "title": "サバイバルTypeScript: noUncheckedIndexedAccess",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/nouncheckedindexedaccess",
+      "section": "/reference/tsconfig/nouncheckedindexedaccess",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-number-tolocalestring-20261130",
       "title": "Number.prototype.toLocaleString()",
       "publisher": "MDN Web Docs contributors",
@@ -7610,23 +7644,6 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
       "section": "解説 / 元期、タイムスタンプ、無効な日付 / ローカル時刻と協定世界時 / 日時文字列形式",
       "kind": "reference",
-      "language": "ja",
-      "documentVersion": {
-        "kind": "rolling",
-        "revision": null
-      },
-      "checkedAt": "2026-12-01",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
-      "title": "サバイバルTypeScript: noUncheckedIndexedAccess",
-      "publisher": "サバイバルTypeScript",
-      "url": "https://typescriptbook.jp/reference/tsconfig/nouncheckedindexedaccess",
-      "section": "/reference/tsconfig/nouncheckedindexedaccess",
-      "kind": "explanation",
       "language": "ja",
       "documentVersion": {
         "kind": "rolling",

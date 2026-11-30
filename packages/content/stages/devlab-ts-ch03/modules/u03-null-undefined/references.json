@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u03-null-undefined@8",
-  "contentHash": "9ef3ff86d491d620a91ce28aa955e3c82a080cb6e750a966a67ff40d373093dd",
+  "unitId": "devlab-ts-ch03/u03-null-undefined@9",
+  "contentHash": "d4b120ed6ad2cbfb50ac98b89fdf170cb6c2106fc192409224e5b351f1958fa8",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -49,7 +49,12 @@
     },
     {
       "contentId": "l1-optional-chaining/t4-optional-index/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-optional-chaining"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-mdn-js-string-charat-20261130",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
       "usedFor": "「無いかもしれない文字列の添字を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -59,7 +64,9 @@
       "contentId": "l1-optional-chaining/t5-nested-optional/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-chaining",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptlang-handbook-everyday-types-20261130"
       ],
       "usedFor": "「入れ子のプロパティを ?. でたどる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -70,7 +77,11 @@
       "contentId": "l2-return-and-check/t1-return-null/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-undefined-vs-null",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-string-indexof-20261130",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-mdn-js-string-charat-20261130"
       ],
       "usedFor": "「見つからないときは null を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
