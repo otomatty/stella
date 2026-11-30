@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch01/u02-type-annotation@12",
-  "contentHash": "471c496fcd16383553ec96dce1612b90919f3e277bb2a77c1eec358d0f6f0923",
+  "contentHash": "93de44de4601ce0e6604035a1cfa57089073ef6a2360c44e7ca323cdff1df9c8",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

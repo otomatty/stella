@@ -989,39 +989,7 @@
       "ref": "SRC-mdn-js-if-else-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else#description",
       "quoteHash": "6f23d61c140a9d15a5b7ef0e2fcfe33fa033cd073e61d0f666edf7a658a83140",
-      "checkedAt": "2026-11-30T05:42:01.593Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-mdn-js-comparison-20261119",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
-      "quoteHash": "cc0f121ac0bf96750028f2d2fe7111c743ab4c5db2dfd88d08e72f29947f44af",
-      "checkedAt": "2026-11-30T05:42:01.598Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-mdn-js-comparison-20261119",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
-      "quoteHash": "8a5ed840d432caa70235ddb5e33a0d71891e7a5e0a5a8c6cd81947fc3ace9174",
-      "checkedAt": "2026-11-30T05:42:01.599Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-typescriptbook-values-types-variables-boolean",
-      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
-      "quoteHash": "21c1efb13dad30bac27b9899161e4d14b94583dd7ec7410264d3c211a7489a3e",
-      "checkedAt": "2026-11-30T05:42:01.723Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-typescriptbook-values-types-variables-boolean",
-      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
-      "quoteHash": "f7feeff138d824667ca77c251b5d49162d3fcfa9341dd43b6df0b3687dfbb493",
-      "checkedAt": "2026-11-30T05:42:01.723Z",
+      "checkedAt": "2026-11-30T05:44:55.272Z",
       "method": "browser",
       "result": "found"
     },
@@ -1029,7 +997,47 @@
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
-      "checkedAt": "2026-11-30T05:42:01.796Z",
+      "checkedAt": "2026-11-30T05:44:55.307Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "c2f6ae38c7f25a814f7601d89b6cbe358b799d11583de9c631d8d38f8d63ed6c",
+      "checkedAt": "2026-11-30T05:44:55.321Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "cc0f121ac0bf96750028f2d2fe7111c743ab4c5db2dfd88d08e72f29947f44af",
+      "checkedAt": "2026-11-30T05:44:55.322Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "8a5ed840d432caa70235ddb5e33a0d71891e7a5e0a5a8c6cd81947fc3ace9174",
+      "checkedAt": "2026-11-30T05:44:55.323Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-boolean",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
+      "quoteHash": "21c1efb13dad30bac27b9899161e4d14b94583dd7ec7410264d3c211a7489a3e",
+      "checkedAt": "2026-11-30T05:44:55.348Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-boolean",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
+      "quoteHash": "f7feeff138d824667ca77c251b5d49162d3fcfa9341dd43b6df0b3687dfbb493",
+      "checkedAt": "2026-11-30T05:44:55.348Z",
       "method": "browser",
       "result": "found"
     },
@@ -1037,7 +1045,7 @@
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
-      "checkedAt": "2026-11-30T05:42:03.376Z",
+      "checkedAt": "2026-11-30T05:44:56.620Z",
       "method": "browser",
       "result": "found"
     }
@@ -1766,22 +1774,17 @@
     {
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "compare",
-      "contentHash": "3ea04ba0557607d9eb8437e123946bd43fa9e2951ab44f16a3a1f75e1828dc4d",
-      "checkedAt": "2026-11-30T05:42:10.097Z",
+      "contentHash": "9afadc2f2e0565d6a32738b58f8fff7099583c4155df17321087ae00d7eeaf9d",
+      "checkedAt": "2026-11-30T05:44:56.753Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "`>=` が左辺が右辺以上かを比べる演算子であること（`stock >= order`、`5 >= 3`、`2 >= 3`）",
-          "reason": "引用には左辺が右辺以上なら true を返すという説明はあるが、その演算子の記号が `>=` であることは記されていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "return-compare",
-      "contentHash": "5562cd15d57e3e7d4f6fb10ec8567fd5e182a93acb7d1fdc3839ae49297f93e7",
-      "checkedAt": "2026-11-30T05:42:23.442Z",
+      "contentHash": "33ca7c509ec47b2e10adcc5c2ad09ae2c2e9964573f762f32fe99c3189de0980",
+      "checkedAt": "2026-11-30T05:45:04.908Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -1789,8 +1792,8 @@
     {
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "call",
-      "contentHash": "140b4062662978252da6ed059c7e09dd9964c1d38357af1bc3313b9083156d1c",
-      "checkedAt": "2026-11-30T05:42:32.802Z",
+      "contentHash": "709272fb0b4b1f0f114aa7cec7e1421b59db0c0478cdba3e6866a0ae115f90d0",
+      "checkedAt": "2026-11-30T05:45:12.353Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

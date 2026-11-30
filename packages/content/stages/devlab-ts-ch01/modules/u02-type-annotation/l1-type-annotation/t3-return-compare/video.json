@@ -79,8 +79,8 @@
           "quote": "Returns true if the left operand is greater than or equal to the right operand."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-boolean",
-          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than or equal (>=)"
         }
       ],
       "beats": [
