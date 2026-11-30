@@ -1,0 +1,259 @@
+{
+  "schema": 2,
+  "summary": [
+    "text をそのまま返すと、エラーになります。",
+    "候補と等しいかを比べ、縦棒二本でつなぎます。",
+    "どれとも等しくなければ、undefined を返します。"
+  ],
+  "brief": {
+    "goal": "text === \"絵本\" || text === \"図鑑\" || text === \"小説\" と確かめて、Shelf | undefined を返す関数を書ける。",
+    "stuck": "入力欄の文字列は string なので、戻り値の型を Shelf | undefined にしても、そのままでは返せない。候補の型として返す方法が分からない。",
+    "points": ["文字列を候補と比べると、一致した値を候補の型として返せます。"],
+    "leaveOut": [
+      "trim・toLowerCase で入力を整えること",
+      "as const の配列と some での照合",
+      "型ガード関数",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "return-text",
+      "kind": "code",
+      "role": "example",
+      "title": "入力をそのまま返せない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "In addition to the general types string and number, we can refer to specific strings and numbers in type positions."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "Type 'string | null' is not assignable to type 'string'."
+        }
+      ],
+      "code": [
+        "// 棚の候補",
+        "type Shelf = \"絵本\" | \"図鑑\" | \"小説\";",
+        "// 入力欄の文字列を、棚の候補として読む",
+        "function readShelf(text: string): Shelf | undefined {",
+        "  return text;",
+        "}",
+        "",
+        "// TypeScript のエラー（5 行目）",
+        "// Type 'string' is not assignable",
+        "// to type 'Shelf | undefined'."
+      ],
+      "show": [0, 1, 2, 3, 5],
+      "beats": [
+        {
+          "say": "利用者が入力欄に書いた、棚の呼び名を読み取ります。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "入力は自由なので、text は string です。",
+          "speech": "入力は自由なので、テキストはストリングです。",
+          "part": {
+            "line": 3,
+            "text": "text: string"
+          }
+        },
+        {
+          "say": "戻り値は、Shelf の候補か undefined です。",
+          "speech": "戻り値は、シェルフの候補かアンディファインドです。",
+          "part": {
+            "line": 3,
+            "text": "Shelf | undefined"
+          }
+        },
+        {
+          "say": "text をそのまま返すと、エラーになります。",
+          "speech": "テキストをそのまま返すと、エラーになります。",
+          "type": [4, 7, 8, 9],
+          "part": {
+            "line": 4,
+            "text": "return text"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "string は戻り値の型に入らない、というエラーです。",
+          "speech": "ストリングは戻り値の型に入らない、というエラーです。",
+          "focus": [8, 9]
+        },
+        {
+          "say": "string には、棚に無い文字列も含まれるからです。",
+          "speech": "ストリングには、棚に無い文字列も含まれるからです。",
+          "part": {
+            "line": 3,
+            "text": "string",
+            "note": "どの文字列も"
+          }
+        }
+      ]
+    },
+    {
+      "id": "input-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "棚の札と順に比べる",
+      "motion": "local:shelf-input-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "TypeScript also uses switch statements and equality checks like ===, !==, ==, and != to narrow types."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "Checking against specific literal values (as opposed to variables) works also."
+        },
+        {
+          "ref": "SRC-mdn-js-equality-20261119",
+          "quote": "Triple equals (===) will do the same comparison as double equals (including the special handling for NaN, -0, and +0) but without type conversion; if the types differ, false is returned."
+        }
+      ],
+      "beats": [
+        {
+          "say": "入力欄には、どんな文字列でも書けます。"
+        },
+        {
+          "say": "入力を、三つの棚の呼び名と順に比べます。"
+        },
+        {
+          "say": "図鑑と等しいので、Shelf の値として返せます。",
+          "speech": "図鑑と等しいので、シェルフの値として返せます。"
+        },
+        {
+          "say": "雑誌は、三つのどれとも等しくありません。"
+        },
+        {
+          "say": "そのときは、undefined を返します。",
+          "speech": "そのときは、アンディファインドを返します。"
+        }
+      ]
+    },
+    {
+      "id": "equality-check",
+      "kind": "code",
+      "role": "syntax",
+      "title": "等しいかを比べて返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "TypeScript also uses switch statements and equality checks like ===, !==, ==, and != to narrow types."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "Checking against specific literal values (as opposed to variables) works also."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "// 棚の候補",
+        "type Shelf = \"絵本\" | \"図鑑\" | \"小説\";",
+        "// 入力欄の文字列を、棚の候補として読む",
+        "function readShelf(text: string): Shelf | undefined {",
+        "  if (",
+        "    text === \"絵本\" ||",
+        "    text === \"図鑑\" ||",
+        "    text === \"小説\"",
+        "  ) {",
+        "    return text;",
+        "  }",
+        "  return undefined;",
+        "}",
+        "console.log(readShelf(\"図鑑\"), readShelf(\"雑誌\"));"
+      ],
+      "show": [0, 1, 2, 3, 12],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readShelf(\"図鑑\")",
+            "result": "\"図鑑\""
+          },
+          {
+            "call": "readShelf(\"雑誌\")",
+            "result": "undefined"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "まず、text が絵本と等しいかを比べます。",
+          "speech": "まず、テキストが絵本と等しいかを比べます。",
+          "type": [4, 5, 6, 7, 8, 10],
+          "part": {
+            "line": 5,
+            "text": "text === \"絵本\""
+          }
+        },
+        {
+          "say": "縦棒二本で、図鑑や小説と比べる条件もつなぎます。",
+          "part": {
+            "line": 5,
+            "text": "||"
+          }
+        },
+        {
+          "say": "どれか一つと等しければ、if の中に入ります。",
+          "speech": "どれか一つと等しければ、イフの中に入ります。",
+          "focus": [5, 6, 7]
+        },
+        {
+          "say": "if の中の text は、Shelf の候補に絞り込まれています。",
+          "speech": "イフの中のテキストは、シェルフの候補に絞り込まれています。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "text",
+            "note": "Shelf"
+          }
+        },
+        {
+          "say": "どれとも等しくなければ、undefined を返します。",
+          "speech": "どれとも等しくなければ、アンディファインドを返します。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "undefined"
+          }
+        },
+        {
+          "say": "図鑑を渡すと、図鑑が返ります。",
+          "type": [13],
+          "part": {
+            "line": 13,
+            "text": "readShelf(\"図鑑\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "雑誌を渡すと、undefined が返ります。",
+          "speech": "雑誌を渡すと、アンディファインドが返ります。",
+          "part": {
+            "line": 13,
+            "text": "readShelf(\"雑誌\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "e35cd9ce738f114a3e06d5ccdcc463790bfa1ad6906b70d43536544bbfed59fb"
+  }
+}
