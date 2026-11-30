@@ -48,14 +48,14 @@ function renderDialog(data: typeof points) {
   );
 }
 
-it("残高、ミッションごとの進み具合と、今日の目標を表示する", () => {
+it("残高、ミッションごとの進み具合と、達成したミッション数を表示する", () => {
   const markup = renderHud(points);
   expect(markup).toContain("120 pt");
   expect(markup).toContain("今日のミッション");
   expect(markup).toContain("レッスンを 1 つ完了する 1 / 1 達成");
   expect(markup).toContain("復習を 5 問解く 2 / 5 未達成");
   expect(markup).toContain("課題か問題を 1 つ提出する 0 / 1 未達成");
-  expect(markup).toContain("あと 1 つで +20 pt");
+  expect(markup).toContain('title="3 つのうち 1 つ達成">1/3</span>');
 });
 
 it("ポイントが取得できない間はミッションを表示しない", () => {
@@ -93,20 +93,17 @@ it("ダイアログに残高とミッションのタイルを表示し、履歴�
   expect(markup).not.toContain("履歴にだけあるステージ");
 });
 
-it("ボーナスは達成した個数を塗り、必要数で止める", () => {
+it("ミッションの達成数にかかわらずボーナスを表示しない", () => {
   const partial = renderDialog(points);
-  expect(partial).toContain('<p class="sr-only">あと 1 つで +20 pt</p>');
-  expect(partial).toContain('border-brand sf-gradient-bg text-white"><svg');
-  expect(partial).toContain('border-dashed border-border text-ink-3"><svg');
+  expect(partial).not.toContain("ボーナス");
+  expect(partial).not.toContain("+20 pt");
 
   const complete = renderDialog({
     ...points,
     ...dailyMissionProgress({ lesson: 1, review: 5, task: 1 }),
   });
-  expect(complete).toContain('<p class="sr-only">今日の目標を達成しました</p>');
-  const filledSlots = complete.match(/border-success bg-success text-white"><svg/g);
-  expect(filledSlots).toHaveLength(2);
-  expect(complete).toContain(">+20 pt</span>");
+  expect(complete).not.toContain("ボーナス");
+  expect(complete).not.toContain("+20 pt");
 });
 
 it("短い連続学習の区間は前の節目から 1 日 1 マスで描く", () => {

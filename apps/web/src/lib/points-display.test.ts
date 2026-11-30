@@ -1,7 +1,6 @@
 import { type PointAward, previousStreakMilestone } from "@stella/shared/points";
 import { describe, expect, it } from "vitest";
 import {
-  dailyGoalLabel,
   exchangeButtonLabel,
   pointAwardMessage,
   pointEntryTitle,
@@ -38,19 +37,10 @@ describe("ポイントの表示", () => {
     };
     expect(pointAwardMessage([])).toBeNull();
     expect(pointAwardMessage([mission])).toBe("+10 pt 獲得しました (レッスンを 1 つ完了する)");
-    expect(pointAwardMessage([mission, { ...mission, kind: "daily_bonus", delta: 20 }])).toBe(
-      "+30 pt 獲得しました (レッスンを 1 つ完了する ほか 1 件)",
+    expect(pointAwardMessage([mission, { ...mission, kind: "stage_clear", delta: 100 }])).toBe(
+      "+110 pt 獲得しました (レッスンを 1 つ完了する ほか 1 件)",
     );
     expect(signedPoints(-500)).toBe("-500");
-  });
-
-  it("今日の目標の残りと達成済みを表示する", () => {
-    expect(dailyGoalLabel({ required: 2, achieved: 1, points: 20, done: false })).toBe(
-      "あと 1 つで +20 pt",
-    );
-    expect(dailyGoalLabel({ required: 2, achieved: 3, points: 20, done: true })).toBe(
-      "今日の目標を達成しました",
-    );
   });
 
   it.each([

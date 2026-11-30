@@ -9,8 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { RadialProgress } from "@/components/ui/radial-progress";
-import { Award, Book, Check, CheckCircle, Circle, Coins, Flame, Send, Sparkles } from "@/lib/icons";
-import { dailyGoalLabel } from "@/lib/points-display";
+import { Award, Book, CheckCircle, Circle, Coins, Flame, Send, Sparkles } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 type Points = PointsMineResponse["points"];
@@ -29,6 +28,8 @@ export function HomeMissionRow({
   points: Points;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
 }) {
+  const achieved = points.missions.filter((mission) => mission.done).length;
+
   return (
     <button
       type="button"
@@ -48,8 +49,11 @@ export function HomeMissionRow({
           );
         })}
       </span>
-      <span className="min-w-0 truncate text-ink-3" title={dailyGoalLabel(points.daily_goal)}>
-        {dailyGoalLabel(points.daily_goal)}
+      <span
+        className="tabular-nums text-ink-3"
+        title={`${points.missions.length} つのうち ${achieved} つ達成`}
+      >
+        {achieved}/{points.missions.length}
       </span>
     </button>
   );
@@ -105,38 +109,6 @@ function MissionTile({ mission }: { mission: Points["missions"][number] }) {
       </div>
       <RewardBadge points={mission.points} tone={mission.done ? "success" : "muted"} />
     </li>
-  );
-}
-
-function DailyGoal({ goal }: { goal: Points["daily_goal"] }) {
-  const filledSlot = goal.done ? "border-success bg-success" : "border-brand sf-gradient-bg";
-
-  return (
-    <section
-      className={cn(
-        "flex items-center gap-2 rounded-lg border px-3 py-2",
-        goal.done ? "border-success/30 bg-success-soft text-success" : "border-border bg-sunken",
-      )}
-    >
-      <h3 className="text-xs font-semibold">ボーナス</h3>
-      <p className="sr-only">{dailyGoalLabel(goal)}</p>
-      <div className="flex flex-1 gap-1" aria-hidden>
-        {Array.from({ length: goal.required }, (_, index) => index + 1).map((slot) => (
-          <span
-            key={slot}
-            className={cn(
-              "grid size-5 place-items-center rounded-md border",
-              slot <= goal.achieved
-                ? cn(filledSlot, "text-white")
-                : "border-dashed border-border text-ink-3",
-            )}
-          >
-            <Check size={12} />
-          </span>
-        ))}
-      </div>
-      <RewardBadge points={goal.points} tone={goal.done ? "success" : "muted"} />
-    </section>
   );
 }
 
@@ -234,7 +206,6 @@ export function HomePointsDialog({
             ))}
           </ul>
         </section>
-        <DailyGoal goal={points.daily_goal} />
         <LearningStreak streak={points.streak} />
         <section className="flex items-center gap-2 rounded-lg bg-sunken px-3 py-2">
           <Award size={16} className="text-brand-ink" aria-hidden />
