@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@12",
-  "contentHash": "93de44de4601ce0e6604035a1cfa57089073ef6a2360c44e7ca323cdff1df9c8",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@14",
+  "contentHash": "faf52cd0bd06cd973a9c81634aab8f19a3bb02d34535f0e5912a435c2213e60b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -51,7 +51,11 @@
     },
     {
       "contentId": "l1-type-annotation/t4-repeat/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-string-repeat-20261130",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
       "usedFor": "「文字列をくり返す」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -98,7 +102,7 @@
         "SRC-mdn-js-comparison-20261119",
         "SRC-typescriptbook-values-types-variables-boolean"
       ],
-      "usedFor": "型注釈、比較の結果、数値の表示、文字列の扱いを確かめる教材独自の問題。",
+      "usedFor": "型注釈、比較の結果、数値の表示、文字列の扱いを確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

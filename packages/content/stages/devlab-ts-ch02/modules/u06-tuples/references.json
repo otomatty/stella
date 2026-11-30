@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u06-tuples@5",
-  "contentHash": "aba98fbc15fcff53853a9bcc8cd18b74ad33cbe7486bac4c7937e357727ef8a0",
+  "unitId": "devlab-ts-ch02/u06-tuples@6",
+  "contentHash": "d70ecafd7f957c9bfd67809474c9b9de3a79dbf2d465976788aaa420ae1005c9",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -38,7 +38,7 @@
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-typescriptbook-functions-destructuring-assignment-parameters"
       ],
-      "usedFor": "タプルの型、配列の分割代入、引数の位置での分割代入を確かめる教材独自の問題。",
+      "usedFor": "タプルの型、配列の分割代入、引数の位置での分割代入を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -79,7 +79,7 @@
         "SRC-typescriptbook-functions-destructuring-assignment-parameters",
         "SRC-typescriptbook-values-types-variables-tuple"
       ],
-      "usedFor": "split、分割代入の既定値、アロー関数の戻り値の型を確かめる教材独自の問題。",
+      "usedFor": "split、分割代入の既定値、アロー関数の戻り値の型を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

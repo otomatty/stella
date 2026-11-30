@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u01-object-literal@7",
-  "contentHash": "0fd96d9692613173743b00d2e3d5db5aa070f9e6ecb184a8a305920c6764eb34",
+  "unitId": "devlab-ts-ch02/u01-object-literal@8",
+  "contentHash": "da6074ea3363352463a54890fdd6691079b4fcd48af796c01cd10c4525d2d987",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -72,7 +72,7 @@
         "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
         "SRC-typescriptbook-values-types-variables-type-alias"
       ],
-      "usedFor": "オブジェクトの値と型、省略記法、型エイリアスを確かめる教材独自の問題。",
+      "usedFor": "オブジェクトの値と型、省略記法、型エイリアスを確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

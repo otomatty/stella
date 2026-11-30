@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-messages-api@5",
-  "contentHash": "6bb32e91bd6dbcde8fa3577855395ca030aa385c78d54243d629bb142d06176d",
+  "unitId": "claude-developer-foundations/m2-messages-api@6",
+  "contentHash": "8ac9b22284180bbd38bea142faa3631af19cdfeb3ab654dd975b4dd92da96c32",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -28,6 +28,8 @@
       "contentId": "l1-request-response/t2-system/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-messages-system-20261031",
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-prompting-20261031",
         "SRC-claude-api-messages-create-20261031"
       ],
       "usedFor": "役割や前提を一番上の階層の system に置き、最初から効かせる指示は system に書くこと",

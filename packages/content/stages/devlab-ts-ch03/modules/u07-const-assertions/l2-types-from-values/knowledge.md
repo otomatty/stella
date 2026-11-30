@@ -147,3 +147,31 @@ console.log(libraryLoanDays("long"));
 **A** — kind が short | long なので、対応する値の候補 7 | 14 が戻り値の型になります。
 
 </details>
+
+### Q6. keyof の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. 値の持つ型を参照する型演算子です。
+- B. 型とキーの型を指定して、その位置の型を参照する書き方です。
+- C. オブジェクトの型からキーの型を作る型演算子です。
+
+<details>
+<summary>解答</summary>
+
+**C** — `keyof` は「オブジェクトの型からキーの型を作る型演算子」です。A は型を書く位置の `typeof`、B はインデックスアクセス型の説明です。
+
+</details>
+
+### Q7. 型[キーの型] で、その位置の型を参照する書き方を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. keyof 型演算子
+- B. typeof 型演算子
+- C. インデックスアクセス型
+
+<details>
+<summary>解答</summary>
+
+**C** — 「型[キーの型] で、その位置の型を参照する書き方」がインデックスアクセス型です。`keyof` はキーの型を作り、型を書く位置の `typeof` は値の持つ型を参照します。
+
+</details>
