@@ -1,9 +1,74 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u05-result-types@4",
-  "contentHash": "a8d385c688d65f03f79fd93e7f0c1ceeb9930ae21f66576acaa8607acf2a6aa9",
+  "unitId": "devlab-ts-ch03/u05-result-types@5",
+  "contentHash": "c2757236324595135e989fb34161f26e4d73ef6e1af9608226335f186ee5da91",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-result-types/t1-result-type/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-discriminated-union"],
+      "usedFor": "「成功と失敗を 1 つの型で表す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-result-types/t2-read-result/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "「ok を確かめてから値を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-result-types/t3-return-failure/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "「例外を投げずに失敗を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-result-types/t4-pass-failure/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "「失敗はそのまま返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-result-types/t5-and-narrowing/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "「かつの右側で成功した値を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-result-types/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "成功と失敗を表すユニオン型、結果の読み取り、失敗の返却、制御フローによる絞り込みの書き方を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",

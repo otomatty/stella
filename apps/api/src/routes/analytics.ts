@@ -1,8 +1,9 @@
 /**
  * 分析ダッシュボード API (旧 get_tenant_analytics RPC / Issue #28)。
  *
- * 集計はサーバ側で行い、 admin のみ実行できる。 データは件数が
- * 限られるため、 取得後に JS で集計する (旧 SQL 集計と等価)。
+ * 集計はサーバ側の JS で行い、 admin のみ実行できる。
+ * D1 のバインド変数の上限は 1 クエリにつき 100 個のため、
+ * 小テストの設問と正解の選択肢は ID の配列を渡さず、 サブクエリで絞る。
  */
 
 import { Hono } from "hono";
@@ -153,22 +154,21 @@ async function computeStumbles(
     .where(learnerOnly(quizAttempts.userId));
   if (attempts.length === 0) return [];
 
-  const quizIds = [...new Set(attempts.map((a) => a.quizId))];
-  if (quizIds.length === 0) return [];
-
-  // 対象 quiz の設問 + 正解集合 (DB 側で quizIds / questionIds に絞り、 全表走査を避ける)。
+  const attemptedQuizIds = db
+    .select({ quizId: quizAttempts.quizId })
+    .from(quizAttempts)
+    .where(learnerOnly(quizAttempts.userId));
   const questionsForQuizzes = await db
     .select({ id: quizQuestions.id, quizId: quizQuestions.quizId, prompt: quizQuestions.prompt })
     .from(quizQuestions)
-    .where(inArray(quizQuestions.quizId, quizIds));
-  const questionIds = questionsForQuizzes.map((q) => q.id);
-  const correctRows =
-    questionIds.length > 0
-      ? await db
-          .select({ questionId: quizOptions.questionId, id: quizOptions.id })
-          .from(quizOptions)
-          .where(and(eq(quizOptions.isCorrect, true), inArray(quizOptions.questionId, questionIds)))
-      : [];
+    .where(inArray(quizQuestions.quizId, attemptedQuizIds));
+  if (questionsForQuizzes.length === 0) return [];
+
+  const correctRows = await db
+    .select({ questionId: quizOptions.questionId, id: quizOptions.id })
+    .from(quizOptions)
+    .innerJoin(quizQuestions, eq(quizOptions.questionId, quizQuestions.id))
+    .where(and(eq(quizOptions.isCorrect, true), inArray(quizQuestions.quizId, attemptedQuizIds)));
   const correctByQuestion = new Map<string, Set<string>>();
   for (const r of correctRows) {
     const set = correctByQuestion.get(r.questionId) ?? new Set<string>();

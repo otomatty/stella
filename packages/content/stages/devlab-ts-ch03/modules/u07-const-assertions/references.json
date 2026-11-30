@@ -1,9 +1,119 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@4",
-  "contentHash": "5a9c68c958001cb9c57884a1b013db0333d7d48e2c2217ce8c7e80ae742324d4",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@6",
+  "contentHash": "62819212f297c140c48ecc365d17c7402e997fc27ad51a0a8f087e60bc51308c",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-as-const/t1-array-as-const/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-const-assertion"],
+      "usedFor": "「配列に as const を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-as-const/t2-object-as-const/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-const-assertion"],
+      "usedFor": "「オブジェクトに as const を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-as-const/t3-some/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-some",
+        "SRC-typescriptbook-values-types-variables-const-assertion"
+      ],
+      "usedFor": "「as const の配列に文字列があるかを調べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-values/t1-typeof-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-const-assertion"
+      ],
+      "usedFor": "「定数の型を型の位置で参照する」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-values/t2-element-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-const-assertion"
+      ],
+      "usedFor": "「配列の要素から型を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-values/t3-keyof/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+      ],
+      "usedFor": "「オブジェクトのキーから型を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-values/t4-copy-readonly/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-type-reuse-indexed-access-types"
+      ],
+      "usedFor": "「書き換えられる配列にして返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-values/t5-inferred-literal/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+      ],
+      "usedFor": "「戻り値の型を書かずにリテラル型を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-as-const/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-mdn-js-array-some"
+      ],
+      "usedFor": "as const によるリテラル型の保持と読み取り専用、some による候補との照合を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+      ],
+      "usedFor": "typeof 型演算子、インデックスアクセス型、keyof、読み取り専用配列のコピーと戻り値の推論を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q07/README.md",
       "environmentRef": "ts-test-02@1",

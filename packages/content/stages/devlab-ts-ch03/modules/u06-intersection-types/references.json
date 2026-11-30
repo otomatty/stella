@@ -1,9 +1,75 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u06-intersection-types@4",
-  "contentHash": "f60fea0d979eb138033a9d2e186902bc358e459563b6f30f78909b4f4080c16c",
+  "unitId": "devlab-ts-ch03/u06-intersection-types@6",
+  "contentHash": "81d65d06bb57db138e29e8aa285c5bffa5eef677cf76b2d3e87802b51bf5e244",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-intersection-types/t1-intersection/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-intersection"],
+      "usedFor": "「& で 2 つの型を合わせる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-intersection-types/t2-build-intersection/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-intersection"],
+      "usedFor": "「合わせた型の値を作って返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-intersection-types/t3-spread-add/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-intersection"],
+      "usedFor": "「スプレッドでプロパティを足して返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-intersection-types/t4-three-types/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-intersection"],
+      "usedFor": "「3 つの型を合わせる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-intersection-types/t5-intersection-array/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+      ],
+      "usedFor": "「合わせた型を配列の要素にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-intersection-types/t6-name-intersection/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-type-alias"
+      ],
+      "usedFor": "「& でつないだ型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-intersection-types/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-type-alias"
+      ],
+      "usedFor": "インターセクション型、値の構築、配列の要素と型への命名を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q06/README.md",
       "environmentRef": "ts-test-02@1",
