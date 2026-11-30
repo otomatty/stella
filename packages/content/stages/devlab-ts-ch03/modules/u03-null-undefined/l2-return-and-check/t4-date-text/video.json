@@ -1,0 +1,411 @@
+{
+  "schema": 2,
+  "summary": [
+    "toISOString で、日時を UTC の文字列にします。",
+    "slice で、先頭の10文字を取り出します。",
+    "取り出す日付は、UTC の日付です。"
+  ],
+  "brief": {
+    "goal": "有効で年が 4 桁の Date を toISOString().slice(0, 10) で UTC の「年-月-日」の文字列にできる。",
+    "stuck": "Date の値から日付だけの文字列を作る方法が分からない。toISOString が UTC にそろえるため、日本時間の日付とずれることがあるのを知らない。",
+    "points": ["Date は、toISOString().slice(0, 10) でUTCの「年-月-日」にできます。"],
+    "leaveOut": [
+      "無効な日時・年が 4 桁に収まらない日時",
+      "getFullYear などで現地時間の日付を取り出す方法",
+      "toLocaleDateString",
+      "日付ライブラリ",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "make-date",
+      "kind": "code",
+      "role": "example",
+      "title": "返却日時の値を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-date",
+          "quote": "Dateは時刻のためのJavaScriptの読み込みクラスです。"
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "Date.parse() および Date() コンストラクターは、どちらも日時文字列形式の文字列を入力として受け入れます。"
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "Z はタイムゾーンオフセットで、リテラル文字の Z (UTC を示す) か、+ または - に続いて HH:mm (UTC からの時分のオフセット) を指定します。"
+        }
+      ],
+      "code": [
+        "// UTC で返却日時を用意する",
+        "const returnedAt = new Date(\"2026-11-30T00:00:00Z\");"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "町の図書室で、本を返した日時から返却日を作ります。",
+          "type": [0, 1],
+          "focus": [0, 1]
+        },
+        {
+          "say": "Date は、日時を扱う値です。",
+          "speech": "デートは、日時を扱う値です。",
+          "term": {
+            "text": "Date",
+            "note": "日時を扱う値"
+          }
+        },
+        {
+          "say": "new Date に、日時の文字列を渡して作ります。",
+          "speech": "ニューデートに、日時の文字列を渡して作ります。",
+          "part": {
+            "line": 1,
+            "text": "new Date(\"2026-11-30T00:00:00Z\")"
+          }
+        },
+        {
+          "say": "末尾の Z は、UTC の時刻という印です。",
+          "speech": "末尾のゼットは、ユーティーシーの時刻という印です。",
+          "part": {
+            "line": 1,
+            "text": "Z",
+            "note": "UTC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iso-string",
+      "kind": "code",
+      "role": "example",
+      "title": "返却日時を文字列にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "toISOString() メソッドは、タイムゾーンのオフセットを常に Z (UTC) に設定した状態で、日付の文字列表現を日時文字列形式で返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-to-isostring",
+          "quote": "この形式は、ISO 8601 に基づく簡略化された形式で、常に 24 または 27 文字の長さです（YYYY-MM-DDTHH:mm:ss.sssZ または ±YYYYYY-MM-DDTHH:mm:ss.sssZ）。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-to-isostring",
+          "quote": "toISOString() は Date インスタンスのメソッドで、この日時を日時文字列形式で表す文字列を返します。"
+        }
+      ],
+      "code": [
+        "// UTC で返却日時を用意する",
+        "const returnedAt = new Date(\"2026-11-30T00:00:00Z\");",
+        "// UTC の日時全体を文字列にする",
+        "console.log(returnedAt.toISOString());",
+        "// => \"2026-11-30T00:00:00.000Z\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "toISOString で、UTC の日時の文字列にします。",
+          "speech": "トゥーアイエスオーストリングで、ユーティーシーの日時の文字列にします。",
+          "type": [2, 3, 4],
+          "part": {
+            "line": 3,
+            "text": "toISOString()"
+          }
+        },
+        {
+          "say": "日付のあとに、時刻まで続きます。",
+          "part": {
+            "line": 4,
+            "text": "T00:00:00.000Z",
+            "note": "時刻"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slip-cut",
+      "kind": "motion",
+      "role": "explain",
+      "title": "先頭の10文字を切り取る",
+      "motion": "local:return-slip-cut",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-to-isostring",
+          "quote": "この形式は、ISO 8601 に基づく簡略化された形式で、常に 24 または 27 文字の長さです（YYYY-MM-DDTHH:mm:ss.sssZ または ±YYYYYY-MM-DDTHH:mm:ss.sssZ）。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "例えば、str.slice(4, 8) は、5 文字目から 8 文字目（インデックス 4、5、6、7 の文字）を抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "slice() は、indexEnd まで（ただし indexEnd 自体は含まない）を抽出します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "toISOString の文字列を、一文字ずつ並べます。",
+          "speech": "トゥーアイエスオーストリングの文字列を、一文字ずつ並べます。"
+        },
+        {
+          "say": "年が四桁の日時なら、全部で24文字です。",
+          "speech": "年が四桁の日時なら、全部で二十四文字です。"
+        },
+        {
+          "say": "文字の位置は、先頭を0として数えます。",
+          "speech": "文字の位置は、先頭をゼロとして数えます。"
+        },
+        {
+          "say": "0から10の手前まで、9番までを取り出します。",
+          "speech": "ゼロから十の手前まで、九番までを取り出します。"
+        },
+        {
+          "say": "10番の T の手前で切ります。",
+          "speech": "十番のティーの手前で切ります。"
+        },
+        {
+          "say": "残った10文字が、年と月と日の日付です。",
+          "speech": "残った十文字が、年と月と日の日付です。"
+        }
+      ]
+    },
+    {
+      "id": "slice-date",
+      "kind": "code",
+      "role": "syntax",
+      "title": "slice で日付を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "slice() は String 値のメソッドで、元の文字列を変更せず、文字列の一部分を取り出し、それを新しい文字列として返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "slice() は、indexEnd まで（ただし indexEnd 自体は含まない）を抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-to-isostring",
+          "quote": "toISOString() は Date インスタンスのメソッドで、この日時を日時文字列形式で表す文字列を返します。"
+        }
+      ],
+      "code": [
+        "// UTC で返却日時を用意する",
+        "const returnedAt = new Date(\"2026-11-30T00:00:00Z\");",
+        "// 先頭10文字の日付だけを取り出す",
+        "console.log(returnedAt.toISOString().slice(0, 10));",
+        "// => \"2026-11-30\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "toISOString のあとに、slice をつなげて書きます。",
+          "speech": "トゥーアイエスオーストリングのあとに、スライスをつなげて書きます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": ".slice(0, 10)"
+          }
+        },
+        {
+          "say": "0から始めて、10の手前までを取り出します。",
+          "speech": "ゼロから始めて、十の手前までを取り出します。",
+          "part": {
+            "line": 3,
+            "text": "0, 10",
+            "note": "10は含まない"
+          }
+        },
+        {
+          "say": "返却日の、2026年11月30日が表示されます。",
+          "speech": "返却日の、二千二十六年十一月三十日が表示されます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "\"2026-11-30\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "utc-date",
+      "kind": "code",
+      "role": "note",
+      "title": "日本時間の朝に返すと",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "Z はタイムゾーンオフセットで、リテラル文字の Z (UTC を示す) か、+ または - に続いて HH:mm (UTC からの時分のオフセット) を指定します。"
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "日本標準時 (UTC+9) としては、1970 年 1 月 1 日 9 時 00 分 00 秒です。"
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "toISOString() メソッドは、タイムゾーンのオフセットを常に Z (UTC) に設定した状態で、日付の文字列表現を日時文字列形式で返します。"
+        }
+      ],
+      "code": [
+        "// 日本時間の11月30日 8時30分に返した",
+        "const returnedAt = new Date(\"2026-11-30T08:30:00+09:00\");",
+        "console.log(returnedAt.toISOString());",
+        "// => \"2026-11-29T23:30:00.000Z\"",
+        "console.log(returnedAt.toISOString().slice(0, 10));",
+        "// => \"2026-11-29\""
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "日本時間の11月30日、朝8時半に返した本です。",
+          "speech": "日本時間の十一月三十日、朝八時半に返した本です。",
+          "type": [0, 1],
+          "part": {
+            "line": 1,
+            "text": "2026-11-30T08:30:00"
+          }
+        },
+        {
+          "say": "末尾の時差は、UTC より9時間進んでいるという印です。",
+          "speech": "末尾の時差は、ユーティーシーより九時間進んでいるという印です。",
+          "part": {
+            "line": 1,
+            "text": "+09:00",
+            "note": "UTC+9"
+          }
+        },
+        {
+          "say": "UTC にそろえると、前の日の夜11時半になります。",
+          "speech": "ユーティーシーにそろえると、前の日の夜十一時半になります。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "2026-11-29T23:30",
+            "note": "前の日の夜"
+          }
+        },
+        {
+          "say": "取り出す日付も、UTC の11月29日です。",
+          "speech": "取り出す日付も、ユーティーシーの十一月二十九日です。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "\"2026-11-29\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "null-date",
+      "kind": "code",
+      "role": "note",
+      "title": "返却前は日時が無い",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "'date' is possibly 'null'."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-date",
+          "quote": "Dateは時刻のためのJavaScriptの読み込みクラスです。"
+        }
+      ],
+      "code": [
+        "// 返却前なら、日時は null",
+        "function returnedDateText(returnedAt: Date | null): string {",
+        "  return returnedAt.toISOString().slice(0, 10);",
+        "}",
+        "",
+        "// TypeScript のエラー（3 行目）",
+        "// 'returnedAt' is possibly 'null'."
+      ],
+      "show": [0, 1, 3],
+      "beats": [
+        {
+          "say": "返却前の本は、日時が null です。",
+          "speech": "返却前の本は、日時がヌルです。",
+          "part": {
+            "line": 1,
+            "text": "Date | null"
+          }
+        },
+        {
+          "say": "そのまま toISOString を呼ぶと、エラーになります。",
+          "speech": "そのままトゥーアイエスオーストリングを呼ぶと、エラーになります。",
+          "type": [2, 5, 6],
+          "part": {
+            "line": 2,
+            "text": "toISOString()"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "null かもしれない、というエラーです。",
+          "speech": "ヌルかもしれない、というエラーです。",
+          "part": {
+            "line": 6,
+            "text": "'null'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "optional-date",
+      "kind": "code",
+      "role": "apply",
+      "title": "日時がある場合だけ作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 返却前なら、日時は null",
+        "function returnedDateText(returnedAt: Date | null): string {",
+        "  return returnedAt?.toISOString().slice(0, 10) ?? \"未返却\";",
+        "}"
+      ],
+      "show": [0, 1, 3],
+      "beats": [
+        {
+          "say": "returnedAt の直後に、疑問符とドットを置きます。",
+          "speech": "リターンドアットの直後に、疑問符とドットを置きます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "?."
+          }
+        },
+        {
+          "say": "null なら、そのあとの slice まで行われません。",
+          "speech": "ヌルなら、そのあとのスライスまで行われません。",
+          "part": {
+            "line": 2,
+            "text": ".slice(0, 10)",
+            "note": "行われない"
+          }
+        },
+        {
+          "say": "そのときは、未返却という文字列を使います。",
+          "part": {
+            "line": 2,
+            "text": "?? \"未返却\""
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0289ebd1d8bb6df79c251c1ce0671784c51ee68304a919fbca35897be7b32aa1"
+  }
+}
