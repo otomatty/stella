@@ -127,7 +127,7 @@ export async function verifyVideoSources(
         checks.quotes = checks.quotes.filter(
           (q) => !(q.ref === check.ref && q.quoteHash === check.quoteHash),
         );
-        checks.quotes.push(check);
+        if (result === "found") checks.quotes.push(check);
         if (result !== "found") {
           failed = true;
           log(
