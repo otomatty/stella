@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-messages-system-20261031, SRC-claude-api-messages-create-20261031]
+sourceRefs: [SRC-claude-docs-messages-system-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-api-messages-create-20261031]
 id: 2-1-2
 title: 前提は system に書く
 takeaway: "最初から効かせる役割や前提は、messages ではなく system に書きます。"
