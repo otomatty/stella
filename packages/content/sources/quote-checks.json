@@ -1088,6 +1088,118 @@
       "checkedAt": "2026-11-30T06:25:35.545Z",
       "method": "browser",
       "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "c4ad22396d772a1aced9a0fb5ce598e9ff3ad4b6f66c308ac77120d0a3ae783c",
+      "checkedAt": "2026-11-30T08:12:00.381Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "f18d1c19a8de2e13dfb8b401d3db969641967537a3ff88fd30ecfbd55e443ec8",
+      "checkedAt": "2026-11-30T08:12:00.381Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "d52e553f06fc904916533a97e1cae73557888f86259d80a16ec860575bbcb772",
+      "checkedAt": "2026-11-30T08:12:00.381Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeof",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "quoteHash": "c2cd4ac210c6c468a59eeadaa0c12b4c69bbfb751bf2a9988577b58b1ee1a43d",
+      "checkedAt": "2026-11-30T08:17:00.263Z",
+      "method": "browser",
+      "result": "missing"
+    },
+    {
+      "ref": "SRC-mdn-js-typeof",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "quoteHash": "472406a4c7dfa0468675a164cd59a4c2d2abaee28d6d381f82473b4db5b94daf",
+      "checkedAt": "2026-11-30T08:17:00.270Z",
+      "method": "browser",
+      "result": "missing"
+    },
+    {
+      "ref": "SRC-mdn-js-string-tolowercase",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase",
+      "quoteHash": "25ee6afa5c32740c09332c650561c01fc65e776500982d753dbb35ef1f196dd0",
+      "checkedAt": "2026-11-30T08:26:25.437Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-number-tofixed",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
+      "quoteHash": "b4065bf2d1b95beaffc924f0cbcaa652c706d82b2c06566761c531b9767a1cbc",
+      "checkedAt": "2026-11-30T08:26:25.485Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeof",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "quoteHash": "de3872f1371472a2cf6881db2975409aec1802c64017cc17b4c285d36ed80a34",
+      "checkedAt": "2026-11-30T08:26:25.623Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeof",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "quoteHash": "08c4dc39a63c71787c2ebc96701f382f31f1e9e889e73f87815967399cfbb42d",
+      "checkedAt": "2026-11-30T08:26:25.623Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeof",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "quoteHash": "11329e81495ec96f8bb4ed636b9a48cd6eaa04ab84c05736a3f947d7f3ab3e8e",
+      "checkedAt": "2026-11-30T08:26:25.623Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "eece181c0e79172f0b1392803e46dffc86b0a9a0ac128a92fa6ee4e23ab96f22",
+      "checkedAt": "2026-11-30T08:26:26.141Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "68b1592afd28e41f016c602aab75c4d340065ff0ddc548dbac4d0d9d01ed3e66",
+      "checkedAt": "2026-11-30T08:26:26.141Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "8be4100c1ea0a5f9f3dc729303b0c7a2fa92a92e36d92fc0152b51f97eff4469",
+      "checkedAt": "2026-11-30T08:26:26.141Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "dcd90204c042e5efdf6931aa4339024bbcce008d9b3597893ec186f7d59fde04",
+      "checkedAt": "2026-11-30T08:26:26.141Z",
+      "method": "browser",
+      "result": "found"
     }
   ],
   "scenes": [
@@ -1888,6 +2000,42 @@
       "scene": "answer",
       "contentHash": "d0ce805c1e90ccf08575213ba0b88769b292e9d25334192d53dd546958f6005a",
       "checkedAt": "2026-11-30T06:26:20.794Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u01-type-alias-union/l1-union-types/t2-typeof-narrowing/video.json",
+      "scene": "method-before-check",
+      "contentHash": "91e69116bd4626d403e2949c1f10f6448280ff97b743c3455d8733ee0f8fbb07",
+      "checkedAt": "2026-11-30T08:17:00.396Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u01-type-alias-union/l1-union-types/t2-typeof-narrowing/video.json",
+      "scene": "typeof-check",
+      "contentHash": "8367efa0142c2f5adccbb6cb9428294a1c885f18303f96419b4c59d7df8d8b50",
+      "checkedAt": "2026-11-30T08:18:39.455Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u01-type-alias-union/l1-union-types/t2-typeof-narrowing/video.json",
+      "scene": "remaining-string",
+      "contentHash": "ee5c2c791760a49e8ddc405bf922659591a406735418651678b7f9507a366554",
+      "checkedAt": "2026-11-30T08:18:49.370Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u01-type-alias-union/l1-union-types/t2-typeof-narrowing/video.json",
+      "scene": "sorting-gate",
+      "contentHash": "99f0aa8883bb3122ce65b6c3a3cbe82e94aba6a3e5ed97ee8a857a581ec99ec1",
+      "checkedAt": "2026-11-30T08:26:26.269Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
