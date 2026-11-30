@@ -48,7 +48,7 @@ function publicLessonFilter(db: Db) {
   return and(
     // 部分索引 (lessons_public_idx) を使わせるため、値はバインドせず式に直に書く。
     sql`${lessons.public} = 1`,
-    inArray(lessons.type, PUBLIC_LESSON_TYPES),
+    inArray(lessons.type, [...PUBLIC_LESSON_TYPES]),
     ne(lessons.markdown, ""),
     notExists(db.select({ one: sql`1` }).from(tasks).where(eq(tasks.lessonId, lessons.id))),
     eq(stages.status, "published"),

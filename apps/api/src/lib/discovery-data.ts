@@ -7,7 +7,7 @@
  * `routes/skill-map.ts`) が最後に絞る。ここは行の読み書きまでを担う。
  */
 
-import { and, asc, count, countDistinct, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, count, countDistinct, desc, eq, sql } from "drizzle-orm";
 
 import type {
   DiscoveryGenerator,
@@ -34,6 +34,7 @@ import {
   sections,
 } from "../db/schema.js";
 import type { Caller } from "./authz.js";
+import { inIds } from "./sql-in.js";
 
 /** つまずきの短文の上限 (一意索引の衝突先でもあるので、揺れないよう長さで切る)。 */
 const TOPIC_MAX_LENGTH = 160;
@@ -408,7 +409,7 @@ export async function loadPassedDiscoveryIds(
       and(
         eq(discoveryAttempts.userId, caller.id),
         eq(discoveryAttempts.passed, true),
-        inArray(discoveryAttempts.materialId, materialIds),
+        inIds(discoveryAttempts.materialId, materialIds),
       ),
     );
   return new Set(rows.map((row) => row.materialId));
@@ -475,7 +476,7 @@ export async function loadStageQuizQuestionsForCopy(
       order: quizOptions.order,
     })
     .from(quizOptions)
-    .where(inArray(quizOptions.questionId, ids));
+    .where(inIds(quizOptions.questionId, ids));
 
   return questionRows.flatMap((q) => {
     const options = optionRows

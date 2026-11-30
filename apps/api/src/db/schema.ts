@@ -1353,6 +1353,31 @@ export const quizAttempts = sqliteTable(
   }),
 );
 
+export const quizAttemptResults = sqliteTable(
+  "quiz_attempt_results",
+  {
+    attemptId: text("attempt_id")
+      .notNull()
+      .references(() => quizAttempts.id, { onDelete: "cascade" }),
+    // seed は受験を新しいクイズへ付け替えてから旧クイズを削除する。
+    // 正誤の行は受験・設問に紐づけて残すため、quizId に外部キーを付けない。
+    quizId: text("quiz_id").notNull(),
+    questionId: text("question_id")
+      .notNull()
+      .references(() => quizQuestions.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    correct: integer("correct", { mode: "boolean" }).notNull(),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.attemptId, t.questionId] }),
+    questionIdx: index("quiz_attempt_results_question_id_idx").on(t.questionId),
+    userIdx: index("quiz_attempt_results_user_id_idx").on(t.userId),
+    correctCheck: check("quiz_attempt_results_correct_check", sql`${t.correct} in (0, 1)`),
+  }),
+);
+
 // ---------------------------------------------------------------
 // デイリー復習 (SRS)
 // ---------------------------------------------------------------

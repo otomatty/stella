@@ -7,7 +7,7 @@
  * (片方だけ確定して「カードは進んだのにログが無い」状態を作らない)。
  */
 
-import { and, eq, inArray, or } from "drizzle-orm";
+import { and, eq, or } from "drizzle-orm";
 import { sm2Next, type SrsCardState } from "@stella/shared/srs/sm2";
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 
@@ -22,6 +22,7 @@ import {
 } from "../db/schema.js";
 import { chunk } from "./enrollment-bulk.js";
 import type { Db } from "../db/client.js";
+import { inIds } from "./sql-in.js";
 
 export interface QuestionOutcome {
   questionId: string;
@@ -69,7 +70,7 @@ export async function applyOutcomesToCards(
       .innerJoin(stages, eq(stages.id, sections.stageId))
       .where(
         and(
-          inArray(quizQuestions.id, ids),
+          inIds(quizQuestions.id, ids),
           or(eq(stages.format, 1), eq(quizzes.source, "knowledge")),
         ),
       );
@@ -78,7 +79,7 @@ export async function applyOutcomesToCards(
   outcomes = outcomes.filter((o) => eligible.has(o.questionId));
   if (outcomes.length === 0) return updated;
 
-  // D1 のバインド上限があるため chunk して読む (バックフィル経路は設問数が多くなり得る)。
+  // バックフィルでは設問数が多くなり得るため、分けて読む。
   const existing: Array<typeof reviewCards.$inferSelect> = [];
   for (const ids of chunk(
     outcomes.map((o) => o.questionId),
@@ -88,7 +89,7 @@ export async function applyOutcomesToCards(
       ...(await db
         .select()
         .from(reviewCards)
-        .where(and(eq(reviewCards.userId, userId), inArray(reviewCards.questionId, ids)))),
+        .where(and(eq(reviewCards.userId, userId), inIds(reviewCards.questionId, ids)))),
     );
   }
   const byQuestion = new Map(existing.map((c) => [c.questionId, c]));

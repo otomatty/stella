@@ -141,17 +141,24 @@ describe("GET /api/points/mine", () => {
     insertReview.run("tomorrow", studyDateStartMs("2026-11-29"));
 
     const result = await getPoints();
-    expect(result.balance).toBe(160);
-    expect(result.earned_total).toBe(160);
+    expect(result.balance).toBe(140);
+    expect(result.earned_total).toBe(140);
     expect(result.missions.map(({ id, current, done }) => [id, current, done])).toEqual([
       ["lesson", 1, true],
       ["review", 5, true],
       ["task", 1, true],
     ]);
-    expect(result.daily_goal).toEqual({ required: 2, achieved: 3, points: 20, done: true });
-    expect(result.awarded).toHaveLength(5);
+    expect(Object.keys(result).sort()).toEqual([
+      "awarded",
+      "balance",
+      "earned_total",
+      "missions",
+      "recent",
+      "streak",
+      "today",
+    ]);
+    expect(result.awarded).toHaveLength(4);
     expect(result.awarded.map(({ kind, ref_key }) => [kind, ref_key]).sort()).toEqual([
-      ["daily_bonus", today],
       ["mission", `${previousDay}:task`],
       ["mission", `${today}:review`],
       ["mission", `${today}:task`],
@@ -167,8 +174,24 @@ describe("GET /api/points/mine", () => {
       created_at: now.toISOString(),
     });
     expect(result.recent.at(-1)?.ref_key).toBe(`${today}:lesson`);
-    expect(await getPoints()).toMatchObject({ balance: 160, awarded: [], recent: result.recent });
-    expect(sqlite.prepare("SELECT count(*) AS n FROM point_ledger").get()).toEqual({ n: 6 });
+    expect(await getPoints()).toMatchObject({ balance: 140, awarded: [], recent: result.recent });
+    expect(sqlite.prepare("SELECT count(*) AS n FROM point_ledger").get()).toEqual({ n: 5 });
+  });
+
+  it("付与済みのボーナスを残高・累計・履歴に含める", async () => {
+    database.sqlite.exec(`
+      INSERT INTO point_accounts (user_id, started_on, created_at, updated_at)
+        VALUES ('learner', '${previousDay}', 1, 1);
+      INSERT INTO point_ledger (id, user_id, kind, ref_key, delta, study_date, created_at)
+        VALUES ('bonus', 'learner', 'daily_bonus', '${previousDay}', 20, '${previousDay}', 1);
+    `);
+
+    expect(await getPoints()).toMatchObject({
+      balance: 20,
+      earned_total: 20,
+      awarded: [],
+      recent: [{ kind: "daily_bonus", ref_key: previousDay, delta: 20, study_date: previousDay }],
+    });
   });
 
   it("7 日の窓より前でも口座開始日以降のステージ修了を一度だけ付与する", async () => {

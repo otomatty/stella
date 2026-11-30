@@ -99,6 +99,8 @@ bun run dev        # Vite on :5173 — requires apps/web/.env.local with VITE_SE
 
 ### Key caveats
 
+- **D1 は 1 文あたり 100 バインドまで。** ID の配列には `apps/api/src/lib/sql-in.ts` の `inIds` / `notInIds`、サブクエリには `inSubquery`、複数行の INSERT には `rowsPerInsert` と `chunk`、または INSERT … SELECT を使う。Biome プラグイン (`apps/api/biome-plugins/`) が lint で違反を検出し、`getDb` は 80 バインド以上の文を `[d1-binds]` で警告する。
+
 - **動画レッスンのコメント**: ログイン必須の `/api/lesson-comments` で動画のあるレッスンにスレッドを作り、返信は先頭に対する 1 段だけ。メンションは返信で本人を除くスレッドの参加者だけにできる。先頭の投稿は表示中の動画のキーを送り、教材の動画のキーと違えば 409 になる。投稿時の位置は場面に結び付け、一覧を読むたびに今の動画の位置へ引き直す (同じ内容は `current`、内容変更は `outdated`、場面が無くなれば `orphaned`)。新しいスレッドは有効な管理者へ、返信は参加者へ通知し、メンションされた人には専用の通知を 1 通だけ送る。投稿は `lesson_comment_posts` の直近 10 分の記録で数え、コメントを削除しても 30 件の上限に数える。受講者の削除でコメント・メンションは CASCADE、通知は宛先、受講者の ID を含むペイロード、または削除されるコメントやスレッドへの参照で消える。画面は `apps/web/src/components/learner/` の `LessonComments.tsx`・`LessonCommentThread.tsx` と `apps/web/src/hooks/useLessonComments.ts` を共用し、受講者は動画レッスンの「コメント」タブ、管理者は教材確認の画面で読み書きする。通知は `?thread=` 付きでレッスン画面を開き、該当のスレッドを表示する。公開の `/start` にはコメント欄を出さない。
 
 - **外部連携 (#204)**: `/api/integrations/v1/*` は Cookie・セッションを見ず、連携トークンの SHA-256 ハッシュで認証する。管理画面 `/admin/integrations` と管理 API は管理者のみ。後続ルートは `lib/integrations.ts` の認証・scope・所有グループ/メンバーの確認を通し、範囲外は404。トークンは発行・再発行のときだけ返し、DB・ログに平文を残さない。連携グループはクライアント所有、受講者の削除でメンバー行も CASCADE。staff の一覧の `groupId` は既存の受講者範囲に追加する。仕様・判断は `docs/integrations.md`。実効の割り当て・前提免除とグループのデータ設計は `docs/groups.md`。受講者向けのグループ API は `/api/groups`、管理者向けは `/api/admin/groups` を使う (仕様は `docs/groups.md`)。 受講者の画面 `/groups` では所属する公開中のグループを、`/groups/$groupId` では仲間の進捗を段の帯で確認できる。見えるのは本人のスキルツリーで修了・受講中・始められるステージだけで、まだ開いていないステージは「先に進んでいます」とだけ示し、該当するグループがあるときだけサイドバーに「グループ」を出す。

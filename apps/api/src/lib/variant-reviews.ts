@@ -50,6 +50,7 @@ import {
 import type { Caller } from "./authz.js";
 import { learnerOnly } from "./learner-scope.js";
 import { isAssistedSubmission } from "./task-support.js";
+import { inIds } from "./sql-in.js";
 
 /** 1 回の要求で、新たに起点に達したパターンの支援の判定をする数 (D1 のクエリ数を抑える)。 */
 const NEW_PATTERNS_PER_REQUEST = 3;
@@ -275,7 +276,7 @@ async function syncIssued(db: Db, scope: Scope, rows: ReviewRow[], now: Date) {
       and(eq(taskProgress.taskId, tasks.id), eq(taskProgress.userId, scope.userId)),
     )
     .where(
-      inArray(
+      inIds(
         tasks.id,
         issued.map((r) => r.variantTaskId as string),
       ),

@@ -2,6 +2,7 @@ import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
 import type { IntegrationStageInput } from "@stella/shared/integrations/types";
 import { and, eq, inArray, isNull, type SQL, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
+import { monitorD1Binds } from "../db/monitor-d1-binds.js";
 import {
   enrollments,
   groupMembers,
@@ -171,7 +172,7 @@ export function addGroupMemberStatement(
   fields: { externalId?: string | null; peerName?: string | null },
 ) {
   // 招待やプロフィール検索の後で無効化・昇格されたアカウントも追加しない。
-  return binding
+  return monitorD1Binds(binding)
     .prepare(
       `INSERT INTO group_members (group_id, profile_id, external_id, peer_name, joined_at)
       SELECT ?, id, ?, ?, ? FROM profiles WHERE id = ? AND role = 'student' AND disabled = 0

@@ -2,22 +2,25 @@
  * 専用ステージ割当 API の route テスト (認可と PUT の基本)。
  */
 
-import { and, eq, inArray, notInArray } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { drizzle } from "drizzle-orm/d1";
 
-import { stageGrants, stageUnlocks } from "../db/schema.js";
-import type { Db } from "../db/client.js";
+import { profiles, stageGrants, stages, stageUnlocks, tenants } from "../db/schema.js";
+import { type Db, getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { recordAudit } from "../lib/audit.js";
+import { signAccessToken } from "../lib/auth-jwt.js";
 import { D1_MAX_BOUND_PARAMS } from "../lib/enrollment-bulk.js";
+import { inIds, notInIds } from "../lib/sql-in.js";
 import { loadGrantedStages } from "../lib/stage-audience.js";
 import {
   grantRowsByStageStatements,
   planStageGrantWriteStatements,
 } from "../lib/stage-grant-diff.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
+import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { stageGrantsRoute } from "./stage-grants.js";
 
 vi.mock("../lib/audit.js", () => ({
@@ -127,6 +130,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function sqlSketch(node: unknown): string {
   const parts: string[] = [];
   const walk = (chunk: unknown): void => {
+    if (typeof chunk === "string") {
+      parts.push(JSON.stringify(chunk));
+      return;
+    }
     if (Array.isArray(chunk)) {
       parts.push("(");
       let first = true;
@@ -172,21 +179,7 @@ function sqlSketch(node: unknown): string {
 }
 
 function stageIdsInSketch(sketch: string): Set<string> | null {
-  const equals = /stage_id = ("(?:\\.|[^"\\])*")/.exec(sketch);
-  if (equals?.[1]) {
-    const parsed: unknown = JSON.parse(equals[1]);
-    return typeof parsed === "string" ? new Set([parsed]) : new Set();
-  }
-  const list = /stage_id in \(([^)]*)\)/.exec(sketch);
-  if (!list?.[1]) return null;
-  const ids: string[] = [];
-  for (const match of list[1].matchAll(/"((?:\\.|[^"\\])*)"/g)) {
-    const raw = match[1];
-    if (raw === undefined) continue;
-    const parsed: unknown = JSON.parse(`"${raw}"`);
-    if (typeof parsed === "string") ids.push(parsed);
-  }
-  return new Set(ids);
+  return quotedIds(sketch, "stage_id");
 }
 
 function quotedIds(sketch: string, column: string): Set<string> | null {
@@ -194,6 +187,12 @@ function quotedIds(sketch: string, column: string): Set<string> | null {
   if (equals?.[1]) {
     const parsed: unknown = JSON.parse(equals[1]);
     return typeof parsed === "string" ? new Set([parsed]) : new Set();
+  }
+  const jsonList = new RegExp(
+    String.raw`${column} in \(select value from json_each\(("(?:\\.|[^"\\])*")\)\)`,
+  ).exec(sketch);
+  if (jsonList?.[1]) {
+    return new Set(JSON.parse(JSON.parse(jsonList[1])) as string[]);
   }
   const list = new RegExp(String.raw`${column} in \(([^)]*)\)`).exec(sketch);
   if (!list?.[1]) return null;
@@ -365,7 +364,9 @@ vi.mock("../lib/authz.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../lib/authz.js")>();
   return {
     ...actual,
-    getCaller: vi.fn(async () => ({ caller, db: mockDb as never })),
+    getCaller: vi.fn(async (c: Parameters<typeof actual.getCaller>[0]) =>
+      c.env.DB ? actual.getCaller(c) : { caller, db: mockDb as never },
+    ),
   };
 });
 
@@ -466,7 +467,7 @@ describe("GET /api/stage-grants", () => {
     expect(res.status).toBe(200);
     expect(sqlSketch(unlockSelect.mock.calls[0]?.[0])).toBe(
       sqlSketch(
-        and(eq(stageUnlocks.via, "staff"), inArray(stageUnlocks.stageId, ["stage-granted-1"])),
+        and(eq(stageUnlocks.via, "staff"), inIds(stageUnlocks.stageId, ["stage-granted-1"])),
       ),
     );
     const body = await json<{ stages: { unlocked_profile_ids: string[] }[] }>(res);
@@ -1092,7 +1093,7 @@ describe("PUT /api/stage-grants/:stageId", () => {
       sqlSketch(
         and(
           eq(stageGrants.stageId, "stage-child"),
-          notInArray(stageGrants.profileId, ["seed-learner"]),
+          notInIds(stageGrants.profileId, ["seed-learner"]),
         ),
       ),
     );
@@ -1152,7 +1153,7 @@ describe("PUT /api/stage-grants/:stageId", () => {
         and(
           eq(stageUnlocks.stageId, "stage-granted-1"),
           eq(stageUnlocks.via, "staff"),
-          notInArray(stageUnlocks.userId, ["seed-learner", "skill-learner"]),
+          notInIds(stageUnlocks.userId, ["seed-learner", "skill-learner"]),
         ),
       ),
     );
@@ -1190,7 +1191,7 @@ describe("PUT /api/stage-grants/:stageId", () => {
         and(
           eq(stageUnlocks.stageId, "stage-granted-1"),
           eq(stageUnlocks.via, "staff"),
-          notInArray(stageUnlocks.userId, ["seed-learner"]),
+          notInIds(stageUnlocks.userId, ["seed-learner"]),
         ),
       ),
     );
@@ -1254,7 +1255,7 @@ describe("PUT /api/stage-grants/:stageId", () => {
         and(
           eq(stageUnlocks.stageId, "stage-granted-1"),
           eq(stageUnlocks.via, "staff"),
-          notInArray(stageUnlocks.userId, ["seed-learner"]),
+          notInIds(stageUnlocks.userId, ["seed-learner"]),
         ),
       ),
     );
@@ -1794,7 +1795,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
       sqlSketch(
         and(
           eq(stageGrants.stageId, "stage-granted-1"),
-          inArray(stageGrants.profileId, ["leaving", "skill-learner"]),
+          inIds(stageGrants.profileId, ["leaving", "skill-learner"]),
         ),
       ),
     );
@@ -1803,7 +1804,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         and(
           eq(stageUnlocks.stageId, "stage-granted-1"),
           eq(stageUnlocks.via, "staff"),
-          inArray(stageUnlocks.userId, ["leaving", "skill-learner"]),
+          inIds(stageUnlocks.userId, ["leaving", "skill-learner"]),
         ),
       ),
     );
@@ -1849,7 +1850,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         and(
           eq(stageUnlocks.stageId, "stage-granted-1"),
           eq(stageUnlocks.via, "staff"),
-          inArray(stageUnlocks.userId, ["seed-learner"]),
+          inIds(stageUnlocks.userId, ["seed-learner"]),
         ),
       ),
     );
@@ -2146,7 +2147,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
             op.table === stageGrants &&
             sqlSketch(op.where) ===
               sqlSketch(
-                and(eq(stageGrants.stageId, id), inArray(stageGrants.profileId, ["seed-learner"])),
+                and(eq(stageGrants.stageId, id), inIds(stageGrants.profileId, ["seed-learner"])),
               ),
         ),
       ).toBe(true);
@@ -2159,7 +2160,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
                 and(
                   eq(stageUnlocks.stageId, id),
                   eq(stageUnlocks.via, "staff"),
-                  inArray(stageUnlocks.userId, ["seed-learner"]),
+                  inIds(stageUnlocks.userId, ["seed-learner"]),
                 ),
               ),
         ),
@@ -2221,6 +2222,53 @@ describe("PATCH /api/stage-grants/:stageId", () => {
 });
 
 describe("stage grant writes stay within D1 bind limits", () => {
+  it("旧 PUT で受講者 150 人を割り当てられる", async () => {
+    const database = sqliteD1();
+    try {
+      const secret = "stage-grant-test-secret";
+      const env = { DB: database.binding, AUTH_JWT_SECRET: secret } as Env;
+      const db = getDb(env);
+      const { app } = mountTestApp(env, stageGrantsRoute);
+      await db.insert(tenants).values({ id: "ses", name: "SES" });
+      await db.insert(profiles).values({ id: "admin", role: "admin", displayName: "管理者" });
+      const ids = Array.from({ length: 150 }, (_, index) => `student-${index}`);
+      for (const id of ids)
+        await db.insert(profiles).values({ id, role: "student", displayName: id });
+      await db.insert(stages).values([
+        { id: "parent", slug: "parent", title: "前提", audience: "granted", status: "published" },
+        {
+          id: "extra",
+          slug: "extra",
+          title: "専用補講",
+          audience: "granted",
+          parent: "parent",
+          prerequisites: '["parent"]',
+        },
+      ]);
+
+      const res = await request(app, env, "/api/stage-grants/extra", {
+        method: "PUT",
+        token: await signAccessToken(secret, "admin", "admin@example.test"),
+        body: JSON.stringify({ profile_ids: ids, unlocked_profile_ids: ids }),
+      });
+      expect(res.status).toBe(200);
+      expect(await json(res)).toMatchObject({
+        profile_ids: ids,
+        unlocked_profile_ids: ids,
+        ancestor_grants: [{ stage_id: "parent", profile_ids: ids }],
+      });
+      for (const stageId of ["extra", "parent"]) {
+        const grants = await db.select().from(stageGrants).where(eq(stageGrants.stageId, stageId));
+        expect(grants.map((row) => row.profileId).sort()).toEqual([...ids].sort());
+      }
+      const unlocks = await db.select().from(stageUnlocks);
+      expect(unlocks.map((row) => row.userId).sort()).toEqual([...ids].sort());
+      expect(unlocks.every((row) => row.stageId === "extra" && row.via === "staff")).toBe(true);
+    } finally {
+      database.sqlite.close();
+    }
+  });
+
   it("300 人の追加・削除・免除でも、どの文もバインドは 100 以下", () => {
     const ids = Array.from({ length: 300 }, (_, index) => `learner-${index}`);
     const db = dummyDb();

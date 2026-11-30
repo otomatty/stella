@@ -1,0 +1,8 @@
+`$fn($column, $values)` as $call where {
+  $fn <: or {
+    `inArray`,
+    `notInArray`
+  },
+  not $values <: `[$...]`,
+  register_diagnostic(span=$call, message="D1 は 1 文につき 100 バインドまでです。ID の配列には inIds / notInIds、サブクエリには inSubquery / notInSubquery (apps/api/src/lib/sql-in.ts) を使ってください。定数の列挙には配列リテラルを使えます。", severity="error")
+}

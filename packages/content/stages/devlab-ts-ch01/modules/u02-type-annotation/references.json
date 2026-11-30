@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@10",
-  "contentHash": "5a0011ad7fb2d0b8f9279f8b77d40d30d2e2526ff6b53d8f3d10fefa67f5719c",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@11",
+  "contentHash": "11d7f1cc89851ad77b005bd94b56fb786742cc78221015aedd12c823c64a6058",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -21,7 +21,15 @@
     },
     {
       "contentId": "l1-type-annotation/t2-return-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-annotation"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-type-annotation",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-type-inference",
+        "SRC-typescriptlang-handbook-everyday-types-20261130"
+      ],
       "usedFor": "「戻り値に型を書く」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",

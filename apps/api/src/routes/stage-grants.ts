@@ -1,4 +1,5 @@
 import { integrationGroupFilter } from "../lib/integrations.js";
+import { inIds, notInIds } from "../lib/sql-in.js";
 /**
  * 専用ステージ (`audience = granted`) のユーザー割当 API。
  *
@@ -29,7 +30,7 @@ import { integrationGroupFilter } from "../lib/integrations.js";
 
 import { Hono } from "hono";
 import { RETIRED_STAGES } from "@stella/shared/curriculum/retired-stages";
-import { and, eq, inArray, isNotNull, notInArray } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 
 import type { Db } from "../db/client.js";
 import {
@@ -264,7 +265,7 @@ stageGrantsRoute.get("/api/stage-grants", async (c) => {
               ...effectiveGuidanceColumns,
             })
             .from(effectiveStageGrants)
-            .where(inArray(effectiveStageGrants.stageId, stageIds))
+            .where(inIds(effectiveStageGrants.stageId, stageIds))
             .orderBy(...guidancePriority),
         ),
       ),
@@ -279,7 +280,7 @@ stageGrantsRoute.get("/api/stage-grants", async (c) => {
             .where(
               and(
                 eq(effectiveStageUnlocks.via, "staff"),
-                inArray(effectiveStageUnlocks.stageId, stageIds),
+                inIds(effectiveStageUnlocks.stageId, stageIds),
               ),
             ),
         ),
@@ -447,7 +448,7 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
       const profileRows = await db
         .select({ id: profiles.id, role: profiles.role, disabled: profiles.disabled })
         .from(profiles)
-        .where(inArray(profiles.id, profileIds));
+        .where(inIds(profiles.id, profileIds));
       if (profileRows.length !== profileIds.length) {
         throw new ApiError("割当できないユーザーが含まれています", 400);
       }
@@ -469,11 +470,11 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
           .from(stageGrants)
           .where(
             and(
-              inArray(
+              inIds(
                 stageGrants.stageId,
                 ancestors.map((row) => row.id),
               ),
-              inArray(stageGrants.profileId, newlyAdded),
+              inIds(stageGrants.profileId, newlyAdded),
             ),
           );
         const already = new Set(
@@ -497,7 +498,7 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
       .delete(stageGrants)
       .where(
         profileIds.length > 0
-          ? and(eq(stageGrants.stageId, stageId), notInArray(stageGrants.profileId, profileIds))
+          ? and(eq(stageGrants.stageId, stageId), notInIds(stageGrants.profileId, profileIds))
           : eq(stageGrants.stageId, stageId),
       );
     const valuesFor = (row: { stageId: string; profileId: string }) => ({
@@ -562,7 +563,7 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
             and(
               eq(stageUnlocks.stageId, stageId),
               eq(stageUnlocks.via, "staff"),
-              notInArray(stageUnlocks.userId, retainedStaffIds),
+              notInIds(stageUnlocks.userId, retainedStaffIds),
             ),
           );
     const unlockInserts = (manualUnlockRequests ?? []).map((userId) =>
@@ -648,13 +649,13 @@ async function loadStagesBySlug(db: Db, slugs: readonly string[]) {
     database
       .select({ id: stages.id, slug: stages.slug, title: stages.title })
       .from(stages)
-      .where(inArray(stages.slug, ids)),
+      .where(inIds(stages.slug, ids)),
   );
   for (const part of chunk(unique, size)) {
     const rows = await db
       .select({ id: stages.id, slug: stages.slug, title: stages.title })
       .from(stages)
-      .where(inArray(stages.slug, part));
+      .where(inIds(stages.slug, part));
     for (const row of rows) {
       if (!map.has(row.slug)) map.set(row.slug, { id: row.id, title: row.title });
     }
@@ -678,13 +679,13 @@ async function loadPrerequisiteProgress(db: Db, stageIds: readonly string[]) {
         status: enrollments.status,
       })
       .from(enrollments)
-      .where(inArray(enrollments.stageId, ids)),
+      .where(inIds(enrollments.stageId, ids)),
   );
   const certificateSize = stageIdListChunkSize((database, ids) =>
     database
       .select({ userId: certificates.userId, stageId: certificates.stageId })
       .from(certificates)
-      .where(and(inArray(certificates.stageId, ids), eq(certificates.revoked, false))),
+      .where(and(inIds(certificates.stageId, ids), eq(certificates.revoked, false))),
   );
   for (const part of chunk([...stageIds], enrollmentSize)) {
     const rows = await db
@@ -694,7 +695,7 @@ async function loadPrerequisiteProgress(db: Db, stageIds: readonly string[]) {
         status: enrollments.status,
       })
       .from(enrollments)
-      .where(inArray(enrollments.stageId, part));
+      .where(inIds(enrollments.stageId, part));
     for (const row of rows) {
       rememberStage(enrolled, row.userId, row.stageId);
       if (row.status === "completed") rememberStage(cleared, row.userId, row.stageId);
@@ -704,7 +705,7 @@ async function loadPrerequisiteProgress(db: Db, stageIds: readonly string[]) {
     const rows = await db
       .select({ userId: certificates.userId, stageId: certificates.stageId })
       .from(certificates)
-      .where(and(inArray(certificates.stageId, part), eq(certificates.revoked, false)));
+      .where(and(inIds(certificates.stageId, part), eq(certificates.revoked, false)));
     for (const row of rows) rememberStage(cleared, row.userId, row.stageId);
   }
   return { cleared, enrolled };
@@ -1000,7 +1001,7 @@ stageGrantsRoute.patch("/api/stage-grants/:stageId/guidance", async (c) => {
       db
         .update(stageGrants)
         .set(guidanceValues(guidance))
-        .where(and(eq(stageGrants.stageId, stage.id), inArray(stageGrants.profileId, ids))),
+        .where(and(eq(stageGrants.stageId, stage.id), inIds(stageGrants.profileId, ids))),
     );
     const [first, ...rest] = statements;
     if (first) await db.batch([first, ...rest]);

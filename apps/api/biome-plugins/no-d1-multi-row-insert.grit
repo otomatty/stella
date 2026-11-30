@@ -1,0 +1,12 @@
+`$db.insert($table).values($rows)` where {
+  $rows <: or {
+    `[$...]`,
+    JsCallExpression(callee=$callee) where {
+      $callee <: or {
+        `$source.map`,
+        `Array.from`
+      }
+    }
+  },
+  register_diagnostic(span=$rows, message="複数行の INSERT は 1 行ぶんのバインド数 × 行数になります。rowsPerInsert と chunk (apps/api/src/lib/enrollment-bulk.ts) で分割するか、INSERT … SELECT を使ってください。", severity="error")
+}

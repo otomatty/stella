@@ -8,7 +8,7 @@
  */
 
 import { Hono } from "hono";
-import { and, asc, count, eq, gt, gte, inArray, lt, lte, or, type SQL } from "drizzle-orm";
+import { and, asc, count, eq, gt, gte, lt, lte, or, type SQL } from "drizzle-orm";
 import { studyDateStartMs, toStudyDate } from "@stella/shared/study/activity";
 import type { SrsTodaySummary } from "@stella/shared/srs/types";
 import type { QuizAnswer } from "@stella/shared/cms/types";
@@ -27,6 +27,7 @@ import {
   sections,
 } from "../db/schema.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import type { Caller } from "../lib/authz.js";
 import { chunk } from "../lib/enrollment-bulk.js";
 import { isExactSelection } from "../lib/quiz-grading.js";
@@ -134,14 +135,14 @@ async function backfillCards(db: Db, caller: Caller): Promise<void> {
           updatedAt: quizQuestions.updatedAt,
         })
         .from(quizQuestions)
-        .where(inArray(quizQuestions.quizId, idsChunk))),
+        .where(inIds(quizQuestions.quizId, idsChunk))),
     );
     correctRows.push(
       ...(await db
         .select({ questionId: quizOptions.questionId, id: quizOptions.id })
         .from(quizOptions)
         .innerJoin(quizQuestions, eq(quizQuestions.id, quizOptions.questionId))
-        .where(and(inArray(quizQuestions.quizId, idsChunk), eq(quizOptions.isCorrect, true)))),
+        .where(and(inIds(quizQuestions.quizId, idsChunk), eq(quizOptions.isCorrect, true)))),
     );
   }
   const questionsById = new Map(questionRows.map((q) => [q.id, q]));
@@ -222,7 +223,7 @@ srsRoute.get("/api/srs/today", async (c) => {
             order: quizQuestions.order,
           })
           .from(quizQuestions)
-          .where(inArray(quizQuestions.id, picked))
+          .where(inIds(quizQuestions.id, picked))
       : [];
     const optionRows = picked.length
       ? await db
@@ -233,7 +234,7 @@ srsRoute.get("/api/srs/today", async (c) => {
             order: quizOptions.order,
           })
           .from(quizOptions)
-          .where(inArray(quizOptions.questionId, picked))
+          .where(inIds(quizOptions.questionId, picked))
           .orderBy(asc(quizOptions.order), asc(quizOptions.id))
       : [];
 

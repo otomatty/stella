@@ -39,6 +39,7 @@ import {
 } from "./lesson-progress-write.js";
 import { loadProblemRevisionHashes, type ProblemHashCache } from "./task-problem-hashes.js";
 import { countedProblemIds, readTaskDefinition } from "./task-problem-submission.js";
+import { inIds } from "./sql-in.js";
 
 /**
  * 問題つき課題の、今の版の問題数と提出済み数。課題ごとの SQL にはしない。
@@ -60,7 +61,7 @@ async function problemProgressOf(
           .from(tasks)
           .where(
             and(
-              inArray(tasks.id, batch),
+              inIds(tasks.id, batch),
               sql`json_type(${tasks.definition}, '$.problems') = 'array'`,
             ),
           ),
@@ -89,7 +90,7 @@ async function problemProgressOf(
           })
           .from(taskProblemResults)
           .where(
-            and(eq(taskProblemResults.userId, userId), inArray(taskProblemResults.taskId, batch)),
+            and(eq(taskProblemResults.userId, userId), inIds(taskProblemResults.taskId, batch)),
           ),
       ),
     )
@@ -208,7 +209,7 @@ export async function loadLearningPace(
       })
       .from(contentUnits)
       .innerJoin(sections, eq(sections.id, contentUnits.sectionId))
-      .where(inArray(sections.stageId, ids))
+      .where(inIds(sections.stageId, ids))
       .orderBy(asc(sections.order));
     for (const unit of unitRows)
       units.set(unit.id, { ...unit, minutes: unit.hours * 60, lessons: [], tasks: [] });
@@ -229,7 +230,7 @@ export async function loadLearningPace(
           lessonProgress,
           and(eq(lessonProgress.lessonId, lessons.id), eq(lessonProgress.userId, learner.id)),
         )
-        .where(inArray(sections.stageId, ids))
+        .where(inIds(sections.stageId, ids))
         .orderBy(asc(lessons.order)),
       db
         .select({
@@ -256,7 +257,7 @@ export async function loadLearningPace(
           and(eq(taskProgress.taskId, tasks.id), eq(taskProgress.userId, learner.id)),
         )
         // 予備の類題 (#39) はステージの予定に入れない (出題した受講者に復習として出す)。
-        .where(and(inArray(sections.stageId, ids), eq(tasks.active, true), isNull(tasks.variantOf)))
+        .where(and(inIds(sections.stageId, ids), eq(tasks.active, true), isNull(tasks.variantOf)))
         .orderBy(asc(tasks.order)),
     ]);
     const cache: ProblemHashCache = new Map();
@@ -398,7 +399,7 @@ export async function notifyPaceDelays(db: Db, today = toStudyDate(new Date()), 
     const existing = await db
       .select({ id: notifications.id })
       .from(notifications)
-      .where(and(eq(notifications.type, "learning_pace_delayed"), inArray(notifications.id, ids)));
+      .where(and(eq(notifications.type, "learning_pace_delayed"), inIds(notifications.id, ids)));
     for (const row of existing) notified.add(row.id);
   }
   const pending = learners.filter((learner) => idsFor(learner.id).some((id) => !notified.has(id)));
