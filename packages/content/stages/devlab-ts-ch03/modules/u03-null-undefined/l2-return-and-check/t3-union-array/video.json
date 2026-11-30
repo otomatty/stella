@@ -1,0 +1,344 @@
+{
+  "schema": 2,
+  "summary": [
+    "かっこで、一つの要素の型にまとめます。",
+    "filter で、undefined でない要素を残します。",
+    "undefined を後ろに書くと、配列そのものが無い型になります。"
+  ],
+  "brief": {
+    "goal": "readonly (string | undefined)[] と要素の型をかっこで囲み、filter((title) => title !== undefined) で値のある要素を残せる。",
+    "stuck": "要素に undefined を入れたいのに readonly string[] と書いてエラーになる。かっこを付けずに書くと、配列そのものが無い型と区別がつかない。",
+    "points": [
+      "ユニオン型をかっこで囲んで [] を付けると、要素ごとに候補の型を持つ配列になります。"
+    ],
+    "leaveOut": [
+      "ReadonlyArray<T> の書き方",
+      "filter の結果の型が絞られる仕組み",
+      "readonly (number | null)[] と for-of での確認",
+      "要素の数を数える・合計する処理",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "string-only",
+      "kind": "code",
+      "role": "example",
+      "title": "文字列だけの配列に入れると",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "Type 'undefined' is not assignable to type 'string'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "// 蔵書の題名の一覧",
+        "const catalogTitles: readonly string[] = [\"海の本\", undefined, \"森の本\"];",
+        "",
+        "// TypeScript のエラー（2 行目）",
+        "// Type 'undefined' is not assignable to type 'string'."
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "町の図書室で、蔵書の題名を一覧にします。",
+          "type": [1],
+          "focus": [1]
+        },
+        {
+          "say": "二番目の本には、まだ題名がありません。",
+          "part": {
+            "line": 1,
+            "text": "undefined",
+            "note": "題名なし"
+          }
+        },
+        {
+          "say": "要素を文字列だけにした型では、エラーになります。",
+          "type": [3, 4],
+          "part": {
+            "line": 1,
+            "text": "readonly string[]"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "undefined は string に入れられない、というエラーです。",
+          "speech": "アンディファインドはストリングに入れられない、というエラーです。",
+          "part": {
+            "line": 4,
+            "text": "'undefined'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "catalog-shelf",
+      "kind": "motion",
+      "role": "explain",
+      "title": "場所ごとに型をまとめる",
+      "motion": "local:catalog-shelf",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "特に配列をT[]形式で書いているときは()が必要になるので注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本棚の一段に、題名を入れる場所を三つ並べます。"
+        },
+        {
+          "say": "この型では、どの場所にも文字列が入ります。"
+        },
+        {
+          "say": "空いた二番目は文字列ではないので、入りません。"
+        },
+        {
+          "say": "一つの場所に入る型を、かっこでまとめます。"
+        },
+        {
+          "say": "その後ろに角かっこを付けると、並べた形になります。"
+        },
+        {
+          "say": "どの場所も、文字列か undefined のどちらかです。",
+          "speech": "どの場所も、文字列かアンディファインドのどちらかです。"
+        }
+      ]
+    },
+    {
+      "id": "union-array",
+      "kind": "code",
+      "role": "syntax",
+      "title": "かっこで要素の型を囲む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "特に配列をT[]形式で書いているときは()が必要になるので注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "// 各要素が、文字列か undefined の配列",
+        "const catalogTitles: readonly (string | undefined)[] = [",
+        "  \"海の本\",",
+        "  undefined,",
+        "  \"森の本\",",
+        "];"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "要素の型を、文字列か undefined にします。",
+          "speech": "要素の型を、文字列かアンディファインドにします。",
+          "type": [0, 1, 2, 3, 4, 5],
+          "part": {
+            "line": 1,
+            "text": "string | undefined"
+          }
+        },
+        {
+          "say": "かっこで囲んで、一つの要素の型にまとめます。",
+          "part": {
+            "line": 1,
+            "text": "(string | undefined)",
+            "note": "一つの要素"
+          }
+        },
+        {
+          "say": "その後ろの角かっこで、配列の型になります。",
+          "part": {
+            "line": 1,
+            "text": "[]",
+            "note": "配列"
+          }
+        },
+        {
+          "say": "二番目の undefined も、この配列に入れられます。",
+          "speech": "二番目のアンディファインドも、この配列に入れられます。",
+          "part": {
+            "line": 3,
+            "text": "undefined"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-titles",
+      "kind": "code",
+      "role": "apply",
+      "title": "値のある題名だけを残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn テストに合格しなかった配列要素は、新しい配列には含まれません。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "join() は Array インスタンスのメソッドで、この配列のすべての要素を、カンマまたは指定された区切り文字列で区切って連結した新しい文字列を返します。"
+        }
+      ],
+      "code": [
+        "// 各要素が、文字列か undefined の配列",
+        "const catalogTitles: readonly (string | undefined)[] = [",
+        "  \"海の本\",",
+        "  undefined,",
+        "  \"森の本\",",
+        "];",
+        "// undefined でない要素を、新しい配列に残す",
+        "const listedTitles = catalogTitles.filter(",
+        "  (title) => title !== undefined,",
+        ");",
+        "// 残した題名を読点でつなぐ",
+        "console.log(listedTitles.join(\"、\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "listedTitles",
+            "result": "[\"海の本\", \"森の本\"]"
+          },
+          {
+            "call": "listedTitles.join(\"、\")",
+            "result": "\"海の本、森の本\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "filter で、undefined でない要素だけを残します。",
+          "speech": "フィルターで、アンディファインドでない要素だけを残します。",
+          "type": [6, 7, 8, 9],
+          "part": {
+            "line": 8,
+            "text": "title !== undefined"
+          }
+        },
+        {
+          "say": "二番目の undefined は、新しい配列に入りません。",
+          "speech": "二番目のアンディファインドは、新しい配列に入りません。",
+          "part": {
+            "line": 7,
+            "text": "listedTitles"
+          },
+          "row": [0]
+        },
+        {
+          "say": "残った題名を、join で読点をはさんでつなぎます。",
+          "speech": "残った題名を、ジョインで読点をはさんでつなぎます。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "join(\"、\")"
+          }
+        },
+        {
+          "say": "海の本、森の本と表示されます。",
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "paren-place",
+      "kind": "code",
+      "role": "note",
+      "title": "かっこの位置で意味が変わる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "特に配列をT[]形式で書いているときは()が必要になるので注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "これはstring型またはnumber[]型であることになっているためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 要素の一つ一つが、無いかもしれない",
+        "let catalogTitles: readonly (string | undefined)[];",
+        "// 配列そのものが、無いかもしれない",
+        "let shelfTitles: readonly string[] | undefined;"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "かっこを付けるかで、型の意味が変わります。",
+          "type": [0, 1],
+          "focus": [0, 1]
+        },
+        {
+          "say": "こちらは、要素の一つ一つが無いかもしれない配列です。",
+          "part": {
+            "line": 1,
+            "text": "(string | undefined)[]"
+          }
+        },
+        {
+          "say": "undefined を後ろに書くと、配列そのものが無い型になります。",
+          "speech": "アンディファインドを後ろに書くと、配列そのものが無い型になります。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "readonly string[] | undefined"
+          }
+        },
+        {
+          "say": "要素に undefined を入れるときは、かっこで囲みます。",
+          "speech": "要素にアンディファインドを入れるときは、かっこで囲みます。",
+          "part": {
+            "line": 1,
+            "text": "(string | undefined)"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "9cadfb857092673233a01eac8249ba40648e805da3ab92ed81ea9971573542ed"
+  }
+}
