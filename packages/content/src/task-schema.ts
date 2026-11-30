@@ -23,7 +23,7 @@ export interface UnitConfig {
   reuses: string[];
   /**
    * ログインなしで読める単元 (Issue #41)。VS Code を入れる前に読む最初の単元 (06 の U00〜U01) に
-   * 付ける。付けた単元のスライドとまとめは、未ログインの Web (`/start`) と公開 API が返す。
+   * 付ける。付けた単元のスライドと手順は、未ログインの Web (`/start`) と公開 API が返す。
    * 課題 (`tasks/`) を置けず、前提のない catalog のステージにだけ置ける (manifest が検査する)。
    * 書かない単元は持たない。
    */
@@ -93,8 +93,7 @@ export function stringList(raw: unknown, at: string): string[] {
   return values;
 }
 
-const TASK_REF =
-  /^(?:[a-z0-9][a-z0-9-]*:)?(?:\d+-\d+-\d+|m\d+-l\d+-t\d+|[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*)$/;
+const TASK_REF = /^(?:[a-z0-9][a-z0-9-]*:)?(?:\d+-\d+-\d+|m\d+-l\d+-t\d+)$/;
 
 function readTaskRefs(raw: unknown, taskId: string, problem?: TaskProblem): string[] | undefined {
   if (raw === undefined) return undefined;
@@ -104,9 +103,7 @@ function readTaskRefs(raw: unknown, taskId: string, problem?: TaskProblem): stri
   const seen = new Set<string>();
   return raw.map((ref: unknown) => {
     if (typeof ref !== "string" || !TASK_REF.test(ref) || ref !== ref.trim())
-      throw new Error(
-        `${at} はトピック ID または <単元>/<レッスン> で書いてください: ${JSON.stringify(ref)}`,
-      );
+      throw new Error(`${at}: refs には動画のトピック ID を書きます: ${JSON.stringify(ref)}`);
     const key = ref.includes(":") ? ref : `${stageId}:${ref}`;
     if (seen.has(key)) throw new Error(`${at} に重複があります: ${ref}`);
     if (problem?.after && key === `${stageId}:${problem.after}`)

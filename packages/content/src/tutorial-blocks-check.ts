@@ -25,7 +25,7 @@ export function checkTutorialSource(
   for (const s of segments) {
     if (s.kind !== "tutorial") continue;
     const error = !allowed
-      ? "動画の指定はまとめ (doc.md) と課題文 (README.md) にだけ書けます"
+      ? "動画の指定は課題文 (README.md) と手順 (steps.md) に書けます"
       : !scenarioIds.has(s.id)
         ? `存在しない動画の id です: ${s.id}`
         : null;

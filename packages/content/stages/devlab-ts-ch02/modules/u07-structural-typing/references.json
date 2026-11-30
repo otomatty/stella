@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u07-structural-typing@5",
-  "contentHash": "4847ec4bb35324ad169c327a524a005c05855e261a6996d28158f6e185873fe5",
+  "contentHash": "a1c8b5b3acbccc20bd3600377a1eb7875289f055aa7e11b4e8eb7a9ff87cb149",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -34,18 +34,6 @@
       "contentId": "l1-structural-typing/t4-excess-property/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-excess-property-checking"],
       "usedFor": "「その場で書いたオブジェクトは厳しく確かめられる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-structural-typing/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-structural-subtyping",
-        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-values-types-variables-object-excess-property-checking"
-      ],
-      "usedFor": "構造的型付け、オブジェクトの配列の型、分割代入の残り、余剰プロパティチェックの背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

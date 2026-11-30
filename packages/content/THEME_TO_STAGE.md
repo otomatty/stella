@@ -148,7 +148,7 @@ Go になったら、**本文を書く前に**次を埋めます。埋まらな�
 | 層 | 定義 | 目安 |
 | --- | --- | --- |
 | モジュール | 大テーマ = LMS のセクション | 1 モジュール ＝ 1〜5 レッスン |
-| レッスン | 1 回分。`doc.md` / `practice.md` の単位 | 3〜5 トピック |
+| レッスン | 1 回分。スライドと知識問題の単位 | 3〜5 トピック |
 | トピック | **覚えることが 1 つ**。ショート動画 1 本 | 2〜3 分 / **スライド 4〜6 枚（機械検査あり）** |
 
 見積り手順:
@@ -224,13 +224,13 @@ Go になったら、**本文を書く前に**次を埋めます。埋まらな�
 ```bash
 mkdir -p packages/content/stages/<slug>/modules
 cp packages/content/templates/stage.json packages/content/stages/<slug>/stage.json
-# templates/topic-slides-template.md / doc-template.md / practice-template.md を配置してから本文を書く
+# templates/topic-slides-template.md / practice-template.md を配置してから本文を書く
 bun run --filter=@stella/content check:ci
 bun run db:seed
 bun run --filter=@stella/content upload     # 図解・サムネイルをローカル R2 に入れる
 ```
 
-- 1 レッスンにつき `doc.md` と `practice.md` は**必須**（無いと manifest が落ちます）
+- 知識問題は `knowledge.md` に書きます。旧形式では `practice.md` を使います。課題文の無い単元で必要な手順や決まりは `steps.md` に書きます
 - 図解の正本は `assets/<名前>.html`、コミットするのは生成された `.svg`
 - 図解 SVG とステージサムネイル (`stages/<slug>/thumbnail.webp`) は seed ではなく R2。どちらもデプロイに含まれるので `main` への push だけで反映される
 - 手元のコマンドはローカル R2 用（本番へ直接出すときだけ `upload:remote`）
@@ -250,7 +250,7 @@ bun run --filter=@stella/content upload     # 図解・サムネイルをロー�
 | --- | --- |
 | スライド枚数 | `---` 区切りで 4〜6 枚から外れた |
 | 語彙台帳 | 未導入語を `requires` に書いた / 同じ語を二重に `introduces` した |
-| 画像リンク | `doc.md` / `practice.md` が存在しない画像を参照している |
+| 画像リンク | `steps.md` / `practice.md` が存在しない画像を参照している |
 | 図解（`materials` のみ） | skin 外のトークン、枠や viewBox からの文字はみ出し、スライドが参照する図解の不在 |
 
 `bun run test`（`manifest.test.ts` が `buildContentManifest()` で `stages/` すべてのステージを組み立てる）/ `bun run db:seed`:
@@ -259,7 +259,7 @@ bun run --filter=@stella/content upload     # 図解・サムネイルをロー�
 | --- | --- |
 | front-matter | `id` / `title` / `takeaway` が無い |
 | 確認クイズ書式 | `### Q1.` / `- A.` / `<details>` … `**B** — 解説` の形から外れた、選択肢が 1 つ以下 |
-| `doc.md` / `practice.md` | レッスンディレクトリに存在しない |
+| `knowledge.md` (旧形式では `practice.md`) | レッスンディレクトリに存在しない |
 | `stage.json` | 無い、`title` が空、`color` が `indigo` / `green` / `amber` / `slate` 以外、`exercises` のキーに対応レッスンが無い |
 
 ### 機械が見ないもの（新しいステージでは特に注意）

@@ -56,7 +56,7 @@ export interface Lesson {
   totalSec?: number;
   /**
    * ログインなしで読めるレッスン (Issue #41)。教材の `unit.json` に `"public": true` を書いた
-   * 単元のスライドとまとめに manifest が付け、seed が `lessons.public` に入れる。
+   * 単元のスライドと手順に manifest が付け、seed が `lessons.public` に入れる。
    */
   public?: boolean;
 }

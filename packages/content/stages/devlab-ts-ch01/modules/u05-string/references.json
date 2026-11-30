@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u05-string@10",
-  "contentHash": "a7a82f5dbc91c8928bcf2010633c4db4e4e3907741b064fb8bb1b921a9aa875a",
+  "unitId": "devlab-ts-ch01/u05-string@11",
+  "contentHash": "65f3f69b8d74b73aa5636fda32f78b53efa020236610066650972c22c4e510ed",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-string/doc.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],
-      "usedFor": "string 型と表記の背景。文字列の操作を示す教材独自の例と課題のヒント。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-string/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],

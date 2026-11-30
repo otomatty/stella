@@ -8,7 +8,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 /**
  * ログインなしで読める単元の印 (Issue #41) を seed が D1 の `lessons.public` まで運ぶか。
  *
- * dev-env-basics の公開単元 U00 と、課題のある U02 の実教材を写し、
+ * dev-env-basics の公開単元 U01 と、課題のある U02 の実教材を写し、
  * 本物の manifest で組み立てて seed に渡す。
  */
 
@@ -32,7 +32,7 @@ vi.mock("@stella/content", async (importOriginal) => {
     );
     for (const name of ["skills.json", "patterns.json", "environments", "sources"])
       fs.cpSync(path.join(content, name), path.join(root, name), { recursive: true });
-    const unit = path.join(root, "stages/dev-env-basics/modules/u00-start");
+    const unit = path.join(root, "stages/dev-env-basics/modules/u01-vscode-setup");
     fixture.root = root;
     fixture.unit = unit;
   }
@@ -90,7 +90,7 @@ function migratedDb(): DatabaseSync {
 }
 
 describe("export-seed-sql (ログインなしで読める単元)", () => {
-  it("公開の単元のスライドとまとめに印を付け、外したら次の seed で戻す", async () => {
+  it("公開の単元のスライドと手順に印を付け、外したら次の seed で戻す", async () => {
     const db = migratedDb();
     try {
       const stageId = stableUuid("course:ses:dev-env-basics");
@@ -103,7 +103,7 @@ describe("export-seed-sql (ログインなしで読める単元)", () => {
           .map((r) => [r.type, r.public]);
 
       db.exec(await exportSql(true));
-      const publicRows = rows("u00-start");
+      const publicRows = rows("u01-vscode-setup");
       expect(publicRows.length).toBeGreaterThan(0);
       expect(new Set(publicRows.map(([type]) => type))).toEqual(
         new Set(["slides", "text", "quiz"]),
@@ -135,7 +135,7 @@ describe("export-seed-sql (ログインなしで読める単元)", () => {
       expect(rows("u02-first-task").every(([, flag]) => flag === 0)).toBe(true);
 
       db.exec(await exportSql(false));
-      const removedSection = stableUuid("section:ses:dev-env-basics:u00-start");
+      const removedSection = stableUuid("section:ses:dev-env-basics:u01-vscode-setup");
       expect(allRows()).toEqual(
         before.map((row) => (row.section_id === removedSection ? { ...row, public: 0 } : row)),
       );

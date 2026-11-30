@@ -1,8 +1,17 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { checkSourceReferences, unitContentHash } from "./check-source-references.js";
 import { buildContentManifest } from "./manifest.js";
 
 /**
@@ -42,7 +51,7 @@ function editJson(file: string, edit: (value: Record<string, unknown>) => void):
 }
 
 describe("ログインなしで読める単元", () => {
-  it("スライドとまとめに印を付け、知識問題と課題には付けない", () => {
+  it("スライドと手順に印を付け、知識問題と課題には付けない", () => {
     const { root } = publicUnitFixture();
     const manifest = buildContentManifest(join(root, "stages"));
     expect(manifest.units.find((u) => u.unitId === "u00-start")?.config.public).toBe(true);
@@ -52,11 +61,11 @@ describe("ログインなしで読める単元", () => {
     const lessons = manifest.stages[0].sections?.find((s) => s.id === "u00-start")?.lessons ?? [];
     expect(lessons.map((l) => [l.id, l.type, l.public === true])).toEqual([
       ["sample-public-slides", "slides", true],
-      ["doc-sample-public", "text", true],
+      ["steps-sample-public", "text", true],
       ["quiz-sample-public", "quiz", false],
     ]);
-    // 単元の参照元は公開のまとめに載る (出典を落とさない)。
-    expect(lessons.find((l) => l.id === "doc-sample-public")?.markdown).toContain("単元の参照元");
+    // 単元の参照元は公開の手順に載る (出典を落とさない)。
+    expect(lessons.find((l) => l.id === "steps-sample-public")?.markdown).toContain("単元の参照元");
   });
 
   it("印の無い単元のレッスンには public を持たせない", () => {
@@ -71,6 +80,55 @@ describe("ログインなしで読める単元", () => {
     );
     expect(lessons.length).toBeGreaterThan(0);
     expect(lessons.some((l) => "public" in l)).toBe(false);
+  });
+
+  it("手順をスライドと知識問題の間に公開し、単元の参照元を載せる", () => {
+    const { root, unit } = publicUnitFixture();
+    const stepsFile = join(unit, "l1-public/steps.md");
+    const source = readFileSync(stepsFile, "utf8");
+    const hash = unitContentHash(unit);
+    rmSync(stepsFile);
+    expect(unitContentHash(unit)).not.toBe(hash);
+    writeFileSync(stepsFile, `${source}\n設定を保存する。\n`);
+    expect(unitContentHash(unit)).not.toBe(hash);
+    writeFileSync(stepsFile, source);
+    const diagnostics = () =>
+      checkSourceReferences(root).filter((d) => d.unitId === "dev-env-basics/u00-start");
+    expect(diagnostics()).toEqual([]);
+    writeFileSync(
+      stepsFile,
+      source.replace("sourceRefs: [SRC-mdn-html-20261005]", "sourceRefs: []"),
+    );
+    expect(unitContentHash(unit)).toBe(hash);
+    expect(diagnostics().map((d) => d.message)).toContain(
+      "l1-public/steps.md: sourceRefs と references.json の対応が一致しません",
+    );
+    writeFileSync(stepsFile, source);
+
+    const manifest = buildContentManifest(join(root, "stages"));
+    const lessons = manifest.stages[0].sections?.find((s) => s.id === "u00-start")?.lessons ?? [];
+    expect(lessons.map((l) => l.id)).toEqual([
+      "sample-public-slides",
+      "steps-sample-public",
+      "quiz-sample-public",
+    ]);
+    expect(lessons[1]).toMatchObject({ type: "text", title: "VS Code を設定する", public: true });
+    expect(lessons[1].markdown).toContain("単元の参照元");
+    expect(lessons[1].markdown).not.toContain("sourceRefs:");
+    expect(lessons[1].markdown).not.toContain("# VS Code を設定する");
+  });
+
+  it("レッスンに廃止したまとめがあればエラーにする", () => {
+    const { root, unit } = publicUnitFixture();
+    const doc = join(unit, "l1-public/doc.md");
+    const steps = join(unit, "l1-public/steps.md");
+    writeFileSync(doc, "# まとめ\n");
+    const message =
+      "まとめ (doc.md) は廃止しました (#278)。手順は steps.md に、OS 別の手順は課題文に書きます: dev-env-basics/u00-start/l1-public/doc.md";
+    expect(existsSync(steps)).toBe(true);
+    expect(() => buildContentManifest(join(root, "stages"))).toThrow(message);
+    rmSync(steps);
+    expect(() => buildContentManifest(join(root, "stages"))).toThrow(message);
   });
 
   it("課題 (tasks/) のある単元には付けられない", () => {

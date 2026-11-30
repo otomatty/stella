@@ -55,7 +55,7 @@ describe("sumStageContent", () => {
 });
 
 describe("hasTasksOnly", () => {
-  it("動画とまとめが無く、課題があるステージを判定する", () => {
+  it("動画と手順が無く、課題があるステージを判定する", () => {
     const taskStage = { ...empty, tasks: 1, knowledge_questions: 2 };
     expect(hasTasksOnly(taskStage)).toBe(true);
     expect(hasTasksOnly({ ...taskStage, videos: 1 })).toBe(false);

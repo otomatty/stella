@@ -3,23 +3,25 @@ import type { ProblemStepState } from "@stella/shared/tasks/problem-steps";
 import { signInAs } from "./support/auth";
 import { expect, test } from "./support/test";
 
-// export-seed-sql.ts の安定 UUID。dev-env-basics の U00「00-1 まとめ」のシード行。
+// export-seed-sql.ts の安定 UUID。dev-env-basics の U01「VS Code と STELLA 拡張の準備」のシード行。
 const stageId = "77e54045-9e80-530d-8952-7aa6a7ba5938";
-const lessonId = "1b5d3229-5c04-536c-8ff8-5d8113681cc5";
+const lessonId = "85c2dd22-aa7f-5924-9cf1-ab1f4b4a2004";
 
-test("受講中のステージのまとめを読める", async ({ page }) => {
+test("受講中のステージの手順を読める", async ({ page }) => {
   await signInAs(page, "seed-learner");
   await page.goto(`/stages/${stageId}/lessons/${lessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { name: "00-1 まとめ", exact: true })).toBeVisible();
-  await expect(lesson.getByTestId("lesson-doc").getByText("このレッスンの目標")).toBeVisible();
+  await expect(
+    lesson.getByRole("heading", { name: "VS Code と STELLA 拡張の準備", exact: true }),
+  ).toBeVisible();
+  await expect(lesson.getByTestId("lesson-doc").getByText("STELLA 拡張を入れる")).toBeVisible();
 
   await expect(lesson.getByRole("tab", { name: "教材", exact: true })).toHaveAttribute(
     "aria-selected",
     "true",
   );
-  await expect(page).toHaveScreenshot("lesson-summary.png");
+  await expect(page).toHaveScreenshot("lesson-steps.png");
 });
 
 // export-seed-sql.ts の安定 UUID。開発ラボG 01章「問1 税込価格を返す」のシード行。

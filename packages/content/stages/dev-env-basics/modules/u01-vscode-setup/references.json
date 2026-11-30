@@ -1,11 +1,11 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dev-env-basics/u01-vscode-setup@9",
-  "contentHash": "be8a377aaafb4f8565b491d3c0e2aebfb3f461e8e85e48b2307c4d352fe0f667",
+  "unitId": "dev-env-basics/u01-vscode-setup@10",
+  "contentHash": "87e0133a33a761dbae39c279c13a40ed59ca45b0f487258a38ad32f2f41c7aa7",
   "environmentRef": "static-web-02@1",
   "uses": [
     {
-      "contentId": "l1-vscode-setup/doc.md",
+      "contentId": "l1-vscode-setup/steps.md",
       "sourceRefs": [
         "SRC-dev-env-editor-20261107",
         "SRC-dev-env-win-setup-20261107",
