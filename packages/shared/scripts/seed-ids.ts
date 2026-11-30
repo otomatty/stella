@@ -19,13 +19,10 @@ export function stableUuid(key: string): string {
 // 引き継ぐため、これらの UUID には引き続き元のステージの名前を使う。
 const transferredExamLessons = new Set([
   "9-1-1",
-  "doc-9-1",
   "quiz-9-1",
   "10-3-1",
-  "doc-10-3",
   "quiz-10-3",
   "10-4-1",
-  "doc-10-4",
   "quiz-10-4",
 ]);
 

@@ -10,7 +10,6 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  docSectionFor,
   mergeReadings,
   type NarrationFile,
   type NarrationIssue,
@@ -40,7 +39,6 @@ export interface NarrationTopic {
   /** 台本が無ければ undefined。読めなければ parseError に理由。 */
   narration?: NarrationFile;
   parseError?: string;
-  docSection: string;
   nextTopicTitle?: string;
   readings: Readings;
   /** ステージ内でこのトピックより前に導入された語 (introduces の累積)。 */
@@ -149,7 +147,6 @@ export function collectNarrationTopics(selectors: string[] = []): NarrationTopic
           parseError = (e as Error).message;
         }
       }
-      const docFile = join(dirname(topicDir), "doc.md");
       const next = dirs[i + 1];
       topics.push({
         stageSlug,
@@ -165,7 +162,6 @@ export function collectNarrationTopics(selectors: string[] = []): NarrationTopic
         slidesSource,
         narration,
         parseError,
-        docSection: existsSync(docFile) ? docSectionFor(readFileSync(docFile, "utf8"), fm.id) : "",
         nextTopicTitle: next
           ? parseSlides(readFileSync(join(next, "slides.md"), "utf8")).title
           : undefined,
@@ -180,7 +176,6 @@ export function collectNarrationTopics(selectors: string[] = []): NarrationTopic
 export function validateTopic(topic: NarrationTopic, narration: NarrationFile): NarrationIssue[] {
   return validateNarration(narration, {
     slidesSource: topic.slidesSource,
-    docSection: topic.docSection,
     nextTopicTitle: topic.nextTopicTitle,
     readings: topic.readings,
   });

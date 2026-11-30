@@ -1,21 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m2-loops@9",
-  "contentHash": "b68e4ec32cded61fa3a53bd3cc13370dea23e88cec3e0045493779d7ecaf551b",
+  "contentHash": "91b64897628ea89327f246b2adc1683b9cd7507336aa699268d0b3f830fc6e0d",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-for-loop/doc.md",
-      "sourceRefs": [
-        "SRC-mslearn-csharp-for-20261104",
-        "SRC-mslearn-csharp-if-20261104",
-        "SRC-mslearn-console-writeline-20261104"
-      ],
-      "usedFor": "for、if、Console.WriteLine の説明と、順番に出す・集計する・最大最小の参考例",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-for-loop/knowledge.md",
       "sourceRefs": ["SRC-mslearn-csharp-for-20261104", "SRC-mslearn-console-writeline-20261104"],

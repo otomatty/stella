@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u02-optional-readonly@5",
-  "contentHash": "b1826b535d540336c3f3a0101fed9969855dd4b92875deb58d1ced4b94ab1000",
+  "contentHash": "71602f538ed6f9f4512feb3d792eaaf01706686bf15b86e2764c7188b1963e61",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -46,18 +46,6 @@
       "contentId": "l1-optional-readonly/t5-new-object/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-readonly-property"],
       "usedFor": "「変えるときは新しいオブジェクトを作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-optional-readonly/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-object-optional-property",
-        "SRC-typescriptbook-values-types-variables-object-readonly-property",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
-      ],
-      "usedFor": "オプションプロパティ、値が無い場合の処理、readonly、新しいオブジェクトを作る書き方の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -1,5 +1,5 @@
 /**
- * 教材の OS 別ブロック (07 §11)。まとめ (`doc.md`) と課題文 (`README.md`) にだけ書ける。
+ * 教材の OS 別ブロック (07 §11)。手順 (`steps.md`) と課題文 (`README.md`) にだけ書ける。
  *
  * ```markdown
  * :::os windows

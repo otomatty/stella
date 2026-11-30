@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "dev-env-basics/u00-start@16",
-  "contentHash": "928a2b9f35e14c55a65f6c6e0a7338375483a5a405fcbe6eb857682f1de4814a",
+  "contentHash": "cfb8f1a0157b76ea9a5efcd2259c61ef6dbb63109f5ac4cdb62d0961d8c05d4b",
   "environmentRef": "static-web-02@1",
   "uses": [
-    {
-      "contentId": "l1-how-stella-works/doc.md",
-      "sourceRefs": [],
-      "usedFor": "読む・課題・確認・提出・結果の流れと使い方動画。既存教材と STELLA の実装に基づく教材独自の説明。",
-      "authorship": "original",
-      "reuse": "original",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-how-stella-works/knowledge.md",
       "sourceRefs": [],
