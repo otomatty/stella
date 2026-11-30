@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-string, SRC-typescriptlang-handbook-everyday-types-20261130]
 id: 2-1-1
 title: 決まった文字列だけを受け取る
 takeaway: "リテラル型のユニオンを引数に使うと、候補にある文字列だけを受け取れます。"

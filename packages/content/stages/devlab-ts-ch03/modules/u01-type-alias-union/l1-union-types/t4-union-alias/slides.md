@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-structural-subtyping]
 id: 1-1-4
 title: ユニオン型に名前を付ける
 takeaway: "type でユニオン型に名前を付けると、複数の関数で同じ型を使えます。"
