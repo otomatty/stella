@@ -106,6 +106,7 @@ Python 3 と `pip install python-pptx pygments playwright` / `playwright install
 試験や実務で名前を覚えておく専門用語は、仕組みや実物を見せたあと、動画で初めて名前を出す文に `term` を付けます（`slides.md` の `introduces` を目安に、動画 1 本に 1〜2 個まで）。
 
 schema 2 の各場面には、公開ページを自分で開いて写した引用か撮影素材を `sources` に書き、`video:verify-sources` で引用の存在と説明の根拠を確かめます ([根拠を引用する](VIDEO_GUIDE.md#根拠を引用する))。
+引用は `video:source-text` で検査が読む表示テキストを見てから写します。
 
 schema 2 の絵コンテは最上位の `summary` に、動画で見せたことを動画と同じ言葉で 2〜3 項目に分けて書き、最後の自動のまとめに使います（新しいこと・達成の宣言・`brief.goal` の写しは書きません）。
 
