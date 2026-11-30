@@ -183,3 +183,17 @@ console.log(relocateBook({ title: "海の図鑑", shelf: "A-3", pages: 240 }, "B
 **B** — type は型の別名を作ります。& でつないだ条件はそのまま残ります。
 
 </details>
+
+### Q7. 型を & でつなぐ書き方を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. ユニオン型
+- B. インターセクション型
+- C. タプル
+
+<details>
+<summary>解答</summary>
+
+**B** — 「型を & でつなぐ書き方」をインターセクション型と呼びます。ユニオン型の `|` がどちらかの型を表すのに対し、`&` ではどちらの条件も必要です。
+
+</details>

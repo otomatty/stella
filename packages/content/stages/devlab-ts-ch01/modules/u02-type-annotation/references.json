@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@11",
-  "contentHash": "caabb0bad298e6ebd3af78d9a02878a28890ceb9118901c8982daf4b32a0fe95",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@12",
+  "contentHash": "681bfb33efcbe69adc630d0a5fab8795b6a2a6f62fb0ecf38cda8495c418b6dc",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -109,7 +109,7 @@
         "SRC-mdn-js-comparison-20261119",
         "SRC-typescriptbook-values-types-variables-boolean"
       ],
-      "usedFor": "型注釈、比較の結果、数値の表示、文字列の扱いを確かめる教材独自の問題。",
+      "usedFor": "型注釈、比較の結果、数値の表示、文字列の扱いを確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -116,3 +116,45 @@ const failed = Number.isNaN(amount);
 **A, D, E** — 小数も有限の数ですが、整数ではありません。Infinity は有限でなく、NaN の確認には isNaN を使います。
 
 </details>
+
+### Q6. 数直線でゼロからどれだけ離れているかを表す数を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 余り
+- B. 絶対値
+- C. 平方根
+
+<details>
+<summary>解答</summary>
+
+**B** — 数直線でゼロからどれだけ離れているかを表す数を、絶対値と呼びます。余りは割ったあとに残る数で、平方根は二乗すると元の数になる数です。
+
+</details>
+
+### Q7. NaN の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 数値として表せない結果です。
+- B. 無限大です。
+- C. 値が無いことを表す値です。
+
+<details>
+<summary>解答</summary>
+
+**A** — NaN は数値として表せない結果です。無限大は Infinity、値が無いことを表す値は undefined です。
+
+</details>
+
+### Q8. エラーを投げる（throw）ことの説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 右の値を通常の戻り値として返します。
+- B. 作った変数にあとから値を入れ直します。
+- C. その場で処理を止めて理由を伝え、通常の戻り値を返しません。
+
+<details>
+<summary>解答</summary>
+
+**C** — エラーを投げた呼び出しは、その場で止まり、通常の戻り値を返しません。A は return の働きで、B は再代入の説明です。
+
+</details>

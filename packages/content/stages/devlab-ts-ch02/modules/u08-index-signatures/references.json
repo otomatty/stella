@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u08-index-signatures@5",
-  "contentHash": "5176e6460d0e87b6f52f1d3dcb91ea79e2d22bfa544feefb8b02241444b19a92",
+  "unitId": "devlab-ts-ch02/u08-index-signatures@6",
+  "contentHash": "aced36a31b8203b5975cacaa4196d4c24472f273a6cd09cbda4d09f6bb20f7b5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -39,7 +39,7 @@
     {
       "contentId": "l1-index-signature/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
-      "usedFor": "インデックスシグネチャ、変数のキーでの読み取り、角かっこのキーを確かめる教材独自の問題。",
+      "usedFor": "インデックスシグネチャ、変数のキーでの読み取り、角かっこのキーを確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -75,3 +75,17 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 **B** — 閉じかっこの後ろに書く型は、返す値の種類です。
 
 </details>
+
+### Q6. 文字の位置を表す番号を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 添字
+- B. 文字数
+- C. 型注釈
+
+<details>
+<summary>解答</summary>
+
+**A** — 文字の位置を表す番号を添字と呼びます。文字数は文字の数で、型注釈は値の種類をコードに書く印です。
+
+</details>

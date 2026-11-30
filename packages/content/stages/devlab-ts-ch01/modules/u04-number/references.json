@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u04-number@7",
-  "contentHash": "f79eadaca3eb4c97c29444a70d28b28492e4fa9360e759c584671396c15e14f7",
+  "unitId": "devlab-ts-ch01/u04-number@8",
+  "contentHash": "000f947f15a1309b306bc8aa1f764773cdadb6c65968043850ba82a4029f23cc",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -15,7 +15,7 @@
     {
       "contentId": "l1-number/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-number"],
-      "usedFor": "number型の概念を参照。説明と業務の例・動画・自己確認の問題は教材用に独自作成。課題の値と日本語の手順はリポジトリ内の書き方ガイドを素材にMarkdownで再構成。",
+      "usedFor": "number型の概念を参照。説明と業務の例・動画・自己確認の問題は教材用に独自作成。課題の値と日本語の手順はリポジトリ内の書き方ガイドを素材にMarkdownで再構成。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

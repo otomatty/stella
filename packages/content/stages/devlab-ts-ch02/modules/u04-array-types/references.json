@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u04-array-types@5",
-  "contentHash": "8b2850bf414875c8d5fc7557e2f35fe219a944d7c1d74cb4065fcb84a1a4d295",
+  "unitId": "devlab-ts-ch02/u04-array-types@6",
+  "contentHash": "d657b3830aa9eb857e45be969d6f2696cb50e5321687209c9a10551ba76775c5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -50,7 +50,7 @@
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"
       ],
-      "usedFor": "配列の型、読み取り専用の配列、要素の取り出しを確かめる教材独自の問題。",
+      "usedFor": "配列の型、読み取り専用の配列、要素の取り出しを確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -117,7 +117,7 @@
         "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
         "SRC-typescriptbook-values-types-variables-array-array-operations"
       ],
-      "usedFor": "アロー関数、配列の変換と絞り込み、検索、文字列への連結を確かめる教材独自の問題。",
+      "usedFor": "アロー関数、配列の変換と絞り込み、検索、文字列への連結を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

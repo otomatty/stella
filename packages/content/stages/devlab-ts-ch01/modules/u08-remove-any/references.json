@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u08-remove-any@7",
-  "contentHash": "915139fe9a954e35131de0396741c51bd63cd63fb636b70f0c79aa1dcee87c24",
+  "unitId": "devlab-ts-ch01/u08-remove-any@8",
+  "contentHash": "b2e826b744a551cc83ff73cfcf804dbf25d5ab73e00798279dab01c960088bf0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -15,7 +15,7 @@
     {
       "contentId": "l1-remove-any/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-any"],
-      "usedFor": "型の確認、文字列から数値への変換、数値の配列を各二問で確かめる教材独自の知識問題。",
+      "usedFor": "型の確認、文字列から数値への変換、数値の配列を各二問で確かめる教材独自の知識問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

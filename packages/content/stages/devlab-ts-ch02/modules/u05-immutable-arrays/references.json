@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u05-immutable-arrays@5",
-  "contentHash": "17e6f512f15be1f9d8c10c1b2a361a123a9ecdeb4f89d6fabd98c6bf71747612",
+  "unitId": "devlab-ts-ch02/u05-immutable-arrays@6",
+  "contentHash": "0055745f01a5b9dc0c495c7f5339b5333df296c9033f7887d7b38a08a991dcc1",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -127,7 +127,7 @@
         "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
         "SRC-typescriptbook-values-types-variables-array-readonly-array"
       ],
-      "usedFor": "コピーして行う並べ替えと代入、比較関数、Array.from、オブジェクトの配列を確かめる教材独自の問題。",
+      "usedFor": "コピーして行う並べ替えと代入、比較関数、Array.from、オブジェクトの配列を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

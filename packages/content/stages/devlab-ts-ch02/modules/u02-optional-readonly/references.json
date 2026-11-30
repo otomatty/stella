@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u02-optional-readonly@5",
-  "contentHash": "b1826b535d540336c3f3a0101fed9969855dd4b92875deb58d1ced4b94ab1000",
+  "unitId": "devlab-ts-ch02/u02-optional-readonly@6",
+  "contentHash": "64148fb3cf32472667b05b9e9ac1c2c0a7c4f197862a6749b3906cd1855d57f5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -69,7 +69,7 @@
         "SRC-typescriptbook-values-types-variables-object-readonly-property",
         "SRC-typescriptbook-values-types-variables-undefined-vs-null"
       ],
-      "usedFor": "オプションプロパティ、値が無い場合の処理、readonly、新しいオブジェクトを作る書き方を確かめる教材独自の問題。",
+      "usedFor": "オプションプロパティ、値が無い場合の処理、readonly、新しいオブジェクトを作る書き方を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
