@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-typeof-type-operator]
+sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-values-types-variables-union]
 id: 7-2-5
 title: 戻り値の型を書かずにリテラル型を返す
 takeaway: "as const の定数から値を返すと、戻り値の型注釈がなくてもリテラル型の候補が推論されます。"

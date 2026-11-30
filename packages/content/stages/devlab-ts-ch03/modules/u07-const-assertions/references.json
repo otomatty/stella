@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@7",
-  "contentHash": "1ae82fe494811b6484d8778b07a415779371f5c11c6a023d1a96566f2dbfaa1c",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@8",
+  "contentHash": "bcd2da731f5d72eba1e9877cd9ab2d19c967ab338f5063c1c68e27c17d2b81c8",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -70,7 +70,13 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-values-types-variables-const-assertion",
-        "SRC-typescriptbook-type-reuse-indexed-access-types"
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-mdn-js-array-reverse",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-functions-function-parameters"
       ],
       "usedFor": "「書き換えられる配列にして返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -82,7 +88,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-const-assertion",
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
-        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "「戻り値の型を書かずにリテラル型を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",

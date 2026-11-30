@@ -1,0 +1,388 @@
+{
+  "schema": 2,
+  "summary": [
+    "as const がないと、日数の型は number です。",
+    "as const の値を返すと、戻り値は 7 か 14 と推論されます。",
+    "戻り値の型は、どの区分でも 7 か 14 です。"
+  ],
+  "brief": {
+    "goal": "as const の LOAN_DAYS から LOAN_DAYS[kind] を返す関数の戻り値が 7 | 14 に推論されることを説明できる。",
+    "stuck": "戻り値の型注釈を書かないと、number のような広い型になると思い込みやすい。as const の値を返すと候補がそのまま残ることに気づけない。",
+    "points": [
+      "as const の定数から値を返すと、戻り値の型注釈がなくてもリテラル型の候補が推論されます。"
+    ],
+    "leaveOut": [
+      "戻り値の型注釈を書く書き方",
+      "satisfies",
+      "readonly のプロパティへの代入のエラー",
+      "型の拡大 (widening) の細かい規則",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "wide-days",
+      "kind": "code",
+      "role": "example",
+      "title": "日数が number になる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "これを型推論といいます。 let box = { width: 1080, height: 720 }; let box: { width: number; height: number; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 };",
+        "// 区分を受け取って日数を返す",
+        "function wideLoanDays(kind: keyof typeof LOAN_DAYS) {",
+        "  return LOAN_DAYS[kind];",
+        "}",
+        "// 7 か 14 だけを入れる変数に受け取る",
+        "const chosenDays: 7 | 14 = wideLoanDays(\"short\");",
+        "",
+        "// TypeScript のエラー（8 行目）",
+        "// Type 'number' is not assignable to type '7 | 14'."
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "町の図書室で、貸出区分から貸出の日数を返します。",
+          "focus": [1]
+        },
+        {
+          "say": "日数は、short が 7、long が 14 です。",
+          "speech": "日数は、ショートが七、ロングが十四です。",
+          "part": {
+            "line": 1,
+            "text": "{ short: 7, long: 14 }"
+          }
+        },
+        {
+          "say": "wideLoanDays は、区分を受け取って日数を返します。",
+          "speech": "ワイドローンデイズは、区分を受け取って日数を返します。",
+          "type": [2, 3, 4, 5],
+          "part": {
+            "line": 3,
+            "text": "wideLoanDays"
+          }
+        },
+        {
+          "say": "戻り値の型は書かず、推論に任せています。",
+          "part": {
+            "line": 3,
+            "text": "(kind: keyof typeof LOAN_DAYS)",
+            "note": "戻り値の型なし"
+          }
+        },
+        {
+          "say": "結果を、7 か 14 だけを入れる変数に受け取ります。",
+          "speech": "結果を、七か十四だけを入れる変数に受け取ります。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "7 | 14"
+          }
+        },
+        {
+          "say": "戻り値が number と推論されたので、エラーになります。",
+          "speech": "戻り値がナンバーと推論されたので、エラーになります。",
+          "type": [9, 10],
+          "part": {
+            "line": 10,
+            "text": "'number'"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loan-days-board",
+      "kind": "motion",
+      "role": "explain",
+      "title": "日数の札から戻り値へ",
+      "motion": "local:loan-days-board",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "as const がないと、日数の型は number です。",
+          "speech": "アズコンストがないと、日数の型はナンバーです。"
+        },
+        {
+          "say": "as const を付けると、日数の型は 7 と 14 になります。",
+          "speech": "アズコンストを付けると、日数の型は七と十四になります。"
+        },
+        {
+          "say": "libraryLoanDays は、区分を受け取って日数を返します。",
+          "speech": "ライブラリーローンデイズは、区分を受け取って日数を返します。"
+        },
+        {
+          "say": "戻り値の型は、7 か 14 と推論されます。",
+          "speech": "戻り値の型は、七か十四と推論されます。"
+        },
+        {
+          "say": "long を渡すと、14 の札が出てきます。",
+          "speech": "ロングを渡すと、十四の札が出てきます。"
+        },
+        {
+          "say": "7 か 14 だけを入れる箱にも、そのまま入ります。",
+          "speech": "七か十四だけを入れる箱にも、そのまま入ります。"
+        }
+      ]
+    },
+    {
+      "id": "inferred-return",
+      "kind": "code",
+      "role": "syntax",
+      "title": "as const の値を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// 区分の候補をキーから作る",
+        "type LoanKind = keyof typeof LOAN_DAYS;",
+        "// 戻り値の型注釈は書かない",
+        "function libraryLoanDays(kind: LoanKind) {",
+        "  // 区分に合う日数を返す",
+        "  return LOAN_DAYS[kind];",
+        "}",
+        "// 推論された戻り値の型は 7 | 14"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "日数のオブジェクトに、as const を付けます。",
+          "speech": "日数のオブジェクトに、アズコンストを付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "as const"
+          }
+        },
+        {
+          "say": "LoanKind は、short か long のどちらかです。",
+          "speech": "ローンカインドは、ショートかロングのどちらかです。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "keyof typeof LOAN_DAYS"
+          }
+        },
+        {
+          "say": "libraryLoanDays にも、戻り値の型は書きません。",
+          "speech": "ライブラリーローンデイズにも、戻り値の型は書きません。",
+          "type": [4, 5, 8],
+          "part": {
+            "line": 5,
+            "text": "libraryLoanDays"
+          }
+        },
+        {
+          "say": "区分に合う日数を、LOAN_DAYS から読んで返します。",
+          "speech": "区分に合う日数を、ローンデイズから読んで返します。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "LOAN_DAYS[kind]"
+          }
+        },
+        {
+          "say": "戻り値の型は、7 か 14 と推論されます。",
+          "speech": "戻り値の型は、七か十四と推論されます。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "7 | 14",
+            "note": "推論された型"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-days",
+      "kind": "code",
+      "role": "apply",
+      "title": "候補の型で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "一般的にリテラル型はマジックナンバーやステートの表現に用いられます。その際、ユニオン型と組み合わせることが多いです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        }
+      ],
+      "code": [
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "type LoanKind = keyof typeof LOAN_DAYS;",
+        "function libraryLoanDays(kind: LoanKind) {",
+        "  return LOAN_DAYS[kind];",
+        "}",
+        "// 7 か 14 だけを入れる変数に受け取る",
+        "const chosenDays: 7 | 14 = libraryLoanDays(\"long\");",
+        "console.log(chosenDays, libraryLoanDays(\"short\"));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "libraryLoanDays(\"long\")",
+            "result": "14"
+          },
+          {
+            "call": "libraryLoanDays(\"short\")",
+            "result": "7"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "今度は、7 か 14 だけを入れる変数に受け取れます。",
+          "speech": "今度は、七か十四だけを入れる変数に受け取れます。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "7 | 14"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "long を渡すと、14 を返します。",
+          "speech": "ロングを渡すと、十四を返します。",
+          "part": {
+            "line": 6,
+            "text": "libraryLoanDays(\"long\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "short を渡すと、7 を返します。",
+          "speech": "ショートを渡すと、七を返します。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "libraryLoanDays(\"short\")"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "seven-only",
+      "kind": "code",
+      "role": "note",
+      "title": "7 だけの型には入らない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "リテラル型を用いると、1だけが代入可能な型が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "type LoanKind = keyof typeof LOAN_DAYS;",
+        "function libraryLoanDays(kind: LoanKind) {",
+        "  return LOAN_DAYS[kind];",
+        "}",
+        "// 7 だけを入れる変数に受け取る",
+        "const weekDays: 7 = libraryLoanDays(\"short\");",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Type '7 | 14' is not assignable to type '7'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "short を渡した結果を、7 だけを入れる変数に入れます。",
+          "speech": "ショートを渡した結果を、七だけを入れる変数に入れます。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "weekDays: 7"
+          }
+        },
+        {
+          "say": "返す値は 7 ですが、エラーになります。",
+          "speech": "返す値は七ですが、エラーになります。",
+          "type": [8, 9],
+          "part": {
+            "line": 9,
+            "text": "'7 | 14'"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "戻り値の型は、どの区分でも 7 か 14 だからです。",
+          "speech": "戻り値の型は、どの区分でも七か十四だからです。",
+          "part": {
+            "line": 2,
+            "text": "libraryLoanDays(kind: LoanKind)"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "420c540a7e923cb3c15cdd4f57a5f3468f02d838981e52ef6d5c3273afec4763"
+  }
+}

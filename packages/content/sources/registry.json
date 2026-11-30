@@ -138,6 +138,40 @@
       }
     },
     {
+      "id": "SRC-mdn-js-array-reverse",
+      "title": "Array.prototype.reverse()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse",
+      "section": "Array.prototype.reverse() の説明 / 返値",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-push",
+      "title": "Array.prototype.push()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "section": "Array.prototype.push() の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-html-20261005",
       "title": "HTML: コンテンツの作成",
       "publisher": "MDN Web Docs contributors",

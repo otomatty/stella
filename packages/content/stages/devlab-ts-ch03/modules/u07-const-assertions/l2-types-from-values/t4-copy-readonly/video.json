@@ -1,0 +1,384 @@
+{
+  "schema": 2,
+  "summary": [
+    "読み取り専用の配列は、Shelf の配列として返せません。",
+    "スプレッドで、要素を新しい配列へ写します。",
+    "写した配列は書き換えられ、候補の型はそのままです。"
+  ],
+  "brief": {
+    "goal": "読み取り専用の SHELVES を [...SHELVES] でコピーし、Shelf[] として返せる。",
+    "stuck": "as const の配列をそのまま Shelf[] として返すとエラーになる。読み取り専用のまま返せない理由と、書き換えられる配列にする方法が分からない。",
+    "points": ["[...SHELVES] でコピーすると、候補の型を保った書き換え可能な配列を返せます。"],
+    "leaveOut": [
+      "戻り値を readonly Shelf[] にする書き方",
+      "型アサーション as Shelf[]",
+      "浅いコピーと深いコピーの違い",
+      "toReversed などコピーを返すメソッド",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "direct-return",
+      "kind": "code",
+      "role": "example",
+      "title": "そのまま返すとエラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "typeof型演算子と組み合わせると、タプル型の値から要素の型を導くこともできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'."
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 候補の型を作る",
+        "type Shelf = (typeof SHELVES)[number];",
+        "// 表示用の配列として返そうとする",
+        "function directShelves(): Shelf[] {",
+        "  return SHELVES;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// The type 'readonly [\"絵本\", \"図鑑\"]' is 'readonly'",
+        "// and cannot be assigned to the mutable type",
+        "// '(\"図鑑\" | \"絵本\")[]'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "町の図書室で、棚の候補を表示用の配列にして返します。",
+          "focus": [0, 1]
+        },
+        {
+          "say": "SHELVES は as const で、読み取り専用の配列です。",
+          "speech": "シェルブズは、アズコンストで、読み取り専用の配列です。",
+          "part": {
+            "line": 1,
+            "text": "as const",
+            "note": "読み取り専用"
+          }
+        },
+        {
+          "say": "Shelf は、絵本か図鑑のどちらかを表す型です。",
+          "speech": "シェルフは、絵本か図鑑のどちらかを表す型です。",
+          "part": {
+            "line": 3,
+            "text": "(typeof SHELVES)[number]"
+          }
+        },
+        {
+          "say": "戻り値の型は、Shelf の配列です。",
+          "speech": "戻り値の型は、シェルフの配列です。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "Shelf[]"
+          }
+        },
+        {
+          "say": "SHELVES をそのまま返すと、エラーになります。",
+          "speech": "シェルブズをそのまま返すと、エラーになります。",
+          "type": [9, 10, 11, 12],
+          "part": {
+            "line": 6,
+            "text": "SHELVES"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "読み取り専用の配列は、書き換えられる配列の型に入れられません。",
+          "focus": [10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "copy-case",
+      "kind": "motion",
+      "role": "explain",
+      "title": "ケースから写して渡す",
+      "motion": "local:shelf-copy-case",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "これは、普通の配列はpushやpopなどのメソッドが必要なのに、読み取り専用配列にはそれが無いことになっているためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "SHELVES は、鍵のかかったケースのような配列です。",
+          "speech": "シェルブズは、鍵のかかったケースのような配列です。"
+        },
+        {
+          "say": "Shelf の配列を受け取る側は、中身を書き換えられると考えます。",
+          "speech": "シェルフの配列を受け取る側は、中身を書き換えられると考えます。"
+        },
+        {
+          "say": "ケースごと渡そうとすると、型が合わずに止められます。"
+        },
+        {
+          "say": "スプレッドで、二つの要素を新しい配列へ写します。"
+        },
+        {
+          "say": "写した配列は、元の配列とは別のものです。"
+        },
+        {
+          "say": "写した配列なら、並びを入れ替えられます。"
+        },
+        {
+          "say": "元のケースの中身は、そのまま残ります。"
+        }
+      ]
+    },
+    {
+      "id": "spread-copy",
+      "kind": "code",
+      "role": "syntax",
+      "title": "点三つで要素を写す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "配列のコピーを作る際に、スプレッド構文が便利な場合があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 候補の型を作る",
+        "type Shelf = (typeof SHELVES)[number];",
+        "// 書き換えられるコピーを返す",
+        "function editableShelves(): Shelf[] {",
+        "  // 元の配列の要素を新しい配列へ写す",
+        "  return [...SHELVES];",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "コピーを返す関数を、editableShelves とします。",
+          "speech": "コピーを返す関数を、エディタブルシェルブズとします。",
+          "type": [4, 5, 8],
+          "part": {
+            "line": 5,
+            "text": "editableShelves"
+          }
+        },
+        {
+          "say": "角かっこの中で、SHELVES の前に点を三つ付けます。",
+          "speech": "角かっこの中で、シェルブズの前に点を三つ付けます。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "...SHELVES",
+            "note": "要素を写す"
+          }
+        },
+        {
+          "say": "絵本と図鑑が、新しい配列へ写されます。",
+          "part": {
+            "line": 7,
+            "text": "[...SHELVES]",
+            "note": "新しい配列"
+          }
+        },
+        {
+          "say": "新しい配列なので、Shelf の配列として返せます。",
+          "speech": "新しい配列なので、シェルフの配列として返せます。",
+          "part": {
+            "line": 5,
+            "text": "Shelf[]"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-copy",
+      "kind": "code",
+      "role": "apply",
+      "title": "コピーの並びを変える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "type Shelf = (typeof SHELVES)[number];",
+        "function editableShelves(): Shelf[] {",
+        "  return [...SHELVES];",
+        "}",
+        "// 表示用のコピーを受け取る",
+        "const display = editableShelves();",
+        "// コピーの並びを逆にする",
+        "display.reverse();",
+        "console.log(display);",
+        "console.log(SHELVES);"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "console.log(display)",
+            "result": "[\"図鑑\", \"絵本\"]"
+          },
+          {
+            "call": "console.log(SHELVES)",
+            "result": "[\"絵本\", \"図鑑\"]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "コピーを受け取って、display に入れます。",
+          "speech": "コピーを受け取って、ディスプレイに入れます。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "display"
+          }
+        },
+        {
+          "say": "reverse で、コピーの並びを逆にします。",
+          "speech": "リバースで、コピーの並びを逆にします。",
+          "type": [7, 8],
+          "part": {
+            "line": 8,
+            "text": "reverse()"
+          }
+        },
+        {
+          "say": "コピーは、図鑑、絵本の順になります。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "display"
+          },
+          "row": [0]
+        },
+        {
+          "say": "元の SHELVES は、絵本、図鑑の順のままです。",
+          "speech": "元のシェルブズは、絵本、図鑑の順のままです。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "SHELVES"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "outside-candidate",
+      "kind": "code",
+      "role": "note",
+      "title": "候補にない棚は足せない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "Argument of type 'number' is not assignable to parameter of type 'string'."
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "type Shelf = (typeof SHELVES)[number];",
+        "function editableShelves(): Shelf[] {",
+        "  return [...SHELVES];",
+        "}",
+        "const display = editableShelves();",
+        "// 候補にない棚を足そうとする",
+        "display.push(\"雑誌\");",
+        "",
+        "// TypeScript のエラー（8 行目）",
+        "// Argument of type '\"雑誌\"' is not assignable",
+        "// to parameter of type '\"図鑑\" | \"絵本\"'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "push で、候補にない雑誌を足そうとします。",
+          "speech": "プッシュで、候補にない雑誌を足そうとします。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "\"雑誌\""
+          }
+        },
+        {
+          "say": "雑誌は受け取れる型に含まれないので、エラーになります。",
+          "type": [9, 10, 11],
+          "part": {
+            "line": 11,
+            "text": "'\"図鑑\" | \"絵本\"'"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "コピーしても、要素の型は Shelf のままです。",
+          "speech": "コピーしても、要素の型はシェルフのままです。",
+          "part": {
+            "line": 2,
+            "text": "Shelf[]"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2d444e52c0cacaa79899639260b795d336af158c86922fc3a806816cdb12b9ba"
+  }
+}
