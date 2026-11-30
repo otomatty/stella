@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-statements-if-else, SRC-typescriptbook-values-types-variables-satisfies, SRC-typescriptbook-values-types-variables-boolean]
 id: 1-1-3
 title: 決まった値だけを返す型を書く
 takeaway: "戻り値の型に値を | で並べると、その候補だけを返す関数になります。"

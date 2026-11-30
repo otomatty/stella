@@ -1,14 +1,18 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u02-literal-unions@5",
-  "contentHash": "9418c67b017a869e49cb034e4b5601ecfcb0576ccaab5ebaaba4820b3293c542",
+  "unitId": "devlab-ts-ch03/u02-literal-unions@6",
+  "contentHash": "ffb0b718cf8c224da0692d1439d34b0c9a81fae7c47177a590cc50ff43fd7ab1",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-literal-unions/t1-literal-union/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-type-alias",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptlang-handbook-everyday-types-20261130"
       ],
       "usedFor": "「決まった文字列だけを受け取る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -19,7 +23,12 @@
       "contentId": "l1-literal-unions/t2-return-literal/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-type-alias",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptlang-handbook-everyday-types-20261130"
       ],
       "usedFor": "「候補の中から返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -31,7 +40,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-literal-types",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-equality-20261119",
+        "SRC-mdn-js-logical-or-20261119"
       ],
       "usedFor": "「文字列を候補に絞り込む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
