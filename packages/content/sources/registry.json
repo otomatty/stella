@@ -121,6 +121,57 @@
       }
     },
     {
+      "id": "SRC-wikipedia-ja-diameter",
+      "title": "直径",
+      "publisher": "ウィキペディア日本語版の執筆者",
+      "url": "https://ja.wikipedia.org/wiki/%E7%9B%B4%E5%BE%84",
+      "section": "定義",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "110514873"
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-wikipedia-ja-pi",
+      "title": "円周率",
+      "publisher": "ウィキペディア日本語版の執筆者",
+      "url": "https://ja.wikipedia.org/wiki/%E5%86%86%E5%91%A8%E7%8E%87",
+      "section": "基礎 / 歴史",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "111705018"
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-basics-20261201",
+      "title": "TypeScript Handbook: The Basics",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "section": "Static type-checking",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-array-from",
       "title": "Array.from()",
       "publisher": "MDN Web Docs contributors",
@@ -7366,6 +7417,40 @@
       }
     },
     {
+      "id": "SRC-mdn-js-string-indexof-20261130",
+      "title": "String.prototype.indexOf()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf",
+      "section": "String.prototype.indexOf() の説明 / 返値",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+      "title": "サバイバルTypeScript: noUncheckedIndexedAccess",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/nouncheckedindexedaccess",
+      "section": "/reference/tsconfig/nouncheckedindexedaccess",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-number-tolocalestring-20261130",
       "title": "Number.prototype.toLocaleString()",
       "publisher": "MDN Web Docs contributors",
@@ -7463,6 +7548,159 @@
         "revision": null
       },
       "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-length-20261130",
+      "title": "String: length",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/length",
+      "section": "String: length の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-touppercase-20261130",
+      "title": "String.prototype.toUpperCase()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase",
+      "section": "String.prototype.toUpperCase() の説明 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-optional-chaining-20261130",
+      "title": "オプショナルチェーン演算子 (?.)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+      "section": "オプショナルチェーン演算子 (?.) の説明 / 解説 / 短絡評価",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-strictnullchecks",
+      "title": "サバイバルTypeScript: strictNullChecks",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/strictnullchecks",
+      "section": "/reference/tsconfig/strictnullchecks",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-touppercase",
+      "title": "String.prototype.toUpperCase()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase",
+      "section": "String.prototype.toUpperCase() の説明 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-filter",
+      "title": "Array.prototype.filter()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "section": "Array.prototype.filter() の説明 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-join",
+      "title": "Array.prototype.join()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/join",
+      "section": "Array.prototype.join() の説明 / 引数 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-slice",
+      "title": "String.prototype.slice()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "section": "String.prototype.slice() の説明 / 引数 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-date",
+      "title": "Date",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
+      "section": "解説 / 元期、タイムスタンプ、無効な日付 / ローカル時刻と協定世界時 / 日時文字列形式",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
       "review": {
         "status": "draft"
       }

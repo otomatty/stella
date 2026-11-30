@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-values-types-variables-undefined-vs-null]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptlang-handbook-everyday-types-20261130]
 id: 3-1-5
 title: 入れ子のプロパティを ?. でたどる
 takeaway: "入れ子をたどる途中に無いかもしれない値があれば、その値の直後に ?. を置きます。"
