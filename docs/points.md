@@ -2,7 +2,7 @@
 
 ## 1. 目的
 
-毎日の学習を習慣にし、貯めたポイントで受講者が自分で選んだ Extra ステージを手に入れられるようにします。ホームの「あなたの状況」から、残高、今日のミッションと目標、連続学習の次の節目、最近の履歴を確認できます。ステージとの交換は「ポイント交換」(`/exchange`) で行います。
+毎日の学習を習慣にし、貯めたポイントで受講者が自分で選んだ Extra ステージを手に入れられるようにします。ホームの「あなたの状況」から、残高、今日のミッションの達成状況、連続学習の次の節目、ステージ修了でもらえるポイントを確認できます。ステージとの交換は「ポイント交換」(`/exchange`) で行います。
 
 ## 2. ポイントの得方
 
@@ -13,7 +13,6 @@
 | レッスンを 1 つ完了する | 10 pt | 日別学習ログ (`study_activity.completed_lessons`) の完了数 |
 | 復習を 5 問解く | 10 pt | 復習の回答ログ (`review_logs.answered_at`) の件数。正誤は問いません |
 | 課題か問題を 1 つ提出する | 10 pt | 課題 ID がある提出 (`submissions.submitted_at`) または問題の初回合格 (`task_problem_results.first_passed_at`)。管理者による手動処理と相談としての提出は除きます |
-| 今日の目標 | 20 pt | 上の 3 つのミッションのうち 2 つ以上を同じ学習日に達成すると、各ミッションのポイントに加えて付与します |
 | 連続学習の節目 | 3 日で 10 pt、7 日で 30 pt、14 日で 50 pt、30 日ごとに 100 pt | 日別学習ログで視聴秒数または完了レッスン数が正の日が連続し、節目に達した日。30 日以降は 30、60、90 日と続きます |
 | ステージの修了 | 100 pt | 受講登録の修了日時 (`enrollments.completed_at`)。ステージごとに 1 回です |
 
@@ -23,11 +22,12 @@
 - 水増し対策は加えません。問題の合格は手元のテスト結果の申告、レッスンの完了はブラウザから同期した記録をそのまま数えます。
 - 全員が残高 0 pt から始めます。口座を作った学習日 (`started_on`) より前の出来事には付与せず、過去の記録の移行も行いません。
 - 毎日、全員に同じ 3 つのミッションを自動で設定します。受講者も管理者も設定する必要はありません。
+- 2026-11-30 に今日の目標 (ボーナス) を廃止しました。付与済みの `daily_bonus` は台帳に残します。`GET /api/points/mine` の応答からも `daily_goal` を外しました。
 - XP・レベルの仕組みは従来どおりです。XP は学習量の表示に使い、ポイントはステージと交換するための通貨です。
 
 ## 4. 付与のタイミングと台帳
 
-`GET /api/points/mine` の呼び出し時に判定し、初回は口座も作ります。ミッション・今日の目標・連続学習の節目は、今日を含む直近 7 学習日と `started_on` 以降が重なる範囲を調べます。連続日数の計算にはその範囲より前の学習ログも使います。ステージの修了は `started_on` から今日までの全件を調べます。付与用の cron はありません。
+`GET /api/points/mine` の呼び出し時に判定し、初回は口座も作ります。ミッションと連続学習の節目は、今日を含む直近 7 学習日と `started_on` 以降が重なる範囲を調べます。連続日数の計算にはその範囲より前の学習ログも使います。ステージの修了は `started_on` から今日までの全件を調べます。付与用の cron はありません。
 
 `point_accounts` はユーザーごとの残高 (`balance`)、累計獲得額 (`earned_total`)、口座を作った学習日 (`started_on`) を持ちます。`point_ledger` は増減額 (`delta`)、種別 (`kind`)、参照キー (`ref_key`)、学習日と対象ステージなどを記録します。
 
@@ -36,7 +36,7 @@
 | `kind` | `ref_key` |
 | --- | --- |
 | `mission` | `YYYY-MM-DD:<ミッションID>` (ID は `lesson` / `review` / `task`) |
-| `daily_bonus` | 目標を達成した学習日 (`YYYY-MM-DD`) |
+| `daily_bonus` | 目標を達成した学習日 (`YYYY-MM-DD`、過去の付与のみ) |
 | `streak` | 節目に達した学習日 (`YYYY-MM-DD`) |
 | `stage_clear` | ステージ ID |
 | `purchase` | ステージ ID |
@@ -69,7 +69,7 @@
 
 | 対象 | API | 本文・応答 | 監査ログの `action` |
 | --- | --- | --- | --- |
-| 本人 | `GET /api/points/mine` | `points` に `balance`、`earned_total`、`today`、`missions`、`daily_goal`、`streak`、今回の付与 `awarded`、最近 20 件までの台帳 `recent` を返します | — |
+| 本人 | `GET /api/points/mine` | `points` に `balance`、`earned_total`、`today`、`missions`、`streak`、今回の付与 `awarded`、最近 20 件までの台帳 `recent` を返します | — |
 | 本人 | `GET /api/stage-offers/mine` | `stage_offers` に `balance` と、開始条件を満たす交換候補 `offers` を返します。候補には `price` と残高が足りるかを示す `affordable` が入ります | — |
 | 本人 | `POST /api/stage-offers/:stageId/purchase` | `{ price }` を送り、`{ purchase: { stage_id, price_paid, balance } }` を受け取ります | `stage_purchase` (`price_paid`) |
 | 管理者 | `GET /api/admin/stage-offers` | `stage_offers` に設定済みの公開方法・価格・ステージの公開状態と、受講者の取得件数 (`purchase_count` / `auto_count`) を返します | — |

@@ -115,7 +115,8 @@ test("ポイント交換の価格が変わったら最新の価格で確認し�
     .getByRole("button", { name: /今日のミッション/ })
     .click();
   const points = page.getByRole("dialog", { name: "ポイント", exact: true });
-  await expect(points.getByText("あと 1 つで +20 pt")).toBeVisible();
+  await expect(points.getByText("620", { exact: true })).toBeVisible();
+  await expect(points.getByText("+20 pt")).toHaveCount(0);
   await points.getByRole("link", { name: "ポイント交換へ" }).click();
 
   const confirm = page.getByRole("dialog", { name: "ステージを交換する" });

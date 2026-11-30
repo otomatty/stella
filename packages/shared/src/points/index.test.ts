@@ -51,26 +51,16 @@ describe("毎日のミッション", () => {
     }
   });
 
-  it.each([0, 1, 2, 3])("達成 %i 件のときの今日の目標", (achieved) => {
+  it.each([0, 1, 2, 3])("ミッションを %i 件達成しても daily_bonus は付与しない", (achieved) => {
     const counts = {
       lesson: achieved >= 1 ? 1 : 0,
       review: achieved >= 2 ? 5 : 0,
       task: achieved >= 3 ? 1 : 0,
     };
-    expect(dailyMissionProgress(counts).daily_goal).toEqual({
-      achieved,
-      required: 2,
-      points: 20,
-      done: achieved >= 2,
-    });
     const bonuses = evaluate({ facts: new Map([[today, counts]]) }).filter(
       (row) => row.kind === "daily_bonus",
     );
-    expect(bonuses).toEqual(
-      achieved >= 2
-        ? [{ kind: "daily_bonus", ref_key: today, delta: 20, study_date: today, stage_id: null }]
-        : [],
-    );
+    expect(bonuses).toEqual([]);
   });
 });
 
@@ -119,18 +109,18 @@ describe("付与の対象期間と台帳との差分", () => {
   it("started_on より前と翌日以降は付与しない", () => {
     const yesterday = addStudyDays(today, -1);
     const awards = evaluate({ ...input, startedOn: yesterday });
-    expect(awards).toHaveLength(10);
+    expect(awards).toHaveLength(8);
     expect(new Set(awards.map(({ study_date }) => study_date))).toEqual(
       new Set([yesterday, today]),
     );
   });
 
-  it("ミッションと今日の目標は今日を含む 7 日間だけ付与する", () => {
+  it("ミッションは今日を含む 7 日間だけ付与する", () => {
     const awards = evaluate({
       facts: input.facts,
       startedOn: addStudyDays(today, -20),
     });
-    expect(awards).toHaveLength(12);
+    expect(awards).toHaveLength(9);
     expect(new Set(awards.map(({ study_date }) => study_date))).toEqual(
       new Set([addStudyDays(today, -6), addStudyDays(today, -1), today]),
     );
@@ -166,7 +156,6 @@ describe("付与の対象期間と台帳との差分", () => {
     expect(pending.map(({ kind, ref_key }) => [kind, ref_key])).toEqual([
       ["mission", `${today}:review`],
       ["mission", `${today}:task`],
-      ["daily_bonus", today],
     ]);
   });
 });

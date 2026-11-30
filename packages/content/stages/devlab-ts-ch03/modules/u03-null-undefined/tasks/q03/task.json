@@ -17,87 +17,108 @@
   "problems": [
     {
       "id": "q03-01-length-or-zero",
-      "title": "文字列か undefined を受け取り、文字数を返す"
+      "title": "文字列か undefined を受け取り、文字数を返す",
+      "after": "3-1-1"
     },
     {
       "id": "q03-02-upper-or-empty",
-      "title": "文字列か null を受け取り、大文字にして返す"
+      "title": "文字列か null を受け取り、大文字にして返す",
+      "after": "3-1-3"
     },
     {
       "id": "q03-03-or-default",
-      "title": "数値か undefined を受け取り、undefined なら fallback を返す"
+      "title": "数値か undefined を受け取り、undefined なら fallback を返す",
+      "after": "3-1-3"
     },
     {
       "id": "q03-04-name-or-guest",
-      "title": "名前か null を受け取り、null なら「ゲスト」を返す"
+      "title": "名前か null を受け取り、null なら「ゲスト」を返す",
+      "after": "3-1-3"
     },
     {
       "id": "q03-05-first-letter",
-      "title": "文字列か undefined を受け取り、最初の1文字を text?.[0] で取り出して返す"
+      "title": "文字列か undefined を受け取り、最初の1文字を text?.[0] で取り出して返す",
+      "after": "3-1-4"
     },
     {
       "id": "q03-06-city-of",
-      "title": "{ address?: { city } } の city を返す"
+      "title": "{ address?: { city } } の city を返す",
+      "after": "3-1-5"
     },
     {
       "id": "q03-07-city-or-unknown",
-      "title": "{ address?: { city } } の city を返す"
+      "title": "{ address?: { city } } の city を返す",
+      "after": "3-1-5"
     },
     {
       "id": "q03-08-empty-to-null",
-      "title": "空の文字列なら null、それ以外はそのまま返す"
+      "title": "空の文字列なら null、それ以外はそのまま返す",
+      "after": "3-2-1"
     },
     {
       "id": "q03-09-index-or-null",
-      "title": "target が何番目にあるかを返す"
+      "title": "target が何番目にあるかを返す",
+      "after": "3-2-1"
     },
     {
       "id": "q03-10-parse-or-null",
-      "title": "文字列を Number で数値にする"
+      "title": "文字列を Number で数値にする",
+      "after": "3-2-1"
     },
     {
       "id": "q03-11-is-missing",
-      "title": "null か undefined なら true"
+      "title": "null か undefined なら true",
+      "after": "3-2-2"
     },
     {
       "id": "q03-12-count-present",
-      "title": "undefined でない要素の数を返す"
+      "title": "undefined でない要素の数を返す",
+      "after": "3-2-3"
     },
     {
       "id": "q03-13-sum-non-null",
-      "title": "null を飛ばして合計する"
+      "title": "null を飛ばして合計する",
+      "after": "3-2-3"
     },
     {
       "id": "q03-14-phone-text",
-      "title": "{ phone?: string | null } の phone を返す"
+      "title": "{ phone?: string | null } の phone を返す",
+      "after": "3-2-3"
     },
     {
       "id": "q03-15-manager-name",
-      "title": "{ manager: { name } | null } の manager の name を返す"
+      "title": "{ manager: { name } | null } の manager の name を返す",
+      "after": "3-2-3"
     },
     {
       "id": "q03-16-null-to-undefined",
-      "title": "null なら undefined に変える"
+      "title": "null なら undefined に変える",
+      "after": "3-2-3"
     },
     {
       "id": "q03-17-undefined-to-null",
-      "title": "undefined なら null に変える"
+      "title": "undefined なら null に変える",
+      "after": "3-2-3"
     },
     {
       "id": "q03-18-both-present",
-      "title": "2つとも null でなければ true"
+      "title": "2つとも null でなければ true",
+      "after": "3-2-3"
     },
     {
       "id": "q03-19-join-present",
-      "title": "null でないものだけを半角スペースでつなぐ"
+      "title": "null でないものだけを半角スペースでつなぐ",
+      "after": "3-2-3"
     },
     {
       "id": "q03-20-last-login-text",
-      "title": "{ lastLoginAt: Date | null } を「2026-12-01」の形にする"
+      "title": "{ lastLoginAt: Date | null } を「2026-12-01」の形にする",
+      "after": "3-2-4"
     },
     {
       "id": "q03-null-undefined",
-      "title": "null と undefined（応用問題）"
+      "title": "null と undefined（応用問題）",
+      "after": "3-2-4"
     }
   ],
   "submit": {

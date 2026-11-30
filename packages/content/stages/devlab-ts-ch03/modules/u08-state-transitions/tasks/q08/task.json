@@ -17,87 +17,108 @@
   "problems": [
     {
       "id": "q08-01-close-door",
-      "title": "開いているドアを閉める"
+      "title": "開いているドアを閉める",
+      "after": "8-1-1"
     },
     {
       "id": "q08-02-open-door",
-      "title": "閉まっているドアを開ける"
+      "title": "閉まっているドアを開ける",
+      "after": "8-1-1"
     },
     {
       "id": "q08-03-lock-door",
-      "title": "閉まっているドアに鍵 key をかける"
+      "title": "閉まっているドアに鍵 key をかける",
+      "after": "8-1-1"
     },
     {
       "id": "q08-04-unlock-door",
-      "title": "鍵のかかったドアを、同じ鍵 key なら開錠して closed にする"
+      "title": "鍵のかかったドアを、同じ鍵 key なら開錠して closed にする",
+      "after": "8-1-1"
     },
     {
       "id": "q08-05-door-text",
-      "title": "ドアの状態を「開いている」「閉まっている」「鍵がかかっている」で返す"
+      "title": "ドアの状態を「開いている」「閉まっている」「鍵がかかっている」で返す",
+      "after": "8-1-1"
     },
     {
       "id": "q08-06-turn-on",
-      "title": "消えている照明を明るさ 100 で点ける"
+      "title": "消えている照明を明るさ 100 で点ける",
+      "after": "8-1-1"
     },
     {
       "id": "q08-07-turn-off",
-      "title": "照明を消す"
+      "title": "照明を消す",
+      "after": "8-1-1"
     },
     {
       "id": "q08-08-dim",
-      "title": "点いている照明の明るさを amount だけ下げる"
+      "title": "点いている照明の明るさを amount だけ下げる",
+      "after": "8-1-2"
     },
     {
       "id": "q08-09-light-text",
-      "title": "照明の状態を「消灯」か「点灯」で返す"
+      "title": "照明の状態を「消灯」か「点灯」で返す",
+      "after": "8-1-2"
     },
     {
       "id": "q08-10-start-timer",
-      "title": "タイマーを動かす"
+      "title": "タイマーを動かす",
+      "after": "8-1-2"
     },
     {
       "id": "q08-11-pause-timer",
-      "title": "動いているタイマーを止める"
+      "title": "動いているタイマーを止める",
+      "after": "8-1-2"
     },
     {
       "id": "q08-12-reset-timer",
-      "title": "どの状態からでも idle に戻す"
+      "title": "どの状態からでも idle に戻す",
+      "after": "8-1-2"
     },
     {
       "id": "q08-13-elapsed-of",
-      "title": "経過時間を返す"
+      "title": "経過時間を返す",
+      "after": "8-1-2"
     },
     {
       "id": "q08-14-assign-ticket",
-      "title": "open か assigned のチケットを、assignee の担当にする"
+      "title": "open か assigned のチケットを、assignee の担当にする",
+      "after": "8-1-3"
     },
     {
       "id": "q08-15-close-ticket",
-      "title": "open か assigned のチケットを、resolution を付けて closed にする"
+      "title": "open か assigned のチケットを、resolution を付けて closed にする",
+      "after": "8-1-3"
     },
     {
       "id": "q08-16-reopen",
-      "title": "closed のチケットを open に戻す"
+      "title": "closed のチケットを open に戻す",
+      "after": "8-1-3"
     },
     {
       "id": "q08-17-assignee-of",
-      "title": "assigned なら担当者の名前、それ以外は undefined を返す"
+      "title": "assigned なら担当者の名前、それ以外は undefined を返す",
+      "after": "8-1-3"
     },
     {
       "id": "q08-18-ticket-text",
-      "title": "「[未対応] タイトル」「[担当: 山田] タイトル」「[完了: 修正済み] タイトル」を返す"
+      "title": "「[未対応] タイトル」「[担当: 山田] タイトル」「[完了: 修正済み] タイトル」を返す",
+      "after": "8-1-3"
     },
     {
       "id": "q08-19-can-edit",
-      "title": "closed でなければ true"
+      "title": "closed でなければ true",
+      "after": "8-1-3"
     },
     {
       "id": "q08-20-count-unfinished",
-      "title": "closed でないチケットの数を返す"
+      "title": "closed でないチケットの数を返す",
+      "after": "8-1-3"
     },
     {
       "id": "q08-order-status",
-      "title": "注文の状態遷移（総合問題）"
+      "title": "注文の状態遷移（総合問題）",
+      "after": "8-1-5"
     }
   ],
   "submit": {

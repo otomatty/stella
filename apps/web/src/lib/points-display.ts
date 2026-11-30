@@ -1,9 +1,4 @@
-import {
-  DAILY_MISSIONS,
-  type PointAward,
-  type PointsMineResponse,
-  type RecentPointEntry,
-} from "@stella/shared/points";
+import { DAILY_MISSIONS, type PointAward, type RecentPointEntry } from "@stella/shared/points";
 
 export function pointEntryTitle(
   entry: Pick<RecentPointEntry, "kind" | "ref_key"> & { stage_title?: string | null },
@@ -14,6 +9,7 @@ export function pointEntryTitle(
         DAILY_MISSIONS.find(({ id }) => entry.ref_key.endsWith(`:${id}`))?.title ?? "ミッション"
       );
     case "daily_bonus":
+      // 付与済みの台帳行の表示に使う。
       return "今日の目標";
     case "streak":
       return "連続学習の節目";
@@ -36,12 +32,6 @@ export function pointAwardMessage(awards: readonly PointAward[]): string | null 
   const total = awards.reduce((sum, award) => sum + award.delta, 0);
   const more = awards.length > 1 ? ` ほか ${awards.length - 1} 件` : "";
   return `${signedPoints(total)} pt 獲得しました (${pointEntryTitle(first)}${more})`;
-}
-
-export function dailyGoalLabel(goal: PointsMineResponse["points"]["daily_goal"]): string {
-  return goal.done
-    ? "今日の目標を達成しました"
-    : `あと ${goal.required - goal.achieved} つで +${goal.points} pt`;
 }
 
 export function exchangeButtonLabel(balance: number, price: number): string {
