@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-object-optional-chaining]
+sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-tsconfig-strictnullchecks, SRC-typescriptbook-values-types-variables-union]
 id: 3-1-2
 title: null で値が無いことを表す
 takeaway: "null を型の候補に含めると、値が無いことを null で表せます。"
