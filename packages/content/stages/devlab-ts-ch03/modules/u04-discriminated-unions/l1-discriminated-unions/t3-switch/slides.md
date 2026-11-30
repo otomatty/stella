@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-switch]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-switch, SRC-mdn-js-return-20261119, SRC-typescriptbook-tsconfig-noimplicitreturns, SRC-mdn-js-switch-20261130, SRC-typescriptlang-tsconfig-noimplicitreturns-20261130]
 id: 4-1-3
 title: switch で種類ごとに分ける
 takeaway: "switch の各 case で全候補を return すると、関数の末尾に戻り値を足す必要はありません。"

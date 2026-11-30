@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u01-type-alias-union@8",
-  "contentHash": "9ce48ac5e560caee29ed5b37a148ca3ceb2b91631bdcd7815e504bf44906c839",
+  "unitId": "devlab-ts-ch03/u01-type-alias-union@9",
+  "contentHash": "7e89b4962c6671ada0bb00374ce82cbc2ecf7d69aff44a1d984eadfe9d04ef35",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -22,9 +22,12 @@
       "contentId": "l1-union-types/t2-typeof-narrowing/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-number-tofixed",
+        "SRC-mdn-js-string-tolowercase",
+        "SRC-mdn-js-typeof"
       ],
-      "usedFor": "「typeof で型を確かめて分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「typeof で型を確かめて分ける」のスライドと動画で扱う書き方の背景。ユニオン型のメソッド呼び出しの制限、typeof と早期 return による型の絞り込み、toFixed() と toLowerCase() の返値を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
