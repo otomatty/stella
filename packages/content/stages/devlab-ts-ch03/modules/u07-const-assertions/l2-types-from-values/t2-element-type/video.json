@@ -1,0 +1,337 @@
+{
+  "schema": 2,
+  "summary": [
+    "配列全体の型には、棚一つを渡せません。",
+    "角かっこに number を書くと、要素の型になります。",
+    "配列にない候補は、エラーになります。"
+  ],
+  "brief": {
+    "goal": "type Shelf = (typeof SHELVES)[number]; と書き、定数の配列の要素から候補の型を作れる。",
+    "stuck": "typeof SHELVES は配列全体の型なので、棚一つを受け取る引数には使えない。要素一つの型を取り出す書き方が分からない。",
+    "points": ["(typeof SHELVES)[number] で、定数の配列の要素を候補にした型を作れます。"],
+    "leaveOut": [
+      "オブジェクトの型にプロパティ名で使うインデックスアクセス型",
+      "keyof",
+      "実行時の添字で要素を読むときの undefined",
+      "配列のコピーと書き換え",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "whole-array-type",
+      "kind": "code",
+      "role": "example",
+      "title": "配列全体の型では渡せない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 定数の型を、棚一つの引数に使う",
+        "function shelfNotice(shelf: typeof SHELVES): string {",
+        "  return shelf + \"の棚\";",
+        "}",
+        "console.log(shelfNotice(\"図鑑\"));",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Argument of type 'string' is not assignable",
+        "// to parameter of type 'readonly [\"絵本\", \"図鑑\"]'."
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "町の図書室で、棚を一つ受け取って案内を作ります。",
+          "type": [2, 3, 4, 5],
+          "part": {
+            "line": 4,
+            "text": "shelf + \"の棚\""
+          }
+        },
+        {
+          "say": "引数の型に、typeof SHELVES を書きました。",
+          "speech": "引数の型に、タイプオブシェルブズを書きました。",
+          "part": {
+            "line": 3,
+            "text": "typeof SHELVES"
+          }
+        },
+        {
+          "say": "図鑑を渡すと、エラーになります。",
+          "type": [6, 8, 9, 10],
+          "part": {
+            "line": 6,
+            "text": "\"図鑑\""
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "引数の型は、二つの棚が並んだ配列の型です。",
+          "part": {
+            "line": 10,
+            "text": "readonly [\"絵本\", \"図鑑\"]",
+            "note": "配列全体"
+          }
+        }
+      ]
+    },
+    {
+      "id": "element-slots",
+      "kind": "motion",
+      "role": "explain",
+      "title": "どの番号の要素でも",
+      "motion": "local:shelf-elements",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "タプル型の要素の型を参照するには、ブラケット記法に数値リテラル型を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "配列型の要素の型を参照するのにもインデックスアクセス型が使えます。要素の型を参照するには、配列型に[number]をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-of-element-from-array",
+          "quote": "他の表現をすると、0、1、2..など数値のリテラル型のいずれかの型として振る舞うのがnumber型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚の定数の型には、二つの要素が番号順に並んでいます。"
+        },
+        {
+          "say": "番号の 0 を指すと、絵本の型を読めます。",
+          "speech": "番号のゼロを指すと、絵本の型を読めます。"
+        },
+        {
+          "say": "番号の代わりに number を書くと、どの番号でもよくなります。",
+          "speech": "番号の代わりにナンバーを書くと、どの番号でもよくなります。"
+        },
+        {
+          "say": "どれか一つなので、絵本か図鑑の型になります。"
+        },
+        {
+          "say": "この型に、Shelf という名前を付けます。",
+          "speech": "この型に、シェルフという名前を付けます。"
+        }
+      ]
+    },
+    {
+      "id": "indexed-access",
+      "kind": "code",
+      "role": "syntax",
+      "title": "要素の型を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型は、型に対してブラケット表記法を使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "typeof型演算子と組み合わせると、タプル型の値から要素の型を導くこともできます。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 配列の要素の候補を型にする",
+        "type Shelf = (typeof SHELVES)[number];",
+        "// Shelf は \"絵本\" か \"図鑑\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "かっこの中で、定数の型を参照します。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "(typeof SHELVES)"
+          }
+        },
+        {
+          "say": "そのあとに、角かっこで number を付けます。",
+          "speech": "そのあとに、角かっこでナンバーを付けます。",
+          "part": {
+            "line": 3,
+            "text": "[number]",
+            "note": "要素の型"
+          }
+        },
+        {
+          "say": "この書き方を、インデックスアクセス型と呼びます。",
+          "speech": "この書き方を、インデックスアクセスがたと呼びます。",
+          "term": {
+            "text": "インデックスアクセス型",
+            "ruby": "インデックスアクセスがた",
+            "note": "型の一部を参照する"
+          }
+        },
+        {
+          "say": "Shelf は、絵本か図鑑のどちらかを表します。",
+          "speech": "シェルフは、絵本か図鑑のどちらかを表します。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "\"絵本\" か \"図鑑\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-notice",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚の案内を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 配列の要素の候補を型にする",
+        "type Shelf = (typeof SHELVES)[number];",
+        "// 候補を受け取って棚の案内を作る",
+        "function shelfNotice(shelf: Shelf): string {",
+        "  return shelf + \"の棚\";",
+        "}",
+        "console.log(shelfNotice(\"図鑑\"));",
+        "// => \"図鑑の棚\""
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfNotice(\"図鑑\")",
+            "result": "\"図鑑の棚\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "引数の型を、Shelf にします。",
+          "speech": "引数の型を、シェルフにします。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "shelf: Shelf"
+          }
+        },
+        {
+          "say": "図鑑を渡すと、今度は通ります。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "\"図鑑\""
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "図鑑の棚という案内を返します。",
+          "type": [9],
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "not-in-array",
+      "kind": "code",
+      "role": "note",
+      "title": "配列にない候補",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "typeof型演算子と組み合わせると、配列の値から要素の型を導くこともできます。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 要素から候補の型を作る",
+        "type Shelf = (typeof SHELVES)[number];",
+        "// 配列にない候補を指定する",
+        "const selectedShelf: Shelf = \"雑誌\";",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type '\"雑誌\"' is not assignable to type '\"図鑑\" | \"絵本\"'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "配列にない雑誌を入れると、エラーになります。",
+          "type": [4, 5, 7, 8],
+          "part": {
+            "line": 5,
+            "text": "\"雑誌\""
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "候補は図鑑か絵本だけ、というエラーです。",
+          "part": {
+            "line": 8,
+            "text": "'\"図鑑\" | \"絵本\"'"
+          }
+        },
+        {
+          "say": "Shelf の候補は、定数の配列から作られています。",
+          "speech": "シェルフの候補は、定数の配列から作られています。",
+          "part": {
+            "line": 1,
+            "text": "[\"絵本\", \"図鑑\"]"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "45c3795a6f0a28a8b9baaf2cc8d8b26aff24efbb68d67e2507eb98a7e5431f2d"
+  }
+}

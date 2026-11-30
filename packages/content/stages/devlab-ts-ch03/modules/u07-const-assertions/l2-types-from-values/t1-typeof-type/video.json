@@ -1,0 +1,301 @@
+{
+  "schema": 2,
+  "summary": [
+    "定数の名前は、そのまま型の位置に書けません。",
+    "型の位置の typeof で、定数の型を参照します。",
+    "実行時の typeof は、文字列を返します。"
+  ],
+  "brief": {
+    "goal": "type Shelves = typeof SHELVES; の typeof が、実行時の文字列ではなく定数の型を参照することを説明できる。",
+    "stuck": "定数と同じ型を別の変数に使いたいが、定数の名前を型の位置に書くとエラーになる。1-1-2 の実行時の typeof と同じ表記なので、型の位置でも文字列を返すと思いやすい。",
+    "points": ["型を書く位置の typeof SHELVES は、定数 SHELVES の型を参照します。"],
+    "leaveOut": [
+      "配列の要素の型を取り出す [number]",
+      "keyof",
+      "ReturnType などほかの型演算子",
+      "型の位置の typeof に書ける式の制限",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "value-as-type",
+      "kind": "code",
+      "role": "example",
+      "title": "定数の名前を型に書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "'f' refers to a value, but is being used as a type here. Did you mean 'typeof f'?"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "Remember that values and types aren’t the same thing."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 定数の名前を、そのまま型の位置に書く",
+        "type Shelves = SHELVES;",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// 'SHELVES' refers to a value, but is being used",
+        "// as a type here. Did you mean 'typeof SHELVES'?"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "町の図書室で、棚の候補を定数にしています。",
+          "part": {
+            "line": 1,
+            "text": "[\"絵本\", \"図鑑\"] as const"
+          }
+        },
+        {
+          "say": "この定数と同じ型に、名前を付けたいとします。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "type Shelves"
+          }
+        },
+        {
+          "say": "定数の名前をそのまま書くと、エラーになります。",
+          "type": [5, 6, 7],
+          "part": {
+            "line": 3,
+            "text": "SHELVES"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "値なのに、型として使われている、というエラーです。",
+          "part": {
+            "line": 6,
+            "text": "refers to a value"
+          }
+        },
+        {
+          "say": "続けて、typeof SHELVES ではないかと示しています。",
+          "speech": "続けて、タイプオブシェルブズではないかと示しています。",
+          "part": {
+            "line": 7,
+            "text": "'typeof SHELVES'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-typeofs",
+      "kind": "motion",
+      "role": "explain",
+      "title": "二つの typeof",
+      "motion": "local:shelf-typeof",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "TypeScript adds a typeof operator you can use in a type context to refer to the type of a variable or property:"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "typeof 演算子は、オペランドの値の型を示す文字列を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "たとえば、typeof [] は \"object\" になります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚の定数には、この型が付いています。"
+        },
+        {
+          "say": "型を書く位置の typeof は、この型を参照します。",
+          "speech": "型を書く位置のタイプオブは、この型を参照します。"
+        },
+        {
+          "say": "参照した型に、Shelves という名前を付けます。",
+          "speech": "参照した型に、シェルブズという名前を付けます。"
+        },
+        {
+          "say": "実行時の typeof は、値を調べて文字列を返します。",
+          "speech": "実行時のタイプオブは、値を調べて文字列を返します。"
+        },
+        {
+          "say": "配列を調べると、object という文字列になります。",
+          "speech": "配列を調べると、オブジェクトという文字列になります。"
+        },
+        {
+          "say": "同じ typeof でも、書く位置で働きが違います。",
+          "speech": "同じタイプオブでも、書く位置で働きが違います。"
+        }
+      ]
+    },
+    {
+      "id": "typeof-in-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "型の位置に typeof を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "To refer to the type that the value f has, we use typeof:"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "TypeScriptでは、型に名前をつけられます。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 定数の型に名前を付ける",
+        "type Shelves = typeof SHELVES;",
+        "// Shelves は readonly [\"絵本\", \"図鑑\"]",
+        "// 同じ型の変数で定数を受け取る",
+        "const displayShelves: Shelves = SHELVES;"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "型の位置に、typeof SHELVES と書きます。",
+          "speech": "型の位置に、タイプオブシェルブズと書きます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "typeof SHELVES"
+          }
+        },
+        {
+          "say": "型を書く位置の typeof を、typeof 型演算子と呼びます。",
+          "speech": "型を書く位置のタイプオブを、タイプオブかたえんざんしと呼びます。",
+          "term": {
+            "text": "typeof 型演算子",
+            "ruby": "タイプオブかたえんざんし",
+            "note": "値から型を参照する"
+          }
+        },
+        {
+          "say": "Shelves という型は、定数と同じ型になります。",
+          "speech": "シェルブズという型は、定数と同じ型になります。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "readonly [\"絵本\", \"図鑑\"]"
+          }
+        },
+        {
+          "say": "同じ型の変数に、定数をそのまま入れられます。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "displayShelves: Shelves"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runtime-typeof",
+      "kind": "code",
+      "role": "note",
+      "title": "実行時の typeof と並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "JavaScript already has a typeof operator you can use in an expression context:"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "たとえば、typeof [] は \"object\" になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "JavaScriptのtypeof演算子と同じ名前ですが、まったく別のものなので注意してください。"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 定数の型に名前を付ける",
+        "type Shelves = typeof SHELVES;",
+        "// 同じ型の変数で定数を受け取る",
+        "const displayShelves: Shelves = SHELVES;",
+        "// 実行時の typeof は文字列を返す",
+        "console.log(displayShelves[0], typeof SHELVES);",
+        "// => \"絵本\" \"object\""
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "displayShelves[0]",
+            "result": "\"絵本\""
+          },
+          {
+            "call": "typeof SHELVES",
+            "result": "\"object\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "表示する行にも、typeof を書きます。",
+          "speech": "表示する行にも、タイプオブを書きます。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "typeof SHELVES"
+          }
+        },
+        {
+          "say": "先頭の要素を表示すると、絵本です。",
+          "type": [8],
+          "part": {
+            "line": 7,
+            "text": "displayShelves[0]"
+          },
+          "row": [0]
+        },
+        {
+          "say": "この typeof は、実行時に object を返します。",
+          "speech": "このタイプオブは、実行時にオブジェクトを返します。",
+          "part": {
+            "line": 7,
+            "text": "typeof SHELVES"
+          },
+          "row": [1]
+        },
+        {
+          "say": "型の位置の typeof とは、まったく別のものです。",
+          "speech": "型の位置のタイプオブとは、まったく別のものです。",
+          "focus": [3, 7]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "050eb9eb43dbfb8b63d659cc441be05ff5186a6930e389a41f955182fa75ae82"
+  }
+}

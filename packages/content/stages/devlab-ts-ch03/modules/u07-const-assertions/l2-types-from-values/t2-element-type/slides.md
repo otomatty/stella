@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-const-assertion]
+sourceRefs: [SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-tips-generates-type-of-element-from-array, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-literal-types]
 id: 7-2-2
 title: 配列の要素から型を作る
 takeaway: "(typeof SHELVES)[number] で、定数の配列の要素を候補にした型を作れます。"
