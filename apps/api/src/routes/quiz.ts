@@ -18,6 +18,7 @@ import {
   stages,
   enrollments,
   lessons,
+  quizAttemptResults,
   quizAttempts,
   quizOptions,
   quizQuestions,
@@ -33,6 +34,7 @@ import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { clientIp } from "../lib/audit.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
 import { noteQuizStumble } from "../lib/discovery-stumble.js";
+import { chunk, rowsPerInsert } from "../lib/enrollment-bulk.js";
 import { isExactSelection } from "../lib/quiz-grading.js";
 import { applyOutcomesToCards } from "../lib/srs-cards.js";
 
@@ -241,16 +243,37 @@ quizRoute.post("/api/quiz/:quizId/attempt", async (c) => {
     //
     // 「件数を数えてから INSERT」 に分けると、 同時に投げられた複数のリクエストが
     // どれも INSERT 前の件数を読んで全部通ってしまう。 1 文の INSERT ... SELECT に
-    // 条件を畳み込み、 実際に挿入されたか (changes) で判定する。
+    // 条件を畳み込み、 RETURNING で実際に挿入されたかを判定する。
     // 合格済みの再受験は上限に関係なく許す (成績は下がらない)。
-    const inserted = await db.run(
-      sql`insert into quiz_attempts (id, tenant_id, quiz_id, user_id, score, max_score, passed, answers, submitted_at)
-          select ${crypto.randomUUID()}, ${LEGACY_TENANT_ID}, ${quizId}, ${caller.id}, ${score}, ${max}, ${passed ? 1 : 0}, ${JSON.stringify(answers)}, ${Date.now()}
+    const attemptId = crypto.randomUUID();
+    const insertAttempt = db
+      .insert(quizAttempts)
+      .select(
+        sql`select ${attemptId}, ${LEGACY_TENANT_ID}, ${quizId}, ${caller.id}, ${score}, ${max}, ${passed ? 1 : 0}, ${JSON.stringify(answers)}, ${Date.now()}
           where ${quiz.maxAttempts} is null
              or (select count(*) from quiz_attempts where quiz_id = ${quizId} and user_id = ${caller.id}) < ${quiz.maxAttempts}
              or exists (select 1 from quiz_attempts where quiz_id = ${quizId} and user_id = ${caller.id} and passed = 1)`,
+      )
+      .returning({ id: quizAttempts.id });
+
+    // 同じ batch 内で受験の行が挿入されたときだけ、採点時の正誤を保存する。
+    const insertResults = (rows: Array<{ question_id: string; correct: boolean }>) => {
+      const values = rows.map((r) => sql`(${r.question_id}, ${r.correct ? 1 : 0})`);
+      return db.insert(quizAttemptResults).select(
+        sql`select qa.id, qa.quiz_id, graded.column1, qa.user_id, graded.column2
+            from quiz_attempts as qa
+            cross join (values ${sql.join(values, sql`, `)}) as graded
+            where qa.id = ${attemptId}`,
+      );
+    };
+    const perInsert = rowsPerInsert((n) =>
+      insertResults(Array.from({ length: n }, () => ({ question_id: "", correct: false }))),
     );
-    if (inserted.meta.changes === 0) {
+    const [inserted] = await db.batch([
+      insertAttempt,
+      ...chunk(results, perInsert).map(insertResults),
+    ]);
+    if (inserted.length === 0) {
       throw new ApiError("attempt limit reached", 429);
     }
 
