@@ -18,6 +18,7 @@ import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
 import type { RunResult } from "../../../shared/src/tasks/run-result.js";
 import { parseGitMutant, type TaskSeed } from "../../src/task-content.js";
 import { runTask } from "../../../../apps/vscode/src/runner/run-task.js";
+import type { DependencyPool } from "./task-check-pool.js";
 
 export const BUN_RESOURCES_DIR = fileURLToPath(
   new URL("../../../../apps/vscode/resources/tools/bun/", import.meta.url),
@@ -56,6 +57,8 @@ function withSolution(task: TaskSeed, distributed: Record<string, string>) {
 export interface RunCheckOptions {
   env?: NodeJS.ProcessEnv;
   run?: (manifest: TaskManifest, files: Record<string, string>) => Promise<RunResult>;
+  /** 手元の検査だけで依存を使い回す。run を渡したときは使わない。 */
+  deps?: Pick<DependencyPool, "populate">;
 }
 
 /**
@@ -137,14 +140,18 @@ async function runFiles(
     }
     const env = isGit ? gitCheckEnv(options.env ?? process.env) : options.env;
     if (isGit) await prepareGit(task, learning, root, env as NodeJS.ProcessEnv, mutant);
-    return await runTask({
-      root,
+    const context = {
       manifest: task.bundle.manifest,
-      manifestSha256: "",
       ...(task.bundle.manifest.toolchain === 2 && task.bundle.manifest.checks.format
         ? { sharedTools: sharedToolsForCheck() }
         : {}),
       ...(env ? { env } : {}),
+    };
+    await options.deps?.populate(root, files, context);
+    return await runTask({
+      root,
+      manifestSha256: "",
+      ...context,
     });
   } finally {
     await rm(temporary, { recursive: true, force: true });

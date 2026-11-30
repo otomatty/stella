@@ -1,9 +1,31 @@
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import * as runner from "../../../../apps/vscode/src/runner/run-task.js";
 import type { GitCheck, TaskManifest } from "../../../shared/src/tasks/manifest.js";
+import type { RunResult } from "../../../shared/src/tasks/run-result.js";
 import type { TaskSeed } from "../../src/task-content.js";
-import { describe, expect, it, vi } from "vitest";
-import { mutantsFail, solutionPasses } from "./task-run-check.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { DependencyPool } from "./task-check-pool.js";
+import { mutantsFail, solutionPasses, type RunCheckOptions } from "./task-run-check.js";
 
 const base64 = (text: string) => Buffer.from(text).toString("base64");
+
+function runResult(manifest: TaskManifest, outcome: RunResult["outcome"]): RunResult {
+  return {
+    schemaVersion: 1,
+    taskId: manifest.id,
+    runner: manifest.runner,
+    outcome,
+    startedAt: "2026-01-01T00:00:00Z",
+    durationMs: 0,
+    platform: process.platform,
+    toolVersions: {},
+    steps: [],
+    files: [],
+    protected: [],
+    manifestSha256: "",
+  };
+}
 const checks: GitCheck[] = [
   { type: "learning-folder-root" },
   { type: "local-identity" },
@@ -202,4 +224,129 @@ describe("解答例・誤答のファイル削除", () => {
       await expect(mutantsFail(task)).rejects.toThrow(/落ちません \(passed\)/);
     },
   );
+});
+
+describe("依存の使い回しを渡す検査", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("解答例・固定した開始点・誤答を重ねた一式で準備してから実行する", async () => {
+    const task = fixture("ts-test");
+    const env = { PATH: "test-path" };
+    task.bundle.manifest.toolchain = 2;
+    task.bundle.manifest.checks.format = true;
+    task.bundle.files["package.json"] = base64('{"name":"starter"}');
+    task.bundle.files["package-lock.json"] = base64('{"name":"starter-lock"}');
+    task.privateFiles["solution/package.json"] = base64('{"name":"solution"}');
+    task.solutionRemoves = ["notes.txt"];
+    task.mutants = { bad: { "package.json": base64('{"name":"mutant"}') } };
+    task.mutantRemoves = { bad: ["package-lock.json"] };
+    const roots: string[] = [];
+    const populate = vi.fn<NonNullable<RunCheckOptions["deps"]>["populate"]>(
+      async (root, files, context) => {
+        roots.push(root);
+        for (const [name, value] of Object.entries(files)) {
+          expect(await readFile(join(root, name))).toEqual(Buffer.from(value, "base64"));
+        }
+        expect(files["notes.txt"]).toBeUndefined();
+        expect(context.manifest).toBe(task.bundle.manifest);
+        expect(context.env).toBe(env);
+        expect(context.sharedTools).toBeDefined();
+        await mkdir(join(root, ".stella"), { recursive: true });
+        await writeFile(join(root, ".stella/deps.json"), "prepared");
+      },
+    );
+    const run = vi.spyOn(runner, "runTask").mockImplementation(async (options) => {
+      expect(await readFile(join(options.root, ".stella/deps.json"), "utf8")).toBe("prepared");
+      const preparation = populate.mock.calls.find(([root]) => root === options.root);
+      expect(options.env).toBe(preparation?.[2].env);
+      expect(options.sharedTools).toBe(preparation?.[2].sharedTools);
+      expect(options.manifestSha256).toBe("");
+      const pkg = await readFile(join(options.root, "package.json"), "utf8");
+      return runResult(options.manifest, pkg.includes("mutant") ? "failed" : "passed");
+    });
+    const options = { env, deps: { populate } };
+    await solutionPasses(task, task.bundle.files, "配布ファイル", options);
+    await solutionPasses(
+      task,
+      {
+        ...task.bundle.files,
+        "package-lock.json": base64('{"name":"fixed-lock"}'),
+      },
+      "固定した開始点",
+      options,
+    );
+    expect(await mutantsFail(task, options)).toBe(1);
+    expect(populate.mock.calls.map(([, files]) => files["package.json"])).toEqual([
+      base64('{"name":"solution"}'),
+      base64('{"name":"solution"}'),
+      base64('{"name":"mutant"}'),
+    ]);
+    expect(populate.mock.calls.map(([, files]) => files["package-lock.json"])).toEqual([
+      base64('{"name":"starter-lock"}'),
+      base64('{"name":"fixed-lock"}'),
+      undefined,
+    ]);
+    expect(run).toHaveBeenCalledTimes(3);
+    for (const root of roots) await expect(access(root)).rejects.toThrow();
+  });
+
+  it("run を渡したときはプールも手元の runner も呼ばない", async () => {
+    const task = fixture("node-test");
+    const populate = vi.fn();
+    const local = vi.spyOn(runner, "runTask");
+    const run = vi.fn().mockResolvedValue(runResult(task.bundle.manifest, "passed"));
+    await solutionPasses(task, task.bundle.files, "配布ファイル", { run, deps: { populate } });
+    expect(run).toHaveBeenCalledWith(task.bundle.manifest, {
+      ...task.bundle.files,
+      "notes.txt": base64("solution\n"),
+    });
+    expect(populate).not.toHaveBeenCalled();
+    expect(local).not.toHaveBeenCalled();
+  });
+
+  it("deps が無ければ準備済みの印を置かず、そのまま runTask を呼ぶ", async () => {
+    const task = fixture("node-test");
+    const run = vi.spyOn(runner, "runTask").mockImplementation(async (options) => {
+      await expect(access(join(options.root, ".stella/deps.json"))).rejects.toThrow();
+      return runResult(options.manifest, "passed");
+    });
+    await solutionPasses(task, task.bundle.files, "配布ファイル");
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it("プールの準備に失敗しても runTask に準備させ、従来のエラーを報告する", async () => {
+    const task = fixture("node-test");
+    task.bundle.files["package.json"] = base64("{}");
+    task.bundle.files["package-lock.json"] = base64("{}");
+    const prepare = vi
+      .fn<typeof runner.prepareTaskDependencies>()
+      .mockResolvedValue([
+        { id: "deps", label: "依存", status: "error", summary: "プールの失敗", durationMs: 0 },
+      ]);
+    const deps = new DependencyPool(prepare);
+    const run = vi.spyOn(runner, "runTask").mockImplementation(async (options) => {
+      await expect(access(join(options.root, ".stella/deps.json"))).rejects.toThrow();
+      return {
+        ...runResult(options.manifest, "error"),
+        steps: [
+          {
+            id: "deps",
+            label: "依存",
+            status: "error",
+            summary: "通常の準備の失敗",
+            durationMs: 0,
+          },
+        ],
+      };
+    });
+    try {
+      await expect(
+        solutionPasses(task, task.bundle.files, "配布ファイル", { deps }),
+      ).rejects.toThrow("通常の準備の失敗");
+      expect(run).toHaveBeenCalledTimes(1);
+      expect(prepare).toHaveBeenCalledTimes(1);
+    } finally {
+      await deps.dispose();
+    }
+  });
 });
