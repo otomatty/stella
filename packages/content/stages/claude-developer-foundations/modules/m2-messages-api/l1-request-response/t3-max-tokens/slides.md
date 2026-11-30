@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-api-messages-create-20261031, SRC-claude-docs-stop-reasons-20261031]
+sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-messages-20261031, SRC-claude-api-messages-create-20261031]
 id: 2-1-3
 title: 出力の上限を決める
 takeaway: "max_tokens は出力の上限で、届くと応答はそこで止まります。"

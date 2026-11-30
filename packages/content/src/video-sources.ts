@@ -129,8 +129,15 @@ export function readQuoteChecks(file: string): QuoteChecks {
 }
 export function writeQuoteChecks(file: string, checks: QuoteChecks): void {
   parseQuoteChecks(checks);
+  const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+  const quotes = [
+    ...new Map(checks.quotes.map((q) => [JSON.stringify([q.ref, q.quoteHash]), q])).values(),
+  ].sort((a, b) => compare(a.ref, b.ref) || compare(a.quoteHash, b.quoteHash));
+  const scenes = [
+    ...new Map(checks.scenes.map((s) => [JSON.stringify([s.storyboard, s.scene]), s])).values(),
+  ].sort((a, b) => compare(a.storyboard, b.storyboard) || compare(a.scene, b.scene));
   const temp = `${file}.${process.pid}.tmp`;
-  writeFileSync(temp, JSON.stringify(checks, null, 2) + "\n");
+  writeFileSync(temp, JSON.stringify({ ...checks, quotes, scenes }, null, 2) + "\n");
   renameSync(temp, file);
 }
 export function quoteIsVerified(
