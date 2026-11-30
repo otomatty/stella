@@ -1,0 +1,377 @@
+{
+  "schema": 2,
+  "summary": [
+    "その場で書いた型も、& でつなげます。",
+    "type で、合わせた型に名前を付けます。",
+    "引数にも戻り値にも、同じ名前を使えます。"
+  ],
+  "brief": {
+    "goal": "type ShelvedBook = Titled & Shelved & { pages: number }; と書き、合わせた型に名前を付けて使える。",
+    "stuck": "& でつないだ長い型を、引数と戻り値に何度も書いてしまう。名前を付けると、求める条件まで変わると思う。",
+    "points": ["type で交差した型に名前を付けると、同じ条件を引数や戻り値に使えます。"],
+    "leaveOut": [
+      "interface と extends",
+      "同じ名前のプロパティを持つ型どうしの交差",
+      "Required・Partial などのユーティリティ型",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "repeated-type",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ型を二回書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。"
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 棚だけ変えた本を返す",
+        "function relocateBook(",
+        "  book: Titled & Shelved & { pages: number },",
+        "  shelf: string,",
+        "): Titled & Shelved & { pages: number } {",
+        "  return { ...book, shelf };",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "本を別の棚へ移す関数を書きます。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "relocateBook"
+          }
+        },
+        {
+          "say": "引数の型に、題名と棚とページ数の条件を書きます。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "Titled & Shelved & { pages: number }"
+          }
+        },
+        {
+          "say": "その場で書いたオブジェクトの型も、& でつなげます。",
+          "speech": "その場で書いたオブジェクトの型も、アンパサンドでつなげます。",
+          "part": {
+            "line": 5,
+            "text": "{ pages: number }",
+            "note": "その場の型"
+          }
+        },
+        {
+          "say": "棚だけ変えた本を返すので、戻り値も同じ型です。",
+          "type": [6, 7, 8, 9],
+          "part": {
+            "line": 7,
+            "text": "Titled & Shelved & { pages: number }"
+          }
+        },
+        {
+          "say": "同じ長い型を、二回書くことになりました。",
+          "focus": [5, 7]
+        }
+      ]
+    },
+    {
+      "id": "name-tag",
+      "kind": "motion",
+      "role": "explain",
+      "title": "長い条件に名札を付ける",
+      "motion": "local:shelved-book-tag",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "TypeScriptでは、型に名前をつけられます。名前のついた型を型エイリアス(タイプエイリアス; type alias)と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "引数と戻り値に、同じ長い条件が付いています。"
+        },
+        {
+          "say": "type で、この条件に ShelvedBook と名前を付けます。",
+          "speech": "タイプで、この条件にシェルブドブックと名前を付けます。"
+        },
+        {
+          "say": "引数にも戻り値にも、同じ短い名前を付けられます。"
+        },
+        {
+          "say": "名前の中身は、元の三つの条件のままです。"
+        }
+      ]
+    },
+    {
+      "id": "alias-syntax",
+      "kind": "code",
+      "role": "syntax",
+      "title": "合わせた型に名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。"
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 三つの条件を満たす型に名前を付ける",
+        "type ShelvedBook = Titled & Shelved & { pages: number };",
+        "// 同じ型の本を受け取り、棚だけ変えた本を返す",
+        "function relocateBook(book: ShelvedBook, shelf: string): ShelvedBook {",
+        "  // ほかの情報は元の本から写す",
+        "  return { ...book, shelf };",
+        "}",
+        "const volume = { title: \"海の図鑑\", shelf: \"A-3\", pages: 240 };",
+        "const moved = relocateBook(volume, \"B-2\");",
+        "console.log(moved.shelf, moved.pages);"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "type で、合わせた型に名前を付けます。",
+          "speech": "タイプで、合わせた型に名前を付けます。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "type ShelvedBook"
+          }
+        },
+        {
+          "say": "ShelvedBook は、三つの条件をまとめて指す名前です。",
+          "speech": "シェルブドブックは、三つの条件をまとめて指す名前です。",
+          "part": {
+            "line": 4,
+            "text": "Titled & Shelved & { pages: number }"
+          }
+        },
+        {
+          "say": "引数の型に、ShelvedBook を使います。",
+          "speech": "引数の型に、シェルブドブックを使います。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "book: ShelvedBook"
+          }
+        },
+        {
+          "say": "戻り値の型にも、同じ名前を使えます。",
+          "part": {
+            "line": 6,
+            "text": "ShelvedBook",
+            "nth": 2,
+            "note": "戻り値"
+          }
+        },
+        {
+          "say": "スプレッドで写し、shelf だけを新しい値にします。",
+          "speech": "スプレッドで写し、シェルフだけを新しい値にします。",
+          "type": [7, 8, 9],
+          "part": {
+            "line": 8,
+            "text": "{ ...book, shelf }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "relocate-call",
+      "kind": "code",
+      "role": "apply",
+      "title": "海の図鑑を B-2 へ移す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 三つの条件を満たす型に名前を付ける",
+        "type ShelvedBook = Titled & Shelved & { pages: number };",
+        "// 同じ型の本を受け取り、棚だけ変えた本を返す",
+        "function relocateBook(book: ShelvedBook, shelf: string): ShelvedBook {",
+        "  // ほかの情報は元の本から写す",
+        "  return { ...book, shelf };",
+        "}",
+        "const volume = { title: \"海の図鑑\", shelf: \"A-3\", pages: 240 };",
+        "const moved = relocateBook(volume, \"B-2\");",
+        "console.log(moved.shelf, moved.pages);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "moved.shelf",
+            "result": "\"B-2\""
+          },
+          {
+            "call": "moved.pages",
+            "result": "240"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "A-3 の棚にある、240 ページの海の図鑑です。",
+          "speech": "エーハイフンスリーの棚にある、二百四十ページの海の図鑑です。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "{ title: \"海の図鑑\", shelf: \"A-3\", pages: 240 }"
+          }
+        },
+        {
+          "say": "relocateBook で、B-2 の棚へ移します。",
+          "speech": "リロケートブックで、ビーハイフンツーの棚へ移します。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "relocateBook(volume, \"B-2\")"
+          }
+        },
+        {
+          "say": "moved の shelf は、B-2 に変わります。",
+          "speech": "ムーブドのシェルフは、ビーハイフンツーに変わります。",
+          "type": [12],
+          "part": {
+            "line": 12,
+            "text": "moved.shelf"
+          },
+          "row": [0]
+        },
+        {
+          "say": "pages は、元の本の 240 のままです。",
+          "speech": "ページズは、元の本の二百四十のままです。",
+          "part": {
+            "line": 12,
+            "text": "moved.pages"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "no-author",
+      "kind": "code",
+      "role": "note",
+      "title": "型にない著者を読むと",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "TypeScriptでは、型に名前をつけられます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "言い換えるとオブジェクトの定義を合成させることを指します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "Property 'toFixed' does not exist on type 'string'."
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 三つの条件を満たす型に名前を付ける",
+        "type ShelvedBook = Titled & Shelved & { pages: number };",
+        "// 型にない情報を読もうとする",
+        "function authorOfBook(book: ShelvedBook): string {",
+        "  return book.author;",
+        "}",
+        "",
+        "// TypeScript のエラー（8 行目）",
+        "// Property 'author' does not exist",
+        "// on type 'ShelvedBook'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "著者を表す author を読もうとします。",
+          "speech": "著者を表すオーサーを読もうとします。",
+          "type": [5, 6, 7, 8],
+          "part": {
+            "line": 7,
+            "text": "book.author"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "ShelvedBook に author はない、というエラーです。",
+          "speech": "シェルブドブックにオーサーはない、というエラーです。",
+          "type": [10, 11, 12],
+          "focus": [11, 12]
+        },
+        {
+          "say": "名前のもとになった三つの型に、author はありません。",
+          "speech": "名前のもとになった三つの型に、オーサーはありません。",
+          "part": {
+            "line": 4,
+            "text": "Titled & Shelved & { pages: number }"
+          }
+        },
+        {
+          "say": "名前は、条件をまとめて指すだけのものです。",
+          "part": {
+            "line": 4,
+            "text": "ShelvedBook"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "926ee214814d2687e8dc2865a070a41b1d34240fe27d4a90e54770c292e3677c"
+  }
+}

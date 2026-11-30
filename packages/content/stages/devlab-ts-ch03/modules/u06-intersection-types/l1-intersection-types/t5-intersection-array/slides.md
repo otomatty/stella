@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-array-readonly-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
 id: 6-1-5
 title: 合わせた型を配列の要素にする
 takeaway: "readonly (Titled & Shelved)[] は、各要素が両方の型を満たす読み取り専用の配列です。"
