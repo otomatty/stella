@@ -1765,7 +1765,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-literal-types",
       "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
       "quoteHash": "aa301fed9741c4401a1b2a98708a23665602fce0585fb396800750890a5e43f3",
-      "checkedAt": "2026-11-30T10:08:46.644Z",
+      "checkedAt": "2026-11-30T20:04:23.516Z",
       "method": "browser",
       "result": "found"
     },
@@ -1789,7 +1789,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-literal-types",
       "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
       "quoteHash": "e8e0b779097e488984b2bfb3ab4cdb1727a0957508b591236666ac8c21be3cee",
-      "checkedAt": "2026-11-30T11:03:15.641Z",
+      "checkedAt": "2026-11-30T20:04:23.516Z",
       "method": "browser",
       "result": "found"
     },
@@ -4179,6 +4179,96 @@
       "scene": "shelf-message",
       "contentHash": "4432d3aeff9f31f809983f20fbaa95abf3f12c36425012b09f2b511c4fe93a12",
       "checkedAt": "2026-11-30T17:16:22.926Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t4-copy-readonly/video.json",
+      "scene": "copy-case",
+      "contentHash": "93c1e2c83a7db37a0d2950a7d00434fb6dc78614b23bb86de330a02e66b18b40",
+      "checkedAt": "2026-11-30T20:05:02.157Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t4-copy-readonly/video.json",
+      "scene": "direct-return",
+      "contentHash": "82b9dfaa2ff4d3d4f31c6040bccf59dc3955998ece2ee10aaedf0d5f1ab1c958",
+      "checkedAt": "2026-11-30T19:27:49.631Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t4-copy-readonly/video.json",
+      "scene": "outside-candidate",
+      "contentHash": "e7d1b07b87a1a15da5c0872f626dd7ce3108d092b1230f02f9620efb06318229",
+      "checkedAt": "2026-11-30T19:30:19.851Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t4-copy-readonly/video.json",
+      "scene": "reverse-copy",
+      "contentHash": "770749ca6c2c806a648ecc3ce36d389231e278afd7d1d78731e2e0ef183f881d",
+      "checkedAt": "2026-11-30T19:28:13.671Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t4-copy-readonly/video.json",
+      "scene": "spread-copy",
+      "contentHash": "88cc9d083c832a9d0e118be724b29c0c232439c75b7ad7417017066e0e203284",
+      "checkedAt": "2026-11-30T19:28:05.015Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t5-inferred-literal/video.json",
+      "scene": "choose-days",
+      "contentHash": "111fe12d2929cfc86fb6c6fa11ff1a0ecb698aa7ce90c63785ae06dd8a21dc5a",
+      "checkedAt": "2026-11-30T20:02:16.412Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t5-inferred-literal/video.json",
+      "scene": "inferred-return",
+      "contentHash": "877c36899d46acee234b1aa0e130fd26b187e32d6ebbc490459aab0891b350d2",
+      "checkedAt": "2026-11-30T20:02:08.886Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t5-inferred-literal/video.json",
+      "scene": "loan-days-board",
+      "contentHash": "82bbcccb54eed48443ebabd8202c23b3401f4648d497c7cc9c522987f684c8b4",
+      "checkedAt": "2026-11-30T20:01:59.421Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t5-inferred-literal/video.json",
+      "scene": "seven-only",
+      "contentHash": "0230bc0b341b18e9c139dfb384003ec24e3270452de227ec2d43a5df899306a3",
+      "checkedAt": "2026-11-30T20:04:25.697Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u07-const-assertions/l2-types-from-values/t5-inferred-literal/video.json",
+      "scene": "wide-days",
+      "contentHash": "2f85977b6ae404d6931863443cba953116bc024e7a3288869b4a567cb680cdf6",
+      "checkedAt": "2026-11-30T20:01:48.273Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
