@@ -74,6 +74,11 @@ database_name = "stella-db"
 database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "drizzle"
 
+# 2026-11 のダッシュボードの 500 はログが残っておらず、原因を追えなかった。
+# API の console.error を後から読めるよう、Workers Logs を有効にする。
+[observability]
+enabled = true
+
 [triggers]
 crons = ["*/15 * * * *"]
 
