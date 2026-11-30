@@ -222,7 +222,7 @@ export function unitContentHash(
     modules: { [moduleId]: modules[moduleId] ?? moduleId },
     exercises: Object.fromEntries(unitExercises),
   };
-  // 学習内容と無関係な経路変更・予定時間 (学習ペースの見積もり)・スキルツリーの掲載
+  // 学習内容と無関係な経路変更・ステージの予定時間・スキルツリーの掲載
   // (誰に出すか・島・霧のテーマ)は除外し、演習・単元名は影響する単元だけに含める。
   for (const key of [
     "prerequisites",

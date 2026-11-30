@@ -1,11 +1,9 @@
 /**
- * 週次の育成メモ (#38・07 §6.5)。staff が読み、一言の声掛けかペースの調整をする。
+ * 週次の育成メモ (#38・07 §6.5)。staff が読み、一言の声掛けや様子見を記録する。
  *
  * - 読めるのは staff 全員 (有効な受講者のメモ)。受講者本人には返さない
  *   (メモは AI の所見を含むので、人が確定する前の AI の所見を受講者に見せない 07 §6.3 も守る)。
  * - 一言の声掛けは受講者への通知 (`mentor_message`) で、本文は講師が書いた文だけを送る。
- * - ペースの調整は既存の学習ペースの編集 (`PATCH /api/learning-pace/:userId`) で行い、
- *   ここには対応として記録する (調整後のペースはサーバーが読み直して残す)。
  */
 
 import {
@@ -13,7 +11,7 @@ import {
   type MentorMemoActionRecord,
 } from "@stella/shared/mentoring/weekly-memo";
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
-import { isStudyDate, studyWeekStart } from "@stella/shared/study/pace";
+import { isStudyDate, studyWeekStart } from "@stella/shared/study/week";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
@@ -92,15 +90,6 @@ mentorMemosRoute.post("/api/mentor-memos/:id/actions", async (c) => {
         payload: { from_id: caller.id },
         createdAt: now,
       };
-    } else if (body.kind === "pace") {
-      // 調整そのものは学習ペースの編集で済ませてある。ここでは調整後の値を読み直して残す。
-      const [learner] = await db
-        .select({ weeklyHours: profiles.weeklyHours, startDate: profiles.learningStartDate })
-        .from(profiles)
-        .where(eq(profiles.id, memo.learnerId))
-        .limit(1);
-      if (!learner) throw new ApiError("受講者が見つかりません", 404);
-      record.detail = `週${learner.weeklyHours}時間 · 開始${learner.startDate ?? "は初回受講日"}`;
     }
     const update = db
       .update(mentorMemos)

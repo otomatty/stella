@@ -47,7 +47,6 @@ describe("教材の OS 設定 (os_preference)", () => {
     expect((await json<{ profile: Record<string, unknown> }>(saved)).profile).toMatchObject({
       os_preference: "macos",
       display_name: "受講者",
-      weekly_hours: 35,
     });
     expect((await get()).profile.os_preference).toBe("macos");
     expect((await write({ os_preference: "windows" })).status).toBe(200);
@@ -56,11 +55,13 @@ describe("教材の OS 設定 (os_preference)", () => {
     expect((await get()).profile.os_preference).toBeNull();
   });
 
-  it("名前だけ・週の時間だけの更新では OS 設定を消さない", async () => {
+  it("名前の更新では OS 設定を消さない", async () => {
     await write({ os_preference: "macos" });
     expect((await write({ display_name: "新しい名前" })).status).toBe(200);
-    expect((await write({ weekly_hours: 40 })).status).toBe(200);
-    expect((await get()).profile).toMatchObject({ os_preference: "macos", weekly_hours: 40 });
+    expect((await get()).profile).toMatchObject({
+      os_preference: "macos",
+      display_name: "新しい名前",
+    });
   });
 
   it.each(["linux", "Windows", "", 1, { os: "windows" }])(
@@ -95,6 +96,12 @@ describe("GET /api/me の古いタブ向け", () => {
     });
     expect((await write({ display_name: "書き換え" })).status).toBe(200);
   });
+});
+
+it("無効化したプロフィールは既存 JWT でも読書きできない", async () => {
+  db.sqlite.exec("UPDATE profiles SET disabled = 1 WHERE id = 'learner'");
+  expect((await request(app, env, "/api/me", { token: await token() })).status).toBe(403);
+  expect((await write({ display_name: "変更" })).status).toBe(403);
 });
 
 describe("節目の非表示設定 (hide_group_activity)", () => {

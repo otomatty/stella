@@ -9,7 +9,6 @@ import { SKILL_MAP_ISLAND_CATEGORIES } from "../../shared/src/skill-map/islands.
 import { describe, expect, it } from "vitest";
 import { buildContentManifest, collectStageThumbnails } from "./manifest.js";
 import { parseSlides } from "./parse-slides.js";
-import { LEARNING_PROGRAM_SLUGS } from "../../shared/src/study/pace.js";
 
 describe("スライドの進捗の版", () => {
   function source(revision: string) {
@@ -145,9 +144,27 @@ describe("buildContentManifest", () => {
   });
 
   it("標準18ステージの予定時間が教材から入り、合計1229時間になる", () => {
-    const program = stages.filter((stage) =>
-      (LEARNING_PROGRAM_SLUGS as readonly string[]).includes(stage.id),
-    );
+    const programSlugs = [
+      "dev-env-basics",
+      "html-css-basics",
+      "javascript-basics",
+      "javascript-data-basics",
+      "dom-basics",
+      "ui-components-basics",
+      "http-async-basics",
+      "react-basics",
+      "react-ui-basics",
+      "ui-integration-basics",
+      "node-api-basics",
+      "sql-basics",
+      "auth-basics",
+      "nextjs-basics",
+      "design-quality-basics",
+      "deploy-ops-basics",
+      "code-reading-basics",
+      "fullstack-capstone",
+    ];
+    const program = stages.filter((stage) => programSlugs.includes(stage.id));
     expect(program).toHaveLength(18);
     expect(program.every((stage) => (stage.duration ?? 0) > 0)).toBe(true);
     expect(program.reduce((sum, stage) => sum + (stage.duration ?? 0), 0)).toBe(1229);

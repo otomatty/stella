@@ -47,7 +47,7 @@ export interface TaskSeed {
   refs?: { problemId: string; position: number; stageId: string; lessonId: string }[];
   /**
    * 類題 (`tasks/<課題>/private/variants/<類題>/`) なら親の課題 ID (#39)。類題はステージの課題一覧・
-   * レッスン・学習ペース・修了の判定に出さず、出題した受講者にだけ配る。
+   * レッスン・修了の判定に出さず、出題した受講者にだけ配る。
    */
   variantOf?: string;
   definition: TaskDefinition;

@@ -15,8 +15,6 @@ import { toast } from "sonner";
 import { isOsName, OS_LABELS, OS_NAMES, type OsName } from "@stella/shared/markdown/os-blocks";
 import { Loader2, Save } from "@/lib/icons";
 import { PageHeader } from "@/components/common/PageHeader";
-import { LearningPacePanel } from "@/components/learner/LearningPacePanel";
-import { LearningPaceManager } from "@/components/instructor/LearningPaceManager";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +25,6 @@ import { APP_COMMIT, APP_VERSION, formatAppVersion } from "@/lib/app-version";
 import { updateMyDisplayName, updateMyHideGroupActivity, type Profile } from "@/lib/auth";
 import { detectBrowserOs, setViewOs, updateMyOsPreference } from "@/lib/os-preference";
 import { cn } from "@/lib/utils";
-import type { Role } from "@/data/types";
 
 /** サーバ側 (POST /api/me) と揃える。 */
 const MAX_NAME_LENGTH = 50;
@@ -38,19 +35,13 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 interface SettingsPageProps {
-  role: Role;
   profile: Profile | null;
   backendEnabled: boolean;
   /** 保存後に /api/me を取り直して、 サイドバー等の表示名を更新する。 */
   onProfileUpdated: () => Promise<void>;
 }
 
-export const SettingsPage = ({
-  role,
-  profile,
-  backendEnabled,
-  onProfileUpdated,
-}: SettingsPageProps) => (
+export const SettingsPage = ({ profile, backendEnabled, onProfileUpdated }: SettingsPageProps) => (
   <>
     <PageHeader title="設定" sub="アカウント設定" />
     <div className="max-w-[720px] flex flex-col gap-5">
@@ -69,10 +60,6 @@ export const SettingsPage = ({
           onProfileUpdated={onProfileUpdated}
         />
       ) : null}
-      {backendEnabled && profile ? (
-        <LearningPacePanel key={profile.id} onSaved={onProfileUpdated} />
-      ) : null}
-      {backendEnabled && role === "admin" ? <LearningPaceManager /> : null}
       <Card>
         <CardHeader>
           <CardTitle>バージョン情報</CardTitle>

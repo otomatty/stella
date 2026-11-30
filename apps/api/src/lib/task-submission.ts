@@ -500,7 +500,7 @@ export function recomputeTaskProgress(
           ),
           contentHash: sql<string>`task_content_hash`.as("content_hash"),
           updatedAt: sql<Date>`${now.getTime()}`.as("updated_at"),
-          // 初回の合格日は DB のトリガー (0044_learning_pace) が入れる。
+          // 初回の合格日は migration 0044 のトリガーが入れる。
           passedAt: sql<Date | null>`null`.as("passed_at"),
         })
         .from(submissions)
@@ -590,9 +590,9 @@ async function appliedAiReview(db: Db, submissionId: string, outcome: "confirmed
 
 /**
  * 覆したあとの初回の合格日を付け直す文。0044 のトリガーは「最初に合格した日」を同じ版の間
- * 保つので、覆した合格の日付が残ると、出し直して合格したときに確認Bの予定 (学習ペース) が
- * 取り消した合格から数えられてしまう。残っている合格 (同じ版) の最初の合格の記録から付け直し、
- * 合格が残っていなければ消す。合格の記録が無い古い行は今の値を残す。
+ * 保つので、覆した合格の日付が残ると、確認Bの定着を取り消した合格の日から判定してしまう。
+ * 残っている合格 (同じ版) の最初の記録から付け直し、合格が残っていなければ消す。
+ * 合格の記録が無い古い行は今の値を残す。
  */
 export function resetPassedAt(db: Db, row: { studentId: string; taskId: string }) {
   const firstRemainingPass = sql`(select min(r.created_at) from submission_reviews r
@@ -998,8 +998,8 @@ type AssessmentScope = { sectionId: string; pattern: string };
 /**
  * 確認Bの合格を「定着」と数える前提。満たさなければ null。
  *
- * 学習ペースが確認Bを出すのと同じ基準で、同じ単元・同じパターンの確認A (有効なもの) の
- * 今の版にすべて合格していて、その最後の初回合格日の 7 学習日後 (`due`) 以降に提出したBだけが対象になる。
+ * 同じ単元・同じパターンの有効な確認Aの今の版にすべて合格していて、
+ * その最後の初回合格日の 7 学習日後 (`due`) 以降に提出したBだけが対象になる。
  * 課題は日程で閉じていないので、早く解いたBや無関係な課題の証跡では定着にしない。
  * そのうえで、それらの確認Aの支援なしの合格で証跡があるスキル (`skills`) に限る。
  */
@@ -1036,7 +1036,7 @@ async function retentionBasis(
   let lastPassed = 0;
   for (const a of preceding) {
     // 合格を訂正しても同じ版なら passed_at は残る (0044 のトリガー) ので、今の状態も見る。
-    // 学習ペースと同じく、今の版の確認Aへの合格だけを数える (旧版の合格は進捗に残っても使わない)。
+    // 今の版の確認Aへの合格だけを数える (旧版の合格は進捗に残っても使わない)。
     if (
       !a.passedAt ||
       a.progressHash !== a.hash ||

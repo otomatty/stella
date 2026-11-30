@@ -5,7 +5,7 @@ import type {
 } from "@stella/shared/groups/types";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { addStudyDays, studyDateStartMs, toStudyDate } from "@stella/shared/study/activity";
-import { studyWeekStart } from "@stella/shared/study/pace";
+import { studyWeekStart } from "@stella/shared/study/week";
 import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { groupWeeklyGoalResults, groupWeeklyGoals, notifications } from "../db/schema.js";

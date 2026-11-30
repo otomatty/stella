@@ -212,8 +212,6 @@ export const profiles = sqliteTable(
     avatarUrl: text("avatar_url"),
     email: text("email"),
     disabled: integer("disabled", { mode: "boolean" }).notNull().default(false),
-    weeklyHours: real("weekly_hours").notNull().default(35),
-    learningStartDate: text("learning_start_date"),
     hideGroupActivity: integer("hide_group_activity", { mode: "boolean" }).notNull().default(false),
     /** 教材の OS 別ブロック (07 §11) で既定に開く OS。null は端末から推定する。 */
     osPreference: text("os_preference", { enum: ["windows", "macos"] }),
@@ -334,36 +332,6 @@ export const contentUnits = sqliteTable("content_units", {
   references: json<unknown[]>("references", []),
 });
 
-export const learningPaceChanges = sqliteTable(
-  "learning_pace_changes",
-  {
-    userId: text("user_id")
-      .notNull()
-      .references(() => profiles.id, { onDelete: "cascade" }),
-    date: text("date").notNull(),
-    weeklyHours: real("weekly_hours").notNull(),
-    previousWeeklyHours: real("previous_weekly_hours").notNull(),
-  },
-  (t) => ({ pk: primaryKey({ columns: [t.userId, t.date] }) }),
-);
-
-export const learningDiagnostics = sqliteTable(
-  "learning_diagnostics",
-  {
-    userId: text("user_id")
-      .notNull()
-      .references(() => profiles.id, { onDelete: "cascade" }),
-    skillId: text("skill_id").notNull(),
-    confirmedBy: text("confirmed_by").references(() => profiles.id, { onDelete: "set null" }),
-    evidence: text("evidence").notNull(),
-    confirmedAt: tsNow("confirmed_at"),
-  },
-  (t) => ({
-    pk: primaryKey({ columns: [t.userId, t.skillId] }),
-    confirmerIdx: index("learning_diagnostics_confirmer_idx").on(t.confirmedBy),
-  }),
-);
-
 export const tasks = sqliteTable(
   "tasks",
   {
@@ -385,7 +353,7 @@ export const tasks = sqliteTable(
     lessonId: text("lesson_id"),
     /**
      * 類題 (`tasks/<課題>/private/variants/<類題>/`) なら親の課題 ID (#39・0057)。類題はステージの
-     * 課題一覧・学習ペース・修了の判定に出さず (`isNull(tasks.variantOf)` で絞る)、出題した受講者
+     * 課題一覧・修了の判定に出さず (`isNull(tasks.variantOf)` で絞る)、出題した受講者
      * (`variant_reviews`) にだけ配る。親が教材から外れても類題のままにするため外部キーにしない。
      */
     variantOf: text("variant_of"),
@@ -745,7 +713,7 @@ export const mentorMemos = sqliteTable(
     source: text("source", { enum: ["ai", "fallback"] }),
     summary: text("summary"),
     observations: json<string[]>("observations", []),
-    suggestedAction: text("suggested_action", { enum: ["message", "pace", "watch"] }),
+    suggestedAction: text("suggested_action", { enum: ["message", "watch"] }),
     actionReason: text("action_reason"),
     messageDraft: text("message_draft"),
     /** 材料の要約 (数字と課題・スキルの名前だけ)。 */
@@ -758,7 +726,7 @@ export const mentorMemos = sqliteTable(
     promptVersion: text("prompt_version"),
     usage: text("usage", { mode: "json" }).$type<Record<string, number | null>>(),
     generatedAt: ts("generated_at"),
-    /** 講師の対応 (一言・ペースの調整・様子見) を追記する。 */
+    /** 講師の対応 (一言・様子見) を追記する。 */
     actions: json<import("@stella/shared/mentoring/weekly-memo").MentorMemoActionRecord[]>(
       "actions",
       [],
@@ -1614,7 +1582,6 @@ export const notifications = sqliteTable("notifications", {
       "announcement",
       "review_completed",
       "assignment_due",
-      "learning_pace_delayed",
       // つまずきの検知 (#38)。担当講師宛て。
       "learner_stumble",
       // 週次の育成メモから担当講師が送る一言 (#38)。受講者宛て。text 列なのでマイグレーション不要。

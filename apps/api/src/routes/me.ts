@@ -2,7 +2,7 @@
  * 認証済みユーザー自身のプロフィール API (旧 auth.ts の profiles 直アクセスの置き換え)。
  *
  *   GET  /api/me  … caller のプロフィールを返す (未招待は invite_required)
- *   POST /api/me  … 表示名・週の時間・開始日・教材の OS の自己更新 / 未招待は invite_required
+ *   POST /api/me  … 表示名・教材の OS の自己更新 / 未招待は invite_required
  *
  * role / email は招待とログイン (JWT) が真実なので、本人からは変更させない。
  *
@@ -13,7 +13,6 @@
 import { DISPLAY_NAME } from "@stella/shared/brand/display";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { parseOsPreference } from "@stella/shared/markdown/os-blocks";
-import { parsePaceSettings } from "@stella/shared/study/pace";
 import { eq } from "drizzle-orm";
 import { Hono } from "hono";
 
@@ -21,7 +20,6 @@ import { getDb } from "../db/client.js";
 import { profiles } from "../db/schema.js";
 import { ApiError, errorResponse, verifyToken } from "../lib/authz.js";
 import type { Env } from "../env.js";
-import { paceProfileUpdate } from "../lib/learning-pace.js";
 
 export const meRoute = new Hono<{ Bindings: Env }>();
 
@@ -38,8 +36,6 @@ const PROFILE_COLS = {
   email: profiles.email,
   disabled: profiles.disabled,
   created_at: profiles.createdAt,
-  weekly_hours: profiles.weeklyHours,
-  learning_start_date: profiles.learningStartDate,
   os_preference: profiles.osPreference,
   hide_group_activity: profiles.hideGroupActivity,
 } as const;
@@ -105,11 +101,6 @@ meRoute.post("/api/me", async (c) => {
       } catch (err) {
         throw new ApiError(err instanceof Error ? err.message : "OS の設定が不正です", 400);
       }
-    }
-    try {
-      Object.assign(update, paceProfileUpdate(parsePaceSettings(body), userId));
-    } catch (err) {
-      throw new ApiError(err instanceof Error ? err.message : "学習設定が不正です", 400);
     }
     if (!Object.keys(update).length) throw new ApiError("更新する設定を入力してください", 400);
 
