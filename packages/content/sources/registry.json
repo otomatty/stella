@@ -2612,6 +2612,23 @@
       }
     },
     {
+      "id": "SRC-typescriptbook-tsconfig-noimplicitreturns",
+      "title": "サバイバルTypeScript: noImplicitReturns (noimplicitreturns)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/noimplicitreturns",
+      "section": "/reference/tsconfig/noimplicitreturns",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-functions-function-declaration",
       "title": "サバイバルTypeScript: 関数宣言・関数式・アロー関数 (function-declaration)",
       "publisher": "サバイバルTypeScript",
@@ -5513,6 +5530,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-switch-20261130",
+      "title": "switch",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/switch",
+      "section": "switch の説明 / 構文",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-dom-input-value-20261119",
       "title": "HTMLInputElement: value property",
       "publisher": "MDN Web Docs contributors",
@@ -7269,6 +7303,23 @@
       "publisher": "Microsoft",
       "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
       "section": "Functions / Return Type Annotations",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-tsconfig-noimplicitreturns-20261130",
+      "title": "TSConfig Reference: noImplicitReturns",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/tsconfig/#noImplicitReturns",
+      "section": "No Implicit Returns - noImplicitReturns",
       "kind": "reference",
       "language": "en",
       "documentVersion": {

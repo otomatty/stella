@@ -1,0 +1,292 @@
+{
+  "schema": 2,
+  "summary": [
+    "switch のかっこに、調べる kind を書きます。",
+    "case ごとに候補を書き、どれも return します。",
+    "候補が足りないと、返す値の無い道が残ります。"
+  ],
+  "brief": {
+    "goal": "switch (item.kind) の各 case で全候補の値を return し、末尾に戻り値を書かずに関数を完成できる。",
+    "stuck": "if を並べる以外の分け方を知らない。switch の後ろに return を書かないと、値を返さない道が残るのではと不安になる。",
+    "points": [
+      "switch の各 case で全候補を return すると、関数の末尾に戻り値を足す必要はありません。"
+    ],
+    "leaveOut": [
+      "break とフォールスルー",
+      "default",
+      "never による網羅性チェック",
+      "noImplicitReturns",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "switch-cases",
+      "kind": "code",
+      "role": "syntax",
+      "title": "候補ごとに case を書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文は式を評価して、一連の case 節に対してその式の値を照合し、最初に値が一致した case 節の後の文を、break 文に出会うまで実行します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-switch",
+          "quote": "switch構文でその値であると判断されるのは等価演算(==)ではなく厳密等価演算(===)です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "switch文で書いても同じく絞り込みをコンパイラーが理解します。"
+        }
+      ],
+      "code": [
+        "// 本はページ数、DVDは再生時間を持つ",
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "// 種類をswitchで調べて案内文を返す",
+        "function itemCaption(item: LibraryItem): string {",
+        "  switch (item.kind) {",
+        "    case \"book\":",
+        "      return `${item.pages}ページ`;",
+        "    case \"dvd\":",
+        "      return `${item.minutes}分`;",
+        "  }",
+        "}",
+        "console.log(itemCaption({ kind: \"dvd\", minutes: 40 }));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 12],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "itemCaption({ kind: \"dvd\", minutes: 40 })",
+            "result": "\"40分\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "同じ案内文を、switch で種類ごとに分けて書きます。",
+          "speech": "同じ案内文を、スイッチで種類ごとに分けて書きます。",
+          "focus": [4, 5]
+        },
+        {
+          "say": "switch のかっこに、調べる値の item.kind を書きます。",
+          "speech": "スイッチのかっこに、調べる値のアイテムのカインドを書きます。",
+          "type": [6, 11],
+          "part": {
+            "line": 6,
+            "text": "item.kind",
+            "note": "調べる値"
+          }
+        },
+        {
+          "say": "case の後ろに、比べる候補の book を書きます。",
+          "speech": "ケースの後ろに、比べる候補のブックを書きます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "\"book\"",
+            "note": "候補"
+          }
+        },
+        {
+          "say": "book に一致すると、ページ数を返します。",
+          "speech": "ブックに一致すると、ページ数を返します。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "item.pages",
+            "note": "本の形"
+          }
+        },
+        {
+          "say": "dvd の case では、再生時間を返します。",
+          "speech": "ディーブイディーのケースでは、再生時間を返します。",
+          "type": [9, 10],
+          "part": {
+            "line": 10,
+            "text": "item.minutes",
+            "note": "DVDの形"
+          }
+        },
+        {
+          "say": "値を比べて進む先を選ぶ文を、switch文と呼びます。",
+          "speech": "値を比べて進む先を選ぶ文を、スイッチぶんと呼びます。",
+          "term": {
+            "text": "switch文",
+            "ruby": "スイッチぶん",
+            "note": "値に合う case へ進む"
+          }
+        },
+        {
+          "say": "DVDの記録を渡すと、dvd の case に進みます。",
+          "speech": "ディーブイディーの記録を渡すと、ディーブイディーのケースに進みます。",
+          "type": [13],
+          "part": {
+            "line": 13,
+            "text": "kind: \"dvd\""
+          }
+        },
+        {
+          "say": "40分という文が返ります。",
+          "speech": "よんじゅっぷんという文が返ります。",
+          "focus": [9, 10],
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "switch-tracks",
+      "kind": "motion",
+      "role": "explain",
+      "title": "どの道も return で終わる",
+      "motion": "local:switch-tracks",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-noimplicitreturns",
+          "quote": "JavaScriptでは、関数が明示的にreturnをしなくても、暗黙的にundefinedを返す仕様があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "switch文で書いても同じく絞り込みをコンパイラーが理解します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "記録カードを、switch の分かれ道に通します。",
+          "speech": "記録カードを、スイッチの分かれ道に通します。"
+        },
+        {
+          "say": "DVDのカードは、dvd の case へ進みます。",
+          "speech": "ディーブイディーのカードは、ディーブイディーのケースへ進みます。"
+        },
+        {
+          "say": "return で40分を返し、関数を終えます。",
+          "speech": "リターンでよんじゅっぷんを返し、関数を終えます。"
+        },
+        {
+          "say": "本のカードも、book の case で返して終わります。",
+          "speech": "本のカードも、ブックのケースで返して終わります。"
+        },
+        {
+          "say": "どの候補も返すので、関数の末尾まで来る道はありません。"
+        },
+        {
+          "say": "dvd の case が無いと、DVDは末尾まで進みます。",
+          "speech": "ディーブイディーのケースが無いと、ディーブイディーは末尾まで進みます。"
+        },
+        {
+          "say": "末尾には、返す文字列がありません。"
+        }
+      ]
+    },
+    {
+      "id": "missing-case",
+      "kind": "code",
+      "role": "note",
+      "title": "候補が足りないとエラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitreturns-20261130",
+          "quote": "Function lacks ending return statement and return type does not include 'undefined'."
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-noimplicitreturns",
+          "quote": "JavaScriptでは、関数が明示的にreturnをしなくても、暗黙的にundefinedを返す仕様があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-noimplicitreturns",
+          "quote": "すべての経路で値を返すように修正すると、コンパイルが通ります。"
+        }
+      ],
+      "code": [
+        "// 本はページ数、DVDは再生時間を持つ",
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "// 本の case だけを書いた",
+        "function incompleteCaption(item: LibraryItem): string {",
+        "  switch (item.kind) {",
+        "    case \"book\":",
+        "      return `${item.pages}ページ`;",
+        "  }",
+        "}",
+        "// TypeScript のエラー（6 行目）",
+        "// Function lacks ending return statement and",
+        "// return type does not include 'undefined'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "今度は、book の case だけを書きます。",
+          "speech": "今度は、ブックのケースだけを書きます。",
+          "type": [4, 5, 6, 7, 8, 9, 10],
+          "part": {
+            "line": 7,
+            "text": "case \"book\":"
+          }
+        },
+        {
+          "say": "戻り値の型 string のところで、エラーになります。",
+          "speech": "戻り値の型、ストリングのところで、エラーになります。",
+          "type": [11, 12, 13],
+          "part": {
+            "line": 5,
+            "text": "string"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "関数の最後に return が無い、というエラーです。",
+          "speech": "関数の最後にリターンが無い、というエラーです。",
+          "focus": [12]
+        },
+        {
+          "say": "DVDを受け取ると、どの case にも当たりません。",
+          "speech": "ディーブイディーを受け取ると、どのケースにも当たりません。",
+          "part": {
+            "line": 3,
+            "text": "{ kind: \"dvd\"; minutes: number }"
+          }
+        },
+        {
+          "say": "末尾まで来ると、undefined が返ります。",
+          "speech": "末尾まで来ると、アンディファインドが返ります。",
+          "part": {
+            "line": 13,
+            "text": "'undefined'"
+          }
+        },
+        {
+          "say": "undefined は、戻り値の型の string に含まれません。",
+          "speech": "アンディファインドは、戻り値の型のストリングに含まれません。",
+          "part": {
+            "line": 5,
+            "text": "string",
+            "note": "含まれない"
+          }
+        },
+        {
+          "say": "dvd の case を足して返せば、エラーは消えます。",
+          "speech": "ディーブイディーのケースを足して返せば、エラーは消えます。",
+          "focus": [6, 7, 8, 9]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c61bb429a3f390db0a9e39da751da6007f05c16d1d7ea36987c2544866418354"
+  }
+}
