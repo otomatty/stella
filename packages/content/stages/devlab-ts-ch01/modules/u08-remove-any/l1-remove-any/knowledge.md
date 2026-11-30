@@ -88,3 +88,45 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 **C** — length は並んでいる値の数です。中身を全部足した合計ではありません。
 
 </details>
+
+### Q7. any の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 値ひとつを表す型です。
+- B. 数値を並べた配列の型です。
+- C. どんな値でも受け付ける型です。
+
+<details>
+<summary>解答</summary>
+
+**C** — any はどんな値でも受け付ける型です。A はリテラル型、B は number[] の説明です。
+
+</details>
+
+### Q8. `text.length` の `length` のように、点の右側に書く名前を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 添字
+- B. プロパティ
+- C. 型注釈
+
+<details>
+<summary>解答</summary>
+
+**B** — 点の右側に書く名前をプロパティと呼びます。添字は位置を表す番号で、型注釈は値の種類を書く書き方です。
+
+</details>
+
+### Q9. 配列の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 値を順番に並べたものです。
+- B. 値を受け取り、決まった処理をして、値を返すまとまりです。
+- C. 型を `|` でつないで「どれかひとつ」を表す型です。
+
+<details>
+<summary>解答</summary>
+
+**A** — 配列は、値を順番に並べたものです。B は関数、C はユニオン型の説明です。
+
+</details>

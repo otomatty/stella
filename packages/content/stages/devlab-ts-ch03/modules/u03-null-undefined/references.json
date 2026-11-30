@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u03-null-undefined@5",
-  "contentHash": "b2f418cfd5fa46b045cf6343ba8563180f0131f7c192c522d2e01cfff6268ff0",
+  "unitId": "devlab-ts-ch03/u03-null-undefined@6",
+  "contentHash": "5d8d507136419be9c7c86ce3be53aa90cb12ad163609877cdea31b94bf8b3713",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -109,7 +109,7 @@
         "SRC-typescriptbook-values-types-variables-object-optional-chaining",
         "SRC-typescriptbook-values-types-variables-undefined-vs-null"
       ],
-      "usedFor": "値が無い場合に読み取りを止める書き方を確かめる教材独自の問題。",
+      "usedFor": "値が無い場合に読み取りを止める書き方を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

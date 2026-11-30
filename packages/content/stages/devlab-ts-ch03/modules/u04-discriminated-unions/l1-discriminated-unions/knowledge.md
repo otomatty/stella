@@ -140,3 +140,17 @@ console.log(located.shelf);
 **C** — found が true と分かれば shelf のある形に、false と分かれば reason のある形に絞れるようにします。
 
 </details>
+
+### Q7. 共通のプロパティの値で形を区別できる型を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. 判別可能なユニオン型
+- B. インデックスシグネチャ
+- C. タプル
+
+<details>
+<summary>解答</summary>
+
+**A** — 「共通のプロパティの値で形を区別できる型」を判別可能なユニオン型と呼びます。インデックスシグネチャはキーと値の型を決め、タプルは要素の個数と位置ごとの型を決めます。
+
+</details>

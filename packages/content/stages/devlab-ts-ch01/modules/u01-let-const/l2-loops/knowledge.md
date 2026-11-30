@@ -135,4 +135,46 @@ if (item === "ノート") {
 
 </details>
 
+### Q6. 作った変数にあとから値を入れ直すことを何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 型注釈
+- B. 文字列の連結
+- C. 再代入
+
+<details>
+<summary>解答</summary>
+
+**C** — 作った変数にあとから値を入れ直すことを「再代入」と呼びます。型注釈は値の種類を書く書き方で、文字列の連結は文字列をつなぐことです。
+
+</details>
+
+### Q7. `+` による文字列の連結の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 左に書いた文字列の後ろに右の文字列をつなぎます。
+- B. 二つの値が等しいかを調べます。
+- C. 文字列から 1 文字ずつ取り出してくり返します。
+
+<details>
+<summary>解答</summary>
+
+**A** — 文字列の `+` は、左に書いた文字列の後ろに右の文字列をつなぎます。B は `===`、C は for-of の説明です。
+
+</details>
+
+### Q8. 値の後ろに `.` を付けて呼び出す関数を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 引数
+- B. メソッド
+- C. 戻り値
+
+<details>
+<summary>解答</summary>
+
+**B** — 値の後ろに `.` を付けて呼び出す関数を「メソッド」と呼びます。引数は関数が受け取る値で、戻り値は関数が返す値です。
+
+</details>
+
 参考: サバイバルTypeScript [letとconst](https://typescriptbook.jp/reference/values-types-variables/let-and-const)・[for-of文](https://typescriptbook.jp/reference/statements/for-of)・[if-else文](https://typescriptbook.jp/reference/statements/if-else)・[string型](https://typescriptbook.jp/reference/values-types-variables/string)。問題と解説は教材用に独自作成しています。

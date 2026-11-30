@@ -74,3 +74,17 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 **A** — 前後の空白を取り、小文字にそろえてから、先頭が一致するかを調べます。
 
 </details>
+
+### Q6. 正規表現の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 値を埋め込める文字列の書き方です。
+- B. 探したい文字の形です。
+- C. 文字の位置を表す番号です。
+
+<details>
+<summary>解答</summary>
+
+**B** — 正規表現は探したい文字の形です。A はテンプレートリテラル、C は添字の説明です。
+
+</details>
