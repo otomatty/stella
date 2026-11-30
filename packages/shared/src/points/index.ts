@@ -6,10 +6,11 @@ export const DAILY_MISSIONS = [
   { id: "task", title: "課題か問題を 1 つ提出する", points: 10, target: 1 },
 ] as const;
 
+/** @deprecated 2026-11-30 に廃止。デプロイ前の画面との互換性のために残す。 */
 export const DAILY_GOAL = { required: 2, points: 20 } as const;
 export const POINT_LEDGER_KINDS = [
   "mission",
-  "daily_bonus",
+  "daily_bonus", // 付与済みの台帳行を扱うために残す。
   "streak",
   "stage_clear",
   "purchase",
@@ -71,6 +72,7 @@ export function dailyMissionProgress(counts?: MissionCounts) {
   const achieved = missions.filter((mission) => mission.done).length;
   return {
     missions,
+    /** @deprecated デプロイ前の画面のために返し続ける。付与には使わない。 */
     daily_goal: { ...DAILY_GOAL, achieved, done: achieved >= DAILY_GOAL.required },
   };
 }
@@ -81,6 +83,11 @@ export function nextStreakMilestone(current: number): Milestone & { days_remaini
     points: REPEATING_MILESTONE.points,
   };
   return { ...milestone, days_remaining: milestone.days - current };
+}
+
+export function previousStreakMilestone(nextDays: number): number {
+  if (nextDays > REPEATING_MILESTONE.days) return nextDays - REPEATING_MILESTONE.days;
+  return EARLY_MILESTONES.reduce((previous, { days }) => (days < nextDays ? days : previous), 0);
 }
 
 function streakMilestonePoints(days: number): number | undefined {
@@ -118,7 +125,7 @@ export function evaluatePointAwards(input: {
   const awards: PointAward[] = [];
 
   for (let date = from; date <= today; date = addStudyDays(date, 1)) {
-    const { missions, daily_goal } = dailyMissionProgress(facts.get(date));
+    const { missions } = dailyMissionProgress(facts.get(date));
     for (const mission of missions) {
       if (mission.done) {
         awards.push({
@@ -130,16 +137,6 @@ export function evaluatePointAwards(input: {
         });
       }
     }
-    if (daily_goal.done) {
-      awards.push({
-        kind: "daily_bonus",
-        ref_key: date,
-        delta: daily_goal.points,
-        study_date: date,
-        stage_id: null,
-      });
-    }
-
     const days = streakEndingOn(activeDays, date);
     const reachesHistoryStart = addStudyDays(date, 1 - days) === oldest;
     const points = streakMilestonePoints(days + (reachesHistoryStart ? precedingStreak : 0));
