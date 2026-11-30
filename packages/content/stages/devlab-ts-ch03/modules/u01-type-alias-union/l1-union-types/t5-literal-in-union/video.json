@@ -1,0 +1,353 @@
+{
+  "schema": 2,
+  "summary": [
+    "未調査と等しいかを比べて、先に返します。",
+    "その先の pages は、数値として扱えます。",
+    "数値も、リテラル型の候補にできます。"
+  ],
+  "brief": {
+    "goal": "type PageCount = number | \"未調査\" の値を === \"未調査\" で分け、残りを数値として扱える。",
+    "stuck": "number | \"未調査\" のままでは toFixed を呼べない。typeof ではなく、特定の値と比べても候補を減らせることを知らない。",
+    "points": ["特定の値を === で確かめて返すと、そのあとは残りの候補として扱えます。"],
+    "leaveOut": [
+      "|| の右側での絞り込み（1-1-6）",
+      "条件演算子による書き方",
+      "== と === の違い",
+      "判別可能なユニオン型",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "method-on-union",
+      "kind": "code",
+      "role": "example",
+      "title": "未調査には使えない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "Property 'toFixed' does not exist on type 'string | number'."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "Property 'toFixed' does not exist on type 'string'."
+        }
+      ],
+      "code": [
+        "// ページ数の未調査を型に含める",
+        "type PageCount = number | \"未調査\";",
+        "// ページ数の文にする",
+        "function pageCaption(pages: PageCount): string {",
+        "  return `${pages.toFixed(0)}ページ`;",
+        "}",
+        "",
+        "// TypeScript のエラー（5 行目）",
+        "// Property 'toFixed' does not exist on type 'PageCount'.",
+        "//   Property 'toFixed' does not exist on type '\"未調査\"'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "町の図書室で、蔵書のページ数を表示します。",
+          "focus": [3, 4]
+        },
+        {
+          "say": "ページ数の型は、数値か、未調査という文字列です。",
+          "part": {
+            "line": 1,
+            "text": "number | \"未調査\""
+          }
+        },
+        {
+          "say": "未調査は、その値だけを表すリテラル型です。",
+          "part": {
+            "line": 1,
+            "text": "\"未調査\"",
+            "note": "リテラル型"
+          }
+        },
+        {
+          "say": "このまま toFixed を呼ぶと、エラーになります。",
+          "speech": "このままトゥーフィックストを呼ぶと、エラーになります。",
+          "type": [7, 8, 9],
+          "part": {
+            "line": 4,
+            "text": "toFixed"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "未調査には toFixed が無い、というエラーです。",
+          "speech": "未調査にはトゥーフィックストが無い、というエラーです。",
+          "part": {
+            "line": 9,
+            "text": "'\"未調査\"'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "未調査の札を先に返す",
+      "motion": "local:page-check",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "厳密等価演算子 (===) は、2 つのオペランドが等しいかを検査し、論理値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-mdn-js-number-tofixed",
+          "quote": "toFixed() は Number 値のメソッドで、指定された小数点以下の桁数で固定小数点表記を使用して、これの数値を表す文字列を返します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の札には、ページ数か未調査が書いてあります。"
+        },
+        {
+          "say": "まず、札が未調査と等しいかを比べます。"
+        },
+        {
+          "say": "未調査の札は、そのまま返して終わります。"
+        },
+        {
+          "say": "96 の札は、未調査と等しくありません。",
+          "speech": "九十六の札は、未調査と等しくありません。"
+        },
+        {
+          "say": "ここに来るのは、数値の札だけです。"
+        },
+        {
+          "say": "数値なので、96ページという文を作れます。",
+          "speech": "数値なので、九十六ページという文を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "equal-check",
+      "kind": "code",
+      "role": "syntax",
+      "title": "比べて先に返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "厳密等価演算子 (===) は、2 つのオペランドが等しいかを検査し、論理値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-mdn-js-number-tofixed",
+          "quote": "toFixed() は Number 値のメソッドで、指定された小数点以下の桁数で固定小数点表記を使用して、これの数値を表す文字列を返します。"
+        }
+      ],
+      "code": [
+        "// ページ数の未調査を型に含める",
+        "type PageCount = number | \"未調査\";",
+        "// 調査済みのときだけページ数の文にする",
+        "function pageCaption(pages: PageCount): string {",
+        "  // 未調査なら、その文字列を返して終える",
+        "  if (pages === \"未調査\") {",
+        "    return pages;",
+        "  }",
+        "  // ここでは pages は数値",
+        "  return `${pages.toFixed(0)}ページ`;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10],
+      "beats": [
+        {
+          "say": "pages が未調査と等しいかを比べます。",
+          "speech": "ページズが未調査と等しいかを比べます。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "pages === \"未調査\""
+          }
+        },
+        {
+          "say": "等しければ、その文字列を返して終えます。",
+          "type": [6, 7],
+          "part": {
+            "line": 6,
+            "text": "return pages"
+          }
+        },
+        {
+          "say": "その先では、pages は数値だけになります。",
+          "speech": "その先では、ページズは数値だけになります。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "pages は数値",
+            "note": "残りの候補"
+          }
+        },
+        {
+          "say": "数値の toFixed で、ページ数の文を作ります。",
+          "speech": "数値のトゥーフィックストで、ページ数の文を作ります。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "pages.toFixed(0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-captions",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの値を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "厳密等価演算子 (===) は、2 つのオペランドが等しいかを検査し、論理値を返します。"
+        }
+      ],
+      "code": [
+        "// ページ数の未調査を型に含める",
+        "type PageCount = number | \"未調査\";",
+        "// 調査済みのときだけページ数の文にする",
+        "function pageCaption(pages: PageCount): string {",
+        "  // 未調査なら、その文字列を返して終える",
+        "  if (pages === \"未調査\") {",
+        "    return pages;",
+        "  }",
+        "  // ここでは pages は数値",
+        "  return `${pages.toFixed(0)}ページ`;",
+        "}",
+        "console.log(pageCaption(96), pageCaption(\"未調査\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "pageCaption(96)",
+            "result": "96ページ"
+          },
+          {
+            "call": "pageCaption(\"未調査\")",
+            "result": "未調査"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "96 と未調査を、一回ずつ渡して呼び出します。",
+          "speech": "九十六と未調査を、一回ずつ渡して呼び出します。",
+          "type": [11],
+          "focus": [11]
+        },
+        {
+          "say": "96 は等しくないので、96ページになります。",
+          "speech": "九十六は等しくないので、九十六ページになります。",
+          "part": {
+            "line": 11,
+            "text": "pageCaption(96)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "未調査は、そのまま返ります。",
+          "part": {
+            "line": 11,
+            "text": "pageCaption(\"未調査\")"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "floor-literal",
+      "kind": "code",
+      "role": "note",
+      "title": "数値も候補にできる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "number型の値"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "リテラル型を用いると、1だけが代入可能な型が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        }
+      ],
+      "code": [
+        "// 閲覧席のある階を候補にする",
+        "type ReadingFloor = 1 | 2 | 3;",
+        "// 候補にない階を入れる",
+        "const readingFloor: ReadingFloor = 4;",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// Type '4' is not assignable to type 'ReadingFloor'."
+      ],
+      "beats": [
+        {
+          "say": "数値も、リテラル型の候補にできます。",
+          "type": [0, 1],
+          "part": {
+            "line": 1,
+            "text": "1 | 2 | 3"
+          }
+        },
+        {
+          "say": "閲覧席のある階は、1、2、3 のどれかです。",
+          "speech": "閲覧席のある階は、一、二、三のどれかです。",
+          "part": {
+            "line": 1,
+            "text": "ReadingFloor"
+          }
+        },
+        {
+          "say": "4 は数値でも、候補にないのでエラーになります。",
+          "speech": "四は数値でも、候補にないのでエラーになります。",
+          "type": [2, 3, 5, 6],
+          "part": {
+            "line": 3,
+            "text": "4"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7a94b586b4622598ab1edd0fd18e10626ff562aa568342b478fd84963f1f2451"
+  }
+}

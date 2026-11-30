@@ -94,7 +94,7 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2-1-1 | `l1-request-response/t1-send-history` | 会話は毎回まとめて送る | 2 往復目の問い合わせで、それまでのやり取りを messages に入れて送る理由を説明し、配列を組み立てられます。 | 応答・role・会話の履歴 | Messages API・messages・リクエスト | 新方式 | 1-1-1 |
 | 2-1-2 | `l1-request-response/t2-system` | 前提は system に書く | 「書店のサポート担当として答える」という前提を system に置き、messages に書いた場合との違いを言えます。 | — | messages・リクエスト・system | 新方式 | 1-1-2 |
-| 2-1-3 | `l1-request-response/t3-max-tokens` | 出力の上限を決める | max_tokens を小さくした応答が途中で止まるのを見て、処理に合う上限の決め方を説明できます。 | — | リクエスト・応答・トークン・max_tokens | 作り直し待ち | 1-1-3 |
+| 2-1-3 | `l1-request-response/t3-max-tokens` | 出力の上限を決める | max_tokens を小さくした応答が途中で止まるのを見て、処理に合う上限の決め方を説明できます。 | — | リクエスト・応答・トークン・max_tokens | 新方式 | 1-1-3 |
 | 2-1-4 | `l1-request-response/t4-content-blocks` | 応答はブロックの配列 | 応答の content から type を見てテキストを取り出し、先頭の要素を決め打ちで読むコードの問題を指摘できます。 | content・コンテンツブロック・type | 応答 | 作り直し待ち | 1-1-4 |
 
 ### レッスン 2-2 止まった理由

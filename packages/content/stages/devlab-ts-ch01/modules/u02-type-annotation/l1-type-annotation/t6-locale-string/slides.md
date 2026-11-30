@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-number-tolocalestring-20261130, SRC-mdn-js-intl-numberformat-20261130]
 id: 2-1-6
 title: 3桁ごとに区切る
 takeaway: "数.toLocaleString() で、3桁ごとにカンマを入れた文字列になります。"

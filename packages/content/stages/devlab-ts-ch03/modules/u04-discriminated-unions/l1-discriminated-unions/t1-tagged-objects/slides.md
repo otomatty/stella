@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
 id: 4-1-1
 title: 種類ごとに形の違うオブジェクトの型
 takeaway: "種類を表すリテラル型のプロパティを付け、形ごとに | でつなぎます。"

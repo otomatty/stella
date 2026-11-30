@@ -53,6 +53,57 @@
       }
     },
     {
+      "id": "SRC-mdn-js-number-tofixed",
+      "title": "Number.prototype.toFixed()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
+      "section": "構文 / 返値",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-tolowercase",
+      "title": "String.prototype.toLowerCase()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase",
+      "section": "返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-typeof",
+      "title": "typeof",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "section": "解説 / 例",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-math-pi",
       "title": "Math.PI",
       "publisher": "MDN Web Docs contributors",
@@ -2558,6 +2609,23 @@
         "reviewer": "otomatty",
         "reviewedAt": "2026-11-05",
         "scope": "開発ラボG 事前課題 第1部 (devlab-ts-prework) の課題文の教材リンク。各問題のファイルの「教材:」のページと、その問題の書き方の対応を確認。リンクと概念の参照だけで、本文とコードは転載しない。チャットで講師承認。"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-noimplicitreturns",
+      "title": "サバイバルTypeScript: noImplicitReturns (noimplicitreturns)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/noimplicitreturns",
+      "section": "/reference/tsconfig/noimplicitreturns",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
       }
     },
     {
@@ -5462,6 +5530,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-switch-20261130",
+      "title": "switch",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/switch",
+      "section": "switch の説明 / 構文",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-dom-input-value-20261119",
       "title": "HTMLInputElement: value property",
       "publisher": "MDN Web Docs contributors",
@@ -7230,6 +7315,23 @@
       }
     },
     {
+      "id": "SRC-typescriptlang-tsconfig-noimplicitreturns-20261130",
+      "title": "TSConfig Reference: noImplicitReturns",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/tsconfig/#noImplicitReturns",
+      "section": "No Implicit Returns - noImplicitReturns",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-string-repeat-20261130",
       "title": "String.prototype.repeat()",
       "publisher": "MDN Web Docs contributors",
@@ -7281,23 +7383,6 @@
       }
     },
     {
-      "id": "SRC-typescriptbook-tsconfig-strictnullchecks",
-      "title": "サバイバルTypeScript: strictNullChecks",
-      "publisher": "サバイバルTypeScript",
-      "url": "https://typescriptbook.jp/reference/tsconfig/strictnullchecks",
-      "section": "/reference/tsconfig/strictnullchecks",
-      "kind": "explanation",
-      "language": "ja",
-      "documentVersion": {
-        "kind": "rolling",
-        "revision": null
-      },
-      "checkedAt": "2026-12-01",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
       "id": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
       "title": "サバイバルTypeScript: noUncheckedIndexedAccess",
       "publisher": "サバイバルTypeScript",
@@ -7310,6 +7395,176 @@
         "revision": null
       },
       "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-number-tolocalestring-20261130",
+      "title": "Number.prototype.toLocaleString()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString",
+      "section": "Number.prototype.toLocaleString() の説明 / 引数 / 返値 / 例",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-intl-numberformat-20261130",
+      "title": "Intl.NumberFormat() コンストラクター",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat",
+      "section": "引数 / オプション (useGrouping)",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-strict-equality",
+      "title": "厳密等価演算子 (===)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Strict_equality",
+      "section": "概要 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-logical-or",
+      "title": "論理和演算子 (||)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Logical_OR",
+      "section": "概要 / 構文 / 短絡評価",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-basics-20261130",
+      "title": "TypeScript Handbook: The Basics",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "section": "Static type-checking / Non-exception Failures",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-narrowing-20261130",
+      "title": "TypeScript Handbook: Narrowing",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "section": "Equality narrowing",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-length-20261130",
+      "title": "String: length",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/length",
+      "section": "String: length の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-touppercase-20261130",
+      "title": "String.prototype.toUpperCase()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase",
+      "section": "String.prototype.toUpperCase() の説明 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-optional-chaining-20261130",
+      "title": "オプショナルチェーン演算子 (?.)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+      "section": "オプショナルチェーン演算子 (?.) の説明 / 解説 / 短絡評価",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-strictnullchecks",
+      "title": "サバイバルTypeScript: strictNullChecks",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/strictnullchecks",
+      "section": "/reference/tsconfig/strictnullchecks",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
       "review": {
         "status": "draft"
       }
