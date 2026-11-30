@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-builtin-api-date, SRC-mdn-js-date-to-isostring, SRC-typescriptbook-values-types-variables-object-optional-chaining]
+sourceRefs: [SRC-typescriptbook-builtin-api-date, SRC-mdn-js-date-to-isostring, SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-mdn-js-date, SRC-mdn-js-string-slice, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
 id: 3-2-4
 title: 日付を「年-月-日」の文字列にする
 takeaway: "Date は、toISOString().slice(0, 10) でUTCの「年-月-日」にできます。"
