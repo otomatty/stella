@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union, SRC-mdn-js-number-tofixed, SRC-mdn-js-string-tolowercase, SRC-mdn-js-typeof]
 id: 1-1-2
 title: typeof で型を確かめて分ける
 takeaway: "typeof で型を確かめて return すると、そのあとは残った型として扱えます。"
