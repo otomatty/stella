@@ -60,16 +60,20 @@ export function createQuotePageReader(): QuotePageReader {
           if (!isPublicSourceUrl(page.url()))
             throw new Error("転送先は公開の HTTP(S) URL ではありません");
           try {
-            await page.waitForFunction(
-              (expected) => {
-                const normalize = (s: string) => s.normalize("NFKC").replace(/\s+/gu, " ").trim();
-                // biome-ignore lint/performance/useDomNodeTextContent: 描画された本文だけを照合する。
-                const text = normalize(document.body?.innerText ?? "");
-                return expected.every((quote) => text.includes(normalize(quote)));
-              },
-              [...quotes],
-              { timeout: SOURCE_TIMEOUT_MS },
-            );
+            if (quotes.length === 0) {
+              await page.waitForLoadState("networkidle", { timeout: SOURCE_TIMEOUT_MS });
+            } else {
+              await page.waitForFunction(
+                (expected) => {
+                  const normalize = (s: string) => s.normalize("NFKC").replace(/\s+/gu, " ").trim();
+                  // biome-ignore lint/performance/useDomNodeTextContent: 描画された本文だけを照合する。
+                  const text = normalize(document.body?.innerText ?? "");
+                  return expected.every((quote) => text.includes(normalize(quote)));
+                },
+                [...quotes],
+                { timeout: SOURCE_TIMEOUT_MS },
+              );
+            }
           } catch {
             // 引用が無い場合も本文を返して近い文を報告する。
           }
