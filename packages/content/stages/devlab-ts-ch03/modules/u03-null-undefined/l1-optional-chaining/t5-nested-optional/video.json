@@ -1,0 +1,341 @@
+{
+  "schema": 2,
+  "summary": [
+    "book から shelf、name へ順にたどります。",
+    "省ける shelf の直後に、疑問符を置きます。",
+    "棚が無ければ、未配架と表示します。"
+  ],
+  "brief": {
+    "goal": "{ shelf?: { name: string } } の値から book.shelf?.name を読める。",
+    "stuck": "入れ子の途中のプロパティが省けると、book.shelf.name がエラーになる。疑問符をどの値の直後に置けばよいか分からない。",
+    "points": ["入れ子をたどる途中に無いかもしれない値があれば、その値の直後に ?. を置きます。"],
+    "leaveOut": [
+      "?. を何段も続ける書き方",
+      "null が入る入れ子のプロパティ",
+      "if での有無の確認",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "direct-nested",
+      "kind": "code",
+      "role": "example",
+      "title": "そのまま棚の名前を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "'obj.last' is possibly 'undefined'."
+        }
+      ],
+      "code": [
+        "// 棚の記録を省ける蔵書の型",
+        "type CatalogBook = { shelf?: { name: string } };",
+        "// 棚の名前を表示にする",
+        "const shelfCaption = (book: CatalogBook): string => book.shelf.name;",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// 'book.shelf' is possibly 'undefined'."
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "町の図書室で、入荷した本の記録を扱います。",
+          "type": [0, 1]
+        },
+        {
+          "say": "本の記録の中に、棚の記録の shelf があります。",
+          "speech": "本の記録の中に、棚の記録のシェルフがあります。",
+          "part": {
+            "line": 1,
+            "text": "{ shelf?: { name: string } }"
+          }
+        },
+        {
+          "say": "shelf は省けるので、棚が決まっていない本もあります。",
+          "speech": "シェルフは省けるので、棚が決まっていない本もあります。",
+          "part": {
+            "line": 1,
+            "text": "shelf?:",
+            "note": "省ける"
+          }
+        },
+        {
+          "say": "shelf の中の name を、そのまま読むとエラーになります。",
+          "speech": "シェルフの中のネームを、そのまま読むとエラーになります。",
+          "type": [2, 3, 5, 6],
+          "part": {
+            "line": 3,
+            "text": "book.shelf.name"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "book.shelf が undefined かもしれない、というエラーです。",
+          "speech": "ブックドットシェルフがアンディファインドかもしれない、というエラーです。",
+          "part": {
+            "line": 6,
+            "text": "'book.shelf' is possibly 'undefined'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nested-lookup",
+      "kind": "motion",
+      "role": "explain",
+      "title": "記録を順にたどる",
+      "motion": "local:nested-shelf-lookup",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の記録の中に、棚の記録が入っています。"
+        },
+        {
+          "say": "book から shelf、shelf から name へ順にたどります。",
+          "speech": "ブックからシェルフ、シェルフからネームへ順にたどります。"
+        },
+        {
+          "say": "棚が決まっていない本には、shelf がありません。",
+          "speech": "棚が決まっていない本には、シェルフがありません。"
+        },
+        {
+          "say": "shelf の直後の疑問符で、読み取りを止めます。",
+          "speech": "シェルフの直後の疑問符で、読み取りを止めます。"
+        },
+        {
+          "say": "疑問符二つで、未配架と表示します。",
+          "speech": "疑問符二つで、みはいかと表示します。"
+        }
+      ]
+    },
+    {
+      "id": "optional-nested",
+      "kind": "code",
+      "role": "syntax",
+      "title": "省ける値の直後に置く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "TypeScriptでオプショナルチェーンを使った場合、得られる値の型は、最後のプロパティの型とundefinedのユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 棚の記録を省ける蔵書の型",
+        "type CatalogBook = { shelf?: { name: string } };",
+        "// 棚が無ければ未配架と表示する",
+        "const shelfCaption = (book: CatalogBook): string =>",
+        "  book.shelf?.name ?? \"未配架\";"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "省けるのは shelf なので、その直後に疑問符を置きます。",
+          "speech": "省けるのはシェルフなので、その直後に疑問符を置きます。",
+          "type": [2, 3, 4],
+          "part": {
+            "line": 4,
+            "text": "?.",
+            "note": "棚があれば"
+          }
+        },
+        {
+          "say": "棚があるときだけ、name を読みます。",
+          "speech": "棚があるときだけ、ネームを読みます。",
+          "part": {
+            "line": 4,
+            "text": "name"
+          }
+        },
+        {
+          "say": "棚が無いときは、undefined になります。",
+          "speech": "棚が無いときは、アンディファインドになります。",
+          "part": {
+            "line": 4,
+            "text": "book.shelf?.name"
+          }
+        },
+        {
+          "say": "疑問符二つの右に、未配架という文字列を書きます。",
+          "speech": "疑問符二つの右に、みはいかという文字列を書きます。",
+          "part": {
+            "line": 4,
+            "text": "?? \"未配架\"",
+            "note": "無いとき"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-books",
+      "kind": "code",
+      "role": "apply",
+      "title": "二冊の本で確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 棚の記録を省ける蔵書の型",
+        "type CatalogBook = { shelf?: { name: string } };",
+        "// 棚が無ければ未配架と表示する",
+        "const shelfCaption = (book: CatalogBook): string =>",
+        "  book.shelf?.name ?? \"未配架\";",
+        "const atlasBook: CatalogBook = { shelf: { name: \"図鑑\" } };",
+        "console.log(shelfCaption({}), shelfCaption(atlasBook));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfCaption({})",
+            "result": "\"未配架\""
+          },
+          {
+            "call": "shelfCaption(atlasBook)",
+            "result": "\"図鑑\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "shelf の無い本と、図鑑の棚にある本を渡します。",
+          "speech": "シェルフの無い本と、ずかんの棚にある本を渡します。",
+          "type": [5, 6],
+          "focus": [5, 6]
+        },
+        {
+          "say": "shelf が無ければ、未配架を返します。",
+          "speech": "シェルフが無ければ、みはいかを返します。",
+          "part": {
+            "line": 6,
+            "text": "shelfCaption({})"
+          },
+          "row": [0]
+        },
+        {
+          "say": "棚があれば、その名前の図鑑を返します。",
+          "speech": "棚があれば、その名前のずかんを返します。",
+          "part": {
+            "line": 6,
+            "text": "shelfCaption(atlasBook)"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "wrong-place",
+      "kind": "code",
+      "role": "note",
+      "title": "置く場所を間違えると",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "'obj.last' is possibly 'undefined'."
+        }
+      ],
+      "code": [
+        "// 棚の記録を省ける蔵書の型",
+        "type CatalogBook = { shelf?: { name: string } };",
+        "// 疑問符を book の直後に置く",
+        "const shelfCaption = (book: CatalogBook): string =>",
+        "  book?.shelf.name ?? \"未配架\";",
+        "",
+        "// TypeScript のエラー（5 行目）",
+        "// 'book.shelf' is possibly 'undefined'."
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "疑問符を book の直後に置くと、エラーになります。",
+          "speech": "疑問符をブックの直後に置くと、エラーになります。",
+          "type": [2, 3, 4, 6, 7],
+          "part": {
+            "line": 4,
+            "text": "book?."
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この疑問符が確かめるのは、book があるかどうかです。",
+          "speech": "この疑問符が確かめるのは、ブックがあるかどうかです。",
+          "part": {
+            "line": 4,
+            "text": "?."
+          }
+        },
+        {
+          "say": "省けるのは shelf なので、エラーが残ります。",
+          "speech": "省けるのはシェルフなので、エラーが残ります。",
+          "part": {
+            "line": 1,
+            "text": "shelf?:"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "850278b7e9afc6281cb72df1d05a77239e6c7c3c25feb682a1d2173fa5be92f7"
+  }
+}

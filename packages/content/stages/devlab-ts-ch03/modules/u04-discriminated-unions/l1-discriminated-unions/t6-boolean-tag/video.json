@@ -1,0 +1,246 @@
+{
+  "schema": 2,
+  "summary": [
+    "found の true と false で、結果の形を分けます。",
+    "if の中では、shelf を持つ形に絞り込まれます。",
+    "true の形には、reason がありません。"
+  ],
+  "brief": {
+    "goal": "{ found: true; shelf: string } | { found: false; reason: string } を if (result.found) で分けて、それぞれのプロパティを読める。",
+    "stuck": "判別用の値は文字列だけだと思い、true と false で形を分けられることを知らない。if (result.found) の中と外で読める項目が変わることが分からない。",
+    "points": ["true と false を判別用の型にすると、if で分けて各形のプロパティを読めます。"],
+    "leaveOut": [
+      "三項演算子で書き分ける形（課題の解答）",
+      "null・undefined や数値のリテラル型を判別に使う場合",
+      "switch で true と false を分ける書き方",
+      "成功と失敗を表す型の名前"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "search-cards",
+      "kind": "motion",
+      "role": "example",
+      "title": "見つかった結果と理由",
+      "motion": "local:shelf-search-cards",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "論理値リテラル型: trueまたはfalse"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室で、本の置き場所を調べた結果を作ります。"
+        },
+        {
+          "say": "見つかった結果は、棚の場所の shelf を持ちます。",
+          "speech": "見つかった結果は、棚の場所のシェルフを持ちます。"
+        },
+        {
+          "say": "見つからない結果は、理由の reason を持ちます。",
+          "speech": "見つからない結果は、理由のリーズンを持ちます。"
+        },
+        {
+          "say": "どちらの結果にも、found という項目があります。",
+          "speech": "どちらの結果にも、ファウンドという項目があります。"
+        },
+        {
+          "say": "found が true か false かで、形を見分けます。",
+          "speech": "ファウンドがトゥルーかフォルスかで、形を見分けます。"
+        }
+      ]
+    },
+    {
+      "id": "shelf-message",
+      "kind": "code",
+      "role": "syntax",
+      "title": "found で分けて読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "論理値リテラル型: trueまたはfalse"
+        }
+      ],
+      "code": [
+        "type ShelfSearch =",
+        "  | { found: true; shelf: string }",
+        "  | { found: false; reason: string };",
+        "// 見つかったかどうかで案内を選ぶ",
+        "function shelfMessage(result: ShelfSearch): string {",
+        "  if (result.found) {",
+        "    return `${result.shelf}の棚にあります`;",
+        "  }",
+        "  return result.reason;",
+        "}",
+        "console.log(shelfMessage({ found: true, shelf: \"C-2\" }));",
+        "// => \"C-2の棚にあります\"",
+        "console.log(shelfMessage({ found: false, reason: \"返却待ちです\" }));",
+        "// => \"返却待ちです\""
+      ],
+      "beats": [
+        {
+          "say": "見つかった結果の形では、found に true を書きます。",
+          "speech": "見つかった結果の形では、ファウンドにトゥルーを書きます。",
+          "type": [0, 1],
+          "part": {
+            "line": 1,
+            "text": "found: true"
+          }
+        },
+        {
+          "say": "この true は、true だけを代入できるリテラル型です。",
+          "speech": "このトゥルーは、トゥルーだけを代入できるリテラル型です。",
+          "part": {
+            "line": 1,
+            "text": "true",
+            "note": "リテラル型"
+          }
+        },
+        {
+          "say": "見つからない形は、found を false にします。",
+          "speech": "見つからない形は、ファウンドをフォルスにします。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "found: false"
+          }
+        },
+        {
+          "say": "if のかっこに、result.found をそのまま書きます。",
+          "speech": "イフのかっこに、リザルトのファウンドをそのまま書きます。",
+          "type": [3, 4, 5],
+          "part": {
+            "line": 5,
+            "text": "result.found"
+          }
+        },
+        {
+          "say": "true のときは、shelf を持つ形に絞り込まれます。",
+          "speech": "トゥルーのときは、シェルフを持つ形に絞り込まれます。",
+          "type": [6, 7],
+          "part": {
+            "line": 6,
+            "text": "result.shelf"
+          }
+        },
+        {
+          "say": "if のあとに来るのは、false の形だけです。",
+          "speech": "イフのあとに来るのは、フォルスの形だけです。",
+          "type": [8, 9],
+          "part": {
+            "line": 8,
+            "text": "result.reason"
+          }
+        },
+        {
+          "say": "見つかった結果を渡すと、棚の場所の案内が返ります。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "\"C-2の棚にあります\""
+          }
+        },
+        {
+          "say": "見つからない結果では、理由がそのまま返ります。",
+          "type": [12, 13],
+          "part": {
+            "line": 13,
+            "text": "\"返却待ちです\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "reason-in-true",
+      "kind": "code",
+      "role": "note",
+      "title": "reason は読めない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "ユニオン型で変数の型注釈を書いた時に、片方の型でしか定義されていないメソッドやプロパティにアクセスをすると型エラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "Property 'progress' does not exist on type 'UploadStatus'. Property 'progress' does not exist on type 'Success'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "type ShelfSearch =",
+        "  | { found: true; shelf: string }",
+        "  | { found: false; reason: string };",
+        "// true の形で、reason を読もうとする",
+        "function wrongShelfMessage(result: ShelfSearch): string {",
+        "  if (result.found) {",
+        "    return result.reason;",
+        "  }",
+        "  return result.reason;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Property 'reason' does not exist on type",
+        "// '{ found: true; shelf: string; }'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 7, 8, 9],
+      "beats": [
+        {
+          "say": "if の中で、reason を読もうとします。",
+          "speech": "イフの中で、リーズンを読もうとします。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "result.reason"
+          }
+        },
+        {
+          "say": "true の形に reason は無い、というエラーになります。",
+          "speech": "トゥルーの形にリーズンは無い、というエラーになります。",
+          "type": [11, 12, 13],
+          "part": {
+            "line": 13,
+            "text": "found: true"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "if の中で読めるのは、shelf のほうです。",
+          "speech": "イフの中で読めるのは、シェルフのほうです。",
+          "part": {
+            "line": 1,
+            "text": "shelf: string"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "23b6bde3ff543463fd973f2b9d7b909a75ab190f35d8e30747b545845a1ba4ef"
+  }
+}
