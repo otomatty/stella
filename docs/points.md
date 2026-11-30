@@ -22,7 +22,7 @@
 - 水増し対策は加えません。問題の合格は手元のテスト結果の申告、レッスンの完了はブラウザから同期した記録をそのまま数えます。
 - 全員が残高 0 pt から始めます。口座を作った学習日 (`started_on`) より前の出来事には付与せず、過去の記録の移行も行いません。
 - 毎日、全員に同じ 3 つのミッションを自動で設定します。受講者も管理者も設定する必要はありません。
-- 2026-11-30 に今日の目標 (ボーナス) を廃止しました。付与済みの `daily_bonus` は台帳に残します。`GET /api/points/mine` の `daily_goal` はデプロイ前の画面との互換性のために当面返します。新しい画面とポイントの付与には使いません。
+- 2026-11-30 に今日の目標 (ボーナス) を廃止しました。付与済みの `daily_bonus` は台帳に残します。`GET /api/points/mine` の応答からも `daily_goal` を外しました。
 - XP・レベルの仕組みは従来どおりです。XP は学習量の表示に使い、ポイントはステージと交換するための通貨です。
 
 ## 4. 付与のタイミングと台帳
@@ -69,7 +69,7 @@
 
 | 対象 | API | 本文・応答 | 監査ログの `action` |
 | --- | --- | --- | --- |
-| 本人 | `GET /api/points/mine` | `points` に `balance`、`earned_total`、`today`、`missions`、`daily_goal`、`streak`、今回の付与 `awarded`、最近 20 件までの台帳 `recent` を返します | — |
+| 本人 | `GET /api/points/mine` | `points` に `balance`、`earned_total`、`today`、`missions`、`streak`、今回の付与 `awarded`、最近 20 件までの台帳 `recent` を返します | — |
 | 本人 | `GET /api/stage-offers/mine` | `stage_offers` に `balance` と、開始条件を満たす交換候補 `offers` を返します。候補には `price` と残高が足りるかを示す `affordable` が入ります | — |
 | 本人 | `POST /api/stage-offers/:stageId/purchase` | `{ price }` を送り、`{ purchase: { stage_id, price_paid, balance } }` を受け取ります | `stage_purchase` (`price_paid`) |
 | 管理者 | `GET /api/admin/stage-offers` | `stage_offers` に設定済みの公開方法・価格・ステージの公開状態と、受講者の取得件数 (`purchase_count` / `auto_count`) を返します | — |
