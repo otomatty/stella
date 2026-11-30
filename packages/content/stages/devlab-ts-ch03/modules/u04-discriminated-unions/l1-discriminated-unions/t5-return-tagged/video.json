@@ -1,0 +1,259 @@
+{
+  "schema": 2,
+  "summary": [
+    "DVDなら、新しいオブジェクトを作って返します。",
+    "kind と、その種類の項目をそろえて返します。",
+    "種類と項目が食い違う記録は、返せません。"
+  ],
+  "brief": {
+    "goal": "{ kind: \"dvd\", minutes: item.minutes * 2 } のように、判別用の値とその種類のプロパティをそろえたオブジェクトを返せる。",
+    "stuck": "戻り値の型をユニオン型にしたとき、どんなオブジェクトなら返せるのかが分からない。kind だけ書けばよいと思い、ほかの種類の項目を混ぜてしまう。",
+    "points": ["ユニオン型の値を返すときは、判別用の値とその種類のプロパティをそろえます。"],
+    "leaveOut": [
+      "スプレッド構文でのコピー",
+      "switch で 3 種類以上を返し分ける書き方（課題の解答）",
+      "余剰プロパティチェックが働かない場合",
+      "readonly などで元の値を守る書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "plan-repeat",
+      "kind": "code",
+      "role": "syntax",
+      "title": "DVDの記録を作って返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "// DVDなら、2回続けて上映する記録を返す",
+        "function planRepeat(item: LibraryItem): LibraryItem {",
+        "  if (item.kind === \"book\") {",
+        "    return item;",
+        "  }",
+        "  return { kind: \"dvd\", minutes: item.minutes * 2 };",
+        "}",
+        "const dvdItem: LibraryItem = { kind: \"dvd\", minutes: 40 };",
+        "console.log(planRepeat(dvdItem), dvdItem);",
+        "// => { kind: \"dvd\", minutes: 80 } { kind: \"dvd\", minutes: 40 }"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "町の図書室で、DVDを2回続けて上映します。",
+          "speech": "町の図書室で、ディーブイディーを二回続けて上映します。",
+          "focus": [2]
+        },
+        {
+          "say": "上映時間を2倍にした記録を返す関数を作ります。",
+          "speech": "上映時間を二倍にした記録を返す関数を作ります。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "planRepeat"
+          }
+        },
+        {
+          "say": "戻り値の型にも、LibraryItem と書きます。",
+          "speech": "戻り値の型にも、ライブラリーアイテムと書きます。",
+          "part": {
+            "line": 4,
+            "text": "LibraryItem",
+            "nth": 2
+          }
+        },
+        {
+          "say": "本の記録なら、受け取った記録をそのまま返します。",
+          "type": [5, 6, 7],
+          "focus": [5, 6, 7]
+        },
+        {
+          "say": "DVDなら、新しいオブジェクトを作って返します。",
+          "speech": "ディーブイディーなら、新しいオブジェクトを作って返します。",
+          "type": [8, 9],
+          "part": {
+            "line": 8,
+            "text": "{ kind: \"dvd\", minutes: item.minutes * 2 }"
+          }
+        },
+        {
+          "say": "kind には、dvd と書きます。",
+          "speech": "カインドには、ディーブイディーと書きます。",
+          "part": {
+            "line": 8,
+            "text": "kind: \"dvd\""
+          }
+        },
+        {
+          "say": "minutes には、元の時間の2倍を書きます。",
+          "speech": "ミニッツには、元の時間の二倍を書きます。",
+          "part": {
+            "line": 8,
+            "text": "minutes: item.minutes * 2",
+            "note": "2倍"
+          }
+        },
+        {
+          "say": "40分のDVDの記録を渡します。",
+          "speech": "よんじゅっぷんのディーブイディーの記録を渡します。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "planRepeat(dvdItem)"
+          }
+        },
+        {
+          "say": "minutes が80の、新しい記録が返ります。",
+          "speech": "ミニッツがはちじゅうの、新しい記録が返ります。",
+          "type": [12],
+          "part": {
+            "line": 12,
+            "text": "minutes: 80"
+          }
+        },
+        {
+          "say": "元の dvdItem は、40分のままです。",
+          "speech": "元のディーブイディーアイテムは、よんじゅっぷんのままです。",
+          "part": {
+            "line": 12,
+            "text": "minutes: 40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shape-match",
+      "kind": "motion",
+      "role": "explain",
+      "title": "返す記録を形と比べる",
+      "motion": "local:shape-match-cards",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返す記録が、LibraryItem の形に合うかを確かめます。",
+          "speech": "返す記録が、ライブラリーアイテムの形に合うかを確かめます。"
+        },
+        {
+          "say": "kind が dvd なので、DVDの形と比べます。",
+          "speech": "カインドがディーブイディーなので、ディーブイディーの形と比べます。"
+        },
+        {
+          "say": "DVDの形にある minutes が、そろっています。",
+          "speech": "ディーブイディーの形にあるミニッツが、そろっています。"
+        },
+        {
+          "say": "種類とその項目がそろった記録は、返せます。"
+        },
+        {
+          "say": "今度は、kind が dvd で、pages を持つ記録です。",
+          "speech": "今度は、カインドがディーブイディーで、ページズを持つ記録です。"
+        },
+        {
+          "say": "DVDの形には、pages がありません。",
+          "speech": "ディーブイディーの形には、ページズがありません。"
+        },
+        {
+          "say": "種類と項目が食い違う記録は、返せません。"
+        }
+      ]
+    },
+    {
+      "id": "wrong-property",
+      "kind": "code",
+      "role": "note",
+      "title": "項目を取り違えるとエラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        }
+      ],
+      "code": [
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "// DVDなら、2回続けて上映する記録を返す",
+        "function planRepeat(item: LibraryItem): LibraryItem {",
+        "  if (item.kind === \"book\") {",
+        "    return item;",
+        "  }",
+        "  return { kind: \"dvd\", pages: item.minutes * 2 };",
+        "}",
+        "// TypeScript のエラー（9 行目）",
+        "// Object literal may only specify known properties,",
+        "// and 'pages' does not exist in type",
+        "// '{ kind: \"dvd\"; minutes: number; }'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 9],
+      "beats": [
+        {
+          "say": "DVDを返す行で、minutes の代わりに pages と書きます。",
+          "speech": "ディーブイディーを返す行で、ミニッツの代わりにページズと書きます。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "pages"
+          }
+        },
+        {
+          "say": "DVDの形に pages は無い、というエラーになります。",
+          "speech": "ディーブイディーの形にページズは無い、というエラーになります。",
+          "type": [10, 11, 12, 13],
+          "part": {
+            "line": 12,
+            "text": "'pages' does not exist"
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "pages を minutes に直せば、種類と項目がそろいます。",
+          "speech": "ページズをミニッツに直せば、種類と項目がそろいます。",
+          "part": {
+            "line": 2,
+            "text": "minutes: number"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ceee5bc033322c49431b572dc357f417372ae174cc38c4c0f22e64de4e32af13"
+  }
+}

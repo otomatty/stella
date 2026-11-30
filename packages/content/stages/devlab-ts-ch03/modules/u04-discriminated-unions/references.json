@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u04-discriminated-unions@7",
-  "contentHash": "49aecb3e5e5d821a3519437f8ffb3c22ac446e84988c63a0952085c8ff7b1495",
+  "unitId": "devlab-ts-ch03/u04-discriminated-unions@8",
+  "contentHash": "d52ed6333d95b0150a5bba0515ba65d7e20c1a1ce20c4deaa61ff3c8415aaf7d",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -47,7 +47,12 @@
     },
     {
       "contentId": "l1-discriminated-unions/t4-math-pi/slides.md",
-      "sourceRefs": ["SRC-mdn-js-math-pi"],
+      "sourceRefs": [
+        "SRC-mdn-js-math-pi",
+        "SRC-wikipedia-ja-diameter",
+        "SRC-wikipedia-ja-pi",
+        "SRC-typescriptlang-handbook-basics-20261201"
+      ],
       "usedFor": "「Math.PI で円周率を使う」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -57,7 +62,10 @@
       "contentId": "l1-discriminated-unions/t5-return-tagged/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-excess-property-checking"
       ],
       "usedFor": "「種類をそろえて新しいオブジェクトを返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -68,7 +76,8 @@
       "contentId": "l1-discriminated-unions/t6-boolean-tag/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-literal-types"
       ],
       "usedFor": "「true と false で見分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
