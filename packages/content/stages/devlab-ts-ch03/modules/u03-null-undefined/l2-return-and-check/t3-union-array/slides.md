@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-tsconfig-strictnullchecks, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-array-filter, SRC-mdn-js-array-join]
 id: 3-2-3
 title: 無いかもしれない要素の配列を書く
 takeaway: "ユニオン型をかっこで囲んで [] を付けると、要素ごとに候補の型を持つ配列になります。"
