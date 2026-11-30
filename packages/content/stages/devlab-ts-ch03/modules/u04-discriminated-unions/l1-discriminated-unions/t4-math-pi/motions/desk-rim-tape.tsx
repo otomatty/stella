@@ -67,7 +67,11 @@ export default function DeskRimTape({ beats }: MotionProps) {
   const diameterLabel = enter(2, 0.5);
   const unroll = progress(3, 0.2, 2.0);
   const unrollLabel = enter(3, 2.0);
-  const pieces = [0, 1, 2].map((i) => progress(4, 0.2 + 0.45 * i, 0.55 + 0.45 * i));
+  const pieces = ["1本", "2本", "3本"].map((label, i) => ({
+    label,
+    i,
+    amount: progress(4, 0.2 + 0.45 * i, 0.55 + 0.45 * i),
+  }));
   const rest = progress(4, 1.6, 1.9);
   const restLabel = enter(4, 1.9);
   const countLine = enter(4, 2.0);
@@ -175,8 +179,8 @@ export default function DeskRimTape({ beats }: MotionProps) {
       </g>
 
       {/* 直径と同じ長さの棒を3本。棒の間は白い4pxのすき間で区切ります。 */}
-      {pieces.map((amount, i) => (
-        <g key={i} opacity={amount > 0 ? 1 : 0}>
+      {pieces.map(({ label, i, amount }) => (
+        <g key={label} opacity={amount > 0 ? 1 : 0}>
           <rect
             x={lineStart + diameter * i + 2}
             y={pieceY}
@@ -193,7 +197,7 @@ export default function DeskRimTape({ beats }: MotionProps) {
             fill={blue}
             opacity={amount}
           >
-            {`${i + 1}本`}
+            {label}
           </text>
         </g>
       ))}

@@ -21,6 +21,7 @@ function fixture(
       setContent: vi.fn(async () => undefined),
       goto: vi.fn(async () => ({ ok: () => true })),
       waitForFunction: vi.fn(async () => undefined),
+      waitForLoadState: vi.fn(async () => undefined),
       url: vi.fn((): string => (login ? "https://example.com/login" : "https://example.com/page")),
       locator: (selector: string) => ({
         innerText: vi.fn(async () => text),
@@ -75,6 +76,7 @@ it("HTMLに無い引用をChromiumの描画後の本文で探す", async () => {
     expect.objectContaining({ timeout: 10_000, waitUntil: "domcontentloaded" }),
   );
   expect(f.dynamicContext.page.waitForFunction).toHaveBeenCalled();
+  expect(f.dynamicContext.page.waitForLoadState).not.toHaveBeenCalled();
   expect(f.staticContext.close).toHaveBeenCalledOnce();
   expect(f.dynamicContext.close).toHaveBeenCalledOnce();
   await f.reader.close();
@@ -111,6 +113,40 @@ it("通信が続いても DOM の読み込みと引用の出現までで確認�
     method: "browser",
   });
   expect(f.dynamicContext.page.waitForFunction).toHaveBeenCalledOnce();
+  await f.reader.close();
+});
+it("候補が空ならブラウザーで通信が落ち着くまで待つ", async () => {
+  const f = fixture("読み込み中", "描画後の本文", true);
+  expect(await f.reader.read("https://example.com/page", [])).toEqual({
+    text: "描画後の本文",
+    method: "browser",
+  });
+  expect(f.dynamicContext.page.waitForLoadState).toHaveBeenCalledWith("networkidle", {
+    timeout: 10_000,
+  });
+  expect(f.dynamicContext.page.waitForFunction).not.toHaveBeenCalled();
+  await f.reader.close();
+});
+it("候補が空で通信の待機が時間切れになっても本文を返す", async () => {
+  const f = fixture("読み込み中", "描画後の本文", true);
+  f.dynamicContext.page.waitForLoadState.mockRejectedValueOnce(new Error("networkidle timeout"));
+  expect(await f.reader.read("https://example.com/page", [])).toEqual({
+    text: "描画後の本文",
+    method: "browser",
+  });
+  await f.reader.close();
+});
+it("候補が空でも静的な本文を読めればページへ移動しない", async () => {
+  const f = fixture("静的な本文", "使わない");
+  expect(await f.reader.read("https://example.com/page", [])).toEqual({
+    text: "静的な本文",
+    method: "fetch",
+  });
+  expect(f.staticContext.page.goto).not.toHaveBeenCalled();
+  expect(f.dynamicContext.page.goto).not.toHaveBeenCalled();
+  expect(f.browser.newContext).toHaveBeenCalledOnce();
+  expect(f.staticContext.page.waitForLoadState).not.toHaveBeenCalled();
+  expect(f.dynamicContext.page.waitForLoadState).not.toHaveBeenCalled();
   await f.reader.close();
 });
 it.each(["http://localhost/private", "http://127.0.0.1/private", "file:///private"])(
