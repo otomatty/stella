@@ -14,6 +14,7 @@ import typescript from "highlight.js/lib/languages/typescript";
 import {
   addsCodeClassification,
   codeFrame,
+  codePartOffset,
   type CodeScene,
   type CodeSceneState,
   type CodeState,
@@ -52,7 +53,7 @@ interface CodeRenderData {
   timing: SceneHtmlInput["timing"];
   highlighted: string[][];
 }
-function runtime(data: CodeRenderData, frame: typeof codeFrame) {
+function runtime(data: CodeRenderData, frame: typeof codeFrame, partOffset: typeof codePartOffset) {
   const win = window as unknown as ScenePageWindow;
   const element = (id: string) => document.getElementById(id) as HTMLElement;
   const safe = (s: string) =>
@@ -74,7 +75,7 @@ function runtime(data: CodeRenderData, frame: typeof codeFrame) {
       .join("");
     if (f.part) {
       const line = element("code").children[f.part.line]?.querySelector(".source");
-      const start = f.lines[f.part.line].text.indexOf(f.part.text);
+      const start = partOffset(f.lines[f.part.line].text, f.part.text, f.part.nth);
       if (line && start >= 0) {
         const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
         let offset = 0;
@@ -501,6 +502,38 @@ function partNoteRuntime(notes: { start: number; html?: string }[], lesson?: boo
   const win = window as unknown as ScenePageWindow;
   const setTime = win.__setTime;
   const code = document.getElementById("code") as HTMLElement;
+  type Rect = Pick<DOMRect, "left" | "top" | "right" | "bottom">;
+  // 空白と消えている行は避ける対象にしない。強調で暗くした行の文字は含める。
+  const visibleCodeRects = (): Rect[] => {
+    const rects: Rect[] = [];
+    for (const line of code.querySelectorAll<HTMLElement>(".line")) {
+      if (Number(getComputedStyle(line).opacity) === 0) continue;
+      const source = line.querySelector(".source");
+      if (source) {
+        const walker = document.createTreeWalker(source, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode as Text;
+          for (const match of (node.textContent ?? "").matchAll(/\S+/gu)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            for (const rect of range.getClientRects())
+              if (rect.width > 0 && rect.height > 0) rects.push(rect);
+          }
+        }
+      }
+      for (const mark of line.querySelectorAll<HTMLElement>(".mark")) {
+        if (Number(getComputedStyle(mark).opacity) === 0) continue;
+        const rect = mark.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) rects.push(rect);
+      }
+    }
+    return rects;
+  };
+  const overlap = (a: Rect, b: Rect) => ({
+    width: Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)),
+    height: Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)),
+  });
   const fade = 0.3;
   for (const note of notes) if (note.html) win.__busyRanges.push([note.start, note.start + fade]);
   win.__setTime = async (time) => {
@@ -524,11 +557,75 @@ function partNoteRuntime(notes: { start: number; html?: string }[], lesson?: boo
     const left = Math.max(8, Math.min(code.clientWidth - width - 8, center - width / 2));
     const line = first.closest(".line");
     const next = line?.nextElementSibling?.querySelector(".source");
-    const above = Boolean(next?.textContent?.trim()) && a.top - bounds.top >= height + 17;
-    const top = above ? a.top - bounds.top - height - 10 : b.bottom - bounds.top + 10;
-    bubble.style.left = `${left}px`;
-    bubble.style.top = `${Math.max(7, Math.min(code.clientHeight - height - 7, top))}px`;
-    bubble.style.setProperty("--pointer", `${Math.max(10, Math.min(width - 10, center - left))}px`);
+    const preferAbove = Boolean(next?.textContent?.trim());
+    const rects = visibleCodeRects().map((rect) => ({
+      left: rect.left - bounds.left,
+      right: rect.right - bounds.left,
+      top: rect.top - bounds.top,
+      bottom: rect.bottom - bounds.top,
+    }));
+    const candidate = (above: boolean, left: number, top: number) => ({
+      above,
+      left,
+      top,
+      right: left + width,
+      bottom: top + height,
+    });
+    // 出入りの transform を当てる前の寸法で、上下の中央位置から試す。
+    const centered = [preferAbove, !preferAbove].map((above) =>
+      candidate(above, left, above ? a.top - bounds.top - height - 10 : b.bottom - bounds.top + 10),
+    );
+    const fits = (rect: Rect) =>
+      rect.left >= 0 &&
+      rect.top >= 0 &&
+      rect.right <= code.clientWidth &&
+      rect.bottom <= code.clientHeight;
+    const area = (rect: Rect) =>
+      rects.reduce((sum, other) => {
+        const { width, height } = overlap(rect, other);
+        return sum + width * height;
+      }, 0);
+    const clear = (rect: Rect) => fits(rect) && area(rect) === 0;
+    let chosen = centered.find(clear);
+    if (!chosen) {
+      const minLeft = Math.max(8, center - width + 10);
+      const maxLeft = Math.min(code.clientWidth - width - 8, center - 10);
+      // 重なりの面積が変わる文字の端を候補にすれば、空きも最小の重なりも探せる。
+      // ポインターは左右10pxを残した範囲で下線の中央へ向ける。
+      const shifted = centered.flatMap((rect) => {
+        if (minLeft > maxLeft) return [];
+        const edges = rects
+          .filter((other) => overlap(rect, other).height > 0)
+          .flatMap((other) => [other.left - width, other.right, other.left, other.right - width]);
+        const positions = [...new Set([left, minLeft, maxLeft, ...edges])]
+          .filter((x) => x >= minLeft && x <= maxLeft)
+          .sort((a, b) => Math.abs(a - left) - Math.abs(b - left));
+        return positions.map((x) => candidate(rect.above, x, rect.top));
+      });
+      chosen = shifted.find(clear);
+      if (!chosen) {
+        const candidates = [...centered, ...shifted];
+        const inside = candidates.filter(fits);
+        // 上下とも枠外になる場合だけ従来どおり枠内へ寄せ、寄せた位置で比較する。
+        const fallback = inside.length
+          ? inside
+          : candidates.map((rect) =>
+              candidate(
+                rect.above,
+                rect.left,
+                Math.max(7, Math.min(code.clientHeight - height - 7, rect.top)),
+              ),
+            );
+        chosen = fallback.reduce((best, rect) => (area(rect) < area(best) ? rect : best));
+      }
+    }
+    const above = chosen.above;
+    bubble.style.left = `${chosen.left}px`;
+    bubble.style.top = `${chosen.top}px`;
+    bubble.style.setProperty(
+      "--pointer",
+      `${Math.max(10, Math.min(width - 10, center - chosen.left))}px`,
+    );
     bubble.classList.toggle("below", !above);
     const progress = Math.max(0, Math.min(1, (time - note.start) / fade));
     bubble.style.opacity = String(1 - (1 - progress) ** 3);
@@ -536,6 +633,21 @@ function partNoteRuntime(notes: { start: number; html?: string }[], lesson?: boo
       ? `scale(${0.94 + 0.06 * (1 - (1 - progress) ** 3)})`
       : `translateY(${(above ? 3 : -3) * (1 - progress)}px)`;
     if (lesson) bubble.style.transformOrigin = "center";
+  };
+  const overflows = win.__overflows;
+  win.__overflows = () => {
+    const messages = overflows();
+    const bubble = code.querySelector<HTMLElement>(".part-note");
+    if (!bubble || Number(bubble.style.opacity) === 0) return messages;
+    const box = bubble.getBoundingClientRect();
+    if (
+      visibleCodeRects().some((rect) => {
+        const { width, height } = overlap(box, rect);
+        return width > 1 && height > 1;
+      })
+    )
+      messages.push(`コードの場面で吹き出しがコードの文字を隠しています: ${bubble.textContent}`);
+    return messages;
   };
 }
 
@@ -783,7 +895,7 @@ export function codeHtml(input: SceneHtmlInput): string {
   .number-line{width:100%;height:auto;flex-shrink:0;overflow:hidden;margin-bottom:32px}
   .value-box{display:flex;min-height:76px;border:3px solid #dddde2;border-radius:12px;overflow:hidden;flex-shrink:0}.value-box.active{border-color:#5749db}.name{display:flex;align-items:center;flex-shrink:0;padding:12px 16px;background:#eeeef2;font:400 28px 'JetBrains Mono',ui-monospace,monospace;white-space:nowrap}.value-content{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 16px}.value-content.stacked{flex-direction:column;align-items:flex-end;gap:4px}.value-content strong{display:inline-block;font-size:38px;white-space:nowrap;flex-shrink:0}.value-content small{font-size:22px;white-space:nowrap;flex-shrink:0}.answer{display:flex;align-items:center;flex-shrink:0}.calls-heading{font-size:28px;color:#5c5c66}.call-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:18px 12px;border-bottom:2px solid #dddde2;flex-shrink:0}.call-row code{font:400 28px 'JetBrains Mono',ui-monospace,monospace}.call-row strong{font-size:34px}.call-row small{grid-column:1/-1;text-align:right;font-size:22px;color:#5c5c66}
   #code,#code *,#panel,#panel *{font-variant-ligatures: none;font-feature-settings: "liga" 0, "calt" 0}
-  ${figureData ? figureCss : ""}</style><div id="content"><div id="code"></div><div id="panel" ${scene.panel ? "" : 'style="display:none"'}></div></div><script>(${runtime.toString()})(${JSON.stringify(data).replace(/</g, "\\u003c")},${codeFrame.toString()});${figureData ? `(${figureRuntime.toString()})(${JSON.stringify(figureData).replace(/</g, "\\u003c")});` : ""}</script></html>`;
+  ${figureData ? figureCss : ""}</style><div id="content"><div id="code"></div><div id="panel" ${scene.panel ? "" : 'style="display:none"'}></div></div><script>(${runtime.toString()})(${JSON.stringify(data).replace(/</g, "\\u003c")},${codeFrame.toString()},${codePartOffset.toString()});${figureData ? `(${figureRuntime.toString()})(${JSON.stringify(figureData).replace(/</g, "\\u003c")});` : ""}</script></html>`;
   const withOverlays = withCodeOverlays(html, input, scene);
   const withoutNumbers =
     input.schema === 2 && scene.beats.some((beat) => beat.part)

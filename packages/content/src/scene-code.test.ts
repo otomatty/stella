@@ -133,6 +133,67 @@ describe("コードの状態とコマ", () => {
   });
 });
 
+describe("下線を引く一致の番号", () => {
+  const sceneWith = (nth?: number): CodeScene => ({
+    kind: "code",
+    id: "part",
+    title: "プロパティ名と値",
+    show: true,
+    code: ["return { title: title, pages: pages };"],
+    beats: [{ say: "値を見ます。", part: { line: 0, text: "title", nth } }],
+  });
+
+  it.each([undefined, 1, 2])("nth=%s を受け付けてコマに残す", (nth) => {
+    const scene = sceneWith(nth);
+    expect(validateCodeScene({ ...scene }, "scene", 2)).toEqual([]);
+    const timing = sceneTimelines([scene], [[2]], undefined, 2)[0];
+    expect(codeFrame(scene, codeSceneState(scene), timing, timing.beats[0].end).part).toEqual(
+      scene.beats[0].part,
+    );
+  });
+
+  it.each([0, -1, 1.5, NaN, Infinity, "2", null])("不正な nth=%s を拒む", (nth) => {
+    const scene = {
+      ...sceneWith(),
+      beats: [{ say: "値を見ます。", part: { line: 0, text: "title", nth } }],
+    };
+    expect(validateCodeScene(scene, "scene", 2)).toContainEqual({
+      level: "error",
+      path: "scene.beats[0].part.nth",
+      message: "1以上の整数にしてください",
+    });
+  });
+
+  it("一致が足りないときは text の位置で指摘する", () => {
+    expect(validateCodeScene({ ...sceneWith(3) }, "scene", 2)).toContainEqual({
+      level: "error",
+      path: "scene.beats[0].part.text",
+      message: "行に3個目の一致がありません",
+    });
+  });
+
+  it("重なる一致は数えず、省略時の不一致は従来の文言で指摘する", () => {
+    const scene = sceneWith(2);
+    scene.beats[0].part = { line: 0, text: "aa", nth: 2 };
+    scene.code = ["aaaa"];
+    expect(validateCodeScene({ ...scene }, "scene", 2)).toEqual([]);
+    scene.code = ["aaa"];
+    expect(validateCodeScene({ ...scene }, "scene", 2)).toContainEqual(
+      expect.objectContaining({ message: "行に2個目の一致がありません" }),
+    );
+    scene.beats[0].part = { line: 0, text: "title" };
+    expect(validateCodeScene({ ...scene }, "scene", 2)).toContainEqual(
+      expect.objectContaining({ message: "行に存在する部分を指定してください" }),
+    );
+  });
+
+  it("nth だけの切り替えも動きとして扱う", () => {
+    const scene = sceneWith(1);
+    scene.beats.push({ say: "右の値を見ます。", part: { line: 0, text: "title", nth: 2 } });
+    expect(validateCodeScene({ ...scene }, "scene", 2)).toEqual([]);
+  });
+});
+
 const numberLine = (): CodeScene => ({
   kind: "code",
   id: "floor",

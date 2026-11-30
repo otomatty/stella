@@ -100,7 +100,7 @@ it("画面の札とコード・注記・値・数直線・横の図を検査す�
       beats: [
         {
           say: "確認します。",
-          part: { line: 0, text: "新版", note: "新版" },
+          part: { line: 0, text: "新版", note: "新版", nth: 2 },
           classify: { fixed: [{ line: 0, text: "新版" }] },
           set: { model: "新版" },
           calc: { on: "model", expr: "新版", result: "新版" },

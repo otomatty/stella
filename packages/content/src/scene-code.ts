@@ -14,7 +14,7 @@ type CodeClassification = Record<number, Record<number, CodeCategory>>;
 export interface CodeBeat extends NarratedBeat {
   type?: number[];
   focus?: number[];
-  part?: { line: number; text: string; note?: string };
+  part?: { line: number; text: string; note?: string; nth?: number };
   classify?: Partial<Record<CodeCategory, { line: number; text: string }[]>>;
   set?: Record<string, string>;
   calc?: { on: string; expr: string; result: string };
@@ -67,6 +67,17 @@ export interface CodeSceneState {
 }
 
 /** DOM の Range と同じ UTF-16 の位置で、左から重ならない一致を取る。 */
+export function codePartOffset(line: string, text: string, nth = 1): number {
+  if (!text || !Number.isInteger(nth) || nth < 1) return -1;
+  let offset = -text.length;
+  for (let i = 0; i < nth; i++) {
+    offset = line.indexOf(text, offset + text.length);
+    if (offset === -1) break;
+  }
+  return offset;
+}
+
+/** 一致した部分の文字ごとの位置を返す。 */
 function* matchingCodeOffsets(line: string, text: string) {
   for (
     let offset = line.indexOf(text);
@@ -383,6 +394,9 @@ export function validateCodeScene(
       else {
         line(b.part.line, `${p}.part.line`);
         text(b.part.text, `${p}.part.text`);
+        const nth = b.part.nth === undefined ? 1 : b.part.nth;
+        const validNth = typeof nth === "number" && Number.isInteger(nth) && nth >= 1;
+        if (!validNth) error(`${p}.part.nth`, "1以上の整数にしてください");
         const note = b.part.note;
         if (
           note !== undefined &&
@@ -392,12 +406,18 @@ export function validateCodeScene(
             Array.from(note).length > 8)
         )
           error(`${p}.part.note`, "空でない1行の文字列（8字以内）にしてください");
+        const source = code[Number(b.part.line)];
         if (
+          validNth &&
           typeof b.part.text === "string" &&
-          typeof code[Number(b.part.line)] === "string" &&
-          !(code[Number(b.part.line)] as string).includes(b.part.text)
+          b.part.text.length > 0 &&
+          typeof source === "string" &&
+          codePartOffset(source, b.part.text, nth) === -1
         )
-          error(`${p}.part.text`, "行に存在する部分を指定してください");
+          error(
+            `${p}.part.text`,
+            nth === 1 ? "行に存在する部分を指定してください" : `行に${nth}個目の一致がありません`,
+          );
       }
     }
     if (b.set !== undefined) {
