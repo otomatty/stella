@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch03/u01-type-alias-union@6",
-  "contentHash": "9154fc445c0783f592ff8e673d7f6a5c20308289442f5ad9a8db603acedf6bc9",
+  "contentHash": "800d8605cfbfbbfbdc6213ea7740c750fab22563f01b39273b28e5b126e9124d",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -69,19 +69,6 @@
         "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "「またはの右側で残った型を使う」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-union-types/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-values-types-variables-type-alias"
-      ],
-      "usedFor": "型をつなぐ・確かめる書き方の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

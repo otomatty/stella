@@ -17,7 +17,7 @@
  */
 
 import { Hono } from "hono";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 
 import { type PresetItemInput, validatePresetInput } from "@stella/shared/enrollment/preset";
 
@@ -30,6 +30,7 @@ import {
   requireAdmin,
   requireReturning,
 } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import type { Caller } from "../lib/authz.js";
 import type { Env } from "../env.js";
@@ -88,7 +89,7 @@ async function checkPresetStages(db: Db, stageIds: string[]): Promise<{ unpublis
   const rows = await db
     .select({ id: stages.id, status: stages.status })
     .from(stages)
-    .where(inArray(stages.id, stageIds));
+    .where(inIds(stages.id, stageIds));
   const found = new Map(rows.map((row) => [row.id, row.status]));
   if (stageIds.some((id) => !found.has(id))) {
     throw new ApiError("教材が見つかりません", 404);

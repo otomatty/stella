@@ -1,24 +1,9 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m5-workflows-and-agents@4",
-  "contentHash": "377c84098b071c2584d61689f742905c364429f5bb773781d1818f180dd0bc68",
+  "unitId": "claude-developer-foundations/m5-workflows-and-agents@5",
+  "contentHash": "bc2f317c7cbd95c260157e7f96417d90b9ced88bb09a747c6502a5bfa36ff483",
   "environmentRef": "node-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-who-decides/doc.md",
-      "sourceRefs": [
-        "SRC-anthropic-effective-agents-defs-20261031",
-        "SRC-anthropic-effective-agents-20261031",
-        "SRC-claude-managed-agents-20261118",
-        "SRC-claude-code-agent-sdk-overview-20261031",
-        "SRC-claude-developer-guide-v11-20261118",
-        "SRC-anthropic-multi-agent-research-20261126"
-      ],
-      "usedFor": "レッスン5-1のまとめ。手順を決めるのは誰か・単純な作りから始める・手順を前もって書けるか・監査が要るなら手順を固定するの説明と事例。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-who-decides/knowledge.md",
       "sourceRefs": [
@@ -35,19 +20,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l2-workflows/doc.md",
-      "sourceRefs": [
-        "SRC-anthropic-effective-agents-20261031",
-        "SRC-claude-docs-cost-intelligence-20261031",
-        "SRC-anthropic-effective-agents-defs-20261031",
-        "SRC-claude-developer-guide-v11-20261118"
-      ],
-      "usedFor": "レッスン5-2のまとめ。段に分けてつなぐ・入力で振り分ける・並べて同時に処理する・指揮役が仕事を配る・評価役に直させるの説明と事例。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l2-workflows/knowledge.md",
       "sourceRefs": [
         "SRC-anthropic-effective-agents-20261031",
@@ -56,23 +28,6 @@
       ],
       "usedFor": "レッスン5-2の知識問題。段に分けてつなぐ・入力で振り分ける・並べて同時に処理する・指揮役が仕事を配る・評価役に直させるを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l3-agent-sdk/doc.md",
-      "sourceRefs": [
-        "SRC-claude-code-agent-loop-20261031",
-        "SRC-claude-code-agent-loop-control-20261031",
-        "SRC-claude-code-agent-sdk-overview-20261031",
-        "SRC-claude-code-sdk-subagents-20261031",
-        "SRC-claude-code-sdk-subagents-create-20261031",
-        "SRC-claude-code-sdk-sessions-20261031",
-        "SRC-claude-sdk-hooks-20261118",
-        "SRC-claude-developer-guide-v11-20261118"
-      ],
-      "usedFor": "レッスン5-3のまとめ。エージェントのループ・サブエージェントに渡す・作業を再開するの説明と事例。",
-      "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
@@ -94,26 +49,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l4-runtime-and-limits/doc.md",
-      "sourceRefs": [
-        "SRC-claude-code-agent-loop-control-20261031",
-        "SRC-claude-code-agent-sdk-overview-20261031",
-        "SRC-claude-code-sdk-hosting-20261126",
-        "SRC-claude-managed-agents-20261118",
-        "SRC-claude-managed-agent-environment-20261126",
-        "SRC-claude-managed-agent-data-handling-20261126",
-        "SRC-claude-managed-agent-permission-policies-20261126",
-        "SRC-claude-managed-agent-migration-20261126",
-        "SRC-claude-managed-agent-budgets-20261126",
-        "SRC-claude-docs-server-tools-20261126",
-        "SRC-claude-docs-stop-reasons-20261031"
-      ],
-      "usedFor": "レッスン5-4のまとめ。止まる条件を決める・動かす場所を選ぶ・途中で返ってきた応答の説明と事例。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l4-runtime-and-limits/knowledge.md",
       "sourceRefs": [
         "SRC-claude-code-agent-loop-control-20261031",
@@ -125,22 +60,6 @@
       ],
       "usedFor": "レッスン5-4の知識問題。止まる条件を決める・動かす場所を選ぶ・途中で返ってきた応答を確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l5-guardrails/doc.md",
-      "sourceRefs": [
-        "SRC-claude-sdk-hooks-20261118",
-        "SRC-claude-sdk-hook-callbacks-20261126",
-        "SRC-claude-code-sdk-permission-rules-20261031",
-        "SRC-claude-code-hook-types-20261126",
-        "SRC-claude-code-sdk-permissions-20261031",
-        "SRC-claude-sdk-hook-failure-20261126",
-        "SRC-claude-sdk-settings-sources-20261126"
-      ],
-      "usedFor": "レッスン5-5のまとめ。必ず止めたい呼び出しはフックで止める・許可は順に判定される・フックが失敗したときの説明と事例。",
-      "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
@@ -160,28 +79,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l6-long-running-context/doc.md",
-      "sourceRefs": [
-        "SRC-claude-docs-context-windows-20261031",
-        "SRC-anthropic-context-engineering-20261031",
-        "SRC-claude-docs-compaction-20261031",
-        "SRC-claude-developer-guide-v11-20261118",
-        "SRC-claude-docs-context-editing-20261126",
-        "SRC-claude-docs-manage-tool-context-20261126",
-        "SRC-claude-code-sdk-subagents-20261031",
-        "SRC-claude-code-subagent-cost-20261126",
-        "SRC-anthropic-multi-agent-research-20261126",
-        "SRC-claude-code-best-practices-20261126",
-        "SRC-claude-code-sdk-sessions-20261031",
-        "SRC-claude-docs-memory-tool-20261126",
-        "SRC-claude-managed-agent-memory-20261126"
-      ],
-      "usedFor": "レッスン5-6のまとめ。効く情報だけを入れる・長い会話を縮める・古いツール結果を減らす・調べものを切り離す・新しく始める基準・セッションをまたいで覚えるの説明と事例。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l6-long-running-context/knowledge.md",
       "sourceRefs": [
         "SRC-claude-docs-context-windows-20261031",
@@ -197,27 +94,6 @@
       ],
       "usedFor": "レッスン5-6の知識問題。効く情報だけを入れる・長い会話を縮める・古いツール結果を減らす・調べものを切り離す・新しく始める基準・セッションをまたいで覚えるを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l7-agent-debugging/doc.md",
-      "sourceRefs": [
-        "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-result-troubleshooting-20261126",
-        "SRC-claude-docs-parallel-tool-use-20261126",
-        "SRC-claude-docs-manage-tool-context-20261126",
-        "SRC-claude-code-agent-loop-control-20261031",
-        "SRC-claude-docs-stop-reasons-20261031",
-        "SRC-claude-docs-server-tools-20261126",
-        "SRC-claude-docs-context-editing-20261126",
-        "SRC-claude-docs-compaction-20261031",
-        "SRC-claude-code-sdk-subagents-20261031",
-        "SRC-claude-docs-memory-tool-20261126",
-        "SRC-claude-code-sdk-sessions-20261031"
-      ],
-      "usedFor": "レッスン5-7のまとめ。トレースで原因を探す・終わらないループの説明と事例。",
-      "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },

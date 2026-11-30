@@ -5,6 +5,7 @@ import type { Db } from "../db/client.js";
 import { enrollments, lessons, profiles, sections, stages } from "../db/schema.js";
 import { ApiError, type Caller, STAFF_ROLES } from "./authz.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "./enrollment-bulk.js";
+import { inIds } from "./sql-in.js";
 
 function lessonStageQuery(db: Db) {
   return db
@@ -73,7 +74,7 @@ export async function readableUserIds(db: Db, lessonId: string, userIds: readonl
     const rows = await db
       .select({ id: profiles.id })
       .from(profiles)
-      .where(and(inArray(profiles.id, ids), readable));
+      .where(and(inIds(profiles.id, ids), readable));
     for (const { id } of rows) result.add(id);
   }
   return result;

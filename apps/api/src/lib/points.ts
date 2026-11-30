@@ -20,6 +20,7 @@ import {
 import { and, desc, eq, gte, isNotNull, isNull, lt, ne, or } from "drizzle-orm";
 
 import type { Db } from "../db/client.js";
+import { monitorD1Binds } from "../db/monitor-d1-binds.js";
 import {
   enrollments,
   pointAccounts,
@@ -133,12 +134,13 @@ async function loadPrecedingStreak(db: Db, userId: string, before: string): Prom
 }
 
 async function writeAwards(
-  binding: D1Database,
+  d1: D1Database,
   userId: string,
   today: string,
   now: number,
   awards: PointAward[],
 ): Promise<PointAward[]> {
+  const binding = monitorD1Binds(d1);
   const createAccount = binding
     .prepare(
       `INSERT INTO point_accounts (user_id, started_on, created_at, updated_at)

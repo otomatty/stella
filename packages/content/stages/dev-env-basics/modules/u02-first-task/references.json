@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dev-env-basics/u02-first-task@15",
-  "contentHash": "bbb8c442b0ccfbcc02e9b5387c904ede26dc313f0623c1aeec2630102170ace3",
+  "unitId": "dev-env-basics/u02-first-task@16",
+  "contentHash": "d72aa41b65047a81c2e099c69d365f185d5764305877b7d80eca7849a180dd74",
   "environmentRef": "static-web-02@1",
   "uses": [
-    {
-      "contentId": "l1-first-task/doc.md",
-      "sourceRefs": ["SRC-mdn-html-20261005", "SRC-dev-env-editor-20261107"],
-      "usedFor": "HTML の見出しの編集・保存・ブラウザーでの表示の説明と教材独自の設問。STELLA の操作案内は拡張の実装に基づく。 draft: 講師が参照元の節と本文の対応を確認する。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-first-task/knowledge.md",
       "sourceRefs": ["SRC-mdn-html-20261005", "SRC-dev-env-editor-20261107"],

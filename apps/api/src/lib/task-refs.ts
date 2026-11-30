@@ -1,7 +1,7 @@
 import { RETIRED_STAGES } from "@stella/shared/curriculum/retired-stages";
 import type { TaskRefSummary } from "@stella/shared/tasks/problem-steps";
 import { lockKindOfLessonType } from "@stella/shared/tasks/step-lock";
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import type { Db } from "../db/client.js";
 import {
@@ -14,6 +14,7 @@ import {
   tasks,
 } from "../db/schema.js";
 import { type Caller, isStaffRole } from "./authz.js";
+import { inIds } from "./sql-in.js";
 
 const refSections = alias(sections, "ref_sections");
 const retiredStageKeys = new Set(
@@ -100,7 +101,7 @@ export async function loadTaskRefs(
             lessonProgress,
             and(eq(lessonProgress.lessonId, lessons.id), eq(lessonProgress.userId, caller.id)),
           )
-          .where(inArray(sections.stageId, stageIds))
+          .where(inIds(sections.stageId, stageIds))
           .orderBy(asc(sections.stageId), asc(sections.order), asc(lessons.order), asc(lessons.id));
 
   const byTask = new Map<string, Map<string, TaskRefSummary[]>>();

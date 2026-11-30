@@ -1,23 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch01/u02-type-annotation@11",
-  "contentHash": "caabb0bad298e6ebd3af78d9a02878a28890ceb9118901c8982daf4b32a0fe95",
+  "contentHash": "11d7f1cc89851ad77b005bd94b56fb786742cc78221015aedd12c823c64a6058",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-type-annotation/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-type-annotation",
-        "SRC-mdn-js-comparison-20261119",
-        "SRC-typescriptbook-values-types-variables-boolean",
-        "SRC-typescriptbook-values-types-variables-string",
-        "SRC-typescriptbook-values-types-variables-number"
-      ],
-      "usedFor": "型注釈、比較の結果、数値の表示、文字列の扱いの背景。説明、例、問題ごとのヒントは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-type-annotation/t1-param-types/slides.md",
       "sourceRefs": [

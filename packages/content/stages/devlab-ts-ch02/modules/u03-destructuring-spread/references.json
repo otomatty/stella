@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u03-destructuring-spread@5",
-  "contentHash": "dfa64a7f8e0c1adc115a7641542a34943653e230d903fd5a51f6d9bfa39d3c7b",
+  "contentHash": "15e8e25baecb327db637befd09974dcda39d6112ce5c5429340287bce1fefaeb",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -44,18 +44,6 @@
         "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"
       ],
       "usedFor": "「取り出すときに名前を付け替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-destructuring-spread/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
-        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
-      ],
-      "usedFor": "分割代入、スプレッド構文と上書きの順番、分割代入引数、変数名の付け替えの背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

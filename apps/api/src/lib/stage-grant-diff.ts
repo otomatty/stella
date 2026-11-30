@@ -1,18 +1,18 @@
 /**
  * Extra ステージの割り当てを差分で書く。
  *
- * 追加・削除・免除の id は 1 文に並べると D1 の 100 バインドを超える。
- * 何を書くかは純関数で決め、SQL は `rowsPerInsert` で測った行数に分ける。
- * 測るのは実行しないダミーの Drizzle で、実際の文は呼び出し元の db で組む。
+ * 何を書くかは純関数で決める。INSERT は `rowsPerInsert` で測った行数に分け、
+ * DELETE は `inIds` で ID を 1 バインドにまとめる。
  */
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 import type { Db } from "../db/client.js";
 import { stageGrants, stageUnlocks } from "../db/schema.js";
-import { chunk, rowsPerInsert } from "./enrollment-bulk.js";
+import { chunk, D1_MAX_BOUND_PARAMS, rowsPerInsert } from "./enrollment-bulk.js";
 import { isAssignableStageGrantProfile, type StageGrantParse } from "./stage-grant-learners.js";
+import { inIds } from "./sql-in.js";
 
 export interface StageGrantDiff {
   add: string[];
@@ -205,20 +205,20 @@ function insertGrants(db: Db, rows: GrantInsert[]) {
   return db.insert(stageGrants).values(rows).onConflictDoNothing();
 }
 
-function deleteGrants(db: Db, stageId: string, profileIds: string[]) {
+function deleteGrants(db: Db, stageId: string, profileIds: readonly string[]) {
   return db
     .delete(stageGrants)
-    .where(and(eq(stageGrants.stageId, stageId), inArray(stageGrants.profileId, profileIds)));
+    .where(and(eq(stageGrants.stageId, stageId), inIds(stageGrants.profileId, profileIds)));
 }
 
-function deleteStaffUnlocks(db: Db, stageId: string, userIds: string[]) {
+function deleteStaffUnlocks(db: Db, stageId: string, userIds: readonly string[]) {
   return db
     .delete(stageUnlocks)
     .where(
       and(
         eq(stageUnlocks.stageId, stageId),
         eq(stageUnlocks.via, "staff"),
-        inArray(stageUnlocks.userId, userIds),
+        inIds(stageUnlocks.userId, userIds),
       ),
     );
 }
@@ -247,18 +247,11 @@ export interface StageGrantWriteInput {
 }
 
 export function grantRowsByStageStatements(db: Db, stageIds: readonly string[]) {
-  if (stageIds.length === 0) return [];
-  const size = stageIdListChunkSize((database, ids) =>
-    database
-      .select({ stageId: stageGrants.stageId, profileId: stageGrants.profileId })
-      .from(stageGrants)
-      .where(inArray(stageGrants.stageId, ids)),
-  );
-  return chunk([...stageIds], size).map((part) =>
+  return chunk([...stageIds], D1_MAX_BOUND_PARAMS).map((part) =>
     db
       .select({ stageId: stageGrants.stageId, profileId: stageGrants.profileId })
       .from(stageGrants)
-      .where(inArray(stageGrants.stageId, part)),
+      .where(inIds(stageGrants.stageId, part)),
   );
 }
 
@@ -267,10 +260,7 @@ export function planStageGrantWriteStatements(db: Db, input: StageGrantWriteInpu
   const unlockedAt = input.unlockedAt ?? new Date();
   const statements = [];
   if (input.removeProfileIds.length > 0) {
-    const size = rowsPerInsert((count) => deleteGrants(measured, input.stageId, sampleIds(count)));
-    for (const part of chunk([...input.removeProfileIds], size)) {
-      statements.push(deleteGrants(db, input.stageId, part));
-    }
+    statements.push(deleteGrants(db, input.stageId, input.removeProfileIds));
   }
   if (input.grantRows.length > 0) {
     const size = rowsPerInsert((count) =>
@@ -290,12 +280,7 @@ export function planStageGrantWriteStatements(db: Db, input: StageGrantWriteInpu
     for (const part of chunk(rows, size)) statements.push(insertGrants(db, part));
   }
   if (input.deleteStaffUserIds.length > 0) {
-    const size = rowsPerInsert((count) =>
-      deleteStaffUnlocks(measured, input.stageId, sampleIds(count)),
-    );
-    for (const part of chunk([...input.deleteStaffUserIds], size)) {
-      statements.push(deleteStaffUnlocks(db, input.stageId, part));
-    }
+    statements.push(deleteStaffUnlocks(db, input.stageId, input.deleteStaffUserIds));
   }
   if (input.exemptUserIds.length > 0) {
     const size = rowsPerInsert((count) =>

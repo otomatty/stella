@@ -1,28 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m1-model-basics@5",
-  "contentHash": "705c96354f4bddd9fd667d9c747837af206b57825b3810411f97818d1db05717",
+  "contentHash": "941cba8b484efee021139c3361f4aff6e6a1ee67e494147e4c448ee98699689e",
   "environmentRef": "node-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-tokens-and-context/doc.md",
-      "sourceRefs": [
-        "SRC-claude-docs-context-windows-20261031",
-        "SRC-claude-docs-context-overflow-20261031",
-        "SRC-claude-docs-temperature-20261126",
-        "SRC-claude-docs-sampling-removal-20261126",
-        "SRC-claude-docs-eval-reliability-20261126",
-        "SRC-claude-docs-model-serving-20261126",
-        "SRC-claude-docs-structured-outputs-20261031",
-        "SRC-claude-academy-next-token-prediction-20261129",
-        "SRC-claude-academy-temperature-20261129",
-        "SRC-claude-academy-prompt-evaluation-20261129"
-      ],
-      "usedFor": "レッスン1-1の2トピック（枠に収める・同じ入力でも出力は変わる）の読み物。1-1-3は注文の問い合わせの撮影例と予測・サンプリングに合わせました。k回すべて成功した割合、temperatureとAPIの版、構造化出力の説明は既存の出典に基づきます。場面 ask・three-replies は、新しいチャット3つに同じ注文の問い合わせを送った2026-11-29の撮影（shots/claude/order-chat-{1,2,3}.pngと-text.png）と次トークン予測の比較方法を使います。why はトークン化・予測・サンプリングの繰り返し、setting は temperature と Claude 4.7 以降の既定値1.0の制約、check は複数の結果を条件で採点する方法、quiz・answer は1回の成功で判断しないことと設定の制約に基づく教材独自の問題です。図の候補・トークンの区切り・棒の長さは説明用で、内部の確率や生成過程の測定値ではありません。採点条件は教材で設け、「2文で書く」は元の依頼の指示、「おわびを入れる」は確認時に加えた条件です。おわびは3回中2回、2文は3回中0回で、撮影した3件だけの結果です。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-tokens-and-context/knowledge.md",
       "sourceRefs": [
@@ -60,20 +41,6 @@
         "SRC-claude-docs-eval-reliability-20261126"
       ],
       "usedFor": "場面 ask・three-replies は、新しいチャット3つに同じ注文の問い合わせを送った2026-11-29の撮影（shots/claude/order-chat-{1,2,3}.pngと-text.png）と次トークン予測の比較方法を使います。why はトークン化・予測・サンプリングの繰り返し、setting は temperature と Claude 4.7 以降の既定値1.0の制約、check は複数の結果を条件で採点する方法、quiz・answer は1回の成功で判断しないことと設定の制約に基づく教材独自の問題です。図の候補・トークンの区切り・棒の長さは説明用で、内部の確率や生成過程の測定値ではありません。採点条件は教材で設け、「2文で書く」は元の依頼の指示、「おわびを入れる」は確認時に加えた条件です。おわびは3回中2回、2文は3回中0回で、撮影した3件だけの結果です。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-models-and-sdk/doc.md",
-      "sourceRefs": [
-        "SRC-claude-docs-ts-sdk-20261031",
-        "SRC-claude-docs-api-key-20261031",
-        "SRC-claude-docs-model-ids-20261031",
-        "SRC-claude-docs-messages-system-20261031",
-        "SRC-claude-code-memory-20261031"
-      ],
-      "usedFor": "レッスン1-2の3トピック（モデルを ID で指す・SDK で呼ぶ・API キーをコードに書かない）の読み物",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

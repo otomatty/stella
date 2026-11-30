@@ -55,8 +55,8 @@
     "SRC-claude-code-agent-loop-control-20261031"
   ],
   "refs": [
-    "m5-workflows-and-agents/l4-runtime-and-limits",
-    "m5-workflows-and-agents/l7-agent-debugging"
+    "5-4-1",
+    "5-7-1"
   ],
   "estimatedMinutes": 60,
   "protected": [

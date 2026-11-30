@@ -57,6 +57,7 @@ import {
 } from "../db/schema.js";
 import { loadActiveStaffIds } from "./authz.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "./enrollment-bulk.js";
+import { inIds } from "./sql-in.js";
 
 /** 同じ課題の同じ版で、続けて失敗した回数の下限。 */
 export const LOCAL_FAILURE_STREAK = 5;
@@ -211,7 +212,7 @@ async function sentIds(db: Db, ids: string[]): Promise<Set<string>> {
     const rows = await db
       .select({ id: notifications.id })
       .from(notifications)
-      .where(and(eq(notifications.type, "learner_stumble"), inArray(notifications.id, part)));
+      .where(and(eq(notifications.type, "learner_stumble"), inIds(notifications.id, part)));
     for (const row of rows) sent.add(row.id);
   }
   return sent;
@@ -517,7 +518,7 @@ async function notifyReviewEscalations(
       .where(
         and(
           applied,
-          inArray(
+          inIds(
             submissions.studentId,
             part.map((p) => p.learnerId),
           ),
@@ -540,7 +541,7 @@ async function notifyReviewEscalations(
               applied,
               eq(aiReviews.outcome, "confirmed"),
               sql`coalesce(${aiReviews.proposedVerdict}, 'pass') = 'pass'`,
-              inArray(
+              inIds(
                 submissions.studentId,
                 part.map((p) => p.learnerId),
               ),
@@ -567,7 +568,7 @@ async function notifyReviewEscalations(
           .from(submissions)
           .where(
             and(
-              inArray(
+              inIds(
                 submissions.studentId,
                 part.map((p) => p.learnerId),
               ),

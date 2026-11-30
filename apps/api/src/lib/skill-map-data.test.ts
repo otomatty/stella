@@ -374,13 +374,13 @@ describe("クリア判定 (loadClearedStageIds / loadClearedStageIdsByUser)", ()
     expect(queries).toHaveLength(2);
     const enrollment = queries.find((query) => query.sql.includes('"enrollments"'));
     const certificate = queries.find((query) => query.sql.includes('"certificates"'));
-    expect(enrollment?.sql).toContain('"user_id" in (?, ?)');
+    expect(enrollment?.sql).toContain('"user_id" in (select value from json_each(?))');
     expect(enrollment?.sql).toContain('"status" = ?');
-    expect(enrollment?.params).toEqual(["user-a", "user-b", "completed"]);
-    expect(certificate?.sql).toContain('"user_id" in (?, ?)');
+    const userIds = JSON.stringify(["user-a", "user-b"]);
+    expect(enrollment?.params).toEqual([userIds, "completed"]);
+    expect(certificate?.sql).toContain('"user_id" in (select value from json_each(?))');
     expect(certificate?.sql).toContain('"revoked" = ?');
-    expect(certificate?.params?.slice(0, 2)).toEqual(["user-a", "user-b"]);
-    expect(certificate?.params).toHaveLength(3);
+    expect(certificate?.params).toEqual([userIds, 0]);
   });
 
   it("1 人のクリア判定はまとめて引く関数と同じ SQL になる", async () => {
@@ -431,7 +431,7 @@ describe("クリア判定 (loadClearedStageIds / loadClearedStageIdsByUser)", ()
 /**
  * クリア判定の SELECT に、束縛した受講者ごとの行を返す。
  * D1 の `raw()` は select の列順 (user_id, stage_id) の配列。
- * 末尾のバインドは status / revoked なので、受講者 id はそれより前。
+ * 最初のバインドに受講者 id の JSON 配列が入る。
  */
 function clearedRowsDb(): { db: Db; all: () => RecordedQuery[] } {
   const queries: RecordedQuery[] = [];
@@ -449,7 +449,8 @@ function clearedRowsDb(): { db: Db; all: () => RecordedQuery[] } {
         first: async () => null,
         raw: async () => {
           const kind = sql.includes('"certificates"') ? "certified" : "enrolled";
-          return entry.params.slice(0, -1).map((userId) => [userId, `${kind}-${String(userId)}`]);
+          const userIds = JSON.parse(String(entry.params[0])) as string[];
+          return userIds.map((userId) => [userId, `${kind}-${userId}`]);
         },
       };
       return stmt;

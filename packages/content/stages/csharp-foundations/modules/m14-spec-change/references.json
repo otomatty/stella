@@ -1,25 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m14-spec-change@3",
-  "contentHash": "5189be193a31614b999974f4690233456fcc19ab3cf9722d5568f102f2f26aee",
+  "contentHash": "73dfd0f7b28823045847eaf66fa21187001e48af4832c241bced5507db55311b",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-spec-change/doc.md",
-      "sourceRefs": [
-        "SRC-mslearn-csharp-if-20261104",
-        "SRC-mslearn-csharp-methods-20261106",
-        "SRC-mslearn-csharp-comparison-20261106",
-        "SRC-mslearn-csharp-boolean-20261106",
-        "SRC-mslearn-csharp-arithmetic-20261106",
-        "SRC-mslearn-console-writeline-20261104",
-        "SRC-mslearn-gregorian-leap-year-20261109"
-      ],
-      "usedFor": "変更する行と残す行の整理、既存ケースの再実行、商品区分ごとの上限関数、簡略うるう年と暦を区別して期待値を決める説明",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-spec-change/knowledge.md",
       "sourceRefs": [

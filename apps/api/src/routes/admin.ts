@@ -44,6 +44,7 @@ import {
   loadAdminUserOverview,
   loadAdminUserProfiles,
 } from "../lib/admin-users.js";
+import { inIds } from "../lib/sql-in.js";
 import { auditLogInsert, clientIp, recordAudit } from "../lib/audit.js";
 import { googleAvatarUrl, inviteUser } from "../lib/auth-users.js";
 import {
@@ -194,7 +195,7 @@ adminRoute.post("/api/admin/users/invite", async (c) => {
     const existingRows = await db
       .select({ email: profiles.email })
       .from(profiles)
-      .where(inArray(profiles.email, emails));
+      .where(inIds(profiles.email, emails));
     const existingEmails = new Set(existingRows.map((r) => r.email));
 
     const results: InviteResult[] = [];
@@ -349,7 +350,7 @@ adminRoute.post("/api/admin/users/delete", async (c) => {
       db.delete(notifications).where(sql`instr(payload, ${userId}) > 0`),
       db.delete(notifications).where(
         and(
-          inArray(notifications.type, COMMENT_NOTIFICATION_TYPES),
+          inArray(notifications.type, [...COMMENT_NOTIFICATION_TYPES]),
           sql`case when json_valid(${notifications.payload}) then
             json_extract(${notifications.payload}, '$.thread_id') in ${authoredComments}
             or json_extract(${notifications.payload}, '$.comment_id') in ${authoredComments}

@@ -72,7 +72,7 @@ function escapeHtml(text: string): string {
 const codeIcon = '<path d="M6 4.5 2.5 8 6 11.5m4-7L13.5 8 10 11.5"/>';
 const lessonKinds = {
   text: {
-    label: "まとめ",
+    label: "読み物",
     icon: '<path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3M5.5 7h5m-5 2.5h5m-5 2.5h5"/>',
   },
   slides: {
