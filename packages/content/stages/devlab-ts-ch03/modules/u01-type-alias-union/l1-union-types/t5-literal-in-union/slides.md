@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union, SRC-mdn-js-strict-equality, SRC-mdn-js-number-tofixed, SRC-typescriptbook-values-types-variables-string]
 id: 1-1-5
 title: 決まった値と比べて分ける
 takeaway: "特定の値を === で確かめて返すと、そのあとは残りの候補として扱えます。"
