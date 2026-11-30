@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@16",
-  "contentHash": "232573e694771f927ca221a3c68c0d309d22524ed06edc766691ef582f3c89bd",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@17",
+  "contentHash": "a80c8205e4eeb87d21adc371e6b011677d570d397528e67aaa51f32f17e68b6e",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -86,7 +86,12 @@
     },
     {
       "contentId": "l1-type-annotation/t7-length/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-string-length-20261130",
+        "SRC-mdn-js-errors-not-a-function-20261130",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
       "usedFor": "「文字数を調べる」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
