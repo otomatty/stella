@@ -18,16 +18,34 @@ import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
 import type { RunResult } from "../../../shared/src/tasks/run-result.js";
 import { parseGitMutant, type TaskSeed } from "../../src/task-content.js";
 import { runTask } from "../../../../apps/vscode/src/runner/run-task.js";
+import type { DependencyPool } from "./task-check-pool.js";
 
 export const BUN_RESOURCES_DIR = fileURLToPath(
   new URL("../../../../apps/vscode/resources/tools/bun/", import.meta.url),
 );
 let toolStorage: string | undefined;
 
+/** 一時的な使用中は待ち、消せなくても検査の結果は変えない。 */
+export async function removeTemporary(path: string, remove = rm): Promise<void> {
+  try {
+    await remove(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  } catch (error) {
+    const code =
+      typeof error === "object" && error !== null && "code" in error ? error.code : "UNKNOWN";
+    console.warn(`一時フォルダーを消せませんでした (検査の結果には影響しない): ${path} (${code})`);
+  }
+}
+
 function sharedToolsForCheck() {
   if (!toolStorage) {
     const dir = mkdtempSync(join(tmpdir(), "stella-content-tools-"));
-    process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
+    process.once("exit", () => {
+      try {
+        rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      } catch {
+        // 終了時の片付けで検査の結果を変えない。
+      }
+    });
     toolStorage = dir;
   }
   return { storageDir: toolStorage, bunResourcesDir: BUN_RESOURCES_DIR };
@@ -56,6 +74,8 @@ function withSolution(task: TaskSeed, distributed: Record<string, string>) {
 export interface RunCheckOptions {
   env?: NodeJS.ProcessEnv;
   run?: (manifest: TaskManifest, files: Record<string, string>) => Promise<RunResult>;
+  /** 手元の検査だけで依存を使い回す。run を渡したときは使わない。 */
+  deps?: Pick<DependencyPool, "populate">;
 }
 
 /**
@@ -137,17 +157,21 @@ async function runFiles(
     }
     const env = isGit ? gitCheckEnv(options.env ?? process.env) : options.env;
     if (isGit) await prepareGit(task, learning, root, env as NodeJS.ProcessEnv, mutant);
-    return await runTask({
-      root,
+    const context = {
       manifest: task.bundle.manifest,
-      manifestSha256: "",
       ...(task.bundle.manifest.toolchain === 2 && task.bundle.manifest.checks.format
         ? { sharedTools: sharedToolsForCheck() }
         : {}),
       ...(env ? { env } : {}),
+    };
+    await options.deps?.populate(root, files, context);
+    return await runTask({
+      root,
+      manifestSha256: "",
+      ...context,
     });
   } finally {
-    await rm(temporary, { recursive: true, force: true });
+    await removeTemporary(temporary);
   }
 }
 
