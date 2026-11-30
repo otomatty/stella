@@ -1,14 +1,17 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u03-null-undefined@6",
-  "contentHash": "5d8d507136419be9c7c86ce3be53aa90cb12ad163609877cdea31b94bf8b3713",
+  "unitId": "devlab-ts-ch03/u03-null-undefined@8",
+  "contentHash": "50803bd42983ba60f2663eeed161a47eef529af1a82edc2b737b651ebff980b3",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-optional-chaining/t1-optional-chaining/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-chaining",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-mdn-js-string-length-20261130",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
       "usedFor": "「無いかもしれない値のプロパティを読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -19,7 +22,9 @@
       "contentId": "l1-optional-chaining/t2-null/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-undefined-vs-null",
-        "SRC-typescriptbook-values-types-variables-object-optional-chaining"
+        "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "「null で値が無いことを表す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -30,7 +35,12 @@
       "contentId": "l1-optional-chaining/t3-optional-method/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-chaining",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-mdn-js-string-touppercase-20261130",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-optional-chaining-20261130",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
       "usedFor": "「値があるときだけメソッドを呼ぶ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -39,7 +49,12 @@
     },
     {
       "contentId": "l1-optional-chaining/t4-optional-index/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-optional-chaining"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-mdn-js-string-charat-20261130",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
       "usedFor": "「無いかもしれない文字列の添字を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -49,7 +64,9 @@
       "contentId": "l1-optional-chaining/t5-nested-optional/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-chaining",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptlang-handbook-everyday-types-20261130"
       ],
       "usedFor": "「入れ子のプロパティを ?. でたどる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -60,7 +77,11 @@
       "contentId": "l2-return-and-check/t1-return-null/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-undefined-vs-null",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-string-indexof-20261130",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-mdn-js-string-charat-20261130"
       ],
       "usedFor": "「見つからないときは null を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",

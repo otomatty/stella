@@ -1,0 +1,315 @@
+{
+  "schema": 2,
+  "summary": [
+    "棚の呼び名を、縦棒でつないで型にします。",
+    "引数の型を Shelf にすると、候補だけを受け取ります。",
+    "候補に無い雑誌を渡すと、エラーになります。"
+  ],
+  "brief": {
+    "goal": "type Shelf = \"絵本\" | \"図鑑\" | \"小説\"; を引数の型に使い、候補に無い文字列を渡すとエラーになることを説明できる。",
+    "stuck": "引数を string にすると、図書室に無い雑誌のような呼び名も渡せてしまう。文字列のうち決まった値だけを受け取る書き方が分からない。",
+    "points": ["リテラル型のユニオンを引数に使うと、候補にある文字列だけを受け取れます。"],
+    "leaveOut": [
+      "戻り値をリテラル型のユニオンにする書き方（2-1-2）",
+      "string の値を候補と比べて絞り込む書き方（2-1-3）",
+      "as const と typeof による型の作り方",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "any-string",
+      "kind": "code",
+      "role": "example",
+      "title": "どんな文字列も渡せる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "In addition to the general types string and number, we can refer to specific strings and numbers in type positions."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 棚の呼び名を受け取り、案内の文を作る",
+        "const shelfSign = (shelf: string): string =>",
+        "  `${shelf}はこちら`;",
+        "// 図書室にある棚と、無い棚を渡す",
+        "console.log(shelfSign(\"図鑑\"));",
+        "console.log(shelfSign(\"雑誌\"));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfSign(\"図鑑\")",
+            "result": "\"図鑑はこちら\""
+          },
+          {
+            "call": "shelfSign(\"雑誌\")",
+            "result": "\"雑誌はこちら\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "町の図書室で、棚の案内の文を作ります。",
+          "part": {
+            "line": 2,
+            "text": "`${shelf}はこちら`",
+            "note": "案内の文"
+          }
+        },
+        {
+          "say": "shelfSign は、棚の呼び名を文字列で受け取ります。",
+          "speech": "シェルフサインは、棚の呼び名を文字列で受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "shelf: string"
+          }
+        },
+        {
+          "say": "図鑑を渡すと、図鑑はこちらという文を返します。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "shelfSign(\"図鑑\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "雑誌を渡しても、エラーにはなりません。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "shelfSign(\"雑誌\")"
+          },
+          "row": [1]
+        },
+        {
+          "say": "でも、この図書室に雑誌の棚はありません。",
+          "part": {
+            "line": 5,
+            "text": "\"雑誌\"",
+            "note": "棚が無い"
+          }
+        },
+        {
+          "say": "string なら、どんな文字列でも渡せてしまいます。",
+          "speech": "ストリングなら、どんな文字列でも渡せてしまいます。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "棚の呼び名を型にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        }
+      ],
+      "code": [
+        "// 図書室にある棚の呼び名を並べる",
+        "type Shelf = \"絵本\" | \"図鑑\" | \"小説\";",
+        "// 候補の棚だけで案内を作る",
+        "const shelfSign = (shelf: Shelf): string =>",
+        "  `${shelf}はこちら`;"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "図書室にある三つの棚の呼び名を、型に書きます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "\"絵本\" | \"図鑑\" | \"小説\""
+          }
+        },
+        {
+          "say": "絵本という文字列だけを表す、リテラル型です。",
+          "part": {
+            "line": 1,
+            "text": "\"絵本\"",
+            "note": "リテラル型"
+          }
+        },
+        {
+          "say": "三つのリテラル型を、縦棒でつないだユニオン型です。",
+          "part": {
+            "line": 1,
+            "text": "|",
+            "note": "いずれか"
+          }
+        },
+        {
+          "say": "この型に、Shelf という名前を付けます。",
+          "speech": "この型に、シェルフという名前を付けます。",
+          "part": {
+            "line": 1,
+            "text": "Shelf"
+          }
+        },
+        {
+          "say": "引数の型を、string から Shelf に変えます。",
+          "speech": "引数の型を、ストリングからシェルフに変えます。",
+          "type": [2, 3, 4],
+          "part": {
+            "line": 3,
+            "text": "shelf: Shelf"
+          }
+        },
+        {
+          "say": "引数には、三つの候補のどれかだけが入ります。",
+          "part": {
+            "line": 3,
+            "text": "Shelf",
+            "note": "三つのどれか"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-slot",
+      "kind": "motion",
+      "role": "explain",
+      "title": "候補と同じ文字列だけ通す",
+      "motion": "local:shelf-sign-slot",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "But by combining literals into unions, you can express a much more useful concept - for example, functions that only accept a certain set of known values:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "shelfSign の口には、Shelf の三つの候補が掛かっています。",
+          "speech": "シェルフサインの口には、シェルフの三つの候補が掛かっています。"
+        },
+        {
+          "say": "図鑑のカードは、候補の図鑑と同じ文字列です。"
+        },
+        {
+          "say": "口へ入り、図鑑はこちらという案内が出ます。"
+        },
+        {
+          "say": "雑誌のカードは、どの候補とも一致しません。"
+        },
+        {
+          "say": "候補に無い文字列は、口の前で止められます。"
+        }
+      ]
+    },
+    {
+      "id": "magazine-error",
+      "kind": "code",
+      "role": "note",
+      "title": "雑誌はエラーになる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "Argument of type '\"centre\"' is not assignable to parameter of type '\"left\" | \"right\" | \"center\"'."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        }
+      ],
+      "code": [
+        "// 図書室にある棚の呼び名を並べる",
+        "type Shelf = \"絵本\" | \"図鑑\" | \"小説\";",
+        "// 候補の棚だけで案内を作る",
+        "const shelfSign = (shelf: Shelf): string =>",
+        "  `${shelf}はこちら`;",
+        "// 候補にある棚と、無い棚を渡す",
+        "console.log(shelfSign(\"図鑑\"));",
+        "console.log(shelfSign(\"雑誌\"));",
+        "",
+        "// TypeScript のエラー（8 行目）",
+        "// Argument of type '\"雑誌\"' is not assignable",
+        "// to parameter of type 'Shelf'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "候補にある図鑑は、そのまま渡せます。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "\"図鑑\""
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "雑誌を渡すと、実行前にエラーになります。",
+          "type": [7, 9, 10, 11],
+          "part": {
+            "line": 7,
+            "text": "\"雑誌\""
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "雑誌の文字列は、Shelf 型の引数に渡せない、というエラーです。",
+          "speech": "雑誌の文字列は、シェルフがたの引数に渡せない、というエラーです。",
+          "focus": [10, 11]
+        },
+        {
+          "say": "文字列でも、Shelf の候補に無いものは渡せません。",
+          "speech": "文字列でも、シェルフの候補に無いものは渡せません。",
+          "part": {
+            "line": 3,
+            "text": "shelf: Shelf"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "e177ae37fa1b2b2a2e8b96670b7f50ee29bd14856a1b695d3a20155f0fb97278"
+  }
+}

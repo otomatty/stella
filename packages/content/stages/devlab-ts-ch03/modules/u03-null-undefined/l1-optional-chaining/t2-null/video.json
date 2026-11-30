@@ -1,0 +1,290 @@
+{
+  "schema": 2,
+  "summary": [
+    "null は、値が無いことを表す値です。",
+    "文字列の型に、縦棒で null を加えます。",
+    "null でも、length を読まずに止めます。"
+  ],
+  "brief": {
+    "goal": "string | null と書いた題名にも bookTitle?.length ?? 0 を使えることを説明できる。",
+    "stuck": "string だけの型には null を入れられない。null の題名にも ?. が使えるのかが分からない。",
+    "points": ["null を型の候補に含めると、値が無いことを null で表せます。"],
+    "leaveOut": [
+      "null と undefined のどちらを使うべきかの議論",
+      "typeof null",
+      "=== null での確認（3-2-2）",
+      "メソッドへの ?.（次の動画 3-1-3）",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "string-only",
+      "kind": "code",
+      "role": "example",
+      "title": "文字列だけの型に入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "undefinedは「値が代入されていないため、値がない」、nullは「代入すべき値が存在しないため、値がない」という微妙な違いです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "Type 'null' is not assignable to type 'Date'."
+        }
+      ],
+      "code": [
+        "// 題名を取り消した蔵書を記録する",
+        "let catalogTitle: string = \"海の本\";",
+        "// 題名が無いことを null で記録する",
+        "catalogTitle = null;",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// Type 'null' is not assignable to type 'string'."
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "町の図書室で、海の本の題名を記録しています。",
+          "speech": "町の図書室で、うみのほんの題名を記録しています。",
+          "part": {
+            "line": 1,
+            "text": "\"海の本\""
+          }
+        },
+        {
+          "say": "取り消した題名には、null を書き込みます。",
+          "speech": "取り消した題名には、ヌルを書き込みます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "null"
+          }
+        },
+        {
+          "say": "null は、値が無いことを表す値です。",
+          "speech": "ヌルは、値が無いことを表す値です。",
+          "term": {
+            "text": "null",
+            "note": "値が無いことを表す値"
+          }
+        },
+        {
+          "say": "string だけの型に入れると、エラーになります。",
+          "speech": "ストリングだけの型に入れると、エラーになります。",
+          "type": [5, 6],
+          "part": {
+            "line": 1,
+            "text": "string"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "null は string に入れられない、というエラーです。",
+          "speech": "ヌルはストリングに入れられない、というエラーです。",
+          "part": {
+            "line": 6,
+            "text": "'null' is not assignable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "add-null",
+      "kind": "code",
+      "role": "syntax",
+      "title": "型に null を加える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "一方、nullはプログラマーが意図的に使わない限り発生しません。"
+        }
+      ],
+      "code": [
+        "// 題名を取り消した蔵書を記録する",
+        "let catalogTitle: string | null = \"海の本\";",
+        "// 題名が無いことを null で記録する",
+        "catalogTitle = null;"
+      ],
+      "show": [0, 2, 3],
+      "beats": [
+        {
+          "say": "変数の型に、縦棒で null を加えます。",
+          "speech": "変数の型に、縦棒でヌルを加えます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "string | null"
+          }
+        },
+        {
+          "say": "題名の文字列か null の、どちらかが入ります。",
+          "speech": "題名の文字列かヌルの、どちらかが入ります。",
+          "part": {
+            "line": 1,
+            "text": "| null"
+          }
+        },
+        {
+          "say": "取り消した題名に、null を入れられます。",
+          "speech": "取り消した題名に、ヌルを入れられます。",
+          "part": {
+            "line": 3,
+            "text": "null"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "null-reader",
+      "kind": "motion",
+      "role": "explain",
+      "title": "null でも読み取りを止める",
+      "motion": "local:null-title-reader",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "undefinedは「値が代入されていないため、値がない」、nullは「代入すべき値が存在しないため、値がない」という微妙な違いです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "取り消した記録には、無いと決めた null が入ります。",
+          "speech": "取り消した記録には、無いと決めたヌルが入ります。"
+        },
+        {
+          "say": "入力途中の記録は、まだ undefined のままです。",
+          "speech": "入力途中の記録は、まだアンディファインドのままです。"
+        },
+        {
+          "say": "null の記録を、文字数の読み取り機に通します。",
+          "speech": "ヌルの記録を、文字数の読み取り機に通します。"
+        },
+        {
+          "say": "null でも、length を読まずに止めます。",
+          "speech": "ヌルでも、レングスを読まずに止めます。"
+        },
+        {
+          "say": "疑問符二つの記号で、代わりの 0 を使えます。",
+          "speech": "疑問符二つの記号で、代わりのゼロを使えます。"
+        }
+      ]
+    },
+    {
+      "id": "null-label",
+      "kind": "code",
+      "role": "apply",
+      "title": "null の題名を札にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "code": [
+        "// 題名か null を受け取る",
+        "function titleLabel(bookTitle: string | null): string {",
+        "  // 題名があるときだけ文字数を読む",
+        "  const width = bookTitle?.length ?? 0;",
+        "  return `題名 ${width} 文字`;",
+        "}",
+        "console.log(titleLabel(null), titleLabel(\"海の本\"));"
+      ],
+      "show": [0, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "titleLabel(null)",
+            "result": "題名 0 文字"
+          },
+          {
+            "call": "titleLabel(\"海の本\")",
+            "result": "題名 3 文字"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "引数の型も、文字列か null にします。",
+          "speech": "引数の型も、文字列かヌルにします。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "string | null"
+          }
+        },
+        {
+          "say": "読み取りの書き方は、undefined のときと同じです。",
+          "speech": "読み取りの書き方は、アンディファインドのときと同じです。",
+          "part": {
+            "line": 3,
+            "text": "bookTitle?.length ?? 0"
+          }
+        },
+        {
+          "say": "null を渡すと、題名 0 文字を返します。",
+          "speech": "ヌルを渡すと、題名ゼロ文字を返します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "titleLabel(null)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "海の本を渡すと、題名 3 文字を返します。",
+          "speech": "うみのほんを渡すと、題名三文字を返します。",
+          "part": {
+            "line": 6,
+            "text": "titleLabel(\"海の本\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "9b8b6b113e6926b6b57e10625dd1effc44f177d0175ea005742138ffba83a4cc"
+  }
+}
