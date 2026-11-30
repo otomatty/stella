@@ -1,0 +1,250 @@
+{
+  "schema": 2,
+  "summary": [
+    "円周率は、周りが直径の何倍かを表す数です。",
+    "直径に円周率を掛けて、周りの長さを求めます。",
+    "円周率の値は、かっこを付けずにそのまま読みます。"
+  ],
+  "brief": {
+    "goal": "丸い閲覧机の半径から 2 * Math.PI * radius で周囲の長さを求められる。",
+    "stuck": "円周率の値を自分で書くのか、どこから読むのかが分からない。半径から周りの長さを求める式も思い出せない。",
+    "points": ["Math.PI は円周率を表す数値で、丸い机の周囲は 2 * Math.PI * 半径で求められます。"],
+    "leaveOut": [
+      "円の面積の式",
+      "toFixed などの丸め方",
+      "Math のほかのプロパティやメソッド",
+      "図形の型と switch を組み合わせた関数（課題の解答）"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "desk-tape",
+      "kind": "motion",
+      "role": "example",
+      "title": "机の縁を伸ばして測る",
+      "motion": "local:desk-rim-tape",
+      "sources": [
+        {
+          "ref": "SRC-wikipedia-ja-diameter",
+          "quote": "長さとして直径は半径 (radius) の二倍に等しい。"
+        },
+        {
+          "ref": "SRC-wikipedia-ja-pi",
+          "quote": "円周の直径に対する比率は円の大きさに依らず一定であり、それは 3 より少し大きい"
+        },
+        {
+          "ref": "SRC-mdn-js-math-pi",
+          "quote": "Math.PI は静的データプロパティで、円周と直径の比率、およそ 3.14159 を表します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室で、丸い閲覧机の縁にテープを貼ります。"
+        },
+        {
+          "say": "机の半径は、0.6メートルです。",
+          "speech": "机の半径は、れいてんろくメートルです。"
+        },
+        {
+          "say": "直径は半径の2倍なので、1.2メートルです。",
+          "speech": "直径は半径の二倍なので、いってんにメートルです。"
+        },
+        {
+          "say": "縁を一周するテープを、まっすぐに伸ばします。"
+        },
+        {
+          "say": "直径の長さで区切ると、3本と少しになります。",
+          "speech": "直径の長さで区切ると、さんぼんと少しになります。"
+        },
+        {
+          "say": "周りの長さが直径の何倍かを表す数を、円周率と呼びます。",
+          "term": {
+            "text": "円周率",
+            "ruby": "えんしゅうりつ",
+            "note": "円周と直径の比"
+          }
+        },
+        {
+          "say": "円周率は、およそ 3.14159 です。",
+          "speech": "円周率は、およそ、さんてんいちよんいちごーきゅうです。"
+        }
+      ]
+    },
+    {
+      "id": "rim-meters",
+      "kind": "code",
+      "role": "syntax",
+      "title": "Math.PI で周りを求める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-math-pi",
+          "quote": "Math.PI は静的データプロパティで、円周と直径の比率、およそ 3.14159 を表します。"
+        },
+        {
+          "ref": "SRC-mdn-js-math-pi",
+          "quote": "次の関数は Math.PI を使用して、指定された半径を持つ円の円周を計算します。"
+        },
+        {
+          "ref": "SRC-wikipedia-ja-diameter",
+          "quote": "長さとして直径は半径 (radius) の二倍に等しい。"
+        }
+      ],
+      "code": [
+        "// 閲覧机の半径をメートルで用意する",
+        "const radius = 0.6;",
+        "// 円周率を読む",
+        "console.log(Math.PI);",
+        "// 直径に円周率を掛けて、周りの長さを求める",
+        "const rimMeters = 2 * Math.PI * radius;",
+        "console.log(rimMeters);"
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["radius", "Math.PI", "rimMeters"]
+      },
+      "beats": [
+        {
+          "say": "半径の 0.6 を、radius に入れます。",
+          "speech": "半径のれいてんろくを、レイディアスに入れます。",
+          "type": [0, 1],
+          "set": {
+            "radius": "0.6"
+          }
+        },
+        {
+          "say": "円周率は、Math.PI で読めます。",
+          "speech": "円周率は、マスパイで読めます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "Math.PI",
+            "note": "円周率"
+          },
+          "set": {
+            "Math.PI": "3.14159…"
+          }
+        },
+        {
+          "say": "Math.PI は、自分で書かなくても用意されている数値です。",
+          "speech": "マスパイは、自分で書かなくても用意されている数値です。",
+          "part": {
+            "line": 3,
+            "text": "Math.PI"
+          }
+        },
+        {
+          "say": "2 と Math.PI と radius を掛けます。",
+          "speech": "にと、マスパイと、レイディアスを掛けます。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "2 * Math.PI * radius"
+          }
+        },
+        {
+          "say": "半径を2倍した直径に、円周率を掛ける計算です。",
+          "speech": "半径を二倍した直径に、円周率を掛ける計算です。",
+          "part": {
+            "line": 5,
+            "text": "2 * Math.PI * radius",
+            "note": "直径×円周率"
+          }
+        },
+        {
+          "say": "周りの長さは、およそ 3.77 メートルです。",
+          "speech": "周りの長さは、およそ、さんてんななななメートルです。",
+          "type": [6],
+          "calc": {
+            "on": "rimMeters",
+            "expr": "2 * Math.PI * 0.6",
+            "result": "およそ 3.77"
+          }
+        }
+      ]
+    },
+    {
+      "id": "not-callable",
+      "kind": "code",
+      "role": "note",
+      "title": "かっこを付けるとエラー",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-math-pi",
+          "quote": "Math.PI は静的データプロパティで、円周と直径の比率、およそ 3.14159 を表します。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-basics-20261201",
+          "quote": "Running that last sample with TypeScript will give us an error message before we run the code in the first place."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-basics-20261201",
+          "quote": "This expression is not callable."
+        }
+      ],
+      "code": [
+        "// 閲覧机の半径をメートルで用意する",
+        "const radius = 0.6;",
+        "// 円周率を、関数のように呼ぼうとする",
+        "const rimMeters = 2 * Math.PI() * radius;",
+        "// 円周率を、値としてそのまま読む",
+        "const rimMeters = 2 * Math.PI * radius;",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// This expression is not callable."
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "Math.PI の後ろに、かっこを付けてみます。",
+          "speech": "マスパイの後ろに、かっこを付けてみます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "Math.PI()"
+          }
+        },
+        {
+          "say": "呼び出せない式だ、というエラーになります。",
+          "type": [7, 8],
+          "part": {
+            "line": 8,
+            "text": "not callable"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "Math.PI は数値なので、関数のようには呼べません。",
+          "speech": "マスパイは数値なので、関数のようには呼べません。",
+          "part": {
+            "line": 3,
+            "text": "Math.PI()"
+          }
+        },
+        {
+          "say": "かっこを外して、値としてそのまま読みます。",
+          "clear": [2, 3, 7, 8],
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "Math.PI"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "6f30084c47a611e3b94cb6b77b0587601c35f0752388f2060e479775fbab8bd5"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "schema": 2,
+  "summary": [
+    "null と undefined の場合を、先に return します。",
+    "if のあとの shelfCode は、文字列です。",
+    "値がある側を先に確かめる書き方もあります。"
+  ],
+  "brief": {
+    "goal": "string | null | undefined の棚コードで、shelfCode === null || shelfCode === undefined の場合を先に return し、残った値を文字列として toUpperCase で扱える。",
+    "stuck": "null だけを除いても undefined が残り、文字列の操作でエラーになる。二種類の不在を両方除く書き方が分からない。",
+    "points": [
+      "null と undefined の場合を先に return すると、そのあとは値がある型として扱えます。"
+    ],
+    "leaveOut": [
+      "== null で両方を一度に確かめる書き方",
+      "?. と ?? での書き方",
+      "空文字列の扱い",
+      "typeof null",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "null-only",
+      "kind": "code",
+      "role": "example",
+      "title": "null だけを先に返すと",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "With strictNullChecks on, when a value is null or undefined, you will need to test for those values before using methods or properties on that value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "'obj.last' is possibly 'undefined'."
+        },
+        {
+          "ref": "SRC-mdn-js-string-touppercase",
+          "quote": "toUpperCase() は String 値のメソッドで、呼び出す文字列の値を（文字列でない場合、文字列に変換して）大文字に変換して返します。"
+        }
+      ],
+      "code": [
+        "// 棚コードを表示用に整える",
+        "function shelfCodeNotice(shelfCode: string | null | undefined): string {",
+        "  // null だけを先に返す",
+        "  if (shelfCode === null) {",
+        "    return \"コードなし\";",
+        "  }",
+        "  // 大文字にして返す",
+        "  return shelfCode.toUpperCase();",
+        "}",
+        "",
+        "// TypeScript のエラー（8 行目）",
+        "// 'shelfCode' is possibly 'undefined'."
+      ],
+      "show": [0, 1, 8],
+      "beats": [
+        {
+          "say": "町の図書室で、棚コードの表示を整えます。",
+          "focus": [0, 1]
+        },
+        {
+          "say": "shelfCode は、文字列か null か undefined です。",
+          "speech": "シェルフコードは、文字列かヌルかアンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "string | null | undefined"
+          }
+        },
+        {
+          "say": "null の場合は、先に返します。",
+          "speech": "ヌルの場合は、先に返します。",
+          "type": [2, 3, 4, 5],
+          "part": {
+            "line": 3,
+            "text": "shelfCode === null"
+          }
+        },
+        {
+          "say": "そのまま toUpperCase を呼ぶと、エラーになります。",
+          "speech": "そのままトゥーアッパーケースを呼ぶと、エラーになります。",
+          "type": [6, 7, 10, 11],
+          "part": {
+            "line": 7,
+            "text": "toUpperCase()"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "undefined かもしれない、というエラーです。",
+          "speech": "アンディファインドかもしれない、というエラーです。",
+          "part": {
+            "line": 11,
+            "text": "'undefined'",
+            "note": "まだ残る"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-code-desk",
+      "kind": "motion",
+      "role": "explain",
+      "title": "二種類の札を先に返す",
+      "motion": "local:shelf-code-desk",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "undefinedは「値が代入されていないため、値がない」、nullは「代入すべき値が存在しないため、値がない」という微妙な違いです。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "With strictNullChecks on, when a value is null or undefined, you will need to test for those values before using methods or properties on that value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚札を一枚ずつ、確認の窓口へ通します。"
+        },
+        {
+          "say": "null は、登録しないと決めた札です。",
+          "speech": "ヌルは、登録しないと決めた札です。"
+        },
+        {
+          "say": "undefined は、まだ値を入れていない札です。",
+          "speech": "アンディファインドは、まだ値を入れていない札です。"
+        },
+        {
+          "say": "null だけを調べると、undefined が先へ進みます。",
+          "speech": "ヌルだけを調べると、アンディファインドが先へ進みます。"
+        },
+        {
+          "say": "確認に、undefined の場合を加えます。",
+          "speech": "確認に、アンディファインドの場合を加えます。"
+        },
+        {
+          "say": "null と undefined は、ここで返ります。",
+          "speech": "ヌルとアンディファインドは、ここで返ります。"
+        },
+        {
+          "say": "先へ進むのは、文字列の e-2 だけです。",
+          "speech": "先へ進むのは、文字列のイーハイフンツーだけです。"
+        }
+      ]
+    },
+    {
+      "id": "both-checks",
+      "kind": "code",
+      "role": "syntax",
+      "title": "両方を確かめて返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-touppercase",
+          "quote": "toUpperCase() は String 値のメソッドで、呼び出す文字列の値を（文字列でない場合、文字列に変換して）大文字に変換して返します。"
+        }
+      ],
+      "code": [
+        "// 棚コードを表示用に整える",
+        "function shelfCodeNotice(shelfCode: string | null | undefined): string {",
+        "  // 二種類の不在を、ここで返す",
+        "  if (shelfCode === null || shelfCode === undefined) {",
+        "    return \"コードなし\";",
+        "  }",
+        "  // ここまで来る棚コードは文字列",
+        "  return shelfCode.toUpperCase();",
+        "}"
+      ],
+      "show": [0, 1, 8],
+      "beats": [
+        {
+          "say": "最初の if で、null か undefined かを調べます。",
+          "speech": "最初のイフで、ヌルかアンディファインドかを調べます。",
+          "type": [2, 3, 5],
+          "part": {
+            "line": 3,
+            "text": "shelfCode === null || shelfCode === undefined"
+          }
+        },
+        {
+          "say": "縦棒を二つ続けた記号は、またはという意味です。",
+          "part": {
+            "line": 3,
+            "text": "||",
+            "note": "または"
+          }
+        },
+        {
+          "say": "どちらかに当てはまれば、ここで return します。",
+          "speech": "どちらかに当てはまれば、ここでリターンします。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "return",
+            "note": "ここで終わる"
+          }
+        },
+        {
+          "say": "if のあとの shelfCode は、文字列です。",
+          "speech": "イフのあとのシェルフコードは、文字列です。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "shelfCode",
+            "note": "string"
+          }
+        },
+        {
+          "say": "toUpperCase で、大文字にして返します。",
+          "speech": "トゥーアッパーケースで、大文字にして返します。",
+          "part": {
+            "line": 7,
+            "text": "toUpperCase()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "present-side",
+      "kind": "code",
+      "role": "apply",
+      "title": "値がある側を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "With strictNullChecks on, when a value is null or undefined, you will need to test for those values before using methods or properties on that value."
+        },
+        {
+          "ref": "SRC-mdn-js-string-touppercase",
+          "quote": "toUpperCase() は String 値のメソッドで、呼び出す文字列の値を（文字列でない場合、文字列に変換して）大文字に変換して返します。"
+        }
+      ],
+      "code": [
+        "// 棚コードを表示用に整える",
+        "function shelfCodeNotice(shelfCode: string | null | undefined): string {",
+        "  // 値がある場合を先に確かめる",
+        "  if (shelfCode !== null && shelfCode !== undefined) {",
+        "    return shelfCode.toUpperCase();",
+        "  }",
+        "  return \"コードなし\";",
+        "}",
+        "console.log(shelfCodeNotice(undefined), shelfCodeNotice(\"e-2\"));"
+      ],
+      "show": [0, 1, 7],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfCodeNotice(undefined)",
+            "result": "\"コードなし\""
+          },
+          {
+            "call": "shelfCodeNotice(\"e-2\")",
+            "result": "\"E-2\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "値がある側を、先に確かめる書き方もあります。",
+          "type": [2, 3, 5],
+          "part": {
+            "line": 3,
+            "text": "shelfCode !== null && shelfCode !== undefined"
+          }
+        },
+        {
+          "say": "アンパサンドを二つ続けた記号は、かつという意味です。",
+          "part": {
+            "line": 3,
+            "text": "&&",
+            "note": "かつ"
+          }
+        },
+        {
+          "say": "null でも undefined でもなければ、大文字にして返します。",
+          "speech": "ヌルでもアンディファインドでもなければ、大文字にして返します。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "shelfCode.toUpperCase()"
+          }
+        },
+        {
+          "say": "それ以外は、コードなしを返します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "\"コードなし\""
+          }
+        },
+        {
+          "say": "undefined と e-2 を、一回ずつ渡して呼び出します。",
+          "speech": "アンディファインドとイーハイフンツーを、一回ずつ渡して呼び出します。",
+          "type": [8],
+          "focus": [8]
+        },
+        {
+          "say": "undefined を渡すと、コードなしが返ります。",
+          "speech": "アンディファインドを渡すと、コードなしが返ります。",
+          "part": {
+            "line": 8,
+            "text": "shelfCodeNotice(undefined)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "e-2 を渡すと、大文字の E-2 が返ります。",
+          "speech": "イーハイフンツーを渡すと、大文字のイーハイフンツーが返ります。",
+          "part": {
+            "line": 8,
+            "text": "shelfCodeNotice(\"e-2\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2b2d744a497f20af5d38adb9d19cb9b53a0ca6f9713ab7d3d67b28fb01c47fac"
+  }
+}
