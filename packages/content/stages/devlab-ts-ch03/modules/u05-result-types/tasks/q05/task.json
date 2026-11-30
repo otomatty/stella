@@ -17,87 +17,108 @@
   "problems": [
     {
       "id": "q05-01-success",
-      "title": "value を持つ成功の Result を作る"
+      "title": "value を持つ成功の Result を作る",
+      "after": "5-1-1"
     },
     {
       "id": "q05-02-failure",
-      "title": "error を持つ失敗の Result を作る"
+      "title": "error を持つ失敗の Result を作る",
+      "after": "5-1-1"
     },
     {
       "id": "q05-03-is-ok",
-      "title": "成功なら true"
+      "title": "成功なら true",
+      "after": "5-1-2"
     },
     {
       "id": "q05-04-value-or",
-      "title": "成功なら value、失敗なら fallback を返す"
+      "title": "成功なら value、失敗なら fallback を返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-05-error-or",
-      "title": "失敗なら error、成功なら fallback を返す"
+      "title": "失敗なら error、成功なら fallback を返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-06-safe-divide",
-      "title": "a ÷ b を返す"
+      "title": "a ÷ b を返す",
+      "after": "5-1-3"
     },
     {
       "id": "q05-07-safe-sqrt",
-      "title": "平方根を返す"
+      "title": "平方根を返す",
+      "after": "5-1-3"
     },
     {
       "id": "q05-08-parse-age",
-      "title": "文字列を年齢にする"
+      "title": "文字列を年齢にする",
+      "after": "5-1-3"
     },
     {
       "id": "q05-09-double-result",
-      "title": "成功なら value を2倍にした成功、失敗ならそのまま返す"
+      "title": "成功なら value を2倍にした成功、失敗ならそのまま返す",
+      "after": "5-1-4"
     },
     {
       "id": "q05-10-add-results",
-      "title": "両方成功なら value を足した成功"
+      "title": "両方成功なら value を足した成功",
+      "after": "5-1-4"
     },
     {
       "id": "q05-11-count-ok",
-      "title": "成功の数を返す"
+      "title": "成功の数を返す",
+      "after": "5-1-4"
     },
     {
       "id": "q05-12-first-error",
-      "title": "最初に見つかった失敗の error を返す"
+      "title": "最初に見つかった失敗の error を返す",
+      "after": "5-1-4"
     },
     {
       "id": "q05-13-sum-ok",
-      "title": "成功の value だけを合計する"
+      "title": "成功の value だけを合計する",
+      "after": "5-1-4"
     },
     {
       "id": "q05-14-result-text",
-      "title": "成功なら「成功: 3」、失敗なら「失敗: エラーの文」を返す"
+      "title": "成功なら「成功: 3」、失敗なら「失敗: エラーの文」を返す",
+      "after": "5-1-4"
     },
     {
       "id": "q05-15-validate-price",
-      "title": "価格を確かめる"
+      "title": "価格を確かめる",
+      "after": "5-1-4"
     },
     {
       "id": "q05-16-parse-percent",
-      "title": "「50%」の形の文字列を数値 50 にする"
+      "title": "「50%」の形の文字列を数値 50 にする",
+      "after": "5-1-4"
     },
     {
       "id": "q05-17-at-least",
-      "title": "成功で value が min 未満なら「<min>未満です」の失敗にする"
+      "title": "成功で value が min 未満なら「<min>未満です」の失敗にする",
+      "after": "5-1-5"
     },
     {
       "id": "q05-18-all-ok",
-      "title": "すべて成功なら true"
+      "title": "すべて成功なら true",
+      "after": "5-1-5"
     },
     {
       "id": "q05-19-combine-all",
-      "title": "すべて成功なら value の合計の成功"
+      "title": "すべて成功なら value の合計の成功",
+      "after": "5-1-5"
     },
     {
       "id": "q05-20-or-else",
-      "title": "first が成功なら first、失敗なら second を返す"
+      "title": "first が成功なら first、失敗なら second を返す",
+      "after": "5-1-5"
     },
     {
       "id": "q05-result",
-      "title": "成功と失敗を表す型（応用問題）"
+      "title": "成功と失敗を表す型（応用問題）",
+      "after": "5-1-5"
     }
   ],
   "submit": {

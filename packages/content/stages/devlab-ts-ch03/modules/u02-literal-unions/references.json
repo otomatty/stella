@@ -1,9 +1,67 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u02-literal-unions@4",
-  "contentHash": "7bb864b7c9e517b20fbfa442f2e86636f85e342eebaa7b90f595ebda6f20d0eb",
+  "unitId": "devlab-ts-ch03/u02-literal-unions@5",
+  "contentHash": "035caa599209569659b54b219335591211ecae3f554608f4812ca82b3eddcc4a",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-literal-unions/t1-literal-union/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "「決まった文字列だけを受け取る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-literal-unions/t2-return-literal/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "「候補の中から返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-literal-unions/t3-parse-literal/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "「文字列を候補に絞り込む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-literal-unions/doc.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "候補を型にする書き方の背景。説明、例は教材用に作成。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-literal-unions/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "候補を型にする書き方を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",
