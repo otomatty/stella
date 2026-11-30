@@ -1229,7 +1229,7 @@
       "ref": "SRC-mdn-js-typeof",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
       "quoteHash": "de3872f1371472a2cf6881db2975409aec1802c64017cc17b4c285d36ed80a34",
-      "checkedAt": "2026-11-30T08:26:25.623Z",
+      "checkedAt": "2026-11-30T20:10:10.677Z",
       "method": "browser",
       "result": "found"
     },
@@ -1301,7 +1301,7 @@
       "ref": "SRC-typescriptbook-functions-function-parameters",
       "url": "https://typescriptbook.jp/reference/functions/function-parameters",
       "quoteHash": "5dc1f55a5f13911fb5cfcdc6bf32aadc32fba9d3913faf7689e33edd23f3b9bf",
-      "checkedAt": "2026-11-30T11:03:14.558Z",
+      "checkedAt": "2026-11-30T20:10:13.809Z",
       "method": "browser",
       "result": "found"
     },
@@ -2490,6 +2490,142 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-property-accessors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
+      "quoteHash": "d4a5384e5e568eba348b2a384c3f841503aaffc5b8356ad771a9c14205e2a29a",
+      "checkedAt": "2026-11-30T20:10:13.523Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeof",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
+      "quoteHash": "59147fa0a1ba048e90bf5540594a5fcaf6834386545f60463328c6175b76fb53",
+      "checkedAt": "2026-11-30T20:10:10.677Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+      "url": "https://typescriptbook.jp/tips/generates-type-from-object-key",
+      "quoteHash": "3cc659bea98cd3184005d6efc6979720714e35a9c958b3923672f23a584e79cb",
+      "checkedAt": "2026-11-30T20:10:12.290Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+      "url": "https://typescriptbook.jp/tips/generates-type-from-object-key",
+      "quoteHash": "c09893b0dc05cb966d6a86b7faa682e557ca9d360969c2a8bbaf38d4ad4fe488",
+      "checkedAt": "2026-11-30T20:10:12.291Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-tips-generates-type-of-element-from-array",
+      "url": "https://typescriptbook.jp/tips/generates-type-of-element-from-array",
+      "quoteHash": "7687dce183fc7753d29ecd33c80851166313c600556889cc7c390a2441fbad78",
+      "checkedAt": "2026-11-30T20:07:22.592Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+      "url": "https://typescriptbook.jp/reference/type-reuse/indexed-access-types",
+      "quoteHash": "03b319b2bef854ad57830cc4179759c24fac2292b5a848772fd32f0749a4aaec",
+      "checkedAt": "2026-11-30T20:07:21.278Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+      "url": "https://typescriptbook.jp/reference/type-reuse/indexed-access-types",
+      "quoteHash": "188d280c2059d68fb885d8f311c2d2a26b0c4fb24e67861a693ec2728e1884f0",
+      "checkedAt": "2026-11-30T20:07:21.278Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+      "url": "https://typescriptbook.jp/reference/type-reuse/indexed-access-types",
+      "quoteHash": "729401602bbe381123841246374a272f5d7d4f366bdfa4a6cf77742fa0b3307b",
+      "checkedAt": "2026-11-30T20:07:21.278Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+      "url": "https://typescriptbook.jp/reference/type-reuse/indexed-access-types",
+      "quoteHash": "7412f3e2f1811bfefe38c66f02e544f321190e2cdd2619068d5d8013253ff0cb",
+      "checkedAt": "2026-11-30T20:07:21.278Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+      "url": "https://typescriptbook.jp/reference/type-reuse/indexed-access-types",
+      "quoteHash": "cf823ae34dd34ed51713ed4db38b89017ecc01bb76aa85211e857e308bd36649",
+      "checkedAt": "2026-11-30T20:07:21.278Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+      "url": "https://typescriptbook.jp/reference/type-reuse/indexed-access-types",
+      "quoteHash": "d2a2668407e1d205d27212702fb35c5ca3cac9d73b03aa4b8e3d4e3ca9d8bee1",
+      "checkedAt": "2026-11-30T20:07:21.278Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+      "url": "https://typescriptbook.jp/reference/type-reuse/keyof-type-operator",
+      "quoteHash": "7f1b879b18c52bdf56684701714e5163cdd83c96ba5c77a8941b34e5c9ee46be",
+      "checkedAt": "2026-11-30T20:10:12.309Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+      "url": "https://typescriptbook.jp/reference/type-reuse/keyof-type-operator",
+      "quoteHash": "88e1e72da479143877f5c6fb1efebb25edb35840e094784f77fc42ccbcf491be",
+      "checkedAt": "2026-11-30T20:10:12.309Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+      "url": "https://typescriptbook.jp/reference/type-reuse/keyof-type-operator",
+      "quoteHash": "a893cf4146e3c297c6dbd169ab5081baab3a252f21763d318d18fbaf7e917d17",
+      "checkedAt": "2026-11-30T20:10:12.309Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+      "url": "https://typescriptbook.jp/reference/type-reuse/typeof-type-operator",
+      "quoteHash": "11220eea6c56c8b4e54d6b16ff7c4bc0c50b8098bf4a86b158bdc131e6e108b8",
+      "checkedAt": "2026-11-30T20:10:10.703Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+      "url": "https://typescriptbook.jp/reference/type-reuse/typeof-type-operator",
+      "quoteHash": "188ce8d488c5f47f3f4d31b1b650aab6d457a8b11ed26394c431d3c308e1e836",
+      "checkedAt": "2026-11-30T20:10:10.703Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "2a3759511bce20b746fddbaf0f474f39f2af25fa84fd0ea1397e17ecba7e7bba",
+      "checkedAt": "2026-11-30T20:10:10.850Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
       "quoteHash": "4859ee1c1d651f74358245cadd4b3d104d9061999a159369ad6a99ca64d148e1",
@@ -2514,6 +2650,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
+      "quoteHash": "d340028e5e32963eeff2ed2b2014c64d3a56590d67b5374e346dd273c274a3e1",
+      "checkedAt": "2026-11-30T20:10:12.364Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptlang-handbook-basics-20261201",
       "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
       "quoteHash": "a05e271229044e77e8d5b3657af08c4babce24df0fde8b6cd17a7a27f348b9fc",
@@ -2526,6 +2670,46 @@
       "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
       "quoteHash": "cc517a0ee78027f4a83e953b6b5761b3607ba97fb5164f8f9eebe3386e3501dd",
       "checkedAt": "2026-11-30T17:38:42.707Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      "quoteHash": "4990c93e60bbf8e21a45002a6c497f23078f03de660d35696be79455a1a06bd6",
+      "checkedAt": "2026-11-30T20:10:10.250Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      "quoteHash": "7034cc31c692923bc182907148bc5606779472f23e86431a80a889f384d9796c",
+      "checkedAt": "2026-11-30T20:10:10.251Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      "quoteHash": "99ce8459c47bd2a26d4380ed8e8f87bcfd2b211dc46cd7adf59016c08f373a5f",
+      "checkedAt": "2026-11-30T20:10:10.250Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      "quoteHash": "aa655be4a2ef3d6f4f17ea71af811d2532552cefe77c3b1f6c6b4c4cf1c4eca5",
+      "checkedAt": "2026-11-30T20:10:10.250Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      "quoteHash": "eae52666060ed71bcd04e4202966f66ab53610a67db46a7efdb121aeb6400f37",
+      "checkedAt": "2026-11-30T20:10:10.251Z",
       "method": "browser",
       "result": "found"
     },

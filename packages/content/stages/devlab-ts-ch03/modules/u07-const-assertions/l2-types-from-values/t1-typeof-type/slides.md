@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-const-assertion]
+sourceRefs: [SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptlang-handbook-typeof-types-20261201, SRC-mdn-js-typeof, SRC-typescriptbook-values-types-variables-type-alias]
 id: 7-2-1
 title: 定数の型を型の位置で参照する
 takeaway: "型を書く位置の typeof SHELVES は、定数 SHELVES の型を参照します。"
