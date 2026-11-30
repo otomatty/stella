@@ -49,15 +49,88 @@ beforeEach(() => {
 });
 afterEach(() => database.sqlite.close());
 
-async function call(path: string, user: string, input?: Record<string, unknown>) {
+async function call(path: string, user: string, input?: Record<string, unknown>, status = 200) {
   const token = await signAccessToken(secret, user, `${user}@example.test`);
   const response = await request(testApp.app, testApp.env, path, {
     token,
     ...(input ? { method: "POST", body: JSON.stringify(input) } : {}),
   });
-  expect(response.status).toBe(200);
+  expect(response.status).toBe(status);
   return response;
 }
+
+describe("小テストの受験結果", () => {
+  it("D1 のバインド上限を超える設問数でも正誤を保存し、受験上限で 429 のときは追加しない", async () => {
+    const { sqlite } = database;
+    sqlite.exec("UPDATE quizzes SET max_attempts = 1 WHERE id = 'quiz'");
+    const addQuestion = sqlite.prepare(
+      `INSERT INTO quiz_questions (id, quiz_id, kind, created_at, updated_at)
+       VALUES (?, 'quiz', 'single', 1, 1)`,
+    );
+    const addOption = sqlite.prepare(
+      "INSERT INTO quiz_options (id, question_id, is_correct) VALUES (?, ?, 1)",
+    );
+    const unanswered = Array.from({ length: 50 }, (_, i) => `question-${i}`);
+    for (const id of unanswered) {
+      addQuestion.run(id);
+      addOption.run(`option-${id}`, id);
+    }
+
+    const answers = [{ question_id: "question", selected_option_ids: ["option"] }];
+    const response = await call("/api/quiz/quiz/attempt", "learner", { answers });
+    const { result } = await json<{
+      result: { score: number; max_score: number; passed: boolean };
+    }>(response);
+    expect(result).toMatchObject({ score: 1, max_score: 51, passed: false });
+    const readAttempts = () => sqlite.prepare("SELECT id, answers FROM quiz_attempts").all();
+    const attempts = readAttempts();
+    expect(attempts).toEqual([{ id: expect.any(String), answers: JSON.stringify(answers) }]);
+    const readResults = () =>
+      sqlite.prepare("SELECT * FROM quiz_attempt_results ORDER BY question_id").all();
+    const expected = ["question", ...unanswered.sort()].map((question_id) => ({
+      attempt_id: attempts[0].id,
+      quiz_id: "quiz",
+      question_id,
+      user_id: "learner",
+      correct: Number(question_id === "question"),
+    }));
+    expect(readResults()).toEqual(expected);
+
+    await call("/api/quiz/quiz/attempt", "learner", { answers: [] }, 429);
+    expect(readAttempts()).toEqual(attempts);
+    expect(readResults()).toEqual(expected);
+  });
+
+  it("合格済みなら受験回数の上限に達していても再受験でき、正誤を保存する", async () => {
+    const { sqlite } = database;
+    sqlite.exec("UPDATE quizzes SET max_attempts = 1 WHERE id = 'quiz'");
+    const first = await call("/api/quiz/quiz/attempt", "learner", {
+      answers: [{ question_id: "question", selected_option_ids: ["option"] }],
+    });
+    expect(await json(first)).toMatchObject({ result: { passed: true } });
+
+    const retry = await call("/api/quiz/quiz/attempt", "learner", { answers: [] });
+    expect(await json(retry)).toMatchObject({ result: { passed: false } });
+    const attempts = sqlite
+      .prepare("SELECT id, passed FROM quiz_attempts ORDER BY passed DESC")
+      .all();
+    expect(attempts).toEqual([
+      { id: expect.any(String), passed: 1 },
+      { id: expect.any(String), passed: 0 },
+    ]);
+    expect(
+      sqlite.prepare("SELECT * FROM quiz_attempt_results WHERE attempt_id = ?").all(attempts[1].id),
+    ).toEqual([
+      {
+        attempt_id: attempts[1].id,
+        quiz_id: "quiz",
+        question_id: "question",
+        user_id: "learner",
+        correct: 0,
+      },
+    ]);
+  });
+});
 
 describe("今日の復習のカード補完", () => {
   it("受験後に更新された設問を除き、同じ受験のほかの設問はカードにする", async () => {
