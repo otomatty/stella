@@ -9,7 +9,6 @@ const OXLINT_EXTENSION_ID = "oxc.oxc-vscode";
 const DISMISSED_KEY = "oxlintExtensionPromptDismissed";
 const TYPE_AWARE_DISMISSED_KEY = "oxlintTypeAwarePromptDismissed";
 const MANAGED_PATH_KEY = "oxlintManagedTsgolintPath";
-const RESTART_COMMAND = "oxc.restartServer";
 
 type StateStore = Pick<vscode.Memento, "get" | "update">;
 type OpenedTask = Pick<TaskManifest, "toolchain" | "checks" | "runner">;
@@ -125,8 +124,8 @@ async function configureTypeAware(state: StateStore, location: ToolLocation): Pr
     await state.update(MANAGED_PATH_KEY, binary);
   }
   if (enable) await latest.update("typeAware", true, vscode.ConfigurationTarget.Global);
-  if ((pathChanged || enable) && (await vscode.commands.getCommands()).includes(RESTART_COMMAND))
-    await vscode.commands.executeCommand(RESTART_COMMAND);
+  // Oxc 拡張は path.tsgolint の変更で言語サーバーを再起動し、typeAware は再起動なしで反映する。
+  // 再起動は Oxc 拡張に任せ、二重起動による oxc.fixAll の登録の衝突を防ぐ。
 }
 
 export async function suggestOxlintExtension(
