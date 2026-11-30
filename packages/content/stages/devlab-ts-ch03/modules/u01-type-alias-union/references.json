@@ -1,13 +1,18 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u01-type-alias-union@5",
-  "contentHash": "ca72f80366c21696092d9fbc8f61e4174c77762d69392cb0b1882822a9315a82",
+  "unitId": "devlab-ts-ch03/u01-type-alias-union@6",
+  "contentHash": "9154fc445c0783f592ff8e673d7f6a5c20308289442f5ad9a8db603acedf6bc9",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-union-types/t1-union-parameter/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-union"],
-      "usedFor": "「文字列か数値を受け取る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-string-function"
+      ],
+      "usedFor": "「文字列か数値を受け取る」のスライドと動画で扱う書き方の背景。引数の型注釈、ユニオン型の書き方、String() の返値を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

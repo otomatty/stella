@@ -1,0 +1,361 @@
+{
+  "schema": 2,
+  "summary": [
+    "文字列と数値の型を、縦棒でつなぎます。",
+    "一度に受け取るのは、どちらか一方の値です。",
+    "縦棒で挙げていない型は渡せません。"
+  ],
+  "brief": {
+    "goal": "引数の型に string | number と書き、文字列でも数値でも受け取れる会員番号を String(memberCode) で文字列にできる。",
+    "stuck": "引数の型を string だけにすると、数値の会員番号をそのまま渡せない。両方を受け取る書き方が分からない。",
+    "points": ["引数の型を string | number にすると、文字列でも数値でも受け取れます。"],
+    "leaveOut": [
+      "typeof による型の絞り込み（次の動画 1-1-2）",
+      "リテラル型",
+      "型エイリアス",
+      "配列の要素のユニオン型",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "string-only",
+      "kind": "code",
+      "role": "example",
+      "title": "文字列だけを受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "Argument of type 'number' is not assignable to parameter of type 'string'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "// 文字列の会員番号だけを受け取る",
+        "function memberTicket(memberCode: string): string {",
+        "  // 会員番号を受付票の文にする",
+        "  return `会員番号: ${memberCode}`;",
+        "}",
+        "// 文字列と数値の会員番号を渡す",
+        "console.log(memberTicket(\"R-8\"));",
+        "console.log(memberTicket(28));",
+        "",
+        "// TypeScript のエラー（8 行目）",
+        "// Argument of type 'number' is not assignable",
+        "// to parameter of type 'string'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "町の図書室で、会員番号を受付票の文にします。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "memberTicket は、文字列だけを受け取ります。",
+          "speech": "メンバーチケットは、文字列だけを受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "memberCode: string"
+          }
+        },
+        {
+          "say": "文字列の R-8 は渡せます。",
+          "speech": "文字列のアールハイフンエイトは渡せます。",
+          "type": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "\"R-8\""
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "数値の 28 を渡すと、実行前にエラーになります。",
+          "speech": "数値の二十八を渡すと、実行前にエラーになります。",
+          "type": [7, 9, 10, 11],
+          "part": {
+            "line": 7,
+            "text": "28"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "number を string の引数には渡せない、というエラーです。",
+          "speech": "ナンバーを、ストリングの引数には渡せない、というエラーです。",
+          "focus": [9, 10]
+        }
+      ]
+    },
+    {
+      "id": "ticket-slot",
+      "kind": "motion",
+      "role": "explain",
+      "title": "カードを一枚ずつ通す",
+      "motion": "local:member-ticket-slot",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "引数の型は、受け取れる値の種類を表します。"
+        },
+        {
+          "say": "string の札だけでは、28 は止められます。",
+          "speech": "ストリングの札だけでは、二十八は止められます。"
+        },
+        {
+          "say": "number を加えると、数値も受け取れます。",
+          "speech": "ナンバーを加えると、数値も受け取れます。"
+        },
+        {
+          "say": "28 のカードが通り、受付票が出ます。",
+          "speech": "二十八のカードが通り、受付票が出ます。"
+        },
+        {
+          "say": "R-8 のカードも、同じ口から入ります。",
+          "speech": "アールハイフンエイトのカードも、同じ口から入ります。"
+        },
+        {
+          "say": "こちらも、受付票の文になります。"
+        },
+        {
+          "say": "一度に受け取るのは、どちらか一方の値です。"
+        }
+      ]
+    },
+    {
+      "id": "union-annotation",
+      "kind": "code",
+      "role": "syntax",
+      "title": "縦棒で型をつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "関数として呼び出された場合は、文字列型のプリミティブ値を返します。"
+        }
+      ],
+      "code": [
+        "// 文字列か数値の会員番号を受け取る",
+        "function memberTicket(memberCode: string | number): string {",
+        "  // 文字列にそろえて受付票の文にする",
+        "  return `会員番号: ${String(memberCode)}`;",
+        "}"
+      ],
+      "show": [0, 4],
+      "beats": [
+        {
+          "say": "引数の型に、number を書き足します。",
+          "speech": "引数の型に、ナンバーを書き足します。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "string | number"
+          }
+        },
+        {
+          "say": "文字列と数値の型を、縦棒でつなぎます。",
+          "part": {
+            "line": 1,
+            "text": "|",
+            "note": "いずれか"
+          }
+        },
+        {
+          "say": "いずれかの型を表すものを、ユニオン型と呼びます。",
+          "speech": "いずれかの型を表すものを、ユニオンがたと呼びます。",
+          "term": {
+            "text": "ユニオン型",
+            "ruby": "ユニオンがた",
+            "note": "いずれかの型"
+          }
+        },
+        {
+          "say": "文字列でも数値でも受け取れます。",
+          "part": {
+            "line": 1,
+            "text": "string | number"
+          }
+        },
+        {
+          "say": "String で、会員番号を文字列にそろえます。",
+          "speech": "ストリングで、会員番号を文字列にそろえます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "String(memberCode)",
+            "note": "文字列にそろえる"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-tickets",
+      "kind": "code",
+      "role": "apply",
+      "title": "二種類の会員番号を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "関数として呼び出された場合は、文字列型のプリミティブ値を返します。"
+        }
+      ],
+      "code": [
+        "// 文字列か数値の会員番号を受け取る",
+        "function memberTicket(memberCode: string | number): string {",
+        "  // 文字列にそろえて受付票の文にする",
+        "  return `会員番号: ${String(memberCode)}`;",
+        "}",
+        "console.log(memberTicket(28), memberTicket(\"R-8\"));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "memberTicket(28)",
+            "result": "会員番号: 28"
+          },
+          {
+            "call": "memberTicket(\"R-8\")",
+            "result": "会員番号: R-8"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "28 と R-8 を、一回ずつ渡して呼び出します。",
+          "speech": "二十八とアールハイフンエイトを、一回ずつ渡して呼び出します。",
+          "type": [5],
+          "focus": [5]
+        },
+        {
+          "say": "28 を渡すと、会員番号: 28 という文を返します。",
+          "speech": "二十八を渡すと、会員番号、二十八、という文を返します。",
+          "part": {
+            "line": 5,
+            "text": "memberTicket(28)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "R-8 を渡すと、会員番号: R-8 という文を返します。",
+          "speech": "アールハイフンエイトを渡すと、会員番号、アールハイフンエイト、という文を返します。",
+          "part": {
+            "line": 5,
+            "text": "memberTicket(\"R-8\")"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "boolean-rejected",
+      "kind": "code",
+      "role": "note",
+      "title": "挙げていない型は渡せない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 文字列か数値の会員番号を受け取る",
+        "function memberTicket(memberCode: string | number): string {",
+        "  // 文字列にそろえて受付票の文にする",
+        "  return `会員番号: ${String(memberCode)}`;",
+        "}",
+        "// 真偽値を渡す",
+        "console.log(memberTicket(true));",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Argument of type 'boolean' is not assignable",
+        "// to parameter of type 'string | number'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "真偽値の true を渡すと、エラーになります。",
+          "speech": "真偽値のトゥルーを渡すと、エラーになります。",
+          "type": [5, 6, 8, 9, 10],
+          "part": {
+            "line": 6,
+            "text": "true"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "boolean は、受け取れる型に含まれていません。",
+          "speech": "ブーリアンは、受け取れる型に含まれていません。",
+          "part": {
+            "line": 9,
+            "text": "'boolean'"
+          }
+        },
+        {
+          "say": "縦棒で挙げていない型は渡せません。",
+          "part": {
+            "line": 1,
+            "text": "string | number"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f47f11277966e4fa0586b8314683cabbfa4aa2d6d127a62e01ad3b8cc2a370e3"
+  }
+}
