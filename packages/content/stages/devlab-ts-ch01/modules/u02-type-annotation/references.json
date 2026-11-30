@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@12",
-  "contentHash": "93de44de4601ce0e6604035a1cfa57089073ef6a2360c44e7ca323cdff1df9c8",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@13",
+  "contentHash": "514ede3c172beab2ee9e93a523a159419d5d0faaf5d11853a9857bc2bfaa3600",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -51,7 +51,11 @@
     },
     {
       "contentId": "l1-type-annotation/t4-repeat/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-string-repeat-20261130",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
       "usedFor": "「文字列をくり返す」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
