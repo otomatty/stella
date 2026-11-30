@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u06-intersection-types@5",
-  "contentHash": "ccbf96acc3b722fbc801c0936e9a1a598f325475383f12c16aa2aec763596982",
+  "unitId": "devlab-ts-ch03/u06-intersection-types@6",
+  "contentHash": "81d65d06bb57db138e29e8aa285c5bffa5eef677cf76b2d3e87802b51bf5e244",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -54,18 +54,6 @@
         "SRC-typescriptbook-values-types-variables-type-alias"
       ],
       "usedFor": "「& でつないだ型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-intersection-types/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-intersection",
-        "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-typescriptbook-values-types-variables-type-alias"
-      ],
-      "usedFor": "インターセクション型、値の構築、配列の要素と型への命名の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

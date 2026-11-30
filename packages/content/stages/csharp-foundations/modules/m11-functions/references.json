@@ -1,24 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m11-functions@6",
-  "contentHash": "187f049b5c6468d49909251119182e22f34c1d11d7520bd957fe8f090a39c5d3",
+  "contentHash": "252d842be5d38a3a8ac96f85a6f0121e70837d3b3cfed64cf456a9df3909d936",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-functions/doc.md",
-      "sourceRefs": [
-        "SRC-mslearn-csharp-bool-20261106",
-        "SRC-mslearn-csharp-boolean-20261106",
-        "SRC-mslearn-csharp-char-20261106",
-        "SRC-mslearn-csharp-indexer-20261106",
-        "SRC-mslearn-csharp-length-20261106",
-        "SRC-mslearn-csharp-methods-20261106"
-      ],
-      "usedFor": "bool で返すこと、1文字の判定、戻り値を次の計算に渡す説明と参考例",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-functions/knowledge.md",
       "sourceRefs": ["SRC-mslearn-csharp-bool-20261106", "SRC-mslearn-csharp-methods-20261106"],

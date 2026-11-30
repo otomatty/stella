@@ -45,7 +45,7 @@ describe("出典の公開境界", () => {
     };
     it("文言と原作者・再利用範囲・利用条件・確認日を組で配り、表示位置は持ち込まない", () => {
       const parsed = parsePublicSourceReferences([
-        { ...credited, attributionTerms: { ...terms, displayAt: "doc.md" } },
+        { ...credited, attributionTerms: { ...terms, displayAt: "steps.md" } },
       ]);
       expect(parsed).toEqual([credited]);
     });

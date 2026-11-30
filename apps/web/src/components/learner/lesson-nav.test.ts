@@ -6,7 +6,7 @@ import type { LessonNeighbors } from "@/lib/lesson-navigation";
 import { LessonNavFooter } from "./LessonNav";
 
 const lessons: Lesson[] = [
-  { id: "prev", title: "前のまとめ", type: "text", duration: "", status: "done" },
+  { id: "prev", title: "前の手順", type: "text", duration: "", status: "done" },
   { id: "current", title: "問1 税込価格を返す", type: "text", duration: "", status: "todo" },
   { id: "next", title: "問2 割り勘", type: "text", duration: "5分", status: "todo" },
 ];
@@ -53,7 +53,7 @@ describe("本文末尾の教材ナビ", () => {
     expect(markup).toContain(">問題<");
     expect(markup).toContain("· 5分");
     expect(markup).not.toContain("sf-gradient-bg");
-    expect(markup).toContain('aria-label="前の教材: 前のまとめ"');
+    expect(markup).toContain('aria-label="前の教材: 前の手順"');
     expect(markup.replace(/<[^>]+>/g, "")).toContain("57 / 209 教材");
   });
 

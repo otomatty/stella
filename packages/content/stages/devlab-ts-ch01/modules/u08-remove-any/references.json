@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u08-remove-any@7",
-  "contentHash": "915139fe9a954e35131de0396741c51bd63cd63fb636b70f0c79aa1dcee87c24",
+  "unitId": "devlab-ts-ch01/u08-remove-any@8",
+  "contentHash": "aba4e0adf997d1ed264c27448cda50efb84439ffdf7a3a247c7bcce6bc288c7f",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-remove-any/doc.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-any"],
-      "usedFor": "any と具体的な型による確認の違いの背景。送料のつづりの修正、文字列のプロパティ、整理券の数値変換、歩数の件数と合計の独自例と問題別ヒント。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-remove-any/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-any"],

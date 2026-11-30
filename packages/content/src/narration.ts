@@ -182,8 +182,6 @@ export interface NarrationIssue {
 export interface NarrationContext {
   /** slides.md 全文 (front-matter・ノート込み)。 */
   slidesSource: string;
-  /** doc.md のうち、このトピックの節 (`## <id> ...` から次の `## ` まで)。無ければ空。 */
-  docSection?: string;
   /** 次トピックのタイトル。これを台本で言ってはいけない。最後のトピックでは undefined。 */
   nextTopicTitle?: string;
   readings: Readings;
@@ -237,10 +235,10 @@ export function validateNarration(n: NarrationFile, ctx: NarrationContext): Narr
     );
   }
 
-  // 数字の出典: スライド (本文・ノート) と doc.md の該当節。
+  // 数字の出典はスライドの本文とノート。
   const sourceDigits = new Set(
-    [...toHalfWidthDigits(`${ctx.slidesSource}\n${ctx.docSection ?? ""}`).matchAll(DIGITS)].map(
-      (m) => m[0],
+    slides.flatMap(({ body, note }) =>
+      [...toHalfWidthDigits(`${body}\n${note ?? ""}`).matchAll(DIGITS)].map((m) => m[0]),
     ),
   );
   const unknownAscii = new Set<string>();
@@ -271,7 +269,7 @@ export function validateNarration(n: NarrationFile, ctx: NarrationContext): Narr
         [...toHalfWidthDigits(`${cue.text} ${cue.speech ?? ""}`).matchAll(DIGITS)].map((m) => m[0]),
       )) {
         if (!sourceDigits.has(d)) {
-          error(`数字「${d}」がスライド・ノート・doc.md のどこにもありません`, i, j);
+          error(`数字「${d}」がスライドの本文・ノートにありません`, i, j);
         }
       }
       if (ctx.nextTopicTitle) {
@@ -307,21 +305,6 @@ export function validateNarration(n: NarrationFile, ctx: NarrationContext): Narr
     warn(`読み辞書に無い英字が読み上げ文に残っています: ${[...unknownAscii].join(", ")}`);
   }
   return issues;
-}
-
-/** doc.md から、指定トピックの節 (`## <id> ...` から次の `## ` の手前まで) を取り出す。 */
-export function docSectionFor(doc: string, topicId: string): string {
-  const lines = doc.replace(/\r\n/g, "\n").split("\n");
-  const start = lines.findIndex((l) => l.startsWith(`## ${topicId} `) || l === `## ${topicId}`);
-  if (start === -1) return "";
-  let end = lines.length;
-  for (let k = start + 1; k < lines.length; k++) {
-    if (lines[k].startsWith("## ")) {
-      end = k;
-      break;
-    }
-  }
-  return lines.slice(start, end).join("\n");
 }
 
 /** 検証結果を 1 行ずつの文字列にする (CLI 用)。 */

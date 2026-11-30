@@ -1,12 +1,16 @@
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
+import { parseOsBlocks } from "../../shared/src/markdown/os-blocks.js";
 import { checkSolutionLeak } from "../../shared/src/review/solution-leak.js";
 import {
   validateEnvironmentRequirement,
   type EnvironmentRequirement,
 } from "../../shared/src/tasks/environment.js";
-import { isSafeRelativePattern } from "../../shared/src/tasks/manifest.js";
+import { isSafeRelativePattern, type TaskManifest } from "../../shared/src/tasks/manifest.js";
 import {
   bundleSizeProblem,
   FIXED_START_SUFFIX,
@@ -15,7 +19,7 @@ import {
 import { parseTaskHints } from "../../shared/src/tasks/help.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import { variantKindProblem } from "../../shared/src/tasks/variants.js";
-import { problemFiles } from "../../shared/src/tasks/problems.js";
+import { problemFiles, readProblems } from "../../shared/src/tasks/problems.js";
 import { matchesPattern } from "../../shared/src/tasks/submission.js";
 import {
   publicReferences,
@@ -375,6 +379,37 @@ function assertListedSources(
   }
 }
 
+const problemHintParser = unified().use(remarkParse).freeze();
+
+function addProblemHints(taskDir: string, manifest: TaskManifest, isVariant: boolean): void {
+  const dir = join(taskDir, "problem-hints");
+  const info = lstatSync(dir, { throwIfNoEntry: false });
+  if (!info) return;
+  if (isVariant) throw new Error(`類題には problem-hints/ を置けません: ${manifest.id}`);
+  if (!manifest.problems)
+    throw new Error(`problem-hints/ は問題つきの課題だけに置けます: ${manifest.id}`);
+  if (!info.isDirectory()) throw new Error(`problem-hints/ がディレクトリではありません: ${dir}`);
+
+  const problemsByFile = new Map(manifest.problems.map((problem) => [`${problem.id}.md`, problem]));
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const file = join(dir, entry.name);
+    const problem = problemsByFile.get(entry.name);
+    if (!entry.isFile() || !problem)
+      throw new Error(`problem-hints/ には問題 ID と一致する .md だけを置けます: ${file}`);
+    const hint = readFileSync(file, "utf8").trim();
+    visit(problemHintParser.parse(hint), (node) => {
+      if (node.type === "image" || node.type === "imageReference")
+        throw new Error(`問題ごとのヒントに画像は書けません: ${file}`);
+    });
+    const { segments, issues } = parseOsBlocks(hint);
+    if (segments.some((segment) => segment.kind === "os") || issues.length)
+      throw new Error(`問題ごとのヒントに :::os は書けません: ${file}`);
+    problem.hint = hint;
+  }
+  const { errors } = readProblems(manifest.problems, RUNNERS[manifest.runner].plan);
+  if (errors.length) throw new Error(`${dir}: ${errors.join("\n")}`);
+}
+
 /**
  * 課題 1 つ (`parent` を渡すとその課題の類題) を読み、配布一式と非公開の素材を組み立てる。
  * 類題は親と同じパターンで、レッスンを作らず、固定した開始点と入れ子の予備を持たない。
@@ -400,6 +435,12 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string, parent?: Ta
   const definition = parseTaskDefinition(raw, environment);
   if (definition.id !== `${stageId}/${unitId}/${taskId}`)
     throw new Error(`task.id とディレクトリが一致しません: ${definition.id}`);
+  if (definition.problems?.some(({ hint }) => hint !== undefined))
+    throw new Error(
+      `問題ごとのヒントは problem-hints/<問題ID>.md に書いてください: ${definition.id}`,
+    );
+  const runtime = toRuntimeManifest(definition, environment);
+  addProblemHints(taskDir, runtime, parent !== undefined);
   if (!ctx.patterns.has(definition.pattern))
     throw new Error(`未知のパターン: ${definition.pattern}`);
   assertKnownSkills([...definition.skills.uses, ...definition.skills.assesses], ctx.skills);
@@ -454,14 +495,14 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string, parent?: Ta
   const taskReferences = parent
     ? (parent.bundle.manifest.references ?? [])
     : publicReferences(referenceMap, registry, contentIds);
-  const manifest = { ...toRuntimeManifest(definition, environment), references: taskReferences };
+  const manifest = { ...runtime, references: taskReferences };
   const testFiles = collectFiles(join(taskDir, "tests"), "tests");
   // 課題の版 (contentHash) を変えないよう、配布する README は従来の表示を使う。
   const readmeFile = Buffer.from(
     referencedMarkdown(readme, taskReferences, referenceMap, readmeId, "full"),
   ).toString("base64");
-  // ヒント・解答例・解説は配布物に入れない。解放条件 (07 §8) を満たした受講者にだけ
-  // API (`/api/tasks/help`) が返す。ここでは README と実行に必要なファイルだけを配る。
+  // 公開の問題ごとのヒントは manifest に入れる。課題全体のヒント・解答例・解説は
+  // 解放条件 (07 §8) を満たした受講者にだけ API (`/api/tasks/help`) が返す。
   const manifestFile = Buffer.from(JSON.stringify(manifest, null, 2)).toString("base64");
   /** starter (または固定した開始点) に tests・README・task.json を足した配布一式。 */
   const assemble = (starter: Record<string, string>) => {

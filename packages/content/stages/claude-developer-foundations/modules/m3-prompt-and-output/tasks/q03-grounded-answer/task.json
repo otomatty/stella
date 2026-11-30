@@ -40,7 +40,7 @@
   },
   "sources": ["SRC-claude-docs-citations-20261126"],
   "refs": [
-    "m3-prompt-and-output/l3-grounded-answers"
+    "3-3-1"
   ],
   "estimatedMinutes": 60,
   "protected": [

@@ -791,7 +791,7 @@ export const lessons = sqliteTable(
     totalSec: integer("total_sec"),
     /**
      * ログインなしで読めるレッスン (Issue #41)。教材の `unit.json` に `"public": true` を書いた
-     * 単元のスライドとまとめに seed が入れ、公開 API (`routes/public-content.ts`) だけが読む。
+     * 単元のスライドと手順に seed が入れ、公開 API (`routes/public-content.ts`) だけが読む。
      * 教材が正本で seed が毎回書き直す。CMS は書かない (作ったレッスンは既定の false のまま)。
      */
     public: integer("public", { mode: "boolean" }).notNull().default(false),

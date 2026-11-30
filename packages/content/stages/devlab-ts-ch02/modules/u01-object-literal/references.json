@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u01-object-literal@6",
-  "contentHash": "b8e7c03fd2b35c9efb21a9f16b0d78b9df29c8fad431999da5b5aa16146bd002",
+  "contentHash": "6baa9b388557755ab7a2b7fc8eed48a5a98e51f37fb822824bdc8a383165a948",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -61,18 +61,6 @@
         "SRC-typescriptbook-functions-function-declaration"
       ],
       "usedFor": "「型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-object-literal/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
-        "SRC-typescriptbook-values-types-variables-type-alias"
-      ],
-      "usedFor": "オブジェクトの値と型、省略記法、型エイリアスの背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -1,21 +1,13 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-mock-exam/m9-mock-exam@5",
-  "contentHash": "5205a34b334daa1ba1541955471c63330b9d60adcaa425dfc4ef1b5398adb132",
+  "contentHash": "0b2869c84d9200af7b633af73d4dd2682113ecdb9e4bb53922062f8fc10adde4",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-domain-drills/t1-drill-weak-domains/slides.md",
       "sourceRefs": ["SRC-claude-developer-guide-v11-20261118", "SRC-claude-four-certs-20261031"],
       "usedFor": "12 月 7 日適用の分野番号を使い、誤答の条件を特定して解き直す手順。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-domain-drills/doc.md",
-      "sourceRefs": ["SRC-claude-developer-guide-v11-20261118", "SRC-claude-four-certs-20261031"],
-      "usedFor": "v1.1 の 8 分野をドリルと復習先に対応付ける。3 問ごとの学習目安と、条件を変えた再確認は教材独自。",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -62,18 +54,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l0-exam-day/doc.md",
-      "sourceRefs": [
-        "SRC-claude-four-certs-20261031",
-        "SRC-claude-docs-batch-20261031",
-        "SRC-claude-developer-guide-v11-20261118"
-      ],
-      "usedFor": "実務場面に基づく出題、バッチの期限切れを含む条件の読み方、v1.1 の 8 分野・問題数・時間配分・採点対象の扱い、資格別の準備講座の置き場所。学習の仕上がりを判断する手順は教材独自。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l0-exam-day/knowledge.md",
       "sourceRefs": [
         "SRC-claude-four-certs-20261031",
@@ -89,14 +69,6 @@
       "contentId": "l1-mock-exam/t1-take-mock-exam/slides.md",
       "sourceRefs": ["SRC-claude-developer-guide-v11-20261118"],
       "usedFor": "12 月 7 日適用ガイドの問題数と時間に合わせた自作模試の受け方。採点後に条件を変えて復習する手順は教材独自",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-mock-exam/doc.md",
-      "sourceRefs": ["SRC-claude-developer-guide-v11-20261118"],
-      "usedFor": "70 問・120 分の試験形式と採点対象 60 問の扱い。教材独自の領域別の問題配分、誤答の記録と復習の手順",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -290,7 +290,7 @@ const OsPreferenceCard = ({
       </CardHeader>
       <CardContent>
         <p className="mb-3 text-[12.5px] text-ink-3 leading-relaxed">
-          まとめと課題文の OS ごとの手順を、最初にどの OS のタブで開くかを選びます。
+          課題文と手順の OS ごとの説明を、最初にどの OS のタブで開くかを選びます。
           教材のタブを切り替えると、ほかの OS の手順も読めます。
         </p>
         <RadioGroup
