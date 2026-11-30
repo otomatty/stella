@@ -153,7 +153,7 @@ describe("seed の書き込み行数", () => {
       const taskId = "devlab-ts-ch01/u01-let-const/q01";
       const problemId = "q01-01-add-tax";
       const first = { problemId: "", position: 0, stageId: COURSE, lessonId: LESSON };
-      const second = { ...first, position: 1, lessonId: "doc-0-1" };
+      const second = { ...first, position: 1, lessonId: "0-1-2" };
       const problem = { problemId, position: 0, stageId: "devlab-ts-ch01", lessonId: "1-2-1" };
       const sqlFor = (refs: NonNullable<Manifest["tasks"][number]["refs"]>) =>
         exportSql((manifest) => {
@@ -176,10 +176,10 @@ describe("seed の書き込み行数", () => {
         const full = await sqlFor([first, second, problem]);
         expect(apply(db, full)).toEqual({ [`task_refs:${taskId}`]: 3 });
         const firstId = stableUuid(`lesson:ses:${COURSE}:${LESSON}`);
-        const docId = stableUuid(`lesson:ses:${COURSE}:doc-0-1`);
+        const secondId = stableUuid(`lesson:ses:${COURSE}:${second.lessonId}`);
         expect(read()).toEqual([
           { problem_id: "", position: 0, lesson_id: firstId },
-          { problem_id: "", position: 1, lesson_id: docId },
+          { problem_id: "", position: 1, lesson_id: secondId },
           {
             problem_id: problemId,
             position: 0,
@@ -190,7 +190,7 @@ describe("seed の書き込み行数", () => {
 
         const reduced = await sqlFor([{ ...second, position: 0 }]);
         expect(total(apply(db, reduced))).toBe(3);
-        expect(read()).toEqual([{ problem_id: "", position: 0, lesson_id: docId }]);
+        expect(read()).toEqual([{ problem_id: "", position: 0, lesson_id: secondId }]);
         expect(apply(db, reduced)).toEqual({});
 
         expect(total(apply(db, await sqlFor([])))).toBe(1);
@@ -491,7 +491,7 @@ describe("seed の書き込み行数", () => {
   it(
     "空本文のリビジョンは lessons に入る null を空文字列として照合する",
     async () => {
-      const emptyLesson = "doc-0-1";
+      const emptyLesson = "steps-01-1";
       const id = stableUuid(`lesson:ses:${COURSE}:${emptyLesson}`);
       const empty = await exportSql((manifest) => {
         const stage = manifest.stages.find((entry) => entry.id === COURSE);
@@ -507,6 +507,35 @@ describe("seed の書き込み行数", () => {
       expect(revision).toContain(
         `from lessons l where l.id = '${id}' and coalesce(l.markdown, '') = ''`,
       );
+    },
+    SEED_TIMEOUT,
+  );
+
+  it(
+    "再 seed が廃止したまとめのレッスンと進捗を消す",
+    () => {
+      const db = migratedDb();
+      const section = stableUuid(`section:ses:${COURSE}:u02-first-task`);
+      const removedLesson = stableUuid(`lesson:ses:${COURSE}:doc-0-1`);
+      try {
+        apply(db, sql);
+        db.prepare(
+          "insert into lessons (id, section_id, title, type, created_at, updated_at) values (?, ?, '旧まとめ', 'text', 1, 1)",
+        ).run(removedLesson, section);
+        db.prepare(
+          "insert into lesson_progress (id, tenant_id, user_id, lesson_id, completed, updated_at) values (?, 'ses', 'seed-learner', ?, 1, 1)",
+        ).run(removedLesson, removedLesson);
+
+        apply(db, sql);
+        const lesson = db.prepare("select id from lessons where id = ?");
+        expect(lesson.get(removedLesson)).toBeUndefined();
+        expect(lesson.get(lessonId)?.id).toBe(lessonId);
+        expect(
+          db.prepare("select id from lesson_progress where lesson_id = ?").get(removedLesson),
+        ).toBeUndefined();
+      } finally {
+        db.close();
+      }
     },
     SEED_TIMEOUT,
   );
@@ -746,7 +775,7 @@ describe("seed の書き込み行数", () => {
       const db = migratedDb();
       try {
         apply(db, sql);
-        const otherLessonId = stableUuid(`lesson:ses:${COURSE}:doc-0-1`);
+        const otherLessonId = stableUuid(`lesson:ses:${COURSE}:0-1-2`);
         db.prepare("update lessons set updated_at = 0 where id in (?, ?)").run(
           lessonId,
           otherLessonId,

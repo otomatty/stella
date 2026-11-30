@@ -78,7 +78,7 @@ describe("format 2 の教材", () => {
     expect(quiz?.source).toBe("knowledge");
     expect(quiz?.questions.map((q) => q.kind)).toEqual(["single", "multiple", "boolean"]);
   });
-  it("知識問題の題と時間を表示し、まとめを残したままクイズのIDを保つ", () => {
+  it("知識問題の題と時間を表示し、手順があってもクイズのIDを保つ", () => {
     const root = fixture();
     const path = join(
       root,
@@ -94,9 +94,11 @@ describe("format 2 の教材", () => {
     expect(lessons).toContainEqual(
       expect.objectContaining({ id: "quiz-0-1", title: "模擬試験", duration: "120分" }),
     );
-    expect(lessons).toContainEqual(expect.objectContaining({ id: "doc-0-1", title: "0-1 まとめ" }));
+    expect(lessons).toContainEqual(
+      expect.objectContaining({ id: "steps-0-1", title: "保存と表示の手順" }),
+    );
   });
-  it("題の無い知識問題はまとめを作らず、題のある知識問題だけを一つのレッスンとして配る", () => {
+  it("スライドも手順も無い知識問題を一つのレッスンとして配る", () => {
     const root = fixture();
     const unit = join(root, "stages/dev-env-basics/modules/m0-first-page");
     const lesson = join(unit, "l2-drill");
@@ -108,7 +110,7 @@ describe("format 2 の教材", () => {
     const untitled = buildContentManifest(join(root, "stages")).stages[0].sections?.flatMap(
       (section) => section.lessons,
     );
-    expect(untitled?.some((item) => item.id === `doc-${key}`)).toBe(false);
+    expect(untitled?.some((item) => item.id === `steps-${key}`)).toBe(false);
     expect(untitled?.filter((item) => item.id.endsWith(key))).toEqual([
       expect.objectContaining({
         type: "quiz",
@@ -133,7 +135,7 @@ describe("format 2 の教材", () => {
       manifest.quizzes.find((quiz) => quiz.lessonId === `quiz-${key}`)?.questions,
     ).toHaveLength(3);
   });
-  it("スライドの無いレッスンの題は doc.md の見出し、無いときは知識問題・単元・ディレクトリの順", () => {
+  it("スライドの無いレッスンの手順には見出しを使い、クイズには知識問題・単元・ディレクトリの順に題を使う", () => {
     const root = fixture();
     const unit = join(root, "stages/dev-env-basics/modules/m0-first-page");
     const lesson = join(unit, "l2-drill");
@@ -144,22 +146,25 @@ describe("format 2 の教材", () => {
       join(lesson, "knowledge.md"),
       source.replace(/^---\r?\n/, "---\ntitle: クイズの題\n"),
     );
-    writeFileSync(join(lesson, "doc.md"), "# 見出しの題\n\n本文。\n");
+    writeFileSync(join(lesson, "steps.md"), "# 見出しの題\n\n本文。\n");
     const lessonsOf = () =>
       buildContentManifest(join(root, "stages")).stages[0].sections?.flatMap(
         (section) => section.lessons,
       );
     expect(lessonsOf()?.filter((item) => item.id.endsWith(key))).toEqual([
-      expect.objectContaining({ id: `doc-${key}`, type: "text", title: "見出しの題 まとめ" }),
+      expect.objectContaining({ id: `steps-${key}`, type: "text", title: "見出しの題" }),
       expect.objectContaining({ id: `quiz-${key}`, type: "quiz", title: "クイズの題" }),
     ]);
 
-    writeFileSync(join(lesson, "doc.md"), "見出しの無い本文。\n");
-    expect(lessonsOf()?.find((item) => item.id === `doc-${key}`)?.title).toBe(
-      "最初のページを表示する まとめ",
-    );
-
-    rmSync(join(lesson, "doc.md"));
+    rmSync(join(lesson, "steps.md"));
+    writeFileSync(join(lesson, "knowledge.md"), source);
+    expect(lessonsOf()?.filter((item) => item.id.endsWith(key))).toEqual([
+      expect.objectContaining({
+        id: `quiz-${key}`,
+        type: "quiz",
+        title: "最初のページを表示する 確認クイズ",
+      }),
+    ]);
     const stageFile = join(root, "stages/dev-env-basics/stage.json");
     const stage = JSON.parse(readFileSync(stageFile, "utf8")) as {
       modules: Record<string, string>;
@@ -197,8 +202,6 @@ describe("format 2 の教材", () => {
   it("手順のあるレッスンもディレクトリの手がかりには使えない", () => {
     const root = fixture();
     const unit = join(root, "stages/dev-env-basics/modules/m0-first-page");
-    rmSync(join(unit, "l1-save-and-preview/doc.md"));
-    writeFileSync(join(unit, "l1-save-and-preview/steps.md"), "# 保存の手順\n");
     const taskFile = join(unit, "tasks/q01-first-page/task.json");
     const task = JSON.parse(readFileSync(taskFile, "utf8")) as { refs?: string[] };
     task.refs = ["0-1-1"];
@@ -206,7 +209,7 @@ describe("format 2 の教材", () => {
     const manifest = buildContentManifest(join(root, "stages"));
     const lessons =
       manifest.stages[0].sections?.find((section) => section.id === "m0-first-page")?.lessons ?? [];
-    expect(lessons.some((lesson) => lesson.id === "doc-0-1")).toBe(false);
+    expect(lessons.some((lesson) => lesson.id.startsWith("doc-"))).toBe(false);
     expect(lessons.some((lesson) => lesson.id === "steps-0-1")).toBe(true);
     expect(lessons.some((lesson) => lesson.id === "0-1-1" && lesson.type === "slides")).toBe(true);
     expect(
@@ -216,7 +219,7 @@ describe("format 2 の教材", () => {
     task.refs = ["m0-first-page/l1-save-and-preview"];
     writeFileSync(taskFile, JSON.stringify(task));
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(
-      "dev-env-basics/m0-first-page/q01-first-page の refs が指すレッスンに doc.md がありません: m0-first-page/l1-save-and-preview",
+      'dev-env-basics/m0-first-page/q01-first-page の refs: refs には動画のトピック ID を書きます: "m0-first-page/l1-save-and-preview"',
     );
   });
   it("非公開領域の本文は、公開用と似た名前でも bundle・レッスン に混ぜない", () => {

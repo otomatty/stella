@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u03-confirm-record@4",
-  "contentHash": "b8685bc1740e8c618353b61eb358de0e18cd9fb5ebc4ef5f98c3b28403816449",
+  "contentHash": "ed148153db3fc6a83530b34f5cf6844e9ef21525c2a4e32b0a961d901e90693c",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-weekly-report/doc.md",
-      "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。一覧で状態を表示し、操作した記録の ID を更新処理に渡せることを扱う。",
-      "authorship": "original",
-      "reuse": "original",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-weekly-report/knowledge.md",
       "sourceRefs": [],

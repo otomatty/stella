@@ -70,7 +70,7 @@ describe("問題つきの課題の定義", () => {
   });
 
   it("課題と問題で手がかりを書け、実行用 manifest からは外す", () => {
-    const refs = ["1-2-3", "u01-let-const/l2-loops", "other:1-2-3", "other:u01-let-const/l2-loops"];
+    const refs = ["1-2-3", "1-2-4", "other:1-2-3", "other:m2-l1-t1"];
     const problems = problemTask().problems.map((problem) => ({ ...problem, refs }));
     const parsed = parseTaskDefinition(problemTask({ refs, problems }), {});
     expect(parsed.refs).toEqual(refs);
@@ -84,6 +84,8 @@ describe("問題つきの課題の定義", () => {
     { refs: null, value: "null" },
     { refs: [""], value: '""' },
     { refs: ["../lesson"], value: "../lesson" },
+    { refs: ["u01-let-const/l2-loops"], value: "u01-let-const/l2-loops" },
+    { refs: ["other:u01-let-const/l2-loops"], value: "other:u01-let-const/l2-loops" },
     { refs: ["other:bad:1-2-3"], value: "other:bad:1-2-3" },
     { refs: ["1-2-3", "1-2-3"], value: "1-2-3" },
     { refs: ["1-2-3", "dev-env-basics:1-2-3"], value: "dev-env-basics:1-2-3" },
@@ -239,7 +241,7 @@ describe("問題つきの課題のファイル", () => {
       expect.objectContaining({ id: added?.lessonId }),
     );
     expect(plain?.bundle.contentHash).toBe(
-      "af1c1c897fba146143de2b36ab7ae6677c41c78e7f6475b5662b1933ff9faef8",
+      "a242450c646a13e76323ededf556a7ff76a83f056e242c51989fce75ccbe9d53",
     );
     expect(plain?.bundle.manifest).not.toHaveProperty("problems");
   });
@@ -312,12 +314,12 @@ describe("問題つきの課題のファイル", () => {
     const problems = problemTask().problems.map((p) => ({ ...p, refs: ["0-1-1"] }));
     writeFileSync(
       join(root, unit, "task.json"),
-      JSON.stringify(problemTask({ refs: ["01-1-3", "u02-first-task/l1-first-task"], problems })),
+      JSON.stringify(problemTask({ refs: ["01-1-3", "0-1-2"], problems })),
     );
     const after = build(root).tasks.find((t) => t.definition.id === problemTask().id);
     expect(after?.refs).toEqual([
       { problemId: "", position: 0, stageId: "dev-env-basics", lessonId: "01-1-3" },
-      { problemId: "", position: 1, stageId: "dev-env-basics", lessonId: "doc-0-1" },
+      { problemId: "", position: 1, stageId: "dev-env-basics", lessonId: "0-1-2" },
       { problemId: "q01-add-tax", position: 0, stageId: "dev-env-basics", lessonId: "0-1-1" },
       { problemId: "q02-split-bill", position: 0, stageId: "dev-env-basics", lessonId: "0-1-1" },
     ]);
@@ -340,7 +342,6 @@ describe("問題つきの課題のファイル", () => {
       const lesson = join(stage, "modules/u01/l1");
       mkdirSync(join(lesson, "t1"), { recursive: true });
       writeFileSync(join(stage, "stage.json"), JSON.stringify({ title: slug, prerequisites }));
-      writeFileSync(join(lesson, "doc.md"), "# まとめ");
       writeFileSync(join(lesson, "practice.md"), "");
       writeFileSync(
         join(lesson, "t1/slides.md"),
@@ -358,10 +359,10 @@ describe("問題つきの課題のファイル", () => {
     }
     const setRefs = (...refs: string[]) =>
       writeFileSync(join(root, unit, "task.json"), JSON.stringify(problemTask({ refs })));
-    setRefs("z-first:1-2-3", "z-middle:u01/l1");
+    setRefs("z-first:1-2-3", "z-middle:1-2-3");
     expect(build(root).tasks.find((t) => t.definition.id === problemTask().id)?.refs).toEqual([
       { problemId: "", position: 0, stageId: "z-first", lessonId: "1-2-3" },
-      { problemId: "", position: 1, stageId: "z-middle", lessonId: "doc-1-2" },
+      { problemId: "", position: 1, stageId: "z-middle", lessonId: "1-2-3" },
     ]);
 
     setRefs("z-outside:1-2-3");
@@ -372,7 +373,7 @@ describe("問題つきの課題のファイル", () => {
     expect(() => build(root)).toThrow(/q02-problems.*存在しないレッスン.*z-first:1-2-4/);
     setRefs("u02-first-task/l9-missing");
     expect(() => build(root)).toThrow(
-      /q02-problems.*存在しないレッスン.*u02-first-task\/l9-missing/,
+      /q02-problems.*refs には動画のトピック ID を書きます.*u02-first-task\/l9-missing/,
     );
   });
 

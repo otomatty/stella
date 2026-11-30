@@ -1,25 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m7-state@5",
-  "contentHash": "cd70b6b9d41552ae57280c512ee652434ed3f898dea7fb2f0c8425a5027e4905",
+  "contentHash": "87bd6b9fe561c4c5900372985486ba34f2c37b3bd764a3c9225e545ad37e7c91",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-state/doc.md",
-      "sourceRefs": [
-        "SRC-mslearn-csharp-for-20261104",
-        "SRC-mslearn-csharp-if-20261104",
-        "SRC-mslearn-console-writeline-20261104",
-        "SRC-mslearn-csharp-arrays-20261106",
-        "SRC-mslearn-csharp-readline-20261106",
-        "SRC-mslearn-csharp-parse-20261106",
-        "SRC-mslearn-csharp-comparison-20261106"
-      ],
-      "usedFor": "現在値の更新、条件つきの減算、while の説明と参考例",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-state/knowledge.md",
       "sourceRefs": [

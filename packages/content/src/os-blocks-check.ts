@@ -2,7 +2,6 @@
  * OS 別のブロック (`:::os windows` / `:::os macos`。07 §11) の公開前検査。`content:check` が使う。
  *
  * - 課題文 (`tasks/<課題>/README.md`) と手順 (`<レッスン>/steps.md`) に書ける。
- *   既存のまとめ (`<レッスン>/doc.md`) も移行まで対象にする。
  *   スライド・動画・pptx は OS に依存しない説明にする。ほかの教材に書くと、受講者に
  *   `:::os` がそのまま見える。
  * - 記法の誤り (閉じ忘れ・入れ子・未知の OS など) と、Windows・macOS の片方しか無い組を落とす。
@@ -45,9 +44,8 @@ export function osImageOf(destination: string): { stem: string; os: OsName; ext:
 /** OS 別のブロックを書ける場所か (modules/ からの相対パスで判定)。 */
 export function allowsOsBlocks(relFromModules: string): boolean {
   const parts = relFromModules.split("/");
-  // <単元>/<レッスン>/steps.md または移行前の doc.md
-  if (parts.length === 3 && parts[1] !== "tasks" && ["steps.md", "doc.md"].includes(parts[2]))
-    return true;
+  // <単元>/<レッスン>/steps.md
+  if (parts.length === 3 && parts[1] !== "tasks" && parts[2] === "steps.md") return true;
   // <単元>/tasks/<課題>/README.md
   return parts.length === 4 && parts[1] === "tasks" && parts[3] === "README.md";
 }
@@ -61,7 +59,7 @@ function walk(dir: string, visit: (file: string) => void): void {
   }
 }
 
-/** 1 つの教材ファイル (README.md / steps.md / doc.md) の本文を検査する。 */
+/** 1 つの教材ファイル (README.md / steps.md) の本文を検査する。 */
 export function checkOsBlockSource(file: string, source: string): OsBlockDiagnostic[] {
   const diagnostics: OsBlockDiagnostic[] = [];
   const { segments, issues } = parseOsBlocks(source);

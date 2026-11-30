@@ -161,7 +161,7 @@ describe("参照元の公開ゲートと表示", () => {
     );
     it("課題以外の使用箇所でも指定した環境の存在を確かめる", () => {
       const { root, unit } = fixture();
-      override(unit, "absent@1", "l1-save-and-preview/doc.md");
+      override(unit, "absent@1", "l1-save-and-preview/steps.md");
       expect(checkSourceReferences(root)).toEqual([
         expect.objectContaining({ message: expect.stringContaining("環境の定義がありません") }),
       ]);
@@ -219,7 +219,7 @@ describe("参照元の公開ゲートと表示", () => {
   describe("unitId の版を確認した内容に結び付ける", () => {
     const task = "tasks/q01-first-page";
     it.each<[string, (unit: string, root: string) => void]>([
-      ["解説", (unit) => append(join(unit, "l1-save-and-preview/doc.md"), "\n説明を加える。\n")],
+      ["解説", (unit) => append(join(unit, "l1-save-and-preview/steps.md"), "\n説明を加える。\n")],
       [
         "課題の採点",
         (unit) =>
@@ -258,8 +258,11 @@ describe("参照元の公開ゲートと表示", () => {
         (row.uses as Record<string, unknown>[])[0].usedFor = "対応の説明を書き直した";
       });
       expect(checkSourceReferences(root)).toEqual([]);
-      const doc = join(unit, "l1-save-and-preview/doc.md");
-      writeFileSync(doc, readFileSync(doc, "utf8").replace(/^sourceRefs: .*$/m, "sourceRefs: []"));
+      const steps = join(unit, "l1-save-and-preview/steps.md");
+      writeFileSync(
+        steps,
+        readFileSync(steps, "utf8").replace(/^sourceRefs: .*$/m, "sourceRefs: []"),
+      );
       const file = join(unit, `${task}/task.json`);
       const definition = { ...JSON.parse(readFileSync(file, "utf8")), sources: [] };
       writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(definition).reverse())));
@@ -395,6 +398,14 @@ describe("参照元の公開ゲートと表示", () => {
       ])
         expect(ignored).toContain(line);
     });
+    it("廃止したレッスンのまとめを指紋から外し、同名の配布ファイルは含める", () => {
+      const { unit } = fixture();
+      const before = unitContentHash(unit);
+      writeFileSync(join(unit, "l1-save-and-preview/doc.md"), "# 旧まとめ\n");
+      expect(unitContentHash(unit)).toBe(before);
+      writeFileSync(join(unit, `${task}/starter/doc.md`), "# 配布用の文書\n");
+      expect(unitContentHash(unit)).not.toBe(before);
+    });
     it("シンボリックリンクは黙って飛ばさず止める", () => {
       const { unit } = fixture();
       symlinkSync(join(unit, "unit.json"), join(unit, `${task}/starter/linked.json`));
@@ -419,7 +430,7 @@ describe("参照元の公開ゲートと表示", () => {
       reReview(unit, "1");
       const baseline = createLegacyBaseline(root, "test-base");
       expect(checkSourceReferences(root, baseline)).toEqual([]);
-      append(join(unit, "l1-save-and-preview/doc.md"), "\n説明を加える。\n");
+      append(join(unit, "l1-save-and-preview/steps.md"), "\n説明を加える。\n");
       expect(checkSourceReferences(root, baseline)).toEqual([
         expect.objectContaining({
           severity: "error",
@@ -444,7 +455,7 @@ describe("参照元の公開ゲートと表示", () => {
         if (kind === "landing") sources[0].url = "https://react.dev/";
       });
     else if (kind === "missing-frontmatter") {
-      const file = join(unit, "l1-save-and-preview/doc.md");
+      const file = join(unit, "l1-save-and-preview/steps.md");
       writeFileSync(file, readFileSync(file, "utf8").replace(/^---\n[\s\S]*?\n---\n/, ""));
     } else
       patch(join(unit, "references.json"), (row) => {
@@ -548,8 +559,8 @@ describe("参照元の公開ゲートと表示", () => {
     rmSync(join(unit, "references.json"));
     const baseline = createLegacyBaseline(root, "test-base");
     expect(checkSourceReferences(root, baseline).every((d) => d.severity === "warning")).toBe(true);
-    const doc = join(unit, "l1-save-and-preview/doc.md");
-    writeFileSync(doc, readFileSync(doc, "utf8") + "\n新しい説明を加える。\n");
+    const steps = join(unit, "l1-save-and-preview/steps.md");
+    writeFileSync(steps, readFileSync(steps, "utf8") + "\n新しい説明を加える。\n");
     expect(checkSourceReferences(root, baseline).some((d) => d.severity === "error")).toBe(true);
     cpSync(unit, join(root, "stages/dev-env-basics/modules/m1-new"), { recursive: true });
     expect(
@@ -607,7 +618,7 @@ describe("参照元の公開ゲートと表示", () => {
       });
       rmSync(join(unit, "references.json"));
       const baseline = createLegacyBaseline(root, "test-base");
-      append(join(unit, "l1-save-and-preview/doc.md"), "\n表記を直す。\n");
+      append(join(unit, "l1-save-and-preview/steps.md"), "\n表記を直す。\n");
       baseline.exemptions.push({
         unitId: "dev-env-basics/m0-first-page",
         contentHash: unitContentHash(unit),
@@ -664,8 +675,8 @@ describe("参照元の公開ゲートと表示", () => {
       "![図](<t1/assets/my page.svg>)",
       "![図](t1/assets/b\\).svg 'title')",
     ].join("\n");
-    expect(referenceContentIds(source, "m0/l1/doc.md")).toEqual([
-      "m0/l1/doc.md",
+    expect(referenceContentIds(source, "m0/l1/steps.md")).toEqual([
+      "m0/l1/steps.md",
       "m0/l1/t1/assets/page.svg",
       "m0/l1/t1/assets/a(1).svg",
       "m0/l1/t1/assets/my page.svg",
@@ -696,8 +707,8 @@ describe("参照元の公開ゲートと表示", () => {
       "[page]: t1/assets/second-definition.svg",
       "[unused]: t1/assets/unused.svg",
     ].join("\n");
-    expect(referenceContentIds(source, "m0/l1/doc.md")).toEqual([
-      "m0/l1/doc.md",
+    expect(referenceContentIds(source, "m0/l1/steps.md")).toEqual([
+      "m0/l1/steps.md",
       "m0/l1/t1/assets/escaped.svg",
       "m0/l1/t1/assets/page.svg",
       "m0/l1/t1/assets/page.svg",
@@ -869,18 +880,18 @@ describe("参照元の公開ゲートと表示", () => {
     });
     expect(JSON.stringify(publicTask)).not.toContain("fixture-reviewer");
     const lessons = manifest.stages[0].sections?.flatMap((s) => s.lessons) ?? [];
-    const doc = lessons.find((l) => l.id.startsWith("doc-"));
+    const steps = lessons.find((l) => l.id.startsWith("steps-"));
     const slides = lessons.find((l) => l.type === "slides");
     const reference = "— MDN Web Docs contributors / HTML とは / 初めての HTML 文書の作成 / 見出し";
-    expect(doc?.markdown).toContain(reference);
-    expect(doc?.markdown).not.toContain("sourceRefs:");
+    expect(steps?.markdown).toContain(reference);
+    expect(steps?.markdown).not.toContain("sourceRefs:");
     expect(slides?.markdown?.split("\n\n---\n\n").at(-1)).toContain(reference);
     const quiz = lessons.find((l) => l.type === "quiz");
     expect(quiz?.markdown).toBe("");
     const unitReferences = lessons.at(-1)?.markdown?.split("## 単元の参照元\n").at(1);
     expect(unitReferences).toContain(reference);
     expect(unitReferences?.match(/MDN Web Docs contributors/g)).toHaveLength(1);
-    for (const markdown of [doc?.markdown, slides?.markdown, unitReferences]) {
+    for (const markdown of [steps?.markdown, slides?.markdown, unitReferences]) {
       expect(markdown).not.toMatch(/確認日:|環境:|確認すること:|資料:|要約・概念の参照/);
     }
     const readme = Buffer.from(publicTask.files["README.md"], "base64").toString("utf8");
@@ -903,13 +914,13 @@ describe("参照元の公開ゲートと表示", () => {
     const footer = beforeText.markdown.slice(beforeText.markdown.lastIndexOf(marker));
     expect(footer.startsWith(marker)).toBe(true);
 
-    rmSync(join(unit, "l1-save-and-preview/doc.md"));
+    rmSync(join(unit, "l1-save-and-preview/steps.md"));
     rmSync(join(unit, "tasks"), { recursive: true });
     const afterLessons =
       buildContentManifest(join(root, "stages")).stages[0].sections?.[0].lessons ?? [];
     const afterSlides = afterLessons.find((lesson) => lesson.id === beforeSlides.id);
     expect(afterLessons.some((lesson) => lesson.type === "text")).toBe(false);
-    expect(afterLessons.some((lesson) => lesson.id.startsWith("doc-"))).toBe(false);
+    expect(afterLessons.some((lesson) => lesson.id.startsWith("steps-"))).toBe(false);
     expect(afterSlides?.totalPages).toBe(beforeSlides.totalPages);
     expect(afterSlides?.markdown?.split("\n\n---\n\n")).toHaveLength(
       beforeSlides.markdown.split("\n\n---\n\n").length,
@@ -978,7 +989,7 @@ describe("参照元の公開ゲートと表示", () => {
       environmentRef: "static-web-01@1",
       uses: [
         {
-          contentId: "l1-save-and-preview/doc.md",
+          contentId: "l1-save-and-preview/steps.md",
           sourceRefs: ["SRC-mdn-html-20261005"],
           usedFor: "見出しの説明",
           authorship,
@@ -990,7 +1001,7 @@ describe("参照元の公開ゲートと表示", () => {
             scope: "一部",
             conditionsUrl: "https://example.org/license",
             checkedAt: "2026-10-05",
-            displayAt: "l1-save-and-preview/doc.md",
+            displayAt: "l1-save-and-preview/steps.md",
           },
         },
       ],
@@ -1049,8 +1060,8 @@ describe("参照元の公開ゲートと表示", () => {
       "![図](//cdn.example.org/remote.svg)",
       "![図](data:image/svg+xml;base64,PHN2Zy8+)",
     ].join("\n");
-    expect(referenceContentIds(source, "m0/l1/doc.md")).toEqual([
-      "m0/l1/doc.md",
+    expect(referenceContentIds(source, "m0/l1/steps.md")).toEqual([
+      "m0/l1/steps.md",
       "m0/l1/t1/assets/page.svg",
       "m0/l1/t1/assets/page.svg",
       "m0/l1/t1/assets/my page.svg",
@@ -1071,8 +1082,8 @@ describe("参照元の公開ゲートと表示", () => {
     const assets = join(unit, "l1-save-and-preview/t1-saved-html/assets");
     mkdirSync(assets);
     writeFileSync(join(assets, "page.svg"), "<svg/>");
-    const doc = join(unit, "l1-save-and-preview/doc.md");
-    writeFileSync(doc, readFileSync(doc, "utf8") + "\n![図](t1-saved-html/assets/page.svg)\n");
+    const steps = join(unit, "l1-save-and-preview/steps.md");
+    writeFileSync(steps, readFileSync(steps, "utf8") + "\n![図](t1-saved-html/assets/page.svg)\n");
     patch(join(unit, "references.json"), (row) => {
       (row.uses as Record<string, unknown>[]).push({
         contentId: "l1-save-and-preview/t1-saved-html/assets/page.svg",
@@ -1097,7 +1108,7 @@ describe("参照元の公開ゲートと表示", () => {
     expect(checkSourceReferences(root)).toEqual([]);
     const manifest = buildContentManifest(join(root, "stages"));
     const markdown = manifest.stages[0].sections?.[0].lessons.find((l) =>
-      l.id.startsWith("doc-"),
+      l.id.startsWith("steps-"),
     )?.markdown;
     const attribution = [
       "Original diagram credit",

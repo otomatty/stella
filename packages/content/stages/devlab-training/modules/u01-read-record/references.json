@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u01-read-record@4",
-  "contentHash": "6a86860c7ff4c9521dc8c6897c48b7534712539d8598975096a43b491d8ec23e",
+  "contentHash": "80f0b91ec26dc96906e57e253ddc80ec0320fd4813f148cd85ab4f4a12a8950b",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-weekly-report/doc.md",
-      "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。記録から作業名を読み、0分と未入力を区別して表示できることを扱う。",
-      "authorship": "original",
-      "reuse": "original",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-weekly-report/knowledge.md",
       "sourceRefs": [],

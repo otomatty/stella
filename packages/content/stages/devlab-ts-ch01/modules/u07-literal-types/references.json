@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch01/u07-literal-types@7",
-  "contentHash": "13c4baa4752c775989674749feb792738ffbed0e2e3727aa3a1fa918b017e6d1",
+  "contentHash": "58c46b81dbfa2e161cbf2443ce5be880b80ba7a8cbf82cecc012b834d94b16b5",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-literal-types/doc.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-literal-types"],
-      "usedFor": "リテラル型の背景。店の札で引数と戻り値の候補を指定する例、お湯の温度を上から判定して return する例と問題別ヒント。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-literal-types/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-literal-types"],

@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch01/u03-type-inference@9",
-  "contentHash": "e433c3be8f673b23643f8a8a2487c22a2c7c74d31144de6388d29466c78eb540",
+  "contentHash": "184ea7dc3483aec0692e89c44f92ade66bf79c1e9db427fd0364edb59df6c070",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-type-inference/doc.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-inference"],
-      "usedFor": "型推論の概念の背景。例と説明は教材用に作成し、問題のヒントは課題の仕様と既存のガイドをもとに構成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-type-inference/t1-const-inference/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-inference"],

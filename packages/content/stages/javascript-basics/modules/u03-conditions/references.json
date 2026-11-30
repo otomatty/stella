@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "javascript-basics/u03-conditions@5",
-  "contentHash": "a02d8287e5acf65f34147ace1f61e7cacb4f9a64c832c1c327dc66223b54e79a",
+  "contentHash": "11aad1b625eebc82f63bce706f8deed3166db2dc653b3e3a62ab73254abf763d",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,18 +24,6 @@
       "contentId": "l1-compare/t3-ranges/slides.md",
       "sourceRefs": ["SRC-mdn-js-comparison-20261119", "SRC-mdn-js-if-else-20261119"],
       "usedFor": "else if の判定順と、境界を含む比較の説明。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-compare/doc.md",
-      "sourceRefs": [
-        "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-equality-20261119",
-        "SRC-mdn-js-if-else-20261119"
-      ],
-      "usedFor": "大小と等価性の比較、分岐の判定順、境界を含む比較の説明と自作例。",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -72,21 +60,6 @@
         "SRC-mdn-js-return-20261119"
       ],
       "usedFor": "否定した条件で分岐し、return で関数を終える説明。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-combine/doc.md",
-      "sourceRefs": [
-        "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-if-else-20261119",
-        "SRC-mdn-js-logical-and-20261119",
-        "SRC-mdn-js-logical-or-20261119",
-        "SRC-mdn-js-logical-not-20261119",
-        "SRC-mdn-js-return-20261119"
-      ],
-      "usedFor": "論理演算子の意味、比較と論理演算子を使った条件式、早期 return の説明と自作例。",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

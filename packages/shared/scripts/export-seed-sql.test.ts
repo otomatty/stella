@@ -84,7 +84,6 @@ describe("export-seed-sql (sqlite)", () => {
 
   it.each([
     ["9-1-1", "07bde9df-db83-549f-ad27-34d093d81153"],
-    ["doc-9-1", "f9c1df87-a2e4-5b7a-9a10-559fbf031cc8"],
     ["quiz-9-1", "eb34e55f-9470-5045-b2fd-123b2cfbcdc7"],
   ])("模試の %s は配布済み UUID を保持する", (id, expected) => {
     expect(lessonUuid("ses", "claude-developer-mock-exam", id)).toBe(expected);
@@ -92,28 +91,21 @@ describe("export-seed-sql (sqlite)", () => {
     expect(sql).toContain(expected);
   });
 
-  it.each([
-    "9-1-1",
-    "doc-9-1",
-    "quiz-9-1",
-    "10-3-1",
-    "doc-10-3",
-    "quiz-10-3",
-    "10-4-1",
-    "doc-10-4",
-    "quiz-10-4",
-  ])("基礎が再利用する %s は模試と別の UUID を使う", (id) => {
-    for (const revision of [undefined, 2]) {
-      const key = revision === undefined ? id : `${id}@r${revision}`;
-      const examId = lessonUuid("ses", "claude-developer-mock-exam", id, revision);
-      const foundationsId = lessonUuid("ses", "claude-developer-foundations", id, revision);
-      expect(examId).toBe(stableUuid(`lesson:ses:claude-developer-foundations:${key}`));
-      expect(foundationsId).toBe(stableUuid(`lesson:ses:claude-developer-foundations@2:${key}`));
-      expect(foundationsId).not.toBe(examId);
-    }
-  });
+  it.each(["9-1-1", "quiz-9-1", "10-3-1", "quiz-10-3", "10-4-1", "quiz-10-4"])(
+    "基礎が再利用する %s は模試と別の UUID を使う",
+    (id) => {
+      for (const revision of [undefined, 2]) {
+        const key = revision === undefined ? id : `${id}@r${revision}`;
+        const examId = lessonUuid("ses", "claude-developer-mock-exam", id, revision);
+        const foundationsId = lessonUuid("ses", "claude-developer-foundations", id, revision);
+        expect(examId).toBe(stableUuid(`lesson:ses:claude-developer-foundations:${key}`));
+        expect(foundationsId).toBe(stableUuid(`lesson:ses:claude-developer-foundations@2:${key}`));
+        expect(foundationsId).not.toBe(examId);
+      }
+    },
+  );
 
-  it.each(["1-1-3", "9-1-1", "doc-1-1", "quiz-1-1", "task-m10-final-review-q01-support-assistant"])(
+  it.each(["1-1-3", "9-1-1", "quiz-1-1", "task-m10-final-review-q01-support-assistant"])(
     "基礎の %s は古い進捗を引き継がない UUID で seed する",
     (id) => {
       for (const revision of [undefined, 2]) {
@@ -170,7 +162,6 @@ describe("export-seed-sql (sqlite)", () => {
           .run(section, stageId);
         for (const [key, type] of [
           [`${group}-1`, "slides"],
-          [`doc-${group}`, "text"],
           [`quiz-${group}`, "quiz"],
         ] as const) {
           const lesson = stableUuid(`lesson:ses:${original}:${key}`);

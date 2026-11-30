@@ -1,22 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m15-final@3",
-  "contentHash": "2e77ca8f37605df2d1d850b998c2e0179ed49244cde15cdf6a98b5151d3d60ec",
+  "contentHash": "b5492e859590de4f200522b5eba9f7e883d84fedc994c36e70c7b3fc94e8d26c",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-final-steps/doc.md",
-      "sourceRefs": [
-        "SRC-mslearn-console-writeline-20261104",
-        "SRC-mslearn-csharp-methods-20261106",
-        "SRC-mslearn-csharp-comparison-20261106",
-        "SRC-mslearn-csharp-boolean-20261106"
-      ],
-      "usedFor": "修了確認の進め方、実装前の期待結果の表と手順、予約人数を題材にした部品の分け方、仕様変更後の全ケースの再実行",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-final-steps/knowledge.md",
       "sourceRefs": [

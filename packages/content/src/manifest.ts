@@ -7,7 +7,6 @@
  *   stages/<slug>/stage.json   → Stage
  *   モジュール (m0..)            → Section
  *   トピック   (t1..)            → Lesson (type: "slides")
- *   レッスンの doc.md            → Lesson (type: "text")。無いレッスンはまとめを作らない
  *   レッスンの steps.md          → Lesson (type: "text")。手順のページ
  *   レッスンの practice.md 確認クイズ → Lesson (type: "quiz") + QuizSeed
  */
@@ -378,7 +377,7 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
 /**
  * 相対画像パスを R2 の公開パスへ書き換える。
  *
- * doc.md と steps.md はレッスンディレクトリから見た `t1-.../assets/x.svg` 形式、
+ * steps.md はレッスンディレクトリから見た `t1-.../assets/x.svg` 形式、
  * slides.md はトピックディレクトリから見た `assets/x.svg` 形式で書かれている。
  * 前者は自分でトピックを名乗るので `topicDir` を渡さず、後者は呼び出し側が渡す。
  */
@@ -391,20 +390,6 @@ function rewriteImagePaths(stageSlug: string, markdown: string, topicDir?: strin
     if (bare && topicDir) return `![${alt}](${assetPath(stageSlug, topicDir, bare[1])})`;
     return whole;
   });
-}
-
-/**
- * 本文末尾の「演習は [practice.md](practice.md) にあります。」を落とす。
- *
- * LMS に practice.md というリソースは存在せず（中身は `quiz-<key>` レッスンになる）、
- * 演習への導線はレッスン一覧が出す。直前の水平線もこの一文のための区切りなので一緒に落とす。
- */
-function dropPracticeLink(markdown: string): string {
-  const removed = markdown.replace(
-    /(?:\n---)?\n+演習は \[practice\.md\]\(practice\.md\) にあります。\n*/g,
-    "\n",
-  );
-  return `${removed.trimEnd()}\n`;
 }
 
 /**
@@ -421,7 +406,7 @@ function quizDuration(questionCount: number, durationMinutes?: number): string {
   return `${Math.ceil((questionCount * 80) / 60 / 5) * 5}分`;
 }
 
-/** レッスンディレクトリ ID (`l1-variables`) と id (`1-1`) から doc/quiz の安定キーを作る。 */
+/** レッスンディレクトリ ID (`l1-variables`) と id (`1-1`) から steps/quiz の安定キーを作る。 */
 function lessonKey(topicIds: string[]): string {
   // トピック id は "1-1-2" 形式。先頭 2 節がレッスンを表す。
   const first = topicIds[0] ?? "";
@@ -540,7 +525,6 @@ function resolveTaskRefs(
   tasks: TaskSeed[],
   stages: Stage[],
   refLessonsByStage: Map<string, TaskRefLessons>,
-  lessonsWithoutDocByStage: Map<string, Set<string>>,
 ): void {
   const bySlug = new Map(stages.map((stage) => [stage.id, stage]));
   for (const task of tasks) {
@@ -571,11 +555,7 @@ function resolveTaskRefs(
         if (targetStageId !== stageId && !ancestors.has(targetStageId))
           throw new Error(`${at} は前提をたどって到達できるステージを指してください: ${ref}`);
         const target = lessons.get(key);
-        if (!target) {
-          if (lessonsWithoutDocByStage.get(targetStageId)?.has(key))
-            throw new Error(`${at} が指すレッスンに doc.md がありません: ${ref}`);
-          throw new Error(`${at} が存在しないレッスンを指しています: ${ref}`);
-        }
+        if (!target) throw new Error(`${at} が存在しないレッスンを指しています: ${ref}`);
         if (targetStageId === stageId && target.unitIndex > unitIndex)
           throw new Error(`${at} は同じ単元か前の単元のレッスンを指してください: ${ref}`);
         return { problemId, position, stageId: targetStageId, lessonId: target.lessonId };
@@ -595,7 +575,6 @@ function buildOneStage(
   tasks: TaskSeed[];
   units: UnitSeed[];
   refLessons: TaskRefLessons;
-  lessonsWithoutDoc: Set<string>;
 } {
   const sections: Section[] = [];
   const quizzes: QuizSeed[] = [];
@@ -607,7 +586,6 @@ function buildOneStage(
   const moduleTitles = config.modules ?? {};
   const usedExerciseKeys = new Set<string>();
   const refLessons: TaskRefLessons = new Map();
-  const lessonsWithoutDoc = new Set<string>();
 
   for (const moduleDir of dirsIn(modulesRoot)) {
     const modulePath = join(modulesRoot, moduleDir);
@@ -645,6 +623,12 @@ function buildOneStage(
     for (const lessonDir of dirsIn(modulePath)) {
       if (config.format === 2 && lessonDir === "tasks") continue;
       const lessonPath = join(modulePath, lessonDir);
+      const lessonLocation = `${slug}/${moduleDir}/${lessonDir}`;
+      if (existsSync(join(lessonPath, "doc.md"))) {
+        throw new Error(
+          `まとめ (doc.md) は廃止しました (#278)。手順は steps.md に、OS 別の手順は課題文に書きます: ${lessonLocation}/doc.md`,
+        );
+      }
       const topicDirs = dirsIn(lessonPath);
       const topicIds: string[] = [];
 
@@ -697,20 +681,12 @@ function buildOneStage(
       }
 
       const topicKey = lessonKey(topicIds);
-      const docFile = join(lessonPath, "doc.md");
       const stepsFile = join(lessonPath, "steps.md");
-      const hasDoc = existsSync(docFile);
-      const hasSteps = existsSync(stepsFile);
-      const lessonLocation = `${slug}/${moduleDir}/${lessonDir}`;
-      if (hasDoc && hasSteps) {
-        throw new Error(`${lessonLocation} には doc.md と steps.md の両方を置けません`);
-      }
-      const textFile = hasDoc ? docFile : hasSteps ? stepsFile : undefined;
-      const textSource = textFile
-        ? readFileSync(textFile, "utf8").replace(/\r\n/g, "\n")
+      const stepsSource = existsSync(stepsFile)
+        ? readFileSync(stepsFile, "utf8").replace(/\r\n/g, "\n")
         : undefined;
-      const stepsTitle = hasSteps ? firstMarkdownH1(textSource ?? "") : undefined;
-      if (hasSteps && !stepsTitle) {
+      const stepsTitle = stepsSource === undefined ? undefined : firstMarkdownH1(stepsSource);
+      if (stepsSource !== undefined && !stepsTitle) {
         throw new Error(`${lessonLocation}/steps.md の先頭に「# 題」を書いてください`);
       }
       const practiceName = config.format === 2 ? "knowledge.md" : "practice.md";
@@ -721,31 +697,18 @@ function buildOneStage(
       // スライドを持たない format 2 では単元とレッスンのディレクトリを安定キーにする。
       const textOnly = config.format === 2 && !topicKey;
       const key = textOnly ? `${moduleDir}-${lessonDir}` : topicKey;
-      // 見出しの無い既存の doc.md は、従来どおり単元の題にフォールバックする。
-      const textTitle = hasDoc ? textSource?.match(/^# (.+)$/m)?.[1] : stepsTitle;
       const lessonTitle = textOnly
-        ? (textTitle ??
-          (hasDoc ? undefined : metadata.title) ??
-          moduleTitles[moduleDir] ??
-          lessonDir)
+        ? (stepsTitle ?? metadata.title ?? moduleTitles[moduleDir] ?? lessonDir)
         : key;
-      if (hasDoc) {
-        refLessons.set(`${moduleDir}/${lessonDir}`, { lessonId: `doc-${key}`, unitIndex });
-      } else {
-        lessonsWithoutDoc.add(`${moduleDir}/${lessonDir}`);
-      }
-      if (textSource !== undefined) {
-        const textName = hasDoc ? "doc" : "steps";
+      if (stepsSource !== undefined && stepsTitle) {
         lessons.push({
-          id: `${textName}-${key}`,
-          title: stepsTitle ?? `${lessonTitle} まとめ`,
+          id: `steps-${key}`,
+          title: stepsTitle,
           type: "text",
           duration: "10分",
           status: "todo",
           ...(publicUnit ? { public: true } : {}),
-          markdown: dropPracticeLink(
-            rewriteImagePaths(slug, renderContent(textSource, `${lessonDir}/${textName}.md`)),
-          ),
+          markdown: rewriteImagePaths(slug, renderContent(stepsSource, `${lessonDir}/steps.md`)),
         });
       }
 
@@ -892,7 +855,6 @@ function buildOneStage(
     tasks,
     units,
     refLessons,
-    lessonsWithoutDoc,
   };
 }
 
@@ -1027,7 +989,6 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
   const tasks: TaskSeed[] = [];
   const units: UnitSeed[] = [];
   const refLessonsByStage = new Map<string, TaskRefLessons>();
-  const lessonsWithoutDocByStage = new Map<string, Set<string>>();
 
   for (const slug of dirsIn(stagesRoot)) {
     const stageDir = join(stagesRoot, slug);
@@ -1040,14 +1001,13 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
     tasks.push(...built.tasks);
     units.push(...built.units);
     refLessonsByStage.set(slug, built.refLessons);
-    lessonsWithoutDocByStage.set(slug, built.lessonsWithoutDoc);
   }
 
   assertPrerequisiteTargets(stages);
   // 閉じた granted 鎖は、循環より先に「有効な根に着かない」として落とす。
   assertGrantedAudienceGraph(stages);
   assertPrerequisiteCycles(stages);
-  resolveTaskRefs(tasks, stages, refLessonsByStage, lessonsWithoutDocByStage);
+  resolveTaskRefs(tasks, stages, refLessonsByStage);
 
   // 課題が指すコーディング規則の存在・範囲・導入済みかを確かめる (07 §6.4.1)。
   // 前提は準備中のステージ (modules が無い) を経由しうるので、全ステージの stage.json から引く。

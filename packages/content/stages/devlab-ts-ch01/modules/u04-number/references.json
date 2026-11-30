@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch01/u04-number@7",
-  "contentHash": "8868b0de2b76902c5edd9efad4a63d9b7d2dce01235dcfc09f40a103530d9cf2",
+  "contentHash": "5e881f8ecb3f4c3b8dfd1945dcab180681ae7ff1a5fc33ab8bd97ccbf01ece97",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-number/doc.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-number"],
-      "usedFor": "number型の概念を参照。説明と業務の例・動画・自己確認の問題は教材用に独自作成。課題の値と日本語の手順はリポジトリ内の書き方ガイドを素材にMarkdownで再構成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-number/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-number"],

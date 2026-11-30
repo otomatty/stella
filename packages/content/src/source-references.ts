@@ -495,9 +495,7 @@ export function publicContentFiles(directory: string): string[] {
       if (stat.isSymbolicLink()) throw new Error(`参照先にシンボリックリンクは使えません: ${rel}`);
       if (stat.isDirectory()) walk(path, rel);
       else if (
-        ["slides.md", "doc.md", "steps.md", "practice.md", "knowledge.md", "README.md"].includes(
-          entry,
-        ) ||
+        ["slides.md", "steps.md", "practice.md", "knowledge.md", "README.md"].includes(entry) ||
         /\/assets\/[^/]+\.(svg|png|webp|jpg)$/.test(rel)
       )
         files.push(rel);

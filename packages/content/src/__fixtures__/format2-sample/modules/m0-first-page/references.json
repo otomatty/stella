@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "dev-env-basics/m0-first-page@2",
-  "contentHash": "ca71d48b259e7ec72311ba152ef65cef0d96c5d90724f392b72c51794703cd8c",
+  "contentHash": "214b9969b0e1c4993a7ad8de8fa7d460bbbada75150d9149265f9469111e5d5f",
   "environmentRef": "static-web-01@1",
   "uses": [
     {
@@ -13,7 +13,7 @@
       "reviewStatus": "approved"
     },
     {
-      "contentId": "l1-save-and-preview/doc.md",
+      "contentId": "l1-save-and-preview/steps.md",
       "sourceRefs": ["SRC-mdn-html-20261005"],
       "usedFor": "HTML がページの構造を記述すること、保存とブラウザー表示を対応させる説明",
       "authorship": "summary",

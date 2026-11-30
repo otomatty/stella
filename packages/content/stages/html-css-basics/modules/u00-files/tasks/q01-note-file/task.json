@@ -36,7 +36,9 @@
   },
   "sources": [
     "SRC-dev-env-explorer-20261107",
-    "SRC-dev-env-editing-20261107"
+    "SRC-dev-env-editing-20261107",
+    "SRC-dev-env-files-20261107",
+    "SRC-dev-env-workspaces-20261107"
   ],
   "estimatedMinutes": 10,
   "protected": [

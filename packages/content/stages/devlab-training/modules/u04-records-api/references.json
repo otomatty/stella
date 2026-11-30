@@ -1,23 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u04-records-api@2",
-  "contentHash": "0782fd4e0389713344bc5eb8fcdab377352b8500bd307ffce164d4390af4e06f",
+  "contentHash": "1c6800a33a82234f08e7c6e32b1406fd6fa7f6bc5c1bee13f717da714e3ecc99",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-weekly-report/doc.md",
-      "sourceRefs": [
-        "SRC-hono-routing-20261118",
-        "SRC-hono-request-20261118",
-        "SRC-hono-context-20261118",
-        "SRC-hono-testing-20261118"
-      ],
-      "usedFor": "ルート、パスの入力、JSON の応答、手元のテストの説明。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft",
-      "environmentRef": "devlab-hono-ts-01@1"
-    },
     {
       "contentId": "l1-weekly-report/knowledge.md",
       "sourceRefs": [

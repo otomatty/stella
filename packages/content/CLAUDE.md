@@ -14,9 +14,9 @@
 
 新カリキュラムは `stage.json` の `format: 2` を使います。**単元＝モジュール**、レッスンの下のトピックは従来どおりです。単元直下に `unit.json`・`references.json`・`tasks/`、レッスン直下に `knowledge.md` を置きます。予定時間・環境・スキル・パターンの台帳と書き方は [ADDING_STAGE.md の format 2](ADDING_STAGE.md#新カリキュラムの-format-2)、見本は `stages/dev-env-basics/` にあります。
 
-WindowsとmacOSで手順が違う説明は、課題文 (`tasks/<課題>/README.md`) に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）で書きます。課題文の無い単元で OS 別の手順が要るときは、#278 の後続で「手順」のページができるまで、既存の `doc.md` に書きます。スライドと動画は OS に依存しない説明にします。ショートカットキーの併記は例外です。書き方は [STYLE_GUIDE.md](STYLE_GUIDE.md#os別の手順osのルール) にあります。
+WindowsとmacOSで手順が違う説明は、課題文 (`tasks/<課題>/README.md`) に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）で書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。スライドと動画は OS に依存しない説明にします。ショートカットキーの併記は例外です。書き方は [STYLE_GUIDE.md](STYLE_GUIDE.md#os別の手順osのルール) にあります。
 
-format 2 では `practice.md` を配信しません。実装課題は課題ディレクトリ、知識問題は `knowledge.md` に分けます。解答・解説・レビュー用素材・未出題の類題は課題の `private/` で管理し、公開API・拡張のbundleに混ぜません。解答の解説は課題の `private/explanation.md` に書きます。まとめ (`doc.md`) は廃止予定 (#278) で、新しく足しません。新しいレッスンは動画 (スライド)・知識問題 (`knowledge.md`)・課題だけで作ります。参照元は課題文の近くと単元台帳に記録します。単元の参照元は、単元の最後のテキストレッスン (課題文など) の末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
+format 2 では `practice.md` を配信しません。実装課題は課題ディレクトリ、知識問題は `knowledge.md` に分けます。解答・解説・レビュー用素材・未出題の類題は課題の `private/` で管理し、公開API・拡張のbundleに混ぜません。解答の解説は課題の `private/explanation.md` に書きます。まとめ (`doc.md`) は廃止しました (#278)。課題文の無い単元では、必要に応じて `steps.md` に OS 別の手順や進め方の決まりを書きます。まとめや解説は書きません。参照元は課題文の近くと単元台帳に記録します。単元の参照元は、単元の最後のテキストレッスン (課題文など) の末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
 
 教材を直したら `bun run content:check` を通します。解答例は拡張と同じランナーで検証します。format を省略したステージは旧形式のまま読み込みます。参照元の対応を整えた単元には、同じ出典表示を加えます。未改訂単元の配信は維持します。
 
@@ -27,7 +27,7 @@ format 2 では `practice.md` を配信しません。実装課題は課題デ�
 | 層 | 定義 | 目安 | 成果物 |
 | --- | --- | --- | --- |
 | モジュール | 旧形式の大テーマ、新形式の単元 | ステージごとに構成する | — |
-| レッスン | LMSの1回分・演習の単位 | 3〜5トピック | 動画 (`slides.md`)・`knowledge.md`・課題。まとめ (`doc.md`) は廃止予定 (#278) |
+| レッスン | LMSの1回分・演習の単位 | 3〜5トピック | 動画 (`slides.md`)・`knowledge.md`・課題。手順 (`steps.md`) は必要な単元だけ |
 | **トピック** | **ショート動画1本 = 覚えることが1つ** | 2〜3分 / 4〜6スライド | `slides.md` |
 
 **トピック分割の唯一の判定基準は「Takeaway が1文で書けること」**です。書けなければ2つに割ってください。タイトルに「と」が入ったら分割のサインです。
@@ -43,7 +43,8 @@ packages/content/stages/<slug>/
     ├── <トピックID>/
     │   ├── slides.md   # 動画1本ぶんのスライド(必須)
     │   └── assets/     # そのトピック専用の図解(正本は.html、.svgはビルドで生成)
-    ├── knowledge.md    # 知識問題 (format 2)。まとめ (`doc.md`) は廃止予定 (#278) で置かない
+    ├── steps.md        # 手順 (課題文の無い単元で必要な場合)
+    ├── knowledge.md    # 知識問題 (format 2)
     └── practice.md     # 旧形式のハンズオン・演習・クイズ
 packages/content/templates/     # 新規作成用の雛形
 packages/content/STYLE_GUIDE.md # 執筆ルール(文体・コード例・図解・構成)
@@ -94,11 +95,11 @@ Python 3 と `pip install python-pptx pygments playwright` / `playwright install
 
 ビルド時、pptxを `packages/content/dist/slides/` にも複製します。出力はすべて `slides.pptx` という同名のため、収録やGoogle Slides等への一括アップロードにはこのフォルダを使ってください。
 
-- ファイル名は **トピックIDを先頭に付けた `1-1-2-const-and-let.pptx` 形式**。`id` は front-matter の値なので、スライド・`doc.md` の見出し・`practice.md` の対象範囲とIDが一致します
+- ファイル名は **トピックIDを先頭に付けた `1-1-2-const-and-let.pptx` 形式**。`id` は front-matter の値なので、スライドのトピック ID がファイル名の先頭に付きます
 - **ファイル名の自然順 = 収録順**です(`10-1-1-...` は `9-...` の後ろ。数字を数値で見ないツールで並べると `1-...` と `2-...` の間に見えます)。IDが衝突するとビルドが落ちます
 - 全体ビルド時は `dist/slides/` を作り直します(構成変更で名前が変わった古い出力が残らないように)。対象を指定したプレビュー時は残します
 
-ビルド生成物(`slides.pptx` / `assets/*.diagram.png` / `dist/`)は `.gitignore` 済みです。コミットしないでください。**`assets/*.svg` も生成物ですが、こちらはコミットします**(`slides.md` / `doc.md` が参照する正本のため)。
+ビルド生成物(`slides.pptx` / `assets/*.diagram.png` / `dist/`)は `.gitignore` 済みです。コミットしないでください。**`assets/*.svg` も生成物ですが、こちらはコミットします**(`slides.md` / `steps.md` が参照する正本のため)。
 
 ### 教材動画 (生成と配信)
 
@@ -141,7 +142,7 @@ schema 2 の絵コンテは最上位の `summary` に、動画で見せたこと
 
 1. **1トピック = 1 Takeaway を崩さない** — スライドを足したくなったら、まずトピックを割れないか考えてください。「関連情報」は Takeaway を強化する枠(図解 or 失敗例)1つだけに収めます。詰め込みは粒度の設計を壊します。
 2. **語彙台帳を必ず更新する** — トピックを追加・移動・改稿したら `introduces` / `requires` を更新し、`bun run --filter=@stella/content materials` で検査を通してください。
-3. **参照元と必要な帰属表示を教材に残す** — [新設計05](../../docs/curriculum/05-sources-and-attribution.md)に従い、台帳 `sources/registry.json` と単元の `references.json` に資料・使用箇所・対象環境・利用方法を記録します。トピック・まとめ・知識問題の front-matter は `sourceRefs`、課題の `task.json` は `sources` でIDを指定します。解説・課題の近く、単元末尾、IDEに出典を載せます。一覧の表示（知識問題と課題文の例外を含む）は [SOURCE_GUIDE.md の「配信と履歴」](SOURCE_GUIDE.md#配信と履歴) に従います。引用・転載・改変では条件と必要な表示も確認します。技術のトップページだけを根拠にせず、講師が対応を確認して `approved` にします。詳細は [SOURCE_GUIDE.md](SOURCE_GUIDE.md)。新形式は参照元の記録・整合性の検査が初回公開から必須、旧形式は新規・内容改訂の単元から必須、未改訂単元は警告です。承認待ちはマージ・公開を止めず、`content:check` の警告と CI の要約で追い、講師が後から確かめて承認します。AIは `approved` を付けません。
+3. **参照元と必要な帰属表示を教材に残す** — [新設計05](../../docs/curriculum/05-sources-and-attribution.md)に従い、台帳 `sources/registry.json` と単元の `references.json` に資料・使用箇所・対象環境・利用方法を記録します。トピック・手順・知識問題の front-matter は `sourceRefs`、課題の `task.json` は `sources` でIDを指定します。解説・課題の近く、単元末尾、IDEに出典を載せます。一覧の表示（知識問題と課題文の例外を含む）は [SOURCE_GUIDE.md の「配信と履歴」](SOURCE_GUIDE.md#配信と履歴) に従います。引用・転載・改変では条件と必要な表示も確認します。技術のトップページだけを根拠にせず、講師が対応を確認して `approved` にします。詳細は [SOURCE_GUIDE.md](SOURCE_GUIDE.md)。新形式は参照元の記録・整合性の検査が初回公開から必須、旧形式は新規・内容改訂の単元から必須、未改訂単元は警告です。承認待ちはマージ・公開を止めず、`content:check` の警告と CI の要約で追い、講師が後から確かめて承認します。AIは `approved` を付けません。
 4. **`STYLE_GUIDE.md` に従う** — 文体、コード例の書き方、構成のルールがすべて定義されています。新規作成・修正の前に読んでください。
 5. **図解は `.claude/skills/diagram-design/` の規約に従う** — 型を選び、テンプレートから作り、出力前チェックリストを通してください。配色・寸法の正本は `references/style-guide.md` です。
 
@@ -153,7 +154,7 @@ schema 2 の絵コンテは最上位の `summary` に、動画で見せたこと
 | --- | --- |
 | 語彙台帳(`check_vocab.mjs`) | トピック間の前提依存・語の重複導入 |
 | **スライド枚数(4〜6枚)** | 1トピック1テーマの粒度 |
-| **`doc.md` / `practice.md` の画像** | LMSドキュメントの図解のリンク切れ |
+| **`steps.md` / `practice.md` の画像** | LMSドキュメントの図解のリンク切れ |
 | 図解トークン(`lint-skin.py`) | 配色・書体・4pxグリッド・viewBoxがskinの範囲内か |
 | 図解のはみ出し(`diagram_export.py`) | `<text>` が `<rect>` / `<circle>` / `<ellipse>` の枠・viewBoxをはみ出していないか |
 | pptx生成(`build_pptx.py`) | スライドの図解の実在 |
@@ -171,7 +172,7 @@ python packages/content/scripts/diagram_export.py packages/content/stages/<slug>
 
 ## 現在の状態
 
-教材は `stages/<slug>/modules/` が正本です。新18ステージ・残す11ステージ・あとから足した15ステージの計44ステージがあります。「STELLAの使い方」(`dev-env-basics`) は2.5時間・3単元（U00〜U02）・8トピック・課題1つの草稿を持ちます。公開の U00 `u00-start` は学習の流れ、U01 `u01-vscode-setup` は VS Code と STELLA 拡張の準備を扱います。U02 `u02-first-task` は編集・保存・表示と確認・提出を扱います。次の `html-css-basics` では U00 `u00-files` でファイル作成・名前変更、U01 `u01-check-a` でファイル操作の確認Aと確認Bを扱います。確認Bは確認A合格の7日後に出ます。相対リンク、ターミナル、Node.js・npm の準備と環境診断、Git のローカルの記録、ローカルサーバーは最初に使う後続ステージの冒頭で扱い、具体的な配置は執筆時（#41）に決めます。参照元と本文は講師の承認待ちで、AI は `approved` を付けません。ほかの新16ステージは M0 の準備中案内だけを持ち、教材本体は #41 で作成します。見本を持つステージも全体は準備中です。残すステージのうち Python・DevOps・ネットワーク運用・Kubernetes・Terraform も準備中です。Anthropic認定資格の島は「Claude の基礎と API 開発」(`claude-developer-foundations`、コード課題26件) →「Claude Developer 実務一問一答」(`claude-developer-practice`、8領域24問) →「Claude Developer 模擬試験」(`claude-developer-mock-exam`、予備演習と120分70問) の3ステージです。前提はこの順です。開発ラボG の島の Extra は、選考の事前課題 第1部を章ごとの `devlab-ts-ch00`〜`devlab-ts-ch09` に分けています。01〜09章の問題は、番号 (q01 など) ごとの単元の `tasks/qMM/` に置きます。01章では同じ単元の動画・まとめのあとに解きます。02〜09章には課題だけの単元を置き、今後教材を足します。発展問題は 01〜09章のステージの最後の単元 `u100-extra`（`tasks/extra/`）に置き、章の修了に数えます。準備中は計23ステージです。
+教材は `stages/<slug>/modules/` が正本です。新18ステージ・残す11ステージ・あとから足した15ステージの計44ステージがあります。「STELLAの使い方」(`dev-env-basics`) は2.5時間・3単元（U00〜U02）・8トピック・課題1つの草稿を持ちます。公開の U00 `u00-start` は学習の流れ、U01 `u01-vscode-setup` は VS Code と STELLA 拡張の準備を扱います。U02 `u02-first-task` は編集・保存・表示と確認・提出を扱います。次の `html-css-basics` では U00 `u00-files` でファイル作成・名前変更、U01 `u01-check-a` でファイル操作の確認Aと確認Bを扱います。確認Bは確認A合格の7日後に出ます。相対リンク、ターミナル、Node.js・npm の準備と環境診断、Git のローカルの記録、ローカルサーバーは最初に使う後続ステージの冒頭で扱い、具体的な配置は執筆時（#41）に決めます。参照元と本文は講師の承認待ちで、AI は `approved` を付けません。ほかの新16ステージは M0 の準備中案内だけを持ち、教材本体は #41 で作成します。見本を持つステージも全体は準備中です。残すステージのうち Python・DevOps・ネットワーク運用・Kubernetes・Terraform も準備中です。Anthropic認定資格の島は「Claude の基礎と API 開発」(`claude-developer-foundations`、コード課題26件) →「Claude Developer 実務一問一答」(`claude-developer-practice`、8領域24問) →「Claude Developer 模擬試験」(`claude-developer-mock-exam`、予備演習と120分70問) の3ステージです。前提はこの順です。開発ラボG の島の Extra は、選考の事前課題 第1部を章ごとの `devlab-ts-ch00`〜`devlab-ts-ch09` に分けています。01〜09章の問題は、番号 (q01 など) ごとの単元の `tasks/qMM/` に置きます。01章では同じ単元の動画のあとに解きます。02〜09章には課題だけの単元を置き、今後教材を足します。発展問題は 01〜09章のステージの最後の単元 `u100-extra`（`tasks/extra/`）に置き、章の修了に数えます。準備中は計23ステージです。
 
 Basic で唯一の前提なしステージは `dev-env-basics` です。このステージには前提を追加しないでください。Extra は前提が 1 つ以上必要ですが、表示条件の無い島 (`requires: []`) の Extra は前提なしにできます。開発ラボG の 00章の前提は `dev-env-basics` (STELLAの使い方) です。新18ステージの slug・前提・線の親・カテゴリは `docs/curriculum/07-stella-adoption-redesign.md` §3.1・§3.4 が正本です。本土のカテゴリは基礎・フロントエンド・バックエンド・フルスタックです。解放は全前提の AND、線と枝数は `parent` 1 本で決まります。どの星からも枝は最大2本です。
 

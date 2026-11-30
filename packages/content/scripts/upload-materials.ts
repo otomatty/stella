@@ -5,7 +5,7 @@
  *   bun run --filter=@stella/content upload:remote           # remote (--remote)
  *   bun run --filter=@stella/content upload:thumbnails:remote # remote / サムネイルのみ
  *
- * スライド本文と doc.md は D1 の lessons.markdown に入るので、R2 に置くのは
+ * スライドと手順の本文 は D1 の lessons.markdown に入るので、R2 に置くのは
  * 本文から参照される画像だけ。キーは manifest の assetPath() と一致していなければならない。
  *
  * サムネイルのキーは manifest の collectStageThumbnails() が計算する内容ハッシュ入りの

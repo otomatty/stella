@@ -214,19 +214,44 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("レッスンごとに doc(text) と quiz が 1 つずつ付く", () => {
+  it("まとめを廃止し、確認クイズと3件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
-    expect(m1?.lessons.filter((l) => l.type === "text").map((l) => l.id)).toContain("doc-0-1");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
+    const lessons = stages.flatMap(
+      (stage) => stage.sections?.flatMap((section) => section.lessons) ?? [],
+    );
+    expect(lessons.some((lesson) => lesson.id.startsWith("doc-"))).toBe(false);
+    expect(
+      lessons
+        .filter((lesson) => lesson.id.startsWith("steps-"))
+        .map((lesson) => [lesson.title, lesson.public]),
+    ).toEqual([
+      ["このステージの進め方", undefined],
+      ["VS Code と STELLA 拡張の準備", true],
+      ["進め方とルール", undefined],
+    ]);
   });
 
-  it("doc の markdown は画像を R2 の絶対 URL に書き換える", () => {
-    const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
-    const doc = m1?.lessons.find((l) => l.id === "doc-0-1");
-    expect(doc?.markdown).toContain(
-      "tenant/ses/courses/salesforce-dev-basics/assets/t1-what-is-salesforce/platform-stack.svg",
-    );
-    expect(doc?.markdown).not.toMatch(/\]\(t\d-/);
+  it("手順の画像を R2 の絶対パスに書き換える", () => {
+    const root = mkdtempSync(join(tmpdir(), "manifest-steps-"));
+    try {
+      const stageDir = join(root, "demo-stage");
+      const lessonDir = join(stageDir, "modules/m0-x/l1-y");
+      mkdirSync(join(lessonDir, "t1-setup/assets"), { recursive: true });
+      writeFileSync(join(stageDir, "stage.json"), JSON.stringify({ title: "デモステージ" }));
+      writeFileSync(join(lessonDir, "t1-setup/assets/setup.svg"), "<svg/>");
+      writeFileSync(
+        join(lessonDir, "steps.md"),
+        "# 手順\n\n![セットアップ](t1-setup/assets/setup.svg)\n",
+      );
+      writeFileSync(join(lessonDir, "practice.md"), "");
+      const { stages } = buildContentManifest(root);
+      const steps = stages[0].sections?.[0].lessons.find((lesson) => lesson.type === "text");
+      expect(steps?.markdown).toContain("tenant/ses/courses/demo-stage/assets/t1-setup/setup.svg");
+      expect(steps?.markdown).not.toMatch(/\]\(t\d-/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("quiz レッスンごとに QuizSeed がある", () => {
@@ -277,7 +302,7 @@ describe("buildContentManifest — 確認クイズの所要時間", () => {
         join(lessonDir, "t1-z", "slides.md"),
         '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n',
       );
-      writeFileSync(join(lessonDir, "doc.md"), "# ドキュメント\n");
+      writeFileSync(join(lessonDir, "steps.md"), "# ドキュメント\n");
       const questions = Array.from({ length: count }, (_, i) =>
         [
           `### Q${i + 1}. 設問${i + 1}`,
@@ -336,7 +361,7 @@ describe("buildContentManifest — 複数ステージ", () => {
           join(topic, "slides.md"),
           '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n',
         );
-        writeFileSync(join(root, slug, "modules", "m0-x", "l1-y", "doc.md"), "# ドキュメント\n");
+        writeFileSync(join(root, slug, "modules", "m0-x", "l1-y", "steps.md"), "# ドキュメント\n");
         writeFileSync(
           join(root, slug, "modules", "m0-x", "l1-y", "practice.md"),
           [
@@ -390,7 +415,7 @@ describe("buildContentManifest — セクションの並び", () => {
           join(lessonDir, "t1-y", "slides.md"),
           `---\nid: ${id}\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n`,
         );
-        writeFileSync(join(lessonDir, "doc.md"), "# ドキュメント\n");
+        writeFileSync(join(lessonDir, "steps.md"), "# ドキュメント\n");
         writeFileSync(join(lessonDir, "practice.md"), "# 演習\n");
       }
       writeFileSync(join(stageDir, "stage.json"), JSON.stringify({ title: "デモステージ" }));
@@ -425,7 +450,7 @@ describe("buildContentManifest — コード演習の配線", () => {
       '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n',
     );
     writeFileSync(
-      join(root, "demo-stage", "modules", "m0-x", "l1-y", "doc.md"),
+      join(root, "demo-stage", "modules", "m0-x", "l1-y", "steps.md"),
       "# ドキュメント\n",
     );
     writeFileSync(join(root, "demo-stage", "modules", "m0-x", "l1-y", "practice.md"), "# 演習\n");
@@ -444,7 +469,7 @@ describe("buildContentManifest — コード演習の配線", () => {
       expect(code?.id).toBe("code-S0-Sql-Ch00-01-select-hello");
       expect(code?.title).toBe("SQL: 数値を SELECT する");
       expect(code?.assignmentId).toBe("S0-Sql-Ch00-01-select-hello");
-      // 並びは スライド → まとめ → (クイズ) → コード演習
+      // 並びは スライド → 手順 → (クイズ) → コード演習
       expect(lessons[lessons.length - 1]).toBe(code);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -463,7 +488,7 @@ describe("buildContentManifest — コード演習の配線", () => {
 });
 
 // CRLF でチェックアウトされたツリー（core.autocrlf=true・.gitattributes 無し）でも
-// 同じ manifest になること。doc.md だけは他のパーサを通らないので、ここが唯一の番人。
+// 手順を含め、同じ manifest になること。
 describe("buildContentManifest — CRLF チェックアウト", () => {
   it("markdown に \\r が混ざらない", () => {
     const root = mkdtempSync(join(tmpdir(), "manifest-crlf-"));
@@ -481,7 +506,7 @@ describe("buildContentManifest — CRLF チェックアウト", () => {
         crlf('---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n'),
       );
       writeFileSync(
-        join(stageDir, "modules", "m0-x", "l1-y", "doc.md"),
+        join(stageDir, "modules", "m0-x", "l1-y", "steps.md"),
         crlf("# ドキュメント\n\n本文\n"),
       );
       writeFileSync(join(stageDir, "modules", "m0-x", "l1-y", "practice.md"), crlf("# 演習\n"));
@@ -510,7 +535,7 @@ describe("buildContentManifest — ステージサムネイル", () => {
       join(topic, "slides.md"),
       '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n',
     );
-    writeFileSync(join(stageDir, "modules", "m0-x", "l1-y", "doc.md"), "# ドキュメント\n");
+    writeFileSync(join(stageDir, "modules", "m0-x", "l1-y", "steps.md"), "# ドキュメント\n");
     writeFileSync(join(stageDir, "modules", "m0-x", "l1-y", "practice.md"), "# 演習\n");
     return stageDir;
   }
@@ -646,7 +671,7 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
         join(topic, "slides.md"),
         '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n',
       );
-      writeFileSync(join(root, slug, "modules", "m0-x", "l1-y", "doc.md"), "# ドキュメント\n");
+      writeFileSync(join(root, slug, "modules", "m0-x", "l1-y", "steps.md"), "# ドキュメント\n");
       writeFileSync(join(root, slug, "modules", "m0-x", "l1-y", "practice.md"), "# 演習\n");
     }
   }
@@ -1143,7 +1168,12 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
         expect(stage?.format).toBe(2);
         expect(stage?.duration).toBe(71.5);
         expect(sectionIds).toEqual(["u00-files", "u01-check-a", "u99-coming-soon"]);
-        expect(stage?.sections?.[2].lessons[0].markdown).toContain("続きは準備中");
+        expect(stage?.sections?.[2].lessons).toEqual([
+          expect.objectContaining({
+            id: "quiz-u99-coming-soon-l1-about",
+            title: "続きは準備中 確認クイズ",
+          }),
+        ]);
         expect(
           tasks
             .filter((task) => task.stageId === slug && !task.variantOf)
@@ -1157,12 +1187,22 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       } else if (slug === "javascript-basics") {
         expect(stage?.format).toBe(2);
         expect(sectionIds).toEqual(["u03-conditions", "u99-coming-soon"]);
-        expect(stage?.sections?.[1].lessons[0].markdown).toContain("続きは準備中");
+        expect(stage?.sections?.[1].lessons).toEqual([
+          expect.objectContaining({
+            id: "quiz-u99-coming-soon-l1-about",
+            title: "続きは準備中 確認クイズ",
+          }),
+        ]);
         expect(tasks.filter((task) => task.stageId === slug && !task.variantOf)).toHaveLength(8);
       } else if (slug === "dom-basics") {
         expect(stage?.format).toBe(2);
         expect(sectionIds).toEqual(["u03-input-errors", "u99-coming-soon"]);
-        expect(stage?.sections?.[1].lessons[0].markdown).toContain("続きは準備中");
+        expect(stage?.sections?.[1].lessons).toEqual([
+          expect.objectContaining({
+            id: "quiz-u99-coming-soon-l1-about",
+            title: "続きは準備中 確認クイズ",
+          }),
+        ]);
         expect(tasks.filter((task) => task.stageId === slug && !task.variantOf)).toHaveLength(8);
       } else {
         expect(sectionIds).toEqual(["m0-orientation"]);
@@ -1452,7 +1492,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     expect(training?.prerequisites ?? []).toEqual([]);
     expect(training?.sections).toHaveLength(5);
     for (const section of training?.sections ?? []) {
-      expect(section.lessons.map((lesson) => lesson.type)).toEqual(["text", "quiz", "text"]);
+      expect(section.lessons.map((lesson) => lesson.type)).toEqual(["quiz", "text"]);
     }
   });
 
