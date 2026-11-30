@@ -1,12 +1,17 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u04-discriminated-unions@6",
-  "contentHash": "9ea1747d2b02cdfc91fd4fd8c2343970a41b48110a7ff21ee35c1089e16654bb",
+  "unitId": "devlab-ts-ch03/u04-discriminated-unions@7",
+  "contentHash": "747f25439c4a8b75304db87d70d7f901f0f3356a7a2dfb880a04f6280e55e8cd",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-discriminated-unions/t1-tagged-objects/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-discriminated-union"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
       "usedFor": "「種類ごとに形の違うオブジェクトの型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -16,7 +21,8 @@
       "contentId": "l1-discriminated-unions/t2-narrow-by-kind/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
       "usedFor": "「kind を比べてその形として使う」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -28,7 +34,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-statements-switch"
+        "SRC-typescriptbook-statements-switch",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-tsconfig-noimplicitreturns",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-typescriptlang-tsconfig-noimplicitreturns-20261130"
       ],
       "usedFor": "「switch で種類ごとに分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
