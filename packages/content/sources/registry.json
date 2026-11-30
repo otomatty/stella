@@ -7262,6 +7262,57 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-mdn-js-string-indexof-20261130",
+      "title": "String.prototype.indexOf()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf",
+      "section": "String.prototype.indexOf() の説明 / 返値",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-strictnullchecks",
+      "title": "サバイバルTypeScript: strictNullChecks",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/strictnullchecks",
+      "section": "/reference/tsconfig/strictnullchecks",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+      "title": "サバイバルTypeScript: noUncheckedIndexedAccess",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/tsconfig/nouncheckedindexedaccess",
+      "section": "/reference/tsconfig/nouncheckedindexedaccess",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

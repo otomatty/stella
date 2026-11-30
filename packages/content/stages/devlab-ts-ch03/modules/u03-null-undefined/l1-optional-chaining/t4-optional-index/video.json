@@ -1,0 +1,358 @@
+{
+  "schema": 2,
+  "summary": [
+    "添字の前に、疑問符とドットを置きます。",
+    "文字が読めないと、undefined になります。",
+    "疑問符二つで、ハイフンに替えます。"
+  ],
+  "brief": {
+    "goal": "shelfCode?.[0] で先頭の文字を読み、文字が無い場合は ?? で補える。",
+    "stuck": "string | undefined の値に添字の [0] を直接書くとエラーになる。空文字列にも先頭の文字が無いことに気付きにくい。",
+    "points": ["?.[添字] と書くと、文字列が無いときは読み取りを止められます。"],
+    "leaveOut": [
+      "配列の要素への ?.[]",
+      "charAt と at",
+      "入れ子のプロパティへの ?.（次の動画 3-1-5）",
+      "戻り値を string | undefined にする書き方",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "direct-index",
+      "kind": "code",
+      "role": "example",
+      "title": "そのまま先頭を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-charat-20261130",
+          "quote": "文字列の中の文字は、左から右に向けてインデックス付けされています。最初の文字の添字は 0 であり、最後の文字の添字は str という名前の文字列であれば str.length - 1 です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "'obj.last' is possibly 'undefined'."
+        }
+      ],
+      "code": [
+        "// 棚コードの先頭の文字をラベルに使う",
+        "function shelfInitial(shelfCode: string | undefined): string {",
+        "  // 先頭の文字を読む",
+        "  return shelfCode[0] ?? \"-\";",
+        "}",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// 'shelfCode' is possibly 'undefined'."
+      ],
+      "show": [0, 1, 4],
+      "beats": [
+        {
+          "say": "町の図書室で、棚コードの先頭の文字をラベルにします。",
+          "type": [2, 3]
+        },
+        {
+          "say": "shelfCode は、棚コードの文字列か undefined です。",
+          "speech": "シェルフコードは、棚コードの文字列かアンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode: string | undefined"
+          }
+        },
+        {
+          "say": "添字の 0 で、先頭の文字を読みます。",
+          "speech": "そえじのゼロで、先頭の文字を読みます。",
+          "part": {
+            "line": 3,
+            "text": "shelfCode[0]",
+            "note": "先頭の文字"
+          }
+        },
+        {
+          "say": "undefined かもしれないまま読むと、エラーになります。",
+          "speech": "アンディファインドかもしれないまま読むと、エラーになります。",
+          "type": [6, 7],
+          "part": {
+            "line": 3,
+            "text": "shelfCode[0]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "shelfCode が undefined かもしれない、というエラーです。",
+          "speech": "シェルフコードがアンディファインドかもしれない、というエラーです。",
+          "part": {
+            "line": 7,
+            "text": "possibly 'undefined'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "initial-reader",
+      "kind": "motion",
+      "role": "explain",
+      "title": "文字があるときだけ読む",
+      "motion": "local:shelf-initial-reader",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "配列要素を参照する際にもオプショナルチェーンが使えます。要素を参照する場合は、カギカッコの前に?.を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-charat-20261130",
+          "quote": "charAt() は index が範囲外であったときに空文字列を返しますが、ブラケット記法は undefined を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚コードの先頭の文字を、ラベルに写します。"
+        },
+        {
+          "say": "E-2 なら、0 番の文字の E を読みます。",
+          "speech": "イーハイフンツーなら、ゼロ番の文字のイーを読みます。"
+        },
+        {
+          "say": "undefined なら、疑問符の所で読み取りを止めます。",
+          "speech": "アンディファインドなら、疑問符の所で読み取りを止めます。"
+        },
+        {
+          "say": "結果は undefined になるので、ハイフンに替えます。",
+          "speech": "結果はアンディファインドになるので、ハイフンに替えます。"
+        },
+        {
+          "say": "空文字列には、0 番の文字がありません。",
+          "speech": "からもじれつには、ゼロ番の文字がありません。"
+        },
+        {
+          "say": "こちらも undefined になるので、ハイフンに替えます。",
+          "speech": "こちらもアンディファインドになるので、ハイフンに替えます。"
+        }
+      ]
+    },
+    {
+      "id": "optional-index",
+      "kind": "code",
+      "role": "syntax",
+      "title": "添字の前に疑問符を置く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "配列要素を参照する際にもオプショナルチェーンが使えます。要素を参照する場合は、カギカッコの前に?.を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "TypeScriptでオプショナルチェーンを使った場合、得られる値の型は、最後のプロパティの型とundefinedのユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 棚コードの先頭の文字をラベルに使う",
+        "function shelfInitial(shelfCode: string | undefined): string {",
+        "  // 文字列があるときだけ先頭を読む",
+        "  return shelfCode?.[0] ?? \"-\";",
+        "}"
+      ],
+      "show": [0, 1, 4],
+      "beats": [
+        {
+          "say": "shelfCode の直後に、疑問符とドットを置きます。",
+          "speech": "シェルフコードの直後に、疑問符とドットを置きます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "?.",
+            "note": "あれば読む"
+          }
+        },
+        {
+          "say": "その後ろに、添字の 0 を角かっこで書きます。",
+          "speech": "その後ろに、そえじのゼロを、かくかっこで書きます。",
+          "part": {
+            "line": 3,
+            "text": "[0]"
+          }
+        },
+        {
+          "say": "文字が読めないときは、undefined になります。",
+          "speech": "文字が読めないときは、アンディファインドになります。",
+          "part": {
+            "line": 3,
+            "text": "shelfCode?.[0]"
+          }
+        },
+        {
+          "say": "疑問符二つの右に、ハイフンの文字列を書きます。",
+          "part": {
+            "line": 3,
+            "text": "?? \"-\"",
+            "note": "無いとき"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-codes",
+      "kind": "code",
+      "role": "apply",
+      "title": "三つの棚コードで確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-charat-20261130",
+          "quote": "charAt() は index が範囲外であったときに空文字列を返しますが、ブラケット記法は undefined を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 棚コードの先頭の文字をラベルに使う",
+        "function shelfInitial(shelfCode: string | undefined): string {",
+        "  // 文字列があるときだけ先頭を読む",
+        "  return shelfCode?.[0] ?? \"-\";",
+        "}",
+        "console.log(shelfInitial(undefined), shelfInitial(\"\"), shelfInitial(\"E-2\"));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfInitial(undefined)",
+            "result": "\"-\""
+          },
+          {
+            "call": "shelfInitial(\"\")",
+            "result": "\"-\""
+          },
+          {
+            "call": "shelfInitial(\"E-2\")",
+            "result": "\"E\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "undefined と空文字列と E-2 を、順に渡します。",
+          "speech": "アンディファインドと、からもじれつと、イーハイフンツーを、順に渡します。",
+          "type": [5],
+          "focus": [5]
+        },
+        {
+          "say": "undefined なら、ハイフンを返します。",
+          "speech": "アンディファインドなら、ハイフンを返します。",
+          "part": {
+            "line": 5,
+            "text": "shelfInitial(undefined)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "空文字列も、ハイフンを返します。",
+          "speech": "からもじれつも、ハイフンを返します。",
+          "part": {
+            "line": 5,
+            "text": "shelfInitial(\"\")"
+          },
+          "row": [1]
+        },
+        {
+          "say": "E-2 なら、先頭の E を返します。",
+          "speech": "イーハイフンツーなら、先頭のイーを返します。",
+          "part": {
+            "line": 5,
+            "text": "shelfInitial(\"E-2\")"
+          },
+          "row": [2]
+        }
+      ]
+    },
+    {
+      "id": "missing-default",
+      "kind": "code",
+      "role": "note",
+      "title": "補わずに返すと",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "Type 'string | undefined' is not assignable to type 'string'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "TypeScriptでオプショナルチェーンを使った場合、得られる値の型は、最後のプロパティの型とundefinedのユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 棚コードの先頭の文字をラベルに使う",
+        "function shelfInitial(shelfCode: string | undefined): string {",
+        "  // 読んだ文字をそのまま返す",
+        "  return shelfCode?.[0];",
+        "}",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// Type 'string | undefined' is not assignable",
+        "// to type 'string'."
+      ],
+      "show": [0, 1, 4],
+      "beats": [
+        {
+          "say": "疑問符二つを書かずに返すと、エラーになります。",
+          "type": [2, 3, 6, 7, 8],
+          "part": {
+            "line": 3,
+            "text": "shelfCode?.[0]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "読んだ結果の型には、undefined が残っています。",
+          "speech": "読んだ結果の型には、アンディファインドが残っています。",
+          "part": {
+            "line": 7,
+            "text": "'string | undefined'"
+          }
+        },
+        {
+          "say": "戻り値は string なので、ハイフンで補います。",
+          "speech": "戻り値はストリングなので、ハイフンで補います。",
+          "part": {
+            "line": 1,
+            "text": "): string"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4fe1234e298478ed32b31a21ca9c9c64dd7c9b810785d2be420dadf8435db70e"
+  }
+}
