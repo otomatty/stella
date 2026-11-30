@@ -872,6 +872,54 @@
       "checkedAt": "2026-11-29T17:01:37.908Z",
       "method": "browser",
       "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "38bacb67e391ee985d05d3d71e567d8f02e036e08fb60b48a9ef2a8782684fb5",
+      "checkedAt": "2026-11-30T03:42:41.506Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "006ab6df258a6150776ed7908df68740d5edcfeb7ff60361bb82c0aeae92225d",
+      "checkedAt": "2026-11-30T03:42:41.506Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "a62d9486aade22b87d313e9d1e4eae76cefe54d6bff7ce484b16d693132dd2ba",
+      "checkedAt": "2026-11-30T03:42:41.507Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "90232ba70dc476582960dbf19ff611670a0ee19c3318c7fdbde31b14e52cb7d8",
+      "checkedAt": "2026-11-30T03:42:41.508Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "ea2b3f7f7c98479300bd96d8cadc044c2654e53889714469ead02f2fbdab8249",
+      "checkedAt": "2026-11-30T03:42:41.508Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "e729643a52c7db485627524eff34a67d9f28707af333a79fb399dfecb76428c9",
+      "checkedAt": "2026-11-30T03:42:41.509Z",
+      "method": "browser",
+      "result": "found"
     }
   ],
   "scenes": [
@@ -1429,6 +1477,69 @@
       "scene": "hardcoded",
       "contentHash": "1d13e8ab3b6fa2f51643f23fdd8c1f730d655b03c235a28b800cbc6eb4304907",
       "checkedAt": "2026-11-29T17:01:38.068Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "send-all",
+      "contentHash": "c2c3ebd948f6975d77c7a4c784dff4455861872ba4bcea62fb40c2e673bd383a",
+      "checkedAt": "2026-11-30T02:54:59.162Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "role-content",
+      "contentHash": "cfedcb27248087b45cb8ff02590d563ef2e561b8ed7a7ad52abd31ddffea70e1",
+      "checkedAt": "2026-11-30T02:56:39.540Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "app-keeps",
+      "contentHash": "e325bab00369a5a37981cd692beef642d037e69bfa558adf6442bcd4650bab23",
+      "checkedAt": "2026-11-30T02:56:49.170Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "quiz",
+      "contentHash": "6193bd30634e7dd421569baad9187c2fae5d34dd7acc33038962320353cb5778",
+      "checkedAt": "2026-11-30T02:56:57.126Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "answer",
+      "contentHash": "86f838618e2f07ea1a6c86fcf2c3572d218bb90b3cffcf482ef739dede4e5ae2",
+      "checkedAt": "2026-11-30T02:57:04.525Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "lost-number",
+      "contentHash": "0426081a0942aac8bd990171bdeca984e4eb3f9178d2ac0909d89fc343eedfca",
+      "checkedAt": "2026-11-30T03:03:00.378Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "stateless",
+      "contentHash": "f54300613171518fc11dfaf1357be4b17e53a90105f1a396c616454de407b719",
+      "checkedAt": "2026-11-30T03:03:11.101Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
