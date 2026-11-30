@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -15,6 +15,8 @@ import {
   sceneSupportHash,
   sceneSupportInput,
   writeQuoteChecks,
+  type QuoteCheck,
+  type SceneCheck,
 } from "./video-sources.js";
 import type { StoryboardContext, VideoStoryboard } from "./video-storyboard.js";
 
@@ -49,6 +51,51 @@ const storyboard = (): VideoStoryboard => ({
   ],
 });
 describe("場面の引用", () => {
+  it("記録をキーの文字列順で保存し、重複は最後を残す", () => {
+    const dir = mkdtempSync(join(tmpdir(), "quote-checks-"));
+    try {
+      const file = join(dir, "quote-checks.json");
+      const quote = (ref: string, hash: string): QuoteCheck => ({
+        ref,
+        quoteHash: hash.repeat(64),
+        url: "https://example.com/page",
+        checkedAt: "2026-11-30T00:00:00.000Z",
+        method: "fetch",
+        result: "found",
+      });
+      const scene = (storyboard: string, id: string): SceneCheck => ({
+        storyboard,
+        scene: id,
+        contentHash: quoteHash(id),
+        checkedAt: "2026-11-30T00:00:00.000Z",
+        result: "unjudged",
+        unsupported: [],
+      });
+      const lastQuote = { ...quote("A", "a"), method: "browser" as const };
+      const lastScene = { ...scene("A/video.json", "a"), reason: "最後の記録" };
+      const checks = emptyQuoteChecks();
+      checks.quotes = [quote("a", "a"), quote("A", "b"), quote("A", "a"), lastQuote];
+      checks.scenes = [
+        scene("a/video.json", "a"),
+        scene("A/video.json", "a"),
+        scene("A/video.json", "Z"),
+        lastScene,
+      ];
+      const original = structuredClone(checks);
+      writeQuoteChecks(file, checks);
+      expect(readQuoteChecks(file)).toEqual({
+        schema: 1,
+        quotes: [lastQuote, quote("A", "b"), quote("a", "a")],
+        scenes: [scene("A/video.json", "Z"), lastScene, scene("a/video.json", "a")],
+      });
+      expect(checks).toEqual(original);
+      const first = readFileSync(file, "utf8");
+      writeQuoteChecks(file, readQuoteChecks(file));
+      expect(readFileSync(file, "utf8")).toBe(first);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
   it("NFKC・空白・括弧をそろえ、語句・句読点・英字の大小は変えない", () => {
     expect(normalizeQuote(" Ａ（１）　\n  B ")).toBe("A(1) B");
     expect(containsQuote("前文。Ａ（１）　\n B。後文。", "A(1) B。")).toBe(true);
