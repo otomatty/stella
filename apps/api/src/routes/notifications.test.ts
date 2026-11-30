@@ -42,6 +42,82 @@ afterEach(() => database.sqlite.close());
 const get = (path: string) => request(app, env, path, { token });
 type Page = { rows: { id: string; title: string }[]; nextOffset: number | null };
 
+describe("お知らせの配信", () => {
+  beforeEach(async () => {
+    await db.insert(profiles).values({ id: "author", role: "admin", displayName: "管理者" });
+  });
+
+  async function publish(stageId?: string) {
+    return request(app, env, "/api/announcements", {
+      method: "POST",
+      token: await signAccessToken(SECRET, "author", "author@example.test"),
+      body: JSON.stringify({ stageId, title: "連絡", body: "本文" }),
+    });
+  }
+
+  it.each([12, 150])("全体あてのお知らせを受講者 %i 人に配信する", async (count) => {
+    const recipients = ["learner"];
+    for (let i = 1; i < count; i++) {
+      const id = `student-${i}`;
+      recipients.push(id);
+      await db.insert(profiles).values({ id, role: "student", displayName: id, disabled: i === 1 });
+    }
+
+    const response = await publish();
+    expect(response.status).toBe(200);
+    const { row } = await json<{ row: { id: string } }>(response);
+    const sent = await db.select().from(notifications);
+    expect(sent.map((notice) => notice.userId).sort()).toEqual(recipients.sort());
+    expect(new Set(sent.map((notice) => notice.id)).size).toBe(count);
+    for (const notice of sent) {
+      expect(notice).toMatchObject({
+        id: expect.stringMatching(
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+        ),
+        tenantId: "ses",
+        type: "announcement",
+        title: "連絡",
+        body: "本文",
+        payload: { announcement_id: row.id, stage_id: null },
+        read: false,
+        createdAt: expect.any(Date),
+      });
+    }
+  });
+
+  it("ステージあてのお知らせはそのステージの受講者だけに配信する", async () => {
+    await db.insert(profiles).values({ id: "other", role: "student", displayName: "別の受講者" });
+    await db.insert(enrollments).values([
+      { userId: "learner", stageId: "enrolled" },
+      { userId: "other", stageId: "closed" },
+      { userId: "author", stageId: "enrolled" },
+    ]);
+
+    const response = await publish("enrolled");
+    expect(response.status).toBe(200);
+    const { row } = await json<{ row: { id: string; stage_id: string } }>(response);
+    expect(row.stage_id).toBe("enrolled");
+    expect(await db.select().from(notifications)).toEqual([
+      expect.objectContaining({
+        userId: "learner",
+        payload: { announcement_id: row.id, stage_id: "enrolled" },
+      }),
+    ]);
+  });
+
+  it("通知の保存に失敗したらお知らせも残さない", async () => {
+    database.sqlite.exec(`
+      create trigger reject_notifications before insert on notifications
+      begin
+        select raise(abort, 'notification insert failed');
+      end;
+    `);
+    expect((await publish()).status).toBe(500);
+    expect(await db.select().from(announcements)).toEqual([]);
+    expect(await db.select().from(notifications)).toEqual([]);
+  });
+});
+
 describe("お知らせの履歴", () => {
   it("通知がなくても、受講開始前のお知らせを現在の受講登録で読める", async () => {
     await db.insert(announcements).values([

@@ -19,10 +19,11 @@
  */
 
 import { Hono } from "hono";
-import { and, asc, count, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, count, eq, sql } from "drizzle-orm";
 
 import { enrollments } from "../db/schema.js";
 import { errorResponse, getCaller, requireAdmin, ApiError } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import { MAX_USER_IDS } from "../lib/enrollment-bulk.js";
 import { ENROLLMENT_SELECT } from "../lib/enrollment-write.js";
@@ -159,7 +160,7 @@ enrollmentsRoute.get("/api/enrollments", async (c) => {
       .where(
         and(
           ...(stageId ? [eq(enrollments.stageId, stageId)] : []),
-          ...(userIds.length > 0 ? [inArray(enrollments.userId, userIds)] : []),
+          ...(userIds.length > 0 ? [inIds(enrollments.userId, userIds)] : []),
         ),
       )
       .orderBy(asc(enrollments.enrolledAt));

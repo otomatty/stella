@@ -1,15 +1,4 @@
-import {
-  and,
-  asc,
-  count,
-  countDistinct,
-  desc,
-  eq,
-  inArray,
-  isNull,
-  type SQL,
-  sql,
-} from "drizzle-orm";
+import { and, asc, count, countDistinct, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
@@ -36,6 +25,7 @@ import {
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
+import { inIds, inSubquery } from "../lib/sql-in.js";
 import { parsePrerequisites } from "../lib/skill-map-data.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 
@@ -67,7 +57,7 @@ async function taskCounts(db: Db, filter: SQL) {
   const progress = await db
     .select({ taskId: taskProgress.taskId, status: taskProgress.status, count: count() })
     .from(taskProgress)
-    .where(and(inArray(taskProgress.taskId, eligible), learnerOnly(taskProgress.userId)))
+    .where(and(inSubquery(taskProgress.taskId, eligible), learnerOnly(taskProgress.userId)))
     .groupBy(taskProgress.taskId, taskProgress.status);
   // 両方に記録がある人も 1 人。not-started だけの進捗は開始に含めない。
   const started = await db.all<{ taskId: string; count: number }>(sql`
@@ -124,7 +114,7 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
         : await db
             .select({ id: stages.id, title: stages.title, slug: stages.slug })
             .from(stages)
-            .where(and(eq(stages.tenantId, stage.tenantId), inArray(stages.slug, slugs)));
+            .where(and(eq(stages.tenantId, stage.tenantId), inIds(stages.slug, slugs)));
     const prerequisites: StaffStageTasksResponse["prerequisites"] = slugs.flatMap((slug) => {
       const found = candidates.find((candidate) => candidate.slug === slug);
       return found ? [{ id: found.id, title: found.title }] : [];
@@ -147,16 +137,16 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
-      .where(inArray(tasks.id, eligible))
+      .where(inSubquery(tasks.id, eligible))
       .orderBy(asc(sections.order), asc(tasks.order));
     if (rows.length === 0)
       return c.json({ tasks: [], prerequisites } satisfies StaffStageTasksResponse);
 
-    const countsOf = await taskCounts(db, inArray(tasks.id, eligible));
+    const countsOf = await taskCounts(db, inSubquery(tasks.id, eligible));
     const variants = await db
       .select({ taskId: tasks.variantOf, count: count() })
       .from(tasks)
-      .where(and(eq(tasks.active, true), inArray(tasks.variantOf, eligible)))
+      .where(and(eq(tasks.active, true), inSubquery(tasks.variantOf, eligible)))
       .groupBy(tasks.variantOf);
 
     const variantsByTask = new Map(variants.map((row) => [row.taskId, row.count]));
@@ -264,7 +254,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
             })
             .from(codingRules)
             .where(
-              inArray(
+              inIds(
                 codingRules.id,
                 ruleRefs.map((ref) => ref.id),
               ),

@@ -7,6 +7,7 @@ import type {
 import { evaluateSkillMap } from "@stella/shared/skill-map/evaluate";
 
 import type { Db } from "../db/client.js";
+import { monitorD1Binds } from "../db/monitor-d1-binds.js";
 import {
   effectiveStageAccess,
   pointAccounts,
@@ -170,7 +171,7 @@ function requireCurrentPrice(currentPrice: number | null, price: number) {
 
 export async function purchaseStageOffer(
   db: Db,
-  d1: D1Database,
+  binding: D1Database,
   caller: Caller,
   stageId: string,
   price: number,
@@ -183,6 +184,7 @@ export async function purchaseStageOffer(
 
   const id = crypto.randomUUID();
   const now = Date.now();
+  const d1 = monitorD1Binds(binding);
   try {
     const [ledger, , account] = await d1.batch<{ balance: number }>([
       d1

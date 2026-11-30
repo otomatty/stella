@@ -1,0 +1,16 @@
+inArray(x, ids);
+inArray(x, rows.map((row) => row.id));
+notInArray(x, query);
+inArray(x, [...CONST]);
+inArray(x, ["a", "b"]);
+notInArray(x, []);
+inIds(x, ids);
+
+db.insert(table).values(rows.map((row) => ({ id: row.id })));
+db.insert(table).values(Array.from(ids, (id) => ({ id })));
+db.insert(table).values([{ id: "a" }, { id: "b" }]);
+db.insert(table).values(rows.map<InsertRow>(toInsertRow));
+db.insert(table).values({ id });
+db.insert(table).values(preparedRows);
+db.insert(table).select(query);
+other.values(rows.map(toInsertRow));

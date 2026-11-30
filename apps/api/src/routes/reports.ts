@@ -10,7 +10,7 @@
  */
 
 import { Hono } from "hono";
-import { and, count, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, lte, sql } from "drizzle-orm";
 import {
   isReportType,
   reportDayBoundaryToIso,
@@ -37,6 +37,7 @@ import {
 } from "../db/schema.js";
 import type { Db } from "../db/client.js";
 import { ApiError, errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import type { Env } from "../env.js";
 
 import { learnerOnly, learnerOrUnknown } from "../lib/learner-scope.js";
@@ -219,7 +220,7 @@ async function enrollmentsReport(
           })
           .from(lessons)
           .innerJoin(sections, eq(sections.id, lessons.sectionId))
-          .where(inArray(sections.stageId, ids)),
+          .where(inIds(sections.stageId, ids)),
       ),
     )
   ).flat();
@@ -245,7 +246,7 @@ async function enrollmentsReport(
           .from(lessonProgress)
           .where(
             and(
-              inArray(lessonProgress.userId, ids),
+              inIds(lessonProgress.userId, ids),
               eq(lessonProgress.completed, true),
               sql`not ${isProblemTaskOverviewLesson(sql`lesson_progress.lesson_id`)}`,
             ),

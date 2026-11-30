@@ -21,10 +21,9 @@ export async function canAccessTasks(
         eq(stages.status, "published"),
         eq(stages.format, 2),
         eq(enrollments.userId, caller.id),
-        inArray(
-          enrollments.status,
-          access === "write" ? ["active"] : [...READABLE_ENROLLMENT_STATUSES],
-        ),
+        inArray(enrollments.status, [
+          ...(access === "write" ? (["active"] as const) : READABLE_ENROLLMENT_STATUSES),
+        ]),
       ),
     )
     .limit(1);

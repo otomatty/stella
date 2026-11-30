@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import type {
   ManualCompletionRequest,
@@ -31,6 +31,7 @@ import {
 import { recomputeTaskProgress, resetPassedAt, taskSubmissionLockId } from "./task-submission.js";
 import { withResourceLock } from "./resource-lock.js";
 import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
+import { inIds } from "./sql-in.js";
 
 function object(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
@@ -121,7 +122,7 @@ export async function readManualCompletion(
         db
           .select({ taskId: taskProgress.taskId, status: taskProgress.status })
           .from(taskProgress)
-          .where(and(eq(taskProgress.userId, userId), inArray(taskProgress.taskId, ids))),
+          .where(and(eq(taskProgress.userId, userId), inIds(taskProgress.taskId, ids))),
         db
           .select({
             taskId: submissions.taskId,
@@ -132,7 +133,7 @@ export async function readManualCompletion(
           .where(
             and(
               eq(submissions.studentId, userId),
-              inArray(submissions.taskId, ids),
+              inIds(submissions.taskId, ids),
               eq(submissions.verdict, "pass"),
             ),
           )
@@ -151,9 +152,7 @@ export async function readManualCompletion(
           })
           .from(taskProblemResults)
           .leftJoin(profiles, eq(profiles.id, taskProblemResults.manualBy))
-          .where(
-            and(eq(taskProblemResults.userId, userId), inArray(taskProblemResults.taskId, ids)),
-          ),
+          .where(and(eq(taskProblemResults.userId, userId), inIds(taskProblemResults.taskId, ids))),
       ]),
     ),
   );
@@ -325,7 +324,7 @@ export async function writeManualCompletion(
                   and(
                     eq(taskProblemResults.userId, input.userId),
                     eq(taskProblemResults.taskId, task.id),
-                    inArray(
+                    inIds(
                       taskProblemResults.problemId,
                       rows.map((row) => row.problemId),
                     ),
@@ -422,6 +421,7 @@ export async function writeManualCompletion(
                 db
                   .insert(taskProblemResults)
                   .values(
+                    // biome-ignore lint/plugin: 4 行ずつに分けて D1 の上限に収める。
                     ids.map((pid) => ({
                       userId: input.userId,
                       taskId: task.id,

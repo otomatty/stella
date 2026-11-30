@@ -76,6 +76,7 @@ import { learnerOrUnknown } from "./learner-scope.js";
 import { withResourceLock } from "./resource-lock.js";
 import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
 import { reviewTaskSubmission, taskSubmissionLockId } from "./task-submission.js";
+import { inIds } from "./sql-in.js";
 
 const reviewer = alias(profiles, "reviewer");
 
@@ -714,7 +715,7 @@ async function rubricItemsOf(db: Db, definition: string) {
         .select({ id: codingRules.id, statement: codingRules.statement })
         .from(codingRules)
         .where(
-          inArray(
+          inIds(
             codingRules.id,
             rules.map((r) => r.id),
           ),

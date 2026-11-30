@@ -1,6 +1,28 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "plugins": [
+    {
+      "path": "./apps/api/biome-plugins/no-d1-in-array.grit",
+      "resolutionKind": "config",
+      "includes": [
+        "apps/api/src/**/*.ts",
+        "!apps/api/src/**/*.test.ts",
+        "!apps/api/src/testing/**",
+        "!apps/api/src/lib/sql-in.ts"
+      ]
+    },
+    {
+      "path": "./apps/api/biome-plugins/no-d1-multi-row-insert.grit",
+      "resolutionKind": "config",
+      "includes": [
+        "apps/api/src/**/*.ts",
+        "!apps/api/src/**/*.test.ts",
+        "!apps/api/src/testing/**",
+        "!apps/api/src/lib/sql-in.ts"
+      ]
+    }
+  ],
   "files": {
     "includes": [
       "**",

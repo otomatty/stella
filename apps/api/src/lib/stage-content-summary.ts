@@ -1,8 +1,9 @@
-import { and, count, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, count, eq, isNull, sql } from "drizzle-orm";
 
 import type { Db } from "../db/client.js";
 import { lessons, quizQuestions, quizzes, sections, stages, tasks } from "../db/schema.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "./enrollment-bulk.js";
+import { inIds } from "./sql-in.js";
 
 export interface StageContentSummary {
   units: number;
@@ -18,7 +19,7 @@ export interface StageContentSummary {
 const STAGE_IDS_PER_QUERY = D1_MAX_BOUND_PARAMS - 10;
 
 async function loadBatch(db: Db, summaries: Map<string, StageContentSummary>, ids?: string[]) {
-  const sectionScope = ids === undefined ? undefined : inArray(sections.stageId, ids);
+  const sectionScope = ids === undefined ? undefined : inIds(sections.stageId, ids);
   // CASE guards the JSON functions even when an active task has a malformed definition.
   const definition = sql`case when json_valid(${tasks.definition}) then ${tasks.definition} end`;
   const runner = sql<string | null>`case when json_type(${definition}, '$.runner') = 'text'
@@ -29,7 +30,7 @@ async function loadBatch(db: Db, summaries: Map<string, StageContentSummary>, id
       .select({ id: stages.id, plannedHours: stages.durationHours, units: count(sections.id) })
       .from(stages)
       .leftJoin(sections, eq(sections.stageId, stages.id))
-      .where(ids === undefined ? undefined : inArray(stages.id, ids))
+      .where(ids === undefined ? undefined : inIds(stages.id, ids))
       .groupBy(stages.id),
     db
       .select({

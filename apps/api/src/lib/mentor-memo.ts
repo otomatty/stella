@@ -208,6 +208,7 @@ async function enqueueWeek(db: Db, weekStart: string, now: Date): Promise<number
   const size = rowsPerInsert((n) =>
     db
       .insert(mentorMemos)
+      // biome-ignore lint/plugin: 実行せず、1 文に収まる行数の計測だけに使う。
       .values(Array.from({ length: n }, () => first))
       .onConflictDoNothing(),
   );

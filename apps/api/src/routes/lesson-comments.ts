@@ -30,6 +30,7 @@ import {
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { auditLogInsert, clientIp } from "../lib/audit.js";
+import { inIds } from "../lib/sql-in.js";
 import { googleAvatarUrl } from "../lib/auth-users.js";
 import {
   ApiError,
@@ -154,7 +155,7 @@ async function pageEntries(db: Db, caller: Caller, threadIds: string[]) {
       ),
     })
     .from(lessonComments)
-    .where(inArray(lessonComments.parentId, threadIds))
+    .where(inIds(lessonComments.parentId, threadIds))
     .as("ranked_replies");
 
   const [roots, replies, mentions, participants] = await db.batch([
@@ -162,7 +163,7 @@ async function pageEntries(db: Db, caller: Caller, threadIds: string[]) {
       .select(entryColumns)
       .from(lessonComments)
       .innerJoin(profiles, eq(profiles.id, lessonComments.userId))
-      .where(inArray(lessonComments.id, threadIds)),
+      .where(inIds(lessonComments.id, threadIds)),
     db
       .select({
         ...entryColumns,
@@ -194,7 +195,7 @@ async function pageEntries(db: Db, caller: Caller, threadIds: string[]) {
       })
       .from(lessonComments)
       .innerJoin(profiles, eq(profiles.id, lessonComments.userId))
-      .where(inArray(lessonComments.parentId, threadIds))
+      .where(inIds(lessonComments.parentId, threadIds))
       .groupBy(lessonComments.parentId, profiles.id, profiles.displayName)
       .orderBy(sql`min(${lessonComments.createdAt})`, asc(profiles.id)),
   ]);
@@ -676,7 +677,7 @@ lessonCommentsRoute.delete(`${PATH}/:id`, async (c) => {
       .delete(notifications)
       .where(
         and(
-          inArray(notifications.type, COMMENT_NOTIFICATION_TYPES),
+          inArray(notifications.type, [...COMMENT_NOTIFICATION_TYPES]),
           sql`case when json_valid(${notifications.payload}) then json_extract(${notifications.payload}, ${payloadKey}) end = ${row.id}`,
         ),
       );

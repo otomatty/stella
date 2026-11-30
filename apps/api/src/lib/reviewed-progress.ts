@@ -1,4 +1,4 @@
-import { and, eq, inArray, or, sql } from "drizzle-orm";
+import { and, eq, or, sql } from "drizzle-orm";
 import type { NormalizedProgressRow } from "@stella/shared/study/progress-sync";
 import type { Db } from "../db/client.js";
 import { lessonProgress, lessons, submissions } from "../db/schema.js";
@@ -8,6 +8,7 @@ import {
   loadPassedOverviewLessons,
 } from "./lesson-progress-write.js";
 import { chunk } from "./enrollment-bulk.js";
+import { inIds } from "./sql-in.js";
 
 /**
  * 合格提出をそのレッスンの課題の合格として数える条件。`submissions.lesson_id` で `lessons` を
@@ -22,7 +23,7 @@ export function passCountsForLesson() {
   );
 }
 
-/** id リストのチャンク幅。固定バインド (受講者・判定) を引いて D1 の上限 100 に収める。 */
+/** SELECT 1 件に渡す ID リストの件数。 */
 const IDS_PER_QUERY = 90;
 
 /**
@@ -54,7 +55,7 @@ export async function reviewedPassLessonIds(
         and(
           eq(submissions.studentId, userId),
           eq(submissions.verdict, "pass"),
-          inArray(submissions.lessonId, ids),
+          inIds(submissions.lessonId, ids),
         ),
       );
     for (const r of rows) if (r.lessonId) passed.add(r.lessonId);
@@ -91,7 +92,7 @@ export async function reviewedProgressRows(
         problemOverview: isProblemTaskOverviewLesson(sql`lessons.id`),
       })
       .from(lessons)
-      .where(inArray(lessons.id, ids));
+      .where(inIds(lessons.id, ids));
     const codeLessonIds: string[] = [];
     for (const row of existingLessons) {
       existing.add(row.id);
@@ -146,7 +147,7 @@ export async function storedCompletedLessonIds(
         and(
           eq(lessonProgress.userId, userId),
           eq(lessonProgress.completed, true),
-          inArray(lessonProgress.lessonId, ids),
+          inIds(lessonProgress.lessonId, ids),
         ),
       );
     out.push(...rows.map((r) => r.lessonId));
