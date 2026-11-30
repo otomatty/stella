@@ -1,0 +1,336 @@
+{
+  "schema": 2,
+  "summary": [
+    "if で、kind が book かを比べます。",
+    "if の中では、本の pages を読めます。",
+    "判別用の名前は、kind でなくてもかまいません。"
+  ],
+  "brief": {
+    "goal": "if (item.kind === \"book\") の中で item.pages を読める。",
+    "stuck": "種類を確かめる前は pages を読めない。どう確かめれば読めるのか分からない。判別用のプロパティは kind という名前でなければならないと思ってしまう。",
+    "points": ["判別用のプロパティを比べると、その種類のプロパティを使えます。"],
+    "leaveOut": [
+      "switch（次の動画 4-1-3）",
+      "else を使った書き方",
+      "in 演算子による絞り込み",
+      "判別用の値に true・false を使う書き方",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "compare-kind",
+      "kind": "code",
+      "role": "syntax",
+      "title": "kind を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "(parameter) status: InProgress"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "// 本はページ数、DVDは再生時間を持つ",
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "function itemCaption(item: LibraryItem): string {",
+        "  if (item.kind === \"book\") {",
+        "    return `${item.pages}ページ`;",
+        "  }",
+        "  // ここに来るのはDVDだけ",
+        "  return `${item.minutes}分`;",
+        "}",
+        "const bookItem: LibraryItem = { kind: \"book\", pages: 96 };",
+        "const dvdItem: LibraryItem = { kind: \"dvd\", minutes: 40 };",
+        "console.log(itemCaption(bookItem), itemCaption(dvdItem));"
+      ],
+      "show": [0, 1, 2, 3, 4, 10],
+      "beats": [
+        {
+          "say": "本ならページ数、DVDなら再生時間で案内文を作ります。",
+          "focus": [4]
+        },
+        {
+          "say": "まず、kind が book と等しいかを比べます。",
+          "speech": "まず、カインドがブックと等しいかを比べます。",
+          "type": [5, 7],
+          "part": {
+            "line": 5,
+            "text": "item.kind === \"book\""
+          }
+        },
+        {
+          "say": "if の中の item は、本の形です。",
+          "speech": "イフの中のアイテムは、本の形です。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "item",
+            "note": "本の形"
+          }
+        },
+        {
+          "say": "本の形には pages があるので、読めます。",
+          "speech": "本の形にはページズがあるので、読めます。",
+          "part": {
+            "line": 6,
+            "text": "item.pages"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "ページ数に、ページという単位を付けて返します。",
+          "part": {
+            "line": 6,
+            "text": "ページ",
+            "note": "単位"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kind-check-cards",
+      "kind": "motion",
+      "role": "explain",
+      "title": "残る形を確かめる",
+      "motion": "local:kind-check-cards",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "item には、本とDVDのどちらかが来ます。",
+          "speech": "アイテムには、本とディーブイディーのどちらかが来ます。"
+        },
+        {
+          "say": "if で、kind が book と等しいかを比べます。",
+          "speech": "イフで、カインドがブックと等しいかを比べます。"
+        },
+        {
+          "say": "if の中では、DVDの形が外れます。",
+          "speech": "イフの中では、ディーブイディーの形が外れます。"
+        },
+        {
+          "say": "残った本の形には、pages があります。",
+          "speech": "残った本の形には、ページズがあります。"
+        },
+        {
+          "say": "ページ数を読んで、96ページを返します。",
+          "speech": "ページ数を読んで、きゅうじゅうろくページを返します。"
+        },
+        {
+          "say": "本のときはもう返したので、if のあとにはDVDだけが来ます。",
+          "speech": "本のときはもう返したので、イフのあとにはディーブイディーだけが来ます。"
+        },
+        {
+          "say": "DVDの形の minutes を読み、40分を返します。",
+          "speech": "ディーブイディーの形のミニッツを読み、よんじゅっぷんを返します。"
+        }
+      ]
+    },
+    {
+      "id": "two-captions",
+      "kind": "code",
+      "role": "apply",
+      "title": "残ったDVDを使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "// 本はページ数、DVDは再生時間を持つ",
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "function itemCaption(item: LibraryItem): string {",
+        "  if (item.kind === \"book\") {",
+        "    return `${item.pages}ページ`;",
+        "  }",
+        "  // ここに来るのはDVDだけ",
+        "  return `${item.minutes}分`;",
+        "}",
+        "const bookItem: LibraryItem = { kind: \"book\", pages: 96 };",
+        "const dvdItem: LibraryItem = { kind: \"dvd\", minutes: 40 };",
+        "console.log(itemCaption(bookItem), itemCaption(dvdItem));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 10],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "itemCaption(bookItem)",
+            "result": "\"96ページ\""
+          },
+          {
+            "call": "itemCaption(dvdItem)",
+            "result": "\"40分\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "if のあとに来るのは、DVDの記録だけです。",
+          "speech": "イフのあとに来るのは、ディーブイディーの記録だけです。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "ここに来るのはDVDだけ"
+          }
+        },
+        {
+          "say": "minutes を読み、分という単位を付けて返します。",
+          "speech": "ミニッツを読み、分という単位を付けて返します。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "item.minutes",
+            "note": "DVDの形"
+          }
+        },
+        {
+          "say": "本とDVDの記録を、一回ずつ渡します。",
+          "type": [11, 12, 13],
+          "focus": [11, 12, 13]
+        },
+        {
+          "say": "本の記録からは、96ページが返ります。",
+          "speech": "本の記録からは、きゅうじゅうろくページが返ります。",
+          "part": {
+            "line": 13,
+            "text": "itemCaption(bookItem)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "DVDの記録からは、40分が返ります。",
+          "speech": "ディーブイディーの記録からは、よんじゅっぷんが返ります。",
+          "part": {
+            "line": 13,
+            "text": "itemCaption(dvdItem)"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "phase-name",
+      "kind": "code",
+      "role": "note",
+      "title": "判別用の名前を決める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクト共通のプロパティキー(しるし的なもの)"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "変わった点といえば、done: booleanがなくなり、typeというディスクリミネータが追加されたところです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "// 予約は、待つ間と受け取れるときで形が違う",
+        "type Reservation =",
+        "  | { phase: \"waiting\"; queue: number }",
+        "  | { phase: \"ready\"; shelf: string };",
+        "// 予約の案内を返す",
+        "function pickupNote(reservation: Reservation): string {",
+        "  if (reservation.phase === \"ready\") {",
+        "    return `${reservation.shelf}の棚で受け取れます`;",
+        "  }",
+        "  return `${reservation.queue}番目に待っています`;",
+        "}",
+        "console.log(pickupNote({ phase: \"ready\", shelf: \"C-2\" }));",
+        "// => \"C-2の棚で受け取れます\""
+      ],
+      "beats": [
+        {
+          "say": "判別用の名前は、kind でなくてもかまいません。",
+          "speech": "判別用の名前は、カインドでなくてもかまいません。",
+          "type": [0]
+        },
+        {
+          "say": "予約の記録では、phase で形を見分けます。",
+          "speech": "予約の記録では、フェーズで形を見分けます。",
+          "type": [1, 2, 3],
+          "part": {
+            "line": 2,
+            "text": "phase"
+          }
+        },
+        {
+          "say": "どちらの形にも、同じ名前の phase を書きます。",
+          "speech": "どちらの形にも、同じ名前のフェーズを書きます。",
+          "part": {
+            "line": 3,
+            "text": "phase",
+            "note": "同じ名前"
+          }
+        },
+        {
+          "say": "phase が ready と等しいかを比べます。",
+          "speech": "フェーズがレディと等しいかを比べます。",
+          "type": [4, 5, 6, 8, 9, 10],
+          "part": {
+            "line": 6,
+            "text": "reservation.phase === \"ready\""
+          }
+        },
+        {
+          "say": "その中では、棚の名前の shelf を読めます。",
+          "speech": "その中では、棚の名前のシェルフを読めます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "reservation.shelf"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "受け取れる予約を渡すと、棚の名前が入った文が返ります。",
+          "type": [11, 12],
+          "focus": [11, 12]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "9db16466248e6663ec207161513217f752214f36248980e966070bc7af02be13"
+  }
+}

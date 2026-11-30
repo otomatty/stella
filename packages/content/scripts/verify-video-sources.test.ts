@@ -2,7 +2,13 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
-import { quoteHash, readQuoteChecks, sceneSupportHash } from "../src/video-sources.js";
+import {
+  quoteHash,
+  quoteIsVerified,
+  readQuoteChecks,
+  sceneSupportHash,
+  writeQuoteChecks,
+} from "../src/video-sources.js";
 import { parseStoryboard } from "../src/video-storyboard.js";
 import type { SupportRequest } from "../src/video-sources.js";
 import { checkVideoSources } from "./check-video.js";
@@ -165,9 +171,7 @@ it("見つからない引用は場面・引用・近い文を報告し、AIを�
   expect(judge).not.toHaveBeenCalled();
   expect(f.log.mock.calls.flat().join("\n")).toContain("topic/video.json:first");
   expect(f.log.mock.calls.flat().join("\n")).toContain("近い文: 入力を確認します。");
-  expect(readQuoteChecks(join(f.root, "sources/quote-checks.json")).quotes[0].result).toBe(
-    "missing",
-  );
+  expect(readQuoteChecks(join(f.root, "sources/quote-checks.json")).quotes).toEqual([]);
 });
 it("APIキーが無くても引用を取得し、AIは未判定にする", async () => {
   vi.stubEnv("GEMINI_API_KEY", "");
@@ -201,10 +205,66 @@ it("認証や通信の失敗は成功として記録しない", async () => {
   expect(
     await verifyVideoSources(["topic"], { ...f.options, reader: { read, close: f.close } }),
   ).toBe(1);
-  expect(readQuoteChecks(join(f.root, "sources/quote-checks.json")).quotes[0].result).toBe(
-    "unavailable",
-  );
+  expect(readQuoteChecks(join(f.root, "sources/quote-checks.json")).quotes).toEqual([]);
 });
+
+it.each(["missing", "unavailable", "throw"])(
+  "%sなら同じ引用の古い記録だけを消し、未確認に戻す",
+  async (failure) => {
+    const f = fixture();
+    const judge = vi.fn(async () => ({ unsupported: [] }));
+    expect(await verifyVideoSources(["topic"], { ...f.options, judge })).toBe(0);
+    const file = join(f.root, "sources/quote-checks.json");
+    const previous = readQuoteChecks(file);
+    const others = [
+      { ...previous.quotes[0], ref: "SRC-other" },
+      { ...previous.quotes[0], quoteHash: quoteHash("別の引用") },
+    ];
+    previous.quotes.push(...others);
+    writeQuoteChecks(file, previous);
+    const read = vi.fn(async () => {
+      if (failure === "throw") throw new Error("通信失敗");
+      return {
+        text: "別の本文",
+        method: "browser" as const,
+        error: failure === "unavailable" ? "取得失敗" : undefined,
+      };
+    });
+    expect(
+      await verifyVideoSources(["topic"], {
+        ...f.options,
+        judge,
+        reader: { read, close: f.close },
+      }),
+    ).toBe(1);
+    const checks = readQuoteChecks(file);
+    expect(checks.quotes).toHaveLength(2);
+    expect(checks.quotes).toEqual(expect.arrayContaining(others));
+    expect(quoteIsVerified(f.sb.scenes[0].sources[0], readSourceRegistry(f.root), checks)).toBe(
+      false,
+    );
+    expect(judge).toHaveBeenCalledTimes(2);
+    const parsed = parseStoryboard(f.sb).storyboard;
+    if (!parsed) throw new Error("不正な fixture");
+    expect(
+      checkVideoSources(
+        f.root,
+        "topic/video.json",
+        parsed,
+        storyboardAssets(f.root, join(f.root, "topic"), f.sb).context,
+        readSourceRegistry(f.root),
+        checks,
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          level: "warning",
+          message: expect.stringContaining("引用をまだページで確かめていません"),
+        }),
+      ]),
+    );
+  },
+);
 
 it("撮影のPNGをbase64で送り、画像の変更でAI判定とvideo:checkを更新する", async () => {
   const f = fixture();
