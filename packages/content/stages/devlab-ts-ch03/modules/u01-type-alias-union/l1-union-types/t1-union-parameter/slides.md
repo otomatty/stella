@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-string-function]
+sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-string-function, SRC-typescriptbook-values-types-variables-boolean]
 id: 1-1-1
 title: 文字列か数値を受け取る
 takeaway: "引数の型を string | number にすると、文字列でも数値でも受け取れます。"

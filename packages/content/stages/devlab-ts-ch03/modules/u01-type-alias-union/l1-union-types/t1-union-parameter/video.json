@@ -298,6 +298,10 @@
       "title": "挙げていない型は渡せない",
       "sources": [
         {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+        },
+        {
           "ref": "SRC-typescriptbook-functions-function-parameters",
           "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
         },
