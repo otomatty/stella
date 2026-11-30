@@ -57,12 +57,6 @@ describe("毎日のミッション", () => {
       review: achieved >= 2 ? 5 : 0,
       task: achieved >= 3 ? 1 : 0,
     };
-    expect(dailyMissionProgress(counts).daily_goal).toEqual({
-      achieved,
-      required: 2,
-      points: 20,
-      done: achieved >= 2,
-    });
     const bonuses = evaluate({ facts: new Map([[today, counts]]) }).filter(
       (row) => row.kind === "daily_bonus",
     );

@@ -6,8 +6,6 @@ export const DAILY_MISSIONS = [
   { id: "task", title: "課題か問題を 1 つ提出する", points: 10, target: 1 },
 ] as const;
 
-/** @deprecated 2026-11-30 に廃止。デプロイ前の画面との互換性のために残す。 */
-export const DAILY_GOAL = { required: 2, points: 20 } as const;
 export const POINT_LEDGER_KINDS = [
   "mission",
   "daily_bonus", // 付与済みの台帳行を扱うために残す。
@@ -69,12 +67,7 @@ export function dailyMissionProgress(counts?: MissionCounts) {
     const current = counts?.[mission.id] ?? 0;
     return { ...mission, current, done: current >= mission.target };
   });
-  const achieved = missions.filter((mission) => mission.done).length;
-  return {
-    missions,
-    /** @deprecated デプロイ前の画面のために返し続ける。付与には使わない。 */
-    daily_goal: { ...DAILY_GOAL, achieved, done: achieved >= DAILY_GOAL.required },
-  };
+  return { missions };
 }
 
 export function nextStreakMilestone(current: number): Milestone & { days_remaining: number } {

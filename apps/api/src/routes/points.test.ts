@@ -148,7 +148,15 @@ describe("GET /api/points/mine", () => {
       ["review", 5, true],
       ["task", 1, true],
     ]);
-    expect(result.daily_goal).toEqual({ required: 2, achieved: 3, points: 20, done: true });
+    expect(Object.keys(result).sort()).toEqual([
+      "awarded",
+      "balance",
+      "earned_total",
+      "missions",
+      "recent",
+      "streak",
+      "today",
+    ]);
     expect(result.awarded).toHaveLength(4);
     expect(result.awarded.map(({ kind, ref_key }) => [kind, ref_key]).sort()).toEqual([
       ["mission", `${previousDay}:task`],
