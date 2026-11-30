@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u05-result-types@5",
-  "contentHash": "c2757236324595135e989fb34161f26e4d73ef6e1af9608226335f186ee5da91",
+  "unitId": "devlab-ts-ch03/u05-result-types@6",
+  "contentHash": "cee7274b9f40982ebca02d2c4bfe276d1933d3fcd4a868ec2de58c2837635e09",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -39,9 +39,12 @@
       "contentId": "l1-result-types/t4-pass-failure/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
-      "usedFor": "「失敗はそのまま返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「失敗はそのまま返す」のスライドと動画で扱う書き方の背景。判別可能なユニオン型の絞り込み、早期リターンと制御フロー分析、論理否定演算子、return、ユニオン型を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -50,9 +53,10 @@
       "contentId": "l1-result-types/t5-and-narrowing/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-logical-and-20261119"
       ],
-      "usedFor": "「かつの右側で成功した値を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「かつの右側で成功した値を読む」のスライドと動画で扱う書き方の背景。判別可能なユニオン型の絞り込み、制御フロー分析、論理積演算子の評価の順を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
