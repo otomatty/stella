@@ -1,0 +1,303 @@
+{
+  "schema": 2,
+  "summary": [
+    "元の本を返しても、shelf は増えません。",
+    "スプレッドで book を写し、続けて shelf を書きます。",
+    "元の本は、題名だけのまま残ります。"
+  ],
+  "brief": {
+    "goal": "{ ...book, shelf } を Titled & Shelved の値として返せる。",
+    "stuck": "Titled の引数に棚を足して返したいとき、戻り値の型を書くだけで shelf が増えると考えてしまう。元の値を残したまま新しい値を作る書き方が分からない。",
+    "points": ["{ ...book, shelf } は、元の本の情報に棚を足した新しい値になります。"],
+    "leaveOut": [
+      "同じ名前のプロパティの上書き",
+      "浅いコピーと入れ子のオブジェクト",
+      "3 つ以上の型の交差",
+      "交差した型に名前を付ける",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "return-original",
+      "kind": "code",
+      "role": "example",
+      "title": "元の本をそのまま返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Type 'UserId' is not assignable to type 'ProductId'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名を残し、棚を足した本を返す",
+        "function shelveBook(book: Titled, shelf: string): Titled & Shelved {",
+        "  return book;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Type 'Titled' is not assignable",
+        "// to type 'Titled & Shelved'.",
+        "// Property 'shelf' is missing in type 'Titled'",
+        "// but required in type 'Shelved'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "題名だけを登録した本に、あとから棚を決めます。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "book: Titled, shelf: string"
+          }
+        },
+        {
+          "say": "戻り値の型は、Titled と Shelved をつないだ型です。",
+          "speech": "戻り値の型は、タイトルドとシェルブドをつないだ型です。",
+          "part": {
+            "line": 5,
+            "text": "Titled & Shelved"
+          }
+        },
+        {
+          "say": "book をそのまま返すと、エラーになります。",
+          "speech": "ブックをそのまま返すと、エラーになります。",
+          "type": [9, 10, 11, 12, 13],
+          "part": {
+            "line": 6,
+            "text": "return book"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "戻り値に型を書いても、book に shelf は増えません。",
+          "speech": "戻り値に型を書いても、ブックにシェルフは増えません。",
+          "part": {
+            "line": 12,
+            "text": "'shelf' is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-and-add",
+      "kind": "motion",
+      "role": "explain",
+      "title": "写してから棚を足す",
+      "motion": "local:book-shelving-copier",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚を足す機械に、題名だけの本を置きます。"
+        },
+        {
+          "say": "点を三つ書くと、book のプロパティを写します。",
+          "speech": "点を三つ書くと、ブックのプロパティを写します。"
+        },
+        {
+          "say": "続けて書いた shelf が、棚の窓に入ります。",
+          "speech": "続けて書いたシェルフが、棚の窓に入ります。"
+        },
+        {
+          "say": "題名と棚を持つ、新しい本が出てきます。"
+        },
+        {
+          "say": "元の本は、題名だけのまま残ります。"
+        },
+        {
+          "say": "返すのは、棚を足した新しい本です。"
+        }
+      ]
+    },
+    {
+      "id": "spread-return",
+      "kind": "code",
+      "role": "syntax",
+      "title": "スプレッドで写して足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名を残し、棚を足した本を返す",
+        "function shelveBook(book: Titled, shelf: string): Titled & Shelved {",
+        "  // スプレッドのあとに棚を書く",
+        "  return { ...book, shelf };",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 8],
+      "beats": [
+        {
+          "say": "return の行を、スプレッドで書き直します。",
+          "speech": "リターンの行を、スプレッドで書き直します。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "{ ...book, shelf }"
+          }
+        },
+        {
+          "say": "点を三つ付けた book で、title を新しいオブジェクトに写します。",
+          "speech": "点を三つ付けたブックで、タイトルを新しいオブジェクトに写します。",
+          "part": {
+            "line": 7,
+            "text": "...book",
+            "note": "写す"
+          }
+        },
+        {
+          "say": "そのあとに書いた shelf が、棚のプロパティになります。",
+          "speech": "そのあとに書いたシェルフが、棚のプロパティになります。",
+          "part": {
+            "line": 7,
+            "text": "shelf",
+            "note": "足す"
+          }
+        },
+        {
+          "say": "新しいオブジェクトは、両方の型の条件を満たします。",
+          "part": {
+            "line": 5,
+            "text": "Titled & Shelved"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "received-and-shelved",
+      "kind": "code",
+      "role": "apply",
+      "title": "元の本と新しい本を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名を残し、棚を足した本を返す",
+        "function shelveBook(book: Titled, shelf: string): Titled & Shelved {",
+        "  // スプレッドのあとに棚を書く",
+        "  return { ...book, shelf };",
+        "}",
+        "// 受付時の本と、棚を足した本",
+        "const received = { title: \"海の図鑑\" };",
+        "const shelved = shelveBook(received, \"A-3\");",
+        "console.log(shelved.shelf, received);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelved.shelf",
+            "result": "\"A-3\""
+          },
+          {
+            "call": "received",
+            "result": "{ title: \"海の図鑑\" }"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "受付時の本は、題名だけを持っています。",
+          "type": [9, 10],
+          "part": {
+            "line": 10,
+            "text": "{ title: \"海の図鑑\" }"
+          }
+        },
+        {
+          "say": "shelveBook に、この本と A-3 を渡します。",
+          "speech": "シェルブブックに、この本とエーのさんを渡します。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "shelveBook(received, \"A-3\")"
+          }
+        },
+        {
+          "say": "新しい本の shelf は、A-3 です。",
+          "speech": "新しい本のシェルフは、エーのさんです。",
+          "type": [12],
+          "part": {
+            "line": 12,
+            "text": "shelved.shelf"
+          },
+          "row": [0]
+        },
+        {
+          "say": "受付時の本は、題名だけのままです。",
+          "part": {
+            "line": 12,
+            "text": "received"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b988f4d98f6c90d686cc6a6d05279b20abe2b8e030c7a873ba2579897af61711"
+  }
+}

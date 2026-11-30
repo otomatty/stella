@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-intersection]
+sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-structural-subtyping, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-values-types-variables-object-shorthand-property-names, SRC-typescriptbook-values-types-variables-object-properties-of-objects]
 id: 6-1-2
 title: 合わせた型の値を作って返す
 takeaway: "戻り値が Titled & Shelved なら、title と shelf をそろえたオブジェクトを返します。"

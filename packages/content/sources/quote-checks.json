@@ -1714,6 +1714,30 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-values-types-variables-intersection",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
+      "quoteHash": "4882eb48f231a76b0e224fb8290118d794aa2a23656cd9ce22b14aba1122ced1",
+      "checkedAt": "2026-11-30T23:27:41.448Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-intersection",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
+      "quoteHash": "8b9ad9d8f77358b70e224650f64dba0766cdcfe704677087fea1c4b9f6448ad0",
+      "checkedAt": "2026-11-30T23:27:30.897Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-intersection",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
+      "quoteHash": "8e83cc2816fee24562bd025822ed193e69b2c6d4a0a08b0e8497ad0bec5bbd2a",
+      "checkedAt": "2026-11-30T23:28:00.245Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-values-types-variables-literal-types",
       "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
       "quoteHash": "17094952e9352ce976d255f2242b3f267a575438211c9f7799e06439d62aed3c",
@@ -1869,7 +1893,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "cd913fbda9bbfc0f9d6b111cdbc86bd9ee2cc2b770408089fab797d807de8126",
-      "checkedAt": "2026-11-29T23:14:25.833Z",
+      "checkedAt": "2026-11-30T23:27:47.068Z",
       "method": "browser",
       "result": "found"
     },
@@ -1965,7 +1989,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "61d22108821c0605d5edd0f10339b33cea939811454d927969067c90a3586261",
-      "checkedAt": "2026-11-29T13:58:17.651Z",
+      "checkedAt": "2026-11-30T18:38:56.198Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
+      "quoteHash": "7436ec2fa7bba7e803adb79759428b526da335c1f6b0ddbddd51ed2c08359af7",
+      "checkedAt": "2026-11-30T23:27:30.928Z",
       "method": "browser",
       "result": "found"
     },
@@ -2037,7 +2069,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
       "url": "https://typescriptbook.jp/reference/values-types-variables/structural-subtyping",
       "quoteHash": "17f9714279f0db87f666e3fd98c11192d5a8c841cb452d35dd162e6a7cf75ec0",
-      "checkedAt": "2026-11-30T11:03:22.374Z",
+      "checkedAt": "2026-11-30T23:28:00.268Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/structural-subtyping",
+      "quoteHash": "67315d36e943c32f6c38895c098ca943769e00c161f04bb6611a28fd16961e72",
+      "checkedAt": "2026-11-30T23:28:00.268Z",
       "method": "browser",
       "result": "found"
     },
