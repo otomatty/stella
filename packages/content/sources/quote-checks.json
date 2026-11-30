@@ -1621,7 +1621,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
       "quoteHash": "1f7d2f80b3468bb36d0a04e8efcf5e8a834fbda54c3f42e5d26cf50fe62cbb31",
-      "checkedAt": "2026-11-30T09:55:22.959Z",
+      "checkedAt": "2026-11-30T19:53:04.644Z",
       "method": "browser",
       "result": "found"
     },
@@ -1661,7 +1661,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
       "quoteHash": "4cab31671c6b7d06e1e76e52dfd114f29c6389b48a04268c2342b7c4c350148c",
-      "checkedAt": "2026-11-30T10:06:05.236Z",
+      "checkedAt": "2026-11-30T19:45:12.540Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "78c01f3dce5fab93719f6809226062122e7b106caed6e7ed81b6997b78762d9d",
+      "checkedAt": "2026-11-30T19:45:12.540Z",
       "method": "browser",
       "result": "found"
     },
@@ -1676,8 +1684,16 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "880a980402e2b18f44a754187cf52167d71ef178abb4fb18da246763f93d8554",
+      "checkedAt": "2026-11-30T19:45:12.540Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
       "quoteHash": "90d60e9f165412c8b3f77a847ee0c094cdb2fedc3077b1486748b77d517d0bd1",
-      "checkedAt": "2026-11-30T17:21:39.329Z",
+      "checkedAt": "2026-11-30T19:53:04.644Z",
       "method": "browser",
       "result": "found"
     },
@@ -1692,8 +1708,16 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "a01b9c2409718399307d21a4f434cf71b9e572f8ddb3d6114ed9855c0030a3d8",
+      "checkedAt": "2026-11-30T19:53:04.644Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
       "quoteHash": "a6575ce8f5d90089211f16087900b3d7d3b5866f563bc840f0fc0a5b361236b2",
-      "checkedAt": "2026-11-30T17:21:39.330Z",
+      "checkedAt": "2026-11-30T19:53:04.643Z",
       "method": "browser",
       "result": "found"
     },
@@ -1781,7 +1805,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-literal-types",
       "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
       "quoteHash": "bacba783c03089cb6084ac669fb0abfdeabdc2dfc1020edb3827ef7d7a9190f7",
-      "checkedAt": "2026-11-30T17:17:13.197Z",
+      "checkedAt": "2026-11-30T19:53:04.565Z",
       "method": "browser",
       "result": "found"
     },
@@ -1958,6 +1982,22 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "959cce80ef82c836f63ee2b7a1c37e28bc76520398fcd1b86220d1ea058c5cf0",
       "checkedAt": "2026-11-30T18:29:48.567Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
+      "quoteHash": "47aaf908082b2988aad1f161ce57764b15dde1b7ee2ea18da32648e416bbd8ff",
+      "checkedAt": "2026-11-30T19:45:12.480Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
+      "quoteHash": "8f8a24300dc6079ebc281016fa17d26428893c7dfcb8e36a800273dd0a941e1e",
+      "checkedAt": "2026-11-30T19:45:12.480Z",
       "method": "browser",
       "result": "found"
     },
@@ -2141,7 +2181,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "e0af443e519075d219c44dc3e89d3e5cb4e8e4a243f8e796c84cd896ab46a4c2",
-      "checkedAt": "2026-11-30T11:03:17.474Z",
+      "checkedAt": "2026-11-30T19:53:04.572Z",
       "method": "browser",
       "result": "found"
     },
