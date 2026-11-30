@@ -2,6 +2,23 @@
   "schemaVersion": "2.1",
   "sources": [
     {
+      "id": "SRC-mdn-js-array-from",
+      "title": "Array.from()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
+      "section": "Array.from() 静的メソッドの説明 / 例 (連番の生成)",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-html-20261005",
       "title": "HTML: コンテンツの作成",
       "publisher": "MDN Web Docs contributors",
@@ -1719,6 +1736,40 @@
         "reviewer": "otomatty",
         "reviewedAt": "2026-11-05",
         "scope": "開発ラボG 事前課題 第1部 (devlab-ts-prework) の課題文の教材リンク。各問題のファイルの「教材:」のページと、その問題の書き方の対応を確認。リンクと概念の参照だけで、本文とコードは転載しない。チャットで講師承認。"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-values-types-variables-object-object-literal",
+      "title": "サバイバルTypeScript: オブジェクトリテラル (object-literal)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
+      "section": "/reference/values-types-variables/object/object-literal",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+      "title": "サバイバルTypeScript: オブジェクトのプロパティ (properties-of-objects)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
+      "section": "/reference/values-types-variables/object/properties-of-objects",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
       }
     },
     {
@@ -7016,6 +7067,40 @@
       "section": "プロンプトを書いた後の3つの道筋",
       "kind": "explanation",
       "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-29",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-help-api-key-best-practices-20261130",
+      "title": "API key best practices: keep your keys safe and secure",
+      "publisher": "Anthropic",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "section": "Common risks and vulnerabilities / Handle API keys securely with environment variables and secrets / Anthropic's partnership with GitHub for API key protection / What should I do if I suspect my API key has been compromised?",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-11-30",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-docs-api-overview-20261129",
+      "title": "API overview",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "section": "Authentication / Client SDKs",
+      "kind": "reference",
+      "language": "en",
       "documentVersion": {
         "kind": "rolling",
         "revision": null

@@ -32,36 +32,38 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   page,
 }) => {
   await signInAs(page, "seed-learner");
-  // 開発ラボG 02章 u06-tuples の課題レッスンの安定 UUID。
-  const tupleStageId = "135c4094-456c-5e74-a3fb-93876e7900e3";
-  const tupleLessonId = "6d139d0b-2554-50c3-b6df-f856996856fe";
+  // 開発ラボG 03章 u01-type-alias-union の課題レッスンの安定 UUID。
+  const taskListStageId = "833f459f-4a21-5509-8a6a-74feca9184b5";
+  const taskListLessonId = "cf3ddbc1-c4bf-5dfd-aa82-1e1bdd5cc7ee";
   let firstSubmitted = false;
   let inherited = false;
-  await page.route(`**/api/tasks/for-stage/${tupleStageId}`, async (route) => {
+  await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
     if (route.request().method() !== "GET") return route.fallback();
     const response = await route.fetch();
     const { tasks } = (await response.json()) as { tasks: TaskSummary[] };
-    const task = tasks.find(({ lessonId }) => lessonId === tupleLessonId);
+    const task = tasks.find(({ lessonId }) => lessonId === taskListLessonId);
     expect(task?.problem_items).toHaveLength(21);
     expect(task?.problems).toBeUndefined();
     if (task) {
       task.status = "not-started";
       for (const problem of task.problem_items ?? []) {
-        const first = problem.id === "q06-01-make-pair";
+        const first = problem.id === "q01-01-to-id";
         problem.state = firstSubmitted && first ? "submitted" : "open";
         problem.manual = first && inherited ? true : undefined;
       }
     }
     await route.fulfill({ response, json: { tasks } });
   });
-  await page.goto(`/stages/${tupleStageId}/lessons/${tupleLessonId}`);
+  await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("02章 q06 タプルの問題");
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText(
+    "03章 q01 型エイリアスとユニオン型の問題",
+  );
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
-  await expect(nextAction).toContainText("問1 名前と数を、[名前, 数] のタプルにする");
+  await expect(nextAction).toContainText("問1 文字列か数値を受け取り、文字列にして返す");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
   await expect(lesson.getByRole("list", { name: "21 問中 0 問を提出済み" })).toBeVisible();
 
@@ -69,10 +71,14 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(lesson.getByRole("list", { name: "21 問中 1 問を提出済み" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("問2 [数, 名前] を [名前, 数] に並べ替える");
+  await expect(nextAction).toContainText(
+    "問2 文字列か数値を受け取り、文字列にしたときの文字数を返す",
+  );
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
   await expect(problems.getByRole("listitem")).toHaveCount(21);
-  const firstProblem = problems.getByRole("listitem").filter({ hasText: "名前と数を、" });
+  const firstProblem = problems
+    .getByRole("listitem")
+    .filter({ hasText: "文字列か数値を受け取り、文字列にして返す" });
   await expect(firstProblem).toContainText("提出済み");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
   inherited = true;
@@ -84,7 +90,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   const usesTocDrawer = await tocButton.isVisible();
   if (usesTocDrawer) await tocButton.click();
   await expect(
-    page.locator(`[data-testid="lesson-toc-text"][data-lesson-id="${tupleLessonId}"]`),
+    page.locator(`[data-testid="lesson-toc-text"][data-lesson-id="${taskListLessonId}"]`),
   ).toContainText("課題 ・ 提出 1/21");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
@@ -93,8 +99,14 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   const references = lesson.getByTestId("lesson-doc");
   await expect(references.getByRole("heading", { name: "単元の参照元" })).toBeVisible();
   await expect(
-    references.getByRole("link", { name: "サバイバルTypeScript: タプル (tuple)", exact: true }),
-  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/values-types-variables/tuple");
+    references.getByRole("link", {
+      name: "サバイバルTypeScript: 型エイリアスとユニオン型 (type-alias)",
+      exact: true,
+    }),
+  ).toHaveAttribute(
+    "href",
+    "https://typescriptbook.jp/reference/values-types-variables/type-alias",
+  );
 });
 
 test("問題のレッスンは手元の進捗でロックし、提出は取り直す。閲覧では完了にならない", async ({

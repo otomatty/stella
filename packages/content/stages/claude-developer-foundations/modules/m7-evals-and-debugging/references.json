@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m7-evals-and-debugging@4",
-  "contentHash": "17f9090149e86f6c3345080ed5feadf997efacfe3bc67c8d49539df2f40910c6",
+  "unitId": "claude-developer-foundations/m7-evals-and-debugging@5",
+  "contentHash": "dd65e7560fb9ec0673f4960268403938a2251ceb24e3d35b8ed21ac75bdbf468",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

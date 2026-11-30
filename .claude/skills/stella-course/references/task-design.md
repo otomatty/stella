@@ -142,12 +142,12 @@ id の各部分は英小文字・数字で始め、続けて英小文字・数�
 
 ## runner
 
-選び方の表の正本は `templates/runners/README.md` です。C# は `dotnet-test` です。テンプレートの無い `static-preview` (HTML の確認) と `env-diagnose` (環境診断) は、見本から写します。
+選び方の表の正本は `templates/runners/README.md` です。oxlint の規則は `packages/content/lint/` で定義し、`bun run --filter=@stella/content lint-configs:generate` で書き出します。生成した `.oxlintrc.json` は手で直しません。C# は `dotnet-test` です。テンプレートの無い `static-preview` (HTML の確認) と `env-diagnose` (環境診断) は、見本から写します。
 
 | フォルダー | runner | 主な道具 |
 | --- | --- | --- |
 | `node-test/` | `node-test` | Vitest |
-| `ts-test/` | `ts-test` | TypeScript の型の確認 (tsc) + Vitest + typescript-eslint |
+| `ts-test/` | `ts-test` | TypeScript の型の確認 (tsc) + Vitest + oxlint |
 | `dom-test/` | `dom-test` | Vitest + jsdom + Testing Library |
 | `http-mock/` | `http-mock` | Vitest + MSW |
 | `react-test/` | `react-test` | Vitest + React Testing Library |

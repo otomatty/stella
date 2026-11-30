@@ -510,6 +510,13 @@ export function codeFrame(
   const before = index < 0 ? state.start : state.beats[index].before;
   const after = index < 0 ? state.start : state.beats[index].after;
   const elapsed = timed ? time - timed.start : 0;
+  const previous = index > 0 ? scene.beats[index - 1] : undefined;
+  const focusProgress = 1 - (1 - clamp(elapsed / 0.3)) ** 3;
+  const lineOpacity = (line: number) => {
+    const from = previous?.focus?.length && !previous.focus.includes(line) ? 0.38 : 1;
+    const to = beat?.focus?.length && !beat.focus.includes(line) ? 0.38 : 1;
+    return from + (to - from) * focusProgress;
+  };
   const duration = timed ? (timed.speechEnd ?? timed.end) - (timed.speechStart ?? timed.start) : 0;
   const typed = (beat?.type ?? []).filter((n) => !before.visible.includes(n));
   const total = typed.reduce((n, line) => n + Array.from(scene.code[line]).length, 0);
@@ -530,7 +537,7 @@ export function codeFrame(
             .join("")
         : "",
       visible: after.visible.includes(n),
-      dim: !!beat?.focus?.length && !beat.focus.includes(n),
+      opacity: lineOpacity(n),
       mark:
         after.visible.includes(n) &&
         (lengths[n] === undefined || lengths[n] === Array.from(text).length)

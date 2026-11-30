@@ -69,7 +69,7 @@ function runtime(data: CodeRenderData, frame: typeof codeFrame) {
     element("code").innerHTML = f.lines
       .map(
         (line, i) =>
-          `<div class="line" style="opacity:${line.dim ? 0.38 : 1}"><span class="source">${data.highlighted[i][Array.from(line.text).length]}</span>${line.mark ? `<b class="mark" style="color:${line.mark === "cross" ? "#e5342b" : "#16a34a"}">${line.mark === "cross" ? "✕" : "○"}</b>` : ""}</div>`,
+          `<div class="line" style="opacity:${line.opacity}"><span class="source">${data.highlighted[i][Array.from(line.text).length]}</span>${line.mark ? `<b class="mark" style="color:${line.mark === "cross" ? "#e5342b" : "#16a34a"}">${line.mark === "cross" ? "✕" : "○"}</b>` : ""}</div>`,
       )
       .join("");
     if (f.part) {

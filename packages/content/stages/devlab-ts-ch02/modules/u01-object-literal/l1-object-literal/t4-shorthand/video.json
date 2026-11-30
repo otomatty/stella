@@ -1,0 +1,176 @@
+{
+  "schema": 2,
+  "summary": [
+    "プロパティ名と変数名が同じなら、名前を 1 回だけ書けます。",
+    "{ title, pages } は { title: title, pages: pages } と同じです。",
+    "名前が違うときは、title: name のように両方を書きます。"
+  ],
+  "brief": {
+    "goal": "プロパティ名と変数名が同じとき、{ title, pages } と短く書ける。名前が違うとき ({ title: name }) は省略できないことを説明できる。",
+    "stuck": "title: title を省略できる理由と、引数名を name に変えたときに両方の名前を書く理由が分からない。",
+    "points": ["プロパティ名と変数名が同じなら、名前を 1 回だけ書けます。"],
+    "leaveOut": ["分割代入", "型エイリアス", "スプレッド構文", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "before",
+      "kind": "code",
+      "role": "example",
+      "title": "コロンの左右に同じ名前",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 引数の値を、本のプロパティに入れて返す",
+        "  return { title: title, pages: pages };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "前に書いた、本を返す buildBook です。",
+          "speech": "前に書いた、本を返すビルドブックです。",
+          "focus": [1, 2, 4]
+        },
+        {
+          "say": "title: title は、コロンの左右に同じ名前が並んでいます。",
+          "speech": "タイトルコロンタイトルは、コロンの左右に同じ名前が並んでいます。",
+          "part": {
+            "line": 4,
+            "text": "title: title"
+          }
+        },
+        {
+          "say": "pages: pages も、左右が同じ名前です。",
+          "speech": "ページズコロンページズも、左右が同じ名前です。",
+          "part": {
+            "line": 4,
+            "text": "pages: pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shorthand",
+      "kind": "code",
+      "role": "syntax",
+      "title": "名前を一回だけ書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "name: name,"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を受け取って、本を返す関数",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 同じ名前の引数を使って、本を返す",
+        "  return { title, pages };",
+        "}"
+      ],
+      "show": [0, 1, 2, 5],
+      "beats": [
+        {
+          "say": "プロパティ名と変数名が同じなら、名前を 1 回だけ書けます。",
+          "speech": "プロパティ名と変数名が同じなら、名前を一回だけ書けます。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "title, pages"
+          }
+        },
+        {
+          "say": "title も pages も、名前を一回ずつ書いています。",
+          "speech": "タイトルもページズも、名前を一回ずつ書いています。",
+          "focus": [4]
+        },
+        {
+          "say": "title: title, pages: pages を短くした形です。",
+          "speech": "タイトルコロンタイトル、ページズコロンページズを短くした形です。",
+          "part": {
+            "line": 4,
+            "text": "{ title, pages }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "different",
+      "kind": "code",
+      "role": "note",
+      "title": "違う名前は両方を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "// 題名を name、ページ数を pages で受け取る関数",
+        "function buildBook(name: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "  // 題名には name の値を入れ、pages だけ省略する",
+        "  return { title: name, pages };",
+        "}",
+        "// 本を作り、題名を表示する",
+        "console.log(buildBook(\"海の図鑑\", 240).title);",
+        "// => \"海の図鑑\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "引数の name は、プロパティ名の title と違います。",
+          "speech": "引数のネームは、プロパティ名のタイトルと違います。",
+          "part": {
+            "line": 4,
+            "text": "title: name"
+          }
+        },
+        {
+          "say": "title: name と、両方の名前を書きます。",
+          "speech": "タイトルコロンネームと、両方の名前を書きます。",
+          "focus": [4]
+        },
+        {
+          "say": "pages は同じ名前なので、省略できます。",
+          "speech": "ページズは同じ名前なので、省略できます。",
+          "part": {
+            "line": 4,
+            "text": "pages"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c1eb9319fa005cd51b0512319a3eff3562a40cda93f6e75d72f6c5e8ec7b7163"
+  }
+}

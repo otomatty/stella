@@ -38,6 +38,7 @@ const HELP = `使い方:
 --content は packages/content、--stages は packages/content/stages。
 templates/runners/<runner>/ の starter と tests を課題へ写し、task.json の下書きを書く。
 既存の課題フォルダーがあるときは何も書かずに止まる。
+.oxlintrc.json は bun run --filter=@stella/content lint-configs:generate で書き出す。
 `;
 
 function fail(message) {
@@ -272,9 +273,13 @@ function main() {
   };
 
   mkdirSync(taskDir, { recursive: true });
-  cpSync(starterDir, join(taskDir, "starter"), { recursive: true });
+  const starterCopy = {
+    recursive: true,
+    filter: (path) => path !== join(starterDir, ".oxlintrc.json"),
+  };
+  cpSync(starterDir, join(taskDir, "starter"), starterCopy);
   cpSync(testsDir, join(taskDir, "tests"), { recursive: true });
-  cpSync(starterDir, join(taskDir, "private", "solution"), { recursive: true });
+  cpSync(starterDir, join(taskDir, "private", "solution"), starterCopy);
   writeFileSync(join(taskDir, "task.json"), `${JSON.stringify(definition, null, 2)}\n`);
   const edited = fields.submit.files.map((file) => `\`${file}\``).join("、");
   writeFileSync(

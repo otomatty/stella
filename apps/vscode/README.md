@@ -81,6 +81,7 @@ Web のボタンは押してから数秒たってもブラウザーから離れ�
 - **信頼したフォルダーでだけ実行する。** Workspace Trust で信頼していないフォルダーでは、プロセスを起動する手順（npm・テスト・診断）を実行しない。HTML の確認（`static-preview`）は拡張の中でファイルを読むだけなので動く。
 - **道具は受講者の端末のもの。** Node.js・npm・Git は PATH から探す（拡張自身の実行環境は使わない）。Vitest・Playwright・Next.js や lint・整形・型の確認の道具は、課題フォルダーの `node_modules` に入ったものを使う。JavaScript の実行ファイルは Node.js で、Bun などのネイティブの実行ファイルはそのまま起動する。
 - **lint・整形の道具は課題の版で決まる。** `"toolchain": 2` の課題は拡張 0.14.0 以上で oxlint・`bun fmt` を使う。Bun は初回だけ拡張の保存領域に取得して全課題で共用する (実行ファイルは約 110 MB)。`ts-test` は型情報を使う oxlint の規則と TypeScript 7 の `tsc --noEmit` で確認する。oxlint で確認するときは、`eslint-disable`・`oxlint-disable` など、lint の規則を切るコメントが要修正になる。`toolchain` の指定がない課題は ESLint・Prettier を使う。
+- **入力中の lint は Oxc 拡張で表示する。** lint を使う `toolchain: 2` の課題を信頼済みのフォルダーで開くと、未導入の場合は Oxc 拡張（`oxc.oxc-vscode`）を案内する。`ts-test` で「設定する」を選ぶと、拡張 0.15.0 以降は同梱のロックファイルを使って tsgolint を各版の初回だけ保存領域に取得する。VS Code のユーザー設定 `oxc.typeAware` と `oxc.path.tsgolint` を設定するため、ほかのフォルダーにも効く。受講者が指定した別のパスは尊重し、STELLA が設定したパスだけ新版へ更新する。
 - **依存の準備は課題を開いたときに始める。** LMS から配布した課題を信頼済みのフォルダーで開くと、必要な準備（`npm ci`、Playwright のブラウザー、`dotnet restore --locked-mode`）を裏で始める。準備中に確認や提出を始めると、その完了を待つ。Node.js の課題は lockfile がなければ `npm install` を使い、準備済みで `package.json` と lockfile に変化がなければ再インストールを省く。
 - **失敗を 2 種類に分ける。** 受講者のコードや置き場所の問題は「要修正」、Node.js が無い・npm の準備に失敗したなど環境の問題は「環境の問題」にする。環境の問題が出たら、残りの手順は省略する。
 - lint・型やコンパイルの指摘・整形が必要な箇所・通らなかったテストは、VS Code の「問題」パネルとエディターの波線にも出る。ファイルを書き換えると、そのファイルの指摘が消える。

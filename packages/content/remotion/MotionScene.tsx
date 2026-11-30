@@ -12,6 +12,7 @@ import {
   VIDEO_FONT,
   WHITE_FADE_SECONDS,
 } from "../src/scene-overlays";
+import { termRubySegments } from "../src/term-ruby";
 import { useSceneFonts } from "./lib/fonts";
 import type { BeatOverlay, MotionSceneProps } from "./lib/props";
 import { motionComponents } from "./motions";
@@ -19,18 +20,24 @@ import { motionComponents } from "./motions";
 function Overlay({ overlay }: { overlay: BeatOverlay }) {
   if (overlay.term) {
     const { text, ruby, note } = overlay.term;
+    let offset = 0;
+    const label = ruby
+      ? termRubySegments(text, ruby).map((segment) => {
+          const key = offset;
+          offset += segment.text.length;
+          return segment.ruby === undefined ? (
+            segment.text
+          ) : (
+            <ruby key={key}>
+              {segment.text}
+              <rt>{segment.ruby}</rt>
+            </ruby>
+          );
+        })
+      : text;
     return (
       <div>
-        <div className="term-text">
-          {ruby ? (
-            <ruby>
-              {text}
-              <rt>{ruby}</rt>
-            </ruby>
-          ) : (
-            text
-          )}
-        </div>
+        <div className="term-text">{label}</div>
         <div className="term-line" />
         {note && <div className="term-note">{note}</div>}
       </div>

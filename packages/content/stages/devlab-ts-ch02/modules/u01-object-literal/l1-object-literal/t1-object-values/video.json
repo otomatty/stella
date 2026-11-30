@@ -1,0 +1,248 @@
+{
+  "schema": 2,
+  "summary": [
+    "関連する値は、オブジェクトにまとめます。",
+    "波かっこの中に、プロパティ名と値を書きます。",
+    "値は、ドットとプロパティ名で取り出します。"
+  ],
+  "brief": {
+    "goal": "本の題名とページ数を 1 つのオブジェクトにまとめ、book.title の形で値を取り出せる。",
+    "stuck": "別々の変数で持っていた題名とページ数を、一つにまとめる書き方と取り出し方が分からない。",
+    "points": ["オブジェクトにまとめた値は、ドットとプロパティ名で取り出します。"],
+    "leaveOut": [
+      "オブジェクトの型注釈",
+      "省略記法",
+      "プロパティの書き換え",
+      "型エイリアス",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "separate",
+      "kind": "code",
+      "role": "example",
+      "title": "本の値を別々の変数で持つ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "// 本の題名を用意する",
+        "const title = \"海の図鑑\";",
+        "// 本のページ数を用意する",
+        "const pages = 240;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室にある本の題名を、変数 title に入れています。",
+          "speech": "町の図書室にある本の題名を、変数タイトルに入れています。",
+          "part": {
+            "line": 1,
+            "text": "title"
+          }
+        },
+        {
+          "say": "ページ数の 240 は、別の変数 pages に入れています。",
+          "speech": "ページ数の二百四十は、別の変数ページズに入れています。",
+          "part": {
+            "line": 3,
+            "text": "pages"
+          }
+        },
+        {
+          "say": "題名とページ数は、どちらも同じ本の値です。",
+          "focus": [1, 3]
+        }
+      ]
+    },
+    {
+      "id": "bundle",
+      "kind": "motion",
+      "role": "explain",
+      "title": "二つの値を一つにまとめる",
+      "motion": "local:object-bundle",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "beats": [
+        {
+          "say": "別々だった題名とページ数を、近くに並べます。"
+        },
+        {
+          "say": "この二つの関連する値を、一つにまとめます。"
+        },
+        {
+          "say": "名前を付けた値をまとめたものを、オブジェクトと呼びます。",
+          "term": {
+            "text": "オブジェクト",
+            "note": "名前を付けた値のまとまり"
+          }
+        },
+        {
+          "say": "それぞれの値に、title と pages という名前を付けます。",
+          "speech": "それぞれの値に、タイトルとページズという名前を付けます。"
+        },
+        {
+          "say": "まとめた全体には、book という名前を付けます。",
+          "speech": "まとめた全体には、ブックという名前を付けます。"
+        }
+      ]
+    },
+    {
+      "id": "literal",
+      "kind": "code",
+      "role": "syntax",
+      "title": "波かっこの中にプロパティを書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を持つ本を用意する",
+        "const book = { title: \"海の図鑑\", pages: 240 };"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "関連する値は、オブジェクトにまとめます。",
+          "type": [1],
+          "focus": [1]
+        },
+        {
+          "say": "波かっこの中に、プロパティ名と値を書きます。",
+          "part": {
+            "line": 1,
+            "text": "{",
+            "note": "波かっこ"
+          }
+        },
+        {
+          "say": "プロパティ名と値を、コロンで結びます。",
+          "part": {
+            "line": 1,
+            "text": "title: \"海の図鑑\""
+          }
+        },
+        {
+          "say": "プロパティ同士は、カンマで区切ります。",
+          "part": {
+            "line": 1,
+            "text": ",",
+            "note": "カンマ"
+          }
+        },
+        {
+          "say": "この書き方を、オブジェクトリテラルと呼びます。",
+          "term": {
+            "text": "オブジェクトリテラル",
+            "note": "波かっこで値をまとめる書き方"
+          }
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "kind": "code",
+      "role": "apply",
+      "title": "ドットで値を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "object型の使用はお勧めしません。第1の理由は、object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティの値には、1や\"string\"のようなプリミティブ型や関数、そして、オブジェクトも入れることができます。"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を持つ本を用意する",
+        "const book = { title: \"海の図鑑\", pages: 240 };",
+        "// 本の題名を表示する",
+        "console.log(book.title);",
+        "// 本のページ数を表示する",
+        "console.log(book.pages);"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "book.title",
+            "result": "\"海の図鑑\""
+          },
+          {
+            "call": "book.pages",
+            "result": "240"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "値は、ドットとプロパティ名で取り出します。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "book.title"
+          }
+        },
+        {
+          "say": "book の後ろに、ドットとプロパティ名を書きます。",
+          "speech": "ブックの後ろに、ドットとプロパティ名を書きます。",
+          "part": {
+            "line": 3,
+            "text": ".title"
+          }
+        },
+        {
+          "say": "book.title で取り出すのは、海の図鑑という文字列です。",
+          "speech": "ブックドットタイトルで取り出すのは、海の図鑑という文字列です。",
+          "part": {
+            "line": 3,
+            "text": "book.title"
+          },
+          "row": [0]
+        },
+        {
+          "say": "book.pages で取り出すのは、240 という数値です。",
+          "speech": "ブックドットページズで取り出すのは、二百四十という数値です。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "book.pages"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "23d03b0a2ccaeceaf0fafdc4857287f5826cbe21b9ad1a9f94512834ed90966a"
+  }
+}

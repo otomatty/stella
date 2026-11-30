@@ -135,6 +135,8 @@ modules/<unit>/
 
 `bun run content:check` はスキーマ・台帳の参照・配布ファイルを検査し、解答例を一時フォルダーに組み立てて **拡張と同じ固定ランナー** で実行します。新しい課題は runner ごとのひな形を使います。Node.js の道具を使う課題は `starter/` に固定版の道具を指定した `package.json`・`package-lock.json` と設定を含めてください。lint または整形を行う場合は、ひな形の `task-fields.json` から `"toolchain": 2` を `task.json` に写します。lint は oxlint (`ts-test` は型情報を使う規則も適用)、整形は `bun fmt`、`ts-test` の型の確認は TypeScript 7 で行います。整形用の Bun は拡張の保存領域に初回だけ取得し、全課題で共用します (実行ファイルは約 110 MB)。ひな形と使い方は [`packages/content/templates/runners/`](templates/runners/README.md) を参照してください。`private/`・リンクファイル・依存パッケージの生成物は配布できません。
 
+oxlint の規則と例外は `packages/content/lint/` で runner → ステージ → 単元 → 課題の順に定義します。課題を追加したり規則を変更したりしたら、`bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出します。類題にも親の課題と同じ設定が入ります。生成物は手で直さず、`content:check` で生成結果との一致を確かめてください。 課題の設定が変わった単元は、[単元の版と内容の指紋](SOURCE_GUIDE.md#単元の版と内容の指紋) の手順に沿って `unitId` の版と `contentHash` を更新します。
+
 開発ラボG 研修の React 課題は `ts-test` を使います。`tsconfig.json` に `.ts` と `.tsx` を含め、`tsc --noEmit` のあとに Vitest と jsdom で画面を確かめます。提出には `src/**/*.ts` と `src/**/*.tsx` を指定し、テストと設定は `protected` に入れます。Hono の課題も `ts-test` を使い、Hono の版は研修の starter と環境台帳に記録します。
 
 課題は D1 の `tasks`、非公開の素材は `task_private` (最新) と素材の内容ハッシュごとの `task_private_versions` (追記だけ)、状態は `task_progress`、コーディング規則は `coding_rules` に投入します。解答例・`private/review.md` (観点とよくある違反)・規則・ルーブリックは AI の一次レビューの入力になり、AI は提出を受け付けた時点の素材の版を読みます。公開APIは一覧の必要項目と許可した bundle だけを返します。ヒント・解答例 (`private/solution/`)・解説 (`private/explanation.md`) は、解放条件を満たした受講者が拡張の課題パネルで開いたときだけ `/api/tasks/help` が返し、開いたことを記録します (提出は「支援付き」になります。罰ではなく記録です)。`private/review.md` はどの条件でも受講者へ返しません。予備の類題 (`private/variants/`) は親の課題の素材に入れず、類題ごとに別の課題として入り、出題した受講者にだけ配ります (下の「予備の類題」)。非公開の素材 (`private/` と `hints.md`) は合わせて配布一式と同じ大きさまでです (D1 の 1 行に収めるため)。
@@ -201,6 +203,7 @@ tasks/q01-first-page/private/variant-templates/
 - `template/` の文字のファイルに `{{=キー}}` を書くと、`values` の値に置き換わります。組み込みの `{{=id}}` (類題の ID `<ステージ>/<単元>/<name>`) と `{{=name}}` も使えます。`task.json` の `id` は `"{{=id}}"` にします
 - `.json` のファイルでは文字列の値を JSON の文字列の中身として書きます (`"` を逃がす)。数・真偽値はそのまま書くので、`"n": {{=count}}` のように引用符の外に置けます。ほかのファイルは値をそのまま埋めます。画像など文字でないファイルは置き換えずに写します
 - `values` に無いキーをテンプレートに書く・テンプレートで使わないキーを `values` に書く (書き間違い)・ファイル名に `{{=…}}` を書くと止まります。`name` は小文字・数字・`-` で、類題のフォルダー名と ID の末尾になります
+- oxlint を使う課題では、先に `bun run --filter=@stella/content lint-configs:generate` を実行し、類題のテンプレートにも親と同じ設定を書き出します
 - `bun run --filter=@stella/content variants:generate [<ステージ>/<単元>]` で `private/variants/<name>/` に書き出します (同じ名前のフォルダーは丸ごと置き換えます)。書き出した類題も手で書いた類題と同じく `content:check` が検査します (解答例が通る・典型的な誤答が落ちる)。テンプレートの `private/mutants/` に誤答を書けば、類題ごとに誤答も作られます
 - 書き出した類題は手で直さず、テンプレートかパラメータを直して作り直します。`content:check` (`variants:generate --check`) は、テンプレートから作り直した結果と食い違う類題を落とします
 - テンプレートと書き出した類題は、どちらも PR でレビューしてマージします (在庫に入れる承認は変わりません)。どちらも単元の内容指紋に含まれます
@@ -222,7 +225,7 @@ bun run --filter=@stella/content variants:draft -- --collect <batch ID>         
 - 種別と数を省くと、その課題の在庫 (手で書いた類題とテンプレートで作る類題) が補習 3 問・確認用 3 問に足りない分を作ります (補習は `basic`、確認用は `independent`)。1 回の実行で 20 問までです (丸ごと作る類題は応答の上限に収まるよう 4 問ずつの依頼に分けます)。CI と公開・環境診断の課題の類題は、誤答を手元で確かめられないので誤答を作らせません
 - 親の課題に同じ種別のテンプレートがあれば `params.json` に足す値だけを、無ければ類題 1 問を丸ごと作らせます。AI には親の課題一式 (解答例と `private/review.md` を含む)・既存の類題・テンプレート・パターンの題・この節と STYLE_GUIDE の文体の決まりを渡します
 - 実行前に入力のトークン数を数えて概算の費用 (直しなしと、すべて 2 回直した場合の最大) を出し、確かめてから作ります (`--yes` で確認を省きます)
-- 下書きは教材の一時の複製で検査します (教材の形・解答例が固定ランナーで通る・誤答がすべて落ちる)。落ちたら理由を返して最大 2 回直させ、それでも落ちた下書きは書き出さずに理由を表示します。`package.json`・lockfile・テストや lint の設定ファイルは親の課題と同じものを写します
+- 下書きは教材の一時の複製で検査します (教材の形・解答例が固定ランナーで通る・誤答がすべて落ちる)。落ちたら理由を返して最大 2 回直させ、それでも落ちた下書きは書き出さずに理由を表示します。`package.json`・lockfile・テストや lint の設定ファイルは親の課題と同じものを写します。`.oxlintrc.json` の変更は `packages/content/lint/` で定義し、`lint-configs:generate` で類題にも反映します
 - 検査は AI が書いたテスト・解答例・誤答を人が読む前に動かすので、ホストから切り離した **Docker のコンテナー** で動かします (Docker が要ります。無ければ費用がかかる依頼の前に止まります)。コンテナーには検査する一式だけを置いた作業フォルダーを渡し、ホストのほかのファイル (`~/.ssh`・`.dev.vars` など) と API キーなどの環境変数は見せません。権限を落とし (`--cap-drop ALL`)、root 以外で動かし、終わったら捨てます。検査は 2 段で、1 段目は親の課題の `package.json`・lockfile・`.npmrc` だけを置いてネットワークありで依存とブラウザーを用意し、2 段目で AI が書いたファイルを足して **ネットワークなし** で動かします (AI が書いたコードはクラウドのメタデータや LAN に届きません。解答例・誤答で設定ファイルを差し替えることもできません)。イメージは `mcr.microsoft.com/playwright` (`VARIANT_DRAFT_SANDBOX_IMAGE`)、1 段目のネットワークは `VARIANT_DRAFT_SANDBOX_NETWORK` (既定 `bridge`) で替えられます。TLS を中継するプロキシの CA (`NODE_EXTRA_CA_CERTS`) は読み取り専用で渡し、ホストのループバックを指すプロキシと認証情報付きのプロキシは渡しません
 - `--batch` は最初の依頼だけを Batch API に送ります (多くは 1 時間以内、最長 24 時間)。受け取りは `--collect` で、受け取ったあとの検査と直しはその場で行います。送った記録は `packages/content/dist/variant-drafts/` に残り、書き出したまとまりもそこに記録するので、`--collect` をやり直しても同じ下書きを二重に書き出しません
 - 書き出したあとは、ほかの類題と同じく単元の `unitId` の版を上げ、参照元を確かめ直してから `contentHash` を更新し、`content:check` を通して PR にします。AI の下書きは必ず人が読んでからマージします

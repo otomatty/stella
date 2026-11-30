@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m5-workflows-and-agents@4",
-  "contentHash": "7c292e1570cd8f12f5e434c2829402f6d43221aff138d9d9a2b7731d84d28ad9",
+  "unitId": "claude-developer-foundations/m5-workflows-and-agents@5",
+  "contentHash": "bc2f317c7cbd95c260157e7f96417d90b9ced88bb09a747c6502a5bfa36ff483",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

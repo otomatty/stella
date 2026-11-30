@@ -141,6 +141,11 @@ describe("runner ごとの課題テンプレート", () => {
       expect(pkg.scripts).not.toHaveProperty("format");
     });
 
+    it("学習フォルダーの入れ子でも oxlint の設定を読めるようにする", async () => {
+      const config = await readJson<unknown>(templateFile(runner, ".oxlintrc.json"));
+      expect(config).not.toHaveProperty("options");
+    });
+
     it("手順に合う設定ファイルがあり、結果の出力形式を決めていない", async () => {
       const files = await templateFiles(runner);
       const plan = RUNNERS[runner].plan;
@@ -597,4 +602,35 @@ describe("C# のテンプレート (dotnet-test)", () => {
     },
     300_000,
   );
+});
+
+it("共有の tsgolint の lockfile に対象 OS と CPU のネイティブ部品がそろう", async () => {
+  const resources = new URL("../../resources/tools/tsgolint/", import.meta.url);
+  const pkg = JSON.parse(await readFile(new URL("package.json", resources), "utf8")) as {
+    dependencies: Record<string, string>;
+  };
+  const lock = JSON.parse(await readFile(new URL("package-lock.json", resources), "utf8")) as {
+    packages: Record<string, LockEntry>;
+  };
+  const version = "7.0.2007";
+  expect(pkg.dependencies).toEqual({ "oxlint-tsgolint": version });
+  expect(lock.packages[""]?.dependencies).toEqual(pkg.dependencies);
+  const wrapper = lock.packages["node_modules/oxlint-tsgolint"];
+  expect(wrapper?.version).toBe(version);
+  const expected = Object.fromEntries(
+    ["darwin", "linux", "win32"].flatMap((os) =>
+      ["arm64", "x64"].map((cpu) => {
+        const name = `@oxlint-tsgolint/${os}-${cpu}`;
+        expect(lock.packages[`node_modules/${name}`]).toMatchObject({
+          version,
+          cpu: [cpu],
+          os: [os],
+          optional: true,
+          integrity: expect.stringMatching(/^sha512-/),
+        });
+        return [name, version];
+      }),
+    ),
+  );
+  expect(wrapper?.optionalDependencies).toEqual(expected);
 });

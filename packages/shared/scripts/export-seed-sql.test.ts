@@ -259,7 +259,9 @@ describe("export-seed-sql (sqlite)", () => {
     // "Git / GitHub" は git-basics の practice.md 本文 (lesson_revisions のスナップ
     // ショット) に正当に現れるので、旧デモステージの検査はステージ insert に限定する。
     expect(sql).not.toMatch(/insert into stages[^\n]*Git \/ GitHub/);
-    expect(sql).not.toContain("React入門");
+    // "React入門" は開発ラボG 02章の問題文の例 (本の題名) に正当に現れるので、
+    // 旧デモステージの検査はステージ insert に限定する。
+    expect(sql).not.toMatch(/insert into stages[^\n]*React入門/);
     expect(sql).toContain(`delete from stages where id = '${webFundamentals}'`);
     expect(sql).toContain(`delete from stages where id = '${reactIntro}'`);
     expect(sql).not.toMatch(/or \(tenant_id = '[^']+' and slug = '/);

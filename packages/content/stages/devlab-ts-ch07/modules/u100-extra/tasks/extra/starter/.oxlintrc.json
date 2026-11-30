@@ -4,9 +4,6 @@
   "categories": {
     "correctness": "off"
   },
-  "options": {
-    "typeAware": true
-  },
   "env": {
     "builtin": true
   },
@@ -176,7 +173,7 @@
         "typescript/unbound-method": "error",
         "typescript/unified-signatures": "error",
         "typescript/use-unknown-in-catch-callback-variable": "error",
-        "no-empty-function": "error",
+        "no-empty-function": "off",
         "typescript/adjacent-overload-signatures": "error",
         "typescript/array-type": "error",
         "typescript/ban-tslint-comment": "error",
@@ -196,17 +193,39 @@
         "typescript/prefer-nullish-coalescing": "error",
         "typescript/prefer-regexp-exec": "error",
         "typescript/prefer-string-starts-ends-with": "error",
+        "no-var": "error",
+        "prefer-const": "error",
+        "prefer-rest-params": "error",
+        "prefer-spread": "error",
         "eqeqeq": "error",
         "curly": "error",
         "prefer-template": "error",
         "object-shorthand": "error",
         "no-param-reassign": "error",
         "typescript/strict-boolean-expressions": "error",
-        "typescript/switch-exhaustiveness-check": "error",
-        "no-var": "error",
-        "prefer-const": "error",
-        "prefer-rest-params": "error",
-        "prefer-spread": "error"
+        "typescript/switch-exhaustiveness-check": "error"
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "src/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "typescript/explicit-function-return-type": "error"
+      },
+      "plugins": [
+        "typescript"
+      ]
+    },
+    {
+      "files": [
+        "src/e02-utility-types.ts"
+      ],
+      "rules": {
+        "typescript/explicit-function-return-type": "off"
       },
       "plugins": [
         "typescript"

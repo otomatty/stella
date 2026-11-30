@@ -10,6 +10,7 @@ import {
 import { codeColorsCss, codeFontCss, codeHtml, highlightCode } from "./scene-code-html.js";
 import { viewHtml } from "./scene-view-html.js";
 import type { ViewImage } from "../../src/scene-view.js";
+import { termRubySegments } from "../../src/term-ruby.js";
 /** 時刻から全属性を再計算する場面。時計・CSS transition・外部通信を使わない。 */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -524,7 +525,13 @@ function withBeatOverlays(html: string, input: SceneHtmlInput): string {
       if (term) {
         const text = escapeHtml(term.text);
         const label = term.ruby
-          ? `<ruby>${text}<rt style="font-size:40px">${escapeHtml(term.ruby)}</rt></ruby>`
+          ? termRubySegments(term.text, term.ruby)
+              .map((segment) =>
+                segment.ruby === undefined
+                  ? escapeHtml(segment.text)
+                  : `<ruby>${escapeHtml(segment.text)}<rt style="font-size:40px">${escapeHtml(segment.ruby)}</rt></ruby>`,
+              )
+              .join("")
           : text;
         return `<div hidden><div class="term-text">${label}</div><div class="term-line"></div>${term.note ? `<div class="term-note">${escapeHtml(term.note)}</div>` : ""}</div>`;
       }

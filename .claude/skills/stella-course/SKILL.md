@@ -69,9 +69,9 @@ node "$SKILL/scripts/scaffold.mjs" task \
   --runner <runner> --kind <kind> --title "<題>"
 ```
 
-scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`hints.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/explanation.md`、`private/review.md`、`private/variants/.gitkeep` も置きます。既存の課題フォルダーがあるときは何も書きません。
+scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`hints.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/explanation.md`、`private/review.md`、`private/variants/.gitkeep` も置きます。既存の課題フォルダーがあるときは何も書きません。oxlint の規則は `packages/content/lint/` で定義します。scaffold のあとに `bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出し、生成物は手で直さないでください。
 
-問題つきの課題を作るときは README.md を置かず、各問題ファイルの先頭に `// 問N` で始まるコメントを書きます。問題文、例、その問題の条件 (テスト・ESLint・型の確認で検出できないものだけ) を記し、共通のルール・進め方・教材の URL は書きません。手がかりは `task.json` の `refs` に書きます (類題では使えません)。
+問題つきの課題を作るときは README.md を置かず、各問題ファイルの先頭に `// 問N` で始まるコメントを書きます。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) を記し、共通のルール・進め方・教材の URL は書きません。手がかりは `task.json` の `refs` に書きます (類題では使えません)。
 
 書いたあとにやること。
 
