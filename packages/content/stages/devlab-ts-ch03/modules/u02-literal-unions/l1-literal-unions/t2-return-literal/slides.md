@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-statements-if-else, SRC-typescriptlang-handbook-everyday-types-20261130]
 id: 2-1-2
 title: 候補の中から返す
 takeaway: "戻り値に候補の型を書くと、各分岐で返す値もその候補に限られます。"

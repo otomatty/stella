@@ -1,0 +1,304 @@
+{
+  "schema": 2,
+  "summary": [
+    "戻り値の型にも、Shelf を書けます。",
+    "候補に無い資料を返すと、エラーになります。",
+    "どの分岐でも、Shelf の候補を返します。"
+  ],
+  "brief": {
+    "goal": "戻り値の型を Shelf にし、if の分岐で候補の文字列を返せる。",
+    "stuck": "戻り値を string にすると、資料のような図書室に無い棚の名前を返してもエラーにならない。返す値を候補にそろえる書き方が分からない。",
+    "points": ["戻り値に候補の型を書くと、各分岐で返す値もその候補に限られます。"],
+    "leaveOut": [
+      "string の値を候補と比べて絞り込む書き方（2-1-3）",
+      "条件演算子と switch での書き方",
+      "戻り値の型の推論",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "string-return",
+      "kind": "code",
+      "role": "example",
+      "title": "どんな文字列も返せる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "In addition to the general types string and number, we can refer to specific strings and numbers in type positions."
+        }
+      ],
+      "code": [
+        "// 図の多い本かどうかで、案内先の棚を返す",
+        "function destinationShelf(illustrated: boolean): string {",
+        "  if (illustrated) {",
+        "    return \"資料\";",
+        "  }",
+        "  return \"小説\";",
+        "}",
+        "console.log(destinationShelf(true));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "destinationShelf(true)",
+            "result": "\"資料\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "受付で受け取った本の、案内先の棚を返します。",
+          "focus": [0, 1]
+        },
+        {
+          "say": "図の多い本なら、illustrated に true を渡します。",
+          "speech": "図の多い本なら、イラストレイテッドにトゥルーを渡します。",
+          "part": {
+            "line": 1,
+            "text": "illustrated: boolean"
+          }
+        },
+        {
+          "say": "戻り値の型は、string です。",
+          "speech": "戻り値の型は、ストリングです。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        },
+        {
+          "say": "図の多い本には、資料と返しています。",
+          "part": {
+            "line": 3,
+            "text": "\"資料\""
+          }
+        },
+        {
+          "say": "true を渡すと、資料が返ってきます。",
+          "speech": "トゥルーを渡すと、資料が返ってきます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "destinationShelf(true)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "でも、この図書室に資料という棚はありません。",
+          "focus": [3]
+        },
+        {
+          "say": "戻り値が string なので、エラーにはなりません。",
+          "speech": "戻り値がストリングなので、エラーにはなりません。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-shelf",
+      "kind": "code",
+      "role": "syntax",
+      "title": "戻り値を Shelf にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        }
+      ],
+      "code": [
+        "// 案内先として使える棚の型",
+        "type Shelf = \"絵本\" | \"図鑑\" | \"小説\";",
+        "// 図の多い本かどうかで、案内先の棚を返す",
+        "function destinationShelf(illustrated: boolean): Shelf {",
+        "  if (illustrated) {",
+        "    return \"資料\";",
+        "  }",
+        "  return \"小説\";",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type '\"資料\"' is not assignable to type 'Shelf'."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "棚の呼び名を並べた、Shelf の型を使います。",
+          "speech": "棚の呼び名を並べた、シェルフの型を使います。",
+          "part": {
+            "line": 1,
+            "text": "Shelf"
+          }
+        },
+        {
+          "say": "戻り値の型を、string から Shelf に変えます。",
+          "speech": "戻り値の型を、ストリングからシェルフに変えます。",
+          "type": [3, 4, 5, 6, 7, 8],
+          "part": {
+            "line": 3,
+            "text": ": Shelf"
+          }
+        },
+        {
+          "say": "すると、資料を返す行がエラーになります。",
+          "type": [10, 11],
+          "part": {
+            "line": 5,
+            "text": "\"資料\""
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "資料は Shelf に入らない、というエラーです。",
+          "speech": "資料はシェルフに入らない、というエラーです。",
+          "focus": [10, 11]
+        },
+        {
+          "say": "戻り値の型が、返せる値を候補に限ります。",
+          "part": {
+            "line": 3,
+            "text": ": Shelf",
+            "note": "返せる値"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixed-branches",
+      "kind": "code",
+      "role": "apply",
+      "title": "候補の棚を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 案内先として使える棚の型",
+        "type Shelf = \"絵本\" | \"図鑑\" | \"小説\";",
+        "// 図の多い本かどうかで、案内先の棚を返す",
+        "function destinationShelf(illustrated: boolean): Shelf {",
+        "  if (illustrated) {",
+        "    return \"図鑑\";",
+        "  }",
+        "  return \"小説\";",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 6, 7, 8],
+      "beats": [
+        {
+          "say": "図の多い本の案内先を、図鑑に直します。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "\"図鑑\""
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "ほかの本は、小説の棚へ案内します。",
+          "part": {
+            "line": 7,
+            "text": "\"小説\""
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "どちらの分岐も、Shelf の候補を返しています。",
+          "speech": "どちらの分岐も、シェルフの候補を返しています。",
+          "focus": [5, 7]
+        }
+      ]
+    },
+    {
+      "id": "return-desk",
+      "kind": "motion",
+      "role": "explain",
+      "title": "返した札で棚へ送る",
+      "motion": "local:shelf-return-desk",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "戻り値が Shelf なので、行き先は三つの棚のどれかです。",
+          "speech": "戻り値がシェルフなので、行き先は三つの棚のどれかです。"
+        },
+        {
+          "say": "true を渡すと、図鑑が返ります。",
+          "speech": "トゥルーを渡すと、図鑑が返ります。"
+        },
+        {
+          "say": "false を渡すと、小説が返ります。",
+          "speech": "フォールスを渡すと、小説が返ります。"
+        },
+        {
+          "say": "この関数からは、絵本を返しません。"
+        },
+        {
+          "say": "候補のどれかを返せば、全部を使わなくてもかまいません。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0c4ededa6cd3081c0abd8670a8dbbb3fc63c762f41e3520e6d27e0914beb887d"
+  }
+}
