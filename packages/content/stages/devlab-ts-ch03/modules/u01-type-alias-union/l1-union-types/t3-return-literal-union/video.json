@@ -1,0 +1,378 @@
+{
+  "schema": 2,
+  "summary": [
+    "戻り値の型に、文字列の値を縦棒で並べます。",
+    "返せるのは、並べた値のどれか一つです。",
+    "候補にない表記を返すと、エラーになります。"
+  ],
+  "brief": {
+    "goal": "戻り値に \"紙の会員証\" | \"電子の会員証\" と書き、分岐ごとにその候補を返す関数を作れる。",
+    "stuck": "戻り値を string にすると、会員カードのような別の表記を返しても気づけない。返せる値を決まった表記に限る書き方が分からない。",
+    "points": ["戻り値の型に値を | で並べると、その候補だけを返す関数になります。"],
+    "leaveOut": [
+      "型エイリアス（1-1-4）",
+      "=== で比べて残りの候補に絞り込むこと（1-1-5）",
+      "数値のリテラル型",
+      "const で推論されるリテラル型・as const",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "string-return",
+      "kind": "code",
+      "role": "example",
+      "title": "どの文字列も返せる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-satisfies",
+          "quote": "textSizeは\"small\" | \"medium\" | \"large\" | numberのいずれかであるべきで、任意の文字列（string）は入れられないはずです。"
+        }
+      ],
+      "code": [
+        "// 受付に出す会員証の案内を返す",
+        "function cardNotice(digital: boolean): string {",
+        "  // 電子の会員証のときの案内",
+        "  if (digital) {",
+        "    return \"電子の会員証\";",
+        "  }",
+        "  // 紙のときの案内",
+        "  return \"会員カード\";",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 8],
+      "beats": [
+        {
+          "say": "町の図書室の受付で、会員証の案内を返します。",
+          "focus": [0, 1]
+        },
+        {
+          "say": "戻り値の型は、string です。",
+          "speech": "戻り値の型は、ストリングです。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        },
+        {
+          "say": "digital が true なら、電子の会員証を返します。",
+          "speech": "デジタルがトゥルーなら、電子の会員証を返します。",
+          "part": {
+            "line": 4,
+            "text": "\"電子の会員証\""
+          }
+        },
+        {
+          "say": "紙のときは、会員カードと返しています。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "\"会員カード\""
+          }
+        },
+        {
+          "say": "受付の表記は、紙の会員証のはずでした。",
+          "part": {
+            "line": 7,
+            "text": "\"会員カード\"",
+            "note": "紙の会員証のはず"
+          }
+        },
+        {
+          "say": "それでも string なので、エラーになりません。",
+          "speech": "それでもストリングなので、エラーになりません。",
+          "part": {
+            "line": 1,
+            "text": "string",
+            "note": "どの文字列も"
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-rack",
+      "kind": "motion",
+      "role": "explain",
+      "title": "候補の札だけが収まる",
+      "motion": "local:notice-rack",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "リテラル型を用いると、1だけが代入可能な型が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "cardNotice は、受付に出す案内の札を返します。",
+          "speech": "カードノーティスは、受付に出す案内の札を返します。"
+        },
+        {
+          "say": "string なら、会員カードの札も置けてしまいます。",
+          "speech": "ストリングなら、会員カードの札も置けてしまいます。"
+        },
+        {
+          "say": "戻り値の型に、二つの文字列をそのまま並べます。"
+        },
+        {
+          "say": "true なら、電子の会員証の札が収まります。",
+          "speech": "トゥルーなら、電子の会員証の札が収まります。"
+        },
+        {
+          "say": "false なら、紙の会員証の札が収まります。",
+          "speech": "フォールスなら、紙の会員証の札が収まります。"
+        },
+        {
+          "say": "会員カードの札には、合う場所がありません。"
+        },
+        {
+          "say": "返せるのは、並べた値のどれか一つです。"
+        }
+      ]
+    },
+    {
+      "id": "literal-return",
+      "kind": "code",
+      "role": "syntax",
+      "title": "戻り値に値を並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "string型の文字列"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "code": [
+        "// 受付で使う2種類の案内だけを返す",
+        "function cardNotice(digital: boolean): \"紙の会員証\" | \"電子の会員証\" {",
+        "  // true のときは候補の1つを返す",
+        "  if (digital) {",
+        "    return \"電子の会員証\";",
+        "  }",
+        "  // それ以外はもう1つの候補を返す",
+        "  return \"紙の会員証\";",
+        "}"
+      ],
+      "show": [0, 8],
+      "beats": [
+        {
+          "say": "戻り値の型に、文字列の値をそのまま書きます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "\"紙の会員証\" | \"電子の会員証\""
+          }
+        },
+        {
+          "say": "二つの値を、縦棒で並べます。",
+          "part": {
+            "line": 1,
+            "text": "|",
+            "note": "いずれか"
+          }
+        },
+        {
+          "say": "特定の値だけを表す型を、リテラル型と呼びます。",
+          "speech": "特定の値だけを表す型を、リテラルがたと呼びます。",
+          "term": {
+            "text": "リテラル型",
+            "ruby": "リテラルがた",
+            "note": "特定の値だけを表す型"
+          }
+        },
+        {
+          "say": "true なら、候補の電子の会員証を返します。",
+          "type": [2, 3, 4, 5],
+          "part": {
+            "line": 4,
+            "text": "\"電子の会員証\""
+          },
+          "speech": "トゥルーなら、候補の電子の会員証を返します。"
+        },
+        {
+          "say": "それ以外は、もう一つの紙の会員証を返します。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "\"紙の会員証\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-notices",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの案内を呼び出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 受付で使う2種類の案内だけを返す",
+        "function cardNotice(digital: boolean): \"紙の会員証\" | \"電子の会員証\" {",
+        "  // true のときは候補の1つを返す",
+        "  if (digital) {",
+        "    return \"電子の会員証\";",
+        "  }",
+        "  // それ以外はもう1つの候補を返す",
+        "  return \"紙の会員証\";",
+        "}",
+        "console.log(cardNotice(true), cardNotice(false));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "cardNotice(true)",
+            "result": "電子の会員証"
+          },
+          {
+            "call": "cardNotice(false)",
+            "result": "紙の会員証"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "true と false を、一回ずつ渡して呼び出します。",
+          "speech": "トゥルーとフォールスを、一回ずつ渡して呼び出します。",
+          "type": [9],
+          "focus": [9]
+        },
+        {
+          "say": "true なら、電子の会員証が返ります。",
+          "speech": "トゥルーなら、電子の会員証が返ります。",
+          "part": {
+            "line": 9,
+            "text": "cardNotice(true)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "false なら、紙の会員証が返ります。",
+          "speech": "フォールスなら、紙の会員証が返ります。",
+          "part": {
+            "line": 9,
+            "text": "cardNotice(false)"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "other-wording",
+      "kind": "code",
+      "role": "note",
+      "title": "候補にない表記は返せない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "リテラル型を用いると、1だけが代入可能な型が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "code": [
+        "// 受付で使う2種類の案内だけを返す",
+        "function cardNotice(digital: boolean): \"紙の会員証\" | \"電子の会員証\" {",
+        "  if (digital) {",
+        "    return \"電子の会員証\";",
+        "  }",
+        "  return \"会員カード\";",
+        "  return \"紙の会員証\";",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type '\"会員カード\"' is not assignable",
+        "// to type '\"紙の会員証\" | \"電子の会員証\"'."
+      ],
+      "show": [0, 1, 2, 3, 4, 7],
+      "beats": [
+        {
+          "say": "紙のときに会員カードと返すと、エラーになります。",
+          "type": [5, 9, 10, 11],
+          "part": {
+            "line": 5,
+            "text": "\"会員カード\""
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "会員カードは、この戻り値の型に入らない、というエラーです。",
+          "focus": [10, 11]
+        },
+        {
+          "say": "意味が近くても、文字列が違えば別の値です。",
+          "part": {
+            "line": 1,
+            "text": "\"紙の会員証\""
+          }
+        },
+        {
+          "say": "候補にある紙の会員証に直すと、エラーは消えます。",
+          "clear": [5, 9, 10, 11],
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "\"紙の会員証\""
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "baedef653fe2f92f43f0754221c99ad819d799dd91b90f88a6d6acc7611ff7b4"
+  }
+}
