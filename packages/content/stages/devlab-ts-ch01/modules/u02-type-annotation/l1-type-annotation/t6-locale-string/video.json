@@ -6,10 +6,10 @@
     "返ってくるのは、カンマの入った文字列です。"
   ],
   "brief": {
-    "goal": "visitors.toLocaleString(\"ja-JP\") のように数値の後ろに .toLocaleString を書き、3 桁ごとにカンマの入った文字列を作れる。",
+    "goal": "visitors.toLocaleString() のように数値の後ろに .toLocaleString() を書き、3 桁ごとにカンマの入った文字列を作れる。",
     "stuck": "桁の多い数をそのまま表示して読みにくい。カンマを自分で入れようとして、文字列の操作に迷う。",
     "points": ["数.toLocaleString() で、3桁ごとにカンマを入れた文字列になります。"],
-    "leaveOut": ["ja-JP 以外のロケール", "options 引数", "通貨の表示", "課題の解答"]
+    "leaveOut": ["ロケールの指定", "options 引数", "通貨の表示", "課題の解答"]
   },
   "scenes": [
     {
@@ -25,11 +25,11 @@
         },
         {
           "ref": "SRC-mdn-js-number-tolocalestring-20261130",
-          "quote": "このメソッドを locale を指定せずに使用した場合、既定のロケールと既定のオプションで書式化された文字列を返します。"
+          "quote": "Intl.NumberFormat API に対応している実装においては、このメソッドは Intl.NumberFormat に委譲されます。"
         },
         {
           "ref": "SRC-mdn-js-number-tolocalestring-20261130",
-          "quote": "文字列で、指定された数値を、言語固有の表記規則に従って表したものです。"
+          "quote": "このメソッドを locale を指定せずに使用した場合、既定のロケールと既定のオプションで書式化された文字列を返します。"
         }
       ],
       "beats": [
@@ -53,31 +53,27 @@
       "id": "write",
       "kind": "code",
       "role": "syntax",
-      "title": "カンマ付きの文字列にする",
+      "title": "表示用の文字列にする",
       "sources": [
         {
-          "ref": "SRC-mdn-js-number-tolocalestring-20261130",
-          "quote": "toLocaleString() は Number 値のメソッドで、この数値を表す言語依存の文字列を返します。"
+          "ref": "SRC-mdn-js-intl-numberformat-20261130",
+          "quote": "千の桁区切り文字や、千/万/億の桁区切り文字などの、グループ化区切り文字を使用するかどうか。"
         },
         {
-          "ref": "SRC-mdn-js-number-tolocalestring-20261130",
-          "quote": "BCP 47 言語タグを持つ文字列、またはそのような文字列の配列。Intl.NumberFormat() コンストラクターの locales 引数に対応します。"
+          "ref": "SRC-mdn-js-intl-numberformat-20261130",
+          "quote": "ロケール環境設定に基づいてグループ区切り文字を表示します。これは通貨にも依存する場合があります。"
         },
         {
-          "ref": "SRC-mdn-js-number-tolocalestring-20261130",
-          "quote": "文字列で、指定された数値を、言語固有の表記規則に従って表したものです。"
+          "ref": "SRC-mdn-js-intl-numberformat-20261130",
+          "quote": "notation が \"compact\" の場合、デフォルト値は \"min2\" です。それ以外の場合は \"auto\" です。"
         }
       ],
       "code": [
         "// 来場者の数を数値で用意する",
         "const visitors = 1284560;",
-        "// 3 桁ごとにカンマを入れた文字列にする",
-        "const visitorsText = visitors.toLocaleString(\"ja-JP\");"
+        "// 表示用の文字列にする",
+        "const visitorsText = visitors.toLocaleString();"
       ],
-      "panel": {
-        "kind": "values",
-        "items": ["visitors", "visitorsText"]
-      },
       "beats": [
         {
           "say": "来場者の数を、数値で用意します。",
@@ -85,9 +81,6 @@
           "part": {
             "line": 1,
             "text": "1284560"
-          },
-          "set": {
-            "visitors": "1284560"
           }
         },
         {
@@ -100,24 +93,17 @@
           }
         },
         {
-          "say": "かっこの中の ja-JP で、日本向けの表示を選びます。",
-          "speech": "かっこの中のジェイエー、ジェイピーで、日本向けの表示を選びます。",
-          "part": {
-            "line": 3,
-            "text": "\"ja-JP\""
-          }
-        },
-        {
-          "say": "返ってくるのは、カンマの入った文字列です。",
+          "say": "返ってくるのは、表示用の文字列です。",
           "part": {
             "line": 3,
             "text": "visitorsText"
-          },
-          "set": {
-            "visitorsText": "\"1,284,560\""
           }
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d3ecfe1a411e5a7a619d2adbb4139d03b9a698d8906c8772c7bbff0eaca635b8"
+  }
 }

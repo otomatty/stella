@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@15",
-  "contentHash": "9cf3415489a0b4c7cb8956c4df51a9da5468f56c8b05c13416455b95086a07b8",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@16",
+  "contentHash": "232573e694771f927ca221a3c68c0d309d22524ed06edc766691ef582f3c89bd",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -76,7 +76,8 @@
       "contentId": "l1-type-annotation/t6-locale-string/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-number",
-        "SRC-mdn-js-number-tolocalestring-20261130"
+        "SRC-mdn-js-number-tolocalestring-20261130",
+        "SRC-mdn-js-intl-numberformat-20261130"
       ],
       "usedFor": "「3桁ごとに区切る」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
