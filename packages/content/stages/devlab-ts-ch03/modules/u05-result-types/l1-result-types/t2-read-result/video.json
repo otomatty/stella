@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "summary": [
+    "失敗の形には、days がありません。",
+    "先に ok を確かめ、true なら days を読みます。",
+    "false なら、代わりの fallback を使います。"
+  ],
+  "brief": {
+    "goal": "result.ok ? result.days : fallback と書き、成功したときだけ日数を使える。",
+    "stuck": "LoanCheck の値からいつでも days を読めると思ってしまう。失敗の結果には days が無いことと、読む前に何を確かめればよいかが分からない。",
+    "points": ["ok で成功か失敗かを確かめてから、その結果にあるプロパティを読みます。"],
+    "leaveOut": [
+      "失敗を返す関数（次の動画 5-1-3）",
+      "失敗をそのまま返す書き方",
+      "&& の右側での絞り込み",
+      "if 文や switch での書き分け",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "read-days-error",
+      "kind": "code",
+      "role": "example",
+      "title": "確かめずに days を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "ユニオン型で変数の型注釈を書いた時に、片方の型でしか定義されていないメソッドやプロパティにアクセスをすると型エラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "Property 'progress' does not exist on type 'UploadStatus'. Property 'progress' does not exist on type 'Success'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "これは、if分岐内でも、statusがSuccessやFailureかもしれないとコンパイラーが考えるためです。"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 結果から、表示する日数を返す",
+        "function uncheckedDays(result: LoanCheck): number {",
+        "  return result.days;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Property 'days' does not exist on type 'LoanCheck'.",
+        "//   Property 'days' does not exist on type",
+        "//   '{ ok: false; message: string; }'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "貸出の結果から、画面に出す日数を決めます。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "result の days を、そのまま返してみます。",
+          "speech": "リザルトのデイズを、そのまま返してみます。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 6,
+            "text": "result.days"
+          }
+        },
+        {
+          "say": "すると、TypeScript のエラーになります。",
+          "speech": "すると、タイプスクリプトのエラーになります。",
+          "type": [9, 10, 11, 12],
+          "focus": [10, 11, 12],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "LoanCheck には days が無い、というエラーです。",
+          "speech": "ローンチェックにはデイズが無い、というエラーです。",
+          "part": {
+            "line": 10,
+            "text": "'LoanCheck'"
+          }
+        },
+        {
+          "say": "失敗の形には、days がありません。",
+          "speech": "失敗の形には、デイズがありません。",
+          "part": {
+            "line": 12,
+            "text": "'{ ok: false; message: string; }'",
+            "note": "失敗の形"
+          }
+        },
+        {
+          "say": "result には、失敗の結果も来るかもしれません。",
+          "speech": "リザルトには、失敗の結果も来るかもしれません。",
+          "part": {
+            "line": 5,
+            "text": "result: LoanCheck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ok-reader",
+      "kind": "motion",
+      "role": "explain",
+      "title": "先に ok を確かめる",
+      "motion": "local:ok-reader",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "beats": [
+        {
+          "say": "結果を受け取ったら、先に ok を確かめます。",
+          "speech": "結果を受け取ったら、先にオーケーを確かめます。"
+        },
+        {
+          "say": "ok が true なら、成功の形です。",
+          "speech": "オーケーがトゥルーなら、成功の形です。"
+        },
+        {
+          "say": "成功の形には、days があります。",
+          "speech": "成功の形には、デイズがあります。"
+        },
+        {
+          "say": "ok が false なら、失敗の形です。",
+          "speech": "オーケーがフォールスなら、失敗の形です。"
+        },
+        {
+          "say": "失敗の形には days が無いので、代わりの日数を使います。",
+          "speech": "失敗の形にはデイズが無いので、代わりの日数を使います。"
+        },
+        {
+          "say": "ok を確かめた先でだけ、days を読みます。",
+          "speech": "オーケーを確かめた先でだけ、デイズを読みます。"
+        }
+      ]
+    },
+    {
+      "id": "check-then-read",
+      "kind": "code",
+      "role": "syntax",
+      "title": "条件演算子で読み分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-conditional-operator-20261201",
+          "quote": "条件に続いて疑問符 (?)、そして条件が真値であった場合に実行する式、コロン (:) が続き、条件が偽値であった場合に実行する式が最後に来ます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 結果に応じた表示用の日数を返す",
+        "function loanDaysForDisplay(result: LoanCheck, fallback: number): number {",
+        "  return result.ok ? result.days : fallback;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "引数は、貸出の結果と、代わりの日数です。",
+          "type": [4, 5, 7],
+          "part": {
+            "line": 5,
+            "text": "result: LoanCheck, fallback: number"
+          }
+        },
+        {
+          "say": "条件演算子で、まず result.ok を確かめます。",
+          "speech": "条件演算子で、まずリザルトドットオーケーを確かめます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "result.ok ?"
+          }
+        },
+        {
+          "say": "true なら、result.days を返します。",
+          "speech": "トゥルーなら、リザルトドットデイズを返します。",
+          "part": {
+            "line": 6,
+            "text": "result.days",
+            "note": "成功のとき"
+          }
+        },
+        {
+          "say": "ここでの result は、成功の形に絞り込まれています。",
+          "speech": "ここでのリザルトは、成功の形に絞り込まれています。",
+          "part": {
+            "line": 2,
+            "text": "{ ok: true; days: number }"
+          }
+        },
+        {
+          "say": "false なら、代わりの fallback を返します。",
+          "speech": "フォールスなら、代わりのフォールバックを返します。",
+          "part": {
+            "line": 6,
+            "text": "fallback",
+            "note": "失敗のとき"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "成功と失敗を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-conditional-operator-20261201",
+          "quote": "条件に続いて疑問符 (?)、そして条件が真値であった場合に実行する式、コロン (:) が続き、条件が偽値であった場合に実行する式が最後に来ます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "// 結果に応じた表示用の日数を返す",
+        "function loanDaysForDisplay(result: LoanCheck, fallback: number): number {",
+        "  return result.ok ? result.days : fallback;",
+        "}",
+        "const allowed: LoanCheck = { ok: true, days: 14 };",
+        "const denied: LoanCheck = { ok: false, message: \"返却待ちです\" };",
+        "console.log(loanDaysForDisplay(allowed, 0));",
+        "// => 14",
+        "console.log(loanDaysForDisplay(denied, 0));",
+        "// => 0"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "成功の結果と失敗の結果を、一つずつ用意します。",
+          "type": [4, 5],
+          "focus": [4, 5]
+        },
+        {
+          "say": "成功の結果を渡すと、days の 14 が返ります。",
+          "speech": "成功の結果を渡すと、デイズの十四が返ります。",
+          "type": [6, 7],
+          "part": {
+            "line": 6,
+            "text": "loanDaysForDisplay(allowed, 0)"
+          }
+        },
+        {
+          "say": "失敗の結果を渡すと、代わりの 0 が返ります。",
+          "speech": "失敗の結果を渡すと、代わりのゼロが返ります。",
+          "type": [8, 9],
+          "part": {
+            "line": 8,
+            "text": "loanDaysForDisplay(denied, 0)"
+          }
+        },
+        {
+          "say": "失敗の結果からは、days を読んでいません。",
+          "speech": "失敗の結果からは、デイズを読んでいません。",
+          "part": {
+            "line": 2,
+            "text": ": fallback"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "52ed909a01b2a34209156051d7a6d69d9a8a2d1adcc6bc34eee1f11651d1cb1a"
+  }
+}

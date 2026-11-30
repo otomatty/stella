@@ -1365,7 +1365,7 @@
       "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
       "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
       "quoteHash": "d52e553f06fc904916533a97e1cae73557888f86259d80a16ec860575bbcb772",
-      "checkedAt": "2026-11-30T17:21:17.219Z",
+      "checkedAt": "2026-11-30T17:52:19.918Z",
       "method": "browser",
       "result": "found"
     },
@@ -2278,6 +2278,54 @@
       "url": "https://ja.wikipedia.org/wiki/%E5%86%86%E5%91%A8%E7%8E%87",
       "quoteHash": "7e976c563098bba8215226d5d950113358c2f73afae903b7c45837026ec2eef7",
       "checkedAt": "2026-11-30T17:38:43.891Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-conditional-operator-20261201",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+      "quoteHash": "be6bc7c438979e524a6b24c23ab49d9c4b051a07809cfb388a0450ff5c327fe3",
+      "checkedAt": "2026-11-30T17:52:19.348Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-throw-20261201",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/throw",
+      "quoteHash": "4a8eebd9b91681de050a3516f62fc9aea57b0e322038236470bd111b9532a778",
+      "checkedAt": "2026-11-30T17:44:39.251Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-exception",
+      "url": "https://typescriptbook.jp/reference/statements/exception",
+      "quoteHash": "a7fad8f0cc872b68d487e9fa16c543cdfa935f971befe7796119f12a36d0b629",
+      "checkedAt": "2026-11-30T17:44:39.544Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "880a980402e2b18f44a754187cf52167d71ef178abb4fb18da246763f93d8554",
+      "checkedAt": "2026-11-30T17:13:10.986Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "66546e42e20651617207c63fbeecda6cee2ea1113cf651d9ce70e196073aaa83",
+      "checkedAt": "2026-11-30T17:13:12.501Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "ca712f7a91057f35a4901f7ff4ffd9738122c33f12f330e26f72fd1e3a7444cb",
+      "checkedAt": "2026-11-30T17:13:12.502Z",
       "method": "browser",
       "result": "found"
     }

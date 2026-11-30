@@ -1,0 +1,321 @@
+{
+  "schema": 2,
+  "summary": [
+    "成功は days、失敗は message を持ちます。",
+    "ok の true と false で、二つの形を見分けます。",
+    "成功の形に、失敗の項目は書けません。"
+  ],
+  "brief": {
+    "goal": "{ ok: true; days: number } | { ok: false; message: string } の型に合う成功と失敗の値を作れる。",
+    "stuck": "貸せたときの日数と貸せなかった理由を、同じ戻り値の型にどうまとめるか分からない。成功の値に失敗の項目を混ぜてしまう。",
+    "points": ["成功の値と失敗の理由を、ok で見分ける一つのユニオン型にまとめます。"],
+    "leaveOut": [
+      "ok を確かめてから値を読む書き方（次の動画 5-1-2）",
+      "失敗を返す関数",
+      "throw と try-catch",
+      "ジェネリクス",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "loan-slips",
+      "kind": "motion",
+      "role": "example",
+      "title": "貸出受付の二つの結果",
+      "motion": "local:loan-check-slips",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "リテラル型には数値と論理値もあります。これらもディスクリミネータに使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室で、本の貸出を受け付けます。"
+        },
+        {
+          "say": "貸せる本なら、貸出日数を返します。"
+        },
+        {
+          "say": "返却待ちの本は、まだ貸せません。"
+        },
+        {
+          "say": "貸せないときは、日数の代わりに案内文を返します。"
+        },
+        {
+          "say": "二つの結果は、持っている項目が違います。"
+        },
+        {
+          "say": "どちらにも、成功したかを表す ok を付けます。",
+          "speech": "どちらにも、成功したかを表すオーケーを付けます。"
+        },
+        {
+          "say": "ok の値で、二つの結果を見分けられます。",
+          "speech": "オーケーの値で、二つの結果を見分けられます。"
+        }
+      ]
+    },
+    {
+      "id": "loan-check-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "成功と失敗の形を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "リテラル型には数値と論理値もあります。これらもディスクリミネータに使えます。"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "二つの結果に、LoanCheck という型の名前を付けます。",
+          "speech": "二つの結果に、ローンチェックという型の名前を付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "LoanCheck"
+          }
+        },
+        {
+          "say": "一つ目は、成功の形です。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "{ ok: true; days: number }"
+          }
+        },
+        {
+          "say": "ok の型は、true だけを代入できるリテラル型です。",
+          "speech": "オーケーの型は、トゥルーだけを代入できるリテラル型です。",
+          "part": {
+            "line": 2,
+            "text": "true",
+            "note": "リテラル型"
+          }
+        },
+        {
+          "say": "成功の形は、貸出日数の days を持ちます。",
+          "speech": "成功の形は、貸出日数のデイズを持ちます。",
+          "part": {
+            "line": 2,
+            "text": "days: number",
+            "note": "貸出日数"
+          }
+        },
+        {
+          "say": "二つ目は、失敗の形です。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "{ ok: false; message: string }"
+          }
+        },
+        {
+          "say": "ok は false で、案内文の message を持ちます。",
+          "speech": "オーケーはフォールスで、案内文のメッセージを持ちます。",
+          "part": {
+            "line": 3,
+            "text": "message: string",
+            "note": "案内文"
+          }
+        },
+        {
+          "say": "ok の true と false で、二つの形を見分けます。",
+          "speech": "オーケーのトゥルーとフォールスで、二つの形を見分けます。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "この教材では、このような型を Result 型と呼びます。",
+          "speech": "この教材では、このような型をリザルトがたと呼びます。",
+          "term": {
+            "text": "Result 型",
+            "ruby": "リザルトがた",
+            "note": "成功か失敗かを表す"
+          }
+        },
+        {
+          "say": "型の名前は、ここでは LoanCheck と付けました。",
+          "speech": "型の名前は、ここではローンチェックと付けました。",
+          "part": {
+            "line": 1,
+            "text": "LoanCheck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-values",
+      "kind": "code",
+      "role": "apply",
+      "title": "成功と失敗の値を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 成功した結果には日数を入れる",
+        "const allowed: LoanCheck = { ok: true, days: 14 };",
+        "// 失敗した結果には案内文を入れる",
+        "const denied: LoanCheck = { ok: false, message: \"返却待ちです\" };"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "貸せる本の結果を、allowed に作ります。",
+          "speech": "貸せる本の結果を、アラウドに作ります。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "allowed: LoanCheck"
+          }
+        },
+        {
+          "say": "ok を true にして、days に 14 を入れます。",
+          "speech": "オーケーをトゥルーにして、デイズに十四を入れます。",
+          "part": {
+            "line": 5,
+            "text": "{ ok: true, days: 14 }"
+          }
+        },
+        {
+          "say": "貸せない本の結果は、denied に作ります。",
+          "speech": "貸せない本の結果は、ディナイドに作ります。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "denied: LoanCheck"
+          }
+        },
+        {
+          "say": "ok を false にして、message に案内文を入れます。",
+          "speech": "オーケーをフォールスにして、メッセージに案内文を入れます。",
+          "part": {
+            "line": 7,
+            "text": "{ ok: false, message: \"返却待ちです\" }"
+          }
+        },
+        {
+          "say": "どちらも、同じ LoanCheck 型の値です。",
+          "speech": "どちらも、同じローンチェック型の値です。",
+          "focus": [5, 7]
+        }
+      ]
+    },
+    {
+      "id": "wrong-shape",
+      "kind": "code",
+      "role": "note",
+      "title": "成功の形に案内文を入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261201",
+          "quote": "If an object literal has any properties that the “target type” doesn’t have, you’ll get an error:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261201",
+          "quote": "Object literal may only specify known properties, but 'colour' does not exist in type 'SquareConfig'. Did you mean to write 'color'?"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 成功と書きながら、失敗の案内文だけを入れる",
+        "const wrongCheck: LoanCheck = { ok: true, message: \"返却待ちです\" };",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Object literal may only specify known properties,",
+        "// and 'message' does not exist in type",
+        "// '{ ok: true; days: number; }'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "ok を true にしたまま、message を入れてみます。",
+          "speech": "オーケーをトゥルーにしたまま、メッセージを入れてみます。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "{ ok: true, message: \"返却待ちです\" }"
+          }
+        },
+        {
+          "say": "すると、TypeScript のエラーになります。",
+          "speech": "すると、タイプスクリプトのエラーになります。",
+          "type": [7, 8, 9, 10],
+          "focus": [8, 9, 10],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "成功の形には message が無い、というエラーです。",
+          "speech": "成功の形にはメッセージが無い、というエラーです。",
+          "part": {
+            "line": 10,
+            "text": "'{ ok: true; days: number; }'",
+            "note": "成功の形"
+          }
+        },
+        {
+          "say": "ok が true なら、days を持つ成功の形に合わせます。",
+          "speech": "オーケーがトゥルーなら、デイズを持つ成功の形に合わせます。",
+          "part": {
+            "line": 2,
+            "text": "{ ok: true; days: number }"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "bca8974c9a52a8e062a39727bc1c9e33d3ba4dd1da07bdc8bd14d0d878ef173a"
+  }
+}
