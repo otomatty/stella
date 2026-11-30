@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-some, SRC-typescriptbook-values-types-variables-const-assertion]
+sourceRefs: [SRC-mdn-js-array-some, SRC-typescriptbook-values-types-variables-const-assertion, SRC-oida-typescript-array-includes, SRC-mdn-js-strict-equality]
 id: 7-1-3
 title: as const の配列に文字列があるかを調べる
 takeaway: "some で各候補と入力を比べると、一つでも一致したときに true を返せます。"

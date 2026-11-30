@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion]
+sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-values-types-variables-object-readonly-vs-const, SRC-typescriptbook-values-types-variables-type-inference, SRC-typescriptbook-values-types-variables-literal-types]
 id: 7-1-2
 title: オブジェクトに as const を付ける
 takeaway: "オブジェクトリテラルに as const を付けると、プロパティが読み取り専用になり、値がリテラル型に保たれます。"

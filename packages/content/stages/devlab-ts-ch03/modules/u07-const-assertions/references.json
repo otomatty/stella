@@ -1,21 +1,32 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@7",
-  "contentHash": "1ae82fe494811b6484d8778b07a415779371f5c11c6a023d1a96566f2dbfaa1c",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@8",
+  "contentHash": "44382a84a439d1353ef9237bee233aca4b67f8545cb5222a196a50afa1f92cba",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-as-const/t1-array-as-const/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-const-assertion"],
-      "usedFor": "「配列に as const を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-object-readonly-property"
+      ],
+      "usedFor": "「配列に as const を付ける」のスライドと動画で扱う書き方の背景。配列リテラルの型、as const による読み取り専用のタプルとリテラル型、読み取り専用の要素への代入エラーを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-as-const/t2-object-as-const/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-const-assertion"],
-      "usedFor": "「オブジェクトに as const を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+        "SRC-typescriptbook-values-types-variables-type-inference",
+        "SRC-typescriptbook-values-types-variables-literal-types"
+      ],
+      "usedFor": "「オブジェクトに as const を付ける」のスライドと動画で扱う書き方の背景。const とプロパティへの代入、数値の型推論、as const による読み取り専用のプロパティと数値のリテラル型を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -24,9 +35,11 @@
       "contentId": "l1-as-const/t3-some/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-array-some",
-        "SRC-typescriptbook-values-types-variables-const-assertion"
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-oida-typescript-array-includes",
+        "SRC-mdn-js-strict-equality"
       ],
-      "usedFor": "「as const の配列に文字列があるかを調べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「as const の配列に文字列があるかを調べる」のスライドと動画で扱う書き方の背景。as const の配列の includes が受け取る型、some の返値、厳密等価演算子の結果を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

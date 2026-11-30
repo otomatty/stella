@@ -1,0 +1,311 @@
+{
+  "schema": 2,
+  "summary": [
+    "オブジェクトの末尾にも as const を付けます。",
+    "どのプロパティにも readonly が付きます。",
+    "short の型は、7 だけを表すリテラル型です。"
+  ],
+  "brief": {
+    "goal": "{ short: 7, long: 14 } as const のプロパティが readonly になり、値の型が数値のリテラル型になることを説明できる。",
+    "stuck": "const で宣言したオブジェクトでも、プロパティには代入できてしまう。日数の型も number のままで、決めた 7 や 14 が型に残らない。",
+    "points": [
+      "オブジェクトリテラルに as const を付けると、プロパティが読み取り専用になり、値がリテラル型に保たれます。"
+    ],
+    "leaveOut": [
+      "readonly 修飾子を一つずつ付ける書き方との違い",
+      "入れ子のオブジェクト",
+      "some による照合（次の動画 7-1-3）",
+      "typeof 型演算子と keyof",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "plain-object",
+      "kind": "code",
+      "role": "example",
+      "title": "日数を書き換えられる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+          "quote": "constの代入禁止が効くのは変数そのものへの代入だけです。変数がオブジェクトだった場合、プロパティへの代入は許可されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "no: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-inference",
+          "quote": "上の例では変数xに1の値コードを代入しています。この時点でコンパイラは代入された値から、変数xの型をnumber型と自動で判別します。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を決める",
+        "const LOAN_DAYS = { short: 7, long: 14 };",
+        "// LOAN_DAYS の型: { short: number; long: number; }",
+        "// 短期貸出の日数を書き換える",
+        "LOAN_DAYS.short = 30;",
+        "console.log(LOAN_DAYS.short);",
+        "// => 30"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "町の図書室で、短期は 7 日、長期は 14 日と決めます。",
+          "speech": "町の図書室で、短期は七日、長期は十四日と決めます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "{ short: 7, long: 14 }"
+          }
+        },
+        {
+          "say": "型の上では、どちらの日数も number です。",
+          "speech": "型の上では、どちらの日数もナンバーです。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "{ short: number; long: number; }"
+          }
+        },
+        {
+          "say": "const で宣言しても、プロパティには代入できます。",
+          "speech": "コンストで宣言しても、プロパティには代入できます。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "LOAN_DAYS.short = 30",
+            "note": "通ってしまう"
+          }
+        },
+        {
+          "say": "短期の日数が、30 に変わってしまいます。",
+          "speech": "短期の日数が、三十に変わってしまいます。",
+          "type": [5, 6],
+          "focus": [5, 6]
+        }
+      ]
+    },
+    {
+      "id": "loan-dials",
+      "kind": "motion",
+      "role": "explain",
+      "title": "日数の型が値になる",
+      "motion": "local:loan-dials",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "readonly no: 25;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+          "quote": "TypeScriptのreadonlyはプロパティへの代入を禁止するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の台に、貸出日数の案内板を立てます。"
+        },
+        {
+          "say": "このままでは、日数の型はどちらも number です。",
+          "speech": "このままでは、日数の型はどちらもナンバーです。"
+        },
+        {
+          "say": "型の上では、short の日数を 30 に回せます。",
+          "speech": "型の上では、ショートの日数を三十に回せます。"
+        },
+        {
+          "say": "as const を付けると、日数の型が 7 と 14 になります。",
+          "speech": "アズコンストを付けると、日数の型が七と十四になります。"
+        },
+        {
+          "say": "どちらも読み取り専用になり、回せなくなります。"
+        },
+        {
+          "say": "決めた値が、そのまま型になります。"
+        }
+      ]
+    },
+    {
+      "id": "object-as-const",
+      "kind": "code",
+      "role": "syntax",
+      "title": "オブジェクトに付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "readonly no: 25;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// LOAN_DAYS の型: { readonly short: 7; readonly long: 14; }"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "オブジェクトリテラルの末尾にも、as const を付けます。",
+          "speech": "オブジェクトリテラルの末尾にも、アズコンストを付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "as const"
+          }
+        },
+        {
+          "say": "どのプロパティにも、readonly が付きます。",
+          "speech": "どのプロパティにも、リードオンリーが付きます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "readonly",
+            "note": "読み取り専用"
+          }
+        },
+        {
+          "say": "short の型は、7 だけを表すリテラル型です。",
+          "speech": "ショートの型は、七だけを表すリテラル型です。",
+          "part": {
+            "line": 2,
+            "text": "short: 7"
+          }
+        },
+        {
+          "say": "long の型も、14 になります。",
+          "speech": "ロングの型も、十四になります。",
+          "part": {
+            "line": 2,
+            "text": "long: 14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-days",
+      "kind": "code",
+      "role": "apply",
+      "title": "7 の型で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "リテラル型を用いると、1だけが代入可能な型が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "readonly no: 25;"
+        }
+      ],
+      "code": [
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// short を、7 だけの型で受け取る",
+        "const shortDays: 7 = LOAN_DAYS.short;",
+        "console.log(shortDays);",
+        "// => 7"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["shortDays"]
+      },
+      "beats": [
+        {
+          "say": "short を、7 だけを受け取る変数に入れます。",
+          "speech": "ショートを、七だけを受け取る変数に入れます。",
+          "type": [1, 2],
+          "part": {
+            "line": 2,
+            "text": "shortDays: 7"
+          }
+        },
+        {
+          "say": "short の型も 7 なので、この代入は通ります。",
+          "speech": "ショートの型も七なので、この代入は通ります。",
+          "part": {
+            "line": 2,
+            "text": "LOAN_DAYS.short"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "表示すると、値も 7 です。",
+          "speech": "表示すると、値も七です。",
+          "type": [3, 4],
+          "focus": [3, 4],
+          "set": {
+            "shortDays": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-only",
+      "kind": "code",
+      "role": "note",
+      "title": "プロパティに代入できない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "Cannot assign to 'name' because it is a read-only property."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+          "quote": "TypeScriptのreadonlyはプロパティへの代入を禁止するものです。"
+        }
+      ],
+      "code": [
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// 同じ 7 を代入する",
+        "LOAN_DAYS.short = 7;",
+        "",
+        "// TypeScript のエラー（3 行目）",
+        "// Cannot assign to 'short' because it is",
+        "// a read-only property."
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "同じ 7 を代入しても、エラーになります。",
+          "speech": "同じ七を代入しても、エラーになります。",
+          "type": [1, 2, 4, 5, 6],
+          "part": {
+            "line": 2,
+            "text": "LOAN_DAYS.short"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "short は読み取り専用、というエラーです。",
+          "speech": "ショートは読み取り専用、というエラーです。",
+          "focus": [5, 6]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d4219188495bc88f798261ff8802a9b0e0bb10227abcb4e90167a7fcf44099d2"
+  }
+}
