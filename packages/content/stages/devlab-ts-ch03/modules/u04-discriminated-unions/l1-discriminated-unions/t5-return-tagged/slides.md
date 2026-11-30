@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-values-types-variables-object-excess-property-checking]
 id: 4-1-5
 title: 種類をそろえて新しいオブジェクトを返す
 takeaway: "ユニオン型の値を返すときは、判別用の値とその種類のプロパティをそろえます。"

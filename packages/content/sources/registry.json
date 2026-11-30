@@ -121,6 +121,57 @@
       }
     },
     {
+      "id": "SRC-wikipedia-ja-diameter",
+      "title": "直径",
+      "publisher": "ウィキペディア日本語版の執筆者",
+      "url": "https://ja.wikipedia.org/wiki/%E7%9B%B4%E5%BE%84",
+      "section": "定義",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "110514873"
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-wikipedia-ja-pi",
+      "title": "円周率",
+      "publisher": "ウィキペディア日本語版の執筆者",
+      "url": "https://ja.wikipedia.org/wiki/%E5%86%86%E5%91%A8%E7%8E%87",
+      "section": "基礎 / 歴史",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "111705018"
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-basics-20261201",
+      "title": "TypeScript Handbook: The Basics",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "section": "Static type-checking",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-array-from",
       "title": "Array.from()",
       "publisher": "MDN Web Docs contributors",

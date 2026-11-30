@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-math-pi]
+sourceRefs: [SRC-mdn-js-math-pi, SRC-wikipedia-ja-diameter, SRC-wikipedia-ja-pi, SRC-typescriptlang-handbook-basics-20261201]
 id: 4-1-4
 title: Math.PI で円周率を使う
 takeaway: "Math.PI は円周率を表す数値で、丸い机の周囲は 2 * Math.PI * 半径で求められます。"
