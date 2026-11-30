@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union, SRC-typescriptlang-handbook-everyday-types-20261130, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-equality-20261119, SRC-mdn-js-logical-or-20261119]
 id: 2-1-3
 title: 文字列を候補に絞り込む
 takeaway: "文字列を候補と比べると、一致した値を候補の型として返せます。"
