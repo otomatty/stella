@@ -1,0 +1,280 @@
+{
+  "schema": 2,
+  "summary": [
+    "見つからないとき、indexOf はマイナス1を返します。",
+    "戻り値の型に、縦棒と null を書き足します。",
+    "見つからなければ、null を返します。"
+  ],
+  "brief": {
+    "goal": "戻り値を number | null にして、index === -1 ? null : index を返せる。",
+    "stuck": "見つからない場合に null を返そうとすると、戻り値の型が number だけではエラーになる。マイナス1のまま返すと、位置と区別しにくい。",
+    "points": ["戻り値の型に | null を加えると、結果が無い場合を null で返せます。"],
+    "leaveOut": [
+      "呼び出し元での null の確認（次の動画 3-2-2）",
+      "配列の indexOf",
+      "includes・search",
+      "undefined を返す書き方との使い分け",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "guide-search",
+      "kind": "motion",
+      "role": "example",
+      "title": "案内文から語を探す",
+      "motion": "local:guide-word-search",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-indexof-20261130",
+          "quote": "indexOf() は String 値のメソッドで、この文字列を検索し、指定した部分文字列が最初に出現するインデックスを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-indexof-20261130",
+          "quote": "searchString が最初に見つかったインデックス、または見つからなかった場合は -1 です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "意味的な違いがあるとしたら、undefinedは「値が代入されていないため、値がない」、nullは「代入すべき値が存在しないため、値がない」という微妙な違いです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室で、棚の案内文から図鑑という語を探します。",
+          "speech": "町の図書室で、棚の案内文から、ずかんという語を探します。"
+        },
+        {
+          "say": "indexOf は、語が始まる位置の番号を返します。",
+          "speech": "インデックスオブは、語が始まる位置の番号を返します。"
+        },
+        {
+          "say": "図鑑の棚なら、先頭の 0 番に見つかります。",
+          "speech": "ずかんの棚なら、先頭のゼロ番に見つかります。"
+        },
+        {
+          "say": "小説の棚には、図鑑という語がありません。",
+          "speech": "小説の棚には、ずかんという語がありません。"
+        },
+        {
+          "say": "見つからないとき、indexOf はマイナス1を返します。",
+          "speech": "見つからないとき、インデックスオブはマイナスいちを返します。"
+        },
+        {
+          "say": "位置が無いことは、マイナス1の代わりに null で表します。",
+          "speech": "位置が無いことは、マイナスいちの代わりにヌルで表します。"
+        }
+      ]
+    },
+    {
+      "id": "number-only",
+      "kind": "code",
+      "role": "example",
+      "title": "数値だけの戻り値の型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "JavaScriptの三項演算子(ternary operator)は、条件分岐ができる演算子です。条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "Type 'null' is not assignable to type 'Date'."
+        }
+      ],
+      "code": [
+        "// 案内文で図鑑の紹介が始まる位置を探す",
+        "function atlasMention(guide: string): number {",
+        "  // 図鑑という語の位置を調べる",
+        "  const index = guide.indexOf(\"図鑑\");",
+        "  // 見つからなければnullにする",
+        "  return index === -1 ? null : index;",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type 'null' is not assignable to type 'number'."
+      ],
+      "show": [0, 1, 6],
+      "beats": [
+        {
+          "say": "indexOf で、図鑑という語の位置を調べます。",
+          "speech": "インデックスオブで、ずかんという語の位置を調べます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "guide.indexOf(\"図鑑\")"
+          }
+        },
+        {
+          "say": "結果がマイナス1のときだけ、null にします。",
+          "speech": "結果がマイナスいちのときだけ、ヌルにします。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "index === -1 ? null : index",
+            "note": "null にする"
+          }
+        },
+        {
+          "say": "戻り値の型が number だけなので、エラーになります。",
+          "speech": "戻り値の型がナンバーだけなので、エラーになります。",
+          "type": [8, 9],
+          "part": {
+            "line": 1,
+            "text": "): number"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "null は number の型に合わない、というエラーです。",
+          "speech": "ヌルはナンバーの型に合わない、というエラーです。",
+          "part": {
+            "line": 9,
+            "text": "Type 'null' is not assignable to type 'number'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "number-or-null",
+      "kind": "code",
+      "role": "syntax",
+      "title": "戻り値に null を加える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。たとえば、number型もしくはundefined型を表す場合は、number | undefinedのように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 案内文で図鑑の紹介が始まる位置を探す",
+        "function atlasMention(guide: string): number | null {",
+        "  // 図鑑という語の位置を調べる",
+        "  const index = guide.indexOf(\"図鑑\");",
+        "  // 見つからなければnullにする",
+        "  return index === -1 ? null : index;",
+        "}"
+      ],
+      "show": [0, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "戻り値の型に、縦棒と null を書き足します。",
+          "speech": "戻り値の型に、縦棒とヌルを書き足します。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "number | null"
+          }
+        },
+        {
+          "say": "位置の数値か null の、どちらかを返す型です。",
+          "speech": "位置の数値かヌルの、どちらかを返す型です。",
+          "part": {
+            "line": 1,
+            "text": "|",
+            "note": "どちらか"
+          }
+        },
+        {
+          "say": "これで、null を返す行もエラーになりません。",
+          "speech": "これで、ヌルを返す行もエラーになりません。",
+          "part": {
+            "line": 5,
+            "text": "null"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-guides",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの案内文で確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-indexof-20261130",
+          "quote": "indexOf() は String 値のメソッドで、この文字列を検索し、指定した部分文字列が最初に出現するインデックスを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-indexof-20261130",
+          "quote": "searchString が最初に見つかったインデックス、または見つからなかった場合は -1 です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-charat-20261130",
+          "quote": "文字列の中の文字は、左から右に向けてインデックス付けされています。最初の文字の添字は 0 であり、最後の文字の添字は str という名前の文字列であれば str.length - 1 です。"
+        }
+      ],
+      "code": [
+        "// 案内文で図鑑の紹介が始まる位置を探す",
+        "function atlasMention(guide: string): number | null {",
+        "  // 図鑑という語の位置を調べる",
+        "  const index = guide.indexOf(\"図鑑\");",
+        "  // 見つからなければnullにする",
+        "  return index === -1 ? null : index;",
+        "}",
+        "console.log(atlasMention(\"図鑑の棚\"), atlasMention(\"小説の棚\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "atlasMention(\"図鑑の棚\")",
+            "result": "0"
+          },
+          {
+            "call": "atlasMention(\"小説の棚\")",
+            "result": "null"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "図鑑の棚と小説の棚の案内文を、順に渡します。",
+          "speech": "ずかんの棚と、小説の棚の案内文を、順に渡します。",
+          "type": [7],
+          "focus": [7]
+        },
+        {
+          "say": "図鑑の棚なら、先頭の位置の 0 を返します。",
+          "speech": "ずかんの棚なら、先頭の位置のゼロを返します。",
+          "part": {
+            "line": 7,
+            "text": "atlasMention(\"図鑑の棚\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "小説の棚なら、null を返します。",
+          "speech": "小説の棚なら、ヌルを返します。",
+          "part": {
+            "line": 7,
+            "text": "atlasMention(\"小説の棚\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c1d074d4e7cfce47c9e893778043fdff90e07b16cd321e9fe80518ef6d9767be"
+  }
+}

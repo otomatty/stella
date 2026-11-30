@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-values-types-variables-undefined-vs-null]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptlang-handbook-everyday-types-20261130, SRC-mdn-js-string-length-20261130, SRC-typescriptbook-values-types-variables-string]
 id: 3-1-1
 title: 無いかもしれない値のプロパティを読む
 takeaway: "?. でプロパティを読むと、値が undefined のときは読み取りを止めて undefined になります。"
