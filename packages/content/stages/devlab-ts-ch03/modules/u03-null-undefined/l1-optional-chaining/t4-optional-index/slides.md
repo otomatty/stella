@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptlang-handbook-everyday-types-20261130, SRC-mdn-js-string-charat-20261130, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess]
 id: 3-1-4
 title: 無いかもしれない文字列の添字を読む
 takeaway: "?.[添字] と書くと、文字列が無いときは読み取りを止められます。"
