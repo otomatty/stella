@@ -19,6 +19,10 @@ bun run --filter=@stella/content video:source-text -- <出典ID> --grep <語>
 bun run --filter=@stella/content video:source-text -- <出典ID> --quote <引用の候補>
 ```
 
+Windows では、`bun run --filter` を通して `"` を含む引用の候補を `--quote` に渡すと、`refusing to pass argument with cmd.exe special characters` で止まることがあります。
+その場合は、`packages/content` で `bun scripts/video-source-text.ts <出典ID> --quote '<引用の候補>'` のようにスクリプトを直接実行します。
+コードの例から引用するときは、複数の行を空白 1 つでつないだ `model="claude-opus-5-5", max_tokens=1024,` のような形でも一致を確かめられます。
+
 API リファレンスのページは、引数の説明が折りたたまれていて表示テキストに入らないことがあります。その場合は、説明のページの文や、表示されている例のコードから引用します。
 
 ```json
