@@ -18,6 +18,7 @@ import {
   taskCheckCacheInput,
   taskCheckCacheKey,
 } from "./lib/task-check-cache.js";
+import { taskCheckChangedStages } from "./lib/task-check-changed.js";
 import { DependencyPool, runTaskChecks, taskCheckConcurrency } from "./lib/task-check-pool.js";
 import { BUN_RESOURCES_DIR, mutantsFail, solutionPasses } from "./lib/task-run-check.js";
 
@@ -45,20 +46,6 @@ for (let i = 0; i < args.length; i++) {
 if (stage && changed) throw new Error("--stage と --changed は同時に指定できない");
 const concurrency = taskCheckConcurrency(process.env.TASK_CHECK_CONCURRENCY);
 
-const toolDirectories = [
-  "apps/vscode/src/runner/",
-  "apps/vscode/resources/tools/bun/",
-  "packages/content/templates/runners/",
-  "packages/shared/src/tasks/",
-];
-const toolFiles = [
-  "packages/content/scripts/lib/task-run-check.ts",
-  "packages/content/scripts/lib/task-check-pool.ts",
-  "packages/content/scripts/lib/task-check-cache.ts",
-  "packages/content/src/task-content.ts",
-  "packages/content/scripts/check-tasks.ts",
-];
-
 /** Git の出力は NUL で区切り、空白や引用符を含むパスもそのまま扱う。 */
 function changedStages(): Set<string> | undefined {
   const git = (argv: string[]) =>
@@ -81,18 +68,9 @@ function changedStages(): Set<string> | undefined {
     ...git(["diff", "--name-only", "-z", mergeBase, "--"]).split("\0"),
     ...git(["ls-files", "--others", "--exclude-standard", "-z"]).split("\0"),
   ].filter(Boolean);
-  if (
-    paths.some(
-      (path) => toolFiles.includes(path) || toolDirectories.some((dir) => path.startsWith(dir)),
-    )
-  ) {
-    console.log("検査の道具に変更があるため、全ステージの課題を検査する");
-    return undefined;
-  }
-  const stages = new Set<string>();
-  for (const path of paths) {
-    const slug = /^packages\/content\/stages\/([^/]+)\//.exec(path)?.[1];
-    if (slug) stages.add(slug);
+  const stages = taskCheckChangedStages(paths);
+  if (stages === undefined) {
+    console.log("検査の道具や共通の入力に変更があるため、全ステージの課題を検査する");
   }
   return stages;
 }
