@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u03-type-inference@10",
-  "contentHash": "1406ea08c04b9dcb1aee574b1f3c20b5a2c5ddd2985fe715d663b576979b76c8",
+  "unitId": "devlab-ts-ch01/u03-type-inference@11",
+  "contentHash": "11eb95ab2e9157a09b3c8c7c918ebf0746c26fcd4788c8a1d580b7b6b98fd710",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -71,7 +71,7 @@
     {
       "contentId": "l1-type-inference/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-type-inference"],
-      "usedFor": "型推論の理解の自己確認用の独自問題。",
+      "usedFor": "型推論の理解の自己確認用の独自問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

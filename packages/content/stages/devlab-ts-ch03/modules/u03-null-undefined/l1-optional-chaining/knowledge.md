@@ -76,3 +76,31 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 
 </details>
 
+### Q6. ?. を使い、値が null または undefined のときに読み取りを止める書き方を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. オプションプロパティ
+- B. スプレッド構文
+- C. オプショナルチェーン
+
+<details>
+<summary>解答</summary>
+
+**C** — オプショナルチェーンの `?.` が「読み取りを止めるのは null または undefined のとき」です。オプションプロパティはプロパティを省ける指定で、スプレッド構文はプロパティを写す書き方です。
+
+</details>
+
+### Q7. null の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. 省いたプロパティを読んだときの値です。
+- B. 値が無いことを表す値で、値として明示して入れます。
+- C. 条件が成り立たないことを表す真偽値です。
+
+<details>
+<summary>解答</summary>
+
+**B** — 「null は値が無いことを表す値」で、「値として明示して入れます」。A は `undefined`、C は `false` の説明です。
+
+</details>
+

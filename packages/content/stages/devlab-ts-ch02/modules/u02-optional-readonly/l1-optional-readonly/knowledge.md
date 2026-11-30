@@ -141,3 +141,31 @@ console.log(returnedLoan.returnedOn);
 **B** — 関数は元の記録に代入せず、新しいオブジェクトを返します。元の `loan.returnedOn` は `undefined` のまま、新しい `returnedLoan.returnedOn` だけが `"12月5日"` になります。
 
 </details>
+
+### Q6. 無くてもよいプロパティを何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch02 -->
+
+- A. 読み取り専用のプロパティ
+- B. 型エイリアス
+- C. オプションプロパティ
+
+<details>
+<summary>解答</summary>
+
+**C** — 「無くてもよいプロパティ」をオプションプロパティと呼び、名前の後ろに `?` を書きます。読み取り専用はあとからの代入を制限し、型エイリアスは型に名前を付けます。
+
+</details>
+
+### Q7. プロパティに付ける readonly の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch02 -->
+
+- A. そのプロパティは無くてもよくなります。
+- B. そのプロパティには、あとから代入できません。
+- C. プロパティ名と変数名が同じとき、名前を 1 回だけ書けます。
+
+<details>
+<summary>解答</summary>
+
+**B** — 「readonly を付けたプロパティには、あとから代入できません」。A はオプションプロパティ、C は省略記法の説明です。
+
+</details>

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u07-structural-typing@5",
-  "contentHash": "a1c8b5b3acbccc20bd3600377a1eb7875289f055aa7e11b4e8eb7a9ff87cb149",
+  "unitId": "devlab-ts-ch02/u07-structural-typing@6",
+  "contentHash": "80d800e81e78744d8a326f7393c74bd2dc5a50f3dbc30ca20fd3a12a38fe33ad",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -45,7 +45,7 @@
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-typescriptbook-values-types-variables-object-excess-property-checking"
       ],
-      "usedFor": "構造的型付け、オブジェクトの配列の型、分割代入の残り、余剰プロパティチェックを確かめる教材独自の問題。",
+      "usedFor": "構造的型付け、オブジェクトの配列の型、分割代入の残り、余剰プロパティチェックを確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
