@@ -1,0 +1,298 @@
+{
+  "schema": 2,
+  "summary": [
+    "題名の bookTitle は、どちらの形にもあります。",
+    "元の loan から、題名だけを新しい記録へ写します。",
+    "remainingDays は、返却済みの記録に書きません。"
+  ],
+  "brief": {
+    "goal": "どの貸出状態にもある bookTitle を bookTitle: loan.bookTitle と写して、次の状態を作れる。",
+    "stuck": "状態を変えるとき、元の記録のどの値を残せばよいか分からない。題名を写し忘れたり、要らない残り日数まで残したりしてしまう。",
+    "points": [
+      "状態を変えるときは、共通の値と次の状態で必要な値だけを新しいオブジェクトへ写します。"
+    ],
+    "leaveOut": [
+      "状態の型への命名（8-1-4）",
+      "スプレッド構文で丸ごと写す書き方",
+      "移れたかどうかを結果で返す書き方",
+      "switch",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "return-slips",
+      "kind": "motion",
+      "role": "example",
+      "title": "題名を写して返却する",
+      "motion": "local:return-slip-copy",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出中の票には、本の題名と残り日数があります。"
+        },
+        {
+          "say": "本を返したら、返却済みの票を新しく作ります。"
+        },
+        {
+          "say": "題名の bookTitle は、どちらの票にも必要です。",
+          "speech": "題名のブックタイトルは、どちらの票にも必要です。"
+        },
+        {
+          "say": "元の票から、題名の海の図鑑を新しい票へ写します。"
+        },
+        {
+          "say": "残り日数は、返却済みの票には写しません。"
+        },
+        {
+          "say": "題名だけを持つ、返却済みの票ができました。"
+        }
+      ]
+    },
+    {
+      "id": "return-book",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名だけを写す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "この関数の最初の条件分岐の中にreturnを追記して早期リターンで関数の処理を終了させてみます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "// 本の題名はどちらの状態にも残す",
+        "type TitledLoan =",
+        "  | { phase: \"returned\"; bookTitle: string }",
+        "  | { phase: \"lent\"; bookTitle: string; remainingDays: number };",
+        "// 題名を残して返却済みにする",
+        "function returnLibraryBook(loan: TitledLoan): TitledLoan {",
+        "  // 返却済みなら元の値を使う",
+        "  if (loan.phase === \"returned\") {",
+        "    return loan;",
+        "  }",
+        "  // 次の状態に必要なプロパティだけを写す",
+        "  return { phase: \"returned\", bookTitle: loan.bookTitle };",
+        "}"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "貸出の記録に題名を足した、TitledLoan という型です。",
+          "speech": "貸出の記録に題名を足した、タイトルドローンという型です。",
+          "type": [1, 2, 3],
+          "part": {
+            "line": 1,
+            "text": "TitledLoan"
+          }
+        },
+        {
+          "say": "題名の bookTitle は、どちらの形にもあります。",
+          "speech": "題名のブックタイトルは、どちらの形にもあります。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "remainingDays は、貸出中の形だけにあります。",
+          "speech": "リメイニングデイズは、貸出中の形だけにあります。",
+          "part": {
+            "line": 3,
+            "text": "remainingDays: number"
+          }
+        },
+        {
+          "say": "returnLibraryBook は、返却済みなら元の値を返します。",
+          "speech": "リターンライブラリーブックは、返却済みなら元の値を返します。",
+          "type": [4, 5, 6, 7, 8, 9, 12],
+          "part": {
+            "line": 8,
+            "text": "return loan",
+            "note": "元の値"
+          }
+        },
+        {
+          "say": "貸出中なら、返却済みのオブジェクトを新しく作ります。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "{ phase: \"returned\", bookTitle: loan.bookTitle }",
+            "note": "次の状態"
+          }
+        },
+        {
+          "say": "bookTitle には、元の loan の題名を写します。",
+          "speech": "ブックタイトルには、元のローンの題名を写します。",
+          "part": {
+            "line": 11,
+            "text": "bookTitle: loan.bookTitle",
+            "note": "写す"
+          }
+        },
+        {
+          "say": "remainingDays は、新しいオブジェクトに書きません。",
+          "speech": "リメイニングデイズは、新しいオブジェクトに書きません。",
+          "focus": [3, 11]
+        }
+      ]
+    },
+    {
+      "id": "return-sea-book",
+      "kind": "code",
+      "role": "apply",
+      "title": "海の図鑑を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "type TitledLoan =",
+        "  | { phase: \"returned\"; bookTitle: string }",
+        "  | { phase: \"lent\"; bookTitle: string; remainingDays: number };",
+        "function returnLibraryBook(loan: TitledLoan): TitledLoan {",
+        "  if (loan.phase === \"returned\") {",
+        "    return loan;",
+        "  }",
+        "  return { phase: \"returned\", bookTitle: loan.bookTitle };",
+        "}",
+        "const book: TitledLoan =",
+        "  { phase: \"lent\", bookTitle: \"海の図鑑\", remainingDays: 5 };",
+        "console.log(returnLibraryBook(book));",
+        "// => { phase: \"returned\", bookTitle: \"海の図鑑\" }"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "beats": [
+        {
+          "say": "残り5日で貸出中の、海の図鑑を用意します。",
+          "speech": "残り五日で貸出中の、海の図鑑を用意します。",
+          "type": [9, 10],
+          "part": {
+            "line": 10,
+            "text": "{ phase: \"lent\", bookTitle: \"海の図鑑\", remainingDays: 5 }"
+          }
+        },
+        {
+          "say": "returnLibraryBook に渡して、返却済みにします。",
+          "speech": "リターンライブラリーブックに渡して、返却済みにします。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "returnLibraryBook(book)"
+          }
+        },
+        {
+          "say": "題名の海の図鑑だけを持つ記録が返ります。",
+          "type": [12],
+          "part": {
+            "line": 12,
+            "text": "bookTitle: \"海の図鑑\""
+          }
+        },
+        {
+          "say": "返した記録には、remainingDays がありません。",
+          "speech": "返した記録には、リメイニングデイズがありません。",
+          "focus": [12]
+        }
+      ]
+    },
+    {
+      "id": "missing-title",
+      "kind": "code",
+      "role": "note",
+      "title": "題名を写し忘れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        }
+      ],
+      "code": [
+        "type TitledLoan =",
+        "  | { phase: \"returned\"; bookTitle: string }",
+        "  | { phase: \"lent\"; bookTitle: string; remainingDays: number };",
+        "// 題名を写し忘れた返却済みの値を返そうとする",
+        "function missingLoanTitle(): TitledLoan {",
+        "  return { phase: \"returned\" };",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type '{ phase: \"returned\"; }' is not assignable",
+        "// to type 'TitledLoan'.",
+        "// Property 'bookTitle' is missing in type",
+        "// '{ phase: \"returned\"; }' but required in type",
+        "// '{ phase: \"returned\"; bookTitle: string; }'."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "今度は、題名を写さずに返却済みにしてみます。",
+          "type": [3, 4, 5, 6],
+          "part": {
+            "line": 5,
+            "text": "{ phase: \"returned\" }"
+          }
+        },
+        {
+          "say": "返す値のところで、エラーになります。",
+          "type": [8, 9, 10],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 8, 9, 10]
+        },
+        {
+          "say": "返却済みの形に必要な bookTitle が無い、というエラーです。",
+          "speech": "返却済みの形に必要なブックタイトルが無い、というエラーです。",
+          "type": [11, 12, 13],
+          "part": {
+            "line": 11,
+            "text": "'bookTitle'"
+          }
+        },
+        {
+          "say": "題名は、元の記録から写して入れます。",
+          "part": {
+            "line": 1,
+            "text": "bookTitle: string"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ab1143f56da20e4778eb7794d010c4e92b99ec97fd04df0cd70c5a81b84bc878"
+  }
+}

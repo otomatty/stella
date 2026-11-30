@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-statements-ternary-operator, SRC-typescriptbook-values-types-variables-object-shorthand-property-names, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 8-1-1
 title: 次の状態のオブジェクトを返す
 takeaway: "状態を変えられるときは新しいオブジェクトを作り、変えられないときは元の値を返します。"

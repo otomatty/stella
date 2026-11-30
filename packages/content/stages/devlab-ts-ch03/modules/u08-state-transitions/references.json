@@ -8,7 +8,11 @@
       "contentId": "l1-state-transitions/t1-transition/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "「次の状態のオブジェクトを返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -19,7 +23,8 @@
       "contentId": "l1-state-transitions/t2-carry-value/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
       ],
       "usedFor": "「前の状態の値から次の状態を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -30,7 +35,10 @@
       "contentId": "l1-state-transitions/t3-keep-common/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "「どの状態にもある値を引き継ぐ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
