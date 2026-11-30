@@ -13,7 +13,7 @@ const lessonScreen = (page: Page) => page.getByTestId("lesson-screen");
 
 // dev-env-basics の U01「VS Code と STELLA 拡張の準備」のシード行 (e2e/lesson.spec.ts と同じ)。
 const stageId = "77e54045-9e80-530d-8952-7aa6a7ba5938";
-const lessonId = "f42fd8bc-8d2d-5d71-bfb0-a0c04743ee4c";
+const lessonId = "85c2dd22-aa7f-5924-9cf1-ab1f4b4a2004";
 
 export const webShots = {
   "learner-home": {

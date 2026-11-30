@@ -5,7 +5,7 @@ import { expect, test } from "./support/test";
 
 // export-seed-sql.ts の安定 UUID。dev-env-basics の U01「VS Code と STELLA 拡張の準備」のシード行。
 const stageId = "77e54045-9e80-530d-8952-7aa6a7ba5938";
-const lessonId = "f42fd8bc-8d2d-5d71-bfb0-a0c04743ee4c";
+const lessonId = "85c2dd22-aa7f-5924-9cf1-ab1f4b4a2004";
 
 test("受講中のステージの手順を読める", async ({ page }) => {
   await signInAs(page, "seed-learner");

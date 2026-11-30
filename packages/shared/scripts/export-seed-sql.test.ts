@@ -82,6 +82,18 @@ describe("export-seed-sql (sqlite)", () => {
     expect(sql).toContain("'salesforce-dev-basics'");
   });
 
+  it("dev-env-basics U01 の手順の UUID は E2E と撮影シナリオで一致する", () => {
+    const expected = lessonUuid("ses", "dev-env-basics", "steps-01-1");
+    for (const path of ["e2e/lesson.spec.ts", "release-shots/scenarios.ts"]) {
+      const source = readFileSync(new URL(`../../../apps/web/${path}`, import.meta.url), "utf8");
+      const actual = source.match(/^const lessonId = "([^"]+)";$/m)?.[1];
+      expect(actual, path).toBe(expected);
+    }
+    expect(
+      statements.some((stmt) => stmt.startsWith("insert into lessons ") && stmt.includes(expected)),
+    ).toBe(true);
+  });
+
   it.each([
     ["9-1-1", "07bde9df-db83-549f-ad27-34d093d81153"],
     ["quiz-9-1", "eb34e55f-9470-5045-b2fd-123b2cfbcdc7"],
