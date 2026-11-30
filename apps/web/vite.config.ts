@@ -37,7 +37,6 @@ const commit = readAppCommit();
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(version),
-    __APP_COMMIT__: JSON.stringify(commit),
   },
   plugins: [
     noPrivateContent(),

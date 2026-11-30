@@ -13,9 +13,14 @@ export function buildInfo(version: string, commit: string): Plugin {
   let base = "/";
   return {
     name: "build-info",
-    apply: "build",
     configResolved(config) {
       base = config.base;
+    },
+    // コミットは JS ではなく HTML の meta で渡し、API・教材だけの変更では入口のハッシュを変えない。
+    transformIndexHtml() {
+      return commit
+        ? [{ tag: "meta", attrs: { name: "stella-commit", content: commit }, injectTo: "head" }]
+        : [];
     },
     generateBundle(_output, bundle) {
       this.emitFile({

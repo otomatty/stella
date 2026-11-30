@@ -35,7 +35,10 @@ export function currentEntryFrom(doc: Document): string | null {
   }
 }
 
-/** 同じ版番号でのデプロイも、入口ファイルのハッシュの変化で判定する。 */
+/**
+ * 同じ版番号でのデプロイも、入口ファイルのハッシュの変化で判定する。
+ * コミットは HTML の meta で渡すため、API・教材だけの変更ではハッシュは変わらない。
+ */
 export function hasNewBuild(currentEntry: string | null, latest: BuildInfo | null): boolean {
   return currentEntry !== null && latest !== null && currentEntry !== latest.entry;
 }
