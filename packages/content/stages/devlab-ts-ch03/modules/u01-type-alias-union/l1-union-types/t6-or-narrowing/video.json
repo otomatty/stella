@@ -1,0 +1,262 @@
+{
+  "schema": 2,
+  "summary": [
+    "左が true なら、右は調べません。",
+    "右の pages は、数値に絞られています。",
+    "未調査と比べる条件を、左に書きます。"
+  ],
+  "brief": {
+    "goal": "pages === \"未調査\" || pages <= 100 の右側では pages が数値に絞られることを説明できる。",
+    "stuck": "|| の左右を入れ替えると、文字列の候補が残ったまま数値と比べてエラーになる。|| の右側を調べる時点で型が絞られていることを知らない。",
+    "points": ["|| の右側は左側が false のときだけ調べるため、左側の比較で残った型を使えます。"],
+    "leaveOut": [
+      "&& の右側での絞り込み（q05 の前で扱う）",
+      "|| が真偽値以外を返すこと・既定値に使う書き方",
+      "?? との違い",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "compare-first",
+      "kind": "code",
+      "role": "example",
+      "title": "先に大小を比べると",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-or",
+          "quote": "論理和演算子 (||) （論理的選言）をオペランドの組み合わせに対して使用すると、オペランドのうち 1 つ以上が true である場合に true になります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "TypeScript will only allow an operation if it is valid for every member of the union."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-basics-20261130",
+          "quote": "Operator '<' cannot be applied to types '() => number' and 'number'."
+        }
+      ],
+      "code": [
+        "// ページ数の未調査を型に含める",
+        "type PageCount = number | \"未調査\";",
+        "// 展示の候補かを調べる",
+        "function displayCandidate(pages: PageCount): boolean {",
+        "  return pages <= 100 || pages === \"未調査\";",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 5],
+      "beats": [
+        {
+          "say": "町の図書室で、展示の候補になる本を選びます。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "100ページ以下か、未調査の本が候補です。",
+          "speech": "百ページ以下か、未調査の本が候補です。",
+          "type": [4],
+          "focus": [4]
+        },
+        {
+          "say": "先にページ数を比べると、未調査の文字列も数値と比べてしまいます。",
+          "part": {
+            "line": 4,
+            "text": "pages",
+            "note": "未調査も残る"
+          }
+        },
+        {
+          "say": "TypeScript が許すのは、どの候補にも使える操作だけです。",
+          "speech": "タイプスクリプトが許すのは、どの候補にも使える操作だけです。",
+          "part": {
+            "line": 1,
+            "text": "number | \"未調査\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-checkpoint",
+      "kind": "motion",
+      "role": "explain",
+      "title": "右の係には数値だけ",
+      "motion": "local:or-checkpoint",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-or",
+          "quote": "論理和の式は左から右へと評価され"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or",
+          "quote": "x が偽値の場合にのみ評価されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "条件は、左から順に調べます。"
+        },
+        {
+          "say": "未調査の本は、左の比較で true になります。",
+          "speech": "未調査の本は、左の比較でトゥルーになります。"
+        },
+        {
+          "say": "左が true なら、右は調べずに候補になります。",
+          "speech": "左がトゥルーなら、右は調べずに候補になります。"
+        },
+        {
+          "say": "140ページの本は、左の比較で false になります。",
+          "speech": "百四十ページの本は、左の比較でフォールスになります。"
+        },
+        {
+          "say": "右に来るのは、未調査ではない数値だけです。"
+        },
+        {
+          "say": "140 は 100 より大きいので、候補になりません。",
+          "speech": "百四十は百より大きいので、候補になりません。"
+        }
+      ]
+    },
+    {
+      "id": "or-narrowing",
+      "kind": "code",
+      "role": "syntax",
+      "title": "未調査の比較を左に書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "厳密等価演算子 (===) は、2 つのオペランドが等しいかを検査し、論理値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or",
+          "quote": "x が偽値の場合にのみ評価されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        }
+      ],
+      "code": [
+        "// ページ数の未調査を型に含める",
+        "type PageCount = number | \"未調査\";",
+        "// 未調査か、100ページ以下かを順に調べる",
+        "function displayCandidate(pages: PageCount): boolean {",
+        "  return pages === \"未調査\" || pages <= 100;",
+        "}"
+      ],
+      "show": [0, 1, 3, 5],
+      "beats": [
+        {
+          "say": "左に、未調査と等しいかの比較を書きます。",
+          "type": [2, 4],
+          "part": {
+            "line": 4,
+            "text": "pages === \"未調査\""
+          }
+        },
+        {
+          "say": "縦棒を二つ続けた記号は、またはという意味です。",
+          "part": {
+            "line": 4,
+            "text": "||",
+            "note": "または"
+          }
+        },
+        {
+          "say": "右は、左が false のときだけ調べます。",
+          "speech": "右は、左がフォールスのときだけ調べます。",
+          "part": {
+            "line": 4,
+            "text": "pages <= 100"
+          }
+        },
+        {
+          "say": "そのため、右の pages は数値に絞られています。",
+          "speech": "そのため、右のページズは数値に絞られています。",
+          "part": {
+            "line": 4,
+            "text": "pages <= 100",
+            "note": "数値だけ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-candidates",
+      "kind": "code",
+      "role": "apply",
+      "title": "未調査と140を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-or",
+          "quote": "x が偽値の場合にのみ評価されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or",
+          "quote": "論理和演算子 (||) （論理的選言）をオペランドの組み合わせに対して使用すると、オペランドのうち 1 つ以上が true である場合に true になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "厳密等価演算子 (===) は、2 つのオペランドが等しいかを検査し、論理値を返します。"
+        }
+      ],
+      "code": [
+        "// ページ数の未調査を型に含める",
+        "type PageCount = number | \"未調査\";",
+        "// 未調査か、100ページ以下かを順に調べる",
+        "function displayCandidate(pages: PageCount): boolean {",
+        "  return pages === \"未調査\" || pages <= 100;",
+        "}",
+        "console.log(displayCandidate(\"未調査\"), displayCandidate(140));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "displayCandidate(\"未調査\")",
+            "result": "true",
+            "note": "右は調べない"
+          },
+          {
+            "call": "displayCandidate(140)",
+            "result": "false",
+            "note": "右で比べる"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "未調査と 140 を、一回ずつ渡して呼び出します。",
+          "speech": "未調査と百四十を、一回ずつ渡して呼び出します。",
+          "type": [6],
+          "focus": [6]
+        },
+        {
+          "say": "未調査なら、左だけで true になります。",
+          "speech": "未調査なら、左だけでトゥルーになります。",
+          "part": {
+            "line": 6,
+            "text": "displayCandidate(\"未調査\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "140 は右で比べて、false になります。",
+          "speech": "百四十は右で比べて、フォールスになります。",
+          "part": {
+            "line": 6,
+            "text": "displayCandidate(140)"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c4edd98b9dd9cbdd9c14ff84bc578adcbd1db7498ce40e4458fdae967db839a7"
+  }
+}

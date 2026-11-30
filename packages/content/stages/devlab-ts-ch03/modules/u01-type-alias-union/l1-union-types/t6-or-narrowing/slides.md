@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-union, SRC-mdn-js-logical-or, SRC-typescriptlang-handbook-everyday-types-20261130, SRC-typescriptlang-handbook-basics-20261130, SRC-mdn-js-strict-equality]
 id: 1-1-6
 title: またはの右側で残った型を使う
 takeaway: "|| の右側は左側が false のときだけ調べるため、左側の比較で残った型を使えます。"
