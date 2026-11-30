@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-union, SRC-mdn-js-string-indexof-20261130, SRC-typescriptbook-statements-ternary-operator, SRC-typescriptbook-tsconfig-strictnullchecks, SRC-mdn-js-string-charat-20261130]
 id: 3-2-1
 title: 見つからないときは null を返す
 takeaway: "戻り値の型に | null を加えると、結果が無い場合を null で返せます。"
