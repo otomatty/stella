@@ -1,0 +1,291 @@
+{
+  "schema": 2,
+  "summary": [
+    "null かもしれないまま呼ぶと、エラーになります。",
+    "null が来ると、疑問符の所で止まります。",
+    "疑問符二つの記号で、未登録の札に替えます。"
+  ],
+  "brief": {
+    "goal": "shelfCode?.toUpperCase() ?? \"未登録\" と書き、文字列があるときだけ大文字にできる。",
+    "stuck": "string | null の値に toUpperCase を直接呼ぶとエラーになる。値があるときだけメソッドを呼ぶ書き方が分からない。",
+    "points": ["値の後ろに ?. を置くと、その値があるときだけメソッドを呼べます。"],
+    "leaveOut": [
+      "関数そのものへの ?.()",
+      "添字への ?.（次の動画 3-1-4）",
+      "入れ子のプロパティへの ?.",
+      "if での null の確認",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "direct-call",
+      "kind": "code",
+      "role": "example",
+      "title": "そのまま大文字にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-touppercase-20261130",
+          "quote": "呼び出す文字列の値を大文字に変換した新しい文字列です。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "With strictNullChecks on, when a value is null or undefined, you will need to test for those values before using methods or properties on that value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "'date' is possibly 'null'."
+        }
+      ],
+      "code": [
+        "// コードが未登録の棚も受け取る",
+        "function shelfLabel(shelfCode: string | null): string {",
+        "  // 管理コードを大文字にして札の文にする",
+        "  return `棚 ${shelfCode.toUpperCase()}`;",
+        "}",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// 'shelfCode' is possibly 'null'."
+      ],
+      "show": [0, 1, 4],
+      "beats": [
+        {
+          "say": "町の図書室で、棚の札に管理コードを印刷します。",
+          "type": [2, 3]
+        },
+        {
+          "say": "toUpperCase は、文字列を大文字にして返します。",
+          "speech": "トゥーアッパーケースは、文字列を大文字にして返します。",
+          "part": {
+            "line": 3,
+            "text": "toUpperCase()",
+            "note": "大文字にする"
+          }
+        },
+        {
+          "say": "shelfCode は、コードの文字列か null です。",
+          "speech": "シェルフコードは、コードの文字列かヌルです。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode: string | null"
+          }
+        },
+        {
+          "say": "null かもしれないまま呼ぶと、エラーになります。",
+          "speech": "ヌルかもしれないまま呼ぶと、エラーになります。",
+          "type": [6, 7],
+          "part": {
+            "line": 3,
+            "text": "shelfCode.toUpperCase()"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "shelfCode が null かもしれない、というエラーです。",
+          "speech": "シェルフコードがヌルかもしれない、というエラーです。",
+          "part": {
+            "line": 7,
+            "text": "possibly 'null'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "label-printer",
+      "kind": "motion",
+      "role": "explain",
+      "title": "値があるときだけ呼ぶ",
+      "motion": "local:shelf-code-printer",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-touppercase-20261130",
+          "quote": "呼び出す文字列の値を大文字に変換した新しい文字列です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚の札を印刷する機械に、コードを通します。"
+        },
+        {
+          "say": "e-2 が来ると、toUpperCase を呼びます。",
+          "speech": "イーハイフンツーが来ると、トゥーアッパーケースを呼びます。"
+        },
+        {
+          "say": "大文字の E-2 の札が出てきます。",
+          "speech": "大文字のイーハイフンツーの札が出てきます。"
+        },
+        {
+          "say": "null が来ると、疑問符の所で止まります。",
+          "speech": "ヌルが来ると、疑問符の所で止まります。"
+        },
+        {
+          "say": "toUpperCase は呼ばれず、undefined になります。",
+          "speech": "トゥーアッパーケースは呼ばれず、アンディファインドになります。"
+        },
+        {
+          "say": "疑問符二つの記号で、未登録の札に替えます。"
+        }
+      ]
+    },
+    {
+      "id": "optional-call",
+      "kind": "code",
+      "role": "syntax",
+      "title": "疑問符を付けて呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンは?.演算子を用いて書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-optional-chaining-20261130",
+          "quote": "この演算子を使用してアクセスするオブジェクトまたは呼び出される関数が undefined または null の場合、エラーが発生することなく、式が途中で終了し、undefined と評価されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// コードが未登録の棚も受け取る",
+        "function shelfLabel(shelfCode: string | null): string {",
+        "  // コードがあるときだけ大文字にする",
+        "  const code = shelfCode?.toUpperCase() ?? \"未登録\";",
+        "  return `棚 ${code}`;",
+        "}"
+      ],
+      "show": [0, 1, 5],
+      "beats": [
+        {
+          "say": "shelfCode の直後に、疑問符とドットを置きます。",
+          "speech": "シェルフコードの直後に、疑問符とドットを置きます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "?.",
+            "note": "値があれば"
+          }
+        },
+        {
+          "say": "その後ろに、toUpperCase の呼び出しを書きます。",
+          "speech": "その後ろに、トゥーアッパーケースの呼び出しを書きます。",
+          "part": {
+            "line": 3,
+            "text": "toUpperCase()"
+          }
+        },
+        {
+          "say": "null なら呼び出さずに、undefined になります。",
+          "speech": "ヌルなら呼び出さずに、アンディファインドになります。",
+          "part": {
+            "line": 3,
+            "text": "shelfCode?.toUpperCase()"
+          }
+        },
+        {
+          "say": "疑問符二つの右に、未登録という文字列を書きます。",
+          "part": {
+            "line": 3,
+            "text": "?? \"未登録\"",
+            "note": "無いとき"
+          }
+        },
+        {
+          "say": "code を、棚の札の文に入れます。",
+          "speech": "コードを、棚の札の文に入れます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "${code}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-shelves",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの棚で確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-touppercase-20261130",
+          "quote": "呼び出す文字列の値を大文字に変換した新しい文字列です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "// コードが未登録の棚も受け取る",
+        "function shelfLabel(shelfCode: string | null): string {",
+        "  // コードがあるときだけ大文字にする",
+        "  const code = shelfCode?.toUpperCase() ?? \"未登録\";",
+        "  return `棚 ${code}`;",
+        "}",
+        "console.log(shelfLabel(\"e-2\"), shelfLabel(null));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfLabel(\"e-2\")",
+            "result": "棚 E-2"
+          },
+          {
+            "call": "shelfLabel(null)",
+            "result": "棚 未登録"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "e-2 と null を、一回ずつ渡します。",
+          "speech": "イーハイフンツーとヌルを、一回ずつ渡します。",
+          "type": [6],
+          "focus": [6]
+        },
+        {
+          "say": "e-2 なら、棚 E-2 という文を返します。",
+          "speech": "イーハイフンツーなら、棚イーハイフンツーという文を返します。",
+          "part": {
+            "line": 6,
+            "text": "shelfLabel(\"e-2\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "null なら、棚 未登録という文を返します。",
+          "speech": "ヌルなら、棚、未登録という文を返します。",
+          "part": {
+            "line": 6,
+            "text": "shelfLabel(null)"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7dfe1aa05bbc3ebc13405a21d6ac712850674fa5429f986e1db497e6cd0edff6"
+  }
+}

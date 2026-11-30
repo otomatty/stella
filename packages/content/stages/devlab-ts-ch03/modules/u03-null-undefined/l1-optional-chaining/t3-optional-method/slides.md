@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-values-types-variables-undefined-vs-null]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-mdn-js-string-touppercase-20261130, SRC-typescriptlang-handbook-everyday-types-20261130, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-optional-chaining-20261130, SRC-typescriptbook-values-types-variables-string]
 id: 3-1-3
 title: 値があるときだけメソッドを呼ぶ
 takeaway: "値の後ろに ?. を置くと、その値があるときだけメソッドを呼べます。"
