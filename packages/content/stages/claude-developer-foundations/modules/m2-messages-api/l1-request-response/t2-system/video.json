@@ -1,645 +1,246 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "最初から効かせる役割や前提と利用者の発言を分け、system と messages のどちらに書くか説明できる。",
-    "stuck": "役割の指示を利用者の発言につなぎ、system も messages の中に置くと思ってしまう。",
+    "goal": "「書店のサポート担当として答える」という前提を system に置き、messages に書いた場合との違いを言える。",
+    "stuck": "チャットの画面と同じ感覚で、役割の指示を利用者の発言の先頭につないで送ってしまう。",
     "points": ["最初から効かせる役割や前提は、messages ではなく system に書きます。"],
     "leaveOut": [
-      "会話の履歴を毎回送る手順",
-      "出力の上限と応答の取り出し方",
-      "会話の途中で指示を足す方法とモデルごとの違い",
-      "指示文を工夫する技法",
+      "system に何を書くと効くか (プロンプトの単元)",
+      "会話の途中で足す system のメッセージ",
+      "プロンプトキャッシュ",
+      "max_tokens と出力の上限 (2-1-3)",
+      "応答の content の取り出し方 (2-1-4)",
+      "SDK の呼び出しの書き方",
       "課題の答えのコード"
     ]
   },
   "art": {
-    "help-agent": {
-      "prompt": "A support agent in a plain blue shirt wearing a headset and holding a small white identification badge, simple facial features. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
+    "customer": {
+      "prompt": "A friendly young adult customer, gender-neutral, with short dark hair and a plain blue shirt, shown from the waist up and facing the viewer. They hold a large smartphone upright in front of the chest, gripping only its bottom edge with both hands, so the hands and fingers cover only the lowest part of the phone and never overlap the screen. The screen faces the viewer. The phone has a near-black body and a completely blank pure white screen with no interface elements, and it is large, about as tall as the head and neck together. The phone is held below the chin so the whole face is visible, with a gentle smile. Nothing else in the picture. Drawn large and centered. No text, no letters, no digits, no logos.",
+      "aspect": "1:1"
     },
-    "connection-laptop": {
-      "prompt": "An open violet laptop with a completely blank dark screen and an unplugged blue network cable beside it. Objects only, no interface elements. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "role-card": {
-      "prompt": "A large white instruction card held by a blue clip, with a simple blue person pictogram and no other markings. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "festival-staff": {
-      "prompt": "An event reception attendant in a plain blue shirt holding a folded white leaflet and wearing a blank violet badge, simple facial features. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "visitor": {
-      "prompt": "A young adult with short dark hair and a plain violet sweater holding a small white admission ticket, with an empty speech bubble beside their face. Simple facial features. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "request-folder": {
-      "prompt": "An open light grey folder containing two separate white sheets with blue and violet tabs. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "travel-booklet": {
-      "prompt": "A white travel booklet with a simple blue suitcase pictogram beside a small violet suitcase. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "packing-bag": {
-      "prompt": "An open blue travel bag with a folded violet shirt and white walking shoes beside it. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
+    "robot": {
+      "prompt": "A friendly small robot clerk with a rounded light grey head and body, small violet accents on the ears, arms and chest, and a dark rounded face screen with two simple white eyes. Shown from the waist up and facing the viewer, both forearms reaching forward and down as if resting on a counter just below the bottom edge of the picture. No counter, no desk, no other objects. Drawn large and centered. No text, no letters, no digits, no logos.",
+      "aspect": "1:1"
     }
   },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "role",
-          "label": "社内の担当者",
-          "art": "help-agent",
-          "at": [1, 1]
-        },
-        {
-          "id": "issue",
-          "label": "接続の相談",
-          "art": "connection-laptop",
-          "at": [3, 1]
-        },
-        {
-          "id": "separate",
-          "label": "分けて書く",
-          "art": "request-folder",
-          "at": [5, 1]
-        },
-        {
-          "id": "system",
-          "label": "system",
-          "art": "role-card",
-          "at": [5, 2]
-        }
-      ]
-    },
-    "reception": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "staff",
-          "label": "催しの受付",
-          "art": "festival-staff",
-          "at": [1, 1]
-        },
-        {
-          "id": "visitor",
-          "label": "来場者の質問",
-          "art": "visitor",
-          "at": [3, 1]
-        },
-        {
-          "id": "role",
-          "label": "受付という役割",
-          "art": "role-card",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "meaning": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "system",
-          "label": "system",
-          "art": "role-card",
-          "at": [1, 1]
-        },
-        {
-          "id": "messages",
-          "label": "やり取り",
-          "art": "connection-laptop",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "request": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "system",
-          "label": "system",
-          "art": "help-agent",
-          "at": [1, 1]
-        },
-        {
-          "id": "messages",
-          "label": "やり取り",
-          "art": "connection-laptop",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "placement": {
-      "cols": 5,
-      "rows": 1,
-      "zones": [
-        {
-          "id": "request",
-          "label": "リクエスト",
-          "tone": "blue",
-          "cells": [1, 1, 5, 1]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "system",
-          "label": "system",
-          "art": "role-card",
-          "at": [1, 1]
-        },
-        {
-          "id": "messages",
-          "label": "やり取り",
-          "art": "connection-laptop",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "travel": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "booklet",
-          "label": "旅行のしおり",
-          "art": "travel-booklet",
-          "at": [1, 1]
-        },
-        {
-          "id": "rule",
-          "label": "初参加者向け",
-          "art": "role-card",
-          "at": [3, 1]
-        },
-        {
-          "id": "question",
-          "label": "持ち物を質問",
-          "art": "packing-bag",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "uses": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "help",
-          "label": "社内の相談",
-          "art": "help-agent",
-          "at": [1, 1]
-        },
-        {
-          "id": "travel",
-          "label": "旅行のしおり",
-          "art": "travel-booklet",
-          "at": [3, 1]
-        },
-        {
-          "id": "separate",
-          "label": "役割と発言",
-          "art": "request-folder",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "役割や前提は、リクエストの system に書く",
+    "system は、messages の配列の外にある項目",
+    "messages には、やり取りの発言だけを入れる"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "役割と発言の置き場所",
-      "board": "goal",
-      "beats": [
+      "id": "mixed",
+      "kind": "motion",
+      "motion": "local:mixed",
+      "title": "役割を発言に混ぜる",
+      "sources": [
         {
-          "say": "社内の相談に答える担当者として、話してほしいとします。",
-          "show": ["role"]
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
         },
         {
-          "say": "利用者が伝えたのは、接続できずに困っているという話です。",
-          "show": ["issue"]
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Hello, Claude\"},"
         },
         {
-          "say": "担当者という役割と、今回の相談を分けてみましょう。",
-          "show": ["separate"]
-        },
-        {
-          "say": "最初から効かせる役割や前提は、system に書きます。",
-          "speech": "最初から効かせる役割や前提は、システムに書きます。",
-          "show": ["system"],
-          "pulse": ["system"]
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
         }
-      ]
-    },
-    {
-      "id": "reception",
-      "kind": "board",
-      "role": "example",
-      "title": "受付の役割と来場者の質問",
-      "board": "reception",
-      "beats": [
-        {
-          "say": "催しの受付を任された人を、思い浮かべてください。",
-          "show": ["staff"]
-        },
-        {
-          "say": "この人には、来場者を案内する役割があります。",
-          "show": ["role"]
-        },
-        {
-          "say": "来場者が尋ねたのは、会場までの行き方です。",
-          "show": ["visitor"]
-        },
-        {
-          "say": "質問の中に、受付の役割まで毎回つなぐと読みにくくなります。",
-          "pulse": ["visitor"],
-          "tag": {
-            "visitor": "役割も混在"
-          }
-        },
-        {
-          "say": "担当の役割と、来場者が聞いたことを分けましょう。",
-          "untag": ["visitor"],
-          "pulse": ["role", "visitor"]
-        }
-      ]
-    },
-    {
-      "id": "meaning",
-      "kind": "board",
-      "role": "syntax",
-      "title": "前提を渡す項目",
-      "board": "meaning",
-      "beats": [
-        {
-          "say": "ここでいう前提は、最初から効かせたい役割や目的です。",
-          "term": {
-            "text": "前提",
-            "ruby": "ぜんてい",
-            "note": "最初から効かせる役割や目的"
-          }
-        },
-        {
-          "say": "この例では、社内の相談に答える担当者という役割を渡します。",
-          "show": ["system"],
-          "tag": {
-            "system": "社内の担当者"
-          }
-        },
-        {
-          "say": "その前提を書く項目が、system です。",
-          "speech": "その前提を書く項目が、システムです。",
-          "term": {
-            "text": "system",
-            "note": "役割や前提を書く項目"
-          }
-        },
-        {
-          "say": "ここに、最初の役割をまとめて書きます。",
-          "pulse": ["system"]
-        },
-        {
-          "say": "利用者の相談とは、書く場所を分けるのが要点です。",
-          "show": ["messages"],
-          "tag": {
-            "messages": "今回の相談"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "request-shape",
-      "kind": "code",
-      "role": "syntax",
-      "title": "messagesの外側に置く",
-      "code": [
-        "// 役割と発言をまとめる",
-        "const request = {",
-        "  // 最初から効かせる役割",
-        "  system: \"あなたは社内ヘルプデスクの担当者です\",",
-        "  // 利用者とのやり取り",
-        "  messages: [",
-        "    // 利用者が困っていること",
-        "    { role: \"user\", content: \"VPN につながりません\" },",
-        "  // 発言の配列を閉じる",
-        "  ],",
-        "// リクエストを閉じる",
-        "};"
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "request"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "教材のリクエストでは、二つの項目を並べます。",
-          "focus": [3, 5],
-          "figure": {
-            "show": ["system", "messages"]
-          }
+          "say": "注文サポートでは、Claude に書店のサポート担当として答えてほしいです。",
+          "speech": "注文サポートでは、クロードに書店のサポート担当として答えてほしいです。"
         },
         {
-          "say": "前提を書く system は、一番上の階層の項目です。",
-          "speech": "前提を書くシステムは、一番上の階層の項目です。",
-          "part": {
-            "line": 3,
-            "text": "system",
-            "note": "役割や前提"
-          },
-          "figure": {
-            "pulse": ["system"]
-          }
+          "say": "そこで、利用者の発言の先頭に、その役割をつないで送りました。"
         },
         {
-          "say": "やり取りは、messages という項目にまとめます。",
-          "speech": "やり取りは、メッセージズという項目にまとめます。",
-          "term": {
-            "text": "messages",
-            "note": "利用者とClaudeのやり取り"
-          },
-          "part": {
-            "line": 5,
-            "text": "messages"
-          }
+          "say": "利用者が書いていない文が、利用者の発言に混ざっています。"
         },
         {
-          "say": "この配列に入っているのは、利用者の発言です。",
-          "part": {
-            "line": 7,
-            "text": "\"VPN につながりません\"",
-            "note": "利用者の発言"
-          },
-          "figure": {
-            "pulse": ["messages"]
-          }
-        },
-        {
-          "say": "system が配列の外にあることを確かめましょう。",
-          "speech": "システムが配列の外にあることを確かめましょう。",
-          "focus": [3, 5, 9],
-          "figure": {
-            "pulse": ["system", "messages"]
-          },
+          "say": "役割の指示は、利用者の発言とは別の場所に書けます。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "write-support",
-      "kind": "code",
-      "role": "apply",
-      "title": "役割と相談を別々に書く",
-      "code": [
-        "// 役割と発言をまとめる",
-        "const request = {",
-        "  // 最初から効かせる役割",
-        "  system: \"あなたは社内ヘルプデスクの担当者です\",",
-        "  // 利用者とのやり取り",
-        "  messages: [",
-        "    // 利用者が困っていること",
-        "    { role: \"user\", content: \"VPN につながりません\" },",
-        "  // 発言の配列を閉じる",
-        "  ],",
-        "// リクエストを閉じる",
-        "};"
+      "id": "system-field",
+      "kind": "motion",
+      "motion": "local:system-field",
+      "title": "役割は system に書く",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Describe the format in the system prompt, which is the request’s system field"
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Setting a role in the system prompt focuses Claude’s behavior and tone for your use case."
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "system=\"You are a helpful coding assistant specializing in Python.\","
+        }
       ],
-      "show": [0, 1, 10, 11],
-      "panel": {
-        "kind": "figure",
-        "board": "request"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "まず、社内ヘルプデスクの担当者という役割を書きます。",
-          "type": [2, 3],
-          "figure": {
-            "show": ["system"]
-          }
+          "say": "リクエストには、messages のほかに system という項目があります。",
+          "speech": "リクエストには、メッセージズのほかにシステムという項目があります。"
         },
         {
-          "say": "これは、最初から効かせたい前提です。",
-          "part": {
-            "line": 3,
-            "text": "あなたは社内ヘルプデスクの担当者です"
-          },
-          "figure": {
-            "tag": {
-              "system": "最初の前提"
-            }
-          }
+          "say": "system には、Claude に渡す役割や前提を書きます。",
+          "speech": "システムには、クロードに渡す役割や前提を書きます。"
         },
         {
-          "say": "続いて、利用者とのやり取りを書く配列を用意しましょう。",
-          "type": [4, 5, 8, 9],
-          "figure": {
-            "show": ["messages"]
-          }
+          "say": "書店のサポート担当という役割を、system に入れます。",
+          "speech": "書店のサポート担当という役割を、システムに入れます。"
         },
         {
-          "say": "その中に、接続できないという利用者の発言を入れます。",
-          "type": [6, 7],
-          "figure": {
-            "pulse": ["messages"]
-          }
+          "say": "messages には、利用者が書いた発言だけを入れます。",
+          "speech": "メッセージズには、利用者が書いた発言だけを入れます。"
         },
         {
-          "say": "役割の指示と今回の相談が、別々の項目に収まった形です。",
-          "focus": [3, 7],
-          "figure": {
-            "tag": {
-              "messages": "今回の相談"
-            },
-            "pulse": ["system", "messages"]
-          },
+          "say": "Claude は、その役割で、発言に答えます。",
+          "speech": "クロードは、その役割で、発言に答えます。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "check-placement",
-      "kind": "board",
-      "role": "apply",
-      "title": "二つの項目を見直す",
-      "board": "placement",
+      "id": "code",
+      "kind": "motion",
+      "motion": "local:code",
+      "title": "messages の外に置く",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "system=\"You are a helpful coding assistant specializing in Python.\","
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"How do I sort a list of dictionaries by key?\"}"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Describe the format in the system prompt, which is the request’s system field"
+        }
+      ],
       "beats": [
         {
-          "say": "リクエスト全体を、図でも確かめてみましょう。",
-          "show": ["request", "system", "messages"]
+          "say": "コードでは、system と messages を同じ高さに並べます。",
+          "speech": "コードでは、システムとメッセージズを同じ高さに並べます。"
         },
         {
-          "say": "system には、役割や前提を書きます。",
-          "speech": "システムには、役割や前提を書きます。",
-          "pulse": ["system"]
+          "say": "system は、messages の配列の外にある項目です。",
+          "speech": "システムは、メッセージズの配列の外にある項目です。"
         },
         {
-          "say": "messages は、利用者と Claude のやり取りです。",
-          "speech": "メッセージズは、利用者とクロードのやり取りです。",
-          "pulse": ["messages"]
+          "say": "中身は、役割を書いた 1 つの文字列です。"
         },
         {
-          "say": "最初の役割の指示を、毎回の発言につながずに済みます。",
-          "pulse": ["system", "messages"],
-          "mark": [
-            {
-              "on": "system",
-              "kind": "check"
-            },
-            {
-              "on": "messages",
-              "kind": "check"
-            }
-          ]
+          "say": "messages の中は、利用者の発言だけになりました。",
+          "speech": "メッセージズの中は、利用者の発言だけになりました。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "travel-quiz",
-      "kind": "board",
+      "id": "every-turn",
+      "kind": "motion",
+      "motion": "local:every-turn",
+      "title": "毎回同じ system を送る",
+      "role": "note",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
+        }
+      ],
+      "beats": [
+        {
+          "say": "会話が続くと、messages の発言は、送るたびに増えていきます。",
+          "speech": "会話が続くと、メッセージズの発言は、送るたびに増えていきます。"
+        },
+        {
+          "say": "system は、毎回のリクエストで同じ中身を送ります。",
+          "speech": "システムは、毎回のリクエストで同じ中身を送ります。"
+        },
+        {
+          "say": "役割は、最初の発言から効かせたい指示だからです。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "役割をどこに書くか",
       "role": "quiz",
-      "title": "しおりの前提はどこに書く",
-      "board": "travel",
-      "think": 8,
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Setting a role in the system prompt focuses Claude’s behavior and tone for your use case."
+        }
+      ],
       "beats": [
         {
-          "say": "旅行のしおりを作る、別の例で考えましょう。",
-          "show": ["booklet"]
+          "say": "注文サポートの開発で、役割を利用者の発言の先頭につないでいました。"
         },
         {
-          "say": "最初から、初参加者向けに説明する役割を持たせたい場面です。",
-          "show": ["rule"]
-        },
-        {
-          "say": "利用者は、当日の持ち物を教えてほしいと頼みました。",
-          "show": ["question"]
-        },
-        {
-          "say": "この役割は、system と messages のどちらに書きますか。",
-          "speech": "この役割は、システムとメッセージズのどちらに書きますか。",
-          "pulse": ["rule"],
-          "mark": [
-            {
-              "on": "rule",
-              "kind": "question"
-            }
-          ]
-        },
-        {
-          "say": "持ち物を尋ねた発言の置き場所も、考えてください。",
-          "pulse": ["question"],
-          "mark": [
-            {
-              "on": "question",
-              "kind": "question"
-            }
-          ]
+          "say": "この役割の書き方を、どう直すのが最も適切でしょうか。"
         }
       ]
     },
     {
-      "id": "travel-answer",
-      "kind": "board",
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "system に書く",
       "role": "answer",
-      "title": "役割と質問の答え合わせ",
-      "board": "travel",
-      "beats": [
+      "sources": [
         {
-          "say": "初参加者向けに説明する役割は、system に書きます。",
-          "speech": "初参加者向けに説明する役割は、システムに書きます。",
-          "tag": {
-            "rule": "system"
-          },
-          "mark": [
-            {
-              "on": "rule",
-              "kind": "check"
-            }
-          ],
-          "pulse": ["rule"]
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
         },
         {
-          "say": "持ち物を尋ねた発言は、messages の中です。",
-          "speech": "持ち物を尋ねた発言は、メッセージズの中です。",
-          "tag": {
-            "question": "messages"
-          },
-          "mark": [
-            {
-              "on": "question",
-              "kind": "check"
-            }
-          ],
-          "pulse": ["question"],
-          "pause": 1
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Hello, Claude\"},"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
         }
-      ]
-    },
-    {
-      "id": "travel-reason",
-      "kind": "board",
-      "role": "explain",
-      "title": "内容で置き場所を判断する",
-      "board": "travel",
+      ],
       "beats": [
         {
-          "say": "初参加者向けという役割は、説明するときの前提です。",
-          "pulse": ["rule"]
+          "say": "答えは B です。",
+          "speech": "答えはビーです。"
         },
         {
-          "say": "最初から効かせるので、system に書きます。",
-          "speech": "最初から効かせるので、システムに書きます。",
-          "tag": {
-            "rule": "最初の前提"
-          }
+          "say": "最初から効かせる役割は、system に書きます。",
+          "speech": "最初から効かせる役割は、システムに書きます。"
         },
         {
-          "say": "持ち物を教えてほしいという言葉は、今回の発言でした。",
-          "pulse": ["question"]
+          "say": "A では、利用者が書いていない文が、毎回の発言に混ざります。",
+          "speech": "エーでは、利用者が書いていない文が、毎回の発言に混ざります。"
         },
         {
-          "say": "その発言は、やり取りを並べる messages に入れます。",
-          "speech": "その発言は、やり取りを並べるメッセージズに入れます。",
-          "tag": {
-            "question": "今回の発言"
-          }
-        },
-        {
-          "say": "同じ旅行の話でも、前提か発言かで置き場所が違うのです。",
-          "pulse": ["rule", "question"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "kind": "board",
-      "role": "usage",
-      "title": "役割を決めて相談を受ける",
-      "board": "uses",
-      "beats": [
-        {
-          "say": "社内の相談では、担当者として答える役割を決めます。",
-          "show": ["help"]
-        },
-        {
-          "say": "旅行のしおりなら、初参加者に説明する役割です。",
-          "show": ["travel"]
-        },
-        {
-          "say": "その役割と、利用者がいま尋ねたことを分けて書きましょう。",
-          "show": ["separate"]
-        },
-        {
-          "say": "最初から効かせる役割や前提は、system に書きます。",
-          "speech": "最初から効かせる役割や前提は、システムに書きます。",
-          "pulse": ["separate"],
-          "tag": {
-            "separate": "前提を分ける"
-          },
+          "say": "assistant は Claude の発言を入れる場所なので、C も違います。",
+          "speech": "アシスタントはクロードの発言を入れる場所なので、シーも違います。",
           "pause": 1
         }
       ]
@@ -647,6 +248,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "954f46d8b39562a1d5b48973c28571351cdab2021aa65ae908274ac8b0116b98"
+    "sayHash": "e83935f3f2e602c7890b35638a81362fa9e404c339c38d0c44ba19f754a92b5e"
   }
 }
