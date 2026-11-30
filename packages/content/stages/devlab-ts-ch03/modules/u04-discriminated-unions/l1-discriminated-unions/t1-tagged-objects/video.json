@@ -1,0 +1,284 @@
+{
+  "schema": 2,
+  "summary": [
+    "種類を表す kind を、どの形にも付けます。",
+    "形ごとの型を、縦棒でつなぎます。",
+    "片方の形にしか無い項目は、そのままでは読めません。"
+  ],
+  "brief": {
+    "goal": "{ kind: \"book\"; pages: number } | { kind: \"dvd\"; minutes: number } と書き、種類を確かめる前に pages を読むとエラーになることを説明できる。",
+    "stuck": "本とDVDで記録する項目が違うとき、一つの型でどう書くか分からない。どちらの形でも同じ項目を読めると思ってしまう。",
+    "points": ["種類を表すリテラル型のプロパティを付け、形ごとに | でつなぎます。"],
+    "leaveOut": [
+      "kind を比べた型の絞り込み（次の動画 4-1-2）",
+      "switch",
+      "判別用の値に数値・true・false・null を使う書き方",
+      "in 演算子による絞り込み",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "record-cards",
+      "kind": "motion",
+      "role": "example",
+      "title": "本とDVDの記録",
+      "motion": "local:library-record-cards",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室では、本とDVDを貸し出します。"
+        },
+        {
+          "say": "本の記録には、ページ数を書きます。"
+        },
+        {
+          "say": "DVDの記録には、再生時間を書きます。"
+        },
+        {
+          "say": "どちらの記録にも、種類を表す kind を付けます。",
+          "speech": "どちらの記録にも、種類を表すカインドを付けます。"
+        },
+        {
+          "say": "残りの項目は、種類ごとに違います。"
+        },
+        {
+          "say": "二つの形を縦棒でつなぎ、一つの型にします。"
+        }
+      ]
+    },
+    {
+      "id": "union-of-shapes",
+      "kind": "code",
+      "role": "syntax",
+      "title": "形を縦棒でつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "|は型のリストの冒頭に置くこともできます。型ごとに改行するときに、列が揃うので便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "TypeScriptの判別可能なユニオン型は、ユニオンに属する各オブジェクトの型を区別するための「しるし」がついた特別なユニオン型です。"
+        }
+      ],
+      "code": [
+        "// 本はページ数、DVDは再生時間を持つ",
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "// 本の記録と、DVDの記録を作る",
+        "const bookItem: LibraryItem = { kind: \"book\", pages: 96 };",
+        "const dvdItem: LibraryItem = { kind: \"dvd\", minutes: 40 };",
+        "console.log(bookItem.kind, dvdItem.kind);"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "bookItem.kind",
+            "result": "\"book\""
+          },
+          {
+            "call": "dvdItem.kind",
+            "result": "\"dvd\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "二つの形に、LibraryItem という名前を付けます。",
+          "speech": "二つの形に、ライブラリーアイテムという名前を付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "LibraryItem"
+          }
+        },
+        {
+          "say": "一つ目は、本の形です。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "{ kind: \"book\"; pages: number }"
+          }
+        },
+        {
+          "say": "kind の型は、book だけを代入できるリテラル型です。",
+          "speech": "カインドの型は、ブックだけを代入できるリテラル型です。",
+          "part": {
+            "line": 2,
+            "text": "\"book\"",
+            "note": "リテラル型"
+          }
+        },
+        {
+          "say": "二つ目は、DVDの形です。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "{ kind: \"dvd\"; minutes: number }"
+          }
+        },
+        {
+          "say": "行の頭の縦棒で、二つの形をつなぎます。",
+          "part": {
+            "line": 3,
+            "text": "|",
+            "note": "いずれか"
+          }
+        },
+        {
+          "say": "形ごとに改行すると、縦棒の列がそろいます。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "kind の値で形を見分けるユニオン型を、判別可能なユニオン型と呼びます。",
+          "speech": "カインドの値で形を見分けるユニオンがたを、判別可能なユニオンがたと呼びます。",
+          "term": {
+            "text": "判別可能なユニオン型",
+            "ruby": "はんべつかのうなユニオンがた",
+            "note": "種類で形を見分ける"
+          }
+        },
+        {
+          "say": "本の記録は、kind を book にして、pages を書きます。",
+          "speech": "本の記録は、カインドをブックにして、ページズを書きます。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "{ kind: \"book\", pages: 96 }"
+          }
+        },
+        {
+          "say": "DVDの記録は、kind を dvd にして、minutes を書きます。",
+          "speech": "ディーブイディーの記録は、カインドをディーブイディーにして、ミニッツを書きます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "{ kind: \"dvd\", minutes: 40 }"
+          }
+        },
+        {
+          "say": "どちらの記録からも、kind を読めます。",
+          "speech": "どちらの記録からも、カインドを読めます。",
+          "type": [7],
+          "focus": [7],
+          "row": [0, 1]
+        }
+      ]
+    },
+    {
+      "id": "read-pages-error",
+      "kind": "code",
+      "role": "note",
+      "title": "確かめる前は読めない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "ユニオン型で変数の型注釈を書いた時に、片方の型でしか定義されていないメソッドやプロパティにアクセスをすると型エラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "Property 'progress' does not exist on type 'UploadStatus'. Property 'progress' does not exist on type 'Success'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "これは、if分岐内でも、statusがSuccessやFailureかもしれないとコンパイラーが考えるためです。"
+        }
+      ],
+      "code": [
+        "// 本はページ数、DVDは再生時間を持つ",
+        "type LibraryItem =",
+        "  | { kind: \"book\"; pages: number }",
+        "  | { kind: \"dvd\"; minutes: number };",
+        "// 本かDVDか分からない記録から、ページ数を読む",
+        "function readPages(item: LibraryItem): number {",
+        "  return item.pages;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Property 'pages' does not exist on type 'LibraryItem'.",
+        "//   Property 'pages' does not exist on type",
+        "//   '{ kind: \"dvd\"; minutes: number; }'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "本かDVDか分からない記録から、ページ数を読みます。",
+          "type": [4, 5, 7],
+          "part": {
+            "line": 5,
+            "text": "item: LibraryItem"
+          }
+        },
+        {
+          "say": "item.pages を返すと、エラーになります。",
+          "speech": "アイテムのページズを返すと、エラーになります。",
+          "type": [6, 9, 10, 11, 12],
+          "part": {
+            "line": 6,
+            "text": "item.pages"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "LibraryItem には pages が無い、というエラーです。",
+          "speech": "ライブラリーアイテムにはページズが無い、というエラーです。",
+          "part": {
+            "line": 10,
+            "text": "'LibraryItem'"
+          }
+        },
+        {
+          "say": "DVDの形には、pages がありません。",
+          "speech": "ディーブイディーの形には、ページズがありません。",
+          "part": {
+            "line": 12,
+            "text": "'{ kind: \"dvd\"; minutes: number; }'",
+            "note": "DVDの形"
+          }
+        },
+        {
+          "say": "item には、DVDの記録も来るかもしれません。",
+          "speech": "アイテムには、ディーブイディーの記録も来るかもしれません。",
+          "part": {
+            "line": 3,
+            "text": "{ kind: \"dvd\"; minutes: number }"
+          }
+        },
+        {
+          "say": "片方の形にしか無い項目は、そのままでは読めません。",
+          "focus": [2, 3]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "291fe612280b0bfe1256ac66f01efe375ea9ecc20cebf4799f42fdda2630a872"
+  }
+}
