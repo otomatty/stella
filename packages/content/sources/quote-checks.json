@@ -1042,14 +1042,6 @@
       "result": "found"
     },
     {
-      "ref": "SRC-typescriptbook-values-types-variables-string",
-      "url": "https://typescriptbook.jp/reference/values-types-variables/string",
-      "quoteHash": "9a8233016ffa930c435f42c4f351a28e25c4abf0331085b56f891d97328f3fcc",
-      "checkedAt": "2026-11-30T07:11:35.083Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
       "ref": "SRC-claude-docs-prompting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "quoteHash": "cc9426105d7d9f4402db998efdeb2536b9474d2db956e37820bc5c4bd570ede5",
@@ -1110,6 +1102,46 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "e729643a52c7db485627524eff34a67d9f28707af333a79fb399dfecb76428c9",
       "checkedAt": "2026-11-30T06:25:35.545Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "5c37ace577646e2f2a41973084590713225391e4e64a0198b0742db65df808af",
+      "checkedAt": "2026-11-30T08:12:37.745Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "b8ed26e0d0218821322092811d8b20ed628a9049024304e06d1320e83fe6953f",
+      "checkedAt": "2026-11-30T08:12:37.745Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "4da31b512000ceadc5ab15533d17973fe619980d32ebae686ed49c5c8198808e",
+      "checkedAt": "2026-11-30T08:12:37.745Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "dd3a16c724efcf1ef2ba56556ac7f5513e106ce56f431722afa1e6614613872b",
+      "checkedAt": "2026-11-30T08:12:37.746Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-string",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/string",
+      "quoteHash": "9a8233016ffa930c435f42c4f351a28e25c4abf0331085b56f891d97328f3fcc",
+      "checkedAt": "2026-11-30T08:12:37.883Z",
       "method": "browser",
       "result": "found"
     }
@@ -1939,6 +1971,33 @@
       "scene": "answer",
       "contentHash": "d0ce805c1e90ccf08575213ba0b88769b292e9d25334192d53dd546958f6005a",
       "checkedAt": "2026-11-30T06:26:20.794Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t5-first-char/video.json",
+      "scene": "index",
+      "contentHash": "06e4a9c437bdf655e27c4f6cf370d51867519dd2271f49fe76d571c333d82d6b",
+      "checkedAt": "2026-11-30T08:12:37.988Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t5-first-char/video.json",
+      "scene": "write",
+      "contentHash": "9e1c2e22d60e73844c425d43c08508a9ab6b2be5f106421c0c869beb7e4ba9c1",
+      "checkedAt": "2026-11-30T08:18:42.781Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t5-first-char/video.json",
+      "scene": "pick",
+      "contentHash": "603c054093262a5af81580f2f307fed5f914e9e8c24c6fe69529648d8bc025c2",
+      "checkedAt": "2026-11-30T08:18:50.914Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
