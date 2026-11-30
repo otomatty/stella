@@ -1,0 +1,315 @@
+{
+  "schema": 2,
+  "summary": [
+    "Titled だけでは、shelf を読めません。",
+    "アンパサンドで型をつなぐと、両方を満たす型になります。",
+    "title と shelf の両方を読めます。"
+  ],
+  "brief": {
+    "goal": "引数に Titled & Shelved と書き、title と shelf の両方を読める。",
+    "stuck": "題名の型だけを書いた引数から棚の記号を読もうとするとエラーになる。二つの型の情報を両方持つ引数をどう書けばよいか分からない。",
+    "points": ["引数の型を Titled & Shelved にすると、title と shelf の両方を読めます。"],
+    "leaveOut": [
+      "合わせた型の値を作って返す（6-1-2）",
+      "スプレッドでプロパティを足す（6-1-3）",
+      "3 つ以上の型の交差",
+      "プリミティブ型の交差と never",
+      "交差した型に名前を付ける",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "title-only",
+      "kind": "code",
+      "role": "example",
+      "title": "題名の型だけで受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'width' does not exist on type 'object'."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名しか持たない引数から棚を読む",
+        "function bookLocation(book: Titled): string {",
+        "  return book.title + \" / \" + book.shelf;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Property 'shelf' does not exist on type 'Titled'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "町の図書室で、本の題名と棚の記号を案内します。",
+          "focus": [1, 3]
+        },
+        {
+          "say": "Titled は、題名の title を持つ型です。",
+          "speech": "タイトルドは、題名のタイトルを持つ型です。",
+          "part": {
+            "line": 1,
+            "text": "title: string"
+          }
+        },
+        {
+          "say": "Shelved は、棚の記号の shelf を持つ型です。",
+          "speech": "シェルブドは、棚の記号のシェルフを持つ型です。",
+          "part": {
+            "line": 3,
+            "text": "shelf: string"
+          }
+        },
+        {
+          "say": "bookLocation で、題名と棚を一行の案内にします。",
+          "speech": "ブックロケーションで、題名と棚を一行の案内にします。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 6,
+            "text": "book.title + \" / \" + book.shelf"
+          }
+        },
+        {
+          "say": "引数 book の型は、Titled だけです。",
+          "speech": "引数ブックの型は、タイトルドだけです。",
+          "part": {
+            "line": 5,
+            "text": "book: Titled"
+          }
+        },
+        {
+          "say": "book.shelf を読む所で、エラーになります。",
+          "speech": "ブックドットシェルフを読む所で、エラーになります。",
+          "type": [9, 10],
+          "part": {
+            "line": 6,
+            "text": "book.shelf"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "Titled には shelf が無い、というエラーです。",
+          "speech": "タイトルドにはシェルフが無い、というエラーです。",
+          "part": {
+            "line": 10,
+            "text": "does not exist",
+            "note": "無い"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guide-reader",
+      "kind": "motion",
+      "role": "explain",
+      "title": "両方の窓で読む",
+      "motion": "local:book-guide-reader",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "考え方はユニオン型と相対するものです。ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の案内機は、受け取った本から案内票を作ります。"
+        },
+        {
+          "say": "引数の型が Titled のままでは、shelf を読めません。",
+          "speech": "引数の型がタイトルドのままでは、シェルフを読めません。"
+        },
+        {
+          "say": "Titled に、アンパサンドで Shelved をつなぎます。",
+          "speech": "タイトルドに、アンパサンドでシェルブドをつなぎます。"
+        },
+        {
+          "say": "すると、shelf の窓も開きます。",
+          "speech": "すると、シェルフの窓も開きます。"
+        },
+        {
+          "say": "本を入れると、題名と棚の記号を両方読みます。"
+        },
+        {
+          "say": "二つを並べた案内票が出ます。"
+        },
+        {
+          "say": "どちらの型の条件も満たすので、両方を読めます。"
+        }
+      ]
+    },
+    {
+      "id": "intersection-syntax",
+      "kind": "code",
+      "role": "syntax",
+      "title": "アンパサンドで型をつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "考え方はユニオン型と相対するものです。ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名と棚の両方を使って案内する",
+        "function bookLocation(book: Titled & Shelved): string {",
+        "  return book.title + \" / \" + book.shelf;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "引数の型に、アンパサンドと Shelved を書き足します。",
+          "speech": "引数の型に、アンパサンドとシェルブドを書き足します。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "Titled & Shelved"
+          }
+        },
+        {
+          "say": "アンパサンドでつなぐと、両方を満たす型になります。",
+          "part": {
+            "line": 5,
+            "text": "&",
+            "note": "どれも満たす"
+          }
+        },
+        {
+          "say": "どの型も満たす型を、インターセクション型と呼びます。",
+          "speech": "どの型も満たす型を、インターセクションがたと呼びます。",
+          "term": {
+            "text": "インターセクション型",
+            "ruby": "インターセクションがた",
+            "note": "どの型も満たす型"
+          }
+        },
+        {
+          "say": "book から、title を読めます。",
+          "speech": "ブックから、タイトルを読めます。",
+          "part": {
+            "line": 6,
+            "text": "book.title"
+          }
+        },
+        {
+          "say": "shelf も、エラーにならずに読めます。",
+          "speech": "シェルフも、エラーにならずに読めます。",
+          "part": {
+            "line": 6,
+            "text": "book.shelf"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-book",
+      "kind": "code",
+      "role": "apply",
+      "title": "両方を持つ本を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "言い換えるとオブジェクトの定義を合成させることを指します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名と棚の両方を使って案内する",
+        "function bookLocation(book: Titled & Shelved): string {",
+        "  return book.title + \" / \" + book.shelf;",
+        "}",
+        "// 両方を持つ本を渡す",
+        "const seaBook = { title: \"海の図鑑\", shelf: \"A-3\" };",
+        "console.log(bookLocation(seaBook));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "bookLocation(seaBook)",
+            "result": "海の図鑑 / A-3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "seaBook に、題名と棚の記号を書きます。",
+          "speech": "シーブックに、題名と棚の記号を書きます。",
+          "type": [8, 9],
+          "part": {
+            "line": 9,
+            "text": "{ title: \"海の図鑑\", shelf: \"A-3\" }"
+          }
+        },
+        {
+          "say": "seaBook を、bookLocation に渡します。",
+          "speech": "シーブックを、ブックロケーションに渡します。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "bookLocation(seaBook)"
+          }
+        },
+        {
+          "say": "題名と棚の記号を並べた案内が返ります。",
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ec05dccbc00d1c689245b156b020f2e46b4bfa881831b2ed8adcdbae75cefedd"
+  }
+}

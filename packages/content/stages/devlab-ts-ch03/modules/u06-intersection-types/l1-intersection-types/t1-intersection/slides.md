@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-intersection]
+sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-object-object-literal]
 id: 6-1-1
 title: & で 2 つの型を合わせる
 takeaway: "Titled & Shelved は両方の型を満たすので、title と shelf を読めます。"

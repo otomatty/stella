@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "summary": [
+    "戻り値の型が両方を求めるので、shelf が無いとエラーです。",
+    "返すオブジェクトに、title と shelf をそろえます。",
+    "引数と同じ名前なら、名前だけを書けます。"
+  ],
+  "brief": {
+    "goal": "戻り値を Titled & Shelved にし、両方のプロパティを持つ { title, shelf } を返せる。",
+    "stuck": "戻り値の型にインターセクション型を書いたとき、返すオブジェクトに何をそろえればよいか分からない。片方を入れ忘れるとなぜエラーになるのか分からない。",
+    "points": ["戻り値が Titled & Shelved なら、title と shelf をそろえたオブジェクトを返します。"],
+    "leaveOut": [
+      "スプレッドで元の値を写す（6-1-3）",
+      "3 つ以上の型の交差",
+      "余分なプロパティの検査",
+      "交差した型に名前を付ける",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "missing-shelf",
+      "kind": "code",
+      "role": "example",
+      "title": "棚を入れ忘れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Type 'UserId' is not assignable to type 'ProductId'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名と棚から案内用の本を作る",
+        "function catalogBook(title: string, shelf: string): Titled & Shelved {",
+        "  return { title };",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Type '{ title: string; }' is not assignable",
+        "// to type 'Titled & Shelved'.",
+        "// Property 'shelf' is missing in type '{ title: string; }'",
+        "// but required in type 'Shelved'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "受付で入力した題名と棚の記号から、本の記録を作ります。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "title: string, shelf: string"
+          }
+        },
+        {
+          "say": "戻り値の型は、Titled と Shelved をつないだ型です。",
+          "speech": "戻り値の型は、タイトルドとシェルブドをつないだ型です。",
+          "part": {
+            "line": 5,
+            "text": "Titled & Shelved"
+          }
+        },
+        {
+          "say": "返すオブジェクトに、shelf を入れ忘れました。",
+          "speech": "返すオブジェクトに、シェルフを入れ忘れました。",
+          "part": {
+            "line": 6,
+            "text": "{ title }"
+          }
+        },
+        {
+          "say": "return の行で、エラーになります。",
+          "speech": "リターンの行で、エラーになります。",
+          "type": [9, 10, 11, 12, 13],
+          "focus": [6, 9],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "Shelved に必要な shelf が無い、というエラーです。",
+          "speech": "シェルブドに必要なシェルフが無い、というエラーです。",
+          "part": {
+            "line": 12,
+            "text": "'shelf' is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "record-maker",
+      "kind": "motion",
+      "role": "explain",
+      "title": "両方の窓を埋めて返す",
+      "motion": "local:book-record-maker",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "考え方はユニオン型と相対するものです。ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "登録機は、題名と棚の記号から本の記録を作ります。"
+        },
+        {
+          "say": "戻り値の型には、title と shelf の窓があります。",
+          "speech": "戻り値の型には、タイトルとシェルフの窓があります。"
+        },
+        {
+          "say": "題名の札だけを入れると、title の窓が埋まります。",
+          "speech": "題名の札だけを入れると、タイトルの窓が埋まります。"
+        },
+        {
+          "say": "shelf の窓が空いているので、まだ返せません。",
+          "speech": "シェルフの窓が空いているので、まだ返せません。"
+        },
+        {
+          "say": "棚の札も入れると、両方の窓がそろいます。"
+        },
+        {
+          "say": "二つの札が付いた本が出てきます。"
+        },
+        {
+          "say": "返す値にも、両方のプロパティが要ります。"
+        }
+      ]
+    },
+    {
+      "id": "return-both",
+      "kind": "code",
+      "role": "syntax",
+      "title": "両方をそろえて返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "考え方はユニオン型と相対するものです。ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名と棚から案内用の本を作る",
+        "function catalogBook(title: string, shelf: string): Titled & Shelved {",
+        "  // 両方のプロパティをそろえて返す",
+        "  return { title, shelf };",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 8],
+      "beats": [
+        {
+          "say": "return の行に、shelf を書き足します。",
+          "speech": "リターンの行に、シェルフを書き足します。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "{ title, shelf }"
+          }
+        },
+        {
+          "say": "引数と同じ名前なので、名前だけを書けます。",
+          "part": {
+            "line": 7,
+            "text": "shelf",
+            "note": "同じ名前"
+          }
+        },
+        {
+          "say": "これで、戻り値の型の条件を両方満たします。",
+          "part": {
+            "line": 5,
+            "text": "Titled & Shelved"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-record",
+      "kind": "code",
+      "role": "apply",
+      "title": "作った記録の棚を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "// 題名を持つ型",
+        "type Titled = { title: string };",
+        "// 棚の記号を持つ型",
+        "type Shelved = { shelf: string };",
+        "// 題名と棚から案内用の本を作る",
+        "function catalogBook(title: string, shelf: string): Titled & Shelved {",
+        "  // 両方のプロパティをそろえて返す",
+        "  return { title, shelf };",
+        "}",
+        "// 作った本の棚を確認する",
+        "console.log(catalogBook(\"海の図鑑\", \"A-3\").shelf);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["title", "shelf"]
+      },
+      "beats": [
+        {
+          "say": "海の図鑑と A-3 を渡して、本の記録を作ります。",
+          "speech": "うみのずかんと、エーのさんを渡して、本の記録を作ります。",
+          "type": [9, 10],
+          "part": {
+            "line": 10,
+            "text": "catalogBook(\"海の図鑑\", \"A-3\")"
+          },
+          "set": {
+            "title": "\"海の図鑑\"",
+            "shelf": "\"A-3\""
+          }
+        },
+        {
+          "say": "返された記録の shelf を読むと、A-3 が表示されます。",
+          "speech": "返された記録のシェルフを読むと、エーのさんが表示されます。",
+          "part": {
+            "line": 10,
+            "text": ".shelf"
+          },
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "27967c71a22f76c0e3f032b85d27fab6e1786b71d1fc8e8aaed89260124192cd"
+  }
+}
