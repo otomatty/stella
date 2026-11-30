@@ -703,6 +703,29 @@ describe("ユーザー管理", () => {
     ).toEqual({ n: 0 });
   });
 
+  it.each([101, 200])("%i 件を一度に招待できる", async (count) => {
+    const invites = Array.from({ length: count }, (_, index) => ({
+      email: `invite-${index}@example.test`,
+      displayName: `受講者 ${index}`,
+      role: "student",
+    }));
+    const res = await request(app, env, "/api/admin/users/invite", {
+      method: "POST",
+      token: await token(),
+      body: JSON.stringify({ invites }),
+    });
+    expect(res.status).toBe(200);
+    const { results } = await json<{ results: { email: string; ok: boolean; userId: string }[] }>(
+      res,
+    );
+    expect(results).toEqual(
+      invites.map(({ email }) => ({ email, ok: true, userId: expect.any(String) })),
+    );
+    expect(
+      db.sqlite.prepare("select count(*) as n from profiles where email like 'invite-%'").get(),
+    ).toEqual({ n: count });
+  });
+
   it("登録済みのメールは同じ文言で拒む", async () => {
     const res = await request(app, env, "/api/admin/users/invite", {
       method: "POST",

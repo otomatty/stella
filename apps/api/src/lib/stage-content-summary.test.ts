@@ -140,7 +140,10 @@ describe("loadStageContentSummaries", () => {
 
     expect(new Set(summaries.keys())).toEqual(new Set(ids));
     expect(summaries.get("stage-104")?.plannedHours).toBeNull();
-    const bindCounts = prepare.mock.calls.map(([query]) => query.match(/\?/g)?.length ?? 0);
-    expect(bindCounts.sort((a, b) => a - b)).toEqual([15, 15, 16, 16, 90, 90, 91, 91]);
+    const bindCounts = prepare.mock.calls.map(([query]) => {
+      expect(query).toContain("in (select value from json_each(?))");
+      return query.match(/\?/g)?.length ?? 0;
+    });
+    expect(bindCounts.sort((a, b) => a - b)).toEqual([1, 1, 1, 1, 2, 2, 2, 2]);
   });
 });

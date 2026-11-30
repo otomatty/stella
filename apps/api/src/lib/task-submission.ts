@@ -54,6 +54,7 @@ import { withRecordedFixedStart } from "./task-fixed-start.js";
 import { withRecordedHelp } from "./task-help.js";
 import { hasRecordedSupport, isAssistedSubmission } from "./task-support.js";
 import { reopenVariantStatements, variantRetentionSkills } from "./variant-reviews.js";
+import { inIds, inSubquery } from "./sql-in.js";
 
 async function sha256Hex(text: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -265,7 +266,7 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
           .update(aiReviewJobs)
           .set({ state: "cancelled", finishedAt: now })
           .where(
-            and(eq(aiReviewJobs.state, "queued"), inArray(aiReviewJobs.submissionId, earlier)),
+            and(eq(aiReviewJobs.state, "queued"), inSubquery(aiReviewJobs.submissionId, earlier)),
           );
         const enqueue = db.insert(aiReviewJobs).values({
           submissionId: id,
@@ -1056,7 +1057,7 @@ async function retentionBasis(
         eq(skillEvidence.assisted, false),
         eq(submissions.studentId, studentId),
         eq(submissions.taskContentHash, tasks.contentHash),
-        inArray(
+        inIds(
           submissions.taskId,
           preceding.map((a) => a.id),
         ),

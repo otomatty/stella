@@ -1,4 +1,5 @@
 import { integrationGroupFilter } from "../lib/integrations.js";
+import { inIds } from "../lib/sql-in.js";
 import type { ProblemHashCache } from "../lib/task-problem-hashes.js";
 import { manualCompletionCounts, taskCompletionCounts } from "../lib/task-completion.js";
 /**
@@ -11,7 +12,7 @@ import { manualCompletionCounts, taskCompletionCounts } from "../lib/task-comple
  */
 
 import { Hono } from "hono";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 
 import { getDb } from "../db/client.js";
 import {
@@ -194,7 +195,7 @@ async function batchComputeCompletions(
             eq(lessonProgress.completed, true),
             sql`not ${isProblemStepLesson(sql`lessons.id`)}`,
             sql`not ${isProblemTaskOverviewLesson(sql`lessons.id`)}`,
-            inArray(lessonProgress.userId, userIdChunk),
+            inIds(lessonProgress.userId, userIdChunk),
             eq(sections.stageId, stageId),
           ),
         )),
@@ -209,7 +210,7 @@ async function batchComputeCompletions(
         .where(
           and(
             eq(quizAttempts.passed, true),
-            inArray(quizAttempts.userId, userIdChunk),
+            inIds(quizAttempts.userId, userIdChunk),
             eq(sections.stageId, stageId),
           ),
         )),
@@ -223,7 +224,7 @@ async function batchComputeCompletions(
         .where(
           and(
             eq(submissions.verdict, "pass"),
-            inArray(submissions.studentId, userIdChunk),
+            inIds(submissions.studentId, userIdChunk),
             eq(sections.stageId, stageId),
             passCountsForLesson(),
           ),
@@ -233,7 +234,7 @@ async function batchComputeCompletions(
       ...(await db
         .select({ userId: certificates.userId, certCode: certificates.certCode })
         .from(certificates)
-        .where(and(eq(certificates.stageId, stageId), inArray(certificates.userId, userIdChunk)))),
+        .where(and(eq(certificates.stageId, stageId), inIds(certificates.userId, userIdChunk)))),
     );
   }
 

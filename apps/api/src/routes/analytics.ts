@@ -7,7 +7,7 @@
  */
 
 import { Hono } from "hono";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 import {
   certificates,
@@ -20,6 +20,7 @@ import {
   quizQuestions,
 } from "../db/schema.js";
 import { errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
+import { inSubquery } from "../lib/sql-in.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 import type { Env } from "../env.js";
 import type { QuizAnswer } from "@stella/shared/cms/types";
@@ -161,14 +162,16 @@ async function computeStumbles(
   const questionsForQuizzes = await db
     .select({ id: quizQuestions.id, quizId: quizQuestions.quizId, prompt: quizQuestions.prompt })
     .from(quizQuestions)
-    .where(inArray(quizQuestions.quizId, attemptedQuizIds));
+    .where(inSubquery(quizQuestions.quizId, attemptedQuizIds));
   if (questionsForQuizzes.length === 0) return [];
 
   const correctRows = await db
     .select({ questionId: quizOptions.questionId, id: quizOptions.id })
     .from(quizOptions)
     .innerJoin(quizQuestions, eq(quizOptions.questionId, quizQuestions.id))
-    .where(and(eq(quizOptions.isCorrect, true), inArray(quizQuestions.quizId, attemptedQuizIds)));
+    .where(
+      and(eq(quizOptions.isCorrect, true), inSubquery(quizQuestions.quizId, attemptedQuizIds)),
+    );
   const correctByQuestion = new Map<string, Set<string>>();
   for (const r of correctRows) {
     const set = correctByQuestion.get(r.questionId) ?? new Set<string>();

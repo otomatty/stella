@@ -8,6 +8,7 @@ import {
 import { readTaskDefinition } from "./task-problem-submission.js";
 import { sections, tasks, taskProgress, submissions, taskProblemResults } from "../db/schema.js";
 import { chunk } from "./enrollment-bulk.js";
+import { inIds } from "./sql-in.js";
 
 /**
  * 手元の合格だけでは修了しない。確定した合格は教材更新後も保持する。
@@ -32,7 +33,7 @@ export async function taskCompletionCounts(db: Db, stageId: string, userIds: str
           eq(tasks.active, true),
           isNull(tasks.variantOf),
           inArray(taskProgress.status, ["passed", "ai-passed"]),
-          inArray(taskProgress.userId, users),
+          inIds(taskProgress.userId, users),
         ),
       );
     for (const p of progress) {
@@ -136,7 +137,7 @@ export async function manualCompletionCounts(
           eq(sections.stageId, stageId),
           eq(tasks.active, true),
           isNull(tasks.variantOf),
-          inArray(submissions.studentId, users),
+          inIds(submissions.studentId, users),
           eq(submissions.verdict, "pass"),
           eq(submissions.reviewSource, "manual"),
         ),
@@ -168,7 +169,7 @@ export async function manualCompletionCounts(
           eq(sections.stageId, stageId),
           eq(tasks.active, true),
           isNull(tasks.variantOf),
-          inArray(taskProblemResults.userId, users),
+          inIds(taskProblemResults.userId, users),
           eq(taskProblemResults.source, "manual"),
         ),
       );
