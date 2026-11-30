@@ -1,0 +1,361 @@
+{
+  "schema": 2,
+  "summary": [
+    "typeof で、値の型を調べます。",
+    "数値なら、if の中で return します。",
+    "そのあとは、文字列として扱えます。"
+  ],
+  "brief": {
+    "goal": "if (typeof memberCode === \"number\") の中で数値の操作を使って return し、そのあとは文字列の操作を使える。",
+    "stuck": "string | number のままでは、片方の型にしかない toFixed・toLowerCase を呼べない。どう分ければよいか分からない。",
+    "points": ["typeof で型を確かめて return すると、そのあとは残った型として扱えます。"],
+    "leaveOut": [
+      "リテラル型",
+      "型エイリアス",
+      "||・&& での絞り込み",
+      "instanceof・in・型ガード関数",
+      "typeof null",
+      "戻り値の型の string | number",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "method-before-check",
+      "kind": "code",
+      "role": "example",
+      "title": "文字列には使えない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "Property 'toFixed' does not exist on type 'string | number'."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "Property 'toFixed' does not exist on type 'string'."
+        },
+        {
+          "ref": "SRC-mdn-js-number-tofixed",
+          "quote": "toFixed() は Number 値のメソッドで、指定された小数点以下の桁数で固定小数点表記を使用して、これの数値を表す文字列を返します。"
+        }
+      ],
+      "code": [
+        "// 会員番号の表示を整える",
+        "function memberStamp(memberCode: string | number): string {",
+        "  // 小数のない数字にする",
+        "  return memberCode.toFixed(0);",
+        "}",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// Property 'toFixed' does not exist on type 'string | number'.",
+        "// Property 'toFixed' does not exist on type 'string'."
+      ],
+      "show": [0, 1, 2, 4],
+      "beats": [
+        {
+          "say": "町の図書室で、会員番号の表示を整えます。",
+          "focus": [0, 1]
+        },
+        {
+          "say": "memberCode は、文字列か数値です。",
+          "speech": "メンバーコードは、文字列か数値です。",
+          "part": {
+            "line": 1,
+            "text": "string | number"
+          }
+        },
+        {
+          "say": "そのまま toFixed を呼ぶと、エラーになります。",
+          "speech": "そのままトゥーフィックスドを呼ぶと、エラーになります。",
+          "type": [3, 6, 7, 8],
+          "part": {
+            "line": 3,
+            "text": "toFixed(0)"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この型には toFixed が無い、というエラーです。",
+          "speech": "この型にはトゥーフィックスドが無い、というエラーです。",
+          "focus": [7, 8]
+        },
+        {
+          "say": "文字列には、数値用の toFixed がありません。",
+          "speech": "文字列には、数値用のトゥーフィックスドがありません。",
+          "part": {
+            "line": 8,
+            "text": "'string'",
+            "note": "文字列には無い"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sorting-gate",
+      "kind": "motion",
+      "role": "explain",
+      "title": "数値は先に返す",
+      "motion": "local:member-sorting-gate",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "制御フローの説明において、型の曖昧さを回避するためにif(typeof month === \"string\")という条件判定で変数の型を判定して型の絞り込みを行いました。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-tolowercase",
+          "quote": "toLowerCase() は String 値のメソッドで、呼び出す文字列の値を小文字に変換して返します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "会員カードを、一枚ずつ門へ通します。"
+        },
+        {
+          "say": "typeof で、会員番号が数値かを確かめます。",
+          "speech": "タイプオブで、会員番号が数値かを確かめます。"
+        },
+        {
+          "say": "数値の 28 は、右の出口へ分かれます。",
+          "speech": "数値の二十八は、右の出口へ分かれます。"
+        },
+        {
+          "say": "小数のない文字列を返し、return で終わります。",
+          "speech": "小数のない文字列を返し、リターンで終わります。"
+        },
+        {
+          "say": "文字列の R-8 は、門の先へ進みます。",
+          "speech": "文字列のアールハイフンエイトは、門の先へ進みます。"
+        },
+        {
+          "say": "こちらは、小文字にした文字列を返します。"
+        },
+        {
+          "say": "数値は先に返すので、ここには文字列だけが来ます。"
+        }
+      ]
+    },
+    {
+      "id": "typeof-check",
+      "kind": "code",
+      "role": "syntax",
+      "title": "型を調べて数値を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "typeof 演算子は、オペランドの値の型を示す文字列を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型 \"number\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型 \"string\""
+        }
+      ],
+      "code": [
+        "// 会員番号の種類に応じて表示を整える",
+        "function memberStamp(memberCode: string | number): string {",
+        "  // 数値なら、数値の操作を使って返す",
+        "  if (typeof memberCode === \"number\") {",
+        "    return memberCode.toFixed(0);",
+        "  }",
+        "  // ここまで来る会員番号は文字列",
+        "  return memberCode.toLowerCase();",
+        "}",
+        "console.log(typeof 28, typeof \"R-8\");"
+      ],
+      "show": [0, 1, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "typeof 28",
+            "result": "\"number\""
+          },
+          {
+            "call": "typeof \"R-8\"",
+            "result": "\"string\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "typeof で、値の型を調べます。",
+          "speech": "タイプオブで、値の型を調べます。",
+          "type": [9],
+          "focus": [9]
+        },
+        {
+          "say": "28 を調べると、文字列の number が返ります。",
+          "speech": "二十八を調べると、文字列のナンバーが返ります。",
+          "part": {
+            "line": 9,
+            "text": "typeof 28"
+          },
+          "row": [0]
+        },
+        {
+          "say": "R-8 を調べると、文字列の string が返ります。",
+          "speech": "アールハイフンエイトを調べると、文字列のストリングが返ります。",
+          "part": {
+            "line": 9,
+            "text": "typeof \"R-8\""
+          },
+          "row": [1]
+        },
+        {
+          "say": "調べた結果を、文字列の number と比べます。",
+          "speech": "調べた結果を、文字列のナンバーと比べます。",
+          "type": [2, 3, 5],
+          "part": {
+            "line": 3,
+            "text": "typeof memberCode === \"number\""
+          }
+        },
+        {
+          "say": "if の中では、memberCode は数値です。",
+          "speech": "イフの中では、メンバーコードは数値です。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "memberCode",
+            "note": "number"
+          }
+        },
+        {
+          "say": "型の候補を減らすことを、型の絞り込みと呼びます。",
+          "term": {
+            "text": "型の絞り込み",
+            "ruby": "かたのしぼりこみ",
+            "note": "型の候補を減らす"
+          }
+        },
+        {
+          "say": "toFixed に 0 を渡し、小数のない文字列にします。",
+          "speech": "トゥーフィックスドにゼロを渡し、小数のない文字列にします。",
+          "part": {
+            "line": 4,
+            "text": "toFixed(0)"
+          }
+        },
+        {
+          "say": "数値なら、ここで return して関数を終えます。",
+          "speech": "数値なら、ここでリターンして関数を終えます。",
+          "part": {
+            "line": 4,
+            "text": "return",
+            "note": "ここで終わる"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remaining-string",
+      "kind": "code",
+      "role": "apply",
+      "title": "残った文字列を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-tolowercase",
+          "quote": "toLowerCase() は String 値のメソッドで、呼び出す文字列の値を小文字に変換して返します。"
+        }
+      ],
+      "code": [
+        "// 会員番号の種類に応じて表示を整える",
+        "function memberStamp(memberCode: string | number): string {",
+        "  // 数値なら、数値の操作を使って返す",
+        "  if (typeof memberCode === \"number\") {",
+        "    return memberCode.toFixed(0);",
+        "  }",
+        "  // ここまで来る会員番号は文字列",
+        "  return memberCode.toLowerCase();",
+        "}",
+        "console.log(memberStamp(28), memberStamp(\"R-8\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "memberStamp(28)",
+            "result": "\"28\""
+          },
+          {
+            "call": "memberStamp(\"R-8\")",
+            "result": "\"r-8\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "if の中で、数値の場合は返して終えました。",
+          "speech": "イフの中で、数値の場合は返して終えました。",
+          "part": {
+            "line": 4,
+            "text": "memberCode",
+            "note": "number"
+          }
+        },
+        {
+          "say": "その先の memberCode は、文字列として扱えます。",
+          "speech": "その先のメンバーコードは、文字列として扱えます。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "memberCode",
+            "note": "string"
+          }
+        },
+        {
+          "say": "toLowerCase で小文字にして返します。",
+          "speech": "トゥーロウワーケースで小文字にして返します。",
+          "part": {
+            "line": 7,
+            "text": "toLowerCase()"
+          }
+        },
+        {
+          "say": "二種類の会員番号を、一回ずつ渡します。",
+          "type": [9],
+          "focus": [9]
+        },
+        {
+          "say": "数値の 28 を渡すと、文字列の 28 が返ります。",
+          "speech": "数値の二十八を渡すと、文字列の二十八が返ります。",
+          "part": {
+            "line": 9,
+            "text": "memberStamp(28)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "大文字の R-8 を渡すと、小文字の r-8 が返ります。",
+          "speech": "大文字のアールハイフンエイトを渡すと、小文字のアールハイフンエイトが返ります。",
+          "part": {
+            "line": 9,
+            "text": "memberStamp(\"R-8\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "af22ca907040d92a47dfb4d293dfe02ecd7ee50a19971842b125403baf755658"
+  }
+}

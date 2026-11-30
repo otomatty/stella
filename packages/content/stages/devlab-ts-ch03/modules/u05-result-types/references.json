@@ -1,13 +1,19 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u05-result-types@5",
-  "contentHash": "c2757236324595135e989fb34161f26e4d73ef6e1af9608226335f186ee5da91",
+  "unitId": "devlab-ts-ch03/u05-result-types@6",
+  "contentHash": "3feac660cc3fd34b905e60ac71d26f007f8a05cbaad7213b57d96993db6c5f14",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-result-types/t1-result-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-discriminated-union"],
-      "usedFor": "「成功と失敗を 1 つの型で表す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptlang-handbook-object-types-20261201"
+      ],
+      "usedFor": "「成功と失敗を 1 つの型で表す」のスライドと動画で扱う書き方の背景。判別可能なユニオン型、ユニオン型、リテラル型、オブジェクトリテラル、余分なプロパティの検査を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -16,9 +22,10 @@
       "contentId": "l1-result-types/t2-read-result/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-conditional-operator-20261201"
       ],
-      "usedFor": "「ok を確かめてから値を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「ok を確かめてから値を読む」のスライドと動画で扱う書き方の背景。判別可能なユニオン型の絞り込み、制御フロー分析、条件 (三項) 演算子を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -28,9 +35,13 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-mdn-js-conditional-operator-20261201",
+        "SRC-mdn-js-throw-20261201"
       ],
-      "usedFor": "「例外を投げずに失敗を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「例外を投げずに失敗を返す」のスライドと動画で扱う書き方の背景。判別可能なユニオン型、return と throw の違い、プロパティの省略記法、条件 (三項) 演算子を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
