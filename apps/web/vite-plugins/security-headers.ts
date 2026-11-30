@@ -102,7 +102,7 @@ export function buildContentSecurityPolicy(input: CspInput): string {
 
 /** Workers Static Assets の `_headers` 形式。 全パス (SPA の fallback を含む) に付ける。 */
 export function headersFile(csp: string): string {
-  return `/*\n  Content-Security-Policy: ${csp}\n`;
+  return `/*\n  Content-Security-Policy: ${csp}\n\n/version.json\n  Cache-Control: no-store\n`;
 }
 
 export function securityHeaders(): Plugin {
