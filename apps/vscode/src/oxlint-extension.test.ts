@@ -172,7 +172,7 @@ describe("Oxc 拡張で型を使う lint の設定", () => {
       ["path.tsgolint", newPath, 1],
       ["typeAware", true, 1],
     ]);
-    expect(vscode.executeCommand).toHaveBeenCalledExactlyOnceWith("oxc.restartServer");
+    expect(vscode.executeCommand).not.toHaveBeenCalled();
   });
 
   it("インストールを選んだ直後に Oxc 拡張が見つかれば設定を案内する", async () => {
@@ -262,6 +262,7 @@ describe("Oxc 拡張で型を使う lint の設定", () => {
 
   it("STELLA が設定したパスだけを新版の場所に移し、同じ版なら再設定しない", async () => {
     vscode.getExtension.mockReturnValue({});
+    vscode.getCommands.mockResolvedValue(["oxc.restartServer"]);
     settings.set("path.tsgolint", oldPath);
     settings.set("typeAware", true);
     saved.set("oxlintManagedTsgolintPath", oldPath);
