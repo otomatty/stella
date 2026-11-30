@@ -11,7 +11,7 @@ export const test = base.extend({
       if (url.origin !== "http://127.0.0.1:8787") return route.abort("blockedbyclient");
 
       if (request.method() === "POST" && url.pathname === "/api/lesson-progress") {
-        // まとめを開くだけで走る自動保存を受け止め、シードの進捗を変えない。
+        // 手順を開くだけで走る自動保存を受け止め、シードの進捗を変えない。
         return route.fulfill({ json: { cleared_stages: [] } });
       }
 

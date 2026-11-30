@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u08-state-transitions@5",
-  "contentHash": "f0ab4a6b78d48dfa77d803511e684ffa59bdf7f18f3d795d8d6c49845c68b313",
+  "unitId": "devlab-ts-ch03/u08-state-transitions@6",
+  "contentHash": "e2b58cdc4fdc8e06ba09ad1e83fc96e8b0ff242d2159597522f674b53072b273",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -55,18 +55,6 @@
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
       "usedFor": "「移れないときは失敗を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-state-transitions/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-type-alias"
-      ],
-      "usedFor": "判別可能なユニオン型、状態ごとの型への命名と絞り込みを組み合わせた状態変更の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

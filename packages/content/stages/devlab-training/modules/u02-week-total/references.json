@@ -1,17 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u02-week-total@5",
-  "contentHash": "3c6d704a898d010038d58493026684a7575a54eda4951dd159984c59f2370436",
+  "contentHash": "a43c0cb5d48677af6e7b7170a456f383c9032fe2e26c5abe969280b0e62f4018",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-weekly-report/doc.md",
-      "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。指定した週の作業時間を合計し、別の週を加えても変わらないことをテストで示せることを扱う。",
-      "authorship": "original",
-      "reuse": "original",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-weekly-report/knowledge.md",
       "sourceRefs": [],

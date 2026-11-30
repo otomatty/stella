@@ -74,7 +74,7 @@ export function problemCellState(problem: TaskProblemItem, currentId?: string) {
 
 export function taskRefText(ref: TaskRefSummary) {
   const video = ref.lessonType === "slides" || ref.lessonType === "video";
-  const metadata = [video ? "動画" : "まとめ"];
+  const metadata = [video ? "動画" : "読み物"];
   if (ref.auto) metadata.push("この問題の直前の動画");
   if (ref.stageTitle) metadata.push(ref.stageTitle);
   return {
