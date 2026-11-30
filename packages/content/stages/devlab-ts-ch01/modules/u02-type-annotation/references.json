@@ -74,7 +74,10 @@
     },
     {
       "contentId": "l1-type-annotation/t6-locale-string/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-number"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-number-tolocalestring-20261130"
+      ],
       "usedFor": "「3桁ごとに区切る」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
