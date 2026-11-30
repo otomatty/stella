@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-boolean]
+sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbook-functions-function-declaration, SRC-mdn-js-if-else-20261119, SRC-mdn-js-return-20261119]
 id: 2-1-3
 title: 比べた結果を返す
 takeaway: "比べた結果は true か false なので、そのまま boolean として返せます。"

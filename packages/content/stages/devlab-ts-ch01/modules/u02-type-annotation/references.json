@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@11",
-  "contentHash": "11d7f1cc89851ad77b005bd94b56fb786742cc78221015aedd12c823c64a6058",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@12",
+  "contentHash": "93de44de4601ce0e6604035a1cfa57089073ef6a2360c44e7ca323cdff1df9c8",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -39,7 +39,10 @@
       "contentId": "l1-type-annotation/t3-return-compare/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-comparison-20261119",
-        "SRC-typescriptbook-values-types-variables-boolean"
+        "SRC-typescriptbook-values-types-variables-boolean",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-mdn-js-if-else-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
       "usedFor": "「比べた結果を返す」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
