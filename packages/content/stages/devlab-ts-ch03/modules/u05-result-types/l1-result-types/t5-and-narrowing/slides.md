@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-logical-and-20261119]
 id: 5-1-5
 title: かつの右側で成功した値を読む
 takeaway: "&& の右側は左側が真のときだけ評価されるので、ok の確認後に成功時の値を読めます。"

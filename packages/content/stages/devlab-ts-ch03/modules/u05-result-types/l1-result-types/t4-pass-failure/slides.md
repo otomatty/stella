@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-logical-not-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-union]
 id: 5-1-4
 title: 失敗はそのまま返す
 takeaway: "失敗を先に return すると、残りの処理では成功時の値を使えます。"
