@@ -1325,7 +1325,7 @@
       "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
       "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
       "quoteHash": "68b1592afd28e41f016c602aab75c4d340065ff0ddc548dbac4d0d9d01ed3e66",
-      "checkedAt": "2026-11-30T11:03:21.910Z",
+      "checkedAt": "2026-11-30T18:58:19.762Z",
       "method": "browser",
       "result": "found"
     },
@@ -1693,7 +1693,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-number",
       "url": "https://typescriptbook.jp/reference/values-types-variables/number",
       "quoteHash": "3b9783c8d1cb3c0074127892b60707801062b01d45808b78acfdfe5778479068",
-      "checkedAt": "2026-11-30T02:13:40.309Z",
+      "checkedAt": "2026-11-30T18:29:48.709Z",
       "method": "browser",
       "result": "found"
     },
@@ -1821,7 +1821,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "959cce80ef82c836f63ee2b7a1c37e28bc76520398fcd1b86220d1ea058c5cf0",
-      "checkedAt": "2026-11-29T13:55:30.850Z",
+      "checkedAt": "2026-11-30T18:29:48.567Z",
       "method": "browser",
       "result": "found"
     },
@@ -1829,7 +1829,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "3124e0b749c75f16fbb67866f5941d61f61e725f728c2233f4299d6cfede00b5",
-      "checkedAt": "2026-11-29T23:14:26.384Z",
+      "checkedAt": "2026-11-30T18:58:18.071Z",
       "method": "browser",
       "result": "found"
     },
@@ -1877,7 +1877,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "ef74ea7fdad16f37d0afe09eed9d1efe3af9a7f4b08cb5b70965ba4fed403001",
-      "checkedAt": "2026-11-29T13:58:17.651Z",
+      "checkedAt": "2026-11-30T18:43:24.767Z",
       "method": "browser",
       "result": "found"
     },
@@ -1893,7 +1893,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-string",
       "url": "https://typescriptbook.jp/reference/values-types-variables/string",
       "quoteHash": "201c9475be97e6cbd7ad674c77afd6646797e969f3f77535249e820eda2a6764",
-      "checkedAt": "2026-11-30T10:08:46.702Z",
+      "checkedAt": "2026-11-30T18:29:50.013Z",
       "method": "browser",
       "result": "found"
     },
@@ -1957,7 +1957,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "78ac4ff489172df497faf7a9e41537fa31b279bd64d733d580bf70e56f2f67fe",
-      "checkedAt": "2026-11-30T10:08:51.616Z",
+      "checkedAt": "2026-11-30T18:58:17.502Z",
       "method": "browser",
       "result": "found"
     },
@@ -1973,7 +1973,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "99a21ab6393f7003b64a99b50c1291e3a29348f9c07e713d87ba4bd9c7912053",
-      "checkedAt": "2026-11-30T10:08:51.611Z",
+      "checkedAt": "2026-11-30T18:58:17.502Z",
       "method": "browser",
       "result": "found"
     },
@@ -1981,7 +1981,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "c8d1899dcc698b41a58b1741ee36dafa9373b86ce14f0b04ce5476fd142c76dd",
-      "checkedAt": "2026-11-29T13:55:55.284Z",
+      "checkedAt": "2026-11-30T18:58:17.501Z",
       "method": "browser",
       "result": "found"
     },
@@ -1997,7 +1997,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "e77f93173458c22fc8c0ad1be176ae2acf70ea1aa4b012c3e4a6c790edb55fc1",
-      "checkedAt": "2026-11-30T11:03:17.474Z",
+      "checkedAt": "2026-11-30T18:58:17.502Z",
       "method": "browser",
       "result": "found"
     },

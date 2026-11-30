@@ -1,0 +1,317 @@
+{
+  "schema": 2,
+  "summary": [
+    "& でつないだ型を、丸かっこで囲みます。",
+    "そのあとに角かっこを付けて、配列にします。",
+    "どの本からも、title と shelf を読めます。"
+  ],
+  "brief": {
+    "goal": "readonly (Titled & Shelved)[] と書き、取り出した各要素の title と shelf を使える。",
+    "stuck": "& と [] が並ぶと、どこまでが要素の型か分からない。配列にしたとき、各要素が両方の情報を持つと読み取れない。",
+    "points": [
+      "readonly (Titled & Shelved)[] は、各要素が両方の型を満たす読み取り専用の配列です。"
+    ],
+    "leaveOut": [
+      "かっこを付けない書き方で起こるエラー",
+      "ReadonlyArray<T> の書き方",
+      "for...of で一冊ずつ読む書き方",
+      "合わせた型に type で名前を付ける書き方（6-1-6）",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "element-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "合わせた型を要素にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "特に配列をT[]形式で書いているときは()が必要になるので注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。言い換えるとオブジェクトの定義を合成させることを指します。 インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 各本の題名と棚を案内文にする",
+        "function catalogLines(books: readonly (Titled & Shelved)[]): string[] {",
+        "  // 各本が両方の情報を持つ",
+        "  return books.map((book) => book.title + \" / \" + book.shelf);",
+        "}",
+        "const books = [",
+        "  { title: \"海の図鑑\", shelf: \"A-3\" },",
+        "  { title: \"星の図鑑\", shelf: \"A-4\" },",
+        "];",
+        "console.log(catalogLines(books));"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "棚卸しの本の一覧を、題名と棚の案内文にします。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "books"
+          }
+        },
+        {
+          "say": "& でつないだ型全体を、丸かっこで囲みます。",
+          "speech": "アンパサンドでつないだ型全体を、丸かっこで囲みます。",
+          "part": {
+            "line": 4,
+            "text": "(Titled & Shelved)",
+            "note": "ひとまとまり"
+          }
+        },
+        {
+          "say": "そのあとに角かっこを書くと、この型を要素とする配列になります。",
+          "part": {
+            "line": 4,
+            "text": "[]",
+            "note": "配列"
+          }
+        },
+        {
+          "say": "先頭の readonly で、読み取り専用の配列にします。",
+          "speech": "先頭のリードオンリーで、読み取り専用の配列にします。",
+          "part": {
+            "line": 4,
+            "text": "readonly"
+          }
+        },
+        {
+          "say": "どの要素も、Titled と Shelved の両方を満たします。",
+          "speech": "どの要素も、タイトルドとシェルブドの両方を満たします。",
+          "part": {
+            "line": 4,
+            "text": "Titled & Shelved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "book-cart",
+      "kind": "motion",
+      "role": "explain",
+      "title": "台車の本を一冊ずつ読む",
+      "motion": "local:book-cart-lines",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "配列型は要素の型に[]をつけて表現します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚卸しの台車に、本が二冊並んでいます。"
+        },
+        {
+          "say": "台車の札は、どの本も題名と棚を持つことを表します。"
+        },
+        {
+          "say": "一冊目を取り出すと、題名と棚の両方を読めます。"
+        },
+        {
+          "say": "二冊目からも、同じように両方を読めます。"
+        },
+        {
+          "say": "readonly なので、台車に本を足すことはできません。",
+          "speech": "リードオンリーなので、台車に本を足すことはできません。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-call",
+      "kind": "code",
+      "role": "apply",
+      "title": "二冊の案内文を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "mapメソッドも要素ごとにコールバック関数を実行します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "配列要素の値を加工して、別の配列を作るときに便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 各本の題名と棚を案内文にする",
+        "function catalogLines(books: readonly (Titled & Shelved)[]): string[] {",
+        "  // 各本が両方の情報を持つ",
+        "  return books.map((book) => book.title + \" / \" + book.shelf);",
+        "}",
+        "const books = [",
+        "  { title: \"海の図鑑\", shelf: \"A-3\" },",
+        "  { title: \"星の図鑑\", shelf: \"A-4\" },",
+        "];",
+        "console.log(catalogLines(books));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "catalogLines(books)[0]",
+            "result": "\"海の図鑑 / A-3\""
+          },
+          {
+            "call": "catalogLines(books)[1]",
+            "result": "\"星の図鑑 / A-4\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "map は、要素ごとに関数を実行します。",
+          "speech": "マップは、要素ごとに関数を実行します。",
+          "type": [5, 6, 7],
+          "part": {
+            "line": 6,
+            "text": "books.map"
+          }
+        },
+        {
+          "say": "book の title と shelf を、一つの文字列につなぎます。",
+          "speech": "ブックのタイトルとシェルフを、一つの文字列につなぎます。",
+          "part": {
+            "line": 6,
+            "text": "book.title + \" / \" + book.shelf"
+          }
+        },
+        {
+          "say": "海の図鑑と星の図鑑を、一覧にして渡します。",
+          "type": [8, 9, 10, 11, 12],
+          "focus": [8, 9, 10, 11, 12]
+        },
+        {
+          "say": "一冊目は、海の図鑑と A-3 の案内文になります。",
+          "speech": "一冊目は、海の図鑑とエーハイフンスリーの案内文になります。",
+          "part": {
+            "line": 9,
+            "text": "{ title: \"海の図鑑\", shelf: \"A-3\" }"
+          },
+          "row": [0]
+        },
+        {
+          "say": "二冊目は、星の図鑑と A-4 の案内文になります。",
+          "speech": "二冊目は、星の図鑑とエーハイフンフォーの案内文になります。",
+          "part": {
+            "line": 10,
+            "text": "{ title: \"星の図鑑\", shelf: \"A-4\" }"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "shelved-only",
+      "kind": "code",
+      "role": "note",
+      "title": "棚しかない要素の型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "Property 'toFixed' does not exist on type 'string'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "配列型は要素の型に[]をつけて表現します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        }
+      ],
+      "code": [
+        "// 題名と棚を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "// 棚しか保証しない配列を受け取る",
+        "function catalogTitles(books: readonly Shelved[]): string[] {",
+        "  return books.map((book) => book.title);",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Property 'title' does not exist",
+        "// on type 'Shelved'."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "要素の型を、Shelved だけにします。",
+          "speech": "要素の型を、シェルブドだけにします。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "readonly Shelved[]"
+          }
+        },
+        {
+          "say": "book から title を読むと、エラーになります。",
+          "speech": "ブックからタイトルを読むと、エラーになります。",
+          "type": [5, 6, 8, 9, 10],
+          "part": {
+            "line": 5,
+            "text": "book.title"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "Shelved には title がない、というエラーです。",
+          "speech": "シェルブドにはタイトルがない、というエラーです。",
+          "focus": [9, 10]
+        },
+        {
+          "say": "要素から読めるものは、要素の型で決まります。",
+          "part": {
+            "line": 4,
+            "text": "Shelved[]"
+          }
+        },
+        {
+          "say": "題名も読むには、要素の型に Titled も要ります。",
+          "speech": "題名も読むには、要素の型にタイトルドも要ります。",
+          "part": {
+            "line": 1,
+            "text": "Titled"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1de31c2d6cbf8c70e0025559c455a1a88794ce0b6d5cd6cb88e59bbd6fe4defb"
+  }
+}

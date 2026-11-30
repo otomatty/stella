@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u06-intersection-types@7",
-  "contentHash": "5b4460faaea24106280e71103e39591cc2d3975644ed4c9b5f19903beb0aa692",
+  "unitId": "devlab-ts-ch03/u06-intersection-types@8",
+  "contentHash": "e9be9c711e1b6d5dfc2af54ec7ee49a6d46d418ef9b838d573c74a69b26b6772",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -30,8 +30,14 @@
     },
     {
       "contentId": "l1-intersection-types/t4-three-types/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-intersection"],
-      "usedFor": "「3 つの型を合わせる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "「3 つの型を合わせる」のスライドと動画で扱う書き方の背景。& による型の列挙とその意味、数値型、プロパティの省略記法、オブジェクトの型注釈による型の誤りの警告、文字列型を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -40,9 +46,12 @@
       "contentId": "l1-intersection-types/t5-intersection-array/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-intersection",
-        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
-      "usedFor": "「合わせた型を配列の要素にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「合わせた型を配列の要素にする」のスライドと動画で扱う書き方の背景。インターセクション型の意味、配列型の書き方と丸かっこ、読み取り専用の配列、map による配列の加工、存在しないプロパティを読んだときのエラーを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -51,9 +60,12 @@
       "contentId": "l1-intersection-types/t6-name-intersection/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-intersection",
-        "SRC-typescriptbook-values-types-variables-type-alias"
+        "SRC-typescriptbook-values-types-variables-type-alias",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
-      "usedFor": "「& でつないだ型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「& でつないだ型に名前を付ける」のスライドと動画で扱う書き方の背景。インターセクション型による合成、type による型エイリアスの宣言と引数・戻り値での利用、オブジェクトの型注釈、スプレッド構文によるプロパティの上書き、存在しないプロパティを読んだときのエラーを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
