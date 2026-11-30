@@ -83,6 +83,11 @@ export function nextStreakMilestone(current: number): Milestone & { days_remaini
   return { ...milestone, days_remaining: milestone.days - current };
 }
 
+export function previousStreakMilestone(nextDays: number): number {
+  if (nextDays > REPEATING_MILESTONE.days) return nextDays - REPEATING_MILESTONE.days;
+  return EARLY_MILESTONES.reduce((previous, { days }) => (days < nextDays ? days : previous), 0);
+}
+
 function streakMilestonePoints(days: number): number | undefined {
   return days > 0 && days % REPEATING_MILESTONE.days === 0
     ? REPEATING_MILESTONE.points

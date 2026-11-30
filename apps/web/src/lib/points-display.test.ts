@@ -1,4 +1,4 @@
-import type { PointAward } from "@stella/shared/points";
+import { type PointAward, previousStreakMilestone } from "@stella/shared/points";
 import { describe, expect, it } from "vitest";
 import {
   dailyGoalLabel,
@@ -51,6 +51,17 @@ describe("ポイントの表示", () => {
     expect(dailyGoalLabel({ required: 2, achieved: 3, points: 20, done: true })).toBe(
       "今日の目標を達成しました",
     );
+  });
+
+  it.each([
+    [3, 0],
+    [7, 3],
+    [14, 7],
+    [30, 14],
+    [60, 30],
+    [390, 360],
+  ])("次の節目が %i 日なら前の節目は %i 日", (next, previous) => {
+    expect(previousStreakMilestone(next)).toBe(previous);
   });
 
   it("残高が価格と同額なら交換でき、不足分を表示する", () => {
