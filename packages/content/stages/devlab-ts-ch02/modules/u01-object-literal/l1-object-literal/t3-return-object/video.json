@@ -151,7 +151,8 @@
           "speech": "左のタイトルは、本のプロパティ名です。",
           "part": {
             "line": 4,
-            "text": "title: title",
+            "text": "title",
+            "nth": 1,
             "note": "左がプロパティ名"
           }
         },
@@ -160,7 +161,8 @@
           "speech": "右のタイトルは、引数で受け取った題名の値です。",
           "part": {
             "line": 4,
-            "text": "title: title",
+            "text": "title",
+            "nth": 2,
             "note": "右が引数の値"
           }
         },

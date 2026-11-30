@@ -334,8 +334,7 @@
           "speech": "ネームという引数の名前は、自分で付けたものです。",
           "part": {
             "line": 1,
-            "text": "name",
-            "note": "名前"
+            "text": "name"
           },
           "pause": 1
         }

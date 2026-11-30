@@ -100,7 +100,7 @@ export default function ArgumentCheck({ beats }: MotionProps) {
     >
       {/* y=960 以降は字幕用。コードの外側に背景の面は置きません。 */}
       <g opacity={opening} transform={enterTransform(960, 160, opening)}>
-        <text textAnchor="middle" fontSize={32}>
+        <text textAnchor="middle" fontSize={40}>
           実行前の型の確認
         </text>
       </g>
@@ -123,7 +123,7 @@ export default function ArgumentCheck({ beats }: MotionProps) {
         <line x1={0} x2={codeWidth("name: string")} stroke={pink} strokeWidth={4} />
       </g>
       <g opacity={annotation} transform={enterTransform(typeCenter, topY - 80, annotation)}>
-        <text textAnchor="middle" fontSize={30} fill={violet}>
+        <text textAnchor="middle" fontSize={40} fill={violet}>
           受け取る型
         </text>
       </g>
@@ -133,8 +133,8 @@ export default function ArgumentCheck({ beats }: MotionProps) {
         transform={enterTransform(stringCenter, bottomY + 100, stringAppear)}
         fill={violet}
       >
-        <g transform={`translate(${-codeWidth("string", 32) / 2} 0)`}>
-          <CodeText text="string" size={32} />
+        <g transform={`translate(${-codeWidth("string", 40) / 2} 0)`}>
+          <CodeText text="string" size={40} />
         </g>
       </g>
       <g
@@ -146,8 +146,8 @@ export default function ArgumentCheck({ beats }: MotionProps) {
         </g>
       </g>
       <g opacity={matched * stringFade} transform={enterTransform(1240, 412, matched)} fill={green}>
-        <circle cx={0} cy={0} r={20} fill="none" stroke={green} strokeWidth={5} />
-        <text x={40} y={13} fontSize={34}>
+        <circle cx={0} cy={0} r={26} fill="none" stroke={green} strokeWidth={5} />
+        <text x={52} y={16} fontSize={44}>
           型が合う
         </text>
       </g>
@@ -157,8 +157,8 @@ export default function ArgumentCheck({ beats }: MotionProps) {
         transform={enterTransform(numberCenter, bottomY + 100, numberAppear)}
         fill={violet}
       >
-        <g transform={`translate(${-codeWidth("number", 32) / 2} 0)`}>
-          <CodeText text="number" size={32} />
+        <g transform={`translate(${-codeWidth("number", 40) / 2} 0)`}>
+          <CodeText text="number" size={40} />
         </g>
       </g>
       <g
@@ -180,8 +180,8 @@ export default function ArgumentCheck({ beats }: MotionProps) {
         transform={enterTransform(numberCenter - 100, 830, rejected)}
         fill={red}
       >
-        <path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke={red} strokeWidth={6} />
-        <text x={40} y={13} fontSize={34}>
+        <path d="M-21 -21 L21 21 M21 -21 L-21 21" stroke={red} strokeWidth={6} />
+        <text x={52} y={16} fontSize={44}>
           型が合わない
         </text>
       </g>
