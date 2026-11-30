@@ -1,0 +1,292 @@
+{
+  "schema": 2,
+  "summary": [
+    "題名が無い記録では、length を読めません。",
+    "ドットの前に疑問符を付けると、先に値を確かめます。",
+    "undefined なら読み取りを止め、代わりの 0 を使います。"
+  ],
+  "brief": {
+    "goal": "string | undefined の題名に bookTitle?.length ?? 0 と書き、題名が無いときは 0 を使える。",
+    "stuck": "undefined かもしれない題名に bookTitle.length と書くとエラーになる。題名があるときだけ読む書き方が分からない。",
+    "points": [
+      "?. でプロパティを読むと、値が undefined のときは読み取りを止めて undefined になります。"
+    ],
+    "leaveOut": [
+      "null（次の動画 3-1-2）",
+      "メソッドの呼び出し・添字・入れ子への ?.",
+      "if での undefined の確認",
+      "?? の仕組みの詳しい説明（02章で導入済み）",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "direct-length",
+      "kind": "code",
+      "role": "example",
+      "title": "題名をそのまま数える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "undefinedは「値が代入されていないため、値がない」、nullは「代入すべき値が存在しないため、値がない」という微妙な違いです。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "'obj.last' is possibly 'undefined'."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-everyday-types-20261130",
+          "quote": "With strictNullChecks on, when a value is null or undefined, you will need to test for those values before using methods or properties on that value."
+        }
+      ],
+      "code": [
+        "// 入力途中の蔵書の題名を受け取る",
+        "function titleLabel(bookTitle: string | undefined): string {",
+        "  // 題名の文字数を札の文にする",
+        "  return `題名 ${bookTitle.length} 文字`;",
+        "}",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// 'bookTitle' is possibly 'undefined'."
+      ],
+      "show": [0, 1, 4],
+      "beats": [
+        {
+          "say": "町の図書室で、題名の文字数を札に書きます。",
+          "type": [2, 3]
+        },
+        {
+          "say": "bookTitle は、題名か undefined です。",
+          "speech": "ブックタイトルは、題名かアンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "bookTitle: string | undefined"
+          }
+        },
+        {
+          "say": "undefined は、題名がまだ入っていないことを表します。",
+          "speech": "アンディファインドは、題名がまだ入っていないことを表します。",
+          "part": {
+            "line": 1,
+            "text": "undefined",
+            "note": "まだ無い"
+          }
+        },
+        {
+          "say": "そのまま length を読むと、エラーになります。",
+          "speech": "そのままレングスを読むと、エラーになります。",
+          "type": [6, 7],
+          "part": {
+            "line": 3,
+            "text": "bookTitle.length"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "bookTitle が undefined かもしれない、というエラーです。",
+          "speech": "ブックタイトルがアンディファインドかもしれない、というエラーです。",
+          "part": {
+            "line": 7,
+            "text": "possibly 'undefined'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "title-reader",
+      "kind": "motion",
+      "role": "explain",
+      "title": "値を確かめてから読む",
+      "motion": "local:title-length-reader",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-length-20261130",
+          "quote": "length データプロパティは、String オブジェクトの文字列長を UTF-16 コード単位の数で表します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-length-20261130",
+          "quote": "よく使われるラテン、キリル、有名な漢字などはこのような問題にはなりません"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "題名のある記録と、まだ無い記録があります。"
+        },
+        {
+          "say": "海の本なら、length で文字数の 3 を読めます。",
+          "speech": "うみのほんなら、レングスで文字数の三を読めます。"
+        },
+        {
+          "say": "題名が無い記録では、読む文字列がありません。"
+        },
+        {
+          "say": "ドットの前に疑問符を付けると、先に値を確かめます。"
+        },
+        {
+          "say": "undefined なら、length を読まずに止めます。",
+          "speech": "アンディファインドなら、レングスを読まずに止めます。"
+        },
+        {
+          "say": "結果は、undefined になります。",
+          "speech": "結果は、アンディファインドになります。"
+        }
+      ]
+    },
+    {
+      "id": "optional-chain",
+      "kind": "code",
+      "role": "syntax",
+      "title": "疑問符を付けて読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンは?.演算子を用いて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "TypeScriptでオプショナルチェーンを使った場合、得られる値の型は、最後のプロパティの型とundefinedのユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "// 入力途中の蔵書の題名を受け取る",
+        "function titleLabel(bookTitle: string | undefined): string {",
+        "  // 題名があるときだけ文字数を読む",
+        "  const width = bookTitle?.length ?? 0;",
+        "  return `題名 ${width} 文字`;",
+        "}"
+      ],
+      "show": [0, 1, 5],
+      "beats": [
+        {
+          "say": "length の前のドットに、疑問符を付けます。",
+          "speech": "レングスの前のドットに、疑問符を付けます。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "?.",
+            "note": "値があれば読む"
+          }
+        },
+        {
+          "say": "この書き方を、オプショナルチェーンと呼びます。",
+          "term": {
+            "text": "オプショナルチェーン",
+            "note": "値があるときだけ読む"
+          }
+        },
+        {
+          "say": "この式の結果は、数値か undefined です。",
+          "speech": "この式の結果は、数値かアンディファインドです。",
+          "part": {
+            "line": 3,
+            "text": "bookTitle?.length"
+          }
+        },
+        {
+          "say": "疑問符二つの右に、代わりの 0 を書きます。",
+          "speech": "疑問符二つの右に、代わりのゼロを書きます。",
+          "part": {
+            "line": 3,
+            "text": "?? 0",
+            "note": "無いときは 0"
+          }
+        },
+        {
+          "say": "width は、いつも数値になります。",
+          "speech": "ウィドスは、いつも数値になります。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "${width}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-records",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの記録で確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "もしも?.に先行する変数やプロパティの値がnullまたはundefinedのときは、その先のプロパティは評価されず、undefinedが返ります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "// 入力途中の蔵書の題名を受け取る",
+        "function titleLabel(bookTitle: string | undefined): string {",
+        "  // 題名があるときだけ文字数を読む",
+        "  const width = bookTitle?.length ?? 0;",
+        "  return `題名 ${width} 文字`;",
+        "}",
+        "console.log(titleLabel(\"海の本\"), titleLabel(undefined));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "titleLabel(\"海の本\")",
+            "result": "題名 3 文字"
+          },
+          {
+            "call": "titleLabel(undefined)",
+            "result": "題名 0 文字"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "海の本と undefined を、一回ずつ渡します。",
+          "speech": "うみのほんとアンディファインドを、一回ずつ渡します。",
+          "type": [6],
+          "focus": [6]
+        },
+        {
+          "say": "海の本なら、題名 3 文字という文を返します。",
+          "speech": "うみのほんなら、題名三文字という文を返します。",
+          "part": {
+            "line": 6,
+            "text": "titleLabel(\"海の本\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "undefined なら、題名 0 文字という文を返します。",
+          "speech": "アンディファインドなら、題名ゼロ文字という文を返します。",
+          "part": {
+            "line": 6,
+            "text": "titleLabel(undefined)"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "595b07b502f26690f2645a9748c57b057b155d646bab085f61839ba9ba9e691a"
+  }
+}
