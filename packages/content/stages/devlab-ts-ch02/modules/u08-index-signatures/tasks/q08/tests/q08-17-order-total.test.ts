@@ -6,5 +6,6 @@ test("問17 orderTotal", () => {
   expect(() => orderTotal({ りんご: 150 }, { メロン: 1 })).toThrow(Error);
   expectTypeOf(orderTotal).parameter(0).toEqualTypeOf<{ [item: string]: number }>();
   expectTypeOf(orderTotal).parameter(1).toEqualTypeOf<{ [item: string]: number }>();
+  expectTypeOf(orderTotal).parameters.toHaveProperty("length").toEqualTypeOf<2>();
   expectTypeOf(orderTotal).returns.toEqualTypeOf<number>();
 });

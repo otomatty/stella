@@ -8,5 +8,6 @@ test("問11 olderName", () => {
   expect(olderName(dog, cat)).toBe("ポチ");
   expectTypeOf(olderName).parameter(0).toEqualTypeOf<{ name: string; age: number }>();
   expectTypeOf(olderName).parameter(1).toEqualTypeOf<{ name: string; age: number }>();
+  expectTypeOf(olderName).parameters.toHaveProperty("length").toEqualTypeOf<2>();
   expectTypeOf(olderName).returns.toEqualTypeOf<string>();
 });
