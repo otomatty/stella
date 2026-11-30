@@ -332,8 +332,32 @@
     {
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "209a8d43299c66daeae7e61251c5188a96dec70e9b3c905e405b97e917d402c6",
+      "checkedAt": "2026-11-30T10:11:53.554Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "342ad3ba487808fd586c1f93d27edceab04d51dc14be724d311ac8c37f43e94f",
+      "checkedAt": "2026-11-30T09:19:12.125Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "38bacb67e391ee985d05d3d71e567d8f02e036e08fb60b48a9ef2a8782684fb5",
       "checkedAt": "2026-11-30T03:46:51.797Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "56fd7449d5cbb576f63f48161f52cdf290e4790d2b56e5f1a6293ab1280b58c5",
+      "checkedAt": "2026-11-30T10:11:53.561Z",
       "method": "browser",
       "result": "found"
     },
@@ -348,8 +372,24 @@
     {
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "93ed1380ae2058805335fe06c3b358ede3496d98794d410dcb234f5cf10fde15",
+      "checkedAt": "2026-11-30T10:11:53.552Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "a62d9486aade22b87d313e9d1e4eae76cefe54d6bff7ce484b16d693132dd2ba",
       "checkedAt": "2026-11-30T03:46:51.798Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "aa50baa02313aa25f045dc9dccf76b8e1f78ca5eba969e143772842eaad3d1ce",
+      "checkedAt": "2026-11-30T10:11:53.553Z",
       "method": "browser",
       "result": "found"
     },
@@ -502,6 +542,30 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "quoteHash": "fe7e494eb9c4d3c95eed149c7d1c38c9701d5308dda94ab9d061d76908b44fff",
       "checkedAt": "2026-11-30T06:25:35.491Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "9c2627b57310c4bdce17bbb090c604010a17c52c7a8f29c56c5bde7ad3f74a9b",
+      "checkedAt": "2026-11-30T10:11:53.676Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "cf133f4f81fe9a1ed8c350798ab1d4b2e29f96d855c47cfec6d4bfac97517e37",
+      "checkedAt": "2026-11-30T10:11:53.684Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "e9a9f70130b439cb784c1d6e81d498a345c950f5e350ac5a1a86c7b4785f966d",
+      "checkedAt": "2026-11-30T10:11:53.685Z",
       "method": "browser",
       "result": "found"
     },
@@ -1575,6 +1639,60 @@
       "scene": "system-field",
       "contentHash": "2167c914ba7860b36ead94f9fdc66876522cb8adc1f3fe445def19d029f16be4",
       "checkedAt": "2026-11-30T06:25:43.981Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t3-max-tokens/video.json",
+      "scene": "answer",
+      "contentHash": "6005a57c92ccc1ffdc3a81855bec5426eca1bb0dc4695aad794feeb8b692c03e",
+      "checkedAt": "2026-11-30T09:28:42.276Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t3-max-tokens/video.json",
+      "scene": "code",
+      "contentHash": "3ef876143ea84a8123babcfd66b155db980639c9188be7e09c8ab19f0e4b3c20",
+      "checkedAt": "2026-11-30T09:25:32.565Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t3-max-tokens/video.json",
+      "scene": "cut-off",
+      "contentHash": "66895e8b737a8857622d770e69a8cdf5f1b769be867c29a3fa58bb40098ea21f",
+      "checkedAt": "2026-11-30T09:19:12.232Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t3-max-tokens/video.json",
+      "scene": "limit-line",
+      "contentHash": "e3fdf8f6b1fe4b5fd1bc4918e05c0dabd19207263ce65ce4db017a51262f38e7",
+      "checkedAt": "2026-11-30T09:19:22.526Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t3-max-tokens/video.json",
+      "scene": "per-task",
+      "contentHash": "70ebebd977c927483cd4e3440ff4811753a6242c3503913cd9893fb9632071cc",
+      "checkedAt": "2026-11-30T09:25:58.913Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t3-max-tokens/video.json",
+      "scene": "quiz",
+      "contentHash": "cbbbdf00ff9632a3da61409b3aa5dfdc96cc10f5a9ec0eeeb39cc53211170b4d",
+      "checkedAt": "2026-11-30T09:26:30.506Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
