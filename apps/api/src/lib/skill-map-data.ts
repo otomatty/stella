@@ -600,7 +600,7 @@ export async function loadFocusCompletions(
 
 /**
  * 受講者 id を `inArray` で引くときの 1 クエリあたりの件数。
- * status / revoked のぶんを上限から引く (`learning-pace` の通知 ID と同じ余裕)。
+ * status / revoked のぶんを上限から引く。
  */
 const CLEARED_USER_IDS_PER_QUERY = D1_MAX_BOUND_PARAMS - 10;
 

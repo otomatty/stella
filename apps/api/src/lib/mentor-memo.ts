@@ -1,5 +1,5 @@
 /**
- * 週次の育成メモ (#38・07 §6.5)。担当講師が 5 分で読み、一言の声掛けかペースの調整をする。
+ * 週次の育成メモ (#38・07 §6.5)。担当講師が 5 分で読み、一言の声掛けや様子見を記録する。
  *
  * 1. 積む: 15分の cron が、有効な受講者ごとに前の週 (月曜〜日曜、日本時間) の行を積む。
  *    受講者・週で一意なので、何度積んでも 1 枚 (`enqueueWeeklyMemos`)。
@@ -30,7 +30,7 @@ import {
 } from "@stella/shared/mentoring/weekly-memo";
 import { aiConfirmedVerdict, type RouteReason } from "@stella/shared/review/ai-review";
 import { addStudyDays, studyDateStartMs, toStudyDate } from "@stella/shared/study/activity";
-import { studyWeekStart } from "@stella/shared/study/pace";
+import { studyWeekStart } from "@stella/shared/study/week";
 import { helpSupportKind } from "@stella/shared/tasks/help";
 import { SUPPORT_KINDS } from "@stella/shared/tasks/submission-support";
 import {
@@ -64,7 +64,6 @@ import { completeJsonSchema, resolveAnthropicModel } from "./anthropic-complete.
 import { MissingApiKeyError } from "./anthropic.js";
 import type { Caller } from "./authz.js";
 import { chunk, rowsPerInsert } from "./enrollment-bulk.js";
-import { loadLearningPace } from "./learning-pace.js";
 import { buildMentorMemoPrompt, MENTOR_MEMO_PROMPT_VERSION } from "./mentor-memo-prompt.js";
 import { stumbleEventKey, stumbleIdRange } from "./stumble-alerts.js";
 
@@ -259,27 +258,20 @@ export async function leaseMentorMemo(
   return leased ? { ...leased, leaseId } : null;
 }
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
 const LEVEL_RANK: Record<EvidenceLevel, number> = { supported: 0, independent: 1, retained: 2 };
 const DECLARED_SUPPORT_KINDS: readonly string[] = SUPPORT_KINDS;
 
 /**
  * 1 人・1 週間の材料を集める。どの読み出しも受講者と期間で絞る。
- * 学習ペースは生成した日のもの (`loadLearningPace` は過去の時点を再現しない)。
  */
 export async function collectMemoMaterial(
   db: Db,
   learner: Caller,
   weekStart: string,
-  now = new Date(),
 ): Promise<MentorMemoMaterial> {
   const weekEnd = addStudyDays(weekStart, 6);
   const from = new Date(studyDateStartMs(weekStart));
   const to = new Date(studyDateStartMs(addStudyDays(weekStart, 7)));
-  const pace = await loadLearningPace(db, learner, toStudyDate(now)).catch((e: unknown) => {
-    console.error("[mentor-memo] learning pace failed", { learnerId: learner.id }, e);
-    return null;
-  });
   const [
     days,
     sinceWeek,
@@ -540,17 +532,6 @@ export async function collectMemoMaterial(
 
   return {
     week: { start: weekStart, end: weekEnd },
-    pace: pace
-      ? {
-          weeklyHours: pace.settings.weeklyHours,
-          completedHours: round1(pace.completedMinutes / 60),
-          expectedHours: round1(pace.expectedMinutes / 60),
-          differenceHours: round1(pace.differenceMinutes / 60),
-          delayDays: pace.delayDays,
-          needsInstructor: pace.needsInstructor,
-          started: pace.settings.startDate !== null && pace.settings.startDate <= pace.today,
-        }
-      : null,
     activity: {
       activeDays: activeDates.size,
       studyMinutes: Math.round(days.reduce((a, d) => a + d.watchedSec, 0) / 60),
@@ -744,12 +725,7 @@ export async function processLeasedMemo(
     await db.delete(mentorMemos).where(held);
     return "skipped";
   }
-  const material = await collectMemoMaterial(
-    db,
-    learner as Caller,
-    memo.weekStart,
-    new Date(now()),
-  );
+  const material = await collectMemoMaterial(db, learner as Caller, memo.weekStart);
   const result = await writeMemoWithAi(env, material, opts.timeoutMs);
   if (!result.ok && result.retryable && memo.attempts < MAX_MEMO_ATTEMPTS) {
     await releaseMemo(db, memo, now(), `${result.failure}: ${result.detail}`);
@@ -826,6 +802,10 @@ type MemoRow = typeof mentorMemos.$inferSelect;
 
 /** 講師の画面に返す形。リースや使用量など運用の列は返さない。 */
 export function mentorMemoView(row: MemoRow, learnerName: string): MentorMemoView {
+  const material: (MentorMemoMaterial & { pace?: unknown }) | null = row.material
+    ? { ...row.material }
+    : null;
+  if (material) delete material.pace;
   return {
     id: row.id,
     learnerId: row.learnerId,
@@ -839,9 +819,7 @@ export function mentorMemoView(row: MemoRow, learnerName: string): MentorMemoVie
     suggestedAction: row.suggestedAction,
     actionReason: row.actionReason,
     messageDraft: row.messageDraft,
-    material: row.material
-      ? { ...row.material, support: readMemoSupport(row.material.support) }
-      : null,
+    material: material ? { ...material, support: readMemoSupport(material.support) } : null,
     model: row.model,
     promptVersion: row.promptVersion,
     generatedAt: row.generatedAt?.toISOString() ?? null,

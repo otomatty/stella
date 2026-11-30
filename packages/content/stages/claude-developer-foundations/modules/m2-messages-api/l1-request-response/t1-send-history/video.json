@@ -1,680 +1,151 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "続きの発言を送るとき、それまでのやり取りを messages の配列に並べて送る理由と並べ方を説明できる。",
-    "stuck": "チャットの画面と同じ感覚で、新しい発言だけを送れば前の話が通じると思ってしまう。",
+    "goal": "2 往復目の問い合わせで、それまでのやり取りを messages に入れて送る理由を説明し、配列を組み立てられる。",
+    "stuck": "チャットの画面と同じ感覚で、新しい発言だけを送れば前の話が通じると思ってしまう。応答を履歴に足し忘れ、利用者の発言だけを並べてしまう。",
     "points": [
-      "Messages API は会話を覚えないので、それまでのやり取りを messages の配列で毎回送ります。"
+      "Messages API は前のやり取りを覚えていないので、それまでのやり取りを messages の配列に入れて毎回送ります。"
     ],
     "leaveOut": [
-      "system や max_tokens などほかの項目",
-      "応答の content の取り出し方",
+      "system など、messages 以外の項目 (2-1-2)",
+      "max_tokens と出力の上限 (2-1-3)",
+      "応答の content の取り出し方 (2-1-4)",
       "履歴が長くなったときの扱い",
-      "SDK の呼び出し方",
+      "会話を API 側に残すベータの機能",
+      "assistant の発言を自分で書いて入れる使い方",
+      "SDK の呼び出しの書き方",
       "課題の答えのコード"
     ]
   },
   "art": {
-    "order-card": {
-      "prompt": "A blank paper order slip beside a small closed light grey cardboard delivery parcel sealed with blue tape, with one empty blue speech bubble above the slip. The parcel is light grey, not brown. Objects only. Drawn large and centered. No text, no letters, no digits, no logos."
+    "customer": {
+      "prompt": "A friendly young adult customer, gender-neutral, with short dark hair and a plain blue shirt, shown from the waist up and facing the viewer. They hold a large smartphone upright in front of the chest, gripping only its bottom edge with both hands, so the hands and fingers cover only the lowest part of the phone and never overlap the screen. The screen faces the viewer. The phone has a near-black body and a completely blank pure white screen with no interface elements, and it is large, about as tall as the head and neck together. The phone is held below the chin so the whole face is visible, with a gentle smile. Nothing else in the picture. Drawn large and centered. No text, no letters, no digits, no logos.",
+      "aspect": "1:1"
     },
-    "claude-reply": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark face, tilting its head gently toward an empty speech bubble. No counter or other characters. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "history-stack": {
-      "prompt": "A clipped stack of blank conversation cards, alternating blue and violet tabs, slightly fanned out so their order is visible. Objects only. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "phone-agent": {
-      "prompt": "Two human telephone service agents at separate small desks, one in front and the other farther back, each wearing a headset, with blank memo trays. No robot. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "app-history": {
-      "prompt": "An open laptop beside a folder holding a stack of blank blue and violet conversation cards. The laptop has a completely blank blue screen, with no interface elements. Objects only. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "meeting-room": {
-      "prompt": "A small meeting room with a table and exactly four empty chairs, a blank reservation card resting on the table. Objects only. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "chat-use": {
-      "prompt": "A young adult learner with short dark hair and a plain violet sweater holding a phone with a completely blank screen, with two empty speech bubbles floating beside it. No interface elements. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "support-desk": {
-      "prompt": "A human service agent at an inquiry desk listening to a visitor holding a blank paper slip. Two empty speech bubbles float between them. No robot. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "draft-sheet": {
-      "prompt": "Two overlapping blank draft sheets and a violet pencil, with a small empty speech bubble beside the upper sheet. Objects only. Drawn large and centered. No text, no letters, no digits, no logos."
+    "robot": {
+      "prompt": "A friendly small robot clerk with a rounded light grey head and body, small violet accents on the ears, arms and chest, and a dark rounded face screen with two simple white eyes. Shown from the waist up and facing the viewer, both forearms reaching forward and down as if resting on a counter just below the bottom edge of the picture. No counter, no desk, no other objects. Drawn large and centered. No text, no letters, no digits, no logos.",
+      "aspect": "1:1"
     }
   },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "inquiry",
-          "label": "注文を尋ねる",
-          "art": "order-card",
-          "at": [1, 1]
-        },
-        {
-          "id": "reply",
-          "label": "番号を尋ねる",
-          "art": "claude-reply",
-          "at": [3, 1]
-        },
-        {
-          "id": "number",
-          "label": "A-1024",
-          "art": "order-card",
-          "at": [5, 1]
-        },
-        {
-          "id": "bundle",
-          "label": "まとめて送る",
-          "art": "history-stack",
-          "at": [3, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "ask",
-          "from": "inquiry",
-          "to": "reply"
-        },
-        {
-          "id": "reply-to",
-          "from": "reply",
-          "to": "number"
-        }
-      ]
-    },
-    "telephone": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "desk",
-          "label": "電話の窓口",
-          "art": "phone-agent",
-          "at": [1, 1]
-        },
-        {
-          "id": "memo",
-          "label": "これまでのメモ",
-          "art": "history-stack",
-          "at": [3, 1]
-        },
-        {
-          "id": "next",
-          "label": "次の担当者",
-          "art": "phone-agent",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "pass",
-          "from": "memo",
-          "to": "next",
-          "label": "渡す"
-        }
-      ]
-    },
-    "exchange": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "app",
-          "label": "呼び出すアプリ",
-          "art": "app-history",
-          "at": [1, 1]
-        },
-        {
-          "id": "claude",
-          "label": "Claude",
-          "art": "claude-reply",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "request",
-          "from": "app",
-          "to": "claude",
-          "label": "リクエスト"
-        },
-        {
-          "id": "response",
-          "from": "claude",
-          "to": "app",
-          "label": "応答",
-          "route": "under"
-        }
-      ]
-    },
-    "order": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "first",
-          "label": "利用者の発言",
-          "art": "order-card",
-          "at": [1, 1]
-        },
-        {
-          "id": "reply",
-          "label": "Claude の発言",
-          "art": "claude-reply",
-          "at": [3, 1]
-        },
-        {
-          "id": "new",
-          "label": "新しい発言",
-          "art": "order-card",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "first-reply",
-          "from": "first",
-          "to": "reply"
-        },
-        {
-          "id": "reply-new",
-          "from": "reply",
-          "to": "new"
-        }
-      ]
-    },
-    "history": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "past",
-          "label": "会話の履歴",
-          "art": "history-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "app",
-          "label": "呼び出すアプリ",
-          "art": "app-history",
-          "at": [3, 1]
-        },
-        {
-          "id": "reply",
-          "label": "受け取った応答",
-          "art": "claude-reply",
-          "at": [1, 2]
-        },
-        {
-          "id": "new",
-          "label": "次の発言",
-          "art": "order-card",
-          "at": [5, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "keep",
-          "from": "past",
-          "to": "app"
-        },
-        {
-          "id": "add-reply",
-          "from": "reply",
-          "to": "app"
-        },
-        {
-          "id": "add-user",
-          "from": "new",
-          "to": "app"
-        }
-      ]
-    },
-    "reservation": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "one",
-          "label": "会議室の予約",
-          "art": "meeting-room",
-          "at": [1, 1]
-        },
-        {
-          "id": "two",
-          "label": "日時を質問",
-          "art": "claude-reply",
-          "at": [3, 1]
-        },
-        {
-          "id": "three",
-          "label": "明日の午後",
-          "art": "meeting-room",
-          "at": [5, 1]
-        },
-        {
-          "id": "four",
-          "label": "人数を質問",
-          "art": "claude-reply",
-          "at": [5, 2]
-        },
-        {
-          "id": "five",
-          "label": "四人です",
-          "art": "meeting-room",
-          "at": [3, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "one-two",
-          "from": "one",
-          "to": "two"
-        },
-        {
-          "id": "two-three",
-          "from": "two",
-          "to": "three"
-        },
-        {
-          "id": "three-four",
-          "from": "three",
-          "to": "four"
-        },
-        {
-          "id": "four-five",
-          "from": "four",
-          "to": "five"
-        }
-      ]
-    },
-    "reservationArray": {
-      "cols": 4,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "context",
-          "label": "予約と日時の話",
-          "art": "meeting-room",
-          "at": [1, 1]
-        },
-        {
-          "id": "question",
-          "label": "人数を尋ねた発言",
-          "art": "claude-reply",
-          "at": [2, 1]
-        },
-        {
-          "id": "new",
-          "label": "四人という返事",
-          "art": "meeting-room",
-          "at": [3, 1]
-        },
-        {
-          "id": "all",
-          "label": "五つの発言",
-          "art": "history-stack",
-          "at": [4, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "context-question",
-          "from": "context",
-          "to": "question"
-        },
-        {
-          "id": "question-new",
-          "from": "question",
-          "to": "new"
-        },
-        {
-          "id": "new-all",
-          "from": "new",
-          "to": "all"
-        }
-      ]
-    },
-    "uses": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "chat",
-          "label": "チャットの画面",
-          "art": "chat-use",
-          "at": [1, 1]
-        },
-        {
-          "id": "desk",
-          "label": "問い合わせ",
-          "art": "support-desk",
-          "at": [3, 1]
-        },
-        {
-          "id": "draft",
-          "label": "下書きの修正",
-          "art": "draft-sheet",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "Messages API は、前のやり取りを覚えていない",
+    "それまでのやり取りを messages に入れて毎回送る",
+    "応答は assistant、利用者の発言は user として足す"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "番号だけでは伝わらない",
-      "board": "goal",
-      "beats": [
+      "id": "lost-number",
+      "kind": "motion",
+      "motion": "local:lost-number",
+      "title": "番号だけでは通じない",
+      "sources": [
         {
-          "say": "「注文の状況を教えて」と送ります。",
-          "show": ["inquiry"]
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
         },
         {
-          "say": "返ってきたのは、注文番号を尋ねる言葉です。",
-          "show": ["reply", "ask"]
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Hello, Claude\"},"
         },
         {
-          "say": "続けて「A-1024 です」とだけ送りました。",
-          "speech": "続けて「エーいちゼロにーよんです」とだけ送りました。",
-          "show": ["number", "reply-to"]
-        },
-        {
-          "say": "API は会話を覚えないので、番号だけでは通じません。",
-          "speech": "エーピーアイは会話を覚えないので、番号だけでは通じません。",
-          "pulse": ["reply"],
-          "mark": [
-            {
-              "on": "reply",
-              "kind": "question"
-            }
-          ]
-        },
-        {
-          "say": "それまでのやり取りを、毎回配列でまとめて送ります。",
-          "show": ["bundle"],
-          "pulse": ["bundle"],
-          "pause": 1
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
         }
-      ]
-    },
-    {
-      "id": "telephone",
-      "kind": "board",
-      "role": "example",
-      "title": "毎回違う担当者に話す",
-      "board": "telephone",
-      "beats": [
-        {
-          "say": "電話するたびに、担当者が変わる窓口を考えましょう。",
-          "show": ["desk"]
-        },
-        {
-          "say": "次の担当者は、それまでの話を知りません。",
-          "show": ["next"]
-        },
-        {
-          "say": "そこで、やり取りを順に書いたメモを毎回渡します。",
-          "show": ["memo", "pass"],
-          "travel": {
-            "along": ["pass"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "メモがあれば、前の話の続きから説明できるわけです。",
-          "pulse": ["next"],
-          "mark": [
-            {
-              "on": "next",
-              "kind": "check"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "exchange",
-      "kind": "board",
-      "role": "syntax",
-      "title": "リクエストと応答",
-      "board": "exchange",
-      "beats": [
-        {
-          "say": "アプリが API に送る依頼を、リクエストと呼びます。",
-          "speech": "アプリがエーピーアイに送る依頼を、リクエストと呼びます。",
-          "term": {
-            "text": "リクエスト",
-            "note": "アプリから送る依頼"
-          },
-          "show": ["app", "claude"]
-        },
-        {
-          "say": "注文の状況を尋ねる、この向きの依頼です。",
-          "show": ["request"],
-          "travel": {
-            "along": ["request"],
-            "icon": "send"
-          }
-        },
-        {
-          "say": "API から返る結果を、応答と呼びます。",
-          "speech": "エーピーアイから返る結果を、応答と呼びます。",
-          "term": {
-            "text": "応答",
-            "ruby": "おうとう",
-            "note": "API から返る結果"
-          }
-        },
-        {
-          "say": "注文番号を尋ねる言葉が、今回の応答でした。",
-          "show": ["response"],
-          "travel": {
-            "along": ["response"],
-            "icon": "send"
-          }
-        },
-        {
-          "say": "Messages API は、前のリクエストを覚えていません。",
-          "speech": "メッセージズエーピーアイは、前のリクエストを覚えていません。",
-          "pulse": ["claude"],
-          "tag": {
-            "claude": "前の話はない"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "message-parts",
-      "kind": "code",
-      "role": "syntax",
-      "title": "発言した側と中身",
-      "code": [
-        "// やり取りを順に並べる",
-        "const messages = [",
-        "  // 利用者が注文について尋ねる",
-        "  { role: \"user\", content: \"注文の状況を教えて\" },",
-        "  // Claude が注文番号を尋ねる",
-        "  { role: \"assistant\", content: \"注文番号を教えてください\" },",
-        "  // 利用者の新しい発言を最後に置く",
-        "  { role: \"user\", content: \"A-1024 です\" },",
-        "// 発言をまとめた配列を閉じる",
-        "];"
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "order"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "messages の配列に、発言を一つずつ並べます。",
-          "speech": "メッセージズの配列に、発言を一つずつ並べます。",
-          "part": {
-            "line": 1,
-            "text": "messages",
-            "note": "発言の配列"
-          },
-          "figure": {
-            "show": ["first", "reply", "new", "first-reply", "reply-new"]
-          }
+          "say": "利用者が、注文した本がまだ届かないと質問しました。"
         },
         {
-          "say": "発言した側を示す項目が role です。",
-          "speech": "発言した側を示す項目がロールです。",
-          "term": {
-            "text": "role",
-            "note": "発言した側"
-          },
-          "part": {
-            "line": 3,
-            "text": "role"
-          }
+          "say": "アプリは、この発言をリクエストに入れて Claude に送ります。",
+          "speech": "アプリは、この発言をリクエストに入れてクロードに送ります。"
         },
         {
-          "say": "利用者の発言には、user を指定します。",
-          "speech": "利用者の発言には、ユーザーを指定します。",
-          "part": {
-            "line": 3,
-            "text": "\"user\"",
-            "note": "利用者"
-          },
-          "figure": {
-            "pulse": ["first"]
-          }
+          "say": "Claude は、注文番号を尋ねる応答を返しました。",
+          "speech": "クロードは、注文番号を尋ねる応答を返しました。"
         },
         {
-          "say": "Claude の発言は、assistant です。",
-          "speech": "クロードの発言は、アシスタントです。",
-          "part": {
-            "line": 5,
-            "text": "\"assistant\"",
-            "note": "Claude"
-          },
-          "figure": {
-            "pulse": ["reply"]
-          }
+          "say": "利用者は、番号の A-1024 だけを答えます。",
+          "speech": "利用者は、番号のエー いちぜろにーよん だけを答えます。"
         },
         {
-          "say": "content には、発言の中身を書きます。",
-          "speech": "コンテントには、発言の中身を書きます。",
-          "part": {
-            "line": 3,
-            "text": "content",
-            "note": "発言の中身"
-          },
-          "figure": {
-            "pulse": ["first"]
-          }
-        },
-        {
-          "say": "この行の中身は、注文の状況を尋ねる言葉です。",
-          "part": {
-            "line": 3,
-            "text": "注文の状況を教えて"
-          },
-          "figure": {
-            "tag": {
-              "first": "注文の状況"
-            }
-          },
+          "say": "この発言だけを送ると、どうなるでしょうか。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "order-array",
-      "kind": "code",
-      "role": "apply",
-      "title": "注文のやり取りを並べる",
-      "code": [
-        "// やり取りを順に並べる",
-        "const messages = [",
-        "  // 利用者が注文について尋ねる",
-        "  { role: \"user\", content: \"注文の状況を教えて\" },",
-        "  // Claude が注文番号を尋ねる",
-        "  { role: \"assistant\", content: \"注文番号を教えてください\" },",
-        "  // 利用者の新しい発言を最後に置く",
-        "  { role: \"user\", content: \"A-1024 です\" },",
-        "// 発言をまとめた配列を閉じる",
-        "];"
+      "id": "stateless",
+      "kind": "motion",
+      "motion": "local:stateless",
+      "title": "前のやり取りを覚えていない",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Hello, Claude\"},"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
+        }
       ],
-      "show": [0, 1, 8, 9],
-      "panel": {
-        "kind": "figure",
-        "board": "order"
-      },
-      "reset": true,
       "beats": [
         {
-          "say": "最初に、注文の状況を尋ねた発言を入れます。",
-          "type": [2, 3],
-          "figure": {
-            "show": ["first"]
-          }
+          "say": "1 回目のリクエストには、最初の質問が入っていました。"
         },
         {
-          "say": "その次は、注文番号を尋ねた Claude の発言です。",
-          "speech": "その次は、注文番号を尋ねたクロードの発言です。",
-          "type": [4, 5],
-          "figure": {
-            "show": ["reply", "first-reply"]
-          }
+          "say": "Claude はそれを読んで、注文番号を尋ねました。",
+          "speech": "クロードはそれを読んで、注文番号を尋ねました。"
         },
         {
-          "say": "最後に「A-1024 です」という新しい発言を置きます。",
-          "speech": "最後に「エーいちゼロにーよんです」という新しい発言を置きます。",
-          "type": [6, 7],
-          "figure": {
-            "show": ["new", "reply-new"]
-          }
+          "say": "2 回目に届くのは、A-1024 という番号の発言だけです。",
+          "speech": "2 回目に届くのは、エー いちぜろにーよん という番号の発言だけです。"
         },
         {
-          "say": "利用者と Claude の発言が、交互に並んだ形です。",
-          "speech": "利用者とクロードの発言が、交互に並んだ形です。",
-          "focus": [3, 5, 7],
-          "figure": {
-            "travel": {
-              "along": ["first-reply", "reply-new"]
-            }
-          }
+          "say": "前の質問がないので、何の番号か分かりません。"
         },
         {
-          "say": "配列ごと送れば、この番号が注文番号だと伝わります。",
-          "part": {
-            "line": 1,
-            "text": "messages"
-          },
-          "figure": {
-            "tag": {
-              "new": "注文番号"
-            },
-            "mark": [
-              {
-                "on": "new",
-                "kind": "check"
-              }
-            ]
-          },
+          "say": "Messages API は、前のやり取りを覚えていないからです。",
+          "speech": "メッセージズ エーピーアイは、前のやり取りを覚えていないからです。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "keep-history",
-      "kind": "board",
-      "role": "note",
-      "title": "履歴はアプリが持つ",
-      "board": "history",
+      "id": "send-all",
+      "kind": "motion",
+      "motion": "local:send-all",
+      "title": "それまでのやり取りを全部入れる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Can you describe LLMs to me?\"}"
+        }
+      ],
       "beats": [
+        {
+          "say": "そこで、2 回目のリクエストに、それまでのやり取りを全部入れます。"
+        },
+        {
+          "say": "最初の質問、Claude の応答、新しい発言の順に 3 つです。",
+          "speech": "最初の質問、クロードの応答、新しい発言の順に 3 つです。"
+        },
+        {
+          "say": "3 つを順に読めば、A-1024 が注文番号だと分かります。",
+          "speech": "3 つを順に読めば、エー いちぜろにーよん が注文番号だと分かります。"
+        },
         {
           "say": "それまでのやり取りを、会話の履歴と呼びます。",
           "term": {
@@ -682,230 +153,172 @@
             "ruby": "かいわのりれき",
             "note": "それまでのやり取り"
           },
-          "show": ["past"]
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "role-content",
+      "kind": "motion",
+      "motion": "local:role-content",
+      "title": "role と content",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
         },
         {
-          "say": "履歴を持つのは、呼び出す側のアプリです。",
-          "show": ["app", "keep"],
-          "travel": {
-            "along": ["keep"],
-            "icon": "file"
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Can you describe LLMs to me?\"}"
+        }
+      ],
+      "beats": [
+        {
+          "say": "会話の履歴は、messages の配列に並べて送ります。",
+          "speech": "会話の履歴は、メッセージズの配列に並べて送ります。"
+        },
+        {
+          "say": "発言した側を表す項目を、role と呼びます。",
+          "speech": "発言した側を表す項目を、ロールと呼びます。",
+          "term": {
+            "text": "role",
+            "note": "発言した側"
           }
         },
         {
-          "say": "受け取った応答を、assistant として履歴に足します。",
-          "speech": "受け取った応答を、アシスタントとして履歴に足します。",
-          "show": ["reply", "add-reply"],
-          "travel": {
-            "along": ["add-reply"],
-            "icon": "file"
-          }
+          "say": "利用者の発言は、role に user と書きます。",
+          "speech": "利用者の発言は、ロールにユーザーと書きます。"
         },
         {
-          "say": "次に加えるのは、user の新しい発言です。",
-          "speech": "次に加えるのは、ユーザーの新しい発言です。",
-          "show": ["new", "add-user"],
-          "travel": {
-            "along": ["add-user"],
-            "icon": "file"
-          }
+          "say": "Claude の発言は、assistant です。",
+          "speech": "クロードの発言は、アシスタントです。"
         },
         {
-          "say": "その二つを足した配列を、次のリクエストで送ります。",
-          "pulse": ["app"],
-          "tag": {
-            "app": "まとめて送る"
-          },
+          "say": "発言の中身は、content に書きます。",
+          "speech": "発言の中身は、コンテントに書きます。"
+        },
+        {
+          "say": "新しい発言は、配列のいちばん最後に置きます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "app-keeps",
+      "kind": "motion",
+      "motion": "local:app-keeps",
+      "title": "履歴を持つのはアプリ",
+      "role": "note",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "You can use this pattern to build up a conversation over time."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
+        }
+      ],
+      "beats": [
+        {
+          "say": "会話の履歴を持っておくのは、呼び出す側のアプリです。"
+        },
+        {
+          "say": "Claude が、明日届く予定だと答えました。",
+          "speech": "クロードが、明日届く予定だと答えました。"
+        },
+        {
+          "say": "アプリは、この応答を assistant の発言として足します。",
+          "speech": "アプリは、この応答をアシスタントの発言として足します。"
+        },
+        {
+          "say": "利用者が届け先を変えられるか尋ねたら、user として足します。",
+          "speech": "利用者が届け先を変えられるか尋ねたら、ユーザーとして足します。"
+        },
+        {
+          "say": "送るたびに、リクエストに入る発言は増えていきます。",
           "pause": 1
         }
       ]
     },
     {
       "id": "quiz",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "かみ合わない原因",
       "role": "quiz",
-      "title": "次に送る発言はいくつ",
-      "board": "reservation",
-      "think": 8,
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
+        }
+      ],
       "beats": [
         {
-          "say": "利用者が、会議室を予約したいと伝えました。",
-          "show": ["one"],
-          "tag": {
-            "one": "利用者"
-          }
+          "say": "注文サポートで、3 回目の応答が前の話とかみ合いません。"
         },
         {
-          "say": "Claude が返したのは、日時を尋ねる言葉です。",
-          "speech": "クロードが返したのは、日時を尋ねる言葉です。",
-          "show": ["two", "one-two"],
-          "tag": {
-            "two": "Claude"
-          }
+          "say": "3 回目のリクエストの messages は、この形でした。",
+          "speech": "3 回目のリクエストのメッセージズは、この形でした。"
         },
         {
-          "say": "「明日の午後です」と答えると、人数を尋ねられます。",
-          "show": ["three", "four", "two-three", "three-four"],
-          "tag": {
-            "three": "利用者",
-            "four": "Claude"
-          }
-        },
-        {
-          "say": "そこで、利用者は「四人です」と答えました。",
-          "show": ["five", "four-five"],
-          "tag": {
-            "five": "利用者"
-          }
-        },
-        {
-          "say": "次の messages に入れる発言は、いくつでしょうか？",
-          "speech": "次のメッセージズに入れる発言は、いくつでしょうか？",
-          "pulse": ["one", "two", "three", "four", "five"]
+          "say": "原因として、最も適切なものはどれでしょうか。"
         }
       ]
     },
     {
       "id": "answer",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "応答を足していない",
       "role": "answer",
-      "title": "五つとも入れる",
-      "board": "reservation",
-      "beats": [
+      "sources": [
         {
-          "say": "答えは、最初から新しい発言までの五つです。",
-          "mark": [
-            {
-              "on": "one",
-              "kind": "check"
-            },
-            {
-              "on": "two",
-              "kind": "check"
-            },
-            {
-              "on": "three",
-              "kind": "check"
-            },
-            {
-              "on": "four",
-              "kind": "check"
-            },
-            {
-              "on": "five",
-              "kind": "check"
-            }
-          ],
-          "pause": 1.5
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"user\", \"content\": \"Hello, Claude\"},"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "{\"role\": \"assistant\", \"content\": \"Hello!\"},"
         }
-      ]
-    },
-    {
-      "id": "why-all",
-      "kind": "code",
-      "role": "explain",
-      "title": "発言を順にたどる",
-      "code": [
-        "// 会議室の予約のやり取りを順に並べる",
-        "const messages = [",
-        "  // 利用者が会議室の予約を頼む",
-        "  { role: \"user\", content: \"会議室を予約したい\" },",
-        "  // Claude が日時を尋ねる",
-        "  { role: \"assistant\", content: \"いつ使いますか\" },",
-        "  // 利用者が日時を伝える",
-        "  { role: \"user\", content: \"明日の午後です\" },",
-        "  // Claude が人数を尋ねる",
-        "  { role: \"assistant\", content: \"何人で使いますか\" },",
-        "  // 利用者の新しい発言を最後に置く",
-        "  { role: \"user\", content: \"四人です\" },",
-        "// 五つの発言をまとめた配列を閉じる",
-        "];"
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "reservationArray"
-      },
       "beats": [
         {
-          "say": "最初の三つで、予約したい日時まで伝わります。",
-          "focus": [3, 5, 7],
-          "figure": {
-            "show": ["context"]
-          }
+          "say": "答えは B です。",
+          "speech": "答えはビーです。"
         },
         {
-          "say": "その次は、人数を尋ねた Claude の発言です。",
-          "speech": "その次は、人数を尋ねたクロードの発言です。",
-          "part": {
-            "line": 9,
-            "text": "何人で使いますか"
-          },
-          "figure": {
-            "show": ["question", "context-question"]
-          }
+          "say": "Claude の応答が、1 つも入っていません。",
+          "speech": "クロードの応答が、1 つも入っていません。"
         },
         {
-          "say": "最後に「四人です」という新しい発言を置きます。",
-          "part": {
-            "line": 11,
-            "text": "四人です"
-          },
-          "figure": {
-            "show": ["new", "question-new"]
-          }
+          "say": "応答を 2 つ足すと、5 つの発言が交互に並びます。"
         },
         {
-          "say": "それだけでは、何についての人数か伝わりません。",
-          "focus": [11],
-          "figure": {
-            "mark": [
-              {
-                "on": "new",
-                "kind": "question"
-              }
-            ]
-          }
+          "say": "新しい発言はすでに最後にあるので、A は違います。",
+          "speech": "新しい発言はすでに最後にあるので、エーは違います。"
         },
         {
-          "say": "前の話も配列に入れて送ると、予約の続きとして伝わります。",
-          "focus": [3, 5, 7, 9, 11],
-          "figure": {
-            "show": ["all", "new-all"],
-            "unmark": ["new"],
-            "mark": [
-              {
-                "on": "all",
-                "kind": "check"
-              }
-            ]
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "kind": "board",
-      "role": "usage",
-      "title": "続けてやり取りする場面",
-      "board": "uses",
-      "beats": [
-        {
-          "say": "チャットの画面では、前の発言を含めて送ります。",
-          "show": ["chat"]
-        },
-        {
-          "say": "問い合わせの窓口も、続けてやり取りする場面です。",
-          "show": ["desk"]
-        },
-        {
-          "say": "下書きを直す依頼でも、前の話を配列に入れます。",
-          "show": ["draft"]
-        },
-        {
-          "say": "続きの発言を送る前に、履歴の並びを確かめましょう。",
-          "pulse": ["chat", "desk", "draft"],
+          "say": "C は、正しい送り方そのものです。",
+          "speech": "シーは、正しい送り方そのものです。",
           "pause": 1
         }
       ]
@@ -913,6 +326,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "5242d13f616dd7141e41327fe42a1621fc3cf66815b5a60521fdaa771b6323d3"
+    "sayHash": "6408b80f888aa9c9950e03734eab7c9534081d004c98f00f7c734646ea912c69"
   }
 }

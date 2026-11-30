@@ -906,34 +906,50 @@
       "result": "found"
     },
     {
-      "ref": "SRC-typescriptbook-values-types-variables-boolean",
-      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
-      "quoteHash": "21c1efb13dad30bac27b9899161e4d14b94583dd7ec7410264d3c211a7489a3e",
-      "checkedAt": "2026-11-30T03:26:57.476Z",
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "38bacb67e391ee985d05d3d71e567d8f02e036e08fb60b48a9ef2a8782684fb5",
+      "checkedAt": "2026-11-30T03:46:51.797Z",
       "method": "browser",
       "result": "found"
     },
     {
-      "ref": "SRC-typescriptbook-values-types-variables-boolean",
-      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
-      "quoteHash": "f7feeff138d824667ca77c251b5d49162d3fcfa9341dd43b6df0b3687dfbb493",
-      "checkedAt": "2026-11-30T03:26:57.477Z",
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "006ab6df258a6150776ed7908df68740d5edcfeb7ff60361bb82c0aeae92225d",
+      "checkedAt": "2026-11-30T03:46:51.798Z",
       "method": "browser",
       "result": "found"
     },
     {
-      "ref": "SRC-typescriptbook-functions-function-declaration",
-      "url": "https://typescriptbook.jp/reference/functions/function-declaration",
-      "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
-      "checkedAt": "2026-11-30T03:26:57.477Z",
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "a62d9486aade22b87d313e9d1e4eae76cefe54d6bff7ce484b16d693132dd2ba",
+      "checkedAt": "2026-11-30T03:46:51.798Z",
       "method": "browser",
       "result": "found"
     },
     {
-      "ref": "SRC-mdn-js-if-else-20261119",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else#description",
-      "quoteHash": "6f23d61c140a9d15a5b7ef0e2fcfe33fa033cd073e61d0f666edf7a658a83140",
-      "checkedAt": "2026-11-30T03:26:57.478Z",
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "90232ba70dc476582960dbf19ff611670a0ee19c3318c7fdbde31b14e52cb7d8",
+      "checkedAt": "2026-11-30T03:46:51.799Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "ea2b3f7f7c98479300bd96d8cadc044c2654e53889714469ead02f2fbdab8249",
+      "checkedAt": "2026-11-30T03:46:51.800Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "e729643a52c7db485627524eff34a67d9f28707af333a79fb399dfecb76428c9",
+      "checkedAt": "2026-11-30T03:46:51.800Z",
       "method": "browser",
       "result": "found"
     },
@@ -941,7 +957,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "cc0f121ac0bf96750028f2d2fe7111c743ab4c5db2dfd88d08e72f29947f44af",
-      "checkedAt": "2026-11-30T03:26:57.482Z",
+      "checkedAt": "2026-11-30T05:18:00.219Z",
       "method": "browser",
       "result": "found"
     },
@@ -949,7 +965,39 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "8a5ed840d432caa70235ddb5e33a0d71891e7a5e0a5a8c6cd81947fc3ace9174",
-      "checkedAt": "2026-11-30T03:26:57.483Z",
+      "checkedAt": "2026-11-30T05:18:00.220Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-if-else-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else#description",
+      "quoteHash": "6f23d61c140a9d15a5b7ef0e2fcfe33fa033cd073e61d0f666edf7a658a83140",
+      "checkedAt": "2026-11-30T05:18:00.223Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-function-declaration",
+      "url": "https://typescriptbook.jp/reference/functions/function-declaration",
+      "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
+      "checkedAt": "2026-11-30T05:18:00.416Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-boolean",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
+      "quoteHash": "21c1efb13dad30bac27b9899161e4d14b94583dd7ec7410264d3c211a7489a3e",
+      "checkedAt": "2026-11-30T05:18:00.432Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-boolean",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/boolean",
+      "quoteHash": "f7feeff138d824667ca77c251b5d49162d3fcfa9341dd43b6df0b3687dfbb493",
+      "checkedAt": "2026-11-30T05:18:00.432Z",
       "method": "browser",
       "result": "found"
     },
@@ -957,7 +1005,7 @@
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
-      "checkedAt": "2026-11-30T03:27:02.503Z",
+      "checkedAt": "2026-11-30T05:18:01.701Z",
       "method": "browser",
       "result": "found"
     }
@@ -1567,10 +1615,73 @@
       "unsupported": []
     },
     {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "lost-number",
+      "contentHash": "e25fa92cb2d37cb4e673bf47d2b3f2035d4a081350c1165b7f3ed666df1516dd",
+      "checkedAt": "2026-11-30T03:46:52.157Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "stateless",
+      "contentHash": "1f218bcfe666cc59163ebf789b4f463a853fec08a6c7e974bc75e64ea29348ba",
+      "checkedAt": "2026-11-30T03:47:01.579Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "send-all",
+      "contentHash": "59100737dff226a138a2c952c7bd8a5a42c42c9d8d2d96d6add2f12b87797586",
+      "checkedAt": "2026-11-30T03:47:08.734Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "role-content",
+      "contentHash": "c0a59637f868ddfde3e19a31dc7e29a3978c715b7746082c9a40a9d57b86cd18",
+      "checkedAt": "2026-11-30T03:47:17.169Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "app-keeps",
+      "contentHash": "8f04f381263ddcb714a4ff583fa872fff418eaf4f98b05dc89b6229eff629cf8",
+      "checkedAt": "2026-11-30T03:47:26.752Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "quiz",
+      "contentHash": "271d24cd0edb5223b82d523b911183a053ef659c3325e8436ebb3732a7260f38",
+      "checkedAt": "2026-11-30T03:47:33.619Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t1-send-history/video.json",
+      "scene": "answer",
+      "contentHash": "0fd4bcba6aa432f10423a7b46924d27c290698c0cba7811f76d9e95502dccee4",
+      "checkedAt": "2026-11-30T03:47:41.185Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "if-else",
       "contentHash": "107a98357b651a99c335469ae8385ff6392fd3b4a1a8a930fa80004c75710680",
-      "checkedAt": "2026-11-30T03:27:17.800Z",
+      "checkedAt": "2026-11-30T05:18:01.821Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -1579,7 +1690,7 @@
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "compare",
       "contentHash": "3ea04ba0557607d9eb8437e123946bd43fa9e2951ab44f16a3a1f75e1828dc4d",
-      "checkedAt": "2026-11-30T03:27:22.952Z",
+      "checkedAt": "2026-11-30T05:18:09.460Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -1588,7 +1699,7 @@
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "return-compare",
       "contentHash": "5562cd15d57e3e7d4f6fb10ec8567fd5e182a93acb7d1fdc3839ae49297f93e7",
-      "checkedAt": "2026-11-30T03:27:36.036Z",
+      "checkedAt": "2026-11-30T05:18:28.679Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -1597,7 +1708,7 @@
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t3-return-compare/video.json",
       "scene": "call",
       "contentHash": "140b4062662978252da6ed059c7e09dd9964c1d38357af1bc3313b9083156d1c",
-      "checkedAt": "2026-11-30T03:27:41.652Z",
+      "checkedAt": "2026-11-30T05:18:35.970Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

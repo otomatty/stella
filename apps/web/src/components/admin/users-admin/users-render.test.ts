@@ -8,6 +8,8 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { describe, expect, it, vi } from "vitest";
+import { FIRST_STEP_KEYS } from "@stella/shared/study/first-steps";
+import { useFirstSteps } from "@/hooks/useFirstSteps";
 import type {
   AdminUserActivityHours,
   AdminUserCardData,
@@ -18,6 +20,8 @@ import { UserCard } from "./UserCard";
 import { UserAdminDetail, UserDetailContent } from "./UserAdminDetail";
 import { UserStageList } from "./UserDetailSections";
 import { UsersAdminDemo } from "./UsersAdminDemo";
+
+vi.mock("@/hooks/useFirstSteps", () => ({ useFirstSteps: vi.fn(() => null) }));
 
 async function render(view: ReactNode) {
   const root = createRootRoute();
@@ -178,7 +182,6 @@ describe("ユーザーの詳細", () => {
       "連続学習",
       "4週で学んだ日",
       "修了したステージ",
-      "予定との差",
       "いつ学んでいるか",
       "いまのステージ",
       "支援付きで合格",
@@ -186,7 +189,6 @@ describe("ユーザーの詳細", () => {
       "支援の記録",
       "週次の育成メモ",
       "アカウント",
-      "学習のペース",
       "ロールを変える",
       "課題を手で済みにする",
       "削除する…",
@@ -196,7 +198,29 @@ describe("ユーザーの詳細", () => {
     expect(html).toContain('title="週次の育成メモがまだありません"');
     expect(html).toContain("stageId=html");
     expect(html).toContain("受講中 1 · 修了 0");
+    expect(html).not.toContain("予定との差");
   });
+
+  it.each([true, false])(
+    "受講開始済みの場合だけはじめの一歩を描画する (開始済み=%s)",
+    async (started) => {
+      vi.mocked(useFirstSteps).mockReturnValueOnce({
+        stage_id: "first-stage",
+        stage_started: started,
+        items: FIRST_STEP_KEYS.map((key) => ({ key, done: false, at: null })),
+      });
+      const html = await render(
+        createElement(UserDetailContent, {
+          data: { ...detail, profile: { ...detail.profile, disabled: false } },
+          currentUserId: "different-user",
+          onAccountChanged: vi.fn(),
+        }),
+      );
+      expect(useFirstSteps).toHaveBeenLastCalledWith(profile.id, true);
+      expect(html.includes("最初の教材を読む")).toBe(started);
+      expect(html).toContain("課題ごとの支援の記録");
+    },
+  );
 
   it("自分自身のアカウント操作を出さない", async () => {
     const html = await render(

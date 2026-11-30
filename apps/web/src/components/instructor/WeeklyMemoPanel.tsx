@@ -1,24 +1,21 @@
 /**
- * 週次の育成メモ (#38・07 §6.5)。staff が 5 分で読み、その場で一言の声掛けかペースの調整をする。
+ * 週次の育成メモ (#38・07 §6.5)。staff が 5 分で読み、その場で一言の声掛けや様子見を記録する。
  * 講師ダッシュボードと管理者のダッシュボードに置く。
  *
  * - メモは講師向け。受講者本人には見せない (API も講師・管理者にしか返さない)。
  * - 一言は講師が直してから送る。送るのは講師が書いた文だけ (受講者への通知)。
- * - ペースの調整は既存の学習ペースの編集 (`LearningPacePanel`) をそのまま使い、保存したら対応として残す。
  */
 
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   MEMO_ACTION_LABELS,
-  type MemoAction,
   type MentorMemoView,
   materialFacts,
 } from "@stella/shared/mentoring/weekly-memo";
 import { addStudyDays } from "@stella/shared/study/activity";
 import { apiFetch } from "@/lib/api-client";
 import { ChevronLeft, ChevronRight } from "@/lib/icons";
-import { LearningPacePanel } from "@/components/learner/LearningPacePanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardActions, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -143,21 +140,21 @@ function MemoItem({
   memo: MentorMemoView;
   onChanged: (memo: MentorMemoView) => void;
 }) {
-  const [open, setOpen] = useState<"message" | "pace" | null>(null);
+  const [messageOpen, setMessageOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [sendingMessage, setSendingMessage] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const act = async (kind: Exclude<MemoAction, "message">) => {
+  const recordWatch = async () => {
     setSaving(true);
     try {
       const result = await apiFetch<{ memo: MentorMemoView }>(
         `/api/mentor-memos/${encodeURIComponent(memo.id)}/actions`,
-        { method: "POST", body: { kind } },
+        { method: "POST", body: { kind: "watch" } },
       );
       onChanged(result.memo);
       setError(null);
-      setOpen(null);
-      toast.success(`「${MEMO_ACTION_LABELS[kind]}」を記録しました`);
+      setMessageOpen(false);
+      toast.success("「様子見」を記録しました");
     } catch (err) {
       setError(err instanceof Error ? err.message : "対応を記録できませんでした");
     } finally {
@@ -170,7 +167,7 @@ function MemoItem({
         <div className="text-sm font-medium">{memo.learnerName}</div>
         <p className="text-sm text-ink-3 mt-1">
           {memo.state === "failed"
-            ? "この週のメモを作れませんでした。学習のペースと課題ごとの支援の記録を直接確認してください。"
+            ? "この週のメモを作れませんでした。課題ごとの支援の記録を直接確認してください。"
             : "メモを作成しています。しばらくしてから開いてください。"}
         </p>
       </section>
@@ -212,7 +209,12 @@ function MemoItem({
         <ul className="text-xs text-ink-3 space-y-0.5">
           {memo.actions.map((a) => (
             <li key={`${a.kind}:${a.at}`}>
-              {formatAt(a.at)} · {MEMO_ACTION_LABELS[a.kind]}
+              {formatAt(a.at)} ·{" "}
+              {a.kind === "message" || a.kind === "watch"
+                ? MEMO_ACTION_LABELS[a.kind]
+                : a.kind === "pace"
+                  ? "ペースの調整 (廃止)"
+                  : "過去の対応"}
               {a.detail ? ` · ${a.detail}` : ""}
             </li>
           ))}
@@ -227,32 +229,21 @@ function MemoItem({
         <MemoMessage
           memo={memo}
           label="一言を送る"
-          open={open === "message"}
-          onOpenChange={(value) => setOpen(value ? "message" : null)}
+          open={messageOpen}
+          onOpenChange={setMessageOpen}
           onSent={onChanged}
           onSendingChange={setSendingMessage}
           disabled={saving}
         />
         <Button
           size="sm"
-          variant={open === "pace" ? "primary" : "default"}
-          disabled={sendingMessage}
-          onClick={() => setOpen(open === "pace" ? null : "pace")}
-        >
-          ペースを調整する
-        </Button>
-        <Button
-          size="sm"
           variant="ghost"
           disabled={saving || sendingMessage}
-          onClick={() => void act("watch")}
+          onClick={() => void recordWatch()}
         >
           様子見にする
         </Button>
       </div>
-      {open === "pace" ? (
-        <LearningPacePanel userId={memo.learnerId} onSaved={() => act("pace")} />
-      ) : null}
     </section>
   );
 }

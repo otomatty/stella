@@ -17,7 +17,7 @@ import {
   taskLocalRuns,
 } from "../db/schema.js";
 import { errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
-import { requirePaceLearner } from "../lib/learning-pace.js";
+import { requireActiveLearner } from "../lib/learner-access.js";
 import type { Env } from "../env.js";
 import type { Db } from "../db/client.js";
 
@@ -108,7 +108,7 @@ onboardingRoute.get("/api/onboarding/first-steps/:userId", async (c) => {
     const { db, caller } = await getCaller(c);
     requireAdmin(caller);
     const userId = c.req.param("userId");
-    await requirePaceLearner(db, caller, userId);
+    await requireActiveLearner(db, caller, userId);
     return c.json(await firstSteps(db, userId));
   } catch (err) {
     return errorResponse(c, err);
