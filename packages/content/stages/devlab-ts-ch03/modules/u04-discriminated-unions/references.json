@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch03/u04-discriminated-unions@6",
-  "contentHash": "23c56b2820c8e06c1698bca23d086f095a1d4996b317a6caddef9fe170304b69",
+  "contentHash": "9ea1747d2b02cdfc91fd4fd8c2343970a41b48110a7ff21ee35c1089e16654bb",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -61,19 +61,6 @@
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
       "usedFor": "「true と false で見分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-discriminated-unions/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-statements-switch",
-        "SRC-mdn-js-math-pi"
-      ],
-      "usedFor": "判別可能なユニオン型、種類による絞り込み、switch、Math.PI、真偽値による判別の書き方の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

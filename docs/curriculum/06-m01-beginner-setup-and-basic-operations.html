@@ -284,7 +284,7 @@
 </table></div>
 <p>単元のフォルダー名は U00 から順に <code>u00-start</code>、<code>u01-vscode-setup</code>、<code>u02-first-task</code>、<code>u03-files</code>、<code>u04-links</code>、<code>u05-terminal-node</code>、<code>u06-git</code>、<code>u07-local-server</code>、<code>u08-check-a</code> とする。横断の4時間は、U03・U04・U06・U08 の最後のレッスンに1時間ずつ置き、順に「OSとファイル」「Webのしくみ」「記録の残し方」「復習」を扱う。各単元の plannedHours は順に1・3・3・6・5・4・5・3・5時間とし、横断分を含めて合計35時間とする。</p>
 <p>時間には説明、操作、反復、関連知識、支援、確認を含む。横断の4時間と単元内の知識を二重計上しない。初めの4〜5時間で最初の課題の1周目へ進む。環境の不具合やインストールの待ち時間を能力の評価へ入れない。</p>
-<p>確認Bは確認Aの合格の7日後に出す。M02の評価・復習時間へ計上する。</p>
+<p>確認BはM02の評価・復習時間へ計上する。</p>
 <h2 id="section-7">6 単元ごとの中身</h2>
 <p>形式はformat 2。1レッスンは60〜90分、1トピックは2〜3分のスライドか動画とする(07 §4.1)。OSで違う手順は <code>:::os</code> で分ける。</p>
 <h3 id="section-8">U00 Stellaで学ぶ流れと事前確認(1時間・公開)</h3>
@@ -293,13 +293,13 @@
 <li><strong>レッスン:</strong>
 <ul>
 <li>Stellaで学ぶ流れ(Web収録の動画。スキルツリー → レッスン → 知識問題 → VS Codeで課題 → 確認 → 提出 → レビュー → 星)</li>
-<li>学習のペースと、1日の進め方(週35時間の既定、今日のプラン)</li>
+<li>ガイドで今日の進め方を確認する</li>
 <li>PC・OS・ブラウザーの確認(OSの選び方。Windowsは個人用か会社の管理端末か)</li>
 <li>困ったときの連絡先(ログイン前でも読める問い合わせ先)</li>
 </ul>
 </li>
 <li><strong>課題:</strong> 置けない(公開の単元のため。07 §12.2)。</li>
-<li><strong>Stellaの機能:</strong> スキルツリー、ガイドの「次にやること」、学習のペース。</li>
+<li><strong>Stellaの機能:</strong> スキルツリー、ガイドの「次にやること」。</li>
 </ul>
 <h3 id="section-9">U01 VS CodeとSTELLA拡張の準備(3時間・公開)</h3>
 <ul>
@@ -374,7 +374,7 @@
 <ul>
 <li><strong>目標:</strong> 新しい練習フォルダーで、初めて見る短いページの仕様を、保存・表示・変更・実行・記録まで自分で行える(§13)。</li>
 <li><strong>課題:</strong> 自力S01(別の練習フォルダーで「学習予定」のページ)、S02(閉じた状態から再開して変更)、統合T01(スターターを起動し、ページを変えて差分を残す)、確認A。</li>
-<li><strong>Stellaの機能:</strong> 確認A(未見の課題、参照してよいもの)、確認Bの予告(合格の7日後)、修了と修了証、次の星と島が現れること。</li>
+<li><strong>Stellaの機能:</strong> 確認A(未見の課題、参照してよいもの)、確認Bの進め方、修了と修了証、次の星と島が現れること。</li>
 </ul>
 <h3 id="section-17">横断(4時間)</h3>
 <p>OSとファイル(拡張子、パス)、Webのしくみ(ファイルとHTTPの入口)、記録の残し方(学習記録、相談)、復習。知識問題を中心にし、単元の間に置く。</p>
@@ -597,7 +597,7 @@
 </thead>
 <tbody>
 <tr>
-<td>スキルツリー、ガイド、学習のペース</td>
+<td>スキルツリー、ガイド</td>
 <td>U00</td>
 <td>Web収録</td>
 </tr>
@@ -758,9 +758,8 @@
 <h3 id="section-29">9.5 確認A・B、修了と島</h3>
 <ul>
 <li>修了の条件: 全レッスンの完了と、全課題(確認Aを含む)の合格(今の修了の判定のまま)。</li>
-<li>確認Bは確認Aの合格の7日後に出る。M02の最初の単元を進めている時期にガイドへ出るので、<code>html-css-basics</code> の最初の単元に「確認Bが出たら先に解く」と1行書く。</li>
+<li>確認Bは時間を空けて定着を確認する課題とし、M02の最初の単元で扱う。</li>
 <li>AWS資格・情報処理資格・Anthropic認定資格・Python・Salesforce案件・C# の島は、このステージのクリアで現れる。35時間を終えるまで島が見えないことを、U00とU08で伝える。</li>
-<li>学習のペースの開始日は、このステージを初めて始めた日(既定のまま)。</li>
 </ul>
 <h3 id="section-30">9.6 このステージを通らない人</h3>
 <ul>
@@ -888,7 +887,7 @@
 <p>共通の定数は @stella/shared/study/first-steps の FIRST_STAGE_SLUG と FIRST_TASK_ID (dev-env-basics/u02-first-task/q01-first-page)。</p>
 <div class="table-scroll"><table><tr><th>項目 (key)</th><th>付ける根拠・日時</th></tr><tr><td>最初のレッスンを読む (read-first-lesson)</td><td>dev-env-basics のいずれかのレッスンの lesson_progress.completed。完了した行の最初の updated_at (完了専用の日時列はない)</td></tr><tr><td>VS Code とつなぐ (connected-vscode)</td><td>本人の auth_vscode_links.used_at の最初の日時。使用済み・期限切れ行の定期削除はなく、現在はユーザー削除時に削除する</td></tr><tr><td>最初の課題を「課題を確認する」で確かめる (checked-first-task)</td><td>最初の課題の task_local_runs の合格・失敗・エラーの合計回数が1以上。first_run_at</td></tr><tr><td>最初の課題を提出する (submitted-first-task)</td><td>最初の課題の本人の submissions.task_id。最初の submitted_at</td></tr><tr><td>結果を受け取る (got-result)</td><td>最初の課題の本人の提出に verdict があること (受講者向け提出 API と同じ確定条件。AI・人の合格・再提出・不合格)。最初の reviewed_at。判定日時がない旧記録は日時だけ null</td></tr></table></div>
 <p>未達の最初の項目に「次はここ」と手順を1文で示す。全て済んだら「STELLA の使い方はひととおり済みました」の1行に畳む。取得に失敗したらカードを隠す。Web は達成を保存せず、API の結果をそのまま表示する。</p>
-<p>講師・管理者は既存の「受講者の学習ペース」 (LearningPaceManager) で受講者を選ぶと、最初のステージの受講登録がある人だけの5項目を小さく確認できる。GET /api/onboarding/first-steps/:userId は requirePaceLearner で担当講師か管理者に限定する。つまずきの自動通知への追加は行わない。</p>
+<p>管理者は「ユーザー」詳細で、最初のステージを開始した受講者の「はじめの一歩」5項目を確認できる。<code>GET /api/onboarding/first-steps/:userId</code> は管理者に限定し、<code>requireActiveLearner</code> で対象者が有効であることを確認する。つまずきの自動通知への追加は行わない。</p>
 <h3 id="section-43">11.4 初めの間は見せるものを絞る(試行後に判断)</h3>
 <p>07 §12.1の試行の結果を見てから決める。最初の課題に合格するまで、ホームのレベル・XP・集中・島を隠すか小さくする。</p>
 <h2 id="section-44">12 よくあるつまずきと支援</h2>

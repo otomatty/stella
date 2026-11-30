@@ -186,7 +186,7 @@ describe("学習サイドバー", () => {
   });
 
   it.each([
-    ["text", "まとめ"],
+    ["text", "読み物"],
     ["slides", "スライド"],
   ] as const)("%s は一覧でも次の操作でも Web へ案内する", (type, title) => {
     const html = renderUnit([lesson("material", { type, title })]);
@@ -207,7 +207,7 @@ describe("学習サイドバー", () => {
 
   it.each([
     ["slides", "スライド", "<rect"],
-    ["text", "まとめ", '<path d="M3.5'],
+    ["text", "読み物", '<path d="M3.5'],
     ["code", "課題", '<path d="M6 4.5'],
     ["quiz", "確認クイズ", "<circle"],
     ["video", "動画", '<path d="m6.5'],

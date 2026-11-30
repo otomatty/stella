@@ -53,7 +53,6 @@ const TYPE_META: Record<NotificationType, { icon: typeof Bell; tone: string; lab
   review_completed: { icon: Check, tone: "text-success", label: "レビュー完了" },
   review_comment: { icon: MessageCircle, tone: "text-brand", label: "管理者からのコメント" },
   assignment_due: { icon: Bell, tone: "text-warning", label: "課題期限" },
-  learning_pace_delayed: { icon: Bell, tone: "text-warning", label: "学習ペース" },
   learner_stumble: { icon: Bell, tone: "text-warning", label: "つまずき" },
   mentor_message: { icon: Send, tone: "text-brand", label: "管理者から" },
   lesson_comment: { icon: MessageCircle, tone: "text-brand", label: "動画へのコメント" },

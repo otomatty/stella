@@ -180,6 +180,20 @@ export function errorResponse(c: Context, err: unknown): Response {
   if (err instanceof ApiError) {
     return c.json({ error: err.message }, err.status);
   }
-  console.error("[api] unexpected error", err);
+  if (isD1BindLimitError(err)) {
+    // Drizzle のエラー本文にはバインド値が含まれる。
+    console.error("[d1-binds] too many SQL variables", { path: c.req.path, method: c.req.method });
+  } else {
+    console.error("[api] unexpected error", err);
+  }
   return c.json({ error: "内部エラーが発生しました" }, 500);
+}
+
+function isD1BindLimitError(err: unknown): boolean {
+  const seen = new Set<Error>();
+  for (let cause = err; cause instanceof Error && !seen.has(cause); cause = cause.cause) {
+    if (cause.message.includes("too many SQL variables")) return true;
+    seen.add(cause);
+  }
+  return false;
 }

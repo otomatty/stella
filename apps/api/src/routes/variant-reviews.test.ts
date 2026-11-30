@@ -26,7 +26,6 @@ import {
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import type { Caller } from "../lib/authz.js";
-import { loadLearningPace } from "../lib/learning-pace.js";
 import { taskCompletionCounts } from "../lib/task-completion.js";
 import { reviewTaskSubmission } from "../lib/task-submission.js";
 import { loadTodayVariant, reopenVariantStatements } from "../lib/variant-reviews.js";
@@ -500,8 +499,7 @@ describe("類題の出題 (#39)", () => {
     ]);
   });
 
-  it("類題は修了の判定・学習ペースに数えない", async () => {
-    const learner = caller("learner");
+  it("類題は修了の判定に数えない", async () => {
     const counts = await taskCompletionCounts(db, "stage", ["learner"]);
     expect(counts.total).toBe(1);
     await recordPass("learner", variantId("v-check-1"), noonOf("2026-10-01"), false);
@@ -512,10 +510,6 @@ describe("類題の出題 (#39)", () => {
     expect((await taskCompletionCounts(db, "stage", ["learner"])).passed.get("learner")).toEqual(
       new Set([PARENT]),
     );
-    // 類題があっても無くても、学習ペースは同じ。
-    const withVariants = await loadLearningPace(db, learner, "2026-10-05");
-    await db.delete(tasks).where(eq(tasks.variantOf, PARENT));
-    expect(await loadLearningPace(db, learner, "2026-10-05")).toEqual(withVariants);
   });
 
   it("時間を空けた類題の自力の合格は「時間を空けて確認」、補習は自力のまま", async () => {

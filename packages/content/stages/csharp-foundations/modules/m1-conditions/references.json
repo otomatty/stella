@@ -1,23 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m1-conditions@5",
-  "contentHash": "54d08d69d4b3d281ca7dcddea426e1eda4963302b3034e0870da198909f88697",
+  "contentHash": "dad2bcbc48f51688a02538929598a3ed65b93ea66d94e5f6b581a450b6bd4d73",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-conditions/doc.md",
-      "sourceRefs": [
-        "SRC-mslearn-csharp-arithmetic-20261106",
-        "SRC-mslearn-csharp-comparison-20261106",
-        "SRC-mslearn-csharp-boolean-20261106",
-        "SRC-mslearn-csharp-if-20261104",
-        "SRC-mslearn-console-writeline-20261104"
-      ],
-      "usedFor": "return、if、else if、かつ・またはの説明と参考例",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-conditions/knowledge.md",
       "sourceRefs": [

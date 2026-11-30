@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u06-tuples@6",
-  "contentHash": "b2c104b3ff1326faac19631251b6a9a9143852459e67243dab6e097f1ea02c90",
+  "contentHash": "d70ecafd7f957c9bfd67809474c9b9de3a79dbf2d465976788aaa420ae1005c9",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -27,18 +27,6 @@
       "contentId": "l1-tuple-basics/t3-parameter-destructuring/slides.md",
       "sourceRefs": ["SRC-typescriptbook-functions-destructuring-assignment-parameters"],
       "usedFor": "「引数の位置で配列を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-tuple-basics/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-tuple",
-        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
-      ],
-      "usedFor": "タプルの型、配列の分割代入、引数の位置での分割代入の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -80,18 +68,6 @@
       "contentId": "l2-tuple-applications/t3-arrow-return-type/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-tuple"],
       "usedFor": "「アロー関数の戻り値に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-tuple-applications/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
-        "SRC-typescriptbook-values-types-variables-tuple"
-      ],
-      "usedFor": "split、分割代入の既定値、アロー関数の戻り値の型の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

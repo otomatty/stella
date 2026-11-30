@@ -10,19 +10,7 @@
  * 修了証を revoke したステージで判定が食い違う。
  */
 
-import {
-  and,
-  count,
-  countDistinct,
-  desc,
-  eq,
-  gte,
-  inArray,
-  isNull,
-  max,
-  notInArray,
-  sql,
-} from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, gte, inArray, isNull, max, sql } from "drizzle-orm";
 import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
 import { findContinuationStageId } from "@stella/shared/skill-map/continuation";
 import { evaluateSkillMap, isSelectableVisibility } from "@stella/shared/skill-map/evaluate";
@@ -55,6 +43,7 @@ import {
 } from "./lesson-progress-write.js";
 import { loadUnlockedStageIds } from "./stage-unlocks-data.js";
 import { dropOrphanGrantedStages, filterStagesByAudience } from "./stage-audience.js";
+import { inIds, notInSubquery } from "./sql-in.js";
 
 /**
  * 「いま進めている星」の候補として見る、直近に進捗が付いたステージの数。
@@ -590,7 +579,7 @@ export async function loadFocusCompletions(
       .select({ lessonId: lessons.id, stageId: sections.stageId })
       .from(lessons)
       .innerJoin(sections, eq(sections.id, lessons.sectionId))
-      .where(inArray(lessons.id, part));
+      .where(inIds(lessons.id, part));
     for (const row of stagesOfLessons) stageByLesson.set(row.lessonId, row.stageId);
   }
   for (const step of steps) {
@@ -611,14 +600,14 @@ export async function loadFocusCompletions(
 
 /**
  * 受講者 id を `inArray` で引くときの 1 クエリあたりの件数。
- * status / revoked のぶんを上限から引く (`learning-pace` の通知 ID と同じ余裕)。
+ * status / revoked のぶんを上限から引く。
  */
 const CLEARED_USER_IDS_PER_QUERY = D1_MAX_BOUND_PARAMS - 10;
 
 /**
  * 修了扱いのステージ id を受講者ごとにまとめて引く (登録の completed ∪ 有効な修了証)。
  * `loadClearedStageIds` と同じ条件。渡した id は結果に必ずあり、クリアが無ければ空集合。
- * 空の配列では問い合わせない。D1 は 1 文 100 バインドまでなので、id は分けて引いてまとめる。
+ * 空の配列では問い合わせない。受講者を分けて引き、結果をまとめる。
  */
 export async function loadClearedStageIdsByUser(
   db: Db,
@@ -634,11 +623,11 @@ export async function loadClearedStageIdsByUser(
         db
           .select({ userId: enrollments.userId, stageId: enrollments.stageId })
           .from(enrollments)
-          .where(and(inArray(enrollments.userId, part), eq(enrollments.status, "completed"))),
+          .where(and(inIds(enrollments.userId, part), eq(enrollments.status, "completed"))),
         db
           .select({ userId: certificates.userId, stageId: certificates.stageId })
           .from(certificates)
-          .where(and(inArray(certificates.userId, part), eq(certificates.revoked, false))),
+          .where(and(inIds(certificates.userId, part), eq(certificates.revoked, false))),
       ]);
       return [...completed, ...certified];
     }),
@@ -683,7 +672,7 @@ async function findActiveStageId(
     .where(
       and(
         eq(lessonProgress.userId, caller.id),
-        notInArray(
+        notInSubquery(
           sections.stageId,
           db
             .select({ id: effectiveStageGrants.stageId })
@@ -770,7 +759,7 @@ export async function loadSkillProfileCountsByUser(
         .leftJoin(lessons, eq(lessons.id, lessonProgress.lessonId))
         .where(
           and(
-            inArray(lessonProgress.userId, users),
+            inIds(lessonProgress.userId, users),
             eq(lessonProgress.completed, true),
             isNull(lessons.problemId),
             sql`not ${isProblemTaskOverviewLesson(sql`lesson_progress.lesson_id`)}`,
@@ -780,7 +769,7 @@ export async function loadSkillProfileCountsByUser(
       db
         .select({ userId: quizAttempts.userId, n: countDistinct(quizAttempts.quizId) })
         .from(quizAttempts)
-        .where(and(inArray(quizAttempts.userId, users), eq(quizAttempts.passed, true)))
+        .where(and(inIds(quizAttempts.userId, users), eq(quizAttempts.passed, true)))
         .groupBy(quizAttempts.userId),
     ]);
     for (const row of lessonRows) {

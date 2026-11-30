@@ -12,7 +12,7 @@
 packages/content/stages/<slug>/
         │
         ├─ stage.json
-        ├─ modules/**/slides.md / doc.md / practice.md
+        ├─ modules/**/slides.md / steps.md / practice.md
         │         └── seed (export-seed-sql) ──► D1: courses / sections / lessons / quizzes
         │
         ├─ thumbnail.webp                （任意。一覧カードのサムネイル）
@@ -38,7 +38,7 @@ packages/content/stages/<slug>/
 | `icon.svg` | スキルツリーの星に出すステージアイコン（任意） |
 | モジュールディレクトリ | セクション |
 | トピックの `slides.md` | レッスン（slides） |
-| `doc.md` | レッスン（text、まとめ） |
+| `steps.md` | レッスン（text、手順）。課題文の無い単元で必要な場合 |
 | `knowledge.md` の知識問題、または旧形式の `practice.md` の「確認クイズ」 | レッスン（quiz） |
 
 ---
@@ -49,13 +49,13 @@ packages/content/stages/<slug>/
 
 単元は **モジュール** に対応します。`stage.json` に `"format": 2`・`plannedHours`（正の時間数）・`environment`（環境台帳の ID）を書きます。見本は `stages/dev-env-basics/` です。format を省略したステージは従来の読み込みと seed のままです。
 
-スライドを作らないレッスンは `doc.md` と `knowledge.md` を置きます。一問一答などクイズだけで完結するレッスンは、`knowledge.md` の先頭の front-matter に `title: 表示名` を書くと、スライドと `doc.md` を省けます。スライドがない場合は、単元とレッスンのディレクトリ名からレッスン ID が決まります。
+まとめ (`doc.md`) は廃止しました (#278)。課題文の無い単元で OS 別の手順や進め方の決まりが要るときは、`steps.md` に書きます。まとめや解説は書きません。スライドを作らない知識問題だけのレッスンは、`knowledge.md` の先頭の front-matter に `title: 表示名` を書きます。題が無いときは単元の題、それも無いときはレッスンのディレクトリ名を使います。スライドがない場合は、単元とレッスンのディレクトリ名からレッスン ID が決まります。
 
 知識問題で読ませるコードや表は、設問の見出しの下、選択肢の前に書くと、問題の本文として画面に出ます。選択肢と解答の間や、解答と次の設問の間に文を書くとエラーになります。最後の解答のあとには参考情報を書けます。
 
-クイズに付けた `title` は、まとめと併設した場合にもクイズの表示名になります。所要時間が決まっている模試などは、同じ front-matter に `durationMinutes: 120` のように分数を正の整数で指定します。省略時は問題数から目安を表示します。
+クイズに付けた `title` は、手順と併設した場合にもクイズの表示名になります。所要時間が決まっている模試などは、同じ front-matter に `durationMinutes: 120` のように分数を正の整数で指定します。省略時は問題数から目安を表示します。
 
-ステージで `"completion": "tasks"` を指定すると、配布した全課題の合格が修了条件になります。まとめの閲覧や知識問題の合格は任意です。
+ステージで `"completion": "tasks"` を指定すると、配布した全課題の合格が修了条件になります。手順の閲覧や知識問題の合格は任意です。
 
 ```text
 modules/<unit>/
@@ -63,7 +63,6 @@ modules/<unit>/
   references.json        # sourceRefs と教材の使用箇所・環境・レビュー状態・確認した版の内容指紋
   <lesson>/
     <topic>/slides.md    # 従来どおり1 Takeaway、語彙台帳、4〜6枚
-    doc.md              # 公開する解説
     knowledge.md        # アプリで解く知識問題
   tasks/<task>/
     task.json
@@ -88,9 +87,11 @@ modules/<unit>/
 
 動画のあとに問題を出すには、同じステージの、その単元か前の単元のトピック ID を、全問の `after` に書きます（例 `"after": "1-1-7"`）。レッスン一覧では動画の直後に問題が並びます。動画のレッスンを完了し、一覧で一つ前の問題を提出すると解けます。最初の問題は動画の完了だけで解けます。類題には `after` を書けません。 この課題には課題文のレッスンを作らず、課題文は VS Code の課題パネルで読みます。問題を提出するとその問題のレッスンが完了し、課題の状態は全問そろったときだけ合格に更新します。
 
-手がかりにする動画やまとめは、課題全体または各問題の `refs` に順番どおりに書けます（例 `"refs": ["1-2-3", "u01-let-const/l2-loops"]`）。動画は `slides.md` のトピック ID、まとめは `doc.md` の `<単元>/<レッスン>` です。同じステージではその単元か前の単元を参照できます。前提をさかのぼってたどれる別のステージは、`devlab-ts-ch01:1-2-3` のように先頭に `<ステージslug>:` を付けて指定します。空文字、同じ一覧での重複、その問題の `after` と同じ動画、類題の `refs` は使えません。
+手がかりにする動画は、課題全体または各問題の `refs` に順番どおりに書けます（例 `"refs": ["1-2-3"]`）。動画は `slides.md` のトピック ID です。同じステージではその単元か前の単元を参照できます。前提をさかのぼってたどれる別のステージは、`devlab-ts-ch01:1-2-3` のように先頭に `<ステージslug>:` を付けて指定します。空文字、同じ一覧での重複、その問題の `after` と同じ動画、類題の `refs` は使えません。
 
 問題つきの課題には `README.md` を置きません (置くと検査で止まります)。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます (類題では使えません)。`references.json` の出典の対応先は従来どおり `tasks/<課題>/README.md` です。
+
+`problem-hints/<問題ID>.md` に、問題ごとの公開ヒントを Markdown で書けます。課題パネルの「この問題のヒント」で読め、開いても支援の記録に残りません。画像と OS 別ブロック (`:::os`) は使えず、類題には置けません。解放条件と閲覧記録がある課題全体のヒントは `hints.md` に書きます。
 
 - `submit`: `files`（相対glob）、`explanation`、`debuggingRecord`。自力・統合・確認は説明必須、修正は修正記録必須です。
 - `review`: `rules` に適用するコーディング規則 `{ id, required }`、`rubric` に課題固有の項目 `{ id, criterion, required }`、`escalateWhen` に人に回す追加条件 (`optional-unmet`・`major-finding`) を書きます。必須の項目は `rules` と `rubric` を合わせて1つ以上要ります。`criterion` は「関数名が戻り値の意味を表している」のようにコードを見て当否を決められる文にし、「1〜5で採点」のような尺度や問いにしません。
@@ -144,7 +145,7 @@ LMS は7状態と「VS Code で開く」を表示します。課題文のレッ�
 
 `fixed-start/` は任意です。前の課題で作った成果物を使う課題で、その実装が壊れていて先へ進めない受講者に配る一式を置きます。starter の代わりに作業フォルダー直下へ置かれ、tests・`.stella/task.json` と、問題の無い課題の README は通常の配布と同じです。`protected` に当たるファイルは変えられず、この課題の解答例 (`private/solution/`) と同じファイルは置けません。確認A・Bには置けません。課題のフォルダー名を `-fixed-start` で終わらせることもできません (学習フォルダーで開始点のフォルダー名に使うため)。`content:check` は開始点に解答例を重ねて手元のランナーに通ることも確かめます。通常の配布一式と開始点は、それぞれ 1 ファイル 1MiB・合計 1.2MB までです (D1 の 1 行に収めるため。`TASK_BUNDLE_LIMITS`)。開始点を置く課題は `task.json` に `"fixedStart": { "covers": ["<ステージ>/<単元>/<課題>"] }` を書き、開始点が動く実装を含む前の課題を示します。順序から推測しないので必須で、同じステージでこの課題より前の課題だけを書けます (自分自身・重複は不可。開始点の無い課題には書けません)。開始点は bundle に混ぜず D1 `task_fixed_starts` に入り、受講者が拡張のコマンドで求めたときだけ API が返して、使ったことを `covers` と一緒に記録します (その課題と `covers` の課題の、受け取ったあとの提出は「支援付き」になります。開始点を写せば前の課題も出せるためで、受け取る前の提出は変わりません)。手元の合格は修了の判定と分けて記録します。課題文は資料用のテキストレッスンにも載ります。
 
-WindowsとmacOSで手順が違うところは、`doc.md` と課題文の `README.md` に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）を書きます。書き方と画像の置き方（`<名前>.windows.png` / `<名前>.macos.png`）は [STYLE_GUIDE.md の OS 別の手順](STYLE_GUIDE.md#os別の手順osのルール) です。Web と VS Code は OS のタブで出し、既定は受講者の OS です。
+WindowsとmacOSで手順が違うところは、課題文の `README.md` に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）を書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。書き方と画像の置き方（`<名前>.windows.png` / `<名前>.macos.png`）は [STYLE_GUIDE.md の OS 別の手順](STYLE_GUIDE.md#os別の手順osのルール) です。Web と VS Code は OS のタブで出し、既定は受講者の OS です。
 
 ### 予備の類題 (コードの復習)
 
@@ -178,7 +179,7 @@ tasks/q01-first-page/private/variants/
 - 類題には**典型的な誤答** (`private/mutants/<誤答>/`) を 1 つ以上置きます (課題には任意)。中身は解答例に重ねるファイルで、starter・解答例にあるファイルだけを置けます (テスト・設定 (`protected`) は変えられません)。`content:check` は解答例に誤答を重ねて固定ランナーで実行し、どの誤答も不合格になることを確かめます。通ってしまう誤答は、テストがその誤りを見逃しているので、テストか検査を足してください。`env-diagnose` と `ci-deploy` の課題には置けません (手元で受講者のコードを確かめないため)。誤答は受講者にも D1 にも届きません
 - 類題を足す PR のレビューとマージが、在庫に入れる人の承認です
 - 類題は単元の内容指紋 (`references.json` の `contentHash`) に含まれます。類題を足す・直したら、課題を直したときと同じく `unitId` の版を上げ、参照元を確かめ直してから `contentHash` を更新します (`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>`)
-- seed は類題を課題 (`tasks`) として入れ、`tasks.variant_of` に親の課題 ID を書きます。課題文のレッスンは作らず、ステージの課題一覧・学習ペース・修了の判定には数えません。教材から消した類題は、出題中でも取り下げて別の類題を出し直します
+- seed は類題を課題 (`tasks`) として入れ、`tasks.variant_of` に親の課題 ID を書きます。課題文のレッスンは作らず、ステージの課題一覧・修了の判定には数えません。教材から消した類題は、出題中でも取り下げて別の類題を出し直します
 - 在庫が尽きた・尽きそうなパターンは、講師・管理者がレビュー画面の「類題の在庫」タブ (`GET /api/variant-reviews/stock`) で見られます (在庫の数・未見の残りがいちばん少ない受講者・待っている受講者)。補習の小問題は 3 問ずつ消費されるので、多めに置いてください
 
 #### テンプレートから類題を作る
@@ -237,7 +238,7 @@ VS Code を入れる前に読む単元 (`dev-env-basics` の U00〜U01) は、`u
 { "plannedHours": 1, "skills": { "uses": [], "assesses": [] }, "reuses": [], "public": true }
 ```
 
-- 公開されるのは、その単元のスライドとまとめ (`doc.md`) だけです。知識問題 (`knowledge.md`) はログイン後に解きます。図解は公開の R2 から読めるので、未ログインでも出ます
+- 公開されるのは、その単元のスライドと手順 (`steps.md`) です。知識問題 (`knowledge.md`) はログイン後に解きます。図解は公開の R2 から読めるので、未ログインでも出ます
 - 課題 (`tasks/`) は置けません。課題の配布と提出はログイン後の拡張が行うためです。課題の無い単元は `tasks/` を置かなくて構いません
 - 置けるのは、前提 (`prerequisites`) が無く、`audience` が `catalog` のステージだけです (いまは `dev-env-basics` だけ)。前提のあるステージの本文は、スキルツリーの霧やロックの向こうにあるので公開しません
 - 違反は `bun run content:check` が落とします。`"public"` は `true` / `false` だけを受け付けます
@@ -266,7 +267,6 @@ packages/content/stages/<slug>/
         ├── <トピックID>/
         │   ├── slides.md
         │   └── assets/
-        ├── doc.md
         └── practice.md
 ```
 
@@ -329,8 +329,6 @@ cp packages/content/templates/stage.json packages/content/stages/<slug>/stage.js
 ```bash
 cp packages/content/templates/topic-slides-template.md \
    packages/content/stages/<slug>/modules/<モジュール>/<レッスン>/<トピック>/slides.md
-cp packages/content/templates/doc-template.md \
-   packages/content/stages/<slug>/modules/<モジュール>/<レッスン>/doc.md
 cp packages/content/templates/practice-template.md \
    packages/content/stages/<slug>/modules/<モジュール>/<レッスン>/practice.md
 ```
@@ -460,7 +458,7 @@ packages/content/stages/<slug>/icon.svg
 - [ ] `stages/<slug>/stage.json` がある
 - [ ] コース一覧に新しいステージと既存の TypeScript 入門の両方出る
 - [ ] セクション順がディレクトリ順と一致する
-- [ ] 各レッスンがスライド → まとめ → 確認クイズの順
+- [ ] 各レッスンがスライド → 手順 (ある場合) → 知識問題の順
 - [ ] 図解があるトピックで画像が切れていない
 - [ ] 確認クイズが解け、合格点が 80 点
 - [ ] 講師ロールで受講者を新しいステージに登録できる
@@ -474,4 +472,4 @@ packages/content/stages/<slug>/icon.svg
 - **同じステージ内** でトピック ID を使い回す
 - 同じステージ内で同じトピック DIR 名 + 同じ SVG ファイル名を使う（R2 キーが衝突する）
 - 生成物の `slides.pptx` / `*.diagram.png` / `dist/` をコミットする（`.svg` はコミットする）
-- スライドや `doc.md` に原典名を書く
+- スライドや `steps.md` に原典名を書く

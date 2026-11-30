@@ -119,7 +119,7 @@ const renderMarkdownBody = (markdown: string) => <TutorialMarkdown>{markdown}</T
 /**
  * レッスン本文 markdown の共通描画 (text レッスン・確認クイズの出典欄)。
  *
- * まとめと課題文の OS 別ブロック (`:::os windows` / `:::os macos`) は OS のタブにする。
+ * 課題文と手順の OS 別ブロック (`:::os windows` / `:::os macos`) は OS のタブにする。
  * 区切りは `@stella/shared/markdown/os-blocks` が決め、前後の本文とタブの中身は
  * それぞれ同じ react-markdown で描く。
  */

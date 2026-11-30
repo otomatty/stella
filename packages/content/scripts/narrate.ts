@@ -9,7 +9,7 @@
  *   bun run --filter=@stella/content narrate -- <path> --dry-run             # 送るプロンプトを表示するだけ
  *
  * 手順: NARRATION_GUIDE.md をシステムプロンプトにし、スライド (本文 + 講師ノート)・
- * doc.md の該当節・導入済みの語彙を渡して、JSON Schema で構造化出力させる。
+ * 講師ノート・導入済みの語彙を渡して、JSON Schema で構造化出力させる。
  * 検証器 (src/narration.ts) に通し、違反があれば理由を添えてそのトピックだけ
  * 作り直させる (最大 2 回)。通らなければ書かずに止める。
  *
@@ -116,9 +116,7 @@ function userPrompt(topic: NarrationTopic): string {
     "",
     blocks.join("\n\n"),
     "",
-    "## doc.md の該当節 (補足の材料。数字はここかスライド・ノートにあるものだけ使う)",
-    "",
-    topic.docSection || "(なし)",
+    "数字はスライドの本文・講師ノートにあるものだけ使う。",
     "",
     `出力: slides に ${slides.length} 個の要素をスライド順に。各スライドの cues は字幕の列。`,
   ].join("\n");

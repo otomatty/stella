@@ -14,7 +14,6 @@ import {
   aiReviewJobs,
   auditLogs,
   certificates,
-  contentUnits,
   lessons,
   lessonProgress,
   enrollments,
@@ -48,7 +47,6 @@ import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { submissionsRoute } from "./submissions.js";
 import { taskManualCompletionRoute } from "./task-manual-completion.js";
 import { collectMemoMaterial } from "../lib/mentor-memo.js";
-import { loadLearningPace } from "../lib/learning-pace.js";
 import { readSubmissionFiles } from "../lib/task-submission.js";
 import { taskCompletionCounts, manualCompletionCounts } from "../lib/task-completion.js";
 import { readManualCompletion } from "../lib/task-manual-completion.js";
@@ -1606,26 +1604,32 @@ describe("問題の提出", () => {
     });
   });
 
+  it("AI 合格を人が確定しても同じ版の初回合格日は動かない", async () => {
+    const firstPass = new Date("2026-10-05T00:00:00Z");
+    await db.insert(taskProgress).values({
+      userId: "learner",
+      taskId: TASK_ID,
+      status: "ai-passed",
+      contentHash: CURRENT,
+      updatedAt: firstPass,
+    });
+    await db
+      .update(taskProgress)
+      .set({ status: "passed", updatedAt: new Date("2026-10-10T00:00:00Z") })
+      .where(eq(taskProgress.taskId, TASK_ID));
+    expect(await db.select().from(taskProgress)).toMatchObject([
+      { status: "passed", passedAt: firstPass },
+    ]);
+  });
+
   it.each(["human", "ai"] as const)(
-    "問題なしのmanual合格を本人の%s合格と合格日に置き換え、ペースと育成メモに数える",
+    "問題なしのmanual合格を本人の%s合格と合格日に置き換え、育成メモに数える",
     async (source) => {
       vi.useFakeTimers({ toFake: ["Date"] });
       try {
         const importedAt = new Date("2026-11-02T03:00:00Z");
         const solvedAt = new Date("2026-11-10T03:00:00Z");
         vi.setSystemTime(importedAt);
-        await db
-          .insert(contentUnits)
-          .values({ sectionId: "unit", plannedHours: 1, skills: { uses: [], assesses: [] } });
-        await db.update(stages).set({ slug: "dev-env-basics" }).where(eq(stages.id, "stage"));
-        await db
-          .update(tasks)
-          .set({ kind: "assessment-a", pattern: "page" })
-          .where(eq(tasks.id, plain.input.taskId));
-        await db
-          .update(tasks)
-          .set({ kind: "assessment-b", pattern: "page" })
-          .where(eq(tasks.id, TASK_ID));
         await manual(undefined, false, plain.input.taskId);
         const learner = {
           id: "learner",
@@ -1633,11 +1637,7 @@ describe("問題の提出", () => {
           name: "架空の受講者",
           email: null,
         };
-        expect((await loadLearningPace(db, learner, "2026-11-16")).assessments).toEqual([]);
-        expect(
-          (await collectMemoMaterial(db, learner, "2026-11-02", new Date("2026-11-09T03:00:00Z")))
-            .passedTaskCount,
-        ).toBe(0);
+        expect((await collectMemoMaterial(db, learner, "2026-11-02")).passedTaskCount).toBe(0);
         vi.setSystemTime(solvedAt);
         const response = await post(plain.input);
         expect(response.status).toBe(201);
@@ -1659,13 +1659,7 @@ describe("問題の提出", () => {
         expect(
           (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
         ).toEqual([]);
-        expect((await loadLearningPace(db, learner, "2026-11-16")).assessments).toMatchObject([
-          { dueDate: "2026-11-17" },
-        ]);
-        expect(
-          (await collectMemoMaterial(db, learner, "2026-11-09", new Date("2026-11-16T03:00:00Z")))
-            .passedTaskCount,
-        ).toBe(1);
+        expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
         expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
           manual_tasks: 0,
           manual_problems: 0,
@@ -1681,21 +1675,9 @@ describe("問題の提出", () => {
   );
 
   it.each(["human", "ai", "tests", null] as const)(
-    "旧データにmanualと本人の合格(%s)が混在しても、ペースと育成メモは本人の合格を数える",
+    "旧データにmanualと本人の合格(%s)が混在しても、育成メモは本人の合格を数える",
     async (source) => {
       const at = new Date("2026-11-10T03:00:00Z");
-      await db
-        .insert(contentUnits)
-        .values({ sectionId: "unit", plannedHours: 1, skills: { uses: [], assesses: [] } });
-      await db.update(stages).set({ slug: "dev-env-basics" }).where(eq(stages.id, "stage"));
-      await db
-        .update(tasks)
-        .set({ kind: "assessment-a", pattern: "page" })
-        .where(eq(tasks.id, plain.input.taskId));
-      await db
-        .update(tasks)
-        .set({ kind: "assessment-b", pattern: "page" })
-        .where(eq(tasks.id, TASK_ID));
       await manual(undefined, false, plain.input.taskId);
       await db.insert(submissions).values({
         studentId: "learner",
@@ -1720,13 +1702,7 @@ describe("問題の提出", () => {
         name: "架空の受講者",
         email: null,
       };
-      expect((await loadLearningPace(db, learner, "2026-11-16")).assessments).toMatchObject([
-        { dueDate: "2026-11-17" },
-      ]);
-      expect(
-        (await collectMemoMaterial(db, learner, "2026-11-09", new Date("2026-11-16T03:00:00Z")))
-          .passedTaskCount,
-      ).toBe(1);
+      expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
     },
   );
 
@@ -2440,22 +2416,9 @@ describe("問題の提出", () => {
     expect(await db.select().from(certificates)).toEqual([]);
   });
 
-  it("学習ペースの進捗には含め、日ごとの活動と週の合格件数には含めない", async () => {
-    await db
-      .insert(contentUnits)
-      .values({ sectionId: "unit", plannedHours: 1, skills: { uses: [], assesses: [] } });
-    await db.update(stages).set({ slug: "dev-env-basics" }).where(eq(stages.id, "stage"));
+  it("manual合格は日ごとの活動と週の合格件数には含めない", async () => {
     await manual();
     const learner = { id: "learner", role: "student" as const, name: "架空の受講者", email: null };
-    const pace = await loadLearningPace(db, learner, "2026-11-16");
-    expect(pace.completedMinutes).toBe(20);
-    await db.update(tasks).set({ kind: "assessment-a" }).where(eq(tasks.id, TASK_ID));
-    await db
-      .update(tasks)
-      .set({ kind: "assessment-b", pattern: "calc" })
-      .where(eq(tasks.id, plain.input.taskId));
-    const importedAssessment = await loadLearningPace(db, learner, "2026-11-16");
-    expect(importedAssessment.assessments).toEqual([]);
     const [row] = await db.select().from(submissions);
     // 週内の合格・提出として置いた手動行も、その日の取り組みとしては数えない。
     const at = new Date("2026-11-10T03:00:00Z");
@@ -2464,12 +2427,7 @@ describe("問題の提出", () => {
       .set({ submittedAt: at, reviewedAt: at })
       .where(eq(submissions.id, row.id));
     await db.update(taskProgress).set({ passedAt: at }).where(eq(taskProgress.taskId, TASK_ID));
-    const material = await collectMemoMaterial(
-      db,
-      learner,
-      "2026-11-09",
-      new Date("2026-11-16T03:00:00Z"),
-    );
+    const material = await collectMemoMaterial(db, learner, "2026-11-09");
     expect(material.activity.activeDays).toBe(0);
     expect(material.activity.submissions).toBe(0);
     expect(material.passedTaskCount).toBe(0);

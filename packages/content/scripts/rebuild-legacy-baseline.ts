@@ -9,7 +9,15 @@
  * 課題定義・環境定義もその時点の版を引くので、導入後に同じ ID のまま直した単元は改訂済みとして残る。
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -32,6 +40,12 @@ const repo = execFileSync("git", ["rev-parse", "--show-toplevel"], {
 const work = mkdtempSync(join(tmpdir(), "stella-legacy-baseline-"));
 try {
   const archive = join(work, "base.tar");
+  const contentPath = "packages/content";
+  const stagesPath = `${contentPath}/stages`;
+  const hasStages = execFileSync("git", ["ls-tree", recorded.baseCommit, "--", stagesPath], {
+    cwd: repo,
+    encoding: "utf8",
+  }).trim();
   execFileSync(
     "git",
     [
@@ -40,13 +54,22 @@ try {
       `--output=${archive}`,
       recorded.baseCommit,
       "--",
-      "packages/content/stages",
+      hasStages ? stagesPath : `${contentPath}/courses`,
       "packages/content/environments",
       "packages/shared/src",
     ],
     { cwd: repo, stdio: "inherit" },
   );
   execFileSync("tar", ["-xf", archive, "-C", work], { stdio: "inherit" });
+  // 基準のコミットが名称変更より前なら、一時ディレクトリのパスだけを現行名にそろえる。
+  if (!hasStages) {
+    const stages = join(work, stagesPath);
+    renameSync(join(work, contentPath, "courses"), stages);
+    for (const slug of readdirSync(stages)) {
+      const legacyConfig = join(stages, slug, "course.json");
+      if (existsSync(legacyConfig)) renameSync(legacyConfig, join(stages, slug, "stage.json"));
+    }
+  }
   const shared = join(work, "packages/shared/src");
   const modules = {
     ...(await import(pathToFileURL(join(shared, "problems/index.ts")).href)),

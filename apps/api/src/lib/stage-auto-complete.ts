@@ -16,7 +16,7 @@ import { taskCountsForUser } from "./task-completion.js";
  * staff が Gradebook (`POST /api/certificates/issue`) から発行する。
  */
 
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 
 import { DISPLAY_NAME } from "@stella/shared/brand/display";
 import type { StageClearedNotice, StageCompletion } from "@stella/shared/cms/types";
@@ -47,13 +47,9 @@ import {
   loadPassedOverviewLessons,
 } from "./lesson-progress-write.js";
 import { passCountsForLesson } from "./reviewed-progress.js";
+import { inIds } from "./sql-in.js";
 
-/**
- * `inArray` に渡す id の 1 クエリあたりの件数。固定バインド (user_id やフラグ) の
- * ぶんだけ上限から引いておく。進捗同期は最大 600 行を受けるので、レッスン id の
- * リストはバインド上限 (100) を平気で超える — 超えると `too many SQL variables` で
- * クエリごと落ちるため、id リストを使う SELECT はすべてこれで刻む。
- */
+/** 進捗同期などで使う SELECT の 1 クエリあたりの ID 件数。 */
 const IDS_PER_QUERY = D1_MAX_BOUND_PARAMS - 10;
 
 /**
@@ -64,7 +60,7 @@ const IDS_PER_QUERY = D1_MAX_BOUND_PARAMS - 10;
  */
 const MAX_ISSUES_PER_CALL = 15;
 
-/** id リストをバインド上限内に刻んで同じ SELECT を流し、結果を連結する。 */
+/** ID リストを分けて同じ SELECT を流し、結果を連結する。 */
 async function selectChunked<R>(
   ids: readonly string[],
   run: (slice: string[]) => Promise<R[]>,
@@ -193,7 +189,7 @@ export async function stageIdsOfLessons(db: Db, lessonIds: readonly string[]): P
         .select({ stageId: sections.stageId })
         .from(lessons)
         .innerJoin(sections, eq(sections.id, lessons.sectionId))
-        .where(inArray(lessons.id, slice)),
+        .where(inIds(lessons.id, slice)),
     );
     return [...new Set(rows.map((row) => row.stageId))];
   } catch (e) {
@@ -317,7 +313,7 @@ async function runAutoComplete(
         .from(stages)
         .where(
           and(
-            inArray(stages.id, slice),
+            inIds(stages.id, slice),
             eq(stages.status, "published"),
             eq(stages.autoIssueCertificate, true),
           ),
@@ -332,7 +328,7 @@ async function runAutoComplete(
         .where(
           and(
             eq(enrollments.userId, userId),
-            inArray(enrollments.stageId, slice),
+            inIds(enrollments.stageId, slice),
             eq(enrollments.status, "active"),
           ),
         ),
@@ -343,7 +339,7 @@ async function runAutoComplete(
       db
         .select({ stageId: certificates.stageId })
         .from(certificates)
-        .where(and(eq(certificates.userId, userId), inArray(certificates.stageId, slice))),
+        .where(and(eq(certificates.userId, userId), inIds(certificates.stageId, slice))),
     ),
   ]);
   if (stageRows.length === 0) return [];
@@ -512,7 +508,7 @@ const EMPTY_COUNTS: CompletionCounts = {
 
 /**
  * 1 受講者 × 1 ステージの達成数。修了条件の表示・staff の発行・自動発行・巻き戻しで
- * 同じ数え方を使い、レッスンなどの id は D1 のバインド上限内に刻んで取得する。
+ * 同じ数え方を使い、レッスンなどの ID は分けて取得する。
  */
 export async function stageCompletionCounts(
   db: Db,
@@ -548,7 +544,7 @@ async function batchComputeCounts(
         })
         .from(lessons)
         .innerJoin(sections, eq(sections.id, lessons.sectionId))
-        .where(inArray(sections.stageId, slice)),
+        .where(inIds(sections.stageId, slice)),
     ),
     selectChunked(stageIds, (slice) =>
       db
@@ -556,7 +552,7 @@ async function batchComputeCounts(
         .from(quizzes)
         .innerJoin(lessons, eq(lessons.id, quizzes.lessonId))
         .innerJoin(sections, eq(sections.id, lessons.sectionId))
-        .where(inArray(sections.stageId, slice)),
+        .where(inIds(sections.stageId, slice)),
     ),
     taskStageIds.length > 0
       ? taskCountsForUser(db, userId, taskStageIds)
@@ -581,7 +577,7 @@ async function batchComputeCounts(
             and(
               eq(lessonProgress.userId, userId),
               eq(lessonProgress.completed, true),
-              inArray(lessonProgress.lessonId, slice),
+              inIds(lessonProgress.lessonId, slice),
             ),
           ),
       ),
@@ -603,7 +599,7 @@ async function batchComputeCounts(
             and(
               eq(quizAttempts.userId, userId),
               eq(quizAttempts.passed, true),
-              inArray(quizAttempts.quizId, slice),
+              inIds(quizAttempts.quizId, slice),
             ),
           ),
       ),
@@ -616,7 +612,7 @@ async function batchComputeCounts(
             and(
               eq(submissions.studentId, userId),
               eq(submissions.verdict, "pass"),
-              inArray(submissions.lessonId, slice),
+              inIds(submissions.lessonId, slice),
               passCountsForLesson(),
             ),
           ),
@@ -677,7 +673,7 @@ export async function computeUserStageCompletions(
     db
       .select({ stageId: certificates.stageId, certCode: certificates.certCode })
       .from(certificates)
-      .where(and(eq(certificates.userId, userId), inArray(certificates.stageId, slice))),
+      .where(and(eq(certificates.userId, userId), inIds(certificates.stageId, slice))),
   );
   const certByStage = new Map(certRows.map((row) => [row.stageId, row.certCode]));
   return stageRows.map((stage) => {

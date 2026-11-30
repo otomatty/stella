@@ -463,6 +463,8 @@ async function runOxlint(ctx: StepContext): Promise<StepOutcome> {
       return errorOutcome(`lint の対象ファイルを読めませんでした (${file}): ${message}`);
     }
   }
+  // 課題全体の program を作ると問題数に比例して遅くなるため、型を使う lint も問題の範囲に絞る。
+  const project = typeAware ? await writeProblemTsconfig(ctx) : null;
   const out = await ctx.exec({
     file: ctx.node as string,
     args: [
@@ -472,6 +474,7 @@ async function runOxlint(ctx: StepContext): Promise<StepOutcome> {
       "-f",
       "json",
       ...(typeAware ? ["--type-aware"] : []),
+      ...(project ? ["--tsconfig", project] : []),
       ...toolPaths(ctx, files),
     ],
     ...(tsgolint ? { env: { ...ctx.env, OXLINT_TSGOLINT_PATH: tsgolint } } : {}),
@@ -627,31 +630,33 @@ export function tscOutcome(
   );
 }
 
+async function writeProblemTsconfig(ctx: StepContext): Promise<string | null> {
+  if (!ctx.problem) return null;
+  const configFile = await tmpFile(ctx.root, "tsconfig.problem.json");
+  const up = (rel: string) => `../../${rel}`;
+  await writeFile(
+    configFile,
+    `${JSON.stringify(
+      {
+        extends: up("tsconfig.json"),
+        // extends は親の include を残す。files と足されて別の問題まで検査されるので、空で上書きする。
+        include: [],
+        files: [up(ctx.problem.source), up(ctx.problem.test)],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  return `${TASK_STATE_DIR}/tmp/tsconfig.problem.json`;
+}
+
 export const tscStep: StepDefinition = {
   id: "typecheck",
   label: "型の確認 (TypeScript)",
   async run(ctx) {
     const bin = await packageBin(ctx, "typescript", "tsc", "TypeScript");
     if (isOutcome(bin)) return bin;
-    let project = "tsconfig.json";
-    if (ctx.problem) {
-      const configFile = await tmpFile(ctx.root, "tsconfig.problem.json");
-      const up = (rel: string) => `../../${rel}`;
-      await writeFile(
-        configFile,
-        `${JSON.stringify(
-          {
-            extends: up("tsconfig.json"),
-            // extends は親の include を残す。files と足されて別の問題まで検査されるので、空で上書きする。
-            include: [],
-            files: [up(ctx.problem.source), up(ctx.problem.test)],
-          },
-          null,
-          2,
-        )}\n`,
-      );
-      project = `${TASK_STATE_DIR}/tmp/tsconfig.problem.json`;
-    }
+    const project = (await writeProblemTsconfig(ctx)) ?? "tsconfig.json";
     const out = await ctx.exec({
       file: ctx.node as string,
       args: [bin.file, "--noEmit", "-p", project, "--pretty", "false", "--locale", "ja"],

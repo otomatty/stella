@@ -1,9 +1,9 @@
-import { inArray } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { submissionFiles } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { chunk } from "./enrollment-bulk.js";
 import { withResourceLock } from "./resource-lock.js";
+import { inIds } from "./sql-in.js";
 
 const CURSOR_KEY = "maintenance/submission-orphans.json";
 const GRACE_MS = 24 * 60 * 60 * 1000;
@@ -42,7 +42,7 @@ export async function runSubmissionOrphanCleanup(env: Env, db: Db, now = new Dat
         const references = await db
           .select({ objectKey: submissionFiles.objectKey })
           .from(submissionFiles)
-          .where(inArray(submissionFiles.submissionId, ids));
+          .where(inIds(submissionFiles.submissionId, ids));
         const referenced = new Set(references.map((f) => f.objectKey));
         const idSet = new Set(ids);
         const target = candidates

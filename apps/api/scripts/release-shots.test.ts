@@ -44,11 +44,11 @@ describe("list", () => {
   it("対象の版から初出順に名前を重複なしで 1 行に出す", async () => {
     const deps = mockDeps();
     deps.readText.mockResolvedValue(
-      "## [1.2.0] - 2026-11-24\n### ホーム\n![画面](shot:learner-home)\n![まとめ](shot:lesson-summary)\n### 一覧\n![画面](shot:learner-home)\n## [1.1.0]\n![以前](shot:older)",
+      "## [1.2.0] - 2026-11-24\n### ホーム\n![画面](shot:learner-home)\n![手順](shot:lesson-steps)\n### 一覧\n![画面](shot:learner-home)\n## [1.1.0]\n![以前](shot:older)",
     );
     await expect(main(listArgs, deps)).resolves.toBe(0);
     expect(deps.readText).toHaveBeenCalledExactlyOnceWith("CHANGELOG.md");
-    expect(console.log).toHaveBeenCalledExactlyOnceWith("learner-home,lesson-summary");
+    expect(console.log).toHaveBeenCalledExactlyOnceWith("learner-home,lesson-steps");
   });
 
   it("画像が無ければ空行を出す", async () => {

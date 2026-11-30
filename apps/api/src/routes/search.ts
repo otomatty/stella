@@ -29,6 +29,7 @@ import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
 
 import { stages, enrollments, lessons, sections } from "../db/schema.js";
 import { errorResponse, getCaller, isStaffRole } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import type { Caller } from "../lib/authz.js";
 import type { Db } from "../db/client.js";
 import type { Env } from "../env.js";
@@ -81,7 +82,7 @@ searchRoute.get("/api/search", async (c) => {
     const pattern = buildLikePattern(query);
     const prefix = buildPrefixLikePattern(query);
 
-    const stageScope = scopedIds ? inArray(stages.id, scopedIds) : undefined;
+    const stageScope = scopedIds ? inIds(stages.id, scopedIds) : undefined;
 
     const stageRows = await db
       .select({

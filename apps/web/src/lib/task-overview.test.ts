@@ -169,7 +169,7 @@ describe("手がかり", () => {
     });
   });
 
-  it("別ステージの未受講のまとめに受講案内を示す", () => {
+  it("別ステージの未受講の読み物に受講案内を示す", () => {
     expect(
       taskRefText({
         ...video,
@@ -181,7 +181,7 @@ describe("手がかり", () => {
       }),
     ).toEqual({
       video: false,
-      metadata: "まとめ ・ TypeScript の基礎",
+      metadata: "読み物 ・ TypeScript の基礎",
       completion: undefined,
       accessNote: "「TypeScript の基礎」を受講すると見られます",
     });

@@ -1,5 +1,5 @@
 /**
- * 週次の育成メモ (#38・07 §6.5)。担当講師が 5 分で読み、一言の声掛けかペースの調整をする。
+ * 週次の育成メモ (#38・07 §6.5)。担当講師が 5 分で読み、一言の声掛けや様子見を記録する。
  *
  * - 材料 (`MentorMemoMaterial`) はサーバーが集計した数字と、課題・スキル・評価項目の名前だけ。
  *   受講者の名前・メール・コード・メッセージは持たない (AI に渡すのもこの材料だけ)。
@@ -35,32 +35,17 @@ export const STUMBLE_SIGNAL_LABELS: Record<StumbleSignal, string> = {
   "hints-exhausted": "ヒントを最後まで開く",
 };
 
-/** 講師に勧める対応。message = 一言の声掛け、pace = ペースの調整、watch = 様子見。 */
-export const MEMO_ACTIONS = ["message", "pace", "watch"] as const;
+/** 講師に勧める対応。message = 一言の声掛け、watch = 様子見。 */
+export const MEMO_ACTIONS = ["message", "watch"] as const;
 export type MemoAction = (typeof MEMO_ACTIONS)[number];
 export const MEMO_ACTION_LABELS: Record<MemoAction, string> = {
   message: "一言の声掛け",
-  pace: "ペースの調整",
   watch: "様子見",
 };
 
 /** 1 週間の材料。週は月曜〜日曜 (日本時間)。 */
 export interface MentorMemoMaterial {
   week: { start: string; end: string };
-  /** 生成した日の学習ペース。計算できなければ null。 */
-  pace: {
-    weeklyHours: number;
-    /** 進んだ予定時間 (時間、小数第 1 位)。 */
-    completedHours: number;
-    /** 今日までの目安 (時間)。 */
-    expectedHours: number;
-    /** 目安との差 (時間)。負なら遅れ。 */
-    differenceHours: number;
-    delayDays: number;
-    /** 差が週の時間を超えた (担当講師に知らせる条件)。 */
-    needsInstructor: boolean;
-    started: boolean;
-  } | null;
   activity: {
     /** 学習の記録 (視聴・完了・提出) がある日数。 */
     activeDays: number;
@@ -108,10 +93,11 @@ export interface MentorMemoOutput {
 
 /** 講師の対応の記録。 */
 export interface MentorMemoActionRecord {
-  kind: MemoAction;
+  /** 保存済みの廃止された対応も読む。 */
+  kind: string;
   at: string;
   by: string;
-  /** 送った一言、または調整後のペース。 */
+  /** 送った一言など、対応の内容。 */
   detail?: string;
 }
 
@@ -200,7 +186,6 @@ export function parseMentorMemoOutput(raw: string): MentorMemoOutput | null {
   };
 }
 
-const hours = (n: number) => n.toLocaleString("ja-JP", { maximumFractionDigits: 1 });
 const sum = (values: Partial<Record<string, number>>) =>
   Object.values(values).reduce<number>((a, b) => a + (b ?? 0), 0);
 const listCounts = <K extends string>(
@@ -215,12 +200,6 @@ const listCounts = <K extends string>(
 /** 材料を 1 行ずつの事実にする。講師の画面の「材料」と機械的な要約の両方で使う。 */
 export function materialFacts(m: MentorMemoMaterial): string[] {
   const facts: string[] = [];
-  if (!m.pace) facts.push("学習ペース: 計算できませんでした");
-  else if (!m.pace.started) facts.push(`学習ペース: 未開始 (週${hours(m.pace.weeklyHours)}時間)`);
-  else
-    facts.push(
-      `学習ペース: 目安との差 ${m.pace.differenceHours >= 0 ? "+" : "−"}${hours(Math.abs(m.pace.differenceHours))}時間 (進んだ予定 ${hours(m.pace.completedHours)} / 目安 ${hours(m.pace.expectedHours)}時間 · 週${hours(m.pace.weeklyHours)}時間)`,
-    );
   const a = m.activity;
   facts.push(
     `学習の記録: ${a.activeDays}日 · 視聴 ${a.studyMinutes}分 · 完了した教材 ${a.completedLessons} · 提出 ${a.submissions}`,
@@ -253,7 +232,6 @@ export function materialFacts(m: MentorMemoMaterial): string[] {
 
 /** 機械的に決める勧め。AI が無いときと、講師の画面の既定に使う。 */
 export function fallbackAction(m: MentorMemoMaterial): MemoAction {
-  if (m.pace?.needsInstructor) return "pace";
   if (
     sum(m.stumbles) > 0 ||
     m.failureStreaks.length > 0 ||
@@ -268,14 +246,6 @@ export function fallbackAction(m: MentorMemoMaterial): MemoAction {
 /** API キーが無い・AI が失敗したときの機械的な要約。材料の数字だけで書く。 */
 export function buildFallbackMemo(m: MentorMemoMaterial): MentorMemoOutput {
   const action = fallbackAction(m);
-  // 材料の事実 (`materialFacts`) と同じく、未計算と未開始を分ける。
-  const pace = !m.pace
-    ? "学習ペースはまだ計算されていません。"
-    : !m.pace.started
-      ? "まだ学習を始めていません。"
-      : m.pace.differenceHours >= 0
-        ? `予定どおりに進んでいます (目安との差 +${hours(m.pace.differenceHours)}時間)。`
-        : `目安より${hours(-m.pace.differenceHours)}時間遅れています。`;
   const activity =
     m.activity.activeDays === 0
       ? "この週は学習の記録がありませんでした。"
@@ -283,26 +253,24 @@ export function buildFallbackMemo(m: MentorMemoMaterial): MentorMemoOutput {
   const stumbles = sum(m.stumbles);
   const aiResubmitted = m.reviews.aiResubmitted ?? 0;
   const reasons: Record<MemoAction, string> = {
-    pace: "目安との差が週の学習時間を超えています。週の時間や開始日を相談してください。",
     message:
       m.activity.activeDays === 0
         ? "学習の記録がない週でした。様子を聞いてください。"
         : stumbles > 0 || m.failureStreaks.length > 0
           ? "つまずきの知らせ、または続いている手元の失敗があります。"
           : "人に回った提出か、管理者への相談がありました。",
-    watch: "予定どおりに進み、つまずきの知らせもありません。",
+    watch: "学習の記録があり、つまずきの知らせもありません。",
   };
   const drafts: Record<MemoAction, string> = {
-    pace: "先週もおつかれさまでした。今の週の学習時間だと予定より少し遅れ気味なので、無理のないペースに一緒に調整しませんか。都合のよい時間を教えてください。",
     message:
       m.activity.activeDays === 0
-        ? "最近の様子はいかがですか。忙しい時期でしたら、ペースの相談にも乗ります。気軽に声を掛けてください。"
+        ? "最近の様子はいかがですか。学習で困っていることがあれば、気軽に声を掛けてください。"
         : "先週もおつかれさまでした。詰まっているところがあれば、一人で抱えずに管理者への相談から気軽に聞いてください。",
     watch:
       "先週もよく進めていますね。この調子で続けましょう。困ったことがあれば、いつでも相談してください。",
   };
   return {
-    summary: `${pace}${activity}${stumbles > 0 ? `つまずきの知らせが${stumbles}件ありました。` : ""}${aiResubmitted > 0 ? `AI が再提出にした提出が${aiResubmitted}件ありました。` : ""}`,
+    summary: `${activity}${stumbles > 0 ? `つまずきの知らせが${stumbles}件ありました。` : ""}${aiResubmitted > 0 ? `AI が再提出にした提出が${aiResubmitted}件ありました。` : ""}`,
     observations: materialFacts(m).slice(0, 6),
     suggestedAction: action,
     actionReason: reasons[action],

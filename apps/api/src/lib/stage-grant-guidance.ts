@@ -1,4 +1,4 @@
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type {
   StageGrantGuidance,
   StageGrantGuidanceSummary,
@@ -8,6 +8,7 @@ import type { Db } from "../db/client.js";
 import { effectiveStageGrants, groups, stageGrants } from "../db/schema.js";
 import { ApiError } from "./authz.js";
 import { chunk } from "./enrollment-bulk.js";
+import { inIds } from "./sql-in.js";
 
 export const guidanceColumns = {
   source_name: stageGrants.sourceName,
@@ -158,7 +159,7 @@ export async function inheritGrantGuidance(
     const saved = await db
       .select({ stageId: stageGrants.stageId, ...guidanceColumns })
       .from(stageGrants)
-      .where(inArray(stageGrants.stageId, ids));
+      .where(inIds(stageGrants.stageId, ids));
     for (const id of ids)
       summaries.set(id, summarizeGuidance(saved.filter((row) => row.stageId === id)).guidance);
   }

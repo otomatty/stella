@@ -1,4 +1,3 @@
-import type { LearningPace } from "@stella/shared/study/pace";
 import { TASK_STATUS_LABELS, type TaskStatus } from "@stella/shared/tasks/catalog";
 import { type ReactNode, useId, useState } from "react";
 import { Badge, type BadgeProps } from "@/components/ui/badge";
@@ -45,26 +44,10 @@ function levelPercent(level: AdminUserDetailData["level"]["level"]) {
     : 100;
 }
 
-export function UserDetailSummary({
-  data,
-  pace,
-}: {
-  data: AdminUserDetailData;
-  pace: LearningPace | null;
-}) {
+export function UserDetailSummary({ data }: { data: AdminUserDetailData }) {
   const { xp, level } = data.level;
-  const difference =
-    pace?.settings.startDate && pace.settings.startDate <= pace.today
-      ? pace.differenceMinutes
-      : null;
-  const paceHours =
-    difference === null
-      ? null
-      : (Math.abs(difference) / 60).toLocaleString("ja-JP", {
-          maximumFractionDigits: 1,
-        });
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <SummaryCard title="レベル">
         <div className="flex flex-wrap items-center gap-2">
           <RadialProgress
@@ -93,12 +76,6 @@ export function UserDetailSummary({
         <p className="text-lg font-semibold tabular-nums">
           {data.stages.filter((stage) => stage.status === "completed").length}件
         </p>
-      </SummaryCard>
-      <SummaryCard title="学習のペース">
-        <p className="text-lg font-semibold tabular-nums">
-          {difference !== null ? `${difference >= 0 ? "+" : "−"}${paceHours}時間` : "—"}
-        </p>
-        <p className="text-xs text-ink-3">予定との差</p>
       </SummaryCard>
     </div>
   );

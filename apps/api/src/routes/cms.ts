@@ -17,7 +17,7 @@
 
 import { Hono } from "hono";
 import type { Context } from "hono";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 
 import {
   assignments,
@@ -37,6 +37,7 @@ import {
   isStaffRole,
   requireReturning,
 } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import { recordLessonRevision } from "../lib/lesson-revision.js";
 import { withResourceLock } from "../lib/resource-lock.js";
@@ -343,7 +344,7 @@ function stageDetailHandler(key: "stage" | "course") {
           ? await db
               .select()
               .from(lessons)
-              .where(inArray(lessons.sectionId, sectionIds))
+              .where(inIds(lessons.sectionId, sectionIds))
               .orderBy(asc(lessons.order))
           : [];
 
@@ -650,7 +651,7 @@ cmsRoute.get("/api/cms/quiz/by-lesson/:lessonId", async (c) => {
             .select()
             .from(quizOptions)
             .where(
-              inArray(
+              inIds(
                 quizOptions.questionId,
                 qRows.map((q) => q.id),
               ),

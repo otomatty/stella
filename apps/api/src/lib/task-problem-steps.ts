@@ -7,7 +7,7 @@ import {
 import type { TaskProblem } from "@stella/shared/tasks/problems";
 import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
 import { lockKindOfLessonType, type LockStep } from "@stella/shared/tasks/step-lock";
-import { and, asc, eq, inArray, isNotNull, isNull, or } from "drizzle-orm";
+import { and, asc, eq, isNotNull, isNull, or } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import {
   lessonProgress,
@@ -25,6 +25,7 @@ import {
   type ProblemRevisionHashes,
 } from "./task-problem-hashes.js";
 import { countedProblemIds, readTaskDefinition } from "./task-problem-submission.js";
+import { inIds } from "./sql-in.js";
 
 export const PROBLEM_STEPS_NOT_READY = "問題の準備中です。少し待ってからもう一度開いてください。";
 
@@ -219,7 +220,7 @@ export async function loadStageStepLocks(
         code: taskProblemResults.code,
       })
       .from(taskProblemResults)
-      .where(and(eq(taskProblemResults.userId, userId), inArray(taskProblemResults.taskId, part)));
+      .where(and(eq(taskProblemResults.userId, userId), inIds(taskProblemResults.taskId, part)));
     const fresh = new Map<string, SavedProblem[]>();
     for (const row of codes) {
       const rows = fresh.get(row.taskId) ?? [];

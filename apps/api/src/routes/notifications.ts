@@ -9,7 +9,8 @@
  */
 
 import { Hono } from "hono";
-import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
+import { and, desc, eq, isNull, or, sql } from "drizzle-orm";
 
 import { announcements, enrollments, notifications, profiles } from "../db/schema.js";
 import {
@@ -20,6 +21,7 @@ import {
   isStaffRole,
   requireReturning,
 } from "../lib/authz.js";
+import { inIds } from "../lib/sql-in.js";
 import type { Caller } from "../lib/authz.js";
 import type { Db } from "../db/client.js";
 import type { Env } from "../env.js";
@@ -75,7 +77,7 @@ notificationsRoute.get("/api/announcements", async (c) => {
       // 受講者: 全体 (stage_id null) か、 登録済みステージのお知らせのみ。
       const ids = await enrolledStageIds(db, caller.id);
       const visible = ids.length
-        ? or(isNull(announcements.stageId), inArray(announcements.stageId, ids))
+        ? or(isNull(announcements.stageId), inIds(announcements.stageId, ids))
         : isNull(announcements.stageId);
       if (visible) conds.push(visible);
     }
@@ -108,9 +110,11 @@ notificationsRoute.post("/api/announcements", async (c) => {
     };
     if (!body.title || !body.body) throw new ApiError("title / body が必要です", 400);
 
-    const inserted = await db
+    const id = crypto.randomUUID();
+    const insert = db
       .insert(announcements)
       .values({
+        id,
         stageId: body.stageId ?? null,
         authorId: caller.id,
         authorName: caller.name,
@@ -118,9 +122,8 @@ notificationsRoute.post("/api/announcements", async (c) => {
         body: body.body,
       })
       .returning(A_COLS);
+    const [inserted] = await db.batch([insert, fanoutAnnouncement(db, caller, id)]);
     const row = requireReturning(inserted, "announcement insert");
-
-    await fanoutAnnouncement(db, caller, row.id, row.stage_id, row.title, row.body);
     return c.json({ row });
   } catch (err) {
     return errorResponse(c, err);
@@ -128,43 +131,29 @@ notificationsRoute.post("/api/announcements", async (c) => {
 });
 
 /** お知らせを対象受講者 (発信者除く) へ通知として fan-out する。 */
-async function fanoutAnnouncement(
-  db: Db,
-  caller: Caller,
-  announcementId: string,
-  stageId: string | null,
-  title: string,
-  body: string,
-): Promise<void> {
-  // 対象 student を解決する。
-  const baseConds = [eq(profiles.role, "student")];
-  let targetIds: string[];
-  if (stageId) {
-    const rows = await db
-      .select({ id: profiles.id })
-      .from(profiles)
-      .innerJoin(enrollments, eq(enrollments.userId, profiles.id))
-      .where(and(...baseConds, eq(enrollments.stageId, stageId)));
-    targetIds = rows.map((r) => r.id);
-  } else {
-    const rows = await db
-      .select({ id: profiles.id })
-      .from(profiles)
-      .where(and(...baseConds));
-    targetIds = rows.map((r) => r.id);
-  }
-  const recipients = targetIds.filter((id) => id !== caller.id);
-  if (recipients.length === 0) return;
-
-  await db.insert(notifications).values(
-    recipients.map((userId) => ({
-      userId,
-      type: "announcement" as const,
-      title,
-      body,
-      payload: { announcement_id: announcementId, stage_id: stageId },
-    })),
-  );
+function fanoutAnnouncement(db: Db, caller: Caller, announcementId: string) {
+  // 宛先を一意にしてから、Drizzle の既定値と同じ形式の UUID v4 を宛先ごとに作る。
+  return db.insert(notifications).select(sql`
+    select lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' ||
+        substr(hex(randomblob(2)), 2) || '-' || substr('89ab', 1 + (random() & 3), 1) ||
+        substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6))),
+      recipients.user_id, ${LEGACY_TENANT_ID}, 'announcement', recipients.title, recipients.body,
+      json_object('announcement_id', recipients.announcement_id, 'stage_id', recipients.stage_id),
+      0, recipients.created_at
+    from (
+      select distinct ${profiles.id} as user_id, ${announcements.id} as announcement_id,
+        ${announcements.title}, ${announcements.body}, ${announcements.stageId},
+        ${announcements.createdAt}
+      from ${profiles}
+      inner join ${announcements} on ${announcements.id} = ${announcementId}
+      where ${profiles.role} = 'student' and ${profiles.id} <> ${caller.id}
+        and (${announcements.stageId} is null or ${announcements.stageId} = '' or exists (
+          select 1 from ${enrollments}
+          where ${enrollments.userId} = ${profiles.id}
+            and ${enrollments.stageId} = ${announcements.stageId}
+        ))
+    ) as recipients
+  `);
 }
 
 /** 自分宛の通知を新着順で取得する。 */

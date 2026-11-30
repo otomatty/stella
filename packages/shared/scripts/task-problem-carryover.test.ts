@@ -79,7 +79,7 @@ describe("taskProblemCarryoverStatements", () => {
           new URL(`../../../apps/api/drizzle/${tag}.sql`, import.meta.url),
           "utf8",
         );
-        // 0044 のうち、学習ペース用の表ではなく課題の進捗に関わる変更だけを適用する。
+        // 0044 のうち課題の進捗に関わる変更だけを適用する。
         db.exec(
           tag.startsWith("0044")
             ? migration.slice(migration.indexOf("ALTER TABLE task_progress"))

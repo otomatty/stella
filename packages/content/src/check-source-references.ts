@@ -147,6 +147,7 @@ const UNHASHED_NAME =
  *   課題の task.json の sources (付け替えだけでは改訂にならない)
  * - stage.json の経路・予定時間 (前提・parent・扇への配置・plannedHours)、スキルツリーの
  *   掲載 (audience・category・theme。誰に出すか・どの島か・霧のテーマ名で、本文は変わらない)
+ * - 配信を廃止したレッスンのまとめ (doc.md、#278)
  * - .gitignore 済みの生成物と OS の管理ファイル (`UNHASHED_NAME`)
  *
  * 単元ディレクトリの通常のファイルは拡張子を問わず相対パスの順に含め、参照元の記録を外す
@@ -183,6 +184,7 @@ export function unitContentHash(
       const update = (data: string | Buffer) =>
         hash.update(`${rel}\0${Buffer.byteLength(data)}\0`).update(data);
       const parts = rel.split("/");
+      if (parts.length === 2 && parts[0] !== "tasks" && entry === "doc.md") continue;
       if (entry === "video.json" && parts.length === 3 && !["tasks", "private"].includes(parts[0]))
         videos.push(path);
       if (sourcedMarkdown.has(rel)) {
@@ -222,7 +224,7 @@ export function unitContentHash(
     modules: { [moduleId]: modules[moduleId] ?? moduleId },
     exercises: Object.fromEntries(unitExercises),
   };
-  // 学習内容と無関係な経路変更・予定時間 (学習ペースの見積もり)・スキルツリーの掲載
+  // 学習内容と無関係な経路変更・ステージの予定時間・スキルツリーの掲載
   // (誰に出すか・島・霧のテーマ)は除外し、演習・単元名は影響する単元だけに含める。
   for (const key of [
     "prerequisites",

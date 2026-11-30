@@ -26,8 +26,6 @@ import { lessonProgressRoute } from "./routes/lesson-progress.js";
 import { lessonCommentsRoute } from "./routes/lesson-comments.js";
 import { meRoute } from "./routes/me.js";
 import { onboardingRoute } from "./routes/onboarding.js";
-import { learningPaceRoute } from "./routes/learning-pace.js";
-import { notifyPaceDelays } from "./lib/learning-pace.js";
 import { notifyStumbles } from "./lib/stumble-alerts.js";
 import { notifyGroupReactionDigests } from "./lib/group-reaction-digest.js";
 import { runGroupWeeklyGoals } from "./lib/group-weekly-goals.js";
@@ -90,7 +88,6 @@ app.route("/", pointsRoute);
 app.route("/", stageOffersRoute);
 app.route("/", variantReviewsRoute);
 app.route("/", meRoute);
-app.route("/", learningPaceRoute);
 app.route("/", onboardingRoute);
 app.route("/", mentorMemosRoute);
 app.route("/", enrollmentsRoute);
@@ -126,11 +123,6 @@ export default {
     ctx.waitUntil(
       runSubmissionOrphanCleanup(env, getDb(env)).catch((e) => {
         console.error("[cron] submission orphan cleanup failed", e);
-      }),
-    );
-    ctx.waitUntil(
-      notifyPaceDelays(getDb(env)).catch((e) => {
-        console.error("[cron] learning pace notification failed", e);
       }),
     );
     // 提出直後に処理しきれなかった AI 一次レビュー (時間切れ・やり直し・ロック待ち) を拾う。

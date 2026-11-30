@@ -146,7 +146,7 @@ describe("knowledge.md の表示", () => {
       );
     },
   );
-  it("空の題ではまとめを省略できない", () => {
+  it("空の題は拒否する", () => {
     expect(() => readKnowledgeMetadata('---\ntitle: ""\n---\n本文')).toThrow("title");
   });
 });
