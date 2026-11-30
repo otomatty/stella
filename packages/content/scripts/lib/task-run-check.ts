@@ -25,10 +25,27 @@ export const BUN_RESOURCES_DIR = fileURLToPath(
 );
 let toolStorage: string | undefined;
 
+/** 一時的な使用中は待ち、消せなくても検査の結果は変えない。 */
+export async function removeTemporary(path: string, remove = rm): Promise<void> {
+  try {
+    await remove(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  } catch (error) {
+    const code =
+      typeof error === "object" && error !== null && "code" in error ? error.code : "UNKNOWN";
+    console.warn(`一時フォルダーを消せませんでした (検査の結果には影響しない): ${path} (${code})`);
+  }
+}
+
 function sharedToolsForCheck() {
   if (!toolStorage) {
     const dir = mkdtempSync(join(tmpdir(), "stella-content-tools-"));
-    process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
+    process.once("exit", () => {
+      try {
+        rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      } catch {
+        // 終了時の片付けで検査の結果を変えない。
+      }
+    });
     toolStorage = dir;
   }
   return { storageDir: toolStorage, bunResourcesDir: BUN_RESOURCES_DIR };
@@ -154,7 +171,7 @@ async function runFiles(
       ...context,
     });
   } finally {
-    await rm(temporary, { recursive: true, force: true });
+    await removeTemporary(temporary);
   }
 }
 

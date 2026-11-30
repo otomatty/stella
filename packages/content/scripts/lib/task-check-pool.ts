@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
 import { rmSync } from "node:fs";
-import { cp, mkdir, mkdtemp, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, stat, writeFile } from "node:fs/promises";
 import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildPlan } from "../../../../apps/vscode/src/runner/plans.js";
 import { prepareTaskDependencies } from "../../../../apps/vscode/src/runner/run-task.js";
 import { depsStep } from "../../../../apps/vscode/src/runner/steps.js";
 import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
+import { removeTemporary } from "./task-run-check.js";
 
 export function taskCheckConcurrency(value: string | undefined): number {
   if (value === undefined) return availableParallelism();
@@ -137,7 +138,13 @@ export class DependencyPool {
   private readonly entries = new Map<string, Promise<string | undefined>>();
   private readonly roots = new Set<string>();
   private readonly cleanup = () => {
-    for (const root of this.roots) rmSync(root, { recursive: true, force: true });
+    for (const root of this.roots) {
+      try {
+        rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      } catch {
+        // 消せないフォルダーがあっても、残りの片付けを続ける。
+      }
+    }
   };
 
   constructor(private readonly prepare = prepareTaskDependencies) {
@@ -185,7 +192,7 @@ export class DependencyPool {
 
   async dispose(): Promise<void> {
     await Promise.all(this.entries.values());
-    for (const root of this.roots) await rm(root, { recursive: true, force: true });
+    for (const root of this.roots) await removeTemporary(root);
     this.roots.clear();
     this.entries.clear();
     process.removeListener("exit", this.cleanup);

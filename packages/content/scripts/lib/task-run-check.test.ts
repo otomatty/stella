@@ -1,4 +1,7 @@
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import fs from "node:fs";
+import * as fsPromises from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as runner from "../../../../apps/vscode/src/runner/run-task.js";
 import type { GitCheck, TaskManifest } from "../../../shared/src/tasks/manifest.js";
@@ -6,7 +9,96 @@ import type { RunResult } from "../../../shared/src/tasks/run-result.js";
 import type { TaskSeed } from "../../src/task-content.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DependencyPool } from "./task-check-pool.js";
-import { mutantsFail, solutionPasses, type RunCheckOptions } from "./task-run-check.js";
+import {
+  mutantsFail,
+  removeTemporary,
+  solutionPasses,
+  type RunCheckOptions,
+} from "./task-run-check.js";
+
+vi.mock("node:fs/promises", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("node:fs/promises")>()),
+}));
+
+describe("removeTemporary", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("一度使用中になっても rm の再試行で消し、警告を出さない", async () => {
+    const root = await mkdtemp(join(tmpdir(), "stella-remove-test-"));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    // ファイルをロックせず、Node.js の最初の削除だけを使用中にする。
+    const rmdir = vi.spyOn(fs, "rmdir").mockImplementationOnce((_path, callback) => {
+      callback(Object.assign(new Error("使用中"), { code: "EBUSY" }));
+    });
+    const remove = vi.fn(rm);
+    try {
+      await expect(removeTemporary(root, remove)).resolves.toBeUndefined();
+      expect(remove).toHaveBeenCalledExactlyOnceWith(root, {
+        recursive: true,
+        force: true,
+        maxRetries: 10,
+        retryDelay: 200,
+      });
+      expect(rmdir).toHaveBeenCalledTimes(2);
+      await expect(access(root)).rejects.toMatchObject({ code: "ENOENT" });
+      expect(warn).not.toHaveBeenCalled();
+    } finally {
+      rmdir.mockRestore();
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("再試行しても消せなければ、例外にせずパスとコードを一行で警告する", async () => {
+    const remove = vi.fn<typeof rm>().mockRejectedValue({ code: "EPERM" });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    await expect(removeTemporary("temporary", remove)).resolves.toBeUndefined();
+    expect(remove).toHaveBeenCalledExactlyOnceWith("temporary", {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 200,
+    });
+    expect(warn).toHaveBeenCalledExactlyOnceWith(
+      "一時フォルダーを消せませんでした (検査の結果には影響しない): temporary (EPERM)",
+    );
+  });
+});
+
+describe("片付けに失敗する検査", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it.each(["passed", "failed", "error", "throw"] as const)(
+    "削除の失敗で %s の結果を上書きしない",
+    async (outcome) => {
+      const task = fixture("node-test");
+      const failure = new Error("検査のエラー");
+      vi.spyOn(runner, "runTask").mockImplementation(async () => {
+        if (outcome === "throw") throw failure;
+        return runResult(task.bundle.manifest, outcome);
+      });
+      const originalRm = fsPromises.rm;
+      const remove = vi.spyOn(fsPromises, "rm").mockRejectedValue({ code: "EPERM" });
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+      try {
+        if (outcome === "failed") {
+          task.mutants = { bad: {} };
+          await expect(mutantsFail(task)).resolves.toBe(1);
+        } else {
+          const result = solutionPasses(task, task.bundle.files, "配布ファイル");
+          if (outcome === "passed") await expect(result).resolves.toBeUndefined();
+          else if (outcome === "throw") await expect(result).rejects.toBe(failure);
+          else await expect(result).rejects.toThrow("手元の検査に通りません");
+        }
+        expect(remove).toHaveBeenCalledTimes(1);
+        expect(warn).toHaveBeenCalledTimes(1);
+      } finally {
+        const paths = remove.mock.calls.map(([path]) => path);
+        remove.mockRestore();
+        for (const path of paths) await originalRm(path, { recursive: true, force: true });
+      }
+    },
+  );
+});
 
 const base64 = (text: string) => Buffer.from(text).toString("base64");
 
