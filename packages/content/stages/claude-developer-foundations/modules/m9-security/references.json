@@ -1,22 +1,9 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m9-security@3",
-  "contentHash": "44bed91f8276eefaf8d8cc17119afe06874305ed79674b9e20fda61f33c330cb",
+  "contentHash": "f413e3aa23dc8d1c4ea2cd3be5db1dec2a83b9dd9ec7c45cb707398fadeb12fb",
   "environmentRef": "node-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-prompt-injection/doc.md",
-      "sourceRefs": [
-        "SRC-claude-docs-jailbreaks-20261031",
-        "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-code-sdk-permissions-20261031",
-        "SRC-claude-code-sdk-permission-rules-20261031"
-      ],
-      "usedFor": "レッスン9-1のまとめ。外の文章は指示ではない・危ない入力をふるい分ける・権限を絞るの説明と事例。",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-prompt-injection/knowledge.md",
       "sourceRefs": [
@@ -27,24 +14,6 @@
       ],
       "usedFor": "レッスン9-1の知識問題。外の文章は指示ではない・危ない入力をふるい分ける・権限を絞るを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-api-keys/doc.md",
-      "sourceRefs": [
-        "SRC-claude-docs-authentication-keys-20261126",
-        "SRC-claude-docs-api-key-20261031",
-        "SRC-claude-code-sdk-secure-deployment-20261031",
-        "SRC-claude-docs-jailbreaks-20261031",
-        "SRC-claude-developer-guide-v11-20261118",
-        "SRC-claude-docs-workspaces-20261126",
-        "SRC-claude-docs-admin-api-keys-management-20261126",
-        "SRC-claude-docs-create-admin-key-20261126",
-        "SRC-claude-docs-usage-cost-analytics-20261126"
-      ],
-      "usedFor": "レッスン9-2のまとめ。キーはサーバーに置く・秘密を見せない・環境ごとに分ける・管理用のキーは別物・入れ替えて見張るの説明と事例。",
-      "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },

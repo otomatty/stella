@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@5",
-  "contentHash": "eb3ca4dd2aeb3c44e7a9531d2f87951c4ddf42bce0d499d306990c0b5f2c2699",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@6",
+  "contentHash": "62819212f297c140c48ecc365d17c7402e997fc27ad51a0a8f087e60bc51308c",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -90,37 +90,12 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l1-as-const/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-const-assertion",
-        "SRC-mdn-js-array-some"
-      ],
-      "usedFor": "as const によるリテラル型の保持と読み取り専用、some による候補との照合の背景。説明、例は教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l1-as-const/knowledge.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-const-assertion",
         "SRC-mdn-js-array-some"
       ],
       "usedFor": "as const によるリテラル型の保持と読み取り専用、some による候補との照合を確かめる教材独自の問題。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-types-from-values/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-type-reuse-typeof-type-operator",
-        "SRC-typescriptbook-values-types-variables-const-assertion",
-        "SRC-typescriptbook-type-reuse-indexed-access-types",
-        "SRC-typescriptbook-type-reuse-keyof-type-operator",
-        "SRC-typescriptbook-values-types-variables-array-readonly-array"
-      ],
-      "usedFor": "typeof 型演算子、インデックスアクセス型、keyof、読み取り専用配列のコピーと戻り値の推論の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

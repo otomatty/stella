@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   applyReadings,
-  docSectionFor,
   type NarrationFile,
   normalizeForMatch,
   parseNarration,
@@ -158,10 +157,8 @@ describe("validateNarration", () => {
     expect(errorsOf(n).join()).toMatch(/数字「3」/);
   });
 
-  it("doc.md の節にある数字は使ってよい", () => {
-    const n = narration();
-    n.slides[0].cues = [{ text: "名前の付け方は3種類あります。" }];
-    expect(errorsOf(n, { docSection: "## 1-1-2 x\n\n3 つの宣言" })).toEqual([]);
+  it("講師ノートにある数字は使ってよい", () => {
+    expect(errorsOf(narration())).toEqual([]);
   });
 
   it("結論スライドが takeaway を含まない", () => {
@@ -191,11 +188,14 @@ describe("validateNarration", () => {
   });
 });
 
-describe("docSectionFor", () => {
-  const doc = "# L\n\n## 1-1-1 a\n\nA\n\n## 1-1-2 b\n\nB 10\n\n## もっと知りたい人へ\n\nC";
-  it("該当節だけを返す", () => {
-    expect(docSectionFor(doc, "1-1-2")).toBe("## 1-1-2 b\n\nB 10\n");
-    expect(docSectionFor(doc, "9-9-9")).toBe("");
+describe("数字の出典", () => {
+  it("front-matter にだけある数字は使えない", () => {
+    const slidesSource = SLIDES.replace("title: constとletの違い", "title: constとletの違い 37");
+    const n = narration({ slidesHash: slidesHash(slidesSource) });
+    n.slides[0].cues = [{ text: "名前の付け方は37種類あります。" }];
+    expect(errorsOf(n, { slidesSource })).toEqual([
+      "数字「37」がスライドの本文・ノートにありません",
+    ]);
   });
 });
 

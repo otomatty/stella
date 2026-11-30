@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch03/u05-result-types@5",
-  "contentHash": "f008eb71fde1c51c80c5ded826075088f5f986d1ccc87e702fbd1afe6812289c",
+  "contentHash": "c2757236324595135e989fb34161f26e4d73ef6e1af9608226335f186ee5da91",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -53,18 +53,6 @@
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
       "usedFor": "「かつの右側で成功した値を読む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-result-types/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-statements-exception"
-      ],
-      "usedFor": "成功と失敗を表すユニオン型、結果の読み取り、失敗の返却、制御フローによる絞り込みの書き方の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

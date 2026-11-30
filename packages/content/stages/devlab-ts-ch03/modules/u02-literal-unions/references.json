@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch03/u02-literal-unions@5",
-  "contentHash": "035caa599209569659b54b219335591211ecae3f554608f4812ca82b3eddcc4a",
+  "contentHash": "9418c67b017a869e49cb034e4b5601ecfcb0576ccaab5ebaaba4820b3293c542",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -34,18 +34,6 @@
         "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "「文字列を候補に絞り込む」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-literal-unions/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-values-types-variables-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
-      ],
-      "usedFor": "候補を型にする書き方の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

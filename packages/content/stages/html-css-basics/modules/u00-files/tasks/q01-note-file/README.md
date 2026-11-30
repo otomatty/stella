@@ -19,4 +19,18 @@
 ## うまくいかないとき
 
 一覧でファイルの場所と名前を確かめます。
+学習フォルダーから `html-css-basics` → `u00-files` → `q01-note-file` を展開します。
+
+:::os windows
+パスは通常 `\` で区切ります。
+例：`C:\Users\yamada\web-training\html-css-basics\u00-files\q01-note-file\note.txt`
+:::
+
+:::os macos
+パスは `/` で区切ります。
+例：`/Users/yamada/web-training/html-css-basics/u00-files/q01-note-file/note.txt`
+:::
+
+`yamada` はユーザー名の例です。この場所を新しく作る必要はありません。
+
 `.txt.txt` のように拡張子を二重にしないようにします。

@@ -1,21 +1,9 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u06-boolean@7",
-  "contentHash": "3202e84b44dd87a7de1b73f4532856407c07e45077b42b52b65e0ef5e01201f0",
+  "unitId": "devlab-ts-ch01/u06-boolean@8",
+  "contentHash": "19b2f74bae2a5842477cd45a8cd5ac62d1b51054186937a5a72ce3a75eeeb03a",
   "environmentRef": "ts-test-01@1",
   "uses": [
-    {
-      "contentId": "l1-boolean/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-boolean",
-        "SRC-typescriptbook-values-types-variables-truthy-falsy-values",
-        "SRC-typescriptbook-builtin-api-regexp"
-      ],
-      "usedFor": "真偽値と条件式の背景。送料・予約・試合の開始と中止・屋内外の条件、部屋の札を test で調べる独自例と問題別ヒント。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
     {
       "contentId": "l1-boolean/knowledge.md",
       "sourceRefs": [

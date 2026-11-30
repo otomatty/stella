@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u05-immutable-arrays@5",
-  "contentHash": "17e6f512f15be1f9d8c10c1b2a361a123a9ecdeb4f89d6fabd98c6bf71747612",
+  "contentHash": "720bb547c2c380df3d49f58f9584ac3ce9270cab256b03489f04a50ecb0a8903",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -24,17 +24,6 @@
       "contentId": "l1-new-arrays/t3-index-callback/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
       "usedFor": "「位置を使って除く・置き換える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l1-new-arrays/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
-      ],
-      "usedFor": "配列のスプレッド構文、slice、位置を使う filter と map の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -103,19 +92,6 @@
         "SRC-typescriptbook-values-types-variables-array-array-operations"
       ],
       "usedFor": "「オブジェクトの配列を並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-sort-and-fill/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-array-operations",
-        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-        "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-mdn-js-array-from"
-      ],
-      "usedFor": "コピーして行う並べ替えと代入、比較関数、オブジェクトの配列の背景。Array.from に長さと関数を渡して配列を作る説明の背景。説明、例は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

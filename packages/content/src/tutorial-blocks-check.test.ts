@@ -8,10 +8,11 @@ const recorded = new Set(["overview"]);
 describe("tutorial content checks", () => {
   it("rejects missing scenarios, warns about unrecorded videos and rejects slides", () => {
     expect(
-      checkTutorialSource("doc.md", ":::tutorial missing", true, scenarios, recorded)[0]?.severity,
+      checkTutorialSource("steps.md", ":::tutorial missing", true, scenarios, recorded)[0]
+        ?.severity,
     ).toBe("error");
     expect(
-      checkTutorialSource("doc.md", ":::tutorial overview", true, scenarios, new Set())[0]
+      checkTutorialSource("steps.md", ":::tutorial overview", true, scenarios, new Set())[0]
         ?.severity,
     ).toBe("warning");
     expect(
@@ -19,7 +20,7 @@ describe("tutorial content checks", () => {
         ?.severity,
     ).toBe("error");
     expect(
-      checkTutorialSource("doc.md", ":::tutorial overview", true, scenarios, recorded),
+      checkTutorialSource("steps.md", ":::tutorial overview", true, scenarios, recorded),
     ).toEqual([]);
     expect(
       checkTutorialSource(
@@ -38,14 +39,20 @@ describe("tutorial content checks", () => {
       mkdirSync(join(modules, "u01/topic"), { recursive: true });
       mkdirSync(join(root, "scenarios"));
       writeFileSync(join(root, "scenarios/overview.ts"), 'export default { id: "overview" };');
-      writeFileSync(join(modules, "u01/topic/doc.md"), ":::tutorial overview");
+      mkdirSync(join(modules, "u01/tasks/q01"), { recursive: true });
+      writeFileSync(join(modules, "u01/tasks/q01/README.md"), ":::tutorial overview");
+      writeFileSync(join(modules, "u01/topic/steps.md"), ":::tutorial overview");
       writeFileSync(join(modules, "u01/topic/slides.md"), ":::tutorial overview");
       const results = checkTutorialBlocks(
         join(root, "stages"),
         join(root, "scenarios"),
         join(root, "manifest.json"),
       );
-      expect(results.map((d) => d.severity).sort()).toEqual(["error", "warning"]);
+      expect(results.map(({ file, severity }) => `${file}: ${severity}`).sort()).toEqual([
+        "demo/modules/u01/tasks/q01/README.md: warning",
+        "demo/modules/u01/topic/slides.md: error",
+        "demo/modules/u01/topic/steps.md: warning",
+      ]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

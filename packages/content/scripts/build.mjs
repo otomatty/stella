@@ -47,7 +47,7 @@ function collect(dir, name) {
 }
 
 /**
- * doc.md / practice.md が参照している画像の実在を確認する。
+ * steps.md / practice.md が参照している画像の実在を確認する。
  * slides.md の画像は build_pptx.py が読み込む段階で落ちるが、
  * これらはビルド対象外なので、リンク切れのままLMSに出てしまう。
  */
@@ -55,7 +55,7 @@ function checkDocImages(roots) {
   const problems = [];
   for (const root of roots) {
     if (!statSync(root).isDirectory()) continue;
-    for (const name of ["doc.md", "practice.md"]) {
+    for (const name of ["steps.md", "practice.md"]) {
       for (const file of collect(root, name)) {
         const dir = dirname(file);
         for (const m of readFileSync(file, "utf8").matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
@@ -89,7 +89,7 @@ const slides = searchRoots
 const brokenImages = checkDocImages(searchRoots);
 if (brokenImages.length > 0) {
   console.error(
-    `\ndoc.md / practice.md に存在しない画像への参照が ${brokenImages.length} 件あります:\n`,
+    `\nsteps.md / practice.md に存在しない画像への参照が ${brokenImages.length} 件あります:\n`,
   );
   for (const p of brokenImages) console.error(`  - ${p}`);
   console.error("");
@@ -196,7 +196,7 @@ if (skipped > 0) console.log(`pptx: ${skipped} 件スキップ(最新)`);
 /**
  * 収録・アップロード用のファイル名を決める。
  * トピック形式は front-matter の id を先頭に付ける(例: 1-1-2-const-and-let.pptx)。
- * ファイル名を自然順に並べると収録順になり、スライド・doc.md の見出しとIDが一致する。
+ * ファイル名を自然順に並べると収録順になり、スライドのトピック ID がファイル名の先頭に付く。
  * id を持たない旧形式は、衝突しないよう stages 配下の相対パスを連結する。
  */
 function stageSlugFromSlide(slidePath) {

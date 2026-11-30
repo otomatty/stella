@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch00/u00-setup@8",
-  "contentHash": "bd995333471b1609da1edff69af0a42de1887ac1146e491c101537bef2140244",
+  "unitId": "devlab-ts-ch00/u00-setup@9",
+  "contentHash": "2ec38ff1e28d975f41304af93f54db067497a668962abfca036fe1935db417b0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -14,7 +14,7 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l1-how-to/doc.md",
+      "contentId": "l1-how-to/steps.md",
       "sourceRefs": [
         "SRC-devlab-node-download-20261119",
         "SRC-devlab-node-installers-20261119",

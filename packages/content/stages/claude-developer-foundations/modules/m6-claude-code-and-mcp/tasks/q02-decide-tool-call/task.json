@@ -56,9 +56,9 @@
     "SRC-claude-sdk-hook-failure-20261126"
   ],
   "refs": [
-    "m5-workflows-and-agents/l5-guardrails",
-    "m6-claude-code-and-mcp/l1-project-instructions",
-    "m6-claude-code-and-mcp/l2-permissions"
+    "5-5-1",
+    "6-1-1",
+    "6-2-1"
   ],
   "estimatedMinutes": 60,
   "protected": [

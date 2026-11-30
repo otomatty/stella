@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch01/u01-let-const@19",
-  "contentHash": "5a13d174f94ae37417b00646feb4230fc9fd6fb8132fc1f2544fd25c1b90b01d",
+  "contentHash": "b219855fddbd4519ee5a32ee97f09885c7d3430fa2e76e57f1875e4a4ba75a64",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -132,20 +132,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l1-let-const/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-type-annotation",
-        "SRC-typescriptbook-functions-function-declaration",
-        "SRC-typescriptbook-values-types-variables-number",
-        "SRC-typescriptbook-values-types-variables-let-and-const",
-        "SRC-typescriptbook-values-types-variables-string"
-      ],
-      "usedFor": "関数の形と型注釈、const、数値の計算と文字列の概念を参照。説明・業務のサンプル・丸めの補足は教材用に独自作成。課題の解答コードは示さない",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l1-let-const/knowledge.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-type-annotation",
@@ -264,19 +250,6 @@
         "SRC-typescriptbook-statements-for-of"
       ],
       "usedFor": "文字列の連結の概念を参照。お皿を上に重ねる例、図解、コード例、動画内の問題と解説、台本は教材用に独自作成。課題の解答コードは示さない",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-loops/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-let-and-const",
-        "SRC-typescriptbook-statements-for-of",
-        "SRC-typescriptbook-statements-if-else",
-        "SRC-typescriptbook-values-types-variables-string"
-      ],
-      "usedFor": "変数の再代入、くり返し、文字列、条件の概念を参照。10トピックの解説、例と問5〜問10のヒントは教材用に独自作成。課題の解答コードは示さない",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -450,21 +423,6 @@
         "SRC-typescriptbook-values-types-variables-number"
       ],
       "usedFor": "2桁にそろえるための概念を参照。身近な例、図解、コード例、動画内の問題と解説、台本は教材用に独自作成。課題はスターターの関数の形を掲載",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l3-conditions/doc.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-let-and-const",
-        "SRC-typescriptbook-values-types-variables-number",
-        "SRC-typescriptbook-values-types-variables-string",
-        "SRC-typescriptbook-values-types-variables-boolean",
-        "SRC-typescriptbook-statements-if-else",
-        "SRC-typescriptbook-statements-for-of"
-      ],
-      "usedFor": "変数・数値・文字列・真偽・条件・くり返しの概念を参照。14トピックの例と問11〜問20・応用のヒントは教材用に独自作成",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
