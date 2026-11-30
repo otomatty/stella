@@ -19,6 +19,23 @@
       }
     },
     {
+      "id": "SRC-oida-typescript-array-includes",
+      "title": "TypeScript: Array.includes on narrow types",
+      "publisher": "oida.dev (Stefan Baumgartner)",
+      "url": "https://oida.dev/typescript-array-includes/",
+      "section": "TypeScript: Array.includes on narrow types",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-date-to-isostring",
       "title": "Date.prototype.toISOString()",
       "publisher": "MDN Web Docs contributors",

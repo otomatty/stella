@@ -1012,6 +1012,14 @@
     {
       "ref": "SRC-mdn-js-strict-equality",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Strict_equality",
+      "quoteHash": "533000cc9424801c669fc77f326e928ff64d262e18862292c18f2e21574dc68b",
+      "checkedAt": "2026-11-30T18:49:16.179Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-strict-equality",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Strict_equality",
       "quoteHash": "9e57ed38e20fce19ac36689d5d0b2f70fb2cd5a957bf3a666770075f122107e6",
       "checkedAt": "2026-11-30T10:08:54.095Z",
       "method": "browser",
@@ -1021,7 +1029,7 @@
       "ref": "SRC-mdn-js-strict-equality",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Strict_equality",
       "quoteHash": "e5a218bbb998ecc5313f9d7b28b741dabdacc8ef9dc8a5841d4470d1232dcbd7",
-      "checkedAt": "2026-11-30T11:03:21.457Z",
+      "checkedAt": "2026-11-30T18:49:16.178Z",
       "method": "browser",
       "result": "found"
     },
@@ -1285,7 +1293,7 @@
       "ref": "SRC-typescriptbook-functions-function-parameters",
       "url": "https://typescriptbook.jp/reference/functions/function-parameters",
       "quoteHash": "358c413d340e34b57ee8ab276ff5e4a66d63f9f53ca4d894b994ea16cb88ab37",
-      "checkedAt": "2026-11-30T11:03:21.593Z",
+      "checkedAt": "2026-11-30T18:44:42.956Z",
       "method": "browser",
       "result": "found"
     },
@@ -1546,6 +1554,70 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "21d44cb09bd133235b3b7a5d55b4d3525d2ea09ec8235f753e73a9f1e08e9564",
+      "checkedAt": "2026-11-30T18:50:41.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "2a3759511bce20b746fddbaf0f474f39f2af25fa84fd0ea1397e17ecba7e7bba",
+      "checkedAt": "2026-11-30T18:50:41.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "51c26686e691d0a3200f46fe92ab7c179087dcf2ecd200a5f3a965bee1c4723a",
+      "checkedAt": "2026-11-30T18:50:30.269Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "6060a135b9e99a2a045095d4c4d7831aecf972e1298f85acfaef224e33d9bf33",
+      "checkedAt": "2026-11-30T18:50:41.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "67d5384463b2aa9617555b309d3368ded81c5b6a0244c56d919cafc64b414e7d",
+      "checkedAt": "2026-11-30T18:50:41.503Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "8aafb7cb16db450b366cc814b8e9f80e941f3b01e2e302cddd035ed2661a969b",
+      "checkedAt": "2026-11-30T18:50:30.269Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "8dd0acbb6d633135f5f4ef53bbaafccd273d68bf3448d7f3e5dd9ede87a1bc4b",
+      "checkedAt": "2026-11-30T18:16:02.627Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/const-assertion",
+      "quoteHash": "bee4f7f7b6fff7a926a790b1f8af228b7539391504c3e17e200ae1b2badbc09d",
+      "checkedAt": "2026-11-30T18:50:30.268Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
       "quoteHash": "1f7d2f80b3468bb36d0a04e8efcf5e8a834fbda54c3f42e5d26cf50fe62cbb31",
@@ -1653,7 +1725,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-literal-types",
       "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
       "quoteHash": "9c0e09b84508311eb5006443564001cbc1cb915d5e0df487303ab972941d8cc4",
-      "checkedAt": "2026-11-30T11:03:15.641Z",
+      "checkedAt": "2026-11-30T18:50:41.512Z",
       "method": "browser",
       "result": "found"
     },
@@ -1670,6 +1742,14 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
       "quoteHash": "aa301fed9741c4401a1b2a98708a23665602fce0585fb396800750890a5e43f3",
       "checkedAt": "2026-11-30T10:08:46.644Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
+      "quoteHash": "adea4e7a60ce2c7ace80c5bb4fd9814db5c73b138fdad81c8011ef70d41b4e38",
+      "checkedAt": "2026-11-30T18:50:30.296Z",
       "method": "browser",
       "result": "found"
     },
@@ -1718,6 +1798,14 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "6bf58bf5c9d4834d576aaaf457e9694d80b22d2f8769dc74b894ebb3adf461af",
       "checkedAt": "2026-11-30T17:21:39.399Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/optional-chaining",
+      "quoteHash": "17a828f3154f675f361e92fb5d7c3467911b642d0f24c985187f0494a4f3ffd1",
+      "checkedAt": "2026-11-30T17:15:55.540Z",
       "method": "browser",
       "result": "found"
     },
@@ -1790,6 +1878,30 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "f8bfdbcd53494544f278f1e275437a01550c604b4712302b44261cdff1a8e52a",
       "checkedAt": "2026-11-29T23:14:25.833Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/readonly-property",
+      "quoteHash": "1d5f8305006f0d2eab731058b958da64432899af782914450071a6caf0668d36",
+      "checkedAt": "2026-11-30T18:50:31.929Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/readonly-vs-const",
+      "quoteHash": "14fcd8a873ac10af43f80db5e11c551b1ce6bf7aa29b09f017074e4348a817e7",
+      "checkedAt": "2026-11-30T18:50:41.447Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/readonly-vs-const",
+      "quoteHash": "224617a037bfbc6938534bbd8fa13977660b1b842b4e75858e9adfd5df1551ad",
+      "checkedAt": "2026-11-30T18:50:41.447Z",
       "method": "browser",
       "result": "found"
     },
@@ -1998,6 +2110,14 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "e77f93173458c22fc8c0ad1be176ae2acf70ea1aa4b012c3e4a6c790edb55fc1",
       "checkedAt": "2026-11-30T18:58:17.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-type-inference",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/type-inference",
+      "quoteHash": "4685b9d9cbb057cde79e8fdebfb0cbd5aca7280308e84e3456ceae22298f9df3",
+      "checkedAt": "2026-11-30T18:50:41.422Z",
       "method": "browser",
       "result": "found"
     },
