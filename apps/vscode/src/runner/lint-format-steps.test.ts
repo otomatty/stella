@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -188,11 +188,55 @@ describe("oxlint の手順", () => {
     });
     expect(exec).toHaveBeenCalledExactlyOnceWith({
       file: process.execPath,
-      args: [bin, "-c", ".oxlintrc.json", "-f", "json", "--type-aware", "./src/a.ts"],
+      args: [
+        bin,
+        "-c",
+        ".oxlintrc.json",
+        "-f",
+        "json",
+        "--type-aware",
+        "--tsconfig",
+        ".stella/tmp/tsconfig.problem.json",
+        "./src/a.ts",
+      ],
       env: { OXLINT_TSGOLINT_PATH: await realpath(tsgolint) },
       cwd: ctx.root,
       timeoutMs: expect.any(Number),
     });
+    expect(
+      JSON.parse(readFileSync(path.join(ctx.root, ".stella/tmp/tsconfig.problem.json"), "utf8")),
+    ).toEqual({
+      extends: "../../tsconfig.json",
+      include: [],
+      files: ["../../src/a.ts", "../../tests/a.test.ts"],
+    });
+  });
+
+  it("問題の指定がない TypeScript の課題では tsconfig を指定しない", async () => {
+    const { ctx, exec } = await context({ stdout: '{"diagnostics":[]}' });
+    const bin = await installBin(ctx.root, "oxlint", "bin/oxlint");
+    await installBin(
+      ctx.root,
+      `@oxlint-tsgolint/${ctx.platform}-${process.arch}`,
+      ctx.platform === "win32" ? "tsgolint.exe" : "tsgolint",
+    );
+    await writeFile(path.join(ctx.root, ".oxlintrc.json"), "{}");
+    await mkdir(path.join(ctx.root, "src"));
+    await writeFile(path.join(ctx.root, "src/a.ts"), "");
+    await writeFile(path.join(ctx.root, "src/b.ts"), "");
+
+    expect(await oxlintStep.run(ctx)).toMatchObject({ status: "passed" });
+    expect(exec.mock.calls[0]?.[0].args).toEqual([
+      bin,
+      "-c",
+      ".oxlintrc.json",
+      "-f",
+      "json",
+      "--type-aware",
+      "./src/a.ts",
+      "./src/b.ts",
+    ]);
+    expect(existsSync(path.join(ctx.root, ".stella/tmp/tsconfig.problem.json"))).toBe(false);
   });
 
   it.each([
