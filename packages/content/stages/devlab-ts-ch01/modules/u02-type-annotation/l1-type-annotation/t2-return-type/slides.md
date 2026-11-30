@@ -1,11 +1,11 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation]
+sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-number, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-values-types-variables-type-inference, SRC-typescriptlang-handbook-everyday-types-20261130]
 id: 2-1-2
 title: 戻り値に型を書く
 progressRevision: 2
 takeaway: "引数のかっこの後ろに、コロンと戻り値の型を書きます。"
 introduces: []
-requires: ["関数", "引数", "戻り値", "型注釈", "number", "string", "return", "掛け算"]
+requires: ["関数", "引数", "戻り値", "型注釈", "number", "string", "return", "掛け算", "テンプレートリテラル"]
 header: "開発ラボG 事前課題 第1部"
 ---
 
