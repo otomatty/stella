@@ -68,7 +68,7 @@ const post = async (path: string, body: unknown, as: string) =>
   request(app, env, path, { token: await token(as), method: "POST", body: JSON.stringify(body) });
 
 const AI_MEMO = {
-  summary: "予定より少し遅れていますが、課題に1件合格しました。",
+  summary: "この週は4日学習し、課題に1件合格しました。",
   observations: ["4日学習しました", "人に回った提出が1件あります"],
   suggestedAction: "message",
   actionReason: "人に回った提出があるためです。",
@@ -472,7 +472,6 @@ describe("週次の育成メモを書く (cron)", () => {
         humanResubmit: 1,
       },
     });
-    expect(memo?.material?.pace).not.toBeNull();
     // 次の cron は書き直さない。
     expect(await runMentorMemoCron(env, db, () => NOW.getTime() + 15 * MIN)).toEqual([]);
   });
@@ -899,7 +898,6 @@ describe("つまずきの知らせをメモの材料に載せる", () => {
       db,
       { id: "learner", role: "student", name: "山田 太郎", email: "taro@example.test" },
       WEEK,
-      NOW,
     );
     expect(material.stumbles).toEqual({ idle: 1 });
   });
@@ -1009,19 +1007,21 @@ describe("講師の対応 (POST /api/mentor-memos/:id/actions)", () => {
     ]);
   });
 
-  it("ペースの調整は、調整後のペースをサーバーが読み直して残す。様子見も残す", async () => {
-    await db
-      .update(profiles)
-      .set({ weeklyHours: 28, learningStartDate: "2026-09-28" })
-      .where(eq(profiles.id, "learner"));
-    await act({ kind: "pace", message: "ignored" });
+  it("廃止した対応の履歴を保持し、様子見を追記できる", async () => {
+    const oldAction = { kind: "pace", by: "teacher", at: NOW.toISOString(), detail: "週28時間" };
+    database.sqlite
+      .prepare(
+        "update mentor_memos set actions = ?, material = json_set(material, '$.pace', 1) where id = ?",
+      )
+      .run(JSON.stringify([oldAction]), memoId);
+    expect((await act({ kind: "pace" })).status).toBe(400);
     const res = await act({ kind: "watch" }, "admin");
+    expect(res.status, await res.clone().text()).toBe(200);
     const { memo } = await json<{ memo: MentorMemoView }>(res);
-    expect(memo.actions).toMatchObject([
-      { kind: "pace", by: "teacher", detail: "週28時間 · 開始2026-09-28" },
-      { kind: "watch", by: "admin" },
-    ]);
+    expect(memo.actions).toMatchObject([oldAction, { kind: "watch", by: "admin" }]);
     expect(memo.actions[1]?.detail).toBeUndefined();
+    expect(memo.material?.activity).toBeDefined();
+    expect(memo.material).not.toHaveProperty("pace");
     expect(await learnerNotifications()).toEqual([]);
   });
 

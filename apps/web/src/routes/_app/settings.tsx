@@ -10,7 +10,6 @@ function Settings() {
   const s = useAppShell();
   return (
     <SettingsPage
-      role={s.role}
       profile={s.profile}
       backendEnabled={s.backendEnabled}
       onProfileUpdated={s.onProfileUpdated}

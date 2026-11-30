@@ -39,8 +39,6 @@ export type LessonType = "video" | "slides" | "text" | "quiz" | "assignment" | "
 // ---------------------------------------------------------------
 
 export interface ProfileRow {
-  weekly_hours?: number;
-  learning_start_date?: string | null;
   /** 教材の OS 別ブロックで既定に開く OS。null / 未取得は端末から推定する。 */
   os_preference?: OsName | null;
   /** グループのタイムラインに自分の節目を出さない。 */
@@ -498,7 +496,6 @@ export type NotificationType =
   | "announcement"
   | "review_completed"
   | "assignment_due"
-  | "learning_pace_delayed"
   // つまずきの検知 (#38)。staff 宛てで、payload に受講者・種類・課題を持つ。
   | "learner_stumble"
   // 週次の育成メモから講師が送る一言 (#38)。受講者宛てで、本文は講師が書いた文だけ。

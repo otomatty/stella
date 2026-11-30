@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import type { LearningPace } from "@stella/shared/study/pace";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/common/Notice";
-import { TaskSupportPanel } from "@/components/instructor/LearningPaceManager";
+import { TaskSupportPanel } from "@/components/instructor/TaskSupportPanel";
 import { MemoMessage } from "@/components/instructor/MemoMessage";
-import { LearningPacePanel } from "@/components/learner/LearningPacePanel";
+import { FirstStepsCard } from "@/components/learner/FirstStepsCard";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SkeletonRows } from "@/components/ui/skeleton";
+import { useFirstSteps } from "@/hooks/useFirstSteps";
 import { type AdminUserDetailData, getAdminUserDetail } from "@/lib/admin-users-api";
 import { ApiClientError } from "@/lib/api-client";
 import { formatUserDate, ProfileAvatar, RoleBadge, UserStatusBadge } from "./shared";
@@ -118,7 +118,7 @@ export function UserDetailContent({
   onAccountChanged: Parameters<typeof UserAccount>[0]["onChanged"];
 }) {
   const { profile, concerns } = data;
-  const [pace, setPace] = useState<LearningPace | null>(null);
+  const firstSteps = useFirstSteps(profile.id, !profile.disabled);
   const [messageOpen, setMessageOpen] = useState(false);
   const [updatedMemo, setUpdatedMemo] = useState<AdminUserDetailData["mentor_memo"]>(null);
   const memo = updatedMemo?.id === data.mentor_memo?.id ? updatedMemo : data.mentor_memo;
@@ -199,12 +199,12 @@ export function UserDetailContent({
           </ul>
         </section>
       )}
-      <UserDetailSummary data={data} pace={pace} />
+      <UserDetailSummary data={data} />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0 space-y-4">
           <UserActivityHours userId={profile.id} />
           <UserCurrentStage stage={stage} tasks={data.current_stage_tasks} />
-          <LearningPacePanel userId={profile.id} onPaceLoaded={setPace} className="" />
+          {firstSteps?.stage_started ? <FirstStepsCard data={firstSteps} compact /> : null}
         </div>
         <div className="min-w-0 space-y-4">
           <UserXpBreakdown {...data.level} />

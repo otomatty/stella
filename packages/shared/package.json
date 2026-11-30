@@ -52,7 +52,7 @@
     "./points": "./src/points/index.ts",
     "./study/activity": "./src/study/activity.ts",
     "./study/first-steps": "./src/study/first-steps.ts",
-    "./study/pace": "./src/study/pace.ts",
+    "./study/week": "./src/study/week.ts",
     "./study/progress-sync": "./src/study/progress-sync.ts",
     "./srs/sm2": "./src/srs/sm2.ts",
     "./srs/types": "./src/srs/types.ts",
