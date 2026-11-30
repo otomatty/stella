@@ -700,14 +700,6 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
-      "quoteHash": "6bf58bf5c9d4834d576aaaf457e9694d80b22d2f8769dc74b894ebb3adf461af",
-      "checkedAt": "2026-11-29T23:14:25.909Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
-      "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "5c0411959510bb3e320bda577e6cc73254539dd98116f6596888f33dc440023e",
       "checkedAt": "2026-11-29T23:14:25.910Z",
       "method": "browser",
@@ -1034,14 +1026,6 @@
       "result": "found"
     },
     {
-      "ref": "SRC-typescriptbook-functions-function-declaration",
-      "url": "https://typescriptbook.jp/reference/functions/function-declaration",
-      "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
-      "checkedAt": "2026-11-30T07:11:34.995Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
       "ref": "SRC-claude-docs-prompting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "quoteHash": "cc9426105d7d9f4402db998efdeb2536b9474d2db956e37820bc5c4bd570ede5",
@@ -1142,6 +1126,150 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/string",
       "quoteHash": "9a8233016ffa930c435f42c4f351a28e25c4abf0331085b56f891d97328f3fcc",
       "checkedAt": "2026-11-30T08:12:37.883Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-math-pi",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/PI",
+      "quoteHash": "f0dc31cdd227da64089f91ebc1ddf198161dc2d64daf3a6019ba691f3d836dea",
+      "checkedAt": "2026-11-30T16:47:36.013Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-basics-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "quoteHash": "cc517a0ee78027f4a83e953b6b5761b3607ba97fb5164f8f9eebe3386e3501dd",
+      "checkedAt": "2026-11-30T17:16:52.348Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-basics-20261201",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "quoteHash": "a05e271229044e77e8d5b3657af08c4babce24df0fde8b6cd17a7a27f348b9fc",
+      "checkedAt": "2026-11-30T17:16:52.352Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-math-pi",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/PI",
+      "quoteHash": "37d789bee17998d12516ffd3fb03f1a51abfd483a559b3527187a5b747e1170b",
+      "checkedAt": "2026-11-30T17:16:52.917Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-math-pi",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/PI",
+      "quoteHash": "073e0e3fc8cecfd5e8f19eba8c03520946df30d0ff9ab12e1146f4c2d1cfecf9",
+      "checkedAt": "2026-11-30T17:16:52.917Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-wikipedia-ja-diameter",
+      "url": "https://ja.wikipedia.org/wiki/%E7%9B%B4%E5%BE%84",
+      "quoteHash": "531037cbb053d04cc076a8de1f9b9287c43192140cf0d63f14b531528a909904",
+      "checkedAt": "2026-11-30T17:16:53.495Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-wikipedia-ja-pi",
+      "url": "https://ja.wikipedia.org/wiki/%E5%86%86%E5%91%A8%E7%8E%87",
+      "quoteHash": "7e976c563098bba8215226d5d950113358c2f73afae903b7c45837026ec2eef7",
+      "checkedAt": "2026-11-30T17:16:54.197Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+      "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
+      "quoteHash": "c4ad22396d772a1aced9a0fb5ce598e9ff3ad4b6f66c308ac77120d0a3ae783c",
+      "checkedAt": "2026-11-30T17:17:12.958Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "867f60e036e9f263d23a5b90ffc0ece2973c1f12aac1557647577a4f80df036d",
+      "checkedAt": "2026-11-30T17:17:12.977Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "4859ee1c1d651f74358245cadd4b3d104d9061999a159369ad6a99ca64d148e1",
+      "checkedAt": "2026-11-30T17:17:12.978Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "4bb220842e7e17e9e28178901b91ef791aa800c3a0f4459fb72837b4284802f3",
+      "checkedAt": "2026-11-30T17:17:12.978Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/literal-types",
+      "quoteHash": "bacba783c03089cb6084ac669fb0abfdeabdc2dfc1020edb3827ef7d7a9190f7",
+      "checkedAt": "2026-11-30T17:17:13.197Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "90d60e9f165412c8b3f77a847ee0c094cdb2fedc3077b1486748b77d517d0bd1",
+      "checkedAt": "2026-11-30T17:21:39.329Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/discriminated-union",
+      "quoteHash": "a6575ce8f5d90089211f16087900b3d7d3b5866f563bc840f0fc0a5b361236b2",
+      "checkedAt": "2026-11-30T17:21:39.330Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
+      "quoteHash": "6bf58bf5c9d4834d576aaaf457e9694d80b22d2f8769dc74b894ebb3adf461af",
+      "checkedAt": "2026-11-30T17:21:39.399Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-function-declaration",
+      "url": "https://typescriptbook.jp/reference/functions/function-declaration",
+      "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
+      "checkedAt": "2026-11-30T17:21:39.726Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/excess-property-checking",
+      "quoteHash": "6fecfbb10bac47c0b2eecbe917c4a80f87a15da788a8a032b51d9300eac21a38",
+      "checkedAt": "2026-11-30T17:21:39.889Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/excess-property-checking",
+      "quoteHash": "9a534f1e637b3b2589f502f13b3b5c0030274458e4d530f3635a4515bac0e65d",
+      "checkedAt": "2026-11-30T17:21:39.889Z",
       "method": "browser",
       "result": "found"
     }
@@ -1998,6 +2126,87 @@
       "scene": "pick",
       "contentHash": "603c054093262a5af81580f2f307fed5f914e9e8c24c6fe69529648d8bc025c2",
       "checkedAt": "2026-11-30T08:18:50.914Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t4-math-pi/video.json",
+      "scene": "desk-tape",
+      "contentHash": "ca251608eaf948ae227e2cb99152c3bab4281ca73aa7cc96a912c325b415bafb",
+      "checkedAt": "2026-11-30T16:52:22.619Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t4-math-pi/video.json",
+      "scene": "not-callable",
+      "contentHash": "720819dfb8708111c7960b30ca733b196ca51b69b856c7368f161337ec48c2e1",
+      "checkedAt": "2026-11-30T16:55:52.219Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t5-return-tagged/video.json",
+      "scene": "shape-match",
+      "contentHash": "5d22ced754a72902bba70f30a281b75600f65f251b816fd6ae64cbc7562ce07d",
+      "checkedAt": "2026-11-30T17:13:41.361Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t5-return-tagged/video.json",
+      "scene": "wrong-property",
+      "contentHash": "845c110d1ae5e0023db97942dc44a801c4f6f4153b9bae64587a4ee6ea65987e",
+      "checkedAt": "2026-11-30T17:13:50.802Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t6-boolean-tag/video.json",
+      "scene": "search-cards",
+      "contentHash": "c2253e222e5958f11cb26a089879b7d9f88d89c1543c489dbff4dc70837e09a6",
+      "checkedAt": "2026-11-30T17:16:15.704Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t6-boolean-tag/video.json",
+      "scene": "shelf-message",
+      "contentHash": "4432d3aeff9f31f809983f20fbaa95abf3f12c36425012b09f2b511c4fe93a12",
+      "checkedAt": "2026-11-30T17:16:22.926Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t6-boolean-tag/video.json",
+      "scene": "reason-in-true",
+      "contentHash": "ab5dfbfcd2c77979785359bf66f158e70851476a27f01e2a0f48e385d2925eb0",
+      "checkedAt": "2026-11-30T17:16:31.650Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t4-math-pi/video.json",
+      "scene": "rim-meters",
+      "contentHash": "abf51c036e3fa7924a927ecef26e1b7b2b3d290bfdc48219efc5a72d4bf3fc09",
+      "checkedAt": "2026-11-30T17:16:54.355Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch03/modules/u04-discriminated-unions/l1-discriminated-unions/t5-return-tagged/video.json",
+      "scene": "plan-repeat",
+      "contentHash": "be6fa3a565541b57d94d3e914aaa40e336dbcca334c234eaadcb9b0b1b53b9d4",
+      "checkedAt": "2026-11-30T17:21:40.178Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
