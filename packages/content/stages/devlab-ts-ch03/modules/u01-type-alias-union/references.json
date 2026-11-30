@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u01-type-alias-union@7",
-  "contentHash": "af7d6e1ff69cfa2e9527183df3d065cc8dfb16256516a65db852a26bbda2e752",
+  "unitId": "devlab-ts-ch03/u01-type-alias-union@9",
+  "contentHash": "7e89b4962c6671ada0bb00374ce82cbc2ecf7d69aff44a1d984eadfe9d04ef35",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -22,9 +22,12 @@
       "contentId": "l1-union-types/t2-typeof-narrowing/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-number-tofixed",
+        "SRC-mdn-js-string-tolowercase",
+        "SRC-mdn-js-typeof"
       ],
-      "usedFor": "「typeof で型を確かめて分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「typeof で型を確かめて分ける」のスライドと動画で扱う書き方の背景。ユニオン型のメソッド呼び出しの制限、typeof と早期 return による型の絞り込み、toFixed() と toLowerCase() の返値を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -33,9 +36,13 @@
       "contentId": "l1-union-types/t3-return-literal-union/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-values-types-variables-satisfies",
+        "SRC-typescriptbook-values-types-variables-boolean"
       ],
-      "usedFor": "「決まった値だけを返す型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「決まった値だけを返す型を書く」のスライドと動画で扱う書き方の背景。戻り値の型注釈、if の分岐、string 型と候補を限る型の違い、リテラル型の定義、ユニオン型の書き方、真偽値の型を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -44,9 +51,14 @@
       "contentId": "l1-union-types/t4-union-alias/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-type-alias",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-boolean",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-structural-subtyping"
       ],
-      "usedFor": "「ユニオン型に名前を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「ユニオン型に名前を付ける」のスライドと動画で扱う書き方の背景。type による型エイリアスの宣言と使い道、ユニオン型、引数と戻り値の型注釈、テンプレートリテラル、真偽値の型、エラーに型の名前が出る例を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -56,9 +68,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-literal-types",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-strict-equality",
+        "SRC-mdn-js-number-tofixed",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
-      "usedFor": "「決まった値と比べて分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「決まった値と比べて分ける」のスライドと動画で扱う書き方の背景。リテラル型とユニオン型、=== による比較、早期リターンでの絞り込み、toFixed() の返値、数値のリテラル型を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -67,9 +82,13 @@
       "contentId": "l1-union-types/t6-or-narrowing/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-logical-or",
+        "SRC-typescriptlang-handbook-everyday-types-20261130",
+        "SRC-typescriptlang-handbook-basics-20261130",
+        "SRC-mdn-js-strict-equality"
       ],
-      "usedFor": "「またはの右側で残った型を使う」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「またはの右側で残った型を使う」のスライドと動画で扱う書き方の背景。|| の評価の順序と右側を評価する条件、ユニオン型で許される操作、比較演算子の型エラーの例、=== による比較、制御フロー分析による絞り込みを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

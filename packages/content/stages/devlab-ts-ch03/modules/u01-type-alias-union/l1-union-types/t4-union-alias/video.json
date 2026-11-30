@@ -1,0 +1,344 @@
+{
+  "schema": 2,
+  "summary": [
+    "type で、ユニオン型に名前を付けます。",
+    "二つの関数の引数に、同じ名前を書きます。",
+    "エラーには、付けた型の名前が出ます。"
+  ],
+  "brief": {
+    "goal": "type MemberId = string | number; を書き、2 つの関数の引数に同じ型を使える。",
+    "stuck": "受付票と予約票の関数ごとに string | number を書くと、同じ型を何度も書くことになる。ユニオン型にも type で名前を付けられることに気づかない。",
+    "points": ["type でユニオン型に名前を付けると、複数の関数で同じ型を使えます。"],
+    "leaveOut": [
+      "型エイリアスという語の再導入（02章で導入済み）",
+      "リテラル型を含む型エイリアス（1-1-5）",
+      "interface との違い",
+      "配列の要素のユニオン型",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "repeated-union",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ型を二回書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは同じ型を再利用したいときに使うと便利です。型の定義が一箇所になるため、保守性が向上します。"
+        }
+      ],
+      "code": [
+        "// 受付票の文を作る",
+        "function deskTicket(memberCode: string | number): string {",
+        "  return `受付: ${memberCode}`;",
+        "}",
+        "// 予約票の文を作る",
+        "function holdTicket(memberCode: string | number): string {",
+        "  return `予約: ${memberCode}`;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "町の図書室で、受付票の文を作ります。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "会員番号は、文字列か数値で受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "string | number"
+          }
+        },
+        {
+          "say": "予約票の文を作る関数も足します。",
+          "type": [4, 5, 6, 7],
+          "focus": [5, 6]
+        },
+        {
+          "say": "こちらにも、同じ型を書いています。",
+          "part": {
+            "line": 5,
+            "text": "string | number"
+          }
+        },
+        {
+          "say": "同じ型を書く場所が増えると、直すときに見落とします。",
+          "focus": [1, 5]
+        }
+      ]
+    },
+    {
+      "id": "member-id-tag",
+      "kind": "motion",
+      "role": "explain",
+      "title": "型に名札を付ける",
+      "motion": "local:member-id-tag",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type StringOrNumber = string | number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付票と予約票の機械が、会員番号を受け取ります。"
+        },
+        {
+          "say": "二つの口に、同じ型が書いてあります。"
+        },
+        {
+          "say": "この型に、MemberId という名前を付けます。",
+          "speech": "この型に、メンバーアイディーという名前を付けます。"
+        },
+        {
+          "say": "口の型を、MemberId に書き換えます。",
+          "speech": "口の型を、メンバーアイディーに書き換えます。"
+        },
+        {
+          "say": "28 は受付票に、R-8 は予約票に入ります。",
+          "speech": "二十八は受付票に、アールハイフンエイトは予約票に入ります。"
+        },
+        {
+          "say": "型の中身は、上の一か所に書いてあります。"
+        }
+      ]
+    },
+    {
+      "id": "alias-definition",
+      "kind": "code",
+      "role": "syntax",
+      "title": "型に名前を付けて使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type StringOrNumber = string | number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        }
+      ],
+      "code": [
+        "// 会員番号の型に名前を付ける",
+        "type MemberId = string | number;",
+        "// 受付票の文を作る",
+        "function deskTicket(memberCode: MemberId): string {",
+        "  return `受付: ${memberCode}`;",
+        "}",
+        "// 予約票の文を作る",
+        "function holdTicket(memberCode: MemberId): string {",
+        "  return `予約: ${memberCode}`;",
+        "}"
+      ],
+      "beats": [
+        {
+          "say": "type で、文字列か数値の型に名前を付けます。",
+          "type": [0, 1],
+          "part": {
+            "line": 1,
+            "text": "type"
+          }
+        },
+        {
+          "say": "付けた名前は、MemberId です。",
+          "speech": "付けた名前は、メンバーアイディーです。",
+          "part": {
+            "line": 1,
+            "text": "MemberId"
+          }
+        },
+        {
+          "say": "イコールの右に、名前を付ける型を書きます。",
+          "part": {
+            "line": 1,
+            "text": "string | number",
+            "note": "名前の中身"
+          }
+        },
+        {
+          "say": "受付票の引数の型に、MemberId と書きます。",
+          "speech": "受付票の引数の型に、メンバーアイディーと書きます。",
+          "type": [2, 3, 4, 5],
+          "part": {
+            "line": 3,
+            "text": "memberCode: MemberId"
+          }
+        },
+        {
+          "say": "予約票の関数でも、同じ名前を使います。",
+          "type": [6, 7, 8, 9],
+          "part": {
+            "line": 7,
+            "text": "memberCode: MemberId"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-tickets",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの関数に渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "// 会員番号の型に名前を付ける",
+        "type MemberId = string | number;",
+        "// 受付票の文を作る",
+        "function deskTicket(memberCode: MemberId): string {",
+        "  return `受付: ${memberCode}`;",
+        "}",
+        "// 予約票の文を作る",
+        "function holdTicket(memberCode: MemberId): string {",
+        "  return `予約: ${memberCode}`;",
+        "}",
+        "console.log(deskTicket(28), holdTicket(\"R-8\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "deskTicket(28)",
+            "result": "受付: 28"
+          },
+          {
+            "call": "holdTicket(\"R-8\")",
+            "result": "予約: R-8"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "28 と R-8 を、それぞれの関数に渡します。",
+          "speech": "二十八とアールハイフンエイトを、それぞれの関数に渡します。",
+          "type": [10],
+          "focus": [10]
+        },
+        {
+          "say": "数値の 28 から、受付: 28 という文ができます。",
+          "speech": "数値の二十八から、受付、二十八、という文ができます。",
+          "part": {
+            "line": 10,
+            "text": "deskTicket(28)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "文字列の R-8 から、予約: R-8 という文ができます。",
+          "speech": "文字列のアールハイフンエイトから、予約、アールハイフンエイト、という文ができます。",
+          "part": {
+            "line": 10,
+            "text": "holdTicket(\"R-8\")"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "boolean-rejected",
+      "kind": "code",
+      "role": "note",
+      "title": "エラーに名前が出る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "Argument of type 'number' is not assignable to parameter of type 'string'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Type 'UserId' is not assignable to type 'ProductId'."
+        }
+      ],
+      "code": [
+        "// 会員番号の型に名前を付ける",
+        "type MemberId = string | number;",
+        "// 受付票の文を作る",
+        "function deskTicket(memberCode: MemberId): string {",
+        "  return `受付: ${memberCode}`;",
+        "}",
+        "console.log(deskTicket(false));",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Argument of type 'boolean' is not assignable",
+        "// to parameter of type 'MemberId'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "真偽値の false を渡すと、エラーになります。",
+          "speech": "真偽値のフォールスを渡すと、エラーになります。",
+          "type": [6, 8, 9, 10],
+          "part": {
+            "line": 6,
+            "text": "false"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "エラーには、MemberId という名前が出ます。",
+          "speech": "エラーには、メンバーアイディーという名前が出ます。",
+          "part": {
+            "line": 10,
+            "text": "'MemberId'"
+          }
+        },
+        {
+          "say": "定義に戻ると、文字列か数値の型だと分かります。",
+          "part": {
+            "line": 1,
+            "text": "string | number"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ad5f8e06861963b930634229fd12d67d54c68b789f1be0692f763eab88d4d96f"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-messages-api@6",
-  "contentHash": "8ac9b22284180bbd38bea142faa3631af19cdfeb3ab654dd975b4dd92da96c32",
+  "unitId": "claude-developer-foundations/m2-messages-api@7",
+  "contentHash": "e1b7fe7bf7a478820bc2e588bf14c0a2afa4acec8dc249d89c6f523cc201defb",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -40,8 +40,9 @@
     {
       "contentId": "l1-request-response/t3-max-tokens/slides.md",
       "sourceRefs": [
-        "SRC-claude-api-messages-create-20261031",
-        "SRC-claude-docs-stop-reasons-20261031"
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-api-messages-create-20261031"
       ],
       "usedFor": "max_tokens が出力の上限で、上限に届くと stop_reason が max_tokens で止まり、上限より早く終わることもあること",
       "authorship": "summary",
