@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-string]
+sourceRefs: [SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-string-charat-20261130]
 id: 2-1-5
 title: 最初の1文字を取り出す
 takeaway: "文字列.charAt(番号) で、その番号の1文字を取り出せます。番号は 0 から数えます。"
 introduces: ["添字", "charAt"]
-requires: ["const", "文字列", "string"]
+requires: ["const", "文字列", "string", "メソッド"]
 header: "開発ラボG 事前課題 第1部"
 ---
 

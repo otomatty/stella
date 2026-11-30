@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@6",
-  "contentHash": "62819212f297c140c48ecc365d17c7402e997fc27ad51a0a8f087e60bc51308c",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@7",
+  "contentHash": "1ae82fe494811b6484d8778b07a415779371f5c11c6a023d1a96566f2dbfaa1c",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -109,7 +109,7 @@
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
         "SRC-typescriptbook-values-types-variables-array-readonly-array"
       ],
-      "usedFor": "typeof 型演算子、インデックスアクセス型、keyof、読み取り専用配列のコピーと戻り値の推論を確かめる教材独自の問題。",
+      "usedFor": "typeof 型演算子、インデックスアクセス型、keyof、読み取り専用配列のコピーと戻り値の推論を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

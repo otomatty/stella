@@ -77,3 +77,17 @@ console.log(withLengths(["海の図鑑", "川の音"]));
 **C** — titles に二冊の題名が入ります。map が最初の題名を渡すと、アロー関数は「海の図鑑」と文字数 4 の組を返します。次は「川の音」と文字数 3 の組です。戻り値の型に `[string, number]` を書いた関数で各要素を作るので、rows はその組の配列 `[string, number][]` になります。その配列を返して表示します。
 
 </details>
+
+### Q4. 分割代入で、取り出した値が undefined のときに使う値を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch02 -->
+
+- A. 戻り値
+- B. 既定値
+- C. 添字
+
+<details>
+<summary>解答</summary>
+
+**B** — 「取り出した値が undefined のときに使う値」を既定値と呼びます。戻り値は関数が返す値で、添字は要素の位置を指定する番号です。
+
+</details>
