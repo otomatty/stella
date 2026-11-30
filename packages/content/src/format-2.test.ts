@@ -152,7 +152,12 @@ describe("format 2 の教材", () => {
         (section) => section.lessons,
       );
     expect(lessonsOf()?.filter((item) => item.id.endsWith(key))).toEqual([
-      expect.objectContaining({ id: `steps-${key}`, type: "text", title: "見出しの題" }),
+      expect.objectContaining({
+        id: `steps-${key}`,
+        type: "text",
+        title: "見出しの題",
+        markdown: "本文。\n",
+      }),
       expect.objectContaining({ id: `quiz-${key}`, type: "quiz", title: "クイズの題" }),
     ]);
 
@@ -189,7 +194,12 @@ describe("format 2 の教材", () => {
     const manifest = buildContentManifest(join(root, "stages"));
     const lessons = manifest.stages[0].sections?.find((s) => s.id === "m0-first-page")?.lessons;
     expect(lessons?.filter((l) => l.id.endsWith(key))).toEqual([
-      expect.objectContaining({ id: `steps-${key}`, type: "text", title: "保存の手順" }),
+      expect.objectContaining({
+        id: `steps-${key}`,
+        type: "text",
+        title: "保存の手順",
+        markdown: "```bash\n# コマンドのコメント\n```\n\n\n# 次の手順\n",
+      }),
       expect.objectContaining({ id: `quiz-${key}`, type: "quiz", title: "保存の手順 確認クイズ" }),
     ]);
 

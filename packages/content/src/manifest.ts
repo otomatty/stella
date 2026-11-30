@@ -685,8 +685,8 @@ function buildOneStage(
       const stepsSource = existsSync(stepsFile)
         ? readFileSync(stepsFile, "utf8").replace(/\r\n/g, "\n")
         : undefined;
-      const stepsTitle = stepsSource === undefined ? undefined : firstMarkdownH1(stepsSource);
-      if (stepsSource !== undefined && !stepsTitle) {
+      const stepsHeading = stepsSource === undefined ? undefined : firstMarkdownH1(stepsSource);
+      if (stepsSource !== undefined && !stepsHeading) {
         throw new Error(`${lessonLocation}/steps.md の先頭に「# 題」を書いてください`);
       }
       const practiceName = config.format === 2 ? "knowledge.md" : "practice.md";
@@ -698,17 +698,22 @@ function buildOneStage(
       const textOnly = config.format === 2 && !topicKey;
       const key = textOnly ? `${moduleDir}-${lessonDir}` : topicKey;
       const lessonTitle = textOnly
-        ? (stepsTitle ?? metadata.title ?? moduleTitles[moduleDir] ?? lessonDir)
+        ? (stepsHeading?.title ?? metadata.title ?? moduleTitles[moduleDir] ?? lessonDir)
         : key;
-      if (stepsSource !== undefined && stepsTitle) {
+      if (stepsSource !== undefined && stepsHeading) {
+        // 参照元は元のソースから解決し、本文の位置で題の行を外す。
+        const rendered = renderContent(stepsSource, `${lessonDir}/steps.md`);
+        const body = (
+          rendered.slice(0, stepsHeading.start) + rendered.slice(stepsHeading.end)
+        ).replace(/^(?:[ \t]*\r?\n)+/, "");
         lessons.push({
           id: `steps-${key}`,
-          title: stepsTitle,
+          title: stepsHeading.title,
           type: "text",
           duration: "10分",
           status: "todo",
           ...(publicUnit ? { public: true } : {}),
-          markdown: rewriteImagePaths(slug, renderContent(stepsSource, `${lessonDir}/steps.md`)),
+          markdown: rewriteImagePaths(slug, body),
         });
       }
 

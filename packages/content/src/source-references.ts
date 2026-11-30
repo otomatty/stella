@@ -389,14 +389,20 @@ function markdownBody(source: string): string {
 /** 構文解析器は使い回す (教材全体の manifest で文書ごとに組み立て直すと重い)。 */
 const markdownParser = unified().use(remarkParse).use(remarkGfm).freeze();
 
-/** 本文に最初に現れる `# 題`。コード例の中や下線形式の見出しは除く。 */
-export function firstMarkdownH1(source: string): string | undefined {
+/** 本文に最初に現れる `# 題` と、その行の範囲。コード例の中や下線形式の見出しは除く。 */
+export function firstMarkdownH1(
+  source: string,
+): { title: string; start: number; end: number } | undefined {
   const body = markdownBody(source);
   for (const node of markdownParser.parse(body).children) {
-    const start = node.position?.start.offset;
-    if (node.type !== "heading" || node.depth !== 1 || start === undefined) continue;
-    const title = /^#[ \t]+([^\r\n]+)/.exec(body.slice(start))?.[1];
-    if (title) return title.replace(/[ \t]+#+[ \t]*$/, "").trim() || undefined;
+    if (node.type !== "heading" || node.depth !== 1 || !node.position) continue;
+    const { offset, column } = node.position.start;
+    if (offset === undefined) continue;
+    const match = /^#[ \t]+([^\r\n]+)(?:\r\n?|\n)?/.exec(body.slice(offset));
+    if (!match) continue;
+    const title = match[1].replace(/[ \t]+#+[ \t]*$/, "").trim();
+    if (!title) return undefined;
+    return { title, start: offset - column + 1, end: offset + match[0].length };
   }
   return undefined;
 }

@@ -115,6 +115,7 @@ describe("ログインなしで読める単元", () => {
     expect(lessons[1]).toMatchObject({ type: "text", title: "VS Code を設定する", public: true });
     expect(lessons[1].markdown).toContain("単元の参照元");
     expect(lessons[1].markdown).not.toContain("sourceRefs:");
+    expect(lessons[1].markdown).not.toContain("# VS Code を設定する");
   });
 
   it("レッスンに廃止したまとめがあればエラーにする", () => {
