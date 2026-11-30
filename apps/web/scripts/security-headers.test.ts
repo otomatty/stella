@@ -123,6 +123,7 @@ describe("securityHeaders (Vite build)", () => {
     await build({ configFile: false, root, logLevel: "silent", plugins: [securityHeaders()] });
 
     const headers = readFileSync(path.join(root, "dist/_headers"), "utf8");
+    expect(headers).toContain("\n/version.json\n  Cache-Control: no-store\n");
     const [pattern, line] = headers.split("\n");
     expect(pattern).toBe("/*");
     expect(line).toMatch(/^ {2}Content-Security-Policy: /);

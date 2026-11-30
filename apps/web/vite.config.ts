@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { copyPdfjsAssets } from "./vite-plugins/copy-pdfjs-assets.js";
+import { buildInfo } from "./vite-plugins/build-info.js";
 import { noPrivateContent } from "./vite-plugins/no-private-content.js";
 import { securityHeaders } from "./vite-plugins/security-headers.js";
 
@@ -31,10 +32,12 @@ function readAppCommit(): string {
   }
 }
 
+const commit = readAppCommit();
+
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(version),
-    __APP_COMMIT__: JSON.stringify(readAppCommit()),
+    __APP_COMMIT__: JSON.stringify(commit),
   },
   plugins: [
     noPrivateContent(),
@@ -44,6 +47,7 @@ export default defineConfig({
     tailwindcss(),
     copyPdfjsAssets(),
     securityHeaders(),
+    buildInfo(version, commit),
   ],
   resolve: {
     alias: {

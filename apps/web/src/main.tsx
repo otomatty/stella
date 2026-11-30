@@ -4,6 +4,7 @@ import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { AppErrorScreen } from "./components/common/AppErrorScreen";
 import { NotFoundScreen } from "./components/common/NotFoundScreen";
+import { startAppUpdateWatch } from "./lib/app-update-runtime";
 import "./index.css";
 
 const router = createRouter({
@@ -22,6 +23,8 @@ declare module "@tanstack/react-router" {
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Root element missing");
+
+startAppUpdateWatch(router);
 
 createRoot(root).render(
   <React.StrictMode>
