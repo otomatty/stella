@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u04-discriminated-unions@5",
-  "contentHash": "0a2b9f4add415dd0e75f08b8d075882d27352430d54a47b1344fbd1bd36cf17e",
+  "unitId": "devlab-ts-ch03/u04-discriminated-unions@6",
+  "contentHash": "9ea1747d2b02cdfc91fd4fd8c2343970a41b48110a7ff21ee35c1089e16654bb",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -73,7 +73,7 @@
         "SRC-typescriptbook-statements-switch",
         "SRC-mdn-js-math-pi"
       ],
-      "usedFor": "判別可能なユニオン型、種類による絞り込み、switch、Math.PI、真偽値による判別の書き方を確かめる教材独自の問題。",
+      "usedFor": "判別可能なユニオン型、種類による絞り込み、switch、Math.PI、真偽値による判別の書き方を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

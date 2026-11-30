@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u06-intersection-types@6",
-  "contentHash": "81d65d06bb57db138e29e8aa285c5bffa5eef677cf76b2d3e87802b51bf5e244",
+  "unitId": "devlab-ts-ch03/u06-intersection-types@7",
+  "contentHash": "5b4460faaea24106280e71103e39591cc2d3975644ed4c9b5f19903beb0aa692",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -65,7 +65,7 @@
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-values-types-variables-type-alias"
       ],
-      "usedFor": "インターセクション型、値の構築、配列の要素と型への命名を確かめる教材独自の問題。",
+      "usedFor": "インターセクション型、値の構築、配列の要素と型への命名を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

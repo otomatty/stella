@@ -128,4 +128,18 @@ console.log(String(remaining).padStart(4, "0"));
 
 </details>
 
+### Q6. boolean の説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch01 -->
+
+- A. 数値を表す型です。
+- B. 文字を表す型です。
+- C. true と false の二つだけをとる型です。
+
+<details>
+<summary>解答</summary>
+
+**C** — boolean は、true と false の二つだけをとる型です。数値を表す型は number、文字を表す型は string です。
+
+</details>
+
 参考: サバイバルTypeScript [letとconst](https://typescriptbook.jp/reference/values-types-variables/let-and-const)・[number型](https://typescriptbook.jp/reference/values-types-variables/number)・[string型](https://typescriptbook.jp/reference/values-types-variables/string)・[boolean型](https://typescriptbook.jp/reference/values-types-variables/boolean)・[if-else文](https://typescriptbook.jp/reference/statements/if-else)・[関数宣言](https://typescriptbook.jp/reference/functions/function-declaration)。概念を参照し、問題と解説は教材用に独自作成しています。

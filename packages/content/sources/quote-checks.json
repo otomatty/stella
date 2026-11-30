@@ -333,7 +333,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "209a8d43299c66daeae7e61251c5188a96dec70e9b3c905e405b97e917d402c6",
-      "checkedAt": "2026-11-30T09:28:42.059Z",
+      "checkedAt": "2026-11-30T10:11:53.554Z",
       "method": "browser",
       "result": "found"
     },
@@ -357,7 +357,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "56fd7449d5cbb576f63f48161f52cdf290e4790d2b56e5f1a6293ab1280b58c5",
-      "checkedAt": "2026-11-30T09:28:42.059Z",
+      "checkedAt": "2026-11-30T10:11:53.561Z",
       "method": "browser",
       "result": "found"
     },
@@ -373,7 +373,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "93ed1380ae2058805335fe06c3b358ede3496d98794d410dcb234f5cf10fde15",
-      "checkedAt": "2026-11-30T09:28:42.057Z",
+      "checkedAt": "2026-11-30T10:11:53.552Z",
       "method": "browser",
       "result": "found"
     },
@@ -389,7 +389,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "aa50baa02313aa25f045dc9dccf76b8e1f78ca5eba969e143772842eaad3d1ce",
-      "checkedAt": "2026-11-30T09:28:42.058Z",
+      "checkedAt": "2026-11-30T10:11:53.553Z",
       "method": "browser",
       "result": "found"
     },
@@ -549,7 +549,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "9c2627b57310c4bdce17bbb090c604010a17c52c7a8f29c56c5bde7ad3f74a9b",
-      "checkedAt": "2026-11-30T09:28:42.174Z",
+      "checkedAt": "2026-11-30T10:11:53.676Z",
       "method": "browser",
       "result": "found"
     },
@@ -557,7 +557,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "cf133f4f81fe9a1ed8c350798ab1d4b2e29f96d855c47cfec6d4bfac97517e37",
-      "checkedAt": "2026-11-30T09:28:42.175Z",
+      "checkedAt": "2026-11-30T10:11:53.684Z",
       "method": "browser",
       "result": "found"
     },
@@ -565,7 +565,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "e9a9f70130b439cb784c1d6e81d498a345c950f5e350ac5a1a86c7b4785f966d",
-      "checkedAt": "2026-11-30T09:28:42.176Z",
+      "checkedAt": "2026-11-30T10:11:53.685Z",
       "method": "browser",
       "result": "found"
     },
@@ -758,6 +758,38 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
       "checkedAt": "2026-11-30T05:44:56.620Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "4da31b512000ceadc5ab15533d17973fe619980d32ebae686ed49c5c8198808e",
+      "checkedAt": "2026-11-30T08:12:37.745Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "5c37ace577646e2f2a41973084590713225391e4e64a0198b0742db65df808af",
+      "checkedAt": "2026-11-30T08:12:37.745Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "b8ed26e0d0218821322092811d8b20ed628a9049024304e06d1320e83fe6953f",
+      "checkedAt": "2026-11-30T08:12:37.745Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-charat-20261130",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt",
+      "quoteHash": "dd3a16c724efcf1ef2ba56556ac7f5513e106ce56f431722afa1e6614613872b",
+      "checkedAt": "2026-11-30T08:12:37.746Z",
       "method": "browser",
       "result": "found"
     },
@@ -1077,7 +1109,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-string",
       "url": "https://typescriptbook.jp/reference/values-types-variables/string",
       "quoteHash": "9a8233016ffa930c435f42c4f351a28e25c4abf0331085b56f891d97328f3fcc",
-      "checkedAt": "2026-11-30T07:11:35.083Z",
+      "checkedAt": "2026-11-30T08:12:37.883Z",
       "method": "browser",
       "result": "found"
     },
@@ -1823,6 +1855,33 @@
       "scene": "write",
       "contentHash": "b83e7f48d8f42a4509220d50a182790f593739fa7e714934edb1cf126681dcae",
       "checkedAt": "2026-11-30T07:00:57.727Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t5-first-char/video.json",
+      "scene": "index",
+      "contentHash": "06e4a9c437bdf655e27c4f6cf370d51867519dd2271f49fe76d571c333d82d6b",
+      "checkedAt": "2026-11-30T08:12:37.988Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t5-first-char/video.json",
+      "scene": "pick",
+      "contentHash": "603c054093262a5af81580f2f307fed5f914e9e8c24c6fe69529648d8bc025c2",
+      "checkedAt": "2026-11-30T08:18:50.914Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t5-first-char/video.json",
+      "scene": "write",
+      "contentHash": "9e1c2e22d60e73844c425d43c08508a9ab6b2be5f106421c0c869beb7e4ba9c1",
+      "checkedAt": "2026-11-30T08:18:42.781Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

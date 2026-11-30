@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u01-let-const@19",
-  "contentHash": "b219855fddbd4519ee5a32ee97f09885c7d3430fa2e76e57f1875e4a4ba75a64",
+  "unitId": "devlab-ts-ch01/u01-let-const@20",
+  "contentHash": "aab8a2fe4b10734c380c04101fb417e4a1b09a7e4bbd211108233a77ea0c5719",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -140,7 +140,7 @@
         "SRC-typescriptbook-values-types-variables-let-and-const",
         "SRC-typescriptbook-values-types-variables-string"
       ],
-      "usedFor": "関数の形と型注釈、const、数値の計算と文字列の概念を参照。説明・業務のサンプル・知識問題5問・丸めの補足は教材用に独自作成。課題の解答コードは示さない",
+      "usedFor": "関数の形と型注釈、const、数値の計算と文字列の概念を参照。説明・業務のサンプル・知識問題8問・丸めの補足は教材用に独自作成。課題の解答コードは示さない。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -262,7 +262,7 @@
         "SRC-typescriptbook-statements-if-else",
         "SRC-typescriptbook-values-types-variables-string"
       ],
-      "usedFor": "変数の再代入、くり返し、文字列、条件の概念を参照。知識問題と解説は教材用に独自作成",
+      "usedFor": "変数の再代入、くり返し、文字列、条件の概念を参照。知識問題と解説は教材用に独自作成。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -437,7 +437,7 @@
         "SRC-typescriptbook-statements-if-else",
         "SRC-typescriptbook-functions-function-declaration"
       ],
-      "usedFor": "変数・数値・文字列・真偽・条件・関数の概念を参照。知識問題と解説は教材用に独自作成",
+      "usedFor": "変数・数値・文字列・真偽・条件・関数の概念を参照。知識問題と解説は教材用に独自作成。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

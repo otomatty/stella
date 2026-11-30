@@ -90,3 +90,31 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 
 </details>
 
+### Q7. 複数の型を | でつないだ型を何と呼びますか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. タプル
+- B. ユニオン型
+- C. インデックスシグネチャ
+
+<details>
+<summary>解答</summary>
+
+**B** — 「複数の型を | でつないだ型」をユニオン型と呼びます。タプルは要素の個数と位置ごとの型を決め、インデックスシグネチャはキーと値の型を決めます。
+
+</details>
+
+### Q8. 型の絞り込みの説明として正しいものはどれですか？
+<!-- kind: single; skills: devlab-ts-ch03 -->
+
+- A. String() で数値を文字列に変えることです。
+- B. type で型に名前を付けることです。
+- C. 条件で候補を減らし、その場所で使える型を狭くすることです。
+
+<details>
+<summary>解答</summary>
+
+**C** — 型の絞り込みは「条件で候補を減らし、その場所で使える型を狭くすること」です。A は値の変換、B は型に名前を付ける操作です。
+
+</details>
+

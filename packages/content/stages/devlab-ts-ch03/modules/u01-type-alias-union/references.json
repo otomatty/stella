@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u01-type-alias-union@6",
-  "contentHash": "e33164461f6b3b1df3dd60902d05b2ac7ddcd6c8e5e3fd909c32e8acd680569a",
+  "unitId": "devlab-ts-ch03/u01-type-alias-union@7",
+  "contentHash": "af7d6e1ff69cfa2e9527183df3d065cc8dfb16256516a65db852a26bbda2e752",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -82,7 +82,7 @@
         "SRC-typescriptbook-values-types-variables-literal-types",
         "SRC-typescriptbook-values-types-variables-type-alias"
       ],
-      "usedFor": "型をつなぐ・確かめる書き方を確かめる教材独自の問題。",
+      "usedFor": "型をつなぐ・確かめる書き方を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

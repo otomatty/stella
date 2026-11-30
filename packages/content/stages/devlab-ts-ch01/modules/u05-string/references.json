@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u05-string@11",
-  "contentHash": "65f3f69b8d74b73aa5636fda32f78b53efa020236610066650972c22c4e510ed",
+  "unitId": "devlab-ts-ch01/u05-string@12",
+  "contentHash": "bd27bf85d26851af950560dbe00afb731205a03e7e9e02d46fda7ff54ff6ff36",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-string/knowledge.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],
-      "usedFor": "文字列の操作についての理解を確かめる教材独自の問題。",
+      "usedFor": "文字列の操作についての理解を確かめる教材独自の問題。あわせて、レッスンで初めて出てきた用語の名前と意味を問う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
