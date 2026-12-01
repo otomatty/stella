@@ -7621,6 +7621,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-errors-not-a-function-20261130",
+      "title": "TypeError: \"x\" is not a function",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Errors/Not_a_function",
+      "section": "エラーメッセージ / エラーの原因",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-string-touppercase",
       "title": "String.prototype.toUpperCase()",
       "publisher": "MDN Web Docs contributors",
