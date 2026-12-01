@@ -2,9 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { TaskSummary } from "@stella/shared/tasks/catalog";
 import { TASK_KIND_LABELS } from "@stella/shared/tasks/manifest";
 import type { TaskSupportRecord } from "@stella/shared/tasks/support-record";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { apiFetch } from "@/lib/api-client";
+import { hasAiCheckingTask, TASK_POLL_MS } from "@/lib/task-refresh";
 import { taskProblemCountLabel, taskStatusLabel } from "@/lib/task-row";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
 import { OpenInVscodeButton } from "./OpenInVscodeButton";
@@ -29,58 +32,75 @@ export function TaskList({
   const [support, setSupport] = useState<Map<string, TaskSupportRecord>>(new Map());
   const [error, setError] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [displayStageId, setDisplayStageId] = useState<string | null>(null);
+  const loadedStage = useRef<string | null>(null);
   const pending = useRef<AbortController | null>(null);
-  const load = useCallback(async () => {
-    pending.current?.abort();
-    const controller = new AbortController();
-    pending.current = controller;
-    const { signal } = controller;
-    setLoaded(false);
-    setTasks([]);
-    // 前に読んだステージ・時点の記録を、読み直している間に出さない。
-    setSupport(new Map());
-    setError(null);
-    // 支援の記録は補助の表示。取れなくても課題の一覧は出す。
-    void apiFetch<{ tasks: TaskSupportRecord[] }>(
-      `/api/task-support?stageId=${encodeURIComponent(stageId)}`,
-      { signal },
-    )
-      .then((data) => {
-        if (!signal.aborted) setSupport(new Map(data.tasks.map((r) => [r.taskId, r])));
-      })
-      .catch(() => {
-        if (!signal.aborted) setSupport(new Map());
-      });
-    try {
-      const data = await apiFetch<{ tasks: TaskSummary[] }>(
-        `/api/tasks/for-stage/${encodeURIComponent(stageId)}`,
-        { signal },
-      );
-      if (!signal.aborted) {
-        setTasks(data.tasks);
+  const load = useCallback(
+    async ({ manual = false }: { manual?: boolean } = {}) => {
+      pending.current?.abort();
+      const controller = new AbortController();
+      pending.current = controller;
+      const { signal } = controller;
+      const refreshing = loadedStage.current === stageId;
+      if (!refreshing) {
+        loadedStage.current = null;
+        setLoaded(false);
+        setTasks([]);
+        // 前に読んだステージ・時点の記録を、読み直している間に出さない。
+        setSupport(new Map());
         setError(null);
-        setLoaded(true);
-        onLoadedRef.current?.(data.tasks, stageId);
       }
-    } catch (err) {
-      if (!signal.aborted) {
-        setError(err instanceof Error ? err.message : "課題を取得できませんでした");
-        setLoaded(true);
-        onLoadedRef.current?.([], stageId);
+      // 支援の記録は補助の表示。取れなくても課題の一覧は出す。
+      void apiFetch<{ tasks: TaskSupportRecord[] }>(
+        `/api/task-support?stageId=${encodeURIComponent(stageId)}`,
+        { signal },
+      )
+        .then((data) => {
+          if (!signal.aborted) setSupport(new Map(data.tasks.map((r) => [r.taskId, r])));
+        })
+        .catch(() => {
+          if (!signal.aborted && !refreshing) setSupport(new Map());
+        });
+      try {
+        const data = await apiFetch<{ tasks: TaskSummary[] }>(
+          `/api/tasks/for-stage/${encodeURIComponent(stageId)}`,
+          { signal },
+        );
+        if (!signal.aborted) {
+          setTasks(data.tasks);
+          setError(null);
+          setLoaded(true);
+          loadedStage.current = stageId;
+          setDisplayStageId(stageId);
+          onLoadedRef.current?.(data.tasks, stageId);
+        }
+      } catch (err) {
+        if (signal.aborted) return;
+        if (refreshing) {
+          if (manual) toast.error("課題の状態を更新できませんでした");
+        } else {
+          setError(err instanceof Error ? err.message : "課題を取得できませんでした");
+          setLoaded(true);
+          setDisplayStageId(stageId);
+          onLoadedRef.current?.([], stageId);
+        }
       }
-    }
-  }, [stageId]);
+    },
+    [stageId],
+  );
   useEffect(() => {
-    const refresh = () => {
-      void load();
-    };
-    refresh();
-    window.addEventListener("focus", refresh);
+    void load();
     return () => {
       pending.current?.abort();
-      window.removeEventListener("focus", refresh);
     };
   }, [load]);
+  const showingStage = displayStageId === stageId;
+  const visibleTasks = showingStage ? tasks : [];
+  const visibleSupport = showingStage ? support : new Map<string, TaskSupportRecord>();
+  const visibleError = showingStage ? error : null;
+  useRefreshOnReturn(() => void load(), {
+    pollMs: hasAiCheckingTask(visibleTasks) ? TASK_POLL_MS : null,
+  });
   return (
     <section
       data-testid="stage-tasks"
@@ -89,10 +109,10 @@ export function TaskList({
     >
       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
         <h2 className="font-semibold text-sm">単元の課題</h2>
-        <Button onClick={() => void load()}>状態を更新</Button>
+        <Button onClick={() => void load({ manual: true })}>状態を更新</Button>
       </div>
       {/* スマートフォン・タブレットでは行ごとに同じ案内を並べず、ここで 1 回だけ出す。 */}
-      {handheld && tasks.length > 0 ? (
+      {handheld && visibleTasks.length > 0 ? (
         <div className="px-4 py-3 border-b border-border bg-sunken flex flex-wrap items-center gap-3">
           <p className="flex-1 min-w-48 text-[13px] text-ink-2">
             課題はパソコンの VS Code で進めます。パソコンでこのページを開き、「VS Code
@@ -101,17 +121,17 @@ export function TaskList({
           <PcHandoffButton />
         </div>
       ) : null}
-      {error ? (
+      {visibleError ? (
         <p role="alert" className="p-4 text-sm text-danger">
-          {error}
+          {visibleError}
         </p>
-      ) : !loaded ? (
+      ) : !showingStage || !loaded ? (
         <TaskRowsSkeleton />
-      ) : tasks.length === 0 ? (
+      ) : visibleTasks.length === 0 ? (
         <p className="p-4 text-sm text-ink-3">課題は準備中です</p>
       ) : (
-        tasks.map((task) => {
-          const record = support.get(task.id);
+        visibleTasks.map((task) => {
+          const record = visibleSupport.get(task.id);
           return (
             <div
               data-testid="stage-task"

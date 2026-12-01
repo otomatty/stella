@@ -1,5 +1,6 @@
 import type { StageOffersMineResponse } from "@stella/shared/points";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { getMyStageOffers } from "@/lib/points-api";
 
 type StageOffers = StageOffersMineResponse["stage_offers"];
@@ -33,12 +34,11 @@ export function useStageOffers(userId: string | null, page: string) {
     if (!userId) return;
     // 表示する画面に入ったときも前提の修了や残高の変化を反映する。
     void refetch();
-    window.addEventListener("focus", refetch);
     return () => {
-      window.removeEventListener("focus", refetch);
       pending.current?.abort();
     };
   }, [refetch, userId]);
+  useRefreshOnReturn(() => void refetch(), { enabled: Boolean(userId) });
 
   const state: OffersResult =
     userId === null

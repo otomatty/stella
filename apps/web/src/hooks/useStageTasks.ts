@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TaskSummary } from "@stella/shared/tasks/catalog";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { apiFetch } from "@/lib/api-client";
+import { hasAiCheckingTask, TASK_POLL_MS } from "@/lib/task-refresh";
 
 /** undefined は初回の取得中、null は無効または取得失敗。 */
 export function useStageTasks(stageId: string, enabled: boolean): TaskSummary[] | null | undefined {
@@ -19,7 +21,13 @@ export function useStageTasks(stageId: string, enabled: boolean): TaskSummary[] 
       );
       if (!controller.signal.aborted) setResult({ stageId, tasks });
     } catch {
-      if (!controller.signal.aborted) setResult({ stageId, tasks: null });
+      if (!controller.signal.aborted) {
+        setResult((previous) =>
+          previous?.stageId === stageId && previous.tasks !== null
+            ? previous
+            : { stageId, tasks: null },
+        );
+      }
     } finally {
       if (pending.current === controller) pending.current = null;
     }
@@ -27,16 +35,19 @@ export function useStageTasks(stageId: string, enabled: boolean): TaskSummary[] 
 
   useEffect(() => {
     if (!enabled) return;
-    const refresh = () => void load();
-    refresh();
+    void load();
     // VS Code で提出した結果は、ウィンドウに戻ったときに取り直す。
-    // 問題のロックは手元の進捗から求めるので、進捗の送信後や定期の取り直しはしない。
-    window.addEventListener("focus", refresh);
+    // AI が確認中の課題があるあいだだけ、間隔を置いて取り直す。
     return () => {
       pending.current?.abort();
-      window.removeEventListener("focus", refresh);
     };
   }, [enabled, load]);
 
-  return !enabled ? null : result?.stageId === stageId ? result.tasks : undefined;
+  const tasks = result?.stageId === stageId ? result.tasks : undefined;
+  useRefreshOnReturn(() => void load(), {
+    enabled,
+    pollMs: hasAiCheckingTask(tasks) ? TASK_POLL_MS : null,
+  });
+
+  return !enabled ? null : tasks;
 }

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { LearnerGroup } from "@stella/shared/groups/types";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { ApiClientError } from "@/lib/api-client";
 import { listMyGroups } from "@/lib/groups-api";
 
@@ -30,6 +31,7 @@ export function resolveMyGroups(
 
 export function useMyGroups(userId: string | null): MyGroups {
   const [result, setResult] = useState<GroupResult>(null);
+  const refresh = useRef<() => void>(() => undefined);
   useEffect(() => {
     setResult(null);
     if (userId === null) return;
@@ -50,13 +52,14 @@ export function useMyGroups(userId: string | null): MyGroups {
         },
       );
     };
+    refresh.current = load;
     load();
-    window.addEventListener("focus", load);
     return () => {
-      window.removeEventListener("focus", load);
       request?.abort();
+      refresh.current = () => undefined;
     };
   }, [userId]);
+  useRefreshOnReturn(() => refresh.current(), { enabled: userId !== null });
 
   if (userId === null) return { status: "ready", groups: [] };
   return result?.userId === userId ? result.data : { status: "loading" };

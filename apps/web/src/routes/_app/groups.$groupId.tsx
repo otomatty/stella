@@ -10,6 +10,7 @@ import { UserAvatar } from "@/components/ui/avatar";
 import { FadeMore } from "@/components/ui/fade-more";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { ApiClientError } from "@/lib/api-client";
 import {
   collapsedPeerMembers,
@@ -174,6 +175,7 @@ type PeerResult = { data: GroupPeerProgress } | { error: string };
 
 function GroupProgress({ groupId }: { groupId: string }) {
   const [result, setResult] = useState<PeerResult | null>(null);
+  const refresh = useRef<() => void>(() => undefined);
   useEffect(() => {
     let request: AbortController | undefined;
     const load = () => {
@@ -197,13 +199,14 @@ function GroupProgress({ groupId }: { groupId: string }) {
         },
       );
     };
+    refresh.current = load;
     load();
-    window.addEventListener("focus", load);
     return () => {
-      window.removeEventListener("focus", load);
       request?.abort();
+      refresh.current = () => undefined;
     };
   }, [groupId]);
+  useRefreshOnReturn(() => refresh.current());
 
   if (!result) return <PeerBandsSkeleton />;
   if ("error" in result) return <p role="alert">{result.error}</p>;
