@@ -13,6 +13,8 @@ import { routeAccentOf, routeSolidOf, routeStyleOf } from "./route-accents";
 import type { ActiveStarInfo } from "./SkillTree";
 import { describeStar, type StarDetail } from "./star-detail";
 
+const GHOST_CARD_OPACITIES = ["opacity-40", "opacity-30", "opacity-20"];
+
 interface SkillLanesProps {
   nodes: readonly SkillMapStageNode[];
   activeStageId: string | null;
@@ -89,11 +91,6 @@ export function SkillLanes({
                       ? theme
                       : null}
                 </span>
-                {lane.hasMore ? (
-                  <span className="ml-auto text-[11px] text-ink-3">
-                    この先は、進むと見えてきます
-                  </span>
-                ) : null}
               </header>
               <div
                 className={cn(
@@ -232,6 +229,23 @@ export function SkillLanes({
                     </article>
                   );
                 })}
+                {GHOST_CARD_OPACITIES.slice(0, lane.moreCount).map((opacity) => (
+                  <div
+                    key={`${lane.key}-ghost-${opacity}`}
+                    aria-hidden="true"
+                    className={cn(
+                      "flex min-h-40 w-44 shrink-0 snap-start flex-col gap-2 rounded-xl border-2 border-dashed border-border bg-card/30 p-3",
+                      opacity,
+                    )}
+                  >
+                    <div className="h-7 w-7 rounded-full bg-ink-3/30" />
+                    <div className="h-2 w-24 rounded bg-ink-3/30" />
+                    <div className="h-2 w-16 rounded bg-ink-3/30" />
+                  </div>
+                ))}
+                {lane.moreCount > 0 ? (
+                  <span className="sr-only">この先にもステージがあります</span>
+                ) : null}
               </div>
             </section>
           );
