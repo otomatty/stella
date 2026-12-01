@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RETURN_REFRESH_MIN_INTERVAL_MS, watchReturnRefresh } from "./refresh-on-return";
+import { RETURN_REFRESH_COALESCE_MS, watchReturnRefresh } from "./refresh-on-return";
 
 function createEnv() {
   const win = new EventTarget();
@@ -7,7 +7,7 @@ function createEnv() {
   return {
     win,
     doc,
-    env: { win, doc, now: Date.now, setInterval, clearInterval },
+    env: { win, doc, setTimeout, clearTimeout, setInterval, clearInterval },
   };
 }
 
@@ -22,34 +22,53 @@ afterEach(() => {
 });
 
 describe("watchReturnRefresh", () => {
-  it("登録直後の focus は無視し、最短間隔後の focus で読み直す", () => {
+  it("登録直後の focus でもまとめる時間の後に読み直す", () => {
     const { win, env } = createEnv();
     const refresh = vi.fn();
     watchReturnRefresh(env, refresh);
     win.dispatchEvent(new Event("focus"));
     expect(refresh).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(RETURN_REFRESH_MIN_INTERVAL_MS);
-    win.dispatchEvent(new Event("focus"));
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS);
     expect(refresh).toHaveBeenCalledExactlyOnceWith("return");
   });
 
-  it("focus と visibilitychange が続いても一度だけ読み直す", () => {
+  it("同時の focus と visibilitychange を一度にまとめる", () => {
     const { win, doc, env } = createEnv();
     const refresh = vi.fn();
     watchReturnRefresh(env, refresh);
-    vi.advanceTimersByTime(RETURN_REFRESH_MIN_INTERVAL_MS);
     win.dispatchEvent(new Event("focus"));
     doc.dispatchEvent(new Event("visibilitychange"));
+    win.dispatchEvent(new Event("focus"));
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS);
     expect(refresh).toHaveBeenCalledTimes(1);
   });
 
-  it("hidden への visibilitychange では読み直さない", () => {
-    const { doc, env } = createEnv();
+  it("まとめる時間より間を空けた focus はそれぞれ読み直す", () => {
+    const { win, env } = createEnv();
     const refresh = vi.fn();
     watchReturnRefresh(env, refresh);
-    vi.advanceTimersByTime(RETURN_REFRESH_MIN_INTERVAL_MS);
+    win.dispatchEvent(new Event("focus"));
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS + 100);
+    win.dispatchEvent(new Event("focus"));
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS);
+    expect(refresh).toHaveBeenCalledTimes(2);
+  });
+
+  it("hidden への変更と、実行前に hidden になった focus は読み直さない", () => {
+    const { win, doc, env } = createEnv();
+    const refresh = vi.fn();
+    watchReturnRefresh(env, refresh);
     doc.visibilityState = "hidden";
     doc.dispatchEvent(new Event("visibilitychange"));
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS);
+    win.dispatchEvent(new Event("focus"));
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS);
+    expect(refresh).not.toHaveBeenCalled();
+
+    doc.visibilityState = "visible";
+    win.dispatchEvent(new Event("focus"));
+    doc.visibilityState = "hidden";
+    vi.advanceTimersByTime(RETURN_REFRESH_COALESCE_MS);
     expect(refresh).not.toHaveBeenCalled();
   });
 
@@ -80,6 +99,7 @@ describe("watchReturnRefresh", () => {
     const { win, doc, env } = createEnv();
     const refresh = vi.fn();
     const stop = watchReturnRefresh(env, refresh, { pollMs: 1_000 });
+    win.dispatchEvent(new Event("focus"));
     stop();
     vi.advanceTimersByTime(2_000);
     win.dispatchEvent(new Event("focus"));

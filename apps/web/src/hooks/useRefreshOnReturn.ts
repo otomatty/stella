@@ -3,7 +3,6 @@ import { type RefreshReason, watchReturnRefresh } from "@/lib/refresh-on-return"
 
 type RefreshOptions = {
   enabled?: boolean;
-  minIntervalMs?: number;
   pollMs?: number | null;
 };
 
@@ -13,7 +12,7 @@ export function useRefreshOnReturn(
 ): void {
   const refreshRef = useRef(refresh);
   refreshRef.current = refresh;
-  const { enabled = true, minIntervalMs, pollMs } = options;
+  const { enabled = true, pollMs } = options;
 
   useEffect(() => {
     if (!enabled || typeof window === "undefined" || typeof document === "undefined") return;
@@ -21,12 +20,13 @@ export function useRefreshOnReturn(
       {
         win: window,
         doc: document,
-        now: Date.now,
+        setTimeout: window.setTimeout.bind(window),
+        clearTimeout: window.clearTimeout.bind(window),
         setInterval: window.setInterval.bind(window),
         clearInterval: window.clearInterval.bind(window),
       },
       (reason) => refreshRef.current(reason),
-      { minIntervalMs, pollMs },
+      { pollMs },
     );
-  }, [enabled, minIntervalMs, pollMs]);
+  }, [enabled, pollMs]);
 }
