@@ -5,7 +5,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-if-else-20261119, SRC-md
 ## 知識問題
 
 ### Q1. 「予約済みで、かつ受付時刻が 10 時以降なら入場できる」を表す式はどれですか？ `hasReservation` は予約済みなら `true` です。
-<!-- kind: single; skills: js-condition-choice, js-logical-operators -->
+<!-- kind: single; skills: js-condition-choice, js-logical-operators; topic: t1-and-or -->
 
 - A. `hasReservation || hour >= 10`
 - B. `hasReservation && hour > 10`
@@ -19,7 +19,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-if-else-20261119, SRC-md
 </details>
 
 ### Q2. 「招待状か入場券を持っていれば入場できる」という条件を `||` で書きました。入場できる場合をすべて選んでください。
-<!-- kind: multiple; skills: js-logical-operators -->
+<!-- kind: multiple; skills: js-logical-operators; topic: t1-and-or -->
 
 - A. 招待状だけを持っている
 - B. どちらも持っていない
@@ -34,7 +34,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-if-else-20261119, SRC-md
 </details>
 
 ### Q3. `isCanceled` が `true` のとき、`!isCanceled` は `false` になります。
-<!-- kind: boolean; skills: js-logical-operators -->
+<!-- kind: boolean; skills: js-logical-operators; topic: t2-not-early-return -->
 
 - A. 正しい
 - B. 誤り
@@ -47,7 +47,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-if-else-20261119, SRC-md
 </details>
 
 ### Q4. 注文金額を計算する関数で、`if (isCanceled) { return 0; }` を最初に書きました。取り消し済みの注文を渡すと、次に何が起きますか？
-<!-- kind: single; skills: js-early-return -->
+<!-- kind: single; skills: js-early-return; topic: t2-not-early-return -->
 
 - A. 0 を返し、関数を終える
 - B. 0 を返した後で金額を計算する
@@ -61,7 +61,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-if-else-20261119, SRC-md
 </details>
 
 ### Q5. 「有効な会員証があり、残り回数が 1 回以上なら利用できる」という仕様です。`hasValidCard || remaining >= 1` では、会員証が無効でも利用できました。どこを直せばよいですか？
-<!-- kind: single; skills: js-condition-repair, js-logical-operators -->
+<!-- kind: single; skills: js-condition-repair, js-logical-operators; topic: t1-and-or -->
 
 - A. `remaining >= 1` を `remaining > 1` に変える
 - B. `||` を `&&` に変える
