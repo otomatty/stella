@@ -54,11 +54,16 @@ describe("知識問題の選択肢", () => {
     ]);
   });
 
-  it("変数名、インラインコード、記号 1 つはエラーにしない", () => {
+  it("変数名、インラインコード、記号 1 つ、問題本文の「上記」はエラーにしない", () => {
     const source = knowledge([
       { kind: "single", options: ["X と Y の結果", "合計だけ", "差分だけ"], answer: "A" },
       { kind: "single", options: ["`A && B`", "合計だけ", "差分だけ"], answer: "B" },
       { kind: "single", options: ["A を返す分岐", "合計だけ", "差分だけ"], answer: "B" },
+      {
+        kind: "single",
+        options: ["上記のコードでは型のエラーになる", "呼び出しできる", "型が合う"],
+        answer: "B",
+      },
     ]);
     expect(checkKnowledgeOptions(source)).toEqual([]);
   });
@@ -113,7 +118,6 @@ describe("知識問題の選択肢", () => {
   it("stages 全体の知識問題で、記号や位置の参照は 0 件", () => {
     const diagnostics = checkKnowledgeOptionStages(stagesRoot);
     expect(diagnostics.filter((diagnostic) => diagnostic.severity === "error")).toEqual([]);
-    expect(diagnostics.some((diagnostic) => diagnostic.severity === "warning")).toBe(true);
     expect(
       diagnostics.every(
         (diagnostic) =>

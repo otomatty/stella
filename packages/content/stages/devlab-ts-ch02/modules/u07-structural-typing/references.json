@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u07-structural-typing@8",
-  "contentHash": "2520ebb0de99c2168532fc12e7a1495fbf5038f88cca0ca9171314f6ce3792d8",
+  "contentHash": "bd3828358055de21cfb54c1bd2e4722fa19d8dce87818b8475500b55df45b641",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

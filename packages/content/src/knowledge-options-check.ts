@@ -23,7 +23,17 @@ export interface KnowledgeOptionDiagnostic {
 const CROSS_MESSAGE =
   "選択肢は表示のたびに並び替わるので、他の選択肢を記号や位置 (A と B、上記など) で指さないでください。両方を選ばせたいときは kind: multiple にしてください";
 
-const POSITION_PHRASES = ["上記", "前述の選択肢", "他の選択肢", "ほかの選択肢"] as const;
+const POSITION_PHRASES = [
+  "上記の選択肢",
+  "上記のいずれ",
+  "上記のどれ",
+  "上記のすべて",
+  "上記すべて",
+  "上記以外",
+  "前述の選択肢",
+  "他の選択肢",
+  "ほかの選択肢",
+] as const;
 
 interface QuestionSlice {
   id: string;

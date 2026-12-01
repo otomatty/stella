@@ -36,7 +36,7 @@ function shelfLabel(item: { title: string }): string {
 <details>
 <summary>解答</summary>
 
-**A, B** — 本も雑誌も、文字列の `title` を持つので渡せます。閲覧席には `title` がないので、C は型のエラーになります。
+**A, B** — 本も雑誌も、文字列の `title` を持つので渡せます。閲覧席には `title` がないので、`shelfLabel(seat)` は型のエラーになります。
 
 </details>
 
@@ -70,7 +70,7 @@ function countThick(items: readonly { pages: number }[]): number {
 <details>
 <summary>解答</summary>
 
-**B, C** — `seat` には `pages` がないので、B と C は型のエラーになります。A はどちらの要素も数値の `pages` を持つので渡せて、`1` が返ります。
+**B, C** — `seat` には `pages` がないので、`countThick([book, seat])` と `countThick([seat])` は型のエラーになります。`countThick([book, magazine])` はどちらの要素も数値の `pages` を持つので渡せて、`1` が返ります。
 
 </details>
 
@@ -117,7 +117,7 @@ const picked = { title: "海の図鑑", pages: 240 };
 <details>
 <summary>解答</summary>
 
-**A** — 直接書いたオブジェクトリテラルには余剰プロパティチェックが働き、引数の型にない `pages` が指摘されます。変数 `picked` を渡す B は必要な `title: string` を持つので呼び出せます。C は型にあるプロパティだけなので呼び出せます。
+**A** — 直接書いたオブジェクトリテラルには余剰プロパティチェックが働き、引数の型にない `pages` が指摘されます。変数 `picked` を渡す `shelfLabel(picked)` は必要な `title: string` を持つので呼び出せます。`shelfLabel({ title: "海の図鑑" })` は型にあるプロパティだけなので呼び出せます。
 
 </details>
 
@@ -131,7 +131,7 @@ const picked = { title: "海の図鑑", pages: 240 };
 <details>
 <summary>解答</summary>
 
-**C** — 構造的型付けは、型の名前ではなく、持っているプロパティとその型で渡せるかを決めます。A は型エイリアス、B は型推論の説明です。
+**C** — 構造的型付けは、型の名前ではなく、持っているプロパティとその型で渡せるかを決めます。`type` で名前を付けるのは型エイリアス、値から型を判断するのは型推論の説明です。
 
 </details>
 
