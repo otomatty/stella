@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptb
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. type Shelves = typeof SHELVES; の typeof は何を表しますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-typeof-type -->
 
 ```ts
 // 棚の候補を順番も含めて定義する
@@ -33,7 +33,7 @@ console.log(displayShelves[0], typeof SHELVES);
 </details>
 
 ### Q2. (typeof SHELVES)[number] の [number] は何をしていますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-element-type -->
 
 ```ts
 // 棚の候補を順番も含めて定義する
@@ -62,7 +62,7 @@ console.log(shelfNotice("図鑑"));
 </details>
 
 ### Q3. keyof typeof LOAN_DAYS が表す型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-keyof -->
 
 ```ts
 // 貸出区分ごとの日数を定義する
@@ -91,7 +91,7 @@ console.log(loanDuration("long"));
 </details>
 
 ### Q4. 読み取り専用の SHELVES を元に、Shelf[] を返す書き方はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-copy-readonly -->
 
 ```ts
 // 棚の候補を順番も含めて定義する
@@ -120,7 +120,7 @@ console.log(editableShelves().join("、"));
 </details>
 
 ### Q5. as const の LOAN_DAYS から LOAN_DAYS[kind] を返し、戻り値の型注釈を書かない関数の戻り値の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-inferred-literal -->
 
 ```ts
 // 貸出区分ごとの日数を定義する
@@ -149,7 +149,7 @@ console.log(libraryLoanDays("long"));
 </details>
 
 ### Q6. keyof の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-keyof -->
 
 - A. 値の持つ型を参照する型演算子です。
 - B. 型とキーの型を指定して、その位置の型を参照する書き方です。
@@ -163,7 +163,7 @@ console.log(libraryLoanDays("long"));
 </details>
 
 ### Q7. 型[キーの型] で、その位置の型を参照する書き方を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-element-type -->
 
 - A. keyof 型演算子
 - B. typeof 型演算子

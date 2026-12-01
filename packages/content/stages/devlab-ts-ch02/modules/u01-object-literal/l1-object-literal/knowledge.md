@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-type-annotation-of
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-object-values -->
 
 ```ts
 // 題名とページ数を持つ本を用意する
@@ -28,7 +28,7 @@ console.log(book.pages);
 </details>
 
 ### Q2. 次の関数を型のエラーなく呼び出せるのはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-object-type -->
 
 ```ts
 // 本を受け取って、題名とページ数の案内文を返す関数
@@ -50,7 +50,7 @@ function formatBook(book: { title: string; pages: number }): string {
 </details>
 
 ### Q3. 次のコードが最後に表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-return-object -->
 
 ```ts
 // 題名とページ数を受け取って、本を返す関数
@@ -76,7 +76,7 @@ console.log(book.title);
 </details>
 
 ### Q4. 次の関数の戻り値は `{ title: "海の図鑑", pages: 240 }` です。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t4-shorthand -->
 
 ```ts
 // 題名を name、ページ数を pages で受け取る関数
@@ -99,7 +99,7 @@ console.log(buildBook("海の図鑑", 240));
 </details>
 
 ### Q5. 次のコードの `book.pages` の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-type-alias -->
 
 ```ts
 // 題名とページ数を持つ型に Book という名前を付ける
@@ -127,7 +127,7 @@ console.log(book.pages);
 </details>
 
 ### Q6. オブジェクトとオブジェクトリテラルの説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch02 -->
+<!-- kind: multiple; skills: devlab-ts-ch02; topic: t1-object-values -->
 
 - A. オブジェクトは、名前を付けた値をまとめて持つものです。
 - B. オブジェクトは、型に名前を付けたものです。
@@ -142,7 +142,7 @@ console.log(book.pages);
 </details>
 
 ### Q7. プロパティ名と変数名が同じとき、名前を 1 回だけ書く形を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-shorthand -->
 
 - A. 型注釈
 - B. 省略記法
@@ -156,7 +156,7 @@ console.log(book.pages);
 </details>
 
 ### Q8. 型エイリアスの説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-type-alias -->
 
 - A. 型に名前を付けたものです。
 - B. 名前を付けた値をまとめて持つものです。

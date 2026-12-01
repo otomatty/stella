@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, S
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 最後の console.log が表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-copy-then-sort -->
 
 ```ts
 // 書き換えられる一覧を用意する
@@ -30,7 +30,7 @@ console.log(titles);
 </details>
 
 ### Q2. 二つの console.log が表示する配列の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-compare-function -->
 
 ```ts
 // 月ごとの貸出冊数を用意する
@@ -53,7 +53,7 @@ console.log([...counts].sort((a, b) => a - b));
 </details>
 
 ### Q3. 最後の表示では、元の titles も `["森の手紙", "星の地図", "海の図鑑"]` になります。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t3-reverse -->
 
 ```ts
 // 元の返却順の一覧を用意する
@@ -75,7 +75,7 @@ console.log(titles);
 </details>
 
 ### Q4. 最後の console.log が表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-assign-by-index -->
 
 ```ts
 // 元の題名を用意する
@@ -105,7 +105,7 @@ console.log(copied);
 </details>
 
 ### Q5. 次のコードが表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-array-from -->
 
 ```ts
 // 席の数だけ空き状況を作る関数
@@ -129,7 +129,7 @@ console.log(emptySeats(4));
 </details>
 
 ### Q6. 二つの console.log が表示する配列の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t6-object-array -->
 
 ```ts
 // 本の型を定義する
@@ -163,7 +163,7 @@ console.log(books.map((book) => book.title));
 </details>
 
 ### Q7. sort に渡す比較関数の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-compare-function -->
 
 - A. 要素を一つずつ受け取り、新しい配列に並べる値を返す関数です。
 - B. 二つの要素を受け取って並ぶ順を決める関数です。

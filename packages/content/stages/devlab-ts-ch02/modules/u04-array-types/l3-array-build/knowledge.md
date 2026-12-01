@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, S
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-spread-arguments -->
 
 ```ts
 // 3 日間の貸出冊数を用意する
@@ -28,7 +28,7 @@ console.log(Math.max(...counts));
 </details>
 
 ### Q2. 次のコードが表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-push -->
 
 ```ts
 // 指定した週までの、返却までの日数を返す関数
@@ -59,7 +59,7 @@ console.log(dueDays(2));
 </details>
 
 ### Q3. 次のコードが最後に表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-for-each -->
 
 ```ts
 // 3 日間の貸出冊数を用意する
@@ -90,7 +90,7 @@ console.log(later);
 </details>
 
 ### Q4. 次のコードが表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-every -->
 
 ```ts
 // すべての日の貸出が 10 冊以上かを返す関数

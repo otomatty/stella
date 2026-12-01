@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. `memberCode: string | number` という引数に渡せる値の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-union-parameter -->
 
 - A. `28` と `"R-8"`
 - B. `28` と `true`
@@ -21,7 +21,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q2. 数値の分岐で return したあと、残りの memberCode に toLowerCase() を使える理由はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-typeof-narrowing -->
 
 - A. typeof が数値を文字列に変換したから
 - B. 数値の呼び出しはそこで終わり、残りは文字列だから
@@ -35,7 +35,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q3. 戻り値の型が `"紙の会員証" | "電子の会員証"` の関数から返せる値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-return-literal-union -->
 
 - A. 任意の string
 - B. `"会員カード"`
@@ -49,7 +49,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q4. `type MemberId = string | number;` の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-union-alias -->
 
 - A. 文字列か数値という型に別名を付ける
 - B. 数値を文字列に変える関数を作る
@@ -63,7 +63,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q5. `PageCount = number | "未調査"` の値について、未調査なら return した後に残る型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-literal-in-union -->
 
 - A. string
 - B. number
@@ -77,7 +77,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q6. `pages === "未調査" || pages <= 100` の右側を調べるのはいつですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t6-or-narrowing -->
 
 - A. pages が未調査のとき
 - B. 常に両方を調べる
@@ -91,7 +91,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q7. 複数の型を | でつないだ型を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-union-parameter -->
 
 - A. タプル
 - B. ユニオン型
@@ -105,7 +105,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook
 </details>
 
 ### Q8. 型の絞り込みの説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-typeof-narrowing -->
 
 - A. String() で数値を文字列に変えることです。
 - B. type で型に名前を付けることです。

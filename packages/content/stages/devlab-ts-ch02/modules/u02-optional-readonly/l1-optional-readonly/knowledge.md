@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property,
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-optional-property -->
 
 ```ts
 // 返した日が無くてもよい貸出の型を定義する
@@ -30,7 +30,7 @@ console.log(loan.returnedOn);
 </details>
 
 ### Q2. 次の関数の戻り値の型と、表示される値の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-nullish-coalescing -->
 
 ```ts
 // 返した日が無くてもよい貸出の型を定義する
@@ -56,7 +56,7 @@ console.log(returnDateText({ title: "海の図鑑", returnedOn: "12月5日" }));
 </details>
 
 ### Q3. 次のコードが表示する文はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-check-undefined -->
 
 ```ts
 // 返した日が無くてもよい貸出の型を定義する
@@ -87,7 +87,7 @@ console.log(describeLoan({ title: "海の図鑑" }));
 </details>
 
 ### Q4. 次のコードは型のエラーなく実行でき、`"12月5日"` を表示します。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t4-readonly-property -->
 
 ```ts
 // 題名だけを読み取り専用にした貸出の型を定義する
@@ -111,7 +111,7 @@ console.log(loan.returnedOn);
 </details>
 
 ### Q5. 次のコードが順に表示する値の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-new-object -->
 
 ```ts
 // 題名だけを読み取り専用にした貸出の型を定義する
@@ -143,7 +143,7 @@ console.log(returnedLoan.returnedOn);
 </details>
 
 ### Q6. 無くてもよいプロパティを何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-optional-property -->
 
 - A. 読み取り専用のプロパティ
 - B. 型エイリアス
@@ -157,7 +157,7 @@ console.log(returnedLoan.returnedOn);
 </details>
 
 ### Q7. プロパティに付ける readonly の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-readonly-property -->
 
 - A. そのプロパティは無くてもよくなります。
 - B. そのプロパティには、あとから代入できません。

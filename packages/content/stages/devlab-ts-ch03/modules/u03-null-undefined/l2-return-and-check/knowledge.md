@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-ty
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. indexOf() の結果を null に変えて返すべき場合はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-return-null -->
 
 - A. 結果が -1 のとき
 - B. 結果が0のとき
@@ -21,7 +21,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-ty
 </details>
 
 ### Q2. `shelfCode: string | null | undefined` から null だけを除いた場所に残る型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-check-both -->
 
 - A. string
 - B. `string | undefined`
@@ -35,7 +35,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-ty
 </details>
 
 ### Q3. 文字列と undefined を要素として並べた、読み取り専用の配列の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-union-array -->
 
 - A. `readonly string[] | undefined`
 - B. `readonly string[]`
@@ -49,7 +49,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-ty
 </details>
 
 ### Q4. `new Date("2026-12-01T01:00:00+09:00")` に `toISOString().slice(0, 10)` を使うと、どの日付になりますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-date-text -->
 
 - A. UTCの日付 `"2026-11-30"`
 - B. 入力に見える日付 `"2026-12-01"`

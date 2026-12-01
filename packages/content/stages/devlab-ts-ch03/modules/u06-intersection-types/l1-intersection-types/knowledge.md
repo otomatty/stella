@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescr
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 引数の型が Titled & Shelved の関数について、正しい説明はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-intersection -->
 
 ```ts
 // 題名を持つ型
@@ -36,7 +36,7 @@ console.log(bookLocation({ title: "海の図鑑", shelf: "A-3" }));
 </details>
 
 ### Q2. 戻り値が Titled & Shelved の関数で、両方を文字列で受け取っています。返せる形はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-build-intersection -->
 
 ```ts
 // 題名を持つ型
@@ -65,7 +65,7 @@ console.log(catalogBook("海の図鑑", "A-3").shelf);
 </details>
 
 ### Q3. { ...book, shelf } を返す処理について、正しい説明はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-spread-add -->
 
 ```ts
 // 題名を持つ型
@@ -94,7 +94,7 @@ console.log(shelveBook({ title: "海の図鑑" }, "A-3").shelf);
 </details>
 
 ### Q4. Titled & Shelved & Paged の値について、正しい説明はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-three-types -->
 
 ```ts
 // 題名を持つ型
@@ -125,7 +125,7 @@ console.log(registerVolume("海の図鑑", "A-3", 240).pages);
 </details>
 
 ### Q5. 各要素に title と shelf が必要な読み取り専用配列の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-intersection-array -->
 
 ```ts
 // 題名を持つ型
@@ -154,7 +154,7 @@ console.log(catalogLines([{ title: "海の図鑑", shelf: "A-3" }]).join("、"))
 </details>
 
 ### Q6. type ShelvedBook = Titled & Shelved & { pages: number }; の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t6-name-intersection -->
 
 ```ts
 // 題名を持つ型
@@ -185,7 +185,7 @@ console.log(relocateBook({ title: "海の図鑑", shelf: "A-3", pages: 240 }, "B
 </details>
 
 ### Q7. 型を & でつなぐ書き方を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-intersection -->
 
 - A. ユニオン型
 - B. インターセクション型

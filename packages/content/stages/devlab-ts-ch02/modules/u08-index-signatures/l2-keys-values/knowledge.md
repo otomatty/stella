@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-obj
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-object-keys -->
 
 ```ts
 // 題名ごとの在庫を用意する
@@ -28,7 +28,7 @@ console.log(Object.keys(stock).join("、"));
 </details>
 
 ### Q2. 最後に表示する数値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-object-values -->
 
 ```ts
 // 題名ごとの在庫を用意する
@@ -59,7 +59,7 @@ console.log(emptyTitles);
 </details>
 
 ### Q3. 最後に表示するオブジェクトはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-write-by-key -->
 
 ```ts
 // 索引に載せる題名を用意する
@@ -89,7 +89,7 @@ console.log(headCounts);
 </details>
 
 ### Q4. 次のコードが表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-object-entries -->
 
 ```ts
 // 題名ごとの在庫を用意する
@@ -110,7 +110,7 @@ console.log(Object.entries(stock));
 </details>
 
 ### Q5. 最後に表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-declare-later -->
 
 ```ts
 // 本が登録されていない在庫を用意する

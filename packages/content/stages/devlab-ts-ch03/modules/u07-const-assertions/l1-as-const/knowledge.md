@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion, SRC-mdn-
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. const SHELVES = ["絵本", "図鑑"] as const; の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-array-as-const -->
 
 ```ts
 // 棚の候補を順番も含めて定義する
@@ -31,7 +31,7 @@ console.log(firstShelf);
 </details>
 
 ### Q2. { short: 7, long: 14 } as const の short について、正しい説明はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-object-as-const -->
 
 ```ts
 // 貸出区分ごとの日数を定義する
@@ -55,7 +55,7 @@ console.log(shortDays);
 </details>
 
 ### Q3. some((shelf) => shelf === text) が true を返す条件はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-some -->
 
 ```ts
 // 棚の候補を順番も含めて定義する
