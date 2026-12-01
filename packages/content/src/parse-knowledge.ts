@@ -17,7 +17,7 @@ export function readKnowledgeMetadata(source: string): {
 }
 
 /** 区切りを探すときだけフェンス内を空白に置き換え、元の本文と位置をそろえる。 */
-function maskFencedCode(source: string): string {
+export function maskFencedCode(source: string): string {
   let fence: string | undefined;
   return source
     .split("\n")
