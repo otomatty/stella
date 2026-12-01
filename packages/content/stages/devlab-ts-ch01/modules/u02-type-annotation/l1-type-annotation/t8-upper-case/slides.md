@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-string]
+sourceRefs: [SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-string-touppercase-20261130]
 id: 2-1-8
 title: 大文字にする
 takeaway: ".toUpperCase() で、英字を大文字にできます。"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u02-type-annotation@17",
-  "contentHash": "a80c8205e4eeb87d21adc371e6b011677d570d397528e67aaa51f32f17e68b6e",
+  "unitId": "devlab-ts-ch01/u02-type-annotation@18",
+  "contentHash": "22c05553784aefd01583793a3d8b53f190cc6587325c473505b16b9ad20defc0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -99,7 +99,10 @@
     },
     {
       "contentId": "l1-type-annotation/t8-upper-case/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-string"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-string-touppercase-20261130"
+      ],
       "usedFor": "「大文字にする」で扱う書き方の背景。説明、例、図、動画内の問題は教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
