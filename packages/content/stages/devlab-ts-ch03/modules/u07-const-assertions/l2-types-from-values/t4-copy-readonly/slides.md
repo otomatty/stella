@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-type-reuse-indexed-access-types]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-literal-types, SRC-mdn-js-array-reverse, SRC-mdn-js-array-push, SRC-typescriptbook-functions-function-parameters]
 id: 7-2-4
 title: 書き換えられる配列にして返す
 takeaway: "[...SHELVES] でコピーすると、候補の型を保った書き換え可能な配列を返せます。"

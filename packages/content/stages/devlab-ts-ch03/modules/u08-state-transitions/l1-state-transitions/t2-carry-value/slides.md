@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-object-object-literal]
 id: 8-1-2
 title: 前の状態の値から次の状態を作る
 takeaway: "状態を確かめたあとで元の値を読み、計算した値を持つ次の状態を作れます。"

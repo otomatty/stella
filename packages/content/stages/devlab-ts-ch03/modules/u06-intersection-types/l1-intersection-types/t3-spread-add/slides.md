@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-intersection]
+sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-structural-subtyping, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-shorthand-property-names]
 id: 6-1-3
 title: スプレッドでプロパティを足して返す
 takeaway: "{ ...book, shelf } は、元の本の情報に棚を足した新しい値になります。"

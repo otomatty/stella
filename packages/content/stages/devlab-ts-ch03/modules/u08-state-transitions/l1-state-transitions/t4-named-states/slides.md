@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-values-types-variables-type-alias]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-literal-types]
 id: 8-1-4
 title: 状態ごとに名前を付けてつなぐ
 takeaway: "状態ごとの型に名前を付け、| でつなぐと、状態全体を表す型になります。"

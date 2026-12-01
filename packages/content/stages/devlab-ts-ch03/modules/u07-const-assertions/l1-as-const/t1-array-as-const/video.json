@@ -1,0 +1,296 @@
+{
+  "schema": 2,
+  "summary": [
+    "配列の末尾に as const を付けます。",
+    "型は、readonly の付いた値の並びになります。",
+    "要素への代入は、実行前にエラーになります。"
+  ],
+  "brief": {
+    "goal": "[\"絵本\", \"図鑑\"] as const の型が readonly [\"絵本\", \"図鑑\"] になることを説明できる。",
+    "stuck": "as const の無い配列は string[] になり、先頭が絵本だという情報が型に残らない。要素の書き換えも型の上では通ってしまう。",
+    "points": [
+      "配列リテラルに as const を付けると、各要素の値を保った読み取り専用のタプルになります。"
+    ],
+    "leaveOut": [
+      "オブジェクトへの as const（次の動画 7-1-2）",
+      "some による照合",
+      "typeof 型演算子",
+      "readonly 修飾子と as const の違い",
+      "入れ子の値",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "plain-array",
+      "kind": "code",
+      "role": "example",
+      "title": "棚の候補を配列にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "一方JavaScriptでは、ダブルクォートでもシングルクォートでもまったく同じstring型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array1: number[]"
+        }
+      ],
+      "code": [
+        "// 棚の候補を並べる",
+        "const SHELVES = [\"絵本\", \"図鑑\"];",
+        "// SHELVES の型: string[]"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "町の図書室で、棚の候補を配列にします。",
+          "type": [1],
+          "focus": [0, 1]
+        },
+        {
+          "say": "絵本、図鑑の順に並べます。",
+          "part": {
+            "line": 1,
+            "text": "[\"絵本\", \"図鑑\"]"
+          }
+        },
+        {
+          "say": "この配列の型は、string の配列です。",
+          "speech": "この配列の型は、ストリングの配列です。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "string[]"
+          }
+        },
+        {
+          "say": "これでは、先頭が絵本だと型からは分かりません。",
+          "focus": [1, 2]
+        }
+      ]
+    },
+    {
+      "id": "shelf-plates",
+      "kind": "motion",
+      "role": "explain",
+      "title": "札の型が値になる",
+      "motion": "local:shelf-plates",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "たとえば、次の例は数値が代入可能な型注釈です。数値であれば、1でも100でも何でも代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array2: readonly [1, 2, 3]"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚の札を、絵本、図鑑の順に掛けます。"
+        },
+        {
+          "say": "このままでは、札の型はどちらも string です。",
+          "speech": "このままでは、札の型はどちらもストリングです。"
+        },
+        {
+          "say": "型の上では、先頭を雑誌に掛け替えられます。"
+        },
+        {
+          "say": "as const を付けると、札の型が値そのものになります。",
+          "speech": "アズコンストを付けると、札の型が値そのものになります。"
+        },
+        {
+          "say": "札は読み取り専用になり、掛け替えられません。"
+        },
+        {
+          "say": "順番と値が、そのまま型に残ります。"
+        }
+      ]
+    },
+    {
+      "id": "as-const",
+      "kind": "code",
+      "role": "syntax",
+      "title": "as const を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array2: readonly [1, 2, 3]"
+        }
+      ],
+      "code": [
+        "// 棚の候補を順番も含めて定義する",
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// SHELVES の型: readonly [\"絵本\", \"図鑑\"]"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "配列リテラルの末尾に、as const を付けます。",
+          "speech": "配列リテラルの末尾に、アズコンストを付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "as const"
+          }
+        },
+        {
+          "say": "この書き方を、as const と呼びます。",
+          "speech": "この書き方を、アズコンストと呼びます。",
+          "term": {
+            "text": "as const",
+            "note": "値をそのまま型にする"
+          }
+        },
+        {
+          "say": "型は、readonly の付いた値の並びになります。",
+          "speech": "型は、リードオンリーの付いた値の並びになります。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "readonly [\"絵本\", \"図鑑\"]"
+          }
+        },
+        {
+          "say": "先頭は絵本、次は図鑑と、順番も型に残ります。",
+          "part": {
+            "line": 2,
+            "text": "\"絵本\"",
+            "note": "先頭"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-shelf",
+      "kind": "code",
+      "role": "apply",
+      "title": "先頭を絵本の型で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "リテラル型を用いると、1だけが代入可能な型が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array2: readonly [1, 2, 3]"
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 先頭の棚を、絵本だけの型で受け取る",
+        "const firstShelf: \"絵本\" = SHELVES[0];",
+        "console.log(firstShelf);",
+        "// => 絵本"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["firstShelf"]
+      },
+      "beats": [
+        {
+          "say": "先頭を、絵本だけを受け取る変数に入れます。",
+          "type": [1, 2],
+          "part": {
+            "line": 2,
+            "text": "firstShelf: \"絵本\""
+          }
+        },
+        {
+          "say": "先頭の型は絵本なので、この代入は通ります。",
+          "part": {
+            "line": 2,
+            "text": "SHELVES[0]"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "表示すると、値も絵本です。",
+          "type": [3, 4],
+          "focus": [3, 4],
+          "set": {
+            "firstShelf": "絵本"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-only",
+      "kind": "code",
+      "role": "note",
+      "title": "要素には代入できない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "Cannot assign to '0' because it is a read-only property."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyはTypeScriptの型の世界だけの概念です。つまり、読み取り専用指定を受けたプロパティがチェックを受けるのはコンパイル時だけです。"
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 同じ絵本を先頭に代入する",
+        "SHELVES[0] = \"絵本\";",
+        "",
+        "// TypeScript のエラー（3 行目）",
+        "// Cannot assign to '0' because it is",
+        "// a read-only property."
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "同じ絵本を代入しても、エラーになります。",
+          "type": [1, 2, 4, 5, 6],
+          "part": {
+            "line": 2,
+            "text": "SHELVES[0]"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "0 番目は読み取り専用、というエラーです。",
+          "speech": "ゼロ番目は読み取り専用、というエラーです。",
+          "focus": [5, 6]
+        },
+        {
+          "say": "この制限は、実行前の型の検査で働きます。",
+          "part": {
+            "line": 0,
+            "text": "as const"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f6234ad40c5433210e95560efa6ca02b15e00b1fd5673a0588f672bacd6c6586"
+  }
+}

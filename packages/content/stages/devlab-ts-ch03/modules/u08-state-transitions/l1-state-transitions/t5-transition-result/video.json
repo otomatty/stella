@@ -1,0 +1,399 @@
+{
+  "schema": 2,
+  "summary": [
+    "変えられないときは、ok が false の結果を返します。",
+    "変えられたときは、ok が true で次の予約を返します。",
+    "結果を使う側は、先に ok を確かめます。"
+  ],
+  "brief": {
+    "goal": "予約の状態を確かめ、移れなければ { ok: false, message }、移れれば { ok: true, reservation } の形で結果を返せる。",
+    "stuck": "状態を変えられないときに、元の値を返すだけでは理由が呼び出し元に伝わらない。結果を受け取った側が、ok を確かめずに予約を読もうとしてしまう。",
+    "points": ["状態を変えられなければ失敗の案内を、変えられれば次の状態を、結果の型で返せます。"],
+    "leaveOut": [
+      "状態の型に名前を付けること (前の動画 8-1-4 で扱った)",
+      "不要なプロパティを取り除く写し方",
+      "例外を投げる書き方",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf-assigner",
+      "kind": "motion",
+      "role": "example",
+      "title": "受け取る棚を割り当てる",
+      "motion": "local:shelf-assigner",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "アップロード中InProgress、アップロード成功Success、アップロード失敗Failureの組み合わせです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "リテラル型には数値と論理値もあります。これらもディスクリミネータに使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "取り寄せ待ちの予約に、受け取る棚を割り当てます。"
+        },
+        {
+          "say": "予約と棚の名前を、割り当ての関数に渡します。"
+        },
+        {
+          "say": "題名を写して、受け取り可能の予約を作ります。"
+        },
+        {
+          "say": "結果は ok が true で、新しい予約を持ちます。",
+          "speech": "結果はオーケーがトゥルーで、新しい予約を持ちます。"
+        },
+        {
+          "say": "すでに受け取り可能の予約が、渡されることもあります。"
+        },
+        {
+          "say": "この予約は、受け取り可能に変えられません。"
+        },
+        {
+          "say": "結果は ok が false で、変えられない理由を持ちます。",
+          "speech": "結果はオーケーがフォールスで、変えられない理由を持ちます。"
+        }
+      ]
+    },
+    {
+      "id": "change-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "結果の型を決める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "アップロード中InProgress、アップロード成功Success、アップロード失敗Failureの組み合わせです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "リテラル型には数値と論理値もあります。これらもディスクリミネータに使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        }
+      ],
+      "code": [
+        "// 取り寄せ待ちと受け取り可能の予約の型",
+        "type WaitingReservation = { phase: \"waiting\"; bookTitle: string };",
+        "type ReadyReservation = { phase: \"ready\"; bookTitle: string; shelf: string };",
+        "type Reservation = WaitingReservation | ReadyReservation;",
+        "// 成功は予約、失敗は案内文を持つ",
+        "type ReservationChange =",
+        "  | { ok: true; reservation: Reservation }",
+        "  | { ok: false; message: string };"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "予約は、取り寄せ待ちか受け取り可能のどちらかです。",
+          "part": {
+            "line": 3,
+            "text": "Reservation",
+            "note": "予約全体"
+          }
+        },
+        {
+          "say": "変更の結果を表す型に、ReservationChange と名前を付けます。",
+          "speech": "変更の結果を表す型に、リザベーションチェンジと名前を付けます。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "ReservationChange"
+          }
+        },
+        {
+          "say": "成功の形は、ok が true で、変えたあとの予約を持ちます。",
+          "speech": "成功の形は、オーケーがトゥルーで、変えたあとの予約を持ちます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "{ ok: true; reservation: Reservation }",
+            "note": "成功"
+          }
+        },
+        {
+          "say": "失敗の形は、ok が false で、案内文の message を持ちます。",
+          "speech": "失敗の形は、オーケーがフォールスで、案内文のメッセージを持ちます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "{ ok: false; message: string }",
+            "note": "失敗"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "kind": "code",
+      "role": "syntax",
+      "title": "移れないときは失敗を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "// 取り寄せ待ちの予約だけを受け取り可能にする",
+        "function prepareReservation(",
+        "  reservation: Reservation,",
+        "  shelf: string,",
+        "): ReservationChange {",
+        "  if (reservation.phase !== \"waiting\") {",
+        "    return { ok: false, message: \"すでに受け取り可能です\" };",
+        "  }",
+        "  return { ok: true, reservation: { ...reservation, phase: \"ready\", shelf } };",
+        "}"
+      ],
+      "beats": [
+        {
+          "say": "予約と棚の名前を受け取り、変更の結果を返します。",
+          "type": [0, 1, 2, 3, 4, 9],
+          "part": {
+            "line": 4,
+            "text": "ReservationChange"
+          }
+        },
+        {
+          "say": "まず、phase が waiting でないかを確かめます。",
+          "speech": "まず、フェーズがウェイティングでないかを確かめます。",
+          "type": [5, 7],
+          "part": {
+            "line": 5,
+            "text": "reservation.phase !== \"waiting\""
+          }
+        },
+        {
+          "say": "取り寄せ待ちでなければ、ok が false の結果を返します。",
+          "speech": "取り寄せ待ちでなければ、オーケーがフォールスの結果を返します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "ok: false",
+            "note": "失敗"
+          }
+        },
+        {
+          "say": "message には、変えられない理由を書きます。",
+          "speech": "メッセージには、変えられない理由を書きます。",
+          "part": {
+            "line": 6,
+            "text": "\"すでに受け取り可能です\""
+          }
+        },
+        {
+          "say": "if のあとに来るのは、取り寄せ待ちの予約だけです。",
+          "speech": "イフのあとに来るのは、取り寄せ待ちの予約だけです。",
+          "type": [8],
+          "focus": [8]
+        },
+        {
+          "say": "題名は、スプレッドで元の予約から写します。",
+          "part": {
+            "line": 8,
+            "text": "...reservation",
+            "note": "題名を写す"
+          }
+        },
+        {
+          "say": "phase を ready にして、棚の shelf を足します。",
+          "speech": "フェーズをレディにして、棚のシェルフを足します。",
+          "part": {
+            "line": 8,
+            "text": "phase: \"ready\", shelf"
+          }
+        },
+        {
+          "say": "成功なので、ok を true にして返します。",
+          "speech": "成功なので、オーケーをトゥルーにして返します。",
+          "part": {
+            "line": 8,
+            "text": "ok: true",
+            "note": "成功"
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの予約で試す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "const seaBook: Reservation = { phase: \"waiting\", bookTitle: \"海の図鑑\" };",
+        "const starBook: Reservation = {",
+        "  phase: \"ready\",",
+        "  bookTitle: \"星の図鑑\",",
+        "  shelf: \"A-1\",",
+        "};",
+        "const done = prepareReservation(seaBook, \"C-2\");",
+        "const refused = prepareReservation(starBook, \"C-2\");",
+        "console.log(done.ok, refused.ok);",
+        "// => true false"
+      ],
+      "beats": [
+        {
+          "say": "取り寄せ待ちの海の図鑑と、受け取り可能の星の図鑑です。",
+          "type": [0, 1, 2, 3, 4, 5],
+          "focus": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "say": "どちらにも、棚の C-2 を割り当てます。",
+          "speech": "どちらにも、棚のシーツーを割り当てます。",
+          "type": [6, 7],
+          "focus": [6, 7]
+        },
+        {
+          "say": "海の図鑑は取り寄せ待ちなので、ok は true です。",
+          "speech": "海の図鑑は取り寄せ待ちなので、オーケーはトゥルーです。",
+          "part": {
+            "line": 6,
+            "text": "prepareReservation(seaBook, \"C-2\")"
+          }
+        },
+        {
+          "say": "星の図鑑はもう受け取り可能なので、ok は false です。",
+          "speech": "星の図鑑はもう受け取り可能なので、オーケーはフォールスです。",
+          "part": {
+            "line": 7,
+            "text": "prepareReservation(starBook, \"C-2\")"
+          }
+        },
+        {
+          "say": "二つの ok を表示すると、true と false が並びます。",
+          "speech": "二つのオーケーを表示すると、トゥルーとフォールスが並びます。",
+          "type": [8, 9],
+          "focus": [8, 9]
+        }
+      ]
+    },
+    {
+      "id": "check-ok",
+      "kind": "code",
+      "role": "note",
+      "title": "ok を確かめてから読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "Property 'progress' does not exist on type 'UploadStatus'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "const done = prepareReservation(seaBook, \"C-2\");",
+        "// 成功かを確かめずに、予約の題名を読む",
+        "console.log(done.reservation.bookTitle);",
+        "// エラー: Property 'reservation' does not exist on type 'ReservationChange'.",
+        "// ok を確かめてから読む",
+        "if (done.ok) {",
+        "  console.log(done.reservation.bookTitle);",
+        "}",
+        "// => \"海の図鑑\""
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "結果から、変えたあとの予約の題名を読みます。",
+          "type": [1, 2],
+          "part": {
+            "line": 2,
+            "text": "done.reservation.bookTitle"
+          }
+        },
+        {
+          "say": "成功かを確かめずに読むと、エラーになります。",
+          "type": [3],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "reservation が無い、というエラーです。",
+          "speech": "リザベーションが無い、というエラーです。",
+          "part": {
+            "line": 3,
+            "text": "Property 'reservation' does not exist"
+          }
+        },
+        {
+          "say": "失敗の結果には、reservation が無いからです。",
+          "speech": "失敗の結果には、リザベーションが無いからです。",
+          "part": {
+            "line": 3,
+            "text": "'ReservationChange'",
+            "note": "失敗もある"
+          }
+        },
+        {
+          "say": "先に、ok が true かを確かめます。",
+          "speech": "先に、オーケーがトゥルーかを確かめます。",
+          "type": [4, 5, 7],
+          "part": {
+            "line": 5,
+            "text": "done.ok"
+          }
+        },
+        {
+          "say": "if の中は成功の結果なので、予約の題名を読めます。",
+          "speech": "イフの中は成功の結果なので、予約の題名を読めます。",
+          "type": [6, 8],
+          "part": {
+            "line": 6,
+            "text": "done.reservation.bookTitle"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b436e2537aad3ebaa3f019a682a7ccece479e57d9853e5e05247d2f9173685ef"
+  }
+}

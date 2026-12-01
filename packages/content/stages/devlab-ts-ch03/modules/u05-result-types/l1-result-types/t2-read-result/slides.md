@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-conditional-operator-20261201]
 id: 5-1-2
 title: ok を確かめてから値を読む
 takeaway: "ok で成功か失敗かを確かめてから、その結果にあるプロパティを読みます。"

@@ -1,0 +1,274 @@
+{
+  "schema": 2,
+  "summary": [
+    "includes には、候補の型の値しか渡せません。",
+    "some に、候補と入力を比べる関数を渡します。",
+    "一つでも等しい候補があれば、true を返します。"
+  ],
+  "brief": {
+    "goal": "SHELVES.some((shelf) => shelf === text) と書き、string の入力が候補のどれかと等しいかを調べられる。",
+    "stuck": "as const の配列の includes に string の入力を渡すと、型エラーになる。自由な文字列が候補にあるかを調べる書き方が分からない。",
+    "points": ["some で各候補と入力を比べると、一つでも一致したときに true を返せます。"],
+    "leaveOut": [
+      "true を返したあとに text が候補の型になるかどうか",
+      "型ガード関数",
+      "typeof 型演算子と要素の型（次のレッスン）",
+      "every・find",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "includes-error",
+      "kind": "code",
+      "role": "example",
+      "title": "includes には渡せない",
+      "sources": [
+        {
+          "ref": "SRC-oida-typescript-array-includes",
+          "quote": "The element we want to search for (searchElement) needs to be of the same type as the array itself!"
+        },
+        {
+          "ref": "SRC-oida-typescript-array-includes",
+          "quote": "In our case, this would mean that action needs to be of type \"CREATE\" | \"READ\" | \"UPDATE\" | \"DELETE\"."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 入力された文字列が候補にあるか調べる",
+        "function includesLibraryShelf(text: string): boolean {",
+        "  return SHELVES.includes(text);",
+        "}",
+        "",
+        "// TypeScript のエラー（4 行目）",
+        "// Argument of type 'string' is not assignable",
+        "// to parameter of type '\"図鑑\" | \"絵本\"'."
+      ],
+      "show": [0, 1, 2, 4],
+      "beats": [
+        {
+          "say": "町の図書室で、入力された棚の名前を調べます。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "入力は、どんな文字列も入る string です。",
+          "speech": "入力は、どんな文字列も入るストリングです。",
+          "part": {
+            "line": 2,
+            "text": "text: string"
+          }
+        },
+        {
+          "say": "そのまま includes に渡すと、エラーになります。",
+          "speech": "そのままインクルーズに渡すと、エラーになります。",
+          "type": [3, 6, 7, 8],
+          "part": {
+            "line": 3,
+            "text": "includes(text)"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この includes は、絵本か図鑑の型しか受け取りません。",
+          "speech": "このインクルーズは、絵本か図鑑の型しか受け取りません。",
+          "part": {
+            "line": 8,
+            "text": "'\"図鑑\" | \"絵本\"'",
+            "note": "候補の型だけ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "札と一枚ずつ比べる",
+      "motion": "local:shelf-check",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-some",
+          "quote": "some() は Array インスタンスのメソッドで、配列内に指定された判定関数を満たす要素を見つけた場合、true を返します。そうでない場合は、false を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-some",
+          "quote": "指定された callbackFn 関数を配列の各要素に対して一度ずつ、 callbackFn が真値を返すまで呼び出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "x と y が厳密な等価性に従って等しい場合は true、そうでない場合は false です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "入力の文字列を、棚の札と一枚ずつ比べます。"
+        },
+        {
+          "say": "図鑑は、先頭の絵本とは等しくありません。"
+        },
+        {
+          "say": "次の図鑑とは等しいので、結果は true です。",
+          "speech": "次の図鑑とは等しいので、結果はトゥルーです。"
+        },
+        {
+          "say": "雑誌は、どちらの札とも等しくありません。"
+        },
+        {
+          "say": "一つも等しくないので、結果は false です。",
+          "speech": "一つも等しくないので、結果はフォールスです。"
+        }
+      ]
+    },
+    {
+      "id": "some-syntax",
+      "kind": "code",
+      "role": "syntax",
+      "title": "some に比べる関数を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-some",
+          "quote": "some() は Array インスタンスのメソッドで、配列内に指定された判定関数を満たす要素を見つけた場合、true を返します。そうでない場合は、false を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-some",
+          "quote": "配列内で処理中の現在の要素です。"
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "厳密等価演算子 (===) は、2 つのオペランドが等しいかを検査し、論理値を返します。"
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 自由な文字列が棚の候補にあるか調べる",
+        "function isLibraryShelf(text: string): boolean {",
+        "  // 候補を一つずつ入力と比べる",
+        "  return SHELVES.some((shelf) => shelf === text);",
+        "}"
+      ],
+      "show": [0, 1, 2, 5],
+      "beats": [
+        {
+          "say": "入力は、string のまま受け取ります。",
+          "speech": "入力は、ストリングのまま受け取ります。",
+          "part": {
+            "line": 2,
+            "text": "text: string"
+          }
+        },
+        {
+          "say": "配列の some に、比べる関数を渡します。",
+          "speech": "配列のサムに、比べる関数を渡します。",
+          "type": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "some"
+          }
+        },
+        {
+          "say": "some は、一つでも合う要素があれば true を返します。",
+          "speech": "サムは、一つでも合う要素があればトゥルーを返します。",
+          "term": {
+            "text": "some",
+            "note": "一つでも合えば true"
+          }
+        },
+        {
+          "say": "shelf には、候補が一つずつ入ります。",
+          "speech": "シェルフには、候補が一つずつ入ります。",
+          "part": {
+            "line": 4,
+            "text": "(shelf)",
+            "note": "候補"
+          }
+        },
+        {
+          "say": "候補と入力が等しいかを比べ、true か false を返します。",
+          "speech": "候補と入力が等しいかを比べ、トゥルーかフォールスを返します。",
+          "part": {
+            "line": 4,
+            "text": "shelf === text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-inputs",
+      "kind": "code",
+      "role": "apply",
+      "title": "図鑑と雑誌を調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-some",
+          "quote": "配列の要素のいずれかで callbackFn が真値を返した場合は、直ちに true を返します。それ以外の場合は false です。"
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "x と y が厳密な等価性に従って等しい場合は true、そうでない場合は false です。"
+        }
+      ],
+      "code": [
+        "const SHELVES = [\"絵本\", \"図鑑\"] as const;",
+        "// 自由な文字列が棚の候補にあるか調べる",
+        "function isLibraryShelf(text: string): boolean {",
+        "  // 候補を一つずつ入力と比べる",
+        "  return SHELVES.some((shelf) => shelf === text);",
+        "}",
+        "console.log(isLibraryShelf(\"図鑑\"), isLibraryShelf(\"雑誌\"));",
+        "// => true false"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "isLibraryShelf(\"図鑑\")",
+            "result": "true"
+          },
+          {
+            "call": "isLibraryShelf(\"雑誌\")",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "図鑑と雑誌を、一回ずつ渡して呼び出します。",
+          "type": [6, 7],
+          "focus": [6, 7]
+        },
+        {
+          "say": "図鑑は二つ目の候補と等しいので、true です。",
+          "speech": "図鑑は二つ目の候補と等しいので、トゥルーです。",
+          "part": {
+            "line": 6,
+            "text": "isLibraryShelf(\"図鑑\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "雑誌はどの候補とも等しくないので、false です。",
+          "speech": "雑誌はどの候補とも等しくないので、フォールスです。",
+          "part": {
+            "line": 6,
+            "text": "isLibraryShelf(\"雑誌\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3deeb2e4d504d66508693d8896f02d0c930d8b6865916068aa55e6a92bc387f7"
+  }
+}

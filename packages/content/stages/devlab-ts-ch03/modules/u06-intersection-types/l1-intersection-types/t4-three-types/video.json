@@ -1,0 +1,310 @@
+{
+  "schema": 2,
+  "summary": [
+    "三つの型も、& でつなげます。",
+    "返す値には、三つのプロパティをそろえます。",
+    "値の型も、それぞれの条件に合わせます。"
+  ],
+  "brief": {
+    "goal": "Titled & Shelved & Paged を戻り値の型にし、{ title, shelf, pages } を返せる。",
+    "stuck": "& でつなげるのは二つの型までだと思い込む。三つつないだとき、どれか一つを満たせばよいと誤解する。",
+    "points": ["Titled & Shelved & Paged は、3 つの型の条件をすべて満たす値を表します。"],
+    "leaveOut": [
+      "配列の要素に合わせた型を使う書き方（6-1-5）",
+      "合わせた型に type で名前を付ける書き方（6-1-6）",
+      "プリミティブ型どうしの交差と never",
+      "同じ名前のプロパティを持つ型どうしの交差",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "three-types",
+      "kind": "code",
+      "role": "syntax",
+      "title": "三つの型をつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型は、1や-1などの整数と0.1などの小数を含めた数値の型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        }
+      ],
+      "code": [
+        "// 題名・棚・ページ数を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "type Paged = { pages: number };",
+        "// 三つの情報から本を作る",
+        "function registerVolume(",
+        "  title: string,",
+        "  shelf: string,",
+        "  pages: number,",
+        "): Titled & Shelved & Paged {",
+        "  return { title, shelf, pages };",
+        "}",
+        "const volume = registerVolume(\"海の図鑑\", \"A-3\", 240);",
+        "console.log(volume.pages);"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "題名と棚の型に、ページ数の型を加えます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "Paged"
+          }
+        },
+        {
+          "say": "Paged は、pages を数値で持つ型です。",
+          "speech": "ページドは、ページズを数値で持つ型です。",
+          "part": {
+            "line": 3,
+            "text": "pages: number"
+          }
+        },
+        {
+          "say": "registerVolume は、題名と棚とページ数を受け取ります。",
+          "speech": "レジスターボリュームは、題名と棚とページ数を受け取ります。",
+          "type": [4, 5, 6, 7, 8],
+          "focus": [5, 6, 7, 8]
+        },
+        {
+          "say": "戻り値の型は、三つの型を & でつなぎます。",
+          "speech": "戻り値の型は、三つの型をアンパサンドでつなぎます。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "Titled & Shelved & Paged"
+          }
+        },
+        {
+          "say": "& は、三つ以上の型もつなげます。",
+          "speech": "アンパサンドは、三つ以上の型もつなげます。",
+          "part": {
+            "line": 9,
+            "text": "&",
+            "nth": 2,
+            "note": "三つめも"
+          }
+        },
+        {
+          "say": "return では、三つのプロパティをそろえて返します。",
+          "speech": "リターンでは、三つのプロパティをそろえて返します。",
+          "type": [10, 11],
+          "part": {
+            "line": 10,
+            "text": "{ title, shelf, pages }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "book-checks",
+      "kind": "motion",
+      "role": "explain",
+      "title": "三つの条件を満たす本",
+      "motion": "local:book-three-checks",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "言い換えるとオブジェクトの定義を合成させることを指します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返す本には、三つの型がそれぞれ条件を付けます。"
+        },
+        {
+          "say": "Titled は、表紙の題名を求めます。",
+          "speech": "タイトルドは、表紙の題名を求めます。"
+        },
+        {
+          "say": "Shelved は、背に貼った棚の記号を求めます。",
+          "speech": "シェルブドは、背に貼った棚の記号を求めます。"
+        },
+        {
+          "say": "Paged は、数値のページ数を求めます。",
+          "speech": "ページドは、数値のページ数を求めます。"
+        },
+        {
+          "say": "三つとも満たした本が、Titled & Shelved & Paged です。",
+          "speech": "三つとも満たした本が、タイトルド、アンパサンド、シェルブド、アンパサンド、ページドです。"
+        },
+        {
+          "say": "ページ数が欠けると、この型の本にはなりません。"
+        }
+      ]
+    },
+    {
+      "id": "register-call",
+      "kind": "code",
+      "role": "apply",
+      "title": "海の図鑑を登録する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型は、1や-1などの整数と0.1などの小数を含めた数値の型です。"
+        }
+      ],
+      "code": [
+        "// 題名・棚・ページ数を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "type Paged = { pages: number };",
+        "// 三つの情報から本を作る",
+        "function registerVolume(",
+        "  title: string,",
+        "  shelf: string,",
+        "  pages: number,",
+        "): Titled & Shelved & Paged {",
+        "  return { title, shelf, pages };",
+        "}",
+        "const volume = registerVolume(\"海の図鑑\", \"A-3\", 240);",
+        "console.log(volume.pages);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "panel": {
+        "kind": "values",
+        "items": ["title", "shelf", "pages"]
+      },
+      "beats": [
+        {
+          "say": "海の図鑑を、A-3 の棚、240 ページで登録します。",
+          "speech": "海の図鑑を、エーハイフンスリーの棚、二百四十ページで登録します。",
+          "type": [12],
+          "part": {
+            "line": 12,
+            "text": "registerVolume(\"海の図鑑\", \"A-3\", 240)"
+          }
+        },
+        {
+          "say": "volume には、title と shelf と pages がそろいます。",
+          "speech": "ボリュームには、タイトルとシェルフとページズがそろいます。",
+          "set": {
+            "title": "\"海の図鑑\"",
+            "shelf": "\"A-3\"",
+            "pages": "240"
+          }
+        },
+        {
+          "say": "pages を読むと、数値の 240 が表示されます。",
+          "speech": "ページズを読むと、数値の二百四十が表示されます。",
+          "type": [13],
+          "part": {
+            "line": 13,
+            "text": "volume.pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "string-pages",
+      "kind": "code",
+      "role": "note",
+      "title": "ページ数を文字列で書くと",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "一方JavaScriptでは、ダブルクォートでもシングルクォートでもまったく同じstring型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Type 'string' is not assignable to type 'number'."
+        }
+      ],
+      "code": [
+        "// 題名・棚・ページ数を表す型",
+        "type Titled = { title: string };",
+        "type Shelved = { shelf: string };",
+        "type Paged = { pages: number };",
+        "// ページ数を文字列で書いてしまう",
+        "const volume: Titled & Shelved & Paged = {",
+        "  title: \"海の図鑑\",",
+        "  shelf: \"A-3\",",
+        "  pages: \"240\",",
+        "};",
+        "",
+        "// TypeScript のエラー（9 行目）",
+        "// Type 'string' is not assignable",
+        "// to type 'number'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "pages に、引用符で囲んだ 240 を書きます。",
+          "speech": "ページズに、引用符で囲んだ二百四十を書きます。",
+          "type": [4, 5, 6, 7, 8, 9],
+          "part": {
+            "line": 8,
+            "text": "\"240\""
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "引用符で囲んだ値は、文字列になります。",
+          "part": {
+            "line": 8,
+            "text": "\"240\"",
+            "note": "文字列"
+          }
+        },
+        {
+          "say": "string を number には代入できない、というエラーです。",
+          "speech": "ストリングを、ナンバーには代入できない、というエラーです。",
+          "type": [11, 12, 13],
+          "focus": [12, 13]
+        },
+        {
+          "say": "Paged の条件は、pages が数値であることです。",
+          "speech": "ページドの条件は、ページズが数値であることです。",
+          "part": {
+            "line": 3,
+            "text": "pages: number"
+          }
+        },
+        {
+          "say": "プロパティがあるだけでなく、値の型も条件に合わせます。",
+          "focus": [1, 2, 3]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7caf820af545c6f4f6a41e4faa03d0f87e7b86d0a75d760c61389871ea185703"
+  }
+}

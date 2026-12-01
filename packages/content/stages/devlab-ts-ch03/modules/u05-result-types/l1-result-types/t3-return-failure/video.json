@@ -1,0 +1,293 @@
+{
+  "schema": 2,
+  "summary": [
+    "1日未満なら、失敗の値を return します。",
+    "return した時点で、関数は終わります。",
+    "呼び出し元は、受け取った結果の ok を確かめます。"
+  ],
+  "brief": {
+    "goal": "貸出日数の条件を確かめ、満たさなければ { ok: false, message: \"日数を確認してください\" } を return できる。",
+    "stuck": "条件を満たさないときは、エラーを投げるしかないと思ってしまう。失敗を戻り値として呼び出し元へ渡す書き方が分からない。",
+    "points": ["条件を満たさないときは失敗の値を return し、呼び出し元で結果を扱います。"],
+    "leaveOut": [
+      "失敗をそのまま返す書き方（次の動画 5-1-4）",
+      "try-catch の書き方",
+      "Error オブジェクトの詳しい使い方",
+      "日数が整数か、有限の数かの確認",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "loan-input",
+      "kind": "motion",
+      "role": "example",
+      "title": "0日の入力に案内を返す",
+      "motion": "local:loan-days-desk",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出日数を入力して、受付で確かめます。"
+        },
+        {
+          "say": "貸出日数は、1日以上にします。"
+        },
+        {
+          "say": "14日なら、成功の結果を返します。",
+          "speech": "十四日なら、成功の結果を返します。"
+        },
+        {
+          "say": "0日が入力されることもあります。",
+          "speech": "ゼロ日が入力されることもあります。"
+        },
+        {
+          "say": "0日なら、案内文が入った失敗の結果を返します。",
+          "speech": "ゼロ日なら、案内文が入った失敗の結果を返します。"
+        },
+        {
+          "say": "呼び出し元は、受け取った案内を画面に出せます。"
+        }
+      ]
+    },
+    {
+      "id": "return-failure",
+      "kind": "code",
+      "role": "syntax",
+      "title": "条件を満たさなければ失敗",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 入力された日数を確かめる",
+        "function checkLoanDays(days: number): LoanCheck {",
+        "  // 1日未満なら、失敗として関数を終える",
+        "  if (days < 1) {",
+        "    return { ok: false, message: \"日数を確認してください\" };",
+        "  }",
+        "  // 条件を満たした日数を、成功として返す",
+        "  return { ok: true, days };",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "日数を受け取り、LoanCheck を返す関数です。",
+          "speech": "日数を受け取り、ローンチェックを返す関数です。",
+          "type": [4, 5, 12],
+          "part": {
+            "line": 5,
+            "text": "): LoanCheck",
+            "note": "戻り値の型"
+          }
+        },
+        {
+          "say": "まず、日数が 1 より小さいかを確かめます。",
+          "speech": "まず、日数がいちより小さいかを確かめます。",
+          "type": [6, 7, 9],
+          "part": {
+            "line": 7,
+            "text": "days < 1"
+          }
+        },
+        {
+          "say": "小さければ、失敗の値を return します。",
+          "speech": "小さければ、失敗の値をリターンします。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "{ ok: false, message: \"日数を確認してください\" }"
+          }
+        },
+        {
+          "say": "return した時点で、関数は終わります。",
+          "speech": "リターンした時点で、関数は終わります。",
+          "part": {
+            "line": 8,
+            "text": "return",
+            "note": "ここで終わる"
+          }
+        },
+        {
+          "say": "条件を満たせば、成功の値を返します。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "{ ok: true, days }"
+          }
+        },
+        {
+          "say": "キーと変数の名前が同じなので、days とだけ書けます。",
+          "speech": "キーと変数の名前が同じなので、デイズとだけ書けます。",
+          "part": {
+            "line": 11,
+            "text": "days",
+            "note": "同じ名前"
+          }
+        },
+        {
+          "say": "失敗の値も、成功の値も、同じ LoanCheck の形です。",
+          "speech": "失敗の値も、成功の値も、同じローンチェックの形です。",
+          "focus": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": "caller-reads",
+      "kind": "code",
+      "role": "apply",
+      "title": "呼び出し元で結果を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-mdn-js-conditional-operator-20261201",
+          "quote": "条件に続いて疑問符 (?)、そして条件が真値であった場合に実行する式、コロン (:) が続き、条件が偽値であった場合に実行する式が最後に来ます。"
+        }
+      ],
+      "code": [
+        "// 入力された日数を確かめる",
+        "function checkLoanDays(days: number): LoanCheck {",
+        "  if (days < 1) {",
+        "    return { ok: false, message: \"日数を確認してください\" };",
+        "  }",
+        "  return { ok: true, days };",
+        "}",
+        "// 0日を確かめて、結果を受け取る",
+        "const result = checkLoanDays(0);",
+        "// 成功なら日数、失敗なら案内文を表示する",
+        "console.log(result.ok ? result.days : result.message);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "checkLoanDays(0)",
+            "result": "ok: false",
+            "note": "失敗の値"
+          },
+          {
+            "call": "result.message",
+            "result": "日数を確認してください"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "0日を渡して、結果を result で受け取ります。",
+          "speech": "ゼロ日を渡して、結果をリザルトで受け取ります。",
+          "type": [7, 8],
+          "part": {
+            "line": 8,
+            "text": "checkLoanDays(0)"
+          }
+        },
+        {
+          "say": "0 は 1 より小さいので、失敗の値が返ります。",
+          "speech": "ゼロはいちより小さいので、失敗の値が返ります。",
+          "part": {
+            "line": 3,
+            "text": "{ ok: false, message: \"日数を確認してください\" }"
+          },
+          "row": [0]
+        },
+        {
+          "say": "呼び出し元で、ok を確かめます。",
+          "speech": "呼び出し元で、オーケーを確かめます。",
+          "type": [9, 10],
+          "part": {
+            "line": 10,
+            "text": "result.ok ?"
+          }
+        },
+        {
+          "say": "失敗なので、案内文の message を表示します。",
+          "speech": "失敗なので、案内文のメッセージを表示します。",
+          "part": {
+            "line": 10,
+            "text": "result.message"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "return-or-throw",
+      "kind": "motion",
+      "role": "note",
+      "title": "return と throw",
+      "motion": "local:return-or-throw",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "return は、失敗の値を呼び出し元へ返します。",
+          "speech": "リターンは、失敗の値を呼び出し元へ返します。"
+        },
+        {
+          "say": "呼び出し元は、次の行で ok を確かめられます。",
+          "speech": "呼び出し元は、次の行でオーケーを確かめられます。"
+        },
+        {
+          "say": "throw は、例外を投げる構文です。",
+          "speech": "スローは、例外を投げる構文です。"
+        },
+        {
+          "say": "投げると、例外を扱う処理へ移ります。"
+        },
+        {
+          "say": "呼び出し元の次の行へは、そのまま戻りません。"
+        },
+        {
+          "say": "ここでは、受付の失敗を値として返します。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d0dbb931953c1cd0374107cfea40328225cfbee671dfbb5b148cb10b4a36be70"
+  }
+}

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-type-alias]
+sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
 id: 6-1-6
 title: & でつないだ型に名前を付ける
 takeaway: "type で交差した型に名前を付けると、同じ条件を引数や戻り値に使えます。"

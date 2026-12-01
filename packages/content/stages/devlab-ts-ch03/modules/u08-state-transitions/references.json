@@ -1,14 +1,18 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u08-state-transitions@6",
-  "contentHash": "e2b58cdc4fdc8e06ba09ad1e83fc96e8b0ff242d2159597522f674b53072b273",
+  "unitId": "devlab-ts-ch03/u08-state-transitions@7",
+  "contentHash": "6cea8db40dfe04db742894f9abe79cd5e5f2aa8dd30dd443b6c7935bd8a3f413",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-state-transitions/t1-transition/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "「次の状態のオブジェクトを返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -19,7 +23,8 @@
       "contentId": "l1-state-transitions/t2-carry-value/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
       ],
       "usedFor": "「前の状態の値から次の状態を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -30,7 +35,10 @@
       "contentId": "l1-state-transitions/t3-keep-common/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "「どの状態にもある値を引き継ぐ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -41,9 +49,11 @@
       "contentId": "l1-state-transitions/t4-named-states/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-values-types-variables-type-alias"
+        "SRC-typescriptbook-values-types-variables-type-alias",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-literal-types"
       ],
-      "usedFor": "「状態ごとに名前を付けてつなぐ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「状態ごとに名前を付けてつなぐ」のスライドと動画で扱う書き方の背景。型エイリアスによる命名、名前を付けた型をつなぐユニオン型、判別用のプロパティのリテラル型、代入できないリテラル型のエラーを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -52,9 +62,11 @@
       "contentId": "l1-state-transitions/t5-transition-result/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-discriminated-union",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-type-alias"
       ],
-      "usedFor": "「移れないときは失敗を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「移れないときは失敗を返す」のスライドと動画で扱う書き方の背景。成功と失敗を判別するユニオン型、早期 return による絞り込み、スプレッド構文で次の状態を作る書き方、ok を確かめる前のプロパティ参照のエラーを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -1,0 +1,324 @@
+{
+  "schema": 2,
+  "summary": [
+    "失敗なら、受け取った result をそのまま返します。",
+    "失敗の形も、戻り値の LoanCheck に含まれます。",
+    "if の先に来るのは、成功の結果だけです。"
+  ],
+  "brief": {
+    "goal": "if (!result.ok) { return result; } と書き、失敗を引き継いだあとの処理で成功時の日数を使える。",
+    "stuck": "失敗のときも処理を先へ進めてしまい、成功の形にしかない days を読めずにエラーになる。失敗の値を呼び出し元へどう渡すか分からない。",
+    "points": ["失敗を先に return すると、残りの処理では成功時の値を使えます。"],
+    "leaveOut": [
+      "&& の右側での絞り込み（次の動画 5-1-5）",
+      "二つ以上の結果を順に確かめる書き方",
+      "例外と try-catch",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "extend-desk",
+      "kind": "motion",
+      "role": "example",
+      "title": "失敗は上の出口から返す",
+      "motion": "local:loan-extend-desk",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出の結果を受け取り、日数を3日延長します。",
+          "speech": "貸出の結果を受け取り、日数を三日延長します。"
+        },
+        {
+          "say": "返却待ちの結果には、延長する日数がありません。"
+        },
+        {
+          "say": "最初に ok を確かめ、失敗かどうかを見ます。",
+          "speech": "最初にオーケーを確かめ、失敗かどうかを見ます。"
+        },
+        {
+          "say": "失敗の結果は、return でそのまま返します。",
+          "speech": "失敗の結果は、リターンでそのまま返します。"
+        },
+        {
+          "say": "成功の結果は、確認の先へ進みます。"
+        },
+        {
+          "say": "日数の 7 に 3 を足して、新しい結果を返します。",
+          "speech": "日数の七に三を足して、新しい結果を返します。"
+        },
+        {
+          "say": "失敗は先に返したので、ここには成功だけが来ます。"
+        }
+      ]
+    },
+    {
+      "id": "pass-failure",
+      "kind": "code",
+      "role": "syntax",
+      "title": "失敗を先に返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 成功した貸出だけを3日延長する",
+        "function extendCheckedLoan(result: LoanCheck): LoanCheck {",
+        "  // 失敗なら、受け取った値をそのまま返す",
+        "  if (!result.ok) {",
+        "    return result;",
+        "  }",
+        "  // 成功の場合だけ",
+        "  return { ok: true, days: result.days + 3 };",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "受け取る型も返す型も、同じ LoanCheck です。",
+          "speech": "受け取る型も返す型も、同じローンチェックです。",
+          "type": [4, 5, 12],
+          "focus": [5]
+        },
+        {
+          "say": "ok の前の感嘆符で、true と false を逆にします。",
+          "speech": "オーケーの前の感嘆符で、トゥルーとフォールスを逆にします。",
+          "type": [6, 7, 9],
+          "part": {
+            "line": 7,
+            "text": "!result.ok",
+            "note": "失敗なら"
+          }
+        },
+        {
+          "say": "失敗なら、受け取った result をそのまま返します。",
+          "speech": "失敗なら、受け取ったリザルトをそのまま返します。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "return result;"
+          }
+        },
+        {
+          "say": "失敗の形も、戻り値の LoanCheck に含まれています。",
+          "speech": "失敗の形も、戻り値のローンチェックに含まれています。",
+          "part": {
+            "line": 5,
+            "text": "): LoanCheck",
+            "note": "失敗も含む"
+          }
+        },
+        {
+          "say": "if の先に来るのは、成功の結果だけです。",
+          "speech": "イフの先に来るのは、成功の結果だけです。",
+          "type": [10, 11],
+          "part": {
+            "line": 11,
+            "text": "result.days",
+            "note": "成功の形"
+          }
+        },
+        {
+          "say": "そのため、days に 3 を足せます。",
+          "speech": "そのため、デイズに三を足せます。",
+          "part": {
+            "line": 11,
+            "text": "result.days + 3"
+          },
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの結果を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "function extendCheckedLoan(result: LoanCheck): LoanCheck {",
+        "  if (!result.ok) {",
+        "    return result;",
+        "  }",
+        "  return { ok: true, days: result.days + 3 };",
+        "}",
+        "// 成功と失敗の結果を一つずつ用意する",
+        "const allowed: LoanCheck = { ok: true, days: 7 };",
+        "const denied: LoanCheck = { ok: false, message: \"返却待ちです\" };",
+        "console.log(extendCheckedLoan(allowed));",
+        "console.log(extendCheckedLoan(denied));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "extendCheckedLoan(allowed)",
+            "result": "days: 10",
+            "note": "3日延長"
+          },
+          {
+            "call": "extendCheckedLoan(denied)",
+            "result": "ok: false",
+            "note": "denied のまま"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "成功の allowed と、失敗の denied を用意します。",
+          "speech": "成功のアラウドと、失敗のディナイドを用意します。",
+          "type": [6, 7, 8],
+          "focus": [7, 8]
+        },
+        {
+          "say": "allowed を渡すと、日数が 10 の結果を返します。",
+          "speech": "アラウドを渡すと、日数が十の結果を返します。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "extendCheckedLoan(allowed)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "denied を渡すと、同じ失敗の値をそのまま返します。",
+          "speech": "ディナイドを渡すと、同じ失敗の値をそのまま返します。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "extendCheckedLoan(denied)"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "log-only",
+      "kind": "code",
+      "role": "note",
+      "title": "表示だけでは終わらない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "次の例ではmonthのtoFixedメソッドの呼び出しは条件分岐のスコープ外でありmonth変数の型がstring | numberとなるため型エラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "この関数の最初の条件分岐の中にreturnを追記して早期リターンで関数の処理を終了させてみます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 失敗の案内を表示するだけにする",
+        "function uncheckedExtension(result: LoanCheck): LoanCheck {",
+        "  if (!result.ok) {",
+        "    console.log(result.message);",
+        "  }",
+        "  return { ok: true, days: result.days + 3 };",
+        "}",
+        "",
+        "// TypeScript のエラー（9 行目）",
+        "// Property 'days' does not exist on type 'LoanCheck'.",
+        "//   Property 'days' does not exist on type '{ ok: false; message: string; }'."
+      ],
+      "show": [0, 1, 2, 3, 4, 8, 9],
+      "beats": [
+        {
+          "say": "失敗のときに、案内を表示するだけにしてみます。",
+          "type": [5, 6, 7],
+          "part": {
+            "line": 6,
+            "text": "console.log(result.message);"
+          }
+        },
+        {
+          "say": "表示しても、関数はそこで終わりません。",
+          "focus": [5, 6, 7]
+        },
+        {
+          "say": "失敗の値のまま、次の行へ進みます。",
+          "part": {
+            "line": 8,
+            "text": "result.days"
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "そのため、days を読む行でエラーになります。",
+          "speech": "そのため、デイズを読む行でエラーになります。",
+          "type": [11, 12, 13],
+          "focus": [11, 12, 13]
+        },
+        {
+          "say": "失敗の分岐では、表示だけでなく return します。",
+          "speech": "失敗の分岐では、表示だけでなくリターンします。",
+          "dialog": {
+            "title": "失敗の分岐で返す",
+            "code": ["if (!result.ok) {", "  console.log(result.message);", "  return result;", "}"]
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "fe7f4b83fcac2a3e42a6bd7c1b8699427e57c8a1005db8f31a8ebb9397d5a45a"
+  }
+}

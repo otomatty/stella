@@ -1,0 +1,306 @@
+{
+  "schema": 2,
+  "summary": [
+    "確かめる前は、remainingDays を読めません。",
+    "返却済みなら、受け取った loan をそのまま返します。",
+    "元の remainingDays に足した値で、新しい記録を作ります。"
+  ],
+  "brief": {
+    "goal": "貸出中の remainingDays と延長日数を足して、次の remainingDays を持つオブジェクトを返せる。",
+    "stuck": "状態によって無いプロパティを、どこでなら読めるか分からない。元のオブジェクトの値を書き換えて延長しようとしてしまう。",
+    "points": ["状態を確かめたあとで元の値を読み、計算した値を持つ次の状態を作れます。"],
+    "leaveOut": [
+      "どの状態にもある値の引き継ぎ（次の動画 8-1-3）",
+      "計算の結果で別の状態に移る書き方",
+      "switch",
+      "状態の型への命名",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "unchecked-days",
+      "kind": "code",
+      "role": "example",
+      "title": "確かめずに日数を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "ユニオン型で変数の型注釈を書いた時に、片方の型でしか定義されていないメソッドやプロパティにアクセスをすると型エラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "Property 'progress' does not exist on type 'UploadStatus'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "Property 'progress' does not exist on type 'Success'."
+        }
+      ],
+      "code": [
+        "// 貸出中のときだけ残り日数を持つ",
+        "type LibraryLoan =",
+        "  | { phase: \"returned\" }",
+        "  | { phase: \"lent\"; remainingDays: number };",
+        "// 状態を確かめずに日数を読もうとする",
+        "function uncheckedDays(loan: LibraryLoan): number {",
+        "  return loan.remainingDays;",
+        "}",
+        "",
+        "// TypeScript のエラー（7 行目）",
+        "// Property 'remainingDays' does not exist",
+        "// on type 'LibraryLoan'.",
+        "// Property 'remainingDays' does not exist",
+        "// on type '{ phase: \"returned\"; }'."
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "図書室の貸出の記録を、LibraryLoan という型にします。",
+          "speech": "図書室の貸出の記録を、ライブラリーローンという型にします。",
+          "type": [1, 2, 3],
+          "part": {
+            "line": 1,
+            "text": "LibraryLoan"
+          }
+        },
+        {
+          "say": "残り日数の remainingDays は、貸出中の形だけにあります。",
+          "speech": "残り日数のリメイニングデイズは、貸出中の形だけにあります。",
+          "part": {
+            "line": 3,
+            "text": "remainingDays: number"
+          }
+        },
+        {
+          "say": "状態を確かめずに、remainingDays を読んでみます。",
+          "speech": "状態を確かめずに、リメイニングデイズを読んでみます。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 6,
+            "text": "loan.remainingDays"
+          }
+        },
+        {
+          "say": "すると、型エラーになります。",
+          "type": [9, 10, 11],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "focus": [6, 9, 10, 11]
+        },
+        {
+          "say": "返却済みの形には、remainingDays が無いからです。",
+          "speech": "返却済みの形には、リメイニングデイズが無いからです。",
+          "type": [12, 13],
+          "part": {
+            "line": 13,
+            "text": "'{ phase: \"returned\"; }'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan-slips",
+      "kind": "motion",
+      "role": "explain",
+      "title": "残り日数を足した票",
+      "motion": "local:loan-slip-extend",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出中の票には、残り5日と書いてあります。"
+        },
+        {
+          "say": "3日延ばす前に、まず票の phase を確かめます。",
+          "speech": "三日延ばす前に、まず票のフェーズを確かめます。"
+        },
+        {
+          "say": "貸出中なので、残り日数の5に3を足せます。"
+        },
+        {
+          "say": "残り8日と書いた、新しい票を作ります。"
+        },
+        {
+          "say": "返却済みの票には、残り日数がありません。"
+        },
+        {
+          "say": "このときは、受け取った票をそのまま返します。"
+        }
+      ]
+    },
+    {
+      "id": "extend-loan",
+      "kind": "code",
+      "role": "syntax",
+      "title": "確かめてから足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "この関数の最初の条件分岐の中にreturnを追記して早期リターンで関数の処理を終了させてみます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "これは制御フロー分析によりmonth変数がstring型の場合は早期リターンにより関数が終了し、monthのtoFixedメソッドが実行されるタイミングではmonth変数はnumber型のみであるとTypeScriptが判断するためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "// 貸出中のときだけ残り日数を持つ",
+        "type LibraryLoan =",
+        "  | { phase: \"returned\" }",
+        "  | { phase: \"lent\"; remainingDays: number };",
+        "// 貸出中の本だけ日数を延ばす",
+        "function extendLibraryLoan(loan: LibraryLoan, extraDays: number): LibraryLoan {",
+        "  // 日数のない状態はそのまま返す",
+        "  if (loan.phase === \"returned\") {",
+        "    return loan;",
+        "  }",
+        "  // 元の残り日数から次の値を作る",
+        "  return { phase: \"lent\", remainingDays: loan.remainingDays + extraDays };",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "extendLibraryLoan は、記録と延ばす日数を受け取ります。",
+          "speech": "エクステンドライブラリーローンは、記録と延ばす日数を受け取ります。",
+          "type": [4, 5, 12],
+          "part": {
+            "line": 5,
+            "text": "loan: LibraryLoan, extraDays: number"
+          }
+        },
+        {
+          "say": "まず、phase が returned かを比べます。",
+          "speech": "まず、フェーズがリターンドかを比べます。",
+          "type": [6, 7, 9],
+          "part": {
+            "line": 7,
+            "text": "loan.phase === \"returned\""
+          }
+        },
+        {
+          "say": "返却済みなら、受け取った loan をそのまま返します。",
+          "speech": "返却済みなら、受け取ったローンをそのまま返します。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "return loan",
+            "note": "元の値"
+          }
+        },
+        {
+          "say": "if のあとに来るのは、貸出中の記録だけです。",
+          "speech": "イフのあとに来るのは、貸出中の記録だけです。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "元の残り日数から次の値を作る"
+          }
+        },
+        {
+          "say": "元の remainingDays に、extraDays を足します。",
+          "speech": "元のリメイニングデイズに、エクストラデイズを足します。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "loan.remainingDays + extraDays",
+            "note": "足した値"
+          }
+        },
+        {
+          "say": "足した値を持つ、新しいオブジェクトを返します。",
+          "part": {
+            "line": 11,
+            "text": "{ phase: \"lent\", remainingDays: loan.remainingDays + extraDays }",
+            "note": "次の状態"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-loans",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの記録を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "この関数の最初の条件分岐の中にreturnを追記して早期リターンで関数の処理を終了させてみます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "type LibraryLoan =",
+        "  | { phase: \"returned\" }",
+        "  | { phase: \"lent\"; remainingDays: number };",
+        "function extendLibraryLoan(loan: LibraryLoan, extraDays: number): LibraryLoan {",
+        "  if (loan.phase === \"returned\") {",
+        "    return loan;",
+        "  }",
+        "  return { phase: \"lent\", remainingDays: loan.remainingDays + extraDays };",
+        "}",
+        "console.log(extendLibraryLoan({ phase: \"lent\", remainingDays: 5 }, 3));",
+        "// => { phase: \"lent\", remainingDays: 8 }",
+        "console.log(extendLibraryLoan({ phase: \"returned\" }, 3));",
+        "// => { phase: \"returned\" }"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "beats": [
+        {
+          "say": "貸出中で残り5日の記録を、3日延ばします。",
+          "speech": "貸出中で残り五日の記録を、三日延ばします。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "{ phase: \"lent\", remainingDays: 5 }"
+          }
+        },
+        {
+          "say": "残り日数が8の、新しい記録が返ります。",
+          "speech": "残り日数が八の、新しい記録が返ります。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "remainingDays: 8"
+          }
+        },
+        {
+          "say": "返却済みの記録を渡すと、そのまま返ります。",
+          "type": [11, 12],
+          "part": {
+            "line": 11,
+            "text": "{ phase: \"returned\" }"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5904b998bf64546cb77c4f2608d2686463aeda882ba7cd6783f3e29f1d2f49f2"
+  }
+}

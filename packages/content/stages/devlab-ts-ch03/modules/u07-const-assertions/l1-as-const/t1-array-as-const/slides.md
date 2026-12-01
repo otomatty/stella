@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion]
+sourceRefs: [SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-values-types-variables-object-readonly-property]
 id: 7-1-1
 title: 配列に as const を付ける
 takeaway: "配列リテラルに as const を付けると、各要素の値を保った読み取り専用のタプルになります。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptlang-handbook-object-types-20261201]
 id: 5-1-1
 title: 成功と失敗を 1 つの型で表す
 takeaway: "成功の値と失敗の理由を、ok で見分ける一つのユニオン型にまとめます。"

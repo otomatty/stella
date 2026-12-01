@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-typeof-type-operator]
+sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-tips-generates-type-from-object-key, SRC-mdn-js-property-accessors, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-literal-types]
 id: 7-2-3
 title: オブジェクトのキーから型を作る
 takeaway: "keyof typeof LOAN_DAYS でキーの型を作ると、そのキーで貸出日数を読めます。"

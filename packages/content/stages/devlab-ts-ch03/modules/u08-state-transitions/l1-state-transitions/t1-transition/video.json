@@ -1,0 +1,315 @@
+{
+  "schema": 2,
+  "summary": [
+    "まず、phase が free かを比べます。",
+    "空席なら、使用中のオブジェクトを新しく作ります。",
+    "使用中なら、受け取った seat をそのまま返します。"
+  ],
+  "brief": {
+    "goal": "閲覧席の { phase: \"free\" } | { phase: \"taken\"; memberCode: string } を確かめ、移れるときは次の状態を作り、移れないときは元の値を返せる。",
+    "stuck": "状態を変える関数で、何を返せばよいか分からない。使用中の席にも会員番号を上書きしてしまう。",
+    "points": [
+      "状態を変えられるときは新しいオブジェクトを作り、変えられないときは元の値を返します。"
+    ],
+    "leaveOut": [
+      "元の値から次の値を計算する書き方（次の動画 8-1-2）",
+      "どの状態にもある値の引き継ぎ",
+      "状態の型への命名",
+      "移れたかどうかを結果で返す書き方",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "seat-plates",
+      "kind": "motion",
+      "role": "example",
+      "title": "札を替えるか決める",
+      "motion": "local:seat-plate-swap",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室では、閲覧席に札を立てて会員に割り当てます。"
+        },
+        {
+          "say": "空席の札には、phase の free だけを書きます。",
+          "speech": "空席の札には、フェーズのフリーだけを書きます。"
+        },
+        {
+          "say": "M-21 が来たら、使用中の新しい札を作ります。",
+          "speech": "エムハイフンにじゅういちが来たら、使用中の新しい札を作ります。"
+        },
+        {
+          "say": "新しい札には、memberCode の M-21 も書きます。",
+          "speech": "新しい札には、メンバーコードのエムハイフンにじゅういちも書きます。"
+        },
+        {
+          "say": "使用中の席に M-35 が来ても、札は替えません。",
+          "speech": "使用中の席にエムハイフンさんじゅうごが来ても、札は替えません。"
+        },
+        {
+          "say": "このときは、今の札をそのまま返します。"
+        }
+      ]
+    },
+    {
+      "id": "occupy-seat",
+      "kind": "code",
+      "role": "syntax",
+      "title": "空席のときだけ作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "// 空席と使用中では持つ情報が違う",
+        "type ReadingSeat =",
+        "  | { phase: \"free\" }",
+        "  | { phase: \"taken\"; memberCode: string };",
+        "// 空席のときだけ会員を割り当てる",
+        "function occupySeat(seat: ReadingSeat, memberCode: string): ReadingSeat {",
+        "  // 空席なら次の状態を作り、使用中なら元の値を返す",
+        "  return seat.phase === \"free\" ? { phase: \"taken\", memberCode } : seat;",
+        "}"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "席の札を、ReadingSeat という型にします。",
+          "speech": "席の札を、リーディングシートという型にします。",
+          "type": [1, 2, 3],
+          "part": {
+            "line": 1,
+            "text": "ReadingSeat"
+          }
+        },
+        {
+          "say": "memberCode を持つのは、使用中の形だけです。",
+          "speech": "メンバーコードを持つのは、使用中の形だけです。",
+          "part": {
+            "line": 3,
+            "text": "memberCode: string"
+          }
+        },
+        {
+          "say": "occupySeat は、席と会員番号を受け取ります。",
+          "speech": "オキュパイシートは、席と会員番号を受け取ります。",
+          "type": [4, 5, 8],
+          "part": {
+            "line": 5,
+            "text": "seat: ReadingSeat, memberCode: string"
+          }
+        },
+        {
+          "say": "まず、phase が free かを比べます。",
+          "speech": "まず、フェーズがフリーかを比べます。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "seat.phase === \"free\""
+          }
+        },
+        {
+          "say": "空席なら、使用中のオブジェクトを新しく作ります。",
+          "part": {
+            "line": 7,
+            "text": "{ phase: \"taken\", memberCode }",
+            "note": "次の状態"
+          }
+        },
+        {
+          "say": "会員番号は、同じ名前の memberCode で入れます。",
+          "speech": "会員番号は、同じ名前のメンバーコードで入れます。",
+          "part": {
+            "line": 7,
+            "text": "memberCode",
+            "note": "名前が同じ"
+          }
+        },
+        {
+          "say": "使用中なら、受け取った seat をそのまま返します。",
+          "speech": "使用中なら、受け取ったシートをそのまま返します。",
+          "part": {
+            "line": 7,
+            "text": ": seat",
+            "note": "元の値"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-members",
+      "kind": "code",
+      "role": "apply",
+      "title": "二人の会員を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        }
+      ],
+      "code": [
+        "type ReadingSeat =",
+        "  | { phase: \"free\" }",
+        "  | { phase: \"taken\"; memberCode: string };",
+        "function occupySeat(seat: ReadingSeat, memberCode: string): ReadingSeat {",
+        "  return seat.phase === \"free\" ? { phase: \"taken\", memberCode } : seat;",
+        "}",
+        "const freeSeat: ReadingSeat = { phase: \"free\" };",
+        "const takenSeat = occupySeat(freeSeat, \"M-21\");",
+        "console.log(takenSeat);",
+        "// => { phase: \"taken\", memberCode: \"M-21\" }",
+        "console.log(occupySeat(takenSeat, \"M-35\"));",
+        "// => { phase: \"taken\", memberCode: \"M-21\" }",
+        "console.log(freeSeat.phase);",
+        "// => \"free\""
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "空席の freeSeat に、M-21 を割り当てます。",
+          "speech": "空席のフリーシートに、エムハイフンにじゅういちを割り当てます。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "occupySeat(freeSeat, \"M-21\")"
+          }
+        },
+        {
+          "say": "memberCode が M-21 の、使用中の席が返ります。",
+          "speech": "メンバーコードがエムハイフンにじゅういちの、使用中の席が返ります。",
+          "type": [8, 9],
+          "part": {
+            "line": 9,
+            "text": "memberCode: \"M-21\""
+          }
+        },
+        {
+          "say": "使用中の席に M-35 を渡すと、同じ席がそのまま返ります。",
+          "speech": "使用中の席にエムハイフンさんじゅうごを渡すと、同じ席がそのまま返ります。",
+          "type": [10, 11],
+          "part": {
+            "line": 10,
+            "text": "occupySeat(takenSeat, \"M-35\")"
+          }
+        },
+        {
+          "say": "最初の freeSeat は、free のままです。",
+          "speech": "最初のフリーシートは、フリーのままです。",
+          "type": [12, 13],
+          "part": {
+            "line": 12,
+            "text": "freeSeat.phase"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-member",
+      "kind": "code",
+      "role": "note",
+      "title": "会員番号を書き忘れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        }
+      ],
+      "code": [
+        "type ReadingSeat =",
+        "  | { phase: \"free\" }",
+        "  | { phase: \"taken\"; memberCode: string };",
+        "// 使用中なのに会員番号を持たない状態を返そうとする",
+        "function invalidSeat(): ReadingSeat {",
+        "  return { phase: \"taken\" };",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type '{ phase: \"taken\"; }' is not assignable",
+        "// to type 'ReadingSeat'.",
+        "// Property 'memberCode' is missing in type",
+        "// '{ phase: \"taken\"; }' but required in type",
+        "// '{ phase: \"taken\"; memberCode: string; }'."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "今度は、使用中の値を phase だけで返そうとします。",
+          "speech": "今度は、使用中の値をフェーズだけで返そうとします。",
+          "type": [3, 4, 5, 6],
+          "part": {
+            "line": 5,
+            "text": "{ phase: \"taken\" }"
+          }
+        },
+        {
+          "say": "返す値のところで、エラーになります。",
+          "type": [8, 9, 10],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 8, 9, 10]
+        },
+        {
+          "say": "taken の形に必要な memberCode が無い、というエラーです。",
+          "speech": "テイクンの形に必要なメンバーコードが無い、というエラーです。",
+          "type": [11, 12, 13],
+          "part": {
+            "line": 11,
+            "text": "'memberCode'"
+          }
+        },
+        {
+          "say": "phase と、その状態に必要な値をそろえて返します。",
+          "speech": "フェーズと、その状態に必要な値をそろえて返します。",
+          "part": {
+            "line": 2,
+            "text": "{ phase: \"taken\"; memberCode: string }"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "26d429bf3bfdf5ff3368653e3616d6ade242396bebb49ba8c6c90521660647c8"
+  }
+}

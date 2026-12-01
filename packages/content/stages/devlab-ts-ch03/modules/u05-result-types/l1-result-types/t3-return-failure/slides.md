@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-exception, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-object-shorthand-property-names, SRC-mdn-js-conditional-operator-20261201, SRC-mdn-js-throw-20261201]
 id: 5-1-3
 title: 例外を投げずに失敗を返す
 takeaway: "条件を満たさないときは失敗の値を return し、呼び出し元で結果を扱います。"

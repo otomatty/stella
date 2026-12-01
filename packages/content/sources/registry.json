@@ -7721,6 +7721,176 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-object-types-20261201",
+      "title": "TypeScript Handbook: Object Types",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "section": "Excess Property Checks",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-conditional-operator-20261201",
+      "title": "条件 (三項) 演算子",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+      "section": "条件 (三項) 演算子の説明 / 構文",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-throw-20261201",
+      "title": "throw",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/throw",
+      "section": "throw の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-oida-typescript-array-includes",
+      "title": "TypeScript: Array.includes on narrow types",
+      "publisher": "oida.dev (Stefan Baumgartner)",
+      "url": "https://oida.dev/typescript-array-includes/",
+      "section": "TypeScript: Array.includes on narrow types",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-reverse",
+      "title": "Array.prototype.reverse()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse",
+      "section": "Array.prototype.reverse() の説明 / 返値",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-push",
+      "title": "Array.prototype.push()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "section": "Array.prototype.push() の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-typeof-types-20261201",
+      "title": "TypeScript Handbook: Typeof Type Operator",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      "section": "The typeof type operator",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tips-generates-type-of-element-from-array",
+      "title": "サバイバルTypeScript: 配列から全要素の型を生成する",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/tips/generates-type-of-element-from-array",
+      "section": "/tips/generates-type-of-element-from-array",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-tips-generates-type-from-object-key",
+      "title": "サバイバルTypeScript: オブジェクトからキーの型を生成する",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/tips/generates-type-from-object-key",
+      "section": "/tips/generates-type-from-object-key",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-property-accessors",
+      "title": "プロパティアクセサー",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
+      "section": "ブラケット記法",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

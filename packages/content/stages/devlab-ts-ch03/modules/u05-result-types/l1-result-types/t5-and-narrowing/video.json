@@ -1,0 +1,313 @@
+{
+  "schema": 2,
+  "summary": [
+    "左側で、まず ok が true かを確かめます。",
+    "右側は、左側が true のときだけ評価されます。",
+    "右側の result は、成功の形です。"
+  ],
+  "brief": {
+    "goal": "result.ok && result.days < minDays の右側では、result が成功の型に絞られていることを説明できる。",
+    "stuck": "ok の確認と日数の比較を 1 つの式に書くと、どちらの順でもよいと思ってしまう。右側でだけ days を読める理由が分からない。",
+    "points": ["&& の右側は左側が真のときだけ評価されるので、ok の確認後に成功時の値を読めます。"],
+    "leaveOut": ["|| での絞り込み", "&& が真偽値以外を返す場合", "演算子の優先順位", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "and-gauge",
+      "kind": "motion",
+      "role": "example",
+      "title": "左が true なら右を測る",
+      "motion": "local:loan-days-gauge",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Evaluated only if x is truthy."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "読書会のために、10日以上の貸出が必要です。",
+          "speech": "読書会のために、十日以上の貸出が必要です。"
+        },
+        {
+          "say": "左側で、まず ok が true かを確かめます。",
+          "speech": "左側で、まずオーケーがトゥルーかを確かめます。"
+        },
+        {
+          "say": "true なので、右側の比較へ進みます。",
+          "speech": "トゥルーなので、右側の比較へ進みます。"
+        },
+        {
+          "say": "7日は10日より短いので、結果は true です。",
+          "speech": "七日は十日より短いので、結果はトゥルーです。"
+        },
+        {
+          "say": "失敗の結果では、左側が false になります。",
+          "speech": "失敗の結果では、左側がフォールスになります。"
+        },
+        {
+          "say": "左側が false なら、右側は評価しません。",
+          "speech": "左側がフォールスなら、右側は評価しません。"
+        },
+        {
+          "say": "そのまま false を返すので、days は読みません。",
+          "speech": "そのままフォールスを返すので、デイズは読みません。"
+        },
+        {
+          "say": "右側に来るのは、ok が true の結果だけです。",
+          "speech": "右側に来るのは、オーケーがトゥルーの結果だけです。"
+        }
+      ]
+    },
+    {
+      "id": "and-check",
+      "kind": "code",
+      "role": "syntax",
+      "title": "ok の右で日数を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Evaluated only if x is truthy."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "// 成功は貸出日数、失敗は案内文を持つ",
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 貸出日数が、必要な日数に足りないかを調べる",
+        "function needsLongerLoan(result: LoanCheck, minDays: number): boolean {",
+        "  // 左が true のときだけ、右で日数を比べる",
+        "  return result.ok && result.days < minDays;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "結果と、必要な日数の minDays を受け取ります。",
+          "speech": "結果と、必要な日数のミンデイズを受け取ります。",
+          "type": [4, 5, 8],
+          "part": {
+            "line": 5,
+            "text": "minDays: number"
+          }
+        },
+        {
+          "say": "かつを表す記号で、二つの条件をつなぎます。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "&&",
+            "note": "かつ"
+          }
+        },
+        {
+          "say": "左側で、ok が true かを確かめます。",
+          "speech": "左側で、オーケーがトゥルーかを確かめます。",
+          "part": {
+            "line": 7,
+            "text": "result.ok"
+          }
+        },
+        {
+          "say": "右側は、左側が true のときだけ評価されます。",
+          "speech": "右側は、左側がトゥルーのときだけ評価されます。",
+          "part": {
+            "line": 7,
+            "text": "result.days < minDays",
+            "note": "左が真のとき"
+          }
+        },
+        {
+          "say": "そのため、右側の result は成功の形です。",
+          "speech": "そのため、右側のリザルトは成功の形です。",
+          "part": {
+            "line": 7,
+            "text": "result.days",
+            "note": "成功の形"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの結果を調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Evaluated only if x is truthy."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "function needsLongerLoan(result: LoanCheck, minDays: number): boolean {",
+        "  return result.ok && result.days < minDays;",
+        "}",
+        "// 成功と失敗の結果を一つずつ用意する",
+        "const allowed: LoanCheck = { ok: true, days: 7 };",
+        "const denied: LoanCheck = { ok: false, message: \"返却待ちです\" };",
+        "console.log(needsLongerLoan(allowed, 10));",
+        "console.log(needsLongerLoan(denied, 10));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "needsLongerLoan(allowed, 10)",
+            "result": "true",
+            "note": "7 は 10 未満"
+          },
+          {
+            "call": "needsLongerLoan(denied, 10)",
+            "result": "false",
+            "note": "右側は読まない"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "成功の allowed と、失敗の denied を用意します。",
+          "speech": "成功のアラウドと、失敗のディナイドを用意します。",
+          "type": [3, 4, 5],
+          "focus": [4, 5]
+        },
+        {
+          "say": "allowed では、7 が 10 より小さいので true です。",
+          "speech": "アラウドでは、七が十より小さいのでトゥルーです。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "needsLongerLoan(allowed, 10)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "denied では、左側が false なので false を返します。",
+          "speech": "ディナイドでは、左側がフォールスなのでフォールスを返します。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "needsLongerLoan(denied, 10)"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "wrong-order",
+      "kind": "code",
+      "role": "note",
+      "title": "左右を入れ替えると",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptはifやforループなどの制御フローを分析することで、コードが実行されるタイミングでの型の可能性を判断しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "ユニオン型で変数の型注釈を書いた時に、片方の型でしか定義されていないメソッドやプロパティにアクセスをすると型エラーが発生します。"
+        }
+      ],
+      "code": [
+        "type LoanCheck =",
+        "  | { ok: true; days: number }",
+        "  | { ok: false; message: string };",
+        "// 日数を先に比べてから、ok を確かめる",
+        "function wrongLoanOrder(result: LoanCheck, minDays: number): boolean {",
+        "  return result.days < minDays && result.ok;",
+        "}",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Property 'days' does not exist on type 'LoanCheck'.",
+        "//   Property 'days' does not exist on type '{ ok: false; message: string; }'."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "左右を入れ替えて、先に日数を比べてみます。",
+          "type": [3, 4, 5, 6],
+          "part": {
+            "line": 5,
+            "text": "result.days < minDays"
+          }
+        },
+        {
+          "say": "左側の時点では、失敗の形も残っています。",
+          "part": {
+            "line": 5,
+            "text": "result.days"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "そのため、days を読むところでエラーになります。",
+          "speech": "そのため、デイズを読むところでエラーになります。",
+          "type": [8, 9, 10],
+          "focus": [8, 9, 10]
+        },
+        {
+          "say": "右側で ok を確かめても、左側には効きません。",
+          "speech": "右側でオーケーを確かめても、左側には効きません。",
+          "part": {
+            "line": 5,
+            "text": "result.ok"
+          }
+        },
+        {
+          "say": "ok の確認を左に、日数の比較を右に置きます。",
+          "speech": "オーケーの確認を左に、日数の比較を右に置きます。",
+          "part": {
+            "line": 5,
+            "text": "&&",
+            "note": "左右を逆に"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "80bc200506c0ccbc8a8052bc1a8967230787f854c51067b50c80eb842da6cecb"
+  }
+}

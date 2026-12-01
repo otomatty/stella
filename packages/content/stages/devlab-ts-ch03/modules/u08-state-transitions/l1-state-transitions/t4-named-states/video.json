@@ -1,0 +1,334 @@
+{
+  "schema": 2,
+  "summary": [
+    "状態ごとの形に、型の名前を付けます。",
+    "二つの名前を縦棒でつなぎ、Reservation にします。",
+    "phase には、決まったリテラル型の値だけが入ります。"
+  ],
+  "brief": {
+    "goal": "type Reservation = WaitingReservation | ReadyReservation; と書き、名前を付けた状態の型を 1 つのユニオンにできる。",
+    "stuck": "状態ごとに持つ情報が違うと、一つの型に全部を書き込もうとしてしまう。名前を付けた型どうしも | でつなげることに気づかない。",
+    "points": ["状態ごとの型に名前を付け、| でつなぐと、状態全体を表す型になります。"],
+    "leaveOut": [
+      "状態を変える関数と、変えられないときの結果 (次の動画 8-1-5)",
+      "switch による分岐",
+      "interface との違い",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "named-slips",
+      "kind": "motion",
+      "role": "example",
+      "title": "予約票に名前を付ける",
+      "motion": "local:named-slips",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータさえ有れば、各オブジェクトの型は固有のプロパティを持ってもよい"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "type UploadStatus = InProgress | Success | Failure;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の予約には、取り寄せ待ちと受け取り可能があります。"
+        },
+        {
+          "say": "どちらの予約にも、題名の bookTitle があります。",
+          "speech": "どちらの予約にも、題名のブックタイトルがあります。"
+        },
+        {
+          "say": "受け取る棚の shelf は、受け取り可能の予約だけが持ちます。",
+          "speech": "受け取る棚のシェルフは、受け取り可能の予約だけが持ちます。"
+        },
+        {
+          "say": "取り寄せ待ちの形に、WaitingReservation と名前を付けます。",
+          "speech": "取り寄せ待ちの形に、ウェイティングリザベーションと名前を付けます。"
+        },
+        {
+          "say": "受け取り可能の形には、ReadyReservation と名前を付けます。",
+          "speech": "受け取り可能の形には、レディリザベーションと名前を付けます。"
+        },
+        {
+          "say": "二つの名前は、縦棒でつなげます。"
+        },
+        {
+          "say": "つないだ型に、Reservation と名前を付けます。",
+          "speech": "つないだ型に、リザベーションと名前を付けます。"
+        }
+      ]
+    },
+    {
+      "id": "named-types",
+      "kind": "code",
+      "role": "syntax",
+      "title": "状態の型に名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。次の例は、string | number型にStringOrNumberという型名を名付けたものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "code": [
+        "// 取り寄せを待っている予約の型",
+        "type WaitingReservation = { phase: \"waiting\"; bookTitle: string };",
+        "// 棚から受け取れる予約の型",
+        "type ReadyReservation = { phase: \"ready\"; bookTitle: string; shelf: string };",
+        "// 予約はどちらかの状態を取る",
+        "type Reservation = WaitingReservation | ReadyReservation;"
+      ],
+      "beats": [
+        {
+          "say": "取り寄せ待ちの形を、WaitingReservation という型にします。",
+          "speech": "取り寄せ待ちの形を、ウェイティングリザベーションという型にします。",
+          "type": [0, 1],
+          "part": {
+            "line": 1,
+            "text": "WaitingReservation"
+          }
+        },
+        {
+          "say": "phase には、waiting だけを入れられます。",
+          "speech": "フェーズには、ウェイティングだけを入れられます。",
+          "part": {
+            "line": 1,
+            "text": "phase: \"waiting\"",
+            "note": "リテラル型"
+          }
+        },
+        {
+          "say": "受け取り可能の形は、ReadyReservation です。",
+          "speech": "受け取り可能の形は、レディリザベーションです。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "ReadyReservation"
+          }
+        },
+        {
+          "say": "こちらには、受け取る棚の shelf も書きます。",
+          "speech": "こちらには、受け取る棚のシェルフも書きます。",
+          "part": {
+            "line": 3,
+            "text": "shelf: string"
+          }
+        },
+        {
+          "say": "二つの名前を、縦棒でつなぎます。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "WaitingReservation | ReadyReservation"
+          }
+        },
+        {
+          "say": "つないだ型の名前は、Reservation です。",
+          "speech": "つないだ型の名前は、リザベーションです。",
+          "part": {
+            "line": 5,
+            "text": "Reservation",
+            "note": "予約全体"
+          }
+        },
+        {
+          "say": "Reservation は、どちらかの状態を表すユニオン型です。",
+          "speech": "リザベーションは、どちらかの状態を表すユニオン型です。",
+          "focus": [1, 3, 5]
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "kind": "code",
+      "role": "apply",
+      "title": "状態全体の型で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "判別可能なユニオン型は、ディスクリミネータを分岐すると型が絞り込まれます。"
+        }
+      ],
+      "code": [
+        "// 状態全体の型で予約を受け取る",
+        "function reservationNotice(reservation: Reservation): string {",
+        "  return reservation.phase === \"ready\" ? reservation.shelf : \"取り寄せ待ち\";",
+        "}",
+        "const waiting: Reservation = { phase: \"waiting\", bookTitle: \"海の図鑑\" };",
+        "const ready: Reservation = {",
+        "  phase: \"ready\",",
+        "  bookTitle: \"海の図鑑\",",
+        "  shelf: \"C-2\",",
+        "};",
+        "console.log(reservationNotice(waiting));",
+        "// => \"取り寄せ待ち\"",
+        "console.log(reservationNotice(ready));",
+        "// => \"C-2\""
+      ],
+      "beats": [
+        {
+          "say": "引数の型には、予約全体の Reservation を書きます。",
+          "speech": "引数の型には、予約全体のリザベーションを書きます。",
+          "type": [0, 1, 3],
+          "part": {
+            "line": 1,
+            "text": "reservation: Reservation"
+          }
+        },
+        {
+          "say": "phase が ready と等しいかを比べます。",
+          "speech": "フェーズがレディと等しいかを比べます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "reservation.phase === \"ready\""
+          }
+        },
+        {
+          "say": "等しければ受け取り可能の形なので、shelf を読めます。",
+          "speech": "等しければ受け取り可能の形なので、シェルフを読めます。",
+          "part": {
+            "line": 2,
+            "text": "reservation.shelf",
+            "note": "棚"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "そうでなければ、取り寄せ待ちと返します。",
+          "part": {
+            "line": 2,
+            "text": "\"取り寄せ待ち\""
+          }
+        },
+        {
+          "say": "二つの状態の予約を、同じ関数に渡します。",
+          "type": [4, 5, 6, 7, 8, 9, 10, 12],
+          "focus": [4, 5, 6, 7, 8, 9, 10, 12]
+        },
+        {
+          "say": "取り寄せ待ちの予約からは、取り寄せ待ちが返ります。",
+          "part": {
+            "line": 10,
+            "text": "reservationNotice(waiting)"
+          },
+          "type": [11]
+        },
+        {
+          "say": "受け取り可能の予約からは、棚の C-2 が返ります。",
+          "speech": "受け取り可能の予約からは、棚のシーツーが返ります。",
+          "part": {
+            "line": 12,
+            "text": "reservationNotice(ready)"
+          },
+          "type": [13]
+        }
+      ]
+    },
+    {
+      "id": "wrong-phase",
+      "kind": "code",
+      "role": "note",
+      "title": "決まった phase を守る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。そのような型をリテラル型と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "ディスクリミネータの型はリテラル型などであること"
+        }
+      ],
+      "code": [
+        "// 棚から受け取れる予約の型",
+        "type ReadyReservation = { phase: \"ready\"; bookTitle: string; shelf: string };",
+        "// 受け取り可能の型で、予約を作る",
+        "const seaBook: ReadyReservation = {",
+        "  phase: \"waiting\",",
+        "  bookTitle: \"海の図鑑\",",
+        "  shelf: \"C-2\",",
+        "};",
+        "// エラー: Type '\"waiting\"' is not assignable to type '\"ready\"'."
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "受け取り可能の型で、海の図鑑の予約を作ります。",
+          "type": [2, 3, 4, 5, 6, 7],
+          "part": {
+            "line": 3,
+            "text": "ReadyReservation"
+          }
+        },
+        {
+          "say": "phase に、waiting を入れてみます。",
+          "speech": "フェーズに、ウェイティングを入れてみます。",
+          "part": {
+            "line": 4,
+            "text": "\"waiting\""
+          }
+        },
+        {
+          "say": "すると、エラーになります。",
+          "type": [8],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "waiting は ready の型に入らない、というエラーです。",
+          "speech": "ウェイティングはレディの型に入らない、というエラーです。",
+          "part": {
+            "line": 8,
+            "text": "Type '\"waiting\"' is not assignable to type '\"ready\"'"
+          }
+        },
+        {
+          "say": "この型の phase には、ready だけが入ります。",
+          "speech": "この型のフェーズには、レディだけが入ります。",
+          "part": {
+            "line": 1,
+            "text": "phase: \"ready\"",
+            "note": "リテラル型"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "8f6dfef6aa922d692bbb35efe7241b743b97e459b23635985ad9e9bc7660551e"
+  }
+}

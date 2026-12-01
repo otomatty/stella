@@ -1,21 +1,32 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@7",
-  "contentHash": "1ae82fe494811b6484d8778b07a415779371f5c11c6a023d1a96566f2dbfaa1c",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@8",
+  "contentHash": "28ee9e382bc8d42c33c0b0d2d1ee7426f2923e9d936779aea92070a8e1370c61",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-as-const/t1-array-as-const/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-const-assertion"],
-      "usedFor": "「配列に as const を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-object-readonly-property"
+      ],
+      "usedFor": "「配列に as const を付ける」のスライドと動画で扱う書き方の背景。配列リテラルの型、as const による読み取り専用のタプルとリテラル型、読み取り専用の要素への代入エラーを確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-as-const/t2-object-as-const/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-const-assertion"],
-      "usedFor": "「オブジェクトに as const を付ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-object-readonly-vs-const",
+        "SRC-typescriptbook-values-types-variables-type-inference",
+        "SRC-typescriptbook-values-types-variables-literal-types"
+      ],
+      "usedFor": "「オブジェクトに as const を付ける」のスライドと動画で扱う書き方の背景。const とプロパティへの代入、数値の型推論、as const による読み取り専用のプロパティと数値のリテラル型を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -24,9 +35,11 @@
       "contentId": "l1-as-const/t3-some/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-array-some",
-        "SRC-typescriptbook-values-types-variables-const-assertion"
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-oida-typescript-array-includes",
+        "SRC-mdn-js-strict-equality"
       ],
-      "usedFor": "「as const の配列に文字列があるかを調べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「as const の配列に文字列があるかを調べる」のスライドと動画で扱う書き方の背景。as const の配列の includes が受け取る型、some の返値、厳密等価演算子の結果を確認。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -35,7 +48,10 @@
       "contentId": "l2-types-from-values/t1-typeof-type/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-typeof-type-operator",
-        "SRC-typescriptbook-values-types-variables-const-assertion"
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptlang-handbook-typeof-types-20261201",
+        "SRC-mdn-js-typeof",
+        "SRC-typescriptbook-values-types-variables-type-alias"
       ],
       "usedFor": "「定数の型を型の位置で参照する」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -47,7 +63,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-indexed-access-types",
         "SRC-typescriptbook-type-reuse-typeof-type-operator",
-        "SRC-typescriptbook-values-types-variables-const-assertion"
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-tips-generates-type-of-element-from-array",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-values-types-variables-literal-types"
       ],
       "usedFor": "「配列の要素から型を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -58,7 +78,12 @@
       "contentId": "l2-types-from-values/t3-keyof/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
-        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-tips-generates-type-from-object-key",
+        "SRC-mdn-js-property-accessors",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-literal-types"
       ],
       "usedFor": "「オブジェクトのキーから型を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -70,7 +95,13 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-values-types-variables-const-assertion",
-        "SRC-typescriptbook-type-reuse-indexed-access-types"
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-mdn-js-array-reverse",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-functions-function-parameters"
       ],
       "usedFor": "「書き換えられる配列にして返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",
@@ -82,7 +113,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-const-assertion",
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
-        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "「戻り値の型を書かずにリテラル型を返す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
       "authorship": "original",

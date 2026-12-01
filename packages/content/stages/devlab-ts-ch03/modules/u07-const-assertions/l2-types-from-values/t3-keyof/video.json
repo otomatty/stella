@@ -1,0 +1,322 @@
+{
+  "schema": 2,
+  "summary": [
+    "keyof で、キーの名前を候補にした型を作ります。",
+    "keyof typeof LOAN_DAYS は、short か long です。",
+    "その型の kind で、日数の表を読めます。"
+  ],
+  "brief": {
+    "goal": "keyof typeof LOAN_DAYS でキーの型を作り、その型の引数 kind で LOAN_DAYS[kind] を読める。",
+    "stuck": "貸出区分の候補を \"short\" | \"long\" と手で並べると、日数の表を変えたときに型も直す必要がある。表のキーから型を作る書き方が分からない。",
+    "points": ["keyof typeof LOAN_DAYS でキーの型を作ると、そのキーで貸出日数を読めます。"],
+    "leaveOut": [
+      "インデックス型や Mapped Types への keyof",
+      "keyof で取り出したキーを使う繰り返し",
+      "値の型 7 | 14 を取り出す書き方",
+      "戻り値の型を書かないときの推論",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hand-written-keys",
+      "kind": "code",
+      "role": "example",
+      "title": "区分を手で並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "オブジェクトの型とは別にプロパティ名のユニオン型を定義していると、オブジェクトの型のプロパティを変更したときに、そのユニオン型のほうも修正が必要になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// 区分の候補を、手で並べて書く",
+        "type LoanKind = \"short\" | \"long\";"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "町の図書室で、貸出区分ごとの日数を決めています。",
+          "part": {
+            "line": 1,
+            "text": "{ short: 7, long: 14 }"
+          }
+        },
+        {
+          "say": "short と long が、区分を表すキーです。",
+          "speech": "ショートとロングが、区分を表すキーです。",
+          "part": {
+            "line": 1,
+            "text": "short",
+            "note": "キー"
+          }
+        },
+        {
+          "say": "受け取れる区分を、手で並べた型にしました。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "\"short\" | \"long\""
+          }
+        },
+        {
+          "say": "これでは、表の区分を変えるたびに型も直す必要があります。",
+          "focus": [1, 3]
+        }
+      ]
+    },
+    {
+      "id": "key-tags",
+      "kind": "motion",
+      "role": "explain",
+      "title": "キーの名札を外す",
+      "motion": "local:loan-keys",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+          "quote": "keyofはオブジェクトの型に使うとそのオブジェクトのキーをユニオン型にして返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "日数の表には、short と long の行があります。",
+          "speech": "日数の表には、ショートとロングの行があります。"
+        },
+        {
+          "say": "keyof は、表の型からキーの名前を取り出します。",
+          "speech": "キーオブは、表の型からキーの名前を取り出します。"
+        },
+        {
+          "say": "取り出した名前は、どちらか一方を表す型になります。"
+        },
+        {
+          "say": "この型に、LoanKind という名前を付けます。",
+          "speech": "この型に、ローンカインドという名前を付けます。"
+        },
+        {
+          "say": "long の札で表を引くと、14 日を読めます。",
+          "speech": "ロングの札で表を引くと、十四日を読めます。"
+        }
+      ]
+    },
+    {
+      "id": "keyof-typeof",
+      "kind": "code",
+      "role": "syntax",
+      "title": "キーの型を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+          "quote": "動作しません。なぜならkeyofは値ではなく (オブジェクトの) 型に対して使用できるからです。一方typeofは値から型を生成するのでこの順番で使用する必要があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// キーの候補を貸出区分の型にする",
+        "type LoanKind = keyof typeof LOAN_DAYS;",
+        "// LoanKind は \"short\" か \"long\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "まず typeof で、定数の型を参照します。",
+          "speech": "まずタイプオブで、定数の型を参照します。",
+          "type": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "typeof LOAN_DAYS"
+          }
+        },
+        {
+          "say": "その前に keyof を書くと、キーの型になります。",
+          "speech": "その前にキーオブを書くと、キーの型になります。",
+          "part": {
+            "line": 3,
+            "text": "keyof",
+            "note": "キーの型"
+          }
+        },
+        {
+          "say": "keyof は、オブジェクトの型からキーの名前を返す型演算子です。",
+          "speech": "キーオブは、オブジェクトの型からキーの名前を返す型演算子です。",
+          "term": {
+            "text": "keyof",
+            "note": "キーの名前の型を返す"
+          }
+        },
+        {
+          "say": "keyof は型に使うので、先に typeof で型にします。",
+          "speech": "キーオブは型に使うので、先にタイプオブで型にします。",
+          "part": {
+            "line": 3,
+            "text": "keyof typeof"
+          }
+        },
+        {
+          "say": "LoanKind は、short か long です。",
+          "speech": "ローンカインドは、ショートかロングです。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "\"short\" か \"long\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan-duration",
+      "kind": "code",
+      "role": "apply",
+      "title": "区分のキーで日数を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// キーの候補を貸出区分の型にする",
+        "type LoanKind = keyof typeof LOAN_DAYS;",
+        "// 存在するキーで日数を読む",
+        "function loanDuration(kind: LoanKind): number {",
+        "  return LOAN_DAYS[kind];",
+        "}",
+        "console.log(loanDuration(\"long\"));",
+        "// => 14"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "loanDuration(\"long\")",
+            "result": "14"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "引数 kind の型を、LoanKind にします。",
+          "speech": "引数カインドの型を、ローンカインドにします。",
+          "type": [4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "kind: LoanKind"
+          }
+        },
+        {
+          "say": "kind を角かっこに書いて、日数を読みます。",
+          "speech": "カインドを角かっこに書いて、日数を読みます。",
+          "part": {
+            "line": 6,
+            "text": "LOAN_DAYS[kind]"
+          }
+        },
+        {
+          "say": "long を渡すと、14 を返します。",
+          "speech": "ロングを渡すと、十四を返します。",
+          "type": [8, 9],
+          "part": {
+            "line": 8,
+            "text": "\"long\""
+          },
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "unknown-kind",
+      "kind": "code",
+      "role": "note",
+      "title": "表にない区分を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "code": [
+        "// 貸出区分ごとの日数を定義する",
+        "const LOAN_DAYS = { short: 7, long: 14 } as const;",
+        "// キーから型を作る",
+        "type LoanKind = keyof typeof LOAN_DAYS;",
+        "// 存在しないキーを選ぶ",
+        "const selectedKind: LoanKind = \"extended\";",
+        "",
+        "// TypeScript のエラー（6 行目）",
+        "// Type '\"extended\"' is not assignable to type '\"long\" | \"short\"'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "表にない extended を選ぶと、エラーになります。",
+          "speech": "表にないエクステンデッドを選ぶと、エラーになります。",
+          "type": [4, 5, 7, 8],
+          "part": {
+            "line": 5,
+            "text": "\"extended\""
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "候補は long か short だけ、というエラーです。",
+          "speech": "候補はロングかショートだけ、というエラーです。",
+          "part": {
+            "line": 8,
+            "text": "'\"long\" | \"short\"'"
+          }
+        },
+        {
+          "say": "LoanKind の候補は、日数ではなくキーの名前です。",
+          "speech": "ローンカインドの候補は、日数ではなくキーの名前です。",
+          "part": {
+            "line": 1,
+            "text": "short: 7, long: 14"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "fe78d318453516e60cefbd28a72f82668da5082c3772d2e2f69cca8d71c6a212"
+  }
+}
