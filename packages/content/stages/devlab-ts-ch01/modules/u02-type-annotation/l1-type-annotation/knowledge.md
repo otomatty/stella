@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. `shippingLabel(city: string, days: number): string` に合う呼び出しはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-param-types -->
 
 - A. `shippingLabel("京都", 2)`
 - B. `shippingLabel(2, "京都")`
@@ -21,7 +21,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 </details>
 
 ### Q2. `"ORD-451".charAt(0)` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t5-first-char -->
 
 - A. `"O"`
 - B. `"R"`
@@ -35,7 +35,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 </details>
 
 ### Q3. `"abc".length()` は文字数を返す正しい書き方です。
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t7-length -->
 
 - A. 正しい
 - B. 誤り
@@ -48,7 +48,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 </details>
 
 ### Q4. 次の結果のうち、正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t4-repeat, t8-upper-case -->
 
 - A. `"◎".repeat(2)` は `"◎◎"`
 - B. `"ab-7".toUpperCase()` は `"AB-7"`
@@ -63,7 +63,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 </details>
 
 ### Q5. `function hasStock(stock: number): boolean` の最後の `boolean` は何を表しますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-return-type -->
 
 - A. 引数の名前
 - B. 戻り値の型
@@ -77,7 +77,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 </details>
 
 ### Q6. 文字の位置を表す番号を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t5-first-char -->
 
 - A. 添字
 - B. 文字数

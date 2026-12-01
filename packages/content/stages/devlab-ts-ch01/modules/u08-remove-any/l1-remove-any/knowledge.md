@@ -6,7 +6,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 引数が any のとき、存在しないメソッドの名前を型の確認で必ず見つけられますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-replace-any -->
 
 - A. はい、必ず見つかる
 - B. いいえ、見落とすことがある
@@ -20,7 +20,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q2. 文字列のプロパティ length について正しい説明はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-replace-any -->
 
 - A. 値を入れて文字数を変えられる
 - B. 合計を表す
@@ -34,7 +34,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q3. `Number("28") + 4` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-to-number -->
 
 - A. 数値の `32`
 - B. 文字列の `"284"`
@@ -48,7 +48,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q4. `"28" + 4` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-to-number -->
 
 - A. 数値の `32`
 - B. 文字列の `"284"`
@@ -62,7 +62,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q5. 数値の記録を順番に並べた配列の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-number-array -->
 
 - A. `number`
 - B. `number[]`
@@ -76,7 +76,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q6. `[18, 21, 19].length` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-number-array -->
 
 - A. `58`
 - B. `19`
@@ -90,7 +90,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q7. any の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-replace-any -->
 
 - A. 値ひとつを表す型です。
 - B. 数値を並べた配列の型です。
@@ -104,7 +104,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q8. `text.length` の `length` のように、点の右側に書く名前を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-replace-any -->
 
 - A. 添字
 - B. プロパティ
@@ -118,7 +118,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-any]
 </details>
 
 ### Q9. 配列の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-number-array -->
 
 - A. 値を順番に並べたものです。
 - B. 値を受け取り、決まった処理をして、値を返すまとまりです。

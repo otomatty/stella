@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-let-and-const, SRC-typesc
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードで表示される rest はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-while -->
 
 ```ts
 // 残り rest を入れ直せる変数として作り、3 を入れる
@@ -33,7 +33,7 @@ console.log(rest);
 </details>
 
 ### Q2. 次の関数は、引数に再代入するため課題の lint でエラーになりますか？
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t7-keep-max -->
 
 ```ts
 // 関数 addStock を作り、在庫 stock を受け取る
@@ -56,7 +56,7 @@ function addStock(stock: number): number {
 </details>
 
 ### Q3. 次のコードについて、正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t9-or, t5-to-string -->
 
 ```ts
 // 関数 reservationLabel を作り、会員か招待客かを受け取る
@@ -85,7 +85,7 @@ function reservationLabel(member: boolean, guest: boolean): string {
 </details>
 
 ### Q4. 次のコードで表示される二つの値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t6-round -->
 
 ```ts
 // 点数 score を作り、6.4 を四捨五入した数を入れる
@@ -108,7 +108,7 @@ console.log(score, rating);
 </details>
 
 ### Q5. 次のコードで表示される文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t14-pad -->
 
 ```ts
 // 残数 remaining を作り、20 から 3 を引いた数を入れる
@@ -129,7 +129,7 @@ console.log(String(remaining).padStart(4, "0"));
 </details>
 
 ### Q6. boolean の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t8-boolean -->
 
 - A. 数値を表す型です。
 - B. 文字を表す型です。

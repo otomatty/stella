@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-string-20261106, SRC-mslearn-csharp-substring-20
 ## 知識問題
 
 ### Q1. 文字列の末尾の文字は、どれで読めますか？
-<!-- kind: single; skills: csharp-string-length -->
+<!-- kind: single; skills: csharp-string-length; topic: t1-index -->
 
 - A. `s[s.Length - 1]`
 - B. `s[s.Length]`
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-string-20261106, SRC-mslearn-csharp-substring-20
 </details>
 
 ### Q2. 空文字の半角数字の個数は 0 です。
-<!-- kind: boolean; skills: csharp-string-count -->
+<!-- kind: boolean; skills: csharp-string-count; topic: t2-count -->
 
 - A. 正しい
 - B. 誤り
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-string-20261106, SRC-mslearn-csharp-substring-20
 </details>
 
 ### Q3. 8 文字の先頭 4 文字 "0999" を年として返すとき、どれが合いますか？
-<!-- kind: single; skills: csharp-string-slice -->
+<!-- kind: single; skills: csharp-string-slice; topic: t3-substring -->
 
 - A. `s.Substring(0, 4)` を文字列のまま返す
 - B. `int.Parse` してから文字列に戻す

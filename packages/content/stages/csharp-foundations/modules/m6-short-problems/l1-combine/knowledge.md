@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-comparison-20261106, SRC-mslearn-csharp-length-2
 ## 知識問題
 
 ### Q1. 隣の値を見る for の続ける条件はどれですか？
-<!-- kind: single; skills: csharp-combine-neighbors -->
+<!-- kind: single; skills: csharp-combine-neighbors; topic: t3-neighbors -->
 
 - A. i < n - 1
 - B. i <= n
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-comparison-20261106, SRC-mslearn-csharp-length-2
 </details>
 
 ### Q2. 空の文字列の Length はどれですか？
-<!-- kind: single; skills: csharp-combine-one-string -->
+<!-- kind: single; skills: csharp-combine-one-string; topic: t2-judge-string -->
 
 - A. 0
 - B. 1
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-comparison-20261106, SRC-mslearn-csharp-length-2
 </details>
 
 ### Q3. 「P より大きい」は、P と同じ点数を数えます。
-<!-- kind: boolean; skills: csharp-combine-count -->
+<!-- kind: boolean; skills: csharp-combine-count; topic: t1-count-scores -->
 
 - A. 正しい
 - B. 誤り

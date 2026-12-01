@@ -6,7 +6,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types]
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 引数の型が `"縦" | "横"` のとき、渡せない値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-fixed-values -->
 
 - A. `"縦"`
 - B. `"横"`
@@ -20,7 +20,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types]
 </details>
 
 ### Q2. 型の `|` と条件の `||` の説明で、正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-fixed-values -->
 
 - A. 型の候補は `|` でつなぎ、条件の「または」は `||` で書く
 - B. 型の候補も条件の「または」も `||` で書く
@@ -34,7 +34,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types]
 </details>
 
 ### Q3. 戻り値の型が `1 | 2 | 3` のとき、返せる値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-fixed-values -->
 
 - A. `4`
 - B. `2`
@@ -48,7 +48,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types]
 </details>
 
 ### Q4. `if` の中で `return` を実行したあと、関数の後ろの行も実行されますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-return-early -->
 
 - A. 必ず実行される
 - B. 次の条件に合うときだけ実行される
@@ -62,7 +62,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types]
 </details>
 
 ### Q5. 次の関数に75を渡したとき、返す値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-return-early -->
 
 ```ts
 // お湯の温度から表示を決める
@@ -89,7 +89,7 @@ function waterLabel(temp: number): "熱い" | "適温" | "ぬるい" {
 </details>
 
 ### Q6. 温度の例で、最後の `return "ぬるい";` に来るのはいつですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-return-early -->
 
 - A. 前の二つの条件に合わなかったとき
 - B. 適温を返した直後

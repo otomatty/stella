@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-arrays-20261106, SRC-mslearn-csharp-for-20261104
 ## 知識問題
 
 ### Q1. 配列の要素の個数は、どれで分かりますか？
-<!-- kind: single; skills: csharp-array-scan -->
+<!-- kind: single; skills: csharp-array-scan; topic: t1-scan -->
 
 - A. `a.Length`
 - B. 先頭の要素 `a[0]`
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-arrays-20261106, SRC-mslearn-csharp-for-20261104
 </details>
 
 ### Q2. 配列の合計を入れる変数は、どこで 0 にしますか？
-<!-- kind: single; skills: csharp-array-sum -->
+<!-- kind: single; skills: csharp-array-sum; topic: t2-sum -->
 
 - A. ループの外で 1 回
 - B. ループの中で毎回
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-arrays-20261106, SRC-mslearn-csharp-for-20261104
 </details>
 
 ### Q3. 条件に合う個数は、合うたびに 1 を足します。
-<!-- kind: boolean; skills: csharp-array-count -->
+<!-- kind: boolean; skills: csharp-array-count; topic: t3-count -->
 
 - A. 正しい
 - B. 誤り

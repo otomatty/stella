@@ -6,7 +6,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbo
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. `true && false` をそのまま return すると、何を返しますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-combine-conditions -->
 
 - A. `true`
 - B. `false`
@@ -20,7 +20,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbo
 </details>
 
 ### Q2. 戻り値が boolean の関数で返せる式をすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t1-combine-conditions -->
 
 - A. `3 > 0 || 2 > 5`
 - B. `true && !true`
@@ -34,7 +34,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbo
 </details>
 
 ### Q3. `(false && true) || (true && true)` の結果は true です。
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t1-combine-conditions -->
 
 - A. 正しい
 - B. 誤り
@@ -47,7 +47,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbo
 </details>
 
 ### Q4. `/\d/.test("棚6南")` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-regex-test -->
 
 - A. `false`
 - B. `true`
@@ -61,7 +61,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbo
 </details>
 
 ### Q5. 英大文字を探す式で、true になるものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t2-regex-test -->
 
 - A. `/[A-Z]/.test("deskQ")`
 - B. `/[A-Z]/.test("desk")`
@@ -75,7 +75,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-boolean, SRC-typescriptbo
 </details>
 
 ### Q6. `"64".includes("2")` と `/\d/.test("64")` の結果は同じです。
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t2-regex-test -->
 
 - A. 正しい
 - B. 誤り

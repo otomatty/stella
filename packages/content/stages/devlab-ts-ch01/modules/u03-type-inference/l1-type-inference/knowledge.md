@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-inference]
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次の変数の型として正しいものを選んでください。
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t7-let-inference -->
 
 ```ts
 // 店名を入れ直せる変数として作る
@@ -26,7 +26,7 @@ let shopName = "南店";
 </details>
 
 ### Q2. 次の関数の戻り値の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-union-return -->
 
 ```ts
 // 重さを受け取り、配送の区分を返す関数を作る
@@ -53,7 +53,7 @@ function deliveryClass(weight: number) {
 </details>
 
 ### Q3. `"B-204"[0]` は `"B"`、`""[0]` は `undefined` です。
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t6-index-undefined -->
 
 - A. 正しい
 - B. 誤り
@@ -66,7 +66,7 @@ function deliveryClass(weight: number) {
 </details>
 
 ### Q4. 次の説明で正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t1-const-inference, t8-to-fixed -->
 
 - A. `export const LIMIT = 12` の LIMIT の型は `12`
 - B. `export const IS_OPEN = false` の値は文字列である
@@ -81,7 +81,7 @@ function deliveryClass(weight: number) {
 </details>
 
 ### Q5. 次の呼び出しの結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-union-return -->
 
 ```ts
 // 重さから配送のサイズを決める関数を作る
@@ -115,7 +115,7 @@ parcelSize(1);
 </details>
 
 ### Q6. 型推論の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-const-inference -->
 
 - A. 値の種類をコロンの後ろに書くことです。
 - B. 型を書き添えずに、値から型を決めることです。
@@ -129,7 +129,7 @@ parcelSize(1);
 </details>
 
 ### Q7. リテラル型とユニオン型の説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t3-union-return, t1-const-inference -->
 
 - A. リテラル型は、値ひとつを表す型です。
 - B. リテラル型は、数値全般を表す型です。
@@ -144,7 +144,7 @@ parcelSize(1);
 </details>
 
 ### Q8. `条件 ? A : B` という形を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t4-conditional -->
 
 - A. 型注釈
 - B. ユニオン型

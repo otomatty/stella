@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-let-and-const, SRC-typesc
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードで saving に入る値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-for -->
 
 ```ts
 // 積立額 saving を入れ直せる変数として作り、0 を入れる
@@ -32,7 +32,7 @@ for (let i = 1; i <= 2; i++) {
 </details>
 
 ### Q2. 次のくり返しで、表示される i の順番はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t5-count-down -->
 
 ```ts
 // i を 3 から 1 まで 1 ずつ減らしながらくり返す
@@ -55,7 +55,7 @@ for (let i = 3; i >= 1; i--) {
 </details>
 
 ### Q3. 次のコードで points は 10 のままですか？
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t7-times -->
 
 ```ts
 // 回数 n を作り、0 を入れる
@@ -81,7 +81,7 @@ for (let i = 0; i < n; i++) {
 </details>
 
 ### Q4. 次のコードで spaced に入る文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t8-for-of, t6-join-text -->
 
 ```ts
 // 表示 spaced を入れ直せる変数として作り、空の文字列を入れる
@@ -106,7 +106,7 @@ for (const c of "CD") {
 </details>
 
 ### Q5. 次のコードについて、正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t9-if-count, t10-prepend -->
 
 ```ts
 // 商品名 item を作り、ノートを入れる
@@ -136,7 +136,7 @@ if (item === "ノート") {
 </details>
 
 ### Q6. 作った変数にあとから値を入れ直すことを何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-let -->
 
 - A. 型注釈
 - B. 文字列の連結
@@ -150,7 +150,7 @@ if (item === "ノート") {
 </details>
 
 ### Q7. `+` による文字列の連結の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t10-prepend -->
 
 - A. 左に書いた文字列の後ろに右の文字列をつなぎます。
 - B. 二つの値が等しいかを調べます。
@@ -164,7 +164,7 @@ if (item === "ノート") {
 </details>
 
 ### Q8. 値の後ろに `.` を付けて呼び出す関数を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t9-if-count -->
 
 - A. 引数
 - B. メソッド

@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-for-20261104, SRC-mslearn-console-writeline-2026
 ## 知識問題
 
 ### Q1. 画面に 1 行ずつ出すメソッドの戻り値の型はどれですか？
-<!-- kind: single; skills: csharp-for-output -->
+<!-- kind: single; skills: csharp-for-output; topic: t1-return-or-not -->
 
 - A. `void`
 - B. `int`
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-for-20261104, SRC-mslearn-console-writeline-2026
 </details>
 
 ### Q2. 1 から n の合計を入れる変数の初期値はどれですか？
-<!-- kind: single; skills: csharp-for-aggregate -->
+<!-- kind: single; skills: csharp-for-aggregate; topic: t3-accumulate -->
 
 - A. `0`
 - B. `1`
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-for-20261104, SRC-mslearn-console-writeline-2026
 </details>
 
 ### Q3. ループが 0 回でも、合計の初期値 0 はそのまま残ります。
-<!-- kind: boolean; skills: csharp-for-aggregate -->
+<!-- kind: boolean; skills: csharp-for-aggregate; topic: t3-accumulate -->
 
 - A. 正しい
 - B. 誤り

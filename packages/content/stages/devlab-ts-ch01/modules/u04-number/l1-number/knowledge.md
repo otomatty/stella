@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-number]
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードで表示される値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-sqrt, t1-abs -->
 
 ```ts
 // 棚のずれ gap に、-4 の絶対値を入れる
@@ -30,7 +30,7 @@ console.log(Math.sqrt(squared));
 </details>
 
 ### Q2. 次のコードで表示される値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t5-min-max -->
 
 ```ts
 // 希望の席数 requested を作り、0 を入れる
@@ -55,7 +55,7 @@ console.log(seats);
 </details>
 
 ### Q3. 次の関数に false を渡すと、どうなりますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t4-throw -->
 
 ```ts
 // 予約できるかを受け取り、予約番号を返す関数を作る
@@ -82,7 +82,7 @@ function reserve(isAvailable: boolean): number {
 </details>
 
 ### Q4. 次のコードでは、amount は 28、failed は false になります。
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t6-parse-int -->
 
 ```ts
 // 金額 amount に、先頭の整数を入れる
@@ -102,7 +102,7 @@ const failed = Number.isNaN(amount);
 </details>
 
 ### Q5. 結果が true になる式をすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t9-is-integer, t7-is-finite -->
 
 - A. `Number.isFinite(7.75)`
 - B. `Number.isFinite(Infinity)`
@@ -118,7 +118,7 @@ const failed = Number.isNaN(amount);
 </details>
 
 ### Q6. 数直線でゼロからどれだけ離れているかを表す数を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-abs -->
 
 - A. 余り
 - B. 絶対値
@@ -132,7 +132,7 @@ const failed = Number.isNaN(amount);
 </details>
 
 ### Q7. NaN の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t7-is-finite -->
 
 - A. 数値として表せない結果です。
 - B. 無限大です。
@@ -146,7 +146,7 @@ const failed = Number.isNaN(amount);
 </details>
 
 ### Q8. エラーを投げる（throw）ことの説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t4-throw -->
 
 - A. 右の値を通常の戻り値として返します。
 - B. 作った変数にあとから値を入れ直します。
