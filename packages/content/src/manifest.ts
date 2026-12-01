@@ -630,14 +630,14 @@ function buildOneStage(
         );
       }
       const topicDirs = dirsIn(lessonPath);
-      const topicIds: string[] = [];
+      const topicIdsByDir = new Map<string, string>();
 
       for (const topicDir of topicDirs) {
         const slidesFile = join(lessonPath, topicDir, "slides.md");
         if (!existsSync(slidesFile)) continue;
         const source = readFileSync(slidesFile, "utf8");
         const fm = parseSlides(source);
-        topicIds.push(fm.id);
+        topicIdsByDir.set(topicDir, fm.id);
         refLessons.set(fm.id, { lessonId: fm.id, unitIndex });
         // 受講者に渡すのは講師ノートを外した本文だけ。区切りは `---` のまま残し、
         // 何枚に分けるかは描画側が splitSlides で決める。
@@ -680,6 +680,7 @@ function buildOneStage(
         });
       }
 
+      const topicIds = [...topicIdsByDir.values()];
       const topicKey = lessonKey(topicIds);
       const stepsFile = join(lessonPath, "steps.md");
       const stepsSource = existsSync(stepsFile)
@@ -719,8 +720,19 @@ function buildOneStage(
 
       const questions =
         config.format === 2 ? parseKnowledge(practiceSource) : parseQuiz(practiceSource);
-      if (config.format === 2) {
-        for (const q of questions) assertKnownSkills(q.skills ?? [], skillIds);
+      const defaultMaterials =
+        topicIds.length > 0 ? topicIds : stepsHeading ? [`steps-${key}`] : [];
+      for (const q of questions) {
+        if (config.format === 2) assertKnownSkills(q.skills ?? [], skillIds);
+        q.materialLessonIds =
+          q.topics?.map((topic) => {
+            const id = topicIdsByDir.get(topic);
+            if (id === undefined)
+              throw new Error(
+                `${lessonLocation}/${practiceName}: 設問「${q.prompt}」の topic "${topic}" に対応する slides.md がありません`,
+              );
+            return id;
+          }) ?? defaultMaterials;
       }
       if (questions.length > 0) {
         const quizLessonId = `quiz-${key}`;

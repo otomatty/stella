@@ -78,6 +78,47 @@ describe("format 2 の教材", () => {
     expect(quiz?.source).toBe("knowledge");
     expect(quiz?.questions.map((q) => q.kind)).toEqual(["single", "multiple", "boolean"]);
   });
+  it("topic のディレクトリ名をスライドの ID に変換し、省略時は全トピックを対応づける", () => {
+    const root = fixture();
+    const lesson = join(root, "stages/dev-env-basics/modules/m0-first-page/l1-save-and-preview");
+    const slides = readFileSync(join(lesson, "t1-saved-html/slides.md"), "utf8");
+    mkdirSync(join(lesson, "t2-preview"));
+    writeFileSync(join(lesson, "t2-preview/slides.md"), slides.replace("id: 0-1-1", "id: 0-1-2"));
+    const path = join(lesson, "knowledge.md");
+    const source = readFileSync(path, "utf8")
+      .replace(
+        "single; skills: preview-changes -->",
+        "single; skills: preview-changes; topic: t2-preview -->",
+      )
+      .replace(
+        "multiple; skills: html-document -->",
+        "multiple; skills: html-document; topic: t2-preview, t1-saved-html -->",
+      );
+    writeFileSync(path, source);
+
+    const manifest = buildContentManifest(join(root, "stages"));
+    const quiz = manifest.quizzes.find((q) => q.lessonId === "quiz-0-1");
+    expect(quiz?.questions.map((q) => q.materialLessonIds)).toEqual([
+      ["0-1-2"],
+      ["0-1-2", "0-1-1"],
+      ["0-1-1", "0-1-2"],
+    ]);
+  });
+  it("同じフォルダーに無いトピックを topic に指定するとエラーになる", () => {
+    const root = fixture();
+    const path = join(
+      root,
+      "stages/dev-env-basics/modules/m0-first-page/l1-save-and-preview/knowledge.md",
+    );
+    const source = readFileSync(path, "utf8");
+    writeFileSync(
+      path,
+      source.replace("preview-changes -->", "preview-changes; topic: t1-public -->"),
+    );
+    expect(() => buildContentManifest(join(root, "stages"))).toThrow(
+      /l1-save-and-preview\/knowledge\.md: .* topic "t1-public" に対応する slides\.md がありません/,
+    );
+  });
   it("知識問題の題と時間を表示し、手順があってもクイズのIDを保つ", () => {
     const root = fixture();
     const path = join(
@@ -131,9 +172,8 @@ describe("format 2 の教材", () => {
         duration: "5分",
       }),
     ]);
-    expect(
-      manifest.quizzes.find((quiz) => quiz.lessonId === `quiz-${key}`)?.questions,
-    ).toHaveLength(3);
+    const quiz = manifest.quizzes.find((quiz) => quiz.lessonId === `quiz-${key}`);
+    expect(quiz?.questions.map((q) => q.materialLessonIds)).toEqual([[], [], []]);
   });
   it("スライドの無いレッスンの手順には見出しを使い、クイズには知識問題・単元・ディレクトリの順に題を使う", () => {
     const root = fixture();
@@ -202,6 +242,10 @@ describe("format 2 の教材", () => {
       }),
       expect.objectContaining({ id: `quiz-${key}`, type: "quiz", title: "保存の手順 確認クイズ" }),
     ]);
+    const quiz = manifest.quizzes.find((item) => item.lessonId === `quiz-${key}`);
+    expect(quiz?.questions.map((q) => q.materialLessonIds)).toEqual(
+      Array.from({ length: 3 }, () => [`steps-${key}`]),
+    );
 
     writeFileSync(steps, "```bash\n# コマンドのコメント\n```\n\n## 手順\n");
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(

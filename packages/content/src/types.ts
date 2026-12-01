@@ -13,6 +13,8 @@ export interface QuizOptionSeed {
 export interface QuizQuestionSeed {
   kind?: "single" | "multiple" | "boolean";
   skills?: string[];
+  topics?: string[];
+  materialLessonIds?: string[];
   /** 設問文（"Q1. " の接頭辞を除いたもの） */
   prompt: string;
   /** 見出しと選択肢の間に書いた Markdown */

@@ -531,6 +531,13 @@ function emitQuiz(
     const q = quiz.questions[i];
     const qUuid = stableUuid(`quiz-q:${tenantId}:${namespace}:${quiz.lessonId}:${i}`);
     const body = strLit(q.body ?? "");
+    const materials = isSqlite
+      ? strLit(
+          JSON.stringify(
+            (q.materialLessonIds ?? []).map((id) => lessonUuid(tenantId, stageId, id)),
+          ),
+        )
+      : undefined;
     questionIds.push(qUuid);
     if (isSqlite) {
       const optionPreds: string[] = [];
@@ -557,12 +564,18 @@ function emitQuiz(
     }
     lines.push(
       [
-        `insert into ${tbl("quiz_questions")} (id, quiz_id, kind, prompt, body, explanation, points, "order", skills${isSqlite ? ", created_at, updated_at" : ""})`,
-        `select '${qUuid}', '${quizUuid}', '${q.kind ?? "single"}', ${strLit(q.prompt)}, ${body}, ${strLit(q.explanation)}, 1, ${i}, ${strLit(JSON.stringify(q.skills ?? []))}${isSqlite ? `, ${nowExpr()}, ${nowExpr()}` : ""}`,
+        `insert into ${tbl("quiz_questions")} (id, quiz_id, kind, prompt, body, explanation, points, "order", skills${materials !== undefined ? ", created_at, updated_at, material_lesson_ids" : ""})`,
+        `select '${qUuid}', '${quizUuid}', '${q.kind ?? "single"}', ${strLit(q.prompt)}, ${body}, ${strLit(q.explanation)}, 1, ${i}, ${strLit(JSON.stringify(q.skills ?? []))}${materials !== undefined ? `, ${nowExpr()}, ${nowExpr()}, ${materials}` : ""}`,
         `where exists (select 1 from ${tbl("quizzes")} z where z.id = '${quizUuid}')`,
         `on conflict (id) ${doUpdate("quiz_questions", ["quiz_id", "kind", "skills", "prompt", "body", "explanation", "points", '"order"'], { touch: "updated_at" })};`,
       ].join(" "),
     );
+    if (materials !== undefined) {
+      // 教材へのリンクが変わっても設問の更新時刻や復習カードには影響させない。
+      lines.push(
+        `update quiz_questions set material_lesson_ids = ${materials} where id = '${qUuid}' and material_lesson_ids <> ${materials};`,
+      );
+    }
     for (let j = 0; j < q.options.length; j++) {
       const o = q.options[j];
       const oUuid = stableUuid(`quiz-o:${tenantId}:${namespace}:${quiz.lessonId}:${i}:${j}`);

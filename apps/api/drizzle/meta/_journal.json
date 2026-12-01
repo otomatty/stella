@@ -743,6 +743,13 @@
       "when": 1795046400024,
       "tag": "0108_remove_learning_pace",
       "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "6",
+      "when": 1795046400025,
+      "tag": "0109_training",
+      "breakpoints": true
     }
   ]
 }

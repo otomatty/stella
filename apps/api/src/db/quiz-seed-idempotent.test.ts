@@ -513,10 +513,11 @@ describe("教材 seed の再実行", () => {
     const db = migratedDb();
     applyScript(db, seedSql);
 
-    const questions = db.prepare("select id, prompt from quiz_questions limit 3").all() as {
-      id: string;
-      prompt: string;
-    }[];
+    const questions = db
+      .prepare(
+        "select id, prompt, material_lesson_ids from quiz_questions where material_lesson_ids <> '[]' limit 3",
+      )
+      .all() as { id: string; prompt: string; material_lesson_ids: string }[];
     const question = questions[0];
     const shifted = questions[1];
     const rekeyed = questions[2];
@@ -545,6 +546,18 @@ describe("教材 seed の再実行", () => {
     insertLog.run("log-1", "card-1", question.id);
     insertLog.run("log-2", "card-2", shifted.id);
     insertLog.run("log-3", "card-3", rekeyed.id);
+    const materialIds = db.prepare(
+      `select l.id
+       from quiz_questions q, json_each(q.material_lesson_ids) m
+       join lessons l on l.id = m.value and l.type in ('slides', 'text')
+       where q.id = ? order by m.key`,
+    );
+    expect(materialIds.all(question.id)).toEqual(
+      (JSON.parse(question.material_lesson_ids) as string[]).map((id) => ({ id })),
+    );
+    db.prepare(
+      "update quiz_questions set material_lesson_ids = '[]', updated_at = 1 where id = ?",
+    ).run(question.id);
     db.prepare("update quiz_questions set prompt = ? where id = ?").run(
       `${shifted.prompt} (moved)`,
       shifted.id,
@@ -563,9 +576,11 @@ describe("教材 seed の再実行", () => {
     expect(db.prepare("select id from review_logs where id = 'log-1'").get()).toEqual({
       id: "log-1",
     });
-    expect(db.prepare("select id from quiz_questions where id = ?").get(question.id)).toEqual({
-      id: question.id,
-    });
+    expect(
+      db
+        .prepare("select material_lesson_ids, updated_at from quiz_questions where id = ?")
+        .get(question.id),
+    ).toEqual({ material_lesson_ids: question.material_lesson_ids, updated_at: 1 });
     expect(db.prepare("select prompt from quiz_questions where id = ?").get(shifted.id)).toEqual({
       prompt: shifted.prompt,
     });

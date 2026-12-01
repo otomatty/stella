@@ -178,6 +178,37 @@ describe("GET /api/points/mine", () => {
     expect(sqlite.prepare("SELECT count(*) AS n FROM point_ledger").get()).toEqual({ n: 5 });
   });
 
+  it("復習ミッションは朝・夜の復習、夜の解き直し、特訓を数え、その場の解き直しを除く", async () => {
+    const insertReview = database.sqlite.prepare(`
+      INSERT INTO review_logs (id, tenant_id, user_id, card_id, question_id, correct, answered_at, source)
+        VALUES (?, 'ses', 'learner', 'card', 'question', 0, ?, ?)
+    `);
+    for (const [i, source] of [
+      "daily",
+      "daily",
+      "relearn",
+      "training",
+      "retry",
+      "retry",
+    ].entries()) {
+      insertReview.run(`review-${i}`, start, source);
+    }
+
+    const result = await getPoints();
+    expect(result.missions.find((mission) => mission.id === "review")).toMatchObject({
+      current: 4,
+      done: false,
+    });
+    expect(result.balance).toBe(0);
+
+    insertReview.run("fifth", start, "training");
+    expect((await getPoints()).missions.find((mission) => mission.id === "review")).toMatchObject({
+      current: 5,
+      done: true,
+    });
+    expect((await getPoints()).balance).toBe(10);
+  });
+
   it("付与済みのボーナスを残高・累計・履歴に含める", async () => {
     database.sqlite.exec(`
       INSERT INTO point_accounts (user_id, started_on, created_at, updated_at)

@@ -64,6 +64,7 @@ async function loadPointEvents(
       .where(
         and(
           eq(reviewLogs.userId, userId),
+          ne(reviewLogs.source, "retry"),
           gte(reviewLogs.answeredAt, start),
           lt(reviewLogs.answeredAt, end),
         ),

@@ -68,7 +68,7 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
       throw new Error(`${question} の選択肢と <details> の間に文を書かないでください`);
     const bodySource = beforeDetails.slice(0, first.index);
     const meta =
-      /^[ \t]*<!--[ \t]*kind:[ \t]*(single|multiple|boolean);[ \t]*skills:[ \t]*([^>\n]+?)[ \t]*-->[ \t]*$/m.exec(
+      /^[ \t]*<!--[ \t]*kind:[ \t]*(single|multiple|boolean);[ \t]*skills:[ \t]*([^;>\n]+?)(?:;[ \t]*topic:[ \t]*([^;>\n]*?))?[ \t]*-->[ \t]*$/m.exec(
         bodySource,
       );
     const answerStart = details.index + details[0].length;
@@ -91,6 +91,9 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
     const skills = meta[2].split(",").map((v) => v.trim());
     if (skills.some((v) => !v) || new Set(skills).size !== skills.length)
       throw new Error("knowledge.md: スキルが不正です");
+    const topics = meta[3]?.split(",").map((v) => v.trim());
+    if (topics?.some((v) => !v) || (topics && new Set(topics).size !== topics.length))
+      throw new Error(`${question} の topic にトピックのディレクトリ名を指定してください`);
     const labels = rows.map((r) => r[1]);
     const correct = answer[1].split(",").map((s) => s.trim());
     const kind = meta[1] as NonNullable<QuizQuestionSeed["kind"]>;
@@ -111,6 +114,7 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
     return {
       kind,
       skills,
+      ...(topics ? { topics } : {}),
       prompt: prompt[2].trim(),
       body: bodySource.replace(meta[0], "").trim(),
       explanation: answer[2].trim(),

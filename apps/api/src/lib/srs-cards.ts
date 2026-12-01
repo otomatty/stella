@@ -9,6 +9,8 @@
 
 import { and, eq, or } from "drizzle-orm";
 import { sm2Next, type SrsCardState } from "@stella/shared/srs/sm2";
+import { capTrainingInterval, nextTrainingState } from "@stella/shared/srs/training";
+import type { SrsAnswerMode } from "@stella/shared/srs/types";
 import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 
 import {
@@ -33,6 +35,8 @@ export interface UpdatedCard extends SrsCardState {
   id: string;
   questionId: string;
   dueDate: string;
+  inTraining: boolean;
+  becameMastered: boolean;
 }
 
 /**
@@ -50,7 +54,7 @@ export async function applyOutcomesToCards(
   userId: string,
   outcomes: readonly QuestionOutcome[],
   at: Date,
-  opts: { withLogs?: boolean } = {},
+  opts: { withLogs?: boolean; source?: Exclude<SrsAnswerMode, "retry" | "relearn"> } = {},
 ): Promise<Map<string, UpdatedCard>> {
   const updated = new Map<string, UpdatedCard>();
   if (outcomes.length === 0) return updated;
@@ -102,7 +106,11 @@ export async function applyOutcomesToCards(
       prev ? { ease: prev.ease, intervalDays: prev.intervalDays, reps: prev.reps } : null,
       o.correct,
     );
-    const dueDate = addStudyDays(today, next.intervalDays);
+    const { state, becameMastered } = nextTrainingState(prev ?? null, o.correct, at, today);
+    const inTraining = state.trainingSince !== null;
+    const intervalDays = capTrainingInterval(next.intervalDays, inTraining);
+    const dueDate = addStudyDays(today, intervalDays);
+    const changes = { ...next, ...state, intervalDays, dueDate, lastReviewedAt: at };
     const cardId = prev?.id ?? crypto.randomUUID();
     statements.push(
       db
@@ -111,13 +119,11 @@ export async function applyOutcomesToCards(
           id: cardId,
           userId,
           questionId: o.questionId,
-          ...next,
-          dueDate,
-          lastReviewedAt: at,
+          ...changes,
         })
         .onConflictDoUpdate({
           target: [reviewCards.userId, reviewCards.questionId],
-          set: { ...next, dueDate, lastReviewedAt: at },
+          set: changes,
         }),
     );
     if (opts.withLogs) {
@@ -129,10 +135,19 @@ export async function applyOutcomesToCards(
           questionId: o.questionId,
           correct: o.correct,
           answeredAt: at,
+          source: opts.source ?? "daily",
         }),
       );
     }
-    updated.set(o.questionId, { id: cardId, questionId: o.questionId, dueDate, ...next });
+    updated.set(o.questionId, {
+      ...next,
+      intervalDays,
+      id: cardId,
+      questionId: o.questionId,
+      dueDate,
+      inTraining,
+      becameMastered,
+    });
   }
 
   const [first, ...rest] = statements;

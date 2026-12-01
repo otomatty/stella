@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { LearnerQuiz, QuizQuestionRow, QuizWithQuestions } from "@stella/shared/cms/types";
 import type { SrsTodaySummary } from "@stella/shared/srs/types";
+import { getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
+import { applyOutcomesToCards } from "../lib/srs-cards.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { cmsRoute } from "./cms.js";
@@ -163,6 +165,63 @@ describe("今日の復習のカード補完", () => {
     await call("/api/quiz/quiz/attempt", "learner", { answers });
     expect(cards()).toEqual([{ question_id: "question" }, { question_id: "revised-question" }]);
   });
+});
+
+it("小テストと復習の誤答を合算し、特訓中の間隔と別の学習日の連続正解を記録する", async () => {
+  const { sqlite } = database;
+  const wrong = { question_id: "question", selected_option_ids: [] };
+  const card = () => sqlite.prepare("select * from review_cards where id = 'card'").get();
+  await call("/api/quiz/quiz/attempt", "learner", { answers: [wrong] });
+  expect(card()).toMatchObject({ lapses: 1, recent_outcomes: "0", training_since: null });
+  await call("/api/srs/answer", "learner", wrong);
+  expect(card()).toMatchObject({
+    lapses: 2,
+    recent_outcomes: "00",
+    last_lapse_at: expect.any(Number),
+    training_since: expect.any(Number),
+    streak_days: 0,
+  });
+  expect(sqlite.prepare("select source from review_logs").all()).toEqual([{ source: "daily" }]);
+
+  const db = getDb(testApp.env);
+  const correct = async (timestamp: string) =>
+    (
+      await applyOutcomesToCards(
+        db,
+        "learner",
+        [{ questionId: "question", correct: true }],
+        new Date(timestamp),
+        { withLogs: true, source: "training" },
+      )
+    ).get("question");
+  await correct("2026-12-01T14:00:00Z");
+  expect(await correct("2026-12-01T15:00:00Z")).toMatchObject({
+    inTraining: true,
+    becameMastered: false,
+    intervalDays: 3,
+    dueDate: "2026-12-05",
+  });
+  await correct("2026-12-02T02:00:00Z");
+  expect(card()).toMatchObject({ streak_days: 2, interval_days: 3, recent_outcomes: "00111" });
+
+  const masteredAt = "2026-12-02T15:00:00Z";
+  expect(await correct(masteredAt)).toMatchObject({
+    inTraining: false,
+    becameMastered: true,
+    intervalDays: 7,
+    dueDate: "2026-12-10",
+  });
+  expect(card()).toMatchObject({
+    lapses: 2,
+    streak_days: 3,
+    last_correct_date: "2026-12-03",
+    mastered_at: Date.parse(masteredAt),
+    training_since: null,
+    recent_outcomes: "01111",
+  });
+  expect(
+    sqlite.prepare("select count(*) as n from review_logs where source = 'training'").get(),
+  ).toEqual({ n: 4 });
 });
 
 describe("知識問題の Markdown 本文", () => {

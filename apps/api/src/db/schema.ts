@@ -1267,6 +1267,7 @@ export const quizQuestions = sqliteTable(
       .references(() => quizzes.id, { onDelete: "cascade" }),
     kind: text("kind", { enum: ["single", "multiple", "boolean"] }).notNull(),
     skills: json<string[]>("skills", []),
+    materialLessonIds: json<string[]>("material_lesson_ids", []),
     prompt: text("prompt").notNull().default(""),
     body: text("body").notNull().default(""),
     explanation: text("explanation"),
@@ -1374,11 +1375,19 @@ export const reviewCards = sqliteTable(
     reps: integer("reps").notNull().default(0),
     dueDate: text("due_date").notNull(),
     lastReviewedAt: ts("last_reviewed_at").notNull(),
+    lapses: integer("lapses").notNull().default(0),
+    lastLapseAt: ts("last_lapse_at"),
+    recentOutcomes: text("recent_outcomes").notNull().default(""),
+    streakDays: integer("streak_days").notNull().default(0),
+    lastCorrectDate: text("last_correct_date"),
+    trainingSince: ts("training_since"),
+    masteredAt: ts("mastered_at"),
     createdAt: tsNow("created_at"),
   },
   (t) => ({
     userQuestionUnique: uniqueIndex("review_cards_user_question_uq").on(t.userId, t.questionId),
     userDueIdx: index("review_cards_user_due_idx").on(t.userId, t.dueDate),
+    userTrainingIdx: index("review_cards_user_training_idx").on(t.userId, t.trainingSince),
     questionIdx: index("review_cards_question_id_idx").on(t.questionId),
   }),
 );
@@ -1405,6 +1414,9 @@ export const reviewLogs = sqliteTable(
     questionId: text("question_id").notNull(),
     correct: integer("correct", { mode: "boolean" }).notNull(),
     answeredAt: tsNow("answered_at"),
+    source: text("source", { enum: ["daily", "training", "retry", "relearn"] })
+      .notNull()
+      .default("daily"),
   },
   (t) => ({
     userAnsweredIdx: index("review_logs_user_answered_idx").on(t.userId, t.answeredAt),

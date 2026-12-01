@@ -14,6 +14,30 @@ describe("knowledge.md", () => {
     ).toHaveLength(2);
     expect(parseKnowledge(question("boolean", "B"))[0]).toMatchObject({ kind: "boolean" });
   });
+  it("topic が無いときは従来どおりスキルだけを返す", () => {
+    expect(parseKnowledge(question("single", "A"))[0]).not.toHaveProperty("topics");
+  });
+  it.each([
+    ["t2-rename", ["t2-rename"]],
+    ["t1-new-file, t2-rename", ["t1-new-file", "t2-rename"]],
+  ])("topic %s をスキルと分けて読み込む", (annotation, topics) => {
+    const source = question("single", "A").replace(
+      "preview-changes -->",
+      `preview-changes, file-save-reopen; topic: ${annotation} -->`,
+    );
+    expect(parseKnowledge(source)[0]).toMatchObject({
+      skills: ["preview-changes", "file-save-reopen"],
+      topics,
+      body: "",
+    });
+  });
+  it.each(["", "t1-new-file,", "t2-rename, t2-rename"])("不正な topic %j を拒否する", (topics) => {
+    const source = question("single", "A").replace(
+      "preview-changes -->",
+      `preview-changes; topic: ${topics} -->`,
+    );
+    expect(() => parseKnowledge(source)).toThrow("Q1 の topic");
+  });
   it("見出しと選択肢の間のコードを本文として読み込み、種別のコメントは除く", () => {
     const code = ["```ts", "const total = 1200 + 500;", "```"].join("\n");
     const source = question("single", "A").replace("- A.", `\n${code}\n\n- A.`);
