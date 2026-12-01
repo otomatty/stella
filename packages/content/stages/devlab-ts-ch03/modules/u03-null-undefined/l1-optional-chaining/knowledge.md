@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. `bookTitle` が undefined のとき、`bookTitle?.length` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-optional-chaining -->
 
 - A. 0
 - B. undefined
@@ -21,7 +21,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 </details>
 
 ### Q2. `bookTitle: string | null` が null のとき、`bookTitle?.length ?? 0` はどうなりますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-null -->
 
 - A. nullを返す
 - B. lengthを読もうとして止まる
@@ -35,7 +35,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 </details>
 
 ### Q3. 棚のコードが空文字列の場合、`shelfCode?.toUpperCase() ?? "未登録"` は何を返しますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-optional-method -->
 
 - A. 空文字列 `""`
 - B. `"未登録"`
@@ -49,7 +49,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 </details>
 
 ### Q4. `shelfCode?.[0]` が undefined になる入力の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-optional-index -->
 
 - A. `"E-2"` と `"A"`
 - B. `undefined` と `""`
@@ -63,7 +63,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 </details>
 
 ### Q5. `book: { shelf?: { name: string } }` から棚名を読む書き方はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-nested-optional -->
 
 - A. `book?.shelf.name`
 - B. `book.shelf.name`
@@ -77,7 +77,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 </details>
 
 ### Q6. ?. を使い、値が null または undefined のときに読み取りを止める書き方を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-optional-chaining, t2-null -->
 
 - A. オプションプロパティ
 - B. スプレッド構文
@@ -91,7 +91,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-chaining,
 </details>
 
 ### Q7. null の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-null -->
 
 - A. 省いたプロパティを読んだときの値です。
 - B. 値が無いことを表す値で、値として明示して入れます。

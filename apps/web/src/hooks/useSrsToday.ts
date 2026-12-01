@@ -48,5 +48,14 @@ export function useSrsToday(userId: string | null, enabled = true): UseSrsTodayR
     void refetch();
   }, [refetch]);
 
+  useEffect(() => {
+    if (!enabled || !userId || !review) return;
+    const slotEnd = Date.parse(review.slot_ends_at);
+    const delay = slotEnd - Date.now();
+    if (!Number.isFinite(delay) || delay <= 0) return;
+    const timer = window.setTimeout(() => void refetch(), delay);
+    return () => window.clearTimeout(timer);
+  }, [enabled, refetch, review, userId]);
+
   return { review, loading, error, refetch };
 }

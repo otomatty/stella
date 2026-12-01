@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードの entry[1] の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-tuple-type, t2-array-destructuring -->
 
 課題と同じく、`strict: true` と `noUncheckedIndexedAccess: true` の設定です。
 
@@ -37,7 +37,7 @@ console.log(entry[1]);
 </details>
 
 ### Q2. 二つの console.log が表示する値の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-array-destructuring -->
 
 ```ts
 // 題名と貸出回数の組を用意する
@@ -62,7 +62,7 @@ console.log(bookTitle);
 </details>
 
 ### Q3. 次のコードは「星の地図は7回貸し出されました」と表示します。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t3-parameter-destructuring -->
 
 ```ts
 // 題名と貸出回数を、引数の位置で取り出す関数
@@ -85,7 +85,7 @@ console.log(describeEntry(["星の地図", 7]));
 </details>
 
 ### Q4. 要素の個数と、それぞれの位置の型を決めた配列を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-tuple-type -->
 
 - A. タプル
 - B. 型エイリアス

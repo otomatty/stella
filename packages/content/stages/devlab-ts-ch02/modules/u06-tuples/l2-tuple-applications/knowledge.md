@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assig
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-split -->
 
 ```ts
 // 段の番号がない棚のラベルを用意する
@@ -28,7 +28,7 @@ console.log(label.split("-"));
 </details>
 
 ### Q2. 表示される値と、level の型の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-destructuring-default -->
 
 課題と同じく、`strict: true` と `noUncheckedIndexedAccess: true` の設定です。
 
@@ -53,7 +53,7 @@ console.log(`${shelf} / ${level}`);
 </details>
 
 ### Q3. 関数の中の rows の型と、表示される配列の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-arrow-return-type -->
 
 ```ts
 // 題名から、題名と文字数の組の配列を返す関数
@@ -79,7 +79,7 @@ console.log(withLengths(["海の図鑑", "川の音"]));
 </details>
 
 ### Q4. 分割代入で、取り出した値が undefined のときに使う値を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-destructuring-default -->
 
 - A. 戻り値
 - B. 既定値

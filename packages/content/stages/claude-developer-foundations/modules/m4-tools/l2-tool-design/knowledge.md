@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 ## 知識問題
 
 ### Q1. ツールの入力の JSON が、ときどきスキーマに合いません。直し方として適切なものはどれですか？
-<!-- kind: single; skills: claude-structured-output, claude-tool-design -->
+<!-- kind: single; skills: claude-structured-output, claude-tool-design; topic: t5-format-or-strict -->
 
 - A. リクエストに output_config.format を足す
 - B. ツールの定義に strict: true を付ける
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 </details>
 
 ### Q2. ツールを呼びながら、最後に決まった形の JSON で答えさせたいです。正しいものはどれですか？
-<!-- kind: single; skills: claude-structured-output, claude-tool-use -->
+<!-- kind: single; skills: claude-structured-output, claude-tool-use; topic: t5-format-or-strict -->
 
 - A. 構造化出力と strict は同じリクエストで使えないので、2 回に分けて送る
 - B. ツールに strict: true を付け、リクエストに output_config.format を書いて、1 つのリクエストで両方を使う
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 </details>
 
 ### Q3. ツールを使う性能に最も効くとされるものはどれですか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t1-description -->
 
 - A. 詳しいツールの説明
 - B. 短いツールの名前
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 </details>
 
 ### Q4. Claude がツールを呼ばずに推測で答えてしまいます。最新のモデルで適切な対応はどれですか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t2-tool-choice -->
 
 - A. tool_choice は auto のまま、system に「答える前に、ツールで調べてください」と書く
 - B. tool_choice を none にする
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 </details>
 
 ### Q5. 人数を数で受け取るツールに、文字の "2" が渡ることがあります。確実に防ぐ方法はどれですか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t3-strict -->
 
 - A. ツールの定義に strict: true を足す
 - B. 説明に「数で渡してください」と書く
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 </details>
 
 ### Q6. 構造化出力と strict の説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-tool-design -->
+<!-- kind: multiple; skills: claude-tool-design; topic: t3-strict -->
 
 - A. 構造化出力は答えの形、strict はツールの入力の形を守らせる
 - B. 両方を一緒に使える
@@ -88,7 +88,7 @@ sourceRefs: [SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-use-when
 </details>
 
 ### Q7. 予定の管理に、list_users・list_events・create_event の 3 つのツールを用意しています。よりよい設計はどれですか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t4-fewer-tools -->
 
 - A. 空いている時間を探して予定を入れる schedule_event にまとめる
 - B. さらに細かく分けて 10 個のツールにする

@@ -4,7 +4,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 ## 知識問題
 
 ### Q1. 構成を作り、構成が条件を満たすかをコードで確かめてから本文を書きます。どの形ですか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; topic: t1-chaining -->
 
 - A. プロンプトの連鎖(段の間にゲートを置く)
 - B. 投票
@@ -18,7 +18,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 </details>
 
 ### Q2. 簡単な質問は小さいモデル、難しい質問は強いモデルへ回します。どの形ですか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; topic: t2-routing -->
 
 - A. ルーティング
 - B. 評価役と生成役
@@ -32,7 +32,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 </details>
 
 ### Q3. コードの脆弱性を、違うプロンプトで 3 回確かめ、どれかが見つけたら知らせます。どの形ですか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; topic: t3-parallel -->
 
 - A. 並列化の投票
 - B. 並列化の分割
@@ -46,7 +46,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 </details>
 
 ### Q4. 指揮役と作業役が、並列化と違う点はどれですか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; topic: t4-orchestrator -->
 
 - A. 仕事の分け方を、入力に応じて指揮役がその場で決める
 - B. 呼び出しを同時に走らせない
@@ -60,7 +60,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 </details>
 
 ### Q5. 評価役と生成役の形が向く仕事の目安をすべて選んでください。
-<!-- kind: multiple; skills: claude-workflows -->
+<!-- kind: multiple; skills: claude-workflows; topic: t5-evaluator -->
 
 - A. 人が指摘すると、答えがはっきり良くなる
 - B. 同じような指摘を、Claude も出せる
@@ -74,7 +74,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intel
 </details>
 
 ### Q6. 申請書の数量照合は 6 秒、担当部署の照合は 4 秒で、同じ申請書から同時に始められます。両方に通ったときだけ 3 秒で受付票を作ります。この条件で最短の呼び出し順を選んでください。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; topic: t3-parallel, t1-chaining -->
 
 - A. 数量、部署、受付票を順に処理する
 - B. 数量と部署を同時に始め、一方が合格した時点で受付票を作る

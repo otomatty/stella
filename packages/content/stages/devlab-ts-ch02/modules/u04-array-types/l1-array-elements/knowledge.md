@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-array-type-annotation-of-
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードを型の確認後に実行した結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-readonly-array -->
 
 ```ts
 // 題名の配列を受け取って、新着の案内文を返す関数
@@ -33,7 +33,7 @@ console.log(arrivalText(titles));
 </details>
 
 ### Q2. 次のコードが表示する値の順番はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-array-for-of -->
 
 ```ts
 // 3 日間の貸出冊数を用意する
@@ -61,7 +61,7 @@ for (const count of counts) {
 </details>
 
 ### Q3. 次のコードが表示する値の組み合わせはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-array-index -->
 
 ```ts
 // 先頭の題名か、新着がないときの案内文を返す関数
@@ -89,7 +89,7 @@ console.log(firstTitle([]));
 </details>
 
 ### Q4. 配列に並んだ値の 1 つ 1 つを何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-array-for-of -->
 
 - A. 添字
 - B. 要素
@@ -103,7 +103,7 @@ console.log(firstTitle([]));
 </details>
 
 ### Q5. 読み取り専用の配列の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-readonly-array -->
 
 - A. 配列の型の前に readonly を付け、書き換えを制限した配列です。
 - B. const で宣言し、変数への再代入だけを制限した配列です。

@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature]
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードで、型に合わない値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-index-signature -->
 
 ```ts
 // 冊数に文字列を入れて、型を確かめる
@@ -26,7 +26,7 @@ const wrongValue: { [title: string]: number } = { 海の図鑑: "2冊" };
 </details>
 
 ### Q2. 二つの console.log が表示する値の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-read-by-key -->
 
 ```ts
 // 題名ごとの在庫を用意する
@@ -51,7 +51,7 @@ console.log(stock[title] ?? 0);
 </details>
 
 ### Q3. 二つの console.log が表示するオブジェクトの組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-computed-key -->
 
 ```ts
 // 登録する題名を用意する
@@ -74,7 +74,7 @@ console.log({ [title]: 1 });
 </details>
 
 ### Q4. インデックスシグネチャの説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-index-signature -->
 
 - A. キーの名前を決めずに、キーと値の型だけを書く形です。
 - B. 要素の個数と、それぞれの位置の型を決めた配列です。

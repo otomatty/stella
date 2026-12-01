@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-type-annotation, SRC-type
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードで total に入る数はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t5-store-result -->
 
 ```ts
 // 価格 price を作り、1200 を入れる
@@ -28,7 +28,7 @@ const total = price + 500;
 </details>
 
 ### Q2. `Math.floor(19.8)` は何を返しますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t7-floor -->
 
 - A. `19.8`
 - B. `20`
@@ -42,7 +42,7 @@ const total = price + 500;
 </details>
 
 ### Q3. `confirmedQuantity(3)` の戻り値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t3-call-function -->
 
 ```ts
 // 注文数を受け取り、その数を返す関数を作る
@@ -65,7 +65,7 @@ export function confirmedQuantity(quantity: number): number {
 </details>
 
 ### Q4. 計算結果について正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t14-order, t9-ceil -->
 
 - A. `7 / 2` は `3.5` になる
 - B. `Math.ceil(2.1)` は `2` になる
@@ -80,7 +80,7 @@ export function confirmedQuantity(quantity: number): number {
 </details>
 
 ### Q5. 次のコードは「残りは2個です」と表示しますか？
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t13-template-literal, t12-remainder -->
 
 ```ts
 // 余り left を作り、14 を 4 で割った余りを入れる
@@ -102,7 +102,7 @@ console.log(message);
 </details>
 
 ### Q6. 関数が受け取る値と、関数が返す値を、それぞれ何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-read-problem -->
 
 - A. 受け取る値は戻り値、返す値は引数
 - B. 受け取る値は引数、返す値は戻り値
@@ -116,7 +116,7 @@ console.log(message);
 </details>
 
 ### Q7. 変数と代入の説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t4-name-values -->
 
 - A. 変数は、名前を付けた値の入れ物です。
 - B. 変数は、値の種類をコロンの後ろに書く書き方です。
@@ -131,7 +131,7 @@ console.log(message);
 </details>
 
 ### Q8. 型注釈とテンプレートリテラルの説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t2-type-annotation, t13-template-literal -->
 
 - A. 型注釈は、値を埋め込める文字列の書き方です。
 - B. 型注釈は、値の種類をコロンの後ろに書く書き方です。

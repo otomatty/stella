@@ -200,7 +200,12 @@ export function HomePointsDialog({
       <div className="space-y-3 overflow-y-auto px-4 py-3 text-sm sm:px-6">
         <section>
           <h3 className="text-xs font-semibold">今日のミッション</h3>
-          <ul className="mt-1.5 grid grid-cols-3 gap-2">
+          <ul
+            className={cn(
+              "mt-1.5 grid gap-2",
+              points.missions.length === 2 ? "grid-cols-2" : "grid-cols-3",
+            )}
+          >
             {points.missions.map((mission) => (
               <MissionTile key={mission.id} mission={mission} />
             ))}

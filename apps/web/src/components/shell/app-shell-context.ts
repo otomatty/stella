@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { Stage, Role } from "@/data/types";
+import type { SrsTrainingCount } from "@stella/shared/srs/types";
 import type { ProfileRole } from "@stella/shared/cms/types";
 import type { useStageOffers } from "@/hooks/useStageOffers";
 import type { MyGroups } from "@/hooks/useMyGroups";
@@ -22,6 +23,8 @@ export interface AppShellValue {
   backendEnabled: boolean;
   myGroups: MyGroups;
   stageOffers: ReturnType<typeof useStageOffers>;
+  trainingCount: SrsTrainingCount | null;
+  refetchTrainingCount: () => Promise<void>;
   /** 添削対象を控える (直後の setPage('review') が参照する)。 */
   onOpenReview: (id: string) => void;
   studentName: string;

@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-comparison-20261106, SRC-mslearn-csharp-contains
 ## 知識問題
 
 ### Q1. Array.Sort で並べたあと、同じ値はどうなりますか？
-<!-- kind: single; skills: csharp-sort-kth -->
+<!-- kind: single; skills: csharp-sort-kth; topic: t1-sort -->
 
 - A. 二つとも残る
 - B. 一つにまとめられる
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-comparison-20261106, SRC-mslearn-csharp-contains
 </details>
 
 ### Q2. 回数が同じとき小さい値を選ぶには、回数がいまの候補より大きいときだけ候補を更新します。
-<!-- kind: boolean; skills: csharp-count-mode -->
+<!-- kind: boolean; skills: csharp-count-mode; topic: t2-frequency -->
 
 - A. 正しい
 - B. 誤り
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-comparison-20261106, SRC-mslearn-csharp-contains
 </details>
 
 ### Q3. 辞書に無いキーの値を、確認せずに読むとどうなりますか？
-<!-- kind: single; skills: csharp-count-names -->
+<!-- kind: single; skills: csharp-count-names; topic: t3-dictionary -->
 
 - A. 例外になる
 - B. 0 が返る

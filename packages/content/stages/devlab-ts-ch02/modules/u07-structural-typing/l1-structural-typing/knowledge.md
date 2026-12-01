@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-structural-subtyping, SRC
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次の関数を型のエラーなく呼び出せるものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch02 -->
+<!-- kind: multiple; skills: devlab-ts-ch02; topic: t1-shape-not-name -->
 
 ```ts
 // 本は、題名とページ数と著者を持つ
@@ -41,7 +41,7 @@ function shelfLabel(item: { title: string }): string {
 </details>
 
 ### Q2. 次の関数の呼び出しで、型のエラーになるのはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-object-array-type -->
 
 ```ts
 // 本は、題名とページ数と著者を持つ
@@ -75,7 +75,7 @@ function countThick(items: readonly { pages: number }[]): number {
 </details>
 
 ### Q3. 次のコードの `first` と `rest` の型の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-rest-elements -->
 
 課題と同じく、`strict` と `noUncheckedIndexedAccess` が有効です。
 
@@ -98,7 +98,7 @@ const [first, ...rest] = titles;
 </details>
 
 ### Q4. 次の関数を呼び出すとき、型のエラーになるのはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-excess-property -->
 
 ```ts
 // 題名を受け取って、棚のラベルを返す関数
@@ -122,7 +122,7 @@ const picked = { title: "海の図鑑", pages: 240 };
 </details>
 
 ### Q5. 構造的型付けの説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-shape-not-name -->
 
 - A. type で型に名前を付ける仕組みです。
 - B. 値から変数の型を判断する仕組みです。
@@ -136,7 +136,7 @@ const picked = { title: "海の図鑑", pages: 240 };
 </details>
 
 ### Q6. 直接書いたオブジェクトリテラルに、型に無いプロパティがないかを確かめる追加の検査を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-excess-property -->
 
 - A. 型推論
 - B. 余剰プロパティチェック

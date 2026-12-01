@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-
 ## 知識問題
 
 ### Q1. 利用者との 3 回目のやり取りを送ります。messages に入れるものはどれですか？
-<!-- kind: single; skills: claude-messages-request -->
+<!-- kind: single; skills: claude-messages-request; topic: t1-send-history -->
 
 - A. それまでのやり取りすべてと、新しい発言
 - B. 新しい発言だけ
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-
 </details>
 
 ### Q2. 「あなたは社内ヘルプデスクの担当者です」という役割を、会話の最初から効かせます。どこに書きますか？
-<!-- kind: single; skills: claude-messages-request -->
+<!-- kind: single; skills: claude-messages-request; topic: t2-system -->
 
 - A. リクエストの一番上の階層の system
 - B. 毎回の user の発言の先頭
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-
 </details>
 
 ### Q3. max_tokens を 1024 にしたリクエストの応答として、起こりうるものをすべて選んでください。
-<!-- kind: multiple; skills: claude-messages-request -->
+<!-- kind: multiple; skills: claude-messages-request; topic: t3-max-tokens -->
 
 - A. 1024 トークンより短く答えを終える
 - B. 1024 トークンに届いて、文の途中で止まる
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-
 </details>
 
 ### Q4. 応答の本文は `response.content[0].text` を読めば必ず取り出せます。
-<!-- kind: boolean; skills: claude-messages-request -->
+<!-- kind: boolean; skills: claude-messages-request; topic: t4-content-blocks -->
 
 - A. 正しい
 - B. 誤り

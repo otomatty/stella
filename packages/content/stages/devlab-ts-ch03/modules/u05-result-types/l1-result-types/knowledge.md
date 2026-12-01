@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. この教材でいう Result 型の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-result-type -->
 
 貸出の受付結果を `LoanCheck` と名付けています。
 
@@ -23,7 +23,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-
 </details>
 
 ### Q2. 条件演算子のどちらの枝で days を読めますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-read-result -->
 
 ```ts
 // 成功は貸出日数、失敗は案内文を持つ
@@ -50,7 +50,7 @@ console.log(loanDaysForDisplay({ ok: true, days: 14 }, 0));
 </details>
 
 ### Q3. 失敗のオブジェクトを return した関数を呼ぶと、呼び出し元はどうなりますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-return-failure -->
 
 失敗時の戻り値は `{ ok: false, message: "日数を確認してください" }` です。
 
@@ -66,7 +66,7 @@ console.log(loanDaysForDisplay({ ok: true, days: 14 }, 0));
 </details>
 
 ### Q4. 失敗の分岐で console.log するだけでは、その後に days を読めないのはなぜですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-pass-failure -->
 
 `if (!result.ok)` の中で `console.log(result.message)` を実行した後にも処理が続きます。
 
@@ -82,7 +82,7 @@ console.log(loanDaysForDisplay({ ok: true, days: 14 }, 0));
 </details>
 
 ### Q5. ok が false のとき、この関数が days を読まずに false を返せる理由はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-and-narrowing -->
 
 ```ts
 // 成功は貸出日数、失敗は案内文を持つ

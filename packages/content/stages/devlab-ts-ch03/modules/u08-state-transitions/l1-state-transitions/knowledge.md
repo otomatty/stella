@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 使用中の席に別の会員を割り当てられないとき、occupySeat は何を返しますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-transition -->
 
 ```ts
 // 空席と使用中では持つ情報が違う
@@ -34,7 +34,7 @@ console.log(occupySeat({ phase: "free" }, "M-21").phase);
 </details>
 
 ### Q2. 返却済みの LibraryLoan を先に return したあとは、何ができますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-carry-value -->
 
 ```ts
 // 貸出中のときだけ残り日数を持つ
@@ -65,7 +65,7 @@ console.log(extendLibraryLoan({ phase: "lent", remainingDays: 5 }, 3));
 </details>
 
 ### Q3. 貸出中の記録を返却済みにするとき、題名だけを引き継ぐのはなぜですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-keep-common -->
 
 ```ts
 // 本の題名はどちらの状態にも残す
@@ -98,7 +98,7 @@ console.log(returnLibraryBook({ phase: "lent", bookTitle: "海の図鑑", remain
 </details>
 
 ### Q4. 取り寄せ待ちか受け取り可能のどちらかを表す型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-named-states -->
 
 ```ts
 // 取り寄せを待っている予約の型
@@ -129,7 +129,7 @@ console.log(reservationNotice({ phase: "ready", bookTitle: "海の図鑑", shelf
 </details>
 
 ### Q5. ReservationChange の結果から予約の題名を読む前に、何を確かめますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-transition-result -->
 
 ```ts
 // 取り寄せを待っている予約の型

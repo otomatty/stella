@@ -12,7 +12,12 @@ function ReviewPage() {
   const s = useAppShell();
   return (
     <RoleGuard allow={["learner"]}>
-      <ReviewSession currentUserId={s.currentUserId} backendEnabled={s.backendEnabled} />
+      <ReviewSession
+        key={s.currentUserId}
+        enabled={s.backendEnabled && s.currentUserId !== null}
+        trainingCount={s.trainingCount}
+        onAnswered={s.refetchTrainingCount}
+      />
     </RoleGuard>
   );
 }

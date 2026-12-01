@@ -17,6 +17,12 @@
  * - 何も無い日は **空の配列を返す** (「やることがありません」の描き分けは画面側)
  */
 
+import type { SrsReviewSlot } from "@stella/shared/srs/types";
+
+export function reviewSlotLabel(slot: SrsReviewSlot): string {
+  return slot === "evening" ? "夜の復習" : "朝の復習";
+}
+
 /** 復習 1 問あたりの見積り秒数。 */
 const REVIEW_SEC_PER_QUESTION = 40;
 /** 復習項目の下限 / 上限 (分)。何問あっても 10 分で切り上げる。 */
@@ -44,8 +50,9 @@ export interface TodayPlanItem {
 }
 
 export interface TodayPlanInput {
-  /** 期日が来た復習カードの数 (`GET /api/srs/today` の `questions.length`)。 */
+  /** この回で出題される残りの問題数 (`GET /api/srs/today` の `questions.length`)。 */
   srsDueCount: number;
+  srsSlot?: SrsReviewSlot;
   /** いま進めている星と、その次のレッスン。未着手 / 全完了なら null。 */
   activeStage?: {
     stageTitle: string;
@@ -87,8 +94,8 @@ export function buildTodayPlan(input: TodayPlanInput): TodayPlan {
     );
     items.push({
       kind: "review",
-      title: `今日の復習 ${due} 問`,
-      reason: "期日が来たカードです。忘れる前の数分がいちばん効きます。",
+      title: `${input.srsSlot ? reviewSlotLabel(input.srsSlot) : "今日の復習"} ${due} 問`,
+      reason: "前に解いた問題を振り返って、覚えたことを確かめます。",
       minutes,
     });
     total += minutes;

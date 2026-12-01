@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 ## 知識問題
 
 ### Q1. 監査エージェントに帳票を読む作業を任せます。Write と Edit を呼んだ時点で必ず止めるには、どこに条件を置きますか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-sdk-hooks -->
 
 - A. CLAUDE.md の帳票を扱う手順に、閲覧に限るという指示を足す
 - B. PreToolUse に Write と Edit に対して deny を返す関数を登録する
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 </details>
 
 ### Q2. フックがある編集を許可しました。同じ編集がチームの拒否ルールにも一致します。この呼び出しはどうなりますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t2-decision-order -->
 
 - A. 最初に動くフックの許可で実行される
 - B. 権限モードが bypassPermissions のときに実行される
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 </details>
 
 ### Q3. アプリは allowedTools で Read を自動承認しています。canUseTool に閲覧の検査を置いたところ、検査を通らずにファイルが読まれました。すべての Read を検査するにはどうしますか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t2-decision-order -->
 
 - A. Read に一致する PreToolUse に検査を移す
 - B. Read の説明に、読む前に検査を受けるという指示を足す
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 </details>
 
 ### Q4. 編集前に承認記録を調べるフックが、記録を読めず例外を投げました。記録を調べられない場合にも編集を拒否するにはどうしますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t3-hook-failure -->
 
 - A. 例外を記録してから空の結果を返す
 - B. フックの matcher に onFailure: "block" を指定する
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 </details>
 
 ### Q5. 調査サービスは query() に登録したフックを使います。利用者のリポジトリに置かれた .claude/settings.json のフックが実行されました。ユーザー・プロジェクト・ローカル設定を読み込まないようにするにはどうしますか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-sdk-hooks -->
 
 - A. 設定の読み込みは既定に任せ、query() で同じツールを対象にするフックを重ねる
 - B. 依頼にリポジトリの設定を使わないよう指示する
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-202611
 </details>
 
 ### Q6. Write と Edit をフックで拒否しました。帳票の調査に Bash は不要ですが、今の構成では使えます。Bash からの書き込みを防ぐにはどうしますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t1-sdk-hooks -->
 
 - A. disallowedTools で Bash を外す
 - B. フックの拒否理由に、Bash でも書き込まないよう追記する

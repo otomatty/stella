@@ -5,7 +5,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-equality-20261119, SRC-m
 ## 知識問題
 
 ### Q1. `===` で数値の `7` と文字列の `"7"` を比べると、結果はどうなりますか？
-<!-- kind: single; skills: js-compare-values -->
+<!-- kind: single; skills: js-compare-values; topic: t1-compare-operators -->
 
 - A. `true`
 - B. `false`
@@ -19,7 +19,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-equality-20261119, SRC-m
 </details>
 
 ### Q2. 「残りが 4 個以上」には、ちょうど 4 個も含まれます。
-<!-- kind: boolean; skills: js-compare-values -->
+<!-- kind: boolean; skills: js-compare-values; topic: t3-ranges -->
 
 - A. 正しい
 - B. 誤り
@@ -32,7 +32,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-equality-20261119, SRC-m
 </details>
 
 ### Q3. `if (seats > 0)` と `else` で空席を調べます。`seats` が 0 のとき、どちらの中の処理が実行されますか？
-<!-- kind: single; skills: js-if-else -->
+<!-- kind: single; skills: js-if-else; topic: t2-if-else -->
 
 - A. `if`
 - B. `else`
@@ -46,7 +46,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-equality-20261119, SRC-m
 </details>
 
 ### Q4. 60 点で「再試験」から「合格」に切り替わります。整数の点数で、境界の直前・ちょうど・直後を確かめる入力をすべて選んでください。
-<!-- kind: multiple; skills: js-boundary-test -->
+<!-- kind: multiple; skills: js-boundary-test; topic: t3-ranges -->
 
 - A. 58 点
 - B. 59 点
@@ -61,7 +61,7 @@ sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-equality-20261119, SRC-m
 </details>
 
 ### Q5. 「90 点以上は A、70 点以上は B、それ未満は C」の仕様で、95 点が B になりました。コードは `if (score >= 70)` で B、続く `else if (score >= 90)` で A を返します。仕様に合う修正はどれですか？
-<!-- kind: single; skills: js-if-else, js-condition-repair -->
+<!-- kind: single; skills: js-if-else, js-condition-repair; topic: t3-ranges -->
 
 - A. A を返す `score >= 90` の分岐を先に置く
 - B. B の `score >= 70` を `score > 70` にする

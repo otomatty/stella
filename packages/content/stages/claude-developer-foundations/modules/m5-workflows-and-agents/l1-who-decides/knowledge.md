@@ -4,7 +4,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 ## 知識問題
 
 ### Q1. ワークフローとエージェントの違いとして正しいものはどれですか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t1-who-decides -->
 
 - A. ワークフローは手順をコードで決め、エージェントは手順を Claude が決める
 - B. ワークフローはツールを使えず、エージェントだけがツールを使える
@@ -18,7 +18,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q2. 次のうち、エージェントが向く仕事はどれですか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t3-workflow-or-agent -->
 
 - A. 依頼の内容によって、直すファイルの数も順番も変わるコードの修正
 - B. 毎回同じ 3 段の手順で行う、記事の要約と翻訳
@@ -32,7 +32,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q3. 新しく Claude を使った仕組みを作ります。最初に試すものとして適切なものはどれですか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t2-start-simple -->
 
 - A. 資料と例を入れた 1 回の呼び出しを、評価のセットで確かめながら磨く
 - B. 複数のエージェントを組み合わせた仕組みを作る
@@ -46,7 +46,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q4. エージェントを使うときの注意として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-agentic-choice -->
+<!-- kind: multiple; skills: claude-agentic-choice; topic: t2-start-simple -->
 
 - A. 費用がかかり、間違いが積み重なるおそれがある
 - B. 隔離した環境で十分に試し、歯止めを用意する
@@ -61,7 +61,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q5. 各案件で調べるファイルが変わり、処理が 30 分続く場合があります。既定のエージェントループで足り、実行ホストを運用する人はいません。Web アプリから開始して後で進捗を読む設計にはどれが合いますか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t3-workflow-or-agent -->
 
 - A. 利用者のブラウザーでループを動かし、閉じる直前に結果を記録する
 - B. Managed Agents の環境とセッションを用意し、アプリからセッションのイベントを読む
@@ -75,7 +75,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q6. 依頼ごとに、調べる場所も直すファイルの数も変わる調査と修正の仕事があります。作りとして適切なものはどれですか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t3-workflow-or-agent -->
 
 - A. 決まった 3 段のプロンプトの連鎖
 - B. 入力の種類ごとのルーティング
@@ -89,7 +89,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q7. エージェントで作るか迷ったときの考え方として、正しいものはどれですか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t3-workflow-or-agent -->
 
 - A. エージェントは速さと費用を性能と引き換えにするので、単純な作りで足りるならエージェントにしない
 - B. エージェントのほうが常に速くて安いので、迷ったらエージェントにする
@@ -103,7 +103,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q8. 旅費の確認では、領収書の照合、合計、担当者への報告の順を監査で示します。どの設計を選びますか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; topic: t4-fixed-steps-for-audit -->
 
 - A. 一つのエージェントに手順を選ばせ、最後に順を説明させる
 - B. 各段を別のエージェントに並列で任せ、報告に順序を書き添える
@@ -117,7 +117,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effecti
 </details>
 
 ### Q9. 設計レビューで、幅広い調査に複数のエージェントを使う案が出ました。どの案件で試すと効果を確かめやすいですか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t2-start-simple -->
 
 - A. 投資判断に使う資料で、地域ごとに別々の公開統計を集め、最後に比較する案件
 - B. 一枚の台帳を順に照合し、前の判定を次の計算に使う日常業務

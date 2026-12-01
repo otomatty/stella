@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-rate-limits-202610
 ## 知識問題
 
 ### Q1. 時間を置いて送り直すと通ることがあるエラーをすべて選んでください。
-<!-- kind: multiple; skills: claude-api-errors -->
+<!-- kind: multiple; skills: claude-api-errors; topic: t1-retryable-errors -->
 
 - A. 529(API 全体が一時的に混み合っている)
 - B. 429(レート制限に届いた)
@@ -19,7 +19,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-rate-limits-202610
 </details>
 
 ### Q2. 429 の応答に retry-after ヘッダーがありました。どう送り直しますか？
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; topic: t2-backoff -->
 
 - A. retry-after の秒数だけ待ってから送り直す
 - B. すぐに送り直す
@@ -33,7 +33,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-rate-limits-202610
 </details>
 
 ### Q3. 利用額の上限に届いた 429 は、待って送り直せばすぐに通ります。
-<!-- kind: boolean; skills: claude-api-errors -->
+<!-- kind: boolean; skills: claude-api-errors; topic: t1-retryable-errors -->
 
 - A. 正しい
 - B. 誤り
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-rate-limits-202610
 </details>
 
 ### Q4. サポートに、失敗したリクエストを問い合わせます。添えるものはどれですか？
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; topic: t3-request-id -->
 
 - A. 応答の request ID
 - B. API キー
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-rate-limits-202610
 </details>
 
 ### Q5. 夜間の一括処理で 429 を避けたいとき、応答のどこを見ますか？
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; topic: t4-rate-limit-headers -->
 
 - A. anthropic-ratelimit-requests-remaining などのレスポンスヘッダー
 - B. 応答の content の最後のブロック
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-rate-limits-202610
 </details>
 
 ### Q6. 画像を含む月次報告を送ると 413 が返りました。集計に使う画像は全体の一部です。どこを直しますか？
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; topic: t5-do-not-retry -->
 
 - A. 送り直しの待ち時間を長くする
 - B. 集計に要る画像を選び、送るリクエストのバイト数を減らす

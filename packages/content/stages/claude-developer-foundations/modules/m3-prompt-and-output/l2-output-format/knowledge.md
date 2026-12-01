@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-struct
 ## 知識問題
 
 ### Q1. 構造化出力で JSON スキーマを渡す場所はどれですか？
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; topic: t1-structured-outputs -->
 
 - A. output_config.format
 - B. system
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-struct
 </details>
 
 ### Q2. 構造化出力のスキーマに書くと 400 エラーになるものをすべて選んでください。
-<!-- kind: multiple; skills: claude-structured-output -->
+<!-- kind: multiple; skills: claude-structured-output; topic: t1-structured-outputs -->
 
 - A. 数の範囲(minimum・maximum)
 - B. 文字数の制限(minLength・maxLength)
@@ -33,7 +33,7 @@ sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-struct
 </details>
 
 ### Q3. 構造化出力を使えば、どの応答もそのまま JSON として読めます。
-<!-- kind: boolean; skills: claude-structured-output -->
+<!-- kind: boolean; skills: claude-structured-output; topic: t2-check-before-parse -->
 
 - A. 正しい
 - B. 誤り
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-struct
 </details>
 
 ### Q4. 最近のモデルで、応答の形を決めるために最後の assistant の発言を先に入れて(prefill)送ると、どうなりますか？
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; topic: t1-structured-outputs -->
 
 - A. 400 エラーになる
 - B. その続きから答える
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-struct
 </details>
 
 ### Q5. 箇条書きの少ない文章で答えてほしいです。より効く指示はどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t3-say-what-to-do -->
 
 - A. 段落がなめらかにつながる文章で書いてください
 - B. マークダウンを使わないでください
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-struct
 </details>
 
 ### Q6. 貸出記録では「返却済み」の行に返却日が必要です。`end_turn` で返った JSON は `{"returned":true,"returned_on":null}` でした。スキーマは日付欄に null を許します。確定した記録だけを集計するには、どの処理を選びますか？
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; topic: t1-structured-outputs -->
 
 - A. JSON は型に合うので返却済みとして集計する
 - B. 今日の日付を返却日に入れてから集計する

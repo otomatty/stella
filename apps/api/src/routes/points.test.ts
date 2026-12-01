@@ -26,8 +26,8 @@ beforeEach(() => {
     INSERT INTO tenants (id, name, created_at, updated_at) VALUES ('ses', 'SES', 1, 1);
     INSERT INTO profiles (id, tenant_id, role, display_name, created_at) VALUES
       ('learner', 'ses', 'student', '受講者', 1), ('admin', 'ses', 'admin', '管理者', 1);
-    INSERT INTO stages (id, tenant_id, slug, title, created_at, updated_at)
-      VALUES ('stage', 'ses', 'test-stage', 'ステージ', 1, 1);
+    INSERT INTO stages (id, tenant_id, slug, title, status, format, created_at, updated_at)
+      VALUES ('stage', 'ses', 'test-stage', 'ステージ', 'published', 2, 1, 1);
     INSERT INTO sections (id, stage_id, title, created_at) VALUES ('unit', 'stage', '単元', 1);
     INSERT INTO lessons (id, section_id, title, type, created_at, updated_at)
       VALUES ('lesson', 'unit', '知識問題', 'quiz', 1, 1);
@@ -65,6 +65,13 @@ function recordLesson(day: string) {
     `,
     )
     .run(day, day);
+}
+
+function enrollInStage() {
+  database.sqlite.exec(`
+    INSERT INTO enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
+      VALUES ('enrollment', 'ses', 'learner', 'stage', 'active', 1);
+  `);
 }
 
 describe("GET /api/points/mine", () => {
@@ -111,6 +118,68 @@ describe("GET /api/points/mine", () => {
     const token = await signAccessToken(secret, "learner", "learner@example.test");
     expect((await request(app, env, path, { token })).status).toBe(403);
     expect(database.sqlite.prepare("SELECT * FROM point_accounts").all()).toEqual([]);
+  });
+
+  it("カードが無い場合は復習ミッションを返さない", async () => {
+    enrollInStage();
+    database.sqlite.exec("DELETE FROM review_cards");
+
+    expect((await getPoints()).missions.map(({ id }) => id)).toEqual(["lesson", "task"]);
+  });
+
+  it("復習対象外のカードしか無い場合は復習ミッションを返さない", async () => {
+    enrollInStage();
+    database.sqlite.exec("UPDATE quiz_questions SET review_eligible = 0 WHERE id = 'question'");
+
+    expect((await getPoints()).missions.map(({ id }) => id)).toEqual(["lesson", "task"]);
+  });
+
+  it("復習対象のカードがあれば期日前でも 3 つのミッションを返す", async () => {
+    enrollInStage();
+    database.sqlite.exec("UPDATE review_cards SET due_date = '2026-11-29' WHERE id = 'card'");
+
+    expect((await getPoints()).missions.map(({ id, current }) => [id, current])).toEqual([
+      ["lesson", 0],
+      ["review", 0],
+      ["task", 0],
+    ]);
+  });
+
+  it("出題できるカードが無くても、今日の解答があれば復習ミッションを返す", async () => {
+    database.sqlite.exec(`
+      INSERT INTO review_logs (id, tenant_id, user_id, card_id, question_id, correct, answered_at)
+        VALUES ('today', 'ses', 'learner', 'card', 'question', 0, ${start});
+    `);
+
+    expect((await getPoints()).missions.map(({ id, current }) => [id, current])).toEqual([
+      ["lesson", 0],
+      ["review", 1],
+      ["task", 0],
+    ]);
+  });
+
+  it("今日の復習ミッションが表示されなくても、前日の復習の達成分は付与する", async () => {
+    database.sqlite.exec(`
+      INSERT INTO point_accounts (user_id, started_on, created_at, updated_at)
+        VALUES ('learner', '${previousDay}', 1, 1);
+    `);
+    const insertReview = database.sqlite.prepare(`
+      INSERT INTO review_logs (id, tenant_id, user_id, card_id, question_id, correct, answered_at)
+        VALUES (?, 'ses', 'learner', 'card', 'question', 0, ?)
+    `);
+    for (let i = 0; i < 5; i++) insertReview.run(`previous-${i}`, start - 1);
+
+    const result = await getPoints();
+    expect(result.missions.map(({ id }) => id)).toEqual(["lesson", "task"]);
+    expect(result.awarded).toEqual([
+      {
+        kind: "mission",
+        ref_key: `${previousDay}:review`,
+        delta: 10,
+        study_date: previousDay,
+        stage_id: null,
+      },
+    ]);
   });
 
   it("学習日の境界と本人の記録で判定し、台帳の差分だけを追加する", async () => {
@@ -176,6 +245,37 @@ describe("GET /api/points/mine", () => {
     expect(result.recent.at(-1)?.ref_key).toBe(`${today}:lesson`);
     expect(await getPoints()).toMatchObject({ balance: 140, awarded: [], recent: result.recent });
     expect(sqlite.prepare("SELECT count(*) AS n FROM point_ledger").get()).toEqual({ n: 5 });
+  });
+
+  it("復習ミッションは朝・夜の復習、夜の解き直し、特訓を数え、その場の解き直しを除く", async () => {
+    const insertReview = database.sqlite.prepare(`
+      INSERT INTO review_logs (id, tenant_id, user_id, card_id, question_id, correct, answered_at, source)
+        VALUES (?, 'ses', 'learner', 'card', 'question', 0, ?, ?)
+    `);
+    for (const [i, source] of [
+      "daily",
+      "daily",
+      "relearn",
+      "training",
+      "retry",
+      "retry",
+    ].entries()) {
+      insertReview.run(`review-${i}`, start, source);
+    }
+
+    const result = await getPoints();
+    expect(result.missions.find((mission) => mission.id === "review")).toMatchObject({
+      current: 4,
+      done: false,
+    });
+    expect(result.balance).toBe(0);
+
+    insertReview.run("fifth", start, "training");
+    expect((await getPoints()).missions.find((mission) => mission.id === "review")).toMatchObject({
+      current: 5,
+      done: true,
+    });
+    expect((await getPoints()).balance).toBe(10);
   });
 
   it("付与済みのボーナスを残高・累計・履歴に含める", async () => {

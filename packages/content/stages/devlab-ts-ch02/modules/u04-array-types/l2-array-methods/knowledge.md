@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-functions-arrow-functions, SRC-typescriptbook-va
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する値はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-arrow-function -->
 
 ```ts
 // 冊数からスタンプの数を求める関数を変数に入れる
@@ -28,7 +28,7 @@ console.log(toStamps(8));
 </details>
 
 ### Q2. 次のコードの `points` の値と型の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-map -->
 
 ```ts
 // 3 日間の貸出冊数を用意する
@@ -51,7 +51,7 @@ console.log(points);
 </details>
 
 ### Q3. 次のコードが最後に表示する配列は `[12, 15]` です。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t3-filter -->
 
 ```ts
 // 3 日間の貸出冊数を用意する
@@ -73,7 +73,7 @@ console.log(counts);
 </details>
 
 ### Q4. 次のコードが表示する値の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-array-search -->
 
 ```ts
 // 新着の本の題名を用意する
@@ -96,7 +96,7 @@ console.log(titles.indexOf("星の図鑑"));
 </details>
 
 ### Q5. 次のコードが表示する文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-join -->
 
 ```ts
 // 新着の本の題名を用意する
@@ -117,7 +117,7 @@ console.log(titles.join(" / "));
 </details>
 
 ### Q6. 矢印の記号を使って関数を書く形を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-arrow-function -->
 
 - A. 条件演算子
 - B. 省略記法

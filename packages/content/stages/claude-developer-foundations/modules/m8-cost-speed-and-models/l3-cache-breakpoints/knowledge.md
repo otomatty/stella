@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-cache-prefix-checking-20261126, SRC-claude-docs-cac
 ## 知識問題
 
 ### Q1. 備品の貸出アプリは、共通のツールと指示、日に数回更新する契約先の資料、その回の質問を順に送ります。質問の末尾にだけ区切りがあり、毎回書き込みになります。資料を更新した直後にも共通部分を読み込み、同じバージョンへの次の質問では資料まで読み込むには、どこに区切りを置きますか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t1-layered-breakpoints -->
 
 - A. 質問の末尾に置いたまま、有効期間を 1 時間にする
 - B. 共通の指示の末尾と、契約先の資料の末尾に置く
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-cache-prefix-checking-20261126, SRC-claude-docs-cac
 </details>
 
 ### Q2. 修理のチャットでは履歴を書き換えず、先ほど送った 12 番のブロックまでをキャッシュに書いています。次のターンで 6 ブロック増えました。期限内に、前回の記録を読み、新しい末尾まで書き込むにはどうしますか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t2-rolling-breakpoint -->
 
 - A. 12 番にだけ区切りを残し、新しい 6 ブロックもそこから書き込ませる
 - B. 先に送った 12 ブロックを要約して置き換え、18 番に区切りを置く
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-cache-prefix-checking-20261126, SRC-claude-docs-cac
 </details>
 
 ### Q3. 設備の点検案内を 10 秒おきに試しています。キャッシュの書き込みはあるのに、読み込みは 0 です。診断は system_changed を返しました。どこから調べますか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t3-find-cache-miss -->
 
 - A. system を前回と比べ、毎回入る時刻などを探す
 - B. キャッシュの有効期間を 1 時間に延ばしてから、同じ間隔で送り続ける

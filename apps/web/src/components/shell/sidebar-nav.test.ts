@@ -85,3 +85,15 @@ it("交換できるステージがあるとき、受講者画面にポイント�
   );
   expect(navForRole("admin", false, true).some(({ id }) => id === "exchange")).toBe(false);
 });
+
+it("特訓の記録がある受講者には現在の教材の次に特訓を表示する", () => {
+  expect(ids("learner")).not.toContain("training");
+  expect(navForRole("learner", true, true, true).slice(1, 3)).toMatchObject([
+    { id: "lesson" },
+    { id: "training", label: "特訓" },
+  ]);
+  expect(navForRole("admin", true, true, true)).toEqual(navForRole("admin"));
+  expect(navForRole("learner", true, true, true).map((item) => item.id)).not.toContain(
+    "daily-review",
+  );
+});

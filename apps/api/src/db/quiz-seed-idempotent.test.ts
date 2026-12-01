@@ -327,13 +327,19 @@ describe("教材 seed の再実行", () => {
           .all(q.id) as { id: string }[]
       ).map((o) => o.id),
     }));
-    const attempt = await request(app, env, `/api/quiz/${quiz.id}/attempt`, {
-      token,
-      method: "POST",
-      body: JSON.stringify({ answers }),
-    });
+    const submitQuiz = () =>
+      request(app, env, `/api/quiz/${quiz.id}/attempt`, {
+        token,
+        method: "POST",
+        body: JSON.stringify({ answers }),
+      });
+    const attempt = await submitQuiz();
     expect(attempt.status).toBe(200);
     expect((await json<{ result: { passed: boolean } }>(attempt)).result.passed).toBe(true);
+    expect(countOf(db, "review_cards")).toBe(0);
+    // 教材の設定で対象に戻したとき、同じ知識問題を復習できる。
+    db.prepare("update quiz_questions set review_eligible = 1 where quiz_id = ?").run(quiz.id);
+    expect((await submitQuiz()).status).toBe(200);
     expect(
       db.prepare("select count(*) as n from review_cards where user_id = 'u-format2'").get()?.n,
     ).toBe(questionRows.length);
@@ -343,18 +349,10 @@ describe("教材 seed の再実行", () => {
     );
     expect(excluded.review.questions).toHaveLength(0);
     db.exec("delete from review_cards where user_id = 'u-format2'");
-    await request(app, env, `/api/quiz/${quiz.id}/attempt`, {
-      token,
-      method: "POST",
-      body: JSON.stringify({ answers }),
-    });
+    expect((await submitQuiz()).status).toBe(200);
     expect(countOf(db, "review_cards")).toBe(0);
     db.prepare("update quizzes set source = 'knowledge' where id = ?").run(quiz.id);
-    await request(app, env, `/api/quiz/${quiz.id}/attempt`, {
-      token,
-      method: "POST",
-      body: JSON.stringify({ answers }),
-    });
+    expect((await submitQuiz()).status).toBe(200);
     db.exec("update review_cards set due_date = '2020-01-01' where user_id = 'u-format2'");
     const today = await json<{ review: { questions: { skills: string[] }[] } }>(
       await request(app, env, "/api/srs/today", { token }),
@@ -513,9 +511,15 @@ describe("教材 seed の再実行", () => {
     const db = migratedDb();
     applyScript(db, seedSql);
 
-    const questions = db.prepare("select id, prompt from quiz_questions limit 3").all() as {
+    const questions = db
+      .prepare(
+        "select id, prompt, material_lesson_ids, review_eligible from quiz_questions where material_lesson_ids <> '[]' and review_eligible = 0 limit 3",
+      )
+      .all() as {
       id: string;
       prompt: string;
+      material_lesson_ids: string;
+      review_eligible: number;
     }[];
     const question = questions[0];
     const shifted = questions[1];
@@ -545,6 +549,18 @@ describe("教材 seed の再実行", () => {
     insertLog.run("log-1", "card-1", question.id);
     insertLog.run("log-2", "card-2", shifted.id);
     insertLog.run("log-3", "card-3", rekeyed.id);
+    const materialIds = db.prepare(
+      `select l.id
+       from quiz_questions q, json_each(q.material_lesson_ids) m
+       join lessons l on l.id = m.value and l.type in ('slides', 'text')
+       where q.id = ? order by m.key`,
+    );
+    expect(materialIds.all(question.id)).toEqual(
+      (JSON.parse(question.material_lesson_ids) as string[]).map((id) => ({ id })),
+    );
+    db.prepare(
+      "update quiz_questions set material_lesson_ids = '[]', review_eligible = 1, updated_at = 1 where id = ?",
+    ).run(question.id);
     db.prepare("update quiz_questions set prompt = ? where id = ?").run(
       `${shifted.prompt} (moved)`,
       shifted.id,
@@ -563,8 +579,16 @@ describe("教材 seed の再実行", () => {
     expect(db.prepare("select id from review_logs where id = 'log-1'").get()).toEqual({
       id: "log-1",
     });
-    expect(db.prepare("select id from quiz_questions where id = ?").get(question.id)).toEqual({
-      id: question.id,
+    expect(
+      db
+        .prepare(
+          "select material_lesson_ids, review_eligible, updated_at from quiz_questions where id = ?",
+        )
+        .get(question.id),
+    ).toEqual({
+      material_lesson_ids: question.material_lesson_ids,
+      review_eligible: question.review_eligible,
+      updated_at: 1,
     });
     expect(db.prepare("select prompt from quiz_questions where id = ?").get(shifted.id)).toEqual({
       prompt: shifted.prompt,

@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-substring-20261106, SRC-mslearn-csharp-parse-202
 ## 知識問題
 
 ### Q1. 数字6文字と確認できている商品コード `"482705"` から、`Substring(2, 2)` で切り出して `int.Parse` すると、どの値になりますか？
-<!-- kind: single; skills: csharp-date-check -->
+<!-- kind: single; skills: csharp-date-check; topic: t1-substring-number -->
 
 - A. 整数の27
 - B. 整数の82
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-substring-20261106, SRC-mslearn-csharp-parse-202
 </details>
 
 ### Q2. 元の仕様で `"2026 1332"` を Import に渡すと、どの順にログが出ますか？
-<!-- kind: single; skills: csharp-date-check -->
+<!-- kind: single; skills: csharp-date-check; topic: t2-mode-log-order -->
 
 - A. 「日付が正しくありません」だけが出る
 - B. 「空白を削除しました」の後に「日付が正しくありません」が出る
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-substring-20261106, SRC-mslearn-csharp-parse-202
 </details>
 
 ### Q3. 元の仕様を再実装する問題では、実際の暦にない日付をすべて失敗にするため、月ごとの日数とうるう年の判定も足します。
-<!-- kind: boolean; skills: csharp-date-change -->
+<!-- kind: boolean; skills: csharp-date-change; topic: t3-spec-range -->
 
 - A. 正しい
 - B. 誤り

@@ -66,7 +66,7 @@ export interface HomeGuideInput {
   startableStageIds: string[];
   /** 星の audience。未指定は Basic として扱う。 */
   stageAudienceById: Readonly<Record<string, SkillMapStageNode["audience"]>>;
-  /** 今日の復習を解き終えたか。 */
+  /** この回の復習を解き終えたか。 */
   reviewDone: boolean;
   /** 到達リストの取得前・失敗時は undefined (準備案内を出さない)。 */
   connectedVscode?: boolean;

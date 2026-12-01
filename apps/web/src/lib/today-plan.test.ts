@@ -9,6 +9,16 @@ const ACTIVE = {
 };
 
 describe("buildTodayPlan", () => {
+  it("復習は回の名前と、その回の残り問題数を表示する", () => {
+    expect(buildTodayPlan({ srsDueCount: 6, srsSlot: "morning" }).items[0]?.title).toBe(
+      "朝の復習 6 問",
+    );
+    expect(buildTodayPlan({ srsDueCount: 3, srsSlot: "evening" }).items[0]?.title).toBe(
+      "夜の復習 3 問",
+    );
+    expect(buildTodayPlan({ srsDueCount: 0, srsSlot: "evening" }).items).toEqual([]);
+  });
+
   it("材料が無ければ空のプラン", () => {
     const plan = buildTodayPlan({ srsDueCount: 0 });
     expect(plan.items).toEqual([]);

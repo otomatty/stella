@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-202
 ## 知識問題
 
 ### Q1. 自分で定義したツールを実行するのは誰ですか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t1-app-runs-tools -->
 
 - A. アプリ
 - B. Claude
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-202
 </details>
 
 ### Q2. ツールの結果を返すとき、tool_result の tool_use_id に書くものはどれですか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t2-return-results -->
 
 - A. 呼び出しの tool_use ブロックの id
 - B. ツールの name
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-202
 </details>
 
 ### Q3. tool_result の返し方として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-tool-use -->
+<!-- kind: multiple; skills: claude-tool-use; topic: t2-return-results -->
 
 - A. tool_use を含む発言のすぐあとの user の発言で返す
 - B. user の発言の content では、tool_result を先頭に並べる
@@ -47,7 +47,7 @@ sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-202
 </details>
 
 ### Q4. ツールの実行で外部の API がエラーになりました。適切な扱いはどれですか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t3-return-errors -->
 
 - A. is_error を付けた tool_result で、何が起き、次に何をすればよいかを返す
 - B. 例外を投げて、ループを止める
@@ -61,7 +61,7 @@ sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-202
 </details>
 
 ### Q5. ウェブ検索のサーバーツールを使うとき、アプリがすることはどれですか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t4-server-tools -->
 
 - A. 検索を実行する処理は要らず、結果は応答に入って返る
 - B. 検索を実行し、tool_result で返す

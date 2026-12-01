@@ -133,6 +133,10 @@ modules/<unit>/
 
 知識問題は各設問の見出しを `### Q1. 設問文` とし、直後に `<!-- kind: single; skills: html-document -->` を書きます。種別は `single` / `multiple` / `boolean`、スキルはカンマ区切りです。選択肢と `<details>` の解答は旧クイズと同じ形で、複数選択の正解は `**A, C** — 解説` と書きます。正誤は `A. 正しい` / `B. 誤り` の2択です。新形式のSRSカードはこの知識問題だけから作り、設問のスキルIDを返します。
 
+設問に対応する教材を絞るには、`skills:` のあとに任意の `topic:` を追加します。例は `<!-- kind: single; skills: file-save-reopen; topic: t1-new-file, t2-rename -->` です。同じレッスンフォルダー内で `slides.md` を持つトピックのディレクトリ名をカンマ区切りで指定します。省略すると同じフォルダーの全トピックのスライドが対応します。スライドが無い場合は `steps.md` が対応し、手順も無ければ対応する教材はありません。
+
+操作の説明など、時間を空けて思い出す必要のない設問は、`skills:` のあとに `; review: no` を足すと「今日の復習」と「特訓」の対象外になります。`; review: yes` で対象に含めます。`topic:` と `review:` はそれぞれ任意で、順不同で1回ずつ書けます。設問の指定がステージの指定より優先され、両方を省略すると復習対象になります。
+
 `bun run content:check` はスキーマ・台帳の参照・配布ファイルを検査し、解答例を一時フォルダーに組み立てて **拡張と同じ固定ランナー** で実行します。新しい課題は runner ごとのひな形を使います。Node.js の道具を使う課題は `starter/` に固定版の道具を指定した `package.json`・`package-lock.json` と設定を含めてください。lint または整形を行う場合は、ひな形の `task-fields.json` から `"toolchain": 2` を `task.json` に写します。lint は oxlint (`ts-test` は型情報を使う規則も適用)、整形は `bun fmt`、`ts-test` の型の確認は TypeScript 7 で行います。整形用の Bun は拡張の保存領域に初回だけ取得し、全課題で共用します (実行ファイルは約 110 MB)。ひな形と使い方は [`packages/content/templates/runners/`](templates/runners/README.md) を参照してください。`private/`・リンクファイル・依存パッケージの生成物は配布できません。
 
 oxlint の規則と例外は `packages/content/lint/` で runner → ステージ → 単元 → 課題の順に定義します。課題を追加したり規則を変更したりしたら、`bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出します。類題にも親の課題と同じ設定が入ります。生成物は手で直さず、`content:check` で生成結果との一致を確かめてください。 課題の設定が変わった単元は、[単元の版と内容の指紋](SOURCE_GUIDE.md#単元の版と内容の指紋) の手順に沿って `unitId` の版と `contentHash` を更新します。
@@ -276,6 +280,8 @@ cp packages/content/templates/stage.json packages/content/stages/<slug>/stage.js
 ```
 
 `stage.json` を埋める。`modules` はディレクトリ名 → セクション表示名。未登録のモジュールはディレクトリ名のまま出る。
+
+`review` は、ステージの確認クイズを「今日の復習」と「特訓」に含めるかを決める任意の真偽値です。format 1 / 2 で使えます。操作の説明など、時間を空けて思い出す必要のないステージには `"review": false` を指定します。省略時は `true` です。format 2 では `knowledge.md` の設問ごとの指定を優先します。
 
 ```json
 {

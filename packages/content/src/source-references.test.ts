@@ -268,6 +268,89 @@ describe("参照元の公開ゲートと表示", () => {
       writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(definition).reverse())));
       expect(unitContentHash(unit)).toBe(before);
     });
+    it("ステージの review を変えても指紋を変えない", () => {
+      const { root, unit } = fixture();
+      const before = unitContentHash(unit);
+      const stage = join(root, "stages/dev-env-basics/stage.json");
+      for (const review of [false, true]) {
+        patch(stage, (row) => {
+          row.review = review;
+        });
+        expect(unitContentHash(unit)).toBe(before);
+      }
+    });
+    it("設問の topic と review だけを外し、注記の空白・スキル・本文を指紋に含める", () => {
+      const { unit } = fixture();
+      const knowledge = join(unit, "l1-save-and-preview/knowledge.md");
+      const prefix = "\t<!-- kind: single; skills: preview-changes";
+      const suffix = "  \t--> \t";
+      const source = readFileSync(knowledge, "utf8").replace(
+        "<!-- kind: single; skills: preview-changes -->",
+        prefix + suffix,
+      );
+      writeFileSync(knowledge, source);
+      const before = unitContentHash(unit);
+      for (const fields of [
+        "; topic: t1-saved-html",
+        "; review: no",
+        "; topic: t1-saved-html; review: yes",
+        ";\treview: no; topic: t1-saved-html, t2-preview",
+      ]) {
+        writeFileSync(knowledge, source.replace(prefix + suffix, prefix + fields + suffix));
+        expect(unitContentHash(unit)).toBe(before);
+      }
+      for (const changed of [
+        source.replace(prefix, prefix.replace("preview-changes", "html-document")),
+        source.replace(suffix, " -->"),
+        source.replace("編集したファイルを保存する", "編集中のファイルを保存する"),
+      ]) {
+        writeFileSync(knowledge, changed);
+        expect(unitContentHash(unit)).not.toBe(before);
+      }
+    });
+    it("設問の外やコード例にある注記の形の行は指紋に含める", () => {
+      const { unit } = fixture();
+      const knowledge = join(unit, "l1-save-and-preview/knowledge.md");
+      const source = readFileSync(knowledge, "utf8");
+      const example = "<!-- kind: single; skills: example -->";
+      for (const content of [
+        source.replace("## 知識問題\n", `## 知識問題\n\n${example}\n`),
+        source.replace("- A. 編集", `~~~html\n${example}\n~~~\n\n- A. 編集`),
+      ]) {
+        writeFileSync(knowledge, content);
+        const before = unitContentHash(unit);
+        writeFileSync(
+          knowledge,
+          content.replace(example, example.replace(" -->", "; review: no -->")),
+        );
+        expect(unitContentHash(unit)).not.toBe(before);
+      }
+    });
+    it.each(["旧形式", "非公開の knowledge.md", "knowledge.md 以外"])(
+      "%s の注記は指紋に含める",
+      (kind) => {
+        const { root, unit } = fixture();
+        const original = join(unit, "l1-save-and-preview/knowledge.md");
+        const source = readFileSync(original, "utf8");
+        let file = original;
+        if (kind === "旧形式") {
+          patch(join(root, "stages/dev-env-basics/stage.json"), (row) => {
+            row.format = 1;
+          });
+        } else if (kind === "非公開の knowledge.md") {
+          file = join(unit, task, "starter/knowledge.md");
+        } else {
+          file = join(unit, "l1-save-and-preview/practice.md");
+        }
+        writeFileSync(file, source);
+        const before = unitContentHash(unit);
+        writeFileSync(
+          file,
+          source.replace("skills: preview-changes -->", "skills: preview-changes; review: no -->"),
+        );
+        expect(unitContentHash(unit)).not.toBe(before);
+      },
+    );
     it.each<[string, string, string | Buffer, string | Buffer]>([
       [
         "スターターの .tsx",

@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-files-20261031, SRC-claude-docs-vision-20261031, SR
 ## 知識問題
 
 ### Q1. 同じ就業規則の PDF について、何度も質問を受け付けます。適切な渡し方はどれですか？
-<!-- kind: single; skills: claude-files-and-media -->
+<!-- kind: single; skills: claude-files-and-media; topic: t1-files-api -->
 
 - A. Files API に一度上げ、file_id で指す
 - B. 質問のたびに、PDF を base64 にして送る
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-files-20261031, SRC-claude-docs-vision-20261031, SR
 </details>
 
 ### Q2. 利用者の画面から送られてきた file_id を、そのままリクエストに使います。
-<!-- kind: boolean; skills: claude-files-and-media -->
+<!-- kind: boolean; skills: claude-files-and-media; topic: t1-files-api -->
 
 - A. 正しい
 - B. 誤り
@@ -31,7 +31,7 @@ sourceRefs: [SRC-claude-docs-files-20261031, SRC-claude-docs-vision-20261031, SR
 </details>
 
 ### Q3. PDF を渡すブロックの type はどれですか？
-<!-- kind: single; skills: claude-files-and-media -->
+<!-- kind: single; skills: claude-files-and-media; topic: t2-images-and-pdf -->
 
 - A. document
 - B. image
@@ -45,7 +45,7 @@ sourceRefs: [SRC-claude-docs-files-20261031, SRC-claude-docs-vision-20261031, SR
 </details>
 
 ### Q4. 画像のブロックの source に使える渡し方をすべて選んでください。
-<!-- kind: multiple; skills: claude-files-and-media -->
+<!-- kind: multiple; skills: claude-files-and-media; topic: t2-images-and-pdf -->
 
 - A. base64
 - B. URL

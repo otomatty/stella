@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-pricing-tokens-20261126, SRC-claude-docs-cost-per-t
 ## 知識問題
 
 ### Q1. 問い合わせ 1 件は、通常入力 2,000 トークンと出力 100 トークンです。1,000 件の通常入力には、各件とも共通の 1,500 トークンが含まれ、変更後は共通分の 10% が書き込み、90% が読み込みになります。画面で待つ処理のまま、1,000 件の費用はいくらになりますか？
-<!-- kind: single; skills: claude-token-cost -->
+<!-- kind: single; skills: claude-token-cost; topic: t1-biggest-cost-first -->
 
 通常入力 100 万トークンを 1 ドルとし、書き込み（5 分）は 1.25 倍、読み込みは 0.1 倍、出力は 5 倍とします。
 
@@ -20,7 +20,7 @@ sourceRefs: [SRC-claude-docs-pricing-tokens-20261126, SRC-claude-docs-cost-per-t
 </details>
 
 ### Q2. 月末に 1 万件の独立したメモを分類します。結果は翌日でよく、毎回の入力は別々で、返すのは短い分類名だけです。今のモデルで品質を保ったまま、まず何を試しますか？
-<!-- kind: single; skills: claude-token-cost -->
+<!-- kind: single; skills: claude-token-cost; topic: t2-cache-and-batch -->
 
 - A. すべての分類依頼の末尾に区切りを置き、1 時間のキャッシュにする
 - B. ストリーミングに変えて、分類名を早く受け取る
@@ -34,7 +34,7 @@ sourceRefs: [SRC-claude-docs-pricing-tokens-20261126, SRC-claude-docs-cost-per-t
 </details>
 
 ### Q3. 利用者が待つ画面で、一致する入力はすでにキャッシュから読めています。内訳では出力の費用が最大で、必要な結論より長い説明が返ります。どこを変えて効果を確かめますか？
-<!-- kind: single; skills: claude-token-cost -->
+<!-- kind: single; skills: claude-token-cost; topic: t1-biggest-cost-first -->
 
 - A. 必要な項目を残した短い回答を指定し、effort の候補も比べて、出力費用と正しさを測る
 - B. max_tokens を今の半分にし、途中で切れた回答もそのまま表示する
@@ -48,7 +48,7 @@ sourceRefs: [SRC-claude-docs-pricing-tokens-20261126, SRC-claude-docs-cost-per-t
 </details>
 
 ### Q4. 同じ長い手引きを付けた大量の分類をバッチで流します。キャッシュとバッチの説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-prompt-caching, claude-batches -->
+<!-- kind: multiple; skills: claude-prompt-caching, claude-batches; topic: t2-cache-and-batch -->
 
 - A. キャッシュの割引とバッチの割引は、重ねて効く
 - B. バッチの中では、キャッシュは必ず当たる
@@ -63,7 +63,7 @@ sourceRefs: [SRC-claude-docs-pricing-tokens-20261126, SRC-claude-docs-cost-per-t
 </details>
 
 ### Q5. バッチで共通の前半をキャッシュするとき、1 時間のキャッシュを考える理由として適切なものはどれですか？
-<!-- kind: single; skills: claude-prompt-caching, claude-batches -->
+<!-- kind: single; skills: claude-prompt-caching, claude-batches; topic: t2-cache-and-batch -->
 
 - A. 1 時間のキャッシュは、5 分のものより書き込みが安いから
 - B. バッチの処理は 5 分を超えることがあり、既定の 5 分では期限が切れうるから

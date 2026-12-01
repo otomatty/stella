@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. LibraryItem の引数で、種類を確かめる前に読めるプロパティはどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-tagged-objects -->
 
 ```ts
 // 本はページ数、DVDは再生時間を持つ
@@ -31,7 +31,7 @@ console.log(bookItem.kind);
 </details>
 
 ### Q2. itemCaption の最後で item.minutes を読める理由はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-narrow-by-kind -->
 
 ```ts
 // 本はページ数、DVDは再生時間を持つ
@@ -62,7 +62,7 @@ console.log(itemCaption({ kind: "dvd", minutes: 40 }));
 </details>
 
 ### Q3. 戻り値が string の関数で、switch の後ろに return が要らないのはどの場合ですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-switch -->
 
 引数の `kind` は `"book" | "dvd"` です。
 
@@ -78,7 +78,7 @@ console.log(itemCaption({ kind: "dvd", minutes: 40 }));
 </details>
 
 ### Q4. 円周率を数値として読み、半径0.6の閲覧机の周囲を計算する式はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t4-math-pi -->
 
 半径を表す `radius` は `number` です。
 
@@ -94,7 +94,7 @@ console.log(itemCaption({ kind: "dvd", minutes: 40 }));
 </details>
 
 ### Q5. DVDの新しい記録を LibraryItem として返せる形はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t5-return-tagged -->
 
 ```ts
 // 本はページ数、DVDは再生時間を持つ
@@ -118,7 +118,7 @@ console.log(bookItem.kind);
 </details>
 
 ### Q6. found の型を両方とも boolean にせず、true と false に分ける理由はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t6-boolean-tag -->
 
 ```ts
 // 見つかったときだけ棚の場所を持つ
@@ -142,7 +142,7 @@ console.log(located.shelf);
 </details>
 
 ### Q7. 共通のプロパティの値で形を区別できる型を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-tagged-objects -->
 
 - A. 判別可能なユニオン型
 - B. インデックスシグネチャ

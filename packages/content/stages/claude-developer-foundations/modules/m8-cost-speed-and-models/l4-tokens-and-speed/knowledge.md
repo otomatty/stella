@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-token-counting-20261031, SRC-claude-docs-thinking-2
 ## 知識問題
 
 ### Q1. トークン数を数える API の説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-token-cost -->
+<!-- kind: multiple; skills: claude-token-cost; topic: t1-count-tokens -->
 
 - A. messages.create と同じ形の入力を受け取る
 - B. 無料で使える
@@ -19,7 +19,7 @@ sourceRefs: [SRC-claude-docs-token-counting-20261031, SRC-claude-docs-thinking-2
 </details>
 
 ### Q2. 前のモデルで数えたトークン数を、新しいモデルの費用の見積もりにそのまま使います。
-<!-- kind: boolean; skills: claude-token-cost -->
+<!-- kind: boolean; skills: claude-token-cost; topic: t1-count-tokens -->
 
 - A. 正しい
 - B. 誤り
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-token-counting-20261031, SRC-claude-docs-thinking-2
 </details>
 
 ### Q3. effort を上げたら、答えが途中で切れるようになりました。適切な対応はどれですか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t2-thinking-limit -->
 
 - A. max_tokens を大きくし、考える過程と答えの両方が入る余地を残す
 - B. thinking ブロックの中身を表示しない設定にする
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-token-counting-20261031, SRC-claude-docs-thinking-2
 </details>
 
 ### Q4. 費用の上限を確実に決めたいときに使うものはどれですか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t2-thinking-limit -->
 
 - A. max_tokens
 - B. effort
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-token-counting-20261031, SRC-claude-docs-thinking-2
 </details>
 
 ### Q5. チャット画面で、利用者が待つ感じを小さくしたいです。適切な組み合わせをすべて選んでください。
-<!-- kind: multiple; skills: claude-model-selection -->
+<!-- kind: multiple; skills: claude-model-selection; topic: t3-latency -->
 
 - A. ストリーミングで、届いた順に表示する
 - B. 速いモデルを選び、effort を下げる

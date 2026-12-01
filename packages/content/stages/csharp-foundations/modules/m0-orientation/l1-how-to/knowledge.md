@@ -4,7 +4,7 @@ sourceRefs: []
 ## 知識問題
 
 ### Q1. このステージで受講者が編集するファイルはどれですか？
-<!-- kind: single; skills: csharp-task-workflow -->
+<!-- kind: single; skills: csharp-task-workflow; topic: t1-open-task -->
 
 - A. 問題ごとの `src/<id>.cs`
 - B. `tests/<id>.test.cs`
@@ -17,7 +17,7 @@ sourceRefs: []
 </details>
 
 ### Q2. 課題のプログラムの入口は、受講者が書きます。
-<!-- kind: boolean; skills: csharp-task-workflow -->
+<!-- kind: boolean; skills: csharp-task-workflow; topic: t1-open-task -->
 
 - A. 正しい
 - B. 誤り
@@ -30,7 +30,7 @@ sourceRefs: []
 </details>
 
 ### Q3. このステージのテストを動かす SDK はどれですか？
-<!-- kind: single; skills: csharp-task-workflow -->
+<!-- kind: single; skills: csharp-task-workflow; topic: t2-check-submit -->
 
 - A. .NET SDK 10
 - B. .NET SDK 11 だけ

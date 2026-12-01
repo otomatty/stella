@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 ## 知識問題
 
 ### Q1. 倉庫のモバイルアプリから点検メモを要約します。配布するアプリから Claude のキーを読めないようにするには、どう作りますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t1-server-side-key -->
 
 - A. 画面がメモを自分のサーバーへ送り、サーバーが保管するキーで Claude を呼ぶ
 - B. 検証用の短い期限のキーをアプリに入れ、配布のたびに入れ替える
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 </details>
 
 ### Q2. 開発のまとめテストで使用量が急増しました。開発の支出やレートを制限し、本番と別々に集計するには、どう構成しますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t3-workspace-per-env -->
 
 - A. 同じワークスペースでキーの名前を分け、組織の上限を下げる
 - B. 開発のリクエストに環境名を付け、画面で本番の表示件数だけを絞る
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 </details>
 
 ### Q3. 本番の夜間集計を担当者の個人キーで動かしています。担当者は来月に組織を離れます。キーを使い続ける構成では、何を選びますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t3-workspace-per-env -->
 
 - A. 担当者の個人キーの期限を延ばし、残るメンバーに共有する
 - B. 集計用のサービスアカウントのキーを作り、本番のワークスペースに範囲を絞る
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 </details>
 
 ### Q4. 運用担当者が、保存し忘れた本番キーを取り戻したいと相談しました。組織の Admin キーで一覧は取得できます。どう復旧しますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t4-admin-key -->
 
 - A. 権限のある人が新しい通常のキーを発行して配り、不要になったキーは無効化する
 - B. Admin API で古いキーの名前を変更し、一覧に表示される秘密の値を保存する
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 </details>
 
 ### Q5. 本番のキーを期限前に交換します。Web の要約と夜間の集計が同じキーを使います。計画的な入れ替えの順はどれですか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t5-rotate-and-watch -->
 
 - A. 古いキーを削除し、401 を返す処理の一覧を作ってから順に新しいキーを配る
 - B. Web にだけ新しいキーを配り、Web で成功した時点で古いキーを無効化する
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 </details>
 
 ### Q6. 本番ワークスペースの使用量が昼間に増えました。予定している集計は夜間だけです。調査の最初に何を確かめますか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t5-rotate-and-watch -->
 
 - A. 組織全体の費用だけを先月と比べ、上限を下げて様子を見る
 - B. キーの ID ごとの使用量と、各キーの持ち主・範囲を確認し、予定された処理と照らす
@@ -88,7 +88,7 @@ sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-works
 </details>
 
 ### Q7. エージェントに社内 API を使わせます。鍵の扱いとして勧められているものはどれですか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; topic: t2-hide-secrets -->
 
 - A. エージェントの外にあるプロキシで、リクエストに鍵を付け足す
 - B. 鍵を system に書いておく

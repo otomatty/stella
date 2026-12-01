@@ -14,6 +14,52 @@ describe("knowledge.md", () => {
     ).toHaveLength(2);
     expect(parseKnowledge(question("boolean", "B"))[0]).toMatchObject({ kind: "boolean" });
   });
+  it("topic が無いときは従来どおりスキルだけを返す", () => {
+    expect(parseKnowledge(question("single", "A"))[0]).not.toHaveProperty("topics");
+    expect(parseKnowledge(question("single", "A"))[0]).not.toHaveProperty("review");
+  });
+  it.each([
+    ["review: no", false, undefined],
+    ["review: yes", true, undefined],
+    ["topic: t2-rename; review: no", false, ["t2-rename"]],
+    ["review: yes; topic: t2-rename", true, ["t2-rename"]],
+  ])("注記 %s から復習対象を読み込む", (annotation, review, topics) => {
+    const source = question("single", "A").replace(" -->", `; ${annotation} -->`);
+    const parsed = parseKnowledge(source)[0];
+    expect(parsed).toMatchObject({ review, body: "" });
+    expect(parsed.topics).toEqual(topics);
+  });
+  it.each([
+    ["review: true", "review は yes / no"],
+    ["review:", "review は yes / no"],
+    ["review: no; review: yes", "review が重複"],
+    ["topic: t1; review: yes; topic: t2", "topic が重複"],
+    ["unknown: yes", "注記を確認"],
+  ])("不正な注記 %s を拒否する", (annotation, message) => {
+    const source = question("single", "A").replace(" -->", `; ${annotation} -->`);
+    expect(() => parseKnowledge(source)).toThrow(message);
+  });
+  it.each([
+    ["t2-rename", ["t2-rename"]],
+    ["t1-new-file, t2-rename", ["t1-new-file", "t2-rename"]],
+  ])("topic %s をスキルと分けて読み込む", (annotation, topics) => {
+    const source = question("single", "A").replace(
+      "preview-changes -->",
+      `preview-changes, file-save-reopen; topic: ${annotation} -->`,
+    );
+    expect(parseKnowledge(source)[0]).toMatchObject({
+      skills: ["preview-changes", "file-save-reopen"],
+      topics,
+      body: "",
+    });
+  });
+  it.each(["", "t1-new-file,", "t2-rename, t2-rename"])("不正な topic %j を拒否する", (topics) => {
+    const source = question("single", "A").replace(
+      "preview-changes -->",
+      `preview-changes; topic: ${topics} -->`,
+    );
+    expect(() => parseKnowledge(source)).toThrow("Q1 の topic");
+  });
   it("見出しと選択肢の間のコードを本文として読み込み、種別のコメントは除く", () => {
     const code = ["```ts", "const total = 1200 + 500;", "```"].join("\n");
     const source = question("single", "A").replace("- A.", `\n${code}\n\n- A.`);

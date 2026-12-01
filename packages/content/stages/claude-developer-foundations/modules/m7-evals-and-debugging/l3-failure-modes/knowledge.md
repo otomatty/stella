@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-stop-reaso
 ## 知識問題
 
 ### Q1. 配送案内が空欄になりました。記録は HTTP 200 と stop_reason: refusal です。5xx の警報は鳴っていません。アプリではどう扱いますか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t1-which-layer -->
 
 - A. 一時的な通信障害として何度か同じモデルに送り直す
 - B. 拒否として別に数え、途中の出力は捨てる
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-stop-reaso
 </details>
 
 ### Q2. 編集ツールは使用できます。「手順書の修正案を出せますか」と依頼したら案だけが返りました。実際の変更が必要な場合はどこを直しますか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t2-under-acting -->
 
 - A. 返答に含める修正案の数を減らす
 - B. 全作業向けに、正確に答えるという注意を足す
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-stop-reaso
 </details>
 
 ### Q3. 会話を圧縮したあとにだけ、途中で伝えた締切が消えます。記録を比較すると、アプリは圧縮結果のブロックを次のリクエストに入れていません。どこを直しますか？
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; topic: t3-context-loss -->
 
 - A. ハーネスの履歴の組み立てを直し、返ったブロックを履歴の先頭に置く
 - B. max_tokens を上げ、前の条件も回答に含めるよう促す
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-stop-reaso
 </details>
 
 ### Q4. 配送番号と状態を集計します。応答の一部は項目名を変えたり前置きを加えたりします。集計処理が期待する形で受け取るにはどうしますか？
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; topic: t4-format-drift -->
 
 - A. 出力形式の指示を最後にもう一度書く
 - B. 必要な項目名と型をスキーマで指定し、構造化出力を使う
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-stop-reaso
 </details>
 
 ### Q5. ツールの実行後に中身が空の end_turn が返ります。記録には tool_result の直後にアプリが足した説明文がありました。まずどこを直しますか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t5-fix-the-cause -->
 
 - A. max_tokens を増やして答えに使える量を確保する
 - B. ツールを外し、書ける範囲の案内だけを返す
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-stop-reaso
 </details>
 
 ### Q6. 評価では配送情報の保存が合格ですが、対象の行がデータベースにありません。採点器は返答に「保存しました」があると合格にします。どこから直しますか？
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; topic: t5-fix-the-cause -->
 
 - A. 採点器が対象の行の有無を調べるようにして、同じ評価を回す
 - B. 合格率が安定するまで回数を増やし、平均を記録する

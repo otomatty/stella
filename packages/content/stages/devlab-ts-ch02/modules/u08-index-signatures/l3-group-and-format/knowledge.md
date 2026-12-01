@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, S
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 最後に表示するオブジェクトはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-array-values -->
 
 ```ts
 // 題名と棚を持つ本の型を定義する
@@ -44,7 +44,7 @@ console.log(byShelf);
 </details>
 
 ### Q2. 次のコードが表示する文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-entries-to-text -->
 
 ```ts
 // 題名ごとの在庫を用意する
@@ -71,7 +71,7 @@ console.log(text);
 </details>
 
 ### Q3. 最後に表示する配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-arrow-block -->
 
 ```ts
 // 題名ごとの在庫を用意する

@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-managed-age
 ## 知識問題
 
 ### Q1. 棚卸しの実行が error_max_budget_usd で終わりました。倉庫のうち一つを読み終えています。画面と実行記録をどう扱いますか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-stop-conditions -->
 
 - A. 読めた倉庫の数字を最終結果として出し、次回の上限を上げる
 - B. 予算で中断と表示し、セッション ID・費用・ターン数を控える
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-managed-age
 </details>
 
 ### Q2. 親と二つの作業役が集計する処理で、使える金額が決まっています。応答が届いた時点で費用が上限を少し超えました。設定をどう見直しますか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-stop-conditions -->
 
 - A. 最大ターン数だけを下げ、毎回の費用は同じと見積もる
 - B. 同じ予算を設定して、依頼に「最後の応答は短く」と書き足す
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-managed-age
 </details>
 
 ### Q3. 夜間に資料を照合し、担当者が画面を閉じたあとも進捗を受け取りたいです。照合ツールだけは自社の基盤で動かす必要があります。どの構成が合いますか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t2-choose-runtime -->
 
 - A. 自社基盤のサンドボックスを使う Managed Agents にし、会話とツール結果の送信を前提にする
 - B. 既定のクラウド環境を使い、ツールの説明文に「自社基盤で実行」と書く
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-managed-age
 </details>
 
 ### Q4. Managed Agents が台帳を更新する組み込みツールを使います。更新のたびに担当者が内容を見て判断するにはどう設定しますか？
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; topic: t2-choose-runtime -->
 
 - A. auto にして、サーバーが安全と判断した更新はそのまま実行する
 - B. 対象ツールを always_ask にして、担当者の確認を待つ
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-managed-age
 </details>
 
 ### Q5. 規程を検索するアプリで、回答のないまま完了と表示されました。どう続けますか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t3-paused-turn -->
 
 | 発言 | 内容 |
 | --- | --- |
@@ -80,7 +80,7 @@ sourceRefs: [SRC-claude-code-agent-loop-control-20261031, SRC-claude-managed-age
 </details>
 
 ### Q6. 続きを要求すると何度も一時停止します。この実行に何を足しますか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t3-paused-turn -->
 
 | リクエスト | 停止理由 |
 | --- | --- |

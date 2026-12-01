@@ -141,12 +141,52 @@ function environmentContent(root: string, id: string): string | Buffer {
 const UNHASHED_NAME =
   /^(?:\.git|node_modules|__pycache__|\.DS_Store|slides\.pptx|.+\.diagram\.png)$/;
 
+/** parse-knowledge.ts の設問注記から配信設定だけを外し、残りの空白と改行を保つ。 */
+function knowledgeContentForHash(source: string): string {
+  let inQuestionBody = false;
+  let fence: string | undefined;
+  return source
+    .split("\n")
+    .map((line) => {
+      const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+      if (fence) {
+        if (
+          marker &&
+          marker[1][0] === fence[0] &&
+          marker[1].length >= fence.length &&
+          /^[ \t]*$/.test(marker[2])
+        )
+          fence = undefined;
+        return line;
+      }
+      if (marker && (marker[1][0] === "~" || !marker[2].includes("`"))) {
+        fence = marker[1];
+        return line;
+      }
+      if (line.startsWith("### ")) inQuestionBody = /^### Q\d+\.[ \t]*\S/.test(line);
+      if (/^- [A-Z]\. /.test(line) || /^<details\b/i.test(line)) inQuestionBody = false;
+      if (!inQuestionBody) return line;
+
+      const annotation =
+        /^([ \t]*<!--[ \t]*kind:[ \t]*(?:single|multiple|boolean);[ \t]*skills:[ \t]*[^;>\n]+?)((?:;[^>\n]*?)?)([ \t]*-->[ \t]*)$/.exec(
+          line,
+        );
+      if (!annotation) return line;
+      inQuestionBody = false;
+      const [, prefix, fields, suffix] = annotation;
+      return prefix + fields.replace(/;\s*(?:topic|review):[^;>\n]*/g, "") + suffix;
+    })
+    .join("\n");
+}
+
 /**
  * 単元の内容指紋。受講者が見るもの・採点と配布が使うものを全部含め、除くのは次だけにする。
  * - 参照元の対応の記録: 単元直下の references.json、公開教材の front-matter の sourceRefs、
  *   課題の task.json の sources (付け替えだけでは改訂にならない)
  * - stage.json の経路・予定時間 (前提・parent・扇への配置・plannedHours)、スキルツリーの
  *   掲載 (audience・category・theme。誰に出すか・どの島か・霧のテーマ名で、本文は変わらない)
+ * - 復習の対象かどうか (stage.json と knowledge.md の注記の review)、
+ *   教材との対応 (knowledge.md の注記の topic)
  * - 配信を廃止したレッスンのまとめ (doc.md、#278)
  * - .gitignore 済みの生成物と OS の管理ファイル (`UNHASHED_NAME`)
  *
@@ -160,6 +200,11 @@ export function unitContentHash(
   directory: string,
   resolveAssignment: AssignmentResolver = resolveSharedAssignment,
 ): string {
+  const stageDirectory = dirname(dirname(directory));
+  const config = object(
+    JSON.parse(readFileSync(join(stageDirectory, "stage.json"), "utf8")),
+    "stage.json",
+  );
   const hash = createHash("sha256");
   const lessonKeys = new Set<string>();
   const environments = new Set<string>();
@@ -199,7 +244,11 @@ export function unitContentHash(
             .trim();
           return fields ? `---\n${fields}\n---\n` : "";
         });
-        update(content);
+        update(
+          config.format === 2 && entry === "knowledge.md"
+            ? knowledgeContentForHash(content)
+            : content,
+        );
       } else if (entry === "task.json" && parts.length === 3 && parts[0] === "tasks") {
         const task = taskDefinitionContent(path);
         if (typeof task.environment === "string") environments.add(task.environment);
@@ -208,11 +257,6 @@ export function unitContentHash(
     }
   }
   walk(directory, "");
-  const stageDirectory = dirname(dirname(directory));
-  const config = object(
-    JSON.parse(readFileSync(join(stageDirectory, "stage.json"), "utf8")),
-    "stage.json",
-  );
   const moduleId = basename(directory);
   const modules = config.modules === undefined ? {} : object(config.modules, "stage.modules");
   const exercises =
@@ -224,8 +268,8 @@ export function unitContentHash(
     modules: { [moduleId]: modules[moduleId] ?? moduleId },
     exercises: Object.fromEntries(unitExercises),
   };
-  // 学習内容と無関係な経路変更・ステージの予定時間・スキルツリーの掲載
-  // (誰に出すか・島・霧のテーマ)は除外し、演習・単元名は影響する単元だけに含める。
+  // 学習内容と無関係な経路・予定時間・スキルツリーの掲載・復習対象の指定は除外する。
+  // 演習・単元名は影響する単元だけに含める。
   for (const key of [
     "prerequisites",
     "parent",
@@ -235,6 +279,7 @@ export function unitContentHash(
     "audience",
     "category",
     "theme",
+    "review",
   ])
     delete courseContent[key];
   // 指紋の区切りは保存済みの contentHash と同じ `course.json` のままにする

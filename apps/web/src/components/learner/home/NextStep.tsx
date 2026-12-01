@@ -151,7 +151,7 @@ export const NextStepCard = ({ guide, loading, ...ctx }: NextStepCardProps) => {
         {guide.idle === "done" ? (
           <p className="flex items-center gap-2 text-[14px] font-semibold">
             <Check size={16} className="text-success" />
-            今日のぶんは終わりました。また明日。
+            この回の復習は完了しました。
           </p>
         ) : (
           <p className="text-[14px] font-semibold">いま始められるスキルはありません</p>

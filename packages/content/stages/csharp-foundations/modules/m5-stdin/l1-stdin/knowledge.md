@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-readline-20261106, SRC-mslearn-csharp-parse-2026
 ## 知識問題
 
 ### Q1. ReadLine が返す値の型はどれですか？
-<!-- kind: single; skills: csharp-stdin-one -->
+<!-- kind: single; skills: csharp-stdin-one; topic: t1-read-one -->
 
 - A. 文字列
 - B. int
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-readline-20261106, SRC-mslearn-csharp-parse-2026
 </details>
 
 ### Q2. 1行に並んだ整数を分けるときに使うのはどれですか？
-<!-- kind: single; skills: csharp-stdin-split -->
+<!-- kind: single; skills: csharp-stdin-split; topic: t2-split-line -->
 
 - A. Split
 - B. WriteLine
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-readline-20261106, SRC-mslearn-csharp-parse-2026
 </details>
 
 ### Q3. 1行目の件数 N が 0 のとき、続く行は読みません。
-<!-- kind: boolean; skills: csharp-stdin-count -->
+<!-- kind: boolean; skills: csharp-stdin-count; topic: t3-count-lines -->
 
 - A. 正しい
 - B. 誤り

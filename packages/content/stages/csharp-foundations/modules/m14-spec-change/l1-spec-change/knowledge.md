@@ -4,7 +4,7 @@ sourceRefs: [SRC-mslearn-csharp-if-20261104, SRC-mslearn-csharp-methods-20261106
 ## 知識問題
 
 ### Q1. 月ごとの日数を調べるように変更した後、どのケースを実行し直しますか？
-<!-- kind: single; skills: csharp-date-days-change -->
+<!-- kind: single; skills: csharp-date-days-change; topic: t1-change-lines -->
 
 - A. 新しく追加した、月末の日付のケースだけ
 - B. 前の全ケースと、変更する条件の境界のケース
@@ -17,7 +17,7 @@ sourceRefs: [SRC-mslearn-csharp-if-20261104, SRC-mslearn-csharp-methods-20261106
 </details>
 
 ### Q2. 限定商品の上限を2個とする関数が2を返しました。注文数が上限以下かを調べる正しい比較はどちらですか？
-<!-- kind: single; skills: csharp-date-days -->
+<!-- kind: single; skills: csharp-date-days; topic: t2-category-limit -->
 
 - A. `quantity <= limit`
 - B. `quantity < limit`
@@ -30,7 +30,7 @@ sourceRefs: [SRC-mslearn-csharp-if-20261104, SRC-mslearn-csharp-methods-20261106
 </details>
 
 ### Q3. 基礎課題では1900年も4で割り切れるため、`"19000229"` を成功とする期待値を使います。
-<!-- kind: boolean; skills: csharp-date-days -->
+<!-- kind: boolean; skills: csharp-date-days; topic: t3-spec-expectations -->
 
 - A. 正しい
 - B. 誤り

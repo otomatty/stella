@@ -6,7 +6,7 @@ sourceRefs: ["SRC-dev-env-editor-20261107", "SRC-dev-env-win-setup-20261107", "S
 この問題と解説は教材用に作成しました。
 
 ### Q1. VS Code を入れる方法はどれですか？
-<!-- kind: single; skills: open-learning-folder -->
+<!-- kind: single; skills: open-learning-folder; topic: t1-install-vscode -->
 
 - A. 公式サイトから自分のOS用を入れる
 - B. 検索で最初に出た広告から入れる
@@ -19,7 +19,7 @@ sourceRefs: ["SRC-dev-env-editor-20261107", "SRC-dev-env-win-setup-20261107", "S
 </details>
 
 ### Q2. STELLA 拡張を選ぶとき、確かめるものはどれですか？
-<!-- kind: single; skills: open-learning-folder -->
+<!-- kind: single; skills: open-learning-folder; topic: t2-install-extension -->
 
 - A. 名前だけ
 - B. 識別子 saedgewell.stella-lms
@@ -32,7 +32,7 @@ sourceRefs: ["SRC-dev-env-editor-20261107", "SRC-dev-env-win-setup-20261107", "S
 </details>
 
 ### Q3. 翌日に同じ課題の続きを開く方法はどれですか？
-<!-- kind: single; skills: open-learning-folder -->
+<!-- kind: single; skills: open-learning-folder; topic: t3-open-from-web -->
 
 - A. Web の同じ課題文の教材から「VS Code で開く」を押す
 - B. 毎回、新しい学習フォルダーを作る

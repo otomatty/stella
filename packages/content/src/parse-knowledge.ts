@@ -68,7 +68,7 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
       throw new Error(`${question} の選択肢と <details> の間に文を書かないでください`);
     const bodySource = beforeDetails.slice(0, first.index);
     const meta =
-      /^[ \t]*<!--[ \t]*kind:[ \t]*(single|multiple|boolean);[ \t]*skills:[ \t]*([^>\n]+?)[ \t]*-->[ \t]*$/m.exec(
+      /^[ \t]*<!--[ \t]*kind:[ \t]*(single|multiple|boolean);[ \t]*skills:[ \t]*([^;>\n]+?)((?:;[^>\n]*)?)[ \t]*-->[ \t]*$/m.exec(
         bodySource,
       );
     const answerStart = details.index + details[0].length;
@@ -91,6 +91,24 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
     const skills = meta[2].split(",").map((v) => v.trim());
     if (skills.some((v) => !v) || new Set(skills).size !== skills.length)
       throw new Error("knowledge.md: スキルが不正です");
+    let topics: string[] | undefined;
+    let review: boolean | undefined;
+    for (const annotation of meta[3].split(";").slice(1)) {
+      const [, key, value] = /^\s*(topic|review):\s*(.*?)\s*$/.exec(annotation) ?? [];
+      if (key === "topic") {
+        if (topics !== undefined) throw new Error(`${question} の topic が重複しています`);
+        topics = value.split(",").map((v) => v.trim());
+      } else if (key === "review") {
+        if (review !== undefined) throw new Error(`${question} の review が重複しています`);
+        if (value !== "yes" && value !== "no")
+          throw new Error(`${question} の review は yes / no にしてください`);
+        review = value === "yes";
+      } else {
+        throw new Error(`${question} の注記を確認してください`);
+      }
+    }
+    if (topics?.some((v) => !v) || (topics && new Set(topics).size !== topics.length))
+      throw new Error(`${question} の topic にトピックのディレクトリ名を指定してください`);
     const labels = rows.map((r) => r[1]);
     const correct = answer[1].split(",").map((s) => s.trim());
     const kind = meta[1] as NonNullable<QuizQuestionSeed["kind"]>;
@@ -111,6 +129,8 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
     return {
       kind,
       skills,
+      ...(topics ? { topics } : {}),
+      ...(review !== undefined ? { review } : {}),
       prompt: prompt[2].trim(),
       body: bodySource.replace(meta[0], "").trim(),
       explanation: answer[2].trim(),

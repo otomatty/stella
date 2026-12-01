@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 ## 知識問題
 
 ### Q1. 社内の問い合わせ画面で、長い回答を利用者が待っています。もう一方で、1 か月分の問い合わせ 5 万件の要約を、来週の会議までに作ります。組み合わせとして適切なものはどれですか？
-<!-- kind: single; skills: claude-streaming, claude-batches -->
+<!-- kind: single; skills: claude-streaming, claude-batches; topic: t1-stream-or-batch -->
 
 - A. 画面の回答はストリーミングで、5 万件の要約はバッチで送る
 - B. どちらもバッチで送り、費用を半額にする
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 </details>
 
 ### Q2. バッチの中のリクエストに stream: true を書くと、結果が少しずつ届きます。
-<!-- kind: boolean; skills: claude-batches -->
+<!-- kind: boolean; skills: claude-batches; topic: t1-stream-or-batch -->
 
 - A. 正しい
 - B. 誤り
@@ -31,7 +31,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 </details>
 
 ### Q3. Message Batches API に向く処理はどれですか？
-<!-- kind: single; skills: claude-batches -->
+<!-- kind: single; skills: claude-batches; topic: t2-batch-when -->
 
 - A. 毎晩の、問い合わせ 5,000 件の分類
 - B. チャット画面で、利用者の質問にすぐ答える
@@ -45,7 +45,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 </details>
 
 ### Q4. Message Batches API の料金は、通常の料金のどれくらいですか？
-<!-- kind: single; skills: claude-batches -->
+<!-- kind: single; skills: claude-batches; topic: t3-batch-price -->
 
 - A. 50%
 - B. 同じ
@@ -59,7 +59,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 </details>
 
 ### Q5. バッチの結果は、送ったリクエストと同じ順に並んで返ります。
-<!-- kind: boolean; skills: claude-batches -->
+<!-- kind: boolean; skills: claude-batches; topic: t4-batch-results -->
 
 - A. 正しい
 - B. 誤り
@@ -72,7 +72,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 </details>
 
 ### Q6. バッチの結果の種類のうち、課金されないものをすべて選んでください。
-<!-- kind: multiple; skills: claude-batches -->
+<!-- kind: multiple; skills: claude-batches; topic: t4-batch-results -->
 
 - A. errored
 - B. canceled
@@ -87,7 +87,7 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-batch-20261031,
 </details>
 
 ### Q7. バッチを送った直後に、結果を受け取れるのはどんなときですか？
-<!-- kind: single; skills: claude-batches -->
+<!-- kind: single; skills: claude-batches; topic: t4-batch-results -->
 
 - A. すべてのリクエストが終わったときか、24 時間たったときの早いほう
 - B. 送った直後にいつでも

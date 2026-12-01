@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-a
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 二つの console.log が表示する配列の組はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-array-spread -->
 
 ```ts
 // 元の返却棚の一覧を用意する
@@ -32,7 +32,7 @@ console.log(titles);
 </details>
 
 ### Q2. slice が取り出す配列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-array-slice -->
 
 ```ts
 // 返却棚の四冊を用意する
@@ -53,7 +53,7 @@ console.log(titles.slice(1, -1));
 </details>
 
 ### Q3. 次のコードは `["海の図鑑 (予約あり)", "星の地図"]` を表示します。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t3-index-callback -->
 
 ```ts
 // 返却棚の二冊を用意する

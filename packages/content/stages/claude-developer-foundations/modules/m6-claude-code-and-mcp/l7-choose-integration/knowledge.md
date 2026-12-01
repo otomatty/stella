@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-agent-skills-20261118, SRC-claude-agent-skills-availabil
 ## 知識問題
 
 ### Q1. 保健室の担当者は、毎月同じ書式で備品の点検報告を作ります。数値は別に運用している台帳の最新値が必要です。どう提供しますか？
-<!-- kind: single; skills: claude-mcp -->
+<!-- kind: single; skills: claude-mcp; topic: t1-skill-or-mcp -->
 
 - A. 書式は Skill にまとめ、台帳は MCP のツールで照会する
 - B. 台帳の前月の写しを Skill に入れ、最新の台帳へは接続しない
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-agent-skills-20261118, SRC-claude-agent-skills-availabil
 </details>
 
 ### Q2. 公開されている市の案内を検索する機能が要ります。既存のウェブ検索で要件を満たし、アプリの担当者は検索システムの保守を減らしたいです。何を使いますか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t2-where-it-lives -->
 
 - A. 検索用の関数を自分のアプリで実装し、クライアントツールとして公開する
 - B. 同じ検索を提供する MCP サーバーを新たに実装して、アプリからつなぐ
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-agent-skills-20261118, SRC-claude-agent-skills-availabil
 </details>
 
 ### Q3. 自作ツールと MCP のツールを合わせると 20 個あります。依頼ごとに使うのは一部ですが、どの機能も残したいです。定義が使うコンテキストをどう減らしますか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t2-where-it-lives -->
 
 - A. 選び方が伝わる説明まで短くして、全ツールの定義を毎回渡す
 - B. ツール検索に対応する構成で、必要になった定義を後から読み込む

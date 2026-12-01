@@ -63,6 +63,7 @@ describe("buildHomeGuide", () => {
   it("案内されたステージの開始は復習と見直しの間に置き、準備と選択も残す", () => {
     const plan = buildTodayPlan({
       srsDueCount: 3,
+      srsSlot: "evening",
       recentMiss: { kind: "submission", title: "再提出になった課題" },
     });
     const guide = buildHomeGuide({
@@ -82,6 +83,7 @@ describe("buildHomeGuide", () => {
       connectedVscode: false,
       firstStageStarted: false,
     });
+    expect(guide.steps[0]).toMatchObject({ kind: "plan", item: { title: "夜の復習 3 問" } });
     expect(guide.steps.map((step) => (step.kind === "plan" ? step.item.kind : step.kind))).toEqual([
       "review",
       "start-guided",

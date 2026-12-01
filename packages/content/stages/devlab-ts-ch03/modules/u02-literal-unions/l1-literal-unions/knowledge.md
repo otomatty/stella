@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typesc
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. `Shelf = "絵本" | "図鑑" | "小説"` を引数の型にすると、どの呼び出しが通りますか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t1-literal-union -->
 
 - A. `shelfSign("図鑑")`
 - B. `shelfSign("雑誌")`
@@ -21,7 +21,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typesc
 </details>
 
 ### Q2. 戻り値が Shelf の関数について、正しい説明はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t2-return-literal -->
 
 - A. 型に挙げた候補すべてを1回で返す
 - B. どの分岐でも候補のどれかを返す
@@ -35,7 +35,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-literal-types, SRC-typesc
 </details>
 
 ### Q3. 入力を Shelf に絞る関数が、候補にない入力に undefined を返す場合、適切な戻り値の型はどれですか？
-<!-- kind: single; skills: devlab-ts-ch03 -->
+<!-- kind: single; skills: devlab-ts-ch03; topic: t3-parse-literal -->
 
 - A. Shelf
 - B. string

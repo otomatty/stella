@@ -6,7 +6,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. `"TypeScript".slice(-3)` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t1-slice -->
 
 - A. `"ipt"`
 - B. `"Typ"`
@@ -20,7 +20,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 </details>
 
 ### Q2. `"ORD-001".indexOf("/")` は何を返しますか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t7-index-of -->
 
 - A. `0`
 - B. `-1`
@@ -34,7 +34,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 </details>
 
 ### Q3. `"B203".charAt(9)` は空の文字列を返します。
-<!-- kind: boolean; skills: devlab-ts-ch01 -->
+<!-- kind: boolean; skills: devlab-ts-ch01; topic: t1-slice -->
 
 - A. 正しい
 - B. 誤り
@@ -47,7 +47,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 </details>
 
 ### Q4. `"A-1-B-2"` の置き換えについて、正しいものをすべて選んでください。
-<!-- kind: multiple; skills: devlab-ts-ch01 -->
+<!-- kind: multiple; skills: devlab-ts-ch01; topic: t9-regex-replace, t6-replace-all -->
 
 - A. `.replaceAll("-", "/")` は `"A/1/B/2"` を返す
 - B. `.replaceAll("-", "")` は `"A1B2"` を返す
@@ -62,7 +62,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 </details>
 
 ### Q5. `"  Sales-01  ".trim().toLowerCase().startsWith("sales-")` の結果はどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t2-starts-with, t5-trim -->
 
 - A. `true`
 - B. `false`
@@ -76,7 +76,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-string]
 </details>
 
 ### Q6. 正規表現の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch01 -->
+<!-- kind: single; skills: devlab-ts-ch01; topic: t9-regex-replace -->
 
 - A. 値を埋め込める文字列の書き方です。
 - B. 探したい文字の形です。

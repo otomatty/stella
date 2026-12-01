@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 ## 知識問題
 
 ### Q1. 指示の書き方として、より効果があるとされるものはどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t1-be-specific -->
 
 - A. 返答は音声で読み上げるので、読み方の分からない「…」は使わないでください
 - B. 絶対に「…」を使わないでください
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 </details>
 
 ### Q2. 出力の形を伝える例(few-shot)の選び方として適切なものをすべて選んでください。
-<!-- kind: multiple; skills: claude-prompt-design -->
+<!-- kind: multiple; skills: claude-prompt-design; topic: t2-examples -->
 
 - A. 実際の用途に近い例にする
 - B. 例外的な場合も含め、種類の違う例にする
@@ -33,7 +33,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 </details>
 
 ### Q3. 指示・資料・例が混ざったプロンプトを、取り違えにくくする方法はどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t3-xml-tags -->
 
 - A. それぞれを XML のタグで包む
 - B. すべてを 1 つの段落にまとめる
@@ -47,7 +47,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 </details>
 
 ### Q4. 3 万トークンの契約書について質問します。並べ方として適切なものはどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t4-long-documents -->
 
 - A. 契約書を先頭に置き、質問を最後に書く
 - B. 質問を先頭に書き、契約書をそのあとに置く
@@ -61,7 +61,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 </details>
 
 ### Q5. 長い資料から答えさせるときに、関係のない部分に引きずられにくくする方法はどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t4-long-documents -->
 
 - A. 先に関係する箇所を引用させ、その引用をもとに答えさせる
 - B. 資料を省き、質問だけを送る
@@ -75,7 +75,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 </details>
 
 ### Q6. 検索型の手順案内で、資料にない保管期限を答えてしまいました。指示を「根拠の条文を返し、見つからなければその旨を返す」に変えます。改訂の効果を比較できる試し方はどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t4-long-documents -->
 
 - A. 承認済みの条文で答えられる質問だけを増やし、引用の件数を比べる
 - B. 改訂したバージョンだけ検索件数を増やし、回答できた質問の数を数える
@@ -89,7 +89,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineeri
 </details>
 
 ### Q7. 新入社員に集合時刻と集合場所を一文で知らせます。出典、読み手、必要な情報と長さをすべて伝える依頼はどれですか。
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; topic: t1-be-specific -->
 
 - A. 案内の本文を付けて「読みやすくしてください」と頼む
 - B. 案内の本文を付けて「この案内だけを使い、新入社員向けに集合時刻と集合場所を一文で知らせてください」と頼む

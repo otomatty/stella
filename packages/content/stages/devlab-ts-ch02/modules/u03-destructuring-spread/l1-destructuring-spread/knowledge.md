@@ -7,7 +7,7 @@ sourceRefs: [SRC-typescriptbook-values-types-variables-object-destructuring-assi
 理解の自己確認です。選考の判定には使いません。
 
 ### Q1. 次のコードが表示する文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-object-destructuring -->
 
 ```ts
 // 題名、ページ数、棚の記号を持つ本の型
@@ -32,7 +32,7 @@ console.log(`${title}は${pages}ページです`);
 </details>
 
 ### Q2. 次のコードは、元の本のページ数として `320` を表示します。
-<!-- kind: boolean; skills: devlab-ts-ch02 -->
+<!-- kind: boolean; skills: devlab-ts-ch02; topic: t2-object-spread -->
 
 ```ts
 // 題名、ページ数、棚の記号を持つ本の型
@@ -56,7 +56,7 @@ console.log(book.pages);
 </details>
 
 ### Q3. 次のコードが表示する文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t3-spread-order -->
 
 ```ts
 // 題名、ページ数、棚の記号を持つ本の型
@@ -83,7 +83,7 @@ console.log(`${reversed.pages}ページ・${reversed.shelf}`);
 </details>
 
 ### Q4. 次のコードが表示する文字列はどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t4-parameter-destructuring -->
 
 ```ts
 // 題名、ページ数、棚の記号を持つ本の型
@@ -111,7 +111,7 @@ console.log(formatBook(book));
 </details>
 
 ### Q5. 次のコードの `label` の型と、表示される値の組み合わせはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t5-rename -->
 
 ```ts
 // 題名、ページ数、棚の記号を持つ本の型
@@ -136,7 +136,7 @@ console.log(label);
 </details>
 
 ### Q6. 波かっこにプロパティ名を並べ、同じ名前の変数へ値を取り出す書き方を何と呼びますか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t1-object-destructuring -->
 
 - A. 分割代入
 - B. スプレッド構文
@@ -150,7 +150,7 @@ console.log(label);
 </details>
 
 ### Q7. オブジェクトリテラルで使うスプレッド構文の説明として正しいものはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02 -->
+<!-- kind: single; skills: devlab-ts-ch02; topic: t2-object-spread -->
 
 - A. プロパティと同じ名前の変数に値を取り出す書き方です。
 - B. プロパティ名と変数名が同じとき、名前を 1 回だけ書く形です。

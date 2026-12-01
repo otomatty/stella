@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 ## 知識問題
 
 ### Q1. チームで使うテストの走らせ方を、Claude Code に毎回伝えたいです。書く場所として適切なものはどれですか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t2-claude-md-layers -->
 
 - A. プロジェクトの CLAUDE.md
 - B. 自分の ~/.claude/CLAUDE.md
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q2. CLAUDE.md の書き方として適切なものをすべて選んでください。
-<!-- kind: multiple; skills: claude-code-config -->
+<!-- kind: multiple; skills: claude-code-config; topic: t1-claude-md, t2-claude-md-layers -->
 
 - A. 「コミットの前に npm test を走らせる」のように、確かめられる形で書く
 - B. 1 つのファイルを 200 行より短く保つ
@@ -33,7 +33,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q3. 同じ設定の項目が、ユーザーの設定とプロジェクトの .claude/settings.json の両方にあります。どちらが使われますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t4-settings -->
 
 - A. プロジェクトの .claude/settings.json
 - B. ユーザーの ~/.claude/settings.json
@@ -47,7 +47,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q4. リポジトリ直下で Claude Code を起動します。組織、ユーザー、プロジェクト、プロジェクトのローカル用に約束があります。指示が読み込まれる順序はどれですか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t2-claude-md-layers -->
 
 - A. プロジェクト、ローカル、ユーザー、組織の順で、4 つとも加わる
 - B. 組織、ユーザー、プロジェクト、ローカルの順で、4 つとも加わる
@@ -61,7 +61,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q5. 在庫テストを触るときだけ、在庫が 0 件の場合を扱うように伝えたいです。どこに書きますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t3-path-rules -->
 
 - A. ルートの CLAUDE.md に「テストには境界値を含める」とだけ書く
 - B. 在庫テストの約束を毎回読み込むルールにして、対象のパスを文章で説明する
@@ -75,7 +75,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q6. 在庫のテストだけに使うルールを読んだあと、会話を圧縮しました。まだテストを開き直していません。ルールをもう一度読み込ませるにはどうしますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t3-path-rules -->
 
 - A. 在庫のテストファイルを再び読むか編集する
 - B. パス指定を外して全ファイルの作業に適用する
@@ -89,7 +89,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q7. 自分の .claude/settings.local.json に書いた書式チェックのフックを、リポジトリを取得したチームの CI でも動かしたいです。どこを直しますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t5-where-config-reaches -->
 
 - A. 手元のユーザー設定にも同じフックを書き、両方から読まれるようにする
 - B. CI の依頼文に「手元と同じフックで確認する」と書く
@@ -103,7 +103,7 @@ sourceRefs: [SRC-claude-code-memory-20261031, SRC-claude-code-settings-20261031,
 </details>
 
 ### Q8. 組織の権限方針は開発端末に配ってあります。ウェブで開くクラウドセッションにも組織として届けたいです。どこで設定しますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t5-where-config-reaches -->
 
 - A. 組織のサーバーで管理する設定に方針を登録する
 - B. 開発端末の設定ファイルの名前をクラウドの依頼文に書く

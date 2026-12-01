@@ -4,7 +4,7 @@ sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-c
 ## 知識問題
 
 ### Q1. 備品検索は全拠点の棚情報と更新履歴を返します。利用者には今日借りられる候補を数件案内したいです。結果をどう変えますか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t1-shape-the-result -->
 
 - A. 全項目を返したまま、最終回答を短くするよう system に書く
 - B. 拠点ごとに別のツールにし、それぞれのツールがその拠点の全項目を返す
@@ -18,7 +18,7 @@ sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-c
 </details>
 
 ### Q2. 修理の受付状況を調べるツールが「失敗」と返し、Claude は受付が存在しないと答えます。実際には受付番号の欄に店舗名が入っていました。どこを直しますか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; topic: t2-actionable-error -->
 
 - A. 結果に受付番号の形式と利用者への確認方法を書き、ツールの説明にも形式・入力例・番号がない場合の扱いを足す
 - B. system に「番号を正確に扱う」と書き、失敗した入力を間隔を空けて送り直す
@@ -32,7 +32,7 @@ sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-c
 </details>
 
 ### Q3. 通知の宛先一覧を表示する機能と、実際に通知を送るツールがあります。送信される前に、必ず人が宛先と本文を確認できるようにするにはどうしますか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t3-approve-before-run -->
 
 - A. system に、送信前は必ず利用者に確認するよう書く
 - B. 送信の tool_use を受け取ったら、アプリが宛先と本文を表示し、承認されたときだけ送信する
@@ -46,7 +46,7 @@ sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-c
 </details>
 
 ### Q4. Claude が、スキーマにない項目をツールの入力に作ってしまいます。適切な直し方はどれですか？
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; topic: t4-tool-misuse -->
 
 - A. ツールの定義に strict: true を付ける
 - B. ツールの名前を長くする
