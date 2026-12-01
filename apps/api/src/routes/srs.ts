@@ -24,9 +24,7 @@ import {
   notExists,
   or,
   sql,
-  type SQL,
 } from "drizzle-orm";
-import type { SelectedFields, SQLiteSelectBase } from "drizzle-orm/sqlite-core";
 import { Hono } from "hono";
 import type { QuizAnswer } from "@stella/shared/cms/types";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
@@ -59,7 +57,6 @@ import {
   quizAttempts,
   quizOptions,
   quizQuestions,
-  quizzes,
   reviewCards,
   reviewLogs,
   sections,
@@ -69,6 +66,7 @@ import { inIds } from "../lib/sql-in.js";
 import type { Caller } from "../lib/authz.js";
 import { chunk } from "../lib/enrollment-bulk.js";
 import { isExactSelection } from "../lib/quiz-grading.js";
+import { selectAccessibleCards } from "../lib/srs-access.js";
 import { applyOutcomesToCards } from "../lib/srs-cards.js";
 import type { Db } from "../db/client.js";
 
@@ -85,46 +83,6 @@ const lessonOrder = [
   asc(lessons.order),
   asc(lessons.id),
 ];
-
-/** 公開中のステージを受講中で、復習に対応する設問の本人のカード。 */
-function selectAccessibleCards<T extends SelectedFields>(
-  db: Db,
-  caller: Caller,
-  fields: T,
-  extra?: SQL,
-) {
-  // fields は必須なので、Drizzle の全列選択との条件型を部分選択に絞る。
-  const query = db.select(fields).from(reviewCards) as SQLiteSelectBase<
-    typeof reviewCards._.name,
-    "async",
-    D1Result,
-    T,
-    "partial"
-  >;
-  return query
-    .innerJoin(quizQuestions, eq(quizQuestions.id, reviewCards.questionId))
-    .innerJoin(quizzes, eq(quizzes.id, quizQuestions.quizId))
-    .innerJoin(lessons, eq(lessons.id, quizzes.lessonId))
-    .innerJoin(sections, eq(sections.id, lessons.sectionId))
-    .innerJoin(stages, eq(stages.id, sections.stageId))
-    .innerJoin(
-      enrollments,
-      and(
-        eq(enrollments.stageId, stages.id),
-        eq(enrollments.userId, caller.id),
-        eq(enrollments.status, "active"),
-      ),
-    )
-    .where(
-      and(
-        eq(reviewCards.userId, caller.id),
-        eq(stages.status, "published"),
-        eq(quizQuestions.reviewEligible, true),
-        or(eq(stages.format, 1), eq(quizzes.source, "knowledge")),
-        extra,
-      ),
-    );
-}
 
 /**
  * 過去のクイズ受験からカードを遅延生成する (機能リリース前からの利用者と、

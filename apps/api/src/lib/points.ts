@@ -25,6 +25,7 @@ import {
   enrollments,
   pointAccounts,
   pointLedger,
+  reviewCards,
   reviewLogs,
   stages,
   studyActivity,
@@ -34,6 +35,7 @@ import {
 import { type Caller, requireReturning } from "./authz.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "./enrollment-bulk.js";
 import { loadStudyDays } from "./skill-map-data.js";
+import { selectAccessibleCards } from "./srs-access.js";
 
 function getAccount(db: Db, userId: string) {
   return db
@@ -277,12 +279,17 @@ export async function loadPointsMine(
     (current === POINT_STREAK_LOOKBACK_DAYS - 1 && !activeDays.has(today));
   const nextMilestone = nextStreakMilestone(current + (reachesHistoryStart ? precedingStreak : 0));
   const { balance, earned_total } = requireReturning(accounts, "ポイント口座");
+  const todayCounts = facts.get(today);
+  const { missions } = dailyMissionProgress(todayCounts);
+  const showReview =
+    (todayCounts?.review ?? 0) > 0 ||
+    (await selectAccessibleCards(db, caller, { id: reviewCards.id }).limit(1)).length > 0;
   return {
     points: {
       balance,
       earned_total,
       today,
-      ...dailyMissionProgress(facts.get(today)),
+      missions: showReview ? missions : missions.filter(({ id }) => id !== "review"),
       streak: { current, next_milestone: nextMilestone },
       awarded,
       recent: recent.map((row) => ({ ...row, created_at: row.created_at.toISOString() })),

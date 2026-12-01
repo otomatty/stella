@@ -52,6 +52,7 @@ interface Milestone {
 }
 
 export interface PointsMineResponse {
+  /** missions には今日表示する項目だけが入り、復習が省かれる場合がある。 */
   points: ReturnType<typeof dailyMissionProgress> & {
     balance: number;
     earned_total: number;
