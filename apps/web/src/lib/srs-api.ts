@@ -3,7 +3,14 @@
  * 採点はサーバ側で行い、 正解・解説は解答後にのみ受け取る。
  */
 
-import type { SrsAnswerResult, SrsTodaySummary } from "@stella/shared/srs/types";
+import type {
+  SrsAnswerMode,
+  SrsAnswerResult,
+  SrsTodaySummary,
+  SrsTrainingCount,
+  SrsTrainingQuestions,
+  SrsTrainingSummary,
+} from "@stella/shared/srs/types";
 import type { TodayVariantReview } from "@stella/shared/tasks/variants";
 
 import { apiFetch } from "./api-client";
@@ -18,13 +25,30 @@ export async function getSrsToday(): Promise<SrsTodaySummary | null> {
 export async function submitSrsAnswer(
   questionId: string,
   selectedOptionIds: string[],
+  mode: SrsAnswerMode,
 ): Promise<SrsAnswerResult> {
   const { result } = await apiFetch<{ result: SrsAnswerResult }>("/api/srs/answer", {
     method: "POST",
-    body: { question_id: questionId, selected_option_ids: selectedOptionIds },
+    body: { question_id: questionId, selected_option_ids: selectedOptionIds, mode },
   });
   if (!result) throw new Error("確認の結果が空でした");
   return result;
+}
+
+export function getSrsTraining(signal: AbortSignal): Promise<SrsTrainingSummary> {
+  return apiFetch("/api/srs/training", { signal });
+}
+
+export function getSrsTrainingQuestions(
+  quizLessonId: string,
+  signal: AbortSignal,
+): Promise<SrsTrainingQuestions> {
+  const params = new URLSearchParams({ quiz_lesson_id: quizLessonId });
+  return apiFetch(`/api/srs/training/questions?${params}`, { signal });
+}
+
+export function getSrsTrainingCount(signal: AbortSignal): Promise<SrsTrainingCount> {
+  return apiFetch("/api/srs/training/count", { signal });
 }
 
 /**

@@ -111,7 +111,7 @@ export const LearnerHome = ({
   const progressMap = useLessonProgressMap();
   // 取得に失敗すると一覧は空になる (= 「見直す」が黙って消える) ので、失敗も受け取って出す。
   const { submissions, error: submissionsError } = useMySubmissions(true);
-  // 「今日の復習」(SRS) の残り問題数。カードが無い/今日ぶんゼロならプランに出さない。
+  // API が選んだ、この回で解ける問題だけをプランに出す。
   const { review, error: reviewError } = useSrsToday(currentUserId, backendEnabled);
   const points = usePoints(currentUserId, backendEnabled);
   const skillMap = useSkillMap(currentUserId, backendEnabled);
@@ -207,7 +207,9 @@ export const LearnerHome = ({
 
   // 直近のつまずき: 添削で「再提出」「不合格」になった一番新しい提出。
   const recentMiss = submissions.find((s) => s.verdict === "resubmit" || s.verdict === "fail");
-  const reviewDone = Boolean(review && review.questions.length === 0 && review.answered_today > 0);
+  const reviewDone = Boolean(
+    review && review.questions.length === 0 && review.answered_in_slot > 0,
+  );
   // 受講登録の有無はサーバの集約フラグを使う。星ごとの `enrolled` は霧より先に
   // 付かないので、星の配列で数えると「唯一の登録が 2 歩先」の受講者を取りこぼす。
   // 古い応答のときだけ星から数える。
@@ -220,6 +222,7 @@ export const LearnerHome = ({
   const guide = useMemo(() => {
     const plan = buildTodayPlan({
       srsDueCount: review?.questions.length ?? 0,
+      srsSlot: review?.slot,
       activeStage:
         guideStage && nextLesson
           ? {

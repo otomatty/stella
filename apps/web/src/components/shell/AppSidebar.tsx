@@ -39,6 +39,7 @@ interface AppSidebarProps {
   counts?: Partial<Record<NavId, number>>;
   hasLearnerGroups?: boolean;
   hasStageOffers?: boolean;
+  hasTraining?: boolean;
   /** profiles.role — 受講者シェルへの切り替え表示に使う */
   profileRole?: ProfileRole;
   canSwitchToLearner?: boolean;
@@ -54,6 +55,7 @@ export const AppSidebar = ({
   counts,
   hasLearnerGroups,
   hasStageOffers,
+  hasTraining,
   profileRole,
   canSwitchToLearner,
   onSwitchToLearner,
@@ -86,7 +88,7 @@ export const AppSidebar = ({
         <SidebarGroup className="p-0">
           <SidebarGroupLabel>Menu</SidebarGroupLabel>
           <SidebarMenu>
-            {navForRole(role, hasLearnerGroups, hasStageOffers).map((link) => {
+            {navForRole(role, hasLearnerGroups, hasStageOffers, hasTraining).map((link) => {
               const count = counts?.[link.id];
               const showBadge = typeof count === "number" && count > 0;
               const Icon = link.icon;

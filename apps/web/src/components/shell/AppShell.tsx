@@ -24,6 +24,7 @@ import { DevModeFab } from "@/components/common/DevModeFab";
 import { TweaksPanel } from "@/components/common/TweaksPanel";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSubmissions";
+import { useTrainingCount } from "@/hooks/useTrainingCount";
 import { useStageOffers } from "@/hooks/useStageOffers";
 import { useMyGroups } from "@/hooks/useMyGroups";
 import { useMyCertificates } from "@/hooks/useMyCertificates";
@@ -99,6 +100,7 @@ const PATH_BY_PAGE: Record<string, string> = {
   // デイリー復習 (SRS)。 未登録だと fallback でキーが "review" (添削詳細 = flush) に
   // 衝突し、 共通パディングが外れてしまう。
   "daily-review": "/review",
+  training: "/training",
   gradebook: "/gradebook",
   // 発見教材は成績台帳と同じく `/admin/*` の外に残す。
   discovery: "/discovery",
@@ -255,9 +257,15 @@ export function AppShell() {
     page,
   );
   const { hasStageOffers, refetch: stageOffersRefetch } = stageOffers;
+  const { count: trainingCount, refetch: refetchTrainingCount } = useTrainingCount(
+    session?.user.id ?? null,
+    backendEnabled && effectiveRole === "learner" && Boolean(profile),
+    pathname,
+  );
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
+          training: trainingCount?.training_total ?? 0,
           cert: backendEnabled
             ? myCertificates.certificates.length
             : stages.filter((c) => c.completed).length,
@@ -576,6 +584,8 @@ export function AppShell() {
     backendEnabled,
     myGroups,
     stageOffers,
+    trainingCount,
+    refetchTrainingCount,
     onOpenReview,
     studentName: effectiveUser.name,
     studentInitials: effectiveUser.initials,
@@ -603,6 +613,9 @@ export function AppShell() {
           counts={sidebarCounts}
           hasLearnerGroups={myGroups.status === "ready" && myGroups.groups.length > 0}
           hasStageOffers={hasStageOffers}
+          hasTraining={Boolean(
+            trainingCount && trainingCount.training_total + trainingCount.mastered_total > 0,
+          )}
           profileRole={profile?.role}
           canSwitchToLearner={canSwitchToLearner}
           onSwitchToLearner={switchToLearnerView}
