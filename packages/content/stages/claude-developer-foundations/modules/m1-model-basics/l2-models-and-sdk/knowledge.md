@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-api-key-20261031, 
 ## 知識問題
 
 ### Q1. TypeScript の SDK が既定で自動的に送り直すエラーをすべて選んでください。
-<!-- kind: multiple; skills: claude-sdk-setup -->
+<!-- kind: multiple; skills: claude-sdk-setup; topic: t3-official-sdk -->
 
 - A. 429(回数の制限)
 - B. 500 以上のサーバー側のエラー
@@ -19,7 +19,7 @@ sourceRefs: [SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-api-key-20261031, 
 </details>
 
 ### Q2. API キーの渡し方として適切なものはどれですか？
-<!-- kind: single; skills: claude-sdk-setup -->
+<!-- kind: single; skills: claude-sdk-setup; topic: t4-api-key -->
 
 - A. 環境変数 ANTHROPIC_API_KEY に入れ、SDK に読ませる
 - B. ソースコードの定数に書き、コミットしておく
@@ -33,7 +33,7 @@ sourceRefs: [SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-api-key-20261031, 
 </details>
 
 ### Q3. 4.6 世代以降のモデル ID を書いておけば、同じ ID のまま新しいバージョンに自動で切り替わります。
-<!-- kind: boolean; skills: claude-sdk-setup -->
+<!-- kind: boolean; skills: claude-sdk-setup; topic: t1-model-id -->
 
 - A. 正しい
 - B. 誤り
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-api-key-20261031, 
 </details>
 
 ### Q4. 使っているモデルの新しいバージョンが出ました。まずすることはどれですか？
-<!-- kind: single; skills: claude-sdk-setup -->
+<!-- kind: single; skills: claude-sdk-setup; topic: t1-model-id -->
 
 - A. 新しい ID に書き換え、前のバージョンと比べてから切り替える
 - B. 何もしない(同じ ID のまま新しいバージョンになる)

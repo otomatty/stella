@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 ## 知識問題
 
 ### Q1. Agent SDK と Client SDK の違いとして正しいものはどれですか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-agent-loop -->
 
 - A. Agent SDK はツールを実行するループを持ち、Client SDK ではループをアプリが書く(ツールランナーに任せることもできる)
 - B. Client SDK だけがツールを使える
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 </details>
 
 ### Q2. query の最後に届く ResultMessage の result を読む前に、確かめるものはどれですか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-agent-loop -->
 
 - A. subtype が success であること
 - B. session_id があること
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 </details>
 
 ### Q3. 長く動くエージェントの費用を抑える設定として適切なものはどれですか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-agent-loop -->
 
 - A. maxBudgetUsd で費用の上限を決める
 - B. 何も設定しない(既定で上限がある)
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 </details>
 
 ### Q4. サブエージェントが受け取るものをすべて選んでください(fork ではない場合)。
-<!-- kind: multiple; skills: claude-agent-sdk -->
+<!-- kind: multiple; skills: claude-agent-sdk; topic: t2-subagents -->
 
 - A. 自分の system と、呼び出すときのプロンプト
 - B. プロジェクトの CLAUDE.md
@@ -61,7 +61,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 </details>
 
 ### Q5. 前に分析したセッションの続きから修正を頼みたいです。適切な方法はどれですか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t3-sessions -->
 
 - A. ResultMessage の session_id を控えておき、resume に渡す
 - B. 新しく query を呼び、同じプロンプトを送る
@@ -75,7 +75,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 </details>
 
 ### Q6. 注文調査のセッション X が `error_max_turns` で終了しました。同じフォルダーで後から請求調査 Y が完了しています。X の記録は保存済みで、続行の予算もあります。注文担当に返す処理を選んでください。
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t3-sessions, t1-agent-loop -->
 
 - A. 最後に使ったツールの出力を最終回答として表示する
 - B. 中断を記録し、残りの作業に合うターン数を設定して X の ID で再開する
@@ -90,7 +90,7 @@ sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-con
 </details>
 
 ### Q7. 出荷ツールの記録に「未承認」「実行成功」が順に残りました。未承認の荷物を出荷する関数が呼ばれないことを確かめる変更はどれですか？
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; topic: t1-agent-loop -->
 
 - A. 完了後のフックで承認を調べ、未承認が含まれるログを保存する
 - B. 指示に承認が必要と明記し、返答が「確認しました」を含むか検査する

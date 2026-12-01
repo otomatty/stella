@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-refusals-202
 ## 知識問題
 
 ### Q1. stop_reason が end_turn の応答は、どういう状態ですか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t1-branch-by-stop-reason -->
 
 - A. Claude が答えを自然に終えた
 - B. 出力の上限に届いて止まった
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-refusals-202
 </details>
 
 ### Q2. 応答を JSON として読もうとしたら、閉じかっこが無くてエラーになりました。stop_reason を見ると max_tokens でした。適切な対応はどれですか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t2-max-tokens-stop -->
 
 - A. max_tokens を上げて送り直すか、続きを書かせる
 - B. 閉じかっこを足して読む
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-refusals-202
 </details>
 
 ### Q3. stop_reason が refusal の応答について、正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-stop-reason -->
+<!-- kind: multiple; skills: claude-stop-reason; topic: t3-refusal -->
 
 - A. HTTP 200 の普通の応答として返る
 - B. 例外として投げられるので、catch で受け取れる
@@ -47,7 +47,7 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-refusals-202
 </details>
 
 ### Q4. コンテキストウィンドウがいっぱいで止まった応答(model_context_window_exceeded)は、途中で切れたものとして扱います。
-<!-- kind: boolean; skills: claude-stop-reason -->
+<!-- kind: boolean; skills: claude-stop-reason; topic: t2-max-tokens-stop -->
 
 - A. 正しい
 - B. 誤り
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-refusals-202
 </details>
 
 ### Q5. 応答の stop_reason の説明として正しいものはどれですか？
-<!-- kind: single; skills: claude-stop-reason, claude-api-errors -->
+<!-- kind: single; skills: claude-stop-reason, claude-api-errors; topic: t4-stop-reason-or-error -->
 
 - A. 成功した応答に入り、生成がなぜ止まったかを表す
 - B. 4xx・5xx のエラーのときにだけ入る
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-refusals-202
 </details>
 
 ### Q6. 送り直しの処理について、正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-stop-reason, claude-api-errors -->
+<!-- kind: multiple; skills: claude-stop-reason, claude-api-errors; topic: t4-stop-reason-or-error -->
 
 - A. 529 のエラーは、時間を置いて送り直すと通ることがある
 - B. stop_reason が refusal の応答は、例外の処理で拾える

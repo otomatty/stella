@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-re
 ## 知識問題
 
 ### Q1. 倉庫と価格の照会が成功した直後に 400 が返りました。どこを直しますか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t1-read-the-trace -->
 
 | 発言・応答 | 内容 |
 | --- | --- |
@@ -24,7 +24,7 @@ sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-re
 </details>
 
 ### Q2. 集計結果が得られたあとも Messages API の呼び出しが続きます。どの分岐を直しますか？
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; topic: t2-endless-loop -->
 
 | 順番 | 記録 |
 | --- | --- |
@@ -45,7 +45,7 @@ sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-re
 </details>
 
 ### Q3. 同じ品番の照会が何度も続きます。何を変えますか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; topic: t2-endless-loop -->
 
 | 順番 | 記録 |
 | --- | --- |
@@ -66,7 +66,7 @@ sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-re
 </details>
 
 ### Q4. 初めの照合条件を終盤で見落とすようになりました。どこを直しますか？
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; topic: t1-read-the-trace -->
 
 | 時点 | 記録 |
 | --- | --- |

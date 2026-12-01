@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 ## 知識問題
 
 ### Q1. コンテキストウィンドウに数えるものをすべて選んでください。
-<!-- kind: multiple; skills: claude-context-management -->
+<!-- kind: multiple; skills: claude-context-management; topic: t2-context-window -->
 
 - A. system
 - B. ツールの定義
@@ -19,7 +19,7 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 </details>
 
 ### Q2. 入力だけでコンテキストウィンドウを超えるリクエストを送ると、どうなりますか？
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; topic: t2-context-window -->
 
 - A. 400 の invalid_request_error になる
 - B. 古いやり取りが自動で消されて処理される
@@ -33,7 +33,7 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 </details>
 
 ### Q3. 返品窓口のチャットは、同じ質問を 3 回試すと、そのうち 1 回だけ返送先を案内しませんでした。利用者に毎回必要な情報を届けられるかを、どのように測りますか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t3-outputs-vary -->
 
 - A. 同じケースを繰り返し、1 回でも案内できればそのケースを合格とする
 - B. 同じケースを繰り返し、全回で必要な項目を正しく案内したケースの割合を出す
@@ -47,7 +47,7 @@ sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-o
 </details>
 
 ### Q4. API をバージョン 2026-10-21 に替えたところ、以前の設定にある temperature: 0 を送る処理が 400 を返しました。一貫した動作を確認するには、どうしますか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t3-outputs-vary -->
 
 - A. temperature を外し、同じ入力を複数回試して必要な条件を満たすか確認する
 - B. temperature を既定の 1 に替え、最初の成功で切り替えを決める

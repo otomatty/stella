@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 ## 知識問題
 
 ### Q1. CI は設定の model に opus を書いています。同じ評価のセットで、今週はプロンプトの変更だけを比べたいです。モデルはどう指定しますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t1-pin-model -->
 
 - A. 毎回 `opus` のまま実行し、評価の件数を増やす
 - B. 手元で選べる最新のモデルを使い、CI の実行結果に `opus` と記録する
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 </details>
 
 ### Q2. CI で model の設定と ANTHROPIC_MODEL の指定が残っています。ワークフローが渡す --model には、これらと異なる固定 ID を書きました。対話なしの起動時にどの指定が選ばれますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t1-pin-model -->
 
 - A. ワークフローが渡した `--model` の指定
 - B. 環境変数 `ANTHROPIC_MODEL` の指定
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 </details>
 
 ### Q3. 確認済みのリポジトリのバージョンで、夜間に在庫レポートを読み取って要約します。呼びかけを待たずに実行し、確認が必要な操作の許可は読み取りに絞りたいです。何を指定しますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t2-ci-secrets -->
 
 - A. シークレットを参照し、`prompt` を省いて `claude_args` で読み取りを許可する
 - B. シークレットを参照し、`prompt` と `dontAsk` を指定して `Read` を事前に許可する
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 </details>
 
 ### Q4. 倉庫データを読む MCP サーバーを手元だけに登録しています。確認済みのバージョンを使う CI では、そのツールが見つかりません。どの対応を選びますか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; topic: t2-ci-secrets -->
 
 - A. CI の `prompt` にツールの名前を追記して同じジョブを実行する
 - B. ツールを追加で許可する引数を書き、接続の設定は手元だけに置く

@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 ## 知識問題
 
 ### Q1. プロンプトキャッシュが得になる場面をすべて選んでください。
-<!-- kind: multiple; skills: claude-prompt-caching -->
+<!-- kind: multiple; skills: claude-prompt-caching; topic: t1-reuse-prefix -->
 
 - A. 長い手引きを入れたまま、質問を何度も受け付ける
 - B. 例をたくさん入れた同じ指示で、繰り返し分類する
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 </details>
 
 ### Q2. 5 分のキャッシュの書き込みと読み込みの料金は、通常の入力の料金の何倍ですか？(倍率の例外があるモデルは除きます)
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t1-reuse-prefix -->
 
 - A. 書き込み 1.25 倍、読み込み 0.1 倍
 - B. 書き込み 0.1 倍、読み込み 1.25 倍
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 </details>
 
 ### Q3. system に「指示・資料・今の時刻」の順でブロックを並べています。cache_control を付ける位置として適切なものはどれですか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t2-stable-first -->
 
 - A. 資料のブロック
 - B. 時刻のブロック
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 </details>
 
 ### Q4. ツールの定義を変えたとき、使えなくなるキャッシュはどれですか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t2-stable-first -->
 
 - A. tools・system・messages のすべて
 - B. tools だけ
@@ -60,7 +60,7 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 </details>
 
 ### Q5. 応答の usage が cache_read_input_tokens: 0、cache_creation_input_tokens: 0 でした。考えられる理由はどれですか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t3-check-usage -->
 
 - A. キャッシュしようとした前半が、モデルの最低の長さに届いていない
 - B. キャッシュから全部を読み込めた
@@ -74,7 +74,7 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 </details>
 
 ### Q6. usage が cache_read_input_tokens: 30000、cache_creation_input_tokens: 0、input_tokens: 50 のとき、入力の合計は何トークンですか？
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; topic: t3-check-usage -->
 
 - A. 30050
 - B. 50

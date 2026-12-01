@@ -4,7 +4,7 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-s
 ## 知識問題
 
 ### Q1. 毎日数万件の問い合わせを、決まった 5 つの分類に分けます。最初に試すモデルの選び方として適切なものはどれですか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t1-criteria -->
 
 - A. 速くて安いモデルから始め、足りないところがあれば上のモデルに上げる
 - B. いちばん性能の高いモデルを使い、そのまま本番に出す
@@ -18,7 +18,7 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-s
 </details>
 
 ### Q2. 費用は高いが、答えの質は足りています。最初に試すこととして適切なものはどれですか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t2-effort -->
 
 - A. 今のモデルのまま effort を下げ、評価のセットで質を確かめる
 - B. 安いモデルと組み合わせる仕組みを作る
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-s
 </details>
 
 ### Q3. effort の説明として正しいものをすべて選んでください。
-<!-- kind: multiple; skills: claude-model-selection -->
+<!-- kind: multiple; skills: claude-model-selection; topic: t2-effort -->
 
 - A. output_config.effort に書く
 - B. 本文だけでなく、ツールの呼び出しや考える過程にも効く
@@ -47,7 +47,7 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-s
 </details>
 
 ### Q4. 強いモデルが計画を立てて作業を配り、安いモデルが大量の作業をする形はどれですか？
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; topic: t3-combine -->
 
 - A. オーケストレーター
 - B. アドバイザー
