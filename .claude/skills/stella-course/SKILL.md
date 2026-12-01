@@ -87,6 +87,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題
 
 - まとめ (`doc.md`) は廃止しました (#278)。解答の解説は `private/explanation.md` に書き、ヒント・解答の仕組みで出します。
 - 知識問題はレッスンの `knowledge.md`。設問の見出しは `### Q1. 設問文`、直後に `<!-- kind: single; skills: <スキルID> -->`。種別は `single` / `multiple` / `boolean`。選択肢と `<details>` の解答は `ADDING_STAGE.md` の見本に合わせます。正誤は `A. 正しい` / `B. 誤り` の 2 択、複数選択の正解は `**A, C** — 解説`。
+- 選択肢は表示のたびに並び替わります。他の選択肢を記号や位置で指さないことと、単一選択で長さをそろえることは `ADDING_STAGE.md` の知識問題の段落に従います。
 - 対応する教材を絞るには、設問の注記に任意の `; topic: t1-new-file, t2-rename` を足します。同じレッスンフォルダー内で `slides.md` を持つトピックのディレクトリ名をカンマ区切りで指定します。省略時は同じフォルダーの全トピックのスライドが対応し、スライドが無ければ `steps.md`、手順も無ければ対応する教材はありません。
 - 操作の説明など、時間を空けて思い出す必要のない問題は「今日の復習」と「特訓」の対象外にします。ステージ全体には `stage.json` の `"review": false` (format 1 / 2)、個別の設問には `skills:` のあとに `; review: no` を書きます。`; review: yes` で対象に含めます。`topic:` と `review:` は順不同で1回ずつ書けます。設問の指定を優先し、両方を省略すると復習対象です。
 - format 2 では `practice.md` を配信しません。実装は課題、知識は `knowledge.md` に分けます。

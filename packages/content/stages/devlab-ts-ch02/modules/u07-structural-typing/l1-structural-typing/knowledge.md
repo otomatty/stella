@@ -36,12 +36,12 @@ function shelfLabel(item: { title: string }): string {
 <details>
 <summary>解答</summary>
 
-**A, B** — 本も雑誌も、文字列の `title` を持つので渡せます。閲覧席には `title` がないので、C は型のエラーになります。
+**A, B** — 本も雑誌も、文字列の `title` を持つので渡せます。閲覧席には `title` がないので、`shelfLabel(seat)` は型のエラーになります。
 
 </details>
 
-### Q2. 次の関数の呼び出しで、型のエラーになるのはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02; topic: t2-object-array-type -->
+### Q2. 型のエラーになる呼び出しをすべて選んでください。
+<!-- kind: multiple; skills: devlab-ts-ch02; topic: t2-object-array-type -->
 
 ```ts
 // 本は、題名とページ数と著者を持つ
@@ -65,12 +65,12 @@ function countThick(items: readonly { pages: number }[]): number {
 
 - A. `countThick([book, magazine])`
 - B. `countThick([book, seat])`
-- C. A と B のどちらも型のエラーにはならない
+- C. `countThick([seat])`
 
 <details>
 <summary>解答</summary>
 
-**B** — `seat` に `pages` がないためです。A はどちらの要素も数値の `pages` を持つので渡せて、`1` が返ります。
+**B, C** — `seat` には `pages` がないので、`countThick([book, seat])` と `countThick([seat])` は型のエラーになります。`countThick([book, magazine])` はどちらの要素も数値の `pages` を持つので渡せて、`1` が返ります。
 
 </details>
 
@@ -97,8 +97,8 @@ const [first, ...rest] = titles;
 
 </details>
 
-### Q4. 次の関数を呼び出すとき、型のエラーになるのはどれですか？
-<!-- kind: single; skills: devlab-ts-ch02; topic: t4-excess-property -->
+### Q4. 型のエラーになる呼び出しをすべて選んでください。
+<!-- kind: multiple; skills: devlab-ts-ch02; topic: t4-excess-property -->
 
 ```ts
 // 題名を受け取って、棚のラベルを返す関数
@@ -112,26 +112,26 @@ const picked = { title: "海の図鑑", pages: 240 };
 
 - A. `shelfLabel({ title: "海の図鑑", pages: 240 })`
 - B. `shelfLabel(picked)`
-- C. A と B の両方
+- C. `shelfLabel({ title: "海の図鑑" })`
 
 <details>
 <summary>解答</summary>
 
-**A** — 直接書いたオブジェクトリテラルには、余剰プロパティチェックが働きます。引数の型にない `pages` が指摘されます。変数 `picked` を渡す B は、必要な `title: string` を持つので呼び出せます。
+**A** — 直接書いたオブジェクトリテラルには余剰プロパティチェックが働き、引数の型にない `pages` が指摘されます。変数 `picked` を渡す `shelfLabel(picked)` は必要な `title: string` を持つので呼び出せます。`shelfLabel({ title: "海の図鑑" })` は型にあるプロパティだけなので呼び出せます。
 
 </details>
 
 ### Q5. 構造的型付けの説明として正しいものはどれですか？
 <!-- kind: single; skills: devlab-ts-ch02; topic: t1-shape-not-name -->
 
-- A. type で型に名前を付ける仕組みです。
-- B. 値から変数の型を判断する仕組みです。
-- C. 型の名前ではなく、持っているプロパティとその型で渡せるかを決める仕組みです。
+- A. `type` を使って、オブジェクトの型に別の名前を付ける仕組みです。
+- B. 代入した値をもとに、変数の型を自動で判断する仕組みです。
+- C. 型の名前ではなく、プロパティとその型で渡せるかを決める仕組みです。
 
 <details>
 <summary>解答</summary>
 
-**C** — 構造的型付けは「型の名前ではなく、持っているプロパティとその型で渡せるかを決めます」。A は型エイリアス、B は型推論の説明です。
+**C** — 構造的型付けは、型の名前ではなく、持っているプロパティとその型で渡せるかを決めます。`type` で名前を付けるのは型エイリアス、値から型を判断するのは型推論の説明です。
 
 </details>
 
