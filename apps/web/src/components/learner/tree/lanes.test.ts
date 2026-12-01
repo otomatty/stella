@@ -77,24 +77,35 @@ describe("buildLanes", () => {
     expect(nodes).toEqual(original);
   });
 
-  it("同じキーの edge があれば hasMore。theme と その他にも分類する", () => {
+  it("同じキーの edge を数える。theme と その他にも分類する", () => {
     expect(
       buildLanes(
         [
           star("base"),
-          star("edge", { visibility: "edge" }),
+          star("edge-1", { visibility: "edge" }),
+          star("edge-2", { visibility: "edge" }),
           star("theme", { category: undefined, theme: "テーマ" }),
           star("other", { category: undefined }),
         ],
         false,
-      ).map(({ key, hasMore }) => [key, hasMore]),
+      ).map(({ key, moreCount }) => [key, moreCount]),
     ).toEqual(
       expect.arrayContaining([
-        ["基礎", true],
-        ["テーマ", false],
-        ["その他", false],
+        ["基礎", 2],
+        ["テーマ", 0],
+        ["その他", 0],
       ]),
     );
+  });
+
+  it("同じ行に edge が 4 つあっても moreCount は 3", () => {
+    const edges = ["a", "b", "c", "d"].map((id) => star(id, { visibility: "edge" }));
+    expect(buildLanes([star("base"), ...edges], false)[0]?.moreCount).toBe(3);
+  });
+
+  it("edge がなければ moreCount は 0", () => {
+    const lanes = buildLanes([star("base"), star("fog", { visibility: "fog" })], false);
+    expect(lanes[0]?.moreCount).toBe(0);
   });
 
   it("category が空文字なら theme の行、theme も無ければ「その他」に入る", () => {
@@ -110,7 +121,7 @@ describe("buildLanes", () => {
     expect(lanes).toHaveLength(2);
     expect(lanes.find((lane) => lane.key === "テーマ")).toMatchObject({
       stars: [{ id: "theme" }],
-      hasMore: true,
+      moreCount: 1,
     });
     expect(lanes.find((lane) => lane.key === "その他")?.stars.map((node) => node.id)).toEqual([
       "empty-theme",
@@ -131,9 +142,9 @@ describe("buildLanes", () => {
     ).toEqual(["self", "a", "b"]);
   });
 
-  it("開発者表示では幽霊も星として入る", () => {
+  it("開発者表示では edge を通常のカードとして描くのでゴーストカードは出さない", () => {
     const lanes = buildLanes([star("edge", { visibility: "edge" })], true);
     expect(lanes[0]?.stars.map((node) => node.id)).toEqual(["edge"]);
-    expect(lanes[0]?.hasMore).toBe(true);
+    expect(lanes[0]?.moreCount).toBe(0);
   });
 });

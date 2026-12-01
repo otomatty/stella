@@ -8,7 +8,7 @@ export interface Lane {
   key: string;
   kind: "route" | "nebula";
   stars: SkillMapStageNode[];
-  hasMore: boolean;
+  moreCount: number;
 }
 
 /** サーバーから届いた星だけを、親の深さ順でルート・星雲の行に並べる。 */
@@ -30,7 +30,12 @@ export function buildLanes(nodes: readonly SkillMapStageNode[], revealDev: boole
   }
   const depthOf = (node: SkillMapStageNode) => depths.get(node.id) ?? 0;
   const keyOf = (node: SkillMapStageNode) => node.category || node.theme || "その他";
-  const moreKeys = new Set(nodes.filter((node) => node.visibility === "edge").map(keyOf));
+  const edgeCounts = new Map<string, number>();
+  for (const node of nodes) {
+    if (node.visibility !== "edge" || showsStar(node.visibility, revealDev)) continue;
+    const key = keyOf(node);
+    edgeCounts.set(key, (edgeCounts.get(key) ?? 0) + 1);
+  }
   const lanes = new Map<string, Lane>();
   for (const node of nodes) {
     if (!showsStar(node.visibility, revealDev)) continue;
@@ -41,7 +46,7 @@ export function buildLanes(nodes: readonly SkillMapStageNode[], revealDev: boole
         key,
         kind: SKILL_MAP_ISLAND_CATEGORIES.has(key) ? "nebula" : "route",
         stars: [],
-        hasMore: moreKeys.has(key),
+        moreCount: Math.min(edgeCounts.get(key) ?? 0, 3),
       };
       lanes.set(key, lane);
     }
