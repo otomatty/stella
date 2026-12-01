@@ -15,6 +15,9 @@ export interface QuizQuestionSeed {
   skills?: string[];
   topics?: string[];
   materialLessonIds?: string[];
+  review?: boolean;
+  /** manifest が設問とステージの指定から解決する復習対象フラグ。 */
+  reviewEligible?: boolean;
   /** 設問文（"Q1. " の接頭辞を除いたもの） */
   prompt: string;
   /** 見出しと選択肢の間に書いた Markdown */
@@ -37,6 +40,7 @@ export interface ExerciseRef {
 /** stages/<slug>/stage.json。slug はディレクトリ名。 */
 export interface StageConfig {
   format?: 1 | 2;
+  review?: boolean;
   plannedHours?: number;
   /** 全課題の合格を修了条件にする (format 2)。 */
   completion?: "tasks";

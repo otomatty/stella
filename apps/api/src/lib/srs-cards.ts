@@ -75,6 +75,7 @@ export async function applyOutcomesToCards(
       .where(
         and(
           inIds(quizQuestions.id, ids),
+          eq(quizQuestions.reviewEligible, true),
           or(eq(stages.format, 1), eq(quizzes.source, "knowledge")),
         ),
       );

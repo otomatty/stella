@@ -16,6 +16,28 @@ describe("knowledge.md", () => {
   });
   it("topic が無いときは従来どおりスキルだけを返す", () => {
     expect(parseKnowledge(question("single", "A"))[0]).not.toHaveProperty("topics");
+    expect(parseKnowledge(question("single", "A"))[0]).not.toHaveProperty("review");
+  });
+  it.each([
+    ["review: no", false, undefined],
+    ["review: yes", true, undefined],
+    ["topic: t2-rename; review: no", false, ["t2-rename"]],
+    ["review: yes; topic: t2-rename", true, ["t2-rename"]],
+  ])("注記 %s から復習対象を読み込む", (annotation, review, topics) => {
+    const source = question("single", "A").replace(" -->", `; ${annotation} -->`);
+    const parsed = parseKnowledge(source)[0];
+    expect(parsed).toMatchObject({ review, body: "" });
+    expect(parsed.topics).toEqual(topics);
+  });
+  it.each([
+    ["review: true", "review は yes / no"],
+    ["review:", "review は yes / no"],
+    ["review: no; review: yes", "review が重複"],
+    ["topic: t1; review: yes; topic: t2", "topic が重複"],
+    ["unknown: yes", "注記を確認"],
+  ])("不正な注記 %s を拒否する", (annotation, message) => {
+    const source = question("single", "A").replace(" -->", `; ${annotation} -->`);
+    expect(() => parseKnowledge(source)).toThrow(message);
   });
   it.each([
     ["t2-rename", ["t2-rename"]],

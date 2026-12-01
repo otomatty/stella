@@ -119,6 +119,7 @@ function selectAccessibleCards<T extends SelectedFields>(
       and(
         eq(reviewCards.userId, caller.id),
         eq(stages.status, "published"),
+        eq(quizQuestions.reviewEligible, true),
         or(eq(stages.format, 1), eq(quizzes.source, "knowledge")),
         extra,
       ),
@@ -180,7 +181,7 @@ async function backfillCards(db: Db, caller: Caller): Promise<void> {
           updatedAt: quizQuestions.updatedAt,
         })
         .from(quizQuestions)
-        .where(inIds(quizQuestions.quizId, idsChunk))),
+        .where(and(inIds(quizQuestions.quizId, idsChunk), eq(quizQuestions.reviewEligible, true)))),
     );
     correctRows.push(
       ...(await db
@@ -379,9 +380,11 @@ srsRoute.get("/api/srs/today", async (c) => {
           slot: sql<number>`count(*) filter (where ${gte(reviewLogs.answeredAt, startsAt)} and ${lt(reviewLogs.answeredAt, endsAt)})`,
         })
         .from(reviewLogs)
+        .innerJoin(quizQuestions, eq(quizQuestions.id, reviewLogs.questionId))
         .where(
           and(
             eq(reviewLogs.userId, caller.id),
+            eq(quizQuestions.reviewEligible, true),
             inArray(reviewLogs.source, ["daily", "relearn"]),
             gte(reviewLogs.answeredAt, dayStart),
             lt(reviewLogs.answeredAt, dayEnd),

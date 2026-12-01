@@ -1268,6 +1268,7 @@ export const quizQuestions = sqliteTable(
     kind: text("kind", { enum: ["single", "multiple", "boolean"] }).notNull(),
     skills: json<string[]>("skills", []),
     materialLessonIds: json<string[]>("material_lesson_ids", []),
+    reviewEligible: integer("review_eligible", { mode: "boolean" }).notNull().default(true),
     prompt: text("prompt").notNull().default(""),
     body: text("body").notNull().default(""),
     explanation: text("explanation"),

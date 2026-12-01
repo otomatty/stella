@@ -190,6 +190,8 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
   const raw = JSON.parse(readFileSync(file, "utf8")) as StageConfig;
   if (raw.format !== undefined && raw.format !== 1 && raw.format !== 2)
     throw new Error(`stages/${slug}: format は 1 / 2 にしてください`);
+  if (raw.review !== undefined && typeof raw.review !== "boolean")
+    throw new Error(`stages/${slug}/stage.json の review は true / false にしてください`);
   if (raw.format === 2 || raw.plannedHours !== undefined) {
     if (
       typeof raw.plannedHours !== "number" ||
@@ -724,6 +726,7 @@ function buildOneStage(
         topicIds.length > 0 ? topicIds : stepsHeading ? [`steps-${key}`] : [];
       for (const q of questions) {
         if (config.format === 2) assertKnownSkills(q.skills ?? [], skillIds);
+        q.reviewEligible = q.review ?? config.review ?? true;
         q.materialLessonIds =
           q.topics?.map((topic) => {
             const id = topicIdsByDir.get(topic);

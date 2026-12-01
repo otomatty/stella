@@ -6,7 +6,7 @@ sourceRefs: []
 この問題と解説は教材用に作成しました。
 
 ### Q1. 確認Aの進め方として正しいものはどれですか？
-<!-- kind: single; skills: stella-task-loop -->
+<!-- kind: single; skills: stella-task-loop; review: no -->
 
 - A. 公式の資料で確かめながら自力で仕上げ、確認して説明を添えて提出する
 - B. 取り組み中にヒントや解答例を開き、そのとおりに作って提出する
@@ -19,7 +19,7 @@ sourceRefs: []
 </details>
 
 ### Q2. 確認Bが届く時期はいつですか？
-<!-- kind: single; skills: stella-task-loop -->
+<!-- kind: single; skills: stella-task-loop; review: no -->
 
 - A. 確認Aを開いた直後
 - B. 確認Aに合格してから7日後

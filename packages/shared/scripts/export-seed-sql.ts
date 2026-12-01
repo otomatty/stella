@@ -571,9 +571,11 @@ function emitQuiz(
       ].join(" "),
     );
     if (materials !== undefined) {
-      // 教材へのリンクが変わっても設問の更新時刻や復習カードには影響させない。
+      // 教材へのリンクと復習対象の変更は、設問の更新時刻や復習カードに影響させない。
+      const reviewEligible = q.reviewEligible === false ? 0 : 1;
       lines.push(
         `update quiz_questions set material_lesson_ids = ${materials} where id = '${qUuid}' and material_lesson_ids <> ${materials};`,
+        `update quiz_questions set review_eligible = ${reviewEligible} where id = '${qUuid}' and review_eligible <> ${reviewEligible};`,
       );
     }
     for (let j = 0; j < q.options.length; j++) {

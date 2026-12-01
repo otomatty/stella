@@ -215,9 +215,13 @@ describe("export-seed-sql (sqlite)", () => {
       sqlite.exec(
         "ALTER TABLE quiz_questions ADD COLUMN material_lesson_ids text NOT NULL DEFAULT '[]'",
       );
+      sqlite.exec(
+        "ALTER TABLE quiz_questions ADD COLUMN review_eligible integer NOT NULL DEFAULT 1",
+      );
       sqlite.exec(sql);
-      // 現在の seed に必要な列を外し、0109 で改めて追加できるようにする。
+      // 現在の seed に必要な列を外し、0109・0110 で改めて追加できるようにする。
       sqlite.exec("ALTER TABLE quiz_questions DROP COLUMN material_lesson_ids");
+      sqlite.exec("ALTER TABLE quiz_questions DROP COLUMN review_eligible");
       sqlite.exec(
         readFileSync(
           new URL(`../../../apps/api/drizzle/${resetMigration}`, import.meta.url),

@@ -77,6 +77,36 @@ describe("format 2 の教材", () => {
     const quiz = manifest.quizzes.find((q) => q.lessonId === "quiz-0-1");
     expect(quiz?.source).toBe("knowledge");
     expect(quiz?.questions.map((q) => q.kind)).toEqual(["single", "multiple", "boolean"]);
+    expect(quiz?.questions.map((q) => q.reviewEligible)).toEqual([true, true, true]);
+  });
+  it.each([true, false])("設問の review をステージの review: %s より優先する", (review) => {
+    const stages = join(fixture(), "stages");
+    const stage = join(stages, "dev-env-basics/stage.json");
+    writeFileSync(stage, JSON.stringify({ ...JSON.parse(readFileSync(stage, "utf8")), review }));
+    const knowledge = join(
+      stages,
+      "dev-env-basics/modules/m0-first-page/l1-save-and-preview/knowledge.md",
+    );
+    writeFileSync(
+      knowledge,
+      readFileSync(knowledge, "utf8")
+        .replace(
+          "single; skills: preview-changes -->",
+          "single; skills: preview-changes; review: yes -->",
+        )
+        .replace(
+          "multiple; skills: html-document -->",
+          "multiple; skills: html-document; review: no -->",
+        ),
+    );
+    const quiz = buildContentManifest(stages).quizzes.find((q) => q.lessonId === "quiz-0-1");
+    expect(quiz?.questions.map((q) => q.reviewEligible)).toEqual([true, false, review]);
+  });
+  it.each(["false", 0, null])("stage.json の不正な review %j を拒否する", (review) => {
+    const stages = join(fixture(), "stages");
+    const stage = join(stages, "dev-env-basics/stage.json");
+    writeFileSync(stage, JSON.stringify({ ...JSON.parse(readFileSync(stage, "utf8")), review }));
+    expect(() => buildContentManifest(stages)).toThrow("review は true / false");
   });
   it("topic のディレクトリ名をスライドの ID に変換し、省略時は全トピックを対応づける", () => {
     const root = fixture();

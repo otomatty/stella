@@ -11,6 +11,7 @@ import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
+import { quizRoute } from "./quiz.js";
 import { srsRoute } from "./srs.js";
 
 const secret = "srs-test-secret";
@@ -34,7 +35,7 @@ beforeEach(async () => {
   `);
   stage("main");
   quiz("quiz", "main");
-  testApp = mountTestApp({ DB: db.binding, AUTH_JWT_SECRET: secret } as Env, srsRoute);
+  testApp = mountTestApp({ DB: db.binding, AUTH_JWT_SECRET: secret } as Env, srsRoute, quizRoute);
   token = await signAccessToken(secret, "learner", "learner@example.test");
 });
 
@@ -83,6 +84,21 @@ function quiz(id: string, section: string, order = 0, source = "knowledge") {
     .run(id, id, source);
 }
 
+function question(id: string, quizId = "quiz", materials: string[] = []) {
+  sqlite
+    .prepare(`
+    INSERT INTO quiz_questions (
+      id, quiz_id, kind, prompt, explanation, material_lesson_ids, created_at, updated_at
+    ) VALUES (?, ?, 'single', ?, '解説', ?, 1, 1)
+  `)
+    .run(id, quizId, id, JSON.stringify(materials));
+  sqlite
+    .prepare(`
+    INSERT INTO quiz_options (id, question_id, label, is_correct) VALUES (?, ?, '正解の選択肢', 1)
+  `)
+    .run(`${id}-option`, id);
+}
+
 function card(
   id: string,
   {
@@ -96,18 +112,7 @@ function card(
     materials = [] as string[],
   } = {},
 ) {
-  sqlite
-    .prepare(`
-    INSERT INTO quiz_questions (
-      id, quiz_id, kind, prompt, explanation, material_lesson_ids, created_at, updated_at
-    ) VALUES (?, ?, 'single', ?, '解説', ?, 1, 1)
-  `)
-    .run(id, quizId, id, JSON.stringify(materials));
-  sqlite
-    .prepare(`
-    INSERT INTO quiz_options (id, question_id, label, is_correct) VALUES (?, ?, '正解の選択肢', 1)
-  `)
-    .run(`${id}-option`, id);
+  question(id, quizId, materials);
   sqlite
     .prepare(`
     INSERT INTO review_cards (
@@ -159,6 +164,89 @@ function answer(id: string, mode?: unknown) {
 function readCard(id: string) {
   return sqlite.prepare("SELECT * FROM review_cards WHERE id = ?").get(id);
 }
+
+describe("復習対象の設定", () => {
+  it("対象外の設問も採点し、クイズの提出とカード補完では対象の設問だけをカードにする", async () => {
+    question("included");
+    question("excluded");
+    sqlite.exec("UPDATE quiz_questions SET review_eligible = 0 WHERE id = 'excluded'");
+    const answers = ["included", "excluded"].map((id) => ({
+      question_id: id,
+      selected_option_ids: [`${id}-option`],
+    }));
+    const response = await request(testApp.app, testApp.env, "/api/quiz/quiz/attempt", {
+      method: "POST",
+      token,
+      body: JSON.stringify({ answers }),
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      result: { score: 2, max_score: 2, passed: true },
+    });
+    expect(
+      sqlite
+        .prepare("SELECT question_id, correct FROM quiz_attempt_results ORDER BY question_id")
+        .all(),
+    ).toEqual([
+      { question_id: "excluded", correct: 1 },
+      { question_id: "included", correct: 1 },
+    ]);
+    const cards = () => sqlite.prepare("SELECT question_id FROM review_cards").all();
+    expect(cards()).toEqual([{ question_id: "included" }]);
+
+    // 受験が保存され、カードの反映だけ失敗した状態を作る。
+    sqlite.exec("DELETE FROM review_cards");
+    await review();
+    expect(cards()).toEqual([{ question_id: "included" }]);
+  });
+
+  it("対象外の既存カードとログを出題・一覧・集計・解答から除き、対象に戻すと再表示する", async () => {
+    card("included", { training: true });
+    card("excluded-training", { training: true, lapses: 9 });
+    card("excluded-mastered", { masteredAt: dayStart });
+    log("excluded-morning", "excluded-training", dayStart + 1);
+    log("excluded-evening", "excluded-mastered", evening + 1, "daily", true);
+    const savedCard = readCard("excluded-training");
+    const savedLogs = sqlite.prepare("SELECT * FROM review_logs").all();
+    sqlite.exec("UPDATE quiz_questions SET review_eligible = 0 WHERE id LIKE 'excluded-%'");
+    vi.setSystemTime(evening + 2);
+
+    const daily = await review();
+    expect(daily.questions.map((q) => q.id)).toEqual(["included"]);
+    expect(daily).toMatchObject({
+      due_total: 1,
+      training_total: 1,
+      answered_today: 0,
+      answered_in_slot: 0,
+    });
+    const training = await get<SrsTrainingSummary>("training");
+    expect(training.groups.flatMap((group) => group.items.map((item) => item.question_id))).toEqual(
+      ["included"],
+    );
+    expect(training.mastered_recent).toEqual([]);
+    expect(await get<SrsTrainingCount>("training/count")).toEqual({
+      training_total: 1,
+      mastered_total: 0,
+    });
+    for (const path of ["training/questions", "training/questions?quiz_lesson_id=quiz"]) {
+      expect((await get<SrsTrainingQuestions>(path)).questions.map((q) => q.id)).toEqual([
+        "included",
+      ]);
+    }
+    for (const mode of ["daily", "training", "retry", "relearn"]) {
+      expect((await answer("excluded-training", mode)).status).toBe(403);
+    }
+    expect(readCard("excluded-training")).toEqual(savedCard);
+    expect(sqlite.prepare("SELECT * FROM review_logs").all()).toEqual(savedLogs);
+
+    sqlite.exec("UPDATE quiz_questions SET review_eligible = 1 WHERE id LIKE 'excluded-%'");
+    expect((await review()).questions[0]).toMatchObject({ id: "excluded-training", relearn: true });
+    expect(await get<SrsTrainingCount>("training/count")).toEqual({
+      training_total: 2,
+      mastered_total: 1,
+    });
+  });
+});
 
 describe("今日の復習", () => {
   it("14:59 は朝、15:00 は夜の回で、空いた朝の枠を夜に持ち越さない", async () => {
