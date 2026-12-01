@@ -2,6 +2,7 @@ import type { PointsMineResponse } from "@stella/shared/points";
 import { msUntilNextStudyDay } from "@stella/shared/study/activity";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { isBackendConfigured } from "@/lib/backend";
 import { getMyPoints } from "@/lib/points-api";
 import { pointAwardMessage } from "@/lib/points-display";
@@ -13,6 +14,10 @@ export function usePoints(userId: string | null, enabled: boolean) {
   const [result, setResult] = useState<{ userId: string; points: Points } | null>(null);
   const inFlight = useRef<{ userId: string; promise: Promise<Points> } | null>(null);
   const shown = useRef(new Set<string>());
+  const refresh = useRef<() => void>(() => undefined);
+  useRefreshOnReturn(() => refresh.current(), {
+    enabled: enabled && Boolean(userId) && isBackendConfigured(),
+  });
 
   useEffect(() => {
     if (!enabled || !userId || !isBackendConfigured()) return;
@@ -47,7 +52,7 @@ export function usePoints(userId: string | null, enabled: boolean) {
           if (inFlight.current?.promise === promise) inFlight.current = null;
         });
     };
-    const onFocus = () => load();
+    refresh.current = () => load();
     const unsubscribe = subscribeStageCleared(() => load(true));
     let dayTimer: number;
     const scheduleNextStudyDay = () => {
@@ -56,16 +61,14 @@ export function usePoints(userId: string | null, enabled: boolean) {
         scheduleNextStudyDay();
       }, msUntilNextStudyDay(Date.now()));
     };
-    onFocus();
-    window.addEventListener("focus", onFocus);
+    load();
     scheduleNextStudyDay();
     return () => {
       active = false;
-      window.removeEventListener("focus", onFocus);
+      refresh.current = () => undefined;
       unsubscribe();
       window.clearTimeout(dayTimer);
     };
   }, [enabled, userId]);
-
   return enabled && result?.userId === userId ? result.points : null;
 }

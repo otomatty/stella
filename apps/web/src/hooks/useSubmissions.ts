@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import type { Submission, ReviewVerdict } from "@stella/shared/review/types";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import {
   listSubmissions,
   getSubmission,
@@ -10,9 +11,9 @@ import {
   refreshSubmissions,
   subscribeSubmissions,
 } from "@/lib/submissions-store";
-import { SUBMISSIONS_POLL_MS, shouldPollSubmissions } from "@/lib/submissions-refresh";
+import { SUBMISSIONS_POLL_MS } from "@/lib/submissions-refresh";
 import { hasAiDraft } from "@/lib/ai-draft";
-import { needsHumanReview } from "@/lib/review-queue";
+import { isAiChecking, needsHumanReview } from "@/lib/review-queue";
 
 function getServerSnapshot() {
   return listSubmissions();
@@ -82,10 +83,6 @@ export function useSubmission(submissionId: string | null) {
   return useSyncExternalStore(subscribeSubmissions, read, read);
 }
 
-function isDocumentVisible(): boolean {
-  return typeof document === "undefined" || document.visibilityState === "visible";
-}
-
 const emptySubmissions: Submission[] = [];
 
 function getEmptySubmissions(): Submission[] {
@@ -100,26 +97,17 @@ function getEmptySubmissions(): Submission[] {
 export function useSubmissionsAutoRefresh(enabled: boolean): void {
   const getSnapshot = enabled ? getServerSnapshot : getEmptySubmissions;
   const submissions = useSyncExternalStore(subscribeSubmissions, getSnapshot, getSnapshot);
-  const [visible, setVisible] = useState(isDocumentVisible);
   useEffect(() => {
     if (!enabled) return;
     void refreshSubmissions();
-    const onVisibility = () => {
-      const now = isDocumentVisible();
-      setVisible(now);
-      if (now) void refreshSubmissions();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [enabled]);
-  const polling = enabled && shouldPollSubmissions(submissions, visible);
-  useEffect(() => {
-    if (!polling) return;
-    const timer = setInterval(() => {
-      if (isDocumentVisible()) void refreshSubmissions({ force: true });
-    }, SUBMISSIONS_POLL_MS);
-    return () => clearInterval(timer);
-  }, [polling]);
+  useRefreshOnReturn(
+    (reason) => void refreshSubmissions(reason === "poll" ? { force: true } : undefined),
+    {
+      enabled,
+      pollMs: submissions.some(isAiChecking) ? SUBMISSIONS_POLL_MS : null,
+    },
+  );
 }
 
 /** 画面 (レビュー・ダッシュボード) を開いたときに提出一覧を取り直す (#34)。 */

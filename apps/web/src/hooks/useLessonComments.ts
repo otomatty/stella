@@ -12,6 +12,7 @@ import type {
   VideoPlaybackState,
   VideoViewerHandle,
 } from "@/components/learner/VideoViewer";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { shouldOpenOrphanedComments } from "@/lib/lesson-comments";
 import {
   deleteLessonComment,
@@ -146,16 +147,14 @@ function useCommentPages(query: Query, enabled: boolean, include?: string) {
   }, [load]);
 
   const offset = current?.offset ?? 0;
-  useEffect(() => {
-    if (!enabled) return;
-    const refresh = () => {
-      if (document.visibilityState === "visible" && Date.now() - lastFetch.current >= 60_000) {
+  useRefreshOnReturn(
+    () => {
+      if (Date.now() - lastFetch.current >= 60_000) {
         void load(0, Math.max(1, Math.ceil(offset / COMMENT_PAGE_SIZE)));
       }
-    };
-    document.addEventListener("visibilitychange", refresh);
-    return () => document.removeEventListener("visibilitychange", refresh);
-  }, [enabled, load, offset]);
+    },
+    { enabled },
+  );
 
   const update = (patch: ListUpdate, countChange = 0, retryPage = true) => {
     const interrupted = pendingPage.current;

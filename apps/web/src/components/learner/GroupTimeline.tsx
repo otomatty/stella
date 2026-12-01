@@ -3,6 +3,7 @@ import type { GroupTimeline as Timeline, GroupTimelineEvent } from "@stella/shar
 import { Check, ChevronsRight, Flag, Play, Star } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { StageThumb } from "@/components/common/StageThumb";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -97,19 +98,17 @@ export function GroupTimeline({
 
   useEffect(() => {
     void loadTimeline();
-    const refresh = () => {
-      setNow(Date.now());
-      void loadTimeline(undefined, "refresh");
-    };
     const clock = window.setInterval(() => setNow(Date.now()), 30_000);
-    window.addEventListener("focus", refresh);
     return () => {
-      window.removeEventListener("focus", refresh);
       window.clearInterval(clock);
       request.current?.abort();
       request.current = null;
     };
   }, [loadTimeline]);
+  useRefreshOnReturn(() => {
+    setNow(Date.now());
+    void loadTimeline(undefined, "refresh");
+  });
 
   async function updateEvent(key: string, save: SaveEventUpdate) {
     mutations.current.pending += 1;

@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { mapStageToUi, type StageWithChildren, type UiStage } from "@stella/shared/cms/types";
 import { createLatestRequest } from "@/data/latest-request";
 import type { Stage } from "@/data/types";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { isBackendConfigured } from "@/lib/backend";
 import { getStageWithChildren, listStages } from "@/lib/cms-api";
 import { listEnrollmentsForUser } from "@/lib/enrollments-api";
@@ -23,9 +24,6 @@ function fixturesFor(): Stage[] {
 }
 
 type DataSource = "db" | "fixtures" | "error";
-
-/** 課題の合格数の取り直しの最短間隔 (focus と visibilitychange が続けて来ても 1 回にする)。 */
-const TASK_COUNTS_MIN_INTERVAL_MS = 10_000;
 
 interface UseStagesResult {
   stages: Stage[];
@@ -266,14 +264,10 @@ export function useEnrolledStages(userId: string | null, enabled = true): UseSta
    * 進捗 (`tasksPassed`) を新しくする。ステージの詳細は取り直さず、受講登録の 1 回だけで済ませる。
    * 取り直しのあいだに一覧の読み出しが始まったら、結果は捨てる (そちらが新しい数を持つ)。
    */
-  const lastCountsAt = useRef(0);
   const refreshTaskCounts = useCallback(async () => {
     if (!enabled || !userId || !isBackendConfigured()) return;
     const loadId = latestLoadId.current;
     if (loadId === null) return;
-    const now = Date.now();
-    if (now - lastCountsAt.current < TASK_COUNTS_MIN_INTERVAL_MS) return;
-    lastCountsAt.current = now;
     let rows: Awaited<ReturnType<typeof listEnrollmentsForUser>>;
     try {
       rows = await listEnrollmentsForUser(userId);
@@ -285,20 +279,9 @@ export function useEnrolledStages(userId: string | null, enabled = true): UseSta
     setStages((prev) => applyTaskCounts(prev, rows));
   }, [enabled, userId]);
 
-  useEffect(() => {
-    const onFocus = () => {
-      void refreshTaskCounts();
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") void refreshTaskCounts();
-    };
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [refreshTaskCounts]);
+  useRefreshOnReturn(() => void refreshTaskCounts(), {
+    enabled: enabled && Boolean(userId) && isBackendConfigured(),
+  });
 
   return { stages, loading, error, source, refetch: load };
 }

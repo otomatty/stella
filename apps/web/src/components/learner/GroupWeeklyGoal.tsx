@@ -1,13 +1,15 @@
 import type { LearnerGroupWeeklyGoal } from "@stella/shared/groups/types";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { formatGoalWeek, goalProgressPercent } from "@/lib/group-weekly-goal";
 import { getGroupWeeklyGoal } from "@/lib/groups-api";
 import { cn } from "@/lib/utils";
 
 export function GroupWeeklyGoal({ groupId }: { groupId: string }) {
   const [goal, setGoal] = useState<LearnerGroupWeeklyGoal | null>();
+  const refresh = useRef<() => void>(() => undefined);
 
   useEffect(() => {
     let request: AbortController | undefined;
@@ -25,13 +27,14 @@ export function GroupWeeklyGoal({ groupId }: { groupId: string }) {
         },
       );
     };
+    refresh.current = load;
     load();
-    window.addEventListener("focus", load);
     return () => {
-      window.removeEventListener("focus", load);
       request?.abort();
+      refresh.current = () => undefined;
     };
   }, [groupId]);
+  useRefreshOnReturn(() => refresh.current());
 
   if (goal === undefined) {
     return (

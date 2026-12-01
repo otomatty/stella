@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FirstSteps } from "@stella/shared/study/first-steps";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { apiFetch } from "@/lib/api-client";
 import { isBackendConfigured } from "@/lib/backend";
 
 /** 取得失敗・ユーザー切り替え時は隠す。VS Code から戻ったときにも取り直す。 */
 export function useFirstSteps(userId?: string, enabled = true): FirstSteps | null {
   const [loaded, setLoaded] = useState<{ userId?: string; data: FirstSteps } | null>(null);
+  const refresh = useRef<() => void>(() => undefined);
   useEffect(() => {
     if (!enabled || !isBackendConfigured()) return;
     let controller: AbortController | undefined;
@@ -24,12 +26,13 @@ export function useFirstSteps(userId?: string, enabled = true): FirstSteps | nul
           if (!current.signal.aborted) setLoaded(null);
         });
     };
+    refresh.current = load;
     load();
-    window.addEventListener("focus", load);
     return () => {
       controller?.abort();
-      window.removeEventListener("focus", load);
+      refresh.current = () => undefined;
     };
   }, [userId, enabled]);
+  useRefreshOnReturn(() => refresh.current(), { enabled: enabled && isBackendConfigured() });
   return enabled && loaded?.userId === userId ? (loaded?.data ?? null) : null;
 }

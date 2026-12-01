@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GuidedStagesResponse } from "@stella/shared/stage-grants/types";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { ApiClientError, apiFetch } from "@/lib/api-client";
 import { guidedStagesLoadResult } from "@/lib/guided-stages";
 import { isBackendConfigured } from "@/lib/backend";
@@ -34,15 +35,11 @@ export function useGuidedStages(userId: string | null) {
   }, [userId]);
   useEffect(() => {
     void refetch();
-    const refresh = () => {
-      void refetch();
-    };
-    window.addEventListener("focus", refresh);
     return () => {
       request.current?.abort();
-      window.removeEventListener("focus", refresh);
     };
   }, [refetch]);
+  useRefreshOnReturn(() => void refetch());
   const result = loaded && loaded.userId === userId ? loaded.result : { stages: [], error: null };
   return { ...result, refetch };
 }
