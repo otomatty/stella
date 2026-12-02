@@ -10,6 +10,7 @@ import { Link } from "@tanstack/react-router";
 import { SkillTree, type SkillTreeHandle } from "@/components/learner/tree/SkillTree";
 import { routeAccentOf } from "@/components/learner/tree/route-accents";
 import { Badge } from "@/components/ui/badge";
+import { StageIconProvider } from "@/components/common/StageIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SkeletonRows } from "@/components/ui/skeleton";
@@ -171,266 +172,273 @@ export function StageManagementPage({
   const showError = backendEnabled && error !== null && stages === null;
 
   return (
-    <div className="relative h-[calc(100dvh-var(--shell-header-height))] overflow-hidden">
-      <div className="absolute inset-0">
-        {!backendEnabled ? (
-          <div className="tree-board h-full w-full" />
-        ) : showSkeleton ? (
-          <div className="tree-board flex h-full w-full items-center justify-center px-6">
-            <SkeletonRows rows={4} className="w-full max-w-sm" />
-          </div>
-        ) : showError ? (
-          <BoardMessage>
-            <span className="text-destructive">{error}</span>
-            <Button type="button" size="sm" variant="ghost" onClick={() => void load()}>
-              再読み込み
-            </Button>
-          </BoardMessage>
-        ) : plan.board.length === 0 ? (
-          <BoardMessage>
-            {stages !== null && stages.length === 0
-              ? "まだステージがありません。"
-              : "ステージ一覧に載せられるステージがありません。"}
-          </BoardMessage>
-        ) : (
-          <SkillTree
-            nodes={plan.board}
-            currentUserId={currentUserId}
-            activeStageId={null}
-            initialFocusStageId={initialFocusStageId}
-            initialFit={isDesktop && initialFocusStageId === null}
-            showIslandChips={false}
-            islandCaption={(key) => {
-              const island = contents.islands.find((entry) => entry.key === key);
-              return island ? `表示: ${island.visibility}` : null;
-            }}
-            selectedIslandKey={selectedIslandKey}
-            onSelectIsland={selectIsland}
-            onResumeStage={noop}
-            onStartStage={noop}
-            onOpenStage={noop}
-            celebrate={false}
-            loadIcons={getStaffSkillMapIcons}
-            starTag={staffStarTag}
-            renderDetail={(node) => {
-              const stage = byId.get(node.id);
-              if (!stage) return null;
-              return <StarDetailCard stage={stage} onOpenAsLearner={onOpenAsLearner} />;
-            }}
-            handleRef={treeRef}
-            insetLeft={isDesktop && expanded ? CARD_INSET_PX : 0}
-            className="h-full w-full rounded-none border-0"
-          />
-        )}
-      </div>
+    <StageIconProvider userId={currentUserId} stages={plan.board} loadIcons={getStaffSkillMapIcons}>
+      <div className="relative h-[calc(100dvh-var(--shell-header-height))] overflow-hidden">
+        <div className="absolute inset-0">
+          {!backendEnabled ? (
+            <div className="tree-board h-full w-full" />
+          ) : showSkeleton ? (
+            <div className="tree-board flex h-full w-full items-center justify-center px-6">
+              <SkeletonRows rows={4} className="w-full max-w-sm" />
+            </div>
+          ) : showError ? (
+            <BoardMessage>
+              <span className="text-destructive">{error}</span>
+              <Button type="button" size="sm" variant="ghost" onClick={() => void load()}>
+                再読み込み
+              </Button>
+            </BoardMessage>
+          ) : plan.board.length === 0 ? (
+            <BoardMessage>
+              {stages !== null && stages.length === 0
+                ? "まだステージがありません。"
+                : "ステージ一覧に載せられるステージがありません。"}
+            </BoardMessage>
+          ) : (
+            <SkillTree
+              nodes={plan.board}
+              currentUserId={currentUserId}
+              activeStageId={null}
+              initialFocusStageId={initialFocusStageId}
+              initialFit={isDesktop && initialFocusStageId === null}
+              showIslandChips={false}
+              islandCaption={(key) => {
+                const island = contents.islands.find((entry) => entry.key === key);
+                return island ? `表示: ${island.visibility}` : null;
+              }}
+              selectedIslandKey={selectedIslandKey}
+              onSelectIsland={selectIsland}
+              onResumeStage={noop}
+              onStartStage={noop}
+              onOpenStage={noop}
+              celebrate={false}
+              starTag={staffStarTag}
+              renderDetail={(node) => {
+                const stage = byId.get(node.id);
+                if (!stage) return null;
+                return <StarDetailCard stage={stage} onOpenAsLearner={onOpenAsLearner} />;
+              }}
+              handleRef={treeRef}
+              insetLeft={isDesktop && expanded ? CARD_INSET_PX : 0}
+              className="h-full w-full rounded-none border-0"
+            />
+          )}
+        </div>
 
-      <aside
-        aria-label={title}
-        className={cn(
-          "absolute z-20 flex flex-col overflow-hidden rounded-2xl border border-border bg-card/95 shadow-xl backdrop-blur-md",
-          "bottom-3 left-3 right-[5.5rem]",
-          "sm:right-auto sm:w-[380px]",
-          "lg:bottom-auto lg:left-4 lg:top-4 lg:w-[360px]",
-          expanded ? "max-h-[70%] lg:max-h-[calc(100%-2rem)]" : "",
-        )}
-      >
-        {expanded ? (
-          <>
-            <header className="flex shrink-0 flex-col gap-2 px-4 pt-4">
-              <div className="flex items-start gap-2">
-                <div className="min-w-0 flex-1">
-                  <h1 className="text-[15px] font-semibold tracking-tight">{title}</h1>
-                  {backendEnabled && stages ? (
-                    <p className="mt-0.5 text-[12px] text-ink-3">
-                      {formatStageManagementCounts(counts)}
-                    </p>
-                  ) : null}
+        <aside
+          aria-label={title}
+          className={cn(
+            "absolute z-20 flex flex-col overflow-hidden rounded-2xl border border-border bg-card/95 shadow-xl backdrop-blur-md",
+            "bottom-3 left-3 right-[5.5rem]",
+            "sm:right-auto sm:w-[380px]",
+            "lg:bottom-auto lg:left-4 lg:top-4 lg:w-[360px]",
+            expanded ? "max-h-[70%] lg:max-h-[calc(100%-2rem)]" : "",
+          )}
+        >
+          {expanded ? (
+            <>
+              <header className="flex shrink-0 flex-col gap-2 px-4 pt-4">
+                <div className="flex items-start gap-2">
+                  <div className="min-w-0 flex-1">
+                    <h1 className="text-[15px] font-semibold tracking-tight">{title}</h1>
+                    {backendEnabled && stages ? (
+                      <p className="mt-0.5 text-[12px] text-ink-3">
+                        {formatStageManagementCounts(counts)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    className="-mr-1.5 -mt-1 shrink-0"
+                    aria-label="ステージの案内を畳む"
+                    aria-expanded
+                    onClick={() => setExpandedPref(false)}
+                  >
+                    <ChevronDown size={14} className="lg:hidden" />
+                    <ChevronUp size={14} className="hidden lg:block" />
+                  </Button>
                 </div>
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  className="-mr-1.5 -mt-1 shrink-0"
-                  aria-label="ステージの案内を畳む"
-                  aria-expanded
-                  onClick={() => setExpandedPref(false)}
-                >
-                  <ChevronDown size={14} className="lg:hidden" />
-                  <ChevronUp size={14} className="hidden lg:block" />
-                </Button>
-              </div>
-            </header>
+              </header>
 
-            <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
-              {!backendEnabled ? (
-                <p className="text-[12.5px] text-ink-3">デモモードではステージ管理を使えません</p>
-              ) : showSkeleton ? (
-                <SkeletonRows rows={3} />
-              ) : showError ? (
-                <p className="text-[12.5px] text-destructive">{error}</p>
-              ) : selectedIsland ? (
-                <StaffIslandDetail
-                  island={selectedIsland}
-                  onBack={() => setSelectedIslandKey(null)}
-                  onSelectIsland={selectIsland}
-                />
-              ) : (
-                <>
-                  {error ? <p className="text-[12px] text-destructive">{error}</p> : null}
-                  <div>
-                    <label htmlFor="staff-stage-search" className="text-[12px] text-ink-3">
-                      ステージを探す
-                    </label>
-                    <Input
-                      id="staff-stage-search"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                      placeholder="ステージ名・slug"
-                      autoComplete="off"
-                      className="mt-1 h-9"
-                    />
-                    {query.trim() !== "" ? (
-                      matches.length === 0 ? (
-                        <p className="mt-1 text-[12px] text-ink-4">該当するステージがありません</p>
-                      ) : (
-                        <ul className="mt-1 max-h-48 overflow-y-auto rounded-md border border-border">
-                          {matches.map((stage) => (
-                            <li key={stage.id}>
-                              <button
-                                type="button"
-                                className="w-full px-2.5 py-1.5 text-left hover:bg-sunken"
-                                onClick={() => selectStage(stage.id)}
-                              >
-                                <span className="block text-[12.5px] font-medium leading-snug">
-                                  {stage.title ?? stage.slug}
-                                </span>
-                                <span className="block text-[11px] text-ink-4">{stage.slug}</span>
-                              </button>
+              <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
+                {!backendEnabled ? (
+                  <p className="text-[12.5px] text-ink-3">デモモードではステージ管理を使えません</p>
+                ) : showSkeleton ? (
+                  <SkeletonRows rows={3} />
+                ) : showError ? (
+                  <p className="text-[12.5px] text-destructive">{error}</p>
+                ) : selectedIsland ? (
+                  <StaffIslandDetail
+                    island={selectedIsland}
+                    onBack={() => setSelectedIslandKey(null)}
+                    onSelectIsland={selectIsland}
+                  />
+                ) : (
+                  <>
+                    {error ? <p className="text-[12px] text-destructive">{error}</p> : null}
+                    <div>
+                      <label htmlFor="staff-stage-search" className="text-[12px] text-ink-3">
+                        ステージを探す
+                      </label>
+                      <Input
+                        id="staff-stage-search"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                        placeholder="ステージ名・slug"
+                        autoComplete="off"
+                        className="mt-1 h-9"
+                      />
+                      {query.trim() !== "" ? (
+                        matches.length === 0 ? (
+                          <p className="mt-1 text-[12px] text-ink-4">
+                            該当するステージがありません
+                          </p>
+                        ) : (
+                          <ul className="mt-1 max-h-48 overflow-y-auto rounded-md border border-border">
+                            {matches.map((stage) => (
+                              <li key={stage.id}>
+                                <button
+                                  type="button"
+                                  className="w-full px-2.5 py-1.5 text-left hover:bg-sunken"
+                                  onClick={() => selectStage(stage.id)}
+                                >
+                                  <span className="block text-[12.5px] font-medium leading-snug">
+                                    {stage.title ?? stage.slug}
+                                  </span>
+                                  <span className="block text-[11px] text-ink-4">{stage.slug}</span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )
+                      ) : null}
+                    </div>
+
+                    {query.trim() === "" ? (
+                      <nav aria-label="ステージ一覧の目次">
+                        <h2 className="text-[12px] font-semibold">ステージ一覧の目次</h2>
+                        <p className="text-[11px] text-ink-4">押すとその場所へ寄ります</p>
+                        <h3 className="mb-1 mt-3 text-[11px] text-ink-3">本土 · Basic</h3>
+                        <ContentsRow
+                          label="開発スキル（本土）"
+                          count={contents.mainland.count}
+                          selected={selectedRegion === contents.mainland.title}
+                          onClick={() => focusRegion(contents.mainland.title)}
+                        />
+                        {contents.mainland.routes.map((route) => (
+                          <ContentsRow
+                            key={route.key}
+                            label={route.key}
+                            count={route.count}
+                            routeKey={route.key}
+                            indent
+                            selected={selectedRegion === route.key}
+                            onClick={() => focusRegion(route.key)}
+                          />
+                        ))}
+                        <h3 className="mb-1 mt-3 text-[11px] text-ink-3">資格・案件など · Extra</h3>
+                        {contents.islands.map((island) => (
+                          <ContentsRow
+                            key={island.key}
+                            label={island.key}
+                            routeKey={island.key}
+                            count={island.count}
+                            caption={`表示: ${island.visibility}`}
+                            selected={selectedIslandKey === island.key}
+                            onClick={() => selectIsland(island.key)}
+                          />
+                        ))}
+                      </nav>
+                    ) : null}
+
+                    {query.trim() === "" && plan.offBoard.length > 0 ? (
+                      <section aria-label="ステージ一覧に載らないステージ">
+                        <h2 className="text-[12px] font-semibold text-ink-2">
+                          ステージ一覧に載らないステージ
+                          <span className="ml-1 font-normal text-ink-4">
+                            {plan.offBoard.length}
+                          </span>
+                        </h2>
+                        <ul className="mt-2 flex flex-col gap-2">
+                          {plan.offBoard.map((stage) => (
+                            <li
+                              key={stage.id}
+                              id={`staff-stage-${stage.id}`}
+                              className="rounded-lg border border-border px-3 py-2"
+                            >
+                              <div className="text-[13px] font-medium leading-snug">
+                                {stage.title ?? stage.slug}
+                              </div>
+                              <div className="text-[11px] text-ink-4">{stage.slug}</div>
+                              <div className="mt-1.5 flex flex-wrap gap-1">
+                                {stage.status !== "published" ? (
+                                  <Badge variant={statusBadgeVariant(stage.status)}>
+                                    {stageStatusLabel(stage.status)}
+                                  </Badge>
+                                ) : null}
+                                <Badge
+                                  variant={stage.audience === "granted" ? "accent" : "default"}
+                                >
+                                  {stageAudienceLabel(stage.audience)}
+                                </Badge>
+                              </div>
+                              <p className="mt-1 text-[11px] text-ink-3">{offBoardNote(stage)}</p>
+                              <StageContentStats content={stage.content} />
+                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                <Button asChild variant="primary" size="sm">
+                                  <Link to="/stages/$stageId" params={{ stageId: stage.id }}>
+                                    ステージ詳細を開く
+                                  </Link>
+                                </Button>
+                                {stage.status === "published" ? (
+                                  <StaffEnrollButton
+                                    stageId={stage.id}
+                                    onOpenAsLearner={onOpenAsLearner}
+                                  />
+                                ) : null}
+                              </div>
                             </li>
                           ))}
                         </ul>
-                      )
+                      </section>
                     ) : null}
-                  </div>
-
-                  {query.trim() === "" ? (
-                    <nav aria-label="ステージ一覧の目次">
-                      <h2 className="text-[12px] font-semibold">ステージ一覧の目次</h2>
-                      <p className="text-[11px] text-ink-4">押すとその場所へ寄ります</p>
-                      <h3 className="mb-1 mt-3 text-[11px] text-ink-3">本土 · Basic</h3>
-                      <ContentsRow
-                        label="開発スキル（本土）"
-                        count={contents.mainland.count}
-                        selected={selectedRegion === contents.mainland.title}
-                        onClick={() => focusRegion(contents.mainland.title)}
-                      />
-                      {contents.mainland.routes.map((route) => (
-                        <ContentsRow
-                          key={route.key}
-                          label={route.key}
-                          count={route.count}
-                          routeKey={route.key}
-                          indent
-                          selected={selectedRegion === route.key}
-                          onClick={() => focusRegion(route.key)}
-                        />
-                      ))}
-                      <h3 className="mb-1 mt-3 text-[11px] text-ink-3">資格・案件など · Extra</h3>
-                      {contents.islands.map((island) => (
-                        <ContentsRow
-                          key={island.key}
-                          label={island.key}
-                          routeKey={island.key}
-                          count={island.count}
-                          caption={`表示: ${island.visibility}`}
-                          selected={selectedIslandKey === island.key}
-                          onClick={() => selectIsland(island.key)}
-                        />
-                      ))}
-                    </nav>
-                  ) : null}
-
-                  {query.trim() === "" && plan.offBoard.length > 0 ? (
-                    <section aria-label="ステージ一覧に載らないステージ">
-                      <h2 className="text-[12px] font-semibold text-ink-2">
-                        ステージ一覧に載らないステージ
-                        <span className="ml-1 font-normal text-ink-4">{plan.offBoard.length}</span>
-                      </h2>
-                      <ul className="mt-2 flex flex-col gap-2">
-                        {plan.offBoard.map((stage) => (
-                          <li
-                            key={stage.id}
-                            id={`staff-stage-${stage.id}`}
-                            className="rounded-lg border border-border px-3 py-2"
-                          >
-                            <div className="text-[13px] font-medium leading-snug">
-                              {stage.title ?? stage.slug}
-                            </div>
-                            <div className="text-[11px] text-ink-4">{stage.slug}</div>
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                              {stage.status !== "published" ? (
-                                <Badge variant={statusBadgeVariant(stage.status)}>
-                                  {stageStatusLabel(stage.status)}
-                                </Badge>
-                              ) : null}
-                              <Badge variant={stage.audience === "granted" ? "accent" : "default"}>
-                                {stageAudienceLabel(stage.audience)}
-                              </Badge>
-                            </div>
-                            <p className="mt-1 text-[11px] text-ink-3">{offBoardNote(stage)}</p>
-                            <StageContentStats content={stage.content} />
-                            <div className="mt-2 flex flex-wrap gap-1.5">
-                              <Button asChild variant="primary" size="sm">
-                                <Link to="/stages/$stageId" params={{ stageId: stage.id }}>
-                                  ステージ詳細を開く
-                                </Link>
-                              </Button>
-                              {stage.status === "published" ? (
-                                <StaffEnrollButton
-                                  stageId={stage.id}
-                                  onOpenAsLearner={onOpenAsLearner}
-                                />
-                              ) : null}
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ) : null}
-                </>
-              )}
+                  </>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="flex items-center gap-2 px-3 py-2">
+              <button
+                type="button"
+                className="min-w-0 flex-1 text-left"
+                aria-expanded={false}
+                onClick={() => setExpandedPref(true)}
+              >
+                <span className="block truncate text-[13px] font-semibold">{title}</span>
+                {backendEnabled && stages ? (
+                  <span className="block truncate text-[11px] text-ink-3">
+                    {formatStageManagementCounts(counts)}
+                  </span>
+                ) : null}
+              </button>
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                className="shrink-0"
+                aria-label="ステージの案内を開く"
+                onClick={() => setExpandedPref(true)}
+              >
+                <ChevronUp size={14} className="lg:hidden" />
+                <ChevronDown size={14} className="hidden lg:block" />
+              </Button>
             </div>
-          </>
-        ) : (
-          <div className="flex items-center gap-2 px-3 py-2">
-            <button
-              type="button"
-              className="min-w-0 flex-1 text-left"
-              aria-expanded={false}
-              onClick={() => setExpandedPref(true)}
-            >
-              <span className="block truncate text-[13px] font-semibold">{title}</span>
-              {backendEnabled && stages ? (
-                <span className="block truncate text-[11px] text-ink-3">
-                  {formatStageManagementCounts(counts)}
-                </span>
-              ) : null}
-            </button>
-            <Button
-              type="button"
-              size="icon-sm"
-              variant="ghost"
-              className="shrink-0"
-              aria-label="ステージの案内を開く"
-              onClick={() => setExpandedPref(true)}
-            >
-              <ChevronUp size={14} className="lg:hidden" />
-              <ChevronDown size={14} className="hidden lg:block" />
-            </Button>
-          </div>
-        )}
-      </aside>
-    </div>
+          )}
+        </aside>
+      </div>
+    </StageIconProvider>
   );
 }
 

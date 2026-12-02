@@ -1,18 +1,17 @@
 import { useMemo, type CSSProperties } from "react";
 
+import { StageIcon, useStageIconUrl } from "@/components/common/StageIcon";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
 import { Check, Lock, Play, Sparkles, Star } from "@/lib/icons";
-import { getSkillMapIcons, type SkillMapStageNode } from "@/lib/skill-map-api";
+import type { SkillMapStageNode } from "@/lib/skill-map-api";
 import { cn } from "@/lib/utils";
 
 import { buildLanes } from "./lanes";
 import { nextUnlockIds } from "./next-unlock";
 import { routeAccentOf, routeSolidOf, routeStyleOf } from "./route-accents";
 import type { ActiveStarInfo } from "./SkillTree";
-import { iconFetchKey } from "./icon-fetch-key";
 import { describeStar } from "./star-detail";
-import { useStageIconUrls } from "./use-stage-icon-urls";
 
 /** カードはどれも同じ大きさにそろえる (中身の量で高さを変えない)。 */
 const CARD_SIZE_CLASS = "h-48 w-48 shrink-0 snap-start rounded-xl border-2 p-3";
@@ -25,10 +24,6 @@ interface SkillLanesProps {
   activeInfo: ActiveStarInfo | null;
   /** 受講中・完了のステージの進み具合 (%)。受講していないステージは載らない。 */
   stageProgress: ReadonlyMap<string, number>;
-  /** ステージアイコンを取り直す合図に使う。 */
-  currentUserId: string | null;
-  /** アイコンの取り方。既定は受講者向けの `getSkillMapIcons`。 */
-  loadIcons?: (signal: AbortSignal) => Promise<Record<string, string>>;
   insetLeft: number;
   /** カードを押したときに開くステージ詳細 (レッスンの一覧。始める前なら開始の画面)。 */
   onOpenStage: (stageId: string) => void;
@@ -41,14 +36,11 @@ export function SkillLanes({
   revealDev,
   activeInfo,
   stageProgress,
-  currentUserId,
-  loadIcons = getSkillMapIcons,
   insetLeft,
   onOpenStage,
   className,
 }: SkillLanesProps) {
   const mobile = useIsMobileViewport();
-  const iconUrls = useStageIconUrls(iconFetchKey(currentUserId, nodes), loadIcons);
   const lanes = useMemo(() => buildLanes(nodes, revealDev), [nodes, revealDev]);
   const nextIds = useMemo(() => nextUnlockIds(nodes, activeStageId), [nodes, activeStageId]);
 
@@ -128,8 +120,6 @@ export function SkillLanes({
                         : active && activeInfo
                           ? activeInfo.progress
                           : stageProgress.get(node.id);
-                  const iconUrl = full && node.has_icon ? (iconUrls.get(node.id) ?? null) : null;
-                  const Glyph = cleared ? Star : active ? Play : locked ? Lock : Sparkles;
                   return (
                     <article
                       key={node.id}
@@ -144,52 +134,7 @@ export function SkillLanes({
                       style={routeStyleOf(accent, routeSolidOf(lane.key))}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "tree-star relative grid h-8 w-8 shrink-0 place-items-center rounded-full border",
-                            !full
-                              ? "tree-star-fog"
-                              : cleared
-                                ? "tree-star-cleared"
-                                : active
-                                  ? "tree-star-active"
-                                  : node.state === "unlocked"
-                                    ? "tree-star-open"
-                                    : "tree-star-locked",
-                          )}
-                        >
-                          {iconUrl ? (
-                            <span
-                              className="tree-star-icon"
-                              style={
-                                {
-                                  width: 16,
-                                  height: 16,
-                                  "--star-icon": `url("${iconUrl}")`,
-                                } as CSSProperties
-                              }
-                            />
-                          ) : (
-                            <Glyph size={14} />
-                          )}
-                          {/* ツリーの星と同じく、完了とロックは右下の印でも示す。 */}
-                          {full && (cleared || (locked && iconUrl)) ? (
-                            <span
-                              className={cn(
-                                "tree-state-badge",
-                                locked && "tree-state-badge-locked",
-                              )}
-                              style={{ width: 16, height: 16 }}
-                            >
-                              {cleared ? (
-                                <Check size={10} strokeWidth={3} />
-                              ) : (
-                                <Lock size={10} strokeWidth={2.5} />
-                              )}
-                            </span>
-                          ) : null}
-                        </span>
+                        <LaneStar node={node} active={active} />
                         <span className="text-[11px] font-medium text-ink-2">
                           {active ? "いまここ" : detail.stateText}
                         </span>
@@ -281,5 +226,41 @@ export function SkillLanes({
         })}
       </div>
     </div>
+  );
+}
+
+/** カードの星。アイコン (共通の StageIcon) と、完了・ロックの印。ツリーの星と同じ見た目。 */
+function LaneStar({ node, active }: { node: SkillMapStageNode; active: boolean }) {
+  const full = node.visibility === "full";
+  const cleared = node.state === "cleared";
+  const locked = node.state === "locked";
+  const hasIcon = useStageIconUrl(node) !== null;
+  const Glyph = cleared ? Star : active ? Play : locked ? Lock : Sparkles;
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "tree-star relative grid h-8 w-8 shrink-0 place-items-center rounded-full border",
+        !full
+          ? "tree-star-fog"
+          : cleared
+            ? "tree-star-cleared"
+            : active
+              ? "tree-star-active"
+              : node.state === "unlocked"
+                ? "tree-star-open"
+                : "tree-star-locked",
+      )}
+    >
+      <StageIcon stage={node} size={16} fallback={<Glyph size={14} />} />
+      {full && (cleared || (locked && hasIcon)) ? (
+        <span
+          className={cn("tree-state-badge", locked && "tree-state-badge-locked")}
+          style={{ width: 16, height: 16 }}
+        >
+          {cleared ? <Check size={10} strokeWidth={3} /> : <Lock size={10} strokeWidth={2.5} />}
+        </span>
+      ) : null}
+    </span>
   );
 }

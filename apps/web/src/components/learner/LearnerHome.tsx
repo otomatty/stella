@@ -53,6 +53,7 @@ import {
   type SkillTreeHandle,
 } from "@/components/learner/tree/SkillTree";
 import { SkillLanes } from "@/components/learner/tree/SkillLanes";
+import { StageIconProvider } from "@/components/common/StageIcon";
 import { startDestination } from "@/components/learner/tree/start-destination";
 import { isDevModeEnabled, revealsDevMap, subscribeDevMode } from "@/lib/dev-mode";
 import {
@@ -609,217 +610,219 @@ export const LearnerHome = ({
   }, [isDesktop, showViewToggle]);
 
   return (
-    <div className="relative h-[calc(100dvh-var(--shell-header-height))] overflow-hidden [container-type:size]">
-      <div ref={boardRef} className="tree-board absolute inset-0">
-        {!backendEnabled ? (
-          <BoardMessage>
-            ステージ一覧は実データ（API）に接続しているときだけ表示します。
-          </BoardMessage>
-        ) : loadingMap || (skillMap.loading && nodes.length === 0) ? (
-          <BoardMessage>
-            <span role="status" aria-live="polite">
-              ステージ一覧を読み込んでいます…
-            </span>
-          </BoardMessage>
-        ) : skillMap.error && nodes.length === 0 ? (
-          <BoardMessage>
-            <span className="text-danger">{skillMap.error}</span>
-            <Button size="sm" variant="ghost" onClick={() => void skillMap.refetch()}>
-              再読み込み
-            </Button>
-          </BoardMessage>
-        ) : homeView === "tree" ? (
-          <SkillTree
-            overview
-            nodes={nodes}
-            selectedIslandKey={visibleCourseKey}
-            onSelectIsland={setCourseKey}
-            showSelectedIslandPrerequisite={false}
-            currentUserId={currentUserId}
-            activeStageId={serverActiveStageId}
-            onResumeStage={resumeStage}
-            onStartStage={startStage}
-            onOpenStage={openStage}
-            revealDev={revealDev}
-            // ガイドが名指しする星には上の effect で寄せる。
-            initialFocusStageId={initialGuideStageId ? null : serverActiveStageId}
-            activeInfo={activeInfo}
-            handleRef={treeRef}
-            // PC でカードの陰は「見えている範囲」から外す。
-            insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
-            chipsTop={isDesktop ? undefined : chipsTop}
-            // 全面なので角丸と枠は要らない。
-            className="h-full w-full rounded-none border-0"
-          />
-        ) : null}
-      </div>
-
-      <CoursePanel
-        courseKey={visibleCourseKey}
-        nodes={nodes}
-        activeStageId={serverActiveStageId}
-        isDesktop={isDesktop}
-        onClose={closeCourse}
-        onResumeStage={resumeStage}
-        onStartStage={startStage}
-        onOpenStage={openStage}
-        openTask={activeInfo?.openTask}
-      />
-
-      <div className="pointer-events-none absolute inset-x-0 inset-y-3 z-20 grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_fit-content(45cqh)] gap-2 lg:inset-4 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-3">
-        <div ref={topControlsRef} className="z-10 flex flex-col items-start gap-2">
-          <section
-            aria-label="あなたの状況"
-            className={cn(
-              FLOATING_CARD_CLASS,
-              "ml-3 flex w-[calc(100%-4.25rem)] shrink-0 flex-col gap-2 px-3 py-2 sm:w-[380px] lg:ml-0 lg:w-full lg:gap-3 lg:p-4",
-            )}
-          >
-            <h1 className="text-[15px] font-semibold tracking-tight max-sm:truncate sm:break-words">
-              おかえりなさい、{studentName}さん
-            </h1>
-            {backendEnabled ? (
-              <HomeHud
-                profile={skillMap.profile}
-                focusBonus={skillMap.map?.focus_bonus ?? null}
-                cleared={
-                  skillMap.map
-                    ? {
-                        count: skillMap.map.cleared_count,
-                        // 分母は配信対象の総数 (視界が広がるたびに増えないように)。
-                        total: skillMap.map.stage_count ?? nodes.length,
-                      }
-                    : null
-                }
-                loading={skillMap.loading}
-                points={points}
-                hasStageOffers={hasStageOffers}
-              />
-            ) : null}
-          </section>
-
-          {showViewToggle ? (
-            <HomeViewToggle
-              value={homeView}
-              onChange={(view) => {
-                setPendingFocusId(null);
-                if (view === "lanes") closeCourse();
-                setHomeView(view);
-              }}
-              className="pointer-events-auto ml-3 lg:absolute lg:left-[376px] lg:top-0 lg:ml-0"
+    // ステージアイコンはツリーとカードで共用する (表示を切り替えても取り直さない)。
+    <StageIconProvider userId={currentUserId} stages={nodes}>
+      <div className="relative h-[calc(100dvh-var(--shell-header-height))] overflow-hidden [container-type:size]">
+        <div ref={boardRef} className="tree-board absolute inset-0">
+          {!backendEnabled ? (
+            <BoardMessage>
+              ステージ一覧は実データ（API）に接続しているときだけ表示します。
+            </BoardMessage>
+          ) : loadingMap || (skillMap.loading && nodes.length === 0) ? (
+            <BoardMessage>
+              <span role="status" aria-live="polite">
+                ステージ一覧を読み込んでいます…
+              </span>
+            </BoardMessage>
+          ) : skillMap.error && nodes.length === 0 ? (
+            <BoardMessage>
+              <span className="text-danger">{skillMap.error}</span>
+              <Button size="sm" variant="ghost" onClick={() => void skillMap.refetch()}>
+                再読み込み
+              </Button>
+            </BoardMessage>
+          ) : homeView === "tree" ? (
+            <SkillTree
+              overview
+              nodes={nodes}
+              selectedIslandKey={visibleCourseKey}
+              onSelectIsland={setCourseKey}
+              showSelectedIslandPrerequisite={false}
+              currentUserId={currentUserId}
+              activeStageId={serverActiveStageId}
+              onResumeStage={resumeStage}
+              onStartStage={startStage}
+              onOpenStage={openStage}
+              revealDev={revealDev}
+              // ガイドが名指しする星には上の effect で寄せる。
+              initialFocusStageId={initialGuideStageId ? null : serverActiveStageId}
+              activeInfo={activeInfo}
+              handleRef={treeRef}
+              // PC でカードの陰は「見えている範囲」から外す。
+              insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
+              chipsTop={isDesktop ? undefined : chipsTop}
+              // 全面なので角丸と枠は要らない。
+              className="h-full w-full rounded-none border-0"
             />
           ) : null}
         </div>
 
-        {/* スマホ・タブレットのカード表示は上下のカードの間でスクロールする。 */}
-        {showViewToggle && homeView === "lanes" ? (
-          <SkillLanes
-            nodes={nodes}
-            activeStageId={serverActiveStageId}
-            revealDev={revealDev}
-            activeInfo={activeInfo}
-            stageProgress={stageProgress}
-            currentUserId={currentUserId}
-            insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
-            onOpenStage={openStage}
-            className="pointer-events-auto row-start-2 h-full w-full max-lg:pb-2 max-lg:pt-1 lg:absolute lg:-inset-4 lg:row-auto lg:h-auto lg:w-auto"
-          />
-        ) : null}
+        <CoursePanel
+          courseKey={visibleCourseKey}
+          nodes={nodes}
+          activeStageId={serverActiveStageId}
+          isDesktop={isDesktop}
+          onClose={closeCourse}
+          onResumeStage={resumeStage}
+          onStartStage={startStage}
+          onOpenStage={openStage}
+          openTask={activeInfo?.openTask}
+        />
 
-        <aside
-          aria-label="次にやること"
-          className={cn(
-            FLOATING_CARD_CLASS,
-            "z-10 row-start-3 ml-3 flex max-h-full min-h-0 w-[calc(100%-6.25rem)] flex-col self-start overflow-hidden sm:w-[380px] lg:col-start-1 lg:row-start-2 lg:ml-0 lg:w-full",
-          )}
-        >
-          <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain p-4">
-            {errors.map((message) => (
-              <p key={message} className="text-[12px] text-destructive">
-                {message}
-              </p>
-            ))}
-
-            {focusLost ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-warning-soft px-3 py-2">
-                <span className="text-[11.5px] text-ink-2">
-                  進行中のステージが見つかりません。別のステージを選び直してください。
-                </span>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() =>
-                    void skillMap
-                      .setActiveStage(null)
-                      .catch((err: unknown) =>
-                        toast.error(
-                          err instanceof Error ? err.message : "ステージの切り替えに失敗しました",
-                        ),
-                      )
+        <div className="pointer-events-none absolute inset-x-0 inset-y-3 z-20 grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_fit-content(45cqh)] gap-2 lg:inset-4 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-3">
+          <div ref={topControlsRef} className="z-10 flex flex-col items-start gap-2">
+            <section
+              aria-label="あなたの状況"
+              className={cn(
+                FLOATING_CARD_CLASS,
+                "ml-3 flex w-[calc(100%-4.25rem)] shrink-0 flex-col gap-2 px-3 py-2 sm:w-[380px] lg:ml-0 lg:w-full lg:gap-3 lg:p-4",
+              )}
+            >
+              <h1 className="text-[15px] font-semibold tracking-tight max-sm:truncate sm:break-words">
+                おかえりなさい、{studentName}さん
+              </h1>
+              {backendEnabled ? (
+                <HomeHud
+                  profile={skillMap.profile}
+                  focusBonus={skillMap.map?.focus_bonus ?? null}
+                  cleared={
+                    skillMap.map
+                      ? {
+                          count: skillMap.map.cleared_count,
+                          // 分母は配信対象の総数 (視界が広がるたびに増えないように)。
+                          total: skillMap.map.stage_count ?? nodes.length,
+                        }
+                      : null
                   }
-                >
-                  フォーカスを外す
-                </Button>
-              </div>
-            ) : null}
+                  loading={skillMap.loading}
+                  points={points}
+                  hasStageOffers={hasStageOffers}
+                />
+              ) : null}
+            </section>
 
-            <UnlockNotice
-              openStageIds={openStageIds}
-              titleOf={(id) => nodeById.get(id)?.title ?? stageById(id)?.title}
-              ready={Boolean(skillMap.map)}
-              // 自分で切り替えた現在地は「新しく開いた星」ではない。
-              activeStageId={serverActiveStageId}
-              discoveries={discoveries}
-              // 記憶は利用者ごと (共有端末で前の人の「見た」を引き継がない)。
-              userId={currentUserId}
-            />
-
-            <NextStepCard guide={guide} loading={loadingMap} {...stepContext} />
-
-            <LaterSteps steps={later} {...stepContext} />
-
-            {discoveries.length > 0 ? (
-              <GuideSection title="発見教材" meta={`${discoveries.length} 件`}>
-                <ul className="flex flex-col gap-1.5">
-                  {discoveries.map((d) => (
-                    <li key={d.id}>
-                      <button
-                        type="button"
-                        onClick={() => setOpenDiscoveryId(d.id)}
-                        title={d.description}
-                        className="flex w-full items-start gap-2 rounded-lg border border-brand/40 bg-brand-soft px-3 py-2 text-left hover:border-brand"
-                      >
-                        <Sparkles size={12} className="mt-0.5 shrink-0 text-brand" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[12.5px] font-medium leading-snug">
-                            {d.title}
-                          </span>
-                          <span className="mt-0.5 block text-[10.5px] text-ink-3">
-                            {nodeById.get(d.stage_id)?.title ?? "ステージ"} の脇で発見 ·{" "}
-                            {d.question_count} 問{d.passed ? " · 合格済み" : ""}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </GuideSection>
+            {showViewToggle ? (
+              <HomeViewToggle
+                value={homeView}
+                onChange={(view) => {
+                  setPendingFocusId(null);
+                  if (view === "lanes") closeCourse();
+                  setHomeView(view);
+                }}
+                className="pointer-events-auto ml-3 lg:absolute lg:left-[376px] lg:top-0 lg:ml-0"
+              />
             ) : null}
           </div>
-        </aside>
-      </div>
 
-      {/* 発見教材の受験。閉じたらマップを引き直して合格の印と XP を更新する。 */}
-      <DiscoveryDialog
-        discoveryId={openDiscoveryId}
-        discoveryTitle={openDiscoveryTitle}
-        onClose={() => {
-          setOpenDiscoveryId(null);
-          void skillMap.refetch();
-        }}
-        onFinished={() => undefined}
-      />
-    </div>
+          {/* スマホ・タブレットのカード表示は上下のカードの間でスクロールする。 */}
+          {showViewToggle && homeView === "lanes" ? (
+            <SkillLanes
+              nodes={nodes}
+              activeStageId={serverActiveStageId}
+              revealDev={revealDev}
+              activeInfo={activeInfo}
+              stageProgress={stageProgress}
+              insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
+              onOpenStage={openStage}
+              className="pointer-events-auto row-start-2 h-full w-full max-lg:pb-2 max-lg:pt-1 lg:absolute lg:-inset-4 lg:row-auto lg:h-auto lg:w-auto"
+            />
+          ) : null}
+
+          <aside
+            aria-label="次にやること"
+            className={cn(
+              FLOATING_CARD_CLASS,
+              "z-10 row-start-3 ml-3 flex max-h-full min-h-0 w-[calc(100%-6.25rem)] flex-col self-start overflow-hidden sm:w-[380px] lg:col-start-1 lg:row-start-2 lg:ml-0 lg:w-full",
+            )}
+          >
+            <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain p-4">
+              {errors.map((message) => (
+                <p key={message} className="text-[12px] text-destructive">
+                  {message}
+                </p>
+              ))}
+
+              {focusLost ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-warning-soft px-3 py-2">
+                  <span className="text-[11.5px] text-ink-2">
+                    進行中のステージが見つかりません。別のステージを選び直してください。
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() =>
+                      void skillMap
+                        .setActiveStage(null)
+                        .catch((err: unknown) =>
+                          toast.error(
+                            err instanceof Error ? err.message : "ステージの切り替えに失敗しました",
+                          ),
+                        )
+                    }
+                  >
+                    フォーカスを外す
+                  </Button>
+                </div>
+              ) : null}
+
+              <UnlockNotice
+                openStageIds={openStageIds}
+                titleOf={(id) => nodeById.get(id)?.title ?? stageById(id)?.title}
+                ready={Boolean(skillMap.map)}
+                // 自分で切り替えた現在地は「新しく開いた星」ではない。
+                activeStageId={serverActiveStageId}
+                discoveries={discoveries}
+                // 記憶は利用者ごと (共有端末で前の人の「見た」を引き継がない)。
+                userId={currentUserId}
+              />
+
+              <NextStepCard guide={guide} loading={loadingMap} {...stepContext} />
+
+              <LaterSteps steps={later} {...stepContext} />
+
+              {discoveries.length > 0 ? (
+                <GuideSection title="発見教材" meta={`${discoveries.length} 件`}>
+                  <ul className="flex flex-col gap-1.5">
+                    {discoveries.map((d) => (
+                      <li key={d.id}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenDiscoveryId(d.id)}
+                          title={d.description}
+                          className="flex w-full items-start gap-2 rounded-lg border border-brand/40 bg-brand-soft px-3 py-2 text-left hover:border-brand"
+                        >
+                          <Sparkles size={12} className="mt-0.5 shrink-0 text-brand" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[12.5px] font-medium leading-snug">
+                              {d.title}
+                            </span>
+                            <span className="mt-0.5 block text-[10.5px] text-ink-3">
+                              {nodeById.get(d.stage_id)?.title ?? "ステージ"} の脇で発見 ·{" "}
+                              {d.question_count} 問{d.passed ? " · 合格済み" : ""}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </GuideSection>
+              ) : null}
+            </div>
+          </aside>
+        </div>
+
+        {/* 発見教材の受験。閉じたらマップを引き直して合格の印と XP を更新する。 */}
+        <DiscoveryDialog
+          discoveryId={openDiscoveryId}
+          discoveryTitle={openDiscoveryTitle}
+          onClose={() => {
+            setOpenDiscoveryId(null);
+            void skillMap.refetch();
+          }}
+          onFinished={() => undefined}
+        />
+      </div>
+    </StageIconProvider>
   );
 };
 
