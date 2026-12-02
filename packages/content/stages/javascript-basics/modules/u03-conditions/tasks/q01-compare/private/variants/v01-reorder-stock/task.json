@@ -16,20 +16,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/supplies.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "include-minimum",
-        "criterion": "消費した数が 20 個ちょうどの場合を含め、20 個以上なら true を返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -53,5 +43,11 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "v01-01-reorder-stock",
+      "title": "備品を補充するか"
+    }
+  ]
 }

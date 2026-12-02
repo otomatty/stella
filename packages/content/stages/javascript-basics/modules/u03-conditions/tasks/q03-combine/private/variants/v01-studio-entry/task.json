@@ -20,25 +20,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/studio.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "closed-studio",
-        "criterion": "録音室が閉室中なら他の条件を判定する前に false を返す。",
-        "required": true
-      },
-      {
-        "id": "require-reservation-and-time",
-        "criterion": "閉室中でなければ、予約済みで利用時間が 45 分以内のときだけ true を返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -67,5 +52,11 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "v01-01-studio-entry",
+      "title": "録音室に入室できるか"
+    }
+  ]
 }

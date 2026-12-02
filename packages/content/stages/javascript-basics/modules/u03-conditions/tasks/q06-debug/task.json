@@ -19,30 +19,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/pickup.js"
+      "src/*.js"
     ],
     "explanation": false,
-    "debuggingRecord": true
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "include-threshold",
-        "criterion": "クーポンの 100 円引きを購入額が 1,000 円以上のときだけ適用する。",
-        "required": true
-      },
-      {
-        "id": "require-both",
-        "criterion": "支払い済みで受け取り準備ができているときだけ注文を渡せる。",
-        "required": true
-      },
-      {
-        "id": "distinguish-zero",
-        "criterion": "数値の 0 だけを既定のロッカーとして扱い、文字列の \"0\" と区別する。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
+    "debuggingRecord": false
   },
   "support": {
     "hintLevels": 2,
@@ -68,5 +48,31 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q06-01-coupon-price",
+      "title": "クーポンが適用される境界を直す",
+      "after": "3-2-2",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q06-02-collect-order",
+      "title": "注文を渡せる条件を直す",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    },
+    {
+      "id": "q06-03-default-locker",
+      "title": "既定のロッカーを判定する比較を直す",
+      "after": "3-2-2",
+      "refs": [
+        "3-1-1"
+      ]
+    }
+  ]
 }

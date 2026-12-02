@@ -17,20 +17,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/support-queue.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "separate-ranges",
-        "criterion": "未対応件数が 15 件以上なら urgent、5 件以上 15 件未満なら soon、4 件以下なら normal を返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -54,5 +44,11 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "v01-01-support-queue",
+      "title": "サポート依頼の優先度を分ける"
+    }
+  ]
 }

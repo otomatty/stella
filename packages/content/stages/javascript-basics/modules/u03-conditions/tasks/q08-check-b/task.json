@@ -20,25 +20,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/parking.js"
+      "src/*.js"
     ],
-    "explanation": true,
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "lost-ticket",
-        "criterion": "駐車券を紛失した場合は駐車時間・利用印にかかわらず \"lost-ticket\" を返す。",
-        "required": true
-      },
-      {
-        "id": "time-categories",
-        "criterion": "駐車券があれば、利用印があり 30 分以内なら \"free\"、180 分以上なら \"daily\"、残りは \"standard\" を返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -66,5 +51,12 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q08-01-parking-rate",
+      "title": "確認B 駐車場の料金区分",
+      "after": "3-2-2"
+    }
+  ]
 }

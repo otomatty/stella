@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "javascript-basics/u03-conditions@6",
-  "contentHash": "239d442626e62ffb73122199bff92c62e0de4633a1b55b30526cf4868ff47681",
+  "unitId": "javascript-basics/u03-conditions@7",
+  "contentHash": "4924fcf76ee4c389b6c08cbdd840222f92721f7b2cb67763b18899cdd37bf9d3",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -83,7 +83,7 @@
       "contentId": "tasks/q01-compare/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-mdn-js-comparison-20261119", "SRC-mdn-js-equality-20261119"],
-      "usedFor": "大小の比較、真偽値の戻り値、型を変えない等しさの比較を練習する自作の設問。",
+      "usedFor": "問題ファイルの自作設問。大小の比較、真偽値の戻り値、型を変えない等しさの比較を練習する。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -92,7 +92,7 @@
       "contentId": "tasks/q02-ranges/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-mdn-js-comparison-20261119", "SRC-mdn-js-if-else-20261119"],
-      "usedFor": "比較による境界の扱いと else if の判定順を練習する自作の設問。",
+      "usedFor": "問題ファイルの自作設問。比較による境界の扱いと else if の判定順を練習する。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -109,7 +109,7 @@
         "SRC-mdn-js-logical-not-20261119",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "厳密等価、論理演算子でつなぐ条件と例外を先に返す分岐を練習する自作の設問。",
+      "usedFor": "問題ファイルの自作設問。厳密等価、論理演算子でつなぐ条件と例外を先に返す分岐を練習する。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -124,7 +124,7 @@
         "SRC-mdn-js-logical-and-20261119",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "厳密等価による数量の判定、条件の組合せ、分岐と早期 return を計算につなぐ自作の設問。",
+      "usedFor": "問題ファイルの自作設問。厳密等価による数量の判定、条件の組合せ、分岐と早期 return を計算につなぐ。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -138,7 +138,7 @@
         "SRC-mdn-js-logical-and-20261119",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "年齢の境界と、曜日・会員区分を組み合わせた分岐を仕様から考える自作の設問。",
+      "usedFor": "問題ファイルの自作設問。年齢の境界と、曜日・会員区分を組み合わせた分岐を仕様から考える。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -152,7 +152,7 @@
         "SRC-mdn-js-logical-and-20261119",
         "SRC-mdn-js-logical-or-20261119"
       ],
-      "usedFor": "購入額の境界、二つの条件の組合せ、数値と文字列の比較の誤りを直す自作の設問。",
+      "usedFor": "問題ファイルの自作設問。購入額の境界、二つの条件の組合せ、数値と文字列の比較の誤りを直す。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -166,7 +166,7 @@
         "SRC-mdn-js-logical-or-20261119",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "貸出不可の条件と延滞料の境界を組み合わせる自作の確認問題。",
+      "usedFor": "問題ファイルの自作確認問題。貸出不可の条件と延滞料の境界を組み合わせる。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -181,7 +181,7 @@
         "SRC-mdn-js-logical-not-20261119",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "駐車券紛失の例外、短時間と利用印の組合せ、時間の境界で区分を返す自作の確認問題。",
+      "usedFor": "問題ファイルの自作確認問題。駐車券紛失の例外、短時間と利用印の組合せ、時間の境界で区分を返す。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
