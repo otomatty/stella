@@ -58,6 +58,13 @@ export function TrainingPage({ enabled, onAnswered }: TrainingPageProps) {
     };
   }, [loadSummary]);
 
+  /** 続きの出題の取得をやめる。一覧へ戻ったあとに回答画面へ移らないようにする。 */
+  function cancelStart() {
+    pendingQuestions.current?.abort();
+    pendingQuestions.current = null;
+    setStarting(false);
+  }
+
   async function start(before: SrsTrainingSummary) {
     if (pendingQuestions.current) return;
     const controller = new AbortController();
@@ -120,6 +127,7 @@ export function TrainingPage({ enabled, onAnswered }: TrainingPageProps) {
             void loadSummary();
           }}
           onHome={() => {
+            cancelStart();
             setStartError(null);
             setView({ kind: "home" });
           }}

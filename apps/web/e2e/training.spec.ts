@@ -221,3 +221,51 @@ test("今日の残りを取得できないあいだは達成と表示せず、�
   await result.getByRole("button", { name: "読み込み直す" }).click();
   await expect(result.getByRole("heading", { name: "今日の特訓を達成しました！" })).toBeVisible();
 });
+
+test("続きの読み込み中に一覧へ戻っても、回答画面へ移らない", async ({ page }) => {
+  await mockTraining(page);
+  await signInAs(page, "seed-learner");
+  await page.goto("/training");
+  await page
+    .getByRole("region", { name: "今日の特訓" })
+    .getByRole("button", { name: "始める" })
+    .click();
+
+  for (let i = 0; i < 2; i++) {
+    await page
+      .getByRole("region", { name: "教材を見直す" })
+      .getByRole("button", { name: "問題を解く" })
+      .click();
+    await page.getByRole("button", { name: "正しい呼び出し" }).click();
+    await page.getByRole("button", { name: "回答する" }).click();
+    if (i === 1) {
+      // 出題は 20 問までなので、解き終えても今日の残りがある。
+      await page.route("**/api/srs/training", (route) =>
+        route.fulfill({ json: summary({ today_remaining: 1, done_today: 3 }) }),
+      );
+    }
+    await page.getByRole("button", { name: i === 0 ? "次の問題へ" : "結果を見る" }).click();
+  }
+
+  const result = page.getByRole("region", { name: "今日の結果" });
+  await expect(result.getByRole("heading", { name: "今日の残り 1 問" })).toBeVisible();
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/srs/training/questions", async (route) => {
+    await held;
+    await route.fulfill({ json: { questions: [question("shape", "続きの問題")] } });
+  });
+  await page.getByRole("button", { name: "続けて解く" }).click();
+  await expect(page.getByRole("button", { name: "読み込み中…" })).toBeDisabled();
+  await page.getByRole("button", { name: "特訓の一覧へ戻る" }).click();
+  release();
+
+  await expect(page.getByRole("region", { name: "今日の特訓" })).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page.getByRole("region", { name: "教材を見直す" })).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: "今日の特訓" }).getByRole("button", { name: "始める" }),
+  ).toBeEnabled();
+});
