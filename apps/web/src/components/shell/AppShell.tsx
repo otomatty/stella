@@ -265,7 +265,7 @@ export function AppShell() {
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
-          training: trainingCount?.training_total ?? 0,
+          training: trainingCount?.today_remaining ?? 0,
           cert: backendEnabled
             ? myCertificates.certificates.length
             : stages.filter((c) => c.completed).length,

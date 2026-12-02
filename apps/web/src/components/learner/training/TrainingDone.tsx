@@ -1,0 +1,114 @@
+import { ArrowRight, CalendarDays, Home, Moon, Play, RotateCcw, TrendingUp } from "lucide-react";
+import type { SrsTrainingSummary } from "@stella/shared/srs/types";
+import { Button } from "@/components/ui/button";
+import { streakAfter, streakDots, type TrainingAnswerRecord } from "@/lib/training-view";
+import { MasteredStar, StreakDots } from "./StreakDots";
+
+interface TrainingDoneProps {
+  records: readonly TrainingAnswerRecord[];
+  /** 始める前の一覧。 */
+  before: SrsTrainingSummary;
+  /** 解いたあとに取り直した一覧。取り直すまでは null。 */
+  after: SrsTrainingSummary | null;
+  onHome: () => void;
+  onContinue: () => void;
+}
+
+/** 今日の特訓の結果。もう一度解くボタンは置かない (今日の分は数え終えた)。 */
+export function TrainingDone({ records, before, after, onHome, onContinue }: TrainingDoneProps) {
+  const remaining = after?.today_remaining ?? 0;
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-5">
+      <section
+        aria-label="今日の結果"
+        className="flex flex-col items-center gap-4 rounded-2xl border border-border-2 bg-card p-7"
+      >
+        <span className="grid size-16 place-items-center rounded-full bg-brand-soft">
+          <Moon aria-hidden="true" className="size-8 text-brand-ink" />
+        </span>
+        <h2 className="text-2xl font-bold">
+          {remaining > 0 ? "おつかれさまでした" : "今日はおしまい"}
+        </h2>
+        {after ? (
+          <p className="flex flex-wrap items-center justify-center gap-4 font-display text-lg font-extrabold">
+            <span className="inline-flex items-center gap-1.5 text-ink-2">
+              <TrendingUp aria-hidden="true" className="size-5 text-brand" />
+              <span className="sr-only">特訓中</span>
+              {before.training_total} → {after.training_total}
+            </span>
+            <span aria-hidden="true" className="h-5 w-px bg-border-2" />
+            <span className="inline-flex items-center gap-1.5 text-success">
+              <MasteredStar className="size-5" />
+              <span className="sr-only">できた</span>
+              {before.mastered_total} → {after.mastered_total}
+            </span>
+          </p>
+        ) : null}
+      </section>
+
+      <ul aria-label="問題ごとの結果" className="rounded-xl border border-border bg-card px-5 py-2">
+        {records.map((record) => (
+          <li
+            key={record.questionId}
+            className="flex min-h-14 items-center gap-3.5 border-border border-t first:border-t-0"
+          >
+            <span className="flex w-14 shrink-0">
+              {record.effect === "mastered" ? (
+                <MasteredStar className="size-5" />
+              ) : (
+                <StreakDots
+                  dots={streakDots(streakAfter(record.streakBefore, record.effect), "later")}
+                />
+              )}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-sm text-ink-2">{record.topic}</span>
+            <EffectTag effect={record.effect} />
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {remaining > 0 ? (
+          <Button variant="accent" size="lg" className="h-12 px-7 text-base" onClick={onContinue}>
+            <Play aria-hidden="true" className="size-4 fill-current" />
+            続ける（あと {remaining} 問）
+          </Button>
+        ) : after && after.tomorrow_total > 0 ? (
+          <span className="inline-flex h-12 items-center gap-2 rounded-full bg-muted px-5 text-ink-2">
+            <CalendarDays aria-hidden="true" className="size-4" />
+            明日{" "}
+            <span className="font-display font-extrabold text-ink">{after.tomorrow_total}</span> 問
+          </span>
+        ) : null}
+        <Button variant="outline" size="lg" className="h-12 px-6 text-base" onClick={onHome}>
+          <Home aria-hidden="true" className="size-4" />
+          特訓のホームへ
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function EffectTag({ effect }: { effect: TrainingAnswerRecord["effect"] }) {
+  const base = "shrink-0 rounded-full px-2.5 py-0.5 font-display text-sm font-extrabold";
+  if (effect === "mastered") {
+    return <span className={`${base} bg-success-soft text-success`}>できた</span>;
+  }
+  if (effect === "advanced") {
+    return <span className={`${base} bg-muted text-recent`}>+1</span>;
+  }
+  if (effect === "reset") {
+    return (
+      <span className={`${base} inline-flex items-center gap-1 bg-muted text-ink-2`}>
+        <RotateCcw aria-hidden="true" className="size-3.5" />
+        <span className="sr-only">やり直し</span>
+      </span>
+    );
+  }
+  return (
+    <span className={`${base} inline-flex items-center gap-1 bg-muted text-ink-3`}>
+      <ArrowRight aria-hidden="true" className="size-3.5" />
+      <span className="sr-only">今日の分は解き済み</span>
+    </span>
+  );
+}
