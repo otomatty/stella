@@ -871,18 +871,11 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
       "dev-env-basics/modules/u02-first-task/tasks/q01-first-page/",
       stagesDir,
     );
-    // 移行前の課題に残るレビュー観点も、非公開の素材として確かめる。
-    const legacyTaskDir = new URL(
-      "html-css-basics/modules/u00-files/tasks/q01-note-file/",
-      stagesDir,
-    );
     const explanation = new URL("private/explanation.md", taskDir);
-    const review = new URL("private/review.md", legacyTaskDir);
     const statements = sql.split("\n");
     for (const file of [
       new URL("private/solution/src/q01-first-page.html", taskDir),
       explanation,
-      review,
       new URL("hints.md", taskDir),
     ]) {
       const encoded = readFileSync(file).toString("base64");
@@ -898,22 +891,9 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
         file.pathname,
       ).toBe(true);
     }
-    for (const file of [explanation, review]) {
-      const lastLine = readFileSync(file, "utf8").trim().split("\n").at(-1);
-      expect(lastLine, file.pathname).toBeTruthy();
-      expect(sql, file.pathname).not.toContain(lastLine);
-    }
-  });
-
-  it("問題のない課題を課題文レッスンと結ぶ", () => {
-    const taskId = "html-css-basics/u00-files/q01-note-file";
-    const lessonId = lessonUuid("ses", "html-css-basics", "task-u00-files-q01-note-file");
-    expect(sql).toContain(`select '${lessonId}', s.id,`);
-    expect(sql).toMatch(
-      new RegExp(
-        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*'${lessonId}', null\\) on conflict`,
-      ),
-    );
+    const lastLine = readFileSync(explanation, "utf8").trim().split("\n").at(-1);
+    expect(lastLine, explanation.pathname).toBeTruthy();
+    expect(sql, explanation.pathname).not.toContain(lastLine);
   });
 
   it("最初の課題は手順のあとに問題レッスンを置き、課題文レッスンと固定した開始点を持たない", () => {

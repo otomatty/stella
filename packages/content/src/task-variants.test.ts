@@ -160,10 +160,19 @@ describe("予備の類題", () => {
   };
 
   it("解答例の削除指定を素材から分け、公開 bundle と解答表示用素材に含めない", async () => {
-    const task = buildContentManifest().tasks.find(
-      (t) => t.definition.id === "html-css-basics/u00-files/q03-rename",
+    const root = fixture();
+    const dir = join(root, PARENT);
+    const control = '{ "remove": ["memo.txt"] }\n';
+    writeMarker(dir, "starter/memo.txt", "引き継ぎメモ\n");
+    writeMarker(dir, "private/solution/.stella-solution.json", control);
+    const taskFile = join(dir, "task.json");
+    const definition = JSON.parse(readFileSync(taskFile, "utf8"));
+    definition.static.checks.push({ type: "file-absent", path: "memo.txt" });
+    writeFileSync(taskFile, JSON.stringify(definition));
+    const task = buildContentManifest(join(root, "stages")).tasks.find(
+      (t) => t.definition.id === definition.id,
     );
-    if (!task) throw new Error("名前を変える課題がありません");
+    if (!task) throw new Error("見本の課題がありません");
     expect(task.solutionRemoves).toEqual(["memo.txt"]);
     for (const value of [
       task.bundle.files,
@@ -171,13 +180,11 @@ describe("予備の類題", () => {
       task.privateFiles,
     ]) {
       expect(JSON.stringify(value)).not.toContain(".stella-solution.json");
-      expect(JSON.stringify(value)).not.toContain(
-        Buffer.from('{ "remove": ["memo.txt"] }\n').toString("base64"),
-      );
+      expect(JSON.stringify(value)).not.toContain(Buffer.from(control).toString("base64"));
     }
     // ヒント・解答 API と AI レビューは、この privateFiles の solution/ だけを素材にする。
     expect(Object.keys(task.privateFiles).filter((key) => key.startsWith("solution/"))).toEqual([
-      "solution/plan.txt",
+      "solution/index.html",
     ]);
     await expect(solutionPasses(task, task.bundle.files, "配布ファイル")).resolves.toBeUndefined();
   });

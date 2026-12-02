@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "html-css-basics/u00-files@10",
-  "contentHash": "b657432a0319d69ce742bf530a5f98b77dcac857d27c9a180cedc35946ceb317",
+  "unitId": "html-css-basics/u00-files@11",
+  "contentHash": "cff941d9d7307044d67f4ea8c9c679f307ba3ffd01fe8de8f7d1aad32b8d7f27",
   "environmentRef": "static-web-02@1",
   "uses": [
     {
@@ -13,6 +13,19 @@
       ],
       "usedFor": "ファイルの作成・名前の変更・拡張子・保存先の説明と教材独自の設問。 draft: 講師が参照元の節と本文の対応を確認する。",
       "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-files-and-folders/steps.md",
+      "sourceRefs": [
+        "SRC-dev-env-explorer-20261107",
+        "SRC-dev-env-editing-20261107",
+        "SRC-dev-env-files-20261107",
+        "SRC-dev-env-workspaces-20261107"
+      ],
+      "usedFor": "VS Code での作業先の確認、ファイルの作成・保存・名前の変更。提出手順は STELLA の実装に基づく。",
+      "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
@@ -52,7 +65,7 @@
         "SRC-dev-env-files-20261107",
         "SRC-dev-env-workspaces-20261107"
       ],
-      "usedFor": "メモのファイルを作る の教材独自の課題文と受入条件。確認・提出の案内はSTELLAの実装に基づく。",
+      "usedFor": "フォルダー単位の問題の要件と、作成・保存・名前の変更を確かめる受入条件。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -60,7 +73,7 @@
     {
       "contentId": "tasks/q03-rename/README.md",
       "sourceRefs": ["SRC-dev-env-explorer-20261107", "SRC-dev-env-files-20261107"],
-      "usedFor": "ファイルの名前を変える の教材独自の課題文と受入条件。確認・提出の案内はSTELLAの実装に基づく。",
+      "usedFor": "フォルダー単位の問題の要件と、作成・保存・名前の変更を確かめる受入条件。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -1,1 +1,5 @@
-{"remove": ["draft.txt"]}
+{
+  "remove": [
+    "src/v02-handover-name/draft.txt"
+  ]
+}

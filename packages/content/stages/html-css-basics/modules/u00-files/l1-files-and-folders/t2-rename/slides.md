@@ -24,7 +24,7 @@ sourceRefs: ["SRC-dev-env-files-20261107", "SRC-dev-env-explorer-20261107"]
 
 # 名前の最後まで読む
 
-1. エクスプローラーで `memo.txt` を選ぶ
+1. エクスプローラーで `src/q03-rename/` の `memo.txt` を選ぶ
 2. F2 キー（Mac は Enter キー）を押す
 3. `.txt` を残して前半を `plan` に変え、Enter キーで決める
 

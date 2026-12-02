@@ -1,0 +1,7 @@
+[
+  {
+    "type": "file-contains",
+    "path": "src/v01-checklist-file/checklist.txt",
+    "text": "見学には筆記用具を持参します"
+  }
+]

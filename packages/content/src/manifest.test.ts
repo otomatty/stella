@@ -268,7 +268,7 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("まとめを廃止し、確認クイズと4件の手順のページを配る", () => {
+  it("まとめを廃止し、確認クイズと6件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
     const lessons = stages.flatMap(
@@ -284,6 +284,8 @@ describe("buildContentManifest", () => {
       ["VS Code と STELLA 拡張の準備", true],
       ["はじめての課題の手順", undefined],
       ["進め方とルール", undefined],
+      ["ファイル操作の手順", undefined],
+      ["確認A・Bの進め方", undefined],
     ]);
   });
 
@@ -1230,14 +1232,38 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
           }),
         ]);
         expect(
+          stage?.sections?.slice(0, 2).map(({ lessons }) => lessons.map(({ id }) => id)),
+        ).toEqual([
+          [
+            "00-1-1",
+            "problem-u00-files-q01-note-file-q01-note-file",
+            "00-1-2",
+            "problem-u00-files-q03-rename-q03-rename",
+            "00-1-3",
+            "steps-00-1",
+            "quiz-00-1",
+          ],
+          [
+            "01-1-1",
+            "steps-01-1",
+            "problem-u01-check-a-a01-check-a-a01-check-a",
+            "problem-u01-check-a-b01-check-b-b01-check-b",
+            "quiz-01-1",
+          ],
+        ]);
+        expect(
           tasks
             .filter((task) => task.stageId === slug && !task.variantOf)
-            .map(({ definition }) => [definition.id, definition.kind]),
+            .map(({ definition, bundle }) => [
+              definition.id,
+              definition.kind,
+              bundle.manifest.problems?.map(({ id, folder }) => [id, folder]),
+            ]),
         ).toEqual([
-          ["html-css-basics/u00-files/q01-note-file", "basic"],
-          ["html-css-basics/u00-files/q03-rename", "basic"],
-          ["html-css-basics/u01-check-a/a01-check-a", "assessment-a"],
-          ["html-css-basics/u01-check-a/b01-check-b", "assessment-b"],
+          ["html-css-basics/u00-files/q01-note-file", "basic", [["q01-note-file", true]]],
+          ["html-css-basics/u00-files/q03-rename", "basic", [["q03-rename", true]]],
+          ["html-css-basics/u01-check-a/a01-check-a", "assessment-a", [["a01-check-a", true]]],
+          ["html-css-basics/u01-check-a/b01-check-b", "assessment-b", [["b01-check-b", true]]],
         ]);
       } else if (slug === "javascript-basics") {
         expect(stage?.format).toBe(2);
