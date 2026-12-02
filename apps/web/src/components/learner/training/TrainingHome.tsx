@@ -19,7 +19,7 @@ interface TrainingHomeProps {
   onStart: () => void;
 }
 
-/** 特訓のホーム。今日やることを 1 つに決め、特訓中の問題と「できた」問題を並べる。 */
+/** 特訓のホーム。今日やることを 1 つに決め、特訓中の問題と、できるようになった問題を並べる。 */
 export function TrainingHome({ summary, starting, onStart }: TrainingHomeProps) {
   if (summary.training_total === 0) return <NoTraining masteredTotal={summary.mastered_total} />;
   return (
@@ -83,7 +83,7 @@ function TodayCard({ summary, starting, onStart }: TrainingHomeProps) {
                 <span className="ml-1 text-ink-2">問</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-ink-2">
-                <Clock aria-hidden="true" className="size-4" />約{estimatedMinutes(remaining)}分
+                <Clock aria-hidden="true" className="size-4" />約 {estimatedMinutes(remaining)} 分
               </span>
             </p>
           </div>
@@ -95,14 +95,14 @@ function TodayCard({ summary, starting, onStart }: TrainingHomeProps) {
             onClick={onStart}
           >
             <Play aria-hidden="true" className="size-4 fill-current" />
-            {starting ? "読み込み中…" : "はじめる"}
+            {starting ? "読み込み中…" : "始める"}
           </Button>
         </>
       ) : (
         <div className="min-w-[200px] flex-1 space-y-2">
           <p className="flex items-center gap-2 text-lg font-semibold">
             <Trophy aria-hidden="true" className="size-6 text-recent" />
-            今日の特訓、達成！
+            今日の特訓を達成しました！
           </p>
           {summary.tomorrow_total > 0 ? (
             <p className="inline-flex items-center gap-1.5 text-ink-2">
@@ -155,7 +155,7 @@ function MasteredCard({ summary }: { summary: SrsTrainingSummary }) {
     <section aria-labelledby="training-mastered" className="min-w-0 flex-[1_1_240px] space-y-3">
       <h2 id="training-mastered" className="flex items-center gap-2 text-[15px] font-semibold">
         <MasteredStar className="size-5" />
-        できた
+        できるようになった問題
       </h2>
       <div className="space-y-4 rounded-xl border border-border bg-card p-6">
         <p className="flex items-baseline gap-3">
@@ -164,7 +164,7 @@ function MasteredCard({ summary }: { summary: SrsTrainingSummary }) {
           </span>
           {summary.mastered_this_week > 0 ? (
             <span className="rounded-full bg-success-soft px-2.5 py-1 text-sm font-bold text-success">
-              ▲{summary.mastered_this_week} 今週
+              今週 +{summary.mastered_this_week}
             </span>
           ) : null}
         </p>
@@ -196,7 +196,9 @@ function NoTraining({ masteredTotal }: { masteredTotal: number }) {
       <MasteredStar className="size-10" />
       <div className="min-w-[200px] flex-1 space-y-1">
         <p className="font-semibold">いま特訓中の問題はありません</p>
-        {masteredTotal > 0 ? <p className="text-sm text-ink-3">できた {masteredTotal} 問</p> : null}
+        {masteredTotal > 0 ? (
+          <p className="text-sm text-ink-3">できるようになった問題 {masteredTotal} 問</p>
+        ) : null}
       </div>
       <Button asChild variant="outline">
         <Link to="/review">今日の復習へ</Link>

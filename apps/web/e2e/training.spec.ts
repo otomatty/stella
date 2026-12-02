@@ -139,15 +139,15 @@ test("特訓は今日の分を見直して解き、終えたら今日の特訓�
 
   const todayCard = page.getByRole("region", { name: "今日の特訓" });
   await expect(todayCard.getByRole("img", { name: "今日 1 / 3 問" })).toBeVisible();
-  await expect(todayCard.getByText("約2分")).toBeVisible();
+  await expect(todayCard.getByText("約 2 分")).toBeVisible();
   const list = page.getByRole("list").filter({ hasText: "タプルの長さ" });
   await expect(list.getByRole("listitem")).toHaveCount(5);
   await expect(list.getByRole("listitem").filter({ hasText: "タプルの長さ" })).toContainText(
-    "2日後",
+    "2 日後",
   );
   await expect(page).toHaveScreenshot("training-home.png");
 
-  await todayCard.getByRole("button", { name: "はじめる" }).click();
+  await todayCard.getByRole("button", { name: "始める" }).click();
 
   for (let i = 0; i < 2; i++) {
     const review = page.getByRole("region", { name: "教材を見直す" });
@@ -156,13 +156,13 @@ test("特訓は今日の分を見直して解き、終えたら今日の特訓�
       "target",
       "_blank",
     );
-    await review.getByRole("button", { name: "解く" }).click();
+    await review.getByRole("button", { name: "問題を解く" }).click();
 
     const solveRight = topic === "型は形で決まる";
     await page
       .getByRole("button", { name: solveRight ? "正しい呼び出し" : "誤った呼び出し" })
       .click();
-    await page.getByRole("button", { name: "確かめる" }).click();
+    await page.getByRole("button", { name: "回答する" }).click();
 
     if (solveRight) {
       await expect(page.getByRole("status", { name: "正解" })).toContainText("+1");
@@ -171,19 +171,19 @@ test("特訓は今日の分を見直して解き、終えたら今日の特訓�
       await expect(page.getByText("余分なプロパティがあるとエラーです")).toBeVisible();
     }
     await expect(page.getByRole("button", { name: "もう一度" })).toHaveCount(0);
-    await page.getByRole("button", { name: i === 0 ? "次へ" : "おわる" }).click();
+    await page.getByRole("button", { name: i === 0 ? "次の問題へ" : "結果を見る" }).click();
   }
 
   const result = page.getByRole("region", { name: "今日の結果" });
-  await expect(result.getByRole("heading", { name: "今日の特訓、達成！" })).toBeVisible();
+  await expect(result.getByRole("heading", { name: "今日の特訓を達成しました！" })).toBeVisible();
   await expect(
     page.getByRole("list", { name: "問題ごとの結果" }).getByRole("listitem"),
   ).toHaveCount(2);
   await expect(page.getByText("明日")).toBeVisible();
-  await expect(page.getByRole("button", { name: /続ける/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "続けて解く" })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "特訓のホームへ" }).click();
+  await page.getByRole("button", { name: "特訓の一覧へ戻る" }).click();
   await expect(
-    page.getByRole("region", { name: "今日の特訓" }).getByText("今日の特訓、達成！"),
+    page.getByRole("region", { name: "今日の特訓" }).getByText("今日の特訓を達成しました！"),
   ).toBeVisible();
 });

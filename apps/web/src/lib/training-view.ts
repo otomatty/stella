@@ -22,12 +22,12 @@ export function streakDots(streakDays: number, status: SrsTrainingPlanItem["stat
   });
 }
 
-/** 一覧の札の期日。今日 / 済 / 明日 / N日後。 */
+/** 一覧の札の期日。今日 / 済み / 明日 / N 日後。 */
 export function dueLabel(item: Pick<SrsTrainingPlanItem, "status" | "due_date">, today: string) {
   if (item.status === "today") return "今日";
-  if (item.status === "done") return "済";
+  if (item.status === "done") return "済み";
   for (let days = 1; days <= 31; days++) {
-    if (addStudyDays(today, days) === item.due_date) return days === 1 ? "明日" : `${days}日後`;
+    if (addStudyDays(today, days) === item.due_date) return days === 1 ? "明日" : `${days} 日後`;
   }
   return item.due_date;
 }

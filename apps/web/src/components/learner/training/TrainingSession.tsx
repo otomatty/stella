@@ -130,7 +130,7 @@ export function TrainingSession({
               className="h-12 px-8 text-base"
               onClick={() => setStep("answer")}
             >
-              解く
+              問題を解く
               <ArrowRight aria-hidden="true" className="size-4" />
             </Button>
           </div>
@@ -176,7 +176,7 @@ export function TrainingSession({
           <div className="flex justify-center">
             {feedback ? (
               <Button variant="accent" size="lg" className="h-12 px-8 text-base" onClick={next}>
-                {index + 1 < queue.length ? "次へ" : "おわる"}
+                {index + 1 < queue.length ? "次の問題へ" : "結果を見る"}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Button>
             ) : (
@@ -188,7 +188,7 @@ export function TrainingSession({
                 data-testid="training-submit"
                 onClick={() => void submit()}
               >
-                確かめる
+                回答する
               </Button>
             )}
           </div>
@@ -317,7 +317,7 @@ function ResultBanner({
             <MasteredStar className="size-12" />
           </span>
         </div>
-        <p className="text-2xl font-bold text-success">できた！</p>
+        <p className="text-2xl font-bold text-success">できるようになりました！</p>
       </section>
     );
   }
@@ -354,7 +354,7 @@ function ResultBanner({
   }
   return (
     <p role="status" className="text-center text-sm text-ink-3">
-      今日の分は解き済みです
+      今日の分は解答済みです
     </p>
   );
 }

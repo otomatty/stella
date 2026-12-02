@@ -1,4 +1,12 @@
-import { ArrowRight, CalendarDays, Home, Play, RotateCcw, TrendingUp, Trophy } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Play,
+  RotateCcw,
+  TrendingUp,
+  Trophy,
+} from "lucide-react";
 import type { SrsTrainingSummary } from "@stella/shared/srs/types";
 import { Button } from "@/components/ui/button";
 import { streakAfter, streakDots, type TrainingAnswerRecord } from "@/lib/training-view";
@@ -27,7 +35,7 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
           <Trophy aria-hidden="true" className="size-8 text-recent" />
         </span>
         <h2 className="text-2xl font-bold">
-          {remaining > 0 ? "おつかれさまでした" : "今日の特訓、達成！"}
+          {remaining > 0 ? `今日の残り ${remaining} 問` : "今日の特訓を達成しました！"}
         </h2>
         {after ? (
           <p className="flex flex-wrap items-center justify-center gap-4 font-display text-lg font-extrabold">
@@ -39,7 +47,7 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
             <span aria-hidden="true" className="h-5 w-px bg-border-2" />
             <span className="inline-flex items-center gap-1.5 text-success">
               <MasteredStar className="size-5" />
-              <span className="sr-only">できた</span>
+              <span className="sr-only">できるようになった問題</span>
               {before.mastered_total} → {after.mastered_total}
             </span>
           </p>
@@ -71,7 +79,7 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
         {remaining > 0 ? (
           <Button variant="accent" size="lg" className="h-12 px-7 text-base" onClick={onContinue}>
             <Play aria-hidden="true" className="size-4 fill-current" />
-            続ける（あと {remaining} 問）
+            続けて解く
           </Button>
         ) : after && after.tomorrow_total > 0 ? (
           <span className="inline-flex h-12 items-center gap-2 rounded-full bg-muted px-5 text-ink-2">
@@ -81,8 +89,8 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
           </span>
         ) : null}
         <Button variant="outline" size="lg" className="h-12 px-6 text-base" onClick={onHome}>
-          <Home aria-hidden="true" className="size-4" />
-          特訓のホームへ
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          特訓の一覧へ戻る
         </Button>
       </div>
     </div>
@@ -92,7 +100,12 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
 function EffectTag({ effect }: { effect: TrainingAnswerRecord["effect"] }) {
   const base = "shrink-0 rounded-full px-2.5 py-0.5 font-display text-sm font-extrabold";
   if (effect === "mastered") {
-    return <span className={`${base} bg-success-soft text-success`}>できた</span>;
+    return (
+      <span className={`${base} inline-flex items-center bg-success-soft`}>
+        <MasteredStar className="size-3.5" />
+        <span className="sr-only">できるようになりました</span>
+      </span>
+    );
   }
   if (effect === "advanced") {
     return <span className={`${base} bg-muted text-recent`}>+1</span>;
@@ -101,14 +114,14 @@ function EffectTag({ effect }: { effect: TrainingAnswerRecord["effect"] }) {
     return (
       <span className={`${base} inline-flex items-center gap-1 bg-muted text-ink-2`}>
         <RotateCcw aria-hidden="true" className="size-3.5" />
-        <span className="sr-only">やり直し</span>
+        <span className="sr-only">連続正解が 0 日に戻りました</span>
       </span>
     );
   }
   return (
     <span className={`${base} inline-flex items-center gap-1 bg-muted text-ink-3`}>
       <ArrowRight aria-hidden="true" className="size-3.5" />
-      <span className="sr-only">今日の分は解き済み</span>
+      <span className="sr-only">今日の分は解答済みです</span>
     </span>
   );
 }

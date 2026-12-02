@@ -19,11 +19,11 @@ describe("特訓の表示", () => {
     expect(streakDots(2, "done")).toEqual(["lit", "lit", "empty"]);
   });
 
-  it("期日は 今日 / 済 / 明日 / N日後 で表す", () => {
+  it("期日は 今日 / 済み / 明日 / N 日後 で表す", () => {
     expect(dueLabel({ status: "today", due_date: "2026-11-29" }, today)).toBe("今日");
-    expect(dueLabel({ status: "done", due_date: "2026-12-02" }, today)).toBe("済");
+    expect(dueLabel({ status: "done", due_date: "2026-12-02" }, today)).toBe("済み");
     expect(dueLabel({ status: "later", due_date: "2026-12-02" }, today)).toBe("明日");
-    expect(dueLabel({ status: "later", due_date: "2026-12-04" }, today)).toBe("3日後");
+    expect(dueLabel({ status: "later", due_date: "2026-12-04" }, today)).toBe("3 日後");
     expect(dueLabel({ status: "later", due_date: "2027-03-01" }, today)).toBe("2027-03-01");
   });
 
