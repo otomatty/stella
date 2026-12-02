@@ -121,7 +121,7 @@ async function stageTaskList(
         };
         const problemTask = locks?.byTask.get(task.id);
         if (!problemTask) return base;
-        const { problems, saved, counted: passed, ready, steps, plan } = problemTask;
+        const { problems, saved, counted: passed, ready, steps, runner } = problemTask;
         const manualResults = new Set(
           saved
             .filter((row) => row.source === "manual" && passed.has(row.problemId))
@@ -149,7 +149,7 @@ async function stageTaskList(
           : undefined;
         const stepByProblem = new Map(problemSteps?.map((step) => [step.id, step]));
         const problemItems = problems.flatMap<TaskProblemItem>((problem, index) => {
-          const paths = plan && problemFiles(plan, problem.id);
+          const paths = runner && problemFiles(runner, problem.id);
           if (!paths) return [];
           const step = stepByProblem.get(problem.id);
           if (step) return [{ ...step, source: paths.source }];
@@ -513,7 +513,13 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
               matchesPattern(rel, manifest.submit.files) &&
               !matchesPattern(rel, manifest.protected),
           )
-          .map(async ([rel, bytes]) => [rel, await starterCodeHash(bytes)]),
+          .map(async ([rel, bytes]) => [
+            rel,
+            await starterCodeHash(
+              bytes,
+              manifest.runner === "static-preview" && manifest.problems ? rel : undefined,
+            ),
+          ]),
       ),
     );
     return c.json({

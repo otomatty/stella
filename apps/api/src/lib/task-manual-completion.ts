@@ -7,7 +7,6 @@ import type {
 } from "@stella/shared/tasks/manual-completion";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import { problemFiles } from "@stella/shared/tasks/problems";
-import { RUNNERS } from "@stella/shared/tasks/runners";
 import type { Db } from "../db/client.js";
 import {
   profiles,
@@ -232,7 +231,7 @@ export function planManualCompletion(
     const bundle = parsePublicTaskBundle(JSON.parse(entry.task.bundle));
     const paths = new Map(
       selected.map((pid) => {
-        const paths = problemFiles(RUNNERS[bundle.manifest.runner].plan, pid);
+        const paths = problemFiles(bundle.manifest.runner, pid);
         if (!paths) throw new ApiError("問題のソースのパスを決められません", 400);
         return [pid, paths.source];
       }),

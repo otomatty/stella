@@ -222,7 +222,7 @@ describe("問題の指紋", () => {
     expect(renamed.q2).toBe(original.q2);
 
     const differentRunner = await problemFingerprints(
-      { ...definition, runner: "node-test" },
+      { ...definition, runner: "http-mock" },
       files,
     );
     expect(differentRunner.q1).not.toBe(original.q1);
@@ -288,6 +288,15 @@ describe("相対 import", () => {
     expect(resolveRelativeImport("src/q1.ts", "./bridge", new Set([tsx]))).toBe(tsx);
     expect(resolveRelativeImport("src/q1.ts", "./bridge", new Set([tsx, ts]))).toBe(ts);
     expect(resolveRelativeImport("src/q1.ts", "./bridge", new Set([tsx, ts, direct]))).toBe(direct);
+  });
+
+  it("JavaScript の問題は拡張子を省いた相対 import も解決する", () => {
+    const files = new Set(["src/bridge.js", "src/bridge/index.js", "src/bridge.ts"]);
+    expect(resolveRelativeImport("src/q1.js", "./bridge", files, true)).toBe("src/bridge.js");
+    expect(resolveRelativeImport("src/q1.ts", "./bridge", files)).toBe("src/bridge.ts");
+    files.delete("src/bridge.js");
+    files.delete("src/bridge.ts");
+    expect(resolveRelativeImport("src/q1.js", "./bridge", files, true)).toBe("src/bridge/index.js");
   });
 
   it("雛形の行コメントと空行だけでは指紋が変わらず、雛形のコードとテストのコメントでは変わる", async () => {

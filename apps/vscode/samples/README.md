@@ -8,6 +8,15 @@
 | `first-page/` | `static-preview` | Node.js が無くても動く HTML の確認。最初は見出しが違うので「直すところがあります」になる。`<h1>` を「今日の学習予定」に直して保存すると通る |
 | `env-check/` | `env-diagnose` | Node.js・npm・Git の版を、課題の要件 (`environment`) と照合する |
 
+## 問題ごとの確認の見本
+
+| フォルダー | runner | 直し方 |
+| --- | --- | --- |
+| `node-problems/` | `node-test` | 問1は `left + right`、問2は `value * 2` を返す |
+| `html-problems/` | `static-preview` | 問1の body に `<h1>はじめてのページ</h1>`、問2の body に `<p>HTML を学びます。</p>` を入れる |
+
+問題のファイルを開き、「確認して提出」でその問題を確認できます。
+
 ## runner ごとのテンプレートから作った見本
 
 教材のテンプレート (`packages/content/templates/runners/<runner>/`) をそのまま並べ、提出ファイルだけを「直す前」にしたもの。

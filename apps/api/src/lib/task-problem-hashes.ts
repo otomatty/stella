@@ -9,7 +9,7 @@ import {
   readRelativeImports,
   resolveRelativeImport,
 } from "@stella/shared/tasks/problems";
-import { RUNNERS } from "@stella/shared/tasks/runners";
+import { isRunnerId, type RunnerId } from "@stella/shared/tasks/runners";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { taskRevisions } from "../db/schema.js";
@@ -40,10 +40,14 @@ export interface SavedProblemResult {
   currentDependencies?: readonly string[] | null;
 }
 
-function problemPaths(files: Iterable<string>, problemIds: Iterable<string>): ProblemPaths {
+function problemPaths(
+  files: Iterable<string>,
+  problemIds: Iterable<string>,
+  runner: RunnerId,
+): ProblemPaths {
   const owners = new Map<string, string>();
   for (const id of problemIds) {
-    const paths = problemFiles("typescript", id);
+    const paths = problemFiles(runner, id);
     if (!paths) continue;
     owners.set(paths.source, id);
     owners.set(paths.test, id);
@@ -59,17 +63,18 @@ function directProblemDependencies(
   comparisons: readonly ProblemPaths[] = [],
 ): string[] | null {
   if (!revision.files.has(path) || comparisons.some((other) => !other.files.has(path))) return null;
+  const javascript = path.endsWith(".js");
   const dependencies = new Set<string>();
   const visited = new Set([path]);
   const pending = [{ path, specifiers }];
   for (const entry of pending) {
     for (const specifier of entry.specifiers) {
-      const resolved = resolveRelativeImport(entry.path, specifier, revision.files);
+      const resolved = resolveRelativeImport(entry.path, specifier, revision.files, javascript);
       if (
         !resolved ||
         comparisons.some(
           (other) =>
-            resolveRelativeImport(entry.path, specifier, other.files) !== resolved ||
+            resolveRelativeImport(entry.path, specifier, other.files, javascript) !== resolved ||
             other.owners.get(resolved) !== revision.owners.get(resolved),
         )
       )
@@ -103,7 +108,7 @@ function isDistributedScript(path: string) {
 }
 
 export function submittedProblemImportSpecifiers(path: string, code: string): string[] | null {
-  if (!path.endsWith(".ts")) return [];
+  if (!/\.[jt]s$/.test(path)) return [];
   const imports = readRelativeImports(code);
   return imports.unresolvedDynamicImport ? null : imports.specifiers;
 }
@@ -115,6 +120,7 @@ export function submittedProblemDependencies(bundle: TaskBundle, path: string, c
     ...problemPaths(
       Object.keys(bundle.files),
       (bundle.manifest.problems ?? []).map((problem) => problem.id),
+      bundle.manifest.runner,
     ),
     distributedCode: bundle.files,
   });
@@ -246,7 +252,7 @@ async function computeRevisionHashes(row: {
     if (bundle.contentHash !== row.content_hash || bundle.manifest.id !== row.task_id) return;
     const definition = JSON.parse(row.definition);
     if (definition.runner !== bundle.manifest.runner) return;
-    const { problems } = readProblems(definition.problems, RUNNERS[bundle.manifest.runner].plan);
+    const { problems } = readProblems(definition.problems, bundle.manifest.runner);
     if (!problems) return;
     for (const value of Object.values(bundle.files)) atob(value);
     return await problemFingerprints({ ...bundle.manifest, problems }, bundle.files);
@@ -282,6 +288,7 @@ export async function loadProblemRevisionHashes(
     problem_hashes: string | null;
     definition: string | null;
     bundle: string | null;
+    runner: unknown;
     paths: string;
     scripts: string;
   }>(sql`
@@ -305,6 +312,7 @@ export async function loadProblemRevisionHashes(
     select task_id, content_hash, problem_hashes,
       case when usable then null else definition end definition,
       case when usable then null else bundle end bundle,
+      json_extract(case when json_valid(bundle) then bundle end, '$.manifest.runner') runner,
       (select json_group_array(f.key)
        from json_each(case when json_valid(bundle) then bundle end, '$.files') f) paths,
       (select json_group_object(f.key, f.value)
@@ -320,13 +328,16 @@ export async function loadProblemRevisionHashes(
   }
   const writes = [];
   for (const row of revisions) {
+    // 版 3 の指紋だけを持つ古い記録も、従来の TypeScript のパスで照合する。
+    const runner = row.runner ?? "ts-test";
+    if (!isRunnerId(runner)) continue;
     const parsed = row.problem_hashes === null ? undefined : parseHashes(row.problem_hashes);
     const hashes = parsed ?? (await computeRevisionHashes(row));
     if (!hashes) continue;
     cache.get(row.task_id)?.set(row.content_hash, {
       hashes,
       distributedCode: JSON.parse(row.scripts) as Record<string, string>,
-      ...problemPaths(JSON.parse(row.paths) as string[], Object.keys(hashes)),
+      ...problemPaths(JSON.parse(row.paths) as string[], Object.keys(hashes), runner),
     });
     if (!parsed) {
       const stored = row.problem_hashes;

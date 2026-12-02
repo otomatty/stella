@@ -58,10 +58,22 @@ export function presentProblemStep(
   return { state: blocking.kind === "problem" ? "locked-previous" : "locked-video", blocking };
 }
 
-/** ファイル冒頭の行コメントから、問題の見出しと本文を読む。 */
+/** ファイル冒頭のコメントから、問題の見出しと本文を読む。 */
 export function problemStatementFromSource(
   code: string,
+  path?: string,
 ): { heading: string; details: string[] } | undefined {
+  if (path?.endsWith(".html")) {
+    const comment = /^\s*<!--([\s\S]*?)-->/.exec(
+      code.replace(/^\s*<!doctype[ \t]+html[ \t]*>[ \t]*(?=\r|\n|$)/i, ""),
+    );
+    if (!comment) return;
+    const [heading, ...details] = comment[1]
+      .trim()
+      .split(/\r\n|\n|\r/)
+      .map((line) => line.trim());
+    return /^(?:問|Q\d)/.test(heading) ? { heading, details } : undefined;
+  }
   const statement: string[] = [];
   for (const sourceLine of code.split(/\r?\n/)) {
     const line = sourceLine.trim();

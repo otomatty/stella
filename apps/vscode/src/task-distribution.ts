@@ -703,7 +703,10 @@ async function planReplacements(
         if (
           codeHashes &&
           currentEditable.has(rel) &&
-          (await starterCodeHash(data)) === codeHashes[rel]
+          (await starterCodeHash(
+            data,
+            manifest.runner === "static-preview" && manifest.problems ? rel : undefined,
+          )) === codeHashes[rel]
         )
           continue;
         clashes.push(rel);

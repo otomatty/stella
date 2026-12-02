@@ -10,7 +10,11 @@ import {
   validateEnvironmentRequirement,
   type EnvironmentRequirement,
 } from "../../shared/src/tasks/environment.js";
-import { isSafeRelativePattern, type TaskManifest } from "../../shared/src/tasks/manifest.js";
+import {
+  isSafeRelativePattern,
+  readProblemStaticChecks,
+  type TaskManifest,
+} from "../../shared/src/tasks/manifest.js";
 import {
   bundleSizeProblem,
   FIXED_START_SUFFIX,
@@ -331,10 +335,9 @@ function readVariants(ctx: UnitContext, parent: TaskSeed): TaskSeed[] {
 export function assertProblemFiles(taskDir: string, definition: TaskDefinition): void {
   const problems = definition.problems;
   if (!problems) return;
-  const plan = RUNNERS[definition.runner].plan;
   const sources = new Set<string>();
   for (const problem of problems) {
-    const files = problemFiles(plan, problem.id);
+    const files = problemFiles(definition.runner, problem.id);
     if (!files) throw new Error(`problems はこの runner では使えません: ${definition.id}`);
     sources.add(files.source);
     for (const rel of [`starter/${files.source}`, files.test, `private/solution/${files.source}`]) {
@@ -348,6 +351,9 @@ export function assertProblemFiles(taskDir: string, definition: TaskDefinition):
       if (!info || info.isSymbolicLink() || !info.isFile()) {
         throw new Error(`問題 ${problem.id} に ${rel} が必要です: ${definition.id}`);
       }
+    }
+    if (definition.runner === "static-preview") {
+      readProblemStaticChecks(readFileSync(join(taskDir, files.test), "utf8"), files);
     }
   }
   // 解答例も starter と同じく、問題のファイルと src/shared/ 以外を置かない。
@@ -406,7 +412,7 @@ function addProblemHints(taskDir: string, manifest: TaskManifest, isVariant: boo
       throw new Error(`問題ごとのヒントに :::os は書けません: ${file}`);
     problem.hint = hint;
   }
-  const { errors } = readProblems(manifest.problems, RUNNERS[manifest.runner].plan);
+  const { errors } = readProblems(manifest.problems, manifest.runner);
   if (errors.length) throw new Error(`${dir}: ${errors.join("\n")}`);
 }
 
@@ -467,10 +473,12 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string, parent?: Ta
   }
   const readmePath = join(taskDir, "README.md");
   const hasReadme = lstatSync(readmePath, { throwIfNoEntry: false }) !== undefined;
-  if (definition.problems && hasReadme)
+  if (definition.problems && hasReadme) {
+    const comment = definition.runner === "static-preview" ? "<!-- 問N ... -->" : "// 問N";
     throw new Error(
-      `問題つきの課題には README.md を置きません。問題文と条件は問題ファイルの // 問N のコメントに、手がかりは task.json の refs に書きます (類題では refs は使えません)。課題 ID ${definition.id}`,
+      `問題つきの課題には README.md を置きません。問題文と条件は問題ファイルの ${comment} のコメントに、手がかりは task.json の refs に書きます (類題では refs は使えません)。課題 ID ${definition.id}`,
     );
+  }
   for (const rel of parent ? TASK_REQUIRED_PATHS : [...TASK_REQUIRED_PATHS, "private/variants"]) {
     // 問題つきの課題は AI の一次レビューを通さないので、観点の review.md は置かない。
     if (rel === "private/review.md" && definition.problems) continue;

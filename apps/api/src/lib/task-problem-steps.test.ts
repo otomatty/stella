@@ -169,7 +169,7 @@ describe("旧版のコードを読むあいだの再提出", () => {
     database = sqliteD1();
     const db = getDb({ DB: database.binding } as Env);
     const definition = JSON.stringify({
-      runner: "node-test",
+      runner: "http-mock",
       problems: [{ id: "q1", title: "問1" }],
       skills: { assesses: [] },
     });
@@ -180,7 +180,7 @@ describe("旧版のコードを読むあいだの再提出", () => {
           schemaVersion: 1,
           title: "計算",
           kind: "basic",
-          runner: "node-test",
+          runner: "http-mock",
           problems: [{ id: "q1", title: "問1" }],
           submit: { files: ["src/**/*.ts"] },
           checks: { lint: false, format: false },
@@ -289,7 +289,7 @@ describe("after の無い課題の問題の状態", () => {
     env = { DB: database.binding, AUTH_JWT_SECRET: "test-secret" } as Env;
     const db = getDb(env);
     const plainDefinition = JSON.stringify({
-      runner: "node-test",
+      runner: "http-mock",
       problems: [
         { id: "q01", title: "足す" },
         { id: "q02", title: "引く" },
@@ -297,7 +297,7 @@ describe("after の無い課題の問題の状態", () => {
       skills: { assesses: [] },
     });
     const gatedDefinition = JSON.stringify({
-      runner: "node-test",
+      runner: "http-mock",
       problems: [{ id: "q01", title: "足す", after: "video" }],
       skills: { assesses: [] },
     });

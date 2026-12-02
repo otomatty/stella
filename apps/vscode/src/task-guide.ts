@@ -11,7 +11,12 @@
 
 import { TASK_STATUS_LABELS, type TaskStatus } from "@stella/shared/tasks/catalog";
 import { TASK_HELP_POLICIES } from "@stella/shared/tasks/help";
-import { TASK_KIND_LABELS, type TaskManifest } from "@stella/shared/tasks/manifest";
+import {
+  readProblemStaticChecks,
+  type StaticCheck,
+  TASK_KIND_LABELS,
+  type TaskManifest,
+} from "@stella/shared/tasks/manifest";
 import { problemStepLabel, type TaskRefSummary } from "@stella/shared/tasks/problem-steps";
 import { problemFiles } from "@stella/shared/tasks/problems";
 import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
@@ -191,7 +196,7 @@ export interface TaskGuideInput {
   problemResults?: ProblemResults;
   problemRun?: RunResult;
   problemTestLines?: ReadonlyMap<TestCaseResult, number>;
-  /** いまの問題の Vitest テスト本文。手元のファイルだけで、サーバーには送らない。 */
+  /** いまの問題のテストまたは checks.json の本文。手元のファイルだけで、サーバーには送らない。 */
   problemTestSource?: { problemId: string; source: string };
   stageId?: string;
   nextProblemReason?: string;
@@ -536,6 +541,64 @@ export function problemTestExamples(source: string): {
   return { examples, other };
 }
 
+function staticCheckExample(check: StaticCheck): [string, string] {
+  const named = (label: string, expected: string): [string, string] => [
+    check.name || label,
+    expected,
+  ];
+  switch (check.type) {
+    case "html-document":
+      return named("HTML の文書の形", "整っている");
+    case "element-text":
+      return named(
+        `<${check.tag}> の文字`,
+        check.match === "contains" ? `「${check.text}」を含む` : check.text,
+      );
+    case "element-count": {
+      const { min, max } = check;
+      const expected =
+        min === max
+          ? `${min} 個`
+          : min === undefined
+            ? `${max} 個以下`
+            : max === undefined
+              ? `${min} 個以上`
+              : `${min}〜${max} 個`;
+      return named(`<${check.tag}> の数`, expected);
+    }
+    case "file-contains":
+      return named(
+        "ファイルの内容",
+        check.match === "exact" ? check.text : `「${check.text}」を含む`,
+      );
+    case "file-exists":
+      return named("ファイル", "ある");
+    case "file-absent":
+      return named("ファイル", "ない");
+    case "links-resolve":
+      return named("相対リンクのリンク先", "ファイルがある");
+    case "stylesheet-linked":
+      return named("スタイルシート", `${check.href} を読み込む`);
+  }
+}
+
+function staticProblemExamplesHtml(
+  files: { source: string; test: string },
+  source: string,
+): string {
+  let checks: StaticCheck[];
+  try {
+    checks = readProblemStaticChecks(source, files);
+  } catch {
+    return "";
+  }
+  const rows = checks.map((check) => {
+    const [label, expected] = staticCheckExample(check);
+    return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(expected)}</td></tr>`;
+  });
+  return `<h2 class="test-examples-title">テストで確かめる例</h2><table class="test-examples"><thead><tr><th>確認する項目</th><th>期待する結果</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+
 function problemTestExamplesHtml(
   input: TaskGuideInput,
   now: ReturnType<typeof problemNow>,
@@ -543,6 +606,10 @@ function problemTestExamplesHtml(
   const current = now.current;
   const loaded = input.problemTestSource;
   if (!current || !loaded || loaded.problemId !== current.id) return "";
+  const files = problemFiles(input.manifest.runner, current.id);
+  if (input.manifest.runner === "static-preview" && files) {
+    return staticProblemExamplesHtml(files, loaded.source);
+  }
   const { examples, other } = problemTestExamples(loaded.source);
   if (!examples.length && other === 0) return "";
   const rows = examples.flatMap((example) => {
@@ -573,7 +640,7 @@ function problemTestExamplesHtml(
   const table = rows.length
     ? `<table class="test-examples"><thead><tr><th>呼び出し</th><th>期待する答え</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
     : "";
-  const testPath = problemFiles(RUNNERS[input.manifest.runner].plan, current.id)?.test;
+  const testPath = files?.test;
   const more =
     other > 0
       ? `<p class="test-examples-more">ほかに ${other} 件の確認があります${

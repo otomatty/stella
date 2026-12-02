@@ -3002,7 +3002,7 @@ async function problemBundle(
     id: taskId,
     title: "計算",
     kind: "basic",
-    runner: "node-test",
+    runner: "http-mock",
     problems,
     ...(gated ? { problemSteps: true } : {}),
     submit: { files: ["src/**/*.ts"] },
@@ -3062,7 +3062,7 @@ async function problemInput(
     localResult: {
       schemaVersion: 1,
       taskId: TASK_ID,
-      runner: "node-test",
+      runner: "http-mock",
       outcome: "passed",
       startedAt: "2026-11-06T00:00:00Z",
       durationMs: 1,

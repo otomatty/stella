@@ -6,7 +6,7 @@
 import { sha256Hex } from "./hash.js";
 import { withoutLineComments } from "./starter-code.js";
 import type { TaskManifest } from "./manifest.js";
-import { RUNNERS, type RunnerPlanKind } from "./runners.js";
+import { RUNNERS, type RunnerId, type RunnerPlanKind } from "./runners.js";
 
 /** `^[a-z0-9][a-z0-9-]*$`。`..`・空白・`-p:` はここに当たらない。 */
 export const PROBLEM_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
@@ -24,16 +24,34 @@ export function isProblemId(value: string): boolean {
   return PROBLEM_ID_PATTERN.test(value);
 }
 
-const PROBLEM_PLANS = new Set<RunnerPlanKind>(["vitest", "typescript", "dotnet"]);
+type ProblemFileExtensions = readonly [source: string, test: string];
 
-/** vitest・typescript は `.ts`、dotnet は `.cs`。書けない手順や不正な ID は null。 */
+const PROBLEM_RUNNER_EXTENSIONS: Partial<Record<RunnerId, ProblemFileExtensions>> = {
+  "ts-test": ["ts", "test.ts"],
+  "dotnet-test": ["cs", "test.cs"],
+  "node-test": ["js", "test.js"],
+  "dom-test": ["js", "test.js"],
+  "static-preview": ["html", "checks.json"],
+};
+const PROBLEM_PLAN_EXTENSIONS: Partial<Record<RunnerPlanKind, ProblemFileExtensions>> = {
+  vitest: ["ts", "test.ts"],
+  typescript: ["ts", "test.ts"],
+  dotnet: ["cs", "test.cs"],
+};
+
+function problemFileExtensions(runner: RunnerId): ProblemFileExtensions | undefined {
+  return PROBLEM_RUNNER_EXTENSIONS[runner] ?? PROBLEM_PLAN_EXTENSIONS[RUNNERS[runner].plan];
+}
+
+/** 書けない runner や不正な ID は null。 */
 export function problemFiles(
-  plan: RunnerPlanKind,
+  runner: RunnerId,
   id: string,
 ): { source: string; test: string } | null {
-  if (!PROBLEM_PLANS.has(plan) || !isProblemId(id)) return null;
-  const ext = plan === "dotnet" ? "cs" : "ts";
-  return { source: `src/${id}.${ext}`, test: `tests/${id}.test.${ext}` };
+  const extensions = problemFileExtensions(runner);
+  if (!extensions || !isProblemId(id)) return null;
+  const [source, test] = extensions;
+  return { source: `src/${id}.${source}`, test: `tests/${id}.${test}` };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -42,16 +60,18 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 /**
  * `problems` が無い課題は何も足さない。あるときは 1 件以上で、書ける手順だけを通す。
- * `plan` が null なのは、runner 自体がまだ不正なとき。
+ * `runner` が null なのは、runner 自体がまだ不正なとき。
  */
 export function readProblems(
   raw: unknown,
-  plan: RunnerPlanKind | null,
+  runner: RunnerId | null,
 ): { problems?: TaskProblem[]; errors: string[] } {
   if (raw === undefined) return { errors: [] };
   const errors: string[] = [];
-  if (plan === null || !PROBLEM_PLANS.has(plan)) {
-    errors.push("problems は手順が vitest・typescript・dotnet の課題だけに書けます");
+  if (runner === null || !problemFileExtensions(runner)) {
+    errors.push(
+      "problems は static-preview または手順が vitest・typescript・dotnet の課題だけに書けます",
+    );
   }
   if (!Array.isArray(raw) || raw.length === 0) {
     errors.push("problems は 1 件以上の配列で書いてください");
@@ -147,6 +167,7 @@ export function resolveRelativeImport(
   from: string,
   specifier: string,
   files: ReadonlySet<string>,
+  javascript = false,
 ): string | undefined {
   const parts = from.split("/").slice(0, -1);
   for (const segment of specifier.split("/")) {
@@ -159,9 +180,11 @@ export function resolveRelativeImport(
   const path = parts.join("/");
   return [
     path,
+    ...(javascript ? [`${path}.js`] : []),
     `${path}.ts`,
     `${path}.tsx`,
     path.replace(/\.js$/, ".ts"),
+    ...(javascript ? [`${path}/index.js`] : []),
     `${path}/index.ts`,
     `${path}/index.tsx`,
   ].find((candidate) => files.has(candidate));
@@ -240,9 +263,11 @@ function packageFingerprint(encoded: string): string {
   }
 }
 
-function starterFingerprint(encoded: string): string {
+function starterFingerprint(encoded: string, path: string): string {
   const bytes = Uint8Array.from(atob(encoded), (ch) => ch.charCodeAt(0));
-  const stripped = new TextEncoder().encode(withoutLineComments(new TextDecoder().decode(bytes)));
+  const stripped = new TextEncoder().encode(
+    withoutLineComments(new TextDecoder().decode(bytes), path),
+  );
   let binary = "";
   for (const byte of stripped) binary += String.fromCharCode(byte);
   return btoa(binary);
@@ -257,7 +282,7 @@ export async function problemFingerprints(
   const plan = RUNNERS[definition.runner].plan;
   // hint は実行に影響しないため、配布用の .stella/task.json と同様に指紋に含めない。
   const problems = definition.problems.map(({ id, title }) => {
-    const paths = problemFiles(plan, id);
+    const paths = problemFiles(definition.runner, id);
     if (!paths) throw new Error(`問題のファイル名が不正です: ${id}`);
     return { id, title, paths: [paths.source, paths.test] };
   });
@@ -265,6 +290,7 @@ export async function problemFingerprints(
     problems.flatMap(({ id, paths }) => paths.map((path) => [path, id] as const)),
   );
   const distributedPaths = new Set(Object.keys(files));
+  const javascript = problemFileExtensions(definition.runner)?.[0] === "js";
   const sharedFiles = Object.keys(files)
     .sort()
     .flatMap((path) => {
@@ -298,7 +324,7 @@ export async function problemFingerprints(
         const problem = paths.map((path, index) => {
           if (!Object.hasOwn(files, path))
             throw new Error(`問題の配布ファイルがありません: ${path}`);
-          return [path, index === 0 ? starterFingerprint(files[path]) : files[path]];
+          return [path, index === 0 ? starterFingerprint(files[path], path) : files[path]];
         });
         const hash = await sha256Hex(encoder.encode(JSON.stringify([sharedHash, title, problem])));
         return [id, hash] as const;
@@ -319,7 +345,7 @@ export async function problemFingerprints(
     );
     const code = starterPaths.has(path) ? withoutLineComments(decoded) : decoded;
     const paths = relativeImportSpecifiers(code).flatMap((specifier) => {
-      const dependency = resolveRelativeImport(path, specifier, distributedPaths);
+      const dependency = resolveRelativeImport(path, specifier, distributedPaths, javascript);
       return dependency ? [dependency] : [];
     });
     importsByPath.set(path, paths);

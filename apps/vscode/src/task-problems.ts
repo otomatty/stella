@@ -14,7 +14,6 @@ import { normalizeForHash } from "@stella/shared/tasks/hash";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import { canSubmit, type RunResult } from "@stella/shared/tasks/run-result";
-import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   isRunResult,
   type SupportEvent,
@@ -109,7 +108,7 @@ export function problemWorkStatus(
 }
 
 export function problemSource(manifest: TaskManifest, id: string): string | null {
-  return problemFiles(RUNNERS[manifest.runner].plan, id)?.source ?? null;
+  return problemFiles(manifest.runner, id)?.source ?? null;
 }
 
 /**
@@ -124,9 +123,10 @@ export function problemForPath(manifest: TaskManifest, rel: string): TaskProblem
 }
 
 export function problemForTestPath(manifest: TaskManifest, rel: string): TaskProblem | undefined {
-  const plan = RUNNERS[manifest.runner].plan;
   const normalized = rel.replaceAll("\\", "/");
-  return manifest.problems?.find((problem) => problemFiles(plan, problem.id)?.test === normalized);
+  return manifest.problems?.find(
+    (problem) => problemFiles(manifest.runner, problem.id)?.test === normalized,
+  );
 }
 
 /** 提出済みでない最初の問題。全部提出済みなら undefined。 */

@@ -45,7 +45,7 @@ const manifest: TaskManifest = {
   id: "extra/unit/calc",
   title: "計算",
   kind: "basic",
-  runner: "node-test",
+  runner: "http-mock",
   problems: [
     { id: "q01-add", title: "足す" },
     { id: "q02-sub", title: "引く" },
@@ -100,7 +100,7 @@ async function passedRun(root: string, id: string): Promise<RunResult> {
   return {
     schemaVersion: 1,
     taskId: manifest.id,
-    runner: "node-test",
+    runner: "http-mock",
     outcome: "passed",
     startedAt: "2026-11-06T00:00:00.000Z",
     durationMs: 10,

@@ -7,11 +7,17 @@ export const EXTENSION_VERSION_PARAM = "extension";
 const EXTENSION_REQUIREMENTS: {
   runners: Partial<Record<RunnerId, string>>;
   fields: Partial<Record<keyof TaskManifest, string>>;
+  problemRunners: Partial<Record<RunnerId, string>>;
 } = {
   runners: {
     "git-record": "0.7.0",
     "ts-test": "0.6.0",
     "dotnet-test": "0.6.0",
+  },
+  problemRunners: {
+    "node-test": "0.17.0",
+    "dom-test": "0.17.0",
+    "static-preview": "0.17.0",
   },
   fields: {
     problems: "0.8.0",
@@ -25,7 +31,11 @@ export function requiredExtensionVersionForFiles(
   manifest: TaskManifest,
   paths: readonly string[],
 ): string | null {
-  return manifest.problems?.length && !paths.includes("README.md") ? "0.12.0" : null;
+  if (!manifest.problems?.length) return null;
+  return (
+    EXTENSION_REQUIREMENTS.problemRunners[manifest.runner] ??
+    (paths.includes("README.md") ? null : "0.12.0")
+  );
 }
 
 /** 課題に当てはまる要件のうち、最も高い版。ファイル一覧を省略した場合は定義だけを見る。 */
@@ -38,7 +48,11 @@ export function requiredExtensionVersion(
     if (manifest[field as keyof TaskManifest] === undefined) continue;
     if (required === null || extensionSatisfies(version, required)) required = version;
   }
-  const filesVersion = paths && requiredExtensionVersionForFiles(manifest, paths);
+  const filesVersion = paths
+    ? requiredExtensionVersionForFiles(manifest, paths)
+    : manifest.problems?.length
+      ? EXTENSION_REQUIREMENTS.problemRunners[manifest.runner]
+      : undefined;
   return filesVersion && (required === null || extensionSatisfies(filesVersion, required))
     ? filesVersion
     : required;

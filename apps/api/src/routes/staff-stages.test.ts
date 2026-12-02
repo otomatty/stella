@@ -222,7 +222,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
   });
 
   it.each([
-    ["node-test", "ts", "問1 足す"],
+    ["node-test", "js", "問1 足す"],
     ["dotnet-test", "cs", "Q01 ★ 足す"],
   ])("%s の問題文を配布ファイルから取得する", async (runner, ext, heading) => {
     await prepareDetail();

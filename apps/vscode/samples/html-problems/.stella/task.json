@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "html-css-basics/samples/html-problems",
+  "title": "見出しと段落を書く",
+  "kind": "basic",
+  "runner": "static-preview",
+  "submit": {
+    "files": [
+      "src/*.html"
+    ]
+  },
+  "protected": [
+    "tests/**"
+  ],
+  "problems": [
+    {
+      "id": "q01-heading",
+      "title": "見出しを書く"
+    },
+    {
+      "id": "q02-paragraph",
+      "title": "段落を書く"
+    }
+  ]
+}

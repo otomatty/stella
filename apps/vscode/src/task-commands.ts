@@ -998,7 +998,7 @@ async function openNextProblemAfterSubmission(
       viewColumn: vscode.ViewColumn.One,
       preview: false,
     });
-    const submitted = problemFiles(RUNNERS[manifest.runner].plan, problemId);
+    const submitted = problemFiles(manifest.runner, problemId);
     if (!submitted) return;
     const tabs = vscode.window.tabGroups.all.flatMap(({ tabs }) =>
       tabs.filter((tab) => {
@@ -1209,8 +1209,8 @@ async function renderTaskReadme(
   const problemTestLines = await failedTestLines(root, problemRun);
   let problemTestSource: { problemId: string; source: string } | undefined;
   if (current) {
-    const test = problemFiles(RUNNERS[manifest.runner].plan, current.id)?.test;
-    if (test?.endsWith(".test.ts")) {
+    const test = problemFiles(manifest.runner, current.id)?.test;
+    if (test && /(?:\.test\.[jt]s|\.checks\.json)$/.test(test)) {
       const source = await readTestSource(root, path.resolve(root, test));
       if (source) problemTestSource = { problemId: current.id, source };
     }

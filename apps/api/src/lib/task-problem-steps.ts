@@ -5,7 +5,7 @@ import {
   type TaskProblemStepSummary,
 } from "@stella/shared/tasks/problem-steps";
 import type { TaskProblem } from "@stella/shared/tasks/problems";
-import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
+import type { RunnerId } from "@stella/shared/tasks/runners";
 import { lockKindOfLessonType, type LockStep } from "@stella/shared/tasks/step-lock";
 import { and, asc, eq, isNotNull, isNull, or } from "drizzle-orm";
 import type { Db } from "../db/client.js";
@@ -82,7 +82,7 @@ interface StageProblemTask {
   status: (typeof taskProgress.$inferSelect)["status"] | null;
   gated: boolean;
   ready: boolean;
-  plan?: RunnerPlanKind;
+  runner?: RunnerId;
   steps: StageProblemStep[];
 }
 
@@ -170,7 +170,6 @@ export async function loadStageStepLocks(
     const problems = parsed.problems;
     if (!problems) return [];
     const saved: SavedProblem[] = [];
-    const plan = parsed.runner ? RUNNERS[parsed.runner].plan : undefined;
     byTask.set(id, {
       problems,
       saved,
@@ -178,7 +177,7 @@ export async function loadStageStepLocks(
       status,
       gated: problems.some((problem) => problem.after),
       ready: false,
-      plan,
+      runner: parsed.runner,
       steps: [],
     });
     return [

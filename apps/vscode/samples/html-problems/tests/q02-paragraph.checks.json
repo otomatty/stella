@@ -1,0 +1,12 @@
+[
+  {
+    "type": "html-document",
+    "path": "src/q02-paragraph.html"
+  },
+  {
+    "type": "element-text",
+    "path": "src/q02-paragraph.html",
+    "tag": "p",
+    "text": "HTML を学びます。"
+  }
+]

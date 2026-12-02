@@ -216,9 +216,8 @@ function problemFileReasons(
 ): string[] {
   const problemId = input.problemId;
   if (!problemId) return [];
-  const plan = RUNNERS[manifest.runner].plan;
   const listed = manifest.problems?.some((problem) => problem.id === problemId) ?? false;
-  const paths = problemFiles(plan, problemId);
+  const paths = problemFiles(manifest.runner, problemId);
   if (!listed || !paths) return ["問題の ID が一覧にありません"];
   const reasons: string[] = [];
   if (input.localResult.problemId !== problemId)

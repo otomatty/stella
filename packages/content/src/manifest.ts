@@ -32,7 +32,6 @@ import {
   problemStepLabel,
 } from "../../shared/src/tasks/problem-steps.js";
 import { problemFiles, type TaskProblem } from "../../shared/src/tasks/problems.js";
-import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
 import { isIslandWithoutRequirements } from "../../shared/src/skill-map/islands.js";
 import { sortNatural } from "./natural-order.mjs";
@@ -454,11 +453,11 @@ function unwrapProblemIntroduction(text: string): string {
 
 /** 画面に題名があるので、雛形のコメントから問題を解くための補足だけを本文にする。 */
 function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string): string {
-  const plan = RUNNERS[task.definition.runner].plan;
-  const path = problemFiles(plan, problem.id)?.source;
+  const path = problemFiles(task.definition.runner, problem.id)?.source;
   const file = path ? task.bundle.files[path] : undefined;
   const source = file ? Buffer.from(file, "base64").toString("utf8") : "";
-  const { heading: firstLine = title, details = [] } = problemStatementFromSource(source) ?? {};
+  const { heading: firstLine = title, details = [] } =
+    problemStatementFromSource(source, path) ?? {};
   const introduction = firstLine.startsWith(title)
     ? unwrapProblemIntroduction(firstLine.slice(title.length).replace(/^[。、.,\s]+/, ""))
     : firstLine;

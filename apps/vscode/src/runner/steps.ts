@@ -29,7 +29,11 @@ import {
   deployUrlProblem,
   runUrlProblem,
 } from "@stella/shared/tasks/ci-run";
-import { TASK_STATE_DIR, type TaskManifest } from "@stella/shared/tasks/manifest";
+import {
+  readProblemStaticChecks,
+  TASK_STATE_DIR,
+  type TaskManifest,
+} from "@stella/shared/tasks/manifest";
 import {
   isLintableFile,
   type LintFinding,
@@ -37,6 +41,7 @@ import {
   type RunStepResult,
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
+import { problemFiles } from "@stella/shared/tasks/problems";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   asCliPath,
@@ -796,7 +801,17 @@ export const staticStep: StepDefinition = {
   id: "static",
   label: "HTML の確認",
   async run(ctx) {
-    const tests = await runStaticChecks(ctx.root, ctx.manifest.static?.checks ?? []);
+    const checks = ctx.problem ? [] : [...(ctx.manifest.static?.checks ?? [])];
+    if (ctx.manifest.runner === "static-preview") {
+      const problems = ctx.problem ? [ctx.problem] : (ctx.manifest.problems ?? []);
+      for (const problem of problems) {
+        const files = problemFiles(ctx.manifest.runner, problem.id);
+        if (!files) throw new Error(`問題のファイル名が不正です: ${problem.id}`);
+        const content = await readFileInRoot(ctx.root, files.test, LIMITS.protectedFileBytes);
+        checks.push(...readProblemStaticChecks(content.toString("utf8"), files));
+      }
+    }
+    const tests = await runStaticChecks(ctx.root, checks);
     const passed = tests.filter((t) => t.status === "passed").length;
     return {
       status: passed === tests.length ? "passed" : "failed",

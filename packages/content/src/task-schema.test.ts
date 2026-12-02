@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { problemFingerprints } from "../../shared/src/tasks/problems.js";
 import { checkSourceReferences, unitContentHash } from "./check-source-references.js";
 import { buildContentManifest } from "./manifest.js";
+import { assertProblemFiles } from "./task-content.js";
 import { parseTaskDefinition, toRuntimeManifest } from "./task-schema.js";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,7 +26,7 @@ function problemTask(overrides: Record<string, unknown> = {}) {
     kind: "basic",
     pattern: "html-page",
     skills: { uses: ["html-document"], assesses: ["preview-changes"] },
-    runner: "node-test",
+    runner: "http-mock",
     environment: "static-web-01",
     submit: { files: ["src/**/*.ts"], explanation: false, debuggingRecord: false },
     support: { hintLevels: 0, solutionUnlock: "passed" },
@@ -185,7 +186,7 @@ describe("問題つきの課題の定義", () => {
     ).toThrow("id");
     expect(() =>
       parseTaskDefinition(
-        problemTask({ runner: "static-preview", problems: [{ id: "a", title: "題" }] }),
+        problemTask({ runner: "env-diagnose", problems: [{ id: "a", title: "題" }] }),
         {},
       ),
     ).toThrow("vitest");
@@ -227,6 +228,37 @@ describe("問題つきの課題のファイル", () => {
     }
     return root;
   }
+
+  it("HTML のテストの形式と対象を教材の検査で確かめる", () => {
+    const root = mkdtempSync(join(tmpdir(), "stella-html-problem-task-"));
+    roots.push(root);
+    const source = "src/q01.html";
+    const test = "tests/q01.checks.json";
+    const files = {
+      [`starter/${source}`]: "<!-- 問1 見出しを書く -->\n",
+      [`private/solution/${source}`]: "<h1>見出し</h1>\n",
+      [test]: JSON.stringify([{ type: "element-text", path: source, tag: "h1", text: "見出し" }]),
+    };
+    for (const [rel, text] of Object.entries(files)) {
+      const file = join(root, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, text);
+    }
+    const definition = parseTaskDefinition(
+      problemTask({
+        runner: "static-preview",
+        submit: { files: ["src/*.html"], explanation: false, debuggingRecord: false },
+        protected: ["tests/**"],
+        problems: [{ id: "q01", title: "見出しを書く" }],
+      }),
+      {},
+    );
+    expect(() => assertProblemFiles(root, definition)).not.toThrow();
+    writeFileSync(join(root, test), files[test].replace(source, "src/q02.html"));
+    expect(() => assertProblemFiles(root, definition)).toThrow(
+      'tests/q01.checks.json[0].path は "src/q01.html"',
+    );
+  });
 
   it("問題のファイルと protected された共通ファイルを読む", () => {
     const root = place({});

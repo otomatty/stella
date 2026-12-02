@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSafeRelativePattern, parseTaskManifest } from "./manifest.js";
+import { isSafeRelativePattern, parseTaskManifest, readProblemStaticChecks } from "./manifest.js";
 
 function base(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
@@ -534,7 +534,7 @@ describe("parseTaskManifest (問題)", () => {
       ).ok,
     ).toBe(false);
     expect(parseTaskManifest(base({ problems: [{ id: "a", title: "  " }] })).ok).toBe(false);
-    for (const runner of ["static-preview", "env-diagnose", "e2e", "next-app", "ci-deploy"]) {
+    for (const runner of ["env-diagnose", "e2e", "next-app", "ci-deploy"]) {
       const result = parseTaskManifest(base({ runner, problems: [{ id: "a", title: "題" }] }));
       expect(result.ok, runner).toBe(false);
       if (result.ok) return;
@@ -642,4 +642,35 @@ describe("ファイルと Git の検査の定義", () => {
       ).toBe(false);
     },
   );
+});
+
+describe("問題別の HTML の確認", () => {
+  const files = { source: "src/q1.html", test: "tests/q1.checks.json" };
+
+  it("static-preview で問題別の確認だけを定義できる", () => {
+    expect(
+      parseTaskManifest(
+        base({
+          runner: "static-preview",
+          submit: { files: ["src/*.html"] },
+          protected: ["tests/**"],
+          problems: [{ id: "q1", title: "見出し" }],
+        }),
+      ).ok,
+    ).toBe(true);
+  });
+
+  it("その問題の HTML を対象にした StaticCheck の配列を読む", () => {
+    const checks = [{ type: "element-text", path: files.source, tag: "h1", text: "見出し" }];
+    expect(readProblemStaticChecks(JSON.stringify(checks), files)).toEqual(checks);
+    expect(readProblemStaticChecks(`\uFEFF${JSON.stringify(checks)}`, files)).toEqual(checks);
+    expect(() => readProblemStaticChecks("{", files)).toThrow("JSON として読めません");
+    expect(() => readProblemStaticChecks("[]", files)).toThrow("1 件以上");
+    expect(() =>
+      readProblemStaticChecks(JSON.stringify([{ ...checks[0], path: "src/q2.html" }]), files),
+    ).toThrow('tests/q1.checks.json[0].path は "src/q1.html"');
+    expect(() =>
+      readProblemStaticChecks(JSON.stringify([{ ...checks[0], tag: "H1" }]), files),
+    ).toThrow("小文字のタグ名");
+  });
 });

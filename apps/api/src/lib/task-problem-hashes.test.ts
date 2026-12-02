@@ -54,12 +54,12 @@ describe("loadProblemRevisionHashes", () => {
       kind: "basic",
       runner: "node-test" as const,
       problems,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
       checks: { lint: false, format: false },
     };
     const files = {
-      "src/q1.ts": Buffer.from("export const value = 0;\n").toString("base64"),
-      "tests/q1.test.ts": Buffer.from('test("q1", () => {});\n').toString("base64"),
+      "src/q1.js": Buffer.from("export const value = 0;\n").toString("base64"),
+      "tests/q1.test.js": Buffer.from('test("q1", () => {});\n').toString("base64"),
     };
     const definition = JSON.stringify({
       runner: "node-test",
@@ -162,7 +162,7 @@ describe("loadProblemRevisionHashes", () => {
         problemId: "q1",
         contentHash: OLD,
         source: "tests" as const,
-        path: "src/q1.ts",
+        path: "src/q1.js",
         code: "export const value = 1;",
       },
     ];

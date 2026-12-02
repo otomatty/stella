@@ -175,6 +175,7 @@ export async function importedEditableFiles(
   editable: readonly string[],
 ): Promise<string[]> {
   const allowed = new Set(editable);
+  const javascript = source.endsWith(".js");
   const visited = new Set([source]);
   const pending = [source];
   for (const file of pending) {
@@ -185,7 +186,7 @@ export async function importedEditableFiles(
       continue;
     }
     for (const specifier of relativeImportSpecifiers(content)) {
-      const imported = resolveRelativeImport(file, specifier, allowed);
+      const imported = resolveRelativeImport(file, specifier, allowed, javascript);
       if (!imported || visited.has(imported)) continue;
       visited.add(imported);
       pending.push(imported);
@@ -305,7 +306,7 @@ function resolveRunProblem(
   | { ok: false; summary: string } {
   if (requested === undefined) return { ok: true };
   const found = manifest.problems?.find((item) => item.id === requested);
-  const files = found ? problemFiles(RUNNERS[manifest.runner].plan, found.id) : null;
+  const files = found ? problemFiles(manifest.runner, found.id) : null;
   if (!found || !files) {
     return { ok: false, summary: `問題 ${requested} はこの課題にありません` };
   }
