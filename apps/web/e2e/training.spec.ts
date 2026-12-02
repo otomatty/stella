@@ -59,8 +59,6 @@ function summary(overrides: Partial<SrsTrainingSummary> = {}): SrsTrainingSummar
     mastered_today: 0,
     tomorrow_total: 2,
     mastered_this_week: 3,
-    groups: [],
-    mastered_recent: [],
     ...overrides,
   };
 }

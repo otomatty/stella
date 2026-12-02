@@ -226,20 +226,15 @@ describe("復習対象の設定", () => {
       answered_in_slot: 0,
     });
     const training = await get<SrsTrainingSummary>("training");
-    expect(training.groups.flatMap((group) => group.items.map((item) => item.question_id))).toEqual(
-      ["included"],
-    );
-    expect(training.mastered_recent).toEqual([]);
+    expect(training.items.map((item) => item.question_id)).toEqual(["included"]);
     expect(await get<SrsTrainingCount>("training/count")).toEqual({
       training_total: 1,
       mastered_total: 0,
       today_remaining: 1,
     });
-    for (const path of ["training/questions", "training/questions?quiz_lesson_id=quiz"]) {
-      expect((await get<SrsTrainingQuestions>(path)).questions.map((q) => q.id)).toEqual([
-        "included",
-      ]);
-    }
+    expect(
+      (await get<SrsTrainingQuestions>("training/questions")).questions.map((q) => q.id),
+    ).toEqual(["included"]);
     for (const mode of ["daily", "training", "retry", "relearn"]) {
       expect((await answer("excluded-training", mode)).status).toBe(403);
     }
@@ -515,7 +510,7 @@ describe("復習の解答", () => {
 });
 
 describe("特訓", () => {
-  it("グループと問題を指定順で返し、教材・できるようになった問題と件数を集計する", async () => {
+  it("本人の公開・受講中の問題だけを並べ、教材とできるようになった問題を数える", async () => {
     stage("an-earlier-stage", "published", "active", 1);
     quiz("legacy", "an-earlier-stage", 0, "practice");
     quiz("more", "main", 5);
@@ -544,51 +539,43 @@ describe("特訓", () => {
     card("locked-mastered", { quizId: "locked", masteredAt: dayStart });
 
     const summary = await get<SrsTrainingSummary>("training");
-    expect(summary).toMatchObject({ training_total: 5, mastered_total: 3 });
+    expect(summary).toMatchObject({
+      training_total: 5,
+      mastered_total: 3,
+      mastered_today: 1,
+      mastered_this_week: 2,
+    });
+    expect(summary).not.toHaveProperty("groups");
+    expect(summary).not.toHaveProperty("mastered_recent");
     expect(await get<SrsTrainingCount>("training/count")).toEqual({
       training_total: 5,
       mastered_total: 3,
       today_remaining: 5,
     });
-    expect(summary.groups.map((group) => group.quiz_lesson_id)).toEqual([
-      "more",
-      "legacy",
-      "earlier",
-      "quiz",
+    expect(summary.items.map((item) => item.question_id)).toEqual([
+      "more-2",
+      "quiz-1",
+      "legacy-1",
+      "earlier-1",
+      "more-1",
     ]);
-    const group = summary.groups[0];
-    expect(group).toMatchObject({
+    expect(summary.items[0]).toEqual({
+      question_id: "more-2",
+      prompt: "more-2",
+      quiz_lesson_id: "more",
       quiz_lesson_title: "more",
       stage_id: "main",
       stage_title: "main",
-      materials: [{ lesson_id: "first" }, { lesson_id: "second" }],
-      items: [
-        {
-          question_id: "more-2",
-          prompt: "more-2",
-          lapses: 7,
-          streak_days: 1,
-          last_lapse_at: new Date(dayStart - 1).toISOString(),
-          materials: [{ lesson_id: "second" }, { lesson_id: "first" }],
-        },
-        { question_id: "more-1", materials: [{ lesson_id: "first" }] },
+      lapses: 7,
+      streak_days: 1,
+      due_date: today,
+      reviewed_today: false,
+      status: "today",
+      materials: [
+        { lesson_id: "second", stage_id: "main", title: "second", type: "slides" },
+        { lesson_id: "first", stage_id: "main", title: "first", type: "text" },
       ],
     });
-    expect(group?.items[0]).not.toHaveProperty("explanation");
-    expect(summary.mastered_recent).toEqual([
-      {
-        question_id: "mastered-recent",
-        prompt: "mastered-recent",
-        mastered_at: new Date(dayStart).toISOString(),
-        stage_title: "main",
-      },
-      {
-        question_id: "mastered-yesterday",
-        prompt: "mastered-yesterday",
-        mastered_at: new Date(dayStart - 86_400_000).toISOString(),
-        stage_title: "main",
-      },
-    ]);
   });
 
   it("出題は本人の公開・受講中の対象カードに絞り、全体の取得は 20 問まで", async () => {
@@ -611,23 +598,6 @@ describe("特訓", () => {
     expect(questions[0]).toMatchObject({ in_training: true, prompt: "q21" });
     expect(questions[0]).not.toHaveProperty("explanation");
     expect(questions[0]?.options[0]).not.toHaveProperty("is_correct");
-    expect(
-      (await get<SrsTrainingQuestions>("training/questions?quiz_lesson_id=quiz")).questions,
-    ).toHaveLength(21);
-    for (const id of ["locked", "hidden", "not-knowledge", "only-other", "unknown"]) {
-      expect(await get<SrsTrainingQuestions>(`training/questions?quiz_lesson_id=${id}`)).toEqual({
-        questions: [],
-      });
-    }
-  });
-
-  it("できるようになった問題の最近の一覧は 20 件に絞る", async () => {
-    for (let i = 1; i <= 22; i++) card(`mastered${i}`, { masteredAt: dayStart + i });
-    const summary = await get<SrsTrainingSummary>("training");
-    expect(summary.mastered_total).toBe(22);
-    expect(summary.mastered_recent.map((item) => item.question_id)).toEqual(
-      Array.from({ length: 20 }, (_, i) => `mastered${22 - i}`),
-    );
   });
 });
 
