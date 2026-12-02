@@ -13,21 +13,11 @@
   "environment": "ts-test-02",
   "submit": {
     "files": [
-      "src/**/*.ts"
+      "src/**/*.ts",
+      "src/record-label/**"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [],
-    "rubric": [
-      {
-        "id": "record-label",
-        "criterion": "0分と未入力を区別し、渡された記録の値を使って表示文字列を組み立てている。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -45,12 +35,20 @@
     ".prettierrc.json",
     ".prettierignore",
     "tests/**",
-    "src/records.ts",
-    "src/demo.ts"
+    "src/shared/**",
+    "src/shared/demo.ts",
+    "src/shared/records.ts"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "record-label",
+      "title": "作業名と時間を表示する",
+      "folder": true
+    }
+  ]
 }

@@ -16,21 +16,10 @@
   "submit": {
     "files": [
       "src/**/*.ts",
-      "src/**/*.tsx"
+      "src/confirmed-total/**"
     ],
-    "explanation": true,
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [],
-    "rubric": [
-      {
-        "id": "confirmed-total",
-        "criterion": "集計の条件を変えた箇所と画面の変更箇所を挙げ、ブラウザで試した入力・操作・表示結果を説明欄に記録している。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -49,16 +38,24 @@
     ".prettierignore",
     "tests/**",
     "index.html",
-    "provided/main.tsx",
-    "provided/RecordList.tsx",
-    "provided/records.ts",
-    "provided/format-record.ts",
     "tsconfig.json",
-    "provided/types.ts"
+    "src/shared/**",
+    "src/shared/RecordList.tsx",
+    "src/shared/format-record.ts",
+    "src/shared/main.tsx",
+    "src/shared/records.ts",
+    "src/shared/types.ts"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "confirmed-total",
+      "title": "週報の合計を確定分に変える",
+      "folder": true
+    }
+  ]
 }

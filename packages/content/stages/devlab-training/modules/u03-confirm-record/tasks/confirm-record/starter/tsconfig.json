@@ -16,7 +16,6 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "tests/**/*.ts",
-    "tests/**/*.tsx",
     "vitest.setup.ts"
   ]
 }

@@ -17,7 +17,6 @@
     {
       "files": [
         "src/**/*.{ts,tsx}",
-        "provided/**/*.{ts,tsx}",
         "tests/**/*.{ts,tsx}",
         "vitest.setup.ts"
       ],
@@ -233,7 +232,8 @@
     },
     {
       "files": [
-        "src/App.tsx"
+        "src/confirmed-total/App.tsx",
+        "src/shared/**/*.{ts,tsx}"
       ],
       "rules": {
         "typescript/explicit-function-return-type": "off"

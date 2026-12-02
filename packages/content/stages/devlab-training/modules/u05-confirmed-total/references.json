@@ -1,21 +1,30 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u05-confirmed-total@3",
-  "contentHash": "3cfb84870abf6255e10574fd938af873017d6c17309caa326ab153c43305d0bf",
+  "unitId": "devlab-training/u05-confirmed-total@4",
+  "contentHash": "34ce5e303ede7584b40056bf542ca35737be385f739d1c8000a232cf1e1ec5a5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-weekly-report/knowledge.md",
       "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。一覧を保ちながら集計ルールを変更し、入力・操作・表示結果を報告できることを扱う。",
+      "usedFor": "一覧と集計の条件の違いを読み取り、週を切り替えたときの結果を答える独自の知識問題。",
       "authorship": "original",
       "reuse": "original",
       "reviewStatus": "draft"
     },
     {
+      "contentId": "l1-weekly-report/steps.md",
+      "sourceRefs": [],
+      "usedFor": "ブラウザーで週を切り替え、一覧と確定分の合計を確かめる手順。",
+      "authorship": "original",
+      "reuse": "original",
+      "reviewStatus": "draft",
+      "environmentRef": "devlab-react-ts-02@1"
+    },
+    {
       "contentId": "tasks/confirmed-total/README.md",
       "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。一覧を保ちながら集計ルールを変更し、入力・操作・表示結果を報告できることを扱う。",
+      "usedFor": "問題の雛形と配布テストで、一覧を保った確定分の集計と操作後の表示更新を扱う。",
       "authorship": "original-exercise",
       "reuse": "original",
       "reviewStatus": "draft",

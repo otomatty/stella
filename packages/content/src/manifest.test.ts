@@ -141,9 +141,9 @@ describe("buildContentManifest", () => {
       if (!task) throw new Error("課題文のある課題が見つかりません");
       expect(task.definition.problems).toBeUndefined();
       expect(task.lessonId).toBe("task-m0-first-page-q01-first-page");
-      const lesson = fixture.stages[0].sections
-        ?.find(({ id }) => id === task.unitId)
-        ?.lessons.find(({ id }) => id === task.lessonId);
+      const lessons = fixture.stages[0].sections?.find(({ id }) => id === task.unitId)?.lessons;
+      expect(lessons?.slice(-2).map(({ type }) => type)).toEqual(["quiz", "text"]);
+      const lesson = lessons?.find(({ id }) => id === task.lessonId);
       expect(lesson).toMatchObject({
         title: `${task.definition.title} 課題文`,
         duration: "5分",
@@ -268,7 +268,7 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("まとめを廃止し、確認クイズと6件の手順のページを配る", () => {
+  it("まとめを廃止し、確認クイズと11件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
     const lessons = stages.flatMap(
@@ -283,6 +283,11 @@ describe("buildContentManifest", () => {
       ["このステージの進め方", undefined],
       ["VS Code と STELLA 拡張の準備", true],
       ["はじめての課題の手順", undefined],
+      ["作業記録を端末で確かめる", undefined],
+      ["別の週を加えたときの合計をテストする", undefined],
+      ["ブラウザーで下書きを確定する", undefined],
+      ["配布テストで API の応答を確かめる", undefined],
+      ["確定分の合計をブラウザーで確かめる", undefined],
       ["進め方とルール", undefined],
       ["ファイル操作の手順", undefined],
       ["確認A・Bの進め方", undefined],
@@ -1572,8 +1577,19 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     });
     expect(training?.prerequisites ?? []).toEqual([]);
     expect(training?.sections).toHaveLength(5);
+    const trainingTasks = tasks.filter(({ stageId }) => stageId === training?.id);
+    expect(trainingTasks).toHaveLength(5);
     for (const section of training?.sections ?? []) {
-      expect(section.lessons.map((lesson) => lesson.type)).toEqual(["quiz", "text"]);
+      const task = trainingTasks.find(({ unitId }) => unitId === section.id);
+      expect(task?.definition.problems).toEqual([
+        { id: task?.definition.id.split("/").at(-1), title: task?.definition.title, folder: true },
+      ]);
+      expect(section.lessons.map(({ type }) => type)).toEqual(["text", "quiz", "text"]);
+      expect(section.lessons.at(-1)).toMatchObject({
+        id: task?.lessonId,
+        title: `${task?.definition.title}の問題`,
+        duration: "1 問",
+      });
     }
   });
 

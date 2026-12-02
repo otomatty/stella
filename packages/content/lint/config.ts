@@ -124,7 +124,7 @@ const runners: Partial<Record<RunnerId, Config>> = {
 
 const returnTypeRule = "typescript/explicit-function-return-type";
 // 問題文で求める戻り値の型注釈は解く対象のソースで確認する。
-// 配布テスト・provided/・セットアップにも従来の規則は適用する。
+// 配布テスト・セットアップにも従来の規則は適用する。
 const devlabReturnTypes: Override = {
   files: ["src/**/*.{ts,tsx}"],
   rules: { [returnTypeRule]: "error" },
@@ -167,15 +167,7 @@ const units: Partial<Record<string, Layer>> = {
   // この単元では関数の戻り値を含め、型推論を使う練習をする。
   "devlab-ts-ch01/u03-type-inference": inferReturnType(...devlabReturnTypes.files),
   "devlab-training/u03-confirm-record": trainingReact,
-  "devlab-training/u05-confirmed-total": {
-    ...trainingReact,
-    files: [
-      "src/**/*.{ts,tsx}",
-      "provided/**/*.{ts,tsx}",
-      "tests/**/*.{ts,tsx}",
-      "vitest.setup.ts",
-    ],
-  },
+  "devlab-training/u05-confirmed-total": trainingReact,
 };
 
 const tasks: Partial<Record<string, Layer>> = {
@@ -192,13 +184,16 @@ const tasks: Partial<Record<string, Layer>> = {
   "devlab-ts-ch08/u100-extra/extra": inferReturnType("src/e01-concurrency-limit.ts"),
   // JSX の表示とイベント処理を練習する。配布済みの App も JSX の戻り値は推論する。
   "devlab-training/u03-confirm-record/confirm-record": inferReturnType(
-    "src/RecordList.tsx",
-    "src/App.tsx",
+    "src/confirm-record/RecordList.tsx",
+    "src/shared/App.tsx",
   ),
   // Hono が登録したルートに応じて作る型を推論に任せる。
-  "devlab-training/u04-records-api/records-api": inferReturnType("src/app.ts"),
+  "devlab-training/u04-records-api/records-api": inferReturnType("src/records-api/app.ts"),
   // 既存の画面で集計する条件を変更する課題。コンポーネントの戻り値は推論に任せる。
-  "devlab-training/u05-confirmed-total/confirmed-total": inferReturnType("src/App.tsx"),
+  "devlab-training/u05-confirmed-total/confirmed-total": inferReturnType(
+    "src/confirmed-total/App.tsx",
+    "src/shared/**/*.{ts,tsx}",
+  ),
 };
 
 function applyLayer(config: Config, layer: Layer): Config {

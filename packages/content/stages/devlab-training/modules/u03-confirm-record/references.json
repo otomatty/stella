@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u03-confirm-record@5",
-  "contentHash": "24edc0f9170151c5b3e910d9bc46f180c8577f011889c9d2d6f9a9ab89e9aaee",
+  "unitId": "devlab-training/u03-confirm-record@6",
+  "contentHash": "1de86015123ffd59a6fcdf17e37df05390cdadcc883c77f53dd0b320fdbe7b17",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -13,9 +13,18 @@
       "reviewStatus": "draft"
     },
     {
+      "contentId": "l1-weekly-report/steps.md",
+      "sourceRefs": [],
+      "usedFor": "ブラウザーで、操作した行だけを確定できるか確かめる手順。",
+      "authorship": "original",
+      "reuse": "original",
+      "reviewStatus": "draft",
+      "environmentRef": "devlab-react-ts-02@1"
+    },
+    {
       "contentId": "tasks/confirm-record/README.md",
       "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。一覧で状態を表示し、操作した記録の ID を更新処理に渡せることを扱う。",
+      "usedFor": "問題の雛形と配布テストで、行の状態の表示と操作した記録の ID を扱う。",
       "authorship": "original-exercise",
       "reuse": "original",
       "reviewStatus": "draft",
