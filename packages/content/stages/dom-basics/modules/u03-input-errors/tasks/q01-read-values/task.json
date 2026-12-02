@@ -17,25 +17,10 @@
   "environment": "dom-test-02",
   "submit": {
     "files": [
-      "src/inputs.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "read-current-values",
-        "criterion": "送信を受けた時点で値を読み、数量は Number で数値に変換し、会員の選択は checked で読んでいる。",
-        "required": true
-      },
-      {
-        "id": "render-as-text",
-        "criterion": "ユーザーの入力を画面に出すときは textContent を使い、innerHTML を使っていない。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -59,11 +44,21 @@
     ".prettierignore",
     "index.html",
     "tests/**",
-    "src/main.js"
+    "src/shared/main.js"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-01-read-inputs",
+      "title": "入力を読んで表示を更新する",
+      "after": "3-1-2",
+      "refs": [
+        "3-1-1"
+      ]
+    }
+  ]
 }

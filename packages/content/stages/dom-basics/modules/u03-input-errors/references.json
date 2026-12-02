@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dom-basics/u03-input-errors@5",
-  "contentHash": "e657611ab3bafc9676517d8c47f058458e935979084b15636e74f47596301c91",
+  "unitId": "dom-basics/u03-input-errors@6",
+  "contentHash": "9d01954e9fbfb6a0350a5a6469945664e2cc17947f422e169c5ba95411c89961",
   "environmentRef": "dom-test-01@1",
   "uses": [
     {
@@ -102,7 +102,7 @@
         "SRC-mdn-dom-submit-event-20261119",
         "SRC-mdn-dom-prevent-default-20261119"
       ],
-      "usedFor": "現在値を取得し、空白の除去、数値変換、フォーム送信を練習する自作課題。",
+      "usedFor": "問1。送信時の入力を読み、前後の空白を除いた文字列や数値に変換した数量から、対応するフォームの表示を更新します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -118,7 +118,7 @@
         "SRC-mdn-js-if-else-20261119",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "文字列の比較と数値の境界を使い、エラー文を返す検証関数を作る自作課題。",
+      "usedFor": "問1〜6。必須入力、文字数、数量、メールアドレス、確認用の入力、郵便番号を検証し、各関数からエラー文か空文字を返します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -135,7 +135,7 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119"
       ],
-      "usedFor": "送信時の検証、入力欄とエラー文の関連付け、修正時の再検証を練習する自作課題。",
+      "usedFor": "問1。登録フォームを送信すると各入力欄にエラーを結び、修正した欄を再検証します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -155,7 +155,7 @@
         "SRC-mdn-js-if-else-20261119",
         "SRC-mdn-js-logical-and-20261119"
       ],
-      "usedFor": "数量と会員区分を読み取り、JavaScript の条件練習で扱った注文計算をフォームにつなぐ自作課題。",
+      "usedFor": "問1。数量と会員区分を読み、JavaScript の条件練習で扱った注文計算をフォームにつなぎます。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -172,7 +172,7 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119"
       ],
-      "usedFor": "複数の条件を持つフォームを、画面の仕様から組み立てる自作課題。",
+      "usedFor": "問1。人数、参加日、連絡先の条件から参加申込フォームのエラーと完了を表示します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -189,7 +189,7 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119"
       ],
-      "usedFor": "フォームの送信、エラーの再表示、入力時のエラーの更新を直す自作課題。",
+      "usedFor": "問1。備品貸出フォームの送信、エラー文の重複、修正時に残るエラーを直します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -206,7 +206,7 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119"
       ],
-      "usedFor": "問い合わせを題材に、文字数と返信先の検証、フォームのエラー表示を確認する自作課題。",
+      "usedFor": "問1。件名と本文の文字数、返信先を検証し、問い合わせフォームにエラーを表示します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -223,7 +223,7 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119"
       ],
-      "usedFor": "予約変更を題材に、数値の範囲、日付、理由の文字数とエラー表示の定着を確認する自作課題。",
+      "usedFor": "問1。人数の範囲、日付、理由の文字数を検証し、予約変更フォームにエラーを表示します。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

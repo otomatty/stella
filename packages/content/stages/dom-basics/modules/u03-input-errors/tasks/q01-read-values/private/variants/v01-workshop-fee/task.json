@@ -17,25 +17,10 @@
   "environment": "dom-test-02",
   "submit": {
     "files": [
-      "src/workshop.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "calculate-total",
-        "criterion": "空欄と数値の 0 を区別し、入力を数値に直してから料金を計算している。",
-        "required": true
-      },
-      {
-        "id": "update-result",
-        "criterion": "送信のたびに現在の入力から料金を表示し直し、空欄なら前の表示を消している。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -59,11 +44,17 @@
     ".prettierignore",
     "index.html",
     "tests/**",
-    "src/main.js"
+    "src/shared/main.js"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "v01-01-workshop-fee",
+      "title": "工作教室の参加費を表示する"
+    }
+  ]
 }

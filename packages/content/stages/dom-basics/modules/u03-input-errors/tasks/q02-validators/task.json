@@ -17,25 +17,10 @@
   "environment": "dom-test-02",
   "submit": {
     "files": [
-      "src/validators.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "pure-validators",
-        "criterion": "各検証関数は引数だけで判定し、DOM を参照・更新せず、エラー文か空文字を返している。",
-        "required": true
-      },
-      {
-        "id": "quantity-range",
-        "criterion": "数量は空欄を区別してから数値に変換し、整数かどうかと両端を含む範囲を確かめている。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -60,12 +45,50 @@
     ".prettierignore",
     "index.html",
     "tests/**",
-    "src/main.js",
-    "src/preview.js"
+    "src/shared/main.js",
+    "src/shared/preview.js"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q02-01-validate-required",
+      "title": "必須入力を検証する",
+      "after": "3-2-1",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q02-02-validate-length",
+      "title": "最大文字数を検証する",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q02-03-validate-quantity",
+      "title": "数量の範囲を検証する",
+      "after": "3-2-1",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q02-04-validate-email",
+      "title": "メールアドレスを検証する",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q02-05-validate-confirmation",
+      "title": "確認用の入力と照合する",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q02-06-validate-postal-code",
+      "title": "郵便番号を検証する",
+      "after": "3-2-1"
+    }
+  ]
 }
