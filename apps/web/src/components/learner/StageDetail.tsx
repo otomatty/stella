@@ -1,7 +1,5 @@
 import { useGuidedStages } from "@/hooks/useGuidedStages";
 import { guidedDeadline } from "@/lib/guided-stages";
-import { useFirstSteps } from "@/hooks/useFirstSteps";
-import { FirstStepsCard } from "./FirstStepsCard";
 import {
   ChevronLeft,
   ChevronRight,
@@ -99,7 +97,6 @@ export const StageDetail = ({
   onOpenLesson,
   onOpenSubmission,
 }: StageDetailProps) => {
-  const firstSteps = useFirstSteps();
   const guided = useGuidedStages(currentUserId);
   const guidance = guided.stages.find((item) => item.stage_id === stage.id);
   const guidanceDue = guidedDeadline(guidance?.due_at ?? null);
@@ -240,8 +237,6 @@ export const StageDetail = ({
         <ChevronLeft size={14} />
         <span>ステージ一覧に戻る</span>
       </button>
-
-      {firstSteps?.stage_id === stage.id ? <FirstStepsCard data={firstSteps} /> : null}
 
       <div className="grid gap-6 items-start grid-cols-1 lg:grid-cols-[1fr_320px]">
         <div>
