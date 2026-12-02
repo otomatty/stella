@@ -329,9 +329,25 @@ describe("問題の提出", () => {
 
     const response = await post(input);
     expect(response.status, await response.clone().text()).toBe(201);
-    expect(await db.select().from(taskProblemResults)).toMatchObject([
+    const saved = await db.select().from(taskProblemResults);
+    expect(saved).toMatchObject([
       { problemId: first.id, path: `src/${first.id}`, code: "", files: input.files },
     ]);
+    const catalog = await request(app(), env, "/api/tasks/for-stage/stage", { token });
+    expect(catalog.status).toBe(200);
+    const { tasks: summaries } = await json<{ tasks: TaskSummary[] }>(catalog);
+    expect(summaries.find(({ id }) => id === TASK_ID)).toMatchObject({
+      problem_items: [
+        {
+          id: first.id,
+          state: "submitted",
+          source: `src/${first.id}/`,
+          resultSource: "tests",
+          firstPassedAt: saved[0].firstPassedAt.toISOString(),
+        },
+        { id: second.id, state: "open" },
+      ],
+    });
     const url = `/api/tasks/problem-results?${new URLSearchParams({ taskId: TASK_ID, problemId: first.id })}`;
     expect(await (await request(app(), env, url, { token })).json()).toMatchObject({
       files: sources,
@@ -596,7 +612,11 @@ describe("問題の提出", () => {
       expect(catalog.tasks.find(({ id }) => id === TASK_ID)).toMatchObject({
         problems_total: 2,
         problems_passed: 2,
-        problem_items: PROBLEMS.map(() => ({ state: "submitted", resultSource: "legacy-pass" })),
+        problem_items: PROBLEMS.map(() => ({
+          state: "submitted",
+          resultSource: "legacy-pass",
+          firstPassedAt: passedAt.toISOString(),
+        })),
       });
       const progress = await json<{ rows: { lesson_id: string; completed: boolean }[] }>(
         await request(app(), env, "/api/lesson-progress", { token }),
@@ -841,6 +861,8 @@ describe("問題の提出", () => {
         label: "問1",
         source: "src/q01-add.ts",
         state: "submitted",
+        resultSource: "tests",
+        firstPassedAt: expect.any(String),
         refs: [
           {
             lessonId: "summary",
@@ -1431,6 +1453,8 @@ describe("問題の提出", () => {
               state: "submitted",
               refs,
               manual: true,
+              resultSource: "manual",
+              firstPassedAt: expect.any(String),
             },
             {
               id: "q01-add",
@@ -1463,8 +1487,12 @@ describe("問題の提出", () => {
     expect(summary).toMatchObject({
       problems_manual: 1,
       problems: [
-        { id: "q02-sub", state: "submitted", manual: true },
-        { id: "q01-add", state: "submitted" },
+        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
+        { id: "q01-add", state: "submitted", resultSource: "tests" },
+      ],
+      problem_items: [
+        { id: "q01-add", state: "submitted", resultSource: "tests" },
+        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
       ],
     });
     expect(summary?.problems?.[1]).not.toHaveProperty("manual");

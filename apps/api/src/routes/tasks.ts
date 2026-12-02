@@ -186,11 +186,15 @@ async function stageTaskList(
           runner,
           legacyPassedAt,
         } = problemTask;
-        const savedIds = new Set(saved.map((row) => row.problemId));
-        const completionFields = (id: string) =>
-          legacyPassedAt && !savedIds.has(id)
-            ? { resultSource: "legacy-pass" as const, firstPassedAt: legacyPassedAt.toISOString() }
-            : {};
+        const savedById = new Map(saved.map((row) => [row.problemId, row]));
+        const completionFields = (id: string) => {
+          const row = savedById.get(id);
+          const { source: resultSource, firstPassedAt } = problemResultFields(
+            passed.has(id) ? row : undefined,
+            row ? undefined : legacyPassedAt,
+          );
+          return resultSource ? { resultSource, firstPassedAt } : {};
+        };
         const manualResults = new Set(
           saved
             .filter((row) => row.source === "manual" && passed.has(row.problemId))
