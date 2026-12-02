@@ -32,7 +32,7 @@ sourceRefs: ["SRC-mdn-html-20261005", "SRC-dev-env-editor-20261107"]
 
 </details>
 
-### Q3. 手元の確認で通らなかったときは、結果の見出しから読み、直して保存し、確認し直します。
+### Q3. 「確認して提出」で通らなかったときは、結果を読み、直して保存してから、もう一度押します。
 <!-- kind: boolean; skills: stella-task-loop; topic: t3-run-check -->
 
 - A. 正しい
@@ -41,6 +41,19 @@ sourceRefs: ["SRC-mdn-html-20261005", "SRC-dev-env-editor-20261107"]
 <details>
 <summary>解答</summary>
 
-**A** — 通らなかった項目のメッセージを手がかりに直し、保存して確認し直します。
+**A** — 確認が通らなければ提出されません。結果のメッセージを手がかりに直します。
+
+</details>
+
+### Q4. 「確認して提出」で全項目が通ると、どうなりますか？
+<!-- kind: single; skills: stella-task-loop; topic: t4-submit -->
+
+- A. その問題が提出されて済みになる
+- B. その問題が提出前の状態に戻る
+
+<details>
+<summary>解答</summary>
+
+**A** — 全項目が通ると問題が送られます。ステータスバーの提出数で確かめられます。
 
 </details>

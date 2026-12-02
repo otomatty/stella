@@ -1,14 +1,6 @@
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import {
@@ -34,18 +26,9 @@ function fixture(common: string, stage = "") {
   const root = mkdtempSync(join(tmpdir(), "stella-rules-"));
   roots.push(root);
   mkdirSync(join(root, "stages"));
-  cpSync(join(content, "stages/dev-env-basics"), join(root, "stages/dev-env-basics"), {
+  cpSync(join(content, "src/__fixtures__/format2-sample"), join(root, "stages/dev-env-basics"), {
     recursive: true,
   });
-  // 実教材の規則から切り離し、setTaskRules で指定した規則だけを検証する。
-  const copiedStage = join(root, "stages/dev-env-basics");
-  for (const relative of readdirSync(copiedStage, { recursive: true, encoding: "utf8" })) {
-    if (basename(relative) !== "task.json") continue;
-    const file = join(copiedStage, relative);
-    const task = JSON.parse(readFileSync(file, "utf8"));
-    if (task.review) delete task.review.rules;
-    writeFileSync(file, JSON.stringify(task));
-  }
   mkdirSync(join(root, "stages/javascript-basics"));
   writeFileSync(
     join(root, "stages/javascript-basics/stage.json"),
@@ -60,7 +43,7 @@ function fixture(common: string, stage = "") {
 function setTaskRules(root: string, rules: unknown) {
   const file = join(
     root,
-    "stages/dev-env-basics/modules/u02-first-task/tasks/q01-first-page/task.json",
+    "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page/task.json",
   );
   const task = JSON.parse(readFileSync(file, "utf8"));
   task.review.rules = rules;
@@ -173,7 +156,7 @@ describe("課題が指す規則", () => {
   });
   it("教材の読み込みで、課題の review.rules を確かめる", () => {
     const ok = fixture(
-      rule("CR-A-01", "dev-env-basics/u02-first-task"),
+      rule("CR-A-01", "dev-env-basics/m0-first-page"),
       rule("DEV-A-01", "dev-env-basics"),
     );
     setTaskRules(ok, [
@@ -195,7 +178,10 @@ describe("課題が指す規則", () => {
 describe("task.json の review", () => {
   const raw = JSON.parse(
     readFileSync(
-      join(content, "stages/dev-env-basics/modules/u02-first-task/tasks/q01-first-page/task.json"),
+      join(
+        content,
+        "src/__fixtures__/format2-sample/modules/m0-first-page/tasks/q01-first-page/task.json",
+      ),
       "utf8",
     ),
   );

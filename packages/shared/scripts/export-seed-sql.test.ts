@@ -864,20 +864,28 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
   });
 
   it("課題の private/ とヒントは task_private にだけ入り、配布 bundle・レッスンに出ない", () => {
+    const stagesDir = new URL("../../content/stages/", import.meta.url);
     const taskDir = new URL(
-      "../../content/stages/dev-env-basics/modules/u02-first-task/tasks/q01-first-page/",
-      import.meta.url,
+      "dev-env-basics/modules/u02-first-task/tasks/q01-first-page/",
+      stagesDir,
     );
+    // 移行前の課題に残るレビュー観点も、非公開の素材として確かめる。
+    const legacyTaskDir = new URL(
+      "html-css-basics/modules/u00-files/tasks/q01-note-file/",
+      stagesDir,
+    );
+    const explanation = new URL("private/explanation.md", taskDir);
+    const review = new URL("private/review.md", legacyTaskDir);
     const statements = sql.split("\n");
-    for (const rel of [
-      "private/solution/index.html",
-      "private/explanation.md",
-      "private/review.md",
-      "hints.md",
+    for (const file of [
+      new URL("private/solution/src/q01-first-page.html", taskDir),
+      explanation,
+      review,
+      new URL("hints.md", taskDir),
     ]) {
-      const body = readFileSync(new URL(rel, taskDir));
-      const carrying = statements.filter((line) => line.includes(body.toString("base64")));
-      expect(carrying.length, rel).toBeGreaterThan(0);
+      const encoded = readFileSync(file).toString("base64");
+      const carrying = statements.filter((line) => line.includes(encoded));
+      expect(carrying.length, file.pathname).toBeGreaterThan(0);
       // 非公開の素材は task_private と、その版 (task_private_versions、#33) にだけ入る。
       expect(
         carrying.every(
@@ -885,28 +893,51 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
             line.startsWith("insert into task_private ") ||
             line.startsWith("insert into task_private_versions "),
         ),
-        rel,
+        file.pathname,
       ).toBe(true);
     }
-    // 解説・レビューの観点の本文は、レッスンの markdown としても出ない。
-    for (const rel of ["private/explanation.md", "private/review.md"]) {
-      const lastLine = readFileSync(new URL(rel, taskDir), "utf8").trim().split("\n").at(-1);
-      expect(lastLine && sql.includes(lastLine), rel).toBe(false);
+    for (const file of [explanation, review]) {
+      const lastLine = readFileSync(file, "utf8").trim().split("\n").at(-1);
+      expect(lastLine, file.pathname).toBeTruthy();
+      expect(sql, file.pathname).not.toContain(lastLine);
     }
   });
 
-  it("課題を課題文のレッスンと結び (類題の印は付けない)、固定した開始点の無い課題は開始点を消す", () => {
-    const lessonId = stableUuid("lesson:ses:dev-env-basics:task-u02-first-task-q01-first-page");
-    expect(sql).toContain(`insert into lessons (id, section_id, title, type, "order"`);
+  it("問題のない課題を課題文レッスンと結ぶ", () => {
+    const taskId = "html-css-basics/u00-files/q01-note-file";
+    const lessonId = lessonUuid("ses", "html-css-basics", "task-u00-files-q01-note-file");
     expect(sql).toContain(`select '${lessonId}', s.id,`);
     expect(sql).toMatch(
       new RegExp(
-        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('dev-env-basics/u02-first-task/q01-first-page',.*'${lessonId}', null\\) on conflict`,
+        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*'${lessonId}', null\\) on conflict`,
       ),
     );
-    expect(sql).toContain(
-      "delete from task_fixed_starts where task_id = 'dev-env-basics/u02-first-task/q01-first-page';",
+  });
+
+  it("最初の課題は手順のあとに問題レッスンを置き、課題文レッスンと固定した開始点を持たない", () => {
+    const stage = "dev-env-basics";
+    const taskId = "dev-env-basics/u02-first-task/q01-first-page";
+    const steps = lessonUuid("ses", stage, "steps-0-1");
+    const problem = lessonUuid(
+      "ses",
+      stage,
+      "problem-u02-first-task-q01-first-page-q01-first-page",
     );
+    const readme = lessonUuid("ses", stage, "task-u02-first-task-q01-first-page");
+    const lessonRows = sql.split("\n").filter((line) => line.startsWith("insert into lessons "));
+    expect(lessonRows.some((line) => line.includes(`select '${readme}', s.id,`))).toBe(false);
+    expect(lessonRows.find((line) => line.includes(`select '${steps}', s.id,`))).toContain(
+      "'はじめての課題の手順', 'text', 4,",
+    );
+    const problemRow = lessonRows.find((line) => line.includes(`select '${problem}', s.id,`));
+    expect(problemRow).toContain("'問1 最初のページを作る', 'text', 5,");
+    expect(problemRow).toContain(`'${taskId}', 'q01-first-page'`);
+    expect(sql).toMatch(
+      new RegExp(
+        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*null, null\\) on conflict`,
+      ),
+    );
+    expect(sql).toContain(`delete from task_fixed_starts where task_id = '${taskId}';`);
   });
 
   it("checkout の範囲のコーディング規則だけを入れ替える", () => {

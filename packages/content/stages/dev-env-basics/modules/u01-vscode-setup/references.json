@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dev-env-basics/u01-vscode-setup@10",
-  "contentHash": "87e0133a33a761dbae39c279c13a40ed59ca45b0f487258a38ad32f2f41c7aa7",
+  "unitId": "dev-env-basics/u01-vscode-setup@11",
+  "contentHash": "8ce025b36d8fb790dc328367e84fda4abc1dac7b712f8433eeb4caf6513282a9",
   "environmentRef": "static-web-02@1",
   "uses": [
     {

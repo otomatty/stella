@@ -39,7 +39,7 @@
       "image": "clip:vscode/open-in-browser#reveal",
       "beats": [
         {
-          "say": "エクスプローラーで index.html を右クリックします。",
+          "say": "エクスプローラーで問題の HTML ファイルを右クリックします。",
           "clip": "vscode/open-in-browser#reveal",
           "zoom": "left"
         },
@@ -120,9 +120,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-argon",
-    "sayHash": "02d07b3a6c003833e4be252470057cf65652aa9723b3a0e0490a11409cb935e6"
-  }
+  ]
 }

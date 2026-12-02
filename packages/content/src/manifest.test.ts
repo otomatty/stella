@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -122,25 +122,62 @@ describe("buildContentManifest", () => {
   });
 
   it("問題のない課題は今までどおり課題文を載せる", () => {
+    const root = mkdtempSync(join(tmpdir(), "manifest-plain-task-"));
+    try {
+      const stagesRoot = join(root, "stages");
+      cpSync(
+        new URL("./__fixtures__/format2-sample", import.meta.url),
+        join(stagesRoot, "dev-env-basics"),
+        {
+          recursive: true,
+        },
+      );
+      for (const name of ["skills.json", "patterns.json", "environments", "sources"])
+        cpSync(new URL(`../${name}`, import.meta.url), join(root, name), { recursive: true });
+      const fixture = buildContentManifest(stagesRoot);
+      const task = fixture.tasks.find(
+        ({ definition }) => definition.id === "dev-env-basics/m0-first-page/q01-first-page",
+      );
+      if (!task) throw new Error("課題文のある課題が見つかりません");
+      expect(task.definition.problems).toBeUndefined();
+      expect(task.lessonId).toBe("task-m0-first-page-q01-first-page");
+      const lesson = fixture.stages[0].sections
+        ?.find(({ id }) => id === task.unitId)
+        ?.lessons.find(({ id }) => id === task.lessonId);
+      expect(lesson).toMatchObject({
+        title: `${task.definition.title} 課題文`,
+        duration: "5分",
+        markdown: expect.stringContaining(
+          Buffer.from(task.bundle.files["README.md"], "base64").toString("utf8"),
+        ),
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("最初の課題は手順のあとに問題を出し、そのあとに確認クイズを置く", () => {
     const task = tasks.find(
-      ({ stageId, definition, lessonId, bundle }) =>
-        stageId === "dev-env-basics" &&
-        lessonId &&
-        !definition.problems &&
-        bundle.files["README.md"],
+      ({ definition }) => definition.id === "dev-env-basics/u02-first-task/q01-first-page",
     );
-    if (!task) throw new Error("課題文のある課題が見つかりません");
-    const lesson = stages
-      .find(({ id }) => id === task.stageId)
-      ?.sections?.find(({ id }) => id === task.unitId)
-      ?.lessons.find(({ id }) => id === task.lessonId);
-    expect(lesson).toMatchObject({
-      title: `${task.definition.title} 課題文`,
-      duration: "5分",
-      markdown: expect.stringContaining(
-        Buffer.from(task.bundle.files["README.md"], "base64").toString("utf8"),
-      ),
-    });
+    expect(task?.lessonId).toBeNull();
+    expect(task?.bundle.files).not.toHaveProperty("README.md");
+    const problemLessonId = "problem-u02-first-task-q01-first-page-q01-first-page";
+    expect(task?.problemSteps).toEqual([
+      { problemId: "q01-first-page", stepLessonId: problemLessonId },
+    ]);
+    const lessons = stages
+      .find(({ id }) => id === "dev-env-basics")
+      ?.sections?.find(({ id }) => id === "u02-first-task")?.lessons;
+    expect(lessons?.map(({ id }) => id)).toEqual([
+      "0-1-1",
+      "0-1-2",
+      "0-1-3",
+      "0-1-4",
+      "steps-0-1",
+      problemLessonId,
+      "quiz-0-1",
+    ]);
   });
 
   it("標準18ステージの予定時間が教材から入り、合計1229時間になる", () => {
@@ -231,7 +268,7 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("まとめを廃止し、確認クイズと3件の手順のページを配る", () => {
+  it("まとめを廃止し、確認クイズと4件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
     const lessons = stages.flatMap(
@@ -245,6 +282,7 @@ describe("buildContentManifest", () => {
     ).toEqual([
       ["このステージの進め方", undefined],
       ["VS Code と STELLA 拡張の準備", true],
+      ["はじめての課題の手順", undefined],
       ["進め方とルール", undefined],
     ]);
   });

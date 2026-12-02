@@ -1,4 +1,12 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,10 +18,8 @@ import { assertProblemFiles } from "./task-content.js";
 import { parseTaskDefinition, toRuntimeManifest } from "./task-schema.js";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
-const taskFile = join(
-  content,
-  "stages/dev-env-basics/modules/u02-first-task/tasks/q01-first-page/task.json",
-);
+const sample = join(content, "src/__fixtures__/format2-sample");
+const taskFile = join(sample, "modules/m0-first-page/tasks/q01-first-page/task.json");
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -21,7 +27,7 @@ afterEach(() => {
 
 function problemTask(overrides: Record<string, unknown> = {}) {
   return {
-    id: "dev-env-basics/u02-first-task/q02-problems",
+    id: "dev-env-basics/m0-first-page/q02-problems",
     title: "問題",
     kind: "basic",
     pattern: "html-page",
@@ -92,7 +98,7 @@ describe("問題つきの課題の定義", () => {
     { refs: ["1-2-3", "dev-env-basics:1-2-3"], value: "dev-env-basics:1-2-3" },
   ])("不正な手がかり $value を課題 ID と値を示して拒む", ({ refs, value }) => {
     const parse = () => parseTaskDefinition(problemTask({ refs }), {});
-    expect(parse).toThrow("dev-env-basics/u02-first-task/q02-problems の refs");
+    expect(parse).toThrow("dev-env-basics/m0-first-page/q02-problems の refs");
     expect(parse).toThrow(value);
   });
 
@@ -103,7 +109,7 @@ describe("問題つきの課題の定義", () => {
       refs: [ref],
     }));
     expect(() => parseTaskDefinition(problemTask({ problems }), {})).toThrow(
-      `dev-env-basics/u02-first-task/q02-problems の問題 q01-add-tax の refs に after と同じレッスンは書けません: ${ref}`,
+      `dev-env-basics/m0-first-page/q02-problems の問題 q01-add-tax の refs に after と同じレッスンは書けません: ${ref}`,
     );
   });
 
@@ -194,18 +200,39 @@ describe("問題つきの課題の定義", () => {
 });
 
 describe("問題つきの課題のファイル", () => {
-  const unit = "stages/dev-env-basics/modules/u02-first-task/tasks/q02-problems";
+  const unit = "stages/dev-env-basics/modules/m0-first-page/tasks/q02-problems";
 
   function place(files: Record<string, string>, task: Record<string, unknown> = problemTask()) {
     const root = mkdtempSync(join(tmpdir(), "stella-problem-task-"));
     roots.push(root);
     mkdirSync(join(root, "stages"));
-    cpSync(join(content, "stages/dev-env-basics"), join(root, "stages/dev-env-basics"), {
+    cpSync(sample, join(root, "stages/dev-env-basics"), {
       recursive: true,
     });
+    const modules = join(root, "stages/dev-env-basics/modules");
+    renameSync(join(modules, "u00-start"), join(modules, "a0-start"));
+    const earlierReferences = join(modules, "a0-start/references.json");
+    writeFileSync(
+      earlierReferences,
+      readFileSync(earlierReferences, "utf8").replace(
+        "dev-env-basics/u00-start@",
+        "dev-env-basics/a0-start@",
+      ),
+    );
+    const earlierSlides = join(modules, "a0-start/l1-public/t1-public/slides.md");
+    writeFileSync(
+      earlierSlides,
+      readFileSync(earlierSlides, "utf8").replace("id: sample-public-slides", "id: 01-1-3"),
+    );
     for (const name of ["skills.json", "patterns.json", "environments", "sources"]) {
       cpSync(join(content, name), join(root, name), { recursive: true });
     }
+    const lessonDir = join(root, "stages/dev-env-basics/modules/m0-first-page/l1-save-and-preview");
+    mkdirSync(join(lessonDir, "t2-preview"));
+    writeFileSync(
+      join(lessonDir, "t2-preview/slides.md"),
+      "---\nid: 0-1-2\ntitle: 表示を確認する\ntakeaway: 表示を確認する\nsourceRefs: []\n---\n# 表示\n",
+    );
     const body: Record<string, string> = {
       "hints.md": "",
       "starter/src/q01-add-tax.ts": "export const tax = 1;\n",
@@ -268,12 +295,12 @@ describe("問題つきの課題のファイル", () => {
     expect(added?.definition.problems).toHaveLength(2);
     expect(added?.definition.review).toEqual({ rubric: [], escalateWhen: [] });
     expect(added?.bundle.manifest.problems).toHaveLength(2);
-    expect(added?.lessonId).toBe("task-u02-first-task-q02-problems");
+    expect(added?.lessonId).toBe("task-m0-first-page-q02-problems");
     expect(manifest.stages[0].sections?.flatMap((section) => section.lessons)).toContainEqual(
       expect.objectContaining({ id: added?.lessonId }),
     );
     expect(plain?.bundle.contentHash).toBe(
-      "a242450c646a13e76323ededf556a7ff76a83f056e242c51989fce75ccbe9d53",
+      "225b83e06c79c6dd803ec76e059a073d72cbbf946f1ae11bcb515665a7c42fe6",
     );
     expect(plain?.bundle.manifest).not.toHaveProperty("problems");
   });
@@ -281,6 +308,35 @@ describe("問題つきの課題のファイル", () => {
   function build(root: string) {
     return buildContentManifest(join(root, "stages"));
   }
+
+  it.each([true, false])("最後の動画と問題の間に手順を入れる (手順あり: %s)", (hasSteps) => {
+    const [first, second] = problemTask().problems;
+    const root = place(
+      {},
+      problemTask({
+        problems: [
+          { ...first, after: "0-1-1" },
+          { ...second, after: "0-1-2" },
+        ],
+      }),
+    );
+    if (!hasSteps)
+      rmSync(
+        join(root, "stages/dev-env-basics/modules/m0-first-page/l1-save-and-preview/steps.md"),
+      );
+    const lessons = build(root).stages[0].sections?.find(
+      ({ id }) => id === "m0-first-page",
+    )?.lessons;
+    expect(lessons?.map(({ id }) => id)).toEqual([
+      "0-1-1",
+      "problem-m0-first-page-q02-problems-q01-add-tax",
+      "0-1-2",
+      ...(hasSteps ? ["steps-0-1"] : []),
+      "problem-m0-first-page-q02-problems-q02-split-bill",
+      "quiz-0-1",
+      "task-m0-first-page-q01-first-page",
+    ]);
+  });
 
   it("問題の公開ヒントは配布 manifest に入り、提出を引き継ぐ指紋は変わらない", async () => {
     const root = place({});
@@ -334,7 +390,7 @@ describe("問題つきの課題のファイル", () => {
     const root = place({
       "private/variants/v01/problem-hints/q01-add-tax.md": "ヒント",
       "private/variants/v01/task.json": JSON.stringify(
-        problemTask({ id: "dev-env-basics/u02-first-task/v01" }),
+        problemTask({ id: "dev-env-basics/m0-first-page/v01" }),
       ),
     });
     expect(() => build(root)).toThrow(/類題には problem-hints\/ を置けません/);
@@ -384,11 +440,9 @@ describe("問題つきの課題のファイル", () => {
     const configPath = join(entryStage, "stage.json");
     const config = JSON.parse(readFileSync(configPath, "utf8"));
     writeFileSync(configPath, JSON.stringify({ ...config, prerequisites: ["z-middle"] }));
-    for (const unit of ["u00-start", "u01-vscode-setup"]) {
-      const path = join(entryStage, "modules", unit, "unit.json");
-      const config = JSON.parse(readFileSync(path, "utf8"));
-      writeFileSync(path, JSON.stringify({ ...config, public: false }));
-    }
+    const unitPath = join(entryStage, "modules/a0-start/unit.json");
+    const unitConfig = JSON.parse(readFileSync(unitPath, "utf8"));
+    writeFileSync(unitPath, JSON.stringify({ ...unitConfig, public: false }));
     const setRefs = (...refs: string[]) =>
       writeFileSync(join(root, unit, "task.json"), JSON.stringify(problemTask({ refs })));
     setRefs("z-first:1-2-3", "z-middle:1-2-3");
@@ -403,9 +457,9 @@ describe("問題つきの課題のファイル", () => {
     expect(() => build(root)).toThrow(/q02-problems.*存在しないステージ.*z-absent:1-2-3/);
     setRefs("z-first:1-2-4");
     expect(() => build(root)).toThrow(/q02-problems.*存在しないレッスン.*z-first:1-2-4/);
-    setRefs("u02-first-task/l9-missing");
+    setRefs("m0-first-page/l9-missing");
     expect(() => build(root)).toThrow(
-      /q02-problems.*refs には動画のトピック ID を書きます.*u02-first-task\/l9-missing/,
+      /q02-problems.*refs には動画のトピック ID を書きます.*m0-first-page\/l9-missing/,
     );
   });
 
@@ -417,7 +471,7 @@ describe("問題つきの課題のファイル", () => {
       mkdirSync(variant);
       writeFileSync(
         join(variant, "task.json"),
-        JSON.stringify(problemTask({ ...patch, id: "dev-env-basics/u02-first-task/v01" })),
+        JSON.stringify(problemTask({ ...patch, id: "dev-env-basics/m0-first-page/v01" })),
       );
       expect(() => build(root)).toThrow(/類題.*v01.*refs.*0-1-1/);
     },
@@ -443,7 +497,7 @@ describe("問題つきの課題のファイル", () => {
     const lessons = build(root).stages[0].sections?.flatMap((section) => section.lessons);
     const markdown = problems.map(
       ({ id }) =>
-        lessons?.find((lesson) => lesson.id === `problem-u02-first-task-q02-problems-${id}`)
+        lessons?.find((lesson) => lesson.id === `problem-m0-first-page-q02-problems-${id}`)
           ?.markdown,
     );
     expect(markdown).toEqual([
@@ -459,7 +513,10 @@ describe("問題つきの課題のファイル", () => {
     ["（税率（10%））", "税率（10%）"],
     ["（税率10%)", "（税率10%)"],
   ])("問題の補足 %s は全体を囲む一対の括弧だけ外す", (suffix, expected) => {
-    const problems = problemTask().problems.map((problem) => ({ ...problem, after: "01-1-3" }));
+    const problems = problemTask().problems.map((problem) => ({
+      ...problem,
+      after: "01-1-3",
+    }));
     const root = place(
       {
         "starter/src/q01-add-tax.ts": `// 問1 税込価格を返す${suffix}\nexport const tax = 1;\n`,
@@ -468,7 +525,7 @@ describe("問題つきの課題のファイル", () => {
     );
     const lesson = build(root)
       .stages[0].sections?.flatMap((section) => section.lessons)
-      .find(({ id }) => id === "problem-u02-first-task-q02-problems-q01-add-tax");
+      .find(({ id }) => id === "problem-m0-first-page-q02-problems-q01-add-tax");
     expect(lesson?.markdown).toBe(expected);
   });
 
@@ -482,13 +539,14 @@ describe("問題つきの課題のファイル", () => {
     });
     const root = place({}, task);
     const sections = build(root).stages[0].sections;
-    const earlier = sections?.find((section) => section.id === "u01-vscode-setup")?.lessons ?? [];
+    const earlier = sections?.find((section) => section.id === "a0-start")?.lessons ?? [];
     const video = earlier.findIndex((lesson) => lesson.id === "01-1-3");
-    expect(earlier.slice(video, video + 2).map((lesson) => lesson.id)).toEqual([
+    expect(earlier.slice(video, video + 3).map((lesson) => lesson.id)).toEqual([
       "01-1-3",
-      "problem-u02-first-task-q02-problems-q02-split-bill",
+      "steps-01-1",
+      "problem-m0-first-page-q02-problems-q02-split-bill",
     ]);
-    expect(earlier[video + 1].markdown).toBe("");
+    expect(earlier[video + 2].markdown).toBe("");
 
     const taskFile = join(root, unit, "task.json");
     writeFileSync(
@@ -504,26 +562,26 @@ describe("問題つきの課題のファイル", () => {
     const laterUnit = join(root, "stages/dev-env-basics/modules/u03-later");
     mkdirSync(laterUnit);
     cpSync(
-      join(root, "stages/dev-env-basics/modules/u02-first-task/l1-first-task"),
-      join(laterUnit, "l1-first-task"),
+      join(root, "stages/dev-env-basics/modules/m0-first-page/l1-save-and-preview"),
+      join(laterUnit, "l1-save-and-preview"),
       { recursive: true },
     );
     cpSync(
-      join(root, "stages/dev-env-basics/modules/u02-first-task/unit.json"),
+      join(root, "stages/dev-env-basics/modules/m0-first-page/unit.json"),
       join(laterUnit, "unit.json"),
     );
     const laterReferences = JSON.parse(
       readFileSync(
-        join(root, "stages/dev-env-basics/modules/u02-first-task/references.json"),
+        join(root, "stages/dev-env-basics/modules/m0-first-page/references.json"),
         "utf8",
       ),
     );
     laterReferences.unitId = "dev-env-basics/u03-later@1";
     writeFileSync(join(laterUnit, "references.json"), JSON.stringify(laterReferences));
-    const laterSlides = join(laterUnit, "l1-first-task/t1-edit-save/slides.md");
+    const laterSlides = join(laterUnit, "l1-save-and-preview/t1-saved-html/slides.md");
     writeFileSync(
       laterSlides,
-      readFileSync(laterSlides, "utf8").replace('id: "0-1-1"', 'id: "later-video"'),
+      readFileSync(laterSlides, "utf8").replace("id: 0-1-1", "id: later-video"),
     );
     writeFileSync(
       taskFile,
@@ -536,7 +594,7 @@ describe("問題つきの課題のファイル", () => {
 
     writeFileSync(
       laterSlides,
-      readFileSync(laterSlides, "utf8").replace('id: "later-video"', 'id: "9-9-9"'),
+      readFileSync(laterSlides, "utf8").replace("id: later-video", "id: 9-9-9"),
     );
     writeFileSync(taskFile, JSON.stringify(problemTask({ refs: ["9-9-9"] })));
     expect(() => build(root)).toThrow(/q02-problems.*同じ単元か前の単元.*9-9-9/);
@@ -545,7 +603,7 @@ describe("問題つきの課題のファイル", () => {
   it("問題つきの課題に README.md を置けない", () => {
     const root = place({ "README.md": "課題\n" });
     expect(() => build(root)).toThrow(
-      /問題つきの課題には README\.md を置きません。.*\/\/ 問N.*refs.*dev-env-basics\/u02-first-task\/q02-problems/,
+      /問題つきの課題には README\.md を置きません。.*\/\/ 問N.*refs.*dev-env-basics\/m0-first-page\/q02-problems/,
     );
   });
 
@@ -553,20 +611,20 @@ describe("問題つきの課題のファイル", () => {
     const root = place({
       "private/variants/v01/README.md": "類題\n",
       "private/variants/v01/task.json": JSON.stringify(
-        problemTask({ id: "dev-env-basics/u02-first-task/v01" }),
+        problemTask({ id: "dev-env-basics/m0-first-page/v01" }),
       ),
     });
     expect(() => build(root)).toThrow(
-      /問題つきの課題には README\.md を置きません。.*dev-env-basics\/u02-first-task\/v01/,
+      /問題つきの課題には README\.md を置きません。.*dev-env-basics\/m0-first-page\/v01/,
     );
   });
 
   it("README の無い問題つきの課題にも問題一覧のレッスンと参照元の対応がある", () => {
-    const root = place({}, problemTask({ environment: "static-web-02" }));
+    const root = place({});
     const manifest = build(root);
     const task = manifest.tasks.find((t) => t.definition.id === problemTask().id);
     expect(task?.bundle.files).not.toHaveProperty("README.md");
-    expect(task?.lessonId).toBe("task-u02-first-task-q02-problems");
+    expect(task?.lessonId).toBe("task-m0-first-page-q02-problems");
     expect(manifest.stages[0].sections?.flatMap((s) => s.lessons)).toContainEqual(
       expect.objectContaining({
         id: task?.lessonId,
@@ -583,11 +641,19 @@ describe("問題つきの課題のファイル", () => {
       (use: { contentId: string }) => use.contentId === "tasks/q01-first-page/README.md",
     );
     references.uses.push({ ...original, contentId: "tasks/q02-problems/README.md" });
+    references.uses.push({
+      contentId: "l1-save-and-preview/t2-preview/slides.md",
+      sourceRefs: [],
+      usedFor: "表示を確かめる操作",
+      authorship: "original",
+      reuse: "original",
+      reviewStatus: "draft",
+    });
     references.contentHash = unitContentHash(unitDir);
     writeFileSync(referencesPath, JSON.stringify(references));
     expect(
       checkSourceReferences(root).filter(
-        ({ unitId, severity }) => unitId.endsWith("/u02-first-task") && severity === "error",
+        ({ unitId, severity }) => unitId.endsWith("/m0-first-page") && severity === "error",
       ),
     ).toEqual([]);
 

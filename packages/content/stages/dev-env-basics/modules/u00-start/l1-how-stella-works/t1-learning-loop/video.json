@@ -1,19 +1,14 @@
 {
   "schema": 1,
   "brief": {
-    "goal": "「読むのは Webアプリ、書くのは VS Code」と「書く、確認する、提出する、結果を読む」の順番を言える。",
+    "goal": "Web で読み、VS Code で書き、確認して提出する順序を言える。",
     "stuck": "画面が 2 つあり、どちらで何をするのか迷う。確認で直すところが出ると、失敗だと感じてしまう。",
     "points": [
-      "読むのは Webアプリ、課題を書くのは VS Code。",
-      "書いたら確認する。直すところが出たら、直してもう一度確認する。",
-      "確認が通ったら提出し、Webアプリで結果を読む。"
+      "教材は Web で読み、課題のファイルは VS Code で書きます。",
+      "確認が通らないときは、結果を読んで直し、保存してもう一度確かめます。",
+      "最初の課題では、確認が通ると問題が提出されて済みになります。"
     ],
-    "leaveOut": [
-      "教材とクイズの細かい定義",
-      "提出を AI と管理者のどちらが見るか",
-      "VS Code の入れ方",
-      "課題文のパネルの細かい読み方"
-    ]
+    "leaveOut": ["確認クイズの解き方", "VS Code の入れ方", "課題パネルの細かい読み方"]
   },
   "art": {
     "two-screens": {
@@ -37,7 +32,7 @@
       "prompt": "The learner presses a key and a magenta paper plane carrying a small document flies out of a violet code editor window toward the upper right. Violet is the dominant color."
     },
     "result": {
-      "prompt": "The learner smiles at a blue web browser window showing a review card with a green check mark badge and abstract grey comment lines. Blue is the dominant color."
+      "prompt": "The learner smiles at a violet code editor with a green check mark showing that a problem is complete. Violet is the dominant color."
     }
   },
   "boards": {
@@ -57,14 +52,7 @@
           "label": "VS Code",
           "icon": "editor",
           "tone": "violet",
-          "cells": [2, 1, 3, 1]
-        },
-        {
-          "id": "web-result",
-          "label": "Webアプリ",
-          "icon": "browser",
-          "tone": "blue",
-          "cells": [5, 1, 1, 1]
+          "cells": [2, 1, 4, 1]
         }
       ],
       "nodes": [
@@ -82,7 +70,7 @@
         },
         {
           "id": "check",
-          "label": "確認する",
+          "label": "手元で確認",
           "art": "check",
           "at": [3, 1]
         },
@@ -94,7 +82,7 @@
         },
         {
           "id": "result",
-          "label": "結果を読む",
+          "label": "済みを確かめる",
           "art": "result",
           "at": [5, 1]
         }
@@ -169,149 +157,79 @@
     },
     {
       "id": "places",
-      "kind": "view",
       "role": "point",
-      "point": 1,
-      "title": "読む場所と、書く場所",
-      "image": "clip:web/read-lesson#open-lesson",
+      "title": "読む場所と書く場所",
+      "board": "loop",
       "beats": [
         {
-          "say": "Webアプリは、読む場所です。",
-          "clip": "web/read-lesson#open-lesson"
+          "say": "教材を読むときは、Web を開きます。",
+          "show": ["web-read", "read"]
         },
         {
-          "say": "教材を開いて、スライドを読み進めます。",
-          "clip": "web/read-lesson#next-slide"
-        },
-        {
-          "say": "課題を始めるときは、「VS Code で開く」を押します。",
-          "clip": "web/open-task#press-open"
-        },
-        {
-          "say": "VS Code に切り替わり、課題が開きます。",
-          "clip": "vscode/open-task#open"
-        },
-        {
-          "say": "VS Code は、課題を書く場所です。",
-          "spot": ["editor"]
+          "say": "課題のファイルを書くときは、VS Code を使います。",
+          "show": ["vscode", "write", "read-write"]
         }
-      ]
+      ],
+      "point": 1
     },
     {
       "id": "check",
-      "kind": "view",
       "role": "point",
-      "point": 2,
-      "title": "書いたら、確認する",
-      "image": "clip:vscode/run-check#press-check",
+      "title": "直してもう一度確かめる",
+      "board": "loop",
       "beats": [
         {
-          "say": "書いたら、「課題を確認する」を押します。",
-          "clip": "vscode/run-check#press-check"
+          "say": "ファイルを書いたら、問題ファイルの「確認して提出」を押します。",
+          "show": ["vscode", "write", "write-check", "check"]
         },
         {
-          "say": "直すところがあれば、ここに表示されます。",
-          "clip": "vscode/run-check#fail",
-          "zoom": "result"
+          "say": "通らなければ、結果を読んで直し、保存してからもう一度押します。",
+          "show": ["check-write"]
         }
-      ]
-    },
-    {
-      "id": "fix",
-      "kind": "view",
-      "role": "point",
-      "point": 2,
-      "title": "直して、もう一度",
-      "image": "clip:vscode/run-check#fix",
-      "beats": [
-        {
-          "say": "コードを直します。",
-          "clip": "vscode/run-check#fix",
-          "zoom": "code"
-        },
-        {
-          "say": "直したら、Ctrl + S で保存します。",
-          "speech": "直したら、コントロール プラス エスで保存します。",
-          "clip": "vscode/run-check#save",
-          "zoom": "all"
-        },
-        {
-          "say": "もう一度、確認します。",
-          "clip": "vscode/run-check#recheck"
-        },
-        {
-          "say": "すべて通ったら、確認は終わりです。",
-          "clip": "vscode/run-check#pass",
-          "zoom": "result"
-        }
-      ]
+      ],
+      "point": 2
     },
     {
       "id": "submit",
-      "kind": "view",
       "role": "point",
-      "point": 3,
-      "title": "通ったら、提出する",
-      "image": "clip:vscode/submit#press-submit",
+      "title": "確認が通ると提出される",
+      "board": "loop",
       "beats": [
         {
-          "say": "確認が通ったら、提出します。",
-          "clip": "vscode/submit#press-submit"
+          "say": "最初の課題では、確認が全部通ると、その問題が提出されます。",
+          "show": ["vscode", "check", "check-submit", "submit"]
         },
         {
-          "say": "取り組んだことを、短く書きます。",
-          "clip": "vscode/submit#write",
-          "speed": 2
+          "say": "提出できたことを、VS Code の提出数で確かめます。",
+          "show": ["submit-result", "result"]
         },
         {
-          "say": "「提出する」を押して、送ります。",
-          "clip": "vscode/submit#sent"
-        },
-        {
-          "say": "Webアプリに戻って、結果を読みます。",
-          "clip": "web/read-result#open-submissions"
+          "say": "同じ流れで次の問題にも取り組めます。",
+          "mark": [
+            {
+              "on": "result",
+              "kind": "check"
+            }
+          ]
         }
-      ]
+      ],
+      "point": 3
     },
     {
       "id": "recap",
       "role": "recap",
-      "title": "この繰り返しで進む",
+      "title": "読むところから提出まで",
       "board": "loop",
       "beats": [
         {
-          "say": "読むのは Webアプリ、書くのは VS Code です。",
-          "show": ["web-read", "vscode", "read", "write", "read-write"]
+          "say": "教材を読むのは Web、問題のファイルを書くのは VS Code です。",
+          "focus": ["read", "write"]
         },
         {
-          "say": "書いたら確認して、通ったら提出し、Webアプリで結果を読みます。",
-          "show": [
-            "write-check",
-            "check",
-            "check-submit",
-            "submit",
-            "web-result",
-            "submit-result",
-            "result"
-          ],
-          "travel": {
-            "along": ["write-check", "check-submit", "submit-result"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "直すところがあれば、直してもう一度確認します。",
-          "show": ["check-write"],
-          "travel": {
-            "along": ["check-write"],
-            "icon": "repeat"
-          }
+          "say": "最初の課題では確認が通ると提出されるので、済みになったことまで確かめます。",
+          "focus": ["check", "submit", "result"]
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-argon",
-    "sayHash": "45f4f7de374dd7dd6fcd5ddc14d3d20f48b45a1df0d2fb93112202a334958d9f"
-  }
+  ]
 }

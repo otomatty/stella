@@ -34,8 +34,8 @@ sourceRefs: ["SRC-dev-env-editor-20261107", "SRC-dev-env-win-setup-20261107", "S
 ### Q3. 翌日に同じ課題の続きを開く方法はどれですか？
 <!-- kind: single; skills: open-learning-folder; topic: t3-open-from-web -->
 
-- A. Web の同じ課題文の教材から「VS Code で開く」を押す
-- B. 毎回、新しい学習フォルダーを作る
+- A. Web の同じ問題から「VS Code で開く」を押す
+- B. VS Code で毎回、新しい学習フォルダーを作る
 
 <details>
 <summary>解答</summary>
