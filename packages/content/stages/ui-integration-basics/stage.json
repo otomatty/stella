@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "plannedHours": 70,
   "prerequisites": ["react-ui-basics"],
+  "canDo": "既存機能を保ちながらUIをつなぎ、統合テストで確認できる",
   "theme": "Web の見た目と動き",
   "modules": {
     "m0-orientation": "M0. このステージについて"

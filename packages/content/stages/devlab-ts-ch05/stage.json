@@ -10,6 +10,7 @@
   "prerequisites": ["devlab-ts-ch04"],
   "plannedHours": 15,
   "environment": "ts-test-01",
+  "canDo": "関数を使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-function-forms": "q01 関数宣言・関数式・アロー関数",

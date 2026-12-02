@@ -10,6 +10,7 @@
   "prerequisites": ["devlab-ts-ch05"],
   "plannedHours": 8.5,
   "environment": "ts-test-01",
+  "canDo": "クラスを使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-class-basics": "q01 クラスの基本",

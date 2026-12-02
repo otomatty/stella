@@ -154,6 +154,11 @@ export const LearnerHome = ({
     if (courseKey !== visibleCourseKey) closeCourse();
   }, [courseKey, visibleCourseKey, closeCourse]);
   const nodeById = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+  /** ステージ一覧のカードに出す進み具合 (受講中・完了のステージだけ)。 */
+  const stageProgress = useMemo(
+    () => new Map(stages.map((s) => [s.id, s.completed ? 100 : s.progress])),
+    [stages],
+  );
   const stageById = useMemo(() => {
     const map = new Map(stages.map((s) => [s.id, s]));
     return (id: string) => map.get(id);
@@ -713,6 +718,8 @@ export const LearnerHome = ({
             activeStageId={serverActiveStageId}
             revealDev={revealDev}
             activeInfo={activeInfo}
+            stageProgress={stageProgress}
+            currentUserId={currentUserId}
             insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
             onOpenStage={openStage}
             className="pointer-events-auto row-start-2 h-full w-full max-lg:pb-2 max-lg:pt-1 lg:absolute lg:-inset-4 lg:row-auto lg:h-auto lg:w-auto"

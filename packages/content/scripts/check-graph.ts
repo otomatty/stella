@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * stage.json のスキルツリー用フィールド (prerequisites / theme) を検査する。
+ * stage.json のスキルツリー用フィールド (prerequisites / canDo / theme) を検査する。
  *
  *   bun run scripts/check-graph.ts
  *

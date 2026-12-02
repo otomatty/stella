@@ -9,6 +9,7 @@
   "plannedHours": 70,
   "environment": "dom-test-01",
   "prerequisites": ["html-css-basics", "javascript-basics", "javascript-data-basics"],
+  "canDo": "DOMとイベントを使い、入力に応じて画面を更新できる",
   "theme": "Web の見た目と動き",
   "modules": {
     "u03-input-errors": "入力の取得とエラー表示",

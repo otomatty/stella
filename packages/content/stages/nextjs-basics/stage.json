@@ -14,6 +14,7 @@
     "sql-basics",
     "auth-basics"
   ],
+  "canDo": "Next.jsで画面とサーバーを組み合わせ、Webアプリを構成できる",
   "theme": "Web アプリを作り、届ける力",
   "modules": {
     "m0-orientation": "M0. このステージについて"

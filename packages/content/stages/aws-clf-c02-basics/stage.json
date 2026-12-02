@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["dev-env-basics"],
+  "canDo": "用途に合う AWS のサービスを、シナリオから選べる",
   "theme": "資格で示すクラウド力",
   "modules": {
     "m0-exam-map": "M0. 試験の見取り図",

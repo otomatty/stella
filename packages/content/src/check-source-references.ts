@@ -184,7 +184,7 @@ function knowledgeContentForHash(source: string): string {
  * - 参照元の対応の記録: 単元直下の references.json、公開教材の front-matter の sourceRefs、
  *   課題の task.json の sources (付け替えだけでは改訂にならない)
  * - stage.json の経路・予定時間 (前提・parent・扇への配置・plannedHours)、スキルツリーの
- *   掲載 (audience・category・theme。誰に出すか・どの島か・霧のテーマ名で、本文は変わらない)
+ *   掲載 (audience・category・theme・canDo。誰に出すか・どの島か・霧のテーマ名・カードの到達説明で、本文は変わらない)
  * - 復習の対象かどうか (stage.json と knowledge.md の注記の review)、
  *   教材との対応 (knowledge.md の注記の topic)
  * - 配信を廃止したレッスンのまとめ (doc.md、#278)
@@ -280,7 +280,7 @@ export function unitContentHash(
     "category",
     "theme",
     "review",
-    // 廃止したステージの説明文 (到達説明)。教材から消しても確認済みの単元を改訂扱いにしない。
+    // ステージ一覧に出す到達説明。カードの文言の手直しで確認済みの単元を改訂扱いにしない。
     "canDo",
   ])
     delete courseContent[key];

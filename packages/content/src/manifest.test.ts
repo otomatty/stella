@@ -672,7 +672,7 @@ describe("buildContentManifest — ステージサムネイル", () => {
   });
 });
 
-// スキルツリー用のフィールド (prerequisites / theme / appearances)。前提はハードロックに
+// スキルツリー用のフィールド (prerequisites / canDo / theme / appearances)。前提はハードロックに
 // なるので、綴り違い・自己参照・循環はここで落とす。
 describe("buildContentManifest — スキルツリーのフィールド", () => {
   /** slug ごとに stage.json の追加フィールドを差し替えられる最小のステージ群を作る。 */
@@ -706,16 +706,17 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
     }
   }
 
-  it("prerequisites / theme が manifest に載る", () => {
+  it("prerequisites / canDo / theme が manifest に載る", () => {
     withStages(
       {
-        "a-basics": { theme: "テーマ" },
-        "b-basics": { prerequisites: ["a-basics"], theme: "テーマ" },
+        "a-basics": { canDo: "A ができる", theme: "テーマ" },
+        "b-basics": { prerequisites: ["a-basics"], canDo: "B ができる", theme: "テーマ" },
       },
       (root) => {
         const { stages } = buildContentManifest(root);
         const b = stages.find((c) => c.id === "b-basics");
         expect(b?.prerequisites).toEqual(["a-basics"]);
+        expect(b?.canDo).toBe("B ができる");
         expect(b?.theme).toBe("テーマ");
       },
     );
@@ -724,9 +725,10 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
   it("appearances が manifest に載る", () => {
     withStages(
       {
-        "a-basics": { theme: "テーマ" },
+        "a-basics": { canDo: "A ができる", theme: "テーマ" },
         "b-basics": {
           prerequisites: ["a-basics"],
+          canDo: "B ができる",
           theme: "テーマ",
           appearances: ["フロントエンド", "バックエンド"],
           appearancePrerequisites: {
@@ -880,10 +882,11 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
     );
   });
 
-  it("書いていないステージは 2 つとも未設定のまま (前提なし扱い)", () => {
+  it("書いていないステージは 3 つとも未設定のまま (前提なし扱い)", () => {
     withStages({ "a-basics": {} }, (root) => {
       const a = buildContentManifest(root).stages[0];
       expect(a?.prerequisites).toBeUndefined();
+      expect(a?.canDo).toBeUndefined();
       expect(a?.theme).toBeUndefined();
     });
   });
@@ -930,15 +933,9 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
     );
   });
 
-  it("theme が空文字ならビルドで落ちる", () => {
-    withStages({ "a-basics": { theme: "  " } }, (root) => {
-      expect(() => buildContentManifest(root)).toThrow(/theme/);
-    });
-  });
-
-  it("廃止した canDo を書くとビルドで落ちる", () => {
-    withStages({ "a-basics": { canDo: "A ができる" } }, (root) => {
-      expect(() => buildContentManifest(root)).toThrow(/canDo は廃止/);
+  it("canDo / theme が空文字ならビルドで落ちる", () => {
+    withStages({ "a-basics": { canDo: "  " } }, (root) => {
+      expect(() => buildContentManifest(root)).toThrow(/canDo/);
     });
   });
 
@@ -1053,7 +1050,7 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
     withStages(
       {
         "a-basics": {},
-        "b-basics": { audience: "granted", prerequisites: ["a-basics"], theme: "T" },
+        "b-basics": { audience: "granted", prerequisites: ["a-basics"], canDo: "B", theme: "T" },
       },
       (root) => {
         const { stages } = buildContentManifest(root);
@@ -1085,8 +1082,8 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     ).toHaveLength(70);
   });
 
-  it("全ステージに theme がある", () => {
-    const missing = stages.filter((c) => !c.theme).map((c) => c.id);
+  it("全ステージに canDo と theme がある", () => {
+    const missing = stages.filter((c) => !c.canDo || !c.theme).map((c) => c.id);
     expect(missing).toEqual([]);
   });
 

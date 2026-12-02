@@ -9,6 +9,7 @@
   "plannedHours": 105,
   "environment": "node-test-01",
   "prerequisites": ["dev-env-basics"],
+  "canDo": "値と条件を整理し、JavaScriptで処理の流れを書ける",
   "theme": "Web の見た目と動き",
   "modules": {
     "u03-conditions": "比較と条件の組合せ",

@@ -2,18 +2,20 @@ import { useMemo, type CSSProperties } from "react";
 
 import { Progress } from "@/components/ui/progress";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
-import { Lock, Play, Sparkles, Star } from "@/lib/icons";
-import type { SkillMapStageNode } from "@/lib/skill-map-api";
+import { Check, Lock, Play, Sparkles, Star } from "@/lib/icons";
+import { getSkillMapIcons, type SkillMapStageNode } from "@/lib/skill-map-api";
 import { cn } from "@/lib/utils";
 
 import { buildLanes } from "./lanes";
 import { nextUnlockIds } from "./next-unlock";
 import { routeAccentOf, routeSolidOf, routeStyleOf } from "./route-accents";
 import type { ActiveStarInfo } from "./SkillTree";
+import { iconFetchKey } from "./icon-fetch-key";
 import { describeStar } from "./star-detail";
+import { useStageIconUrls } from "./use-stage-icon-urls";
 
 /** カードはどれも同じ大きさにそろえる (中身の量で高さを変えない)。 */
-const CARD_SIZE_CLASS = "h-44 w-44 shrink-0 snap-start rounded-xl border-2 p-3";
+const CARD_SIZE_CLASS = "h-48 w-48 shrink-0 snap-start rounded-xl border-2 p-3";
 
 interface SkillLanesProps {
   nodes: readonly SkillMapStageNode[];
@@ -21,6 +23,12 @@ interface SkillLanesProps {
   revealDev: boolean;
   /** 進行中のステージの進み具合 (カードには進捗の帯だけを出す)。 */
   activeInfo: ActiveStarInfo | null;
+  /** 受講中・完了のステージの進み具合 (%)。受講していないステージは載らない。 */
+  stageProgress: ReadonlyMap<string, number>;
+  /** ステージアイコンを取り直す合図に使う。 */
+  currentUserId: string | null;
+  /** アイコンの取り方。既定は受講者向けの `getSkillMapIcons`。 */
+  loadIcons?: (signal: AbortSignal) => Promise<Record<string, string>>;
   insetLeft: number;
   /** カードを押したときに開くステージ詳細 (レッスンの一覧。始める前なら開始の画面)。 */
   onOpenStage: (stageId: string) => void;
@@ -32,11 +40,15 @@ export function SkillLanes({
   activeStageId,
   revealDev,
   activeInfo,
+  stageProgress,
+  currentUserId,
+  loadIcons = getSkillMapIcons,
   insetLeft,
   onOpenStage,
   className,
 }: SkillLanesProps) {
   const mobile = useIsMobileViewport();
+  const iconUrls = useStageIconUrls(iconFetchKey(currentUserId, nodes), loadIcons);
   const lanes = useMemo(() => buildLanes(nodes, revealDev), [nodes, revealDev]);
   const nextIds = useMemo(() => nextUnlockIds(nodes, activeStageId), [nodes, activeStageId]);
 
@@ -97,7 +109,6 @@ export function SkillLanes({
               >
                 {lane.stars.map((node) => {
                   const active = node.id === activeStageId;
-                  const info = active ? activeInfo : null;
                   const detail = describeStar({
                     node,
                     isActive: active,
@@ -105,15 +116,20 @@ export function SkillLanes({
                   });
                   const full = node.visibility === "full";
                   const cleared = node.state === "cleared";
+                  const locked = node.state === "locked";
                   // 開けるのは、見えていて解放済みのステージだけ (ロック中・霧の先は押せない)。
-                  const openable = full && node.state !== "locked";
-                  const Glyph = cleared
-                    ? Star
-                    : active
-                      ? Play
-                      : node.state === "locked"
-                        ? Lock
-                        : Sparkles;
+                  const openable = full && !locked;
+                  // 進み具合は受講中・完了のステージだけに出す (完了は 100%)。
+                  const progress =
+                    !full || locked
+                      ? undefined
+                      : cleared
+                        ? 100
+                        : active && activeInfo
+                          ? activeInfo.progress
+                          : stageProgress.get(node.id);
+                  const iconUrl = full && node.has_icon ? (iconUrls.get(node.id) ?? null) : null;
+                  const Glyph = cleared ? Star : active ? Play : locked ? Lock : Sparkles;
                   return (
                     <article
                       key={node.id}
@@ -127,11 +143,11 @@ export function SkillLanes({
                       )}
                       style={routeStyleOf(accent, routeSolidOf(lane.key))}
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "tree-star relative grid h-7 w-7 shrink-0 place-items-center rounded-full border",
+                            "tree-star relative grid h-8 w-8 shrink-0 place-items-center rounded-full border",
                             !full
                               ? "tree-star-fog"
                               : cleared
@@ -143,7 +159,36 @@ export function SkillLanes({
                                     : "tree-star-locked",
                           )}
                         >
-                          <Glyph size={13} />
+                          {iconUrl ? (
+                            <span
+                              className="tree-star-icon"
+                              style={
+                                {
+                                  width: 16,
+                                  height: 16,
+                                  "--star-icon": `url("${iconUrl}")`,
+                                } as CSSProperties
+                              }
+                            />
+                          ) : (
+                            <Glyph size={14} />
+                          )}
+                          {/* ツリーの星と同じく、完了とロックは右下の印でも示す。 */}
+                          {full && (cleared || (locked && iconUrl)) ? (
+                            <span
+                              className={cn(
+                                "tree-state-badge",
+                                locked && "tree-state-badge-locked",
+                              )}
+                              style={{ width: 16, height: 16 }}
+                            >
+                              {cleared ? (
+                                <Check size={10} strokeWidth={3} />
+                              ) : (
+                                <Lock size={10} strokeWidth={2.5} />
+                              )}
+                            </span>
+                          ) : null}
                         </span>
                         <span className="text-[11px] font-medium text-ink-2">
                           {active ? "いまここ" : detail.stateText}
@@ -181,23 +226,32 @@ export function SkillLanes({
                           次に解放
                         </span>
                       ) : null}
-                      {detail.body.kind === "lock" ? (
+                      {/* 開く条件 (ロックの理由) はカードに書かない。説明文だけを出す。 */}
+                      {detail.body.kind === "can-do" ? (
                         <p
-                          className="line-clamp-2 text-xs leading-relaxed text-ink-3"
+                          className="line-clamp-3 text-xs leading-relaxed text-ink-3"
                           title={detail.body.text}
                         >
                           {detail.body.text}
                         </p>
-                      ) : detail.body.kind === "fog" ? (
-                        <p className="line-clamp-3 text-xs text-ink-3">
-                          まだ先のスキルです。手前のスキルを進めるとはっきり見えてきます。
-                        </p>
                       ) : null}
-                      {info ? (
+                      {progress !== undefined ? (
                         <div className="mt-auto flex items-center gap-2">
-                          <Progress value={info.progress} tone="brand" className="flex-1" />
-                          <span className="text-[10.5px] tabular-nums text-ink-3">
-                            {info.progress}%
+                          <Progress value={progress} tone="brand" className="flex-1" />
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-0.5 text-[10.5px] tabular-nums",
+                              cleared ? "font-bold text-brand dark:text-[#c4b5fd]" : "text-ink-3",
+                            )}
+                          >
+                            {cleared ? (
+                              <>
+                                <Check size={11} strokeWidth={3} aria-hidden="true" />
+                                完了
+                              </>
+                            ) : (
+                              `${progress}%`
+                            )}
                           </span>
                         </div>
                       ) : null}

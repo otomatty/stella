@@ -10,6 +10,7 @@
   "prerequisites": ["devlab-ts-ch06"],
   "plannedHours": 12.5,
   "environment": "ts-test-01",
+  "canDo": "型の再利用とジェネリクスを使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-typeof": "q01 typeof 型演算子",

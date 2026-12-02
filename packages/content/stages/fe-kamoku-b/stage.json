@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["fe-kamoku-a"],
+  "canDo": "擬似言語のプログラムを読み解き、科目Bのアルゴリズム問題を解ける",
   "theme": "資格で示す基礎力",
   "modules": {
     "m1-pseudo": "M1. 擬似言語の読み方",

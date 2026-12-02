@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["sql-basics"],
+  "canDo": "Salesforce のデータモデルを読み、一括処理の作法を守った Apex トリガとテストを書ける",
   "theme": "業務システムの開発",
   "modules": {
     "m0-orientation": "M0. オリエンテーション",

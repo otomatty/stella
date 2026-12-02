@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "plannedHours": 70,
   "prerequisites": ["node-api-basics", "sql-basics"],
+  "canDo": "本人確認とアクセス権を分け、安全なAPIを実装できる",
   "theme": "サーバーとデータの基盤",
   "modules": {
     "m0-orientation": "M0. このステージについて"

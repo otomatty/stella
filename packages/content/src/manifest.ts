@@ -341,12 +341,11 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
       `stages/${slug}/stage.json の completion には format 2 で tasks を指定できます。`,
     );
   }
-  // ステージの説明文 (到達説明) は画面に出さないので、教材にも書かない (2026-12 オーナー決定)。
-  if ("canDo" in raw) {
-    throw new Error(`stages/${slug}/stage.json の canDo は廃止しました。消してください。`);
-  }
-  if (raw.theme != null && (typeof raw.theme !== "string" || raw.theme.trim() === "")) {
-    throw new Error(`stages/${slug}/stage.json の theme は空でない文字列にしてください。`);
+  for (const field of ["canDo", "theme"] as const) {
+    const value = raw[field];
+    if (value != null && (typeof value !== "string" || value.trim() === "")) {
+      throw new Error(`stages/${slug}/stage.json の ${field} は空でない文字列にしてください。`);
+    }
   }
   const audience = raw.audience ?? "catalog";
   if (audience !== "catalog" && audience !== "granted") {
@@ -864,6 +863,7 @@ function buildOneStage(
         ? { prerequisites: config.prerequisites.map((p) => p.trim()) }
         : {}),
       ...(parent ? { parent } : {}),
+      ...(config.canDo ? { canDo: config.canDo.trim() } : {}),
       ...(config.theme ? { theme: config.theme.trim() } : {}),
       ...(config.audience === "granted" ? { audience: "granted" as const } : {}),
       ...(config.appearances && config.appearances.length > 0

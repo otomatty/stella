@@ -10,6 +10,7 @@
   "prerequisites": ["devlab-ts-ch02"],
   "plannedHours": 13.5,
   "environment": "ts-test-01",
+  "canDo": "ユニオン型とそのほかの型を使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-type-alias-union": "q01 型エイリアスとユニオン型",

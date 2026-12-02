@@ -50,7 +50,8 @@ export function UnstartedStageDetail({
         sub={stage?.category}
       />
       {stage ? (
-        <div>
+        <div className="space-y-4">
+          {stage.can_do ? <p className="text-sm text-ink-2">{stage.can_do}</p> : null}
           <Button disabled={starting} onClick={() => void start()}>
             {starting ? "開始中…" : "ステージを始める"}
           </Button>

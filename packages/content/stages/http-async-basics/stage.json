@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "plannedHours": 70,
   "prerequisites": ["javascript-data-basics", "dom-basics", "ui-components-basics"],
+  "canDo": "HTTP通信と非同期処理を、型とエラーを確かめながら実装できる",
   "theme": "Web の見た目と動き",
   "modules": {
     "m0-orientation": "M0. このステージについて"

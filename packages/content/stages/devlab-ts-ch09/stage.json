@@ -10,6 +10,7 @@
   "prerequisites": ["devlab-ts-ch08"],
   "plannedHours": 9,
   "environment": "ts-test-01",
+  "canDo": "組み込みの API とモジュールを使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-map": "q01 Map",

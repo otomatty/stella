@@ -7,6 +7,7 @@
   "tenantId": "ses",
   "plannedHours": 35,
   "prerequisites": ["deploy-ops-basics"],
+  "canDo": "未知のコードを調べ、技術を比較して最小の変更を提案できる",
   "theme": "Web アプリを作り、届ける力",
   "modules": {
     "m0-orientation": "M0. このステージについて"

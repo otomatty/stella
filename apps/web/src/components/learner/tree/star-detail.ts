@@ -24,6 +24,8 @@ export type StarDetailBody =
   | { kind: "fog" }
   /** ロック星に出してよいのは解放条件だけ。 */
   | { kind: "lock"; text: string; reasons: string[] }
+  /** 「このスキルを身につけた人は …」。 */
+  | { kind: "can-do"; text: string }
   | { kind: "none" };
 
 /** ステージの詳細に出す操作。 */
@@ -100,8 +102,9 @@ export function describeStar({ node, isActive, revealDev }: StarDetailInput): St
                 ? `${reasons.join(" / ")} を完了すると開きます`
                 : "前提のステージを完了すると開きます",
           }
-        : // ステージの説明文 (can_do) は 2026-12 に廃止した。古い応答に残っていても出さない。
-          { kind: "none" };
+        : node.can_do
+          ? { kind: "can-do", text: node.can_do }
+          : { kind: "none" };
 
   const actions: StarDetailActions = beyond
     ? {
