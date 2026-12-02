@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "dev-env-basics/u00-start@17",
-  "contentHash": "ee6a599decc111e5e0755ce4f6ee134307d90f3b8c0b498b20131b3acee2bda2",
+  "contentHash": "9257f9e3ad0f16a3cb52bc76b3289807a94883f5c75a01033cd133a2efa9f462",
   "environmentRef": "static-web-02@1",
   "uses": [
     {

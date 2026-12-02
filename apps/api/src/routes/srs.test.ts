@@ -13,6 +13,7 @@ import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { quizRoute } from "./quiz.js";
 import { srsRoute } from "./srs.js";
+import { srsTrainingRoute } from "./srs-training.js";
 
 const secret = "srs-test-secret";
 const today = "2026-12-01";
@@ -35,7 +36,12 @@ beforeEach(async () => {
   `);
   stage("main");
   quiz("quiz", "main");
-  testApp = mountTestApp({ DB: db.binding, AUTH_JWT_SECRET: secret } as Env, srsRoute, quizRoute);
+  testApp = mountTestApp(
+    { DB: db.binding, AUTH_JWT_SECRET: secret } as Env,
+    srsRoute,
+    srsTrainingRoute,
+    quizRoute,
+  );
   token = await signAccessToken(secret, "learner", "learner@example.test");
 });
 
@@ -220,19 +226,15 @@ describe("復習対象の設定", () => {
       answered_in_slot: 0,
     });
     const training = await get<SrsTrainingSummary>("training");
-    expect(training.groups.flatMap((group) => group.items.map((item) => item.question_id))).toEqual(
-      ["included"],
-    );
-    expect(training.mastered_recent).toEqual([]);
+    expect(training.items.map((item) => item.question_id)).toEqual(["included"]);
     expect(await get<SrsTrainingCount>("training/count")).toEqual({
       training_total: 1,
       mastered_total: 0,
+      today_remaining: 1,
     });
-    for (const path of ["training/questions", "training/questions?quiz_lesson_id=quiz"]) {
-      expect((await get<SrsTrainingQuestions>(path)).questions.map((q) => q.id)).toEqual([
-        "included",
-      ]);
-    }
+    expect(
+      (await get<SrsTrainingQuestions>("training/questions")).questions.map((q) => q.id),
+    ).toEqual(["included"]);
     for (const mode of ["daily", "training", "retry", "relearn"]) {
       expect((await answer("excluded-training", mode)).status).toBe(403);
     }
@@ -244,6 +246,8 @@ describe("復習対象の設定", () => {
     expect(await get<SrsTrainingCount>("training/count")).toEqual({
       training_total: 2,
       mastered_total: 1,
+      // excluded-training は今日の朝の復習で解いたので、今日の残りに数えない。
+      today_remaining: 1,
     });
   });
 });
@@ -422,7 +426,7 @@ describe("復習の解答", () => {
     expect((await review()).questions.some((q) => q.id === "wrong")).toBe(false);
   });
 
-  it("retry はカードを保ち、training はカードを更新する。不正な mode は 400", async () => {
+  it("retry はカードを保ち、training はカードを更新する。同じ日の 2 回目は解き直しになる。不正な mode は 400", async () => {
     card("q", { training: true, lapses: 2 });
     const before = readCard("q");
     for (const mode of ["other", "", null, 1]) {
@@ -450,6 +454,7 @@ describe("復習の解答", () => {
       correct: true,
       in_training: false,
       became_mastered: true,
+      counted: true,
     });
     expect(readCard("q")).toMatchObject({
       training_since: null,
@@ -457,11 +462,20 @@ describe("復習の解答", () => {
       streak_days: 3,
     });
 
-    expect((await answer("q")).status).toBe(200);
+    const mastered = readCard("q");
+    const again = await answer("q");
+    expect(again.status).toBe(200);
+    expect((await json<{ result: SrsAnswerResult }>(again)).result).toMatchObject({
+      correct: true,
+      in_training: false,
+      became_mastered: false,
+      counted: false,
+    });
+    expect(readCard("q")).toEqual(mastered);
     expect(sqlite.prepare("SELECT card_id, source FROM review_logs ORDER BY rowid").all()).toEqual([
       { card_id: "q", source: "retry" },
       { card_id: "q", source: "training" },
-      { card_id: "q", source: "daily" },
+      { card_id: "q", source: "retry" },
     ]);
   });
 
@@ -496,7 +510,7 @@ describe("復習の解答", () => {
 });
 
 describe("特訓", () => {
-  it("グループと問題を指定順で返し、教材・できるようになった問題と件数を集計する", async () => {
+  it("本人の公開・受講中の問題だけを並べ、教材とできるようになった問題を数える", async () => {
     stage("an-earlier-stage", "published", "active", 1);
     quiz("legacy", "an-earlier-stage", 0, "practice");
     quiz("more", "main", 5);
@@ -525,50 +539,43 @@ describe("特訓", () => {
     card("locked-mastered", { quizId: "locked", masteredAt: dayStart });
 
     const summary = await get<SrsTrainingSummary>("training");
-    expect(summary).toMatchObject({ training_total: 5, mastered_total: 3 });
+    expect(summary).toMatchObject({
+      training_total: 5,
+      mastered_total: 3,
+      mastered_today: 1,
+      mastered_this_week: 2,
+    });
+    expect(summary).not.toHaveProperty("groups");
+    expect(summary).not.toHaveProperty("mastered_recent");
     expect(await get<SrsTrainingCount>("training/count")).toEqual({
       training_total: 5,
       mastered_total: 3,
+      today_remaining: 5,
     });
-    expect(summary.groups.map((group) => group.quiz_lesson_id)).toEqual([
-      "more",
-      "legacy",
-      "earlier",
-      "quiz",
+    expect(summary.items.map((item) => item.question_id)).toEqual([
+      "more-2",
+      "quiz-1",
+      "legacy-1",
+      "earlier-1",
+      "more-1",
     ]);
-    const group = summary.groups[0];
-    expect(group).toMatchObject({
+    expect(summary.items[0]).toEqual({
+      question_id: "more-2",
+      prompt: "more-2",
+      quiz_lesson_id: "more",
       quiz_lesson_title: "more",
       stage_id: "main",
       stage_title: "main",
-      materials: [{ lesson_id: "first" }, { lesson_id: "second" }],
-      items: [
-        {
-          question_id: "more-2",
-          prompt: "more-2",
-          lapses: 7,
-          streak_days: 1,
-          last_lapse_at: new Date(dayStart - 1).toISOString(),
-          materials: [{ lesson_id: "second" }, { lesson_id: "first" }],
-        },
-        { question_id: "more-1", materials: [{ lesson_id: "first" }] },
+      lapses: 7,
+      streak_days: 1,
+      due_date: today,
+      reviewed_today: false,
+      status: "today",
+      materials: [
+        { lesson_id: "second", stage_id: "main", title: "second", type: "slides" },
+        { lesson_id: "first", stage_id: "main", title: "first", type: "text" },
       ],
     });
-    expect(group?.items[0]).not.toHaveProperty("explanation");
-    expect(summary.mastered_recent).toEqual([
-      {
-        question_id: "mastered-recent",
-        prompt: "mastered-recent",
-        mastered_at: new Date(dayStart).toISOString(),
-        stage_title: "main",
-      },
-      {
-        question_id: "mastered-yesterday",
-        prompt: "mastered-yesterday",
-        mastered_at: new Date(dayStart - 86_400_000).toISOString(),
-        stage_title: "main",
-      },
-    ]);
   });
 
   it("出題は本人の公開・受講中の対象カードに絞り、全体の取得は 20 問まで", async () => {
@@ -591,22 +598,245 @@ describe("特訓", () => {
     expect(questions[0]).toMatchObject({ in_training: true, prompt: "q21" });
     expect(questions[0]).not.toHaveProperty("explanation");
     expect(questions[0]?.options[0]).not.toHaveProperty("is_correct");
+  });
+});
+
+describe("特訓の今日の計画 (#424)", () => {
+  it("今日の残り・今日は済・明日以降に分けて並べ、出題とバッジは今日の残りだけを数える", async () => {
+    const monday = dayStart - 86_400_000;
+    card("due-old", { training: true, lapses: 3, due: "2026-11-29" });
+    card("due-today", { training: true, lapses: 5 });
+    card("retried", { training: true, lapses: 2 });
+    log("retried-log", "retried", dayStart + 1, "retry", true);
+    card("done", { training: true, lapses: 4, due: "2026-12-02" });
+    log("done-log", "done", dayStart + 1, "daily", true);
+    card("tomorrow", { training: true, lapses: 2, due: "2026-12-02" });
+    card("later", { training: true, lapses: 9, due: "2026-12-04" });
+    card("mastered-today", { masteredAt: dayStart + 1 });
+    card("mastered-monday", { masteredAt: monday + 1 });
+    card("mastered-last-week", { masteredAt: monday - 1 });
+
+    const summary = await get<SrsTrainingSummary>("training");
+    expect(summary).toMatchObject({
+      today,
+      training_total: 6,
+      mastered_total: 3,
+      today_remaining: 3,
+      done_today: 1,
+      tomorrow_total: 1,
+      mastered_today: 1,
+      mastered_this_week: 2,
+    });
     expect(
-      (await get<SrsTrainingQuestions>("training/questions?quiz_lesson_id=quiz")).questions,
-    ).toHaveLength(21);
-    for (const id of ["locked", "hidden", "not-knowledge", "only-other", "unknown"]) {
-      expect(await get<SrsTrainingQuestions>(`training/questions?quiz_lesson_id=${id}`)).toEqual({
-        questions: [],
-      });
-    }
+      summary.items.map(({ question_id, status, due_date, reviewed_today }) => ({
+        question_id,
+        status,
+        due_date,
+        reviewed_today,
+      })),
+    ).toEqual([
+      { question_id: "due-old", status: "today", due_date: "2026-11-29", reviewed_today: false },
+      { question_id: "due-today", status: "today", due_date: today, reviewed_today: false },
+      { question_id: "retried", status: "today", due_date: today, reviewed_today: false },
+      { question_id: "done", status: "done", due_date: "2026-12-02", reviewed_today: true },
+      { question_id: "tomorrow", status: "later", due_date: "2026-12-02", reviewed_today: false },
+      { question_id: "later", status: "later", due_date: "2026-12-04", reviewed_today: false },
+    ]);
+    expect(summary.items[0]).toMatchObject({
+      prompt: "due-old",
+      quiz_lesson_id: "quiz",
+      stage_id: "main",
+      lapses: 3,
+      streak_days: 1,
+      materials: [],
+    });
+    expect(await get<SrsTrainingCount>("training/count")).toEqual({
+      training_total: 6,
+      mastered_total: 3,
+      today_remaining: 3,
+    });
+    expect(
+      (await get<SrsTrainingQuestions>("training/questions")).questions.map((q) => q.id),
+    ).toEqual(["due-old", "due-today", "retried"]);
   });
 
-  it("できるようになった問題の最近の一覧は 20 件に絞る", async () => {
-    for (let i = 1; i <= 22; i++) card(`mastered${i}`, { masteredAt: dayStart + i });
+  it("カードを進めるのは復習と特訓を合わせて 1 日 1 回で、次の学習日にはまた進む", async () => {
+    card("q", { training: true, lapses: 2 });
+    const first = await answer("q", "training");
+    expect((await json<{ result: SrsAnswerResult }>(first)).result).toMatchObject({
+      counted: true,
+      in_training: true,
+      due_date: "2026-12-02",
+    });
+    const advanced = readCard("q");
+    expect(advanced).toMatchObject({ streak_days: 2, last_correct_date: today });
+
+    for (const mode of ["daily", "training"]) {
+      const again = await answer("q", mode);
+      expect((await json<{ result: SrsAnswerResult }>(again)).result).toMatchObject({
+        correct: true,
+        counted: false,
+        in_training: true,
+        due_date: "2026-12-02",
+      });
+    }
+    expect(readCard("q")).toEqual(advanced);
+    expect(sqlite.prepare("SELECT source FROM review_logs ORDER BY rowid").all()).toEqual([
+      { source: "training" },
+      { source: "retry" },
+      { source: "retry" },
+    ]);
     const summary = await get<SrsTrainingSummary>("training");
-    expect(summary.mastered_total).toBe(22);
-    expect(summary.mastered_recent.map((item) => item.question_id)).toEqual(
-      Array.from({ length: 20 }, (_, i) => `mastered${22 - i}`),
-    );
+    expect(summary).toMatchObject({ today_remaining: 0, done_today: 1, tomorrow_total: 0 });
+    expect(summary.items).toMatchObject([{ question_id: "q", status: "done" }]);
+    expect(await get<SrsTrainingCount>("training/count")).toMatchObject({ today_remaining: 0 });
+    expect((await get<SrsTrainingQuestions>("training/questions")).questions).toEqual([]);
+
+    vi.setSystemTime(dayEnd + 1);
+    expect((await get<SrsTrainingSummary>("training")).items).toMatchObject([
+      { question_id: "q", status: "today", reviewed_today: false },
+    ]);
+    const nextDay = await answer("q", "training");
+    expect((await json<{ result: SrsAnswerResult }>(nextDay)).result).toMatchObject({
+      counted: true,
+      became_mastered: true,
+    });
+  });
+
+  it("確認クイズの受験で今日カードが変わっていても、今日の復習・特訓の 1 回目は数える", async () => {
+    card("q", { training: true, lapses: 2 });
+    const quizAttempt = await request(testApp.app, testApp.env, "/api/quiz/quiz/attempt", {
+      method: "POST",
+      token,
+      body: JSON.stringify({ answers: [{ question_id: "q", selected_option_ids: [] }] }),
+    });
+    expect(quizAttempt.status).toBe(200);
+    expect(readCard("q")).toMatchObject({ lapses: 3, last_reviewed_at: evening - 1 });
+
+    const response = await answer("q", "training");
+    expect((await json<{ result: SrsAnswerResult }>(response)).result).toMatchObject({
+      counted: true,
+    });
+    expect(readCard("q")).toMatchObject({ last_correct_date: today });
+  });
+});
+
+describe("特訓の今日の計画 (#424)", () => {
+  it("今日の残り・今日は済・明日以降に分けて並べ、出題とバッジは今日の残りだけを数える", async () => {
+    const monday = dayStart - 86_400_000;
+    card("due-old", { training: true, lapses: 3, due: "2026-11-29" });
+    card("due-today", { training: true, lapses: 5 });
+    card("retried", { training: true, lapses: 2 });
+    log("retried-log", "retried", dayStart + 1, "retry", true);
+    card("done", { training: true, lapses: 4, due: "2026-12-02" });
+    log("done-log", "done", dayStart + 1, "daily", true);
+    card("tomorrow", { training: true, lapses: 2, due: "2026-12-02" });
+    card("later", { training: true, lapses: 9, due: "2026-12-04" });
+    card("mastered-today", { masteredAt: dayStart + 1 });
+    card("mastered-monday", { masteredAt: monday + 1 });
+    card("mastered-last-week", { masteredAt: monday - 1 });
+
+    const summary = await get<SrsTrainingSummary>("training");
+    expect(summary).toMatchObject({
+      today,
+      training_total: 6,
+      mastered_total: 3,
+      today_remaining: 3,
+      done_today: 1,
+      tomorrow_total: 1,
+      mastered_today: 1,
+      mastered_this_week: 2,
+    });
+    expect(
+      summary.items.map(({ question_id, status, due_date, reviewed_today }) => ({
+        question_id,
+        status,
+        due_date,
+        reviewed_today,
+      })),
+    ).toEqual([
+      { question_id: "due-old", status: "today", due_date: "2026-11-29", reviewed_today: false },
+      { question_id: "due-today", status: "today", due_date: today, reviewed_today: false },
+      { question_id: "retried", status: "today", due_date: today, reviewed_today: false },
+      { question_id: "done", status: "done", due_date: "2026-12-02", reviewed_today: true },
+      { question_id: "tomorrow", status: "later", due_date: "2026-12-02", reviewed_today: false },
+      { question_id: "later", status: "later", due_date: "2026-12-04", reviewed_today: false },
+    ]);
+    expect(summary.items[0]).toMatchObject({
+      prompt: "due-old",
+      quiz_lesson_id: "quiz",
+      stage_id: "main",
+      lapses: 3,
+      streak_days: 1,
+      materials: [],
+    });
+    expect(await get<SrsTrainingCount>("training/count")).toEqual({
+      training_total: 6,
+      mastered_total: 3,
+      today_remaining: 3,
+    });
+    expect(
+      (await get<SrsTrainingQuestions>("training/questions")).questions.map((q) => q.id),
+    ).toEqual(["due-old", "due-today", "retried"]);
+  });
+
+  it("カードを進めるのは復習と特訓を合わせて 1 日 1 回で、次の学習日にはまた進む", async () => {
+    card("q", { training: true, lapses: 2 });
+    const first = await answer("q", "training");
+    expect((await json<{ result: SrsAnswerResult }>(first)).result).toMatchObject({
+      counted: true,
+      in_training: true,
+      due_date: "2026-12-02",
+    });
+    const advanced = readCard("q");
+    expect(advanced).toMatchObject({ streak_days: 2, last_correct_date: today });
+
+    for (const mode of ["daily", "training"]) {
+      const again = await answer("q", mode);
+      expect((await json<{ result: SrsAnswerResult }>(again)).result).toMatchObject({
+        correct: true,
+        counted: false,
+        in_training: true,
+        due_date: "2026-12-02",
+      });
+    }
+    expect(readCard("q")).toEqual(advanced);
+    expect(sqlite.prepare("SELECT source FROM review_logs ORDER BY rowid").all()).toEqual([
+      { source: "training" },
+      { source: "retry" },
+      { source: "retry" },
+    ]);
+    const summary = await get<SrsTrainingSummary>("training");
+    expect(summary).toMatchObject({ today_remaining: 0, done_today: 1, tomorrow_total: 0 });
+    expect(summary.items).toMatchObject([{ question_id: "q", status: "done" }]);
+    expect(await get<SrsTrainingCount>("training/count")).toMatchObject({ today_remaining: 0 });
+    expect((await get<SrsTrainingQuestions>("training/questions")).questions).toEqual([]);
+
+    vi.setSystemTime(dayEnd + 1);
+    expect((await get<SrsTrainingSummary>("training")).items).toMatchObject([
+      { question_id: "q", status: "today", reviewed_today: false },
+    ]);
+    const nextDay = await answer("q", "training");
+    expect((await json<{ result: SrsAnswerResult }>(nextDay)).result).toMatchObject({
+      counted: true,
+      became_mastered: true,
+    });
+  });
+
+  it("確認クイズの受験で今日カードが変わっていても、今日の復習・特訓の 1 回目は数える", async () => {
+    card("q", { training: true, lapses: 2 });
+    const quizAttempt = await request(testApp.app, testApp.env, "/api/quiz/quiz/attempt", {
+      method: "POST",
+      token,
+      body: JSON.stringify({ answers: [{ question_id: "q", selected_option_ids: [] }] }),
+    });
+    expect(quizAttempt.status).toBe(200);
+    expect(readCard("q")).toMatchObject({ lapses: 3, last_reviewed_at: evening - 1 });
+
+    const response = await answer("q", "training");
+    expect((await json<{ result: SrsAnswerResult }>(response)).result).toMatchObject({
+      counted: true,
+    });
+    expect(readCard("q")).toMatchObject({ last_correct_date: today });
   });
 });

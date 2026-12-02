@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import type { SearchResult } from "@stella/shared/search/types";
 import { Book, Loader2, Search } from "@/lib/icons";
 import { LessonTypeIcon } from "@/components/learner/StageDetail";
+import { StageIcon } from "@/components/common/StageIcon";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useSearch } from "@/hooks/useSearch";
 import { filterSearchResultsForLearner } from "@/lib/ui-role";
@@ -131,7 +132,13 @@ export const SearchPalette = ({
                   {result.kind === "lesson" && result.lesson_type ? (
                     <LessonTypeIcon type={result.lesson_type} size={14} />
                   ) : (
-                    <Book size={14} />
+                    // ステージはそのステージのアイコン。無ければ本の印。
+                    <StageIcon
+                      stage={{ id: result.stage_id }}
+                      size={14}
+                      className="text-brand dark:text-[#c4b5fd]"
+                      fallback={<Book size={14} />}
+                    />
                   )}
                 </span>
                 <div className="min-w-0 flex-1">

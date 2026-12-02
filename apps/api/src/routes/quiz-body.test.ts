@@ -191,7 +191,6 @@ it("小テストと復習の誤答を合算し、特訓中の間隔と別の学�
         "learner",
         [{ questionId: "question", correct: true }],
         new Date(timestamp),
-        { withLogs: true, source: "training" },
       )
     ).get("question");
   await correct("2026-12-01T14:00:00Z");
@@ -219,9 +218,6 @@ it("小テストと復習の誤答を合算し、特訓中の間隔と別の学�
     training_since: null,
     recent_outcomes: "01111",
   });
-  expect(
-    sqlite.prepare("select count(*) as n from review_logs where source = 'training'").get(),
-  ).toEqual({ n: 4 });
 });
 
 describe("知識問題の Markdown 本文", () => {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u100-extra@5",
-  "contentHash": "b0eba0f5cae0f239a2e9fea4ee1841222ff78ede218333c0e8cecaea29be7199",
+  "contentHash": "ad8ebea131c29d525a41788988075f163f32ff72b0a3e199d9a6e13cfae6fb79",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

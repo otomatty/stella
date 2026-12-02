@@ -3,6 +3,7 @@ import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
+import { StageIconBadge } from "@/components/common/StageIcon";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { Button } from "@/components/ui/button";
 import { useSkillMap } from "@/hooks/useSkillMap";
@@ -19,11 +20,7 @@ export function UnstartedStageDetail({
   const map = useSkillMap(shell.currentUserId, shell.backendEnabled, { withProfile: false });
   const [starting, setStarting] = useState(false);
   const stage = map.map?.stages.find(
-    (node) =>
-      node.id === stageId &&
-      node.audience === "granted" &&
-      node.visibility === "full" &&
-      node.state === "unlocked",
+    (node) => node.id === stageId && node.visibility === "full" && node.state === "unlocked",
   );
   const start = async () => {
     setStarting(true);
@@ -50,7 +47,16 @@ export function UnstartedStageDetail({
             ステージ一覧へ
           </Link>
         }
-        title={stage?.title ?? "ステージ詳細"}
+        title={
+          stage ? (
+            <span className="flex items-center gap-3">
+              <StageIconBadge stage={stage} />
+              <span className="min-w-0">{stage.title}</span>
+            </span>
+          ) : (
+            "ステージ詳細"
+          )
+        }
         sub={stage?.category}
       />
       {stage ? (

@@ -581,30 +581,33 @@ async function main(): Promise<void> {
     assert(!listed, "誤答した設問が同日の復習リストに出ている");
   });
 
-  await step("復習の連続正解で SM-2 の間隔が 1 日 → 6 日と伸びる", async () => {
+  // カードを進めるのは 1 学習日に 1 回まで (#424)。 1 日 → 6 日の伸び方は sm2.test.ts が確かめる。
+  await step("復習の正解でカードが進むのは 1 日 1 回 (同じ日の 2 回目は解き直し)", async () => {
+    const before = await ok("GET", "/api/srs/today", { token: learner });
     const first = await ok("POST", "/api/srs/answer", {
       token: learner,
       body: { question_id: questionId, selected_option_ids: [correctOptionId] },
     });
     assert(first.result.correct === true, "正解のはずが誤答判定");
+    assert(first.result.counted === true, "1 回目の解答でカードが進んでいない");
     assert(
       first.result.interval_days === 1,
       `1 回目の正解は 1 日のはずが ${first.result.interval_days}`,
     );
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(first.result.due_date), "due_date が YYYY-MM-DD でない");
     const second = await ok("POST", "/api/srs/answer", {
       token: learner,
       body: { question_id: questionId, selected_option_ids: [correctOptionId] },
     });
+    assert(second.result.correct === true, "2 回目の正解のはずが誤答判定");
+    assert(second.result.counted === false, "同じ日の 2 回目でカードが進んだ");
     assert(
-      second.result.interval_days === 6,
-      `2 回目の連続正解は 6 日のはずが ${second.result.interval_days}`,
+      second.result.interval_days === 1 && second.result.due_date === first.result.due_date,
+      `同じ日の 2 回目で間隔が変わった (${second.result.interval_days} 日, ${second.result.due_date})`,
     );
-    assert(/^\d{4}-\d{2}-\d{2}$/.test(second.result.due_date), "due_date が YYYY-MM-DD でない");
-    const today = await ok("GET", "/api/srs/today", { token: learner });
-    assert(
-      today.review.answered_today >= 2,
-      `answered_today が増えていない (${today.review.answered_today})`,
-    );
+    const after = await ok("GET", "/api/srs/today", { token: learner });
+    const added = after.review.answered_today - before.review.answered_today;
+    assert(added === 1, `answered_today は数えた 1 回だけ増えるはずが ${added}`);
   });
 
   await step("受講者が課題を提出する", async () => {

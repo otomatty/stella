@@ -302,17 +302,6 @@ const HeroStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
           <Icon size={14} />
           {PLAN_ACTION[item.kind]}
         </Button>
-        {lesson ? (
-          <Button
-            size="sm"
-            variant="ghost"
-            className="mt-1.5 self-center"
-            onClick={ctx.onOpenActiveStage}
-          >
-            <Book size={12} />
-            教材の一覧
-          </Button>
-        ) : null}
       </HeroFrame>
     );
   }
@@ -324,21 +313,10 @@ const HeroStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
         <h2 className="text-[17px] font-semibold leading-snug tracking-tight">{copy.title}</h2>
         <p className="mt-1 text-[12px] leading-relaxed text-ink-3">{copy.reason}</p>
         {copy.openTask ? (
-          <>
-            <Button size="full" variant="accent" className="mt-4" onClick={ctx.onOpenPendingTask}>
-              <Play size={14} />
-              {ctx.activeStage?.wrapup?.nextLesson?.action ?? "課題に取り組む"}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="mt-1.5 self-center"
-              onClick={ctx.onOpenActiveStage}
-            >
-              <Book size={12} />
-              教材の一覧
-            </Button>
-          </>
+          <Button size="full" variant="accent" className="mt-4" onClick={ctx.onOpenPendingTask}>
+            <Play size={14} />
+            {ctx.activeStage?.wrapup?.nextLesson?.action ?? "課題に取り組む"}
+          </Button>
         ) : (
           <Button size="full" variant="accent" className="mt-4" onClick={ctx.onOpenActiveStage}>
             <Book size={14} />

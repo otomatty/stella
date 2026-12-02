@@ -53,6 +53,7 @@ import {
   type SkillTreeHandle,
 } from "@/components/learner/tree/SkillTree";
 import { SkillLanes } from "@/components/learner/tree/SkillLanes";
+import { useStageIconRefresh } from "@/components/common/StageIcon";
 import { startDestination } from "@/components/learner/tree/start-destination";
 import { isDevModeEnabled, revealsDevMap, subscribeDevMode } from "@/lib/dev-mode";
 import {
@@ -154,6 +155,11 @@ export const LearnerHome = ({
     if (courseKey !== visibleCourseKey) closeCourse();
   }, [courseKey, visibleCourseKey, closeCourse]);
   const nodeById = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+  /** ステージ一覧のカードに出す進み具合 (受講中・完了のステージだけ)。 */
+  const stageProgress = useMemo(
+    () => new Map(stages.map((s) => [s.id, s.completed ? 100 : s.progress])),
+    [stages],
+  );
   const stageById = useMemo(() => {
     const map = new Map(stages.map((s) => [s.id, s]));
     return (id: string) => map.get(id);
@@ -603,6 +609,9 @@ export const LearnerHome = ({
     return () => observer.disconnect();
   }, [isDesktop, showViewToggle]);
 
+  // 霧が開けて見えたステージのアイコンを、シェルのアイコン取得に知らせる。
+  useStageIconRefresh(nodes);
+
   return (
     <div className="relative h-[calc(100dvh-var(--shell-header-height))] overflow-hidden [container-type:size]">
       <div ref={boardRef} className="tree-board absolute inset-0">
@@ -632,6 +641,10 @@ export const LearnerHome = ({
             showSelectedIslandPrerequisite={false}
             currentUserId={currentUserId}
             activeStageId={serverActiveStageId}
+            layoutFocus={{
+              activeStageId: serverActiveStageId,
+              viewport: isDesktop ? "wide" : "compact",
+            }}
             onResumeStage={resumeStage}
             onStartStage={startStage}
             onOpenStage={openStage}
@@ -713,11 +726,9 @@ export const LearnerHome = ({
             activeStageId={serverActiveStageId}
             revealDev={revealDev}
             activeInfo={activeInfo}
+            stageProgress={stageProgress}
             insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
-            onResumeStage={resumeStage}
-            onStartStage={startStage}
             onOpenStage={openStage}
-            onShowInTree={showInTree}
             className="pointer-events-auto row-start-2 h-full w-full max-lg:pb-2 max-lg:pt-1 lg:absolute lg:-inset-4 lg:row-auto lg:h-auto lg:w-auto"
           />
         ) : null}

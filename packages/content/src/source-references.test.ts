@@ -843,7 +843,7 @@ describe("参照元の公開ゲートと表示", () => {
       expect(new Set(errors.map((d) => d.unitId))).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
     },
   );
-  it("ステージの到達目標の変更は全単元、単元名の変更は該当単元を改訂済みとして扱う", () => {
+  it("ステージの説明の変更は全単元、単元名の変更は該当単元を改訂済みとして扱う", () => {
     const { root } = fixture();
     const stage = join(root, "stages/fe-kamoku-b");
     cpSync(join(content, "stages/fe-kamoku-b"), stage, { recursive: true });
@@ -859,7 +859,7 @@ describe("参照元の公開ゲートと表示", () => {
       );
     expect(errors()).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
     patch(join(stage, "stage.json"), (row) => {
-      row.canDo = "変更した到達目標";
+      row.description = "変更した説明";
     });
     expect(errors()).toEqual(new Set(Object.keys(baseline.units)));
   });

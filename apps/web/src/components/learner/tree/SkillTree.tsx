@@ -81,21 +81,22 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import { mapNodeIconSource, StageIcon, useStageIconUrl } from "@/components/common/StageIcon";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
-import { isApiConfigured } from "@/lib/api-client";
 import { ArrowUp, Book, Check, Lock, Play, Sparkles, Star, X } from "@/lib/icons";
-import { getSkillMapIcons, type SkillMapStageNode } from "@/lib/skill-map-api";
+import type { SkillMapStageNode } from "@/lib/skill-map-api";
 import { cn } from "@/lib/utils";
 
 import { useSkillTreeCelebration, type CelebrationKind } from "./celebration";
 import { showsStar } from "./fog-display";
-import { iconFetchKey } from "./icon-fetch-key";
 import { offscreenMarkers, type ViewState } from "./offscreen";
 import { placeOverviewCards, summarizeRegions } from "./overview";
 import {
+  engagedSectorsOf,
   layoutRadialSkillTree,
+  type LayoutFocus,
   type RadialBounds,
   type RadialIsland,
   type RadialNode,
@@ -142,6 +143,8 @@ interface SkillTreeProps {
   revealDev?: boolean;
   /** 縮小したときに区域のまとめを出す (受講者ホーム用)。 */
   overview?: boolean;
+  /** 受講者の現在地と画面幅に合わせて盤面を配置し、取り組み状況を雲の濃さに反映する。 */
+  layoutFocus?: LayoutFocus;
   /**
    * 開いた直後に寄せる星 (現在地)。null なら入口の星座を見せる。
    * 最初に描けたときに 1 回だけ寄る — 再取得のたびに視点を奪わない。
@@ -161,8 +164,6 @@ interface SkillTreeProps {
    * `close` で器を閉じる。未指定なら受講者のホームと同じ。
    */
   renderDetail?: (node: SkillMapStageNode, close: () => void) => ReactNode;
-  /** 星のアイコンの取り方。既定は受講者向けの `getSkillMapIcons`。 */
-  loadIcons?: (signal: AbortSignal) => Promise<Record<string, string>>;
   /** 星の名前のそばに出す小さな札。読み上げにも足す。null なら出さない。 */
   starTag?: (node: SkillMapStageNode) => string | null;
   /**
@@ -197,6 +198,42 @@ const ISLAND_NEUTRAL = "203 213 225";
 
 function islandAccentOf(key: string): string {
   return ROUTE_ACCENTS.get(key) ?? ISLAND_NEUTRAL;
+}
+
+function CourseNebula({
+  bounds,
+  accent,
+  engaged,
+  selected,
+  padding = 0,
+}: {
+  bounds: RadialBounds;
+  accent: string;
+  engaged?: boolean;
+  selected?: boolean;
+  padding?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="tree-nebula pointer-events-none absolute"
+      data-engaged={engaged}
+      data-selected={selected}
+      style={
+        {
+          left: bounds.minX - padding,
+          top: bounds.minY - padding,
+          width: bounds.maxX - bounds.minX + padding * 2,
+          height: bounds.maxY - bounds.minY + padding * 2,
+          "--nebula": accent,
+        } as CSSProperties
+      }
+    >
+      <span className="tree-nebula-spark" style={{ left: "22%", top: "68%" }} />
+      <span className="tree-nebula-spark" style={{ left: "62%", top: "26%" }} />
+      <span className="tree-nebula-spark" style={{ left: "80%", top: "60%" }} />
+    </div>
+  );
 }
 
 /** 島の星の中心の外接を、上・左・右 40px、下 56px (星の名前) 広げた枠。 */
@@ -310,54 +347,6 @@ function PlaceHeading({
   );
 }
 
-/**
- * ステージアイコンを JWT 付きで 1 回取り、mask-image 用の blob URL にする。
- *
- * 公開 R2 URL を mask に直接渡すと CORS でマスクが透明になり、星の中身が空白になる。
- * 星ごとに取るとマップ評価 (D1) が N 回走るので、ツリー全体で 1 リクエストにする。
- * 届かない間・失敗したときは呼び出し側が状態グリフに落とす。
- *
- * 依存は `iconFetchKey` — 見える has_icon の集合か受講者が変わったら取り直す。
- * 空配列だと、前提のクリアなどで霧が開けても初回のバッチのままになる。
- */
-function useStageIconUrls(
-  fetchKey: string,
-  loadIcons: (signal: AbortSignal) => Promise<Record<string, string>>,
-): Map<string, string> {
-  const [urls, setUrls] = useState<Map<string, string>>(() => new Map());
-  // biome-ignore lint/correctness/useExhaustiveDependencies: fetchKey は再取得トリガー (URL は固定)
-  useEffect(() => {
-    if (!isApiConfigured()) return;
-    const ac = new AbortController();
-    let created: string[] = [];
-    void loadIcons(ac.signal)
-      .then((icons) => {
-        if (ac.signal.aborted) return;
-        const next = new Map<string, string>();
-        created = [];
-        for (const [id, svg] of Object.entries(icons)) {
-          if (ac.signal.aborted) {
-            for (const url of created) URL.revokeObjectURL(url);
-            created = [];
-            return;
-          }
-          const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-          created.push(url);
-          next.set(id, url);
-        }
-        setUrls(next);
-      })
-      .catch(() => {
-        if (!ac.signal.aborted) setUrls(new Map());
-      });
-    return () => {
-      ac.abort();
-      for (const url of created) URL.revokeObjectURL(url);
-    };
-  }, [fetchKey, loadIcons]);
-  return urls;
-}
-
 /** クリックで寄せる倍率。全体表示からここに来ると名前が出る。 */
 const FOCUS_SCALE = 1.25;
 /** これ未満の倍率では、星の名前の代わりに区域のまとめを出す。 */
@@ -425,12 +414,12 @@ export const SkillTree = ({
   onOpenStage,
   revealDev = false,
   overview = false,
+  layoutFocus,
   initialFocusStageId = null,
   activeInfo = null,
   handleRef,
   insetLeft = 0,
   renderDetail,
-  loadIcons = getSkillMapIcons,
   starTag,
   celebrate = true,
   islandCaption,
@@ -443,15 +432,26 @@ export const SkillTree = ({
   onSelectIsland,
   className,
 }: SkillTreeProps) => {
-  // 座標は星の集合が変わったときだけ計算し直す (ポップオーバーの開閉で組み直さない)。
-  const layout = useMemo(() => layoutRadialSkillTree(nodes), [nodes]);
+  const { activeStageId: layoutActiveStageId = null, viewport: layoutViewport } = layoutFocus ?? {};
+  const layout = useMemo(
+    () =>
+      layoutRadialSkillTree(
+        nodes,
+        layoutViewport && { activeStageId: layoutActiveStageId, viewport: layoutViewport },
+      ),
+    [nodes, layoutActiveStageId, layoutViewport],
+  );
+  const hasLayoutFocus = layoutFocus !== undefined;
+  const engagedSectors = useMemo(
+    () => (hasLayoutFocus ? engagedSectorsOf(nodes) : undefined),
+    [nodes, hasLayoutFocus],
+  );
   const nextUnlocks = useMemo(() => nextUnlockIds(nodes, activeStageId), [nodes, activeStageId]);
   const activeTitle = nodes.find((node) => node.id === activeStageId)?.title ?? null;
   const contentBounds = useMemo(
     () => paddedContentBounds(layout.bounds, layout.width, layout.height),
     [layout],
   );
-  const iconUrls = useStageIconUrls(iconFetchKey(currentUserId, nodes), loadIcons);
   // celebrate が false のときは userId を渡さない。フックはスナップショットを触らない。
   const celebrations = useSkillTreeCelebration(celebrate ? currentUserId : null, nodes);
   const canvasRef = useRef<SkillTreeCanvasHandle | null>(null);
@@ -467,6 +467,7 @@ export const SkillTree = ({
     () => summarizeRegions(layout, activeStageId, revealDev),
     [layout, activeStageId, revealDev],
   );
+  const rootSector = layout.nodes.find((placed) => placed.ring === 0)?.sector;
   /** 見え方 (画面端の矢印の計算用)。初回レンダー前は null。 */
   const [view, setView] = useState<ViewState | null>(null);
   /** クリックで寄せた星。全体表示へ戻すと消える。 */
@@ -1180,32 +1181,29 @@ export const SkillTree = ({
         </>
       }
     >
-      {islandFrames.map(({ island, frame }) => {
-        const width = frame.maxX - frame.minX;
-        const height = frame.maxY - frame.minY;
-        const accent = islandAccentOf(island.key);
-        return (
-          <div
-            key={`island-frame-${island.key}`}
-            aria-hidden="true"
-            className="tree-nebula pointer-events-none absolute"
-            data-selected={selectedIslandKey === island.key}
-            style={
-              {
-                left: frame.minX - 20,
-                top: frame.minY - 20,
-                width: width + 40,
-                height: height + 40,
-                "--nebula": accent,
-              } as CSSProperties
-            }
-          >
-            <span className="tree-nebula-spark" style={{ left: "22%", top: "68%" }} />
-            <span className="tree-nebula-spark" style={{ left: "62%", top: "26%" }} />
-            <span className="tree-nebula-spark" style={{ left: "80%", top: "60%" }} />
-          </div>
-        );
-      })}
+      {isOverview &&
+        regions
+          .filter((region) => region.kind === "route")
+          .map((region) => (
+            <CourseNebula
+              key={`route-frame-${region.key}`}
+              bounds={region.bounds}
+              accent={routeAccentOf(region.key) ?? "168 85 247"}
+              engaged={
+                engagedSectors && (region.key === rootSector || engagedSectors.has(region.key))
+              }
+            />
+          ))}
+      {islandFrames.map(({ island, frame }) => (
+        <CourseNebula
+          key={`island-frame-${island.key}`}
+          bounds={frame}
+          accent={islandAccentOf(island.key)}
+          engaged={engagedSectors?.has(island.key)}
+          selected={selectedIslandKey === island.key}
+          padding={20}
+        />
+      ))}
       <svg
         className="absolute inset-0"
         width={layout.width}
@@ -1213,28 +1211,6 @@ export const SkillTree = ({
         aria-hidden="true"
       >
         <title>前提のつながり</title>
-        {isOverview
-          ? regions
-              .filter((region) => region.kind === "route")
-              .map((region) => {
-                const accent = routeAccentOf(region.key);
-                const color = accent ? `rgb(${accent})` : "var(--brand)";
-                return (
-                  <ellipse
-                    key={region.key}
-                    cx={region.cx}
-                    cy={region.cy}
-                    rx={(region.bounds.maxX - region.bounds.minX) / 2}
-                    ry={(region.bounds.maxY - region.bounds.minY) / 2}
-                    style={{ fill: color, stroke: color }}
-                    fillOpacity={0.06}
-                    strokeOpacity={0.45}
-                    strokeWidth={1.5}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                );
-              })
-          : null}
         <defs>
           {/*
             充足した前提線の輝き。盤面が暗いので、線そのものだけでは沈む。
@@ -1396,11 +1372,6 @@ export const SkillTree = ({
           coreScale={starGrowOf(placed.ring === 0, scale)}
           celebration={celebrations.get(placed.node.id)}
           celebrationIndex={celebrationOrder.get(placed.node.id) ?? 0}
-          iconUrl={
-            placed.node.visibility === "full" && placed.node.has_icon
-              ? (iconUrls.get(placed.node.id) ?? null)
-              : null
-          }
           cardOpen={card?.id === placed.instanceId}
           cardPinned={card?.id === placed.instanceId && card.pinned}
           onHoverCard={() => hoverCard(placed.instanceId)}
@@ -1443,11 +1414,6 @@ interface StarNodeProps {
   celebration: CelebrationKind | undefined;
   /** 複数の演出を内側から順に灯すための順番。 */
   celebrationIndex: number;
-  /**
-   * ステージアイコンの blob URL。無い / 届いていないときは状態グリフ。
-   * full の星だけ親が渡す。ロックは鍵の印を添え、霧には渡さない。
-   */
-  iconUrl: string | null;
   /** この星の詳細カードが開いているか。 */
   cardOpen: boolean;
   /** 押して開いたカードか。マウスが離れても閉じない。 */
@@ -1490,7 +1456,6 @@ const StarNode = ({
   coreScale,
   celebration,
   celebrationIndex,
-  iconUrl,
   cardOpen,
   cardPinned,
   onHoverCard,
@@ -1518,6 +1483,9 @@ const StarNode = ({
   const active = isActive && !cleared && full;
   const progress = activeInfo ? Math.max(0, Math.min(100, activeInfo.progress)) : 0;
   const routeStyle = routeStyleOf(routeAccentOf(placed.sector), routeSolidOf(placed.sector));
+  // アイコンは StageIconProvider (盤面を置く画面) が配る。full の星だけに出し、霧には出さない。
+  const iconSource = mapNodeIconSource(node);
+  const iconUrl = useStageIconUrl(iconSource);
   // full の星は mask + currentColor でアイコンを表示し、ロックには鍵の印を添える。
   // 画像が届くまでは状態グリフを使い、霧は従来の見た目を保つ。
 
@@ -1625,26 +1593,21 @@ const StarNode = ({
               style={{ "--tree-progress": `${progress}%` } as CSSProperties}
             />
           ) : null}
-          {iconUrl ? (
-            <span
-              className="tree-star-icon"
-              style={
-                {
-                  width: isCenter ? 22 : 16,
-                  height: isCenter ? 22 : 16,
-                  "--star-icon": `url("${iconUrl}")`,
-                } as CSSProperties
-              }
-            />
-          ) : cleared ? (
-            <Star size={isCenter ? 18 : 14} fill="currentColor" />
-          ) : isActive ? (
-            <Play size={isCenter ? 16 : 12} />
-          ) : locked ? (
-            <Lock size={isCenter ? 14 : 11} />
-          ) : (
-            <Sparkles size={isCenter ? 16 : 12} />
-          )}
+          <StageIcon
+            stage={iconSource}
+            size={isCenter ? 22 : 16}
+            fallback={
+              cleared ? (
+                <Star size={isCenter ? 18 : 14} fill="currentColor" />
+              ) : isActive ? (
+                <Play size={isCenter ? 16 : 12} />
+              ) : locked ? (
+                <Lock size={isCenter ? 14 : 11} />
+              ) : (
+                <Sparkles size={isCenter ? 16 : 12} />
+              )
+            }
+          />
           {full && (cleared || (locked && iconUrl)) ? (
             <span
               className={cn("tree-state-badge", locked && "tree-state-badge-locked")}

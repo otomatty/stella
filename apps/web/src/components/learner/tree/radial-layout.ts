@@ -35,6 +35,10 @@
  * なる)。島がそもそも応答に入るかはサーバが表示条件で決める — ここは届いた星を
  * 並べるだけ。
  *
+ * `focus` があれば、いまここの枝や途中の錨を右へ、根につながる島がいまここなら
+ * 本土を左へ向ける。根につながる島は画面の形に合わせて角度を割り当て、
+ * 取り組み中の島を先に置き、まだの島は外へ離す。
+ *
  * ## 霧の星と幽霊ノードの置き場
  *
  * 枝の腕にならない入力は放射に戻る。どの線にも触れていない「霧より先」の星だけを
@@ -86,6 +90,8 @@ const JITTER_ARC = 50;
 const JITTER_RADIAL = 20;
 /** 本土の張り出しと島の根のあいだに空ける海 (px)。 */
 const ISLAND_SEA = 100;
+/** まだ取り組んでいない、根につながる島をさらに外へ離す距離 (px)。 */
+const ISLAND_OUTER_EXTRA = 120;
 /** 島の衝突円を、重心から最も遠い星のさらに外へ広げる余白 (px)。 */
 const ISLAND_COLLISION_PAD = 40;
 /** 重なった島の角度を 1 回で広げる量 (rad)。0.5°。 */
@@ -181,10 +187,35 @@ export interface RadialLayout {
   centerY: number;
 }
 
+export interface LayoutFocus {
+  /** 受講者の「いまここ」のステージ id。無ければ null。 */
+  activeStageId: string | null;
+  /** PC ではカードが盤面の左、スマホ・タブレットでは上端と下端を覆う。 */
+  viewport: "wide" | "compact";
+}
+
 /** 扇のキー。霧の星はカテゴリを持たないのでテーマ名で括る (テーマ = 粗いカテゴリ)。 */
 function sectorKeyOf(node: SkillMapStageNode): string {
   const key = node.category ?? node.theme ?? "";
   return key.trim() === "" ? "？？？" : key;
+}
+
+export function engagedSectorsOf(nodes: readonly SkillMapStageNode[]): Set<string> {
+  const ids = new Set(nodes.map((node) => node.id));
+  const sectors = new Set<string>();
+  for (const node of nodes) {
+    const key = sectorKeyOf(node);
+    if (
+      !SKILL_MAP_ISLAND_CATEGORIES.has(node.category ?? "") &&
+      (node.parent_id == null || !ids.has(node.parent_id))
+    ) {
+      continue;
+    }
+    if (node.state === "cleared" || node.state === "active" || node.enrolled === true) {
+      sectors.add(key);
+    }
+  }
+  return sectors;
 }
 
 /**
@@ -1308,15 +1339,158 @@ function classifyIslands(drafts: IslandDraft[], mainland: readonly RadialNode[])
   demoteIslandCycles(drafts);
 }
 
-function assignIslandThetas(drafts: IslandDraft[], center: { x: number; y: number }): void {
-  const thetaOf = new Map<string, number>();
-  for (const draft of drafts) {
-    if (draft.kind !== "mainland" || !draft.anchor) continue;
-    const theta = Math.atan2(draft.anchor.y - center.y, draft.anchor.x - center.x);
-    draft.theta = theta;
-    thetaOf.set(draft.key, theta);
+type MainlandHeading = "left" | "right" | "original";
+
+function rotateMainland(main: RadialLayout, root: RadialNode, delta: number): RadialLayout {
+  const cos = Math.cos(delta);
+  const sin = Math.sin(delta);
+  const rotate = (x: number, y: number) => rotateAround(x, y, root.x, root.y, cos, sin);
+  const nodes = main.nodes.map((node) => ({ ...node, ...rotate(node.x, node.y) }));
+  const bounds = boundsOf(nodes);
+  return {
+    ...main,
+    nodes,
+    edges: main.edges.map((edge) => {
+      const from = rotate(edge.x1, edge.y1);
+      const to = rotate(edge.x2, edge.y2);
+      return { ...edge, x1: from.x, y1: from.y, x2: to.x, y2: to.y };
+    }),
+    sectors: main.sectors.map((sector) => {
+      const label = rotate(sector.labelX, sector.labelY);
+      return { ...sector, labelX: label.x, labelY: label.y };
+    }),
+    bounds,
+    mainlandBounds: bounds,
+    centerX: root.x,
+    centerY: root.y,
+  };
+}
+
+/** 根の直下まで親をたどり、枝の先頭の id を返す。 */
+function mainlandBranchIdOf(
+  stageId: string,
+  rootId: string,
+  parents: ReadonlyMap<string, string | undefined>,
+): string | undefined {
+  const visited = new Set<string>();
+  let id: string | undefined = stageId;
+  while (id !== undefined && id !== rootId && !visited.has(id)) {
+    visited.add(id);
+    const parentId = parents.get(id);
+    if (parentId === rootId) return id;
+    id = parentId;
   }
-  const waiting = drafts.filter((draft) => draft.kind === "island");
+  return undefined;
+}
+
+function orientMainland(
+  main: RadialLayout,
+  activeStageId: string | null,
+  activeIsland: IslandDraft | undefined,
+  drafts: readonly IslandDraft[],
+  stages: readonly SkillMapStageNode[],
+): { main: RadialLayout; heading: MainlandHeading } {
+  const original = { main, heading: "original" } as const;
+  const root = main.nodes.find((node) => node.ring === 0);
+  if (activeStageId === null || !root || root.node.id === activeStageId) return original;
+  const activeNode = main.nodes.find((node) => node.node.id === activeStageId);
+  const nonRoots = main.nodes.filter((node) => node.ring !== 0);
+  let origin: { x: number; y: number } = root;
+  let target: { x: number; y: number };
+  let heading: MainlandHeading = "right";
+  const minDistance = 1e-6;
+  if (activeNode && activeNode.ring !== 0) {
+    // 複製の配置では扇ごとの親を使うため、枝は展開する前の parent_id で判定する。
+    const mainlandIds = new Set(main.nodes.map((node) => node.node.id));
+    const parents = new Map(
+      stages
+        .filter((stage) => mainlandIds.has(stage.id))
+        .map((stage) => [stage.id, stage.parent_id]),
+    );
+    const branchOf = (id: string) => mainlandBranchIdOf(id, root.node.id, parents);
+    const branchId = branchOf(activeNode.node.id);
+    if (branchId !== undefined) {
+      target = centroidOf(main.nodes.filter((node) => branchOf(node.node.id) === branchId));
+    } else {
+      target = centroidOf(nonRoots.filter((node) => node.sector === activeNode.sector));
+      if (Math.hypot(target.x - root.x, target.y - root.y) < minDistance) target = activeNode;
+    }
+  } else if (activeIsland && nonRoots.length > 0) {
+    let host: IslandDraft | undefined = activeIsland;
+    while (host?.kind === "island") {
+      const parentKey: string | undefined = host.anchorIslandKey;
+      host = drafts.find((draft) => draft.key === parentKey);
+    }
+    if (host?.kind === "mainland" && host.anchor) {
+      origin = centroidOf(main.nodes);
+      target = host.anchor;
+    } else {
+      target = centroidOf(nonRoots);
+      heading = "left";
+    }
+  } else {
+    return original;
+  }
+  const dx = target.x - origin.x;
+  const dy = target.y - origin.y;
+  if (Math.hypot(dx, dy) < minDistance) return original;
+  const delta = -Math.atan2(dy, dx);
+  return { main: rotateMainland(main, root, delta + (heading === "left" ? Math.PI : 0)), heading };
+}
+
+interface FocusedIslands {
+  viewport: LayoutFocus["viewport"];
+  heading: MainlandHeading;
+  activeKey: string | undefined;
+  engaged: ReadonlySet<string>;
+}
+
+const ROOT_SLOTS = {
+  wide: {
+    left: [0, -55, 55, -110, 110],
+    right: [-36, 36, -62, 62],
+    original: [0, -55, 55, -110, 110],
+  },
+  compact: {
+    left: [0, -28, 28, -45, 45],
+    right: [180, -160, 160, -145, 145],
+    original: [0, 180, -25, 155, 25, -155],
+  },
+};
+
+function assignFocusedRootAngles(
+  roots: IslandDraft[],
+  thetaOf: Map<string, number>,
+  focus: FocusedIslands,
+): void {
+  const slots = ROOT_SLOTS[focus.viewport][focus.heading];
+  const outerSlots =
+    focus.viewport === "wide"
+      ? [-125, 125, -150, 150, -100, 100]
+      : focus.heading === "right"
+        ? [-35, 35, -55, 55, -20, 20]
+        : [-150, 150, -130, 130, -170, 170];
+  const engaged = roots.filter((draft) => focus.engaged.has(draft.key));
+  const active = engaged.findIndex((draft) => draft.key === focus.activeKey);
+  if (active > 0) engaged.unshift(...engaged.splice(active, 1));
+  const outer = roots.filter((draft) => !focus.engaged.has(draft.key));
+  const overflow: IslandDraft[] = [];
+  const place = (group: IslandDraft[], angles: number[]) => {
+    group.forEach((draft, index) => {
+      const angle = angles[index];
+      if (angle === undefined) overflow.push(draft);
+      else thetaOf.set(draft.key, (angle * Math.PI) / 180);
+    });
+  };
+  for (const draft of outer) draft.extra += ISLAND_OUTER_EXTRA;
+  place(engaged, slots);
+  place(outer, outerSlots);
+  for (const [key, theta] of assignRootAngles(overflow, [...thetaOf.values()])) {
+    thetaOf.set(key, theta);
+  }
+}
+
+function inheritIslandThetas(waiting: IslandDraft[], thetaOf: Map<string, number>): void {
   let guard = waiting.length;
   while (waiting.length > 0 && guard > 0) {
     guard -= 1;
@@ -1326,22 +1500,47 @@ function assignIslandThetas(drafts: IslandDraft[], center: { x: number; y: numbe
       const parentTheta =
         draft?.anchorIslandKey === undefined ? undefined : thetaOf.get(draft.anchorIslandKey);
       if (!draft || parentTheta === undefined) continue;
-      draft.theta = parentTheta;
       thetaOf.set(draft.key, parentTheta);
       waiting.splice(i, 1);
       progressed = true;
     }
     if (!progressed) break;
   }
-  for (const draft of waiting) {
-    draft.kind = "root";
-    draft.anchorId = undefined;
-    draft.anchorIslandKey = undefined;
+}
+
+function assignIslandThetas(
+  drafts: IslandDraft[],
+  mainland: readonly RadialNode[],
+  center: { x: number; y: number },
+  focus?: FocusedIslands,
+): void {
+  const thetaOf = new Map<string, number>();
+  const byInstance = new Map(mainland.map((node) => [node.instanceId, node]));
+  for (const draft of drafts) {
+    const anchor = draft.anchorId === undefined ? undefined : byInstance.get(draft.anchorId);
+    if (draft.kind !== "mainland" || !anchor) continue;
+    thetaOf.set(draft.key, Math.atan2(anchor.y - center.y, anchor.x - center.x));
   }
+  const waiting = drafts.filter((draft) => draft.kind === "island");
+  inheritIslandThetas(waiting, thetaOf);
+  if (!focus) {
+    for (const draft of waiting) {
+      draft.kind = "root";
+      draft.anchorId = undefined;
+      draft.anchorIslandKey = undefined;
+    }
+  }
+
   const roots = drafts.filter((draft) => draft.kind === "root");
-  const used = drafts.filter((draft) => draft.kind !== "root").map((draft) => draft.theta);
-  const angles = assignRootAngles(roots, used);
-  for (const draft of roots) draft.theta = angles.get(draft.key) ?? draft.theta;
+  if (focus) {
+    assignFocusedRootAngles(roots, thetaOf, focus);
+    inheritIslandThetas(waiting, thetaOf);
+  } else {
+    for (const [key, theta] of assignRootAngles(roots, [...thetaOf.values()])) {
+      thetaOf.set(key, theta);
+    }
+  }
+  for (const draft of drafts) draft.theta = thetaOf.get(draft.key) ?? draft.theta;
 }
 
 function separateIslands(drafts: IslandDraft[], pose: (draft: IslandDraft) => void): void {
@@ -1383,14 +1582,12 @@ function separateIslands(drafts: IslandDraft[], pose: (draft: IslandDraft) => vo
 
 function layoutIslands(
   main: RadialLayout,
-  groups: ReadonlyMap<string, SkillMapStageNode[]>,
+  drafts: IslandDraft[],
+  focus?: FocusedIslands,
 ): IslandPlaced[] {
-  const keys = [...groups.keys()].sort((a, b) => a.localeCompare(b, "ja"));
-  const drafts = islandDrafts(keys, groups);
   if (drafts.length === 0) return [];
-  classifyIslands(drafts, main.nodes);
   const center = centroidOf(main.nodes);
-  assignIslandThetas(drafts, center);
+  assignIslandThetas(drafts, main.nodes, center, focus);
   const pose = (draft: IslandDraft): void => {
     const posed = poseIsland(
       draft.layout,
@@ -1480,9 +1677,12 @@ function packBoard(main: RadialLayout, islands: readonly IslandPlaced[]): Radial
 /**
  * 盤面全体を組み立てる: 本土 (枝の腕、または放射) + 錨のそばの島。
  *
- * 本土が枝の腕にならず島も無いときは、放射の結果をそのまま返す。
+ * 放射に戻り、島も回転も無いときは、放射の結果をそのまま返す。
  */
-export function layoutRadialSkillTree(nodes: SkillMapStageNode[]): RadialLayout {
+export function layoutRadialSkillTree(
+  nodes: SkillMapStageNode[],
+  focus?: LayoutFocus,
+): RadialLayout {
   const expanded = expandAppearances(nodes);
   const islandGroups = new Map<string, SkillMapStageNode[]>();
   const mainlandNodes: SkillMapStageNode[] = [];
@@ -1498,7 +1698,27 @@ export function layoutRadialSkillTree(nodes: SkillMapStageNode[]): RadialLayout 
   }
 
   const branched = layoutBranch(mainlandNodes);
-  if (!branched && islandGroups.size === 0) return layoutCluster(mainlandNodes);
   const main = branched ?? layoutCluster(mainlandNodes);
-  return packBoard(main, layoutIslands(main, islandGroups));
+  const keys = [...islandGroups.keys()].sort((a, b) => a.localeCompare(b, "ja"));
+  const drafts = islandDrafts(keys, islandGroups);
+  classifyIslands(drafts, main.nodes);
+  if (!focus) {
+    if (!branched && keys.length === 0) return main;
+    return packBoard(main, layoutIslands(main, drafts));
+  }
+
+  const activeIsland = drafts.find((draft) =>
+    draft.nodes.some((node) => node.node.id === focus.activeStageId),
+  );
+  const oriented = orientMainland(main, focus.activeStageId, activeIsland, drafts, nodes);
+  if (!branched && keys.length === 0 && oriented.heading === "original") return main;
+  return packBoard(
+    oriented.main,
+    layoutIslands(oriented.main, drafts, {
+      viewport: focus.viewport,
+      heading: oriented.heading,
+      activeKey: activeIsland?.key,
+      engaged: engagedSectorsOf(nodes),
+    }),
+  );
 }

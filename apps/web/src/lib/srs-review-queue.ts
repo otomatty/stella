@@ -1,21 +1,18 @@
 import type { SrsAnswerMode, SrsTodaySummary } from "@stella/shared/srs/types";
 
 type ReviewQuestion = SrsTodaySummary["questions"][number];
-export type ReviewMode = Extract<SrsAnswerMode, "daily" | "training">;
 
 export interface ReviewQueueEntry {
   question: ReviewQuestion;
   mode: SrsAnswerMode;
 }
 
-export function buildReviewQueue(
-  questions: readonly ReviewQuestion[],
-  mode: ReviewMode,
-): ReviewQueueEntry[] {
+/** 今日の復習の出題順。夜の解き直し (朝の誤答) を先に出す。 */
+export function buildReviewQueue(questions: readonly ReviewQuestion[]): ReviewQueueEntry[] {
   const entries = questions.map(
     (question): ReviewQueueEntry => ({
       question,
-      mode: mode === "daily" && question.relearn ? "relearn" : mode,
+      mode: question.relearn ? "relearn" : "daily",
     }),
   );
   return [
