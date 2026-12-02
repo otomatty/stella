@@ -1,13 +1,15 @@
 /**
  * ステージアイコン (`packages/content/stages/<slug>/icon.svg`) の共通部品。
  *
- * 使い方: 画面の上のほうに `StageIconProvider` を 1 つ置き、その中のどこでも
- * `<StageIcon stage={…} />` にステージのデータ (`id` と `has_icon`) を渡せば描ける。
- * アイコンが無い・届いていない・取得に失敗したときは `fallback` を描く。
+ * 使い方: アプリのシェル (`AppShell`) が `StageIconProvider` を 1 つ置いているので、
+ * 画面のどこでも `<StageIcon stage={{ id: ステージID }} />` を描けばアイコンが出る。
+ * アイコンが無い・まだ届いていない・取得に失敗したときは `fallback` を描く。
  *
- * アイコンは画面ごとに 1 回だけ、JWT 付きの一括 API (`GET /api/skill-map/icons`) で取り、
- * mask-image 用の blob URL にする。公開 R2 の URL を mask に直接渡すと CORS でマスクが
- * 透明になり、中身が空白になるため。ステージごとに取るとマップの評価 (D1) が N 回走る。
+ * アイコンはアプリ全体で 1 回、JWT 付きの一括 API (受講者 `GET /api/skill-map/icons`、
+ * 管理者 `GET /api/skill-map/staff/icons`) で取り、mask-image 用の blob URL にする。
+ * 公開 R2 の URL を mask に直接渡すと CORS でマスクが透明になり、中身が空白になるため。
+ * ステージごとに取るとマップの評価 (D1) が N 回走る。どのステージを返すか (霧の先・
+ * ロック中を返さない) はサーバが決めるので、ここでは ID で引くだけにする。
  * 色は親の `color` を継承する (`.tree-star-icon` は mask + currentColor で塗る)。
  */
 
@@ -15,41 +17,69 @@ import {
   createContext,
   type CSSProperties,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
+  useRef,
   useState,
 } from "react";
 
-import { iconFetchKey } from "@/components/learner/tree/icon-fetch-key";
 import { isApiConfigured } from "@/lib/api-client";
 import { getSkillMapIcons } from "@/lib/skill-map-api";
 import { cn } from "@/lib/utils";
 
-/** アイコンを引くのに要る、ステージのデータの一部 (スキルマップの星の形)。 */
+/** アイコンを引くのに要る、ステージのデータの一部。 */
 export interface StageIconSource {
   id: string;
-  has_icon?: true;
   /** `full` 以外 (霧の先) には出さない。省略は `full` と同じ。 */
   visibility?: string;
 }
 
 type IconLoader = (signal: AbortSignal) => Promise<Record<string, string>>;
 
-const StageIconUrlsContext = createContext<ReadonlyMap<string, string>>(new Map());
+interface StageIconContextValue {
+  urls: ReadonlyMap<string, string>;
+  /** 取得が終わったか (失敗も含む)。 */
+  settled: boolean;
+  /** 取り直す。 */
+  refetch: () => void;
+}
 
-/**
- * アイコンを JWT 付きで 1 回取り、mask-image 用の blob URL にする。
- *
- * 依存は `iconFetchKey` — 見える has_icon の集合か受講者が変わったら取り直す。
- * 空配列だと、前提のクリアなどで霧が開けても初回のバッチのままになる。
- */
-function useStageIconUrls(fetchKey: string, loadIcons: IconLoader): Map<string, string> {
+const StageIconContext = createContext<StageIconContextValue>({
+  urls: new Map(),
+  settled: false,
+  refetch: () => undefined,
+});
+
+interface StageIconProviderProps {
+  /**
+   * 取り直しの合図。受講者・ロール・受講中のステージ (と完了) が変わったら変える。
+   * 霧が開けて新しく見えたステージは、盤面が `useStageIconRefresh` で知らせる。
+   */
+  refreshKey: string;
+  /** アイコンの取り方。既定は受講者向けの `getSkillMapIcons` (管理者は staff 用)。 */
+  loadIcons?: IconLoader;
+  /** false の間は取らない (ステージ一覧の読み込み中に鍵が変わって取り直すのを避ける)。 */
+  enabled?: boolean;
+  children: ReactNode;
+}
+
+export function StageIconProvider({
+  refreshKey,
+  loadIcons = getSkillMapIcons,
+  enabled = true,
+  children,
+}: StageIconProviderProps) {
   const [urls, setUrls] = useState<Map<string, string>>(() => new Map());
-  // biome-ignore lint/correctness/useExhaustiveDependencies: fetchKey は再取得トリガー (URL は固定)
+  const [settled, setSettled] = useState(false);
+  const [nonce, setNonce] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey と nonce は再取得の合図
   useEffect(() => {
-    if (!isApiConfigured()) return;
+    if (!enabled || !isApiConfigured()) return;
     const ac = new AbortController();
     let created: string[] = [];
+    setSettled(false);
     void loadIcons(ac.signal)
       .then((icons) => {
         if (ac.signal.aborted) return;
@@ -61,44 +91,50 @@ function useStageIconUrls(fetchKey: string, loadIcons: IconLoader): Map<string, 
           next.set(id, url);
         }
         setUrls(next);
+        setSettled(true);
       })
       .catch(() => {
-        if (!ac.signal.aborted) setUrls(new Map());
+        if (ac.signal.aborted) return;
+        setUrls(new Map());
+        setSettled(true);
       });
     return () => {
       ac.abort();
       for (const url of created) URL.revokeObjectURL(url);
     };
-  }, [fetchKey, loadIcons]);
-  return urls;
+  }, [enabled, refreshKey, nonce, loadIcons]);
+  const refetch = useCallback(() => setNonce((n) => n + 1), []);
+  const value = useMemo(() => ({ urls, settled, refetch }), [urls, settled, refetch]);
+  return <StageIconContext.Provider value={value}>{children}</StageIconContext.Provider>;
 }
 
-interface StageIconProviderProps {
-  /** 取り直しの合図に使う (受講者が変わったら取り直す)。 */
-  userId: string | null;
-  /** この画面に出すステージ。`has_icon` の集合が変わったら取り直す。 */
-  stages: readonly StageIconSource[];
-  /** アイコンの取り方。既定は受講者向けの `getSkillMapIcons` (管理者の盤面は staff 用)。 */
-  loadIcons?: IconLoader;
-  children: ReactNode;
-}
-
-export function StageIconProvider({
-  userId,
-  stages,
-  loadIcons = getSkillMapIcons,
-  children,
-}: StageIconProviderProps) {
-  const urls = useStageIconUrls(iconFetchKey(userId, stages), loadIcons);
-  return <StageIconUrlsContext.Provider value={urls}>{children}</StageIconUrlsContext.Provider>;
+/**
+ * 盤面に見えている、アイコンのあるステージ (`has_icon`) を知らせる。取得済みの一覧に
+ * 無いものがあれば 1 回だけ取り直す (霧が開けた・割り当てられたステージ)。同じ顔ぶれで
+ * 何度も取り直さない (R2 に実体が無いときに取り直しが止まらなくなるため)。
+ */
+export function useStageIconRefresh(
+  stages: ReadonlyArray<{ id: string; has_icon?: true; visibility?: string }>,
+): void {
+  const { urls, settled, refetch } = useContext(StageIconContext);
+  const asked = useRef<string | null>(null);
+  const missing = stages
+    .filter((s) => s.has_icon && (s.visibility === undefined || s.visibility === "full"))
+    .map((s) => s.id)
+    .filter((id) => !urls.has(id))
+    .sort()
+    .join(",");
+  useEffect(() => {
+    if (!settled || missing === "" || asked.current === missing) return;
+    asked.current = missing;
+    refetch();
+  }, [settled, missing, refetch]);
 }
 
 /** そのステージのアイコンの blob URL。出せないときは null。 */
 export function useStageIconUrl(stage: StageIconSource): string | null {
-  const urls = useContext(StageIconUrlsContext);
-  if (!stage.has_icon || (stage.visibility !== undefined && stage.visibility !== "full")) {
-    return null;
-  }
+  const { urls } = useContext(StageIconContext);
+  if (stage.visibility !== undefined && stage.visibility !== "full") return null;
   return urls.get(stage.id) ?? null;
 }
 
@@ -127,5 +163,33 @@ export function StageIcon({ stage, size = 16, fallback = null, className }: Stag
         } as CSSProperties
       }
     />
+  );
+}
+
+interface StageIconBadgeProps {
+  stage: StageIconSource;
+  /** 丸の直径の px。アイコンはその 55% ほど。 */
+  size?: number;
+  className?: string;
+}
+
+/**
+ * 見出しや一覧の行頭に置く、丸い台座つきのアイコン。アイコンが無いステージでは
+ * 何も描かない (見出しの並びを変えない)。
+ */
+export function StageIconBadge({ stage, size = 36, className }: StageIconBadgeProps) {
+  const url = useStageIconUrl(stage);
+  if (!url) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid shrink-0 place-items-center rounded-full border border-border bg-brand-soft text-brand dark:text-[#c4b5fd]",
+        className,
+      )}
+      style={{ width: size, height: size }}
+    >
+      <StageIcon stage={stage} size={Math.round(size * 0.55)} />
+    </span>
   );
 }

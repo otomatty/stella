@@ -27,6 +27,7 @@ import type { ComponentType } from "react";
 import type { LucideProps } from "lucide-react";
 import type { StageCompletion } from "@stella/shared/cms/types";
 import type { TaskSummary } from "@stella/shared/tasks/catalog";
+import { StageIconBadge } from "@/components/common/StageIcon";
 import { StageThumb } from "@/components/common/StageThumb";
 import { TaskList, TaskRowsSkeleton } from "./TaskList";
 import { Badge } from "@/components/ui/badge";
@@ -248,7 +249,10 @@ export const StageDetail = ({
             <Badge variant="accent">{stage.category}</Badge>
             <span className="text-[11.5px] text-ink-3">カテゴリ</span>
           </div>
-          <h1 className="text-[26px] tracking-tight font-semibold mb-2.5">{stage.title}</h1>
+          <div className="mb-2.5 flex items-center gap-3">
+            <StageIconBadge stage={stage} size={40} />
+            <h1 className="min-w-0 text-[26px] tracking-tight font-semibold">{stage.title}</h1>
+          </div>
           <div className="flex flex-wrap items-center gap-4 text-ink-3 text-[13px] mb-6">
             {stage.enrolledBy ? (
               <span className="flex items-center gap-1">
