@@ -1,5 +1,5 @@
 import type { LearnerQuizQuestion } from "@stella/shared/cms/types";
-import { quizOptionOutcome } from "@/lib/quiz-option-outcome";
+import { quizOptionOutcome, quizOptionOutcomeLabel } from "@/lib/quiz-option-outcome";
 import { cn } from "@/lib/utils";
 import { InlineMarkdown } from "./InlineMarkdown";
 
@@ -55,14 +55,12 @@ export function QuizChoices({
                 <span
                   className={cn(
                     "shrink-0 self-center text-[11px]",
-                    outcome === "missed" ? "text-success font-semibold" : "text-muted-foreground",
+                    outcome === "missed" && "text-success font-semibold",
+                    outcome === "hit" && "text-success",
+                    outcome === "wrong" && "text-destructive",
                   )}
                 >
-                  {outcome === "missed"
-                    ? question.kind === "multiple"
-                      ? "選び忘れ"
-                      : "正解"
-                    : "あなたの回答"}
+                  {quizOptionOutcomeLabel(outcome, question.kind)}
                 </span>
               ) : null}
             </button>
