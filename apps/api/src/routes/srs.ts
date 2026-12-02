@@ -1,5 +1,5 @@
 /**
- * デイリー復習 (SRS) API。
+ * デイリー復習 (SRS) API。 特訓の一覧と出題は routes/srs-training.ts。
  *
  * ルート名が `review` でないのは講師の課題添削 (review-draft / review-queue) と
  * 衝突するため。 受講者は自分のカードのみ参照でき、 出題は is_correct / explanation を
@@ -11,18 +11,15 @@ import {
   and,
   asc,
   count,
-  desc,
   eq,
   exists,
+  getTableColumns,
   gt,
   gte,
   inArray,
-  isNotNull,
-  isNull,
   lt,
   lte,
   notExists,
-  or,
   sql,
 } from "drizzle-orm";
 import { Hono } from "hono";
@@ -38,51 +35,32 @@ import {
 import type {
   SrsAnswerMode,
   SrsAnswerResult,
-  SrsMaterialLink,
   SrsTodayQuestion,
   SrsTodaySummary,
-  SrsTrainingCount,
-  SrsTrainingGroup,
-  SrsTrainingQuestion,
-  SrsTrainingQuestions,
-  SrsTrainingSummary,
 } from "@stella/shared/srs/types";
 import { addStudyDays, studyDateStartMs } from "@stella/shared/study/activity";
 
 import type { Env } from "../env.js";
-import {
-  stages,
-  enrollments,
-  lessons,
-  quizAttempts,
-  quizOptions,
-  quizQuestions,
-  reviewCards,
-  reviewLogs,
-  sections,
-} from "../db/schema.js";
+import { quizAttempts, quizOptions, quizQuestions, reviewCards, reviewLogs } from "../db/schema.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
 import { inIds } from "../lib/sql-in.js";
 import type { Caller } from "../lib/authz.js";
 import { chunk } from "../lib/enrollment-bulk.js";
 import { isExactSelection } from "../lib/quiz-grading.js";
 import { selectAccessibleCards } from "../lib/srs-access.js";
-import { applyOutcomesToCards } from "../lib/srs-cards.js";
+import { answerCard, applyOutcomesToCards, type AnsweredCard } from "../lib/srs-cards.js";
+import {
+  inTraining,
+  loadMaterials,
+  loadQuestions,
+  materialsInQuestionOrder,
+  queueCardFields,
+} from "../lib/srs-queries.js";
 import type { Db } from "../db/client.js";
 
 export const srsRoute = new Hono<{ Bindings: Env }>();
 
 const TRAINING_SLOT_MAX = Math.floor(SLOT_MAX * TRAINING_DAILY_SHARE);
-const TRAINING_QUESTION_MAX = 20;
-const inTraining = isNotNull(reviewCards.trainingSince);
-const mastered = and(isNull(reviewCards.trainingSince), isNotNull(reviewCards.masteredAt));
-const lessonOrder = [
-  asc(stages.title),
-  asc(stages.id),
-  asc(sections.order),
-  asc(lessons.order),
-  asc(lessons.id),
-];
 
 /**
  * 過去のクイズ受験からカードを遅延生成する (機能リリース前からの利用者と、
@@ -180,11 +158,6 @@ async function backfillCards(db: Db, caller: Caller): Promise<void> {
   }
 }
 
-const queueCardFields = {
-  questionId: reviewCards.questionId,
-  trainingSince: reviewCards.trainingSince,
-};
-
 const dueOrder = [asc(reviewCards.dueDate), asc(reviewCards.id)];
 
 function eveningRelearnLogs(db: Db, startsAt: Date, endsAt: Date) {
@@ -214,109 +187,6 @@ function morningMistakes(db: Db, dayStart: Date, eveningStart: Date) {
         lt(reviewLogs.answeredAt, eveningStart),
       ),
     );
-}
-
-/** 出題順を保ち、選択肢から正解を除く。 */
-async function loadQuestions(
-  db: Db,
-  cards: Array<{ questionId: string; trainingSince: Date | null }>,
-): Promise<SrsTrainingQuestion[]> {
-  if (cards.length === 0) return [];
-  const ids = cards.map((card) => card.questionId);
-  const [questionRows, optionRows] = await Promise.all([
-    db
-      .select({
-        id: quizQuestions.id,
-        kind: quizQuestions.kind,
-        skills: quizQuestions.skills,
-        prompt: quizQuestions.prompt,
-        body: quizQuestions.body,
-        points: quizQuestions.points,
-        order: quizQuestions.order,
-      })
-      .from(quizQuestions)
-      .where(inIds(quizQuestions.id, ids)),
-    db
-      .select({
-        id: quizOptions.id,
-        questionId: quizOptions.questionId,
-        label: quizOptions.label,
-        order: quizOptions.order,
-      })
-      .from(quizOptions)
-      .where(inIds(quizOptions.questionId, ids))
-      .orderBy(asc(quizOptions.order), asc(quizOptions.id)),
-  ]);
-
-  const byId = new Map(questionRows.map((question) => [question.id, question]));
-  const optionsByQuestion = new Map<string, SrsTrainingQuestion["options"]>();
-  for (const { questionId, id, label, order } of optionRows) {
-    const options = optionsByQuestion.get(questionId) ?? [];
-    options.push({ id, label, order });
-    optionsByQuestion.set(questionId, options);
-  }
-  return cards.flatMap(({ questionId, trainingSince }) => {
-    const question = byId.get(questionId);
-    if (!question) return [];
-    return [
-      {
-        ...question,
-        in_training: trainingSince !== null,
-        options: optionsByQuestion.get(questionId) ?? [],
-      },
-    ];
-  });
-}
-
-async function loadMaterials(
-  db: Db,
-  caller: Caller,
-  ids: readonly string[],
-): Promise<SrsMaterialLink[]> {
-  if (ids.length === 0) return [];
-  return db
-    .select({
-      lesson_id: lessons.id,
-      stage_id: stages.id,
-      title: lessons.title,
-      type: lessons.type,
-    })
-    .from(lessons)
-    .innerJoin(sections, eq(sections.id, lessons.sectionId))
-    .innerJoin(stages, eq(stages.id, sections.stageId))
-    .innerJoin(
-      enrollments,
-      and(
-        eq(enrollments.stageId, stages.id),
-        eq(enrollments.userId, caller.id),
-        eq(enrollments.status, "active"),
-      ),
-    )
-    .where(and(inIds(lessons.id, ids), eq(stages.status, "published")))
-    .orderBy(...lessonOrder);
-}
-
-function materialsInQuestionOrder(
-  ids: readonly string[],
-  byId: ReadonlyMap<string, SrsMaterialLink>,
-) {
-  return ids.flatMap((id) => {
-    const material = byId.get(id);
-    return material ? [material] : [];
-  });
-}
-
-async function countTraining(db: Db, caller: Caller): Promise<SrsTrainingCount> {
-  const [totals] = await selectAccessibleCards(
-    db,
-    caller,
-    {
-      training_total: sql<number>`count(*) filter (where ${inTraining})`,
-      mastered_total: sql<number>`count(*) filter (where ${mastered})`,
-    },
-    or(inTraining, mastered),
-  );
-  return totals;
 }
 
 /** 朝・夜の回ごとに出題し、夜は朝に間違えた問題から始める。 */
@@ -440,7 +310,10 @@ srsRoute.get("/api/srs/today", async (c) => {
   }
 });
 
-/** 復習を採点し、朝・夜の復習と特訓ではカードも更新する。 */
+/**
+ * 復習を採点し、朝・夜の復習と特訓ではカードも更新する。 カードを進めるのは 1 学習日に
+ * 1 回までで、 同じ日の 2 回目以降は解き直しとして記録する (`counted: false`、#424)。
+ */
 srsRoute.post("/api/srs/answer", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
@@ -461,15 +334,12 @@ srsRoute.post("/api/srs/answer", async (c) => {
         : [],
     );
 
-    // カード化された設問は、出題リスト外でも前倒し学習を許す。
+    // カード化された設問は、出題リスト外でも前倒し学習を許す (カードを進めるのは 1 日 1 回まで)。
     const [card] = await selectAccessibleCards(
       db,
       caller,
       {
-        id: reviewCards.id,
-        dueDate: reviewCards.dueDate,
-        intervalDays: reviewCards.intervalDays,
-        trainingSince: reviewCards.trainingSince,
+        ...getTableColumns(reviewCards),
         explanation: quizQuestions.explanation,
         materialIds: quizQuestions.materialLessonIds,
       },
@@ -501,23 +371,15 @@ srsRoute.post("/api/srs/answer", async (c) => {
     const correct = new Set(correctRows.map((r) => r.id));
     const isCorrect = isExactSelection(correct, selected);
 
-    let next = {
+    let next: AnsweredCard = {
+      counted: false,
       dueDate: card.dueDate,
       intervalDays: card.intervalDays,
       inTraining: card.trainingSince !== null,
       becameMastered: false,
     };
     if (mode === "daily" || mode === "training") {
-      const updated = await applyOutcomesToCards(
-        db,
-        caller.id,
-        [{ questionId, correct: isCorrect }],
-        now,
-        { withLogs: true, source: mode },
-      );
-      const updatedCard = updated.get(questionId);
-      if (!updatedCard) throw new ApiError("card update failed", 500);
-      next = updatedCard;
+      next = await answerCard(db, card, isCorrect, now, mode);
     } else {
       await recordReattempt(
         db,
@@ -548,6 +410,7 @@ srsRoute.post("/api/srs/answer", async (c) => {
       ),
       in_training: next.inTraining,
       became_mastered: next.becameMastered,
+      counted: next.counted,
     };
     return c.json({ result });
   } catch (err) {
@@ -586,135 +449,3 @@ async function recordReattempt(
     throw new ApiError("no morning mistake awaiting relearn", 409);
   }
 }
-
-/** 何度も間違えている問題を確認クイズごとにまとめる。 */
-srsRoute.get("/api/srs/training", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    const now = new Date();
-    const since = new Date(now.getTime() - 30 * 86_400_000);
-    const [totals, rows, recent] = await Promise.all([
-      countTraining(db, caller),
-      selectAccessibleCards(
-        db,
-        caller,
-        {
-          quiz_lesson_id: lessons.id,
-          quiz_lesson_title: lessons.title,
-          stage_id: stages.id,
-          stage_title: stages.title,
-          question_id: quizQuestions.id,
-          prompt: quizQuestions.prompt,
-          materialIds: quizQuestions.materialLessonIds,
-          lapses: reviewCards.lapses,
-          last_lapse_at: reviewCards.lastLapseAt,
-          streak_days: reviewCards.streakDays,
-        },
-        inTraining,
-      ).orderBy(
-        ...lessonOrder,
-        desc(reviewCards.lapses),
-        asc(quizQuestions.order),
-        asc(quizQuestions.id),
-      ),
-      selectAccessibleCards(
-        db,
-        caller,
-        {
-          question_id: quizQuestions.id,
-          prompt: quizQuestions.prompt,
-          mastered_at: reviewCards.masteredAt,
-          stage_title: stages.title,
-        },
-        and(mastered, gte(reviewCards.masteredAt, since), lte(reviewCards.masteredAt, now)),
-      )
-        .orderBy(desc(reviewCards.masteredAt), asc(reviewCards.id))
-        .limit(20),
-    ]);
-
-    const materials = await loadMaterials(db, caller, [
-      ...new Set(rows.flatMap((row) => row.materialIds)),
-    ]);
-    const byId = new Map(materials.map((material) => [material.lesson_id, material]));
-    const materialOrder = new Map(materials.map((material, i) => [material.lesson_id, i]));
-    const groups = new Map<string, { group: SrsTrainingGroup; materialIds: Set<string> }>();
-
-    for (const row of rows) {
-      const { quiz_lesson_id, quiz_lesson_title, stage_id, stage_title } = row;
-      let entry = groups.get(quiz_lesson_id);
-      if (!entry) {
-        entry = {
-          group: {
-            quiz_lesson_id,
-            quiz_lesson_title,
-            stage_id,
-            stage_title,
-            materials: [],
-            items: [],
-          },
-          materialIds: new Set(),
-        };
-        groups.set(quiz_lesson_id, entry);
-      }
-
-      const itemMaterials = materialsInQuestionOrder(row.materialIds, byId);
-      entry.group.items.push({
-        question_id: row.question_id,
-        prompt: row.prompt,
-        lapses: row.lapses,
-        last_lapse_at: row.last_lapse_at?.toISOString() ?? null,
-        streak_days: row.streak_days,
-        materials: itemMaterials,
-      });
-      for (const material of itemMaterials) entry.materialIds.add(material.lesson_id);
-    }
-
-    const summary: SrsTrainingSummary = {
-      ...totals,
-      groups: [...groups.values()]
-        .map(({ group, materialIds }) => {
-          group.materials = materialsInQuestionOrder(
-            [...materialIds].sort(
-              (a, b) => (materialOrder.get(a) ?? 0) - (materialOrder.get(b) ?? 0),
-            ),
-            byId,
-          );
-          return group;
-        })
-        .sort((a, b) => b.items.length - a.items.length),
-      mastered_recent: recent.flatMap((row) =>
-        row.mastered_at ? [{ ...row, mastered_at: row.mastered_at.toISOString() }] : [],
-      ),
-    };
-    return c.json(summary);
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-srsRoute.get("/api/srs/training/questions", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    const lessonId = c.req.query("quiz_lesson_id");
-    const query = selectAccessibleCards(
-      db,
-      caller,
-      queueCardFields,
-      and(inTraining, lessonId !== undefined ? eq(lessons.id, lessonId) : undefined),
-    ).orderBy(desc(reviewCards.lapses), asc(quizQuestions.order), asc(quizQuestions.id));
-    const cards = await (lessonId === undefined ? query.limit(TRAINING_QUESTION_MAX) : query);
-    const result: SrsTrainingQuestions = { questions: await loadQuestions(db, cards) };
-    return c.json(result);
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-srsRoute.get("/api/srs/training/count", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    return c.json(await countTraining(db, caller));
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});

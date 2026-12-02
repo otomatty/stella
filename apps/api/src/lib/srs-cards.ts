@@ -2,12 +2,13 @@
  * SRS カードの更新。
  *
  * クイズ本編の受験 (`POST /api/quiz/:id/attempt`) と復習の解答 (`POST /api/srs/answer`) の
- * 両方がここを通り、 SM-2 の入力として一本化される。 復習経路は `withLogs` を立てると
- * review_logs の追記までカード upsert と同一トランザクション (D1 batch) に載る
+ * 両方が SM-2 と特訓の判定 (`nextCard`) を通る。 復習・特訓の解答は `answerCard` で、
+ * カードを進めるのを 1 学習日に 1 回までにし、 review_logs の追記まで同じ batch に載せる
  * (片方だけ確定して「カードは進んだのにログが無い」状態を作らない)。
  */
 
-import { and, eq, or } from "drizzle-orm";
+import { and, eq, exists, notExists, or, sql, type SQL } from "drizzle-orm";
+import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { sm2Next, type SrsCardState } from "@stella/shared/srs/sm2";
 import { capTrainingInterval, nextTrainingState } from "@stella/shared/srs/training";
 import type { SrsAnswerMode } from "@stella/shared/srs/types";
@@ -25,6 +26,7 @@ import {
 import { chunk } from "./enrollment-bulk.js";
 import type { Db } from "../db/client.js";
 import { inIds } from "./sql-in.js";
+import { countedAnswersOn } from "./srs-queries.js";
 
 export interface QuestionOutcome {
   questionId: string;
@@ -39,22 +41,38 @@ export interface UpdatedCard extends SrsCardState {
   becameMastered: boolean;
 }
 
+type CardRow = typeof reviewCards.$inferSelect;
+
+/** 解答 1 回ぶんの次のカード状態。 due は解答時点の学習日 (JST) + 間隔。 */
+function nextCard(prev: CardRow | null, correct: boolean, at: Date) {
+  const today = toStudyDate(at);
+  const next = sm2Next(
+    prev ? { ease: prev.ease, intervalDays: prev.intervalDays, reps: prev.reps } : null,
+    correct,
+  );
+  const { state, becameMastered } = nextTrainingState(prev, correct, at, today);
+  const inTraining = state.trainingSince !== null;
+  const intervalDays = capTrainingInterval(next.intervalDays, inTraining);
+  const dueDate = addStudyDays(today, intervalDays);
+  return {
+    changes: { ...next, ...state, intervalDays, dueDate, lastReviewedAt: at },
+    inTraining,
+    becameMastered,
+  };
+}
+
 /**
- * 設問ごとの正誤を SM-2 でカードに反映する (無ければ新規作成)。
- * `at` は解答時刻。 due はその時点の学習日 (JST) + intervalDays。
- * 反映後のカードを questionId キーで返す。
+ * 設問ごとの正誤を SM-2 でカードに反映する (無ければ新規作成)。 クイズ本編の受験と、
+ * 過去の受験からのカード補完が使う。 反映後のカードを questionId キーで返す。
  *
  * 書き込みは 1 文の upsert (SELECT → INSERT/UPDATE の分岐だと同時書き込みで unique
- * 制約違反になる)。 新規カードと同時挿入が競合した場合、 こちらの生成 id と実際の行 id が
- * ずれ、 withLogs の log 挿入が FK 違反で batch ごと失敗する — 部分確定は起きず、
- * リトライで解消するクリーンな失敗として許容する。
+ * 制約違反になる)。
  */
 export async function applyOutcomesToCards(
   db: Db,
   userId: string,
   outcomes: readonly QuestionOutcome[],
   at: Date,
-  opts: { withLogs?: boolean; source?: Exclude<SrsAnswerMode, "retry" | "relearn"> } = {},
 ): Promise<Map<string, UpdatedCard>> {
   const updated = new Map<string, UpdatedCard>();
   if (outcomes.length === 0) return updated;
@@ -85,7 +103,7 @@ export async function applyOutcomesToCards(
   if (outcomes.length === 0) return updated;
 
   // バックフィルでは設問数が多くなり得るため、分けて読む。
-  const existing: Array<typeof reviewCards.$inferSelect> = [];
+  const existing: CardRow[] = [];
   for (const ids of chunk(
     outcomes.map((o) => o.questionId),
     50,
@@ -98,54 +116,28 @@ export async function applyOutcomesToCards(
     );
   }
   const byQuestion = new Map(existing.map((c) => [c.questionId, c]));
-  const today = toStudyDate(at);
 
   const statements = [];
   for (const o of outcomes) {
-    const prev = byQuestion.get(o.questionId);
-    const next = sm2Next(
-      prev ? { ease: prev.ease, intervalDays: prev.intervalDays, reps: prev.reps } : null,
-      o.correct,
-    );
-    const { state, becameMastered } = nextTrainingState(prev ?? null, o.correct, at, today);
-    const inTraining = state.trainingSince !== null;
-    const intervalDays = capTrainingInterval(next.intervalDays, inTraining);
-    const dueDate = addStudyDays(today, intervalDays);
-    const changes = { ...next, ...state, intervalDays, dueDate, lastReviewedAt: at };
+    const prev = byQuestion.get(o.questionId) ?? null;
+    const { changes, inTraining, becameMastered } = nextCard(prev, o.correct, at);
     const cardId = prev?.id ?? crypto.randomUUID();
     statements.push(
       db
         .insert(reviewCards)
-        .values({
-          id: cardId,
-          userId,
-          questionId: o.questionId,
-          ...changes,
-        })
+        .values({ id: cardId, userId, questionId: o.questionId, ...changes })
         .onConflictDoUpdate({
           target: [reviewCards.userId, reviewCards.questionId],
           set: changes,
         }),
     );
-    if (opts.withLogs) {
-      // log は必ず自分のカード upsert より後ろ (FK 先が同一 batch 内で先に確定する)。
-      statements.push(
-        db.insert(reviewLogs).values({
-          userId,
-          cardId,
-          questionId: o.questionId,
-          correct: o.correct,
-          answeredAt: at,
-          source: opts.source ?? "daily",
-        }),
-      );
-    }
     updated.set(o.questionId, {
-      ...next,
-      intervalDays,
+      ease: changes.ease,
+      intervalDays: changes.intervalDays,
+      reps: changes.reps,
       id: cardId,
       questionId: o.questionId,
-      dueDate,
+      dueDate: changes.dueDate,
       inTraining,
       becameMastered,
     });
@@ -157,4 +149,80 @@ export async function applyOutcomesToCards(
     else await db.batch([first, ...rest]);
   }
   return updated;
+}
+
+export interface AnsweredCard {
+  /** この解答でカードを進めたか。 */
+  counted: boolean;
+  dueDate: string;
+  intervalDays: number;
+  inTraining: boolean;
+  becameMastered: boolean;
+}
+
+/**
+ * 今日の復習・特訓の解答 1 回をカードに反映する。
+ *
+ * カードを進めるのは、復習と特訓を合わせて 1 学習日に 1 回まで (#424)。 同じ日に進めた
+ * カードと、読んでから書くまでに別の書き込みが進めたカードは変えず、 解き直し (`retry`)
+ * として記録する。 1 つの batch で、 (1) 条件を満たすときだけこの解答のログを入れ、
+ * (2) そのログが入ったときだけカードを進め、 (3) 入らなかったときは解き直しのログを入れる。
+ * 目印はこの解答のログの ID なので、 同時に届いた解答でも進むのは 1 回で、 ログは 1 行。
+ */
+export async function answerCard(
+  db: Db,
+  card: CardRow,
+  correct: boolean,
+  at: Date,
+  source: Extract<SrsAnswerMode, "daily" | "training">,
+): Promise<AnsweredCard> {
+  const { changes, inTraining, becameMastered } = nextCard(card, correct, at);
+  const countedLogId = crypto.randomUUID();
+  const counted = db
+    .select({ id: reviewLogs.id })
+    .from(reviewLogs)
+    .where(eq(reviewLogs.id, countedLogId));
+  const insertLog = (id: string, logSource: SrsAnswerMode, condition: SQL | undefined) =>
+    db
+      .insert(reviewLogs)
+      .select(sql`
+      select ${id}, ${LEGACY_TENANT_ID}, ${reviewCards.userId}, ${reviewCards.id},
+        ${reviewCards.questionId}, ${Number(correct)}, ${at.getTime()}, ${logSource}
+      from ${reviewCards}
+      where ${and(eq(reviewCards.id, card.id), condition)}
+    `)
+      .returning({ id: reviewLogs.id });
+
+  const [countedRows] = await db.batch([
+    insertLog(
+      countedLogId,
+      source,
+      and(
+        eq(reviewCards.lastReviewedAt, card.lastReviewedAt),
+        notExists(countedAnswersOn(db, toStudyDate(at))),
+      ),
+    ),
+    db
+      .update(reviewCards)
+      .set(changes)
+      .where(and(eq(reviewCards.id, card.id), exists(counted))),
+    insertLog(crypto.randomUUID(), "retry", notExists(counted)),
+  ]);
+
+  if (countedRows.length > 0) {
+    return {
+      counted: true,
+      dueDate: changes.dueDate,
+      intervalDays: changes.intervalDays,
+      inTraining,
+      becameMastered,
+    };
+  }
+  return {
+    counted: false,
+    dueDate: card.dueDate,
+    intervalDays: card.intervalDays,
+    inTraining: card.trainingSince !== null,
+    becameMastered: false,
+  };
 }
