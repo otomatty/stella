@@ -1,7 +1,7 @@
 {
   "name": "@stella/web",
   "private": true,
-  "version": "1.5.1",
+  "version": "1.5.2",
   "type": "module",
   "description": "STELLA — LMS web app",
   "scripts": {

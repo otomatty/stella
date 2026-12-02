@@ -641,6 +641,10 @@ export const LearnerHome = ({
             showSelectedIslandPrerequisite={false}
             currentUserId={currentUserId}
             activeStageId={serverActiveStageId}
+            layoutFocus={{
+              activeStageId: serverActiveStageId,
+              viewport: isDesktop ? "wide" : "compact",
+            }}
             onResumeStage={resumeStage}
             onStartStage={startStage}
             onOpenStage={openStage}
