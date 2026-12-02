@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { TaskProblemItem, TaskSummary } from "@stella/shared/tasks/catalog";
+import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -85,7 +86,12 @@ function ProblemRow({ problem, stageId }: { problem: TaskProblemItem; stageId: s
   const open = problem.state === "open";
   const Icon = submitted ? Check : open ? Circle : Lock;
   const status = {
-    submitted: problem.manual ? "引き継ぎ" : "提出済み",
+    submitted:
+      problem.resultSource === "legacy-pass"
+        ? LEGACY_PROBLEM_PASS_LABEL
+        : problem.manual
+          ? "引き継ぎ"
+          : "提出済み",
     open: "解ける",
     "locked-video": problem.afterTitle ? `「${problem.afterTitle}」のあと` : "動画のあと",
     "locked-previous": "前の問題のあと",

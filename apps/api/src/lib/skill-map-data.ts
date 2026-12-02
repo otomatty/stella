@@ -1,3 +1,4 @@
+import type { ProblemResultSource } from "@stella/shared/tasks/problem-steps";
 /**
  * スキルツリー / スキルプロフィールの読み出し (Phase 1)。
  *
@@ -569,7 +570,9 @@ export async function loadFocusCompletions(
     date: toStudyDate(row.updatedAt),
   }));
   // 問題のレッスンは lesson_progress の写しを使わず、提出の日時を完了日にする。
-  const steps = await loadCompletedProblemSteps(db, [caller.id]);
+  const steps = await loadCompletedProblemSteps(db, [caller.id], undefined, undefined, {
+    excludeLegacyPass: true,
+  });
   const stageByLesson = new Map<string, string>();
   for (const part of chunk(
     [...new Set(steps.map((step) => step.lessonId))],
@@ -589,7 +592,7 @@ export async function loadFocusCompletions(
     completions.push({ stageId, date: toStudyDate(step.updatedAt) });
   }
   const passedOverviews = await loadPassedOverviewLessons(db, [caller.id], undefined, {
-    excludeManualOnly: true,
+    forActivity: true,
   });
   for (const row of passedOverviews) {
     if (row.updatedAt < fromMs) continue;
@@ -720,7 +723,11 @@ export interface SkillProfileCounts {
 export async function loadSkillProfileCountsByUser(
   db: Db,
   userIds: readonly string[],
-  completedProblemSteps?: readonly { userId: string; lessonId: string }[],
+  completedProblemSteps?: readonly {
+    userId: string;
+    lessonId: string;
+    source?: ProblemResultSource;
+  }[],
 ): Promise<Map<string, SkillProfileCounts>> {
   const ids = [...new Set(userIds)];
   const byUser = new Map<string, SkillProfileCounts>(
@@ -729,8 +736,9 @@ export async function loadSkillProfileCountsByUser(
   if (ids.length === 0) return byUser;
 
   const [problemSteps, passedOverviews, clearedByUser] = await Promise.all([
-    completedProblemSteps ?? loadCompletedProblemSteps(db, ids),
-    loadPassedOverviewLessons(db, ids, undefined, { excludeManualOnly: true }),
+    completedProblemSteps ??
+      loadCompletedProblemSteps(db, ids, undefined, undefined, { excludeLegacyPass: true }),
+    loadPassedOverviewLessons(db, ids, undefined, { forActivity: true }),
     loadClearedStageIdsByUser(db, ids),
   ]);
   for (const [id, counts] of byUser) counts.clearedStages = clearedByUser.get(id)?.size ?? 0;
@@ -738,6 +746,7 @@ export async function loadSkillProfileCountsByUser(
   // 問題のレッスンは提出が正本。通常レッスンの集計では写しを除く。
   const problemLessons = new Map<string, Set<string>>();
   for (const step of problemSteps) {
+    if (step.source === "legacy-pass") continue;
     const lessons = problemLessons.get(step.userId) ?? new Set<string>();
     lessons.add(step.lessonId);
     problemLessons.set(step.userId, lessons);

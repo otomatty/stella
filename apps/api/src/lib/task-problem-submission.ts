@@ -39,6 +39,8 @@ import {
   taskSubmissionLockId,
 } from "./task-submission.js";
 
+import { legacyTaskPassAt } from "./task-pass-source.js";
+
 /** 問題の提出の応答。課題の提出行とは別。 */
 export interface ProblemSubmissionResult {
   problemId: string;
@@ -468,7 +470,7 @@ export async function submitTaskProblem(
       const defined = readTaskDefinition(current?.definition ?? "");
       const currentProblems = defined.problems ?? [];
       const [progress] = await db
-        .select({ status: taskProgress.status })
+        .select({ status: taskProgress.status, legacyPassedAt: legacyTaskPassAt() })
         .from(taskProgress)
         .where(and(eq(taskProgress.userId, caller.id), eq(taskProgress.taskId, task.id)))
         .limit(1);
@@ -632,7 +634,7 @@ export async function submitTaskProblem(
       }
       await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
       return {
-        passedProblems,
+        passedProblems: progress?.legacyPassedAt ? totalProblems : passedProblems,
         totalProblems,
         taskPassed: taskAlreadyPassed,
         completionId,

@@ -161,7 +161,7 @@ async function addCompletedProblemLessons(
       if (
         visibleIds.has(stageId) &&
         sharingPeerIds.has(step.userId) &&
-        step.source !== "manual" &&
+        step.source === "tests" &&
         step.firstPassedAt >= dayAgo &&
         step.firstPassedAt <= now
       ) {

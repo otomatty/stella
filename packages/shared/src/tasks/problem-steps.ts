@@ -1,5 +1,8 @@
 import { blockingStep, type LockStep } from "./step-lock.js";
 
+export type ProblemResultSource = "tests" | "manual" | "legacy-pass";
+export const LEGACY_PROBLEM_PASS_LABEL = "以前の形式で合格";
+
 export type ProblemStepState = "locked-video" | "locked-previous" | "open" | "submitted";
 
 export interface ProblemStep {
@@ -31,6 +34,8 @@ export interface TaskProblemStepSummary {
   refs: TaskRefSummary[];
   /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
   manual?: boolean;
+  resultSource?: ProblemResultSource;
+  firstPassedAt?: string | null;
 }
 
 /** 問番号は教材の problems の位置、提出の順序はレッスン一覧の位置で決まります。 */

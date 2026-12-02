@@ -25,6 +25,7 @@ import {
   type ProblemRevisionHashes,
 } from "./task-problem-hashes.js";
 import { countedProblemIds, readTaskDefinition } from "./task-problem-submission.js";
+import { addLegacyPassedProblems, legacyTaskPassAt } from "./task-pass-source.js";
 import { inIds } from "./sql-in.js";
 
 export const PROBLEM_STEPS_NOT_READY = "問題の準備中です。少し待ってからもう一度開いてください。";
@@ -80,6 +81,7 @@ interface StageProblemTask {
   saved: SavedProblem[];
   counted: Set<string>;
   status: (typeof taskProgress.$inferSelect)["status"] | null;
+  legacyPassedAt: Date | null;
   gated: boolean;
   ready: boolean;
   runner?: RunnerId;
@@ -136,6 +138,7 @@ export async function loadStageStepLocks(
         contentHash: tasks.contentHash,
         definition: taskRevisions.definition,
         status: taskProgress.status,
+        legacyPassedAt: legacyTaskPassAt(),
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -165,7 +168,7 @@ export async function loadStageStepLocks(
   ]);
 
   const byTask = new Map<string, StageProblemTask>();
-  const scopes = definitions.flatMap(({ id, contentHash, definition, status }) => {
+  const scopes = definitions.flatMap(({ id, contentHash, definition, status, legacyPassedAt }) => {
     const parsed = readTaskDefinition(definition);
     const problems = parsed.problems;
     if (!problems) return [];
@@ -175,6 +178,7 @@ export async function loadStageStepLocks(
       saved,
       counted: new Set(),
       status,
+      legacyPassedAt,
       gated: problems.some((problem) => problem.after),
       ready: false,
       runner: parsed.runner,
@@ -242,7 +246,12 @@ export async function loadStageStepLocks(
   }
   for (const { taskId, currentHash, rows, taskPassed } of scopes) {
     const task = byTask.get(taskId);
-    if (task) task.counted = countedProblemIds(rows, currentHash, taskPassed, hashes.get(taskId));
+    if (task)
+      task.counted = addLegacyPassedProblems(
+        countedProblemIds(rows, currentHash, taskPassed, hashes.get(taskId)),
+        task.problems,
+        task.legacyPassedAt,
+      );
   }
 
   const problemLessons = stepRows.flatMap((row) =>

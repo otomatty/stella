@@ -1,3 +1,4 @@
+import type { ProblemResultSource } from "./problem-steps.js";
 /** 管理者による過去の学習の移行。コードはこの API に含めない。 */
 export type CompletionReviewSource = "ai" | "human" | "tests" | "manual";
 export interface ManualCompletionItem {
@@ -39,7 +40,7 @@ export interface ManualCompletionView {
         id: string;
         title: string;
         status: "passed" | "not-submitted";
-        source: "tests" | "manual" | null;
+        source: ProblemResultSource | null;
         manualReason: string | null;
         manualByName: string | null;
         manualAt: string | null;

@@ -7,6 +7,7 @@
 import type { TaskBundleResponse } from "@stella/shared/tasks/catalog";
 import {
   problemStepLabel,
+  type ProblemResultSource,
   type ProblemStepState,
   type TaskRefSummary,
 } from "@stella/shared/tasks/problem-steps";
@@ -69,6 +70,7 @@ export interface ServerProblem {
   title: string;
   status: "passed" | "not-submitted";
   firstPassedAt: string | null;
+  source?: ProblemResultSource | null;
   state?: ProblemStepState;
   afterTitle?: string;
   stepLessonId?: string;

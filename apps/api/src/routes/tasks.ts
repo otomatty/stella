@@ -23,7 +23,7 @@ import {
 import { normalizeForHash, sha256Hex } from "@stella/shared/tasks/hash";
 import { starterCodeHash } from "@stella/shared/tasks/starter-code";
 import { matchesPattern } from "@stella/shared/tasks/submission";
-import { problemStepLabel } from "@stella/shared/tasks/problem-steps";
+import { type ProblemResultSource, problemStepLabel } from "@stella/shared/tasks/problem-steps";
 import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
 import { type LocalRunReport, parseLocalRunReport } from "@stella/shared/tasks/local-report";
@@ -46,10 +46,24 @@ import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "../lib/task-problem
 import { loadTaskRefs } from "../lib/task-refs.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
 import { clientIp } from "../lib/audit.js";
+import { addLegacyPassedProblems, legacyTaskPassAt } from "../lib/task-pass-source.js";
 import { stageTaskState } from "../lib/task-completion.js";
 import { localRunUpsert } from "../lib/task-support.js";
 
 export const tasksRoute = new Hono<{ Bindings: Env }>();
+
+function problemResultFields(
+  saved: { source: "tests" | "manual"; firstPassedAt: Date } | undefined,
+  legacyPassedAt: Date | null | undefined,
+) {
+  const source: ProblemResultSource | null =
+    saved?.source ?? (legacyPassedAt ? "legacy-pass" : null);
+  return {
+    status: source ? "passed" : "not-submitted",
+    source,
+    firstPassedAt: (saved?.firstPassedAt ?? legacyPassedAt)?.toISOString() ?? null,
+  };
+}
 
 async function stageTaskList(
   c: Context<{ Bindings: Env }, "/api/tasks/for-stage/:stageId">,
@@ -121,7 +135,20 @@ async function stageTaskList(
         };
         const problemTask = locks?.byTask.get(task.id);
         if (!problemTask) return base;
-        const { problems, saved, counted: passed, ready, steps, runner } = problemTask;
+        const {
+          problems,
+          saved,
+          counted: passed,
+          ready,
+          steps,
+          runner,
+          legacyPassedAt,
+        } = problemTask;
+        const savedIds = new Set(saved.map((row) => row.problemId));
+        const completionFields = (id: string) =>
+          legacyPassedAt && !savedIds.has(id)
+            ? { resultSource: "legacy-pass" as const, firstPassedAt: legacyPassedAt.toISOString() }
+            : {};
         const manualResults = new Set(
           saved
             .filter((row) => row.source === "manual" && passed.has(row.problemId))
@@ -138,6 +165,7 @@ async function stageTaskList(
                 stepLessonId: step.stepLessonId,
                 state: step.state,
                 refs: problemRefs(step.id),
+                ...completionFields(step.id),
                 ...(locked
                   ? { afterLessonId: step.afterLessonId, afterTitle: step.afterTitle }
                   : {}),
@@ -152,18 +180,23 @@ async function stageTaskList(
           const paths = runner && problemFiles(runner, problem.id);
           if (!paths) return [];
           const step = stepByProblem.get(problem.id);
-          if (step) return [{ ...step, source: paths.source }];
+          if (step)
+            return [
+              { ...step, ...(step.resultSource === "legacy-pass" ? {} : { source: paths.source }) },
+            ];
           const state = passed.has(problem.id)
             ? "submitted"
             : problem.after
               ? "locked-video"
               : "open";
+          const completion = completionFields(problem.id);
           return [
             {
               id: problem.id,
               title: problem.title,
               label: problemStepLabel(problem.title, index),
-              source: paths.source,
+              ...completion,
+              ...(completion.resultSource === "legacy-pass" ? {} : { source: paths.source }),
               state,
               ...(state === "submitted" && manualResults.has(problem.id) ? { manual: true } : {}),
               refs: problemRefs(problem.id).filter((ref) => !ref.auto),
@@ -245,7 +278,7 @@ async function ungatedProblemResults(
     .from(taskProblemResults)
     .where(and(eq(taskProblemResults.userId, caller.id), eq(taskProblemResults.taskId, row.id)));
   const [progress] = await db
-    .select({ status: taskProgress.status })
+    .select({ status: taskProgress.status, legacyPassedAt: legacyTaskPassAt() })
     .from(taskProgress)
     .where(and(eq(taskProgress.userId, caller.id), eq(taskProgress.taskId, row.id)))
     .limit(1);
@@ -258,11 +291,13 @@ async function ungatedProblemResults(
       cache,
     )
   ).get(row.id);
-  const passedIds = countedProblemIds(saved, row.contentHash, taskPassed, revisions);
+  const passedIds = addLegacyPassedProblems(
+    countedProblemIds(saved, row.contentHash, taskPassed, revisions),
+    problems,
+    progress?.legacyPassedAt,
+  );
   const byId = new Map(
-    saved
-      .filter((item) => passedIds.has(item.problemId))
-      .map((item) => [item.problemId, item.firstPassedAt]),
+    saved.filter((item) => passedIds.has(item.problemId)).map((item) => [item.problemId, item]),
   );
   const passedProblems = problems.filter((problem) => passedIds.has(problem.id)).length;
   if (
@@ -290,19 +325,12 @@ async function ungatedProblemResults(
   const refsByProblem = refsByTask.get(row.id);
   return c.json({
     refs: refsByProblem?.get("") ?? [],
-    problems: problems.map(({ id, title }) => {
-      const firstPassedAt = byId.get(id);
-      return {
-        id,
-        title,
-        refs: (refsByProblem?.get(id) ?? []).filter((ref) => !ref.auto),
-        status: firstPassedAt ? "passed" : "not-submitted",
-        firstPassedAt: firstPassedAt ? firstPassedAt.toISOString() : null,
-        source: firstPassedAt
-          ? (saved.find((item) => item.problemId === id)?.source ?? "tests")
-          : null,
-      };
-    }),
+    problems: problems.map(({ id, title }) => ({
+      id,
+      title,
+      refs: (refsByProblem?.get(id) ?? []).filter((ref) => !ref.auto),
+      ...problemResultFields(byId.get(id), progress?.legacyPassedAt),
+    })),
     passedProblems,
     totalProblems: problems.length,
     taskPassed,
@@ -354,12 +382,10 @@ async function problemResults(
     });
     const problemTask = locks.byTask.get(row.id);
     if (!problemTask) throw new ApiError("課題が見つかりません", 404);
-    const { problems, saved, counted: passedIds, status } = problemTask;
+    const { problems, saved, counted: passedIds, status, legacyPassedAt } = problemTask;
     let taskPassed = status === "passed" || status === "ai-passed";
     const byId = new Map(
-      saved
-        .filter((item) => passedIds.has(item.problemId))
-        .map((item) => [item.problemId, item.firstPassedAt]),
+      saved.filter((item) => passedIds.has(item.problemId)).map((item) => [item.problemId, item]),
     );
     const passedProblems = problems.filter((problem) => passedIds.has(problem.id)).length;
     if (
@@ -408,16 +434,11 @@ async function problemResults(
       ...(steps ? { gated: true } : {}),
       refs: refsByProblem?.get("") ?? [],
       problems: entries.map((problem) => {
-        const firstPassedAt = byId.get(problem.id);
         const refs = refsByProblem?.get(problem.id) ?? [];
         return {
           ...problem,
           refs: steps ? refs : refs.filter((ref) => !ref.auto),
-          status: firstPassedAt ? "passed" : "not-submitted",
-          firstPassedAt: firstPassedAt ? firstPassedAt.toISOString() : null,
-          source: firstPassedAt
-            ? (saved.find((row) => row.problemId === problem.id)?.source ?? "tests")
-            : null,
+          ...problemResultFields(byId.get(problem.id), legacyPassedAt),
         };
       }),
       passedProblems,

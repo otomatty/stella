@@ -17,7 +17,11 @@ import {
   TASK_KIND_LABELS,
   type TaskManifest,
 } from "@stella/shared/tasks/manifest";
-import { problemStepLabel, type TaskRefSummary } from "@stella/shared/tasks/problem-steps";
+import {
+  LEGACY_PROBLEM_PASS_LABEL,
+  problemStepLabel,
+  type TaskRefSummary,
+} from "@stella/shared/tasks/problem-steps";
 import { problemFiles } from "@stella/shared/tasks/problems";
 import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
 import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
@@ -386,7 +390,8 @@ export function guideProblems(input: TaskGuideInput) {
       source: local?.source ?? problemSource(input.manifest, id),
       hasLocalSource: local?.onDisk === true,
       lockReason: local?.lockReason,
-      status: local?.status ?? "not-submitted",
+      status: local?.status ?? (remote?.status === "passed" ? "submitted" : "not-submitted"),
+      resultSource: remote?.source,
       failed: local?.failed,
       lock,
     };
@@ -436,7 +441,10 @@ export function problemCellGroups(
     const active = item.id === now.current?.id;
     const status =
       item.status === "submitted"
-        ? { style: "submitted", text: "提出済み" }
+        ? {
+            style: "submitted",
+            text: item.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み",
+          }
         : item.lock
           ? { style: "locked", text: "未解放" }
           : item.failed || (active && (now.kind === "failed" || now.kind === "error"))
@@ -737,7 +745,9 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
     return card(
       "passed",
       input.problemResults?.taskPassed ? "この課題に合格しました" : "全部の問題を提出しました",
-      "",
+      input.problemResults?.problems.some(({ source }) => source === "legacy-pass")
+        ? `<p>${LEGACY_PROBLEM_PASS_LABEL}した分を含みます。</p>`
+        : "",
       input.stageId
         ? link("stella.openTaskWebPage", [input.stageId], "Web で次の課題を選ぶ", "button")
         : "",

@@ -14,6 +14,7 @@ import {
   stageGrants,
   stages,
   stageUnlocks,
+  submissions,
   taskProblemResults,
   taskProgress,
   taskRevisions,
@@ -584,6 +585,33 @@ it("問題の数・現行版の合格・引き継ぎを合計し、類題・無�
     .values({ userId: "learner", taskId: "b", contentHash: "old", status: "passed" });
   expect(await mine()).toMatchObject({
     stages: [{ progress: { unit: "problems", passed: 3, total: 5 } }],
+  });
+});
+it("案内の完了件数に旧形式で合格した課題の全問を含める", async () => {
+  await grant();
+  await task("converted", ["q1", "q2"]);
+  await task("outstanding", ["q1"]);
+  await db.batch([
+    db.insert(submissions).values({
+      studentId: "learner",
+      taskId: "converted",
+      taskContentHash: "old",
+      stageTitle: "架空のステージ",
+      assignmentTitle: "架空の課題",
+      code: "",
+      status: "passed",
+      verdict: "pass",
+      reviewSource: "human",
+    }),
+    db.insert(taskProgress).values({
+      userId: "learner",
+      taskId: "converted",
+      contentHash: "old",
+      status: "passed",
+    }),
+  ]);
+  expect(await mine()).toMatchObject({
+    stages: [{ progress: { unit: "problems", passed: 2, total: 3 } }],
   });
 });
 it("案内に出さない修了済みステージの版を照合しない", async () => {

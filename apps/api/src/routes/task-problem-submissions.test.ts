@@ -48,6 +48,8 @@ import { submissionsRoute } from "./submissions.js";
 import { taskManualCompletionRoute } from "./task-manual-completion.js";
 import { collectMemoMaterial } from "../lib/mentor-memo.js";
 import { readSubmissionFiles } from "../lib/task-submission.js";
+import { loadPointsMine } from "../lib/points.js";
+import { loadFocusCompletions, loadSkillProfileCountsByUser } from "../lib/skill-map-data.js";
 import { taskCompletionCounts, manualCompletionCounts } from "../lib/task-completion.js";
 import { readManualCompletion } from "../lib/task-manual-completion.js";
 import { taskSubmissionLockId } from "../lib/task-submission.js";
@@ -455,6 +457,142 @@ describe("問題の提出", () => {
   async function problemResults() {
     return request(app(), env, `/api/tasks/problem-results?taskId=${TASK_ID}`, { token });
   }
+
+  async function recordLegacyPass(
+    reviewSource: "ai" | "human",
+    status: "passed" | "ai-passed" | "resubmit",
+  ) {
+    const oldHash = "d".repeat(64);
+    const oldBundle = {
+      ...plain.bundle,
+      contentHash: oldHash,
+      manifest: { ...plain.bundle.manifest, id: TASK_ID },
+    };
+    const passedAt = new Date("2026-12-02T03:00:00Z");
+    await db.batch([
+      db.insert(taskRevisions).values({
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        definition: JSON.stringify(oldBundle.manifest),
+        bundle: JSON.stringify(oldBundle),
+      }),
+      db.insert(submissions).values({
+        studentId: "learner",
+        taskId: TASK_ID,
+        taskContentHash: oldHash,
+        taskSnapshot: oldBundle,
+        stageTitle: "C# の基礎",
+        assignmentTitle: "計算",
+        code: "旧形式の解答",
+        status: "passed",
+        verdict: "pass",
+        reviewSource,
+        reviewedAt: passedAt,
+        submittedAt: new Date("2026-11-30T03:00:00Z"),
+      }),
+      db.insert(taskProgress).values({
+        userId: "learner",
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        status,
+        passedAt,
+        updatedAt: passedAt,
+      }),
+    ]);
+    return passedAt;
+  }
+
+  it.each(["ai", "human"] as const)(
+    "旧形式の %s 合格を全問に引き継ぎ、本人の問題の提出を優先する",
+    async (source) => {
+      const built = await setupProblemSteps();
+      const passedAt = await recordLegacyPass(source, source === "ai" ? "ai-passed" : "passed");
+      const readResults = async () => {
+        const response = await problemResults();
+        expect(response.status, await response.clone().text()).toBe(200);
+        return json<{
+          problems: {
+            id: string;
+            status: string;
+            source: string | null;
+            firstPassedAt: string | null;
+          }[];
+          passedProblems: number;
+          totalProblems: number;
+          taskPassed: boolean;
+        }>(response);
+      };
+      const initial = await readResults();
+      expect(initial).toMatchObject({ passedProblems: 2, totalProblems: 2, taskPassed: true });
+      for (const problem of initial.problems) {
+        expect(problem).toMatchObject({
+          state: "submitted",
+          status: "passed",
+          source: "legacy-pass",
+          firstPassedAt: passedAt.toISOString(),
+        });
+        expect(problem).not.toHaveProperty("code");
+        expect(problem).not.toHaveProperty("path");
+        expect(problem).not.toHaveProperty("afterLessonId");
+      }
+      const catalog = await json<{ tasks: TaskSummary[] }>(
+        await request(app(), env, "/api/tasks/for-stage/stage", { token }),
+      );
+      expect(catalog.tasks.find(({ id }) => id === TASK_ID)).toMatchObject({
+        problems_total: 2,
+        problems_passed: 2,
+        problem_items: PROBLEMS.map(() => ({ state: "submitted", resultSource: "legacy-pass" })),
+      });
+      const progress = await json<{ rows: { lesson_id: string; completed: boolean }[] }>(
+        await request(app(), env, "/api/lesson-progress", { token }),
+      );
+      expect(progress.rows).toEqual(
+        expect.arrayContaining(
+          ["step-add", "step-sub"].map((lesson_id) =>
+            expect.objectContaining({ lesson_id, completed: true }),
+          ),
+        ),
+      );
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(skillEvidence)).toEqual([]);
+      expect(await db.select().from(studyActivity)).toEqual([]);
+      const caller = {
+        id: "learner",
+        role: "student",
+        tenantId: "ses",
+        name: "受講者",
+        email: "test@example.com",
+      } as const;
+      expect(await loadFocusCompletions(db, caller, passedAt.getTime())).toEqual([]);
+      expect(
+        (await loadSkillProfileCountsByUser(db, [caller.id])).get(caller.id)?.completedLessons,
+      ).toBe(0);
+      const points = await loadPointsMine(db, env.DB, caller, passedAt.getTime());
+      expect(points.points.missions.find(({ id }) => id === "task")?.current).toBe(0);
+
+      const response = await post(await gatedInput(built));
+      expect(response.status, await response.clone().text()).toBe(201);
+      expect(await response.json()).toMatchObject({ passedProblems: 2, totalProblems: 2 });
+      const updated = await readResults();
+      expect(updated.problems.map(({ id, source }) => ({ id, source }))).toEqual([
+        { id: "q02-sub", source: "legacy-pass" },
+        { id: "q01-add", source: "tests" },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toHaveLength(1);
+      expect(await db.select().from(submissions)).toHaveLength(1);
+    },
+  );
+
+  it("旧形式の合格提出が残っていても、再提出待ちなら引き継がない", async () => {
+    await recordLegacyPass("human", "resubmit");
+    const response = await problemResults();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      taskPassed: false,
+      passedProblems: 0,
+      problems: PROBLEMS.map(() => ({ status: "not-submitted", source: null })),
+    });
+  });
 
   it("課題と解放ステップの手がかりを順に返し、本人の受講登録と進捗を反映する", async () => {
     await setupProblemSteps();
@@ -1820,6 +1958,23 @@ describe("問題の提出", () => {
     ]);
     return hash;
   }
+
+  it("テストで合格した課題に増えた問題は未提出のまま", async () => {
+    for (const { id } of PROBLEMS) await submitProblem(id);
+    await replaceProblems([...PROBLEMS, { id: "q03-mul", title: "掛ける" }]);
+    const response = await problemResults();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      taskPassed: true,
+      passedProblems: 2,
+      totalProblems: 3,
+      problems: [
+        { id: "q01-add", status: "passed", source: "tests" },
+        { id: "q02-sub", status: "passed", source: "tests" },
+        { id: "q03-mul", status: "not-submitted", source: null },
+      ],
+    });
+  });
 
   it("問題IDが全て入れ替わったmanual合格を、課題単位で取り消せる", async () => {
     await manual();

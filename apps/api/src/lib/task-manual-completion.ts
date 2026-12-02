@@ -27,6 +27,7 @@ import {
   pendingProblemCompletion,
   readTaskDefinition,
 } from "./task-problem-submission.js";
+import { addLegacyPassedProblems, legacyTaskPassAt } from "./task-pass-source.js";
 import { recomputeTaskProgress, resetPassedAt, taskSubmissionLockId } from "./task-submission.js";
 import { withResourceLock } from "./resource-lock.js";
 import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
@@ -119,7 +120,11 @@ export async function readManualCompletion(
     ).map((ids) =>
       Promise.all([
         db
-          .select({ taskId: taskProgress.taskId, status: taskProgress.status })
+          .select({
+            taskId: taskProgress.taskId,
+            status: taskProgress.status,
+            legacyPassedAt: legacyTaskPassAt(),
+          })
           .from(taskProgress)
           .where(and(eq(taskProgress.userId, userId), inIds(taskProgress.taskId, ids))),
         db
@@ -201,8 +206,8 @@ export async function readManualCompletion(
             : undefined;
           return {
             ...problem,
-            status: row ? "passed" : "not-submitted",
-            source: row?.source ?? null,
+            status: row || progress?.legacyPassedAt ? "passed" : "not-submitted",
+            source: row?.source ?? (progress?.legacyPassedAt ? "legacy-pass" : null),
             manualReason: row?.manualReason ?? null,
             manualByName: row?.manualByName ?? null,
             manualAt: row?.manualAt?.toISOString() ?? null,
@@ -288,7 +293,7 @@ export async function writeManualCompletion(
               ),
             );
           const [progress] = await db
-            .select({ status: taskProgress.status })
+            .select({ status: taskProgress.status, legacyPassedAt: legacyTaskPassAt() })
             .from(taskProgress)
             .where(and(eq(taskProgress.userId, input.userId), eq(taskProgress.taskId, task.id)))
             .limit(1);
@@ -413,6 +418,7 @@ export async function writeManualCompletion(
             } else if (!problems && !passes.length && removable.length === 0)
               blocked.push({ taskId: task.id, reason: "手で済みにした課題ではありません" });
           } else {
+            addLegacyPassedProblems(counted, problems ?? [], progress?.legacyPassedAt);
             const additions = selected.filter((pid) => !counted.has(pid));
             problemCount = additions.length;
             for (const ids of chunk(additions, 4))

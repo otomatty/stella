@@ -1,3 +1,4 @@
+import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
 import { type ProblemLesson, problemLockReason } from "@/lib/problem-lesson";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,9 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
   const lockReason = problemLockReason(problem);
   const submitted = problem.state === "submitted";
   const inherited = submitted && problem.manual;
+  const legacyPassed = submitted && problem.resultSource === "legacy-pass";
+  const legacyCount =
+    problems?.filter(({ resultSource }) => resultSource === "legacy-pass").length ?? 0;
   const index = problems?.findIndex(({ id }) => id === problem.id) ?? -1;
   const submittedCount = problems?.filter(({ state }) => state === "submitted").length ?? 0;
   const remaining = (problems?.length ?? 0) - submittedCount;
@@ -53,25 +57,35 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
           <div className="flex flex-wrap items-center gap-3">
             <div className="min-w-48 flex-1">
               <div className="text-[13px] font-semibold">
-                {inherited
-                  ? "以前の学習から引き継ぎました"
-                  : submitted
-                    ? "提出しました"
-                    : "VS Code で解いて提出します"}
+                {legacyPassed
+                  ? LEGACY_PROBLEM_PASS_LABEL
+                  : inherited
+                    ? "以前の学習から引き継ぎました"
+                    : submitted
+                      ? "提出しました"
+                      : "VS Code で解いて提出します"}
               </div>
               <div className="mt-1 text-[12px] text-ink-2">
-                {inherited
-                  ? "管理者が済みにした問題です。VS Code で開いて解き直せます"
-                  : submitted
-                    ? "手元のテストが通った答えを記録しています"
-                    : "確認が通ると、拡張機能の「提出する」から送れます"}
+                {legacyPassed
+                  ? "課題の合格を引き継いでいます。VS Code で開いて解き直せます"
+                  : inherited
+                    ? "管理者が済みにした問題です。VS Code で開いて解き直せます"
+                    : submitted
+                      ? "手元のテストが通った答えを記録しています"
+                      : "確認が通ると、拡張機能の「提出する」から送れます"}
               </div>
             </div>
             <OpenInVscodeButton
               taskId={taskId}
               problemId={problem.id}
               variant={submitted ? "outline" : "accent"}
-              label={submitted ? (inherited ? "VS Code で開く" : "VS Code で見直す") : undefined}
+              label={
+                submitted
+                  ? inherited || legacyPassed
+                    ? "VS Code で開く"
+                    : "VS Code で見直す"
+                  : undefined
+              }
             />
           </div>
           {problems && index >= 0 ? (
@@ -98,7 +112,9 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
                 <span className="text-right">
                   {submitted
                     ? remaining === 0
-                      ? "全問を提出しました"
+                      ? legacyCount > 0
+                        ? "全問済み"
+                        : "全問を提出しました"
                       : `あと ${remaining} 問で課題を提出し終えます`
                     : `${submittedCount} 問提出済み`}
                 </span>
