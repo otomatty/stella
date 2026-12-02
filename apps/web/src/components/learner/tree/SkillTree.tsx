@@ -94,7 +94,9 @@ import { showsStar } from "./fog-display";
 import { offscreenMarkers, type ViewState } from "./offscreen";
 import { placeOverviewCards, summarizeRegions } from "./overview";
 import {
+  engagedSectorsOf,
   layoutRadialSkillTree,
+  type LayoutFocus,
   type RadialBounds,
   type RadialIsland,
   type RadialNode,
@@ -141,6 +143,8 @@ interface SkillTreeProps {
   revealDev?: boolean;
   /** 縮小したときに区域のまとめを出す (受講者ホーム用)。 */
   overview?: boolean;
+  /** 受講者の現在地と画面幅に合わせて盤面を配置し、取り組み状況を雲の濃さに反映する。 */
+  layoutFocus?: LayoutFocus;
   /**
    * 開いた直後に寄せる星 (現在地)。null なら入口の星座を見せる。
    * 最初に描けたときに 1 回だけ寄る — 再取得のたびに視点を奪わない。
@@ -194,6 +198,42 @@ const ISLAND_NEUTRAL = "203 213 225";
 
 function islandAccentOf(key: string): string {
   return ROUTE_ACCENTS.get(key) ?? ISLAND_NEUTRAL;
+}
+
+function CourseNebula({
+  bounds,
+  accent,
+  engaged,
+  selected,
+  padding = 0,
+}: {
+  bounds: RadialBounds;
+  accent: string;
+  engaged?: boolean;
+  selected?: boolean;
+  padding?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="tree-nebula pointer-events-none absolute"
+      data-engaged={engaged}
+      data-selected={selected}
+      style={
+        {
+          left: bounds.minX - padding,
+          top: bounds.minY - padding,
+          width: bounds.maxX - bounds.minX + padding * 2,
+          height: bounds.maxY - bounds.minY + padding * 2,
+          "--nebula": accent,
+        } as CSSProperties
+      }
+    >
+      <span className="tree-nebula-spark" style={{ left: "22%", top: "68%" }} />
+      <span className="tree-nebula-spark" style={{ left: "62%", top: "26%" }} />
+      <span className="tree-nebula-spark" style={{ left: "80%", top: "60%" }} />
+    </div>
+  );
 }
 
 /** 島の星の中心の外接を、上・左・右 40px、下 56px (星の名前) 広げた枠。 */
@@ -374,6 +414,7 @@ export const SkillTree = ({
   onOpenStage,
   revealDev = false,
   overview = false,
+  layoutFocus,
   initialFocusStageId = null,
   activeInfo = null,
   handleRef,
@@ -391,8 +432,20 @@ export const SkillTree = ({
   onSelectIsland,
   className,
 }: SkillTreeProps) => {
-  // 座標は星の集合が変わったときだけ計算し直す (ポップオーバーの開閉で組み直さない)。
-  const layout = useMemo(() => layoutRadialSkillTree(nodes), [nodes]);
+  const { activeStageId: layoutActiveStageId = null, viewport: layoutViewport } = layoutFocus ?? {};
+  const layout = useMemo(
+    () =>
+      layoutRadialSkillTree(
+        nodes,
+        layoutViewport && { activeStageId: layoutActiveStageId, viewport: layoutViewport },
+      ),
+    [nodes, layoutActiveStageId, layoutViewport],
+  );
+  const hasLayoutFocus = layoutFocus !== undefined;
+  const engagedSectors = useMemo(
+    () => (hasLayoutFocus ? engagedSectorsOf(nodes) : undefined),
+    [nodes, hasLayoutFocus],
+  );
   const nextUnlocks = useMemo(() => nextUnlockIds(nodes, activeStageId), [nodes, activeStageId]);
   const activeTitle = nodes.find((node) => node.id === activeStageId)?.title ?? null;
   const contentBounds = useMemo(
@@ -414,6 +467,7 @@ export const SkillTree = ({
     () => summarizeRegions(layout, activeStageId, revealDev),
     [layout, activeStageId, revealDev],
   );
+  const rootSector = layout.nodes.find((placed) => placed.ring === 0)?.sector;
   /** 見え方 (画面端の矢印の計算用)。初回レンダー前は null。 */
   const [view, setView] = useState<ViewState | null>(null);
   /** クリックで寄せた星。全体表示へ戻すと消える。 */
@@ -1127,32 +1181,29 @@ export const SkillTree = ({
         </>
       }
     >
-      {islandFrames.map(({ island, frame }) => {
-        const width = frame.maxX - frame.minX;
-        const height = frame.maxY - frame.minY;
-        const accent = islandAccentOf(island.key);
-        return (
-          <div
-            key={`island-frame-${island.key}`}
-            aria-hidden="true"
-            className="tree-nebula pointer-events-none absolute"
-            data-selected={selectedIslandKey === island.key}
-            style={
-              {
-                left: frame.minX - 20,
-                top: frame.minY - 20,
-                width: width + 40,
-                height: height + 40,
-                "--nebula": accent,
-              } as CSSProperties
-            }
-          >
-            <span className="tree-nebula-spark" style={{ left: "22%", top: "68%" }} />
-            <span className="tree-nebula-spark" style={{ left: "62%", top: "26%" }} />
-            <span className="tree-nebula-spark" style={{ left: "80%", top: "60%" }} />
-          </div>
-        );
-      })}
+      {isOverview &&
+        regions
+          .filter((region) => region.kind === "route")
+          .map((region) => (
+            <CourseNebula
+              key={`route-frame-${region.key}`}
+              bounds={region.bounds}
+              accent={routeAccentOf(region.key) ?? "168 85 247"}
+              engaged={
+                engagedSectors && (region.key === rootSector || engagedSectors.has(region.key))
+              }
+            />
+          ))}
+      {islandFrames.map(({ island, frame }) => (
+        <CourseNebula
+          key={`island-frame-${island.key}`}
+          bounds={frame}
+          accent={islandAccentOf(island.key)}
+          engaged={engagedSectors?.has(island.key)}
+          selected={selectedIslandKey === island.key}
+          padding={20}
+        />
+      ))}
       <svg
         className="absolute inset-0"
         width={layout.width}
@@ -1160,28 +1211,6 @@ export const SkillTree = ({
         aria-hidden="true"
       >
         <title>前提のつながり</title>
-        {isOverview
-          ? regions
-              .filter((region) => region.kind === "route")
-              .map((region) => {
-                const accent = routeAccentOf(region.key);
-                const color = accent ? `rgb(${accent})` : "var(--brand)";
-                return (
-                  <ellipse
-                    key={region.key}
-                    cx={region.cx}
-                    cy={region.cy}
-                    rx={(region.bounds.maxX - region.bounds.minX) / 2}
-                    ry={(region.bounds.maxY - region.bounds.minY) / 2}
-                    style={{ fill: color, stroke: color }}
-                    fillOpacity={0.06}
-                    strokeOpacity={0.45}
-                    strokeWidth={1.5}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                );
-              })
-          : null}
         <defs>
           {/*
             充足した前提線の輝き。盤面が暗いので、線そのものだけでは沈む。

@@ -6,7 +6,9 @@ import {
   BRANCH_MIN_DIST,
   BRANCH_STEP,
   DEPTH_STEP,
+  type LayoutFocus,
   MIN_SEPARATION,
+  engagedSectorsOf,
   layoutRadialSkillTree,
 } from "./radial-layout";
 
@@ -948,6 +950,288 @@ describe("layoutRadialSkillTree", () => {
           .filter((edge) => edge.fromId === entry.instanceId || edge.toId === entry.instanceId)
           .map((edge) => [edge.fromId, edge.toId]),
       ).toEqual([["devlab-ts-ch00", "devlab-ts-ch01"]]);
+    });
+
+    describe("いまここに合わせた配置", () => {
+      const mainland = () => [
+        node({ id: "root", category: "基礎", state: "cleared" }),
+        node({ id: "front", category: "フロントエンド", parent_id: "root" }),
+        node({ id: "back", category: "バックエンド", parent_id: "root", state: "active" }),
+        node({ id: "sql", category: "バックエンド", parent_id: "back", state: "unlocked" }),
+      ];
+      const lab = () => node({ id: "lab", category: "開発ラボG", state: "active" });
+      const claude = () =>
+        node({ id: "claude", category: "Anthropic認定資格", parent_id: "root", enrolled: true });
+      const aws = () => node({ id: "aws", category: "AWS資格", parent_id: "root" });
+      type Point = { x: number; y: number };
+      const centroid = (points: readonly Point[]): Point => ({
+        x: points.reduce((sum, p) => sum + p.x, 0) / points.length,
+        y: points.reduce((sum, p) => sum + p.y, 0) / points.length,
+      });
+      const angleFrom = (from: Point, to: Point) =>
+        (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+      const courseCenter = (layout: ReturnType<typeof layoutRadialSkillTree>, sector: string) =>
+        centroid(layout.nodes.filter((n) => n.sector === sector && n.node.id !== "root"));
+
+      it("島が無く、いまここが無ければ従来の配置と同じ", () => {
+        for (const nodes of [mainland(), [...mainland(), node({ id: "another-root" })]]) {
+          expect(layoutRadialSkillTree(nodes, { activeStageId: null, viewport: "wide" })).toEqual(
+            layoutRadialSkillTree(nodes),
+          );
+        }
+      });
+
+      it("いまここの扇の重心と見出しを根から見て右へ向ける", () => {
+        const layout = layoutRadialSkillTree(mainland(), {
+          activeStageId: "back",
+          viewport: "wide",
+        });
+        const root = posOf(layout, "root");
+        expect({ x: layout.centerX, y: layout.centerY }).toEqual({ x: root.x, y: root.y });
+        expect(Math.abs(angleFrom(root, courseCenter(layout, "バックエンド")))).toBeLessThan(10);
+        const label = layout.sectors.find((sector) => sector.key === "バックエンド");
+        if (!label) throw new Error("missing バックエンド label");
+        expect(Math.abs(angleFrom(root, { x: label.labelX, y: label.labelY }))).toBeLessThan(10);
+      });
+
+      it("同じカテゴリに上下の枝があっても、いまここの枝を右へ向ける", () => {
+        const branch = (id: string, title: string) => [
+          node({ id, title, category: "フロントエンド", parent_id: "root" }),
+          node({ id: `${id}2`, category: "フロントエンド", parent_id: id }),
+          node({ id: `${id}3`, category: "フロントエンド", parent_id: `${id}2` }),
+        ];
+        const nodes = [
+          node({ id: "root", category: "基礎" }),
+          ...branch("a", "HTML/CSS"),
+          ...branch("b", "ECMAScript"),
+        ];
+
+        const focused = (activeStageId: string) =>
+          layoutRadialSkillTree(nodes, { activeStageId, viewport: "wide" });
+        const branchCenter = (layout: ReturnType<typeof focused>, id: string) =>
+          centroid([id, `${id}2`, `${id}3`].map((stageId) => posOf(layout, stageId)));
+        const angleOfBranch = (layout: ReturnType<typeof focused>, id: string) =>
+          angleFrom(posOf(layout, "root"), branchCenter(layout, id));
+
+        const original = layoutRadialSkillTree(nodes);
+        const root = posOf(original, "root");
+        expect(branchCenter(original, "a").y).toBeLessThan(root.y);
+        expect(branchCenter(original, "b").y).toBeGreaterThan(root.y);
+
+        const onB = focused("b2");
+        expect(Math.abs(angleOfBranch(onB, "b"))).toBeLessThan(10);
+        expect(focused("b3")).toEqual(onB);
+        expect(Math.abs(angleOfBranch(focused("a2"), "a"))).toBeLessThan(10);
+      });
+
+      it("複製の枝は扇ごとの親ではなくステージの parent_id で決める", () => {
+        const nodes = [
+          ...mainland(),
+          node({
+            id: "git",
+            parent_id: "sql",
+            appearances: ["フロントエンド", "バックエンド"],
+            appearance_parent_ids: { フロントエンド: "front", バックエンド: "front" },
+          }),
+        ];
+        const focused = (activeStageId: string) =>
+          layoutRadialSkillTree(nodes, { activeStageId, viewport: "wide" });
+        expect(focused("git")).toEqual(focused("sql"));
+      });
+
+      it.each(["missing", "back"])("親を根までたどれないときは扇を右へ向ける (%s)", (parentId) => {
+        const nodes = [
+          ...mainland().map((stage) =>
+            stage.id === "back"
+              ? {
+                  ...stage,
+                  parent_id: parentId,
+                  appearances: ["バックエンド"],
+                  appearance_parent_ids: { バックエンド: "root" },
+                }
+              : stage,
+          ),
+          node({ id: "other", category: "バックエンド", parent_id: "front" }),
+        ];
+        const layout = layoutRadialSkillTree(nodes, { activeStageId: "sql", viewport: "wide" });
+        expect(angleFrom(posOf(layout, "root"), courseCenter(layout, "バックエンド"))).toBeCloseTo(
+          0,
+          8,
+        );
+      });
+
+      it("根につながるいまここの島を右、本土を左へ向ける", () => {
+        const layout = layoutRadialSkillTree(
+          [
+            ...mainland(),
+            lab(),
+            claude(),
+            node({ id: "lab-next", category: "開発ラボG", parent_id: "lab" }),
+          ],
+          { activeStageId: "lab", viewport: "wide" },
+        );
+        const land = mainlandOf(layout);
+        const center = centroid(land);
+        expect(Math.abs(angleFrom(center, courseCenter(layout, "開発ラボG")))).toBeLessThan(15);
+        const landAngle = angleFrom(
+          posOf(layout, "root"),
+          centroid(land.filter((n) => n.ring > 0)),
+        );
+        expect(Math.abs(Math.abs(landAngle) - 180)).toBeLessThan(10);
+      });
+
+      it("wide でまだの島を左半分の外側に置く", () => {
+        const nodes = [...mainland(), aws()];
+        const focus = { activeStageId: "back", viewport: "wide" } as const;
+        const layout = layoutRadialSkillTree(nodes, focus);
+        const center = centroid(mainlandOf(layout));
+        const island = posOf(layout, "aws");
+        expect(angleFrom(center, island)).toBeCloseTo(-125);
+        const theta = (-125 * Math.PI) / 180;
+        const projection = ({ x, y }: Point) =>
+          (x - center.x) * Math.cos(theta) + (y - center.y) * Math.sin(theta);
+        const coast = Math.max(...mainlandOf(layout).map(projection));
+        expect(projection(island) - coast).toBeCloseTo(16 + 100 + 120);
+      });
+
+      it("表に収まらない島を使った角度のいちばん広い隙間に置く", () => {
+        const categories = ["AWS資格", "Anthropic認定資格", "C#", "開発ラボG", "情報処理資格"];
+        const nodes = [
+          ...mainland(),
+          ...categories.map((category) =>
+            node({ id: category, category, parent_id: "root", enrolled: true }),
+          ),
+        ];
+        const layout = layoutRadialSkillTree(nodes, { activeStageId: "back", viewport: "wide" });
+        const center = centroid(mainlandOf(layout));
+        const overflow = [...categories].sort((a, b) => a.localeCompare(b, "ja")).at(-1);
+        if (!overflow) throw new Error("missing overflow island");
+        expect(Math.abs(angleFrom(center, posOf(layout, overflow)))).toBeCloseTo(180);
+      });
+
+      it.each([null, "lab", "back"])(
+        "compact で取り組み中の島が上下を避ける (%s)",
+        (activeStageId: LayoutFocus["activeStageId"]) => {
+          const layout = layoutRadialSkillTree([...mainland(), lab(), claude()], {
+            activeStageId,
+            viewport: "compact",
+          });
+          const center = centroid(mainlandOf(layout));
+          for (const id of ["lab", "claude"]) {
+            const angle = Math.abs(angleFrom(center, posOf(layout, id)));
+            expect(angle < 60 || angle > 120).toBe(true);
+          }
+        },
+      );
+
+      it("取り組み中の集合が同じなら、星を一つクリアしても全座標が同じ", () => {
+        const nodes = [
+          ...mainland(),
+          lab(),
+          claude(),
+          aws(),
+          node({ id: "lab-next", category: "開発ラボG", parent_id: "lab", state: "unlocked" }),
+        ];
+        const progressed = nodes.map((n) =>
+          n.id === "lab-next" ? { ...n, state: "cleared" as const } : n,
+        );
+        const focus = { activeStageId: "lab", viewport: "wide" } as const;
+        const coordinates = (stages: SkillMapStageNode[]) => {
+          const layout = layoutRadialSkillTree(stages, focus);
+          return {
+            ...layout,
+            nodes: layout.nodes.map(({ instanceId, x, y }) => ({ instanceId, x, y })),
+            edges: layout.edges.map(({ fromId, toId, x1, y1, x2, y2 }) => ({
+              fromId,
+              toId,
+              x1,
+              y1,
+              x2,
+              y2,
+            })),
+          };
+        };
+        expect(engagedSectorsOf(progressed)).toEqual(engagedSectorsOf(nodes));
+        expect(coordinates(progressed)).toEqual(coordinates(nodes));
+      });
+
+      it.each(["python", "devops"])(
+        "島の錨をたどって本土の途中の星を右へ向ける (%s)",
+        (activeStageId: string) => {
+          const nodes = [
+            ...mainland(),
+            node({ id: "python", category: "Python", parent_id: "back", state: "active" }),
+            ...(activeStageId === "devops"
+              ? [node({ id: "devops", category: "DevOps", parent_id: "python", state: "active" })]
+              : []),
+          ];
+          const layout = layoutRadialSkillTree(nodes, { activeStageId, viewport: "wide" });
+          const center = centroid(mainlandOf(layout));
+          expect(angleFrom(center, posOf(layout, "back"))).toBeCloseTo(0);
+          expect(Math.abs(angleFrom(center, posOf(layout, activeStageId)))).toBeLessThan(20);
+          expect(layout.islands.find((island) => island.key === "Python")?.anchorId).toBe("back");
+          expect(
+            layout.edges.some((edge) => edge.toId === "python" || edge.toId === "devops"),
+          ).toBe(false);
+        },
+      );
+
+      it.each(["wide", "compact"] as const)(
+        "星の距離と線の端点を保ち、交差しない (%s)",
+        (viewport: LayoutFocus["viewport"]) => {
+          const layout = layoutRadialSkillTree(currentCurriculum(), {
+            activeStageId: "node-api-basics",
+            viewport,
+          });
+          expect(closestPair(layout)).toBeGreaterThanOrEqual(STAR_CORE);
+          for (const [index, edge] of layout.edges.entries()) {
+            const from = posOf(layout, edge.fromId);
+            const to = posOf(layout, edge.toId);
+            expect([edge.x1, edge.y1, edge.x2, edge.y2]).toEqual([from.x, from.y, to.x, to.y]);
+            for (const other of layout.edges.slice(index + 1)) {
+              const shared = [edge.fromId, edge.toId].some(
+                (id) => id === other.fromId || id === other.toId,
+              );
+              if (!shared) expect(crosses(edge, other)).toBe(false);
+            }
+          }
+          const bounds = (points: readonly Point[]) => ({
+            minX: Math.min(...points.map((p) => p.x)),
+            minY: Math.min(...points.map((p) => p.y)),
+            maxX: Math.max(...points.map((p) => p.x)),
+            maxY: Math.max(...points.map((p) => p.y)),
+          });
+          expect(layout.bounds).toEqual(bounds(layout.nodes));
+          expect(layout.mainlandBounds).toEqual(bounds(mainlandOf(layout)));
+        },
+      );
+
+      it("本土の根だけは数えず、受講登録や取り組みのあるコースを数える", () => {
+        const root = node({ id: "root", category: "基礎", state: "cleared" });
+        expect(engagedSectorsOf([root])).toEqual(new Set());
+        expect(
+          engagedSectorsOf([
+            root,
+            claude(),
+            lab(),
+            aws(),
+            node({ id: "front", category: "フロントエンド", parent_id: "root", state: "cleared" }),
+            node({
+              id: "back",
+              category: undefined,
+              theme: "バックエンド",
+              parent_id: "root",
+              enrolled: true,
+            }),
+            node({
+              id: "missing-parent",
+              category: "フルスタック",
+              parent_id: "missing",
+              state: "cleared",
+            }),
+          ]),
+        ).toEqual(new Set(["Anthropic認定資格", "開発ラボG", "フロントエンド", "バックエンド"]));
+      });
     });
   });
 
