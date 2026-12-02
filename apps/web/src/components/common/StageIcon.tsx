@@ -38,6 +38,10 @@ export interface StageIconSource {
 
 type IconLoader = (signal: AbortSignal) => Promise<Record<string, string>>;
 
+function revokeAll(urls: ReadonlyMap<string, string>): void {
+  for (const url of urls.values()) URL.revokeObjectURL(url);
+}
+
 interface StageIconContextValue {
   urls: ReadonlyMap<string, string>;
   /** 取得が終わったか (失敗も含む)。 */
@@ -74,21 +78,22 @@ export function StageIconProvider({
   const [urls, setUrls] = useState<Map<string, string>>(() => new Map());
   const [settled, setSettled] = useState(false);
   const [nonce, setNonce] = useState(0);
+  // 取得の打ち切りと、配っている blob URL の寿命は分ける。取り直しの間も古い URL は
+  // 使えるままにし、新しい一覧に置き換わって描き終えてから古い URL を破棄する
+  // (打ち切りの cleanup で破棄すると、一覧に残った破棄済み URL を新しい StageIcon が
+  // 使ってしまい、代わりの印も出ない空白になる)。
+  useEffect(() => () => revokeAll(urls), [urls]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey と nonce は再取得の合図
   useEffect(() => {
     if (!enabled || !isApiConfigured()) return;
     const ac = new AbortController();
-    let created: string[] = [];
     setSettled(false);
     void loadIcons(ac.signal)
       .then((icons) => {
         if (ac.signal.aborted) return;
         const next = new Map<string, string>();
-        created = [];
         for (const [id, svg] of Object.entries(icons)) {
-          const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-          created.push(url);
-          next.set(id, url);
+          next.set(id, URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
         }
         setUrls(next);
         setSettled(true);
@@ -98,10 +103,7 @@ export function StageIconProvider({
         setUrls(new Map());
         setSettled(true);
       });
-    return () => {
-      ac.abort();
-      for (const url of created) URL.revokeObjectURL(url);
-    };
+    return () => ac.abort();
   }, [enabled, refreshKey, nonce, loadIcons]);
   const refetch = useCallback(() => setNonce((n) => n + 1), []);
   const value = useMemo(() => ({ urls, settled, refetch }), [urls, settled, refetch]);

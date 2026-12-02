@@ -60,7 +60,7 @@
 除くのは次だけです。
 
 - 参照元の対応の記録: 単元直下の `references.json`、公開教材 (`private`・`starter`・`tests` の外の `slides.md`・`steps.md`・`practice.md`・`knowledge.md`・`README.md`) の front-matter の `sourceRefs`、課題の `task.json` の `sources`。スターターなどそのまま配るファイルの同名の記述は内容として含めます。
-- `stage.json` の前提・parent・扇への配置・予定時間 (`plannedHours`)・スキルツリーの掲載 (`audience`・`category`・`theme`)。
+- `stage.json` の前提・parent・扇への配置・予定時間 (`plannedHours`)・スキルツリーの掲載 (`audience`・`category`・`theme`)・ステージ一覧に出す到達説明 (`canDo`)。
 - 配信を廃止したレッスンのまとめ (`doc.md`、#278)。
 - `.gitignore` 済みでコミットにも配布にも届かないもの: `materials` が作る `slides.pptx`・`*.diagram.png`、`node_modules`・`__pycache__`・`.git`、OS の `.DS_Store`。ほかの名前は除かないので、生成物を増やすときは `.gitignore` と `unitContentHash` の除外を揃えます。
 
