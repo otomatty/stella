@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@4",
-  "contentHash": "2353aa5bf45631386b0ee41e287b21269d21ce1c61173cb83df1690876caa287",
+  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@5",
+  "contentHash": "6fdb53a18a24bac7d7fff7c7cbc5f70d684a404343300165f6f0b29eb0d545e7",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -253,7 +253,7 @@
         "SRC-claude-docs-prompt-caching-20261031",
         "SRC-claude-docs-caching-structure-20261031"
       ],
-      "usedFor": "教材独自の課題。毎回同じ指示と資料を前に、時刻と質問を後ろに置き、毎回同じ部分の最後に cache_control を付けたリクエストを作り、usage からキャッシュの効き方を読む関数の受入条件",
+      "usedFor": "教材独自の課題。毎回同じ指示と資料を前に、時刻と質問を後ろに置き、毎回同じ部分の最後に cache_control を付けたリクエストを作り、usage からキャッシュの効き方を読む関数の受入条件。対応する問題は「キャッシュが効く順に並べる、キャッシュの使用量を読む」。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

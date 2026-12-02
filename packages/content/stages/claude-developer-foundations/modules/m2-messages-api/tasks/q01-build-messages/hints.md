@@ -1,14 +1,19 @@
 ## ヒント1 方針
 
-`messages` は、`history` の要素を並べたあとに新しい発言を足した、新しい配列です。`history.push(…)` で足すと、呼び出し側の履歴まで書き換わります。`textOf` は、`content` から `type` が `"text"` のブロックだけを選んでから、`text` をつなぎます。
+**問1 会話の履歴からリクエストを作る**
 
-## ヒント2 手がかりのコード
+履歴の後ろに新しい発言を置きます。呼び出し元も使う配列なので、新しい配列を作ります。
 
-```js
-const messages = [...history, { role: "user", content: userText }];
+**問2 応答のブロックから本文を読む**
 
-const text = response.content
-  .filter((block) => block.type === "text")
-  .map((block) => block.text)
-  .join("");
-```
+各ブロックの `type` を見て、本文として表示するものを選びます。
+
+## ヒント2 手がかり
+
+**問1 会話の履歴からリクエストを作る**
+
+`[...history, 新しい発言]` で配列を作れます。役割の指示は別のキーに置きます。
+
+**問2 応答のブロックから本文を読む**
+
+`filter` で選び、`map` で `text` を取り出して `join("")` でつなぎます。

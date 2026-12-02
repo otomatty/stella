@@ -15,35 +15,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/judge.js"
+      "src/*.js"
     ],
-    "explanation": true,
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      {
-        "id": "CR-SCOPE-01",
-        "required": true
-      },
-      {
-        "id": "CR-EXPLAIN-01",
-        "required": true
-      }
-    ],
-    "rubric": [
-      {
-        "id": "pair-by-id",
-        "criterion": "人の判定と自動判定を ID で照合し、不足・重複・余分な ID のある結果を採用しない",
-        "required": true
-      },
-      {
-        "id": "reject-false-pass",
-        "criterion": "誤合格と誤不合格の ID を区別し、説明欄で実例の ID と再評価に使う未使用の事例を挙げている",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -67,5 +42,12 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q02-01-calibrate-judge",
+      "title": "採点器の見逃しを調べる",
+      "after": "7-1-4"
+    }
+  ]
 }

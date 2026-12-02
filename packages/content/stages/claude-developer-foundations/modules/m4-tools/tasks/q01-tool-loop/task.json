@@ -4,34 +4,22 @@
   "kind": "independent",
   "pattern": "tool-use-loop",
   "skills": {
-    "uses": ["claude-messages-request", "claude-stop-reason"],
-    "assesses": ["claude-tool-use"]
+    "uses": [
+      "claude-messages-request",
+      "claude-stop-reason"
+    ],
+    "assesses": [
+      "claude-tool-use"
+    ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "submit": {
-    "files": ["src/tool-loop.js"],
-    "explanation": true,
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      { "id": "CR-SCOPE-01", "required": true },
-      { "id": "CR-EXPLAIN-01", "required": true }
-    ],
-    "rubric": [
-      {
-        "id": "round-trip",
-        "criterion": "応答の content を assistant の発言として足し、すべての tool_use に tool_use_id で結んだ tool_result を 1 つの user の発言で返している",
-        "required": true
-      },
-      {
-        "id": "bounded-loop",
-        "criterion": "stop_reason が tool_use の間だけ繰り返し、maxTurns で止まり、知らないツールを is_error の結果で返している",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -56,5 +44,15 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-01-run-tool-loop",
+      "title": "ツール使用のループを回す",
+      "after": "4-1-2",
+      "refs": [
+        "4-1-1"
+      ]
+    }
+  ]
 }

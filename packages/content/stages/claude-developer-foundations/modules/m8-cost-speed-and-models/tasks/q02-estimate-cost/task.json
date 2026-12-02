@@ -4,34 +4,22 @@
   "kind": "independent",
   "pattern": "token-cost-estimate",
   "skills": {
-    "uses": ["claude-prompt-caching", "claude-batches"],
-    "assesses": ["claude-token-cost"]
+    "uses": [
+      "claude-prompt-caching",
+      "claude-batches"
+    ],
+    "assesses": [
+      "claude-token-cost"
+    ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "submit": {
-    "files": ["src/cost.js"],
-    "explanation": true,
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      { "id": "CR-SCOPE-01", "required": true },
-      { "id": "CR-EXPLAIN-01", "required": true }
-    ],
-    "rubric": [
-      {
-        "id": "usage-to-price",
-        "criterion": "usage の入力の 3 つの値と出力を、それぞれの単価で 100 万トークンあたりから計算し、バッチのときは合計を半額にしている",
-        "required": true
-      },
-      {
-        "id": "cache-plan",
-        "criterion": "キャッシュを使う場合を、1 回目の書き込みと 2 回目からの読み込みで見積もり、最低の長さに届かない前半はキャッシュしない場合と同じにしている",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -56,5 +44,16 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q02-01-estimate-cost",
+      "title": "費用を見積もる",
+      "after": "8-5-2",
+      "refs": [
+        "8-2-3",
+        "8-5-1"
+      ]
+    }
+  ]
 }

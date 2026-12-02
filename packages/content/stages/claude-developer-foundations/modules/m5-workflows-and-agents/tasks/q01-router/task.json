@@ -4,40 +4,30 @@
   "kind": "independent",
   "pattern": "classify-and-route",
   "skills": {
-    "uses": ["claude-messages-request", "claude-model-selection"],
-    "assesses": ["claude-workflows"]
+    "uses": [
+      "claude-messages-request",
+      "claude-model-selection"
+    ],
+    "assesses": [
+      "claude-workflows"
+    ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "submit": {
-    "files": ["src/router.js"],
-    "explanation": true,
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      { "id": "CR-SCOPE-01", "required": true },
-      { "id": "CR-EXPLAIN-01", "required": true }
-    ],
-    "rubric": [
-      {
-        "id": "normalize-label",
-        "criterion": "分類の結果の前後の空白・大文字と小文字・末尾の句読点をそろえてから、決めた種類のどれかと完全に一致するときだけ受け付けている",
-        "required": true
-      },
-      {
-        "id": "route-with-fallback",
-        "criterion": "種類ごとのモデル・指示・上限でリクエストを作り、当てはまらない分類は fallback の行き先へ回して fellBack で示している",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
     "solutionUnlock": "attempts-or-passed"
   },
-  "sources": ["SRC-anthropic-effective-agents-20261031"],
+  "sources": [
+    "SRC-anthropic-effective-agents-20261031"
+  ],
   "estimatedMinutes": 60,
   "protected": [
     "package.json",
@@ -52,5 +42,12 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-01-route-inquiry",
+      "title": "入力で振り分ける",
+      "after": "5-2-2"
+    }
+  ]
 }

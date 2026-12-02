@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m4-tools@3",
-  "contentHash": "1b754749e829c24c69970635ac03ac189ab2aa67d26c2d37016509886234774d",
+  "unitId": "claude-developer-foundations/m4-tools@4",
+  "contentHash": "4ffe1593ae329e9ea18d47b4fa2ace35a0861fd6bb1a2083e0130059ec291090",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -202,7 +202,7 @@
         "SRC-claude-docs-handle-tool-calls-20261031",
         "SRC-claude-docs-tool-errors-20261031"
       ],
-      "usedFor": "教材独自の修正課題。ツールの例外と知らないツールで止まる不具合を、is_error 付きの tool_result を返す形に直す受入条件と修正記録の項目",
+      "usedFor": "教材独自の修正課題。ツールの例外と知らないツールで止まる不具合を、is_error 付きの tool_result を返す形に直す受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

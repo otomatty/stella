@@ -4,34 +4,22 @@
   "kind": "independent",
   "pattern": "schema-guarded-parse",
   "skills": {
-    "uses": ["claude-messages-request", "claude-stop-reason"],
-    "assesses": ["claude-structured-output"]
+    "uses": [
+      "claude-messages-request",
+      "claude-stop-reason"
+    ],
+    "assesses": [
+      "claude-structured-output"
+    ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "submit": {
-    "files": ["src/inquiry.js"],
-    "explanation": true,
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      { "id": "CR-SCOPE-01", "required": true },
-      { "id": "CR-EXPLAIN-01", "required": true }
-    ],
-    "rubric": [
-      {
-        "id": "schema-unknowns",
-        "criterion": "すべての項目を必須にし、書かれていない値を null か \"unknown\" で表し、additionalProperties: false を書いて、構造化出力で使えない制限を入れていない",
-        "required": true
-      },
-      {
-        "id": "read-safely",
-        "criterion": "stop_reason の確認後に JSON を読み、構文エラー・項目や型の違い・デモ希望のない日付を別の理由で返す。日程未定のデモ希望を受け付け、plan の大文字と小文字をそろえている",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -55,5 +43,15 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q02-01-extract-inquiry",
+      "title": "抽出のスキーマを書く",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    }
+  ]
 }

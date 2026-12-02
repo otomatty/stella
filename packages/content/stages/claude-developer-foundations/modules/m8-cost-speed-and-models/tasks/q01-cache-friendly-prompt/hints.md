@@ -1,14 +1,19 @@
 ## ヒント1 方針
 
-毎回同じもの(指示と資料)を 1 つの配列 `[input.instructions, ...input.documents]` にまとめ、`map` でブロックにします。`index` が最後のときだけ `cache_control` を足します。時刻と質問は `system` に入れず、`messages` の発言にします。`usage` の値は `?? 0` で、`null` と省略を 0 にそろえてから足します。
+**問1 キャッシュが効く順に並べる**
 
-## ヒント2 手がかりのコード
+毎回同じ指示と資料を `system` にまとめます。
 
-```js
-const stable = [input.instructions, ...input.documents];
-const system = stable.map((text, index) =>
-  index === stable.length - 1
-    ? { type: "text", text, cache_control: cacheControl }
-    : { type: "text", text },
-);
-```
+**問2 キャッシュの使用量を読む**
+
+読み込み・書き込み・通常の入力の 3 種類を数えます。
+
+## ヒント2 手がかり
+
+**問1 キャッシュが効く順に並べる**
+
+`map` でブロックにし、添字が最後のときだけ `cache_control` を足します。
+
+**問2 キャッシュの使用量を読む**
+
+`?? 0` を使うと、`null` や省略を 0 にそろえられます。
