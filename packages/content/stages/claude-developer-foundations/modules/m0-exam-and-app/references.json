@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m0-exam-and-app@3",
-  "contentHash": "b324409539b14dcaa930f8fe92425057cb197cef2d5cf459c3967382bb220cad",
+  "contentHash": "b835b3791f9fde4d439ca93a713ba73b14de197bc10da2d7c87d7d6f1c41dc40",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

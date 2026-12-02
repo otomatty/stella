@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { CURRENT_USER } from "@/demo/fixtures";
 import type { Stage, Role, User } from "@/data/types";
 import { useStages, useEnrolledStages } from "@/data/stages-source";
+import { StageIconProvider } from "@/components/common/StageIcon";
+import { getSkillMapIcons, getStaffSkillMapIcons } from "@/lib/skill-map-api";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { isBackendConfigured } from "@/lib/backend";
 import { signOut as authSignOut } from "@/lib/auth";
@@ -243,6 +245,10 @@ export function AppShell() {
   // 検索 API は staff にすべてのステージ (draft 含む) を返すため、 staff が受講者シェルを
   // 開いているときだけクライアント側で自分のステージに絞る。 受講者は API 側で既に絞られており、
   // ここで絞ると enrollment のロード中 / 取得失敗時に検索結果が空になるので触らない。
+  /** 受講者・ロール・受講中のステージ (と完了) が変わったらアイコンを取り直す。 */
+  const stageIconRefreshKey = `${session?.user.id ?? ""}|${effectiveRole}|${stages
+    .map((stage) => `${stage.id}:${stage.completed ? 1 : 0}`)
+    .join(",")}`;
   const scopeSearchToOwnStages = effectiveRole === "learner" && canSwitchToLearner;
   const pendingReviewCount = usePendingReviewCount(effectiveRole === "admin");
   // 人の件数・AI の状態はほかの講師や AI の非同期の結果で変わるので、staff のあいだは取り直す (#34)。
@@ -604,55 +610,62 @@ export function AppShell() {
     <>
       {/* サイドバーは lg 未満ではドロワー、 lg 以上では常設カラムとして出る。
           既定は畳んだ状態 (本文を全幅で使う) で、 開閉はブラウザに記憶される。 */}
-      <SidebarProvider defaultOpen={false}>
-        <AppSidebar
-          role={effectiveRole}
-          page={page}
-          setPage={setPage}
-          user={effectiveUser}
-          counts={sidebarCounts}
-          hasLearnerGroups={myGroups.status === "ready" && myGroups.groups.length > 0}
-          hasStageOffers={hasStageOffers}
-          hasTraining={Boolean(
-            trainingCount && trainingCount.training_total + trainingCount.mastered_total > 0,
-          )}
-          profileRole={profile?.role}
-          canSwitchToLearner={canSwitchToLearner}
-          onSwitchToLearner={switchToLearnerView}
-          onReturnToStaff={returnToStaffView}
-        />
-        <SidebarInset>
-          <Topbar
-            onSearchSelect={handleSearchSelect}
-            searchStageIds={scopeSearchToOwnStages ? new Set(stages.map((c) => c.id)) : null}
-            notify={{
-              role: effectiveRole,
-              notifications: notifications.notifications,
-              unreadCount: notifications.unreadCount,
-              loading: notifications.loading,
-              onMarkRead: (id) => void notifications.markRead(id),
-              onMarkAllRead: () => void notifications.markAllRead(),
-              onAfterCreateAnnouncement: () => void notifications.refetch(),
-              stages: browseStages.stages,
-              onOpenSubmission: openSubmissionResult,
-              onOpenLessonThread: openLessonThread,
-            }}
+      {/* ステージアイコンはアプリ全体で 1 回取り、どの画面の StageIcon でも使う。 */}
+      <StageIconProvider
+        refreshKey={stageIconRefreshKey}
+        enabled={Boolean(session) && !stagesLoading}
+        loadIcons={effectiveRole === "admin" ? getStaffSkillMapIcons : getSkillMapIcons}
+      >
+        <SidebarProvider defaultOpen={false}>
+          <AppSidebar
+            role={effectiveRole}
+            page={page}
+            setPage={setPage}
+            user={effectiveUser}
+            counts={sidebarCounts}
+            hasLearnerGroups={myGroups.status === "ready" && myGroups.groups.length > 0}
+            hasStageOffers={hasStageOffers}
+            hasTraining={Boolean(
+              trainingCount && trainingCount.training_total + trainingCount.mastered_total > 0,
+            )}
+            profileRole={profile?.role}
+            canSwitchToLearner={canSwitchToLearner}
+            onSwitchToLearner={switchToLearnerView}
+            onReturnToStaff={returnToStaffView}
           />
-          <div
-            className={
-              isFlush
-                ? "flex-1 min-w-0"
-                : pathname.startsWith("/groups/")
-                  ? "p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
-                  : "p-4 sm:p-7 flex-1 min-w-0 overflow-x-hidden"
-            }
-          >
-            <AppShellContext.Provider value={shellValue}>
-              <Outlet />
-            </AppShellContext.Provider>
-          </div>
-        </SidebarInset>
-      </SidebarProvider>
+          <SidebarInset>
+            <Topbar
+              onSearchSelect={handleSearchSelect}
+              searchStageIds={scopeSearchToOwnStages ? new Set(stages.map((c) => c.id)) : null}
+              notify={{
+                role: effectiveRole,
+                notifications: notifications.notifications,
+                unreadCount: notifications.unreadCount,
+                loading: notifications.loading,
+                onMarkRead: (id) => void notifications.markRead(id),
+                onMarkAllRead: () => void notifications.markAllRead(),
+                onAfterCreateAnnouncement: () => void notifications.refetch(),
+                stages: browseStages.stages,
+                onOpenSubmission: openSubmissionResult,
+                onOpenLessonThread: openLessonThread,
+              }}
+            />
+            <div
+              className={
+                isFlush
+                  ? "flex-1 min-w-0"
+                  : pathname.startsWith("/groups/")
+                    ? "p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
+                    : "p-4 sm:p-7 flex-1 min-w-0 overflow-x-hidden"
+              }
+            >
+              <AppShellContext.Provider value={shellValue}>
+                <Outlet />
+              </AppShellContext.Provider>
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
+      </StageIconProvider>
 
       {backendEnabled ? <DevModeFab /> : null}
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "dom-basics/u99-coming-soon@1",
-  "contentHash": "704dc77382951cfdac08acc84dbb2724558fe8537b94cae9ea1625813b97f1b8",
+  "contentHash": "5c9db33e9dfb2cf5ffc178802a8275a8c4fa395b5680d90933584c6985b51c46",
   "environmentRef": "dom-test-01@1",
   "uses": [
     {

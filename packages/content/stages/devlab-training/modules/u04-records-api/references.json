@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u04-records-api@3",
-  "contentHash": "3468b4e7c012e6aa30235be5de87aaa73ee1891945bb81316ac23b6c56c1086f",
+  "contentHash": "de083ec329a0e0f72e9c55545f14648ed300f6c412f6257e3cc71f5f8f5d8a9d",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

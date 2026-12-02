@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u02-week-total@5",
-  "contentHash": "a43c0cb5d48677af6e7b7170a456f383c9032fe2e26c5abe969280b0e62f4018",
+  "contentHash": "5fe54946b74d4679abe8387e4f34d41ba95e332de301345f54862b94984bd745",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

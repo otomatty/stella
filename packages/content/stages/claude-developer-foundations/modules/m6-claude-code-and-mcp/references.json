@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@5",
-  "contentHash": "9c01e72deeede51a80b46f6b1f65beb511956eae78b21f2d6e9d65c99c3d721c",
+  "contentHash": "5f5408c642b5f341910a817b6747e627442fa9a5f1da4896f4d169bd84107442",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

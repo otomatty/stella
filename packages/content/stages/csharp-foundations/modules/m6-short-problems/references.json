@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m6-short-problems@5",
-  "contentHash": "1adad0729af371926c51fc2103c059752a77c21961995f21058f6c59e2e542f4",
+  "contentHash": "8f7346bb137eff3e002e8c42b3008f86a77ce3da587c6a3eef59263b86077382",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
     {
