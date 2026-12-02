@@ -1,6 +1,6 @@
 # 教材動画の VS Code の操作を手元で撮る
 
-教材動画の新方式 ([VIDEO_GUIDE.md](../packages/content/VIDEO_GUIDE.md)) は、実際に画面を操作している動画 (クリップ) をつないで作ります。Web アプリの操作はクラウドの Claude Code でも撮れますが、**VS Code の操作は Windows の手元でしか撮れません** (VS Code を Playwright で起動して撮る収録が Windows 専用のため)。この文書は、手元の Claude Code に続きを頼むための手引きです。
+教材動画の新方式 ([VIDEO_GUIDE.md](../packages/content/VIDEO_GUIDE.md)) は、実際に画面を操作している動画 (クリップ) をつないで作ります。VS Code の操作は Windows の手元と Linux で撮れます。Linux ではクラウドの Claude Code でも収録できます。
 
 ## いまの状態
 
@@ -104,7 +104,7 @@ VS Code を再起動して、更新を終えてから撮ります。
 
 ## 撮り方
 
-前提: Windows・VS Code・Bun・ffmpeg。`apps/api/.dev.vars` に `AUTH_JWT_SECRET`。クリップの収録に `GEMINI_API_KEY` は要りません。
+Windows または Linux で VS Code・Bun・ffmpeg を用意します。`apps/api/.dev.vars` に `AUTH_JWT_SECRET` を設定します。クリップの収録に `GEMINI_API_KEY` は要りません。
 
 ```bash
 bun install
@@ -113,6 +113,20 @@ bun run --filter=@stella/web tutorials:vscode -- --clip submit
 ```
 
 台本は `apps/web/scripts/tutorials/vscode/scenarios/` に、`clip: "vscode/open-task"` のように `clip` を付けて書きます。出力は `packages/content/clips/vscode/<名前>.mp4` と `.json` です。`regions` は動画 (1600×1000) のピクセルで台本に書きます。
+
+### Linux での準備
+
+VS Code の公式 tar.gz を `/opt/vscode` に展開します。次は Linux x64 の例です。日本語フォント `fonts-noto-cjk` と Xvfb を入れ、`xvfb-run` で収録します。
+
+```bash
+mkdir -p /opt/vscode
+curl -fsSL https://update.code.visualstudio.com/latest/linux-x64/stable | tar -xz -C /opt/vscode --strip-components=1
+xvfb-run -a -s "-screen 0 1920x1080x24" bun run --filter=@stella/web tutorials:vscode -- --clip open-task
+```
+
+鍵束のない環境でも接続のトークンを保存できるよう、収録スクリプトは VS Code を `--password-store=basic` で起動します。
+
+Linux 版は窓の枠とフォントが Windows 版と少し違います。既存の Windows 版のクリップと並べるときは、見え方を見比べます。
 
 ### Windows での注意
 
