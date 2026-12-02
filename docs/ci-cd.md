@@ -91,7 +91,7 @@ seed は `packages/content/stages/<slug>/` を正本として各ステージを 
 
 - `GEMINI_API_KEY` は対象と回数の確認を始める前に設定する。プレビューで Gemini を呼び、アップロード時もコマンドがキーの設定を確認する。
 - `CLOUDFLARE_API_TOKEN` には Workers R2 Storage: Edit と D1: Edit が必要。`CLOUDFLARE_ACCOUNT_ID` は `apps/api/wrangler.toml` の `account_id` とそろえる。
-- `VIDEO_TTS_DAILY_LIMIT` は任意。既定値は 100。
+- `VIDEO_TTS_DAILY_LIMIT` は任意。既定値は 500。
 
 リポジトリのルートで実行する。
 
