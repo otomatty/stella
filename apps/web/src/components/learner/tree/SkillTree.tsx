@@ -81,7 +81,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { StageIcon, useStageIconUrl } from "@/components/common/StageIcon";
+import { mapNodeIconSource, StageIcon, useStageIconUrl } from "@/components/common/StageIcon";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
@@ -1455,7 +1455,8 @@ const StarNode = ({
   const progress = activeInfo ? Math.max(0, Math.min(100, activeInfo.progress)) : 0;
   const routeStyle = routeStyleOf(routeAccentOf(placed.sector), routeSolidOf(placed.sector));
   // アイコンは StageIconProvider (盤面を置く画面) が配る。full の星だけに出し、霧には出さない。
-  const iconUrl = useStageIconUrl(node);
+  const iconSource = mapNodeIconSource(node);
+  const iconUrl = useStageIconUrl(iconSource);
   // full の星は mask + currentColor でアイコンを表示し、ロックには鍵の印を添える。
   // 画像が届くまでは状態グリフを使い、霧は従来の見た目を保つ。
 
@@ -1564,7 +1565,7 @@ const StarNode = ({
             />
           ) : null}
           <StageIcon
-            stage={node}
+            stage={iconSource}
             size={isCenter ? 22 : 16}
             fallback={
               cleared ? (

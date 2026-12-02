@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties } from "react";
 
-import { StageIcon, useStageIconUrl } from "@/components/common/StageIcon";
+import { mapNodeIconSource, StageIcon, useStageIconUrl } from "@/components/common/StageIcon";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
 import { Check, Lock, Play, Sparkles, Star } from "@/lib/icons";
@@ -234,7 +234,8 @@ function LaneStar({ node, active }: { node: SkillMapStageNode; active: boolean }
   const full = node.visibility === "full";
   const cleared = node.state === "cleared";
   const locked = node.state === "locked";
-  const hasIcon = useStageIconUrl(node) !== null;
+  const iconSource = mapNodeIconSource(node);
+  const hasIcon = useStageIconUrl(iconSource) !== null;
   const Glyph = cleared ? Star : active ? Play : locked ? Lock : Sparkles;
   return (
     <span
@@ -252,7 +253,7 @@ function LaneStar({ node, active }: { node: SkillMapStageNode; active: boolean }
                 : "tree-star-locked",
       )}
     >
-      <StageIcon stage={node} size={16} fallback={<Glyph size={14} />} />
+      <StageIcon stage={iconSource} size={16} fallback={<Glyph size={14} />} />
       {full && (cleared || (locked && hasIcon)) ? (
         <span
           className={cn("tree-state-badge", locked && "tree-state-badge-locked")}

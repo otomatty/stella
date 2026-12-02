@@ -34,6 +34,26 @@ export interface StageIconSource {
   id: string;
   /** `full` 以外 (霧の先) には出さない。省略は `full` と同じ。 */
   visibility?: string;
+  /**
+   * いまアイコンを出してよいか (スキルマップの星の `has_icon`)。false なら取得済みの
+   * アイコンがあっても出さない — 開発者表示を切ったあとのロック中の星や、前提の免除を
+   * 外されて再びロックされた星に、前の取得のアイコンを残さないため。省略 (ステージ詳細・
+   * 検索など、星のデータを持たない画面) は取得済みの一覧だけで決める。
+   */
+  hasIcon?: boolean;
+}
+
+/** スキルマップの星から、アイコンを引く元を作る (`has_icon` が無い星には出さない)。 */
+export function mapNodeIconSource(node: {
+  id: string;
+  visibility?: string;
+  has_icon?: true;
+}): StageIconSource {
+  return {
+    id: node.id,
+    hasIcon: node.has_icon === true,
+    ...(node.visibility !== undefined ? { visibility: node.visibility } : {}),
+  };
 }
 
 type IconLoader = (signal: AbortSignal) => Promise<Record<string, string>>;
@@ -135,7 +155,15 @@ export function useStageIconRefresh(
 
 /** そのステージのアイコンの blob URL。出せないときは null。 */
 export function useStageIconUrl(stage: StageIconSource): string | null {
-  const { urls } = useContext(StageIconContext);
+  return pickStageIconUrl(useContext(StageIconContext).urls, stage);
+}
+
+/** 取得済みの一覧から、そのステージに出してよいアイコンを選ぶ。 */
+export function pickStageIconUrl(
+  urls: ReadonlyMap<string, string>,
+  stage: StageIconSource,
+): string | null {
+  if (stage.hasIcon === false) return null;
   if (stage.visibility !== undefined && stage.visibility !== "full") return null;
   return urls.get(stage.id) ?? null;
 }
