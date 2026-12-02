@@ -95,6 +95,7 @@ export async function loadGuidedStages(db: Db, caller: Caller): Promise<GuidedSt
       contentHash: taskProblemResults.contentHash,
       path: taskProblemResults.path,
       code: taskProblemResults.code,
+      files: taskProblemResults.files,
       source: taskProblemResults.source,
     })
     .from(taskProblemResults)

@@ -29,6 +29,28 @@ const files = {
 };
 
 describe("問題の指紋", () => {
+  it("フォルダーの追加・変更・削除は、その問題と参照する問題の指紋を変える", async () => {
+    const manifest = {
+      ...definition,
+      problems: [{ ...definition.problems[0], folder: true as const }, definition.problems[1]],
+    };
+    const { "src/q1.ts": _removed, ...empty } = files;
+    const path = "src/q1/nested/source.ts";
+    const emptyHashes = await problemFingerprints(manifest, empty);
+    const added = { ...empty, [path]: btoa("export const value = 1;") };
+    const addedHashes = await problemFingerprints(manifest, added);
+    expect(addedHashes.q1).not.toBe(emptyHashes.q1);
+    expect(addedHashes.q2).toBe(emptyHashes.q2);
+    const changes = { ...added, "src/q2.ts": btoa('import "./q1/nested/source";') };
+    const before = await problemFingerprints(manifest, changes);
+    const after = await problemFingerprints(manifest, {
+      ...changes,
+      [path]: btoa("export const value = 2;"),
+    });
+    expect(after.q1).not.toBe(before.q1);
+    expect(after.q2).not.toBe(before.q2);
+  });
+
   it("after・problemSteps・課題文とファイル一覧の順序は指紋に影響しない", async () => {
     const original = await problemFingerprints(definition, files);
     const changedDefinition = {

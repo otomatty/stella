@@ -12,6 +12,7 @@ import { randomBytes } from "node:crypto";
 import { type CiRunClaim, safeHttpsHref } from "@stella/shared/tasks/ci-run";
 import { TASK_HELP_POLICIES } from "@stella/shared/tasks/help";
 import { TASK_KIND_LABELS, type TaskManifest } from "@stella/shared/tasks/manifest";
+import { isFolderProblem } from "@stella/shared/tasks/problems";
 import {
   canSubmit,
   RUN_OUTCOME_LABELS,
@@ -268,7 +269,9 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
     ? commandControl("もう一度確認する", "command:stella.diagnoseEnvironment", true)
     : commandControl("提出する", `command:stella.submitTask${submissionArgs}`, true);
   const links = [
-    !input.standalone && outcome !== "cancelled" && !canSubmit(result)
+    !input.standalone &&
+    outcome !== "cancelled" &&
+    !canSubmit(result, isFolderProblem(manifest, result.problemId))
       ? commandControl("管理者に相談", `command:stella.consultTask${submissionArgs}`, false)
       : "",
     `<a href="command:stella.showRunLog">実行ログを表示</a>`,

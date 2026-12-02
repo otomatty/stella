@@ -181,9 +181,15 @@ export function registerTaskDiagnostics(context: vscode.ExtensionContext): void 
               const uri = vscode.Uri.file(file);
               if (diagnostics.has(uri)) entries.set(file, [uri, undefined]);
             };
-            const files = problemFiles(manifest.runner, result.problemId);
+            const problem = manifest.problems?.find(({ id }) => id === result.problemId);
+            const files = problemFiles(manifest.runner, result.problemId, problem?.folder);
             if (files) {
-              clear(files.source);
+              if (files.folder) {
+                diagnostics.forEach((uri) => {
+                  const rel = path.relative(taskRoot, uri.fsPath).split(path.sep).join("/");
+                  if (rel.startsWith(`${files.source}/`)) clear(rel);
+                });
+              } else clear(files.source);
               clear(files.test);
             }
             for (const step of result.steps) {

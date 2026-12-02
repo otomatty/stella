@@ -22,6 +22,7 @@ import {
   loadProblemRevisionHashes,
   countableProblemResults,
   type ProblemHashCache,
+  readFolderFiles,
   submittedProblemImportSpecifiers,
 } from "./task-problem-hashes.js";
 import { buildStudyActivityHourIncrement, buildStudyActivityIncrement } from "./study-activity.js";
@@ -130,6 +131,8 @@ export async function loadCompletedProblemSteps(
         path: string;
         sha256: string;
         code?: string | null;
+        filesJson?: string | null;
+        files?: readonly { path: string; content: string }[] | null;
         importSpecifiers?: readonly string[] | null;
       }
   >(sql`
@@ -155,7 +158,7 @@ export async function loadCompletedProblemSteps(
     }
     select r.rowid rowId, r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
       r.content_hash contentHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
-      r.first_passed_at firstPassedAt, r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code`}
+      r.first_passed_at firstPassedAt, r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code, r.files filesJson`}
     from task_problem_results r
     join tasks t on t.id = r.task_id
     left join lessons p on p.problem_task_id = r.task_id and p.problem_id = r.problem_id
@@ -171,7 +174,7 @@ export async function loadCompletedProblemSteps(
         : sql`
       union all
       select null, lp.user_id, p.id, p.stage_id, null, null, null, null, null,
-        lp.passed_at, lp.passed_at, 'legacy-pass', null, null${options?.deferCode ? sql`` : sql`, null`}
+        lp.passed_at, lp.passed_at, 'legacy-pass', null, null${options?.deferCode ? sql`` : sql`, null, null`}
       from legacy_passes lp
       join tasks t on t.id = lp.task_id and t.active = 1
       join task_revisions v on v.task_id = t.id and v.content_hash = t.content_hash
@@ -185,6 +188,8 @@ export async function loadCompletedProblemSteps(
     }
   `);
   const rows = results.filter((row) => row.source !== "legacy-pass");
+  for (const row of rows)
+    if (row.filesJson !== undefined) row.files = readFolderFiles(row.filesJson);
   const groups = new Map<string, typeof rows>();
   for (const row of rows) {
     const key = JSON.stringify([row.userId, row.taskId]);
@@ -234,8 +239,8 @@ export async function loadCompletedProblemSteps(
       ];
     }
     // 旧版の照合に必要な本文だけを取得する。依存先が現行版でも照合の対象になる。
-    // 1 問 64 KiB のコードを 100 件ずつ読むと、JSON エスケープを含めても D1 の結果上限に収まる。
-    for (const batch of chunk([...needed], 100)) {
+    // フォルダー問題の JSON を含めても D1 の結果上限に収まる件数で読む。
+    for (const batch of chunk([...needed], 20)) {
       const keys = batch.map((row) => [
         row.rowId,
         row.userId,
@@ -245,8 +250,8 @@ export async function loadCompletedProblemSteps(
         row.updatedAt,
         row.sha256,
       ]);
-      const codes = await db.all<{ rowId: number; code: string }>(sql`
-        select r.rowid rowId, r.code
+      const codes = await db.all<{ rowId: number; code: string; files: string | null }>(sql`
+        select r.rowid rowId, r.code, r.files
         from json_each(${JSON.stringify(keys)}) k
         join task_problem_results r on r.rowid = json_extract(k.value, '$[0]')
           and r.user_id = json_extract(k.value, '$[1]')
@@ -256,11 +261,13 @@ export async function loadCompletedProblemSteps(
           and r.updated_at = json_extract(k.value, '$[5]')
           and r.sha256 = json_extract(k.value, '$[6]')
       `);
-      const byId = new Map(codes.map((row) => [row.rowId, row.code]));
+      const byId = new Map(codes.map((row) => [row.rowId, row]));
       for (const row of batch) {
-        const code = byId.get(row.rowId);
-        row.importSpecifiers =
-          code === undefined ? null : submittedProblemImportSpecifiers(row.path, code);
+        const saved = byId.get(row.rowId);
+        row.files = readFolderFiles(saved?.files ?? null);
+        row.importSpecifiers = saved
+          ? submittedProblemImportSpecifiers(row.path, saved.code)
+          : null;
       }
     }
   }

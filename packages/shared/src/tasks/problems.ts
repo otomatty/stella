@@ -1,5 +1,5 @@
 /**
- * 課題の中の「問題」。確認・提出・記録の単位で、1 問 1 ファイル。
+ * 課題の中の「問題」。確認・提出・記録の単位で、1 問 1 ファイルまたは 1 フォルダー。
  * パスは ID からこの関数だけで決める。課題ごとにパスは書かない。
  */
 
@@ -14,6 +14,7 @@ export const PROBLEM_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 export interface TaskProblem {
   id: string;
   title: string;
+  folder?: true;
   after?: string;
   hint?: string;
 }
@@ -43,15 +44,31 @@ function problemFileExtensions(runner: RunnerId): ProblemFileExtensions | undefi
   return PROBLEM_RUNNER_EXTENSIONS[runner] ?? PROBLEM_PLAN_EXTENSIONS[RUNNERS[runner].plan];
 }
 
+export interface ProblemPaths {
+  source: string;
+  test: string;
+  folder?: true;
+}
+
+export function isProblemSource(paths: ProblemPaths, path: string): boolean {
+  return paths.folder ? path.startsWith(`${paths.source}/`) : path === paths.source;
+}
+
+export function isFolderProblem(manifest: Pick<TaskManifest, "problems">, id?: string): boolean {
+  return manifest.problems?.some((problem) => problem.id === id && problem.folder) ?? false;
+}
+
 /** 書けない runner や不正な ID は null。 */
-export function problemFiles(
-  runner: RunnerId,
-  id: string,
-): { source: string; test: string } | null {
+export function problemFiles(runner: RunnerId, id: string, folder?: true): ProblemPaths | null {
   const extensions = problemFileExtensions(runner);
   if (!extensions || !isProblemId(id)) return null;
+  if (folder && (id === "shared" || RUNNERS[runner].plan === "dotnet")) return null;
   const [source, test] = extensions;
-  return { source: `src/${id}.${source}`, test: `tests/${id}.${test}` };
+  return {
+    source: folder ? `src/${id}` : `src/${id}.${source}`,
+    test: `tests/${id}.${test}`,
+    ...(folder ? { folder } : {}),
+  };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -88,6 +105,13 @@ export function readProblems(
     }
     const id = typeof item.id === "string" ? item.id : "";
     const title = typeof item.title === "string" ? item.title.trim() : "";
+    const folder = item.folder === true ? true : undefined;
+    if (item.folder !== undefined && !folder) {
+      errors.push(`${at}.folder は true を指定するか省略してください`);
+    }
+    if (folder && runner && !problemFiles(runner, id, folder)) {
+      errors.push(`${at}.folder はこの ID または runner では使えません`);
+    }
     if (!isProblemId(id)) {
       errors.push(`${at}.id は英小文字・数字・ハイフンで書いてください (例 "q01-add-tax")`);
     } else if (seen.has(id)) {
@@ -110,7 +134,13 @@ export function readProblems(
       );
     }
     if (isProblemId(id) && title.length > 0 && !problems.some((problem) => problem.id === id)) {
-      problems.push({ id, title, ...(after ? { after } : {}), ...(hint ? { hint } : {}) });
+      problems.push({
+        id,
+        title,
+        ...(folder ? { folder } : {}),
+        ...(after ? { after } : {}),
+        ...(hint ? { hint } : {}),
+      });
     }
   }
   if (problems.some((problem) => problem.after) && problems.some((problem) => !problem.after)) {
@@ -281,15 +311,18 @@ export async function problemFingerprints(
   if (!definition.problems?.length) return {};
   const plan = RUNNERS[definition.runner].plan;
   // hint は実行に影響しないため、配布用の .stella/task.json と同様に指紋に含めない。
-  const problems = definition.problems.map(({ id, title }) => {
-    const paths = problemFiles(definition.runner, id);
+  const distributedPaths = new Set(Object.keys(files));
+  const problems = definition.problems.map(({ id, title, folder }) => {
+    const paths = problemFiles(definition.runner, id, folder);
     if (!paths) throw new Error(`問題のファイル名が不正です: ${id}`);
-    return { id, title, paths: [paths.source, paths.test] };
+    const sources = folder
+      ? [...distributedPaths].filter((path) => isProblemSource(paths, path)).sort()
+      : [paths.source];
+    return { id, title, folder, sources, paths: [...sources, paths.test] };
   });
   const ownerByPath = new Map(
     problems.flatMap(({ id, paths }) => paths.map((path) => [path, id] as const)),
   );
-  const distributedPaths = new Set(Object.keys(files));
   const javascript = problemFileExtensions(definition.runner)?.[0] === "js";
   const sharedFiles = Object.keys(files)
     .sort()
@@ -320,13 +353,20 @@ export async function problemFingerprints(
   );
   const ownHashes = new Map(
     await Promise.all(
-      problems.map(async ({ id, title, paths }) => {
+      problems.map(async ({ id, title, folder, paths }) => {
         const problem = paths.map((path, index) => {
           if (!Object.hasOwn(files, path))
             throw new Error(`問題の配布ファイルがありません: ${path}`);
-          return [path, index === 0 ? starterFingerprint(files[path], path) : files[path]];
+          return [
+            path,
+            !folder && index === 0 ? starterFingerprint(files[path], path) : files[path],
+          ];
         });
-        const hash = await sha256Hex(encoder.encode(JSON.stringify([sharedHash, title, problem])));
+        const hash = await sha256Hex(
+          encoder.encode(
+            JSON.stringify([sharedHash, title, problem, ...(folder ? ["folder"] : [])]),
+          ),
+        );
         return [id, hash] as const;
       }),
     ),
@@ -334,7 +374,7 @@ export async function problemFingerprints(
   if (plan === "dotnet") return Object.fromEntries(ownHashes);
 
   const decoder = new TextDecoder();
-  const starterPaths = new Set(problems.map(({ paths }) => paths[0]));
+  const starterPaths = new Set(problems.flatMap(({ sources }) => sources));
   const importsByPath = new Map<string, string[]>();
   const importsOf = (path: string) => {
     const cached = importsByPath.get(path);

@@ -8,6 +8,7 @@ import { readTestSource, resolveDiagnosticFile } from "./task-diagnostics.js";
 import { readLastResult } from "./task-guide.js";
 import {
   loadTaskProblems,
+  problemForPath,
   problemForTestPath,
   problemSource,
   readProblemRun,
@@ -170,13 +171,22 @@ export function registerTaskTests(context: vscode.ExtensionContext): void {
             await vscode.commands.executeCommand("stella.runTask", root);
             continue;
           }
-          const sources = new Set<string | null>();
+          const problems = new Map<string | undefined, boolean>();
           for (const item of items) {
+            const rel = item.uri && path.relative(root, item.uri.fsPath);
+            const sourceProblem = rel ? problemForPath(manifest, rel) : undefined;
             const problem =
-              item.uri && problemForTestPath(manifest, path.relative(root, item.uri.fsPath));
-            sources.add(problem ? problemSource(manifest, problem.id) : null);
+              rel &&
+              (problemForTestPath(manifest, rel) ??
+                (sourceProblem?.folder ? sourceProblem : undefined));
+            problems.set(problem ? problem.id : undefined, Boolean(problem && problem.folder));
           }
-          for (const source of sources) {
+          for (const [id, folder] of problems) {
+            if (folder) {
+              await vscode.commands.executeCommand("stella.runTask", root, id);
+              continue;
+            }
+            const source = id ? problemSource(manifest, id) : null;
             const target = source ? vscode.Uri.file(path.join(root, source)) : root;
             await vscode.commands.executeCommand("stella.runTask", target);
           }

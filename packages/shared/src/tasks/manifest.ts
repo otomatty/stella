@@ -14,7 +14,7 @@ import { isCiWorkflowPath } from "./ci-run.js";
 import { DOTNET_PROTECTED_FILES } from "./dotnet.js";
 import { type EnvironmentRequirement, validateEnvironmentRequirement } from "./environment.js";
 import { parsePublicSourceReferences, type PublicSourceReference } from "./source-reference.js";
-import { type TaskProblem, readProblems } from "./problems.js";
+import { type ProblemPaths, type TaskProblem, isProblemSource, readProblems } from "./problems.js";
 import { isRunnerId, RUNNER_IDS, RUNNERS, type RunnerId } from "./runners.js";
 
 /** 課題フォルダーの中で、拡張が使うディレクトリ。 */
@@ -253,11 +253,8 @@ function validateStaticCheck(raw: unknown, at: string, errors: string[]): void {
   }
 }
 
-/** 問題別の checks.json は、その問題の HTML だけを検査する。 */
-export function readProblemStaticChecks(
-  text: string,
-  files: { source: string; test: string },
-): StaticCheck[] {
+/** 問題別の checks.json は、その問題に属するパスだけを検査する。 */
+export function readProblemStaticChecks(text: string, files: ProblemPaths): StaticCheck[] {
   let raw: unknown;
   try {
     raw = JSON.parse(text.replace(/^\uFEFF/, ""));
@@ -271,8 +268,15 @@ export function readProblemStaticChecks(
   raw.forEach((check, index) => {
     const at = `${files.test}[${index}]`;
     validateStaticCheck(check, at, errors);
-    if (isObject(check) && check.path !== files.source) {
-      errors.push(`${at}.path は "${files.source}" にしてください`);
+    if (
+      isObject(check) &&
+      (typeof check.path !== "string" || !isProblemSource(files, check.path))
+    ) {
+      errors.push(
+        files.folder
+          ? `${at}.path は "${files.source}/" の中にしてください`
+          : `${at}.path は "${files.source}" にしてください`,
+      );
     }
   });
   if (errors.length) throw new Error(errors.join("\n"));

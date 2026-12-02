@@ -13,10 +13,12 @@ import {
 } from "@stella/shared/tasks/problem-steps";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
-import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
+import { isProblemSource, problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import { canSubmit, type RunResult } from "@stella/shared/tasks/run-result";
 import {
   isRunResult,
+  problemFolderSubmissionIssue,
+  PROBLEM_FOLDER_LIMITS,
   type SupportEvent,
   type TaskSubmissionInput,
 } from "@stella/shared/tasks/submission";
@@ -57,6 +59,7 @@ export interface ProblemState {
   title: string;
   /** 課題フォルダーからの相対パス (`src/<id>.<ext>`)。 */
   source: string;
+  folder?: string;
   status: ProblemWorkStatus;
   /** サーバーがロックしているときの、提出を止める理由。 */
   lockReason?: string;
@@ -110,7 +113,8 @@ export function problemWorkStatus(
 }
 
 export function problemSource(manifest: TaskManifest, id: string): string | null {
-  return problemFiles(manifest.runner, id)?.source ?? null;
+  const problem = manifest.problems?.find((item) => item.id === id);
+  return problemFiles(manifest.runner, id, problem?.folder)?.source ?? null;
 }
 
 /**
@@ -121,7 +125,10 @@ export function problemForPath(manifest: TaskManifest, rel: string): TaskProblem
   const problems = manifest.problems;
   if (!problems?.length) return undefined;
   const normalized = rel.replaceAll("\\", "/");
-  return problems.find((problem) => problemSource(manifest, problem.id) === normalized);
+  return problems.find((problem) => {
+    const files = problemFiles(manifest.runner, problem.id, problem.folder);
+    return files && isProblemSource(files, normalized);
+  });
 }
 
 export function problemForTestPath(manifest: TaskManifest, rel: string): TaskProblem | undefined {
@@ -142,10 +149,26 @@ export function problemToWorkOn(states: readonly ProblemState[]): ProblemState |
 
 export function problemTaskProgress(manifest: TaskManifest, problems: TaskProblems) {
   const next = problemToWorkOn(problems.states);
+  const folders = problems.states.flatMap(({ folder, id, title, lockReason }) =>
+    folder
+      ? [
+          {
+            id,
+            source: folder,
+            label: problemStepLabel(
+              title,
+              manifest.problems?.findIndex((problem) => problem.id === id) ?? 0,
+            ),
+            locked: lockReason !== undefined,
+          },
+        ]
+      : [],
+  );
   return {
     problemProgress: problems.progress,
     problemSteps: manifest.problemSteps,
     problemTaskCode: manifest.id.split("/").at(-1),
+    ...(folders.length ? { folderProblems: folders } : {}),
     currentProblem: next && {
       id: next.id,
       label: problemStepLabel(
@@ -162,11 +185,11 @@ export function problemFileToOpen(
   requested?: string,
   totalProblems = states.length,
 ): string | undefined {
-  return (
+  const selected =
     states.find(({ id }) => id === requested) ??
     nextUnsubmittedProblem(states) ??
-    (requested === undefined && states.length === totalProblems ? states[0] : undefined)
-  )?.source;
+    (requested === undefined && states.length === totalProblems ? states[0] : undefined);
+  return selected && (!selected.folder || selected.onDisk) ? selected.source : undefined;
 }
 
 /**
@@ -254,15 +277,20 @@ export async function loadProblemStates(
   );
   const states: ProblemState[] = [];
   for (const problem of manifest.problems ?? []) {
-    const source = problemSource(manifest, problem.id);
-    if (!source) continue;
+    const paths = problemFiles(manifest.runner, problem.id, problem.folder);
+    if (!paths) continue;
     const local = await readProblemRun(root, manifest.id, problem.id);
     const lockReason = gated ? problemLockedReason(remote.get(problem.id)) : undefined;
+    const folderFiles = paths.folder
+      ? await listFiles(root, LIMITS.walkedFiles, paths).catch(() => [])
+      : [];
+    const source = folderFiles[0] ?? paths.source;
     const onDisk = await isFileInRoot(root, source);
     states.push({
       id: problem.id,
       title: problem.title,
       source,
+      ...(paths.folder ? { folder: paths.source } : {}),
       status: problemWorkStatus(passed.has(problem.id), local?.outcome),
       ...(lockReason ? { lockReason } : {}),
       ...(onDisk ? { onDisk } : {}),
@@ -410,7 +438,7 @@ async function readTaskProblems(
 const RECHECK = `確認後にファイルが変わっています。${SUBMIT_AGAIN}`;
 
 /**
- * 1 問の提出本文。問題 ID、そのファイル 1 つ、`.stella/problem-runs/<id>.json` の結果。
+ * 1 問の提出本文。問題 ID、その問題のファイル、`.stella/problem-runs/<id>.json` の結果。
  * 結果に残ったハッシュと今のファイルが違えば提出しない。
  */
 export async function prepareProblemSubmission(
@@ -439,25 +467,51 @@ async function prepareProblemInput(
   const loaded = await loadTask(root);
   if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
   const { manifest } = loaded;
-  const source = problemSource(manifest, problemId);
-  if (!manifest.problems?.some((problem) => problem.id === problemId) || !source) {
+  const problem = manifest.problems?.find(({ id }) => id === problemId);
+  const paths = problem && problemFiles(manifest.runner, problemId, problem.folder);
+  if (!paths) {
     throw new Error("この課題の問題ではありません");
   }
   const result = await readProblemRun(root, manifest.id, problemId);
   if (!result) throw new Error("この問題の実行結果がありません。先に確認してください");
-  if (mode === "submit" && !canSubmit(result))
+  if (mode === "submit" && !canSubmit(result, paths.folder))
     throw new Error("手元の確認がすべて通ってから提出してください");
-  if (mode === "consult" && canSubmit(result))
+  if (mode === "consult" && canSubmit(result, paths.folder))
     throw new Error("手元の確認が通っています。「提出」を使ってください");
-  const bytes = await readFileInRoot(root, source, LIMITS.fileBytes);
+  const sources = paths.folder
+    ? await listFiles(root, PROBLEM_FOLDER_LIMITS.files, paths)
+    : [paths.source];
+  const files: TaskSubmissionInput["files"] = [];
+  const hashes: RunResult["files"] = [];
+  let total = 0;
+  for (const path of sources) {
+    const bytes = await readFileInRoot(
+      root,
+      path,
+      paths.folder ? PROBLEM_FOLDER_LIMITS.fileBytes : LIMITS.fileBytes,
+    );
+    total += bytes.byteLength;
+    if (paths.folder && total > PROBLEM_FOLDER_LIMITS.totalBytes)
+      throw new Error("1 問の提出ファイルの合計は 256KiB までです");
+    files.push({ path, content: bytes.toString("base64") });
+    hashes.push({ path, sha256: sha256Hex(normalizeForHash(bytes)), bytes: bytes.byteLength });
+  }
+  if (paths.folder) {
+    const issue = problemFolderSubmissionIssue(paths, manifest, hashes);
+    if (issue) throw new Error(issue);
+  }
   if (mode === "submit") {
     const recorded = result.files;
-    const sameFile =
-      recorded.length === 1 &&
-      recorded[0]?.path === source &&
-      recorded[0]?.sha256 === sha256Hex(normalizeForHash(bytes)) &&
-      recorded[0]?.bytes === bytes.byteLength;
-    if (!sameFile) throw new Error(RECHECK);
+    if (
+      recorded.length !== hashes.length ||
+      hashes.some((hash, index) => {
+        const entry = recorded[index];
+        return (
+          entry?.path !== hash.path || entry.sha256 !== hash.sha256 || entry.bytes !== hash.bytes
+        );
+      })
+    )
+      throw new Error(RECHECK);
     const recordedImports = result.importedFiles;
     if (recordedImports) {
       const imported = await hashFiles(
@@ -502,7 +556,7 @@ async function prepareProblemInput(
     contentHash: result.taskContentHash ?? receipt.contentHash,
     mode,
     problemId,
-    files: [{ path: source, content: Buffer.from(bytes).toString("base64") }],
+    files,
     localResult: result,
     protected: protectedHashes,
     ...notes,

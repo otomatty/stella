@@ -22,7 +22,7 @@ import {
 } from "@stella/shared/tasks/extension-compat";
 import { normalizeForHash, sha256Hex } from "@stella/shared/tasks/hash";
 import { starterCodeHash } from "@stella/shared/tasks/starter-code";
-import { matchesPattern } from "@stella/shared/tasks/submission";
+import { decodeFile, matchesPattern } from "@stella/shared/tasks/submission";
 import { type ProblemResultSource, problemStepLabel } from "@stella/shared/tasks/problem-steps";
 import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
@@ -62,6 +62,48 @@ function problemResultFields(
     status: source ? "passed" : "not-submitted",
     source,
     firstPassedAt: (saved?.firstPassedAt ?? legacyPassedAt)?.toISOString() ?? null,
+  };
+}
+
+async function ownProblemFiles(
+  c: Context<{ Bindings: Env }>,
+  db: Db,
+  userId: string,
+  taskId: string,
+  counted: ReadonlyMap<string, { source: "tests" | "manual"; contentHash: string }>,
+) {
+  const problemId = c.req.query("problemId");
+  if (!problemId) return {};
+  c.header("Cache-Control", "no-store");
+  const saved = counted.get(problemId);
+  if (saved?.source !== "tests") return { files: null };
+  const [result] = await db
+    .select({
+      path: taskProblemResults.path,
+      code: taskProblemResults.code,
+      files: taskProblemResults.files,
+    })
+    .from(taskProblemResults)
+    .where(
+      and(
+        eq(taskProblemResults.taskId, taskId),
+        eq(taskProblemResults.userId, userId),
+        eq(taskProblemResults.problemId, problemId),
+        eq(taskProblemResults.contentHash, saved.contentHash),
+        eq(taskProblemResults.source, "tests"),
+      ),
+    )
+    .limit(1);
+  if (!result) return { files: null };
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
+  return {
+    files: result.files?.map(({ path, content }) => {
+      try {
+        return { path, text: decoder.decode(decodeFile(content)) };
+      } catch {
+        return { path, text: null };
+      }
+    }) ?? [{ path: result.path, text: result.code }],
   };
 }
 
@@ -177,13 +219,12 @@ async function stageTaskList(
           : undefined;
         const stepByProblem = new Map(problemSteps?.map((step) => [step.id, step]));
         const problemItems = problems.flatMap<TaskProblemItem>((problem, index) => {
-          const paths = runner && problemFiles(runner, problem.id);
+          const paths = runner && problemFiles(runner, problem.id, problem.folder);
           if (!paths) return [];
+          const source = paths.folder ? `${paths.source}/` : paths.source;
           const step = stepByProblem.get(problem.id);
           if (step)
-            return [
-              { ...step, ...(step.resultSource === "legacy-pass" ? {} : { source: paths.source }) },
-            ];
+            return [{ ...step, ...(step.resultSource === "legacy-pass" ? {} : { source }) }];
           const state = passed.has(problem.id)
             ? "submitted"
             : problem.after
@@ -196,7 +237,7 @@ async function stageTaskList(
               title: problem.title,
               label: problemStepLabel(problem.title, index),
               ...completion,
-              ...(completion.resultSource === "legacy-pass" ? {} : { source: paths.source }),
+              ...(completion.resultSource === "legacy-pass" ? {} : { source }),
               state,
               ...(state === "submitted" && manualResults.has(problem.id) ? { manual: true } : {}),
               refs: problemRefs(problem.id).filter((ref) => !ref.auto),
@@ -274,6 +315,7 @@ async function ungatedProblemResults(
       source: taskProblemResults.source,
       path: taskProblemResults.path,
       code: taskProblemResults.code,
+      files: taskProblemResults.files,
     })
     .from(taskProblemResults)
     .where(and(eq(taskProblemResults.userId, caller.id), eq(taskProblemResults.taskId, row.id)));
@@ -325,6 +367,7 @@ async function ungatedProblemResults(
   const refsByProblem = refsByTask.get(row.id);
   return c.json({
     refs: refsByProblem?.get("") ?? [],
+    ...(await ownProblemFiles(c, db, caller.id, row.id, byId)),
     problems: problems.map(({ id, title }) => ({
       id,
       title,
@@ -433,6 +476,7 @@ async function problemResults(
     return c.json({
       ...(steps ? { gated: true } : {}),
       refs: refsByProblem?.get("") ?? [],
+      ...(await ownProblemFiles(c, db, caller.id, row.id, byId)),
       problems: entries.map((problem) => {
         const refs = refsByProblem?.get(problem.id) ?? [];
         return {

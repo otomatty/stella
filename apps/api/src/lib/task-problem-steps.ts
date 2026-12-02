@@ -221,6 +221,7 @@ export async function loadStageStepLocks(
         firstPassedAt: taskProblemResults.firstPassedAt,
         updatedAt: taskProblemResults.updatedAt,
         code: taskProblemResults.code,
+        files: taskProblemResults.files,
       })
       .from(taskProblemResults)
       .where(and(eq(taskProblemResults.userId, userId), inIds(taskProblemResults.taskId, part)));

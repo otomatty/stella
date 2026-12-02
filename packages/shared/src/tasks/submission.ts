@@ -3,7 +3,7 @@ import type { TaskBundle } from "./catalog.js";
 import { type CiRunCheck, parseCiRunClaim } from "./ci-run.js";
 import { normalizeForHash, sha256Hex } from "./hash.js";
 import { isSafeRelativePattern } from "./manifest.js";
-import { isProblemId, problemFiles } from "./problems.js";
+import { isProblemId, isProblemSource, type ProblemPaths, problemFiles } from "./problems.js";
 import {
   canSubmit,
   decideOutcome,
@@ -24,6 +24,11 @@ export const SUBMISSION_LIMITS = {
 };
 /** 問題つきの課題の、1 問のソースの上限。超えたら照合の理由にする。 */
 const PROBLEM_FILE_BYTES = 64 * 1024;
+export const PROBLEM_FOLDER_LIMITS = {
+  files: 50,
+  fileBytes: PROBLEM_FILE_BYTES,
+  totalBytes: 256 * 1024,
+};
 export interface SupportEvent {
   kind: (typeof SUPPORT_KINDS)[number];
   at: string;
@@ -208,7 +213,41 @@ function sameHashes(a: HashedFile[], b: HashedFile[]): boolean {
   );
 }
 
-/** 問題の提出は、その問題のソース 1 ファイルだけを見る。問題の無い課題の判定は変えない。 */
+export function problemFolderSubmissionIssue(
+  paths: ProblemPaths,
+  manifest: TaskBundle["manifest"],
+  files: ReadonlyArray<{ path: string; bytes: number }>,
+): string | undefined {
+  if (
+    files.some(
+      ({ path }) =>
+        !isSubmissionPath(path) ||
+        !isProblemSource(paths, path) ||
+        !matchesPattern(path, manifest.submit.files) ||
+        matchesPattern(path, manifest.protected),
+    )
+  )
+    return "問題のフォルダー内の提出対象ファイルだけを送ってください";
+  const names = files.map(({ path }) => path.toLowerCase()).sort();
+  const unique = new Set(names);
+  if (
+    unique.size !== names.length ||
+    names.some((path) => {
+      const segments = path.split("/");
+      return segments.some(
+        (_, index) => index > 0 && unique.has(segments.slice(0, index).join("/")),
+      );
+    })
+  )
+    return "提出ファイルのパスが衝突しています";
+  if (files.length > PROBLEM_FOLDER_LIMITS.files)
+    return `1 問の提出ファイルは ${PROBLEM_FOLDER_LIMITS.files} 件までです`;
+  if (files.some(({ bytes }) => bytes > PROBLEM_FOLDER_LIMITS.fileBytes))
+    return "1 ファイルは 64KiB までです";
+  if (files.reduce((total, { bytes }) => total + bytes, 0) > PROBLEM_FOLDER_LIMITS.totalBytes)
+    return "1 問の提出ファイルの合計は 256KiB までです";
+}
+
 function problemFileReasons(
   input: TaskSubmissionInput,
   manifest: TaskBundle["manifest"],
@@ -216,12 +255,13 @@ function problemFileReasons(
 ): string[] {
   const problemId = input.problemId;
   if (!problemId) return [];
-  const listed = manifest.problems?.some((problem) => problem.id === problemId) ?? false;
-  const paths = problemFiles(manifest.runner, problemId);
-  if (!listed || !paths) return ["問題の ID が一覧にありません"];
+  const listed = manifest.problems?.find((problem) => problem.id === problemId);
+  const paths = listed && problemFiles(manifest.runner, problemId, listed.folder);
+  if (!paths) return ["問題の ID が一覧にありません"];
   const reasons: string[] = [];
   if (input.localResult.problemId !== problemId)
     reasons.push("実行結果の問題と提出の問題が一致しません");
+  if (paths.folder) return reasons;
   if (!files.some((file) => file.path === paths.source))
     reasons.push("提出するファイルが不足しています");
   if (files.length !== 1 || files.some((file) => file.path !== paths.source))
@@ -235,6 +275,14 @@ export async function verifyTaskSubmission(
   bundle: TaskBundle,
 ): Promise<{ check: MachineCheck; files: (HashedFile & { data: Uint8Array })[] }> {
   const manifest = bundle.manifest;
+  const folder = manifest.problems?.find(({ id, folder }) => id === input.problemId && folder);
+  const folderPaths = folder && problemFiles(manifest.runner, folder.id, folder.folder);
+  if (
+    input.mode === "consult" &&
+    manifest.problems?.some((problem) => problem.folder) &&
+    !manifest.problems.some(({ id }) => id === input.problemId)
+  )
+    throw new Error("相談する問題を指定してください");
   const files: (HashedFile & { data: Uint8Array })[] = [];
   let total = 0;
   for (const f of input.files) {
@@ -245,6 +293,12 @@ export async function verifyTaskSubmission(
     if (data.length > SUBMISSION_LIMITS.fileBytes || total > SUBMISSION_LIMITS.totalBytes)
       throw new Error("提出ファイルが容量の上限を超えています");
     files.push({ path: f.path, bytes: data.length, sha256: await contentHash(data), data });
+  }
+  if (folderPaths) {
+    const issue = problemFolderSubmissionIssue(folderPaths, manifest, files);
+    if (issue) throw new Error(issue);
+    if (input.localResult.problemId !== input.problemId)
+      throw new Error("実行結果の問題と提出の問題が一致しません");
   }
   const reasons: string[] = [];
   if (input.mode === "consult") reasons.push("受講者が管理者への相談を求めています");
@@ -257,7 +311,10 @@ export async function verifyTaskSubmission(
       input.localResult.taskContentHash !== input.contentHash)
   )
     reasons.push("課題と実行結果が一致しません");
-  if (!canSubmit(input.localResult) || decideOutcome(input.localResult.steps) !== "passed")
+  if (
+    !canSubmit(input.localResult, Boolean(folderPaths)) ||
+    decideOutcome(input.localResult.steps) !== "passed"
+  )
     reasons.push("手元の確認がすべて通っていません");
   if (
     !sameHashes(files, input.localResult.files) ||
@@ -286,17 +343,15 @@ export async function verifyTaskSubmission(
   if (input.localResult.manifestSha256 !== (await contentHash(manifestBytes)))
     reasons.push("実行した課題設定が配布した設定と一致しません");
   const required = requiredSteps(manifest);
+  const skippable = new Set(["deps", "browsers"]);
+  if (!files.some((file) => isLintableFile(file.path))) skippable.add("lint");
+  if (folderPaths && files.length === 0) skippable.add("format");
   if (
     required.some(
       (id) =>
         !input.localResult.steps.some(
           (s) =>
-            s.id === id &&
-            (s.status === "passed" ||
-              (s.status === "skipped" &&
-                (id === "deps" ||
-                  id === "browsers" ||
-                  (id === "lint" && !files.some((f) => isLintableFile(f.path)))))),
+            s.id === id && (s.status === "passed" || (s.status === "skipped" && skippable.has(id))),
         ),
     ) ||
     input.localResult.steps.some((s) => s.tests?.some((t) => t.status !== "passed"))

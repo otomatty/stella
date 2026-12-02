@@ -12,7 +12,7 @@ import { lstat, mkdir, open, readdir, realpath, rename, rm, writeFile } from "no
 import path from "node:path";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import { TASK_STATE_DIR, type TaskManifest } from "@stella/shared/tasks/manifest";
-import { isProblemId } from "@stella/shared/tasks/problems";
+import { isProblemId, type ProblemPaths } from "@stella/shared/tasks/problems";
 import type { HashedFile } from "@stella/shared/tasks/run-result";
 import picomatch from "picomatch";
 
@@ -51,6 +51,7 @@ export class TooManyFilesError extends Error {}
 export async function listFiles(
   root: string,
   limit: number = LIMITS.walkedFiles,
+  problem?: ProblemPaths,
 ): Promise<string[]> {
   const found: string[] = [];
   async function walk(dir: string, prefix: string): Promise<void> {
@@ -59,14 +60,28 @@ export async function listFiles(
     for (const entry of entries) {
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
-        if (!SKIPPED_DIRS.has(entry.name)) await walk(path.join(dir, entry.name), rel);
+        if (problem?.folder || !SKIPPED_DIRS.has(entry.name))
+          await walk(path.join(dir, entry.name), rel);
       } else if (entry.isFile()) {
         found.push(rel);
         if (found.length > limit) throw new TooManyFilesError(`ファイルが ${limit} 件を超えました`);
-      }
+      } else if (problem?.folder)
+        throw new UnsafePathError(`${rel} は通常のファイルではありません`);
     }
   }
-  await walk(root, "");
+  if (problem?.folder) {
+    let directory = root;
+    for (const segment of problem.source.split("/")) {
+      directory = path.join(directory, segment);
+      const stat = await lstat(directory).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+      });
+      if (!stat) return [];
+      if (!stat.isDirectory())
+        throw new UnsafePathError(`${problem.source} は通常のフォルダーではありません`);
+    }
+    await walk(directory, problem.source);
+  } else await walk(root, "");
   return found;
 }
 
@@ -197,18 +212,19 @@ export interface SizeProblem {
 export async function checkSubmitSizes(
   root: string,
   files: readonly string[],
+  limits: { submitFiles: number; fileBytes: number; totalBytes: number } = LIMITS,
 ): Promise<{ problems: SizeProblem[]; tooMany: boolean; totalTooLarge: boolean }> {
   const problems: SizeProblem[] = [];
   let total = 0;
   for (const rel of files) {
     const size = (await lstat(await resolveFileInRoot(root, rel))).size;
     total += size;
-    if (size > LIMITS.fileBytes) problems.push({ path: rel, reason: "too-large" });
+    if (size > limits.fileBytes) problems.push({ path: rel, reason: "too-large" });
   }
   return {
     problems,
-    tooMany: files.length > LIMITS.submitFiles,
-    totalTooLarge: total > LIMITS.totalBytes,
+    tooMany: files.length > limits.submitFiles,
+    totalTooLarge: total > limits.totalBytes,
   };
 }
 

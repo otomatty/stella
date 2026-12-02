@@ -47,6 +47,7 @@ export interface CurrentTask {
   problemProgress?: { passed: number; total: number };
   problemTaskCode?: string;
   currentProblem?: { id: string; label: string };
+  folderProblems?: { id: string; source: string; label: string; locked: boolean }[];
   problemSteps?: true;
   /** 古い配布の書き出しが終わるまで、確認と提出を出さない。 */
   problemActionsAvailable?: boolean;
@@ -54,6 +55,7 @@ export interface CurrentTask {
 
 let current: CurrentTask | undefined;
 let inTask = false;
+let lastEditorFile: string | undefined;
 let stateItem: vscode.StatusBarItem | undefined;
 let submitItem: vscode.StatusBarItem | undefined;
 let readmeItem: vscode.StatusBarItem | undefined;
@@ -186,7 +188,12 @@ function render(): void {
     active && sameTaskRoot(active.root, current.root) ? active.progress : undefined;
   const progress = current.problemProgress;
   if (progress) {
-    const { currentProblem } = current;
+    const rel =
+      lastEditorFile && path.relative(current.root, lastEditorFile).split(path.sep).join("/");
+    const folderProblem = current.folderProblems?.find(
+      ({ source }) => rel && rel.startsWith(`${source}/`),
+    );
+    const currentProblem = folderProblem ?? current.currentProblem;
     const label = [current.problemTaskCode ?? current.title, currentProblem?.label]
       .filter(Boolean)
       .join(" ");
@@ -203,7 +210,11 @@ function render(): void {
     if (checkProgress) {
       renderCheck(submitItem, current, checkProgress);
       submitItem.show();
-    } else if (current.problemActionsAvailable === false || !currentProblem) {
+    } else if (
+      current.problemActionsAvailable === false ||
+      !currentProblem ||
+      folderProblem?.locked
+    ) {
       // 解ける問題が無いあいだは出さない。古い deferred の書き出し待ちも出さない。
       submitItem.hide();
     } else if (renderBusySubmit(submitItem)) {
@@ -238,6 +249,7 @@ async function followEditor(editor: vscode.TextEditor | undefined): Promise<void
   const uri = editor?.document.uri;
   // パネル (課題文・結果) や出力に移ったときは、直前の課題を出したままにする。
   if (uri?.scheme !== "file") return;
+  lastEditorFile = uri.fsPath;
   const savedDuringLoad: string[] = [];
   filesSavedDuringFollow = savedDuringLoad;
   try {
@@ -374,6 +386,7 @@ export function registerTaskStatus(context: vscode.ExtensionContext): void {
         submitItem = undefined;
         readmeItem = undefined;
         current = undefined;
+        lastEditorFile = undefined;
         inTask = false;
       },
     },

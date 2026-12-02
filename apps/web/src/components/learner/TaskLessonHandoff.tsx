@@ -1,5 +1,7 @@
 import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
+import { useEffect, useState } from "react";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
+import { apiFetch, isApiConfigured } from "@/lib/api-client";
 import { type ProblemLesson, problemLockReason } from "@/lib/problem-lesson";
 import { cn } from "@/lib/utils";
 import { OpenInVscodeButton } from "./OpenInVscodeButton";
@@ -88,6 +90,13 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
               }
             />
           </div>
+          {submitted && !inherited && !legacyPassed && isApiConfigured() ? (
+            <OwnProblemFiles
+              key={JSON.stringify([taskId, problem.id])}
+              taskId={taskId}
+              problemId={problem.id}
+            />
+          ) : null}
           {problems && index >= 0 ? (
             <div className="mt-4">
               <div className="flex gap-1" aria-hidden="true">
@@ -124,5 +133,60 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
         </>
       )}
     </div>
+  );
+}
+
+type SubmittedProblemFile = { path: string; text: string | null };
+
+export function OwnProblemFiles({ taskId, problemId }: { taskId: string; problemId: string }) {
+  const [open, setOpen] = useState(false);
+  const [files, setFiles] = useState<SubmittedProblemFile[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    const query = new URLSearchParams({ taskId, problemId });
+    void apiFetch<{ files: SubmittedProblemFile[] | null }>(`/api/tasks/problem-results?${query}`, {
+      signal: controller.signal,
+    })
+      .then((result) => {
+        if (!controller.signal.aborted) setFiles(result.files ?? []);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [taskId, problemId, open]);
+  return (
+    <details
+      className="mt-4"
+      onToggle={(event) => {
+        setFailed(false);
+        setOpen(event.currentTarget.open);
+      }}
+    >
+      <summary className="cursor-pointer text-sm font-semibold">自分の提出</summary>
+      {failed ? (
+        <p className="mt-2 text-sm text-ink-2">提出ファイルを読み込めませんでした。</p>
+      ) : files === null ? (
+        <p className="mt-2 text-sm text-ink-2">読み込み中…</p>
+      ) : files.length === 0 ? (
+        <p className="mt-2 text-sm text-ink-2">提出ファイルはありません。</p>
+      ) : null}
+      {files?.map(({ path, text }) => (
+        <div key={path} className="mt-3">
+          <h3 className="text-xs font-medium wrap-anywhere">
+            <code>{path}</code>
+          </h3>
+          {text === null ? (
+            <p className="mt-1 text-xs text-ink-2">テキストとして表示できないファイルです。</p>
+          ) : (
+            <pre className="mt-1 overflow-auto rounded bg-sunken p-3 text-xs">
+              <code>{text}</code>
+            </pre>
+          )}
+        </div>
+      ))}
+    </details>
   );
 }

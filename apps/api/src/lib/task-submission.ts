@@ -9,6 +9,8 @@ import {
 } from "@stella/shared/review/ai-review";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import {
+  contentHash,
+  decodeFile,
   parseTaskSubmission,
   verifyTaskSubmission,
   type TaskSubmissionInput,
@@ -351,10 +353,15 @@ export async function readSubmissionFiles(db: Db, env: Env, submissionId: string
   // 問題つきの課題はファイルを R2 に置かず、受講者本人の task_problem_results に持つ。
   if (rows.length === 0) {
     const [submission] = await db
-      .select({ taskId: submissions.taskId, studentId: submissions.studentId })
+      .select({
+        taskId: submissions.taskId,
+        studentId: submissions.studentId,
+        mode: submissions.submissionMode,
+      })
       .from(submissions)
       .where(eq(submissions.id, submissionId))
       .limit(1);
+    if (submission?.mode === "consult") return [];
     if (submission?.taskId && submission.studentId) {
       const problems = await db
         .select()
@@ -367,16 +374,32 @@ export async function readSubmissionFiles(db: Db, env: Env, submissionId: string
           ),
         )
         .orderBy(asc(taskProblemResults.problemId));
-      return problems.map((problem) => {
-        const data = new TextEncoder().encode(problem.code);
-        return {
-          path: problem.path,
-          sha256: problem.sha256,
-          bytes: data.length,
-          content: bytesToBase64(data),
-          text: problem.code,
-        };
-      });
+      return Promise.all(
+        problems.flatMap((problem) => {
+          if (problem.files) {
+            return problem.files.map(async ({ path, content }) => {
+              const data = decodeFile(content);
+              return {
+                path,
+                content,
+                bytes: data.length,
+                sha256: await contentHash(data),
+                text: new TextDecoder().decode(data),
+              };
+            });
+          }
+          const data = new TextEncoder().encode(problem.code);
+          return [
+            Promise.resolve({
+              path: problem.path,
+              sha256: problem.sha256,
+              bytes: data.length,
+              content: bytesToBase64(data),
+              text: problem.code,
+            }),
+          ];
+        }),
+      );
     }
   }
   if (!env.SUBMISSIONS_BUCKET) throw new ApiError("提出ファイルの保存先が未設定です", 503);
@@ -679,6 +702,7 @@ export async function reviewTaskSubmission(
             source: taskProblemResults.source,
             path: taskProblemResults.path,
             code: taskProblemResults.code,
+            files: taskProblemResults.files,
           })
           .from(taskProblemResults)
           .where(

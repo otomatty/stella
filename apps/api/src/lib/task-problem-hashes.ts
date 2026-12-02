@@ -2,6 +2,7 @@ import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/cat
 import {
   encodeProblemHashes,
   isProblemId,
+  isProblemSource,
   problemFingerprints,
   problemFiles,
   PROBLEM_HASH_VERSION,
@@ -20,6 +21,7 @@ interface ProblemPaths {
   files: ReadonlySet<string>;
   owners: ReadonlyMap<string, string>;
   distributedCode?: Readonly<Record<string, string>>;
+  folders?: ReadonlyMap<string, { source: string; test: string; folder?: true }>;
 }
 interface ProblemRevision extends ProblemPaths {
   hashes: ProblemHashes;
@@ -33,6 +35,7 @@ export interface SavedProblemResult {
   source: "manual" | "tests";
   path?: string | null;
   code?: string | null;
+  files?: readonly { path: string; content: string }[] | null;
   /** 連携 API がコード本文を保持せずに渡す相対 import。null は依存未確定。 */
   importSpecifiers?: readonly string[] | null;
   historicalDependencies?: readonly string[] | null;
@@ -44,15 +47,21 @@ function problemPaths(
   files: Iterable<string>,
   problemIds: Iterable<string>,
   runner: RunnerId,
+  folderIds: ReadonlySet<string> = new Set(),
 ): ProblemPaths {
+  const fileSet = new Set(files);
   const owners = new Map<string, string>();
+  const folders = new Map<string, NonNullable<ReturnType<typeof problemFiles>>>();
   for (const id of problemIds) {
-    const paths = problemFiles(runner, id);
+    const paths = problemFiles(runner, id, folderIds.has(id) ? true : undefined);
     if (!paths) continue;
-    owners.set(paths.source, id);
+    if (paths.folder) {
+      folders.set(id, paths);
+      for (const file of fileSet) if (isProblemSource(paths, file)) owners.set(file, id);
+    } else owners.set(paths.source, id);
     owners.set(paths.test, id);
   }
-  return { files: new Set(files), owners };
+  return { files: fileSet, owners, folders };
 }
 
 /** 相対 import が解決できない場合は、依存なしの空配列と区別する。 */
@@ -121,6 +130,58 @@ export function submittedProblemDependencies(bundle: TaskBundle, path: string, c
       Object.keys(bundle.files),
       (bundle.manifest.problems ?? []).map((problem) => problem.id),
       bundle.manifest.runner,
+      new Set(bundle.manifest.problems?.filter(({ folder }) => folder).map(({ id }) => id)),
+    ),
+    distributedCode: bundle.files,
+  });
+}
+
+function folderDependencies(
+  id: string,
+  files: NonNullable<SavedProblemResult["files"]>,
+  revision: ProblemPaths,
+  comparisons: readonly ProblemPaths[] = [],
+): string[] | null {
+  const paths = revision.folders?.get(id);
+  if (!paths || comparisons.some((other) => !other.folders?.has(id))) return null;
+  const withSubmittedFiles = (original: ProblemPaths): ProblemPaths => ({
+    ...original,
+    files: new Set([
+      ...[...original.files].filter((file) => !isProblemSource(paths, file)),
+      ...files.map(({ path }) => path),
+    ]),
+    owners: new Map([...original.owners, ...files.map(({ path }) => [path, id] as const)]),
+  });
+  const current = withSubmittedFiles(revision);
+  const previous = comparisons.map(withSubmittedFiles);
+  const dependencies = new Set<string>();
+  for (const { path, content } of [
+    ...files,
+    { path: paths.test, content: revision.distributedCode?.[paths.test] ?? "" },
+  ]) {
+    if (!isDistributedScript(path)) continue;
+    const text = new TextDecoder().decode(Uint8Array.from(atob(content), (ch) => ch.charCodeAt(0)));
+    const imports = readRelativeImports(text);
+    if (imports.unresolvedDynamicImport) return null;
+    const direct = directProblemDependencies(path, imports.specifiers, current, previous);
+    if (direct === null) return null;
+    for (const dependency of direct) dependencies.add(dependency);
+  }
+  return [...dependencies].sort();
+}
+
+export function submittedFolderDependencies(
+  bundle: TaskBundle,
+  id: string,
+  files: NonNullable<SavedProblemResult["files"]>,
+) {
+  const problems = bundle.manifest.problems ?? [];
+  return folderDependencies(id, files, {
+    ...problemPaths(
+      Object.keys(bundle.files),
+      problems.map(({ id }) => id),
+      bundle.manifest.runner,
+      new Set(problems.filter(({ folder }) => folder).map(({ id }) => id)),
     ),
     distributedCode: bundle.files,
   });
@@ -134,6 +195,23 @@ export function readProblemDependencies(raw: string | null): string[] | null {
       return parsed;
   } catch {
     // 古い出来事と同様、保存済みのコードで照合できる場合だけ使う。
+  }
+  return null;
+}
+
+export function readFolderFiles(raw: string | null): SavedProblemResult["files"] {
+  if (raw === null) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (
+      Array.isArray(parsed) &&
+      parsed.every(
+        (file) => file && typeof file.path === "string" && typeof file.content === "string",
+      )
+    )
+      return parsed;
+  } catch {
+    // 壊れた記録は依存を確定できない。
   }
   return null;
 }
@@ -172,6 +250,17 @@ export function countableProblemResults<T extends SavedProblemResult>(
       let dependencies =
         result.historicalDependencies ??
         (result.contentHash === currentHash ? result.currentDependencies : null);
+      if (dependencies == null && submittedRevision.folders?.has(result.problemId)) {
+        if (!result.files) {
+          if (result.files === undefined) onCodeNeeded?.(result);
+          return false;
+        }
+        dependencies = folderDependencies(result.problemId, result.files, current, [
+          original,
+          submittedRevision,
+        ]);
+        if (dependencies === null) return false;
+      }
       if (dependencies == null) {
         if (result.path == null) return false;
         let specifiers = result.importSpecifiers;
@@ -289,6 +378,7 @@ export async function loadProblemRevisionHashes(
     definition: string | null;
     bundle: string | null;
     runner: unknown;
+    folder_ids: string;
     paths: string;
     scripts: string;
   }>(sql`
@@ -313,6 +403,9 @@ export async function loadProblemRevisionHashes(
       case when usable then null else definition end definition,
       case when usable then null else bundle end bundle,
       json_extract(case when json_valid(bundle) then bundle end, '$.manifest.runner') runner,
+      (select json_group_array(json_extract(p.value, '$.id'))
+       from json_each(case when json_valid(bundle) then bundle end, '$.manifest.problems') p
+       where json_extract(p.value, '$.folder') = 1) folder_ids,
       (select json_group_array(f.key)
        from json_each(case when json_valid(bundle) then bundle end, '$.files') f) paths,
       (select json_group_object(f.key, f.value)
@@ -337,7 +430,12 @@ export async function loadProblemRevisionHashes(
     cache.get(row.task_id)?.set(row.content_hash, {
       hashes,
       distributedCode: JSON.parse(row.scripts) as Record<string, string>,
-      ...problemPaths(JSON.parse(row.paths) as string[], Object.keys(hashes), runner),
+      ...problemPaths(
+        JSON.parse(row.paths) as string[],
+        Object.keys(hashes),
+        runner,
+        new Set(JSON.parse(row.folder_ids) as string[]),
+      ),
     });
     if (!parsed) {
       const stored = row.problem_hashes;

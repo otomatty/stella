@@ -12,9 +12,11 @@ import { ApiError } from "./authz.js";
 import {
   loadProblemRevisionHashes,
   countableProblemResults,
+  readFolderFiles,
   readProblemDependencies,
   submittedProblemImportSpecifiers,
   type ProblemRevisionHashes,
+  type SavedProblemResult,
 } from "./task-problem-hashes.js";
 import type { ProblemResultSource } from "@stella/shared/tasks/problem-steps";
 import { legacyTaskPassAt } from "./task-pass-source.js";
@@ -60,6 +62,7 @@ interface ProblemRow {
   firstPassedAt: number;
   path?: string;
   importSpecifiers?: readonly string[] | null;
+  files?: SavedProblemResult["files"];
   resultRowId: number | null;
   codeBytes: number | null;
   resultUpdatedAt: number | null;
@@ -102,13 +105,16 @@ function problemSummary(
 
 // 1 問の受付上限を守り、ページ内のコードは本文を溜めずに小分けに読む。
 const MAX_PROBLEM_CODE_BYTES = 64 * 1024;
+const MAX_PROBLEM_FOLDER_JSON_BYTES = 512 * 1024;
 const CODE_BATCH_BYTES = 1024 * 1024;
 const CODE_BATCH_ROWS = 200;
-const storedCodeBytes = sql`length(cast(r.code as blob))`;
+const storedCodeBytes = sql`length(cast(coalesce(r.files,r.code) as blob))`;
 
 function problemCodeBytes(needed: SQL) {
   return sql`case when ${needed} then
-    case when ${storedCodeBytes} <= ${MAX_PROBLEM_CODE_BYTES} then ${storedCodeBytes} end
+    case when ${storedCodeBytes} <=
+      case when r.files is null then ${MAX_PROBLEM_CODE_BYTES} else ${MAX_PROBLEM_FOLDER_JSON_BYTES} end
+      then ${storedCodeBytes} end
   end`;
 }
 
@@ -139,8 +145,13 @@ async function loadProblemImports(db: Db, rows: Iterable<ScopedProblemRow>) {
       row.problemId,
     ]);
     // 行の更新や rowid の再利用があったら、最初に読み取った結果と混ぜない。
-    for (const row of await db.all<{ resultRowId: number; path: string; code: string }>(sql`
-      select r.rowid resultRowId,r.path,r.code
+    for (const row of await db.all<{
+      resultRowId: number;
+      path: string;
+      code: string;
+      files: string | null;
+    }>(sql`
+      select r.rowid resultRowId,r.path,r.code,r.files
       from json_each(${JSON.stringify(keys)}) k
       join task_problem_results r on r.rowid=json_extract(k.value,'$[0]')
         and r.content_hash=json_extract(k.value,'$[1]')
@@ -154,6 +165,7 @@ async function loadProblemImports(db: Db, rows: Iterable<ScopedProblemRow>) {
       const target = batch.get(row.resultRowId);
       if (!target) continue;
       target.path = row.path;
+      target.files = readFolderFiles(row.files);
       target.importSpecifiers = submittedProblemImportSpecifiers(row.path, row.code);
     }
     batch.clear();

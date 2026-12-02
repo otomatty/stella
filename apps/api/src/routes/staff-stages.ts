@@ -203,8 +203,8 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
       throw new ApiError("課題の定義が不正です", 500);
     }
     const bundle = parsePublicTaskBundle(JSON.parse(row.task.bundle));
-    const problems = bundle.manifest.problems?.flatMap(({ id, title }, index) => {
-      const paths = problemFiles(bundle.manifest.runner, id);
+    const problems = bundle.manifest.problems?.flatMap(({ id, title, folder }, index) => {
+      const paths = problemFiles(bundle.manifest.runner, id, folder);
       if (!paths) return [];
       const code = decodeBase64(bundle.files[paths.source]);
       const statement = code === null ? undefined : problemStatementFromSource(code, paths?.source);
@@ -213,7 +213,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
           id,
           title,
           label: problemStepLabel(title, index),
-          source: paths.source,
+          source: paths.folder ? `${paths.source}/` : paths.source,
           statement: statement ? [statement.heading, ...statement.details].join("\n") : null,
         },
       ];

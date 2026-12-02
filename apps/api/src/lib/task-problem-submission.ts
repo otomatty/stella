@@ -1,6 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
-import type { TaskProblem } from "@stella/shared/tasks/problems";
+import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import { isRunnerId, type RunnerId } from "@stella/shared/tasks/runners";
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
 import { verifyTaskSubmission, type TaskSubmissionInput } from "@stella/shared/tasks/submission";
@@ -28,6 +28,7 @@ import {
   type ProblemHashCache,
   countableProblemResults,
   submittedProblemDependencies,
+  submittedFolderDependencies,
   type SavedProblemResult,
   type ProblemRevisionHashes,
 } from "./task-problem-hashes.js";
@@ -101,7 +102,8 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
     if (!id || !title || seen.has(id)) continue;
     seen.add(id);
     const after = "after" in item && typeof item.after === "string" ? item.after : "";
-    problems.push({ id, title, ...(after ? { after } : {}) });
+    const folder = "folder" in item && item.folder === true ? true : undefined;
+    problems.push({ id, title, ...(folder ? { folder } : {}), ...(after ? { after } : {}) });
   }
   return {
     problems: problems.length > 0 ? problems : null,
@@ -437,10 +439,26 @@ export async function submitTaskProblem(
     throw new ApiError(e instanceof Error ? e.message : "提出が不正です", 400);
   }
   if (!verified.check.matched) throw new ApiError(verified.check.reasons.join("\n"), 400);
+  const problem = bundle.manifest.problems?.find(({ id }) => id === problemId);
+  const paths = problem && problemFiles(bundle.manifest.runner, problemId, problem.folder);
+  if (!paths) throw new ApiError("問題の ID が一覧にありません", 400);
   const [file] = verified.files;
-  if (!file) throw new ApiError("提出するファイルが不足しています", 400);
-  const code = new TextDecoder().decode(file.data);
-  const problemDependencies = submittedProblemDependencies(bundle, file.path, code);
+  if (!file && !paths.folder) throw new ApiError("提出するファイルが不足しています", 400);
+  const code = paths.folder ? "" : new TextDecoder().decode(file?.data);
+  const files = paths.folder
+    ? input.files
+        .map(({ path, content }) => ({ path, content }))
+        .sort((a, b) => a.path.localeCompare(b.path))
+    : null;
+  const problemDependencies = files
+    ? submittedFolderDependencies(bundle, problemId, files)
+    : submittedProblemDependencies(bundle, paths.source, code);
+  const snapshot = {
+    path: paths.source,
+    code,
+    files,
+    sha256: files ? await sha256Hex(JSON.stringify(files)) : (file?.sha256 ?? ""),
+  };
   const now = new Date();
   const metadata = await problemCompletionMetadata(db, caller.id, task, now, input.support);
 
@@ -455,6 +473,7 @@ export async function submitTaskProblem(
           contentHash: taskProblemResults.contentHash,
           path: taskProblemResults.path,
           code: taskProblemResults.code,
+          files: taskProblemResults.files,
         })
         .from(taskProblemResults)
         .where(
@@ -545,8 +564,7 @@ export async function submitTaskProblem(
           problemId,
           source: "tests" as const,
           contentHash: input.contentHash,
-          path: file.path,
-          code,
+          ...snapshot,
         },
       ];
       if (
@@ -575,10 +593,8 @@ export async function submitTaskProblem(
             taskId: task.id,
             problemId,
             contentHash: input.contentHash,
-            path: file.path,
-            code,
+            ...snapshot,
             problemDependencies,
-            sha256: file.sha256,
             attempts: 1,
             firstPassedAt: now,
             updatedAt: now,
@@ -591,10 +607,8 @@ export async function submitTaskProblem(
             ],
             set: {
               contentHash: input.contentHash,
-              path: file.path,
-              code,
+              ...snapshot,
               problemDependencies,
-              sha256: file.sha256,
               updatedAt: now,
               source: "tests",
               manualReason: null,

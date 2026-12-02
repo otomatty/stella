@@ -41,7 +41,7 @@ import {
   type RunStepResult,
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
-import { problemFiles } from "@stella/shared/tasks/problems";
+import { type ProblemPaths, problemFiles } from "@stella/shared/tasks/problems";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   asCliPath,
@@ -95,7 +95,7 @@ export interface StepContext {
    * 指定した 1 問。ID は manifest の一覧と照合したものだけ。
    * 無い実行は課題全体 (content:check を含む)。
    */
-  problem?: { id: string; source: string; test: string };
+  problem?: { id: string } & ProblemPaths;
   /** 道具の版を書き込む (環境診断が使う)。 */
   toolVersions: Partial<Record<EnvironmentTool, string>>;
   /** CI と公開の課題で、受講者が入力した実行・公開先の URL (拡張の入力欄から)。 */
@@ -400,7 +400,7 @@ function tooManySubmitFiles(ctx: StepContext): StepOutcome | null {
 
 /** 問題の指定があるときは、その問題のソースだけを lint・整形する。 */
 function lintTargets(ctx: StepContext): readonly string[] {
-  return ctx.problem ? [ctx.problem.source] : ctx.submitFiles;
+  return ctx.problem && !ctx.problem.folder ? [ctx.problem.source] : ctx.submitFiles;
 }
 
 export const lintStep: StepDefinition = {
@@ -645,8 +645,11 @@ async function writeProblemTsconfig(ctx: StepContext): Promise<string | null> {
       {
         extends: up("tsconfig.json"),
         // extends は親の include を残す。files と足されて別の問題まで検査されるので、空で上書きする。
-        include: [],
-        files: [up(ctx.problem.source), up(ctx.problem.test)],
+        include: ctx.problem.folder ? [up(`${ctx.problem.source}/**/*`)] : [],
+        ...(ctx.problem.folder ? { exclude: [] } : {}),
+        files: ctx.problem.folder
+          ? [up(ctx.problem.test)]
+          : [up(ctx.problem.source), up(ctx.problem.test)],
       },
       null,
       2,
@@ -687,7 +690,23 @@ export const vitestStep: StepDefinition = {
     if (isOutcome(bin)) return bin;
     const output = await tmpFile(ctx.root, "vitest.json");
     const args = [bin.file, "run"];
-    if (ctx.problem) args.push(asCliPath(ctx.problem.test));
+    if (ctx.problem) {
+      args.push(asCliPath(ctx.problem.test));
+      if (ctx.problem.folder) {
+        args.push(asCliPath(`${ctx.problem.source}/`));
+        // Vitest の位置引数は部分一致なので、入れ子の別問題を除外する。
+        args.push(
+          "--exclude",
+          `src/!(${ctx.problem.id})/**`,
+          "--exclude",
+          `tests/!(${ctx.problem.test.slice("tests/".length)})`,
+          "--exclude",
+          "tests/*/**",
+          "--exclude",
+          "!(src|tests)/**",
+        );
+      }
+    }
     args.push("--reporter=json", `--outputFile=${output}`);
     const out = await ctx.exec({
       file: ctx.node as string,
@@ -805,7 +824,7 @@ export const staticStep: StepDefinition = {
     if (ctx.manifest.runner === "static-preview") {
       const problems = ctx.problem ? [ctx.problem] : (ctx.manifest.problems ?? []);
       for (const problem of problems) {
-        const files = problemFiles(ctx.manifest.runner, problem.id);
+        const files = problemFiles(ctx.manifest.runner, problem.id, problem.folder);
         if (!files) throw new Error(`問題のファイル名が不正です: ${problem.id}`);
         const content = await readFileInRoot(ctx.root, files.test, LIMITS.protectedFileBytes);
         checks.push(...readProblemStaticChecks(content.toString("utf8"), files));

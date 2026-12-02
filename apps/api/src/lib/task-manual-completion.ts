@@ -152,6 +152,7 @@ export async function readManualCompletion(
             manualAt: taskProblemResults.manualAt,
             path: taskProblemResults.path,
             code: taskProblemResults.code,
+            files: taskProblemResults.files,
             manualByName: profiles.displayName,
           })
           .from(taskProblemResults)
@@ -236,7 +237,11 @@ export function planManualCompletion(
     const bundle = parsePublicTaskBundle(JSON.parse(entry.task.bundle));
     const paths = new Map(
       selected.map((pid) => {
-        const paths = problemFiles(bundle.manifest.runner, pid);
+        const paths = problemFiles(
+          bundle.manifest.runner,
+          pid,
+          problems?.find(({ id }) => id === pid)?.folder,
+        );
         if (!paths) throw new ApiError("問題のソースのパスを決められません", 400);
         return [pid, paths.source];
       }),
@@ -453,6 +458,7 @@ export async function writeManualCompletion(
                     set: {
                       path: sql`excluded.path`,
                       code: sql`excluded.code`,
+                      files: null,
                       sha256: sql`excluded.sha256`,
                       problemDependencies: null,
                       contentHash: sql`excluded.content_hash`,

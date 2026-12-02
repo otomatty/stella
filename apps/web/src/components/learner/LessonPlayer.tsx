@@ -720,7 +720,9 @@ export const LessonPlayer = ({
                             <>
                               {problemSource ? (
                                 <p className="text-xs text-ink-2">
-                                  書くファイル{" "}
+                                  {problemSource.endsWith("/")
+                                    ? "作業するフォルダー"
+                                    : "書くファイル"}{" "}
                                   <code className="rounded bg-sunken px-2 py-1 text-foreground wrap-anywhere">
                                     {problemSource}
                                   </code>

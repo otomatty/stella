@@ -32,6 +32,7 @@ export function requiredExtensionVersionForFiles(
   paths: readonly string[],
 ): string | null {
   if (!manifest.problems?.length) return null;
+  if (manifest.problems.some((problem) => problem.folder)) return "0.18.0";
   return (
     EXTENSION_REQUIREMENTS.problemRunners[manifest.runner] ??
     (paths.includes("README.md") ? null : "0.12.0")
@@ -51,7 +52,7 @@ export function requiredExtensionVersion(
   const filesVersion = paths
     ? requiredExtensionVersionForFiles(manifest, paths)
     : manifest.problems?.length
-      ? EXTENSION_REQUIREMENTS.problemRunners[manifest.runner]
+      ? requiredExtensionVersionForFiles(manifest, ["README.md"])
       : undefined;
   return filesVersion && (required === null || extensionSatisfies(filesVersion, required))
     ? filesVersion

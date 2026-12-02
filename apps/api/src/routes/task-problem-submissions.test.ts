@@ -289,6 +289,61 @@ describe("問題の提出", () => {
     }>(response);
   }
 
+  it("フォルダー問題の提出を保存し、本人はファイルごとに読み返せる", async () => {
+    const [first, second] = PROBLEMS;
+    const problems = [{ ...first, folder: true as const }, second];
+    const built = await problemBundle(CURRENT, problems);
+    const definition = JSON.stringify(built.definition);
+    const bundle = JSON.stringify(built.bundle);
+    await db.batch([
+      db.update(tasks).set({ definition, bundle }).where(eq(tasks.id, TASK_ID)),
+      db.update(taskRevisions).set({ definition, bundle }).where(eq(taskRevisions.taskId, TASK_ID)),
+    ]);
+    const input = await problemInput(CURRENT, problems, first.id, undefined, built);
+    const sources = [
+      { path: `src/${first.id}/main.ts`, text: 'export { value } from "./nested/value";' },
+      { path: `src/${first.id}/nested/value.ts`, text: "export const value = 1;" },
+    ];
+    input.files = sources.map(({ path, text }) => ({
+      path,
+      content: Buffer.from(text).toString("base64"),
+    }));
+    input.localResult.files = await Promise.all(
+      sources.map(async ({ path, text }) => {
+        const bytes = new TextEncoder().encode(text);
+        return { path, bytes: bytes.length, sha256: await hashBytes(bytes) };
+      }),
+    );
+
+    const outside = structuredClone(input);
+    outside.files[0].path = second.id + ".ts";
+    expect((await post(outside)).status).toBe(400);
+    outside.files[0].path = `src/${second.id}.ts`;
+    expect((await post(outside)).status).toBe(400);
+    outside.mode = "consult";
+    expect((await post(outside)).status).toBe(400);
+    const oversized = structuredClone(input);
+    oversized.files[0].content = Buffer.alloc(64 * 1024 + 1).toString("base64");
+    expect((await post(oversized)).status).toBe(400);
+    expect(await db.select().from(taskProblemResults)).toEqual([]);
+
+    const response = await post(input);
+    expect(response.status, await response.clone().text()).toBe(201);
+    expect(await db.select().from(taskProblemResults)).toMatchObject([
+      { problemId: first.id, path: `src/${first.id}`, code: "", files: input.files },
+    ]);
+    const url = `/api/tasks/problem-results?${new URLSearchParams({ taskId: TASK_ID, problemId: first.id })}`;
+    expect(await (await request(app(), env, url, { token })).json()).toMatchObject({
+      files: sources,
+    });
+    const empty = structuredClone(input);
+    empty.files = [];
+    empty.localResult.files = [];
+    const resubmitted = await post(empty);
+    expect(resubmitted.status, await resubmitted.clone().text()).toBe(201);
+    expect(await (await request(app(), env, url, { token })).json()).toMatchObject({ files: [] });
+  });
+
   it("問題つきの課題は全問を提出しても振り返りを共有しない", async () => {
     for (const problemId of ["q01-add", "q02-sub"]) {
       const input = await problemInput(CURRENT, PROBLEMS, problemId);
@@ -3147,7 +3202,7 @@ describe("問題の提出", () => {
 
 async function problemBundle(
   contentHash: string,
-  problems: { id: string; title: string }[],
+  problems: { id: string; title: string; folder?: true }[],
   gated = false,
   changedTest?: string,
   taskId = TASK_ID,
@@ -3175,7 +3230,8 @@ async function problemBundle(
   const protectedFiles = [];
   for (const problem of problems) {
     const test = `test("${problem.id}", () => {${problem.id === changedTest ? " expect(true).toBe(true); " : ""}});\n`;
-    files[`src/${problem.id}.ts`] = Buffer.from("export const value = 0;\n").toString("base64");
+    if (!problem.folder)
+      files[`src/${problem.id}.ts`] = Buffer.from("export const value = 0;\n").toString("base64");
     const bytes = encoder.encode(test);
     files[`tests/${problem.id}.test.ts`] = Buffer.from(test).toString("base64");
     protectedFiles.push({

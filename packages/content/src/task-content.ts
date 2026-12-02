@@ -23,7 +23,12 @@ import {
 import { parseTaskHints } from "../../shared/src/tasks/help.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import { variantKindProblem } from "../../shared/src/tasks/variants.js";
-import { problemFiles, readProblems } from "../../shared/src/tasks/problems.js";
+import {
+  isProblemSource,
+  type ProblemPaths,
+  problemFiles,
+  readProblems,
+} from "../../shared/src/tasks/problems.js";
 import { matchesPattern } from "../../shared/src/tasks/submission.js";
 import {
   publicReferences,
@@ -328,19 +333,27 @@ function readVariants(ctx: UnitContext, parent: TaskSeed): TaskSeed[] {
 }
 
 /**
- * 問題つきの課題は、問題ごとに starter・テスト・解答例の 1 ファイルがあること。
+ * 問題ごとに配布するテストが必要。ファイル単位の問題には starter と解答例も必要。
  * `starter/src/` と `private/solution/src/` に一覧外のファイルは置けない。
  * `src/shared/` の下だけは共通ファイルとして許し、protected に入っていることを求める。
  */
 export function assertProblemFiles(taskDir: string, definition: TaskDefinition): void {
   const problems = definition.problems;
   if (!problems) return;
-  const sources = new Set<string>();
+  const sources: ProblemPaths[] = [];
   for (const problem of problems) {
-    const files = problemFiles(definition.runner, problem.id);
+    const files = problemFiles(definition.runner, problem.id, problem.folder);
     if (!files) throw new Error(`problems はこの runner では使えません: ${definition.id}`);
-    sources.add(files.source);
-    for (const rel of [`starter/${files.source}`, files.test, `private/solution/${files.source}`]) {
+    sources.push(files);
+    if (files.folder && !matchesPattern(files.test, definition.protected)) {
+      throw new Error(
+        `問題のテストは protected に入れてください: ${files.test} (${definition.id})`,
+      );
+    }
+    const required = files.folder
+      ? [files.test]
+      : [`starter/${files.source}`, files.test, `private/solution/${files.source}`];
+    for (const rel of required) {
       const file = join(taskDir, ...rel.split("/"));
       let info: ReturnType<typeof lstatSync> | undefined;
       try {
@@ -366,13 +379,24 @@ export function assertProblemFiles(taskDir: string, definition: TaskDefinition):
 function assertListedSources(
   taskDir: string,
   definition: TaskDefinition,
-  sources: Set<string>,
+  sources: ProblemPaths[],
   folder: string,
 ): void {
   const srcDir = join(taskDir, folder, "src");
   if (!existsSync(srcDir)) return;
   for (const key of Object.keys(collectFiles(srcDir, "src"))) {
-    if (sources.has(key)) continue;
+    const source = sources.find((paths) => isProblemSource(paths, key));
+    if (source) {
+      if (
+        source.folder &&
+        (!matchesPattern(key, definition.submit.files) || matchesPattern(key, definition.protected))
+      ) {
+        throw new Error(
+          `問題のフォルダー内のファイルは提出対象にしてください: ${key} (${definition.id})`,
+        );
+      }
+      continue;
+    }
     if (key.startsWith("src/shared/")) {
       if (!matchesPattern(key, definition.protected)) {
         throw new Error(`共通ファイルは protected に入れてください: ${key} (${definition.id})`);

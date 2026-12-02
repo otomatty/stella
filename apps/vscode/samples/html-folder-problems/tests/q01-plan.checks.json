@@ -1,0 +1,5 @@
+[
+  { "type": "file-absent", "path": "src/q01-plan/memo.txt" },
+  { "type": "file-contains", "path": "src/q01-plan/plan.txt", "text": "HTML を学びます。" },
+  { "type": "element-text", "path": "src/q01-plan/index.html", "tag": "h1", "text": "今日の予定" }
+]

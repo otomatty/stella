@@ -14,8 +14,14 @@
 | --- | --- | --- |
 | `node-problems/` | `node-test` | 問1は `left + right`、問2は `value * 2` を返す |
 | `html-problems/` | `static-preview` | 問1の body に `<h1>はじめてのページ</h1>`、問2の body に `<p>HTML を学びます。</p>` を入れる |
+| `html-folder-problems/` | `static-preview` | `src/q01-plan/memo.txt` を `plan.txt` に変え、`index.html` に `<h1>今日の予定</h1>` を書く |
+| `ts-folder-problems/` | `ts-test` | `src/q01-week/week.ts` で 7 日後を返し、同じフォルダーの `other-week.test.ts` に `expect(nextWeek(15)).toBe(22)` を使うテストを書く |
 
 問題のファイルを開き、「確認して提出」でその問題を確認できます。
+
+フォルダー問題は `problems[i].folder: true` で宣言します。提出範囲は `src/<id>/` で、雛形が空のときも配布時にフォルダーが作られます。
+配布するテストは `tests/<id>.test.ts` または `tests/<id>.test.js` に置きます。HTML の確認は `tests/<id>.checks.json` を使います。
+受講者が書くテストを実行するには、`vitest.config.js` の `include` に問題フォルダーのテストを加えます。共有コードは `src/shared/` に置き、`protected` に含めます。
 
 ## runner ごとのテンプレートから作った見本
 
