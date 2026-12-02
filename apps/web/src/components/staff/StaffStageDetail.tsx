@@ -6,6 +6,7 @@ import type { StaffStageTasksResponse } from "@stella/shared/tasks/staff-stage";
 import { FilterBar, FilterField } from "@/components/common/FilterBar";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
+import { StageIconBadge } from "@/components/common/StageIcon";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Badge } from "@/components/ui/badge";
@@ -139,7 +140,12 @@ export function StaffStageDetail({ stageId }: { stageId: string }) {
                 ) : null}
               </>
             }
-            title={stage.title}
+            title={
+              <span className="flex items-center gap-3">
+                <StageIconBadge stage={{ id: stageId }} />
+                <span className="min-w-0">{stage.title}</span>
+              </span>
+            }
             sub={<p className="break-all font-mono text-xs text-ink-3">{stage.slug}</p>}
             meta={
               <p className="text-[13px] text-ink-2">

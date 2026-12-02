@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "html-css-basics/u99-coming-soon@1",
-  "contentHash": "40a27853bc6dda0352a1136ae906765eb1d6bfdf42fb708efd29b8e9a03a3fa9",
+  "contentHash": "a38ddc0e0b88a5f607d041cb5252381c0175cf347f31c319f3c39f1561a7733d",
   "environmentRef": "static-web-02@1",
   "uses": [
     {

@@ -19,7 +19,8 @@ function StageDetailPage() {
   const s = useAppShell();
   const { stageId } = Route.useParams();
   const target = s.stages.find((c) => c.id === stageId);
-  // 受講登録のない詳細 URL の既存の案内。交換で解放済みなら、開始前の概要を表示する。
+  // 受講登録のない詳細 URL の既存の案内。始められるステージなら、開始前の画面を表示する
+  // (ステージ一覧のカードは、まだ始めていないステージもここを開く)。
   const unavailable =
     s.stages.length === 0 ? (
       <EmptyStagesNotice setPage={s.setPage} />

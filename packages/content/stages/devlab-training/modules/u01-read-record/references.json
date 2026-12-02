@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u01-read-record@5",
-  "contentHash": "ae7d5250e2777454dc92b819f6efa14b61dba0c35532bd962cb9ded0484ae442",
+  "contentHash": "cb9e345d964effc668a2210eff5e02261d70a14e98141c3580ccee20815cde43",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

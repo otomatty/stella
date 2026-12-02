@@ -10,16 +10,13 @@ import { Link } from "@tanstack/react-router";
 import { SkillTree, type SkillTreeHandle } from "@/components/learner/tree/SkillTree";
 import { routeAccentOf } from "@/components/learner/tree/route-accents";
 import { Badge } from "@/components/ui/badge";
+import { useStageIconRefresh } from "@/components/common/StageIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ChevronDown, ChevronUp } from "@/lib/icons";
-import {
-  getStaffSkillMap,
-  getStaffSkillMapIcons,
-  type StaffSkillMapStageNode,
-} from "@/lib/skill-map-api";
+import { getStaffSkillMap, type StaffSkillMapStageNode } from "@/lib/skill-map-api";
 import { hasTasksOnly, runnerLabelOf, sumStageContent } from "@/lib/stage-content";
 import { cn } from "@/lib/utils";
 
@@ -170,6 +167,9 @@ export function StageManagementPage({
   const showSkeleton = backendEnabled && loading && stages === null;
   const showError = backendEnabled && error !== null && stages === null;
 
+  // 盤面に載るステージのアイコンを、シェルのアイコン取得に知らせる。
+  useStageIconRefresh(plan.board);
+
   return (
     <div className="relative h-[calc(100dvh-var(--shell-header-height))] overflow-hidden">
       <div className="absolute inset-0">
@@ -210,7 +210,6 @@ export function StageManagementPage({
             onStartStage={noop}
             onOpenStage={noop}
             celebrate={false}
-            loadIcons={getStaffSkillMapIcons}
             starTag={staffStarTag}
             renderDetail={(node) => {
               const stage = byId.get(node.id);
