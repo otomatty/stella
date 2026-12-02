@@ -2,8 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { shuffleLearnerQuizQuestions } from "@stella/shared/quiz/shuffle";
 import type { SrsAnswerResult, SrsMaterialLink, SrsTodaySummary } from "@stella/shared/srs/types";
-import { buildReviewQueue, queueRetry, type ReviewMode } from "@/lib/srs-review-queue";
-import { quizOptionOutcome } from "@/lib/quiz-option-outcome";
+import { buildReviewQueue, queueRetry } from "@/lib/srs-review-queue";
 import { submitSrsAnswer } from "@/lib/srs-api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { InlineMarkdown } from "./InlineMarkdown";
 import { LessonMarkdown } from "./MarkdownSlides";
+import { QuizChoices, toggleChoice } from "./QuizChoices";
 
 export function ReviewMaterialLinks({
   materials,
@@ -43,7 +43,6 @@ export function ReviewMaterialLinks({
 
 interface ReviewQuestionRunnerProps {
   questions: SrsTodaySummary["questions"];
-  mode: ReviewMode;
   resultTitle: string;
   resultActions: ReactNode;
   onAnswered: () => void;
@@ -54,7 +53,6 @@ interface ReviewQuestionRunnerProps {
 
 export function ReviewQuestionRunner({
   questions,
-  mode,
   resultTitle,
   resultActions,
   onAnswered,
@@ -63,7 +61,7 @@ export function ReviewQuestionRunner({
   onSlotEnded,
 }: ReviewQuestionRunnerProps) {
   const [queue, setQueue] = useState(() =>
-    buildReviewQueue(shuffleLearnerQuizQuestions(questions), mode),
+    buildReviewQueue(shuffleLearnerQuizQuestions(questions)),
   );
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
@@ -77,12 +75,9 @@ export function ReviewQuestionRunner({
   const entry = queue[index];
   const question = entry?.question;
 
-  function toggle(optionId: string, multiple: boolean) {
-    if (feedback || pending.current) return;
-    setSelected((prev) => {
-      if (!multiple) return [optionId];
-      return prev.includes(optionId) ? prev.filter((id) => id !== optionId) : [...prev, optionId];
-    });
+  function toggle(optionId: string) {
+    if (!question || feedback || pending.current) return;
+    setSelected((prev) => toggleChoice(prev, optionId, question.kind === "multiple"));
   }
 
   async function submit() {
@@ -162,53 +157,13 @@ export function ReviewQuestionRunner({
       </CardHeader>
       <CardContent>
         <Progress value={Math.round((index / queue.length) * 100)} className="mb-4" tone="brand" />
-        {question.kind === "multiple" ? (
-          <p className="text-xs text-muted-foreground mb-2">当てはまるものをすべて選択</p>
-        ) : null}
-        <fieldset className="flex flex-col gap-2 border-0 p-0 m-0" aria-label="選択肢">
-          {question.options.map((o) => {
-            const isSelected = selected.includes(o.id);
-            const outcome = feedback
-              ? quizOptionOutcome(isSelected, feedback.correct_option_ids.includes(o.id))
-              : undefined;
-            return (
-              <button
-                key={o.id}
-                data-testid="review-option"
-                data-outcome={outcome}
-                type="button"
-                disabled={feedback != null || submitting}
-                onClick={() => toggle(o.id, question.kind === "multiple")}
-                aria-pressed={isSelected}
-                className={cn(
-                  "flex gap-3 text-left text-sm rounded-md border border-border px-3 py-2 transition-colors",
-                  !feedback && isSelected && "border-primary bg-primary/10",
-                  outcome === "hit" && "border-success bg-success/10",
-                  outcome === "missed" && "border-dashed border-success",
-                  outcome === "wrong" && "border-destructive bg-destructive/10",
-                )}
-              >
-                <span className="flex-1">
-                  <InlineMarkdown>{o.label}</InlineMarkdown>
-                </span>
-                {outcome && outcome !== "none" ? (
-                  <span
-                    className={cn(
-                      "shrink-0 self-center text-[11px]",
-                      outcome === "missed" ? "text-success font-semibold" : "text-muted-foreground",
-                    )}
-                  >
-                    {outcome === "missed"
-                      ? question.kind === "multiple"
-                        ? "選び忘れ"
-                        : "正解"
-                      : "あなたの回答"}
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
-        </fieldset>
+        <QuizChoices
+          question={question}
+          selected={selected}
+          correctOptionIds={feedback?.correct_option_ids ?? null}
+          disabled={submitting}
+          onToggle={toggle}
+        />
 
         {feedback ? (
           <div data-testid="review-feedback" className="mt-4">
