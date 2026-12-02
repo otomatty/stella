@@ -39,12 +39,9 @@ export function getSrsTraining(signal: AbortSignal): Promise<SrsTrainingSummary>
   return apiFetch("/api/srs/training", { signal });
 }
 
-export function getSrsTrainingQuestions(
-  quizLessonId: string,
-  signal: AbortSignal,
-): Promise<SrsTrainingQuestions> {
-  const params = new URLSearchParams({ quiz_lesson_id: quizLessonId });
-  return apiFetch(`/api/srs/training/questions?${params}`, { signal });
+/** 今日の特訓の出題 (今日の残り)。 */
+export function getSrsTrainingToday(signal: AbortSignal): Promise<SrsTrainingQuestions> {
+  return apiFetch("/api/srs/training/questions", { signal });
 }
 
 export function getSrsTrainingCount(signal: AbortSignal): Promise<SrsTrainingCount> {

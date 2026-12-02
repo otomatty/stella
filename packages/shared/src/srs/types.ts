@@ -73,15 +73,6 @@ export interface SrsAnswerResult {
   counted: boolean;
 }
 
-export interface SrsTrainingItem {
-  question_id: string;
-  prompt: string;
-  lapses: number;
-  last_lapse_at: string | null;
-  streak_days: number;
-  materials: SrsMaterialLink[];
-}
-
 /** 特訓中の問題 1 つ。`GET /api/srs/training` の `items`。 */
 export interface SrsTrainingPlanItem {
   question_id: string;
@@ -99,23 +90,6 @@ export interface SrsTrainingPlanItem {
   reviewed_today: boolean;
   status: TrainingDayStatus;
   materials: SrsMaterialLink[];
-}
-
-/** @deprecated 確認クイズごとのまとまり。古い画面のために残す (#424 の PR3 で削除)。 */
-export interface SrsTrainingGroup {
-  quiz_lesson_id: string;
-  quiz_lesson_title: string;
-  stage_id: string;
-  stage_title: string;
-  materials: SrsMaterialLink[];
-  items: SrsTrainingItem[];
-}
-
-export interface SrsMasteredItem {
-  question_id: string;
-  prompt: string;
-  mastered_at: string;
-  stage_title: string;
 }
 
 export interface SrsTrainingCount {
@@ -138,9 +112,6 @@ export interface SrsTrainingSummary extends SrsTrainingCount {
   tomorrow_total: number;
   /** 今週 (日本時間の月曜始まり) に「できた」になった問題の数。 */
   mastered_this_week: number;
-  /** @deprecated `items` を使う。古い画面のために残す (#424 の PR3 で削除)。 */
-  groups: SrsTrainingGroup[];
-  mastered_recent: SrsMasteredItem[];
 }
 
 export interface SrsTrainingQuestions {

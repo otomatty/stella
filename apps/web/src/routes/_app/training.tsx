@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { TrainingPage } from "@/components/learner/TrainingPage";
+import { TrainingPage } from "@/components/learner/training/TrainingPage";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { RoleGuard } from "@/components/shell/RoleGuard";
 

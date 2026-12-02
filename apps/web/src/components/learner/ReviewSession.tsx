@@ -94,7 +94,6 @@ export function ReviewSession({ enabled, trainingCount, onAnswered }: ReviewSess
       ) : (
         <ReviewQuestionRunner
           questions={session.questions}
-          mode="daily"
           slotEndsAt={session.slot_ends_at}
           onSlotEnded={openCurrentSlot}
           onAnswered={onAnswered}
