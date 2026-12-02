@@ -132,7 +132,7 @@ async function mockTraining(page: Page) {
   });
 }
 
-test("特訓は今日の分を見直して解き、終えたら今日はおしまいになる", async ({ page }) => {
+test("特訓は今日の分を見直して解き、終えたら今日の特訓を達成する", async ({ page }) => {
   await mockTraining(page);
   await signInAs(page, "seed-learner");
   await page.goto("/training");
@@ -175,7 +175,7 @@ test("特訓は今日の分を見直して解き、終えたら今日はおし�
   }
 
   const result = page.getByRole("region", { name: "今日の結果" });
-  await expect(result.getByRole("heading", { name: "今日はおしまい" })).toBeVisible();
+  await expect(result.getByRole("heading", { name: "今日の特訓、達成！" })).toBeVisible();
   await expect(
     page.getByRole("list", { name: "問題ごとの結果" }).getByRole("listitem"),
   ).toHaveCount(2);
@@ -184,6 +184,6 @@ test("特訓は今日の分を見直して解き、終えたら今日はおし�
 
   await page.getByRole("button", { name: "特訓のホームへ" }).click();
   await expect(
-    page.getByRole("region", { name: "今日の特訓" }).getByText("今日はおしまい"),
+    page.getByRole("region", { name: "今日の特訓" }).getByText("今日の特訓、達成！"),
   ).toBeVisible();
 });

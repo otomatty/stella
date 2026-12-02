@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, Home, Moon, Play, RotateCcw, TrendingUp } from "lucide-react";
+import { ArrowRight, CalendarDays, Home, Play, RotateCcw, TrendingUp, Trophy } from "lucide-react";
 import type { SrsTrainingSummary } from "@stella/shared/srs/types";
 import { Button } from "@/components/ui/button";
 import { streakAfter, streakDots, type TrainingAnswerRecord } from "@/lib/training-view";
@@ -23,11 +23,11 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
         aria-label="今日の結果"
         className="flex flex-col items-center gap-4 rounded-2xl border border-border-2 bg-card p-7"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-brand-soft">
-          <Moon aria-hidden="true" className="size-8 text-brand-ink" />
+        <span className="grid size-16 place-items-center rounded-full bg-warning-soft">
+          <Trophy aria-hidden="true" className="size-8 text-recent" />
         </span>
         <h2 className="text-2xl font-bold">
-          {remaining > 0 ? "おつかれさまでした" : "今日はおしまい"}
+          {remaining > 0 ? "おつかれさまでした" : "今日の特訓、達成！"}
         </h2>
         {after ? (
           <p className="flex flex-wrap items-center justify-center gap-4 font-display text-lg font-extrabold">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays, Check, Clock, Moon, Play, TrendingUp } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Clock, Play, TrendingUp, Trophy } from "lucide-react";
 import type { SrsTrainingPlanItem, SrsTrainingSummary } from "@stella/shared/srs/types";
 import { Button } from "@/components/ui/button";
 import { RadialProgress } from "@/components/ui/radial-progress";
@@ -101,8 +101,8 @@ function TodayCard({ summary, starting, onStart }: TrainingHomeProps) {
       ) : (
         <div className="min-w-[200px] flex-1 space-y-2">
           <p className="flex items-center gap-2 text-lg font-semibold">
-            <Moon aria-hidden="true" className="size-6 text-brand" />
-            今日はおしまい
+            <Trophy aria-hidden="true" className="size-6 text-recent" />
+            今日の特訓、達成！
           </p>
           {summary.tomorrow_total > 0 ? (
             <p className="inline-flex items-center gap-1.5 text-ink-2">

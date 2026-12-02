@@ -27,7 +27,7 @@ type View =
 
 /**
  * 特訓 (#424)。ホームで今日の分を確かめ、「見直す → 解く → 結果」を 1 問ずつ進め、
- * 終えたら今日はおしまい。カードを進めるのは 1 日 1 回なので、今日の分を解いたら止める。
+ * 今日の分を終えたら達成。カードを進めるのは 1 日 1 回なので、今日の分を解いたら止める。
  */
 export function TrainingPage({ enabled, onAnswered }: TrainingPageProps) {
   const [summary, setSummary] = useState<Summary>({ status: "loading" });
