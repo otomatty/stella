@@ -15,20 +15,10 @@
   "environment": "static-web-02",
   "submit": {
     "files": [
-      "note.txt"
+      "src/q01-note-file/**"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "condition-1",
-        "criterion": "note.txt に「今日から学習を始めました」が保存されている",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -48,13 +38,15 @@
     "lint": false,
     "format": false
   },
-  "static": {
-    "checks": [
-      {
-        "type": "file-contains",
-        "path": "note.txt",
-        "text": "今日から学習を始めました"
-      }
-    ]
-  }
+  "problems": [
+    {
+      "id": "q01-note-file",
+      "title": "note.txt を作って指定の文を保存する",
+      "folder": true,
+      "after": "00-1-1",
+      "refs": [
+        "00-1-3"
+      ]
+    }
+  ]
 }

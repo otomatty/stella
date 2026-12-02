@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basics/samples/node-problems",
+  "title": "数値を計算する",
+  "kind": "basic",
+  "runner": "node-test",
+  "submit": {
+    "files": [
+      "src/*.js"
+    ]
+  },
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    ".oxlintrc.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    "tests/**"
+  ],
+  "toolchain": 2,
+  "checks": {
+    "lint": true,
+    "format": true
+  },
+  "environment": {
+    "id": "node-test-02@1",
+    "node": {
+      "min": "22.13.0",
+      "majors": [
+        22,
+        24
+      ]
+    },
+    "npm": {
+      "min": "10.0.0"
+    }
+  },
+  "problems": [
+    {
+      "id": "q01-add",
+      "title": "2つの数の和"
+    },
+    {
+      "id": "q02-double",
+      "title": "数を2倍にする"
+    }
+  ]
+}

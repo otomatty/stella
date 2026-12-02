@@ -20,7 +20,7 @@ import {
 } from "./variant-templates.js";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PARENT = "stages/dev-env-basics/modules/u02-first-task/tasks/q01-first-page";
+const PARENT = "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page";
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -47,12 +47,12 @@ describe("類題のテンプレートの展開", () => {
         "assets/logo.png": png,
       },
       params,
-      "dev-env-basics/u02-first-task",
+      "dev-env-basics/m0-first-page",
       "テスト",
     );
     const quote = out.get("v02-quote") ?? {};
     expect(JSON.parse(text(quote, "task.json") ?? "")).toEqual({
-      id: "dev-env-basics/u02-first-task/v02-quote",
+      id: "dev-env-basics/m0-first-page/v02-quote",
       text: 'He said "hi"',
       n: 5,
     });
@@ -145,14 +145,12 @@ describe("テンプレートから類題を書き出す", () => {
     const root = mkdtempSync(join(tmpdir(), "stella-variant-templates-"));
     roots.push(root);
     mkdirSync(join(root, "stages"));
-    cpSync(join(content, "stages/dev-env-basics"), join(root, "stages/dev-env-basics"), {
+    cpSync(join(content, "src/__fixtures__/format2-sample"), join(root, "stages/dev-env-basics"), {
       recursive: true,
-      // 必須の空フォルダーを残し、教材の類題・テンプレートの在庫は写さない。
-      filter: (source) => !["variants", "variant-templates"].includes(basename(dirname(source))),
     });
     for (const name of ["skills.json", "patterns.json", "environments", "sources"])
       cpSync(join(content, name), join(root, name), { recursive: true });
-    const parent = JSON.parse(readFileSync(join(content, PARENT, "task.json"), "utf8")) as Record<
+    const parent = JSON.parse(readFileSync(join(root, PARENT, "task.json"), "utf8")) as Record<
       string,
       unknown
     >;
@@ -219,8 +217,8 @@ describe("テンプレートから類題を書き出す", () => {
 
     const variants = buildContentManifest(stages).tasks.filter((t) => t.variantOf);
     expect(variants.map((v) => [v.definition.id, v.definition.title])).toEqual([
-      ["dev-env-basics/u02-first-task/v01-profile", "見出しを「自己紹介」にする"],
-      ["dev-env-basics/u02-first-task/v02-hobby", "見出しを「好きなこと」にする"],
+      ["dev-env-basics/m0-first-page/v01-profile", "見出しを「自己紹介」にする"],
+      ["dev-env-basics/m0-first-page/v02-hobby", "見出しを「好きなこと」にする"],
     ]);
     for (const variant of variants) {
       await solutionPasses(variant, variant.bundle.files, "配布ファイル");

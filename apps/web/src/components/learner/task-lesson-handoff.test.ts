@@ -1,9 +1,16 @@
-import type { ProblemStepState, TaskProblemStepSummary } from "@stella/shared/tasks/problem-steps";
+import type {
+  ProblemResultSource,
+  ProblemStepState,
+  TaskProblemStepSummary,
+} from "@stella/shared/tasks/problem-steps";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
+import * as apiClient from "@/lib/api-client";
+import type { ProblemTask } from "@/lib/task-overview";
 import { ProblemLessonHandoff } from "./TaskLessonHandoff";
+import { TaskProblemsOverview } from "./TaskProblemLessons";
 
 vi.mock("@/hooks/useIsHandheld", () => ({ useIsHandheld: vi.fn(() => false) }));
 
@@ -39,6 +46,58 @@ const anotherProblem = (state: ProblemStepState): TaskProblemStepSummary => ({
   title: "割り勘",
   label: "問2",
   stepLessonId: "another-problem",
+});
+
+describe("課題の問題一覧", () => {
+  it.each<ProblemResultSource>(["tests", "manual", "legacy-pass"])(
+    "フォルダー問題の自分の提出は本人が提出したときだけ出す (%s)",
+    (resultSource) => {
+      const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
+      try {
+        const task: ProblemTask = {
+          id: "task",
+          sectionId: "unit",
+          title: "課題",
+          kind: "basic",
+          pattern: "pattern",
+          skills: { uses: [], assesses: [] },
+          estimatedMinutes: 10,
+          lessonId: "overview",
+          status: "not-started",
+          problem_items: [
+            {
+              id: "q1",
+              title: "週の合計を出す",
+              label: "問1",
+              state: "submitted",
+              resultSource,
+              source: "src/q1/",
+              ...(resultSource === "manual" ? { manual: true } : {}),
+              refs: [],
+            },
+            { id: "q2", label: "問2", title: "続きの問題", state: "open", refs: [] },
+          ],
+        };
+        const markup = renderToStaticMarkup(
+          createElement(TaskProblemsOverview, {
+            task,
+            stageId: "stage",
+            stageTasks: [task],
+            lesson: {
+              id: "overview",
+              title: "課題の問題",
+              type: "text",
+              duration: "2 問",
+              status: "todo",
+            },
+          }),
+        );
+        expect(markup.includes("自分の提出")).toBe(resultSource === "tests");
+      } finally {
+        configured.mockRestore();
+      }
+    },
+  );
 });
 
 describe("問題のレッスンの本文下", () => {

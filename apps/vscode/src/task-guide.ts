@@ -11,9 +11,18 @@
 
 import { TASK_STATUS_LABELS, type TaskStatus } from "@stella/shared/tasks/catalog";
 import { TASK_HELP_POLICIES } from "@stella/shared/tasks/help";
-import { TASK_KIND_LABELS, type TaskManifest } from "@stella/shared/tasks/manifest";
-import { problemStepLabel, type TaskRefSummary } from "@stella/shared/tasks/problem-steps";
-import { problemFiles } from "@stella/shared/tasks/problems";
+import {
+  readProblemStaticChecks,
+  type StaticCheck,
+  TASK_KIND_LABELS,
+  type TaskManifest,
+} from "@stella/shared/tasks/manifest";
+import {
+  LEGACY_PROBLEM_PASS_LABEL,
+  problemStepLabel,
+  type TaskRefSummary,
+} from "@stella/shared/tasks/problem-steps";
+import { type ProblemPaths, problemFiles } from "@stella/shared/tasks/problems";
 import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
 import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
 import { isRunResult } from "@stella/shared/tasks/submission";
@@ -185,13 +194,14 @@ export interface TaskGuideInput {
   helpLabel?: string;
   /** 問題つきの課題の、問題ごとの状態。未指定なら一覧を未提出として出す。 */
   problems?: ProblemState[];
+  selectedProblemId?: string;
   problemProgress?: { passed: number; total: number };
   /** 古い配布の控えを書き出せなかったとき。 */
   releaseError?: string;
   problemResults?: ProblemResults;
   problemRun?: RunResult;
   problemTestLines?: ReadonlyMap<TestCaseResult, number>;
-  /** いまの問題の Vitest テスト本文。手元のファイルだけで、サーバーには送らない。 */
+  /** いまの問題のテストまたは checks.json の本文。手元のファイルだけで、サーバーには送らない。 */
   problemTestSource?: { problemId: string; source: string };
   stageId?: string;
   nextProblemReason?: string;
@@ -362,7 +372,7 @@ function taskProgress(input: TaskGuideInput): { step: number; card: string } {
 export function guideProblems(input: TaskGuideInput) {
   const states = new Map(input.problems?.map((problem) => [problem.id, problem]));
   const server = new Map(input.problemResults?.problems.map((problem) => [problem.id, problem]));
-  return (input.manifest.problems ?? []).map(({ id, title }, index) => {
+  return (input.manifest.problems ?? []).map(({ id, title, folder }, index) => {
     const local = states.get(id);
     const remote = server.get(id);
     const lock: "locked-video" | "locked-previous" | "waiting" | undefined =
@@ -379,9 +389,11 @@ export function guideProblems(input: TaskGuideInput) {
       index,
       label: problemStepLabel(title, index),
       source: local?.source ?? problemSource(input.manifest, id),
+      folder: folder ? (local?.folder ?? problemSource(input.manifest, id)) : undefined,
       hasLocalSource: local?.onDisk === true,
       lockReason: local?.lockReason,
-      status: local?.status ?? "not-submitted",
+      status: local?.status ?? (remote?.status === "passed" ? "submitted" : "not-submitted"),
+      resultSource: remote?.source,
       failed: local?.failed,
       lock,
     };
@@ -392,7 +404,8 @@ type GuideProblem = ReturnType<typeof guideProblems>[number];
 
 export function problemNow(input: TaskGuideInput, items = guideProblems(input)) {
   if (input.releaseError) return { kind: "waiting", current: undefined } as const;
-  const currentId = input.problems && problemToWorkOn(input.problems)?.id;
+  const currentId =
+    input.selectedProblemId ?? (input.problems && problemToWorkOn(input.problems)?.id);
   const current = items.find(
     (item) =>
       !item.lock &&
@@ -431,7 +444,10 @@ export function problemCellGroups(
     const active = item.id === now.current?.id;
     const status =
       item.status === "submitted"
-        ? { style: "submitted", text: "提出済み" }
+        ? {
+            style: "submitted",
+            text: item.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み",
+          }
         : item.lock
           ? { style: "locked", text: "未解放" }
           : item.failed || (active && (now.kind === "failed" || now.kind === "error"))
@@ -536,6 +552,61 @@ export function problemTestExamples(source: string): {
   return { examples, other };
 }
 
+function staticCheckExample(check: StaticCheck, folder?: string): [string, string] {
+  const named = (label: string, expected: string): [string, string] => [
+    check.name || (folder ? `${check.path.slice(folder.length + 1)} の${label}` : label),
+    expected,
+  ];
+  switch (check.type) {
+    case "html-document":
+      return named("HTML の文書の形", "整っている");
+    case "element-text":
+      return named(
+        `<${check.tag}> の文字`,
+        check.match === "contains" ? `「${check.text}」を含む` : check.text,
+      );
+    case "element-count": {
+      const { min, max } = check;
+      const expected =
+        min === max
+          ? `${min} 個`
+          : min === undefined
+            ? `${max} 個以下`
+            : max === undefined
+              ? `${min} 個以上`
+              : `${min}〜${max} 個`;
+      return named(`<${check.tag}> の数`, expected);
+    }
+    case "file-contains":
+      return named(
+        "ファイルの内容",
+        check.match === "exact" ? check.text : `「${check.text}」を含む`,
+      );
+    case "file-exists":
+      return [check.name || (folder ? check.path.slice(folder.length + 1) : "ファイル"), "ある"];
+    case "file-absent":
+      return [check.name || (folder ? check.path.slice(folder.length + 1) : "ファイル"), "ない"];
+    case "links-resolve":
+      return named("相対リンクのリンク先", "ファイルがある");
+    case "stylesheet-linked":
+      return named("スタイルシート", `${check.href} を読み込む`);
+  }
+}
+
+function staticProblemExamplesHtml(files: ProblemPaths, source: string): string {
+  let checks: StaticCheck[];
+  try {
+    checks = readProblemStaticChecks(source, files);
+  } catch {
+    return "";
+  }
+  const rows = checks.map((check) => {
+    const [label, expected] = staticCheckExample(check, files.folder ? files.source : undefined);
+    return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(expected)}</td></tr>`;
+  });
+  return `<h2 class="test-examples-title">テストで確かめる例</h2><table class="test-examples"><thead><tr><th>確認する項目</th><th>期待する結果</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+
 function problemTestExamplesHtml(
   input: TaskGuideInput,
   now: ReturnType<typeof problemNow>,
@@ -543,6 +614,10 @@ function problemTestExamplesHtml(
   const current = now.current;
   const loaded = input.problemTestSource;
   if (!current || !loaded || loaded.problemId !== current.id) return "";
+  const files = problemFiles(input.manifest.runner, current.id, current.folder ? true : undefined);
+  if (input.manifest.runner === "static-preview" && files) {
+    return staticProblemExamplesHtml(files, loaded.source);
+  }
   const { examples, other } = problemTestExamples(loaded.source);
   if (!examples.length && other === 0) return "";
   const rows = examples.flatMap((example) => {
@@ -573,7 +648,7 @@ function problemTestExamplesHtml(
   const table = rows.length
     ? `<table class="test-examples"><thead><tr><th>呼び出し</th><th>期待する答え</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
     : "";
-  const testPath = problemFiles(RUNNERS[input.manifest.runner].plan, current.id)?.test;
+  const testPath = files?.test;
   const more =
     other > 0
       ? `<p class="test-examples-more">ほかに ${other} 件の確認があります${
@@ -670,7 +745,9 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
     return card(
       "passed",
       input.problemResults?.taskPassed ? "この課題に合格しました" : "全部の問題を提出しました",
-      "",
+      input.problemResults?.problems.some(({ source }) => source === "legacy-pass")
+        ? `<p>${LEGACY_PROBLEM_PASS_LABEL}した分を含みます。</p>`
+        : "",
       input.stageId
         ? link("stella.openTaskWebPage", [input.stageId], "Web で次の課題を選ぶ", "button")
         : "",
@@ -729,7 +806,9 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
   return card(
     "edit",
     `${label} ${escapeHtml(title)}`,
-    `<p>左の ${file} に書いて保存したら、確認して提出します。</p>`,
+    now.current.folder
+      ? `<p><code>${escapeHtml(now.current.folder)}/</code> の中で作業して保存したら、確認して提出します。${now.current.hasLocalSource ? ` ${file}` : ""}</p>`
+      : `<p>左の ${file} に書いて保存したら、確認して提出します。</p>`,
     submit("確認して提出"),
   );
 }

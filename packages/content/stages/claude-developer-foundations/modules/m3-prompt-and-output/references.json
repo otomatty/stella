@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m3-prompt-and-output@5",
-  "contentHash": "f69cf59490452f845843aff9f473efe2cb75cce96adf3c15e418b04d12e82b03",
+  "unitId": "claude-developer-foundations/m3-prompt-and-output@6",
+  "contentHash": "6a8916c5bc8a05c7450ad5d88c2d3e7d8ad9f7d3bf8b7fec01894b89d97913b4",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -165,7 +165,7 @@
       "contentId": "tasks/q01-tagged-prompt/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
-      "usedFor": "教材独自の課題。資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作り、応答からタグの中身を取り出す関数の受入条件",
+      "usedFor": "教材独自の課題。資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作り、応答からタグの中身を取り出す関数の受入条件。対応する問題は「指示と資料をタグで分ける、タグの中身を取り出す」。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

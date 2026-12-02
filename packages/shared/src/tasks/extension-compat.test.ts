@@ -4,6 +4,7 @@ import {
   extensionSatisfies,
   extensionUpgradeMessage,
   requiredExtensionVersion,
+  requiredExtensionVersionForFiles,
 } from "./extension-compat.js";
 import type { TaskManifest } from "./manifest.js";
 import { RUNNER_IDS } from "./runners.js";
@@ -65,10 +66,24 @@ describe("requiredExtensionVersion", () => {
   it("runner の要件がなくても、問題つきなら 0.8.0 以上が要る", () => {
     expect(
       requiredExtensionVersion(
-        manifest({ runner: "node-test", problems: [{ id: "q01", title: "型を付ける" }] }),
+        manifest({ runner: "http-mock", problems: [{ id: "q01", title: "型を付ける" }] }),
       ),
     ).toBe("0.8.0");
   });
+
+  it.each(["node-test", "dom-test", "static-preview"] as const)(
+    "%s の問題つき課題は配布に 0.17.0 以上が要る",
+    (runner) => {
+      const task = manifest({ runner, problems: [{ id: "q01", title: "実装する" }] });
+      expect(requiredExtensionVersion(task)).toBe("0.17.0");
+      for (const paths of [[".stella/task.json"], ["README.md", ".stella/task.json"]]) {
+        expect(requiredExtensionVersion(task, paths)).toBe("0.17.0");
+        expect(requiredExtensionVersionForFiles(task, paths)).toBe("0.17.0");
+      }
+      expect(extensionSatisfies("0.16.2", "0.17.0")).toBe(false);
+      expect(extensionSatisfies("0.17.0", "0.17.0")).toBe(true);
+    },
+  );
 
   it.each([
     [undefined, "0.8.0"],

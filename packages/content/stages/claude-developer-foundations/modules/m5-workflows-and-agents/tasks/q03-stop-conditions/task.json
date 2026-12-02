@@ -4,45 +4,22 @@
   "kind": "independent",
   "pattern": "tool-use-loop",
   "skills": {
-    "uses": ["claude-messages-request", "claude-tool-use"],
-    "assesses": ["claude-agent-sdk"]
+    "uses": [
+      "claude-messages-request",
+      "claude-tool-use"
+    ],
+    "assesses": [
+      "claude-agent-sdk"
+    ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "submit": {
-    "files": ["src/run-agent.js"],
-    "explanation": true,
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      {
-        "id": "CR-SCOPE-01",
-        "required": true
-      },
-      {
-        "id": "CR-EXPLAIN-01",
-        "required": true
-      }
-    ],
-    "rubric": [
-      {
-        "id": "preserve-history",
-        "criterion": "応答の内容を変えずに履歴へ足し、ツールの結果を呼び出し ID で対応させて応答ごとに1つの user の発言にまとめている",
-        "required": true
-      },
-      {
-        "id": "bound-continuation",
-        "criterion": "送信回数と応答ごとの費用を記録し、上限、4回目の連続した一時停止、同じツールと入力の2回連続の失敗で次の送信を止めている",
-        "required": true
-      },
-      {
-        "id": "return-stop-reason",
-        "criterion": "終了の条件を subtype で区別し、end_turn の応答のテキストを成功時だけ result に入れている",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -53,10 +30,6 @@
     "SRC-claude-docs-stop-reasons-20261031",
     "SRC-claude-docs-handle-tool-calls-20261031",
     "SRC-claude-code-agent-loop-control-20261031"
-  ],
-  "refs": [
-    "5-4-1",
-    "5-7-1"
   ],
   "estimatedMinutes": 60,
   "protected": [
@@ -72,5 +45,16 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q03-01-run-agent",
+      "title": "止まる条件のあるループを書く",
+      "after": "5-7-2",
+      "refs": [
+        "5-4-1",
+        "5-7-1"
+      ]
+    }
+  ]
 }

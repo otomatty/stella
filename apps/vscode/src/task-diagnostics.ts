@@ -1,7 +1,6 @@
 import path from "node:path";
 import { problemFiles } from "@stella/shared/tasks/problems";
 import type { RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
-import { RUNNERS } from "@stella/shared/tasks/runners";
 import * as vscode from "vscode";
 import { findTestLine } from "./find-test-line.js";
 import { readFileInRoot } from "./runner/files.js";
@@ -182,9 +181,15 @@ export function registerTaskDiagnostics(context: vscode.ExtensionContext): void 
               const uri = vscode.Uri.file(file);
               if (diagnostics.has(uri)) entries.set(file, [uri, undefined]);
             };
-            const files = problemFiles(RUNNERS[manifest.runner].plan, result.problemId);
+            const problem = manifest.problems?.find(({ id }) => id === result.problemId);
+            const files = problemFiles(manifest.runner, result.problemId, problem?.folder);
             if (files) {
-              clear(files.source);
+              if (files.folder) {
+                diagnostics.forEach((uri) => {
+                  const rel = path.relative(taskRoot, uri.fsPath).split(path.sep).join("/");
+                  if (rel.startsWith(`${files.source}/`)) clear(rel);
+                });
+              } else clear(files.source);
               clear(files.test);
             }
             for (const step of result.steps) {

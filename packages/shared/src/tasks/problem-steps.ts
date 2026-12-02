@@ -1,5 +1,8 @@
 import { blockingStep, type LockStep } from "./step-lock.js";
 
+export type ProblemResultSource = "tests" | "manual" | "legacy-pass";
+export const LEGACY_PROBLEM_PASS_LABEL = "以前の形式で合格";
+
 export type ProblemStepState = "locked-video" | "locked-previous" | "open" | "submitted";
 
 export interface ProblemStep {
@@ -31,6 +34,8 @@ export interface TaskProblemStepSummary {
   refs: TaskRefSummary[];
   /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
   manual?: boolean;
+  resultSource?: ProblemResultSource;
+  firstPassedAt?: string | null;
 }
 
 /** 問番号は教材の problems の位置、提出の順序はレッスン一覧の位置で決まります。 */
@@ -58,10 +63,22 @@ export function presentProblemStep(
   return { state: blocking.kind === "problem" ? "locked-previous" : "locked-video", blocking };
 }
 
-/** ファイル冒頭の行コメントから、問題の見出しと本文を読む。 */
+/** ファイル冒頭のコメントから、問題の見出しと本文を読む。 */
 export function problemStatementFromSource(
   code: string,
+  path?: string,
 ): { heading: string; details: string[] } | undefined {
+  if (path?.endsWith(".html")) {
+    const comment = /^\s*<!--([\s\S]*?)-->/.exec(
+      code.replace(/^\s*<!doctype[ \t]+html[ \t]*>[ \t]*(?=\r|\n|$)/i, ""),
+    );
+    if (!comment) return;
+    const [heading, ...details] = comment[1]
+      .trim()
+      .split(/\r\n|\n|\r/)
+      .map((line) => line.trim());
+    return /^(?:問|Q\d)/.test(heading) ? { heading, details } : undefined;
+  }
   const statement: string[] = [];
   for (const sourceLine of code.split(/\r?\n/)) {
     const line = sourceLine.trim();

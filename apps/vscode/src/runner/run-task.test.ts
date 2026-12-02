@@ -1202,14 +1202,18 @@ describe("runTask (問題)", () => {
     ]);
   });
 
-  it("指定した問題のファイルだけを lint・整形し、結果は problem-runs に残す", async () => {
+  it.each([
+    ["http-mock", "ts"],
+    ["node-test", "js"],
+    ["dom-test", "js"],
+  ] as const)("%s は指定した問題のファイルだけを lint・整形・テストする", async (runner, ext) => {
     const root = await makeTask({
       "package.json": JSON.stringify({ name: "task", private: true }),
       "package-lock.json": "{}",
-      "src/a.ts": "export const a = (((;\n",
-      "src/b.ts": "export const b = 1;\n",
-      "tests/a.test.ts": "export {};\n",
-      "tests/b.test.ts": "export {};\n",
+      [`src/a.${ext}`]: "export const a = (((;\n",
+      [`src/b.${ext}`]: "export const b = 1;\n",
+      [`tests/a.test.${ext}`]: "export {};\n",
+      [`tests/b.test.${ext}`]: "export {};\n",
       ...fakePackage(
         "eslint",
         "eslint",
@@ -1231,7 +1235,7 @@ const out = process.argv.find((a) => a.startsWith("--outputFile=")).slice("--out
 fs.writeFileSync("vitest-args.json", JSON.stringify(process.argv));
 fs.writeFileSync(out, JSON.stringify({
   success: true,
-  testResults: [{ name: "tests/b.test.ts", status: "passed", assertionResults: [
+  testResults: [{ name: "tests/b.test.${ext}", status: "passed", assertionResults: [
     { ancestorTitles: [], title: "ok", status: "passed", failureMessages: [] }
   ]}]
 }));
@@ -1241,7 +1245,8 @@ fs.writeFileSync(out, JSON.stringify({
     const npmCli = path.join(root, "..", `${path.basename(root)}-npm-cli.cjs`);
     await writeFile(npmCli, FAKE_NPM);
     const task = manifest({
-      submit: { files: ["src/**/*.ts"] },
+      runner,
+      submit: { files: [`src/**/*.${ext}`] },
       protected: ["tests/**"],
       problems,
     });
@@ -1255,16 +1260,16 @@ fs.writeFileSync(out, JSON.stringify({
     expect(result.outcome).toBe("passed");
     expect(result.problemId).toBe("b");
     expect(JSON.parse(await readFile(path.join(root, "eslint-files.json"), "utf8"))).toEqual([
-      "./src/b.ts",
+      `./src/b.${ext}`,
     ]);
     expect(JSON.parse(await readFile(path.join(root, "vitest-args.json"), "utf8"))).toContain(
-      "./tests/b.test.ts",
+      `./tests/b.test.${ext}`,
     );
-    expect(result.files.map((file) => file.path)).toEqual(["src/b.ts"]);
+    expect(result.files.map((file) => file.path)).toEqual([`src/b.${ext}`]);
     expect(result).not.toHaveProperty("importedFiles");
     expect(result.protected.map((file) => file.path).sort()).toEqual([
-      "tests/a.test.ts",
-      "tests/b.test.ts",
+      `tests/a.test.${ext}`,
+      `tests/b.test.${ext}`,
     ]);
     await saveRunResult(root, result);
     const savedPath = path.join(root, ".stella", "problem-runs", "b.json");
@@ -1287,6 +1292,7 @@ fs.writeFileSync(out, JSON.stringify({
     const result = await runTask({
       root,
       manifest: manifest({
+        runner: "http-mock",
         submit: { files: ["src/**/*.ts"] },
         problems: [{ id: "filter", title: "選ぶ" }],
       }),

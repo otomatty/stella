@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dev-env-basics/u02-first-task@16",
-  "contentHash": "846f878624bb28752620819528f24cb9d0431abd7a28748bbc61d7e986a88336",
+  "unitId": "dev-env-basics/u02-first-task@18",
+  "contentHash": "4c6511902c9d2ad2fe51750ba09e0b1e72135a276d5cdd63f0b63cb32867853c",
   "environmentRef": "static-web-02@1",
   "uses": [
     {
@@ -9,6 +9,14 @@
       "sourceRefs": ["SRC-mdn-html-20261005", "SRC-dev-env-editor-20261107"],
       "usedFor": "HTML の見出しの編集・保存・ブラウザーでの表示の説明と教材独自の設問。STELLA の操作案内は拡張の実装に基づく。 draft: 講師が参照元の節と本文の対応を確認する。",
       "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-first-task/steps.md",
+      "sourceRefs": ["SRC-mdn-html-20261005", "SRC-dev-env-editor-20261107"],
+      "usedFor": "HTML の見出し、ファイルの保存、ブラウザーでの表示に参照。問題の確認と提出の操作は STELLA 拡張の実装に基づく。",
+      "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
@@ -31,7 +39,7 @@
     {
       "contentId": "l1-first-task/t3-run-check/slides.md",
       "sourceRefs": [],
-      "usedFor": "STELLA 独自の確認・提出・結果の操作案内。task-guide.ts・task-commands.ts・task-help.ts の実装に基づく。 draft: 講師が参照元の節と本文の対応を確認する。",
+      "usedFor": "問題ファイルとステータスバーから確認して提出する操作と、結果の読み方。STELLA 拡張の実装に基づく。",
       "authorship": "original",
       "reuse": "original",
       "reviewStatus": "draft"
@@ -39,7 +47,7 @@
     {
       "contentId": "l1-first-task/t4-submit/slides.md",
       "sourceRefs": [],
-      "usedFor": "STELLA 独自の確認・提出・結果の操作案内。task-guide.ts・task-commands.ts・task-help.ts の実装に基づく。 draft: 講師が参照元の節と本文の対応を確認する。",
+      "usedFor": "問題ファイルとステータスバーから確認して提出する操作と、結果の読み方。STELLA 拡張の実装に基づく。",
       "authorship": "original",
       "reuse": "original",
       "reviewStatus": "draft"
@@ -47,7 +55,7 @@
     {
       "contentId": "tasks/q01-first-page/README.md",
       "sourceRefs": ["SRC-mdn-html-20261005"],
-      "usedFor": "教材独自の課題。HTML 文書・見出しの条件。確認・提出・結果の案内は06 §6 U02・§8 と STELLA の実装に基づく。",
+      "usedFor": "教材独自の問題。HTML 文書の形と h1 の見出しの条件に参照。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

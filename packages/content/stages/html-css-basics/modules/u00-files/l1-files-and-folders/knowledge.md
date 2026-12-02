@@ -8,13 +8,13 @@ sourceRefs: ["SRC-dev-env-explorer-20261107", "SRC-dev-env-files-20261107", "SRC
 ### Q1. 課題のメモを新しく作る操作はどれですか？
 <!-- kind: single; skills: file-save-reopen; topic: t1-new-file; review: no -->
 
-- A. 課題フォルダーを選び「新しいファイル」で作り、本文を書いて保存する
-- B. 場所を選ばず、ファイル名だけを本文に書く
+- A. 問題のフォルダーにファイルを作り、本文を保存する
+- B. 開いているファイルの本文にメモの名前と内容を書く
 
 <details>
 <summary>解答</summary>
 
-**A** — 課題フォルダーに置き、名前と本文を分けて入力します。
+**A** — 課題の `src` の中の問題フォルダーに置き、名前と本文を分けて入力します。
 
 </details>
 
@@ -36,8 +36,8 @@ sourceRefs: ["SRC-dev-env-explorer-20261107", "SRC-dev-env-files-20261107", "SRC
 ### Q3. 保存先を確かめる方法はどれですか？
 <!-- kind: single; skills: open-learning-folder; topic: t3-where-saved; review: no -->
 
-- A. タブのファイル名だけを読む
-- B. エクスプローラーの一番上の名前から、課題フォルダーまでたどる
+- A. エクスプローラーを使わず、タブに表示されたファイル名だけを読む
+- B. エクスプローラーを学習フォルダーから順に開き、ファイルを探す
 
 <details>
 <summary>解答</summary>

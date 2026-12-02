@@ -215,7 +215,7 @@
     },
     {
       "files": [
-        "src/app.ts"
+        "src/records-api/app.ts"
       ],
       "rules": {
         "typescript/explicit-function-return-type": "off"

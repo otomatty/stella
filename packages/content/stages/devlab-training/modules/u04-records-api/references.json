@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u04-records-api@3",
-  "contentHash": "de083ec329a0e0f72e9c55545f14648ed300f6c412f6257e3cc71f5f8f5d8a9d",
+  "unitId": "devlab-training/u04-records-api@4",
+  "contentHash": "9313f4c42c0d93886f1d9fb2e6d621800af263b066d39f790aa0239c7e7f4b31",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -18,6 +18,15 @@
       "environmentRef": "devlab-hono-ts-01@1"
     },
     {
+      "contentId": "l1-weekly-report/steps.md",
+      "sourceRefs": ["SRC-hono-testing-20261118"],
+      "usedFor": "Hono の app.request() を使う配布テストで応答を確かめる手順。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft",
+      "environmentRef": "devlab-hono-ts-02@1"
+    },
+    {
       "contentId": "tasks/records-api/README.md",
       "sourceRefs": [
         "SRC-hono-routing-20261118",
@@ -25,7 +34,7 @@
         "SRC-hono-context-20261118",
         "SRC-hono-testing-20261118"
       ],
-      "usedFor": "週報を題材とした独自課題の API 契約と確認方法。",
+      "usedFor": "問題の雛形と配布テストで、週報 API のルート、パラメーター、JSON 応答を扱う。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft",

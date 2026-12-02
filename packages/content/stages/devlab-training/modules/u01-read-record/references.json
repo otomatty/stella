@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u01-read-record@5",
-  "contentHash": "cb9e345d964effc668a2210eff5e02261d70a14e98141c3580ccee20815cde43",
+  "unitId": "devlab-training/u01-read-record@6",
+  "contentHash": "013317bc2a5b9a4aec51a09700c159f97375425c7ba4013bb0232e98aafb6070",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -13,10 +13,19 @@
       "reviewStatus": "draft"
     },
     {
+      "contentId": "l1-weekly-report/steps.md",
+      "sourceRefs": [],
+      "usedFor": "端末で週報の表示を確かめる手順。",
+      "authorship": "original",
+      "reuse": "original",
+      "reviewStatus": "draft",
+      "environmentRef": "ts-test-02@1"
+    },
+    {
       "contentId": "tasks/record-label/README.md",
       "environmentRef": "ts-test-02@1",
       "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。記録から作業名を読み、0分と未入力を区別して表示できることを扱う。",
+      "usedFor": "問題の雛形と配布テストで、記録の表示と0分・未入力の区別を扱う。",
       "authorship": "original-exercise",
       "reuse": "original",
       "reviewStatus": "draft"

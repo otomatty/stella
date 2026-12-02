@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "brief": {
-    "goal": "Web の課題文の教材から課題を開き、VS Code で編集するファイルと課題文を見つけられる。",
+    "goal": "Web のレッスン一覧から問題を開き、VS Code で問題ファイルと課題パネルを見つけられる。",
     "stuck": "課題をどこから開くのか、VS Code に切り替わったあとにどこを見ればよいのか迷う。",
     "points": [
-      "課題文の教材の「VS Code で開く」から課題を受け取ります。",
-      "VS Code では、左に編集するファイル、右に課題文が開きます。"
+      "問題のページの「VS Code で開く」を押します。",
+      "VS Code では、左に問題ファイル、右に課題パネルが開きます。"
     ],
     "leaveOut": [
       "ブラウザーの確認で「開く」を選ぶ手順",
@@ -33,11 +33,11 @@
       "kind": "view",
       "role": "point",
       "point": 1,
-      "title": "課題文の教材から開く",
+      "title": "問題のページから開く",
       "image": "clip:web/open-task#press-open",
       "beats": [
         {
-          "say": "課題文の教材で「VS Code で開く」を押します。",
+          "say": "レッスン一覧で問題を開き、「VS Code で開く」を押します。",
           "clip": "web/open-task#press-open",
           "zoom": "handoff",
           "spot": ["open"]
@@ -53,12 +53,12 @@
       "image": "clip:vscode/open-task#open",
       "beats": [
         {
-          "say": "左に開くのが、課題で編集するファイルです。",
+          "say": "左に開いたファイルの先頭に、問題文があります。",
           "clip": "vscode/open-task#open",
           "spot": ["editor"]
         },
         {
-          "say": "取り組む内容は、右の課題文で確かめます。",
+          "say": "右の課題パネルでは「いまやること」を確かめます。",
           "spot": ["panel"]
         }
       ]
@@ -71,7 +71,7 @@
       "image": "clip:web/open-task#press-open",
       "beats": [
         {
-          "say": "このボタンから、課題のファイルと説明を受け取れます。",
+          "say": "続きに取り組むときも、同じ問題のページから開けます。",
           "zoom": "handoff",
           "spot": ["open"]
         }

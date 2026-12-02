@@ -48,6 +48,8 @@ import { submissionsRoute } from "./submissions.js";
 import { taskManualCompletionRoute } from "./task-manual-completion.js";
 import { collectMemoMaterial } from "../lib/mentor-memo.js";
 import { readSubmissionFiles } from "../lib/task-submission.js";
+import { loadPointsMine } from "../lib/points.js";
+import { loadFocusCompletions, loadSkillProfileCountsByUser } from "../lib/skill-map-data.js";
 import { taskCompletionCounts, manualCompletionCounts } from "../lib/task-completion.js";
 import { readManualCompletion } from "../lib/task-manual-completion.js";
 import { taskSubmissionLockId } from "../lib/task-submission.js";
@@ -287,6 +289,77 @@ describe("問題の提出", () => {
     }>(response);
   }
 
+  it("フォルダー問題の提出を保存し、本人はファイルごとに読み返せる", async () => {
+    const [first, second] = PROBLEMS;
+    const problems = [{ ...first, folder: true as const }, second];
+    const built = await problemBundle(CURRENT, problems);
+    const definition = JSON.stringify(built.definition);
+    const bundle = JSON.stringify(built.bundle);
+    await db.batch([
+      db.update(tasks).set({ definition, bundle }).where(eq(tasks.id, TASK_ID)),
+      db.update(taskRevisions).set({ definition, bundle }).where(eq(taskRevisions.taskId, TASK_ID)),
+    ]);
+    const input = await problemInput(CURRENT, problems, first.id, undefined, built);
+    const sources = [
+      { path: `src/${first.id}/main.ts`, text: 'export { value } from "./nested/value";' },
+      { path: `src/${first.id}/nested/value.ts`, text: "export const value = 1;" },
+    ];
+    input.files = sources.map(({ path, text }) => ({
+      path,
+      content: Buffer.from(text).toString("base64"),
+    }));
+    input.localResult.files = await Promise.all(
+      sources.map(async ({ path, text }) => {
+        const bytes = new TextEncoder().encode(text);
+        return { path, bytes: bytes.length, sha256: await hashBytes(bytes) };
+      }),
+    );
+
+    const outside = structuredClone(input);
+    outside.files[0].path = second.id + ".ts";
+    expect((await post(outside)).status).toBe(400);
+    outside.files[0].path = `src/${second.id}.ts`;
+    expect((await post(outside)).status).toBe(400);
+    outside.mode = "consult";
+    expect((await post(outside)).status).toBe(400);
+    const oversized = structuredClone(input);
+    oversized.files[0].content = Buffer.alloc(64 * 1024 + 1).toString("base64");
+    expect((await post(oversized)).status).toBe(400);
+    expect(await db.select().from(taskProblemResults)).toEqual([]);
+
+    const response = await post(input);
+    expect(response.status, await response.clone().text()).toBe(201);
+    const saved = await db.select().from(taskProblemResults);
+    expect(saved).toMatchObject([
+      { problemId: first.id, path: `src/${first.id}`, code: "", files: input.files },
+    ]);
+    const catalog = await request(app(), env, "/api/tasks/for-stage/stage", { token });
+    expect(catalog.status).toBe(200);
+    const { tasks: summaries } = await json<{ tasks: TaskSummary[] }>(catalog);
+    expect(summaries.find(({ id }) => id === TASK_ID)).toMatchObject({
+      problem_items: [
+        {
+          id: first.id,
+          state: "submitted",
+          source: `src/${first.id}/`,
+          resultSource: "tests",
+          firstPassedAt: saved[0].firstPassedAt.toISOString(),
+        },
+        { id: second.id, state: "open" },
+      ],
+    });
+    const url = `/api/tasks/problem-results?${new URLSearchParams({ taskId: TASK_ID, problemId: first.id })}`;
+    expect(await (await request(app(), env, url, { token })).json()).toMatchObject({
+      files: sources,
+    });
+    const empty = structuredClone(input);
+    empty.files = [];
+    empty.localResult.files = [];
+    const resubmitted = await post(empty);
+    expect(resubmitted.status, await resubmitted.clone().text()).toBe(201);
+    expect(await (await request(app(), env, url, { token })).json()).toMatchObject({ files: [] });
+  });
+
   it("問題つきの課題は全問を提出しても振り返りを共有しない", async () => {
     for (const problemId of ["q01-add", "q02-sub"]) {
       const input = await problemInput(CURRENT, PROBLEMS, problemId);
@@ -455,6 +528,146 @@ describe("問題の提出", () => {
   async function problemResults() {
     return request(app(), env, `/api/tasks/problem-results?taskId=${TASK_ID}`, { token });
   }
+
+  async function recordLegacyPass(
+    reviewSource: "ai" | "human",
+    status: "passed" | "ai-passed" | "resubmit",
+  ) {
+    const oldHash = "d".repeat(64);
+    const oldBundle = {
+      ...plain.bundle,
+      contentHash: oldHash,
+      manifest: { ...plain.bundle.manifest, id: TASK_ID },
+    };
+    const passedAt = new Date("2026-12-02T03:00:00Z");
+    await db.batch([
+      db.insert(taskRevisions).values({
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        definition: JSON.stringify(oldBundle.manifest),
+        bundle: JSON.stringify(oldBundle),
+      }),
+      db.insert(submissions).values({
+        studentId: "learner",
+        taskId: TASK_ID,
+        taskContentHash: oldHash,
+        taskSnapshot: oldBundle,
+        stageTitle: "C# の基礎",
+        assignmentTitle: "計算",
+        code: "旧形式の解答",
+        status: "passed",
+        verdict: "pass",
+        reviewSource,
+        reviewedAt: passedAt,
+        submittedAt: new Date("2026-11-30T03:00:00Z"),
+      }),
+      db.insert(taskProgress).values({
+        userId: "learner",
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        status,
+        passedAt,
+        updatedAt: passedAt,
+      }),
+    ]);
+    return passedAt;
+  }
+
+  it.each(["ai", "human"] as const)(
+    "旧形式の %s 合格を全問に引き継ぎ、本人の問題の提出を優先する",
+    async (source) => {
+      const built = await setupProblemSteps();
+      const passedAt = await recordLegacyPass(source, source === "ai" ? "ai-passed" : "passed");
+      const readResults = async () => {
+        const response = await problemResults();
+        expect(response.status, await response.clone().text()).toBe(200);
+        return json<{
+          problems: {
+            id: string;
+            status: string;
+            source: string | null;
+            firstPassedAt: string | null;
+          }[];
+          passedProblems: number;
+          totalProblems: number;
+          taskPassed: boolean;
+        }>(response);
+      };
+      const initial = await readResults();
+      expect(initial).toMatchObject({ passedProblems: 2, totalProblems: 2, taskPassed: true });
+      for (const problem of initial.problems) {
+        expect(problem).toMatchObject({
+          state: "submitted",
+          status: "passed",
+          source: "legacy-pass",
+          firstPassedAt: passedAt.toISOString(),
+        });
+        expect(problem).not.toHaveProperty("code");
+        expect(problem).not.toHaveProperty("path");
+        expect(problem).not.toHaveProperty("afterLessonId");
+      }
+      const catalog = await json<{ tasks: TaskSummary[] }>(
+        await request(app(), env, "/api/tasks/for-stage/stage", { token }),
+      );
+      expect(catalog.tasks.find(({ id }) => id === TASK_ID)).toMatchObject({
+        problems_total: 2,
+        problems_passed: 2,
+        problem_items: PROBLEMS.map(() => ({
+          state: "submitted",
+          resultSource: "legacy-pass",
+          firstPassedAt: passedAt.toISOString(),
+        })),
+      });
+      const progress = await json<{ rows: { lesson_id: string; completed: boolean }[] }>(
+        await request(app(), env, "/api/lesson-progress", { token }),
+      );
+      expect(progress.rows).toEqual(
+        expect.arrayContaining(
+          ["step-add", "step-sub"].map((lesson_id) =>
+            expect.objectContaining({ lesson_id, completed: true }),
+          ),
+        ),
+      );
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(skillEvidence)).toEqual([]);
+      expect(await db.select().from(studyActivity)).toEqual([]);
+      const caller = {
+        id: "learner",
+        role: "student",
+        tenantId: "ses",
+        name: "受講者",
+        email: "test@example.com",
+      } as const;
+      expect(await loadFocusCompletions(db, caller, passedAt.getTime())).toEqual([]);
+      expect(
+        (await loadSkillProfileCountsByUser(db, [caller.id])).get(caller.id)?.completedLessons,
+      ).toBe(0);
+      const points = await loadPointsMine(db, env.DB, caller, passedAt.getTime());
+      expect(points.points.missions.find(({ id }) => id === "task")?.current).toBe(0);
+
+      const response = await post(await gatedInput(built));
+      expect(response.status, await response.clone().text()).toBe(201);
+      expect(await response.json()).toMatchObject({ passedProblems: 2, totalProblems: 2 });
+      const updated = await readResults();
+      expect(updated.problems.map(({ id, source }) => ({ id, source }))).toEqual([
+        { id: "q02-sub", source: "legacy-pass" },
+        { id: "q01-add", source: "tests" },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toHaveLength(1);
+      expect(await db.select().from(submissions)).toHaveLength(1);
+    },
+  );
+
+  it("旧形式の合格提出が残っていても、再提出待ちなら引き継がない", async () => {
+    await recordLegacyPass("human", "resubmit");
+    const response = await problemResults();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      taskPassed: false,
+      passedProblems: 0,
+      problems: PROBLEMS.map(() => ({ status: "not-submitted", source: null })),
+    });
+  });
 
   it("課題と解放ステップの手がかりを順に返し、本人の受講登録と進捗を反映する", async () => {
     await setupProblemSteps();
@@ -648,6 +861,8 @@ describe("問題の提出", () => {
         label: "問1",
         source: "src/q01-add.ts",
         state: "submitted",
+        resultSource: "tests",
+        firstPassedAt: expect.any(String),
         refs: [
           {
             lessonId: "summary",
@@ -1238,6 +1453,8 @@ describe("問題の提出", () => {
               state: "submitted",
               refs,
               manual: true,
+              resultSource: "manual",
+              firstPassedAt: expect.any(String),
             },
             {
               id: "q01-add",
@@ -1270,8 +1487,12 @@ describe("問題の提出", () => {
     expect(summary).toMatchObject({
       problems_manual: 1,
       problems: [
-        { id: "q02-sub", state: "submitted", manual: true },
-        { id: "q01-add", state: "submitted" },
+        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
+        { id: "q01-add", state: "submitted", resultSource: "tests" },
+      ],
+      problem_items: [
+        { id: "q01-add", state: "submitted", resultSource: "tests" },
+        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
       ],
     });
     expect(summary?.problems?.[1]).not.toHaveProperty("manual");
@@ -1820,6 +2041,23 @@ describe("問題の提出", () => {
     ]);
     return hash;
   }
+
+  it("テストで合格した課題に増えた問題は未提出のまま", async () => {
+    for (const { id } of PROBLEMS) await submitProblem(id);
+    await replaceProblems([...PROBLEMS, { id: "q03-mul", title: "掛ける" }]);
+    const response = await problemResults();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      taskPassed: true,
+      passedProblems: 2,
+      totalProblems: 3,
+      problems: [
+        { id: "q01-add", status: "passed", source: "tests" },
+        { id: "q02-sub", status: "passed", source: "tests" },
+        { id: "q03-mul", status: "not-submitted", source: null },
+      ],
+    });
+  });
 
   it("問題IDが全て入れ替わったmanual合格を、課題単位で取り消せる", async () => {
     await manual();
@@ -2992,7 +3230,7 @@ describe("問題の提出", () => {
 
 async function problemBundle(
   contentHash: string,
-  problems: { id: string; title: string }[],
+  problems: { id: string; title: string; folder?: true }[],
   gated = false,
   changedTest?: string,
   taskId = TASK_ID,
@@ -3002,7 +3240,7 @@ async function problemBundle(
     id: taskId,
     title: "計算",
     kind: "basic",
-    runner: "node-test",
+    runner: "http-mock",
     problems,
     ...(gated ? { problemSteps: true } : {}),
     submit: { files: ["src/**/*.ts"] },
@@ -3020,7 +3258,8 @@ async function problemBundle(
   const protectedFiles = [];
   for (const problem of problems) {
     const test = `test("${problem.id}", () => {${problem.id === changedTest ? " expect(true).toBe(true); " : ""}});\n`;
-    files[`src/${problem.id}.ts`] = Buffer.from("export const value = 0;\n").toString("base64");
+    if (!problem.folder)
+      files[`src/${problem.id}.ts`] = Buffer.from("export const value = 0;\n").toString("base64");
     const bytes = encoder.encode(test);
     files[`tests/${problem.id}.test.ts`] = Buffer.from(test).toString("base64");
     protectedFiles.push({
@@ -3062,7 +3301,7 @@ async function problemInput(
     localResult: {
       schemaVersion: 1,
       taskId: TASK_ID,
-      runner: "node-test",
+      runner: "http-mock",
       outcome: "passed",
       startedAt: "2026-11-06T00:00:00Z",
       durationMs: 1,

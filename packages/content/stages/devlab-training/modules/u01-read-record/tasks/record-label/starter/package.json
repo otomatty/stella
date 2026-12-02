@@ -6,7 +6,7 @@
     "test": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "oxlint --type-aware",
-    "demo": "node --experimental-strip-types src/demo.ts"
+    "demo": "node --experimental-strip-types src/shared/demo.ts"
   },
   "devDependencies": {
     "oxlint": "1.93.0",

@@ -2,7 +2,7 @@
   "name": "stella-lms",
   "displayName": "STELLA 研修",
   "publisher": "saedgewell",
-  "version": "0.16.2",
+  "version": "0.18.0",
   "private": true,
   "repository": {
     "type": "git",

@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildContentManifest } from "../../src/manifest.js";
@@ -16,7 +16,7 @@ import { type DraftModel, type DraftRequest, runDraftGroup } from "./variant-dra
 import { CheckEnvironmentError, scrubbedEnv } from "./task-run-check.js";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const TASK = "stages/dev-env-basics/modules/u02-first-task/tasks/q01-first-page";
+const TASK = "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page";
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -28,10 +28,8 @@ function fixture() {
   roots.push(root);
   for (const name of ["skills.json", "patterns.json", "environments", "sources"])
     cpSync(join(content, name), join(root, name), { recursive: true });
-  cpSync(join(content, "stages/dev-env-basics"), join(root, "stages/dev-env-basics"), {
+  cpSync(join(content, "src/__fixtures__/format2-sample"), join(root, "stages/dev-env-basics"), {
     recursive: true,
-    // 必須の空フォルダーを残し、教材の類題・テンプレートの在庫は写さない。
-    filter: (source) => !["variants", "variant-templates"].includes(basename(dirname(source))),
   });
   return { contentRoot: root, taskDir: join(root, TASK) };
 }
@@ -40,7 +38,15 @@ function fixture() {
 const LOCAL = { env: scrubbedEnv(process.env) };
 
 const parentTask = () =>
-  JSON.parse(readFileSync(join(content, TASK, "task.json"), "utf8")) as Record<string, unknown>;
+  JSON.parse(
+    readFileSync(
+      join(
+        content,
+        "src/__fixtures__/format2-sample/modules/m0-first-page/tasks/q01-first-page/task.json",
+      ),
+      "utf8",
+    ),
+  ) as Record<string, unknown>;
 const html = (heading: string) =>
   `<!doctype html>\n<html lang="ja">\n<head><meta charset="utf-8"><title>類題</title></head>\n<body><h1>${heading}</h1></body>\n</html>\n`;
 
@@ -127,8 +133,8 @@ describe("AI の下書きを検査して書き出す", () => {
       (t) => t.variantOf,
     );
     expect(variants.map((v) => [v.definition.id, v.definition.kind])).toEqual([
-      ["dev-env-basics/u02-first-task/v01-profile", "basic"],
-      ["dev-env-basics/u02-first-task/v02-hobby", "basic"],
+      ["dev-env-basics/m0-first-page/v01-profile", "basic"],
+      ["dev-env-basics/m0-first-page/v02-hobby", "basic"],
     ]);
   });
 

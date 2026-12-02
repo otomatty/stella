@@ -20,3 +20,11 @@ describe("雛形の行コメント", () => {
     expect(original).toBe(await sha256Hex(new TextEncoder().encode(withoutLineComments(code))));
   });
 });
+
+it("HTML の行全体のコメントを除き、行内のコメントは残す", () => {
+  const code =
+    "<!doctype html>\r\n<!-- 問1\r\n補足 -->\r\n<!-- 説明 --> <p>本文</p>\r\n<!-- 末尾 -->";
+  expect(withoutLineComments(code, "src/q1.html")).toBe(
+    "<!doctype html>\n<!-- 説明 --> <p>本文</p>",
+  );
+});

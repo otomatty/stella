@@ -32,7 +32,6 @@ import {
   problemStepLabel,
 } from "../../shared/src/tasks/problem-steps.js";
 import { problemFiles, type TaskProblem } from "../../shared/src/tasks/problems.js";
-import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
 import { isIslandWithoutRequirements } from "../../shared/src/skill-map/islands.js";
 import { sortNatural } from "./natural-order.mjs";
@@ -454,11 +453,11 @@ function unwrapProblemIntroduction(text: string): string {
 
 /** 画面に題名があるので、雛形のコメントから問題を解くための補足だけを本文にする。 */
 function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string): string {
-  const plan = RUNNERS[task.definition.runner].plan;
-  const path = problemFiles(plan, problem.id)?.source;
+  const path = problemFiles(task.definition.runner, problem.id)?.source;
   const file = path ? task.bundle.files[path] : undefined;
   const source = file ? Buffer.from(file, "base64").toString("utf8") : "";
-  const { heading: firstLine = title, details = [] } = problemStatementFromSource(source) ?? {};
+  const { heading: firstLine = title, details = [] } =
+    problemStatementFromSource(source, path) ?? {};
   const introduction = firstLine.startsWith(title)
     ? unwrapProblemIntroduction(firstLine.slice(title.length).replace(/^[。、.,\s]+/, ""))
     : firstLine;
@@ -471,7 +470,11 @@ function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string
 }
 
 /** 指定された動画の単元に問題を置き、提出順をレッスンの位置から決めます。 */
-function insertProblemSteps(sections: Section[], tasks: TaskSeed[]) {
+function insertProblemSteps(
+  sections: Section[],
+  tasks: TaskSeed[],
+  stepsAfterTopic: ReadonlyMap<string, string>,
+) {
   const topics = new Map(
     sections.flatMap((section, unitIndex) =>
       section.lessons.flatMap((lesson, lessonIndex) =>
@@ -500,7 +503,8 @@ function insertProblemSteps(sections: Section[], tasks: TaskSeed[]) {
     task.problemSteps = problems.map(({ problem, index, afterLessonId }) => {
       const stepLessonId = `problem-${task.unitId}-${taskId}-${problem.id}`;
       const title = `${problemStepLabel(problem.title, index)} ${problem.title}`;
-      const insert = after.get(afterLessonId) ?? [];
+      const anchor = stepsAfterTopic.get(afterLessonId) ?? afterLessonId;
+      const insert = after.get(anchor) ?? [];
       insert.push({
         id: stepLessonId,
         title,
@@ -509,7 +513,7 @@ function insertProblemSteps(sections: Section[], tasks: TaskSeed[]) {
         status: "todo",
         markdown: problemStepMarkdown(task, problem, title),
       });
-      after.set(afterLessonId, insert);
+      after.set(anchor, insert);
       return { problemId: problem.id, stepLessonId };
     });
   }
@@ -588,6 +592,7 @@ function buildOneStage(
   const moduleTitles = config.modules ?? {};
   const usedExerciseKeys = new Set<string>();
   const refLessons: TaskRefLessons = new Map();
+  const stepsAfterTopic = new Map<string, string>();
 
   for (const moduleDir of dirsIn(modulesRoot)) {
     const modulePath = join(modulesRoot, moduleDir);
@@ -709,8 +714,11 @@ function buildOneStage(
         const body = (
           rendered.slice(0, stepsHeading.start) + rendered.slice(stepsHeading.end)
         ).replace(/^(?:[ \t]*\r?\n)+/, "");
+        const stepsId = `steps-${key}`;
+        const lastTopic = topicIds.at(-1);
+        if (lastTopic) stepsAfterTopic.set(lastTopic, stepsId);
         lessons.push({
-          id: `steps-${key}`,
+          id: stepsId,
           title: stepsHeading.title,
           type: "text",
           duration: "10分",
@@ -816,7 +824,7 @@ function buildOneStage(
 
   // 固定した開始点が実装を含むのはステージの課題だけ (類題は出題した受講者にしか配らない)。
   assertFixedStartCovers(tasks.filter((t) => !t.variantOf));
-  insertProblemSteps(sections, tasks);
+  insertProblemSteps(sections, tasks, stepsAfterTopic);
 
   // タイポしたキーの演習が黙って消えないように、未使用キーはビルドで落とす。
   const unusedExerciseKeys = Object.keys(config.exercises ?? {}).filter(

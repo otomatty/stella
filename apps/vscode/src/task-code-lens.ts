@@ -24,7 +24,7 @@ export function registerTaskCodeLens(context: vscode.ExtensionContext): void {
     onDidChangeTaskBusy(() => changes.fire()),
     vscode.workspace.onDidGrantWorkspaceTrust(() => changes.fire()),
     vscode.languages.registerCodeLensProvider(
-      { scheme: "file", pattern: "**/src/*.{ts,cs}" },
+      { scheme: "file", pattern: "**/src/**" },
       {
         onDidChangeCodeLenses: changes.event,
         async provideCodeLenses(document, token) {

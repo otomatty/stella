@@ -1,0 +1,12 @@
+[
+  {
+    "type": "html-document",
+    "path": "src/q01-heading.html"
+  },
+  {
+    "type": "element-text",
+    "path": "src/q01-heading.html",
+    "tag": "h1",
+    "text": "はじめてのページ"
+  }
+]

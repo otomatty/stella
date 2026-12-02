@@ -1,1 +1,5 @@
-{ "remove": ["memo.txt"] }
+{
+  "remove": [
+    "src/q03-rename/memo.txt"
+  ]
+}

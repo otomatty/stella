@@ -314,7 +314,7 @@ describe("問題の提出の照合", () => {
       id: "csharp-foundations/u01/calc",
       title: "計算",
       kind: "basic",
-      runner: "node-test",
+      runner: "http-mock",
       problems: [
         { id: "q01-add", title: "足す" },
         { id: "q02-sub", title: "引く" },

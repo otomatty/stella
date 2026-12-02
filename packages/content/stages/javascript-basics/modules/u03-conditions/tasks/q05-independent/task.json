@@ -19,25 +19,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/cinema.js"
+      "src/*.js"
     ],
-    "explanation": true,
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "age-prices",
-        "criterion": "12 歳未満は 1,000 円、65 歳以上は 1,200 円を返す。曜日や会員区分でこれらの料金は変わらない。",
-        "required": true
-      },
-      {
-        "id": "weekday-member-price",
-        "criterion": "12 歳以上 65 歳未満では平日の会員にだけ 1,400 円を適用し、それ以外は 1,800 円を返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -63,5 +48,15 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q05-01-ticket-price",
+      "title": "映画館のチケット料金を決める",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    }
+  ]
 }

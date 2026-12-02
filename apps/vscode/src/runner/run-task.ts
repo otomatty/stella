@@ -21,11 +21,17 @@ import {
 } from "@stella/shared/tasks/run-result";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import {
+  isProblemSource,
+  type ProblemPaths,
   problemFiles,
   relativeImportSpecifiers,
   resolveRelativeImport,
 } from "@stella/shared/tasks/problems";
 import { RUNNERS } from "@stella/shared/tasks/runners";
+import {
+  problemFolderSubmissionIssue,
+  PROBLEM_FOLDER_LIMITS,
+} from "@stella/shared/tasks/submission";
 import {
   checkSubmitSizes,
   FileTooLargeError,
@@ -173,8 +179,10 @@ export async function importedEditableFiles(
   root: string,
   source: string,
   editable: readonly string[],
+  available: readonly string[] = editable,
 ): Promise<string[]> {
-  const allowed = new Set(editable);
+  const allowed = new Set(available);
+  const editableSet = new Set(editable);
   const visited = new Set([source]);
   const pending = [source];
   for (const file of pending) {
@@ -185,13 +193,13 @@ export async function importedEditableFiles(
       continue;
     }
     for (const specifier of relativeImportSpecifiers(content)) {
-      const imported = resolveRelativeImport(file, specifier, allowed);
+      const imported = resolveRelativeImport(file, specifier, allowed, source.endsWith(".js"));
       if (!imported || visited.has(imported)) continue;
       visited.add(imported);
-      pending.push(imported);
+      if (available === editable || /\.[cm]?[jt]sx?$/.test(imported)) pending.push(imported);
     }
   }
-  return [...visited].filter((file) => file !== source).sort();
+  return [...visited].filter((file) => file !== source && editableSet.has(file)).sort();
 }
 
 const FILES_STEP = { id: "files", label: "提出するファイルの確認" } as const;
@@ -199,7 +207,7 @@ const FILES_STEP = { id: "files", label: "提出するファイルの確認" } a
 async function collectFiles(
   root: string,
   manifest: TaskManifest,
-  problemSource?: string,
+  problem?: ProblemPaths,
 ): Promise<{
   step: RunStepResult;
   files: HashedFile[];
@@ -223,50 +231,90 @@ async function collectFiles(
     };
   }
   const submitAll = matchPatterns(listed, manifest.submit.files);
-  const submit = problemSource
-    ? {
-        files: submitAll.files.filter((file) => file === problemSource),
-        unmatched: submitAll.files.includes(problemSource) ? [] : [problemSource],
-      }
-    : submitAll;
   const prot = protectedTaskFiles(manifest, listed);
   const problems: string[] = [];
   const missing: string[] = [];
-  if (submit.unmatched.length > 0) {
-    problems.push("提出するファイルが見つかりません。ファイル名と置き場所を確認してください");
-    missing.push(...submit.unmatched);
-  }
-  if (prot.unmatched.length > 0) {
-    problems.push(
-      "配布したファイルが見つかりません。消したり名前を変えたりしていないか確認してください",
-    );
-    missing.push(...prot.unmatched);
-  }
   let files: HashedFile[] = [];
   let protectedFiles: HashedFile[] = [];
   let imported: HashedFile[] = [];
   try {
-    const sizes = await checkSubmitSizes(root, submit.files);
+    const submit = problem
+      ? problem.folder
+        ? { files: await listFiles(root, LIMITS.walkedFiles, problem), unmatched: [] }
+        : {
+            files: submitAll.files.filter((file) => isProblemSource(problem, file)),
+            unmatched: submitAll.files.includes(problem.source) ? [] : [problem.source],
+          }
+      : {
+          ...submitAll,
+          unmatched: submitAll.unmatched.filter(
+            (pattern) =>
+              !(manifest.problems?.every(({ folder }) => folder) && pattern.startsWith("src/")),
+          ),
+        };
+    if (submit.unmatched.length > 0) {
+      problems.push("提出するファイルが見つかりません。ファイル名と置き場所を確認してください");
+      missing.push(...submit.unmatched);
+    }
+    if (prot.unmatched.length > 0) {
+      problems.push(
+        "配布したファイルが見つかりません。消したり名前を変えたりしていないか確認してください",
+      );
+      missing.push(...prot.unmatched);
+    }
+    const sizes = await checkSubmitSizes(
+      root,
+      submit.files,
+      problem?.folder
+        ? { ...PROBLEM_FOLDER_LIMITS, submitFiles: PROBLEM_FOLDER_LIMITS.files }
+        : LIMITS,
+    );
     // 問題つきの課題を問題の指定なしで実行するのは content:check だけ。
     // 受講者は 1 問ずつ出すので、件数の上限はここには当てない。1 件の大きさは今のまま。
-    const countLimited = problemSource !== undefined || !manifest.problems?.length;
+    const countLimited = problem !== undefined || !manifest.problems?.length;
     if (sizes.tooMany && countLimited)
       problems.push(`提出するファイルが多すぎます (${LIMITS.submitFiles} 件まで)`);
-    if (sizes.totalTooLarge) problems.push("提出するファイルの合計が大きすぎます (5MB まで)");
-    for (const problem of sizes.problems) {
-      problems.push(`${problem.path} が大きすぎます (1MB まで)`);
+    if (sizes.totalTooLarge)
+      problems.push(
+        `提出するファイルの合計が大きすぎます (${problem?.folder ? "256KiB" : "5MB"} まで)`,
+      );
+    for (const { path } of sizes.problems) {
+      problems.push(`${path} が大きすぎます (${problem?.folder ? "64KiB" : "1MB"} まで)`);
     }
     // 上限を超えた提出は受け付けないので読まない (動画や生成物を誤って含めたときに、
     // 全部をメモリへ載せて拡張ごと止めないため)。
     const withinLimits =
       (!sizes.tooMany || !countLimited) && !sizes.totalTooLarge && sizes.problems.length === 0;
-    if (withinLimits) files = await hashFiles(root, submit.files, LIMITS.fileBytes);
+    if (withinLimits)
+      files = await hashFiles(
+        root,
+        submit.files,
+        problem?.folder ? PROBLEM_FOLDER_LIMITS.fileBytes : LIMITS.fileBytes,
+      );
+    if (problem?.folder) {
+      const issue = problemFolderSubmissionIssue(problem, manifest, files);
+      if (issue) problems.push(issue);
+    }
     protectedFiles = [
       ...(await hashFiles(root, prot.files, LIMITS.protectedFileBytes)),
       ...prot.references,
     ];
-    if (problemSource && files.length > 0) {
-      const paths = await importedEditableFiles(root, problemSource, submitAll.files);
+    if (problem && (files.length > 0 || problem.folder)) {
+      const paths = problem.folder
+        ? [
+            ...new Set(
+              (
+                await Promise.all(
+                  [...files.map(({ path }) => path), problem.test]
+                    .filter((file) => /\.[cm]?[jt]sx?$/.test(file))
+                    .map((source) => importedEditableFiles(root, source, submitAll.files, listed)),
+                )
+              ).flat(),
+            ),
+          ]
+            .filter((file) => !isProblemSource(problem, file))
+            .sort()
+        : await importedEditableFiles(root, problem.source, submitAll.files);
       imported = await hashFiles(root, paths, LIMITS.fileBytes);
     }
   } catch (error) {
@@ -300,16 +348,14 @@ export function unmetNeed(
 function resolveRunProblem(
   manifest: TaskManifest,
   requested: string | undefined,
-):
-  | { ok: true; problem?: { id: string; source: string; test: string } }
-  | { ok: false; summary: string } {
+): { ok: true; problem?: StepContext["problem"] } | { ok: false; summary: string } {
   if (requested === undefined) return { ok: true };
   const found = manifest.problems?.find((item) => item.id === requested);
-  const files = found ? problemFiles(RUNNERS[manifest.runner].plan, found.id) : null;
+  const files = found ? problemFiles(manifest.runner, found.id, found.folder) : null;
   if (!found || !files) {
     return { ok: false, summary: `問題 ${requested} はこの課題にありません` };
   }
-  return { ok: true, problem: { id: found.id, source: files.source, test: files.test } };
+  return { ok: true, problem: { id: found.id, ...files } };
 }
 
 /**
@@ -528,13 +574,31 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
   if (hasFilesStep) plannedSteps.push({ ...FILES_STEP });
   report({ type: "plan", steps: plannedSteps });
 
+  const before =
+    selected.problem?.folder && hasFilesStep
+      ? await collectFiles(root, manifest, selected.problem)
+      : undefined;
+  if (before) ctx.submitFiles = before.files.map(({ path }) => path);
   const steps = await executePlan(plan, ctx, options, report);
   let files: HashedFile[] = [];
   let protectedFiles: HashedFile[] = [];
   let imported: HashedFile[] = [];
   if (hasFilesStep && !options.signal?.aborted) {
     report({ type: "step-start", index: steps.length });
-    const collected = await collectFiles(root, manifest, selected.problem?.source);
+    const collected = await collectFiles(root, manifest, selected.problem);
+    if (before && collected.step.status === "passed") {
+      if (before.step.status !== "passed") collected.step = before.step;
+      else if (
+        JSON.stringify([before.files, before.protected, before.imported]) !==
+        JSON.stringify([collected.files, collected.protected, collected.imported])
+      ) {
+        collected.step = {
+          ...collected.step,
+          status: "failed",
+          summary: "確認中にファイルが変わりました。もう一度確かめてください",
+        };
+      }
+    }
     const index = steps.length;
     steps.push(collected.step);
     report({ type: "step-finish", index, step: collected.step });

@@ -1,0 +1,12 @@
+[
+  {
+    "type": "file-contains",
+    "path": "src/q03-rename/plan.txt",
+    "text": "明日の学習でファイルの操作を練習します",
+    "match": "exact"
+  },
+  {
+    "type": "file-absent",
+    "path": "src/q03-rename/memo.txt"
+  }
+]

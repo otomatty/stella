@@ -1,6 +1,7 @@
-import { expect, it } from "vitest";
-import { createApp } from "../src/app";
-import { records } from "../src/records";
+import { expect, it, vi } from "vitest";
+import { createApp } from "../src/records-api/app";
+import { records } from "../src/shared/records";
+import * as weeklyTotals from "../src/shared/sum-week";
 
 const errorMessage: unknown = expect.stringMatching(/\S/);
 
@@ -27,6 +28,20 @@ it("作業時間が未入力の記録を一覧に残す", async () => {
     records: records.filter((record) => record.week === "2026-W12"),
     total: 15,
   });
+});
+
+it("指定週の合計に配布済みの sumWeek の戻り値を使う", async () => {
+  const sumWeek = vi.spyOn(weeklyTotals, "sumWeek").mockReturnValue(123);
+  try {
+    const app = createApp();
+    const response = await app.request("/weeks/2026-W10/records");
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ total: 123 });
+    expect(sumWeek).toHaveBeenCalledWith(expect.any(Array), "2026-W10");
+  } finally {
+    sumWeek.mockRestore();
+  }
 });
 
 it("記録のない週には空の一覧と合計0分を返す", async () => {

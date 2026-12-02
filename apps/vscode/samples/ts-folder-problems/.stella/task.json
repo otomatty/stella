@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "devlab-training/samples/ts-folder-problems",
+  "title": "来週の学習予定を作る",
+  "kind": "basic",
+  "runner": "ts-test",
+  "submit": { "files": ["src/**/*.ts", "src/q01-week/**"] },
+  "protected": ["package.json", "package-lock.json", "tsconfig.json", ".oxlintrc.json", "vitest.config.js", "src/shared/**", "tests/**"],
+  "toolchain": 2,
+  "checks": { "lint": true, "format": false },
+  "problems": [{ "id": "q01-week", "title": "来週の日付を表示し、別の日付をテストする", "folder": true }]
+}

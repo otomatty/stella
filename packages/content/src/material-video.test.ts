@@ -354,9 +354,9 @@ describe("Gemini の読み上げ回数", () => {
     });
   });
 
-  it("上限は未設定なら 100 で、正の整数以外は拒む", () => {
+  it("上限は未設定なら 500 で、正の整数以外は拒む", () => {
     expect(videoTtsDailyLimit(undefined)).toBe(DEFAULT_VIDEO_TTS_DAILY_LIMIT);
-    expect(videoTtsDailyLimit("  ")).toBe(100);
+    expect(videoTtsDailyLimit("  ")).toBe(500);
     expect(videoTtsDailyLimit("80")).toBe(80);
     expect(() => videoTtsDailyLimit("0")).toThrow("VIDEO_TTS_DAILY_LIMIT");
     expect(() => videoTtsDailyLimit("10.5")).toThrow("VIDEO_TTS_DAILY_LIMIT");

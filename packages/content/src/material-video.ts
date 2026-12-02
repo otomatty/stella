@@ -172,7 +172,7 @@ export interface VideoState {
   revisions?: Record<string, string>;
 }
 
-export const DEFAULT_VIDEO_TTS_DAILY_LIMIT = 100;
+export const DEFAULT_VIDEO_TTS_DAILY_LIMIT = 500;
 const PACIFIC = "America/Los_Angeles";
 
 /** 太平洋時間の暦日 (YYYY-MM-DD)。Gemini の 1 日の上限はここが変わるときに戻る。 */

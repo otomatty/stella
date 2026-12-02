@@ -15,26 +15,11 @@
   "environment": "devlab-hono-ts-02",
   "submit": {
     "files": [
-      "src/**/*.ts"
+      "src/**/*.ts",
+      "src/records-api/**"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [],
-    "rubric": [
-      {
-        "id": "route-contract",
-        "criterion": "入力の形式と記録の有無を調べ、仕様どおりの状態コードと JSON を返している。",
-        "required": true
-      },
-      {
-        "id": "reuse-week-total",
-        "criterion": "週の合計に配布済みの sumWeek を使い、確定では指定した ID の記録を更新している。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -57,13 +42,21 @@
     ".prettierrc.json",
     ".prettierignore",
     "tests/**",
-    "src/types.ts",
-    "src/records.ts",
-    "src/sum-week.ts"
+    "src/shared/**",
+    "src/shared/records.ts",
+    "src/shared/sum-week.ts",
+    "src/shared/types.ts"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "records-api",
+      "title": "週報の記録を API で返す",
+      "folder": true
+    }
+  ]
 }

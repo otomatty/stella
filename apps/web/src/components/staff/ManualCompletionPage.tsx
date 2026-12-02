@@ -1,3 +1,4 @@
+import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { PageContainer } from "@/components/common/PageContainer";
@@ -135,7 +136,9 @@ function TaskRow({
                         ? "まだ"
                         : problem.source === "manual"
                           ? "済み（手で）"
-                          : "済み（テスト）"}
+                          : problem.source === "legacy-pass"
+                            ? LEGACY_PROBLEM_PASS_LABEL
+                            : "済み（テスト）"}
                       {problem.source === "manual" ? (
                         <>
                           ・{problem.manualByName ?? "管理者"}・

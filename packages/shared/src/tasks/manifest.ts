@@ -14,7 +14,7 @@ import { isCiWorkflowPath } from "./ci-run.js";
 import { DOTNET_PROTECTED_FILES } from "./dotnet.js";
 import { type EnvironmentRequirement, validateEnvironmentRequirement } from "./environment.js";
 import { parsePublicSourceReferences, type PublicSourceReference } from "./source-reference.js";
-import { type TaskProblem, readProblems } from "./problems.js";
+import { type ProblemPaths, type TaskProblem, isProblemSource, readProblems } from "./problems.js";
 import { isRunnerId, RUNNER_IDS, RUNNERS, type RunnerId } from "./runners.js";
 
 /** 課題フォルダーの中で、拡張が使うディレクトリ。 */
@@ -253,6 +253,36 @@ function validateStaticCheck(raw: unknown, at: string, errors: string[]): void {
   }
 }
 
+/** 問題別の checks.json は、その問題に属するパスだけを検査する。 */
+export function readProblemStaticChecks(text: string, files: ProblemPaths): StaticCheck[] {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text.replace(/^\uFEFF/, ""));
+  } catch {
+    throw new Error(`${files.test} を JSON として読めません`);
+  }
+  if (!Array.isArray(raw) || raw.length === 0) {
+    throw new Error(`${files.test} は確認項目を 1 件以上含む配列で書いてください`);
+  }
+  const errors: string[] = [];
+  raw.forEach((check, index) => {
+    const at = `${files.test}[${index}]`;
+    validateStaticCheck(check, at, errors);
+    if (
+      isObject(check) &&
+      (typeof check.path !== "string" || !isProblemSource(files, check.path))
+    ) {
+      errors.push(
+        files.folder
+          ? `${at}.path は "${files.source}/" の中にしてください`
+          : `${at}.path は "${files.source}" にしてください`,
+      );
+    }
+  });
+  if (errors.length) throw new Error(errors.join("\n"));
+  return raw as StaticCheck[];
+}
+
 /** task.json の中身 (JSON.parse 済み) を検証して、既定値を埋めた定義を返す。 */
 export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   if (!isObject(raw)) return { ok: false, errors: ["task.json はオブジェクトで書いてください"] };
@@ -421,9 +451,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
       staticChecks = raw.static.checks as StaticCheck[];
     }
   }
-  if (raw.runner === "static-preview" && (!staticChecks || staticChecks.length === 0)) {
-    errors.push("runner が static-preview の課題には static.checks が要ります");
-  }
 
   let gitChecks: GitCheck[] | undefined;
   if (raw.git !== undefined) {
@@ -474,9 +501,11 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
-  const problemPlan = isRunnerId(raw.runner) ? RUNNERS[raw.runner].plan : null;
-  const problems = readProblems(raw.problems, problemPlan);
+  const problems = readProblems(raw.problems, isRunnerId(raw.runner) ? raw.runner : null);
   errors.push(...problems.errors);
+  if (raw.runner === "static-preview" && !problems.problems && !staticChecks?.length) {
+    errors.push("runner が static-preview の課題には static.checks が要ります");
+  }
   if (raw.problemSteps !== undefined && (raw.problemSteps !== true || !problems.problems)) {
     errors.push("problemSteps は problems のある課題に true を指定できます");
   }

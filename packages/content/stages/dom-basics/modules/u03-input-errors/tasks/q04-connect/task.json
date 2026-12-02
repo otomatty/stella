@@ -22,30 +22,10 @@
   "environment": "dom-test-02",
   "submit": {
     "files": [
-      "src/order.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "validate-before-calculation",
-        "criterion": "数量の value を Number で変換し、整数で下限と上限の間にあることを確かめてから、checked で取得した会員区分とともに計算に使っている。",
-        "required": true
-      },
-      {
-        "id": "calculation-order",
-        "criterion": "割引を税より先に適用し、税の端数を切り捨て、税を足した金額で送料を決めている。",
-        "required": true
-      },
-      {
-        "id": "replace-order-output",
-        "criterion": "フォームの submit の処理で preventDefault を呼び、エラー文と合計を textContent で更新し、エラー文が空なら aria-invalid を外すか false にしている。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -74,11 +54,23 @@
     ".prettierignore",
     "index.html",
     "tests/**",
-    "src/main.js"
+    "src/shared/main.js"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q04-01-show-order-total",
+      "title": "注文フォームで合計を表示する",
+      "after": "3-2-3",
+      "refs": [
+        "javascript-basics:3-2-2",
+        "3-1-2",
+        "3-2-2"
+      ]
+    }
+  ]
 }

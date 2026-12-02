@@ -15,21 +15,11 @@
   "environment": "ts-test-02",
   "submit": {
     "files": [
-      "src/**/*.ts"
+      "src/**/*.ts",
+      "src/week-total/**"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [],
-    "rubric": [
-      {
-        "id": "week-total",
-        "criterion": "受講者が書いたテストは対象週だけの場合と別の週の記録を加えた場合を比較し、合計が変わらないことを確かめている。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -47,13 +37,21 @@
     ".prettierrc.json",
     ".prettierignore",
     "tests/**",
-    "src/records.ts",
-    "src/format-record.ts",
-    "src/demo.ts"
+    "src/shared/**",
+    "src/shared/demo.ts",
+    "src/shared/format-record.ts",
+    "src/shared/records.ts"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "week-total",
+      "title": "指定した週の合計を出す",
+      "folder": true
+    }
+  ]
 }

@@ -1,5 +1,35 @@
 import { expect, it } from "vitest";
-import { recordingOptions, selectsScenario } from "./options";
+import {
+  cliEntryPathFor,
+  defaultExecutableCandidates,
+  recordingOptions,
+  selectsScenario,
+  windowsCliPathFrom,
+} from "./options";
+
+it("lists executable candidates in platform order", () => {
+  expect(defaultExecutableCandidates("linux", {})).toEqual([
+    "/opt/vscode/code",
+    "/usr/share/code/code",
+  ]);
+  expect(
+    defaultExecutableCandidates("win32", { LOCALAPPDATA: "C:\\Users\\Learner\\AppData\\Local" }),
+  ).toEqual(["C:\\Users\\Learner\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"]);
+  expect(defaultExecutableCandidates("win32", {})).toEqual([]);
+  expect(defaultExecutableCandidates("darwin", {})).toEqual([]);
+});
+
+it("finds the CLI entry under the VS Code installation", () => {
+  expect(cliEntryPathFor("linux", "/opt/vscode/code")).toBe("/opt/vscode/resources/app/out/cli.js");
+  const cmdPath = cliEntryPathFor("win32", "C:\\Microsoft VS Code\\Code.exe");
+  expect(cmdPath).toBe("C:\\Microsoft VS Code\\bin\\code.cmd");
+  expect(windowsCliPathFrom(cmdPath, '"%~dp0..\\version\\resources\\app\\out\\cli.js"')).toBe(
+    "C:\\Microsoft VS Code\\version\\resources\\app\\out\\cli.js",
+  );
+  expect(() => windowsCliPathFrom(cmdPath, "@echo off")).toThrow(
+    "cli.js の場所を読み取れませんでした",
+  );
+});
 
 it("keeps clip scenarios out of ordinary recordings and selects clips by partial id", () => {
   const normal = { id: "submit" };

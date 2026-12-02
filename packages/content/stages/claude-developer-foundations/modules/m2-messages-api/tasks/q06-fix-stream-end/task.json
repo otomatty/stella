@@ -15,35 +15,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/render-stream.js"
+      "src/*.js"
     ],
     "explanation": false,
-    "debuggingRecord": true
-  },
-  "review": {
-    "rules": [
-      {
-        "id": "CR-SCOPE-01",
-        "required": true
-      },
-      {
-        "id": "CR-DEBUG-01",
-        "required": false
-      }
-    ],
-    "rubric": [
-      {
-        "id": "message-end",
-        "criterion": "本文の差分だけを順につなぎ、ブロックの終端では受信を続け、message_stop で控えた停止理由に応じた状態を返している",
-        "required": true
-      },
-      {
-        "id": "failed-or-interrupted",
-        "criterion": "error には受信済みの本文とエラー種別を返し、終端なしの受信終了を区別し、未知のイベントは読み飛ばしている",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
+    "debuggingRecord": false
   },
   "support": {
     "hintLevels": 2,
@@ -69,5 +44,15 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q06-01-render-stream",
+      "title": "途中で切れた回答を完了と表示するのを直す",
+      "after": "2-4-5",
+      "refs": [
+        "2-4-4"
+      ]
+    }
+  ]
 }

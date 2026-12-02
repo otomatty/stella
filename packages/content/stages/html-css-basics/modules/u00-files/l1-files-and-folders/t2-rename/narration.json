@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "slidesHash": "affdd88ddf0ad70f",
+  "slidesHash": "7957901d319360e5",
   "slides": [
     {
       "cues": [
@@ -33,7 +33,7 @@
     {
       "cues": [
         {
-          "text": "画面の例は、memo.txt の名前を plan.txt に変えて Enter キーで決める流れです。"
+          "text": "画面では、問題のフォルダーにある memo.txt を plan.txt に変え、Enter キーで決めます。"
         },
         {
           "text": "表では、.txt は文章のメモ、.html は HTML の文書を表します。"

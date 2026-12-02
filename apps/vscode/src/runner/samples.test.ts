@@ -1,7 +1,9 @@
 import { execFile } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { cp, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { canSubmit } from "@stella/shared/tasks/run-result";
 import { describe, expect, it } from "vitest";
@@ -28,6 +30,109 @@ const FIRST_PAGE_FAILURE =
   "<h1> の文字が「今日の学習予定」になっていません (いまは「Web学習を始めました」)";
 
 describe("samples", () => {
+  it("HTML のフォルダー問題は名前変更とファイル作成をまとめて確認する", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-html-folder-"));
+    try {
+      await cp(sample("html-folder-problems"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      const run = () => runTask({ ...loaded, problem: "q01-plan" });
+      const starter = await run();
+      expect(starter.outcome).toBe("failed");
+      expect(starter.steps[0]?.tests?.find(({ file }) => file?.endsWith("/memo.txt"))?.status).toBe(
+        "failed",
+      );
+      await rename(
+        path.join(root, "src/q01-plan/memo.txt"),
+        path.join(root, "src/q01-plan/plan.txt"),
+      );
+      await writeFile(path.join(root, "src/q01-plan/index.html"), "<h1>今日の予定</h1>");
+      const solved = await run();
+      expect(solved.outcome).toBe("passed");
+      expect(solved.files.map(({ path }) => path)).toEqual([
+        "src/q01-plan/index.html",
+        "src/q01-plan/plan.txt",
+      ]);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("TypeScript のフォルダー問題は配布テストと受講者のテストを実行する", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-ts-folder-"));
+    try {
+      await cp(sample("ts-folder-problems"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      await mkdir(path.join(root, "node_modules"));
+      for (const [name, relative] of [
+        ["vitest", "../../../../node_modules/vitest"],
+        ["typescript", "../../node_modules/typescript"],
+      ]) {
+        await symlink(
+          fileURLToPath(new URL(relative, import.meta.url)),
+          path.join(root, "node_modules", name),
+          "junction",
+        );
+      }
+      const fingerprint = createHash("sha256")
+        .update(await readFile(path.join(root, "package.json")))
+        .update("\0")
+        .update(await readFile(path.join(root, "package-lock.json")))
+        .update(`\0${process.versions.node.split(".")[0]}`)
+        .digest("hex");
+      await writeFile(path.join(root, ".stella/deps.json"), JSON.stringify({ fingerprint }));
+      // 別の問題の型エラーと、ファイル名に選択中のテスト名を含むテストを実行しない。
+      const other = path.join(root, "src/other");
+      await mkdir(path.join(other, "tests"), { recursive: true });
+      await writeFile(
+        path.join(other, "tests/q01-week.test.ts"),
+        'const wrong: number = "wrong"; throw wrong;',
+      );
+      // ネットワークなしで、リポジトリに入っている TypeScript と Vitest の手順を実行する。
+      const run = () =>
+        runTask({
+          ...loaded,
+          manifest: { ...loaded.manifest, checks: { ...loaded.manifest.checks, lint: false } },
+          problem: "q01-week",
+          toolchain: { node: process.execPath, npm: null },
+        });
+      const starter = await run();
+      expect(starter.steps.find(({ id }) => id === "typecheck")?.status).toBe("passed");
+      expect(
+        starter.steps.find(({ id }) => id === "test")?.tests?.map(({ status }) => status),
+      ).toEqual(["failed"]);
+      const implementation = path.join(root, "src/q01-week/week.ts");
+      await writeFile(
+        implementation,
+        (await readFile(implementation, "utf8")).replace("daysPerWeek - 1", "daysPerWeek"),
+      );
+      await writeFile(
+        path.join(root, "src/q01-week/other-week.test.ts"),
+        [
+          'import { expect, test } from "vitest";',
+          'import { nextWeek } from "./week";',
+          'test("別の日付", () => expect(nextWeek(15)).toBe(22));',
+        ].join("\n"),
+      );
+      const solved = await run();
+      expect(solved.outcome, JSON.stringify(solved.steps)).toBe("passed");
+      expect(
+        solved.steps
+          .find(({ id }) => id === "test")
+          ?.tests?.map(({ file }) => file)
+          .sort(),
+      ).toEqual(["src/q01-week/other-week.test.ts", "tests/q01-week.test.ts"]);
+      expect(solved.files.map(({ path }) => path)).toEqual([
+        "src/q01-week/other-week.test.ts",
+        "src/q01-week/plan.ts",
+        "src/q01-week/week.ts",
+      ]);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  }, 20_000);
+
   it("first-page は定義が正しく、見出しを直す前は要修正になる", async () => {
     const loaded = await loadTask(sample("first-page"));
     expect(loaded.ok).toBe(true);
@@ -66,6 +171,86 @@ describe("samples", () => {
     expect(result.files.map((f) => f.path)).toEqual(["index.html"]);
     expect(JSON.stringify(result)).not.toContain("山田");
   });
+
+  it("HTML の問題を個別と全体で確認し、見出しと段落を入れると通る", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-html-problems-"));
+    try {
+      await cp(sample("html-problems"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      const heading = { id: "q01-heading", html: "<h1>はじめてのページ</h1>" };
+      const paragraph = { id: "q02-paragraph", html: "<p>HTML を学びます。</p>" };
+      const run = (problem?: string) =>
+        runTask({
+          root,
+          manifest: {
+            ...loaded.manifest,
+            static: { checks: [{ type: "file-exists", path: "src/q01-heading.html" }] },
+          },
+          manifestSha256: loaded.manifestSha256,
+          problem,
+        });
+      for (const { id } of [heading, paragraph]) {
+        const result = await run(id);
+        expect(result.outcome).toBe("failed");
+        expect(result.steps[0]?.tests?.map((test) => test.file)).toEqual([
+          `src/${id}.html`,
+          `src/${id}.html`,
+        ]);
+      }
+      for (const { id, html } of [heading, paragraph]) {
+        const file = path.join(root, `src/${id}.html`);
+        await writeFile(
+          file,
+          (await readFile(file, "utf8")).replace("</body>", `  ${html}\n  </body>`),
+        );
+        const result = await run(id);
+        expect(result.outcome).toBe("passed");
+        expect(result.files.map((entry) => entry.path)).toEqual([`src/${id}.html`]);
+      }
+      const whole = await run();
+      expect(whole.outcome).toBe("passed");
+      expect(whole.steps[0]?.tests).toHaveLength(5);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("JavaScript の見本は各問題の Vitest が落ち、戻り値を直すと通る", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-node-problems-"));
+    try {
+      await cp(sample("node-problems"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      expect(loaded.manifest.runner).toBe("node-test");
+      expect(loaded.manifest.problems?.map(({ id }) => id)).toEqual(["q01-add", "q02-double"]);
+      const modules = fileURLToPath(new URL("../../../../node_modules/", import.meta.url));
+      await symlink(modules, path.join(root, "node_modules"), "junction");
+      const vitest = path.join(modules, "vitest", "vitest.mjs");
+      const execFileAsync = promisify(execFile);
+      for (const [id, before, after] of [
+        ["q01-add", "return left - right;", "return left + right;"],
+        ["q02-double", "return value;", "return value * 2;"],
+      ]) {
+        const report = path.join(root, "vitest-report.json");
+        const test = () =>
+          execFileAsync(
+            process.execPath,
+            [vitest, "run", `./tests/${id}.test.js`, "--reporter=json", `--outputFile=${report}`],
+            { cwd: root },
+          );
+        const result = async () => JSON.parse(await readFile(report, "utf8"));
+        await expect(test()).rejects.toMatchObject({ code: 1 });
+        expect(await result()).toMatchObject({ numFailedTests: 1 });
+        const file = path.join(root, `src/${id}.js`);
+        await writeFile(file, (await readFile(file, "utf8")).replace(before, after));
+        await test();
+        expect(await result()).toMatchObject({ numPassedTests: 1 });
+      }
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  }, 20_000);
 
   it("env-check は定義が正しい", async () => {
     const loaded = await loadTask(sample("env-check"));

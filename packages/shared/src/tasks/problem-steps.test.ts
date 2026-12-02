@@ -63,3 +63,12 @@ describe("問題の解放状態", () => {
     expect(presentProblemStep(steps, 2, new Set())).toBeNull();
   });
 });
+
+it("HTML の doctype の後に書いた 1 行または複数行の問題文を読む", () => {
+  expect(
+    problemStatementFromSource("<!DOCTYPE HTML>\r\n<!-- 問1 見出し -->", "src/q1.html"),
+  ).toEqual({ heading: "問1 見出し", details: [] });
+  expect(
+    problemStatementFromSource("<!--\n 問2 段落\n 本文を入れる。\n-->\n<p></p>", "src/q2.html"),
+  ).toEqual({ heading: "問2 段落", details: ["本文を入れる。"] });
+});

@@ -31,6 +31,6 @@ U00 の課題は「メモのファイルを作る」(`q01-note-file`) と「フ�
 - 画面幅への対応
 - 余白・文字・色の規則
 
-相対リンクの単元では `relative-link` を評価します。冒頭の課題は `static-web-02` の環境で、`static-preview` を使って確認します。
+相対リンクの単元では `relative-link` を評価します。冒頭の4課題は `static-web-02` の環境で取り組みます。各課題にフォルダー単位の問題が1問あり、`src/<問題ID>/` の中で作業します。「確認して提出」で `static-preview` の確認がすべて通ると、その問題が提出されて課題に合格します。
 
 単元の一覧は [01 §3 M02 HTML CSSとデザイン基礎](../../../../docs/curriculum/01-content-split-and-learning-order.md#m02-html-cssとデザイン基礎) を参照してください。

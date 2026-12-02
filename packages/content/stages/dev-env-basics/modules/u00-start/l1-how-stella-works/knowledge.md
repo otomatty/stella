@@ -8,13 +8,13 @@ sourceRefs: []
 ### Q1. 学ぶ順序として正しいものはどれですか？
 <!-- kind: single; skills: stella-task-loop -->
 
-- A. 読む → VS Code で課題 → 確認 → 提出 → 結果を見る
-- B. 提出 → 読む → 課題を書く → 結果を見る
+- A. 読む → VS Code で書く → 確認して提出
+- B. 提出 → Web で読む → VS Code で書く
 
 <details>
 <summary>解答</summary>
 
-**A** — 課題を書いたら、手元で確認してから提出します。
+**A** — 最初の課題では、手元の確認が通ると問題が提出されます。
 
 </details>
 

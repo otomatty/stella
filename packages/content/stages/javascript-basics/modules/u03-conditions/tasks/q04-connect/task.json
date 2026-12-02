@@ -21,30 +21,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/order.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "guard-zero-quantity",
-        "criterion": "数量が 0 個なら、単価や会員区分にかかわらず、通常の計算に入る前に 0 を返す。",
-        "required": true
-      },
-      {
-        "id": "discount-before-tax",
-        "criterion": "単価と数量を掛けた小計が 3,000 円以上かつ会員のときだけ 300 円を引き、割引後の小計の 10% を Math.floor で切り捨てて税にする。",
-        "required": true
-      },
-      {
-        "id": "shipping-after-tax",
-        "criterion": "税を足した金額が 3,000 円以上のときだけ送料無料とし、最後に送料を足して返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -71,5 +51,15 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q04-01-order-total",
+      "title": "支払う合計を求める",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    }
+  ]
 }

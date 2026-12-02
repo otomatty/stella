@@ -4,55 +4,48 @@
   "kind": "basic",
   "pattern": "html-page",
   "skills": {
-    "uses": ["html-document", "preview-changes"],
-    "assesses": ["stella-task-loop"]
+    "uses": [
+      "html-document",
+      "preview-changes"
+    ],
+    "assesses": [
+      "stella-task-loop"
+    ]
   },
   "runner": "static-preview",
   "environment": "static-web-02",
   "submit": {
-    "files": ["index.html"],
+    "files": [
+      "src/q01-first-page.html"
+    ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "heading",
-        "criterion": "ページの見出しが指定した内容を表している",
-        "required": true
-      },
-      {
-        "id": "other-elements",
-        "criterion": "h1 以外の要素を消したり増やしたりしていない",
-        "required": false
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
     "solutionUnlock": "after-hints"
   },
-  "sources": ["SRC-mdn-html-20261005"],
+  "sources": [
+    "SRC-mdn-html-20261005"
+  ],
   "estimatedMinutes": 30,
-  "protected": ["tests/**"],
+  "protected": [
+    "tests/**"
+  ],
   "checks": {
     "lint": false,
     "format": false
   },
-  "static": {
-    "checks": [
-      {
-        "type": "html-document",
-        "path": "index.html"
-      },
-      {
-        "type": "element-text",
-        "path": "index.html",
-        "tag": "h1",
-        "text": "はじめてのページ",
-        "match": "exact"
-      }
-    ]
-  }
+  "problems": [
+    {
+      "id": "q01-first-page",
+      "title": "最初のページを作る",
+      "after": "0-1-4",
+      "refs": [
+        "0-1-1",
+        "0-1-2",
+        "0-1-3"
+      ]
+    }
+  ]
 }

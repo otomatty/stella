@@ -12,10 +12,14 @@ import { ApiError } from "./authz.js";
 import {
   loadProblemRevisionHashes,
   countableProblemResults,
+  readFolderFiles,
   readProblemDependencies,
   submittedProblemImportSpecifiers,
   type ProblemRevisionHashes,
+  type SavedProblemResult,
 } from "./task-problem-hashes.js";
+import type { ProblemResultSource } from "@stella/shared/tasks/problem-steps";
+import { legacyTaskPassAt } from "./task-pass-source.js";
 import { readTaskDefinition } from "./task-problem-submission.js";
 
 export function encodePosition(value: unknown): string {
@@ -58,6 +62,7 @@ interface ProblemRow {
   firstPassedAt: number;
   path?: string;
   importSpecifiers?: readonly string[] | null;
+  files?: SavedProblemResult["files"];
   resultRowId: number | null;
   codeBytes: number | null;
   resultUpdatedAt: number | null;
@@ -71,11 +76,12 @@ function problemSummary(
   rows: ProblemRow[],
   taskPassed: boolean,
   revisions?: ProblemRevisionHashes,
+  legacyPassedAt?: number | null,
 ) {
   const problems = readTaskDefinition(definition).problems;
   if (!problems) return undefined;
   const current = new Set(problems.map((p) => p.id));
-  const sources = new Map<string, ProblemRow["source"]>();
+  const sources = new Map<string, ProblemResultSource>();
   // 履歴は新しい順。数える版の中で各問題のいちばん新しい出所だけを使う。
   for (const row of countableProblemResults(
     rows.map((row) => ({
@@ -91,18 +97,24 @@ function problemSummary(
       sources.set(row.problemId, row.source);
     }
   }
+  if (legacyPassedAt != null) {
+    for (const id of current) if (!sources.has(id)) sources.set(id, "legacy-pass");
+  }
   return { total: problems.length, passed: sources.size, sources: [...new Set(sources.values())] };
 }
 
 // 1 問の受付上限を守り、ページ内のコードは本文を溜めずに小分けに読む。
 const MAX_PROBLEM_CODE_BYTES = 64 * 1024;
+const MAX_PROBLEM_FOLDER_JSON_BYTES = 512 * 1024;
 const CODE_BATCH_BYTES = 1024 * 1024;
 const CODE_BATCH_ROWS = 200;
-const storedCodeBytes = sql`length(cast(r.code as blob))`;
+const storedCodeBytes = sql`length(cast(coalesce(r.files,r.code) as blob))`;
 
 function problemCodeBytes(needed: SQL) {
   return sql`case when ${needed} then
-    case when ${storedCodeBytes} <= ${MAX_PROBLEM_CODE_BYTES} then ${storedCodeBytes} end
+    case when ${storedCodeBytes} <=
+      case when r.files is null then ${MAX_PROBLEM_CODE_BYTES} else ${MAX_PROBLEM_FOLDER_JSON_BYTES} end
+      then ${storedCodeBytes} end
   end`;
 }
 
@@ -133,8 +145,13 @@ async function loadProblemImports(db: Db, rows: Iterable<ScopedProblemRow>) {
       row.problemId,
     ]);
     // 行の更新や rowid の再利用があったら、最初に読み取った結果と混ぜない。
-    for (const row of await db.all<{ resultRowId: number; path: string; code: string }>(sql`
-      select r.rowid resultRowId,r.path,r.code
+    for (const row of await db.all<{
+      resultRowId: number;
+      path: string;
+      code: string;
+      files: string | null;
+    }>(sql`
+      select r.rowid resultRowId,r.path,r.code,r.files
       from json_each(${JSON.stringify(keys)}) k
       join task_problem_results r on r.rowid=json_extract(k.value,'$[0]')
         and r.content_hash=json_extract(k.value,'$[1]')
@@ -148,6 +165,7 @@ async function loadProblemImports(db: Db, rows: Iterable<ScopedProblemRow>) {
       const target = batch.get(row.resultRowId);
       if (!target) continue;
       target.path = row.path;
+      target.files = readFolderFiles(row.files);
       target.importSpecifiers = submittedProblemImportSpecifiers(row.path, row.code);
     }
     batch.clear();
@@ -272,8 +290,17 @@ export async function readGroupProgress(
     }>(
       sql`select t.id,t.title,u.id unit_id,u.title unit_title,u.stage_id,t.definition,t.content_hash from tasks t join sections u on u.id=t.section_id join (${scope}) s on s.id=u.stage_id where t.active=1 and t.variant_of is null order by u."order",u.id,t."order",t.id`,
     ),
-    db.all<{ user_id: string; task_id: string; status: string; passed_at: number | null }>(
-      sql`select tp.user_id,tp.task_id,tp.status,tp.passed_at from task_progress tp join (${page}) p on p.id=tp.user_id join tasks t on t.id=tp.task_id join sections u on u.id=t.section_id join (${scope}) s on s.id=u.stage_id`,
+    db.all<{
+      user_id: string;
+      task_id: string;
+      status: string;
+      passed_at: number | null;
+      legacy_passed_at: number | null;
+    }>(
+      sql`select task_progress.user_id,task_progress.task_id,task_progress.status,task_progress.passed_at,
+        ${at === null ? legacyTaskPassAt() : sql`null`} legacy_passed_at
+        from task_progress join (${page}) p on p.id=task_progress.user_id join tasks t on t.id=task_progress.task_id
+        join sections u on u.id=t.section_id join (${scope}) s on s.id=u.stage_id`,
     ),
     db.all<{
       user_id: string;
@@ -401,6 +428,7 @@ export async function readGroupProgress(
               problemMap.get(k) ?? [],
               isPassed,
               hashes.get(task.id),
+              tp?.legacy_passed_at,
             ),
           });
         }

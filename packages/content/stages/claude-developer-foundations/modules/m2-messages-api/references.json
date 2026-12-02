@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-messages-api@7",
-  "contentHash": "53b997ce6f012165c65c19b56aec178a0ccd6c6c0edb321dc95d8d49cadb8c67",
+  "unitId": "claude-developer-foundations/m2-messages-api@8",
+  "contentHash": "3745e19b7624492fa4cff29c21b513a77c11b1bb22fe48f08604b418d1481e62",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -354,7 +354,7 @@
         "SRC-claude-docs-messages-20261031",
         "SRC-claude-api-messages-create-20261031"
       ],
-      "usedFor": "教材独自の課題。会話の履歴と新しい発言から Messages API のリクエストを組み立て、応答のテキストのブロックをつなぐ関数の受入条件",
+      "usedFor": "教材独自の課題。会話の履歴と新しい発言から Messages API のリクエストを組み立て、応答のテキストのブロックをつなぐ関数の受入条件。対応する問題は「会話の履歴からリクエストを作る、応答のブロックから本文を読む」。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

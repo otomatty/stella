@@ -118,7 +118,7 @@ const manifest: TaskBundle["manifest"] = {
   id: taskId,
   title: "課題",
   kind: "basic",
-  runner: "node-test",
+  runner: "http-mock",
   submit: { files: ["index.js"] },
   protected: ["tests/**"],
   checks: { lint: false, format: false },

@@ -20,6 +20,7 @@ import {
   firstGuidanceBy,
   guidancePriority,
 } from "./stage-grant-guidance.js";
+import { addLegacyPassedProblems, legacyTaskPassAt } from "./task-pass-source.js";
 import { loadProblemRevisionHashes } from "./task-problem-hashes.js";
 import { countedProblemIds, readTaskDefinition } from "./task-problem-submission.js";
 
@@ -74,6 +75,7 @@ export async function loadGuidedStages(db: Db, caller: Caller): Promise<GuidedSt
       hash: tasks.contentHash,
       definition: taskRevisions.definition,
       status: taskProgress.status,
+      legacyPassedAt: legacyTaskPassAt(),
     })
     .from(tasks)
     .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -93,6 +95,7 @@ export async function loadGuidedStages(db: Db, caller: Caller): Promise<GuidedSt
       contentHash: taskProblemResults.contentHash,
       path: taskProblemResults.path,
       code: taskProblemResults.code,
+      files: taskProblemResults.files,
       source: taskProblemResults.source,
     })
     .from(taskProblemResults)
@@ -142,6 +145,7 @@ export async function loadGuidedStages(db: Db, caller: Caller): Promise<GuidedSt
       passed,
       hashes.get(row.id),
     );
+    addLegacyPassedProblems(counted, problems, row.legacyPassedAt);
     entry.problems += problems.length;
     entry.passedProblems += problems.filter((problem) => counted.has(problem.id)).length;
     progress.set(row.stageId, entry);

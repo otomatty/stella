@@ -26,6 +26,7 @@ import {
   type TaskManifest,
 } from "@stella/shared/tasks/manifest";
 import type { SupportEvent } from "@stella/shared/tasks/submission";
+import { isProblemSource, problemFiles } from "@stella/shared/tasks/problems";
 import {
   createNewFile,
   LIMITS,
@@ -685,8 +686,18 @@ async function planReplacements(
   for (const [rel, data] of ordered) {
     const previousHash = Object.hasOwn(oldFiles, rel) ? oldFiles[rel] : undefined;
     const nextHash = fileHash(data);
-    if (editable.has(rel) && previousHash === nextHash && (await isPlainFile(root, rel))) continue;
+    const folderSource = editable.has(rel) && isFolderProblemSource(manifest, rel);
+    if (
+      editable.has(rel) &&
+      previousHash === nextHash &&
+      (folderSource || (await isPlainFile(root, rel)))
+    )
+      continue;
     const before = await readExisting(root, rel);
+    if (!before && folderSource && previousHash !== undefined) {
+      clashes.push(rel);
+      continue;
+    }
     const currentHash = before && fileHash(before);
     if (currentHash === nextHash) continue;
     if (before && policy.mode === "add" && previousHash === undefined) {
@@ -703,7 +714,10 @@ async function planReplacements(
         if (
           codeHashes &&
           currentEditable.has(rel) &&
-          (await starterCodeHash(data)) === codeHashes[rel]
+          (await starterCodeHash(
+            data,
+            manifest.runner === "static-preview" && manifest.problems ? rel : undefined,
+          )) === codeHashes[rel]
         )
           continue;
         clashes.push(rel);
@@ -755,6 +769,38 @@ async function assertDistributionPresent(root: string, paths: readonly string[])
   const missing: string[] = [];
   for (const rel of paths) if (!(await isPlainFile(root, rel))) missing.push(rel);
   if (missing.length > 0) throw new TaskInstallConflict("damaged", root, missing);
+}
+
+function isFolderProblemSource(manifest: TaskManifest, path: string): boolean {
+  return (
+    manifest.problems?.some(({ id, folder }) => {
+      const files = folder && problemFiles(manifest.runner, id, folder);
+      return files && isProblemSource(files, path);
+    }) ?? false
+  );
+}
+
+async function prepareProblemDirectories(
+  root: string,
+  manifest: TaskManifest,
+  create: boolean,
+): Promise<void> {
+  for (const { id, folder } of manifest.problems ?? []) {
+    const files = folder && problemFiles(manifest.runner, id, folder);
+    if (!files) continue;
+    const segments = files.source.split("/");
+    if (create) {
+      await ensureDirectoryIn(root, segments);
+    } else {
+      let directory = root;
+      for (const segment of segments) {
+        directory = path.join(directory, segment);
+        const found = await info(directory);
+        if (!found) break;
+        if (!found.isDirectory()) throw new TaskInstallConflict("occupied", root, [files.source]);
+      }
+    }
+  }
 }
 
 function backupDirectory(contentHash: string): string {
@@ -930,6 +976,7 @@ async function installTaskFiles(
   const rootInfo = await info(root);
   if (rootInfo && (!rootInfo.isDirectory() || rootInfo.isSymbolicLink()))
     throw new Error(`配布先に通常のフォルダーが必要です: ${root}`);
+  if (rootInfo) await prepareProblemDirectories(root, bundle.manifest, false);
 
   const receipt = rootInfo ? await readReceipt(root) : undefined;
   if (receipt === "invalid")
@@ -942,8 +989,12 @@ async function installTaskFiles(
       await updateDistribution(base, root, bundle, receipt, options);
     else {
       await writeDeferredRelease(base, root, bundle, options);
-      await assertDistributionPresent(root, paths);
+      await assertDistributionPresent(
+        root,
+        paths.filter((rel) => !isFolderProblemSource(bundle.manifest, rel)),
+      );
     }
+    await prepareProblemDirectories(root, bundle.manifest, true);
     return root;
   }
   const entries = filesToWrite(bundle, variant, options.now ?? new Date());
@@ -954,6 +1005,7 @@ async function installTaskFiles(
     );
     if (clashes.length > 0) throw new TaskInstallConflict("occupied", root, clashes);
     await installBeside(base, root, entries);
+    await prepareProblemDirectories(root, bundle.manifest, true);
     return root;
   }
   // 同じ親の下で組み立て、完成したディレクトリだけを rename で公開する。
@@ -965,6 +1017,7 @@ async function installTaskFiles(
       const dir = await ensureDirectoryIn(staging, parts.slice(0, -1));
       await writeNewFile(base, dir, parts[parts.length - 1], data);
     }
+    await prepareProblemDirectories(staging, bundle.manifest, true);
     // 公開の直前にも、親のフォルダーがリンクに差し替えられていないか確かめる。
     await assertPlainDirectory(base, staging);
     // Windows でも rename できるよう空の既存フォルダーだけを除く。

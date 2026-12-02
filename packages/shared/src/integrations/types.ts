@@ -1,3 +1,4 @@
+import type { ProblemResultSource } from "../tasks/problem-steps.js";
 export const INTEGRATION_SCOPES = [
   "groups:write",
   "members:write",
@@ -80,7 +81,7 @@ export interface IntegrationTaskProgress {
   passedAt: string | null;
   source: IntegrationSource | null;
   submissionUrl?: string;
-  problems?: { total: number; passed: number; sources: ("tests" | "manual")[] };
+  problems?: { total: number; passed: number; sources: ProblemResultSource[] };
 }
 export interface IntegrationProgress {
   members: {

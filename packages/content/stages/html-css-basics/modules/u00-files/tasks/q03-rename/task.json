@@ -15,25 +15,10 @@
   "environment": "static-web-02",
   "submit": {
     "files": [
-      "plan.txt"
+      "src/q03-rename/**"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "condition-1",
-        "criterion": "plan.txt に元の文が残っている",
-        "required": true
-      },
-      {
-        "id": "condition-2",
-        "criterion": "名前変更前の memo.txt が残っていない",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -51,17 +36,15 @@
     "lint": false,
     "format": false
   },
-  "static": {
-    "checks": [
-      {
-        "type": "file-contains",
-        "path": "plan.txt",
-        "text": "明日の学習でファイルの操作を練習します"
-      },
-      {
-        "type": "file-absent",
-        "path": "memo.txt"
-      }
-    ]
-  }
+  "problems": [
+    {
+      "id": "q03-rename",
+      "title": "memo.txt を plan.txt に変えて本文を残す",
+      "folder": true,
+      "after": "00-1-2",
+      "refs": [
+        "00-1-3"
+      ]
+    }
+  ]
 }

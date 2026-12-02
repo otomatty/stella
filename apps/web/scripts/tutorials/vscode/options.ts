@@ -1,4 +1,26 @@
+import path from "node:path";
 import { validateClipId } from "../lib/clips";
+
+export function defaultExecutableCandidates(platform: NodeJS.Platform, env: NodeJS.ProcessEnv) {
+  if (platform === "linux") return ["/opt/vscode/code", "/usr/share/code/code"];
+  if (platform === "win32" && env.LOCALAPPDATA) {
+    return [path.win32.join(env.LOCALAPPDATA, "Programs/Microsoft VS Code/Code.exe")];
+  }
+  return [];
+}
+
+export function cliEntryPathFor(platform: NodeJS.Platform, executable: string) {
+  if (platform === "linux") {
+    return path.posix.join(path.posix.dirname(executable), "resources/app/out/cli.js");
+  }
+  return path.win32.join(path.win32.dirname(executable), "bin", "code.cmd");
+}
+
+export function windowsCliPathFrom(cmdPath: string, cmd: string) {
+  const cliReference = /"(%~dp0[^"\r\n]*[\\/]cli\.js)"/i.exec(cmd)?.[1];
+  if (!cliReference) throw new Error(`${cmdPath} から cli.js の場所を読み取れませんでした`);
+  return path.win32.resolve(path.win32.dirname(cmdPath), cliReference.slice(5));
+}
 
 export function recordingOptions(argv: string[]) {
   const args = argv.filter((arg) => arg !== "--");

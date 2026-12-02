@@ -134,10 +134,11 @@ export function decideOutcome(
  */
 export function canSubmit(
   result: Pick<RunResult, "outcome" | "files" | "runner"> & Pick<Partial<RunResult>, "ci">,
+  allowEmpty = false,
 ): boolean {
   return (
     result.outcome === "passed" &&
-    (result.files.length > 0 || result.runner === "env-diagnose") &&
+    (result.files.length > 0 || allowEmpty || result.runner === "env-diagnose") &&
     (result.runner !== "ci-deploy" || Boolean(result.ci?.commit))
   );
 }

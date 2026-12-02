@@ -1,4 +1,9 @@
-import type { ProblemStepState, TaskProblemStepSummary, TaskRefSummary } from "./problem-steps.js";
+import type {
+  ProblemResultSource,
+  ProblemStepState,
+  TaskProblemStepSummary,
+  TaskRefSummary,
+} from "./problem-steps.js";
 import {
   isSafeRelativePattern,
   parseTaskManifest,
@@ -30,7 +35,9 @@ export interface TaskProblemItem {
   id: string;
   title: string;
   label: string;
-  source: string;
+  source?: string;
+  resultSource?: ProblemResultSource;
+  firstPassedAt?: string | null;
   state: ProblemStepState;
   /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
   manual?: boolean;

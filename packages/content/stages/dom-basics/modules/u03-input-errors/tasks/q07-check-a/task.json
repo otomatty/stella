@@ -23,30 +23,10 @@
   "environment": "dom-test-02",
   "submit": {
     "files": [
-      "src/inquiry.js"
+      "src/*.js"
     ],
-    "explanation": true,
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "validate-rules",
-        "criterion": "各欄の検証を分け、空欄や仕様にある境界を正しく判定している。",
-        "required": true
-      },
-      {
-        "id": "link-errors",
-        "criterion": "各欄のエラーを対応する段落と aria-invalid に反映し、修正された欄のエラーを消している。",
-        "required": true
-      },
-      {
-        "id": "stop-submit",
-        "criterion": "有効な入力でも無効な入力でもページを再読み込みせず、全欄が有効なときだけ完了を表示している。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -73,11 +53,18 @@
     ".prettierignore",
     "index.html",
     "tests/**",
-    "src/main.js"
+    "src/shared/main.js"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q07-01-inquiry-form",
+      "title": "確認A 問い合わせフォーム",
+      "after": "3-2-3"
+    }
+  ]
 }

@@ -35,18 +35,20 @@ describe("loadProblemRevisionHashes", () => {
   afterEach(() => database?.sqlite.close());
 
   async function seed(
-    stored: string,
+    stored: string | null,
     {
       oldFiles = {},
       currentFiles = {},
+      folder = false,
     }: {
       oldFiles?: Record<string, string>;
       currentFiles?: Record<string, string>;
+      folder?: boolean;
     } = {},
   ) {
     database = sqliteD1();
     const db = getDb({ DB: database.binding } as Env);
-    const problems = [{ id: "q1", title: "問1" }];
+    const problems = [{ id: "q1", title: "問1", ...(folder ? { folder: true as const } : {}) }];
     const manifest = {
       id: TASK,
       schemaVersion: 1,
@@ -54,12 +56,14 @@ describe("loadProblemRevisionHashes", () => {
       kind: "basic",
       runner: "node-test" as const,
       problems,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
       checks: { lint: false, format: false },
     };
     const files = {
-      "src/q1.ts": Buffer.from("export const value = 0;\n").toString("base64"),
-      "tests/q1.test.ts": Buffer.from('test("q1", () => {});\n').toString("base64"),
+      [folder ? "src/q1/main.js" : "src/q1.js"]: Buffer.from("export const value = 0;\n").toString(
+        "base64",
+      ),
+      "tests/q1.test.js": Buffer.from('test("q1", () => {});\n').toString("base64"),
     };
     const definition = JSON.stringify({
       runner: "node-test",
@@ -162,7 +166,7 @@ describe("loadProblemRevisionHashes", () => {
         problemId: "q1",
         contentHash: OLD,
         source: "tests" as const,
-        path: "src/q1.ts",
+        path: "src/q1.js",
         code: "export const value = 1;",
       },
     ];
@@ -174,6 +178,27 @@ describe("loadProblemRevisionHashes", () => {
       version: 3,
       hashes: currentHashes,
     });
+  });
+
+  it("フォルダー雛形のコメントだけが変わっても前の提出を数える", async () => {
+    const path = "src/q1/main.js";
+    const { db, currentHashes } = await seed(null, {
+      folder: true,
+      currentFiles: { [path]: btoa("// note\n\nexport const value = 0;\n") },
+    });
+    const rows = [
+      {
+        problemId: "q1",
+        contentHash: OLD,
+        source: "tests" as const,
+        files: [{ path, content: btoa("export const value = 1;\n") }],
+      },
+    ];
+    const cache = await loadProblemRevisionHashes(db, [
+      { taskId: TASK, currentHash: CURRENT, rows },
+    ]);
+    expect(countableProblemResults(rows, CURRENT, false, cache.get(TASK))).toEqual(rows);
+    expect(await stored(db)).toBe(encodeProblemHashes(currentHashes));
   });
 
   it("すべて有効な版 3 はそのまま使い、書き戻さない", async () => {

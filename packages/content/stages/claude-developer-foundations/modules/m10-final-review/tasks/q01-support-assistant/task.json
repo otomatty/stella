@@ -4,48 +4,31 @@
   "kind": "assessment-a",
   "pattern": "tool-loop-structured-reply",
   "skills": {
-    "uses": ["claude-messages-request", "claude-stop-reason", "claude-tool-design", "claude-sdk-setup"],
-    "assesses": ["claude-tool-use", "claude-structured-output", "claude-api-errors"]
+    "uses": [
+      "claude-messages-request",
+      "claude-stop-reason",
+      "claude-tool-design",
+      "claude-sdk-setup"
+    ],
+    "assesses": [
+      "claude-tool-use",
+      "claude-structured-output",
+      "claude-api-errors"
+    ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "submit": {
-    "files": ["src/assistant.js"],
-    "explanation": true,
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rules": [
-      { "id": "CR-SCOPE-01", "required": true },
-      { "id": "CR-EXPLAIN-01", "required": true }
-    ],
-    "rubric": [
-      {
-        "id": "schema-placement",
-        "criterion": "ツールの入力の形を strict を付けた input_schema で、最後の答えの形を output_config.format の JSON スキーマで決め、毎回のリクエストに両方を入れている",
-        "required": true
-      },
-      {
-        "id": "tool-loop",
-        "criterion": "tool_use のときに応答の content を thinking ブロックも含めてそのまま assistant の発言に足し、すべての tool_result を tool_use_id で結んで 1 つの user の発言で返し、知らないツールと例外を is_error の結果にしている",
-        "required": true
-      },
-      {
-        "id": "stop-reason-vs-error",
-        "criterion": "stop_reason の値ごとの分岐と、create が投げたエラーの扱いを分け、切れた応答を JSON として読まず、429・500 以上のエラーをアプリで重ねて送り直さずに返している",
-        "required": true
-      },
-      {
-        "id": "support-incident",
-        "criterion": "説明で t1・t2・t3 の注文と成否を特定できる。照会だけを実行し、結果の 4 項目と失敗時の公開文言を選ぶ箇所、最終ターンで実行を止める箇所をコードから確認できる",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
-    "solutionUnlock": "passed"
+    "solutionUnlock": "passed",
+    "aiChat": false
   },
   "sources": [
     "SRC-claude-docs-handle-tool-calls-20261031",
@@ -72,5 +55,20 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-01-answer-inquiry",
+      "title": "確認A 問い合わせに答えるアシスタント",
+      "after": "9-2-5",
+      "refs": [
+        "2-2-4",
+        "2-3-1",
+        "3-2-2",
+        "4-1-2",
+        "4-1-3",
+        "4-2-5"
+      ]
+    }
+  ]
 }

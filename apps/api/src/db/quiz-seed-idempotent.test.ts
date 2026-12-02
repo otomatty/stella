@@ -239,21 +239,31 @@ describe("教材 seed の再実行", () => {
     if (!task) throw new Error(`seed した課題が一覧にありません: ${taskId}`);
     expect(list.tasks.every((task) => task.status === "not-started")).toBe(true);
     expect(JSON.stringify(list)).not.toMatch(/solution|rubric|bundle|private/);
-    // 課題文のレッスンと結ばれ、そのレッスンからも「VS Code で開く」で課題を配れる (#31)。
-    expect(
-      db
-        .prepare(
-          "select l.type from lessons l join sections s on l.section_id = s.id where l.id = ? and s.stage_id = ?",
-        )
-        .get(task.lessonId, stage.id),
-    ).toEqual({ type: "text" });
-    const bundleUrl = `/api/tasks/bundle?${new URLSearchParams({ taskId })}`;
+    expect(task.lessonId).toBeNull();
+    const problemLesson = db
+      .prepare(
+        "select l.id, l.section_id, l.type, l.problem_id from lessons l join sections s on l.section_id = s.id where l.problem_task_id = ? and s.stage_id = ?",
+      )
+      .get(taskId, stage.id) as {
+      id: string;
+      section_id: string;
+      type: string;
+      problem_id: string;
+    };
+    expect(problemLesson).toMatchObject({ type: "text", problem_id: "q01-first-page" });
+    const bundleUrl = `/api/tasks/bundle?${new URLSearchParams({ taskId, extension: "0.17.0" })}`;
     expect((await request(app, env, bundleUrl, { token: otherToken })).status).toBe(404);
     const { bundle } = await json<{ bundle: TaskBundle }>(
       await request(app, env, bundleUrl, { token }),
     );
-    expect(Object.keys(bundle.files)).not.toContain("private/solution/index.html");
+    expect(bundle.files).toHaveProperty(["src/q01-first-page.html"]);
+    expect(bundle.files).not.toHaveProperty(["README.md"]);
+    expect(Object.keys(bundle.files).some((path) => path.startsWith("private/"))).toBe(false);
     expect(bundle.manifest).not.toHaveProperty("review");
+    expect(bundle.manifest).toMatchObject({
+      problemSteps: true,
+      problems: [{ id: "q01-first-page", title: "最初のページを作る" }],
+    });
     const post = (body: unknown) =>
       request(app, env, "/api/tasks/local-result", {
         token,
@@ -286,9 +296,29 @@ describe("教材 seed の再実行", () => {
       200,
     );
     const local = await json<{ tasks: TaskSummary[] }>(await request(app, env, url, { token }));
-    expect(local.tasks.find((task) => task.id === taskId)?.status).toBe("local-passed");
+    expect(local.tasks.find((task) => task.id === taskId)?.status).toBe("not-started");
+    expect(
+      db.prepare("select passed_runs from task_local_runs where task_id = ?").get(taskId),
+    ).toEqual({ passed_runs: 1 });
+    expect(countOf(db, "task_progress")).toBe(0);
+
+    // 問題の無い課題の確認結果は、従来どおり local-passed になる。
+    const legacyTaskId = "dev-env-basics/u02-first-task/q99-local-result-fixture";
+    db.prepare(
+      `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+       select ?, section_id, '旧形式の課題の見本', kind, pattern, skills, estimated_minutes, "order", content_hash, ?, '{}'
+       from tasks where id = ?`,
+    ).run(legacyTaskId, JSON.stringify({ id: legacyTaskId, runner: "static-preview" }), taskId);
+    expect((await post({ ...resultBody, taskId: legacyTaskId, status: "passed" })).status).toBe(
+      200,
+    );
+    const legacy = await json<{ tasks: TaskSummary[] }>(await request(app, env, url, { token }));
+    expect(legacy.tasks.find((item) => item.id === legacyTaskId)?.status).toBe("local-passed");
     expect((await taskCompletionCounts(getDb(env), stage.id, ["u-format2"])).passed.size).toBe(0);
-    db.prepare("update task_progress set status = 'passed' where task_id = ?").run(taskId);
+    db.prepare("delete from tasks where id = ?").run(legacyTaskId);
+    db.prepare(
+      "insert into task_progress (user_id, task_id, content_hash, status, updated_at) values ('u-format2', ?, ?, 'passed', 1)",
+    ).run(taskId, bundle.contentHash);
     db.exec("update enrollments set status = 'completed' where id = 'en-format2'");
     const completed = await json<{ tasks: TaskSummary[] }>(await request(app, env, url, { token }));
     expect(completed.tasks.find((task) => task.id === taskId)?.status).toBe("passed");
@@ -304,7 +334,7 @@ describe("教材 seed の再実行", () => {
       .prepare(
         'select q.id, q.kind, q.skills, z.lesson_id from quiz_questions q join quizzes z on q.quiz_id = z.id join lessons l on z.lesson_id = l.id join sections s on l.section_id = s.id where s.stage_id = ? and s.id = (select section_id from lessons where id = ?) order by l."order", q."order"',
       )
-      .all(stage.id, task.lessonId) as {
+      .all(stage.id, problemLesson.id) as {
       id: string;
       kind: string;
       skills: string;

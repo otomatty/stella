@@ -29,6 +29,65 @@ const files = {
 };
 
 describe("問題の指紋", () => {
+  it("フォルダーの追加・変更・削除は、その問題と参照する問題の指紋を変える", async () => {
+    const manifest = {
+      ...definition,
+      problems: [{ ...definition.problems[0], folder: true as const }, definition.problems[1]],
+    };
+    const { "src/q1.ts": _removed, ...empty } = files;
+    const path = "src/q1/nested/source.ts";
+    const emptyHashes = await problemFingerprints(manifest, empty);
+    const added = { ...empty, [path]: btoa("export const value = 1;") };
+    const addedHashes = await problemFingerprints(manifest, added);
+    expect(addedHashes.q1).not.toBe(emptyHashes.q1);
+    expect(addedHashes.q2).toBe(emptyHashes.q2);
+    const changes = { ...added, "src/q2.ts": btoa('import "./q1/nested/source";') };
+    const before = await problemFingerprints(manifest, changes);
+    const after = await problemFingerprints(manifest, {
+      ...changes,
+      [path]: btoa("export const value = 2;"),
+    });
+    expect(after.q1).not.toBe(before.q1);
+    expect(after.q2).not.toBe(before.q2);
+  });
+
+  const folderDefinition = {
+    ...definition,
+    problems: [{ ...definition.problems[0], folder: true as const }],
+  };
+  const folderTests = { "tests/q1.test.ts": files["tests/q1.test.ts"] };
+
+  it.each(["ts", "tsx", "js", "jsx", "mjs", "cjs"])(
+    "フォルダーの .%s は行コメントと空行を除いて比べる",
+    async (extension) => {
+      const path = `src/q1/nested/source.${extension}`;
+      const fingerprint = (code: string) =>
+        problemFingerprints(folderDefinition, { ...folderTests, [path]: btoa(code) });
+      const original = await fingerprint("// Before\nexport const value = 1;\n");
+      expect(await fingerprint("// After\r\n\r\nexport const value = 1;\r\n")).toEqual(original);
+      expect(await fingerprint("// Before\nexport const value = 2;\n")).not.toEqual(original);
+    },
+  );
+
+  it.each(["txt", "json", "md", "css"])("フォルダーの .%s は内容をそのまま比べる", async (ext) => {
+    const path = `src/q1/note.${ext}`;
+    const fingerprint = (text: string) =>
+      problemFingerprints(folderDefinition, { ...folderTests, [path]: btoa(text) });
+    expect(await fingerprint("// B\n")).not.toEqual(await fingerprint("// A\n"));
+  });
+
+  it("フォルダーの HTML は行全体のコメントを除いて比べる", async () => {
+    const manifest = { ...folderDefinition, runner: "static-preview" as const };
+    const fingerprint = (html: string) =>
+      problemFingerprints(manifest, {
+        "src/q1/index.html": btoa(html),
+        "tests/q1.checks.json": btoa("[]"),
+      });
+    const original = await fingerprint("<!-- Before -->\n<h1>Title</h1>");
+    expect(await fingerprint("<!-- After\n  detail -->\n<h1>Title</h1>")).toEqual(original);
+    expect(await fingerprint("<!-- Before -->\n<h1>Heading</h1>")).not.toEqual(original);
+  });
+
   it("after・problemSteps・課題文とファイル一覧の順序は指紋に影響しない", async () => {
     const original = await problemFingerprints(definition, files);
     const changedDefinition = {
@@ -41,7 +100,10 @@ describe("問題の指紋", () => {
     changed[".stella/task.json"] = btoa("new manifest");
     changed["hints.md"] = btoa("new hints");
     expect(await problemFingerprints(changedDefinition, changed)).toEqual(original);
-    expect(original.q1).toMatch(/^[0-9a-f]{64}$/);
+    expect(original).toEqual({
+      q1: "5de688037f758ee318eaf26714babb5ecdc7291ce461bb79a76b1ade270cac82",
+      q2: "e0dfe45968bc9bd9b21cf95226eee03e5fe6233e9f00c9f98c369ea17c21f7e5",
+    });
   });
 
   it.each(["src/q1.ts", "tests/q1.test.ts"])(
@@ -222,7 +284,7 @@ describe("問題の指紋", () => {
     expect(renamed.q2).toBe(original.q2);
 
     const differentRunner = await problemFingerprints(
-      { ...definition, runner: "node-test" },
+      { ...definition, runner: "http-mock" },
       files,
     );
     expect(differentRunner.q1).not.toBe(original.q1);
@@ -288,6 +350,15 @@ describe("相対 import", () => {
     expect(resolveRelativeImport("src/q1.ts", "./bridge", new Set([tsx]))).toBe(tsx);
     expect(resolveRelativeImport("src/q1.ts", "./bridge", new Set([tsx, ts]))).toBe(ts);
     expect(resolveRelativeImport("src/q1.ts", "./bridge", new Set([tsx, ts, direct]))).toBe(direct);
+  });
+
+  it("JavaScript の問題は拡張子を省いた相対 import も解決する", () => {
+    const files = new Set(["src/bridge.js", "src/bridge/index.js", "src/bridge.ts"]);
+    expect(resolveRelativeImport("src/q1.js", "./bridge", files, true)).toBe("src/bridge.js");
+    expect(resolveRelativeImport("src/q1.ts", "./bridge", files)).toBe("src/bridge.ts");
+    files.delete("src/bridge.js");
+    files.delete("src/bridge.ts");
+    expect(resolveRelativeImport("src/q1.js", "./bridge", files, true)).toBe("src/bridge/index.js");
   });
 
   it("雛形の行コメントと空行だけでは指紋が変わらず、雛形のコードとテストのコメントでは変わる", async () => {

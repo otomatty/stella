@@ -14,7 +14,13 @@ import { buildVscodeTaskUri } from "../../../../../packages/shared/src/vscode/ur
 import { writeClip } from "../lib/clip-output";
 import { jwtSecret, mintToken, TutorialEnvironment } from "../lib/environment";
 import { clipMetadata, type Regions } from "../lib/clips";
-import { recordingOptions, selectsScenario } from "./options";
+import {
+  cliEntryPathFor,
+  defaultExecutableCandidates,
+  recordingOptions,
+  selectsScenario,
+  windowsCliPathFrom,
+} from "./options";
 import { chaptersToVtt } from "../lib/captions";
 import { Director, PARK } from "../lib/director";
 import { collectNarrationTexts, muxNarration, Narrator, titleNarration } from "../lib/narration";
@@ -42,6 +48,9 @@ const USER_DATA = path.join(BASE, "profile", "user-data");
 const EXTENSIONS = path.join(BASE, "profile", "exts");
 const EXTENSION = path.join(ROOT, "apps", "vscode");
 const FILE_MENU = '.menubar-menu-button[aria-label="ファイル"]';
+// root で起動できるよう sandbox を無効にする。
+// OS の鍵束がなくても SecretStorage に保存できるよう basic を使う。
+const LINUX_ARGS = process.platform === "linux" ? ["--no-sandbox", "--password-store=basic"] : [];
 
 async function resolveTopic(topic: string) {
   const stages = await realpath(path.join(ROOT, "packages", "content", "stages"));
@@ -78,12 +87,10 @@ interface LmsSession {
 }
 
 async function resolveCli(executable: string): Promise<string> {
+  const entry = cliEntryPathFor(process.platform, executable);
   // code.cmd の版つき cli.js のパスだけ読み取り、バッチ自体は実行しない。
-  const cmdPath = path.join(path.dirname(executable), "bin", "code.cmd");
-  const cmd = await readFile(cmdPath, "utf8");
-  const cliReference = /"(%~dp0[^"\r\n]*[\\/]cli\.js)"/i.exec(cmd)?.[1];
-  if (!cliReference) throw new Error(`${cmdPath} から cli.js の場所を読み取れませんでした`);
-  const cli = path.resolve(path.dirname(cmdPath), cliReference.slice(5));
+  const cli =
+    process.platform === "win32" ? windowsCliPathFrom(entry, await readFile(entry, "utf8")) : entry;
   if (!existsSync(cli)) throw new Error(`VS Code の cli.js が見つかりません: ${cli}`);
   return cli;
 }
@@ -256,7 +263,16 @@ async function openUri(page: Page, executable: string, uri: string, options: { c
   const cli = await resolveCli(executable);
   await run(
     executable,
-    [cli, "--user-data-dir", USER_DATA, "--extensions-dir", EXTENSIONS, "--open-url", uri],
+    [
+      cli,
+      "--user-data-dir",
+      USER_DATA,
+      "--extensions-dir",
+      EXTENSIONS,
+      ...LINUX_ARGS,
+      "--open-url",
+      uri,
+    ],
     {
       ...process.env,
       USERPROFILE: HOME_DIR,
@@ -430,6 +446,7 @@ async function recordBare(
       app = await _electron.launch({
         executablePath: executable,
         args: [
+          ...LINUX_ARGS,
           `--user-data-dir=${profile.userData}`,
           `--extensions-dir=${profile.exts}`,
           ...(lang === "ja" ? ["--locale=ja"] : []),
@@ -574,6 +591,7 @@ async function record(
       app = await _electron.launch({
         executablePath: executable,
         args: [
+          ...LINUX_ARGS,
           `--user-data-dir=${USER_DATA}`,
           `--extensions-dir=${EXTENSIONS}`,
           `--extensionDevelopmentPath=${EXTENSION}`,
@@ -727,20 +745,24 @@ async function main() {
     console.log("[tutorials:vscode] 該当するシナリオがありません");
     return;
   }
-  // ponytail: Windows のみ。広げるときは実行ファイル探索と言語パック用 CLI の解決を OS ごとに追加する。
-  if (process.platform !== "win32")
-    throw new Error("VS Code の操作動画の収録は Windows だけに対応しています");
+  if (process.platform !== "win32" && process.platform !== "linux")
+    throw new Error("VS Code の操作動画の収録は Windows と Linux だけに対応しています");
+  if (process.platform === "linux" && !process.env.DISPLAY) {
+    throw new Error(
+      'Linux では表示が必要です。`xvfb-run -a -s "-screen 0 1920x1080x24" bun run --filter=@stella/web tutorials:vscode -- …` で実行してください',
+    );
+  }
   await run("ffmpeg", ["-version"]).catch(() => {
     throw new Error("ffmpeg を実行できません。インストールして PATH に追加してください");
   });
   const executable =
     process.env.VSCODE_EXECUTABLE ||
-    (process.env.LOCALAPPDATA
-      ? path.join(process.env.LOCALAPPDATA, "Programs/Microsoft VS Code/Code.exe")
-      : "");
+    defaultExecutableCandidates(process.platform, process.env).find((candidate) =>
+      existsSync(candidate),
+    );
   if (!executable || !existsSync(executable)) {
     throw new Error(
-      "Code.exe が見つかりません。VSCODE_EXECUTABLE に VS Code の実行ファイルを指定してください",
+      "VS Code の実行ファイルが見つかりません。VSCODE_EXECUTABLE に VS Code の実行ファイルを指定してください",
     );
   }
   const bareOnly = scenarios.every((item) => item.bare);

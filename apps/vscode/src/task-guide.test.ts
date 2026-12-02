@@ -973,6 +973,30 @@ describe("problemTestExamples", () => {
   });
 });
 
+it("HTML の確認項目を名前と期待する結果で表示する", () => {
+  const title = "見出しを書く";
+  const source = "src/q01.html";
+  const html = buildTaskGuideHtml(
+    guide({
+      manifest: {
+        ...staticManifest,
+        problems: [{ id: "q01", title }],
+      },
+      problems: [{ id: "q01", title, source, status: "not-submitted" }],
+      problemTestSource: {
+        problemId: "q01",
+        source: JSON.stringify([
+          { type: "html-document", path: source, name: "ページの形" },
+          { type: "element-text", path: source, tag: "h1", text: "はじめてのページ" },
+        ]),
+      },
+    }),
+  );
+  expect(html).toContain("テストで確かめる例");
+  expect(html).toContain("<td>ページの形</td><td>整っている</td>");
+  expect(html).toContain("<td>&lt;h1&gt; の文字</td><td>はじめてのページ</td>");
+});
+
 it("いまの問題のテスト例を出し、別の問題や完了では出さない", () => {
   const manifest: TaskManifest = {
     ...staticManifest,

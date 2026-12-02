@@ -111,6 +111,57 @@ async function conflictOf(promise: Promise<unknown>): Promise<TaskInstallConflic
   return error as TaskInstallConflict;
 }
 describe("課題の配布", () => {
+  it("フォルダー問題は空でも作り、名前変更・削除を更新後も残す", async () => {
+    const training = await root();
+    const manifest: TaskBundle["manifest"] = {
+      ...bundle.manifest,
+      runner: "static-preview",
+      problems: [
+        { id: "rename", title: "名前変更", folder: true },
+        { id: "empty", title: "新規作成", folder: true },
+      ],
+      submit: { files: ["src/**"] },
+      protected: ["tests/**"],
+    };
+    const files = {
+      ".stella/task.json": Buffer.from(JSON.stringify(manifest)).toString("base64"),
+      "src/rename/memo.txt": btoa("starter"),
+      "src/rename/remove.txt": btoa("remove"),
+      "tests/rename.checks.json": btoa("old"),
+      "tests/empty.checks.json": btoa("old"),
+    };
+    const old = { ...bundle, manifest, files };
+    const installed = await installTask(training, old);
+    expect(await readdir(path.join(installed, "src/empty"))).toEqual([]);
+    await rename(
+      path.join(installed, "src/rename/memo.txt"),
+      path.join(installed, "src/rename/plan.txt"),
+    );
+    await rm(path.join(installed, "src/rename/remove.txt"));
+    await writeFile(path.join(installed, "src/empty/index.html"), "learner file");
+    await expect(installTask(training, old)).resolves.toBe(installed);
+    const updated = {
+      ...old,
+      contentHash: "b".repeat(64),
+      files: { ...files, "tests/rename.checks.json": btoa("new") },
+    };
+    await expect(installTask(training, updated)).resolves.toBe(installed);
+    expect(await readdir(path.join(installed, "src/rename"))).toEqual(["plan.txt"]);
+    expect(await readFile(path.join(installed, "src/empty/index.html"), "utf8")).toBe(
+      "learner file",
+    );
+    expect(await readFile(path.join(installed, "tests/rename.checks.json"), "utf8")).toBe("new");
+    const conflict = await conflictOf(
+      installTask(training, {
+        ...updated,
+        contentHash: "c".repeat(64),
+        files: { ...updated.files, "src/rename/memo.txt": btoa("changed starter") },
+      }),
+    );
+    expect(conflict.files).toContain("src/rename/memo.txt");
+    expect(await readdir(path.join(installed, "src/rename"))).toEqual(["plan.txt"]);
+  });
+
   it("同じ課題を開き直しても編集したファイルを上書きしない", async () => {
     const training = await root();
     const taskRoot = await installTask(training, bundle);

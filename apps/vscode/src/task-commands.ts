@@ -19,6 +19,7 @@ import path from "node:path";
 import { type CiRunClaim, deployUrlProblem, runUrlProblem } from "@stella/shared/tasks/ci-run";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { problemStepLabel } from "@stella/shared/tasks/problem-steps";
+import { isFolderProblem, problemFiles } from "@stella/shared/tasks/problems";
 import {
   canSubmit,
   type RunOutcome,
@@ -26,7 +27,6 @@ import {
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
 import { CONSULT_SUPPORT_DETAIL } from "@stella/shared/tasks/support-record";
-import { problemFiles } from "@stella/shared/tasks/problems";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import * as vscode from "vscode";
 import { apiSession } from "./api.js";
@@ -630,6 +630,7 @@ async function checkTask(
     }
     finishTaskCheck({ root, manifest, result, saved: result.outcome !== "cancelled" });
     const panel = { kind: "result" as const, manifest, result, root };
+    const submitReady = canSubmit(result, isFolderProblem(manifest, result.problemId));
     const snapshot = selection?.snapshot;
     const showProblemGuide =
       options.forSubmission &&
@@ -650,14 +651,14 @@ async function checkTask(
       result.outcome === "error"
     ) {
       showTaskPanel(panel);
-    } else if (canSubmit(result)) {
+    } else if (submitReady) {
       showTaskPanel(panel, { reveal: false });
     }
     notify(result.outcome, output, options.forSubmission);
     // 課題文のパネルを開いていれば、「いまやること」を新しい結果で描き直す (前面には出さない)。
     if (
       !showProblemGuide &&
-      !(selection && options.forSubmission && canSubmit(result)) &&
+      !(selection && options.forSubmission && submitReady) &&
       result.outcome !== "cancelled" &&
       taskReadmeRoot() === root
     )
@@ -779,7 +780,11 @@ async function submitTaskCommand(
           requestedProblem,
           selection,
         });
-        if (!checked || !canSubmit(checked.result)) return;
+        if (
+          !checked ||
+          !canSubmit(checked.result, isFolderProblem(checked.manifest, checked.result.problemId))
+        )
+          return;
         ({ manifest, selection } = checked);
         problemId = checked.result.problemId;
       }
@@ -818,7 +823,7 @@ async function submitTaskCommand(
       }
       if (!isRunResult(result) || result.taskId !== manifest.id)
         throw new Error("先にこの課題を確認してください");
-      if (canSubmit(result)) {
+      if (canSubmit(result, isFolderProblem(manifest, result.problemId))) {
         if (!manifest.problems?.length) {
           await refreshTaskState(root, manifest.id, { forceLms: true });
           if (session === apiSession() && getTaskState(root, manifest.id)?.lmsStatus === "resubmit")
@@ -998,15 +1003,18 @@ async function openNextProblemAfterSubmission(
       viewColumn: vscode.ViewColumn.One,
       preview: false,
     });
-    const submitted = problemFiles(RUNNERS[manifest.runner].plan, problemId);
-    if (!submitted) return;
     const tabs = vscode.window.tabGroups.all.flatMap(({ tabs }) =>
       tabs.filter((tab) => {
         if (tab.isDirty || tab.isPinned || !(tab.input instanceof vscode.TabInputText))
           return false;
         const { uri } = tab.input;
         const rel = isFileUri(uri) ? relativeInRoot(root, uri.fsPath) : undefined;
-        return rel !== next.source && (rel === submitted.source || rel === submitted.test);
+        return (
+          rel !== undefined &&
+          rel !== next.source &&
+          (problemForPath(manifest, rel)?.id === problemId ||
+            problemForTestPath(manifest, rel)?.id === problemId)
+        );
       }),
     );
     if (tabs.length > 0) await vscode.window.tabGroups.close(tabs, true);
@@ -1200,7 +1208,16 @@ async function renderTaskReadme(
       : undefined,
     refreshTaskState(root, manifest.id, refresh),
   ]);
-  const current = problems && problemToWorkOn(problems.states);
+  const activePath = requestedProblemPath(root, undefined);
+  const activeProblem = activePath && problemForPath(manifest, activePath);
+  const selected =
+    activeProblem && activeProblem.folder
+      ? problems?.states.find(
+          ({ id, status, lockReason }) =>
+            id === activeProblem.id && status !== "submitted" && !lockReason,
+        )
+      : undefined;
+  const current = selected || (problems && problemToWorkOn(problems.states));
   const problemRun =
     current &&
     (latestRun?.problemId === current.id
@@ -1209,8 +1226,8 @@ async function renderTaskReadme(
   const problemTestLines = await failedTestLines(root, problemRun);
   let problemTestSource: { problemId: string; source: string } | undefined;
   if (current) {
-    const test = problemFiles(RUNNERS[manifest.runner].plan, current.id)?.test;
-    if (test?.endsWith(".test.ts")) {
+    const test = problemFiles(manifest.runner, current.id, current.folder ? true : undefined)?.test;
+    if (test && /(?:\.test\.[jt]s|\.checks\.json)$/.test(test)) {
       const source = await readTestSource(root, path.resolve(root, test));
       if (source) problemTestSource = { problemId: current.id, source };
     }
@@ -1233,6 +1250,7 @@ async function renderTaskReadme(
         edit,
         ...(lastRun ? { lastRun } : {}),
         ...(problems ? { problems: problems.states } : {}),
+        ...(selected ? { selectedProblemId: selected.id } : {}),
         ...(problems?.releaseError ? { releaseError: problems.releaseError } : {}),
         ...(server ? { problemResults: server } : {}),
         ...(problemRun ? { problemRun, problemTestLines } : {}),
@@ -1414,6 +1432,23 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
     }),
     onTaskReadmeVisible((root) => {
       void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
+    }),
+    vscode.window.onDidChangeActiveTextEditor((editor) => {
+      const root = taskReadmeRoot();
+      const uri = editor?.document.uri;
+      const rel = root && uri?.scheme === "file" ? relativeInRoot(root, uri.fsPath) : undefined;
+      if (!root || !rel?.startsWith("src/")) return;
+      void loadTask(root)
+        .then((loaded) => {
+          if (
+            loaded.ok &&
+            taskReadmeRoot() === root &&
+            vscode.window.activeTextEditor?.document.uri === uri &&
+            problemForPath(loaded.manifest, rel)?.folder
+          )
+            return renderTaskReadme(root, { reveal: false });
+        })
+        .catch(() => undefined);
     }),
     vscode.commands.registerCommand("stella.submitTask", (root?: unknown, problemId?: unknown) =>
       submitTaskCommand(output, sharedTools, "submit", root, problemId),

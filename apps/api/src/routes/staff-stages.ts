@@ -4,7 +4,6 @@ import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
 import { problemStatementFromSource, problemStepLabel } from "@stella/shared/tasks/problem-steps";
 import { problemFiles } from "@stella/shared/tasks/problems";
-import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   staffTaskSourcePath,
   type StaffTaskDetail,
@@ -204,18 +203,17 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
       throw new ApiError("課題の定義が不正です", 500);
     }
     const bundle = parsePublicTaskBundle(JSON.parse(row.task.bundle));
-    const plan = RUNNERS[bundle.manifest.runner].plan;
-    const problems = bundle.manifest.problems?.flatMap(({ id, title }, index) => {
-      const paths = problemFiles(plan, id);
+    const problems = bundle.manifest.problems?.flatMap(({ id, title, folder }, index) => {
+      const paths = problemFiles(bundle.manifest.runner, id, folder);
       if (!paths) return [];
       const code = decodeBase64(bundle.files[paths.source]);
-      const statement = code === null ? undefined : problemStatementFromSource(code);
+      const statement = code === null ? undefined : problemStatementFromSource(code, paths?.source);
       return [
         {
           id,
           title,
           label: problemStepLabel(title, index),
-          source: paths.source,
+          source: paths.folder ? `${paths.source}/` : paths.source,
           statement: statement ? [statement.heading, ...statement.details].join("\n") : null,
         },
       ];

@@ -1,0 +1,7 @@
+[
+  {
+    "type": "file-contains",
+    "path": "src/q01-note-file/note.txt",
+    "text": "今日から学習を始めました"
+  }
+]

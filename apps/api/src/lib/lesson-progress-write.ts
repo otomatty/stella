@@ -17,11 +17,12 @@ import type { Db } from "../db/client.js";
 import { lessonProgress } from "../db/schema.js";
 import { ApiError } from "./authz.js";
 import { chunk, rowsPerInsert } from "./enrollment-bulk.js";
-import { hasOnlyManualTaskPass } from "./task-pass-source.js";
+import { hasOnlyManualTaskPass, legacyTaskPassAt } from "./task-pass-source.js";
 import {
   loadProblemRevisionHashes,
   countableProblemResults,
   type ProblemHashCache,
+  readFolderFiles,
   submittedProblemImportSpecifiers,
 } from "./task-problem-hashes.js";
 import { buildStudyActivityHourIncrement, buildStudyActivityIncrement } from "./study-activity.js";
@@ -68,29 +69,30 @@ export function isProblemTaskOverviewLesson(lessonId: SQL) {
   return sql<number>`(${lessonId} in (select lesson_id from (${problemTaskOverviewTasks})))`;
 }
 
-/** 一覧レッスンの完了は課題の現在の合格状態から決める。本人の活動を集計するときは引き継ぎだけの合格を除く。 */
+/** 一覧レッスンの完了は課題の現在の合格状態から決める。本人の活動を集計するときは、手動と旧形式から引き継いだ合格を除く。 */
 export async function loadPassedOverviewLessons(
   db: Db,
   userIds: readonly string[],
   lessonIds?: readonly string[],
-  options?: { excludeManualOnly?: boolean },
+  options?: { forActivity?: boolean },
 ) {
   if (userIds.length === 0 || lessonIds?.length === 0) return [];
-  const excludeManualOnly = options?.excludeManualOnly
-    ? sql`and not ${hasOnlyManualTaskPass(sql`tp.user_id`, sql`tp.task_id`)}`
+  const activityFilter = options?.forActivity
+    ? sql`and not ${hasOnlyManualTaskPass(sql`task_progress.user_id`, sql`task_progress.task_id`)}
+      and ${legacyTaskPassAt()} is null`
     : sql``;
   return db.all<{ userId: string; lessonId: string; stageId: string; updatedAt: number }>(sql`
-    select tp.user_id userId, t.lesson_id lessonId, s.stage_id stageId,
-      max(coalesce(tp.passed_at, tp.updated_at)) updatedAt
-    from task_progress tp
-    join (${problemTaskOverviewTasks}) t on t.id = tp.task_id
+    select task_progress.user_id userId, t.lesson_id lessonId, s.stage_id stageId,
+      max(coalesce(task_progress.passed_at, task_progress.updated_at)) updatedAt
+    from task_progress
+    join (${problemTaskOverviewTasks}) t on t.id = task_progress.task_id
     join lessons l on l.id = t.lesson_id
     join sections s on s.id = l.section_id
-    where tp.user_id in (select value from json_each(${JSON.stringify(userIds)}))
-      and tp.status in ('passed', 'ai-passed')
-      ${excludeManualOnly}
+    where task_progress.user_id in (select value from json_each(${JSON.stringify(userIds)}))
+      and task_progress.status in ('passed', 'ai-passed')
+      ${activityFilter}
       ${lessonIds ? sql`and t.lesson_id in (select value from json_each(${JSON.stringify(lessonIds)}))` : sql``}
-    group by tp.user_id, t.lesson_id, s.stage_id
+    group by task_progress.user_id, t.lesson_id, s.stage_id
   `);
 }
 
@@ -100,40 +102,94 @@ export async function loadCompletedProblemSteps(
   userIds: readonly string[],
   lessonIds?: readonly string[],
   cache?: ProblemHashCache,
-  options?: { deferCode?: boolean },
+  options?: { deferCode?: boolean; excludeLegacyPass?: boolean },
 ) {
   if (userIds.length === 0 || lessonIds?.length === 0) return [];
-  const rows = await db.all<{
-    rowId: number;
+  type LegacyStep = {
     userId: string;
-    lessonId: string | null;
-    stageId: string | null;
-    taskId: string;
-    problemId: string;
-    contentHash: string;
-    currentHash: string;
-    status: string | null;
+    lessonId: string;
+    stageId: string;
     updatedAt: number;
     firstPassedAt: number;
-    source: "tests" | "manual";
-    path: string;
-    sha256: string;
-    code?: string | null;
-    importSpecifiers?: readonly string[] | null;
-  }>(sql`
+    source: "legacy-pass";
+  };
+  const results = await db.all<
+    | LegacyStep
+    | {
+        rowId: number;
+        userId: string;
+        lessonId: string | null;
+        stageId: string | null;
+        taskId: string;
+        problemId: string;
+        contentHash: string;
+        currentHash: string;
+        status: string | null;
+        updatedAt: number;
+        firstPassedAt: number;
+        source: "tests" | "manual";
+        path: string;
+        sha256: string;
+        code?: string | null;
+        filesJson?: string | null;
+        files?: readonly { path: string; content: string }[] | null;
+        importSpecifiers?: readonly string[] | null;
+      }
+  >(sql`
+    with problem_users as (select value from json_each(${JSON.stringify(userIds)}))
+    ${
+      options?.excludeLegacyPass
+        ? sql``
+        : sql`,
+      scoped_lessons as (
+        select p.id, p.problem_id, p.problem_task_id, s.stage_id
+        from lessons p
+        join sections s on s.id = p.section_id
+        where p.problem_id is not null
+        ${lessonIds ? sql`and p.id in (select value from json_each(${JSON.stringify(lessonIds)}))` : sql``}
+      ), legacy_passes as materialized (
+        select task_progress.user_id, task_progress.task_id, ${legacyTaskPassAt()} passed_at
+        from task_progress
+        where task_progress.user_id in problem_users
+          and task_progress.status in ('passed', 'ai-passed')
+          and task_progress.task_id in (select problem_task_id from scoped_lessons)
+      )
+    `
+    }
     select r.rowid rowId, r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
       r.content_hash contentHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
-      r.first_passed_at firstPassedAt, r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code`}
+      r.first_passed_at firstPassedAt, r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code, r.files filesJson`}
     from task_problem_results r
     join tasks t on t.id = r.task_id
     left join lessons p on p.problem_task_id = r.task_id and p.problem_id = r.problem_id
     left join sections s on s.id = p.section_id
     left join task_progress tp on tp.task_id = r.task_id and tp.user_id = r.user_id
-    where r.user_id in (select value from json_each(${JSON.stringify(userIds)}))
+    where r.user_id in problem_users
       and r.task_id in (select scope.problem_task_id from lessons scope
         where scope.problem_id is not null
         ${lessonIds ? sql`and scope.id in (select value from json_each(${JSON.stringify(lessonIds)}))` : sql``})
+    ${
+      options?.excludeLegacyPass
+        ? sql``
+        : sql`
+      union all
+      select null, lp.user_id, p.id, p.stage_id, null, null, null, null, null,
+        lp.passed_at, lp.passed_at, 'legacy-pass', null, null${options?.deferCode ? sql`` : sql`, null, null`}
+      from legacy_passes lp
+      join tasks t on t.id = lp.task_id and t.active = 1
+      join task_revisions v on v.task_id = t.id and v.content_hash = t.content_hash
+      join scoped_lessons p on p.problem_task_id = t.id
+      where lp.passed_at is not null
+        and exists (select 1 from json_each(
+          case when json_valid(v.definition) then v.definition end, '$.problems'
+        ) problem where case when problem.type = 'object'
+          then json_extract(problem.value, '$.id') end = p.problem_id)
+    `
+    }
   `);
+  const rows = results.filter((row) => row.source !== "legacy-pass");
+  for (const row of rows)
+    if (row.filesJson !== undefined) row.files = readFolderFiles(row.filesJson);
   const groups = new Map<string, typeof rows>();
   for (const row of rows) {
     const key = JSON.stringify([row.userId, row.taskId]);
@@ -160,10 +216,31 @@ export async function loadCompletedProblemSteps(
           : [],
       ),
     );
-    if (needed.size === 0) return completed;
+    if (needed.size === 0) {
+      const actual = new Set(
+        completed.map(({ userId, lessonId }) => JSON.stringify([userId, lessonId])),
+      );
+      return [
+        ...completed,
+        ...results.flatMap((row) =>
+          row.source === "legacy-pass" && !actual.has(JSON.stringify([row.userId, row.lessonId]))
+            ? [
+                {
+                  userId: row.userId,
+                  lessonId: row.lessonId,
+                  stageId: row.stageId,
+                  updatedAt: row.updatedAt,
+                  firstPassedAt: row.firstPassedAt,
+                  source: row.source,
+                },
+              ]
+            : [],
+        ),
+      ];
+    }
     // 旧版の照合に必要な本文だけを取得する。依存先が現行版でも照合の対象になる。
-    // 1 問 64 KiB のコードを 100 件ずつ読むと、JSON エスケープを含めても D1 の結果上限に収まる。
-    for (const batch of chunk([...needed], 100)) {
+    // フォルダー問題の JSON を含めても D1 の結果上限に収まる件数で読む。
+    for (const batch of chunk([...needed], 20)) {
       const keys = batch.map((row) => [
         row.rowId,
         row.userId,
@@ -173,8 +250,8 @@ export async function loadCompletedProblemSteps(
         row.updatedAt,
         row.sha256,
       ]);
-      const codes = await db.all<{ rowId: number; code: string }>(sql`
-        select r.rowid rowId, r.code
+      const codes = await db.all<{ rowId: number; code: string; files: string | null }>(sql`
+        select r.rowid rowId, r.code, r.files
         from json_each(${JSON.stringify(keys)}) k
         join task_problem_results r on r.rowid = json_extract(k.value, '$[0]')
           and r.user_id = json_extract(k.value, '$[1]')
@@ -184,11 +261,13 @@ export async function loadCompletedProblemSteps(
           and r.updated_at = json_extract(k.value, '$[5]')
           and r.sha256 = json_extract(k.value, '$[6]')
       `);
-      const byId = new Map(codes.map((row) => [row.rowId, row.code]));
+      const byId = new Map(codes.map((row) => [row.rowId, row]));
       for (const row of batch) {
-        const code = byId.get(row.rowId);
-        row.importSpecifiers =
-          code === undefined ? null : submittedProblemImportSpecifiers(row.path, code);
+        const saved = byId.get(row.rowId);
+        row.files = readFolderFiles(saved?.files ?? null);
+        row.importSpecifiers = saved
+          ? submittedProblemImportSpecifiers(row.path, saved.code)
+          : null;
       }
     }
   }

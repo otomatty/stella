@@ -1,3 +1,4 @@
+import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
 import {
   lazy,
   type ReactNode,
@@ -609,7 +610,11 @@ export const LessonPlayer = ({
                         {problemState === "submitted" ? (
                           <>
                             <Check size={13} aria-hidden="true" />
-                            {problemLesson?.problem.manual ? "引き継ぎ" : "提出済み"}
+                            {problemLesson?.problem.resultSource === "legacy-pass"
+                              ? LEGACY_PROBLEM_PASS_LABEL
+                              : problemLesson?.problem.manual
+                                ? "引き継ぎ"
+                                : "提出済み"}
                           </>
                         ) : (
                           "未提出"
@@ -715,7 +720,9 @@ export const LessonPlayer = ({
                             <>
                               {problemSource ? (
                                 <p className="text-xs text-ink-2">
-                                  書くファイル{" "}
+                                  {problemSource.endsWith("/")
+                                    ? "作業するフォルダー"
+                                    : "書くファイル"}{" "}
                                   <code className="rounded bg-sunken px-2 py-1 text-foreground wrap-anywhere">
                                     {problemSource}
                                   </code>
@@ -958,7 +965,7 @@ const LessonToc = ({
                   const details = overview
                     ? `課題 ・ 提出 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
                     : step?.state === "submitted"
-                      ? "問題 ・ 提出済み"
+                      ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み"}`
                       : step
                         ? "問題"
                         : l.duration;

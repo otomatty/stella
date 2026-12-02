@@ -1,0 +1,12 @@
+[
+  {
+    "type": "file-contains",
+    "path": "src/v02-handover-name/handover.txt",
+    "text": "返却した鍵は受付で保管します",
+    "match": "exact"
+  },
+  {
+    "type": "file-absent",
+    "path": "src/v02-handover-name/draft.txt"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "html-css-basics/samples/html-folder-problems",
+  "title": "学習予定を準備する",
+  "kind": "basic",
+  "runner": "static-preview",
+  "submit": { "files": ["src/q01-plan/**"] },
+  "protected": ["tests/**"],
+  "problems": [{ "id": "q01-plan", "title": "メモの名前を変えて案内を作る", "folder": true }]
+}

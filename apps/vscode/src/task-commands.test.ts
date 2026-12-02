@@ -1644,7 +1644,7 @@ const problemTask = {
   id: "extra/unit/calc",
   title: "計算",
   kind: "basic",
-  runner: "node-test",
+  runner: "http-mock",
   problems: [
     { id: "q01-add", title: "足す" },
     { id: "q02-sub", title: "引く" },
@@ -1686,7 +1686,7 @@ describe("問題つきの課題", () => {
     const run = {
       schemaVersion: 1,
       taskId: problemTask.id,
-      runner: "node-test",
+      runner: "http-mock",
       outcome,
       startedAt: "2026-11-06T00:00:00.000Z",
       durationMs: 10,
@@ -2080,7 +2080,7 @@ describe("問題つきの課題", () => {
     vi.mocked(runTask).mockResolvedValueOnce({
       schemaVersion: 1,
       taskId: problemTask.id,
-      runner: "node-test",
+      runner: "http-mock",
       outcome: "failed",
       startedAt: "2026-11-06T00:00:00.000Z",
       durationMs: 1,

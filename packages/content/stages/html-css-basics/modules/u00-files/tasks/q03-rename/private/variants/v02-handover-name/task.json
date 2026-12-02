@@ -15,25 +15,10 @@
   "environment": "static-web-02",
   "submit": {
     "files": [
-      "handover.txt"
+      "src/v02-handover-name/**"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "condition-1",
-        "criterion": "handover.txt に「返却した鍵は受付で保管します」が残っている",
-        "required": true
-      },
-      {
-        "id": "condition-2",
-        "criterion": "元の名前の draft.txt が残っていない",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -51,17 +36,11 @@
     "lint": false,
     "format": false
   },
-  "static": {
-    "checks": [
-      {
-        "type": "file-contains",
-        "path": "handover.txt",
-        "text": "返却した鍵は受付で保管します"
-      },
-      {
-        "type": "file-absent",
-        "path": "draft.txt"
-      }
-    ]
-  }
+  "problems": [
+    {
+      "id": "v02-handover-name",
+      "title": "draft.txt を handover.txt に変えて本文を残す",
+      "folder": true
+    }
+  ]
 }

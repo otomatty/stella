@@ -608,6 +608,7 @@ export const taskProblemResults = sqliteTable(
     contentHash: text("content_hash").notNull(),
     path: text("path").notNull(),
     code: text("code").notNull(),
+    files: safeJson<{ path: string; content: string }[]>("files"),
     problemDependencies: safeJson<string[]>("problem_dependencies"),
     sha256: text("sha256").notNull(),
     source: text("source", { enum: ["tests", "manual"] })

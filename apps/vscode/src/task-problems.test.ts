@@ -45,7 +45,7 @@ const manifest: TaskManifest = {
   id: "extra/unit/calc",
   title: "計算",
   kind: "basic",
-  runner: "node-test",
+  runner: "http-mock",
   problems: [
     { id: "q01-add", title: "足す" },
     { id: "q02-sub", title: "引く" },
@@ -100,7 +100,7 @@ async function passedRun(root: string, id: string): Promise<RunResult> {
   return {
     schemaVersion: 1,
     taskId: manifest.id,
-    runner: "node-test",
+    runner: "http-mock",
     outcome: "passed",
     startedAt: "2026-11-06T00:00:00.000Z",
     durationMs: 10,
@@ -246,6 +246,36 @@ describe("問題の提出", () => {
     await writeFile(path.join(root, "src", "q01-add.ts"), "export const add = 2;\n");
     await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
       "保存して、もう一度「提出する」を押してください",
+    );
+  });
+
+  it("フォルダー問題は確認後の追加や削除を検出する", async () => {
+    const root = await makeRoot();
+    const folderManifest = {
+      ...manifest,
+      problems: [{ id: "q01-add", title: "足す", folder: true as const }],
+    };
+    await writeFile(path.join(root, ".stella/task.json"), JSON.stringify(folderManifest));
+    await mkdir(path.join(root, "src/q01-add"));
+    const source = "src/q01-add/answer.ts";
+    await writeFile(path.join(root, source), "export const add = 1;");
+    const run = await passedRun(root, "q01-add");
+    run.files = [await hashFile(root, source)];
+    await saveRunResult(root, run);
+    expect(
+      (await prepareProblemSubmission(root, "q01-add", [])).files.map(({ path }) => path),
+    ).toEqual([source]);
+    expect(problemForPath(folderManifest, "src/q01-add/nested/helper.ts")?.id).toBe("q01-add");
+    expect(problemForPath(folderManifest, "src/q01-add-other/answer.ts")).toBeUndefined();
+    const added = path.join(root, "src/q01-add/optional.ts");
+    await writeFile(added, "export {};");
+    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+      "確認後にファイルが変わっています",
+    );
+    await rm(added);
+    await rm(path.join(root, source));
+    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+      "確認後にファイルが変わっています",
     );
   });
 

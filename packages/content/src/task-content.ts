@@ -10,7 +10,11 @@ import {
   validateEnvironmentRequirement,
   type EnvironmentRequirement,
 } from "../../shared/src/tasks/environment.js";
-import { isSafeRelativePattern, type TaskManifest } from "../../shared/src/tasks/manifest.js";
+import {
+  isSafeRelativePattern,
+  readProblemStaticChecks,
+  type TaskManifest,
+} from "../../shared/src/tasks/manifest.js";
 import {
   bundleSizeProblem,
   FIXED_START_SUFFIX,
@@ -19,7 +23,12 @@ import {
 import { parseTaskHints } from "../../shared/src/tasks/help.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import { variantKindProblem } from "../../shared/src/tasks/variants.js";
-import { problemFiles, readProblems } from "../../shared/src/tasks/problems.js";
+import {
+  isProblemSource,
+  type ProblemPaths,
+  problemFiles,
+  readProblems,
+} from "../../shared/src/tasks/problems.js";
 import { matchesPattern } from "../../shared/src/tasks/submission.js";
 import {
   publicReferences,
@@ -324,20 +333,27 @@ function readVariants(ctx: UnitContext, parent: TaskSeed): TaskSeed[] {
 }
 
 /**
- * 問題つきの課題は、問題ごとに starter・テスト・解答例の 1 ファイルがあること。
+ * 問題ごとに配布するテストが必要。ファイル単位の問題には starter と解答例も必要。
  * `starter/src/` と `private/solution/src/` に一覧外のファイルは置けない。
  * `src/shared/` の下だけは共通ファイルとして許し、protected に入っていることを求める。
  */
 export function assertProblemFiles(taskDir: string, definition: TaskDefinition): void {
   const problems = definition.problems;
   if (!problems) return;
-  const plan = RUNNERS[definition.runner].plan;
-  const sources = new Set<string>();
+  const sources: ProblemPaths[] = [];
   for (const problem of problems) {
-    const files = problemFiles(plan, problem.id);
+    const files = problemFiles(definition.runner, problem.id, problem.folder);
     if (!files) throw new Error(`problems はこの runner では使えません: ${definition.id}`);
-    sources.add(files.source);
-    for (const rel of [`starter/${files.source}`, files.test, `private/solution/${files.source}`]) {
+    sources.push(files);
+    if (files.folder && !matchesPattern(files.test, definition.protected)) {
+      throw new Error(
+        `問題のテストは protected に入れてください: ${files.test} (${definition.id})`,
+      );
+    }
+    const required = files.folder
+      ? [files.test]
+      : [`starter/${files.source}`, files.test, `private/solution/${files.source}`];
+    for (const rel of required) {
       const file = join(taskDir, ...rel.split("/"));
       let info: ReturnType<typeof lstatSync> | undefined;
       try {
@@ -348,6 +364,9 @@ export function assertProblemFiles(taskDir: string, definition: TaskDefinition):
       if (!info || info.isSymbolicLink() || !info.isFile()) {
         throw new Error(`問題 ${problem.id} に ${rel} が必要です: ${definition.id}`);
       }
+    }
+    if (definition.runner === "static-preview") {
+      readProblemStaticChecks(readFileSync(join(taskDir, files.test), "utf8"), files);
     }
   }
   // 解答例も starter と同じく、問題のファイルと src/shared/ 以外を置かない。
@@ -360,13 +379,24 @@ export function assertProblemFiles(taskDir: string, definition: TaskDefinition):
 function assertListedSources(
   taskDir: string,
   definition: TaskDefinition,
-  sources: Set<string>,
+  sources: ProblemPaths[],
   folder: string,
 ): void {
   const srcDir = join(taskDir, folder, "src");
   if (!existsSync(srcDir)) return;
   for (const key of Object.keys(collectFiles(srcDir, "src"))) {
-    if (sources.has(key)) continue;
+    const source = sources.find((paths) => isProblemSource(paths, key));
+    if (source) {
+      if (
+        source.folder &&
+        (!matchesPattern(key, definition.submit.files) || matchesPattern(key, definition.protected))
+      ) {
+        throw new Error(
+          `問題のフォルダー内のファイルは提出対象にしてください: ${key} (${definition.id})`,
+        );
+      }
+      continue;
+    }
     if (key.startsWith("src/shared/")) {
       if (!matchesPattern(key, definition.protected)) {
         throw new Error(`共通ファイルは protected に入れてください: ${key} (${definition.id})`);
@@ -406,7 +436,7 @@ function addProblemHints(taskDir: string, manifest: TaskManifest, isVariant: boo
       throw new Error(`問題ごとのヒントに :::os は書けません: ${file}`);
     problem.hint = hint;
   }
-  const { errors } = readProblems(manifest.problems, RUNNERS[manifest.runner].plan);
+  const { errors } = readProblems(manifest.problems, manifest.runner);
   if (errors.length) throw new Error(`${dir}: ${errors.join("\n")}`);
 }
 
@@ -467,10 +497,12 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string, parent?: Ta
   }
   const readmePath = join(taskDir, "README.md");
   const hasReadme = lstatSync(readmePath, { throwIfNoEntry: false }) !== undefined;
-  if (definition.problems && hasReadme)
+  if (definition.problems && hasReadme) {
+    const comment = definition.runner === "static-preview" ? "<!-- 問N ... -->" : "// 問N";
     throw new Error(
-      `問題つきの課題には README.md を置きません。問題文と条件は問題ファイルの // 問N のコメントに、手がかりは task.json の refs に書きます (類題では refs は使えません)。課題 ID ${definition.id}`,
+      `問題つきの課題には README.md を置きません。問題文と条件は問題ファイルの ${comment} のコメントに、手がかりは task.json の refs に書きます (類題では refs は使えません)。課題 ID ${definition.id}`,
     );
+  }
   for (const rel of parent ? TASK_REQUIRED_PATHS : [...TASK_REQUIRED_PATHS, "private/variants"]) {
     // 問題つきの課題は AI の一次レビューを通さないので、観点の review.md は置かない。
     if (rel === "private/review.md" && definition.problems) continue;

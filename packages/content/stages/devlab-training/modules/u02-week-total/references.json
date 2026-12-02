@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-training/u02-week-total@5",
-  "contentHash": "5fe54946b74d4679abe8387e4f34d41ba95e332de301345f54862b94984bd745",
+  "unitId": "devlab-training/u02-week-total@6",
+  "contentHash": "6cbe95d44919d0e47d117640ac3e44c848d30271e280655a43824c2c5b310778",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -13,10 +13,19 @@
       "reviewStatus": "draft"
     },
     {
+      "contentId": "l1-weekly-report/steps.md",
+      "sourceRefs": [],
+      "usedFor": "別の週を足すテストを書き、端末と配布テストで確認する手順。",
+      "authorship": "original",
+      "reuse": "original",
+      "reviewStatus": "draft",
+      "environmentRef": "ts-test-02@1"
+    },
+    {
       "contentId": "tasks/week-total/README.md",
       "environmentRef": "ts-test-02@1",
       "sourceRefs": [],
-      "usedFor": "週報アプリの独自教材。指定した週の作業時間を合計し、別の週を加えても変わらないことをテストで示せることを扱う。",
+      "usedFor": "問題の雛形と配布テストで、指定週の集計と別の週を含めた場合の確認を扱う。",
       "authorship": "original-exercise",
       "reuse": "original",
       "reviewStatus": "draft"

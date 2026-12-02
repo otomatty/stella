@@ -20,25 +20,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/library.js"
+      "src/*.js"
     ],
-    "explanation": true,
+    "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "denied-loan",
-        "criterion": "利用停止中か、貸出中の本が 5 冊以上なら null を返し、延滞日数で結果が変わらない。",
-        "required": true
-      },
-      {
-        "id": "grace-period",
-        "criterion": "貸出可能な場合、延滞が 2 日以内なら 0 を返し、3 日以上なら 2 日を超えた日数に 50 円を掛けて返す。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 0,
@@ -65,5 +50,12 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q07-01-loan-late-fee",
+      "title": "確認A 図書館の貸出可否と延滞料",
+      "after": "3-2-2"
+    }
+  ]
 }

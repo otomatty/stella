@@ -232,8 +232,8 @@
     },
     {
       "files": [
-        "src/RecordList.tsx",
-        "src/App.tsx"
+        "src/confirm-record/RecordList.tsx",
+        "src/shared/App.tsx"
       ],
       "rules": {
         "typescript/explicit-function-return-type": "off"

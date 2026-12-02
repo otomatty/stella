@@ -333,7 +333,13 @@ export function toRuntimeManifest(
     // CI と公開の課題が指定するワークフロー。API が提出の実行と照らし合わせる (07 §5.5)。
     ...(task.ci ? { ci: task.ci } : {}),
     ...(task.problems?.length
-      ? { problems: task.problems.map(({ id, title }) => ({ id, title })) }
+      ? {
+          problems: task.problems.map(({ id, title, folder }) => ({
+            id,
+            title,
+            ...(folder ? { folder } : {}),
+          })),
+        }
       : {}),
     ...(task.problems?.some((problem) => problem.after) ? { problemSteps: true } : {}),
   };

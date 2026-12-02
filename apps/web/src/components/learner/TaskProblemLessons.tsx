@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { TaskProblemItem, TaskSummary } from "@stella/shared/tasks/catalog";
+import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Lesson } from "@/data/types";
+import { isApiConfigured } from "@/lib/api-client";
 import { Check, ChevronRight, Circle, Clock, Lock, Video } from "@/lib/icons";
 import {
   isTaskPassed,
@@ -17,6 +19,7 @@ import {
 import { cn } from "@/lib/utils";
 import { LessonMarkdown } from "./MarkdownSlides";
 import { OpenInVscodeButton } from "./OpenInVscodeButton";
+import { OwnProblemFiles } from "./TaskLessonHandoff";
 import { TaskReferences } from "./TaskReferences";
 
 const lessonRoute = "/stages/$stageId/lessons/$lessonId";
@@ -80,12 +83,25 @@ function TaskProblemProgress({
   );
 }
 
-function ProblemRow({ problem, stageId }: { problem: TaskProblemItem; stageId: string }) {
+function ProblemRow({
+  problem,
+  stageId,
+  taskId,
+}: {
+  problem: TaskProblemItem;
+  stageId: string;
+  taskId: string;
+}) {
   const submitted = problem.state === "submitted";
   const open = problem.state === "open";
   const Icon = submitted ? Check : open ? Circle : Lock;
   const status = {
-    submitted: problem.manual ? "引き継ぎ" : "提出済み",
+    submitted:
+      problem.resultSource === "legacy-pass"
+        ? LEGACY_PROBLEM_PASS_LABEL
+        : problem.manual
+          ? "引き継ぎ"
+          : "提出済み",
     open: "解ける",
     "locked-video": problem.afterTitle ? `「${problem.afterTitle}」のあと` : "動画のあと",
     "locked-previous": "前の問題のあと",
@@ -133,6 +149,15 @@ function ProblemRow({ problem, stageId }: { problem: TaskProblemItem; stageId: s
       ) : (
         <div className={classes}>{content}</div>
       )}
+      {!problem.stepLessonId &&
+      submitted &&
+      problem.resultSource === "tests" &&
+      problem.source?.endsWith("/") &&
+      isApiConfigured() ? (
+        <div className="px-4 pb-3">
+          <OwnProblemFiles taskId={taskId} problemId={problem.id} />
+        </div>
+      ) : null}
     </li>
   );
 }
@@ -232,7 +257,7 @@ export function TaskProblemsOverview({
           </h2>
           <ul className="divide-y divide-border">
             {problems.map((problem) => (
-              <ProblemRow key={problem.id} problem={problem} stageId={stageId} />
+              <ProblemRow key={problem.id} problem={problem} stageId={stageId} taskId={task.id} />
             ))}
           </ul>
         </Card>

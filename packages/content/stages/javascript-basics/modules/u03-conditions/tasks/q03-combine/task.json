@@ -21,30 +21,10 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/conditions.js"
+      "src/*.js"
     ],
     "explanation": false,
     "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "compose-conditions",
-        "criterion": "両条件が必要な会員割引と受け取り時間に && を、少なくとも一方が必要な通知と取り置きの通常判定に || を使っている。",
-        "required": true
-      },
-      {
-        "id": "guard-before-normal",
-        "criterion": "閉じた窓口、空のコード、利用停止は通常の判定より前に return し、通常の処理はその if の外にある。",
-        "required": true
-      },
-      {
-        "id": "negate-and-compare",
-        "criterion": "窓口が閉まった条件を ! で表し、コードの空文字と一致の判定に === を使っている。",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
   },
   "support": {
     "hintLevels": 2,
@@ -73,5 +53,43 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q03-01-member-discount",
+      "title": "会員割引を使えるか",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q03-02-send-notice",
+      "title": "通知を送れるか",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q03-03-pickup-hour",
+      "title": "受け取り時間内か",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q03-04-accept-request",
+      "title": "申し込みを受け付けられるか",
+      "after": "3-2-2"
+    },
+    {
+      "id": "q03-05-pickup-code",
+      "title": "受け取りコードを確かめる",
+      "after": "3-2-2",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q03-06-reserve-item",
+      "title": "取り置きできるか",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    }
+  ]
 }
