@@ -185,3 +185,39 @@ test("特訓は今日の分を見直して解き、終えたら今日の特訓�
     page.getByRole("region", { name: "今日の特訓" }).getByText("今日の特訓を達成しました！"),
   ).toBeVisible();
 });
+
+test("今日の残りを取得できないあいだは達成と表示せず、読み込み直せる", async ({ page }) => {
+  await mockTraining(page);
+  await signInAs(page, "seed-learner");
+  await page.goto("/training");
+  await page
+    .getByRole("region", { name: "今日の特訓" })
+    .getByRole("button", { name: "始める" })
+    .click();
+
+  for (let i = 0; i < 2; i++) {
+    await page
+      .getByRole("region", { name: "教材を見直す" })
+      .getByRole("button", { name: "問題を解く" })
+      .click();
+    await page.getByRole("button", { name: "正しい呼び出し" }).click();
+    await page.getByRole("button", { name: "回答する" }).click();
+    if (i === 1) {
+      let failed = false;
+      await page.route("**/api/srs/training", (route) => {
+        if (failed) return route.fallback();
+        failed = true;
+        return route.fulfill({ status: 500, json: { error: "unavailable" } });
+      });
+    }
+    await page.getByRole("button", { name: i === 0 ? "次の問題へ" : "結果を見る" }).click();
+  }
+
+  const result = page.getByRole("region", { name: "今日の結果" });
+  await expect(result.getByRole("alert")).toContainText("今日の残りを取得できませんでした");
+  await expect(result.getByRole("heading", { name: "回答しました" })).toBeVisible();
+  await expect(page.getByText("今日の特訓を達成しました！")).toHaveCount(0);
+
+  await result.getByRole("button", { name: "読み込み直す" }).click();
+  await expect(result.getByRole("heading", { name: "今日の特訓を達成しました！" })).toBeVisible();
+});
