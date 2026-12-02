@@ -51,6 +51,43 @@ describe("問題の指紋", () => {
     expect(after.q2).not.toBe(before.q2);
   });
 
+  const folderDefinition = {
+    ...definition,
+    problems: [{ ...definition.problems[0], folder: true as const }],
+  };
+  const folderTests = { "tests/q1.test.ts": files["tests/q1.test.ts"] };
+
+  it.each(["ts", "tsx", "js", "jsx", "mjs", "cjs"])(
+    "フォルダーの .%s は行コメントと空行を除いて比べる",
+    async (extension) => {
+      const path = `src/q1/nested/source.${extension}`;
+      const fingerprint = (code: string) =>
+        problemFingerprints(folderDefinition, { ...folderTests, [path]: btoa(code) });
+      const original = await fingerprint("// Before\nexport const value = 1;\n");
+      expect(await fingerprint("// After\r\n\r\nexport const value = 1;\r\n")).toEqual(original);
+      expect(await fingerprint("// Before\nexport const value = 2;\n")).not.toEqual(original);
+    },
+  );
+
+  it.each(["txt", "json", "md", "css"])("フォルダーの .%s は内容をそのまま比べる", async (ext) => {
+    const path = `src/q1/note.${ext}`;
+    const fingerprint = (text: string) =>
+      problemFingerprints(folderDefinition, { ...folderTests, [path]: btoa(text) });
+    expect(await fingerprint("// B\n")).not.toEqual(await fingerprint("// A\n"));
+  });
+
+  it("フォルダーの HTML は行全体のコメントを除いて比べる", async () => {
+    const manifest = { ...folderDefinition, runner: "static-preview" as const };
+    const fingerprint = (html: string) =>
+      problemFingerprints(manifest, {
+        "src/q1/index.html": btoa(html),
+        "tests/q1.checks.json": btoa("[]"),
+      });
+    const original = await fingerprint("<!-- Before -->\n<h1>Title</h1>");
+    expect(await fingerprint("<!-- After\n  detail -->\n<h1>Title</h1>")).toEqual(original);
+    expect(await fingerprint("<!-- Before -->\n<h1>Heading</h1>")).not.toEqual(original);
+  });
+
   it("after・problemSteps・課題文とファイル一覧の順序は指紋に影響しない", async () => {
     const original = await problemFingerprints(definition, files);
     const changedDefinition = {
@@ -63,7 +100,10 @@ describe("問題の指紋", () => {
     changed[".stella/task.json"] = btoa("new manifest");
     changed["hints.md"] = btoa("new hints");
     expect(await problemFingerprints(changedDefinition, changed)).toEqual(original);
-    expect(original.q1).toMatch(/^[0-9a-f]{64}$/);
+    expect(original).toEqual({
+      q1: "5de688037f758ee318eaf26714babb5ecdc7291ce461bb79a76b1ade270cac82",
+      q2: "e0dfe45968bc9bd9b21cf95226eee03e5fe6233e9f00c9f98c369ea17c21f7e5",
+    });
   });
 
   it.each(["src/q1.ts", "tests/q1.test.ts"])(

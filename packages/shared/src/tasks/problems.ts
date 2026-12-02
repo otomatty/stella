@@ -353,14 +353,13 @@ export async function problemFingerprints(
   );
   const ownHashes = new Map(
     await Promise.all(
-      problems.map(async ({ id, title, folder, paths }) => {
+      problems.map(async ({ id, title, folder, sources, paths }) => {
         const problem = paths.map((path, index) => {
           if (!Object.hasOwn(files, path))
             throw new Error(`問題の配布ファイルがありません: ${path}`);
-          return [
-            path,
-            !folder && index === 0 ? starterFingerprint(files[path], path) : files[path],
-          ];
+          const normalizeStarter =
+            index < sources.length && (!folder || /\.(?:tsx?|jsx?|[cm]js|html)$/.test(path));
+          return [path, normalizeStarter ? starterFingerprint(files[path], path) : files[path]];
         });
         const hash = await sha256Hex(
           encoder.encode(
