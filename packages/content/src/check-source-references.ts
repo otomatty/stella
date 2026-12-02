@@ -280,6 +280,8 @@ export function unitContentHash(
     "category",
     "theme",
     "review",
+    // 廃止したステージの説明文 (到達説明)。教材から消しても確認済みの単元を改訂扱いにしない。
+    "canDo",
   ])
     delete courseContent[key];
   // 指紋の区切りは保存済みの contentHash と同じ `course.json` のままにする

@@ -10,7 +10,6 @@
   "prerequisites": ["devlab-ts-ch01"],
   "plannedHours": 14.25,
   "environment": "ts-test-01",
-  "canDo": "オブジェクト・配列・タプルを使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-object-literal": "q01 オブジェクトの型",

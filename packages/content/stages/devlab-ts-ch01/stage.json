@@ -10,7 +10,6 @@
   "prerequisites": ["devlab-ts-ch00"],
   "plannedHours": 17.0,
   "environment": "ts-test-01",
-  "canDo": "値・型・変数を使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-let-const": "q01 letとconst",

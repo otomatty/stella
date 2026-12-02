@@ -77,11 +77,8 @@ describe("describeStar の本文", () => {
     });
   });
 
-  it("解放済みは到達説明、無ければ本文なし", () => {
-    expect(describe1({ can_do: "SQL が書ける" }).body).toEqual({
-      kind: "can-do",
-      text: "SQL が書ける",
-    });
+  it("解放済みには本文を出さない (説明文は 2026-12 に廃止。古い応答の can_do も出さない)", () => {
+    expect(describe1({ can_do: "SQL が書ける" }).body).toEqual({ kind: "none" });
     expect(describe1({}).body).toEqual({ kind: "none" });
   });
 });

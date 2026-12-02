@@ -7,7 +7,6 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["dev-env-basics"],
-  "canDo": "科目Aの過去問を、根拠を持って解き進められる",
   "theme": "資格で示す基礎力",
   "modules": {
     "m1-foundations": "M1. 基礎理論",

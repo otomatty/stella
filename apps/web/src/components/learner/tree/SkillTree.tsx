@@ -2020,13 +2020,6 @@ const StarBody = ({
       </div>
     );
   }
-  if (body.kind === "can-do") {
-    return (
-      <p className={cn(text, "text-ink-3", className)}>
-        このスキルを身につけた人は <strong className="text-ink-2">{body.text}</strong>。
-      </p>
-    );
-  }
   return null;
 };
 

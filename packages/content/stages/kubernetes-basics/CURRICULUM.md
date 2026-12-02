@@ -4,7 +4,7 @@
 
 ## ステージの概要
 
-- **到達目標 (canDo)**: Pod と Service でコンテナをクラスタに載せ、状態を kubectl で確認できる
+- **到達目標**: Pod と Service でコンテナをクラスタに載せ、状態を kubectl で確認できる
 - **前提ステージ**: `devops-basics`・`networking-ops-basics`・`deploy-ops-basics`。線の親は `networking-ops-basics`。
 - **線の親**: `networking-ops-basics`（前提は3つ、線はネットワーク運用から）
 - **参考にしたロードマップ**: roadmap.sh の DevOps ロードマップ（Container Orchestration）

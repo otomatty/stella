@@ -1,6 +1,5 @@
 import { useMemo, type CSSProperties } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
 import { Lock, Play, Sparkles, Star } from "@/lib/icons";
@@ -11,20 +10,20 @@ import { buildLanes } from "./lanes";
 import { nextUnlockIds } from "./next-unlock";
 import { routeAccentOf, routeSolidOf, routeStyleOf } from "./route-accents";
 import type { ActiveStarInfo } from "./SkillTree";
-import { describeStar, type StarDetail } from "./star-detail";
+import { describeStar } from "./star-detail";
 
-const GHOST_CARD_OPACITIES = ["opacity-70", "opacity-55", "opacity-40"];
+/** カードはどれも同じ大きさにそろえる (中身の量で高さを変えない)。 */
+const CARD_SIZE_CLASS = "h-44 w-44 shrink-0 snap-start rounded-xl border-2 p-3";
 
 interface SkillLanesProps {
   nodes: readonly SkillMapStageNode[];
   activeStageId: string | null;
   revealDev: boolean;
+  /** 進行中のステージの進み具合 (カードには進捗の帯だけを出す)。 */
   activeInfo: ActiveStarInfo | null;
   insetLeft: number;
-  onResumeStage: (stageId: string) => void;
-  onStartStage: (stageId: string) => void;
+  /** カードを押したときに開くステージ詳細 (レッスンの一覧。始める前なら開始の画面)。 */
   onOpenStage: (stageId: string) => void;
-  onShowInTree: (stageId: string) => void;
   className?: string;
 }
 
@@ -34,14 +33,12 @@ export function SkillLanes({
   revealDev,
   activeInfo,
   insetLeft,
-  onShowInTree,
+  onOpenStage,
   className,
-  ...actions
 }: SkillLanesProps) {
   const mobile = useIsMobileViewport();
   const lanes = useMemo(() => buildLanes(nodes, revealDev), [nodes, revealDev]);
   const nextIds = useMemo(() => nextUnlockIds(nodes, activeStageId), [nodes, activeStageId]);
-  const activeTitle = nodes.find((node) => node.id === activeStageId)?.title;
 
   return (
     <div
@@ -108,6 +105,8 @@ export function SkillLanes({
                   });
                   const full = node.visibility === "full";
                   const cleared = node.state === "cleared";
+                  // 開けるのは、見えていて解放済みのステージだけ (ロック中・霧の先は押せない)。
+                  const openable = full && node.state !== "locked";
                   const Glyph = cleared
                     ? Star
                     : active
@@ -119,8 +118,12 @@ export function SkillLanes({
                     <article
                       key={node.id}
                       className={cn(
-                        "flex w-44 shrink-0 snap-start flex-col gap-2 rounded-xl border-2 bg-card/90 p-3 shadow-sm",
+                        CARD_SIZE_CLASS,
+                        "relative flex flex-col gap-2 overflow-hidden bg-card/90 shadow-sm",
                         active ? "border-brand dark:border-[#a78bfa]" : "border-border",
+                        openable
+                          ? "transition-colors focus-within:ring-2 focus-within:ring-brand hover:border-brand/70 dark:hover:border-[#a78bfa]/70"
+                          : "",
                       )}
                       style={routeStyleOf(accent, routeSolidOf(lane.key))}
                     >
@@ -159,6 +162,16 @@ export function SkillLanes({
                               {full ? "名前の伏せられたスキル" : "まだ見えないスキル"}
                             </span>
                           </>
+                        ) : openable ? (
+                          // カード全体を押せるように、ボタンの当たり判定をカードいっぱいに広げる。
+                          <button
+                            type="button"
+                            data-testid="lane-open-stage"
+                            className="line-clamp-2 text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                            onClick={() => onOpenStage(node.id)}
+                          >
+                            {detail.label}
+                          </button>
                         ) : (
                           <span className="line-clamp-2">{detail.label}</span>
                         )}
@@ -168,81 +181,43 @@ export function SkillLanes({
                           次に解放
                         </span>
                       ) : null}
-                      {detail.body.kind === "can-do" ? (
-                        <p className="line-clamp-3 text-xs leading-relaxed text-ink-3">
+                      {detail.body.kind === "lock" ? (
+                        <p
+                          className="line-clamp-2 text-xs leading-relaxed text-ink-3"
+                          title={detail.body.text}
+                        >
                           {detail.body.text}
                         </p>
-                      ) : detail.body.kind === "lock" ? (
-                        <div className="text-xs leading-relaxed text-ink-3">
-                          {detail.body.reasons.length > 0 ? (
-                            <>
-                              <p className="font-bold text-ink-2">
-                                解放まであと {detail.body.reasons.length} つ
-                              </p>
-                              <ul className="mt-0.5 space-y-1">
-                                {detail.body.reasons.map((reason, index, reasons) => (
-                                  <li
-                                    key={JSON.stringify([
-                                      reason,
-                                      reasons.slice(0, index).filter((r) => r === reason).length,
-                                    ])}
-                                  >
-                                    {reason}
-                                    {reason === activeTitle && activeInfo
-                                      ? `（いま ${Math.max(0, Math.min(100, activeInfo.progress))}%）`
-                                      : ""}
-                                  </li>
-                                ))}
-                              </ul>
-                            </>
-                          ) : (
-                            detail.body.text
-                          )}
-                        </div>
                       ) : detail.body.kind === "fog" ? (
-                        <p className="text-xs text-ink-3">
+                        <p className="line-clamp-3 text-xs text-ink-3">
                           まだ先のスキルです。手前のスキルを進めるとはっきり見えてきます。
                         </p>
                       ) : null}
                       {info ? (
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <Progress value={info.progress} tone="brand" className="flex-1" />
-                            <span className="text-[10.5px] tabular-nums text-ink-3">
-                              {info.progress}%
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-2">
-                            {info.detail}
-                          </p>
+                        <div className="mt-auto flex items-center gap-2">
+                          <Progress value={info.progress} tone="brand" className="flex-1" />
+                          <span className="text-[10.5px] tabular-nums text-ink-3">
+                            {info.progress}%
+                          </span>
                         </div>
-                      ) : null}
-                      {full && node.state !== "locked" ? (
-                        <LaneActions
-                          {...actions}
-                          detail={detail}
-                          stageId={node.id}
-                          openTask={info?.openTask}
-                          onShowInTree={onShowInTree}
-                        />
                       ) : null}
                     </article>
                   );
                 })}
-                {GHOST_CARD_OPACITIES.slice(0, lane.moreCount).map((opacity) => (
+                {lane.moreCount > 0 ? (
+                  // 続きがあることは、点線のカード 1 枚だけで示す (数は見せない)。
                   <div
-                    key={`${lane.key}-ghost-${opacity}`}
                     aria-hidden="true"
                     className={cn(
-                      "flex min-h-40 w-44 shrink-0 snap-start flex-col gap-2 rounded-xl border-2 border-dashed border-ink-3/50 bg-card/50 p-3",
-                      opacity,
+                      CARD_SIZE_CLASS,
+                      "flex flex-col gap-2 border-dashed border-ink-3/50 bg-card/50 opacity-70",
                     )}
                   >
                     <div className="h-7 w-7 rounded-full bg-ink-3/45" />
                     <div className="h-2 w-24 rounded bg-ink-3/45" />
                     <div className="h-2 w-16 rounded bg-ink-3/45" />
                   </div>
-                ))}
+                ) : null}
                 {lane.moreCount > 0 ? (
                   <span className="sr-only">この先にもステージがあります</span>
                 ) : null}
@@ -250,71 +225,6 @@ export function SkillLanes({
             </section>
           );
         })}
-      </div>
-    </div>
-  );
-}
-
-interface LaneActionsProps
-  extends Pick<SkillLanesProps, "onResumeStage" | "onStartStage" | "onOpenStage" | "onShowInTree"> {
-  detail: StarDetail;
-  stageId: string;
-  openTask?: () => void;
-}
-
-/** カードでは主な一手だけをボタンにし、残りの操作は文字リンクにまとめる。 */
-function LaneActions({
-  detail,
-  stageId,
-  openTask,
-  onResumeStage,
-  onStartStage,
-  onOpenStage,
-  onShowInTree,
-}: LaneActionsProps) {
-  const { resume, start, openStage } = detail.actions;
-  const primary = resume
-    ? {
-        label: openTask ? "課題に取り組む" : "続きから",
-        run: openTask ?? (() => onResumeStage(stageId)),
-        Icon: Play,
-      }
-    : start
-      ? {
-          label: "ここから始める",
-          run: () => onStartStage(stageId),
-          Icon: Play,
-          testId: "lane-start-stage",
-        }
-      : null;
-
-  return (
-    <div className="mt-auto pt-1">
-      {primary ? (
-        <Button
-          size="sm"
-          variant="accent"
-          className="h-auto min-h-7 w-full whitespace-normal py-1"
-          data-testid={primary.testId}
-          onClick={primary.run}
-        >
-          <primary.Icon size={12} />
-          {primary.label}
-        </Button>
-      ) : null}
-      <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-ink-2 [&>button]:min-h-8 [&>button]:rounded-sm [&>button]:hover:text-brand [&>button]:hover:underline [&>button]:focus-visible:outline-none [&>button]:focus-visible:ring-2 [&>button]:focus-visible:ring-brand">
-        {openStage ? (
-          <button type="button" onClick={() => onOpenStage(stageId)}>
-            教材の一覧
-          </button>
-        ) : null}
-        <button
-          type="button"
-          aria-label={`${detail.obscured ? "名前の伏せられたスキル" : detail.label}をツリーで見る`}
-          onClick={() => onShowInTree(stageId)}
-        >
-          ツリーで見る
-        </button>
       </div>
     </div>
   );

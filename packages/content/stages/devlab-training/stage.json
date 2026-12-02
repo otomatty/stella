@@ -12,7 +12,6 @@
   "plannedHours": 30,
   "environment": "ts-test-01",
   "completion": "tasks",
-  "canDo": "既存の TypeScript と React のコードを読み、週報の集計と表示を業務ルールに合わせて変更できる。Hono で作業記録を返す API を作り、テストで確かめられる。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-read-record": "作業記録1件を読む",

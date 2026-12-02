@@ -10,7 +10,6 @@
   "prerequisites": ["dev-env-basics"],
   "plannedHours": 70,
   "environment": "dotnet-test-01",
-  "canDo": "paiza の D〜C 相当の問題と、入力の検証を含む短い仕様を自分で読み、実装して確認できる",
   "theme": "C# で仕様を実装する力",
   "modules": {
     "m0-orientation": "このステージの進め方",

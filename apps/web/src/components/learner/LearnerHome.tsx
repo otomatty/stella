@@ -714,10 +714,7 @@ export const LearnerHome = ({
             revealDev={revealDev}
             activeInfo={activeInfo}
             insetLeft={isDesktop ? GUIDE_INSET_PX : 0}
-            onResumeStage={resumeStage}
-            onStartStage={startStage}
             onOpenStage={openStage}
-            onShowInTree={showInTree}
             className="pointer-events-auto row-start-2 h-full w-full max-lg:pb-2 max-lg:pt-1 lg:absolute lg:-inset-4 lg:row-auto lg:h-auto lg:w-auto"
           />
         ) : null}

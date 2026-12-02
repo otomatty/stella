@@ -10,7 +10,6 @@
   "prerequisites": ["dev-env-basics"],
   "plannedHours": 67.5,
   "environment": "node-test-01",
-  "canDo": "Claude を組み込む設計を選び、テストと実行記録を根拠に説明できる",
   "theme": "資格で示すAI開発力",
   "modules": {
     "m0-exam-and-app": "M0. 試験と、この講座で作るアプリ",

@@ -7,7 +7,6 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["python-testing-ci-basics"],
-  "canDo": "観点表とテストケースで『動く』を示せる",
   "theme": "Python とテストの力",
   "modules": {
     "m1-foundations": "M1. テストの基礎",

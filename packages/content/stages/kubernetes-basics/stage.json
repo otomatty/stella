@@ -8,7 +8,6 @@
   "audience": "granted",
   "prerequisites": ["devops-basics", "networking-ops-basics", "deploy-ops-basics"],
   "parent": "networking-ops-basics",
-  "canDo": "Pod と Service でコンテナをクラスタに載せ、状態を kubectl で確認できる",
   "theme": "開発と運用をつなぐ",
   "modules": {
     "m0-orientation": "M0. このステージについて"

@@ -4,7 +4,7 @@
 
 ## ステージの概要
 
-- **到達目標 (canDo)**: リクエストがサーバーに届く経路を、DNS・TLS・ポートで説明できる
+- **到達目標**: リクエストがサーバーに届く経路を、DNS・TLS・ポートで説明できる
 - **前提ステージ**: `devops-basics` (クリアしていないと開けない)
 - **参考にしたロードマップ**: roadmap.sh の DevOps ロードマップ（Networking, Protocols and Security）
 

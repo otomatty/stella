@@ -19,11 +19,7 @@ export function UnstartedStageDetail({
   const map = useSkillMap(shell.currentUserId, shell.backendEnabled, { withProfile: false });
   const [starting, setStarting] = useState(false);
   const stage = map.map?.stages.find(
-    (node) =>
-      node.id === stageId &&
-      node.audience === "granted" &&
-      node.visibility === "full" &&
-      node.state === "unlocked",
+    (node) => node.id === stageId && node.visibility === "full" && node.state === "unlocked",
   );
   const start = async () => {
     setStarting(true);
@@ -54,8 +50,7 @@ export function UnstartedStageDetail({
         sub={stage?.category}
       />
       {stage ? (
-        <div className="space-y-4">
-          {stage.can_do ? <p className="text-sm text-ink-2">{stage.can_do}</p> : null}
+        <div>
           <Button disabled={starting} onClick={() => void start()}>
             {starting ? "開始中…" : "ステージを始める"}
           </Button>

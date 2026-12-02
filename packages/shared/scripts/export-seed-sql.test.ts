@@ -421,8 +421,9 @@ describe("export-seed-sql (sqlite)", () => {
     const line = (sql.match(/^insert into stages .*'ses', 'dev-env-basics',.*$/m) ?? [])[0];
     expect(line).toBeDefined();
     // 並びは ... status, prerequisites, parent, can_do, theme, audience, format, environment。
+    // can_do (ステージの説明文) は 2026-12 に廃止したので null を書き、D1 に残った文も消す。
     expect(line).toMatch(
-      /'published', null, null, '[^']*', '[^']*', 'catalog', 2, 'static-web-02', cast\(unixepoch/,
+      /'published', null, null, null, '[^']*', 'catalog', 2, 'static-web-02', cast\(unixepoch/,
     );
     expect(line).not.toContain("'[]'");
   });

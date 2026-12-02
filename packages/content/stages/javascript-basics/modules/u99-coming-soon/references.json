@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "javascript-basics/u99-coming-soon@1",
-  "contentHash": "afe6c6c96f6766149ef66455338d00ddd25e87981c127a177173109f8bf45e3d",
+  "contentHash": "2c5ebdfab4f733563e5ed6905501fb476b7a9ecea817b3383b165690fdc9bd2b",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

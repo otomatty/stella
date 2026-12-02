@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-practice/u01-workflows@1",
-  "contentHash": "42eb8ebc4bdf9185cec348eb7165d2c0a8e927865733de1fd25e4ccbeb21f7e2",
+  "contentHash": "99826ed9551974169da6a8ff3966ff09c092d18815e6ffe4623647375e382b6d",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

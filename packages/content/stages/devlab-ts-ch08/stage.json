@@ -10,7 +10,6 @@
   "prerequisites": ["devlab-ts-ch07"],
   "plannedHours": 8.5,
   "environment": "ts-test-01",
-  "canDo": "非同期処理を使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u01-promise": "q01 Promise",

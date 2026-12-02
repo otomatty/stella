@@ -10,7 +10,6 @@
   "prerequisites": ["claude-developer-foundations"],
   "plannedHours": 2,
   "environment": "node-test-01",
-  "canDo": "24の実務場面で対応を選び、判断の決め手を説明できる",
   "theme": "資格で示すAI開発力",
   "modules": {
     "u01-workflows": "エージェントとワークフロー",

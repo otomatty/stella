@@ -10,7 +10,6 @@
   "prerequisites": ["dev-env-basics"],
   "plannedHours": 1,
   "environment": "ts-test-01",
-  "canDo": "環境の確認を使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",
   "modules": {
     "u00-setup": "環境の確認"

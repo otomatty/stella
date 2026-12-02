@@ -116,9 +116,6 @@ function ExchangeCatalog() {
                   <div className="flex flex-1 flex-col gap-2 p-4">
                     {offer.category ? <p className="text-xs text-ink-3">{offer.category}</p> : null}
                     <h2 className="break-words font-semibold">{offer.title}</h2>
-                    {offer.can_do ? (
-                      <p className="break-words text-sm text-ink-2">{offer.can_do}</p>
-                    ) : null}
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
                       <span className="font-semibold tabular-nums">
                         {offer.price.toLocaleString("ja-JP")} pt

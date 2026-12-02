@@ -7,7 +7,6 @@
   "tenantId": "ses",
   "plannedHours": 140,
   "prerequisites": ["code-reading-basics"],
-  "canDo": "要件から公開まで、個人でフルスタックのWebアプリを開発できる",
   "theme": "Web アプリを作り、届ける力",
   "modules": {
     "m0-orientation": "M0. このステージについて"

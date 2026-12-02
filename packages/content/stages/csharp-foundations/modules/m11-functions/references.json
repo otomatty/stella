@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "csharp-foundations/m11-functions@6",
-  "contentHash": "252d842be5d38a3a8ac96f85a6f0121e70837d3b3cfed64cf456a9df3909d936",
+  "contentHash": "0e0ea2c0f2cdc041e3dd44cfc9fdfb3305aa0d316f2bf0af4efce85de93b7a7f",
   "environmentRef": "dotnet-test-01@1",
   "uses": [
     {

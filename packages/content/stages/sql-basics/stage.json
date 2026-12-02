@@ -7,7 +7,6 @@
   "tenantId": "ses",
   "plannedHours": 70,
   "prerequisites": ["node-api-basics"],
-  "canDo": "SQLでデータを読み書きし、関係と制約を設計できる",
   "theme": "サーバーとデータの基盤",
   "modules": {
     "m0-orientation": "M0. このステージについて"
