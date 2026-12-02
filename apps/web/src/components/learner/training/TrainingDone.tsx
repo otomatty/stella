@@ -12,18 +12,39 @@ import { Button } from "@/components/ui/button";
 import { streakAfter, streakDots, type TrainingAnswerRecord } from "@/lib/training-view";
 import { MasteredStar, StreakDots } from "./StreakDots";
 
+/** 特訓の一覧の読み込みの状態。 */
+export type TrainingSummaryState =
+  | { status: "loading" }
+  | { status: "ready"; summary: SrsTrainingSummary }
+  | { status: "error"; message: string };
+
 interface TrainingDoneProps {
   records: readonly TrainingAnswerRecord[];
   /** 始める前の一覧。 */
   before: SrsTrainingSummary;
-  /** 解いたあとに取り直した一覧。取り直すまでは null。 */
-  after: SrsTrainingSummary | null;
+  /** 解いたあとに取り直した一覧。今日の残りが分かるまでは達成と表示しない。 */
+  after: TrainingSummaryState;
+  /** 続きの出題を読み込み中か。 */
+  starting: boolean;
+  /** 続きの出題を取得できなかったときの文。 */
+  startError: string | null;
+  onRetry: () => void;
   onHome: () => void;
   onContinue: () => void;
 }
 
 /** 今日の特訓の結果。もう一度解くボタンは置かない (今日の分は数え終えた)。 */
-export function TrainingDone({ records, before, after, onHome, onContinue }: TrainingDoneProps) {
+export function TrainingDone({
+  records,
+  before,
+  after: afterState,
+  starting,
+  startError,
+  onRetry,
+  onHome,
+  onContinue,
+}: TrainingDoneProps) {
+  const after = afterState.status === "ready" ? afterState.summary : null;
   const remaining = after?.today_remaining ?? 0;
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5">
@@ -35,8 +56,27 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
           <Trophy aria-hidden="true" className="size-8 text-recent" />
         </span>
         <h2 className="text-2xl font-bold">
-          {remaining > 0 ? `今日の残り ${remaining} 問` : "今日の特訓を達成しました！"}
+          {!after
+            ? "回答しました"
+            : remaining > 0
+              ? `今日の残り ${remaining} 問`
+              : "今日の特訓を達成しました！"}
         </h2>
+        {afterState.status === "loading" ? (
+          <p role="status" className="text-sm text-ink-3">
+            今日の残りを確認しています…
+          </p>
+        ) : null}
+        {afterState.status === "error" ? (
+          <div className="flex flex-col items-center gap-2">
+            <p role="alert" className="text-sm text-destructive">
+              今日の残りを取得できませんでした。{afterState.message}
+            </p>
+            <Button variant="outline" onClick={onRetry}>
+              読み込み直す
+            </Button>
+          </div>
+        ) : null}
         {after ? (
           <p className="flex flex-wrap items-center justify-center gap-4 font-display text-lg font-extrabold">
             <span className="inline-flex items-center gap-1.5 text-ink-2">
@@ -77,9 +117,15 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
 
       <div className="flex flex-wrap items-center justify-center gap-3">
         {remaining > 0 ? (
-          <Button variant="accent" size="lg" className="h-12 px-7 text-base" onClick={onContinue}>
+          <Button
+            variant="accent"
+            size="lg"
+            className="h-12 px-7 text-base"
+            disabled={starting}
+            onClick={onContinue}
+          >
             <Play aria-hidden="true" className="size-4 fill-current" />
-            続けて解く
+            {starting ? "読み込み中…" : "続けて解く"}
           </Button>
         ) : after && after.tomorrow_total > 0 ? (
           <span className="inline-flex h-12 items-center gap-2 rounded-full bg-muted px-5 text-ink-2">
@@ -93,6 +139,11 @@ export function TrainingDone({ records, before, after, onHome, onContinue }: Tra
           特訓の一覧へ戻る
         </Button>
       </div>
+      {startError ? (
+        <p role="alert" className="text-center text-sm text-destructive">
+          {startError}
+        </p>
+      ) : null}
     </div>
   );
 }

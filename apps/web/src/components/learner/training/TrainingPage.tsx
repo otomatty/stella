@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StreakLegend } from "./StreakDots";
-import { TrainingDone } from "./TrainingDone";
+import { TrainingDone, type TrainingSummaryState } from "./TrainingDone";
 import { TrainingHome } from "./TrainingHome";
 import { TrainingSession } from "./TrainingSession";
 
@@ -14,11 +14,6 @@ interface TrainingPageProps {
   enabled: boolean;
   onAnswered: () => void;
 }
-
-type Summary =
-  | { status: "loading" }
-  | { status: "ready"; summary: SrsTrainingSummary }
-  | { status: "error"; message: string };
 
 type View =
   | { kind: "home" }
@@ -30,7 +25,7 @@ type View =
  * 今日の分を終えたら達成。カードを進めるのは 1 日 1 回なので、今日の分を解いたら止める。
  */
 export function TrainingPage({ enabled, onAnswered }: TrainingPageProps) {
-  const [summary, setSummary] = useState<Summary>({ status: "loading" });
+  const [summary, setSummary] = useState<TrainingSummaryState>({ status: "loading" });
   const [view, setView] = useState<View>({ kind: "home" });
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
@@ -117,8 +112,17 @@ export function TrainingPage({ enabled, onAnswered }: TrainingPageProps) {
         <TrainingDone
           records={view.records}
           before={view.before}
-          after={ready}
-          onHome={() => setView({ kind: "home" })}
+          after={summary}
+          starting={starting}
+          startError={startError}
+          onRetry={() => {
+            setSummary({ status: "loading" });
+            void loadSummary();
+          }}
+          onHome={() => {
+            setStartError(null);
+            setView({ kind: "home" });
+          }}
           onContinue={() => ready && void start(ready)}
         />
       ) : summary.status === "loading" ? (
