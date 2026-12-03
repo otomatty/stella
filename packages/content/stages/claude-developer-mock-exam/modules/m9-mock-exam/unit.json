@@ -47,7 +47,8 @@
       "claude-structured-output",
       "claude-grounding",
       "claude-prompt-caching",
-      "claude-token-cost"
+      "claude-token-cost",
+      "claude-safety"
     ]
   },
   "reuses": []
