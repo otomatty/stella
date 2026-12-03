@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@7",
-  "contentHash": "2db7b08715506047e35df078bb186628b7f34795046cda587422ce74b3f3c850",
+  "contentHash": "c341038cdd6e0a4c821dd6fb877939e1cd7b4e1965971e99375e00d48c9782b0",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -45,9 +45,9 @@
         "SRC-claude-code-cli-reference-20261126",
         "SRC-claude-code-sessions-20261126",
         "SRC-claude-code-best-practices-20261126",
-        "SRC-claude-code-checkpointing-20261126"
+        "SRC-claude-code-sdk-result-message-20261203"
       ],
-      "usedFor": "レッスン6-3の知識問題。対話なしで実行する・作業の区切りで会話を分けるを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン6-3の知識問題。対話なしの実行、セッションの切り分け、JSON 出力の回答・推定費用と終了理由を確かめる自作問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -74,7 +74,6 @@
         "SRC-claude-docs-mcp-connector-20261031",
         "SRC-claude-code-sdk-mcp-20261031",
         "SRC-mcp-server-concepts-20261118",
-        "SRC-claude-agent-skills-20261118",
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-mcp-connector-usage-20261031",
         "SRC-claude-developer-guide-v11-20261118"
@@ -129,7 +128,9 @@
         "SRC-claude-docs-model-ids-20261031",
         "SRC-claude-code-github-actions-20261126",
         "SRC-claude-code-headless-unattended-20261126",
-        "SRC-claude-code-settings-20261031"
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-permission-modes-20261126",
+        "SRC-claude-code-permission-rules-20261031"
       ],
       "usedFor": "レッスン6-8の知識問題。モデルを固定する・CI で動かすを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",

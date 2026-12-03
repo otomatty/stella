@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m8-cost-speed-and-models@6",
-  "contentHash": "5813fd78c613ecce560bf6ccfa2429d2b912df38e904f5791b3cb870347c6f68",
+  "contentHash": "10a904193ed069607ac41d7e4b80814246ebab43e1782f4588aa01a2b0cf9874",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -13,7 +13,7 @@
         "SRC-claude-docs-effort-set-20261031",
         "SRC-claude-docs-cost-intelligence-20261031"
       ],
-      "usedFor": "レッスン8-1の知識問題。選ぶ基準を先に決める・かける量を決める・モデルを組み合わせるを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン8-1の知識問題。選ぶ基準を先に決める・かける量を決める・モデルを組み合わせるを確かめる自作の確認問題と試験形式の問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -24,7 +24,7 @@
         "SRC-claude-docs-prompt-caching-20261031",
         "SRC-claude-docs-caching-structure-20261031"
       ],
-      "usedFor": "レッスン8-2の知識問題。同じ前半を使い回す・変わる部分は後ろに置く・キャッシュの効きを確かめるを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン8-2の知識問題。同じ前半を使い回す・変わる部分は後ろに置く・キャッシュの効きを確かめるを確かめる自作の確認問題と試験形式の問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -36,7 +36,7 @@
         "SRC-claude-docs-cache-invalidation-20261126",
         "SRC-claude-docs-cache-diagnostics-20261126"
       ],
-      "usedFor": "レッスン8-3の知識問題。変わる頻度で区切る・伸びる会話を追いかける・外れた原因を探すを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン8-3の知識問題。変わる頻度で区切る・伸びる会話を追いかける・外れた原因を探すを確かめる自作の確認問題と試験形式の問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -49,7 +49,7 @@
         "SRC-claude-docs-effort-set-20261031",
         "SRC-claude-docs-latency-20261031"
       ],
-      "usedFor": "レッスン8-4の知識問題。送る前に量を数える・考える過程も出力に数える・応答を速くするを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン8-4の知識問題。送る前に量を数える・考える過程も出力に数える・応答を速くするを確かめる自作の確認問題と試験形式の問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -62,7 +62,7 @@
         "SRC-claude-docs-batch-caching-20261031",
         "SRC-claude-docs-prompt-caching-20261031"
       ],
-      "usedFor": "レッスン8-5の知識問題。いちばん大きい費用から直す・割引を重ねるを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン8-5の知識問題。いちばん大きい費用から直す・割引を重ねるを確かめる自作の確認問題と試験形式の問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -75,9 +75,10 @@
         "SRC-claude-docs-eval-reliability-20261126",
         "SRC-claude-docs-opus-5-5-migration-20261126",
         "SRC-claude-docs-cost-per-task-20261126",
-        "SRC-claude-docs-token-counting-20261031"
+        "SRC-claude-docs-token-counting-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
-      "usedFor": "レッスン8-6の知識問題。モデルには終わりがある・替える前に同じ評価を回すを確かめる既存の自作問題の正答と解説。",
+      "usedFor": "レッスン8-6の知識問題。モデルには終わりがある・替える前に同じ評価を回すを確かめる自作の確認問題と試験形式の問題の正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
