@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u07-safety@1",
-  "contentHash": "b1ab5167d075c4bcdb89f5646ed3f80373742483cc5703e23ad3605689701fd5",
+  "unitId": "claude-developer-practice/u07-safety@2",
+  "contentHash": "7f6a89e021fd498e00494b883e66a9a53d435710755c5ee7e2cf98c09525826f",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,18 @@
       "contentId": "l3-sensitive-action/knowledge.md",
       "sourceRefs": ["SRC-claude-code-sdk-permissions-20261031"],
       "usedFor": "「定員追加の依頼を下書きに戻す」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-hidden-instruction/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-jailbreaks-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-code-sdk-permissions-20261031"
+      ],
+      "usedFor": "「wiki に紛れた指示」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
