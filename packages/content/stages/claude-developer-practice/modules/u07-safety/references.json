@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u07-safety@3",
-  "contentHash": "ce6f7be4a8804ad2a28a83b135626e764c1706d1926e02998885f3d8ab952bb3",
+  "unitId": "claude-developer-practice/u07-safety@4",
+  "contentHash": "a8baae62a692def62032b720935352cd1c5bbd44e08642198e3dff40b73ada07",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-current-user/knowledge.md",
       "sourceRefs": ["SRC-claude-code-sdk-secure-deployment-20261031"],
-      "usedFor": "「他の部署の予約を一覧から外す」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "認証済みの利用者の範囲に検索を限定する最小権限と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -15,15 +15,18 @@
     {
       "contentId": "l2-no-secret/knowledge.md",
       "sourceRefs": ["SRC-claude-code-sdk-secure-deployment-20261031"],
-      "usedFor": "「翻訳用データに資格情報が混じる」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "認証情報を翻訳処理の外に置く設計と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l3-sensitive-action/knowledge.md",
-      "sourceRefs": ["SRC-claude-code-sdk-permissions-20261031"],
-      "usedFor": "「定員追加の依頼を下書きに戻す」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-code-sdk-permissions-20261031"
+      ],
+      "usedFor": "操作対象と値を照合して実行前に承認を取る判断と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -32,10 +35,63 @@
       "contentId": "l4-hidden-instruction/knowledge.md",
       "sourceRefs": [
         "SRC-claude-docs-jailbreaks-20261031",
-        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
+      "usedFor": "信頼できない検索結果の扱いと外部送信の確認を組み合わせる判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-attachment/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-jailbreaks-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
+      "usedFor": "読み取りツールの結果に資料の出どころと本文を入れる判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-screen/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-jailbreaks-20261031"],
+      "usedFor": "事前判定の拒否を安全判定として扱わない分岐と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-hook/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-sdk-hooks-20261118",
+        "SRC-claude-sdk-hook-callbacks-20261126",
         "SRC-claude-code-sdk-permissions-20261031"
       ],
-      "usedFor": "「wiki に紛れた指示」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "実行前フックで自動承認の前に編集先を検査する判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-relay/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-authentication-keys-20261126",
+        "SRC-claude-docs-api-key-20261031"
+      ],
+      "usedFor": "ブラウザーの設定応答から認証情報を外してサーバーで中継する判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l9-rotate/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-workspaces-20261126",
+        "SRC-claude-docs-create-admin-key-20261126",
+        "SRC-claude-docs-usage-cost-analytics-20261126"
+      ],
+      "usedFor": "環境と管理用の資格情報を分け、本番のキー別使用量で入れ替えを確認する判断と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
