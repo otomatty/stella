@@ -291,8 +291,8 @@
           "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
         },
         {
-          "ref": "SRC-mdn-js-array-from",
-          "quote": "mapFn は配列全体を持たずに 2 つの引数 (element, index) を受け取るだけです。"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "Array.prototype.map passes 3 arguments: the element, the index, and the array."
         }
       ],
       "code": [

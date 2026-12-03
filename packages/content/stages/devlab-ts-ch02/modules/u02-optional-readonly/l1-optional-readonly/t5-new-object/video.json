@@ -256,14 +256,15 @@
         "  loan.returnedOn = returnedOn;",
         "  return loan;",
         "// C",
-        "  return { title: loan.title, returnedOn: returnedOn };"
+        "  return { title: loan.title, returnedOn: returnedOn };",
+        "}"
       ],
       "show": [0, 1, 2],
       "think": 5,
       "beats": [
         {
           "say": "元の記録を残し、返した日を入れた記録を返す書き方はどれでしょうか。",
-          "type": [3, 4, 5, 6, 7, 8, 9]
+          "type": [3, 4, 5, 6, 7, 8, 9, 10]
         }
       ]
     },
@@ -292,7 +293,8 @@
         "  loan.returnedOn = returnedOn;",
         "  return loan;",
         "// C",
-        "  return { title: loan.title, returnedOn: returnedOn };"
+        "  return { title: loan.title, returnedOn: returnedOn };",
+        "}"
       ],
       "show": true,
       "beats": [

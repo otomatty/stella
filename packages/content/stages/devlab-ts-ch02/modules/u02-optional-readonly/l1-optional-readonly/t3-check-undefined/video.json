@@ -97,7 +97,7 @@
       "think": 5,
       "beats": [
         {
-          "say": "返した日があるときに成り立つ条件はどれでしょうか。",
+          "say": "返した日があるときだけ成り立つ条件はどれでしょうか。",
           "type": [3, 4, 5, 6, 7, 8]
         }
       ]
@@ -412,6 +412,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "b35d7cf05218d9138d7d9f6f12d9e131d60baf1bfcdc7ab1396bac8bbb8e43aa"
+    "sayHash": "a54903dc3353cef15afd313519c5fe64a6c2a32a8c3b1012c5eeb949354abc3a"
   }
 }
