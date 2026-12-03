@@ -14,6 +14,7 @@ import { submissionFixture } from "@stella/shared/testing/task-submission";
 import { getDb } from "../db/client.js";
 import {
   aiReviewJobs,
+  aiReviews,
   auditLogs,
   certificates,
   lessons,
@@ -689,6 +690,66 @@ describe("問題の提出", () => {
     },
   );
 
+  it.each([
+    { remaining: "none", replaced: true },
+    { remaining: "manual", replaced: false },
+  ] as const)(
+    "手動で済みの課題は、書き方の確認が済んで本人の結果だけになったときに置き換える (手動の残り=$remaining)",
+    async ({ remaining, replaced }) => {
+      const [first, second] = PROBLEMS;
+      const problems = [{ ...first, style: [{ kind: "use" as const, target: "const" }] }, second];
+      await useOriginalProblems(problems);
+      expect((await manual()).status).toBe(200);
+      const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = [{ condition: 0, matched: false, locations: [] }];
+      const response = await post(input);
+      expect(response.status, await response.clone().text()).toBe(201);
+      const { styleAttemptId } = await json<{ styleAttemptId: string }>(response);
+      if (remaining === "none") {
+        expect((await post(await problemInput(CURRENT, problems, second.id))).status).toBe(201);
+      }
+      const passes = async () =>
+        (await db.select().from(submissions)).filter(
+          (r) => r.taskId === TASK_ID && r.verdict === "pass",
+        );
+      expect(await passes()).toMatchObject([{ reviewSource: "manual" }]);
+      const provider = vi.spyOn(reviewCompletion, "callAiReview");
+      provider.mockImplementation(async (_env, _prompt, _schema, parse) => {
+        const output = parse(
+          JSON.stringify({ decision: "accept", reason: "妥当な別解です", examples: [] }),
+        );
+        if (!output) throw new Error("判定の形式が違います");
+        return { ok: true, output, model: "fixture", provider: "anthropic", usage: {} };
+      });
+      try {
+        expect(await processProblemStyleReviews(db, env, styleAttemptId)).toEqual(["applied"]);
+      } finally {
+        provider.mockRestore();
+      }
+      const after = await passes();
+      if (replaced) {
+        expect(after).toMatchObject([{ reviewSource: "tests" }]);
+        expect(after).toHaveLength(1);
+        expect(await db.select().from(skillEvidence)).toMatchObject([
+          { submissionId: after[0].id, skillId: "calc" },
+        ]);
+      } else {
+        expect(after).toMatchObject([{ reviewSource: "manual" }]);
+        expect(await db.select().from(skillEvidence)).toEqual([]);
+      }
+      expect(
+        (await db.select().from(taskProgress)).find((r) => r.taskId === TASK_ID),
+      ).toMatchObject({ status: "passed" });
+    },
+  );
+
   async function setupProblemSteps(problems = PROBLEMS) {
     const built = await problemBundle(CURRENT, problems, true);
     const definition = JSON.stringify(built.definition);
@@ -915,6 +976,42 @@ describe("問題の提出", () => {
       });
     },
   );
+
+  it("書き方の記録が無い AI 確認待ちの旧提出は、人のレビューへ回し、それ以外は触らない", async () => {
+    const insert = async (aiReviewStatus: "queued" | "escalated") => {
+      const [row] = await db
+        .insert(submissions)
+        .values({
+          studentId: "learner",
+          taskId: TASK_ID,
+          taskContentHash: "d".repeat(64),
+          stageTitle: STAGE_TITLE,
+          assignmentTitle: "計算",
+          code: "",
+          aiReviewStatus,
+        })
+        .returning({ id: submissions.id });
+      await db.insert(aiReviewJobs).values({ submissionId: row.id, nextAttemptAt: new Date(0) });
+      return row.id;
+    };
+    const queued = await insert("queued");
+    const other = await insert("escalated");
+    await db.update(submissions).set({ verdict: "pass" }).where(eq(submissions.id, other));
+    expect((await processProblemStyleReviews(db, env)).sort()).toEqual(["skipped", "skipped"]);
+    const [moved] = await db.select().from(submissions).where(eq(submissions.id, queued));
+    expect(moved.aiReviewStatus).toBe("escalated");
+    // needsHumanReview は verdict なし・queued/superseded 以外を人のキューに数える。
+    expect(moved.verdict).toBeNull();
+    const [kept] = await db.select().from(submissions).where(eq(submissions.id, other));
+    expect(kept.aiReviewStatus).toBe("escalated");
+    const reviews = await db.select().from(aiReviews);
+    expect(reviews).toHaveLength(1);
+    expect(reviews[0]).toMatchObject({
+      submissionId: queued,
+      outcome: "escalated",
+      routeReasons: ["ai-unavailable"],
+    });
+  });
 
   it("旧形式の合格提出が残っていても、再提出待ちなら引き継がない", async () => {
     await recordLegacyPass("human", "resubmit");

@@ -385,12 +385,8 @@ export async function completeCarriedProblemTask(
         .from(taskProgress)
         .where(and(eq(taskProgress.taskId, taskId), eq(taskProgress.userId, caller.id)))
         .limit(1);
-      if (progress?.status === "passed" || progress?.status === "ai-passed")
-        return { passed: true };
-      // 人が差し戻した課題は、一覧を開いただけでは合格し直さない。
-      if (progress?.status === "resubmit" && !afterStyleReview) return { passed: false };
-      const [pass] = await db
-        .select({ id: submissions.id })
+      const passes = await db
+        .select({ id: submissions.id, reviewSource: submissions.reviewSource })
         .from(submissions)
         .where(
           and(
@@ -398,9 +394,20 @@ export async function completeCarriedProblemTask(
             eq(submissions.studentId, caller.id),
             eq(submissions.verdict, "pass"),
           ),
-        )
-        .limit(1);
-      if (pass) return { passed: true };
+        );
+      // 書き方の確認が済んだとき、手動の合格だけの課題は本人の結果で置き換える。
+      const canReplaceManualPass =
+        afterStyleReview &&
+        passes.length > 0 &&
+        passes.every((row) => row.reviewSource === "manual");
+      if (
+        !canReplaceManualPass &&
+        (progress?.status === "passed" || progress?.status === "ai-passed")
+      )
+        return { passed: true };
+      // 人が差し戻した課題は、一覧を開いただけでは合格し直さない。
+      if (progress?.status === "resubmit" && !afterStyleReview) return { passed: false };
+      if (!canReplaceManualPass && passes.length > 0) return { passed: true };
       if (!(await canAccessTask(db, caller, task, "write"))) return { passed: false };
       const { problems, assesses } = readTaskDefinition(task.definition);
       if (!problems) return { passed: false };
@@ -418,7 +425,16 @@ export async function completeCarriedProblemTask(
       const counted = countableProblemResults(saved, expectedHash, false, hashes.get(taskId));
       const currentIds = new Set(problems.map((problem) => problem.id));
       const results = counted.filter((row) => currentIds.has(row.problemId));
-      if (
+      if (canReplaceManualPass) {
+        // 数える結果がすべて本人の提出になったときだけ置き換える。
+        const personal = countableProblemResults(
+          saved.filter((row) => row.source === "tests"),
+          expectedHash,
+          false,
+          hashes.get(taskId),
+        ).filter((row) => currentIds.has(row.problemId));
+        if (personal.length !== problems.length) return { passed: true };
+      } else if (
         results.length !== problems.length ||
         (!afterStyleReview && !results.some((row) => row.contentHash !== expectedHash))
       )
@@ -426,7 +442,7 @@ export async function completeCarriedProblemTask(
 
       const bundle = parsePublicTaskBundle(JSON.parse(task.bundle));
       const now = new Date();
-      if (results.every((row) => row.source === "manual")) {
+      if (!canReplaceManualPass && results.every((row) => row.source === "manual")) {
         const last = results.reduce((latest, row) =>
           row.updatedAt > latest.updatedAt ? row : latest,
         );
