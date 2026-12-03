@@ -1,0 +1,6 @@
+{
+  "remove": [
+    "src/a01-check-a/memo.txt",
+    "src/b01-check-b/draft.txt"
+  ]
+}

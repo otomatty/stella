@@ -873,7 +873,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
   it("解答例の削除指定を private の素材・公開 bundle・seed SQL に入れない", () => {
     const control = readFileSync(
       new URL(
-        "../../content/stages/html-css-basics/modules/u00-files/tasks/q03-rename/private/solution/.stella-solution.json",
+        "../../content/stages/html-css-basics/modules/u00-files/tasks/files/private/solution/.stella-solution.json",
         import.meta.url,
       ),
     );

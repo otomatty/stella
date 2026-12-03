@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@5",
-  "contentHash": "1f42db5b083b3efe14cd79df55f90611671f44526ed2f633178d721c7fc9f4ab",
+  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@6",
+  "contentHash": "7f4939bce2309084c50740956b7b6b6a21b65c9d7153dcf28377490ad89fe0f1",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -247,40 +247,16 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/q01-cache-friendly-prompt/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": [
-        "SRC-claude-docs-prompt-caching-20261031",
-        "SRC-claude-docs-caching-structure-20261031"
-      ],
-      "usedFor": "教材独自の課題。毎回同じ指示と資料を前に、時刻と質問を後ろに置き、毎回同じ部分の最後に cache_control を付けたリクエストを作り、usage からキャッシュの効き方を読む関数の受入条件。対応する問題は「キャッシュが効く順に並べる、キャッシュの使用量を読む」。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q02-estimate-cost/README.md",
+      "contentId": "tasks/cost-speed-and-models/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": [
         "SRC-claude-docs-prompt-caching-20261031",
         "SRC-claude-docs-caching-structure-20261031",
-        "SRC-claude-docs-batch-20261031"
-      ],
-      "usedFor": "教材独自の課題。usage の内訳と単価から費用を求め、キャッシュの有無とバッチの割引で費用を比べる関数の受入条件",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q03-place-breakpoints/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": [
-        "SRC-claude-docs-prompt-caching-20261031",
-        "SRC-claude-docs-caching-structure-20261031",
+        "SRC-claude-docs-batch-20261031",
         "SRC-claude-docs-cache-invalidation-20261126",
         "SRC-claude-docs-cache-diagnostics-20261126"
       ],
-      "usedFor": "更新頻度の違う入力への区切りの配置と、リクエストの前半の差を層ごとに探す課題の仕様",
+      "usedFor": "教材独自の課題。毎回同じ指示と資料を前に、時刻と質問を後ろに置き、毎回同じ部分の最後に cache_control を付けたリクエストを作り、usage からキャッシュの効き方を読む関数の受入条件。対応する問題は「キャッシュが効く順に並べる、キャッシュの使用量を読む」。 教材独自の課題。usage の内訳と単価から費用を求め、キャッシュの有無とバッチの割引で費用を比べる関数の受入条件 更新頻度の違う入力への区切りの配置と、リクエストの前半の差を層ごとに探す課題の仕様",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

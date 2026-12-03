@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m3-prompt-and-output@6",
-  "contentHash": "1be38cf2b6cf3940c1ff6e9b8ff8c2a2ade03f20496700381e617e09f0276097",
+  "unitId": "claude-developer-foundations/m3-prompt-and-output@7",
+  "contentHash": "3c7d03efcc5ce522bc7684e06695d04fe1d1a418dd9e61caa16a09f29a2c3c30",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -162,31 +162,15 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/q01-tagged-prompt/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
-      "usedFor": "教材独自の課題。資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作り、応答からタグの中身を取り出す関数の受入条件。対応する問題は「指示と資料をタグで分ける、タグの中身を取り出す」。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q02-extraction-schema/README.md",
+      "contentId": "tasks/prompt-and-output/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": [
+        "SRC-claude-docs-prompting-20261031",
         "SRC-claude-docs-structured-outputs-20261031",
-        "SRC-claude-docs-structured-considerations-20261031"
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-citations-20261126"
       ],
-      "usedFor": "教材独自の課題。書かれていない値を null と unknown で表す抽出の JSON スキーマを書き、構造化出力のリクエストを作り、stop_reason を確かめてから応答を読む関数の受入条件。保存済み応答の形と台帳の項目間の矛盾を別々に検出する受入条件",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q03-grounded-answer/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": ["SRC-claude-docs-citations-20261126"],
-      "usedFor": "教材独自の課題。引用を有効にした文書と質問からリクエストを作り、引用の付いたテキストだけを残す関数の受入条件",
+      "usedFor": "教材独自の課題。資料・例・指示・質問を XML のタグで包み、資料を先頭・質問を最後に並べたプロンプトを作り、応答からタグの中身を取り出す関数の受入条件。対応する問題は「指示と資料をタグで分ける、タグの中身を取り出す」。 教材独自の課題。書かれていない値を null と unknown で表す抽出の JSON スキーマを書き、構造化出力のリクエストを作り、stop_reason を確かめてから応答を読む関数の受入条件。保存済み応答の形と台帳の項目間の矛盾を別々に検出する受入条件 教材独自の課題。引用を有効にした文書と質問からリクエストを作り、引用の付いたテキストだけを残す関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

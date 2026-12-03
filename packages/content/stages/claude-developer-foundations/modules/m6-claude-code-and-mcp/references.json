@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@6",
-  "contentHash": "0ff4051eba1ea3779a324315ccf6e3a4ec769a0a6391ee3e1d20f24b87a7461a",
+  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@7",
+  "contentHash": "92f2b40cbe4dd2f0811635a9ce74f29043ff795dfce2f1170de4db1b6c7f0291",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -397,24 +397,17 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/q01-mcp-catalog/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": ["SRC-mcp-tools-spec-20260728", "SRC-mcp-resources-spec-20260728"],
-      "usedFor": "MCP 2026-07-28 の一覧、資料読み取り、ツール結果とエラーの区別に沿って、架空の倉庫で検査するサーバー側の関数の仕様を作成。対応する問題は「URI から分類表を読む、在庫検索を一覧に出して実行する」。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q02-decide-tool-call/README.md",
+      "contentId": "tasks/claude-code-and-mcp/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": [
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-mcp-resources-spec-20260728",
         "SRC-claude-code-sdk-permissions-20261031",
         "SRC-claude-code-permission-rules-20261031",
         "SRC-claude-sdk-hook-callbacks-20261126",
         "SRC-claude-sdk-hook-failure-20261126"
       ],
-      "usedFor": "権限の判定順、ルールの対象、フックの一致と例外時の扱いを簡略化した設定で確かめる自作課題",
+      "usedFor": "MCP 2026-07-28 の一覧、資料読み取り、ツール結果とエラーの区別に沿って、架空の倉庫で検査するサーバー側の関数の仕様を作成。対応する問題は「URI から分類表を読む、在庫検索を一覧に出して実行する」。 権限の判定順、ルールの対象、フックの一致と例外時の扱いを簡略化した設定で確かめる自作課題",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

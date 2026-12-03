@@ -1,0 +1,58 @@
+{
+  "id": "html-css-basics/u00-files/files",
+  "title": "ファイルの作成と名前の変更",
+  "kind": "basic",
+  "pattern": "file-basics",
+  "skills": {
+    "uses": [
+      "stella-task-loop"
+    ],
+    "assesses": [
+      "file-save-reopen"
+    ]
+  },
+  "runner": "static-preview",
+  "environment": "static-web-02",
+  "submit": {
+    "files": [
+      "src/q01-note-file/**",
+      "src/q03-rename/**"
+    ],
+    "explanation": false,
+    "debuggingRecord": false
+  },
+  "sources": [
+    "SRC-dev-env-explorer-20261107",
+    "SRC-dev-env-editing-20261107",
+    "SRC-dev-env-files-20261107",
+    "SRC-dev-env-workspaces-20261107"
+  ],
+  "estimatedMinutes": 20,
+  "protected": [
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01-note-file",
+      "title": "note.txt を作って指定の文を保存する",
+      "folder": true,
+      "after": "00-1-1",
+      "refs": [
+        "00-1-3"
+      ]
+    },
+    {
+      "id": "q03-rename",
+      "title": "memo.txt を plan.txt に変えて本文を残す",
+      "folder": true,
+      "after": "00-1-2",
+      "refs": [
+        "00-1-3"
+      ]
+    }
+  ]
+}

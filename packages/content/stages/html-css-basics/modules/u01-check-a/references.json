@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "html-css-basics/u01-check-a@4",
-  "contentHash": "02d52ef1c57a3744c4ea244a3cf03144511ab1fd186cd561d63de76beda99858",
+  "unitId": "html-css-basics/u01-check-a@5",
+  "contentHash": "aab9e9d72eb4dcea761bd52be0d4cb80a6b0bc30d0f5ee79e0994b796513640f",
   "environmentRef": "static-web-02@1",
   "uses": [
     {
@@ -34,20 +34,7 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/a01-check-a/README.md",
-      "sourceRefs": [
-        "SRC-dev-env-html-headings-20261107",
-        "SRC-dev-env-html-syntax-20261107",
-        "SRC-dev-env-explorer-20261107",
-        "SRC-dev-env-editing-20261107"
-      ],
-      "usedFor": "HTML の見出しの編集、ファイルの作成・保存・名前の変更を確かめるフォルダー単位の問題と受入条件。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/b01-check-b/README.md",
+      "contentId": "tasks/check-a/README.md",
       "sourceRefs": [
         "SRC-dev-env-html-headings-20261107",
         "SRC-dev-env-html-syntax-20261107",

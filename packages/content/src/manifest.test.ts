@@ -1265,9 +1265,9 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
         ).toEqual([
           [
             "00-1-1",
-            "problem-u00-files-q01-note-file-q01-note-file",
+            "problem-u00-files-files-q01-note-file",
             "00-1-2",
-            "problem-u00-files-q03-rename-q03-rename",
+            "problem-u00-files-files-q03-rename",
             "00-1-3",
             "steps-00-1",
             "quiz-00-1",
@@ -1275,8 +1275,8 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
           [
             "01-1-1",
             "steps-01-1",
-            "problem-u01-check-a-a01-check-a-a01-check-a",
-            "problem-u01-check-a-b01-check-b-b01-check-b",
+            "problem-u01-check-a-check-a-a01-check-a",
+            "problem-u01-check-a-check-a-b01-check-b",
             "quiz-01-1",
           ],
         ]);
@@ -1289,10 +1289,22 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
               bundle.manifest.problems?.map(({ id, folder }) => [id, folder]),
             ]),
         ).toEqual([
-          ["html-css-basics/u00-files/q01-note-file", "basic", [["q01-note-file", true]]],
-          ["html-css-basics/u00-files/q03-rename", "basic", [["q03-rename", true]]],
-          ["html-css-basics/u01-check-a/a01-check-a", "assessment-a", [["a01-check-a", true]]],
-          ["html-css-basics/u01-check-a/b01-check-b", "assessment-b", [["b01-check-b", true]]],
+          [
+            "html-css-basics/u00-files/files",
+            "basic",
+            [
+              ["q01-note-file", true],
+              ["q03-rename", true],
+            ],
+          ],
+          [
+            "html-css-basics/u01-check-a/check-a",
+            "assessment-a",
+            [
+              ["a01-check-a", true],
+              ["b01-check-b", true],
+            ],
+          ],
         ]);
       } else if (slug === "javascript-basics") {
         expect(stage?.format).toBe(2);
@@ -1303,7 +1315,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
             title: "続きは準備中 確認クイズ",
           }),
         ]);
-        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(8);
+        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(1);
       } else if (slug === "dom-basics") {
         expect(stage?.format).toBe(2);
         expect(sectionIds).toEqual(["u03-input-errors", "u99-coming-soon"]);
@@ -1313,7 +1325,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
             title: "続きは準備中 確認クイズ",
           }),
         ]);
-        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(8);
+        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(1);
       } else {
         expect(sectionIds).toEqual(["m0-orientation"]);
         expect(

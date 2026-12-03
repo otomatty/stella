@@ -53,13 +53,13 @@ Enter キーを押します。
 :::os windows
 Windows では、ファイルの場所を示すパスはふつう `\` で区切ります。学習フォルダーが `web-training` の場合の例です。
 
-`C:\Users\yamada\web-training\html-css-basics\u00-files\q01-note-file\src\q01-note-file\note.txt`
+`C:\Users\yamada\web-training\html-css-basics\u00-files\files\src\q01-note-file\note.txt`
 :::
 
 :::os macos
 macOS では、パスは `/` で区切ります。学習フォルダーが `web-training` の場合の例です。
 
-`/Users/yamada/web-training/html-css-basics/u00-files/q01-note-file/src/q01-note-file/note.txt`
+`/Users/yamada/web-training/html-css-basics/u00-files/files/src/q01-note-file/note.txt`
 :::
 
 `yamada` はユーザー名の例です。自分の学習フォルダーをたどってください。

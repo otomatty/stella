@@ -7,11 +7,8 @@ export default {
   title: "ファイルの名前を変える",
   summary: "ファイルを選び、F2 キー（Mac は Enter キー）で名前を変え、拡張子を確かめます。",
   topic: "html-css-basics/modules/u00-files/l1-files-and-folders/t2-rename",
-  task: "html-css-basics/u00-files/q03-rename",
-  others: [
-    "dev-env-basics/u02-first-task/q01-first-page",
-    "html-css-basics/u00-files/q01-note-file",
-  ],
+  task: "html-css-basics/u00-files/files",
+  others: ["dev-env-basics/u02-first-task/q01-first-page", "html-css-basics/u01-check-a/check-a"],
   open: "memo.txt",
 
   async run(t, { taskRoot, page }) {

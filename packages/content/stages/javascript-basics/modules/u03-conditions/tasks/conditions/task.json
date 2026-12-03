@@ -1,0 +1,215 @@
+{
+  "id": "javascript-basics/u03-conditions/conditions",
+  "title": "条件分岐と論理演算子",
+  "kind": "independent",
+  "pattern": "js-combine-conditions",
+  "skills": {
+    "uses": [
+      "js-compare-values",
+      "js-boundary-test",
+      "js-if-else",
+      "js-logical-operators",
+      "js-early-return"
+    ],
+    "assesses": [
+      "js-compare-values",
+      "js-boundary-test",
+      "js-if-else",
+      "js-logical-operators",
+      "js-early-return",
+      "js-condition-choice",
+      "js-condition-repair"
+    ]
+  },
+  "runner": "node-test",
+  "environment": "node-test-02",
+  "problems": [
+    {
+      "id": "q01-01-free-shipping",
+      "title": "送料無料か",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-02-adult",
+      "title": "成人か",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-03-perfect-score",
+      "title": "満点か",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-04-has-stock",
+      "title": "在庫があるか",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-05-match-product-code",
+      "title": "商品コードが同じか",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-06-past-deadline",
+      "title": "締切を過ぎたか",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-07-over-capacity",
+      "title": "定員を超えたか",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q01-08-empty-text",
+      "title": "空文字か",
+      "after": "3-1-1"
+    },
+    {
+      "id": "q02-01-score-grade",
+      "title": "点数から評価を決める",
+      "after": "3-1-3"
+    },
+    {
+      "id": "q02-02-shipping-fee",
+      "title": "注文金額から送料を決める",
+      "after": "3-1-3"
+    },
+    {
+      "id": "q02-03-admission-fee",
+      "title": "年齢から入場料を決める",
+      "after": "3-1-3"
+    },
+    {
+      "id": "q02-04-temperature-label",
+      "title": "気温を区分する",
+      "after": "3-1-3"
+    },
+    {
+      "id": "q02-05-stock-status",
+      "title": "在庫数から表示を決める",
+      "after": "3-1-3"
+    },
+    {
+      "id": "q02-06-order-discount",
+      "title": "注文数から割引額を決める",
+      "after": "3-1-3"
+    },
+    {
+      "id": "q03-01-member-discount",
+      "title": "会員割引を使えるか",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q03-02-send-notice",
+      "title": "通知を送れるか",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q03-03-pickup-hour",
+      "title": "受け取り時間内か",
+      "after": "3-2-1"
+    },
+    {
+      "id": "q03-04-accept-request",
+      "title": "申し込みを受け付けられるか",
+      "after": "3-2-2"
+    },
+    {
+      "id": "q03-05-pickup-code",
+      "title": "受け取りコードを確かめる",
+      "after": "3-2-2",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q03-06-reserve-item",
+      "title": "取り置きできるか",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    },
+    {
+      "id": "q04-01-order-total",
+      "title": "支払う合計を求める",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    },
+    {
+      "id": "q05-01-ticket-price",
+      "title": "映画館のチケット料金を決める",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    },
+    {
+      "id": "q06-01-coupon-price",
+      "title": "クーポンが適用される境界を直す",
+      "after": "3-2-2",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q06-02-collect-order",
+      "title": "注文を渡せる条件を直す",
+      "after": "3-2-2",
+      "refs": [
+        "3-2-1"
+      ]
+    },
+    {
+      "id": "q06-03-default-locker",
+      "title": "既定のロッカーを判定する比較を直す",
+      "after": "3-2-2",
+      "refs": [
+        "3-1-1"
+      ]
+    },
+    {
+      "id": "q07-01-loan-late-fee",
+      "title": "確認A 図書館の貸出可否と延滞料",
+      "after": "3-2-2"
+    },
+    {
+      "id": "q08-01-parking-rate",
+      "title": "確認B 駐車場の料金区分",
+      "after": "3-2-2"
+    }
+  ],
+  "submit": {
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
+    "debuggingRecord": false
+  },
+  "sources": [
+    "SRC-mdn-js-comparison-20261119",
+    "SRC-mdn-js-equality-20261119",
+    "SRC-mdn-js-if-else-20261119",
+    "SRC-mdn-js-logical-and-20261119",
+    "SRC-mdn-js-logical-or-20261119",
+    "SRC-mdn-js-logical-not-20261119",
+    "SRC-mdn-js-return-20261119"
+  ],
+  "estimatedMinutes": 300,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    ".oxlintrc.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    "tests/**"
+  ],
+  "toolchain": 2,
+  "checks": {
+    "lint": true,
+    "format": true
+  }
+}

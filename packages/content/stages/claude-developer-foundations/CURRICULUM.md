@@ -152,12 +152,7 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-build-messages`
-- `q02-route-stop-reason`
-- `q03-retry-transient`
-- `q04-collect-stream`
-- `q05-batch-requests`
-- `q06-fix-stream-end`
+- `messages-api`
 
 ## 第 3 章 プロンプトと出力の設計
 
@@ -195,11 +190,9 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-tagged-prompt`
-- `q02-extraction-schema`
-- `q03-grounded-answer`
+- `prompt-and-output`
 
-## 第 4 章 ツール
+## 第 4 章 ツール使用
 
 この章が終わると、注文サポートは `get_order_status` で実際の注文を調べ、失敗を立て直し、取り消せない操作の前に人の承認を取ります。
 
@@ -235,8 +228,7 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-tool-loop`
-- `q02-fix-tool-error`
+- `tools`
 
 ## 第 5 章 ワークフローとエージェント
 
@@ -307,9 +299,7 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-router`
-- `q02-chain-with-gate`
-- `q03-stop-conditions`
+- `workflows-and-agents`
 
 ## 第 6 章 Claude Code と MCP
 
@@ -383,10 +373,9 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-mcp-catalog`
-- `q02-decide-tool-call`
+- `claude-code-and-mcp`
 
-`q02-decide-tool-call` は、参照するレッスンがM5・M6にあるため、M6に置いています。
+問題 `q02-01-decide-tool-call` は、参照するレッスンがM5・M6にあるため、M6の課題に置いています。
 
 ## 第 7 章 評価とデバッグ
 
@@ -422,11 +411,9 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-eval-compare`
-- `q02-calibrate-judge`
-- `q03-triage-failures`
+- `evals-and-debugging`
 
-## 第 8 章 費用・速度・モデルの更新
+## 第 8 章 費用・速度とモデル選択
 
 この章が終わると、受講者は注文サポートの使用量の内訳からいちばん大きい費用を見つけ、キャッシュ・バッチ・モデルと effort の見直しのどれが効くかを選び、第 7 章の評価で品質が落ちていないことを確かめられます。
 
@@ -480,9 +467,7 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-cache-friendly-prompt`
-- `q02-estimate-cost`
-- `q03-place-breakpoints`
+- `cost-speed-and-models`
 
 ## 第 9 章 セキュリティ
 
@@ -510,8 +495,7 @@ IDは章・レッスン・トピックの順です。パスは各章の `modules
 
 課題は次のとおりです。
 
-- `q01-wrap-untrusted`
-- `q02-least-privilege`
+- `security`
 
 ## 第 10 章 仕上げ
 

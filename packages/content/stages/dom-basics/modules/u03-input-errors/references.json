@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "dom-basics/u03-input-errors@7",
-  "contentHash": "30c9be454a158fccdfe79ca6f04490ec16304d6a853164552ded70f6a0fa8d66",
+  "unitId": "dom-basics/u03-input-errors@8",
+  "contentHash": "905814c1f0f13516d5ac131b00df764a0157968e3165b58701cad84a4e9bc48d",
   "environmentRef": "dom-test-01@1",
   "uses": [
     {
@@ -93,137 +93,24 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/q01-read-values/README.md",
+      "contentId": "tasks/input-errors/README.md",
       "environmentRef": "dom-test-02@1",
       "sourceRefs": [
         "SRC-mdn-dom-input-value-20261119",
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-20261119",
         "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119"
-      ],
-      "usedFor": "問1。送信時の入力を読み、前後の空白を除いた文字列や数値に変換した数量から、対応するフォームの表示を更新します。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q02-validators/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-dom-prevent-default-20261119",
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-equality-20261119",
         "SRC-mdn-js-if-else-20261119",
-        "SRC-mdn-js-return-20261119"
-      ],
-      "usedFor": "問1〜6。必須入力、文字数、数量、メールアドレス、確認用の入力、郵便番号を検証し、各関数からエラー文か空文字を返します。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q03-show-errors/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119",
+        "SRC-mdn-js-return-20261119",
         "SRC-mdn-dom-input-event-20261119",
         "SRC-mdn-aria-invalid-20261119",
         "SRC-mdn-aria-describedby-20261119",
-        "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-20261119"
-      ],
-      "usedFor": "問1。登録フォームを送信すると各入力欄にエラーを結び、修正した欄を再検証します。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q04-connect/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-dom-input-value-20261119",
-        "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119",
-        "SRC-mdn-dom-input-event-20261119",
-        "SRC-mdn-aria-invalid-20261119",
-        "SRC-mdn-aria-describedby-20261119",
-        "SRC-mdn-js-number-20261119",
-        "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-if-else-20261119",
         "SRC-mdn-js-logical-and-20261119"
       ],
-      "usedFor": "問1。数量と会員区分を読み、JavaScript の条件練習で扱った注文計算をフォームにつなぎます。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q05-independent/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119",
-        "SRC-mdn-dom-input-event-20261119",
-        "SRC-mdn-aria-invalid-20261119",
-        "SRC-mdn-aria-describedby-20261119",
-        "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-20261119"
-      ],
-      "usedFor": "問1。人数、参加日、連絡先の条件から参加申込フォームのエラーと完了を表示します。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q06-debug/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119",
-        "SRC-mdn-dom-input-event-20261119",
-        "SRC-mdn-aria-invalid-20261119",
-        "SRC-mdn-aria-describedby-20261119",
-        "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-20261119"
-      ],
-      "usedFor": "問1。備品貸出フォームの送信、エラー文の重複、修正時に残るエラーを直します。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q07-check-a/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119",
-        "SRC-mdn-dom-input-event-20261119",
-        "SRC-mdn-aria-invalid-20261119",
-        "SRC-mdn-aria-describedby-20261119",
-        "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-20261119"
-      ],
-      "usedFor": "問1。件名と本文の文字数、返信先を検証し、問い合わせフォームにエラーを表示します。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q08-check-b/README.md",
-      "environmentRef": "dom-test-02@1",
-      "sourceRefs": [
-        "SRC-mdn-dom-submit-event-20261119",
-        "SRC-mdn-dom-prevent-default-20261119",
-        "SRC-mdn-dom-input-event-20261119",
-        "SRC-mdn-aria-invalid-20261119",
-        "SRC-mdn-aria-describedby-20261119",
-        "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-20261119"
-      ],
-      "usedFor": "問1。人数の範囲、日付、理由の文字数を検証し、予約変更フォームにエラーを表示します。",
+      "usedFor": "問題ファイルの自作設問。入力の取得、検証関数、エラー文の表示と消去、選択肢の取得、フォームの不具合修正、確認問題を練習する。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
