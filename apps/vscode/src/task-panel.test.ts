@@ -814,29 +814,20 @@ describe("課題文のパネル", () => {
     }
   });
 
-  it.each([false, true])(
-    "進め方と今のカードの間にチェックリストの場所を作る (問題つき %s)",
-    (hasProblems) => {
-      const guide = {
-        ...input.guide,
-        manifest: hasProblems
-          ? { ...manifest, problems: [{ id: "q01", title: "値を選ぶ" }] }
-          : manifest,
-      };
-      const idle = buildTaskReadmeHtml({ ...input, guide });
-      expect(idle.split(slot)).toHaveLength(2);
-      expect(idle).toContain(`${slot}</div>`);
-      expect(idle).not.toContain('<body class="checking">');
-      const html = buildTaskReadmeHtml({ ...input, guide, check });
-      expect(html.split(slot)).toHaveLength(2);
-      expect(html).toContain('<body class="checking">');
-      expect(html).toContain(slot + checklist);
-      const guideProgress = hasProblems ? 'class="problem-progress"' : 'class="stepper"';
-      expect(html.indexOf(guideProgress)).toBeGreaterThan(-1);
-      expect(html.indexOf(slot)).toBeGreaterThan(html.indexOf(guideProgress));
-      expect(html.indexOf('class="now-card ')).toBeGreaterThan(html.indexOf(slot));
-    },
-  );
+  it("問題の進み具合と今のカードの間にチェックリストの場所を作る", () => {
+    const idle = buildTaskReadmeHtml(input);
+    expect(idle.split(slot)).toHaveLength(2);
+    expect(idle).toContain(`${slot}</div>`);
+    expect(idle).not.toContain('<body class="checking">');
+    const html = buildTaskReadmeHtml({ ...input, check });
+    expect(html.split(slot)).toHaveLength(2);
+    expect(html).toContain('<body class="checking">');
+    expect(html).toContain(slot + checklist);
+    const progress = html.indexOf('class="problem-progress"');
+    expect(progress).toBeGreaterThan(-1);
+    expect(html.indexOf(slot)).toBeGreaterThan(progress);
+    expect(html.indexOf('class="now-card ')).toBeGreaterThan(html.indexOf(slot));
+  });
 
   it("同じ課題文のパネルだけを描き直すかメッセージで更新し、終了時に空にする", () => {
     const panel = mockReadmePanel();

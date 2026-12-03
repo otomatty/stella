@@ -374,21 +374,6 @@ function toolPaths(ctx: StepContext, files: readonly string[]): string[] {
   return args;
 }
 
-/**
- * 提出の上限を超えていれば、道具に渡さず省略する。上限超えは最後の「提出するファイルの
- * 確認」が要修正として報告する。何百ものパスを渡すと Windows ではコマンドラインの長さを
- * 超えて起動できず、直し方の分からない環境のエラーになってしまう。
- * 問題つきの課題の全体実行には当てない (wholeProblemRun)。
- */
-function tooManySubmitFiles(ctx: StepContext): StepOutcome | null {
-  if (wholeProblemRun(ctx)) return null;
-  if (ctx.submitFiles.length <= LIMITS.submitFiles) return null;
-  return {
-    status: "skipped",
-    summary: `提出するファイルが多すぎるため省略しました (${LIMITS.submitFiles} 件まで)`,
-  };
-}
-
 /** 問題の指定があるときは、その問題のソースだけを lint・整形する。 */
 function lintTargets(ctx: StepContext): readonly string[] {
   return ctx.problem && !ctx.problem.folder ? [ctx.problem.source] : ctx.submitFiles;
@@ -399,10 +384,6 @@ export const lintStep: StepDefinition = {
   label: "lint (ESLint)",
   async run(ctx) {
     const targets = lintTargets(ctx);
-    if (!ctx.problem) {
-      const tooMany = tooManySubmitFiles(ctx);
-      if (tooMany) return tooMany;
-    }
     const bin = await packageBin(ctx, "eslint", "eslint", "ESLint");
     if (isOutcome(bin)) return bin;
     const files = targets.filter(isLintableFile);
@@ -426,10 +407,6 @@ export const lintStep: StepDefinition = {
 };
 
 async function runOxlint(ctx: StepContext): Promise<StepOutcome> {
-  if (!ctx.problem) {
-    const tooMany = tooManySubmitFiles(ctx);
-    if (tooMany) return tooMany;
-  }
   if (!(await isFileInRoot(ctx.root, ".oxlintrc.json"))) {
     return errorOutcome(".oxlintrc.json がありません。課題の配布ファイルが足りません");
   }
@@ -531,10 +508,6 @@ export const formatStep: StepDefinition = {
   label: "整形 (Prettier)",
   async run(ctx) {
     const targets = lintTargets(ctx);
-    if (!ctx.problem) {
-      const tooMany = tooManySubmitFiles(ctx);
-      if (tooMany) return tooMany;
-    }
     const bin = await packageBin(ctx, "prettier", "prettier", "Prettier");
     if (isOutcome(bin)) return bin;
     if (targets.length === 0)
@@ -566,10 +539,6 @@ export const bunFormatStep: StepDefinition = {
   id: "format",
   label: "整形 (bun fmt)",
   async run(ctx) {
-    if (!ctx.problem) {
-      const tooMany = tooManySubmitFiles(ctx);
-      if (tooMany) return tooMany;
-    }
     const bun = await ctx.prepareBun?.();
     if (!bun) return errorOutcome(BUN_PREPARATION_ERROR);
     const targets = lintTargets(ctx);

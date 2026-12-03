@@ -20,6 +20,7 @@ import {
   type TaskProblem,
 } from "@stella/shared/tasks/problems";
 import { canSubmit, type RunResult } from "@stella/shared/tasks/run-result";
+import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   isRunResult,
   problemFolderSubmissionIssue,
@@ -258,7 +259,44 @@ export async function readProblemRun(
         await readFileInRoot(root, `.stella/problem-runs/${problemId}.json`, 1024 * 1024),
       ),
     );
-    if (!isRunResult(raw) || raw.taskId !== taskId || raw.problemId !== problemId) return undefined;
+    if (
+      !isRunResult(raw) ||
+      raw.taskId !== taskId ||
+      raw.problemId !== problemId ||
+      typeof raw.outcome !== "string" ||
+      !Object.hasOwn(RUNNERS, raw.runner) ||
+      Object.values(raw.toolVersions).some((value) => typeof value !== "string")
+    )
+      return undefined;
+    // 提出用の検証に加え、結果パネルが使う任意の表示項目も確かめる。
+    if (
+      raw.steps.some(
+        (step) =>
+          typeof step.status !== "string" ||
+          step.tests?.some(
+            ({ status, file, message }) =>
+              typeof status !== "string" ||
+              (file !== undefined && typeof file !== "string") ||
+              (message !== undefined && typeof message !== "string"),
+          ) ||
+          (step.logTail !== undefined && typeof step.logTail !== "string") ||
+          (step.files !== undefined &&
+            (!Array.isArray(step.files) || step.files.some((file) => typeof file !== "string"))) ||
+          (step.lint !== undefined &&
+            (!Array.isArray(step.lint) ||
+              step.lint.some(
+                (finding) =>
+                  !finding ||
+                  typeof finding.file !== "string" ||
+                  typeof finding.line !== "number" ||
+                  typeof finding.column !== "number" ||
+                  (finding.ruleId !== null && typeof finding.ruleId !== "string") ||
+                  typeof finding.message !== "string" ||
+                  (finding.severity !== "error" && finding.severity !== "warning"),
+              ))),
+      )
+    )
+      return undefined;
     return raw;
   } catch {
     return undefined;
@@ -548,7 +586,7 @@ async function prepareProblemInput(
     throw new Error(
       mode === "consult"
         ? "確認した課題のバージョンが変わっています。もう一度確認してください"
-        : "確認した課題のバージョンが変わっています。もう一度「提出する」を押してください",
+        : "確認した課題のバージョンが変わっています。もう一度「確認して提出」を押してください",
     );
   return {
     taskId: manifest.id,

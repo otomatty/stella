@@ -1,10 +1,9 @@
 /**
  * いま取り組んでいる課題を、ステータスバーとエディターの右上のボタンに出す。
  *
- * - ステータスバー: 課題の状態と「提出する」「課題文」。問題つきの課題は `12/20 問` も出す。
- *   コマンドパレットを知らなくても、画面の下から提出と課題文 (進め方) に戻れるようにする。
+ * - ステータスバー: 現在の問題、提出した問題の数、「確認して提出」、「課題」。
  * - コンテキストキー `stella.inTask`: 開いているファイルが課題フォルダーの中なら true。
- *   エディターの右上の「課題を提出する」「課題を確認する」「課題文を表示する」のボタンの表示条件 (package.json)。
+ *   エディター右上に操作を出す条件 (package.json)。
  *
  * 課題は、開いているファイルの課題フォルダー (ワークスペースの中だけ) で決める。課題文や
  * 結果のパネル (テキストのエディターではない) に移ったときは、直前の課題を出したままにする。
@@ -124,9 +123,7 @@ function render(): void {
   const progress = current.problemProgress;
   const rel =
     lastEditorFile && path.relative(current.root, lastEditorFile).split(path.sep).join("/");
-  const folderProblem = current.folderProblems?.find(
-    ({ source }) => rel && rel.startsWith(`${source}/`),
-  );
+  const folderProblem = current.folderProblems?.find(({ source }) => rel?.startsWith(`${source}/`));
   const currentProblem = folderProblem ?? current.currentProblem;
   const label = [current.problemTaskCode ?? current.title, currentProblem?.label]
     .filter(Boolean)

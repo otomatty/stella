@@ -1023,14 +1023,14 @@ describe("大きな非公開素材の seed", () => {
   );
 });
 
-describe("問題のない課題の seed", () => {
+describe("問題一覧の seed", () => {
   const taskId = "dev-env-basics/m0-first-page/q01-first-page";
-  const review = "# レビュー観点\n\n見出しの変更を確認する（非公開の見本）。\n";
+  const solution = "<h1>見出しの変更を確認する（非公開の見本）。</h1>\n";
   let sql: string;
 
   beforeAll(async () => {
     const real = await vi.importActual<typeof import("@stella/content")>("@stella/content");
-    const root = mkdtempSync(join(tmpdir(), "stella-legacy-task-seed-"));
+    const root = mkdtempSync(join(tmpdir(), "stella-problem-task-seed-"));
     const content = fileURLToPath(new URL("../../content", import.meta.url));
     try {
       const stages = join(root, "stages");
@@ -1040,7 +1040,7 @@ describe("問題のない課題の seed", () => {
       for (const name of ["skills.json", "patterns.json", "environments", "sources"])
         cpSync(join(content, name), join(root, name), { recursive: true });
       const task = join(stage, "modules/m0-first-page/tasks/q01-first-page");
-      writeFileSync(join(task, "private/review.md"), review);
+      writeFileSync(join(task, "private/solution/src/page.html"), solution);
       const fixtureManifest = real.buildContentManifest(stages);
       sql = await exportSql((target) => Object.assign(target, fixtureManifest), undefined, true);
     } finally {
@@ -1048,7 +1048,7 @@ describe("問題のない課題の seed", () => {
     }
   }, SEED_TIMEOUT);
 
-  it("問題のない課題を課題文レッスンと結ぶ", () => {
+  it("課題を問題一覧のレッスンと結ぶ", () => {
     const lessonId = stableUuid(`lesson:ses:${COURSE}:task-m0-first-page-q01-first-page`);
     expect(sql).toContain(`select '${lessonId}', s.id,`);
     expect(sql).toMatch(
@@ -1058,8 +1058,8 @@ describe("問題のない課題の seed", () => {
     );
   });
 
-  it("レビュー観点を task_private とその版にだけ入れる", () => {
-    const encoded = Buffer.from(review).toString("base64");
+  it("解答例を task_private とその版にだけ入れる", () => {
+    const encoded = Buffer.from(solution).toString("base64");
     const carrying = sql.split("\n").filter((line) => line.includes(encoded));
     expect(carrying.length).toBeGreaterThan(0);
     expect(
@@ -1069,7 +1069,7 @@ describe("問題のない課題の seed", () => {
           line.startsWith("insert into task_private_versions "),
       ),
     ).toBe(true);
-    const lastLine = review.trim().split("\n").at(-1);
+    const lastLine = solution.trim().split("\n").at(-1);
     expect(lastLine).toBeTruthy();
     expect(sql).not.toContain(lastLine);
   });

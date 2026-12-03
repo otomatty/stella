@@ -19,6 +19,15 @@ function base(overrides: Record<string, unknown> = {}): Record<string, unknown> 
   };
 }
 
+const environmentCheck = {
+  runner: "env-diagnose",
+  problems: [
+    { id: "check", title: "環境を確認する", check: true, statement: "Node.js の版を確認する" },
+  ],
+  submit: { files: [] },
+  protected: ["tests/**"],
+};
+
 describe("parseTaskManifest", () => {
   it("最小の定義に既定値を埋める", () => {
     const result = parseTaskManifest(base());
@@ -55,7 +64,7 @@ describe("parseTaskManifest", () => {
 
   it.each([
     { checks: { lint: false, format: false } },
-    { runner: "env-diagnose", checks: { lint: true, format: true } },
+    { ...environmentCheck, checks: { lint: true, format: true } },
   ])("toolchain を使えない課題を受け付けない (%j)", (overrides) => {
     expect(parseTaskManifest(base({ toolchain: 2, ...overrides }))).toEqual({
       ok: false,
@@ -115,11 +124,9 @@ describe("parseTaskManifest", () => {
     }
   });
 
-  it("提出ファイルが無い課題は env-diagnose だけに許す", () => {
+  it("提出ファイルを持たない確認だけの問題を受け付ける", () => {
     expect(parseTaskManifest(base({ submit: { files: [] } })).ok).toBe(false);
-    expect(parseTaskManifest(base({ runner: "env-diagnose", submit: { files: [] } })).ok).toBe(
-      true,
-    );
+    expect(parseTaskManifest(base(environmentCheck)).ok).toBe(true);
   });
 
   it("problems が無ければ受け付けない", () => {
@@ -381,13 +388,6 @@ describe("parseTaskManifest (問題)", () => {
     if (html.ok) expect(html.manifest.problems).toEqual(problems);
   });
 
-  it("問題の無い課題にはキーを足さない", () => {
-    const result = parseTaskManifest(base());
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.manifest).not.toHaveProperty("problems");
-  });
-
   it(".. と空白と -p: を含む ID は落とす", () => {
     for (const id of ["..", "a b", "-p:b", "a/b", "A", ""]) {
       const result = parseTaskManifest(base({ problems: [{ id, title: "題" }] }));
@@ -436,40 +436,40 @@ describe("isSafeRelativePattern", () => {
 });
 
 describe("ファイルと Git の検査の定義", () => {
-  it("新しい検査を読み、Git と static の定義を残す", () => {
-    const git = {
-      checks: [
-        { type: "learning-folder-root" },
-        { type: "local-identity" },
-        { type: "committed", paths: ["notes.txt"] },
-        { type: "commit-count", min: 2 },
-        { type: "ignored", path: "node_modules/probe" },
-      ],
-    };
-    const checks = [
-      { type: "file-contains", path: "notes.txt", text: "学習", match: "exact" },
-      { type: "file-absent", path: "old.txt" },
+  const readGit = (checks: unknown) =>
+    readProblemChecks("git-record", JSON.stringify(checks), "tests/git.checks.json");
+  const readStatic = (checks: unknown) =>
+    readProblemStaticChecks(JSON.stringify(checks), {
+      source: "src/page",
+      test: "tests/page.checks.json",
+      folder: true,
+    });
+
+  it("問題ごとの Git と static の検査を読む", () => {
+    const git = [
+      { type: "learning-folder-root" },
+      { type: "local-identity" },
+      { type: "committed", paths: ["notes.txt"] },
+      { type: "commit-count", min: 2 },
+      { type: "ignored", path: "node_modules/probe" },
     ];
-    expect(
-      parseTaskManifest(base({ runner: "git-record", git, static: { checks } })),
-    ).toMatchObject({ ok: true, manifest: { git, static: { checks } } });
+    const checks = [
+      { type: "file-contains", path: "src/page/notes.txt", text: "学習", match: "exact" },
+      { type: "file-absent", path: "src/page/old.txt" },
+    ];
+    expect(readGit(git)).toEqual({ runner: "git-record", checks: git });
+    expect(readStatic(checks)).toEqual(checks);
   });
-  it.each([
-    undefined,
-    { checks: [] },
-    { checks: null },
-    { checks: [null] },
-    { checks: [{ type: "unknown" }] },
-  ])("Git の検査が無い・不正なら拒む: %j", (git) => {
-    expect(parseTaskManifest(base({ runner: "git-record", git })).ok).toBe(false);
-  });
+
+  it.each([undefined, [], null, [null], [{ type: "unknown" }]].map((checks) => ({ checks })))(
+    "Git の検査が無い・不正なら拒む: %j",
+    ({ checks }) => expect(() => readGit(checks)).toThrow("tests/git.checks.json"),
+  );
+
   it.each([0, -1, 1.5, "1", null])("min が 1 以上の整数でないと拒む: %j", (min) => {
-    expect(
-      parseTaskManifest(
-        base({ runner: "git-record", git: { checks: [{ type: "commit-count", min }] } }),
-      ).ok,
-    ).toBe(false);
+    expect(() => readGit([{ type: "commit-count", min }])).toThrow("min は 1 以上");
   });
+
   it.each(["../outside", "/absolute", "C:/file", "a/../../b", "a\\b", "*.txt"])(
     "どの検査も安全でないパスを拒む: %s",
     (path) => {
@@ -477,43 +477,30 @@ describe("ファイルと Git の検査の定義", () => {
         { type: "file-contains", path, text: "x" },
         { type: "file-absent", path },
       ]) {
-        expect(
-          parseTaskManifest(base({ runner: "static-preview", static: { checks: [check] } })).ok,
-        ).toBe(false);
+        expect(() => readStatic([check])).toThrow("相対パス");
       }
       for (const check of [
         { type: "committed", paths: [path] },
         { type: "ignored", path },
       ]) {
-        expect(parseTaskManifest(base({ runner: "git-record", git: { checks: [check] } })).ok).toBe(
-          false,
-        );
+        expect(() => readGit([check])).toThrow("相対パス");
       }
     },
   );
+
   it("空のテキストを指定できる", () => {
-    expect(
-      parseTaskManifest(
-        base({
-          runner: "static-preview",
-          static: {
-            checks: [{ type: "file-contains", path: "empty.txt", text: "", match: "exact" }],
-          },
-        }),
-      ).ok,
-    ).toBe(true);
+    const checks = [
+      { type: "file-contains", path: "src/page/empty.txt", text: "", match: "exact" },
+    ];
+    expect(readStatic(checks)).toEqual(checks);
   });
+
   it.each([{ text: 1 }, { text: "x", match: "regex" }])(
     "file-contains の文字と比較方法を検証する: %j",
     (fields) => {
-      expect(
-        parseTaskManifest(
-          base({
-            runner: "static-preview",
-            static: { checks: [{ type: "file-contains", path: "a.txt", ...fields }] },
-          }),
-        ).ok,
-      ).toBe(false);
+      expect(() =>
+        readStatic([{ type: "file-contains", path: "src/page/a.txt", ...fields }]),
+      ).toThrow("tests/page.checks.json[0]");
     },
   );
 });

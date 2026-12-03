@@ -410,19 +410,13 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
         <div className="min-w-0 overflow-hidden flex flex-col">
           {submission.taskId ? (
             <div className="p-4 sm:p-5 border-b border-border max-h-80 overflow-auto">
-              <details>
-                <summary>提出時の課題文</summary>
-                <pre className="whitespace-pre-wrap font-sans text-sm">{taskDescription}</pre>
-              </details>
-              <p className="text-sm mt-3">
-                {!taskDetail
-                  ? "提出内容を読み込んでいます"
-                  : taskDetail.machineCheck?.matched &&
-                      (!taskDetail.machineCheck.ci ||
-                        taskDetail.machineCheck.ci.status === "verified")
-                    ? "機械の照合は一致しました"
-                    : "管理者の確認が必要です"}
-              </p>
+              {taskDescription ? (
+                <details>
+                  <summary>提出時の課題文</summary>
+                  <pre className="whitespace-pre-wrap font-sans text-sm">{taskDescription}</pre>
+                </details>
+              ) : null}
+              {!taskDetail ? <p className="text-sm mt-3">提出内容を読み込んでいます</p> : null}
               {taskDetail?.brokenRecords?.length ? (
                 // 壊れた記録は空として表示している。合否は講師が提出ファイルを見て決める (#34)。
                 <p className="text-sm text-warning mt-1 flex items-center gap-1">
@@ -433,11 +427,13 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
                   を読めません。提出ファイルを見て判定してください。
                 </p>
               ) : null}
-              {taskDetail?.machineCheck?.reasons.map((reason) => (
-                <p className="text-sm text-warning" key={reason}>
-                  {reason}
-                </p>
-              ))}
+              {problemConsult
+                ? taskDetail?.machineCheck?.reasons.map((reason) => (
+                    <p className="text-sm text-warning" key={reason}>
+                      {reason}
+                    </p>
+                  ))
+                : null}
               {taskDetail ? (
                 <CiRunPanel
                   check={taskDetail.machineCheck?.ci}

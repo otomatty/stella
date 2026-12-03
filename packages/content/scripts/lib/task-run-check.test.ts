@@ -170,7 +170,9 @@ function fixture(runner: TaskManifest["runner"]): TaskSeed {
       contentHash: "",
       files: {
         "notes.txt": base64("starter\n"),
-        "tests/record.checks.json": base64(JSON.stringify(runner === "git-record" ? checks : [])),
+        "tests/record.checks.json": base64(
+          JSON.stringify(runner === "git-record" ? checks : { git: { min: "1.0.0" } }),
+        ),
         ".stella/task.json": base64(JSON.stringify(manifest)),
         ".stella/distribution.json": base64("{}\n"),
       },

@@ -1,9 +1,7 @@
 /**
  * 課題を開いたときに見せる「進め方」と、編集するファイルの割り出し。
  *
- * 課題を開くと、左に編集するファイル (`submit.files` に当たるファイル)、右に課題文のパネルを
- * 並べる。パネルの先頭に、課題文を読む → 編集して保存 → 提出 → レビューの進行バーを出し、
- * 前回の確認の結果と LMS の課題の状態から、いまやることを示す。
+ * パネルには全問の進み具合、いま取り組む問題とその確認結果を出す。
  *
  * パネルはスクリプトを動かさない。リンクは、このファイルが組み立てる固定のコマンド
  * (`GUIDE_COMMANDS`) だけで、引数 (課題フォルダー・ファイル) はコマンドの側で改めて検証する。
@@ -32,13 +30,11 @@ import {
   problemCheckPath,
   problemFiles,
 } from "@stella/shared/tasks/problems";
-import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
-import { RUNNERS } from "@stella/shared/tasks/runners";
-import { isRunResult } from "@stella/shared/tasks/submission";
+import type { RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
 import type { OsName } from "@stella/shared/markdown/os-blocks";
 import { escapeHtml, markdownToHtml } from "./markdown-html.js";
 import { checkProgressHtml, type TaskCheckView } from "./task-check-progress-view.js";
-import { listFiles, matchEditableFiles, readFileInRoot } from "./runner/files.js";
+import { listFiles, matchEditableFiles } from "./runner/files.js";
 import {
   PROBLEM_STATUS_LABELS,
   problemSource,
@@ -53,7 +49,6 @@ import {
   shortStepLabel,
   stepChips,
   type StepSummary,
-  type TestCounts,
 } from "./task-run-summary.js";
 
 /** 課題文のパネルが開けるコマンド。WebView の `enableCommandUris` にも同じものを渡す。 */
@@ -69,10 +64,6 @@ export const GUIDE_COMMANDS = [
   "stella.openWalkthrough",
 ] as const;
 type GuideCommand = (typeof GUIDE_COMMANDS)[number];
-
-/** 最初に開くファイルの数。多い課題は残りを課題文のリンクから開く。 */
-export const OPEN_FILES_LIMIT = 3;
-/** 課題文に並べる編集するファイルの数。 */
 
 /** 画像・フォント・音声・動画・アーカイブなど、テキストのエディターでは開けないファイル。 */
 const BINARY_EXTENSIONS =
@@ -103,90 +94,6 @@ export async function resolveEditFiles(root: string, manifest: TaskManifest): Pr
   }
   const { files, unmatched } = matchEditableFiles(all, manifest);
   return { files, missing: unmatched };
-}
-
-export interface GuideRun {
-  outcome: Exclude<RunOutcome, "cancelled">;
-  steps: StepSummary[];
-  tests?: TestCounts;
-  errorSummary?: string;
-}
-
-/** 課題フォルダーに保存した、この課題の前回の結果。 */
-export async function readLastResult(root: string, taskId: string): Promise<RunResult | undefined> {
-  try {
-    const raw: unknown = JSON.parse(
-      new TextDecoder().decode(await readFileInRoot(root, ".stella/last-run.json", 1024 * 1024)),
-    );
-    if (
-      !isRunResult(raw) ||
-      raw.taskId !== taskId ||
-      typeof raw.outcome !== "string" ||
-      !Object.hasOwn(RUNNERS, raw.runner) ||
-      Object.values(raw.toolVersions).some((value) => typeof value !== "string")
-    )
-      return undefined;
-    // 提出用の検証に加え、結果パネルが使う任意の表示項目も確かめる。
-    if (
-      raw.steps.some(
-        (step) =>
-          typeof step.status !== "string" ||
-          step.tests?.some(
-            ({ status, file, message }) =>
-              typeof status !== "string" ||
-              (file !== undefined && typeof file !== "string") ||
-              (message !== undefined && typeof message !== "string"),
-          ) ||
-          (step.logTail !== undefined && typeof step.logTail !== "string") ||
-          (step.files !== undefined &&
-            (!Array.isArray(step.files) || step.files.some((file) => typeof file !== "string"))) ||
-          (step.lint !== undefined &&
-            (!Array.isArray(step.lint) ||
-              step.lint.some(
-                (finding) =>
-                  !finding ||
-                  typeof finding.file !== "string" ||
-                  typeof finding.line !== "number" ||
-                  typeof finding.column !== "number" ||
-                  (finding.ruleId !== null && typeof finding.ruleId !== "string") ||
-                  typeof finding.message !== "string" ||
-                  (finding.severity !== "error" && finding.severity !== "warning"),
-              ))),
-      )
-    )
-      return undefined;
-    return raw;
-  } catch {
-    return undefined;
-  }
-}
-
-/** 課題文とステータスバーに出す、前回の確認の要約。 */
-export async function readLastRun(root: string, taskId: string): Promise<GuideRun | undefined> {
-  const raw = await readLastResult(root, taskId);
-  if (!raw || raw.outcome === "cancelled") return undefined;
-  const { outcome } = raw;
-
-  const tests = { passed: 0, total: 0 };
-  const steps: StepSummary[] = [];
-  for (const step of raw.steps) {
-    const counts = countTests(step.tests);
-    tests.total += counts.total;
-    tests.passed += counts.passed;
-    steps.push({
-      label: shortStepLabel(step.label),
-      status: step.status,
-      ...(counts.total > 0 ? { tests: counts } : {}),
-    });
-  }
-  const errorSummary =
-    outcome === "error" ? raw.steps.find((step) => step.status === "error")?.summary : undefined;
-  return {
-    outcome,
-    steps,
-    ...(tests.total > 0 ? { tests } : {}),
-    ...(errorSummary === undefined ? {} : { errorSummary }),
-  };
 }
 
 export interface TaskGuideInput {

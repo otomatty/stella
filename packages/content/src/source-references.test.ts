@@ -220,11 +220,7 @@ describe("参照元の公開ゲートと表示", () => {
     const task = "tasks/q01-first-page";
     it.each<[string, (unit: string, root: string) => void]>([
       ["解説", (unit) => append(join(unit, "l1-save-and-preview/steps.md"), "\n説明を加える。\n")],
-      [
-        "課題の採点",
-        (unit) =>
-          append(join(unit, `${task}/tests/page.checks.json`), "\n"),
-      ],
+      ["課題の採点", (unit) => append(join(unit, `${task}/tests/page.checks.json`), "\n")],
       ["課題のテスト", (unit) => append(join(unit, `${task}/tests/README.md`), "\n確認を足す。\n")],
       [
         "解答例",
@@ -977,7 +973,10 @@ describe("参照元の公開ゲートと表示", () => {
     }
     expect(publicTask.files).not.toHaveProperty("README.md");
     expect(publicTask.manifest.references).toEqual([
-      expect.objectContaining({ usedFor: expect.stringContaining("教材独自の課題"), environmentRef: "static-web-01@1" }),
+      expect.objectContaining({
+        usedFor: expect.stringContaining("教材独自の課題"),
+        environmentRef: "static-web-01@1",
+      }),
     ]);
   });
   it("テキストレッスンが無い単元は、最後のスライドの末尾に参照元を足す", () => {

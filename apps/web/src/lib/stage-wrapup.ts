@@ -56,16 +56,7 @@ function lockedDestination(
   return { id, action: opensProblem ? "問題を開く" : "教材を開く" };
 }
 
-/**
- * まだ合格していない課題から、仕上げの案内を作る。
- *
- * すべて合格済み (または課題の無い星) なら null — 残りは修了の判定待ちなので、
- * 呼び出し側は従来の文面に倒す。
- */
-export function stageWrapupOf(tasks: readonly PresentedTask[]): StageWrapup | null {
-  const pending = tasks.filter((task) => !PASSED.has(task.status));
-  const task = pending[0];
-  if (!task) return null;
+function pendingTask(task: PresentedTask) {
   const open = firstOpenProblem(task.problems);
   const locked = task.problems?.find(
     (problem) => problem.state === "locked-video" || problem.state === "locked-previous",
@@ -75,8 +66,19 @@ export function stageWrapupOf(tasks: readonly PresentedTask[]): StageWrapup | nu
     : locked
       ? lockedDestination(locked)
       : undefined;
-  const allProblemsSubmitted =
-    task.problems?.length && task.problems.every((problem) => problem.state === "submitted");
+  const allProblemsSubmitted = task.problems?.length
+    ? task.problems.every((problem) => problem.state === "submitted")
+    : (task.problems_total ?? 0) > 0 && task.problems_passed === task.problems_total;
+  const learnerTurn = !allProblemsSubmitted && (!task.problems?.length || Boolean(nextLesson));
+  return { task, open, locked, nextLesson, allProblemsSubmitted, learnerTurn };
+}
+
+/** 合格していない課題から、取り組める問題や教材のある課題を先に案内する。 */
+export function stageWrapupOf(tasks: readonly PresentedTask[]): StageWrapup | null {
+  const pending = tasks.filter((task) => !PASSED.has(task.status)).map(pendingTask);
+  const next = pending.find(({ learnerTurn }) => learnerTurn) ?? pending[0];
+  if (!next) return null;
+  const { task, open, locked, nextLesson, allProblemsSubmitted, learnerTurn } = next;
   const lockReason = locked ? problemLockReason(locked) : undefined;
   const nextDetail = open
     ? `次は「${open.label} ${open.title}」に取り組みましょう。`
@@ -95,7 +97,7 @@ export function stageWrapupOf(tasks: readonly PresentedTask[]): StageWrapup | nu
   return {
     task: { id: task.id, title: task.title, status: task.status, lessonId: task.lessonId },
     remaining,
-    learnerTurn: !allProblemsSubmitted && (!task.problems?.length || Boolean(nextLesson)),
+    learnerTurn,
     ...(nextLesson ? { nextLesson } : {}),
     detail: `${nextDetail}${tail}`,
   };

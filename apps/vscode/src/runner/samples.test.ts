@@ -225,7 +225,12 @@ describe("samples", () => {
       }
       const whole = await run();
       expect(whole.outcome).toBe("passed");
-      expect(whole.steps[0]?.tests).toHaveLength(5);
+      expect(whole.steps[0]?.tests?.map(({ file }) => file)).toEqual([
+        "src/q01-heading.html",
+        "src/q01-heading.html",
+        "src/q02-paragraph.html",
+        "src/q02-paragraph.html",
+      ]);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

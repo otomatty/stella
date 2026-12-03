@@ -17,10 +17,10 @@ interface SubmissionFormActions {
 }
 
 let extensionUri: vscode.Uri | undefined;
-const panels = new Map<string, { panel: vscode.WebviewPanel; mode: SubmissionFormInput["mode"] }>();
+const panels = new Map<string, vscode.WebviewPanel>();
 
 function closeForms(): void {
-  for (const { panel } of panels.values()) panel.dispose();
+  for (const panel of panels.values()) panel.dispose();
   panels.clear();
 }
 
@@ -34,17 +34,16 @@ export function showSubmissionForm(
   actions: SubmissionFormActions,
 ): void {
   const existing = panels.get(input.key);
-  if (existing?.mode === input.mode) {
-    existing.panel.reveal(sideColumn());
+  if (existing) {
+    existing.reveal(sideColumn());
     return;
   }
-  existing?.panel.dispose();
   if (!extensionUri)
     throw new Error("提出画面を準備できませんでした。VS Code を読み込み直してください");
   const mediaRoot = vscode.Uri.joinPath(extensionUri, "media");
   const panel = vscode.window.createWebviewPanel(
     "stella.submissionForm",
-    `${input.mode === "consult" ? "相談" : "提出"}: ${input.title}`,
+    `提出: ${input.title}`,
     sideColumn(),
     {
       enableScripts: true,
@@ -52,7 +51,7 @@ export function showSubmissionForm(
     },
   );
   trackTaskSidePanel(panel);
-  panels.set(input.key, { panel, mode: input.mode });
+  panels.set(input.key, panel);
   const nonce = randomBytes(18).toString("hex");
   const resource = (name: string) =>
     panel.webview.asWebviewUri(vscode.Uri.joinPath(mediaRoot, name)).toString();
@@ -100,7 +99,7 @@ export function showSubmissionForm(
           return;
         }
         if (raw.action === "submit") {
-          const problem = submissionDraftProblem(draft, input);
+          const problem = submissionDraftProblem(draft);
           if (problem) throw new Error(problem);
           busy = true;
           post({ kind: "busy" });
@@ -127,7 +126,7 @@ export function showSubmissionForm(
     if (!submitted) void save().catch(() => undefined);
     messages.dispose();
     disposal.dispose();
-    if (panels.get(input.key)?.panel === panel) panels.delete(input.key);
+    if (panels.get(input.key) === panel) panels.delete(input.key);
   });
   panel.webview.html = renderSubmissionForm(input, draft, {
     nonce,

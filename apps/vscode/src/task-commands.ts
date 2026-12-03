@@ -4,10 +4,9 @@
  * - STELLA: 課題を確認する   … 開いているファイルの課題フォルダーで runner を実行する
  * - STELLA: 開発環境を診断する … Node.js・npm・Git の版を確かめる
  * - STELLA: 実行ログを表示する … 道具の出力をそのまま見る
- * - STELLA: 課題文を表示する   … README.md を OS のタブ付きで読み、先頭の「進め方」に
- *                               編集するファイルを開くリンクと課題の状態を出す
+ * - STELLA: 課題を表示する   … 課題のパネルに全問の進み具合といま取り組む問題を出す
  *
- * 課題文のパネル・ステータスバー・エディターの右上のボタンからは、課題フォルダー (または
+ * 課題のパネル・ステータスバー・CodeLens からは、課題フォルダー (または
  * そのファイル) を引数で受け取る。受け取った場所は、ワークスペースの中の課題フォルダーか
  * 改めて確かめてから使う (`requestedTaskRoot`)。
  *
@@ -617,7 +616,7 @@ async function checkTask(
         finishTaskCheck({ root, manifest, result, saved: false });
         output.appendLine(`結果を保存できませんでした: ${message}`);
         void vscode.window.showWarningMessage(
-          `確認の結果を .stella/last-run.json に保存できませんでした: ${message}`,
+          `確認の結果を .stella/${result.problemId ? `problem-runs/${result.problemId}.json` : "last-run.json"} に保存できませんでした: ${message}`,
         );
         return;
       }
@@ -1096,14 +1095,13 @@ async function renderTaskReadme(
     problemSnapshot ??
     (await loadTaskProblems(root, manifest, { trainingRoot: trainingRootOf(root) }));
   const activePath = requestedProblemPath(root, undefined);
-  const activeProblem = activePath && problemForPath(manifest, activePath);
-  const selected =
-    activeProblem && activeProblem.folder
-      ? problems?.states.find(
-          ({ id, status, lockReason }) =>
-            id === activeProblem.id && status !== "submitted" && !lockReason,
-        )
-      : undefined;
+  const activeProblem = activePath ? problemForPath(manifest, activePath) : undefined;
+  const selected = activeProblem?.folder
+    ? problems?.states.find(
+        ({ id, status, lockReason }) =>
+          id === activeProblem.id && status !== "submitted" && !lockReason,
+      )
+    : undefined;
   const current = selected || (problems && problemToWorkOn(problems.states));
   const problemRun =
     current &&
@@ -1158,7 +1156,7 @@ async function renderTaskReadme(
   }
 }
 
-/** 課題文 (README.md) を OS のタブ付きで表示する。フォルダーの信頼は問わない。 */
+/** 課題のパネルを表示する。フォルダーの信頼は問わない。 */
 async function showTaskReadmeCommand(requested?: unknown): Promise<void> {
   const root = await requestedTaskRoot(requested);
   if (!root) {
@@ -1214,7 +1212,7 @@ async function showLastResultCommand(requested?: unknown): Promise<void> {
     }
   }
   void vscode.window.showInformationMessage(
-    "まだ確認していません。「提出する」か「課題を確認する」を実行してください",
+    "まだ確認していません。「確認して提出」か「課題を確認する」を実行してください",
   );
 }
 

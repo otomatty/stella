@@ -109,7 +109,8 @@ describe("問題つきの課題の定義", () => {
     const runtime = toRuntimeManifest(parsed, {});
     expect(runtime.problems).toEqual(parsed.problems);
     expect(runtime).not.toHaveProperty("review");
-    const plain = parseTaskDefinition(JSON.parse(readFileSync(taskFile, "utf8")), {});
+    const { problems: _problems, ...withoutProblems } = JSON.parse(readFileSync(taskFile, "utf8"));
+    expect(() => parseTaskDefinition(withoutProblems, {})).toThrow("problems");
   });
 
   it("全問の after を教材の定義に残し、配布には problemSteps だけを足す", () => {
@@ -500,7 +501,8 @@ describe("問題つきの課題のファイル", () => {
       ),
     ).toEqual([]);
 
-    expect(() => build(root)).toThrow(/README\.md が必要です.*q01-first-page/);
+    writeFileSync(join(root, unit, "README.md"), "# 古い課題文");
+    expect(() => build(root)).toThrow(/問題つきの課題には README\.md を置きません.*q02-problems/);
   });
 
   it("問題つきの課題は private/review.md が無くても読める", () => {

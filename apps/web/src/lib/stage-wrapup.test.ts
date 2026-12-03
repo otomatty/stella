@@ -39,9 +39,7 @@ describe("stageWrapupOf", () => {
 
   it("手元で合格しただけ・再提出も受講者の番 (手元の合格ではクリアにならない)", () => {
     expect(stageWrapupOf([task("a", "local-passed")])?.learnerTurn).toBe(true);
-    expect(stageWrapupOf([task("a", "local-passed")])?.detail).toContain(
-      "取り組み中です。",
-    );
+    expect(stageWrapupOf([task("a", "local-passed")])?.detail).toContain("取り組み中です。");
     expect(stageWrapupOf([task("a", "resubmit")])?.learnerTurn).toBe(true);
   });
 
@@ -159,6 +157,19 @@ describe("動画と提出で解放する課題の仕上げ", () => {
       nextLesson: { id: "video-later", action: "問題を開く" },
     });
     expect(wrapup?.detail).toContain("「関数の返り値」を提出すると解けます");
+  });
+
+  it("全問提出済みの課題より、取り組める別の課題を先に案内する", () => {
+    const wrapup = stageWrapupOf([
+      task("a", "instructor-pending", { problems: [step("done", "submitted")] }),
+      task("b", "not-started", { problems: [step("next", "open")] }),
+    ]);
+    expect(wrapup).toMatchObject({
+      task: { id: "b" },
+      remaining: 2,
+      learnerTurn: true,
+      nextLesson: { id: "step-next", action: "問題を開く" },
+    });
   });
 
   it("解ける問題も未視聴の動画もなければ課題の起動を案内しない", () => {

@@ -154,7 +154,6 @@ beforeEach(async () => {
   state.folders = [workspace];
   state.activeFile = undefined;
   context = { subscriptions: [] } as unknown as ExtensionContext;
-
 });
 afterEach(async () => {
   setTaskBusy(undefined);
@@ -169,7 +168,13 @@ const inTask = () => state.executeCommand.mock.calls.at(-1);
 describe("ステータスバーの課題のボタン", () => {
   it("処理中は提出ボタンを押せなくする", () => {
     registerTaskStatus(context);
-    setCurrentTask({ root, title: "最初のページを作る", taskId, problemProgress: { passed: 0, total: 1 }, currentProblem: { id: "index", label: "問1" } });
+    setCurrentTask({
+      root,
+      title: "最初のページを作る",
+      taskId,
+      problemProgress: { passed: 0, total: 1 },
+      currentProblem: { id: "index", label: "問1" },
+    });
     setTaskBusy("check");
     expect(submitItem()).toMatchObject({
       visible: true,

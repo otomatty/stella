@@ -275,7 +275,7 @@ async function collectFiles(
     );
     // 問題つきの課題を問題の指定なしで実行するのは content:check だけ。
     // 受講者は 1 問ずつ出すので、件数の上限はここには当てない。1 件の大きさは今のまま。
-    const countLimited = problem !== undefined || !manifest.problems?.length;
+    const countLimited = problem !== undefined;
     if (sizes.tooMany && countLimited)
       problems.push(`提出するファイルが多すぎます (${LIMITS.submitFiles} 件まで)`);
     if (sizes.totalTooLarge)

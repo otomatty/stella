@@ -121,7 +121,7 @@ export function bundleSizeProblem(files: Record<string, string>): string | undef
 
 /**
  * API・配布・教材検査で同じ公開境界を使い、余分な top-level 情報を除く。
- * bundle は教材側で README・starter・tests から組み立て、private は別に保存する。
+ * bundle は教材側で starter・tests から組み立て、private は別に保存する。
  * この検証はその構造の境界を確認するもの。本文の機密性は執筆レビューで確認する。
  */
 export function parsePublicTaskBundle(raw: unknown): TaskBundle {
@@ -137,13 +137,21 @@ export function parsePublicTaskBundle(raw: unknown): TaskBundle {
   if (
     !manifest.ok ||
     typeof raw.contentHash !== "string" ||
-    !/^[a-f0-9]{64}$/.test(raw.contentHash) ||
-    typeof raw.files !== "object" ||
-    raw.files === null ||
-    Array.isArray(raw.files)
+    !/^[a-f0-9]{64}$/.test(raw.contentHash)
   )
     throw new Error("課題の配布データが不正です");
-  const files = raw.files as Record<string, unknown>;
+  return {
+    manifest: manifest.manifest,
+    contentHash: raw.contentHash,
+    files: readPublicTaskFiles(raw.files),
+  };
+}
+
+/** 過去の配布記録の照合でも、公開ファイルの境界は同じ。 */
+export function readPublicTaskFiles(raw: unknown): Record<string, string> {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw))
+    throw new Error("課題の配布データが不正です");
+  const files = raw as Record<string, unknown>;
   for (const [path, value] of Object.entries(files)) {
     if (
       !isSafeRelativePattern(path) ||
@@ -154,9 +162,5 @@ export function parsePublicTaskBundle(raw: unknown): TaskBundle {
     )
       throw new Error(`配布できないファイルです: ${path}`);
   }
-  return {
-    manifest: manifest.manifest,
-    contentHash: raw.contentHash,
-    files: files as Record<string, string>,
-  };
+  return files as Record<string, string>;
 }

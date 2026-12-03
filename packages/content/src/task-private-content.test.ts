@@ -98,14 +98,16 @@ describe("通常課題の解答例・誤答・パターン", () => {
 
   it("解答例の削除指定を素材から分け、公開 bundle と解答表示用素材に含めない", async () => {
     const root = fixture();
-    const dir = join(root, SAMPLE_TASK);
+    const dir = addTask(root, "q02-remove", "見出しを変える");
     const control = '{ "remove": ["src/page/memo.txt"] }\n';
     writeMarker(dir, "starter/src/page/memo.txt", "引き継ぎメモ\n");
     writeMarker(dir, "private/solution/.stella-solution.json", control);
     const taskFile = join(dir, "task.json");
     const definition = JSON.parse(readFileSync(taskFile, "utf8"));
-    definition.static.checks.push({ type: "file-absent", path: "src/page/memo.txt" });
-    writeFileSync(taskFile, JSON.stringify(definition));
+    const checkFile = join(dir, "tests/page.checks.json");
+    const checks = JSON.parse(readFileSync(checkFile, "utf8"));
+    checks.push({ type: "file-absent", path: "src/page/memo.txt" });
+    writeFileSync(checkFile, JSON.stringify(checks));
     const task = buildContentManifest(join(root, "stages")).tasks.find(
       (t) => t.definition.id === definition.id,
     );

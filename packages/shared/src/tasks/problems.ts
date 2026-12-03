@@ -102,7 +102,7 @@ export function readProblems(
 ): { problems?: TaskProblem[]; errors: string[] } {
   const errors: string[] = [];
   const checkRunner = isCheckProblemRunner(runner);
-  if (runner === null || (!checkRunner && !problemFileExtensions(runner))) {
+  if (runner !== null && !checkRunner && !problemFileExtensions(runner)) {
     errors.push("この runner では problems を指定できません");
   }
   if (!Array.isArray(raw) || raw.length === 0) {
@@ -124,7 +124,7 @@ export function readProblems(
     if (item.check !== undefined && !check) {
       errors.push(`${at}.check は true を指定するか省略してください`);
     }
-    if (check !== checkRunner) {
+    if (runner !== null && check !== checkRunner) {
       errors.push(
         checkRunner
           ? `${at}.check に true を指定してください (ファイルやフォルダーの問題は static-preview または手順が vitest・typescript・playwright・next の課題で使えます)`

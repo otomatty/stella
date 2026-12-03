@@ -187,6 +187,28 @@ describe("課題の配布 API (実 SQLite)", () => {
     expect(JSON.stringify(body)).not.toMatch(/private|hints.md|PRIVATE/);
   });
 
+  it("問題形式より前の配布記録はハッシュの照合だけに使える", async () => {
+    const legacyHash = "b".repeat(64);
+    const { problems: _problems, ...manifest } = fixture.bundle.manifest;
+    const files = { ...fixture.bundle.files, "README.md": encode("過去の課題文") };
+    const bundle = JSON.stringify({ manifest, files, contentHash: legacyHash });
+    await db.insert(taskRevisions).values({
+      taskId: fixture.input.taskId,
+      contentHash: legacyHash,
+      definition: JSON.stringify(manifest),
+      bundle,
+    });
+    const response = await revisionFiles(legacyHash, token, "0.18.0");
+    expect(response.status, await response.clone().text()).toBe(200);
+    const body = await json<{ files: Record<string, string>; codeHashes: Record<string, string> }>(
+      response,
+    );
+    expect(Object.keys(body.files).sort()).toEqual(Object.keys(files).sort());
+    expect(Object.keys(body.codeHashes)).toEqual(["src/page.html"]);
+    await db.update(tasks).set({ bundle }).where(eq(tasks.id, fixture.input.taskId));
+    expect((await bundleOf()).status).toBeGreaterThanOrEqual(400);
+  });
+
   it("参照できない課題と存在しないバージョンのハッシュ一覧は 404", async () => {
     expect((await revisionFiles(fixture.bundle.contentHash, otherToken)).status).toBe(404);
     expect((await revisionFiles("f".repeat(64))).status).toBe(404);

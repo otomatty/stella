@@ -88,11 +88,6 @@ export const machineMatchedColumn = sql<
   number | null
 >`case when json_valid(${submissions.machineCheck}) then json_extract(${submissions.machineCheck}, '$.matched') end`;
 
-/**
- * CI と公開の課題で、API が GitHub で実行を確かめた結果 (`machine_check.ci.status`、07 §5.5)。
- * CI の課題でなければ NULL。壊れた JSON も NULL にする (上と同じ理由)。
- */
-
 /** 課題のステージ (ステージ)。無い id は null。 */
 async function taskStage(db: Db, taskId: string) {
   const [task] = await db

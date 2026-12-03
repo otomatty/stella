@@ -8,6 +8,7 @@ import {
 } from "../lib/task-problem-submission.js";
 import {
   parsePublicTaskBundle,
+  readPublicTaskFiles,
   type TaskBundleResponse,
   type TaskProblemItem,
   type TaskSummary,
@@ -24,6 +25,7 @@ import { decodeFile, matchesPattern } from "@stella/shared/tasks/submission";
 import { type ProblemResultSource, problemStepLabel } from "@stella/shared/tasks/problem-steps";
 import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
+import { isSafeRelativePattern } from "@stella/shared/tasks/manifest";
 import { type LocalRunReport, parseLocalRunReport } from "@stella/shared/tasks/local-report";
 import type { Db } from "../db/client.js";
 import type { Env } from "../env.js";
@@ -506,7 +508,7 @@ function requireTaskExtensionVersion(c: Context<{ Bindings: Env }>, required: st
     throw new ApiError(extensionUpgradeMessage(required), 426);
 }
 
-/** 課題の公開配布ファイル (README・starter・tests・`.stella/task.json`)。 */
+/** 課題の公開配布ファイル (starter・tests・`.stella/task.json`)。 */
 tasksRoute.get("/api/tasks/bundle", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
@@ -534,6 +536,35 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
   }
 });
 
+/** 問題形式に移る前の配布記録から、照合に必要な公開ファイルと glob を読む。 */
+function readLegacyRevision(raw: unknown) {
+  if (typeof raw !== "object" || raw === null || !("manifest" in raw) || !("files" in raw))
+    return undefined;
+  const { manifest } = raw;
+  if (
+    typeof manifest !== "object" ||
+    manifest === null ||
+    "problems" in manifest ||
+    !("submit" in manifest) ||
+    typeof manifest.submit !== "object" ||
+    manifest.submit === null ||
+    !("files" in manifest.submit)
+  )
+    return undefined;
+  const editable = manifest.submit.files;
+  const protectedPatterns = "protected" in manifest ? manifest.protected : [];
+  const validPatterns = (patterns: unknown): patterns is string[] =>
+    Array.isArray(patterns) &&
+    patterns.every((pattern) => typeof pattern === "string" && isSafeRelativePattern(pattern));
+  if (!validPatterns(editable) || !validPatterns(protectedPatterns)) return undefined;
+  return {
+    files: readPublicTaskFiles(raw.files),
+    editable,
+    protectedPatterns,
+    stripProblemComment: false,
+  };
+}
+
 /** 通常配布の過去のバージョンを照合するため、公開ファイルのハッシュだけを返す。 */
 tasksRoute.get("/api/tasks/revision-files", async (c) => {
   try {
@@ -557,8 +588,19 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
     if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
-    const { manifest, files } = parsePublicTaskBundle(JSON.parse(row.bundle));
-    requireTaskExtensionVersion(c, requiredExtensionVersion(manifest));
+    const raw: unknown = JSON.parse(row.bundle);
+    let revision = readLegacyRevision(raw);
+    if (!revision) {
+      const { manifest, files } = parsePublicTaskBundle(raw);
+      requireTaskExtensionVersion(c, requiredExtensionVersion(manifest));
+      revision = {
+        files,
+        editable: manifest.submit.files,
+        protectedPatterns: manifest.protected,
+        stripProblemComment: manifest.runner === "static-preview",
+      };
+    }
+    const { files, editable, protectedPatterns, stripProblemComment } = revision;
     const hashes = await Promise.all(
       Object.entries(files).map(async ([rel, encoded]) => {
         const bytes = Uint8Array.from(atob(encoded), (ch) => ch.charCodeAt(0));
@@ -569,16 +611,11 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
       await Promise.all(
         hashes
           .filter(
-            ([rel]) =>
-              matchesPattern(rel, manifest.submit.files) &&
-              !matchesPattern(rel, manifest.protected),
+            ([rel]) => matchesPattern(rel, editable) && !matchesPattern(rel, protectedPatterns),
           )
           .map(async ([rel, bytes]) => [
             rel,
-            await starterCodeHash(
-              bytes,
-              manifest.runner === "static-preview" && manifest.problems ? rel : undefined,
-            ),
+            await starterCodeHash(bytes, stripProblemComment ? rel : undefined),
           ]),
       ),
     );

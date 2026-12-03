@@ -422,7 +422,6 @@ export function activate(context: vscode.ExtensionContext): void {
         {
           key: target,
           title: lesson?.title || "課題の振り返り",
-          mode: "submit",
           initial: context.workspaceState.get<SubmissionDraft>(draftKey),
         },
         {

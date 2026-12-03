@@ -7,26 +7,20 @@ import {
   submissionDraftProblem,
 } from "./submission-form-view.js";
 
-const input = { key: "task", title: "最初のページを作る", mode: "submit" as const };
+const input = { key: "task", title: "最初のページを作る" };
 describe("提出の振り返りテンプレート", () => {
   it("未記入ならテンプレートを出し、既存の下書きは上書きしない", () => {
     expect(initialSubmissionDraft(input).explanation).toBe(REFLECTION_TEMPLATE);
     expect(
       initialSubmissionDraft({ ...input, initial: { explanation: "書きかけ" } }).explanation,
     ).toBe("書きかけ");
-    expect(initialSubmissionDraft({ ...input, mode: "consult" }).explanation).toContain(
-      "試したこと",
-    );
   });
   it("見出しだけの提出を止め、記入した内容を受け付ける", () => {
-    expect(submissionDraftProblem({ explanation: REFLECTION_TEMPLATE }, input)).toContain(
-      "振り返り",
-    );
+    expect(submissionDraftProblem({ explanation: REFLECTION_TEMPLATE })).toContain("振り返り");
     expect(
-      submissionDraftProblem(
-        { explanation: REFLECTION_TEMPLATE + "保存したページをブラウザーで確認しました。" },
-        input,
-      ),
+      submissionDraftProblem({
+        explanation: REFLECTION_TEMPLATE + "保存したページをブラウザーで確認しました。",
+      }),
     ).toBeUndefined();
   });
   it("画面から支援や保存先を指定させず、文字数を制限する", () => {
@@ -60,12 +54,8 @@ describe("提出の振り返りテンプレート", () => {
     expect(html).toContain("script-src 'nonce-test'");
   });
 
-  it.each([
-    ["submit", "この内容で提出する"],
-    ["consult", "相談を送る"],
-  ] as const)("%s の操作バーをフォーム内の見出しより前に出す", (mode, submitLabel) => {
-    const formInput = { ...input, mode };
-    const html = renderSubmissionForm(formInput, initialSubmissionDraft(formInput), {
+  it("操作バーをフォーム内の見出しより前に出す", () => {
+    const html = renderSubmissionForm(input, initialSubmissionDraft(input), {
       nonce: "test",
       cspSource: "https://local.test",
       styleUri: "https://local.test/style.css",
@@ -76,7 +66,7 @@ describe("提出の振り返りテンプレート", () => {
     )?.[1];
     expect(actionBar).toContain('id="form-status" role="status" aria-live="polite"');
     expect(actionBar).toContain(
-      `id="save-draft">下書きを保存</button><button type="submit" class="primary" id="submit">${submitLabel}</button>`,
+      `id="save-draft">下書きを保存</button><button type="submit" class="primary" id="submit">この内容で提出する</button>`,
     );
     expect(html.match(/id="submit"/g)).toHaveLength(1);
   });

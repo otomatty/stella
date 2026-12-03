@@ -18,7 +18,6 @@ import {
   problemRefText,
   problemTestExamples,
   opensAsText,
-  readLastRun,
   resolveEditFiles,
   type TaskGuideInput,
 } from "./task-guide.js";
@@ -100,84 +99,6 @@ describe("resolveEditFiles", () => {
     expect(await resolveEditFiles(root, staticManifest)).toEqual({
       files: [],
       missing: ["index.html"],
-    });
-  });
-});
-
-function runResult(overrides: Partial<RunResult> = {}): RunResult {
-  return {
-    schemaVersion: 1,
-    taskId: staticManifest.id,
-    runner: "static-preview",
-    outcome: "passed",
-    startedAt: "2026-11-01T00:00:00.000Z",
-    durationMs: 10,
-    platform: "win32",
-    toolVersions: {},
-    steps: [],
-    files: [],
-    protected: [],
-    manifestSha256: "a".repeat(64),
-    ...overrides,
-  };
-}
-
-function saveRun(result: unknown): Promise<string> {
-  return makeRoot({ ".stella/last-run.json": JSON.stringify(result) });
-}
-
-describe("readLastRun", () => {
-  it("この課題の前回の結果だけを読み、中断・読めない結果・形の違う結果を無視する", async () => {
-    const root = await saveRun(runResult());
-    expect(await readLastRun(root, staticManifest.id)).toEqual({ outcome: "passed", steps: [] });
-    expect(await readLastRun(root, "other/task/id")).toBeUndefined();
-    expect(await readLastRun(await makeRoot({}), staticManifest.id)).toBeUndefined();
-    const broken = await makeRoot({ ".stella/last-run.json": "{" });
-    expect(await readLastRun(broken, staticManifest.id)).toBeUndefined();
-    const wrongShape = await saveRun({ ...runResult(), steps: [{ label: "lint" }] });
-    expect(await readLastRun(wrongShape, staticManifest.id)).toBeUndefined();
-    const cancelled = await saveRun(runResult({ outcome: "cancelled" }));
-    expect(await readLastRun(cancelled, staticManifest.id)).toBeUndefined();
-  });
-
-  it("最初にエラーになった手順の要約だけを読み、省略したテストは数えない", async () => {
-    const root = await saveRun(
-      runResult({
-        outcome: "error",
-        steps: [
-          {
-            id: "deps",
-            label: "準備 (npm ci)",
-            status: "error",
-            durationMs: 1,
-            summary: "依存の準備に失敗",
-          },
-          {
-            id: "build",
-            label: "ビルド（Next.js）",
-            status: "error",
-            durationMs: 1,
-            summary: "ビルドに失敗",
-          },
-          {
-            id: "test",
-            label: "テスト (Vitest)",
-            status: "skipped",
-            durationMs: 0,
-            summary: "省略",
-            tests: [{ name: "省略したテスト", status: "skipped" }],
-          },
-        ],
-      }),
-    );
-    expect(await readLastRun(root, staticManifest.id)).toEqual({
-      outcome: "error",
-      steps: [
-        { label: "準備", status: "error" },
-        { label: "ビルド", status: "error" },
-        { label: "テスト", status: "skipped" },
-      ],
-      errorSummary: "依存の準備に失敗",
     });
   });
 });

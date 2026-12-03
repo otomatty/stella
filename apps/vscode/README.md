@@ -88,12 +88,12 @@ Web のボタンは押してから数秒たってもブラウザーから離れ�
 | `next-app` | 依存の準備 → ブラウザの準備 → lint・整形（指定時）→ `next build` → Playwright |
 | `ci-deploy` | 実行の URL と公開先の URL を尋ねて形を確かめる → Git でコミット済みかを確かめ、手元のコミットを控える（テストは受講者の GitHub Actions が動かす。後述） |
 
-**CI と公開（`ci-deploy`、07 §5.5）。** テストと公開は受講者の GitHub リポジトリの GitHub Actions が行う。受講者は push して Actions の実行が成功したら「提出する」を押し、入力欄に実行の URL（`https://github.com/<owner>/<repo>/actions/runs/<番号>`）と公開先の URL（`https://…`）を入れる。
+**CI と公開（`ci-deploy`、07 §5.5）。** テストと公開は受講者の GitHub リポジトリの GitHub Actions が行う。受講者は push して Actions の実行が成功したら「確認して提出」を押し、入力欄に実行の URL（`https://github.com/<owner>/<repo>/actions/runs/<番号>`）と公開先の URL（`https://…`）を入れる。
 
 - 拡張は URL の形だけを確かめる（`@stella/shared/tasks/ci-run`）。実行の URL は https・`github.com`・owner と repo の文字種・`runs/<番号>` の厳密な形だけを受け付け、`?`・`#`・末尾の `/`・ジョブの画面・ポート・`@` は受け付けない。公開先は https の公開のドメインだけ（localhost・IP アドレス・ポート・利用者名は不可）。**拡張は GitHub に通信せず、トークンも扱わない。**
 - Git は固定の引数（`rev-parse --show-prefix`・`rev-parse --verify --quiet HEAD`・`-c core.fsmonitor=false status --porcelain=v1 -z --untracked-files=no --ignore-submodules=all`・`ls-files -z`）で、信頼したフォルダーでだけ起動する。入力された URL やファイル名を引数に入れない。課題フォルダーがリポジトリの一番上であること（Actions は一番上の `.github/workflows/` だけを読む）、提出・配布のファイルと課題のワークフロー（問題の `tests/<id>.checks.json` の `workflow`）がすべてコミット済みで変更が無いことを確かめる。提出するファイルが、CI が実行したコミットの中身と同じであるようにするため。
 - Git が無い・リポジトリでない・コミットが無い・コミットしていないファイルがあるときは、パネルで直し方を出す。URL は形が正しければ控える（講師への相談で講師が開ける）。
-- 控えた URL と手元のコミット（`git rev-parse HEAD`）は `.stella/last-run.json` の `ci` に残り、提出に入る。次に確認するときは前の URL が入力欄の初期値になる。
+- 控えた URL と手元のコミット（`git rev-parse HEAD`）は `.stella/problem-runs/<id>.json` の `ci` に残り、提出に入る。次に確認するときは前の URL が入力欄の初期値になる。
 - 提出を受けた API が、GitHub の公開 API で実行が成功で終わったこと・同じコミットの実行であること・課題のワークフローの実行であることを確かめる。確かめられない場合や食い違う場合は、理由を表示して提出を止める。リポジトリは公開にする。
 
 試すときは `apps/vscode/samples/` の見本を開く（`samples/README.md`。Windows・macOS の実機での確認項目もここ）。課題を作るときの runner ごとのテンプレート（`package.json`・lockfile・テストと lint・整形の設定）は `packages/content/templates/runners/`。テンプレートと手順の食い違いは `src/runner/templates.test.ts` が見る。定義の型と検証は `@stella/shared/tasks/*`。提出の手順は後述。旧形式の演習（`STELLA: 確認を実行`、QuickJS）も成功後に「提出」し、レビューの合格で修了する。
@@ -156,8 +156,6 @@ bunx @vscode/vsce publish --no-dependencies --readme-path MARKETPLACE.md --azure
 `--azure-credential` は Azure の既定の資格情報（`az login` のサインインなど）で Marketplace に認証する。`verify-pat` が通らないときは、サインインしたアカウントが publisher の Members にいるか、`az login` が想定のテナントに入っているかを確かめる（`az account show`）。
 
 VSIX は GitHub Releases にも添付する（控え。受講者への配布経路ではない）。
-
-### レビューの結果
 
 ### 問題を提出する (Issue #32)
 

@@ -60,7 +60,7 @@ vi.mock("vscode", () => ({
 }));
 import { registerSubmissionForms, showSubmissionForm } from "./submission-form.js";
 
-const input = { key: "task", title: "最初のページを作る", mode: "submit" as const };
+const input = { key: "task", title: "最初のページを作る" };
 let subscriptions: vscode.Disposable[] = [];
 beforeEach(() => {
   vi.clearAllMocks();

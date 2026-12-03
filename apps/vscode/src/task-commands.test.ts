@@ -77,8 +77,6 @@ const vscodeMock = vi.hoisted(() => ({
   showTextDocument: vi.fn(),
   closeTabs: vi.fn(async () => true),
   showInputBox: vi.fn(),
-  showSubmissionForm: vi.fn(),
-  sendTaskSubmission: vi.fn(),
   getCachedCatalog: vi.fn(),
   openExternal: vi.fn(),
   progress: vi.fn(),
@@ -167,8 +165,7 @@ vi.mock("vscode", () => ({
       return Promise.resolve(undefined);
     },
     showInputBox: (options: unknown) => {
-      vscodeMock.showInputBox(options);
-      return Promise.resolve(state.inputs.shift());
+      return vscodeMock.showInputBox(options) ?? Promise.resolve(state.inputs.shift());
     },
     withProgress: (options: unknown, task: (p: unknown, t: unknown) => Promise<unknown>) => {
       vscodeMock.progress(options);
@@ -254,20 +251,13 @@ vi.mock("./task-panel.js", () => ({
 }));
 vi.mock("./tree.js", () => ({ refreshLearningSidebar: vscodeMock.refreshLearningSidebar }));
 vi.mock("./task-status.js", () => ({ setCurrentTask: vscodeMock.setCurrentTask }));
-vi.mock("./submission-form.js", () => ({
-  registerSubmissionForms: vi.fn(),
-  showSubmissionForm: vscodeMock.showSubmissionForm,
-}));
 const apiRequest = vi.hoisted(() => vi.fn(async (..._args: unknown[]) => ({})));
+const sentSubmissions = () => apiRequest.mock.calls.filter(([url]) => url === "/api/submissions");
 vi.mock("./api.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./api.js")>()),
   apiRequest,
 }));
 
-vi.mock("./task-submission.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./task-submission.js")>()),
-  sendTaskSubmission: vscodeMock.sendTaskSubmission,
-}));
 vi.mock("./catalog.js", () => ({ getCachedCatalog: vscodeMock.getCachedCatalog }));
 
 vi.mock("./runner/run-task.js", async (importOriginal) => {
@@ -294,19 +284,19 @@ async function makeTask(
     ? path.join(parent, "course", "unit", "q05")
     : await mkdtemp(path.join(tmpdir(), "stella-cmd-"));
   await mkdir(path.join(root, ".stella"), { recursive: true });
-  const first = Array.isArray(manifest.problems) ? manifest.problems[0] : undefined;
-  if (manifest.runner === "static-preview" && first?.id === "index") {
-    if (files["index.html"] !== undefined) files["src/index.html"] = files["index.html"];
+  if (
+    manifest === staticTask ||
+    (manifest.runner === "static-preview" && manifest.problems === staticTask.problems)
+  ) {
     files["tests/index.checks.json"] = JSON.stringify([
       { type: "element-text", path: "src/index.html", tag: "h1", text: "今日の学習予定" },
     ]);
-    manifest = { ...manifest, submit: { files: ["src/index.html"] } };
   }
   if (manifest.runner === "git-record" || manifest.runner === "ci-deploy") {
     const ci = manifest.runner === "ci-deploy";
     manifest = {
       ...manifest,
-      problems: [{ id: "record", title: "確認", check: true }],
+      problems: [{ id: "record", title: "確認", check: true, statement: "記録を確認する" }],
       submit: { files: [] },
       protected: ["tests/**", ...(ci ? [".github/workflows/**"] : [])],
     };
@@ -328,7 +318,8 @@ const staticTask = {
   title: "見出しを変える",
   kind: "basic",
   runner: "static-preview",
-  submit: { files: ["index.html"] },
+  submit: { files: ["src/index.html"] },
+  protected: ["tests/**"],
   problems: [{ id: "index", title: "見出しを変える" }],
 };
 
@@ -342,8 +333,9 @@ beforeEach(() => {
   vscodeMock.getSecret.mockImplementation(async (key: string) =>
     key === "stella.accessToken" ? "token" : undefined,
   );
-  vscodeMock.sendTaskSubmission.mockResolvedValue({ id: "submission", attempt: 1 });
-  apiRequest.mockResolvedValue({});
+  apiRequest.mockImplementation(async (url) =>
+    url === "/api/submissions" ? { passedProblems: 1, totalProblems: 1, taskPassed: true } : {},
+  );
   state.handlers.clear();
   state.trusted = true;
   state.cancelProgress = false;
@@ -392,10 +384,10 @@ describe("課題を開いたときの依存パッケージの準備", () => {
   async function taskRoot(runner = "node-test"): Promise<string> {
     const base = staticTask;
     const manifest = runner === "static-preview" ? staticTask : { ...base, runner };
-    const root = await makeTask(manifest, { "index.html": "<h1>今日の学習予定</h1>" });
+    const root = await makeTask(manifest, { "src/index.html": "<h1>今日の学習予定</h1>" });
     expect(await loadTask(root)).toMatchObject({ ok: true });
     state.folders = [path.dirname(root)];
-    state.activeFile = path.join(root, "index.html");
+    state.activeFile = path.join(root, "src/index.html");
     return root;
   }
 
@@ -556,7 +548,7 @@ describe("stella.submitTask", () => {
     const root = await makeTask(
       { ...staticTask, protected: ["tests/**"] },
       {
-        "index.html": html,
+        "src/index.html": html,
         "tests/README.md": "配布したテスト",
         ".stella/distribution.json": JSON.stringify({
           taskId: staticTask.id,
@@ -574,7 +566,7 @@ describe("stella.submitTask", () => {
     );
 
   it.each([
-    ["index.html", passingHtml + "<p>追記</p>"],
+    ["src/index.html", passingHtml + "<p>追記</p>"],
     ["tests/README.md", "変更したテスト"],
     [
       ".stella/task.json",
@@ -587,11 +579,10 @@ describe("stella.submitTask", () => {
   ])("%s が変わったら確認をやり直す", async (file, content) => {
     const root = await distributedTask();
     await run("stella.runTask", root);
-    expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
     await writeFile(path.join(root, file), content);
     await run("stella.submitTask", root);
-    expect(vscodeMock.showSubmissionForm).toHaveBeenCalledTimes(1);
-    expect(vscodeMock.progress).toHaveBeenCalledTimes(2);
+    expect(sentSubmissions()).toHaveLength(1);
+    expect(runTask).toHaveBeenCalledTimes(2);
     expect(localReports().map(([url]) => url)).toEqual([
       "/api/tasks/local-result",
       "/api/tasks/local-result",
@@ -601,7 +592,7 @@ describe("stella.submitTask", () => {
   it("保存していない変更があれば保存を尋ね、保存した内容を確認する", async () => {
     const root = await distributedTask();
     await run("stella.runTask", root);
-    const file = path.join(root, "index.html");
+    const file = path.join(root, "src/index.html");
     state.warningChoice = "保存して提出する";
     state.dirtyDocs = [
       {
@@ -620,7 +611,6 @@ describe("stella.submitTask", () => {
       "保存して提出する",
     );
     expect(vscodeMock.showWarningMessage).toHaveBeenCalledWith(failedNotice);
-    expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
     expect(localReports().map(([url]) => url)).toEqual([
       "/api/tasks/local-result",
       "/api/tasks/local-runs",
@@ -634,7 +624,7 @@ describe("stella.submitTask", () => {
       const save = vi.fn(async () => false);
       state.warningChoice = choice;
       state.dirtyDocs = [
-        { isDirty: true, uri: { scheme: "file", fsPath: path.join(root, "index.html") }, save },
+        { isDirty: true, uri: { scheme: "file", fsPath: path.join(root, "src/index.html") }, save },
       ];
       await run("stella.submitTask", root);
       expect(vscodeMock.showWarningMessage).toHaveBeenNthCalledWith(
@@ -650,8 +640,8 @@ describe("stella.submitTask", () => {
         );
       }
       expect(runTask).not.toHaveBeenCalled();
-      expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
-      expect(apiRequest).not.toHaveBeenCalled();
+      expect(apiRequest).not.toHaveBeenCalledWith("/api/submissions", expect.anything());
+      expect(localReports()).toHaveLength(0);
     },
   );
 
@@ -659,16 +649,18 @@ describe("stella.submitTask", () => {
     "%s で確認結果を保存できなければ警告を出し、要約を送らない",
     async (command) => {
       const root = await distributedTask();
-      await mkdir(path.join(root, ".stella", "last-run.json"));
+      await mkdir(path.join(root, ".stella", "problem-runs", "index.json"), { recursive: true });
       await run(command, root);
       expect(runTask).toHaveBeenCalledTimes(1);
       expect(vscodeMock.showWarningMessage).toHaveBeenCalledExactlyOnceWith(
-        expect.stringContaining("確認の結果を .stella/last-run.json に保存できませんでした"),
+        expect.stringContaining(
+          "確認の結果を .stella/problem-runs/index.json に保存できませんでした",
+        ),
       );
       expect(vscodeMock.showInformationMessage).not.toHaveBeenCalled();
       expect(vscodeMock.showTaskPanel).not.toHaveBeenCalled();
-      expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
-      expect(apiRequest).not.toHaveBeenCalled();
+      expect(sentSubmissions()).toHaveLength(0);
+      expect(localReports()).toHaveLength(0);
     },
   );
 
@@ -683,16 +675,19 @@ describe("stella.submitTask", () => {
         outcome,
       }));
       await run("stella.submitTask", root);
-      expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
-      expect(vscodeMock.sendTaskSubmission).not.toHaveBeenCalled();
       expect(apiRequest).not.toHaveBeenCalledWith("/api/submissions", expect.anything());
       if (outcome === "cancelled") {
         expect(vscodeMock.showInformationMessage).toHaveBeenCalledWith("確認を中断しました");
         expect(vscodeMock.showTaskPanel).not.toHaveBeenCalled();
         expect(localReports()).toHaveLength(0);
       } else {
-        expect(vscodeMock.showTaskPanel).toHaveBeenCalledWith(
-          expect.objectContaining({ result: expect.objectContaining({ outcome }) }),
+        expect(vscodeMock.showTaskReadme).toHaveBeenCalledWith(
+          expect.objectContaining({
+            guide: expect.objectContaining({
+              problemRun: expect.objectContaining({ outcome, problemId: "index" }),
+            }),
+          }),
+          {},
         );
         expect(localReports().map(([url]) => url)).toEqual(["/api/tasks/local-runs"]);
         if (outcome === "failed") {
@@ -736,19 +731,17 @@ describe("stella.submitTask", () => {
         releaseCheck();
         await checking;
       }
-      expect(vscodeMock.showSubmissionForm).toHaveBeenCalledTimes(
-        command === "stella.submitTask" ? 1 : 0,
-      );
+      expect(sentSubmissions()).toHaveLength(command === "stella.submitTask" ? 1 : 0);
     },
   );
 
   it("保存の確認を待っている間にもう一度押すと、中断ボタンのない案内になる", async () => {
-    const root = await makeTask(staticTask, { "index.html": "<h1>x</h1>" });
+    const root = await makeTask(staticTask, { "src/index.html": "<h1>x</h1>" });
     state.folders = [root];
     state.dirtyDocs = [
       {
         isDirty: true,
-        uri: { scheme: "file", fsPath: path.join(root, "index.html") },
+        uri: { scheme: "file", fsPath: path.join(root, "src/index.html") },
         save: vi.fn(),
       },
     ];
@@ -823,9 +816,9 @@ describe("stella.runTask", () => {
   });
 
   it("HTML の確認は信頼していないフォルダーでも動き、結果を残す", async () => {
-    const root = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
+    const root = await makeTask(staticTask, { "src/index.html": "<h1>今日の学習予定</h1>" });
     state.trusted = false;
-    state.activeFile = path.join(root, "index.html");
+    state.activeFile = path.join(root, "src/index.html");
     state.folders = [root];
     await run("stella.runTask");
     expect(vscodeMock.showTaskPanel).toHaveBeenCalledWith(
@@ -834,7 +827,9 @@ describe("stella.runTask", () => {
         result: expect.objectContaining({ outcome: "passed" }),
       }),
     );
-    const saved = JSON.parse(await readFile(path.join(root, ".stella", "last-run.json"), "utf8"));
+    const saved = JSON.parse(
+      await readFile(path.join(root, ".stella", "problem-runs", "index.json"), "utf8"),
+    );
     expect(saved.outcome).toBe("passed");
   });
 
@@ -850,7 +845,7 @@ describe("stella.runTask", () => {
             ? { git: { checks: [{ type: "learning-folder-root" }] } }
             : {}),
         },
-        { "index.html": "" },
+        { "src/index.html": "" },
       );
       state.trusted = false;
       state.folders = [root];
@@ -862,12 +857,12 @@ describe("stella.runTask", () => {
   );
 
   it("保存していないファイルがあれば尋ね、取り消したら実行しない", async () => {
-    const root = await makeTask(staticTask, { "index.html": "<h1>x</h1>" });
+    const root = await makeTask(staticTask, { "src/index.html": "<h1>x</h1>" });
     state.folders = [root];
     state.dirtyDocs = [
       {
         isDirty: true,
-        uri: { scheme: "file", fsPath: path.join(root, "index.html") },
+        uri: { scheme: "file", fsPath: path.join(root, "src/index.html") },
         save: vi.fn(),
       },
     ];
@@ -881,13 +876,13 @@ describe("stella.runTask", () => {
   });
 
   it("保存できなかったファイルがあれば、ディスクの古い内容で確かめない", async () => {
-    const root = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
+    const root = await makeTask(staticTask, { "src/index.html": "<h1>今日の学習予定</h1>" });
     state.folders = [root];
     state.warningChoice = "保存して確認する";
     state.dirtyDocs = [
       {
         isDirty: true,
-        uri: { scheme: "file", fsPath: path.join(root, "index.html") },
+        uri: { scheme: "file", fsPath: path.join(root, "src/index.html") },
         save: vi.fn(async () => false),
       },
     ];
@@ -896,14 +891,16 @@ describe("stella.runTask", () => {
       expect.stringContaining("index.html を保存できなかったため"),
     );
     expect(vscodeMock.showTaskPanel).not.toHaveBeenCalled();
-    await expect(readFile(path.join(root, ".stella", "last-run.json"), "utf8")).rejects.toThrow();
+    await expect(
+      readFile(path.join(root, ".stella", "problem-runs", "index.json"), "utf8"),
+    ).rejects.toThrow();
   });
 
   it("ワークスペースの外で開いたファイルからは課題を探さない", async () => {
-    const outsideTask = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
+    const outsideTask = await makeTask(staticTask, { "src/index.html": "<h1>今日の学習予定</h1>" });
     const workspace = await mkdtemp(path.join(tmpdir(), "stella-ws-"));
     state.folders = [workspace];
-    state.activeFile = path.join(outsideTask, "index.html");
+    state.activeFile = path.join(outsideTask, "src/index.html");
     await run("stella.runTask");
     expect(vscodeMock.showTaskPanel).not.toHaveBeenCalled();
     expect(vscodeMock.showInformationMessage).toHaveBeenCalledWith(
@@ -928,14 +925,14 @@ async function writeDistribution(root: string): Promise<void> {
   );
 }
 
-describe("課題文のパネル・ステータスバー・エディターの右上から", () => {
+describe("課題文のパネルとコマンドから", () => {
   /** 学習フォルダー (ワークスペース) の中の課題。 */
   async function trainingTask(): Promise<{ workspace: string; root: string }> {
     const workspace = await mkdtemp(path.join(tmpdir(), "stella-ws-"));
     const root = await makeTask(
       { ...staticTask, protected: ["tests/**"] },
       {
-        "index.html": "<h1>今日の学習予定</h1>",
+        "src/index.html": "<h1>今日の学習予定</h1>",
         "README.md": "# 見出しを変える\n\n本文",
         "tests/README.md": "テスト",
       },
@@ -949,12 +946,22 @@ describe("課題文のパネル・ステータスバー・エディターの右�
     const { root } = await trainingTask();
     await writeDistribution(root);
     state.readmeRoot = root;
-    apiRequest.mockResolvedValueOnce({ status: "passed" });
+    apiRequest.mockResolvedValueOnce({
+      passedProblems: 1,
+      totalProblems: 1,
+      taskPassed: true,
+      problems: [{ id: "index", title: staticTask.title, status: "passed", firstPassedAt: null }],
+    });
     const listener = vscodeMock.onTaskReadmeVisible.mock.lastCall?.[0];
     listener(root);
     await vi.waitFor(() =>
       expect(vscodeMock.showTaskReadme).toHaveBeenCalledWith(
-        expect.objectContaining({ root, guide: expect.objectContaining({ taskStatus: "passed" }) }),
+        expect.objectContaining({
+          root,
+          guide: expect.objectContaining({
+            problems: [expect.objectContaining({ id: "index", status: "submitted" })],
+          }),
+        }),
         { reveal: false },
       ),
     );
@@ -972,14 +979,18 @@ describe("課題文のパネル・ステータスバー・エディターの右�
       expect(vscodeMock.showTaskReadme).toHaveBeenCalledWith(
         expect.objectContaining({
           guide: expect.objectContaining({
-            lastRun: {
+            problemRun: expect.objectContaining({
+              problemId: "index",
               outcome: "passed",
               steps: [
-                { label: "HTML の確認", status: "passed", tests: { passed: 1, total: 1 } },
-                { label: "提出するファイルの確認", status: "passed" },
+                expect.objectContaining({
+                  label: "HTML の確認",
+                  status: "passed",
+                  tests: [expect.objectContaining({ status: "passed" })],
+                }),
+                expect.objectContaining({ label: "提出するファイルの確認", status: "passed" }),
               ],
-              tests: { passed: 1, total: 1 },
-            },
+            }),
           }),
         }),
         { reveal: false },
@@ -989,9 +1000,9 @@ describe("課題文のパネル・ステータスバー・エディターの右�
     expect(vscodeMock.setCurrentTask).not.toHaveBeenCalled();
   });
 
-  it("エディターの右上のボタンはファイルの URI を渡す", async () => {
+  it("ファイルの URI からその問題を確認する", async () => {
     const { root } = await trainingTask();
-    await run("stella.runTask", { scheme: "file", fsPath: path.join(root, "index.html") });
+    await run("stella.runTask", { scheme: "file", fsPath: path.join(root, "src/index.html") });
     expect(vscodeMock.showTaskPanel).toHaveBeenCalledWith(
       expect.objectContaining({ kind: "result", root }),
     );
@@ -1008,7 +1019,6 @@ describe("課題文のパネル・ステータスバー・エディターの右�
       await run("stella.submitTask", requested);
     }
     await run("stella.submitTask", { scheme: "file", fsPath: path.join(outside, "README.md") });
-    expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
     expect(vscodeMock.showErrorMessage).toHaveBeenCalledTimes(3);
     expect(vscodeMock.showTaskReadme).not.toHaveBeenCalled();
     expect(vscodeMock.showTaskPanel).not.toHaveBeenCalled();
@@ -1019,23 +1029,23 @@ describe("課題文のパネル・ステータスバー・エディターの右�
 
   it("進め方のリンクは、編集するファイルだけを左の列で開く", async () => {
     const { root, workspace } = await trainingTask();
-    await run("stella.openTaskFile", root, "index.html");
+    await run("stella.openTaskFile", root, "src/index.html");
     const opens = () =>
       vscodeMock.executeCommand.mock.calls.filter((call) => call[0] === "vscode.open");
     // 画像などテキストでないファイルも開けるよう vscode.open で開く。
     expect(opens()).toEqual([
       [
         "vscode.open",
-        { scheme: "file", fsPath: path.join(root, "index.html") },
+        { scheme: "file", fsPath: path.join(root, "src/index.html") },
         { viewColumn: 1, preview: false },
       ],
     ]);
     // 配布したテスト・課題の外・課題フォルダーでない場所は開かない。
     for (const [requested, rel] of [
       [root, "tests/README.md"],
-      [root, "../q04/index.html"],
+      [root, "../q04/src/index.html"],
       [root, ".stella/task.json"],
-      [workspace, "course/unit/q05/index.html"],
+      [workspace, "course/unit/q05/src/index.html"],
       [root, 1],
     ] as const) {
       await run("stella.openTaskFile", requested, rel);
@@ -1105,7 +1115,9 @@ describe("stella.runTask (CI と公開の課題)", () => {
         result: expect.objectContaining({ outcome: "failed", ci: { runUrl, deployUrl } }),
       }),
     );
-    const saved = JSON.parse(await readFile(path.join(root, ".stella", "last-run.json"), "utf8"));
+    const saved = JSON.parse(
+      await readFile(path.join(root, ".stella", "problem-runs", "record.json"), "utf8"),
+    );
     expect(saved.ci).toEqual({ runUrl, deployUrl });
     vscodeMock.showInputBox.mockClear();
     state.inputs = [undefined];
@@ -1141,8 +1153,12 @@ describe("stella.runTask (CI と公開の課題)", () => {
         platform: process.platform,
         toolVersions: {},
         steps: [],
-        files: [await hashFile(root, WORKFLOW)],
-        protected: [],
+        problemId: "record",
+        files: [],
+        protected: [
+          await hashFile(root, "tests/record.checks.json"),
+          ...(runner === "ci-deploy" ? [await hashFile(root, WORKFLOW)] : []),
+        ],
         manifestSha256: (await hashFile(root, ".stella/task.json")).sha256,
         taskContentHash: contentHash,
         ...(runner === "ci-deploy" ? { ci: { runUrl, deployUrl, commit: "a".repeat(40) } } : {}),
@@ -1172,7 +1188,7 @@ describe("stella.runTask (CI と公開の課題)", () => {
       } else {
         expect(vscodeMock.showInputBox).not.toHaveBeenCalled();
       }
-      expect(vscodeMock.showSubmissionForm).toHaveBeenCalledTimes(1);
+      expect(sentSubmissions()).toHaveLength(1);
     },
   );
 });
@@ -1406,7 +1422,7 @@ describe("問題つきの課題", () => {
     } else {
       expect(vscodeMock.showTaskPanel).not.toHaveBeenCalled();
       expect(vscodeMock.showInformationMessage).toHaveBeenCalledWith(
-        "まだ確認していません。「提出する」か「課題を確認する」を実行してください",
+        "まだ確認していません。「確認して提出」か「課題を確認する」を実行してください",
       );
     }
     expect(runTask).not.toHaveBeenCalled();
@@ -1424,19 +1440,13 @@ describe("問題つきの課題", () => {
     ]);
   });
 
-  const problemReviewEndpoint = `/api/tasks/review-status?taskId=${encodeURIComponent(problemTask.id)}&contentHash=${"ab".repeat(32)}`;
-
-  it("課題文は問題ごとの状態とレビュー状態を取得する", async () => {
+  it("課題パネルは問題ごとの状態を取得する", async () => {
     const root = await problemRoot();
     await unlink(path.join(root, "README.md"));
     await run("stella.showTaskReadme", root);
-    expect(apiRequest.mock.calls).toHaveLength(2);
+    expect(apiRequest.mock.calls).toHaveLength(1);
     expect(apiRequest).toHaveBeenCalledWith(
       `/api/tasks/problem-results?taskId=${encodeURIComponent(problemTask.id)}`,
-    );
-    expect(apiRequest).toHaveBeenCalledWith(
-      problemReviewEndpoint,
-      expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
     expect(vscodeMock.showTaskReadme.mock.lastCall?.[0].guide).toMatchObject({
       problems: [
@@ -1500,7 +1510,6 @@ describe("問題つきの課題", () => {
     });
     await run("stella.submitTask", root);
     expect(runTask).not.toHaveBeenCalled();
-    expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
     expect(vscodeMock.showInformationMessage).toHaveBeenCalledWith("提出しました (1/2 問)");
     expect(vscodeMock.showTextDocument).toHaveBeenCalledWith(
       { uri: { scheme: "file", fsPath: path.join(root, "src", "q02-sub.ts") } },
@@ -1904,7 +1913,6 @@ describe("問題つきの課題", () => {
     });
     await run("stella.submitTask", root);
     assertBlocked();
-    expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
   });
 
   it("相談の入力中に接続が変わると送信しない", async () => {
@@ -2036,7 +2044,6 @@ describe("問題つきの課題", () => {
     expect(apiRequest.mock.calls.filter(([url]) => url === "/api/tasks/local-result")).toHaveLength(
       1,
     );
-    expect(vscodeMock.showSubmissionForm).not.toHaveBeenCalled();
     expect(vscodeMock.showTextDocument).toHaveBeenCalledWith(
       { uri: { scheme: "file", fsPath: state.activeFile } },
       { viewColumn: 1, preview: false },
@@ -2045,9 +2052,6 @@ describe("問題つきの課題", () => {
 
   it("ファイルが変わっていて確認に通らなければ問題を送らない", async () => {
     const root = await problemRoot(undefined, "failed");
-    apiRequest.mockImplementation(async (url) =>
-      url === problemReviewEndpoint ? { status: "not-started" } : {},
-    );
     const failed = JSON.parse(
       await readFile(path.join(root, ".stella", "problem-runs", "q01-add.json"), "utf8"),
     );
@@ -2104,7 +2108,6 @@ describe("問題つきの課題", () => {
         explanation: "足す処理のテストが通りません。",
       }),
     });
-    expect(vscodeMock.sendTaskSubmission).not.toHaveBeenCalled();
     expect(vscodeMock.showErrorMessage).not.toHaveBeenCalled();
   });
 
@@ -2239,7 +2242,7 @@ describe("stella.diagnoseEnvironment", () => {
 
 describe("確認の開始と終了のイベント", () => {
   async function taskRoot(): Promise<string> {
-    const root = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
+    const root = await makeTask(staticTask, { "src/index.html": "<h1>今日の学習予定</h1>" });
     state.folders = [root];
     return root;
   }
@@ -2248,7 +2251,7 @@ describe("確認の開始と終了のイベント", () => {
     const start = vi.fn();
     const finish = vi.fn(() => ({
       panelOpened: vscodeMock.showTaskPanel.mock.calls.length > 0,
-      savedOnDisk: existsSync(path.join(root, ".stella", "last-run.json")),
+      savedOnDisk: existsSync(path.join(root, ".stella", "problem-runs", "index.json")),
     }));
     context.subscriptions.push(
       onDidStartTaskCheck(() => {
@@ -2272,17 +2275,18 @@ describe("確認の開始と終了のイベント", () => {
       await run(command, root);
       const note =
         command === "stella.submitTask"
-          ? "すべて通ると、振り返りを書いて提出します。"
+          ? "すべて通ると、そのまま提出します。"
           : "確認だけを行います。まだ提出しません。";
       expect(start).toHaveBeenCalledExactlyOnceWith({
         root,
         taskId: staticTask.id,
         title: staticTask.title,
         forSubmission: command === "stella.submitTask" ? true : undefined,
-        target: undefined,
+        target: "問1 見出しを変える",
+        problemId: "index",
         note,
       });
-      const check = { progress: { steps: [] }, target: undefined, note };
+      const check = { progress: { steps: [] }, target: "問1 見出しを変える", note };
       expect(vscodeMock.updateTaskReadmeCheck).toHaveBeenNthCalledWith(1, root, check, {
         rerender: true,
       });
@@ -2326,6 +2330,8 @@ describe("確認の開始と終了のイベント", () => {
       taskId: staticTask.id,
       title: staticTask.title,
       note: "確認だけを行います。まだ提出しません。",
+      target: "問1 見出しを変える",
+      problemId: "index",
       progress: {
         steps: [
           { label: "HTML の確認", status: "passed", durationMs: expect.any(Number) },
@@ -2421,15 +2427,17 @@ describe("確認の開始と終了のイベント", () => {
 });
 
 describe("stella.showLastResult", () => {
-  const noRun = "まだ確認していません。「提出する」か「課題を確認する」を実行してください";
+  const noRun = "まだ確認していません。「確認して提出」か「課題を確認する」を実行してください";
 
   it.each(["課題フォルダー", "開いているファイル"])(
     "%s から保存済みの結果を開く",
     async (source) => {
-      const root = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
+      const root = await makeTask(staticTask, { "src/index.html": "<h1>今日の学習予定</h1>" });
       state.folders = [root];
       await run("stella.runTask", root);
-      const saved = JSON.parse(await readFile(path.join(root, ".stella", "last-run.json"), "utf8"));
+      const saved = JSON.parse(
+        await readFile(path.join(root, ".stella", "problem-runs", "index.json"), "utf8"),
+      );
       await writeFile(
         path.join(root, ".stella", "task.json"),
         JSON.stringify({ ...staticTask, title: "新しい題名" }),
@@ -2437,7 +2445,7 @@ describe("stella.showLastResult", () => {
       vscodeMock.showTaskPanel.mockClear();
       vi.mocked(runTask).mockClear();
       state.activeFile =
-        source === "開いているファイル" ? path.join(root, "index.html") : undefined;
+        source === "開いているファイル" ? path.join(root, "src/index.html") : undefined;
       await run("stella.showLastResult", state.activeFile ? undefined : root);
       expect(vscodeMock.showTaskPanel).toHaveBeenCalledExactlyOnceWith({
         kind: "result",
@@ -2452,11 +2460,11 @@ describe("stella.showLastResult", () => {
   it.each(["未確認", "別の課題", "不正な形式", "不正な表示項目", "ワークスペースの外"])(
     "%s なら案内だけ出す",
     async (reason) => {
-      const root = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
+      const root = await makeTask(staticTask, { "src/index.html": "<h1>今日の学習予定</h1>" });
       state.folders = [root];
       if (reason === "別の課題" || reason === "不正な表示項目" || reason === "ワークスペースの外") {
         await run("stella.runTask", root);
-        const file = path.join(root, ".stella", "last-run.json");
+        const file = path.join(root, ".stella", "problem-runs", "index.json");
         if (reason === "ワークスペースの外") {
           state.folders = [];
         } else {
@@ -2467,7 +2475,7 @@ describe("stella.showLastResult", () => {
         }
       }
       if (reason === "不正な形式")
-        await writeFile(path.join(root, ".stella", "last-run.json"), "{}");
+        await saveRunResult(root, { taskId: staticTask.id, problemId: "index" } as RunResult);
       vscodeMock.showTaskPanel.mockClear();
       vi.mocked(runTask).mockClear();
       await run("stella.showLastResult", root);
