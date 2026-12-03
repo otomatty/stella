@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u05-optimization@2",
-  "contentHash": "17482d856cde373e72ba5dc1e403a024839da677553aa16357f85bc00d62d437",
+  "unitId": "claude-developer-practice/u05-optimization@3",
+  "contentHash": "a5ccbb8b7c4634e6c6b891e63a1be3c00985be461b54f21c0deae5a529b2d1a9",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,17 @@
       "contentId": "l3-token-cost/knowledge.md",
       "sourceRefs": ["SRC-claude-docs-choosing-model-20261031"],
       "usedFor": "「席予約の案内で費用を見積もる」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-thinking-budget/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-opus-5-5-migration-20261126",
+        "SRC-claude-docs-effort-20261031"
+      ],
+      "usedFor": "「思考の予算を移す」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

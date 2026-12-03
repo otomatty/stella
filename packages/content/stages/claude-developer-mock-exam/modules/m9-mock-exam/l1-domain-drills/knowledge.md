@@ -1,6 +1,6 @@
 ---
-title: 予備演習（8領域・24問）
-sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-20261031, SRC-claude-api-messages-create-20261031, SRC-claude-docs-errors-long-requests-20261031, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-thinking-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-structure-20261031, SRC-anthropic-effective-agents-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineering-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-define-tools-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-code-settings-20261031, SRC-claude-code-memory-20261031, SRC-claude-code-hooks-guide-20261031, SRC-claude-docs-evals-20261031, SRC-claude-docs-eval-grading-20261031, SRC-claude-docs-tool-troubleshooting-20261031]
+title: 予備演習（8領域・32問）
+sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-20261031, SRC-claude-api-messages-create-20261031, SRC-claude-docs-errors-long-requests-20261031, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-thinking-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-structure-20261031, SRC-anthropic-effective-agents-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-docs-prompting-20261031, SRC-anthropic-context-engineering-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-define-tools-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-code-settings-20261031, SRC-claude-code-memory-20261031, SRC-claude-code-hooks-guide-20261031, SRC-claude-docs-evals-20261031, SRC-claude-docs-eval-grading-20261031, SRC-claude-docs-tool-troubleshooting-20261031, SRC-claude-code-sdk-subagents-20261031, SRC-claude-docs-model-ids-20261031, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-api-key-20261031, SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-workspaces-20261126, SRC-claude-docs-admin-api-keys-management-20261126, SRC-anthropic-writing-tools-20261031]
 ---
 ## 知識問題
 
@@ -338,5 +338,155 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 <summary>解答</summary>
 
 **A** — 別のツールが呼ばれるのは、説明があいまいなことが多いからです。直したら、同じ評価のセットで誤用が減ったかを確かめます。(範囲: Eval, Testing, and Debugging。復習: 4-3-4・Troubleshooting tool use)
+
+</details>
+
+### Q25. 【D1・エージェントとワークフロー】4つの地域の競合調査を、指揮役のエージェントと4つのサブエージェントで行います。地域どうしの調査は互いに依存しません。設計として適切なものを2つ選んでください。
+<!-- kind: multiple; skills: claude-workflows, claude-agent-sdk; exam: D1.1 -->
+
+- A. 各サブエージェントには、担当地域・調べる観点・返す形式を明示して渡す
+- B. 指揮役の会話履歴をすべて各サブエージェントに渡し、同じ文脈で調べさせる
+- C. 各サブエージェントは調べた内容を要約して返し、指揮役が4つを突き合わせる
+- D. 依存がないので、サブエージェント同士が途中経過を互いに送り合う
+
+<details>
+<summary>解答</summary>
+
+**A, C** — サブエージェントは自分だけの文脈で動くので、必要な条件は依頼文に書いて渡します。結果を要約して返せば、指揮役の文脈が調査の生データで埋まりません。迷いやすいのは、指揮役の履歴をすべて渡す案です。文脈を分ける利点がなくなり、各担当に関係のない地域の情報まで入ります。前の議論の一部を知らないと進めない作業なら、その部分だけを依頼文に要約して入れます。(範囲: Agents and Workflows。復習: 5-3-2・Subagents in the SDK)
+
+</details>
+
+### Q26. 【D2・アプリ統合】問い合わせ対応アプリの system prompt を、コードの中の文字列に直接書いています。文言を変えたあと回答の質が落ちましたが、いつ、どの変更で落ちたかを追えません。今後の運用として適切なものを2つ選んでください。
+<!-- kind: multiple; skills: claude-evals, claude-prompt-design; exam: D2.3 -->
+
+- A. プロンプトをファイルにしてリポジトリで版を管理し、リクエストごとに使った版を記録する
+- B. 変更のたびに同じ評価セットを回し、基準を下回る版は本番に出さない
+- C. 本番のモデル指定は別名にして、常に最新のモデルで動かす
+- D. 質が落ちたら、管理画面からプロンプトの文言を直接書き換えて様子を見る
+
+<details>
+<summary>解答</summary>
+
+**A, B** — 版を記録しておけば、質が落ちた時点の変更までたどれます。評価を本番に出す前の関門にすれば、基準を下回った版が利用者に届きません。迷いやすいのは、別名で常に最新のモデルを使う案です。モデルの更新とプロンプトの変更が同時に起き、どちらが原因か切り分けられなくなります。比較や再現が要る環境では、完全なモデル ID で固定します。(範囲: Applications and Integration。復習: 7-2-2・6-8-1・Define success criteria and build evaluations)
+
+</details>
+
+### Q27. 【D3・Claude Code】同じ項目 model が、次の3つの設定ファイルに書かれています。管理された設定は無く、環境変数 ANTHROPIC_MODEL も設定していません。この端末で、起動時に --model を付けずに Claude Code を開くと、どのモデルが使われますか。
+<!-- kind: single; skills: claude-code-config; exam: D3.1 -->
+
+```text
+~/.claude/settings.json             "model": "モデルA"
+.claude/settings.json(コミット済み)  "model": "モデルB"
+.claude/settings.local.json         "model": "モデルC"
+```
+
+- A. モデルA。自分のユーザー設定が最も強く効く
+- B. モデルB。コミット済みの共有設定が最も強く効く
+- C. モデルC。このプロジェクトのローカル設定が最も強く効く
+- D. 値が競合するので、どれも使わず既定のモデルになる
+
+<details>
+<summary>解答</summary>
+
+**C** — 同じ項目は、管理された設定・コマンドライン・ローカル・プロジェクト・ユーザーの順に強く効きます。管理された設定と起動時の指定が無ければ、ローカル設定の値が選ばれます。迷いやすいのは、コミット済みの共有設定が勝つという考え方です。共有設定はチーム全員の既定ですが、各自のローカル設定で上書きできます。管理された設定に書かれた値なら、ローカル設定でも上書きできません。(範囲: Claude Code。復習: 6-1-4・6-8-1・Claude Code settings)
+
+</details>
+
+### Q28. 【D4・評価とデバッグ】回答の丁寧さを LLM の採点器で測る前に、人が判定したラベルと照らし合わせました。結果は次のとおりです。採点器を使う前に行うことを2つ選んでください。
+<!-- kind: multiple; skills: claude-evals; exam: D4.1 -->
+
+| 人の判定 | 採点器の判定 | 件数 |
+| --- | --- | --- |
+| 合格 | 合格 | 41 |
+| 合格 | 不合格 | 3 |
+| 不合格 | 合格 | 6 |
+| 不合格 | 不合格 | 10 |
+
+- A. 採点器が合格にした不合格の6件を読み、採点の基準文に欠けている条件を直す
+- B. 全体の一致率が85%あるので、そのまま全件の採点に使う
+- C. 基準を直したら、同じラベル付きの例でもう一度一致を確かめる
+- D. 人の判定と食い違った9件は、人のラベルを採点器の判定に書き換える
+
+<details>
+<summary>解答</summary>
+
+**A, C** — 一致は60件中51件で85%ですが、人が不合格にした16件のうち6件を合格にしています。見逃した例を読んで基準を直し、同じ例で一致を測り直してから使います。迷いやすいのは、一致率85%でそのまま使う案です。全体の数字は高く見えても、不合格を見逃す傾向が残ります。見逃しが少なく、測りたい失敗を拾えていると確かめられたなら、そのまま使えます。(範囲: Eval, Testing, and Debugging。復習: 7-1-4・Using the evaluation tool)
+
+</details>
+
+### Q29. 【D5・モデル選択と最適化】社内規程の Q&A で、system prompt の末尾に cache_control を付けました。リクエストは数秒おきに届き、system prompt は毎回同じです。usage は毎回次のとおりです。原因として最も考えられるものはどれですか。
+<!-- kind: single; skills: claude-prompt-caching; exam: D5.3 -->
+
+```json
+{"input_tokens": 820, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 210}
+```
+
+- A. キャッシュの保存期間が短く、数秒の間に期限が切れている
+- B. ブレークポイントまでの長さが、キャッシュできる最小の長さに届いていない
+- C. system prompt が毎回同じなので、キャッシュは不要と判断されている
+- D. 出力トークンが多く、キャッシュの書き込みが打ち消されている
+
+<details>
+<summary>解答</summary>
+
+**B** — 書き込みも読み込みも0なので、キャッシュは一度も作られていません。前置きがモデルごとの最小の長さより短いと、cache_control を付けてもエラーにならず、通常の入力として処理されます。迷いやすいのは、保存期間が切れているという考え方です。期限切れなら次のリクエストで書き込みが起きるので、cache_creation_input_tokens が毎回0にはなりません。書き込みが毎回起きて読み込みが0なら、期限切れや前置きの変化を疑います。(範囲: Model Selection and Optimization。復習: 8-2-3・Prompt caching)
+
+</details>
+
+### Q30. 【D6・プロンプトとコンテキスト】金額の抽出処理が、本番でまれに例外で止まります。thinking を有効にしています。コードは次のとおりです。最も適切な修正はどれですか。
+<!-- kind: single; skills: claude-structured-output, claude-stop-reason; exam: D6.3 -->
+
+```ts
+const res = await client.messages.create({ /* 省略 */ });
+const data = JSON.parse(res.content[0].text);
+saveAmount(data.amount);
+```
+
+- A. stop_reason を確かめてから text のブロックを探して解析し、値も検証する
+- B. JSON.parse を try で囲み、失敗したら成功するまで同じ依頼を送り直す
+- C. 「必ず JSON だけを返す」と system prompt に太字で書き足す
+- D. content の最後のブロックを使うように変え、ほかは変えない
+
+<details>
+<summary>解答</summary>
+
+**A** — thinking を使うと、content の先頭が thinking のブロックになることがあります。上限で切れた応答や拒否もあるので、止まった理由を見てから text のブロックを探し、解析した値も検証します。迷いやすいのは、最後のブロックを使う案です。今回の例外は減りますが、上限で切れた JSON や拒否の文がそのまま解析に進みます。止まった理由と値の形を確かめる処理と組み合わせて、初めて安全になります。(範囲: Prompt and Context Engineering。復習: 2-1-4・3-2-2・Stop reasons)
+
+</details>
+
+### Q31. 【D7・安全性】スマートフォンのアプリから Claude を使う機能を出します。API キーの扱いとして適切なものを2つ選んでください。
+<!-- kind: multiple; skills: claude-safety; exam: D7.3 -->
+
+- A. アプリは自社のサーバーを呼び、サーバーが API キーで Claude を呼ぶ
+- B. 本番と開発でワークスペースとキーを分け、定期的に入れ替えて利用状況を見張る
+- C. キーを難読化してアプリに埋め込み、ストアの審査を通す
+- D. 組織の管理用キーをサーバーに置き、すべての呼び出しに使う
+
+<details>
+<summary>解答</summary>
+
+**A, B** — キーはサーバーに置き、利用者の端末に渡しません。環境ごとに分けて入れ替えれば、漏れたときの影響を狭く保てます。迷いやすいのは、難読化して埋め込む案です。手間は増えますが、アプリを解析すればキーを取り出せます。管理用のキーは組織の設定を変える権限を持つので、通常の呼び出しには使いません。(範囲: Security and Safety。復習: 9-2-1・9-2-3・9-2-4・API keys)
+
+</details>
+
+### Q32. 【D8・ツールと MCP】購入エージェントに create_order（注文を作り order_id を返す）と charge_payment（order_id を受け取って決済する）を持たせました。トレースは次のとおりです。最も適切な対策はどれですか。
+<!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
+
+```text
+turn 3 assistant: tool_use create_order    {"item": "A-12", "qty": 1}
+                  tool_use charge_payment  {"order_id": "ORD-0001"}
+turn 4 user:      tool_result create_order   → {"order_id": "ORD-7342"}
+                  tool_result charge_payment → is_error: 注文 ORD-0001 は存在しません
+```
+
+- A. charge_payment の説明に order_id の出どころを書き、誤った ID には直し方を返す
+- B. 決済のエラーは一時的とみなし、同じ引数のまま再試行させる
+- C. 存在しない order_id は、直近に作られた注文の決済として扱うよう API を変える
+- D. charge_payment を外し、決済は利用者が画面から行うことにする
+
+<details>
+<summary>解答</summary>
+
+**A** — 決済に必要な order_id は、注文を作ったあとにしか分かりません。説明に出どころを書けば、作成の結果を待ってから呼ぶ順になります。存在しない ID には、何が違い、どう直すかを返せば、モデルは正しい ID で呼び直せます。迷いやすいのは、直近の注文の決済として扱う案です。エラーは消えますが、別の注文や別の利用者に決済する危険を API に持ち込みます。決済をアプリから外す案も、ツールの使い方を直せば済む問題に対して機能を失います。(範囲: Tools and MCP。復習: 4-2-1・4-3-2・Handle tool calls)
 
 </details>

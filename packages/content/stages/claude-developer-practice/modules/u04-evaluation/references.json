@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u04-evaluation@3",
-  "contentHash": "c94f582d13a31aca254c7252a781cc89920334fa08dbdbed558f827bad40d0a9",
+  "unitId": "claude-developer-practice/u04-evaluation@4",
+  "contentHash": "b93c5d7e7ae73f3838ab7c840d475da59bb3a4a67af3950a69be647775a9a965",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,17 @@
       "contentId": "l3-scorecard/knowledge.md",
       "sourceRefs": ["SRC-claude-docs-eval-grading-20261031"],
       "usedFor": "「案内文の口調を採点する」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-which-layer/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-structured-outputs-20261031"
+      ],
+      "usedFor": "「審査の失敗がどこで起きたか」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

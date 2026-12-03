@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u02-integration@2",
-  "contentHash": "d83e4c18aafaa893502de569f4d1ee4776a8c28b5df943ea2679467a83e9447d",
+  "unitId": "claude-developer-practice/u02-integration@3",
+  "contentHash": "3b5b0bf8be83e742d2dbfeb632191736512da3a934fff687c33100e54613ef8b",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,14 @@
       "contentId": "l3-invalid-field/knowledge.md",
       "sourceRefs": ["SRC-claude-docs-errors-20261031"],
       "usedFor": "「更新後に全件が 400 になる」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-duplicate-order/knowledge.md",
+      "sourceRefs": ["SRC-mdn-idempotent-20261203", "SRC-claude-docs-handle-tool-calls-20261031"],
+      "usedFor": "「再送で注文が二重になる」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
