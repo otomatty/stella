@@ -231,8 +231,8 @@ describe("VS Code の準備", () => {
         guide,
         loading: false,
         activeStage: {
-          id: "cs",
-          title: "C# の基礎",
+          id: "fixture-stage",
+          title: "計算の練習",
           progress: 100,
           lessonsCount: 3,
           wrapup: {

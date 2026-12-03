@@ -1095,7 +1095,13 @@ describe("layoutRadialSkillTree", () => {
       });
 
       it("表に収まらない島を使った角度のいちばん広い隙間に置く", () => {
-        const categories = ["AWS資格", "Anthropic認定資格", "C#", "開発ラボG", "情報処理資格"];
+        const categories = [
+          "AWS資格",
+          "Anthropic認定資格",
+          "Salesforce案件",
+          "開発ラボG",
+          "情報処理資格",
+        ];
         const nodes = [
           ...mainland(),
           ...categories.map((category) =>

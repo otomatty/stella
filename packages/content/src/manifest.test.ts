@@ -1,11 +1,12 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import {
   SKILL_MAP_APPEARANCE_PREREQUISITES,
   SKILL_MAP_APPEARANCES,
 } from "../../shared/src/skill-map/appearances.js";
 import { SKILL_MAP_ISLAND_CATEGORIES } from "../../shared/src/skill-map/islands.js";
+import { DOTNET_PROTECTED_FILES } from "../../shared/src/tasks/dotnet.js";
 import { describe, expect, it } from "vitest";
 import { buildContentManifest, collectStageThumbnails } from "./manifest.js";
 import { parseSlides } from "./parse-slides.js";
@@ -105,20 +106,89 @@ describe("buildContentManifest", () => {
   });
 
   it("動画で解放しない問題つきの課題にも一覧用のレッスンを作る", () => {
-    const task = tasks.find(
-      ({ definition }) => definition.id === "csharp-foundations/m13-date-check/q01-check-date8",
-    );
-    expect(task?.bundle.files).not.toHaveProperty("README.md");
-    const lesson = stages
-      .find(({ id }) => id === task?.stageId)
-      ?.sections?.find(({ id }) => id === task?.unitId)
-      ?.lessons.find(({ id }) => id === task?.lessonId);
-    expect(lesson).toMatchObject({
-      id: "task-m13-date-check-q01-check-date8",
-      title: `${task?.definition.title}の問題`,
-      duration: "1 問",
-      markdown: "",
-    });
+    const root = mkdtempSync(join(tmpdir(), "manifest-problem-task-"));
+    const stagesRoot = join(root, "stages");
+    const stage = "stages/fixture-calculation";
+    const unit = `${stage}/modules/u01`;
+    const taskDir = `${unit}/tasks/q01-add`;
+    const environment = "dotnet-test-01";
+    const skills = { uses: [], assesses: ["addition"] };
+    const files = {
+      "skills.json": JSON.stringify([{ id: "addition", title: "足し算" }]),
+      "patterns.json": JSON.stringify([{ id: "addition", title: "足し算" }]),
+      "sources/registry.json": JSON.stringify({ schemaVersion: "2.1", sources: [] }),
+      [`${stage}/stage.json`]: JSON.stringify({
+        format: 2,
+        title: "計算の練習",
+        plannedHours: 1,
+        environment,
+      }),
+      [`${unit}/unit.json`]: JSON.stringify({ plannedHours: 1, skills, reuses: [] }),
+      [`${unit}/references.json`]: JSON.stringify({
+        schemaVersion: "2.1",
+        unitId: "fixture-calculation/u01@1",
+        environmentRef: `${environment}@1`,
+        contentHash: "a".repeat(64),
+        uses: [],
+      }),
+      [`${taskDir}/task.json`]: JSON.stringify({
+        id: "fixture-calculation/u01/q01-add",
+        title: "足し算",
+        kind: "basic",
+        pattern: "addition",
+        skills,
+        runner: "dotnet-test",
+        environment,
+        problems: [{ id: "q01", title: "足す" }],
+        submit: { files: ["src/**/*.cs"], explanation: false, debuggingRecord: false },
+        protected: [...DOTNET_PROTECTED_FILES, "tests/**"],
+        checks: { lint: false, format: false },
+        support: { hintLevels: 1, solutionUnlock: "after-hints" },
+        sources: [],
+        estimatedMinutes: 10,
+      }),
+      [`${taskDir}/starter/src/q01.cs`]: "// Q01 足す\n// 2 つの整数を足す。\n",
+      [`${taskDir}/tests/q01.test.cs`]: "// 足し算を確認するテストの見本\n",
+      [`${taskDir}/hints.md`]: "## ヒント1 足し算\n\n+ を使う。\n",
+      [`${taskDir}/private/solution/src/q01.cs`]: "class Add { int Sum(int a, int b) => a + b; }\n",
+      [`${taskDir}/private/explanation.md`]: "2 つの整数を足した結果を返す。\n",
+      [`${taskDir}/private/variants/.gitkeep`]: "",
+    };
+    try {
+      for (const [path, contents] of Object.entries(files)) {
+        const file = join(root, path);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, contents);
+      }
+      for (const name of DOTNET_PROTECTED_FILES) {
+        cpSync(
+          new URL(`../templates/runners/dotnet-test/starter/${name}`, import.meta.url),
+          join(root, taskDir, "starter", name),
+        );
+      }
+      mkdirSync(join(root, "environments"));
+      cpSync(
+        new URL(`../environments/${environment}.json`, import.meta.url),
+        join(root, "environments", `${environment}.json`),
+      );
+      const fixture = buildContentManifest(stagesRoot);
+      const task = fixture.tasks.find(
+        ({ definition }) => definition.id === "fixture-calculation/u01/q01-add",
+      );
+      if (!task) throw new Error("問題つきの課題が見つかりません");
+      expect(task.bundle.files).not.toHaveProperty("README.md");
+      const lesson = fixture.stages[0].sections
+        ?.find(({ id }) => id === task.unitId)
+        ?.lessons.find(({ id }) => id === task.lessonId);
+      expect(lesson).toMatchObject({
+        id: "task-u01-q01-add",
+        title: `${task.definition.title}の問題`,
+        duration: "1 問",
+        markdown: "",
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("問題のない課題は今までどおり課題文を載せる", () => {
@@ -268,7 +338,7 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("まとめを廃止し、確認クイズと11件の手順のページを配る", () => {
+  it("まとめを廃止し、確認クイズと10件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
     const lessons = stages.flatMap(
@@ -280,7 +350,6 @@ describe("buildContentManifest", () => {
         .filter((lesson) => lesson.id.startsWith("steps-"))
         .map((lesson) => [lesson.title, lesson.public]),
     ).toEqual([
-      ["このステージの進め方", undefined],
       ["VS Code と STELLA 拡張の準備", true],
       ["はじめての課題の手順", undefined],
       ["作業記録を端末で確かめる", undefined],
@@ -1154,7 +1223,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     expect(stages.find((c) => c.id === "dev-env-basics")?.parent).toBeUndefined();
   });
 
-  it("新18ステージが準備中で、退役した19ステージはカタログに残らない", () => {
+  it("新18ステージが準備中で、退役したステージはカタログに残らない", () => {
     const placeholders = [
       "dev-env-basics",
       "html-css-basics",
@@ -1201,8 +1270,9 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "claude-code-skills",
       "claude-code-team",
       "claude-cowork-basics",
+      "csharp-foundations",
     ];
-    expect(stages).toHaveLength(44);
+    expect(stages).toHaveLength(43);
     for (const slug of placeholders) {
       const stage = stages.find((c) => c.id === slug);
       expect(stage, slug).toBeDefined();
@@ -1521,7 +1591,6 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "devlab-ts-ch08",
       "devlab-ts-ch09",
       "devlab-training",
-      "csharp-foundations",
       "python-basics",
       "python-testing-ci-basics",
       "test-design-basics",

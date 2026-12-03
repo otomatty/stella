@@ -44,7 +44,7 @@ describe("findContinuationStageId", () => {
   it("島からは同じ島の子だけを数える", () => {
     const islandOrigin = { ...a, category: "開発ラボG" };
     const sameIsland = { ...b, category: islandOrigin.category };
-    const otherIsland = { ...stage("other", ["a"]), category: "C#" };
+    const otherIsland = { ...stage("other", ["a"]), category: "AWS資格" };
     const mainland = stage("mainland", ["a"]);
     expect(
       findContinuationStageId(

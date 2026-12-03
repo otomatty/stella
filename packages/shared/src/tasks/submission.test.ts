@@ -311,7 +311,7 @@ describe("問題の提出の照合", () => {
   async function problemCase(source = "export const add = 1;\n") {
     const manifest: TaskManifest = {
       schemaVersion: 1,
-      id: "csharp-foundations/u01/calc",
+      id: "fixture-calculation/u01/calc",
       title: "計算",
       kind: "basic",
       runner: "http-mock",

@@ -58,7 +58,9 @@ import { certificatesRoute } from "./certificates.js";
 import { reviewDeskRoute } from "./review-desk.js";
 import { lessonProgressRoute } from "./lesson-progress.js";
 
-const TASK_ID = "csharp-foundations/u01/calc";
+const STAGE_SLUG = "fixture-calculation";
+const STAGE_TITLE = "計算の練習";
+const TASK_ID = `${STAGE_SLUG}/u01/calc`;
 const CURRENT = "a".repeat(64);
 const PROBLEMS = [
   { id: "q01-add", title: "足す" },
@@ -197,8 +199,8 @@ describe("問題の提出", () => {
       ]),
       db.insert(stages).values({
         id: "stage",
-        slug: "csharp-foundations",
-        title: "C# の基礎",
+        slug: STAGE_SLUG,
+        title: STAGE_TITLE,
         format: 2,
         status: "published",
       }),
@@ -443,7 +445,7 @@ describe("問題の提出", () => {
                   stageTitle: "架空のステージ",
                   sectionTitle: "架空の単元",
                   contentHash: CURRENT,
-                  stageSlug: "csharp-foundations",
+                  stageSlug: STAGE_SLUG,
                   privateFiles: null,
                 },
                 (await problemBundle(CURRENT, PROBLEMS)).bundle,
@@ -552,7 +554,7 @@ describe("問題の提出", () => {
         taskId: TASK_ID,
         taskContentHash: oldHash,
         taskSnapshot: oldBundle,
-        stageTitle: "C# の基礎",
+        stageTitle: STAGE_TITLE,
         assignmentTitle: "計算",
         code: "旧形式の解答",
         status: "passed",
@@ -1510,7 +1512,7 @@ describe("問題の提出", () => {
 
   it("セクションと課題をまたいで、最初の未完了レッスンが問題を止める", async () => {
     const input = await gatedInput(await setupProblemSteps());
-    const earlierTaskId = "csharp-foundations/u01/earlier";
+    const earlierTaskId = `${STAGE_SLUG}/u01/earlier`;
     const earlierProblems = [PROBLEMS[0]];
     const earlier = await problemBundle(CURRENT, earlierProblems, true, undefined, earlierTaskId);
     const definition = JSON.stringify(earlier.definition);

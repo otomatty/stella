@@ -292,7 +292,7 @@ describe("export-seed-sql (sqlite)", () => {
     expect(sql).not.toContain(`delete from sections where stage_id = '${webFundamentals}');`);
   });
 
-  it("退役した19ステージの安定 UUID を削除し、引き継ぐ6ステージは削除しない", () => {
+  it("退役した20ステージの安定 UUID を削除し、引き継ぐ6ステージは削除しない", () => {
     const retired = [
       "it-basics",
       "modern-css-basics",
@@ -313,6 +313,7 @@ describe("export-seed-sql (sqlite)", () => {
       "cicd-basics",
       "linux-ops-basics",
       "observability-basics",
+      "csharp-foundations",
     ];
     for (const slug of retired) {
       const id = stableUuid(`course:ses:${slug}`);
@@ -687,6 +688,18 @@ describe("export-seed-sql (sqlite)", () => {
       values ('upgrade-learner', 'ses', 'student', '受講者', 1)`);
 
       const retired = stageId("typescript-basics");
+      const retiredCsharp = stageId("csharp-foundations");
+      db.prepare(`insert into stages (id, tenant_id, slug, title, status, format, created_at, updated_at)
+        values (?, 'ses', 'csharp-foundations', 'C# の基礎', 'published', 2, 1, 1)`).run(
+        retiredCsharp,
+      );
+      db.prepare(`insert into sections (id, stage_id, title, "order", created_at)
+        values ('old-csharp-section', ?, '旧 C# 単元', 0, 1)`).run(retiredCsharp);
+      const retiredTask = "csharp-foundations/u01/q01";
+      db.prepare(`insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+        values (?, 'old-csharp-section', '旧 C# 課題', 'basic', 'calc', '{"uses":[],"assesses":[]}', 10, 0, 'old', '{}', '{}')`).run(
+        retiredTask,
+      );
       db.prepare(`insert into stages (id, tenant_id, slug, title, status, created_at, updated_at)
       values (?, 'ses', 'typescript-basics', '旧教材', 'published', 1, 1)`).run(retired);
       db.prepare(`insert into sections (id, stage_id, title, "order", created_at)
@@ -716,7 +729,7 @@ describe("export-seed-sql (sqlite)", () => {
         "sql-basics",
         "auth-basics",
       ];
-      for (const slug of ["typescript-basics", ...reused]) {
+      for (const slug of ["typescript-basics", "csharp-foundations", ...reused]) {
         db.prepare(`insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
         values (?, 'ses', 'upgrade-learner', ?, 'active', 1)`).run(
           `enrollment-${slug}`,
@@ -775,6 +788,7 @@ describe("export-seed-sql (sqlite)", () => {
       db.exec(sql);
       expect(db.prepare("select count(*) as count from lesson_revisions").get()).toEqual(revisions);
       expect(db.prepare("select id from stages where id = ?").get(retired)).toBeUndefined();
+      expect(db.prepare("select id from stages where id = ?").get(retiredCsharp)).toBeUndefined();
       for (const [table, column, value] of [
         ["sections", "id", "old-section"],
         ["sections", "id", "reused-old-section"],
@@ -793,6 +807,10 @@ describe("export-seed-sql (sqlite)", () => {
         ["quiz_attempts", "id", "old-attempt"],
         ["enrollments", "id", "enrollment-typescript-basics"],
         ["certificates", "id", "certificate-typescript-basics"],
+        ["sections", "id", "old-csharp-section"],
+        ["tasks", "id", retiredTask],
+        ["enrollments", "id", "enrollment-csharp-foundations"],
+        ["certificates", "id", "certificate-csharp-foundations"],
       ] as const) {
         expect(
           db.prepare(`select * from ${table} where ${column} = ?`).get(value),

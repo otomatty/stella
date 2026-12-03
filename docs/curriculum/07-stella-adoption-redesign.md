@@ -300,7 +300,7 @@ packages/content/
 | `db` | sql-basics, auth-basics | PostgreSQL(PGlite。決定、下記) |
 | `next-app` | nextjs-basics | `next build`と、`next start`で開いた画面のPlaywright |
 | `ci-deploy` | deploy-ops-basics, fullstack-capstone | GitHub Actions・公開先。CIの結果を提出に添える(§5.5、実装済み) |
-| `dotnet-test` | csharp-foundations | .NET SDK 10・xUnit。手元でビルドとテストを動かす |
+| `dotnet-test` | C# の基礎 (`csharp-foundations`、2026-12-03 退役) | .NET SDK 10・xUnit。手元でビルドとテストを動かす |
 | `quickjs`(旧) | fe-kamoku-b | 今のまま |
 
 2026-11-16のオーナー決定(#220のrunnerの案A)により、`design-quality-basics`・`code-reading-basics`・`fullstack-capstone` に新しいrunnerは作らない。前2つは題材の言語の既存runner(`node-test`・`react-test`・`e2e`など)とテストで確かめ、レビュー・説明・ADRはAIの一次レビューと人で判定する。`fullstack-capstone` は `ci-deploy` を主にし、PRとCIの記録を証拠にする。

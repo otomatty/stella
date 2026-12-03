@@ -215,7 +215,7 @@ describe("staffMapContents", () => {
     extra("devops", "DevOps", "python-basics"),
     extra("devlab-ts-ch00", "開発ラボG", "dev-env-basics"),
     extra("aws", "AWS資格", "dev-env-basics"),
-    extra("archived", "C#", undefined),
+    extra("archived", "Python", undefined),
   ];
   const board = catalog.filter((row) => row.id !== "archived");
   const contents = staffMapContents(board, catalog);

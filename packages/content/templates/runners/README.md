@@ -15,7 +15,7 @@ Node.js の道具を使う課題と、C# の課題 (`task.json` の `runner`) �
 | `e2e/` | `e2e` | Playwright + Vite | `e2e-02` | ui-integration-basics, nextjs-basics, deploy-ops-basics |
 | `next-app/` | `next-app` | Next.js (`next build`) + Playwright | `next-app-02` | nextjs-basics |
 | `ci-deploy/` | `ci-deploy` | GitHub Actions (`node --test`) + GitHub Pages | `ci-deploy-01` | deploy-ops-basics |
-| `dotnet-test/` | `dotnet-test` | .NET SDK 10 + xUnit | `dotnet-test-01` | C# の講座 (準備中) |
+| `dotnet-test/` | `dotnet-test` | .NET SDK 10 + xUnit | `dotnet-test-01` | C# の課題用 (C# の基礎は 2026-12-03 退役) |
 
 `static-preview`・`env-diagnose` は Node.js の道具を使わないので、テンプレートは無い。`ci-deploy` はテストを手元では動かさず、受講者の GitHub Actions が動かす (下の「CI と公開」、07 §5.5)。
 
