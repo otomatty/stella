@@ -1,0 +1,456 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`readonly { pages: number }[]` と、要素の型をその場で書いた配列の型を書ける。",
+    "stuck": "本と雑誌を一緒に調べる配列の引数で、要素一つ分の型をどこに書くか迷う。",
+    "points": [
+      "要素のオブジェクト型の後ろに [] を付け、配列を読み取り専用にするなら前に readonly を書きます。"
+    ],
+    "leaveOut": ["配列そのもののコピー", "オブジェクトのプロパティを読み取り専用にする方法"]
+  },
+  "summary": [
+    "波かっこの中には、一つ分の型を書きます。",
+    "その後ろの角かっこが、配列を表します。",
+    "配列の要素ごとに、必要な形を確かめます。"
+  ],
+  "scenes": [
+    {
+      "id": "mixed-shelf-list",
+      "kind": "code",
+      "role": "example",
+      "title": "一覧に本と雑誌を並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; author: string };",
+        "type Magazine = { title: string; pages: number; issue: number };",
+        "const book: Book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const magazine: Magazine = { title: \"月刊 野草\", pages: 92, issue: 27 };",
+        "const items = [book, magazine];"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "図書室の一覧から、厚い本や雑誌の冊数を調べます。",
+          "type": [4],
+          "focus": [4]
+        },
+        {
+          "say": "本と雑誌の記録には、どちらもページ数が入っています。",
+          "focus": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": "inline-array-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "波かっこの後ろに角かっこ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        }
+      ],
+      "code": [
+        "function countThick(items: readonly { pages: number }[]): number {",
+        "  return items.filter((item) => item.pages >= 230).length;",
+        "}"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "数えるのに使うのは、本や雑誌のページ数です。",
+          "part": {
+            "line": 1,
+            "text": "item.pages"
+          },
+          "type": [0, 1, 2]
+        },
+        {
+          "say": "波かっこの中には、一つ分の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": "{ pages: number }"
+          }
+        },
+        {
+          "say": "その後ろの角かっこが、配列を表します。",
+          "part": {
+            "line": 0,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "配列の型の前に readonly を置くと、読み取り専用です。",
+          "speech": "配列の型の前にリードオンリーを置くと、読み取り専用です。",
+          "part": {
+            "line": 0,
+            "text": "readonly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "array-parameter-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "読み取り専用で受け取る型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "// 数値の pages を持つ記録を並べる",
+        "type ShelfItems = readonly number[]; // A",
+        "type ShelfItems = { pages: number }[]; // B",
+        "type ShelfItems = readonly { pages: number }[]; // C"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "一覧を読み取り専用で受け取る型はどれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "array-parameter-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "読み取り専用で受け取る型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "// 数値の pages を持つ記録を並べる",
+        "type ShelfItems = readonly number[]; // A",
+        "type ShelfItems = { pages: number }[]; // B",
+        "type ShelfItems = readonly { pages: number }[]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、要素がページ数だけの数値になります。",
+          "part": {
+            "line": 1,
+            "text": "number[]"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、配列を読み取り専用にしていません。",
+          "part": {
+            "line": 2,
+            "text": "{ pages: number }[]"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、配列を読み取り専用にしていません。"
+        },
+        {
+          "say": "C は、波かっこで要素の形を指定し、配列を読み取り専用にします。",
+          "part": {
+            "line": 3,
+            "text": "readonly { pages: number }[]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-matching-items",
+      "kind": "code",
+      "role": "apply",
+      "title": "本と雑誌の一覧を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        }
+      ],
+      "code": [
+        "const book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const magazine = { title: \"月刊 野草\", pages: 92, issue: 27 };",
+        "function countThick(items: readonly { pages: number }[]): number {",
+        "  return items.filter((item) => item.pages >= 230).length;",
+        "}",
+        "console.log(countThick([book, magazine]));",
+        "// => 1"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "本と雑誌を、一つの配列にして渡します。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "[book, magazine]"
+          }
+        },
+        {
+          "say": "本も雑誌も、数値の pages を持っています。",
+          "speech": "本も雑誌も、数値のページズを持っています。",
+          "focus": [0, 1],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "二百三十ページ以上なのは、本だけです。",
+          "part": {
+            "line": 3,
+            "text": "item.pages >= 230"
+          }
+        },
+        {
+          "say": "該当するのは一冊です。",
+          "type": [6],
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "array-item-missing-pages",
+      "kind": "code",
+      "role": "note",
+      "title": "ページ数がない要素が混ざると",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "function countThick(items: readonly { pages: number }[]): number {",
+        "  return items.filter((item) => item.pages >= 230).length;",
+        "}",
+        "const book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "type Seat = { seatNumber: number };",
+        "const seat: Seat = { seatNumber: 47 };",
+        "countThick([book, seat]);",
+        "// Property 'pages' is missing in type 'Seat'",
+        "// but required in type '{ pages: number; }'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "同じ一覧の雑誌を、閲覧席に置き換えて渡します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "seat"
+          }
+        },
+        {
+          "say": "配列の要素ごとに、必要な形を確かめます。",
+          "part": {
+            "line": 0,
+            "text": "{ pages: number }"
+          }
+        },
+        {
+          "say": "閲覧席には、必要な pages がありません。",
+          "speech": "閲覧席には、必要なページズがありません。",
+          "type": [7, 8],
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "every-array-item-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "要素の形がそろう呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "const book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const magazine = { title: \"月刊 野草\", pages: 92, issue: 27 };",
+        "const seat = { seatNumber: 47 };",
+        "// countThick の引数は readonly { pages: number }[]",
+        "countThick([seat, magazine]); // A",
+        "countThick([book, magazine]); // B",
+        "countThick(book); // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "この関数に渡せる呼び出しはどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "every-array-item-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "要素の形がそろう呼び出しの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "const book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const magazine = { title: \"月刊 野草\", pages: 92, issue: 27 };",
+        "const seat = { seatNumber: 47 };",
+        "// countThick の引数は readonly { pages: number }[]",
+        "countThick([seat, magazine]); // A",
+        "countThick([book, magazine]); // B",
+        "countThick(book); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、先頭の閲覧席にページ数がありません。",
+          "part": {
+            "line": 4,
+            "text": "seat"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、本も雑誌も、必要なページ数を持っています。",
+          "part": {
+            "line": 5,
+            "text": "[book, magazine]"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、本一冊をそのまま渡しているので、配列の形に合いません。",
+          "part": {
+            "line": 6,
+            "text": "(book)"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

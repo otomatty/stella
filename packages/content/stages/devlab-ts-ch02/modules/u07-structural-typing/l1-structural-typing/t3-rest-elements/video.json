@@ -1,0 +1,436 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const [first, ...rest] = titles;` で、最初の要素と残りの配列に分けられる。",
+    "stuck": "返却順の先頭は取り出せるが、二冊目以降をまとめて受け取る位置と書き方が分からない。",
+    "points": ["分割代入の最後にドット三つと変数名を書くと、残りの要素を配列で受け取れます。"],
+    "leaveOut": ["要素を飛ばして受け取る分割代入", "オブジェクトの残りを受け取る方法"]
+  },
+  "summary": [
+    "最初の変数に、先頭の題名が入ります。",
+    "ドット三つで、残りの題名を配列で受け取ります。",
+    "残りがなければ、空の配列が入ります。"
+  ],
+  "scenes": [
+    {
+      "id": "return-order",
+      "kind": "code",
+      "role": "example",
+      "title": "返却された本の並び",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;"
+        }
+      ],
+      "code": ["const titles: readonly string[] = [\"雨の地図\", \"浜辺の貝\", \"冬の庭\"];"],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室では、返却された順に本を書き留めます。",
+          "part": {
+            "line": 0,
+            "text": "titles"
+          }
+        },
+        {
+          "say": "先頭の雨の地図が、次に棚へ戻す本です。",
+          "part": {
+            "line": 0,
+            "text": "\"雨の地図\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-off-first",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭と残りを一度に取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;"
+        },
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The rest property must be the last in the pattern, and must not have a trailing comma."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [\"雨の地図\", \"浜辺の貝\", \"冬の庭\"];",
+        "const [nextTitle, ...waiting] = titles;",
+        "console.log(nextTitle);",
+        "console.log(waiting);"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "nextTitle",
+            "result": "\"雨の地図\""
+          },
+          {
+            "call": "waiting",
+            "result": "[\"浜辺の貝\", \"冬の庭\"]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の変数に、先頭の題名が入ります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "nextTitle"
+          }
+        },
+        {
+          "say": "ドット三つで、残りの題名を配列で受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "...waiting"
+          }
+        },
+        {
+          "say": "この書き方は、分割代入の最後に置きます。",
+          "part": {
+            "line": 1,
+            "text": "...waiting]",
+            "note": "最後に置く"
+          }
+        },
+        {
+          "say": "次の本と、待っている本を別々に表示できます。",
+          "type": [2, 3],
+          "focus": [2, 3],
+          "row": [0, 1]
+        }
+      ]
+    },
+    {
+      "id": "collect-after-first-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭と残りを分ける行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;"
+        },
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The rest property must be the last in the pattern, and must not have a trailing comma."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [\"雨の地図\", \"浜辺の貝\", \"冬の庭\"];",
+        "const [nextTitle, waiting] = titles; // A",
+        "const [nextTitle, ...waiting] = titles; // B",
+        "const [...waiting, nextTitle] = titles; // C"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "残りの題名を配列で受け取る行はどれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "collect-after-first-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭と残りを分ける行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;"
+        },
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The rest property must be the last in the pattern, and must not have a trailing comma."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [\"雨の地図\", \"浜辺の貝\", \"冬の庭\"];",
+        "const [nextTitle, waiting] = titles; // A",
+        "const [nextTitle, ...waiting] = titles; // B",
+        "const [...waiting, nextTitle] = titles; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、二番目の題名だけが waiting に入ります。",
+          "speech": "Aは、二番目の題名だけがウェイティングに入ります。",
+          "part": {
+            "line": 1,
+            "text": "waiting"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、先頭のあとに続く題名が、すべて配列に入ります。",
+          "part": {
+            "line": 2,
+            "text": "...waiting"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、ドット三つの指定のあとに変数があるため、エラーになります。",
+          "part": {
+            "line": 3,
+            "text": "...waiting, nextTitle"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-returned-books",
+      "kind": "code",
+      "role": "apply",
+      "title": "返却がないときの値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "このオプション有効状態で、配列T[]から分割代入するとT型もしくはundefined型を示すT | undefined型になります。"
+        }
+      ],
+      "code": [
+        "function returnNotice(titles: readonly string[]): string {",
+        "  const [nextTitle, ...waiting] = titles;",
+        "  if (nextTitle === undefined) {",
+        "    return \"棚に戻す本はありません\";",
+        "  }",
+        "  return `次は${nextTitle}、残りは${waiting.length}冊です`;",
+        "}",
+        "console.log(returnNotice([]));",
+        "// => \"棚に戻す本はありません\"",
+        "console.log(returnNotice([\"雨の地図\", \"浜辺の貝\", \"冬の庭\"]));",
+        "// => \"次は雨の地図、残りは2冊です\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "同じ分け方で、棚に戻す本の案内を作ります。",
+          "part": {
+            "line": 0,
+            "text": "returnNotice"
+          }
+        },
+        {
+          "say": "返却がない日は、空の配列を渡します。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "先頭の題名がないので、nextTitle は undefined です。",
+          "speech": "先頭の題名がないので、nextTitleはアンディファインドです。",
+          "type": [2, 3, 4],
+          "part": {
+            "line": 2,
+            "text": "nextTitle === undefined"
+          }
+        },
+        {
+          "say": "返却がなかった日の案内を、先に返します。",
+          "part": {
+            "line": 3,
+            "text": "\"棚に戻す本はありません\""
+          },
+          "type": [8],
+          "focus": [3, 8]
+        },
+        {
+          "say": "残りがなければ、空の配列が入ります。",
+          "part": {
+            "line": 1,
+            "text": "...waiting"
+          }
+        },
+        {
+          "say": "題名がある日は、残った配列の長さを冊数に使います。",
+          "type": [5, 6],
+          "part": {
+            "line": 5,
+            "text": "waiting.length"
+          }
+        },
+        {
+          "say": "雨の地図を先に戻すので、残りは二冊です。",
+          "type": [9, 10],
+          "focus": [9, 10]
+        }
+      ]
+    },
+    {
+      "id": "empty-return-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "返却がない日の変数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [];",
+        "const [nextTitle, ...waiting] = titles;",
+        "const expected = { nextTitle: \"\", waiting: [] }; // A",
+        "const expected = { nextTitle: undefined, waiting: undefined }; // B",
+        "const expected = { nextTitle: undefined, waiting: [] }; // C"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "先頭と残りに入る値の組はどれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "empty-return-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "返却がない日の変数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [];",
+        "const [nextTitle, ...waiting] = titles;",
+        "const expected = { nextTitle: \"\", waiting: [] }; // A",
+        "const expected = { nextTitle: undefined, waiting: undefined }; // B",
+        "const expected = { nextTitle: undefined, waiting: [] }; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、先頭がないときに空文字列を入れる指定はありません。",
+          "part": {
+            "line": 2,
+            "text": "nextTitle: \"\""
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、残りは要素がないときも配列で受け取ります。",
+          "part": {
+            "line": 3,
+            "text": "waiting: undefined"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先頭は undefined になり、残りは空の配列です。",
+          "speech": "Cは、先頭はアンディファインドになり、残りは空の配列です。",
+          "part": {
+            "line": 4,
+            "text": "waiting: []"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

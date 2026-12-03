@@ -1,0 +1,295 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "変数に入れたオブジェクトは余分なプロパティがあっても渡せるが、引数にその場で書いたオブジェクトはエラーになることを説明できる。",
+    "stuck": "同じ本を変数で渡すと通るのに、呼び出す場所に書き直すとエラーになる理由が分からない。",
+    "points": ["引数にその場で書くオブジェクトは、引数の型にないプロパティも検査されます。"],
+    "leaveOut": ["型アサーション", "ユニオン型やインデックス型の追加の検査"]
+  },
+  "summary": [
+    "変数で渡すと、必要な題名があるので通ります。",
+    "引数に直接書くと、型にない欄も確かめます。",
+    "直接書くなら、ラベルに必要な題名だけを渡します。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-label-input",
+      "kind": "code",
+      "role": "example",
+      "title": "棚ラベルに要る情報",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "しかし、余剰プロパティチェックが効くのは、オブジェクトリテラルの代入に対してのみです。なので、変数代入にはこのチェックは働きません。"
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "const picked = { title: \"水辺の鳥\", pages: 264 };"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "町の図書室で、本の題名を棚のラベルにします。",
+          "part": {
+            "line": 1,
+            "text": "item.title"
+          }
+        },
+        {
+          "say": "手元の本の記録には、ページ数も入っています。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "pages: 264"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-data-two-ways",
+      "kind": "code",
+      "role": "explain",
+      "title": "変数と直接書いた引数を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "しかし、余剰プロパティチェックが効くのは、オブジェクトリテラルの代入に対してのみです。なので、変数代入にはこのチェックは働きません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "const picked = { title: \"水辺の鳥\", pages: 264 };",
+        "shelfLabel(picked);",
+        "shelfLabel({ title: \"水辺の鳥\", pages: 264 });",
+        "// Object literal may only specify known properties,",
+        "// and 'pages' does not exist in type '{ title: string; }'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "変数で渡すと、必要な題名があるので通ります。",
+          "type": [4],
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "同じ情報を、今度は呼び出す場所に直接書きます。",
+          "type": [5],
+          "focus": [5]
+        },
+        {
+          "say": "引数に直接書くと、型にない欄も確かめます。",
+          "part": {
+            "line": 5,
+            "text": "pages: 264"
+          }
+        },
+        {
+          "say": "pages が引数の型にないと、エラーに出ています。",
+          "type": [6, 7],
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この追加の検査を、余剰プロパティチェックと呼びます。",
+          "term": {
+            "text": "余剰プロパティチェック",
+            "ruby": "よじょうプロパティチェック",
+            "note": "型にない欄を確かめる"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass-the-book-record-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "題名とページ数を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "しかし、余剰プロパティチェックが効くのは、オブジェクトリテラルの代入に対してのみです。なので、変数代入にはこのチェックは働きません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "const picked = { title: \"水辺の鳥\", pages: 264 };",
+        "shelfLabel({ title: \"水辺の鳥\", pages: 264 }); // A",
+        "shelfLabel(picked); // B",
+        "shelfLabel({ title: \"水辺の鳥\" }); // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "題名とページ数の両方を残して渡せるのはどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "pass-the-book-record-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "題名とページ数を渡す答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "しかし、余剰プロパティチェックが効くのは、オブジェクトリテラルの代入に対してのみです。なので、変数代入にはこのチェックは働きません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "const picked = { title: \"水辺の鳥\", pages: 264 };",
+        "shelfLabel({ title: \"水辺の鳥\", pages: 264 }); // A",
+        "shelfLabel(picked); // B",
+        "shelfLabel({ title: \"水辺の鳥\" }); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、直接書いた引数に、型にないページ数があるのでエラーです。",
+          "part": {
+            "line": 4,
+            "text": "pages: 264"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、変数で渡すので、題名とページ数を含む記録を渡せます。",
+          "part": {
+            "line": 5,
+            "text": "picked"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、呼び出せますが、渡しているのは題名だけです。",
+          "part": {
+            "line": 6,
+            "text": "{ title: \"水辺の鳥\" }"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-only-title",
+      "kind": "code",
+      "role": "apply",
+      "title": "必要な項目だけを直接書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "余剰プロパティチェックとは、オブジェクトの型に存在しないプロパティを持つオブジェクトの代入を禁止する検査です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "console.log(shelfLabel({ title: \"水辺の鳥\" }));",
+        "// => \"【水辺の鳥】\""
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "直接書くなら、ラベルに必要な題名だけを渡します。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "{ title: \"水辺の鳥\" }"
+          }
+        },
+        {
+          "say": "これで、水辺の鳥の棚ラベルを表示できます。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "type": [4],
+          "focus": [4]
+        }
+      ]
+    }
+  ]
+}

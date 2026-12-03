@@ -1,0 +1,431 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "引数の型に `{ title: string }` だけを書いた関数へ、`title` を持つ本も雑誌も渡せることを説明できる。",
+    "stuck": "本と雑誌を同じ棚ラベルにしたいが、引数の型を本にすると雑誌にない著者まで求めてしまう。",
+    "points": ["引数の型に必要なプロパティだけを書けば、その名前と型が合う値を渡せます。"],
+    "leaveOut": ["クラスの継承", "オブジェクトを直接渡すときの追加の検査"]
+  },
+  "summary": [
+    "棚のラベルに使うのは題名だけです。",
+    "本も雑誌も文字列の title を持っています。",
+    "必要な title がないとエラーになります。"
+  ],
+  "scenes": [
+    {
+      "id": "books-and-magazines",
+      "kind": "code",
+      "role": "example",
+      "title": "本と雑誌の情報",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; author: string };",
+        "type Magazine = { title: string; pages: number; issue: number };",
+        "const book: Book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const magazine: Magazine = { title: \"月刊 野草\", pages: 92, issue: 27 };"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "町の図書室では、本も雑誌も同じ棚のラベルを付けます。",
+          "type": [2, 3]
+        },
+        {
+          "say": "本の型 Book には、著者の欄があります。",
+          "speech": "本の型ブックには、著者の欄があります。",
+          "part": {
+            "line": 0,
+            "text": "author: string"
+          }
+        },
+        {
+          "say": "雑誌の型 Magazine には、号数の欄があります。",
+          "speech": "雑誌の型マガジンには、号数の欄があります。",
+          "part": {
+            "line": 1,
+            "text": "issue: number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "title-shape",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名があれば同じ関数に渡せる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "type Book = { title: string; pages: number; author: string };",
+        "type Magazine = { title: string; pages: number; issue: number };",
+        "const book: Book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const magazine: Magazine = { title: \"月刊 野草\", pages: 92, issue: 27 };",
+        "console.log(shelfLabel(book));",
+        "console.log(shelfLabel(magazine));"
+      ],
+      "show": [3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "棚のラベルに使うのは題名だけです。",
+          "type": [0, 1, 2],
+          "part": {
+            "line": 1,
+            "text": "item.title"
+          }
+        },
+        {
+          "say": "引数の型には、文字列の title だけを書きます。",
+          "speech": "引数の型には、文字列のタイトルだけを書きます。",
+          "part": {
+            "line": 0,
+            "text": "title: string"
+          }
+        },
+        {
+          "say": "本も雑誌も文字列の title を持っています。",
+          "speech": "本も雑誌も文字列のタイトルを持っています。",
+          "focus": [3, 4]
+        },
+        {
+          "say": "型の名前が違う二つの値を、同じ関数に渡せます。",
+          "type": [7, 8],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            },
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "このように形で判定する仕組みを、構造的型付けと呼びます。",
+          "term": {
+            "text": "構造的型付け",
+            "ruby": "こうぞうてきかたづけ",
+            "note": "必要な形を持つかで判定"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accept-both-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "本と雑誌を受け取る引数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; author: string };",
+        "type Magazine = { title: string; pages: number; issue: number };",
+        "// 棚ラベルに使うのは題名だけ",
+        "type LabelInput = Book; // A",
+        "type LabelInput = { title: string }; // B",
+        "type LabelInput = { issue: number }; // C"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "本も雑誌も渡せる引数の型はどれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "accept-both-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "本と雑誌を受け取る引数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; author: string };",
+        "type Magazine = { title: string; pages: number; issue: number };",
+        "// 棚ラベルに使うのは題名だけ",
+        "type LabelInput = Book; // A",
+        "type LabelInput = { title: string }; // B",
+        "type LabelInput = { issue: number }; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、雑誌が持たない著者の欄まで求めます。",
+          "part": {
+            "line": 3,
+            "text": "Book"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、雑誌が持たない著者の欄まで求めます。"
+        },
+        {
+          "say": "B は、本と雑誌に共通する文字列の題名だけを求めます。",
+          "part": {
+            "line": 4,
+            "text": "title: string"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、本が持たない号数の欄を求めます。",
+          "part": {
+            "line": 5,
+            "text": "issue: number"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、本が持たない号数の欄を求めます。"
+        }
+      ]
+    },
+    {
+      "id": "seat-missing-title",
+      "kind": "code",
+      "role": "note",
+      "title": "閲覧席には題名がない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "type Seat = { seatNumber: number };",
+        "const seat: Seat = { seatNumber: 47 };",
+        "shelfLabel(seat);",
+        "// Property 'title' is missing in type 'Seat'",
+        "// but required in type '{ title: string; }'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "同じ関数に、閲覧席の情報を渡します。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "seat"
+          }
+        },
+        {
+          "say": "閲覧席が持っているのは、番号の欄です。",
+          "part": {
+            "line": 3,
+            "text": "seatNumber"
+          }
+        },
+        {
+          "say": "必要な title がないとエラーになります。",
+          "speech": "必要なタイトルがないとエラーになります。",
+          "type": [6, 7],
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-required-key-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "必要な題名の形",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "const book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const seat = { seatNumber: 47 };",
+        "shelfLabel(book.title); // A",
+        "shelfLabel(seat); // B",
+        "shelfLabel(book); // C"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "この引数の型に合う呼び出しはどれでしょうか。",
+          "type": [5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "check-required-key-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "必要な題名の形の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "構造的型付け(structural typing)は、型の名前ではなく、その「構造」に着目して型の区別や互換性を判定するアプローチです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "Property 'bark' is missing in type 'Person' but required in type 'Dog'."
+        }
+      ],
+      "code": [
+        "function shelfLabel(item: { title: string }): string {",
+        "  return `【${item.title}】`;",
+        "}",
+        "const book = { title: \"水辺の鳥\", pages: 264, author: \"相原\" };",
+        "const seat = { seatNumber: 47 };",
+        "shelfLabel(book.title); // A",
+        "shelfLabel(seat); // B",
+        "shelfLabel(book); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名の文字列だけを渡しています。",
+          "part": {
+            "line": 5,
+            "text": "book.title"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、閲覧席に必要な題名の欄がありません。",
+          "part": {
+            "line": 6,
+            "text": "seat"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、本に文字列の題名が入っているので渡せます。",
+          "part": {
+            "line": 7,
+            "text": "book"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、本に文字列の題名が入っているので渡せます。"
+        }
+      ]
+    }
+  ]
+}
