@@ -152,6 +152,125 @@
       ]
     },
     {
+      "id": "destructure-book-quiz",
+      "role": "quiz",
+      "title": "分割代入で二つの値を取る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { a, b } = obj;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const price = item.price; // プロパティアクセサー"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const title = book.title;",
+        "const pages = book.pages;",
+        "// B",
+        "const { title, pages } = book;",
+        "// C",
+        "const { title } = book;"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "分割代入で、題名とページ数の両方を取り出す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "destructure-book-answer",
+      "role": "answer",
+      "title": "分割代入で二つの値を取るの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { a, b } = obj;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const price = item.price; // プロパティアクセサー"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const title = book.title;",
+        "const pages = book.pages;",
+        "// B",
+        "const { title, pages } = book;",
+        "// C",
+        "const { title } = book;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、ドットで題名とページ数を一つずつ取り出しています。",
+          "speech": "エーは、ドットで題名とページ数を一つずつ取り出しています。",
+          "focus": [3, 4, 5],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、波かっこで二つの名前を指定し、一行で取り出しています。",
+          "speech": "ビーは、波かっこで二つの名前を指定し、一行で取り出しています。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名だけを取り出しているので、ページ数は取り出せません。",
+          "speech": "シーは、題名だけを取り出しているので、ページ数は取り出せません。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "missing-property",
       "kind": "code",
       "role": "note",
@@ -201,6 +320,115 @@
             "line": 4,
             "text": "does not exist"
           }
+        }
+      ]
+    },
+    {
+      "id": "destructuring-missing-key-quiz",
+      "role": "quiz",
+      "title": "本に無い名前を見分ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'width' does not exist on type 'object'."
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const { title, pages } = book;",
+        "// B",
+        "const { shelf } = book;",
+        "// C",
+        "const { author } = book;"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "本に無いプロパティを指定して、型のエラーになる行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "destructuring-missing-key-answer",
+      "role": "answer",
+      "title": "本に無い名前を見分けるの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'width' does not exist on type 'object'."
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const { title, pages } = book;",
+        "// B",
+        "const { shelf } = book;",
+        "// C",
+        "const { author } = book;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名とページ数は、どちらも本にあるプロパティです。",
+          "speech": "エーは、題名とページ数は、どちらも本にあるプロパティです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、棚の記号は、本の型にあるので取り出せます。",
+          "speech": "ビーは、棚の記号は、本の型にあるので取り出せます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、本の型に author がないので、エラーになります。",
+          "speech": "シーは、本の型にオーサーがないので、エラーになります。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }

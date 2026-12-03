@@ -65,6 +65,115 @@
       ]
     },
     {
+      "id": "mutate-loan-quiz",
+      "role": "quiz",
+      "title": "元の記録を書き換える行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "// A",
+        "const returnedOn = \"12月5日\";",
+        "// B",
+        "loan.returnedOn = \"12月5日\";",
+        "// C",
+        "const date = loan.returnedOn;"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "最初の貸出記録に、返した日を書き込む行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "mutate-loan-answer",
+      "role": "answer",
+      "title": "元の記録を書き換える行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "// A",
+        "const returnedOn = \"12月5日\";",
+        "// B",
+        "loan.returnedOn = \"12月5日\";",
+        "// C",
+        "const date = loan.returnedOn;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、日付を別の変数に入れるので、貸出記録は変わりません。",
+          "speech": "エーは、日付を別の変数に入れるので、貸出記録は変わりません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、記録のプロパティに代入するので、元の記録が変わります。",
+          "speech": "ビーは、記録のプロパティに代入するので、元の記録が変わります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、記録から日付を読んで、別の変数に入れるだけです。",
+          "speech": "シーは、記録から日付を読んで、別の変数に入れるだけです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "build-new",
       "kind": "code",
       "role": "syntax",
@@ -119,6 +228,117 @@
             "line": 2,
             "text": "returnedOn"
           }
+        }
+      ]
+    },
+    {
+      "id": "keep-original-loan-quiz",
+      "role": "quiz",
+      "title": "元を残して新しい記録を返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "function markReturned(loan: Loan, returnedOn: string): Loan {",
+        "",
+        "// A",
+        "  return loan;",
+        "// B",
+        "  loan.returnedOn = returnedOn;",
+        "  return loan;",
+        "// C",
+        "  return { title: loan.title, returnedOn: returnedOn };"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "元を残し、返した日を入れた記録を返す書き方はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "keep-original-loan-answer",
+      "role": "answer",
+      "title": "元を残して新しい記録を返すの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "function markReturned(loan: Loan, returnedOn: string): Loan {",
+        "",
+        "// A",
+        "  return loan;",
+        "// B",
+        "  loan.returnedOn = returnedOn;",
+        "  return loan;",
+        "// C",
+        "  return { title: loan.title, returnedOn: returnedOn };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、受け取った記録を返すだけなので、新しい日付は入りません。",
+          "speech": "エーは、受け取った記録を返すだけなので、新しい日付は入りません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、受け取った記録の日付を直接書き換えています。",
+          "speech": "ビーは、受け取った記録の日付を直接書き換えています。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名を写し、日付を入れた新しい記録を作っています。",
+          "speech": "シーは、題名を写し、日付を入れた新しい記録を作っています。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
         }
       ]
     },

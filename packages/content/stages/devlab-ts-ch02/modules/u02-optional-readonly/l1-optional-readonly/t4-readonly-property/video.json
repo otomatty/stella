@@ -66,6 +66,115 @@
       ]
     },
     {
+      "id": "protect-only-title-quiz",
+      "role": "quiz",
+      "title": "題名だけを読み取り専用に",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        }
+      ],
+      "code": [
+        "// 題名はあとから変更できない",
+        "// 返した日はあとから記録できる",
+        "",
+        "// A",
+        "type Loan = { title: string; readonly returnedOn?: string };",
+        "// B",
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "// C",
+        "type Loan = { title: string; returnedOn?: string };"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "題名だけを読み取り専用にする型はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "protect-only-title-answer",
+      "role": "answer",
+      "title": "題名だけを読み取り専用にの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        }
+      ],
+      "code": [
+        "// 題名はあとから変更できない",
+        "// 返した日はあとから記録できる",
+        "",
+        "// A",
+        "type Loan = { title: string; readonly returnedOn?: string };",
+        "// B",
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "// C",
+        "type Loan = { title: string; returnedOn?: string };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、返した日だけが読み取り専用になります。",
+          "speech": "エーは、返した日だけが読み取り専用になります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名にだけ readonly が付き、返した日は書き込めます。",
+          "speech": "ビーは、題名にだけリードオンリーが付き、返した日は書き込めます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、どちらにも指定がないので、題名もあとから変えられます。",
+          "speech": "シーは、どちらにも指定がないので、題名もあとから変えられます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "record-date",
       "kind": "code",
       "role": "apply",
@@ -167,6 +276,115 @@
             "line": 5,
             "text": "read-only property"
           }
+        }
+      ]
+    },
+    {
+      "id": "allowed-loan-assignment-quiz",
+      "role": "quiz",
+      "title": "代入できる項目を見分ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "Cannot assign to 'foo' because it is a read-only property."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "// A",
+        "loan.title = \"山の図鑑\";",
+        "// B",
+        "loan.title = loan.title;",
+        "// C",
+        "loan.returnedOn = \"12月5日\";"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "型のエラーを出さずに代入できる行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "allowed-loan-assignment-answer",
+      "role": "answer",
+      "title": "代入できる項目を見分けるの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "Cannot assign to 'foo' because it is a read-only property."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "// A",
+        "loan.title = \"山の図鑑\";",
+        "// B",
+        "loan.title = loan.title;",
+        "// C",
+        "loan.returnedOn = \"12月5日\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名は読み取り専用なので、別の題名を代入できません。",
+          "speech": "エーは、題名は読み取り専用なので、別の題名を代入できません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、同じ値を代入する場合も、読み取り専用の題名ではエラーです。",
+          "speech": "ビーは、同じ値を代入する場合も、読み取り専用の題名ではエラーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、返した日は読み取り専用ではないので、代入できます。",
+          "speech": "シーは、返した日は読み取り専用ではないので、代入できます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }

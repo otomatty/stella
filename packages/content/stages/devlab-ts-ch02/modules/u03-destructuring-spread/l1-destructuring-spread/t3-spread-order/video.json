@@ -117,6 +117,117 @@
       ]
     },
     {
+      "id": "merge-correction-quiz",
+      "role": "quiz",
+      "title": "本の記録に訂正を重ねる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const merged = { ...obj1, ...obj2 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const fix = { pages: 320, shelf: \"B-1\" };",
+        "",
+        "// A",
+        "const revised = { ...fix, ...book };",
+        "// B",
+        "const revised = { ...fix };",
+        "// C",
+        "const revised = { ...book, ...fix };"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 8,
+      "beats": [
+        {
+          "say": "題名を残し、ページ数と棚を訂正した記録はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "merge-correction-answer",
+      "role": "answer",
+      "title": "本の記録に訂正を重ねるの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const merged = { ...obj1, ...obj2 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const fix = { pages: 320, shelf: \"B-1\" };",
+        "",
+        "// A",
+        "const revised = { ...fix, ...book };",
+        "// B",
+        "const revised = { ...fix };",
+        "// C",
+        "const revised = { ...book, ...fix };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、元の本をあとで写すので、ページ数と棚が元に戻ります。",
+          "speech": "エーは、元の本をあとで写すので、ページ数と棚が元に戻ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、訂正の内容だけを写すので、題名が入りません。",
+          "speech": "ビーは、訂正の内容だけを写すので、題名が入りません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、元の題名を残し、あとから写す訂正の値が優先されます。",
+          "speech": "シーは、元の題名を残し、あとから写す訂正の値が優先されます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "original-last",
       "kind": "code",
       "role": "apply",

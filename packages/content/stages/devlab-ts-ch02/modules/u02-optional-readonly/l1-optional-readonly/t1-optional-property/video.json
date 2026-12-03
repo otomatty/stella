@@ -76,6 +76,121 @@
       ]
     },
     {
+      "id": "optional-date-key-quiz",
+      "role": "quiz",
+      "title": "返した日を省ける型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 題名は必須、返した日は省ける貸出記録",
+        "",
+        "// A",
+        "type Loan = { title?: string; returnedOn: string };",
+        "// B",
+        "type Loan = { title: string; returnedOn?: string };",
+        "// C",
+        "type Loan = { title: string; returnedOn: string | undefined };"
+      ],
+      "show": [0, 1],
+      "think": 8,
+      "beats": [
+        {
+          "say": "題名だけで貸出記録を作れる型はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "optional-date-key-answer",
+      "role": "answer",
+      "title": "返した日を省ける型の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 題名は必須、返した日は省ける貸出記録",
+        "",
+        "// A",
+        "type Loan = { title?: string; returnedOn: string };",
+        "// B",
+        "type Loan = { title: string; returnedOn?: string };",
+        "// C",
+        "type Loan = { title: string; returnedOn: string | undefined };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名に疑問符があり、返した日は必須です。",
+          "speech": "エーは、題名に疑問符があり、返した日は必須です。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、返した日だけに疑問符があり、そこを省けます。",
+          "speech": "ビーは、返した日だけに疑問符があり、そこを省けます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、値に undefined は使えますが、返した日の項目は必須です。",
+          "speech": "シーは、値にアンディファインドは使えますが、返した日の項目は必須です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "read-date",
       "kind": "code",
       "role": "apply",
@@ -199,6 +314,123 @@
           "say": "undefined の可能性があるので、string としては返せません。",
           "speech": "アンディファインドの可能性があるので、ストリングとしては返せません。",
           "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "read-date-type-quiz",
+      "role": "quiz",
+      "title": "日付を読んだときの型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// loan は関数が受け取った Loan 型の記録",
+        "",
+        "// A",
+        "const date: string = loan.returnedOn;",
+        "// B",
+        "const date: undefined = loan.returnedOn;",
+        "// C",
+        "const date: string | undefined = loan.returnedOn;"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "どの貸出記録から読んでも、日付の型に合う行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "read-date-type-answer",
+      "role": "answer",
+      "title": "日付を読んだときの型の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// loan は関数が受け取った Loan 型の記録",
+        "",
+        "// A",
+        "const date: string = loan.returnedOn;",
+        "// B",
+        "const date: undefined = loan.returnedOn;",
+        "// C",
+        "const date: string | undefined = loan.returnedOn;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列に限ると、日付が無い場合を扱えません。",
+          "speech": "エーは、文字列に限ると、日付が無い場合を扱えません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、undefined に限ると、日付の文字列が入る場合を扱えません。",
+          "speech": "ビーは、アンディファインドに限ると、日付の文字列が入る場合を扱えません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、文字列と undefined の両方を受け取れる型です。",
+          "speech": "シーは、文字列とアンディファインドの両方を受け取れる型です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }

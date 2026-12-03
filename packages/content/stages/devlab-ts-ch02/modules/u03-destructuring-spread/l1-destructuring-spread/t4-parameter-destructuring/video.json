@@ -106,6 +106,123 @@
       ]
     },
     {
+      "id": "destructure-in-parameter-quiz",
+      "role": "quiz",
+      "title": "引数の位置で値を取る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "function foo({ a, b }: { a: number; b: number }) {}"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "// 本を一つ受け取り、引数の位置で題名とページ数を取り出す",
+        "",
+        "// A",
+        "function formatBook(book: Book): string {",
+        "// B",
+        "function formatBook({ title, pages }: Book): string {",
+        "// C",
+        "function formatBook(title: string, pages: number): string {"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "本を一つ渡して、引数の位置で二つの値を取り出す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "destructure-in-parameter-answer",
+      "role": "answer",
+      "title": "引数の位置で値を取るの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "function foo({ a, b }: { a: number; b: number }) {}"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "// 本を一つ受け取り、引数の位置で題名とページ数を取り出す",
+        "",
+        "// A",
+        "function formatBook(book: Book): string {",
+        "// B",
+        "function formatBook({ title, pages }: Book): string {",
+        "// C",
+        "function formatBook(title: string, pages: number): string {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、本全体を引数に入れるので、値は関数の中で取り出します。",
+          "speech": "エーは、本全体を引数に入れるので、値は関数の中で取り出します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、波かっこが取り出す名前を示し、その後ろに本の型があります。",
+          "speech": "ビーは、波かっこが取り出す名前を示し、その後ろに本の型があります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名とページ数を、別々の引数として受け取る形です。",
+          "speech": "シーは、題名とページ数を、別々の引数として受け取る形です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "same-call",
       "kind": "code",
       "role": "apply",
@@ -167,6 +284,117 @@
           "say": "案内文は、関数を書き換える前と同じです。",
           "row": [0],
           "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "call-with-one-book-quiz",
+      "role": "quiz",
+      "title": "本を一つ渡す呼び出し",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "foo({ a: 1, b: 2, c: 3 });"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "// formatBook の引数は { title, pages }: Book",
+        "",
+        "// A",
+        "console.log(formatBook(book.title, book.pages));",
+        "// B",
+        "console.log(formatBook(book.title));",
+        "// C",
+        "console.log(formatBook(book));"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 8,
+      "beats": [
+        {
+          "say": "この関数に本を渡して、案内文を表示できる行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "call-with-one-book-answer",
+      "role": "answer",
+      "title": "本を一つ渡す呼び出しの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "foo({ a: 1, b: 2, c: 3 });"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "// formatBook の引数は { title, pages }: Book",
+        "",
+        "// A",
+        "console.log(formatBook(book.title, book.pages));",
+        "// B",
+        "console.log(formatBook(book.title));",
+        "// C",
+        "console.log(formatBook(book));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、値を二つに分けて渡していますが、この関数の引数は一つです。",
+          "speech": "エーは、値を二つに分けて渡していますが、この関数の引数は一つです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名の文字列だけでは、引数に必要な本の型に合いません。",
+          "speech": "ビーは、題名の文字列だけでは、引数に必要な本の型に合いません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、本を一つ渡し、受け取る側で題名とページ数を取り出します。",
+          "speech": "シーは、本を一つ渡し、受け取る側で題名とページ数を取り出します。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }

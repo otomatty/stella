@@ -64,6 +64,123 @@
       ]
     },
     {
+      "id": "check-date-present-quiz",
+      "role": "quiz",
+      "title": "日付があるときの条件",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// loan は関数が受け取った Loan 型の記録",
+        "",
+        "// A",
+        "if (loan.returnedOn === undefined) {",
+        "// B",
+        "if (loan.returnedOn !== undefined) {",
+        "// C",
+        "if (loan !== undefined) {"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "返した日があるときに成り立つ条件はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "check-date-present-answer",
+      "role": "answer",
+      "title": "日付があるときの条件の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// loan は関数が受け取った Loan 型の記録",
+        "",
+        "// A",
+        "if (loan.returnedOn === undefined) {",
+        "// B",
+        "if (loan.returnedOn !== undefined) {",
+        "// C",
+        "if (loan !== undefined) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、返した日が無いときに成り立つ条件です。",
+          "speech": "エーは、返した日が無いときに成り立つ条件です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、返した日が undefined と異なるときに成り立ちます。",
+          "speech": "ビーは、返した日がアンディファインドと異なるときに成り立ちます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、記録全体を調べているので、日付が無くても成り立ちます。",
+          "speech": "シーは、記録全体を調べているので、日付が無くても成り立ちます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "two-branches",
       "kind": "code",
       "role": "explain",
@@ -119,6 +236,125 @@
           "speech": "日付が無ければ、最後のリターンに進みます。",
           "type": [5],
           "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "date-inside-branch-quiz",
+      "role": "quiz",
+      "title": "条件の中の日付の型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptはifやforループなどの制御フローを分析することで、コードが実行されるタイミングでの型の可能性を判断しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// loan は関数が受け取った Loan 型の記録",
+        "if (loan.returnedOn !== undefined) {",
+        "",
+        "// A",
+        "  const date: undefined = loan.returnedOn;",
+        "// B",
+        "  const date: boolean = loan.returnedOn;",
+        "// C",
+        "  const date: string = loan.returnedOn;"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 8,
+      "beats": [
+        {
+          "say": "この条件の中で、日付の型に合う行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "date-inside-branch-answer",
+      "role": "answer",
+      "title": "条件の中の日付の型の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptはifやforループなどの制御フローを分析することで、コードが実行されるタイミングでの型の可能性を判断しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// loan は関数が受け取った Loan 型の記録",
+        "if (loan.returnedOn !== undefined) {",
+        "",
+        "// A",
+        "  const date: undefined = loan.returnedOn;",
+        "// B",
+        "  const date: boolean = loan.returnedOn;",
+        "// C",
+        "  const date: string = loan.returnedOn;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、条件の中では日付があるので、undefined 型には合いません。",
+          "speech": "エーは、条件の中では日付があるので、アンディファインド型には合いません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、条件の結果は真偽値ですが、取り出す値は日付です。",
+          "speech": "ビーは、条件の結果は真偽値ですが、取り出す値は日付です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、値がある場合に絞られているので、日付は文字列です。",
+          "speech": "シーは、値がある場合に絞られているので、日付は文字列です。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
         }
       ]
     },
