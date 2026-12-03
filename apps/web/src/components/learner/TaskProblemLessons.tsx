@@ -1,3 +1,4 @@
+import { ProblemStyleHistory, STYLE_STATUS_LABELS } from "./ProblemStyleHistory";
 import { Link } from "@tanstack/react-router";
 import type { TaskProblemItem, TaskSummary } from "@stella/shared/tasks/catalog";
 import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
@@ -95,17 +96,19 @@ function ProblemRow({
   const submitted = problem.state === "submitted";
   const open = problem.state === "open";
   const Icon = submitted ? Check : open ? Circle : Lock;
-  const status = {
-    submitted:
-      problem.resultSource === "legacy-pass"
-        ? LEGACY_PROBLEM_PASS_LABEL
-        : problem.manual
-          ? "引き継ぎ"
-          : "提出済み",
-    open: "解ける",
-    "locked-video": problem.afterTitle ? `「${problem.afterTitle}」のあと` : "動画のあと",
-    "locked-previous": "前の問題のあと",
-  }[problem.state];
+  const status = problem.styleStatus
+    ? STYLE_STATUS_LABELS[problem.styleStatus]
+    : {
+        submitted:
+          problem.resultSource === "legacy-pass"
+            ? LEGACY_PROBLEM_PASS_LABEL
+            : problem.manual
+              ? "引き継ぎ"
+              : "提出済み",
+        open: "解ける",
+        "locked-video": problem.afterTitle ? `「${problem.afterTitle}」のあと` : "動画のあと",
+        "locked-previous": "前の問題のあと",
+      }[problem.state];
   const classes = "flex min-h-11 items-start gap-2.5 px-3.5 py-2.5 text-sm sm:px-4";
   const content = (
     <>
@@ -149,6 +152,11 @@ function ProblemRow({
       ) : (
         <div className={classes}>{content}</div>
       )}
+      {!problem.stepLessonId && problem.hasStyle && isApiConfigured() ? (
+        <div className="px-4">
+          <ProblemStyleHistory taskId={taskId} problemId={problem.id} />
+        </div>
+      ) : null}
       {!problem.stepLessonId &&
       submitted &&
       problem.resultSource === "tests" &&

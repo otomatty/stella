@@ -1,3 +1,4 @@
+import { currentStyleReviews, styleHistory } from "../lib/problem-style-review.js";
 import { type Context, type Handler, Hono } from "hono";
 import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { loadProblemRevisionHashes, type ProblemHashCache } from "../lib/task-problem-hashes.js";
@@ -60,6 +61,23 @@ function problemResultFields(
     source,
     firstPassedAt: (saved?.firstPassedAt ?? legacyPassedAt)?.toISOString() ?? null,
   };
+}
+
+function styleResultFields(
+  id: string,
+  currentHash: string,
+  reviews: Awaited<ReturnType<typeof currentStyleReviews>> | undefined,
+  revisions: import("../lib/task-problem-hashes.js").ProblemRevisionHashes | undefined,
+) {
+  const review = reviews?.get(id);
+  if (!review?.styleStatus) return {};
+  const current = revisions?.get(currentHash)?.hashes[id];
+  if (
+    review.hash !== currentHash &&
+    (!current || current !== revisions?.get(review.hash)?.hashes[id])
+  )
+    return {};
+  return { styleStatus: review.styleStatus, styleFeedback: review.styleFeedback };
 }
 
 async function ownProblemFiles(
@@ -184,6 +202,20 @@ async function stageTaskList(
           legacyPassedAt,
         } = problemTask;
         const savedById = new Map(saved.map((row) => [row.problemId, row]));
+        const styleFields = (id: string) => {
+          const row = savedById.get(id);
+          const current = locks?.hashes.get(task.id)?.get(contentHash)?.hashes[id];
+          const same =
+            row?.contentHash === contentHash ||
+            (current &&
+              current === locks?.hashes.get(task.id)?.get(row?.contentHash ?? "")?.hashes[id]);
+          return {
+            ...(problems.some((problem) => problem.id === id && problem.style)
+              ? { hasStyle: true as const }
+              : {}),
+            ...(same && row?.styleStatus ? { styleStatus: row.styleStatus } : {}),
+          };
+        };
         const completionFields = (id: string) => {
           const row = savedById.get(id);
           const { source: resultSource, firstPassedAt } = problemResultFields(
@@ -209,6 +241,7 @@ async function stageTaskList(
                 state: step.state,
                 refs: problemRefs(step.id),
                 ...completionFields(step.id),
+                ...styleFields(step.id),
                 ...(locked
                   ? { afterLessonId: step.afterLessonId, afterTitle: step.afterTitle }
                   : {}),
@@ -245,6 +278,7 @@ async function stageTaskList(
               title: problem.title,
               label: problemStepLabel(problem.title, index),
               ...completion,
+              ...styleFields(problem.id),
               ...statement,
               ...(source && completion.resultSource !== "legacy-pass" ? { source } : {}),
               state,
@@ -321,6 +355,7 @@ async function ungatedProblemResults(
       problemId: taskProblemResults.problemId,
       contentHash: taskProblemResults.contentHash,
       firstPassedAt: taskProblemResults.firstPassedAt,
+      styleStatus: taskProblemResults.styleStatus,
       source: taskProblemResults.source,
       path: taskProblemResults.path,
       code: taskProblemResults.code,
@@ -374,6 +409,9 @@ async function ungatedProblemResults(
   }
   const refsByTask = await loadTaskRefs(db, caller, { taskId: row.id });
   const refsByProblem = refsByTask.get(row.id);
+  const reviews = problems.some(({ style }) => style)
+    ? await currentStyleReviews(db, caller.id, row.id)
+    : undefined;
   return c.json({
     refs: refsByProblem?.get("") ?? [],
     ...(await ownProblemFiles(c, db, caller.id, row.id, byId)),
@@ -382,6 +420,7 @@ async function ungatedProblemResults(
       title,
       refs: (refsByProblem?.get(id) ?? []).filter((ref) => !ref.auto),
       ...problemResultFields(byId.get(id), progress?.legacyPassedAt),
+      ...styleResultFields(id, row.contentHash, reviews, revisions),
     })),
     passedProblems,
     totalProblems: problems.length,
@@ -481,6 +520,9 @@ async function problemResults(
       : problems.map(({ id, title }) => ({ id, title }));
     const refsByTask = await loadTaskRefs(db, caller, { taskId: row.id });
     const refsByProblem = refsByTask.get(row.id);
+    const reviews = problems.some(({ style }) => style)
+      ? await currentStyleReviews(db, caller.id, row.id)
+      : undefined;
     return c.json({
       ...(steps ? { gated: true } : {}),
       refs: refsByProblem?.get("") ?? [],
@@ -491,6 +533,7 @@ async function problemResults(
           ...problem,
           refs: steps ? refs : refs.filter((ref) => !ref.auto),
           ...problemResultFields(byId.get(problem.id), legacyPassedAt),
+          ...styleResultFields(problem.id, row.contentHash, reviews, locks.hashes.get(row.id)),
         };
       }),
       passedProblems,
@@ -501,6 +544,26 @@ async function problemResults(
     return errorResponse(c, err);
   }
 }
+tasksRoute.get("/api/tasks/problem-style-history", async (c) => {
+  try {
+    const { caller, db } = await getCaller(c);
+    const taskId = c.req.query("taskId") ?? "";
+    const problemId = c.req.query("problemId") ?? "";
+    const [task] = await db
+      .select({ id: tasks.id, stageId: sections.stageId, variantOf: tasks.variantOf })
+      .from(tasks)
+      .innerJoin(sections, eq(sections.id, tasks.sectionId))
+      .where(and(eq(tasks.id, taskId), eq(tasks.active, true)))
+      .limit(1);
+    if (!task || !(await canAccessTask(db, caller, task)))
+      throw new ApiError("課題が見つかりません", 404);
+    c.header("Cache-Control", "no-store");
+    return c.json({ rows: await styleHistory(db, caller.id, taskId, problemId) });
+  } catch (error) {
+    return errorResponse(c, error);
+  }
+});
+
 tasksRoute.get("/api/tasks/problem-results", (c) => problemResults(c, true));
 
 function requireTaskExtensionVersion(c: Context<{ Bindings: Env }>, required: string | null) {

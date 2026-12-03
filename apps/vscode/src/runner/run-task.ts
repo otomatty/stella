@@ -1,3 +1,4 @@
+import { lintStyle, matchStyle } from "./style.js";
 /**
  * 課題フォルダーを見つけ、runner の手順を順に実行して結果をまとめる。
  *
@@ -573,14 +574,47 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
       // 表示の例外で課題の確認を止めない。
     }
   };
-  const plan = buildPlan(manifest);
+  const style = manifest.problems.find(({ id }) => id === options.problem)?.style;
+  let styleResults: RunResult["style"];
+  const plan = [...buildPlan(manifest)];
+  if (style) {
+    plan.push({
+      id: "style",
+      label: "書き方の照合",
+      async run(context) {
+        const sources = await Promise.all(
+          context.submitFiles.map(async (file) => ({
+            file,
+            text: (await readFileInRoot(root, file, LIMITS.fileBytes)).toString("utf8"),
+          })),
+        );
+        styleResults = matchStyle(style, sources, await lintStyle(context, style, sources));
+        const unmatched = styleResults.filter(({ matched }) => !matched);
+        return {
+          status: "passed",
+          summary: `${style.length} 件中 ${style.length - unmatched.length} 件が条件に一致`,
+          lint: unmatched.flatMap(({ condition, locations }) =>
+            (locations.length
+              ? locations
+              : sources.slice(0, 1).map(({ file }) => ({ file, line: 1, column: 1 }))
+            ).map((location) => ({
+              ...location,
+              ruleId: style[condition].target,
+              message: `条件に合っていません: ${style[condition].description ?? style[condition].target}`,
+              severity: "warning" as const,
+            })),
+          ),
+        };
+      },
+    });
+  }
   const hasFilesStep = manifest.submit.files.length > 0 || manifest.protected.length > 0;
   const plannedSteps = plan.map(({ id, label }) => ({ id, label }));
   if (hasFilesStep) plannedSteps.push({ ...FILES_STEP });
   report({ type: "plan", steps: plannedSteps });
 
   const before =
-    (selected.problem?.folder || selected.checkPath) && hasFilesStep
+    (selected.problem?.folder || selected.checkPath || style) && hasFilesStep
       ? await collectFiles(root, manifest, selected.problem)
       : undefined;
   if (before) ctx.submitFiles = before.files.map(({ path }) => path);
@@ -651,6 +685,7 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     files,
     protected: protectedFiles,
     manifestSha256: options.manifestSha256,
+    ...(styleResults ? { style: styleResults } : {}),
     ...(ctx.outputs.ci ? { ci: ctx.outputs.ci } : {}),
     ...(options.problem ? { problemId: options.problem } : {}),
     ...(imported.length > 0 ? { importedFiles: imported } : {}),

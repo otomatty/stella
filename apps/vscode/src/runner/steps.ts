@@ -250,6 +250,11 @@ export function requiredPackages(manifest: TaskManifest): string[] {
     packages.push(modern ? "oxlint-tsgolint" : "typescript-eslint");
   }
   if (manifest.checks.lint) packages.push(modern ? "oxlint" : "eslint");
+  if (
+    !packages.includes("oxlint") &&
+    manifest.problems.some(({ style }) => style?.some(({ kind }) => kind === "lint"))
+  )
+    packages.push("oxlint");
   if (manifest.checks.format && !modern) packages.push("prettier");
   return packages;
 }

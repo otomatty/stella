@@ -363,6 +363,7 @@ export async function listAiPassed(
 ): Promise<{ rows: AiPassedRow[]; truncated: boolean }> {
   const conditions: (SQL | undefined)[] = [
     learnerOrUnknown(submissions.studentId),
+    sql`${submissions.submissionMode} is not 'style-review'`,
     eq(submissions.aiReviewStatus, "confirmed"),
     sql`coalesce(${aiReviews.proposedVerdict}, 'pass') = ${filters.verdict ?? "pass"}`,
     filters.stageId ? eq(stages.id, filters.stageId) : undefined,
@@ -486,6 +487,7 @@ export async function loadPendingHumanReviewsByUser(db: Db, userIds: readonly st
       and(
         sql`${submissions.studentId} in (select value from json_each(${JSON.stringify(userIds)}))`,
         learnerOrUnknown(submissions.studentId),
+        sql`${submissions.submissionMode} is not 'style-review'`,
         eq(submissions.status, "pending"),
         isNull(submissions.verdict),
         or(
@@ -523,6 +525,7 @@ export async function reviewMetrics(
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        sql`${submissions.submissionMode} is not 'style-review'`,
         eq(aiReviews.outcome, "confirmed"),
         eq(aiReviews.disposition, "applied"),
         sql`coalesce(${aiReviews.proposedVerdict}, 'pass') = 'pass'`,
@@ -561,6 +564,7 @@ export async function reviewMetrics(
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        sql`${submissions.submissionMode} is not 'style-review'`,
         eq(submissions.aiReviewStatus, "escalated"),
         eq(submissions.reviewSource, "human"),
         gte(submissions.reviewedAt, since),
@@ -628,6 +632,7 @@ export async function reviewMetrics(
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        sql`${submissions.submissionMode} is not 'style-review'`,
         inArray(submissions.aiReviewStatus, ["confirmed", "escalated"]),
         gte(submissions.submittedAt, since),
       ),
@@ -741,6 +746,7 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        sql`${submissions.submissionMode} is not 'style-review'`,
         eq(submissions.taskId, taskId),
         sql`${submissions.attempt} = (select max(m.attempt) from submissions m where m.student_id = "submissions"."student_id" and m.task_id = "submissions"."task_id")`,
       ),

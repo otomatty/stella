@@ -30,6 +30,27 @@ const files = {
 };
 
 describe("問題の指紋", () => {
+  it("書き方は条件を追加した問題の版 3 の指紋に入る", async () => {
+    const dependencies = { ...files, "src/q2.ts": btoa('import "./q1";') };
+    const before = await problemFingerprints(definition, dependencies);
+    const [first, second] = definition.problems;
+    const after = await problemFingerprints(
+      {
+        ...definition,
+        problems: [
+          {
+            ...first,
+            style: [{ kind: "lint", target: "prefer-const", description: "const を使います" }],
+          },
+          second,
+        ],
+      },
+      dependencies,
+    );
+    expect(after.q1).not.toBe(before.q1);
+    expect(after.q2).toBe(before.q2);
+  });
+
   it("確認だけの問題の定義と問題文の変更は、その問題の指紋だけを変える", async () => {
     const first = { id: "q1", title: "問1", check: true as const, statement: "Git を入れる。" };
     const second = { id: "q2", title: "問2", check: true as const };

@@ -247,6 +247,16 @@ export async function solutionPasses(
     throw new Error(
       `${task.definition.id}: ${label}に解答例を重ねても手元の検査に通りません\n${stepsOf(result)}`,
     );
+  for (const { id, style } of task.bundle.manifest.problems) {
+    if (!style) continue;
+    const checked = await runFiles(task, files, options, {}, id);
+    const mismatches = checked.style?.filter(({ matched }) => !matched);
+    if (checked.outcome !== "passed" || !mismatches || mismatches.length) {
+      throw new Error(
+        `${task.definition.id}: ${label}の解答例が ${id} の書き方の条件を満たしません\n${stepsOf(checked)}\n${mismatches?.map(({ condition }) => style[condition].target).join(", ") ?? ""}`,
+      );
+    }
+  }
 }
 
 /**

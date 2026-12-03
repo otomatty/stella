@@ -115,6 +115,7 @@ const toolFingerprint = createHash("sha256")
       { root: BUN_RESOURCES_DIR, base: repoRoot },
       { root: join(repoRoot, "packages/content/templates/runners"), base: repoRoot },
       { root: join(repoRoot, "packages/shared/src/tasks"), base: repoRoot },
+      { root: join(repoRoot, "packages/shared/src/grading/style-syntax.ts"), base: repoRoot },
       { root: join(repoRoot, "packages/content/scripts/lib/task-run-check.ts"), base: repoRoot },
       { root: join(repoRoot, "packages/content/scripts/lib/task-check-pool.ts"), base: repoRoot },
     ]),

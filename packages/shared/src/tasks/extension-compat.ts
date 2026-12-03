@@ -31,7 +31,9 @@ export function requiredExtensionVersion(manifest: TaskManifest): string {
   if (
     manifest.runner === "e2e" ||
     manifest.runner === "next-app" ||
-    manifest.problems.some((problem) => problem.check || problem.statement !== undefined)
+    manifest.problems.some(
+      (problem) => problem.check || problem.statement !== undefined || problem.style !== undefined,
+    )
   )
     versions.push("0.19.0");
   for (const version of versions) {

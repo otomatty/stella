@@ -12,7 +12,11 @@
   "problems": [
     {
       "id": "q01-heading",
-      "title": "見出しを変えて保存・表示する"
+      "title": "見出しを変えて保存・表示する",
+      "style": [
+        { "kind": "use", "target": "main", "description": "見出しを main 要素で囲みます" },
+        { "kind": "avoid", "target": "font", "description": "font 要素は使いません" }
+      ]
     }
   ],
   "protected": [

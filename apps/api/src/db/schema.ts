@@ -595,6 +595,9 @@ export const taskProblemResults = sqliteTable(
     code: text("code").notNull(),
     files: safeJson<{ path: string; content: string }[]>("files"),
     problemDependencies: safeJson<string[]>("problem_dependencies"),
+    styleStatus: text("style_status", { enum: ["pending", "fix", "accept", "unavailable"] }),
+    styleAttemptId: text("style_attempt_id"),
+    styleReviewId: text("style_review_id"),
     sha256: text("sha256").notNull(),
     source: text("source", { enum: ["tests", "manual"] })
       .notNull()
@@ -1580,6 +1583,7 @@ export const notifications = sqliteTable("notifications", {
     enum: [
       "announcement",
       "review_completed",
+      "problem_style_review",
       "assignment_due",
       // つまずきの検知 (#38)。担当講師宛て。
       "learner_stumble",
@@ -1712,6 +1716,37 @@ export const submissionFiles = sqliteTable(
   },
   (t) => ({ pk: primaryKey({ columns: [t.submissionId, t.path] }) }),
 );
+export const taskProblemStyleAttempts = sqliteTable(
+  "task_problem_style_attempts",
+  {
+    id: text("id")
+      .primaryKey()
+      .references(() => submissions.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    taskId: text("task_id")
+      .notNull()
+      .references(() => tasks.id, { onDelete: "cascade" }),
+    problemId: text("problem_id").notNull(),
+    contentHash: text("content_hash").notNull(),
+    conditions: json<import("@stella/shared/tasks/problems").StyleCondition[]>("conditions", []),
+    findings: json<import("@stella/shared/tasks/problems").StyleFinding[]>("findings", []),
+    status: text("status", { enum: ["pending", "fix", "accept", "unavailable", "superseded"] }),
+    reviewId: text("review_id"),
+    overrideReason: text("override_reason"),
+    overrideBy: text("override_by"),
+    submittedAt: ts("submitted_at").notNull(),
+  },
+  (t) => ({
+    problemIndex: index("problem_style_attempts_problem_idx").on(
+      t.userId,
+      t.taskId,
+      t.problemId,
+      t.submittedAt,
+    ),
+  }),
+);
 export const submissionReviews = sqliteTable(
   "submission_reviews",
   {
@@ -1817,6 +1852,8 @@ export const aiReviews = sqliteTable(
         "error",
       ],
     }),
+    styleFeedback:
+      safeJson<import("@stella/shared/tasks/problems").StyleReviewFeedback>("style_feedback"),
     model: text("model"),
     promptVersion: text("prompt_version").notNull(),
     thresholdVersion: text("threshold_version").notNull(),

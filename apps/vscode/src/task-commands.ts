@@ -852,7 +852,7 @@ function reflectAcceptedProblem(
           id: state.id,
           title: state.title,
           source: state.source,
-          status: "submitted" as const,
+          status: response.styleStatus ? ("pending-style" as const) : ("submitted" as const),
           ...(state.onDisk ? { onDisk: true as const } : {}),
         }
       : state,
@@ -956,9 +956,11 @@ async function submitProblemTask(
         const webUrl = submissionWebUrl(manifest.id, problemId);
         void vscode.window
           .showInformationMessage(
-            response.taskPassed
-              ? "課題に合格しました"
-              : `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
+            response.styleStatus
+              ? "提出しました。AI が書き方を確認中です"
+              : response.taskPassed
+                ? "課題に合格しました"
+                : `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
             OPEN_SUBMISSION_WEB,
           )
           .then(async (choice) => {
@@ -1002,7 +1004,12 @@ async function submitProblemTask(
         return;
       }
       const marked = previous.states.map((state) =>
-        state.id === problemId ? { ...state, status: "submitted" as const } : state,
+        state.id === problemId
+          ? {
+              ...state,
+              status: response.styleStatus ? ("pending-style" as const) : ("submitted" as const),
+            }
+          : state,
       );
       const snapshot: TaskProblems = {
         ...previous,
@@ -1021,7 +1028,9 @@ async function submitProblemTask(
         void vscode.window.showInformationMessage("課題に合格しました");
       } else {
         void vscode.window.showInformationMessage(
-          `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
+          response.styleStatus
+            ? "提出しました。AI が書き方を確認中です"
+            : `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
         );
         await openNextProblemAfterSubmission(
           root,
@@ -1096,12 +1105,16 @@ async function renderTaskReadme(
     (await loadTaskProblems(root, manifest, { trainingRoot: trainingRootOf(root) }));
   const activePath = requestedProblemPath(root, undefined);
   const activeProblem = activePath ? problemForPath(manifest, activePath) : undefined;
-  const selected = activeProblem?.folder
-    ? problems?.states.find(
-        ({ id, status, lockReason }) =>
-          id === activeProblem.id && status !== "submitted" && !lockReason,
-      )
-    : undefined;
+  const selected =
+    activeProblem && (activeProblem.folder || activeProblem.style)
+      ? problems?.states.find(
+          ({ id, status, lockReason }) =>
+            id === activeProblem.id &&
+            status !== "submitted" &&
+            status !== "pending-style" &&
+            !lockReason,
+        )
+      : undefined;
   const current = selected || (problems && problemToWorkOn(problems.states));
   const problemRun =
     current &&
@@ -1316,7 +1329,8 @@ export function registerTaskCommands(context: vscode.ExtensionContext): void {
             loaded.ok &&
             taskReadmeRoot() === root &&
             vscode.window.activeTextEditor?.document.uri === uri &&
-            problemForPath(loaded.manifest, rel)?.folder
+            (problemForPath(loaded.manifest, rel)?.folder ||
+              problemForPath(loaded.manifest, rel)?.style)
           )
             return renderTaskReadme(root, { reveal: false });
         })
@@ -1333,7 +1347,12 @@ export function registerTaskCommands(context: vscode.ExtensionContext): void {
       if (focused && root) {
         void loadTask(root)
           .then((loaded) => {
-            if (loaded.ok && loaded.manifest.problemSteps && taskReadmeRoot() === root)
+            if (
+              loaded.ok &&
+              (loaded.manifest.problemSteps ||
+                loaded.manifest.problems.some(({ style }) => style)) &&
+              taskReadmeRoot() === root
+            )
               return renderTaskReadme(root, { reveal: false });
           })
           .catch(() => undefined);

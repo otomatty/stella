@@ -321,7 +321,7 @@ export async function readGroupProgress(
             from task_problem_results r join (${page}) p on p.id=r.user_id
             join tasks t on t.id=r.task_id join sections u on u.id=t.section_id join (${scope}) s on s.id=u.stage_id
             left join task_progress tp on tp.user_id=r.user_id and tp.task_id=r.task_id
-            where t.active=1 and t.variant_of is null`
+            where t.active=1 and t.variant_of is null and coalesce(r.style_status, '') not in ('pending', 'fix')`
           : sql`select h.user_id,h.task_id,h.problemId,h.contentHash,h.source,h.firstPassedAt,h.sequence,
               h.dependenciesJson,null currentDependenciesJson,r.rowid resultRowId,
               r.updated_at resultUpdatedAt,r.sha256 resultSha256,
@@ -514,7 +514,8 @@ export async function readIntegrationEvents(db: Db, groupId: string, after?: str
       ${problemResultMetadata(sql`select ${liveProblemCandidate}
         from targets k join task_problem_results r on r.user_id=k.user_id and r.task_id=k.task_id
         join tasks t on t.id=r.task_id
-        left join task_progress tp on tp.user_id=r.user_id and tp.task_id=r.task_id`)}
+        left join task_progress tp on tp.user_id=r.user_id and tp.task_id=r.task_id
+        where coalesce(r.style_status, '') not in ('pending', 'fix')`)}
     )
     select 1 event_row,page.*,t.definition,t.content_hash,tp.status,
       null problemId,null contentHash,null firstPassedAt,null dependenciesJson,null currentDependenciesJson,

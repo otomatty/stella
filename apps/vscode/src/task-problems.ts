@@ -1,3 +1,4 @@
+import type { StyleReviewFeedback, StyleReviewStatus } from "@stella/shared/tasks/problems";
 /**
  * 問題つきの課題の一覧・状態・提出の本文。
  *
@@ -46,12 +47,19 @@ import {
 import { readDistribution, SUBMIT_AGAIN } from "./task-submission.js";
 
 /** 未提出、手元の確認が合格、サーバーに提出済み。 */
-export type ProblemWorkStatus = "not-submitted" | "local-passed" | "submitted";
+export type ProblemWorkStatus =
+  | "not-submitted"
+  | "local-passed"
+  | "submitted"
+  | "pending-style"
+  | "fix-style";
 
 export const PROBLEM_STATUS_LABELS: Readonly<Record<ProblemWorkStatus, string>> = {
   "not-submitted": "未提出",
   "local-passed": "未提出",
   submitted: "提出済み",
+  "pending-style": "AI が確認中",
+  "fix-style": "書き方を直す",
 };
 
 export interface ProblemState {
@@ -72,6 +80,8 @@ export interface ServerProblem {
   id: string;
   title: string;
   status: "passed" | "not-submitted";
+  styleStatus?: StyleReviewStatus;
+  styleFeedback?: StyleReviewFeedback | null;
   firstPassedAt: string | null;
   source?: ProblemResultSource | null;
   state?: ProblemStepState;
@@ -91,6 +101,7 @@ export interface ProblemResults {
 }
 
 export interface ProblemSubmitResponse {
+  styleStatus?: "pending";
   problemId: string;
   passedProblems: number;
   totalProblems: number;
@@ -143,11 +154,11 @@ export function problemForTestPath(manifest: TaskManifest, rel: string): TaskPro
 
 /** 提出済みでない最初の問題。全部提出済みなら undefined。 */
 export function nextUnsubmittedProblem(states: readonly ProblemState[]): ProblemState | undefined {
-  return states.find((state) => state.status !== "submitted");
+  return states.find((state) => state.status !== "submitted" && state.status !== "pending-style");
 }
 
 export function problemToWorkOn(states: readonly ProblemState[]): ProblemState | undefined {
-  return states.find((state) => state.status !== "submitted" && !state.lockReason);
+  return nextUnsubmittedProblem(states.filter((state) => !state.lockReason));
 }
 
 export function problemTaskProgress(manifest: TaskManifest, problems: TaskProblems) {
@@ -171,6 +182,23 @@ export function problemTaskProgress(manifest: TaskManifest, problems: TaskProble
     problemProgress: problems.progress,
     problemSteps: manifest.problemSteps,
     problemTaskCode: manifest.id.split("/").at(-1),
+    hasStyle: manifest.problems.some(({ style }) => style !== undefined),
+    styleProblems: problems.states.flatMap(({ id, title, status, source, folder }) =>
+      status === "pending-style" || status === "fix-style"
+        ? [
+            {
+              id,
+              source,
+              folder,
+              status,
+              label: problemStepLabel(
+                title,
+                manifest.problems.findIndex((p) => p.id === id),
+              ),
+            },
+          ]
+        : [],
+    ),
     ...(folders.length ? { folderProblems: folders } : {}),
     currentProblem: next && {
       id: next.id,
@@ -326,12 +354,18 @@ export async function loadProblemStates(
       : [];
     const source = folderFiles[0] ?? paths?.source;
     const onDisk = source && (await isFileInRoot(root, source));
+    const styleStatus = remote.get(problem.id)?.styleStatus;
     states.push({
       id: problem.id,
       title: problem.title,
       ...(source ? { source } : {}),
       ...(paths?.folder ? { folder: paths.source } : {}),
-      status: problemWorkStatus(passed.has(problem.id), local?.outcome),
+      status:
+        styleStatus === "pending"
+          ? "pending-style"
+          : styleStatus === "fix"
+            ? "fix-style"
+            : problemWorkStatus(passed.has(problem.id), local?.outcome),
       ...(lockReason ? { lockReason } : {}),
       ...(onDisk ? { onDisk } : {}),
       ...(local?.outcome === "failed" || local?.outcome === "error" ? { failed: true } : {}),

@@ -44,6 +44,36 @@ const FIRST_PAGE_FAILURE =
   "<h1> の文字が「今日の学習予定」になっていません (いまは「Web学習を始めました」)";
 
 describe("samples", () => {
+  it("見本の雛形・解答・書き方が違う解答を照合し、テストが通れば提出できる", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-sample-style-"));
+    try {
+      await cp(sample("first-page"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      const run = () => runTask({ ...loaded, problem: FIRST_PAGE_PROBLEM });
+      const source = path.join(root, FIRST_PAGE_SOURCE);
+      const starter = await readFile(source, "utf8");
+      const starterResult = await run();
+      expect(starterResult.outcome).toBe("failed");
+      expect(starterResult.style?.map(({ matched }) => matched)).toEqual([false, true]);
+      const answer = starter.replace(
+        "<h1>Web学習を始めました</h1>",
+        "<main><h1>今日の学習予定</h1></main>",
+      );
+      await writeFile(source, answer);
+      const solved = await run();
+      expect(solved.outcome).toBe("passed");
+      expect(solved.style?.map(({ matched }) => matched)).toEqual([true, true]);
+      await writeFile(source, answer.replaceAll("main", "font"));
+      const different = await run();
+      expect(canSubmit(different)).toBe(true);
+      expect(different.style?.map(({ matched }) => matched)).toEqual([false, false]);
+      expect(different.steps.find(({ id }) => id === "style")?.lint).toHaveLength(2);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("HTML のフォルダー問題は名前変更とファイル作成をまとめて確認する", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "stella-html-folder-"));
     try {

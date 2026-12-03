@@ -1,3 +1,4 @@
+import { styleChecksHtml } from "./task-guide.js";
 /**
  * 「課題を確認する」の結果パネル。スクリプトは動かさず、HTML だけを描く。
  * 先頭に確認の要約と提出のボタンを置き、直すところのある手順を先に出す。
@@ -246,7 +247,11 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
   for (const step of result.steps) {
     const tests = countTests(step.tests);
     steps.push({ label: shortStepLabel(step.label), status: step.status, tests });
-    if (step.status === "failed" || step.status === "error") {
+    if (
+      step.status === "failed" ||
+      step.status === "error" ||
+      (step.id === "style" && step.lint?.length)
+    ) {
       repairs.push(renderStep(step, tests));
     } else {
       passedSteps.push(renderPassedStep(step));
@@ -283,6 +288,7 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
     referencesHtml(manifest.references),
     `<div class="summary ${outcome}"><span class="summary-mark" aria-hidden="true">${STEP_MARKS[outcome === "cancelled" ? "skipped" : outcome]}</span><div class="summary-text"><p class="summary-title">${RUN_OUTCOME_LABELS[outcome]}</p>${summaryLine ? `<p class="summary-sub">${summaryLine}</p>` : ""}</div>${action}</div>`,
     stepChips(steps),
+    styleChecksHtml(manifest, result),
     ...repairs,
     passedSteps.length ? `<ul class="passed-steps">${passedSteps.join("\n")}</ul>` : "",
     ciClaimHtml(result.ci, undefined),

@@ -1,3 +1,5 @@
+import * as reviewCompletion from "../lib/ai-review-completion.js";
+import { processProblemStyleReviews } from "../lib/problem-style-review.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import {
@@ -290,6 +292,107 @@ describe("問題の提出", () => {
       taskPassed: boolean;
     }>(response);
   }
+
+  it.each(["accept", "fix", "unavailable", "matched"] as const)(
+    "書き方の提出を問題単位で扱い、合格と管理者の変更を反映する (%s)",
+    async (decision) => {
+      const [first, second] = PROBLEMS;
+      const problems = [{ ...first, style: [{ kind: "use" as const, target: "const" }] }, second];
+      await useOriginalProblems(problems);
+      const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = [{ condition: 0, matched: decision === "matched", locations: [] }];
+      const response = await post(input);
+      expect(response.status, await response.clone().text()).toBe(201);
+      const result = await json<{ styleAttemptId?: string; passedProblems: number }>(response);
+      expect(result.passedProblems).toBe(decision === "matched" ? 1 : 0);
+      const next = await post(await problemInput(CURRENT, problems, second.id));
+      expect(next.status).toBe(201);
+      expect(await next.json()).toMatchObject({ taskPassed: decision === "matched" });
+      if (decision === "matched") {
+        expect(await db.select().from(aiReviewJobs)).toEqual([]);
+        return;
+      }
+      const id = result.styleAttemptId as string;
+      expect(id).toBeTruthy();
+      expect(await (await problemResults()).json()).toMatchObject({
+        passedProblems: 1,
+        problems: [{ styleStatus: "pending", firstPassedAt: null }, { status: "passed" }],
+      });
+      const provider = vi.spyOn(reviewCompletion, "callAiReview");
+      if (decision !== "unavailable") {
+        provider.mockImplementation(async (_env, prompt, _schema, parse) => {
+          expect(prompt.messages[0].content[0].text).toContain("export let value = 1;");
+          const output = parse(
+            JSON.stringify({
+              decision,
+              reason: "書き方の確認結果",
+              examples:
+                decision === "fix"
+                  ? [{ condition: 0, before: "let value = 1", after: "const value = 1" }]
+                  : [],
+            }),
+          );
+          if (!output) throw new Error("判定の形式が違います");
+          return { ok: true, output, model: "fixture", provider: "anthropic", usage: {} };
+        });
+      }
+      try {
+        if (decision === "unavailable") {
+          for (let i = 0; i < 2; i++) {
+            expect(await processProblemStyleReviews(db, env, id)).toEqual(["retry"]);
+            await db
+              .update(aiReviewJobs)
+              .set({ nextAttemptAt: new Date(0) })
+              .where(eq(aiReviewJobs.submissionId, id));
+          }
+        }
+        expect(await processProblemStyleReviews(db, env, id)).toEqual(["applied"]);
+        expect(await (await problemResults()).json()).toMatchObject({
+          taskPassed: decision !== "fix",
+          passedProblems: decision === "fix" ? 1 : 2,
+          problems: [{ styleStatus: decision }, { status: "passed" }],
+        });
+        const history = await request(
+          app(),
+          env,
+          `/api/tasks/problem-style-history?taskId=${TASK_ID}&problemId=${first.id}`,
+          { token },
+        );
+        expect(await history.json()).toMatchObject({
+          rows: [{ status: decision, findings: [{ matched: false }] }],
+        });
+        if (decision !== "unavailable") {
+          const override = await request(
+            app(),
+            env,
+            `/api/submissions/problem-style-reviews/${id}`,
+            {
+              token: instructorToken,
+              method: "PATCH",
+              body: JSON.stringify({
+                decision: decision === "fix" ? "accept" : "fix",
+                reason: "管理者が確認しました",
+              }),
+            },
+          );
+          expect(override.status, await override.clone().text()).toBe(200);
+          expect(await (await problemResults()).json()).toMatchObject({
+            taskPassed: decision === "fix",
+            passedProblems: decision === "fix" ? 2 : 1,
+          });
+        }
+      } finally {
+        provider.mockRestore();
+      }
+    },
+  );
 
   it("確認だけの CI 問題は GitHub で照合が通ったときだけ空の提出を保存する", async () => {
     const [problem] = PROBLEMS.map((item) => ({
@@ -586,8 +689,8 @@ describe("問題の提出", () => {
     },
   );
 
-  async function setupProblemSteps() {
-    const built = await problemBundle(CURRENT, PROBLEMS, true);
+  async function setupProblemSteps(problems = PROBLEMS) {
+    const built = await problemBundle(CURRENT, problems, true);
     const definition = JSON.stringify(built.definition);
     const bundle = JSON.stringify(built.bundle);
     await db.batch([
@@ -618,6 +721,37 @@ describe("問題の提出", () => {
     ]);
     return built;
   }
+
+  it("AI が確認中の問題を完了に数えず、次の問題を提出できる", async () => {
+    const [next, first] = PROBLEMS;
+    const problems = [next, { ...first, style: [{ kind: "avoid" as const, target: "let" }] }];
+    const built = await setupProblemSteps(problems);
+    await db
+      .update(lessonProgress)
+      .set({ completed: true })
+      .where(eq(lessonProgress.lessonId, "video"));
+    const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;", built);
+    input.localResult.steps.push({
+      id: "style",
+      label: "書き方",
+      status: "passed",
+      durationMs: 0,
+      summary: "ok",
+    });
+    input.localResult.style = [{ condition: 0, matched: false, locations: [] }];
+    const submitted = await post(input);
+    expect(submitted.status, await submitted.clone().text()).toBe(201);
+    expect(await (await problemResults()).json()).toMatchObject({
+      passedProblems: 0,
+      problems: [
+        { id: first.id, state: "open", styleStatus: "pending", status: "not-submitted" },
+        { id: next.id, state: "open", status: "not-submitted" },
+      ],
+    });
+    const following = await post(await problemInput(CURRENT, problems, next.id, undefined, built));
+    expect(following.status, await following.clone().text()).toBe(201);
+    expect(await following.json()).toMatchObject({ passedProblems: 1, taskPassed: false });
+  });
 
   async function problemResults() {
     return request(app(), env, `/api/tasks/problem-results?taskId=${TASK_ID}`, { token });

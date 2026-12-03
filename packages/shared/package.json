@@ -25,6 +25,7 @@
     "./curriculum/stages": "./src/curriculum/stages.ts",
     "./grading": "./src/grading/index.ts",
     "./grading/ast": "./src/grading/ast.ts",
+    "./grading/style-syntax": "./src/grading/style-syntax.ts",
     "./grading/evaluate": "./src/grading/evaluate.ts",
     "./runner/types": "./src/runner/types.ts",
     "./util/timeout": "./src/util/timeout.ts",

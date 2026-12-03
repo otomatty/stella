@@ -86,6 +86,33 @@ function hashedFiles(v: unknown): v is HashedFile[] {
     )
   );
 }
+function styleFindings(value: unknown): boolean {
+  return (
+    Array.isArray(value) &&
+    value.length <= 20 &&
+    value.every(
+      (row, index) =>
+        object(row) &&
+        row.condition === index &&
+        typeof row.matched === "boolean" &&
+        Array.isArray(row.locations) &&
+        row.locations.length <= 20 &&
+        row.locations.every(
+          (location) =>
+            object(location) &&
+            typeof location.file === "string" &&
+            isSafeRelativePattern(location.file) &&
+            typeof location.line === "number" &&
+            Number.isSafeInteger(location.line) &&
+            location.line >= 0 &&
+            typeof location.column === "number" &&
+            Number.isSafeInteger(location.column) &&
+            location.column >= 0,
+        ),
+    )
+  );
+}
+
 export function isRunResult(v: unknown): v is RunResult {
   return (
     object(v) &&
@@ -106,6 +133,7 @@ export function isRunResult(v: unknown): v is RunResult {
       (typeof v.taskContentHash === "string" && HASH_RE.test(v.taskContentHash))) &&
     (v.ci === undefined || parseCiRunClaim(v.ci) !== null) &&
     (v.problemId === undefined || typeof v.problemId === "string") &&
+    (v.style === undefined || styleFindings(v.style)) &&
     (v.importedFiles === undefined || hashedFiles(v.importedFiles)) &&
     hashedFiles(v.files) &&
     hashedFiles(v.protected) &&
@@ -322,6 +350,18 @@ export async function verifyTaskSubmission(
   if (input.localResult.manifestSha256 !== (await contentHash(manifestBytes)))
     reasons.push("実行した課題設定が配布した設定と一致しません");
   const required = requiredSteps(manifest);
+  if (problem?.style) {
+    required.push("style");
+    if (
+      input.localResult.problemId !== problem.id ||
+      !styleFindings(input.localResult.style) ||
+      input.localResult.style?.length !== problem.style.length ||
+      input.localResult.style.some(({ locations }) =>
+        locations.some(({ file }) => !files.some(({ path }) => path === file)),
+      )
+    )
+      reasons.push("書き方の照合の結果が不足しています");
+  }
   const skippable = new Set(["deps", "browsers"]);
   if (!files.some((file) => isLintableFile(file.path))) skippable.add("lint");
   if (folderPaths && files.length === 0) skippable.add("format");

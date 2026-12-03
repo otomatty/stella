@@ -424,6 +424,7 @@ export async function reviewTaskSubmission(
             problemId: taskProblemResults.problemId,
             contentHash: taskProblemResults.contentHash,
             source: taskProblemResults.source,
+            styleStatus: taskProblemResults.styleStatus,
             path: taskProblemResults.path,
             code: taskProblemResults.code,
             files: taskProblemResults.files,

@@ -32,7 +32,14 @@ export const PROBLEM_STEPS_NOT_READY = "問題の準備中です。少し待っ�
 
 type SavedProblem = Pick<
   typeof taskProblemResults.$inferSelect,
-  "problemId" | "contentHash" | "source" | "path" | "firstPassedAt" | "updatedAt"
+  | "problemId"
+  | "contentHash"
+  | "source"
+  | "path"
+  | "firstPassedAt"
+  | "updatedAt"
+  | "styleStatus"
+  | "styleAttemptId"
 > & { code?: string | null };
 
 /** コードを読む前後で、件数に使う版が同じか。違えばその読み取りのコードを旧版に付けない。 */
@@ -44,6 +51,8 @@ function problemVersionKey(row: SavedProblem): string {
     row.contentHash,
     row.source,
     row.path,
+    row.styleStatus,
+    row.styleAttemptId,
     at(row.firstPassedAt),
     at(row.updatedAt),
   ].join("\0");
@@ -77,6 +86,7 @@ function submissionNeedsCode(
 type StageProblemStep = TaskProblemStepSummary & PresentedProblemStep;
 
 interface StageProblemTask {
+  contentHash: string;
   problems: TaskProblem[];
   saved: SavedProblem[];
   counted: Set<string>;
@@ -152,6 +162,8 @@ export async function loadStageStepLocks(
         problemId: taskProblemResults.problemId,
         contentHash: taskProblemResults.contentHash,
         source: taskProblemResults.source,
+        styleStatus: taskProblemResults.styleStatus,
+        styleAttemptId: taskProblemResults.styleAttemptId,
         path: taskProblemResults.path,
         firstPassedAt: taskProblemResults.firstPassedAt,
         updatedAt: taskProblemResults.updatedAt,
@@ -174,6 +186,7 @@ export async function loadStageStepLocks(
       counted: new Set(),
       status,
       legacyPassedAt,
+      contentHash,
       gated: problems.some((problem) => problem.after),
       ready: false,
       runner: parsed.runner,
@@ -212,6 +225,8 @@ export async function loadStageStepLocks(
         problemId: taskProblemResults.problemId,
         contentHash: taskProblemResults.contentHash,
         source: taskProblemResults.source,
+        styleStatus: taskProblemResults.styleStatus,
+        styleAttemptId: taskProblemResults.styleAttemptId,
         path: taskProblemResults.path,
         firstPassedAt: taskProblemResults.firstPassedAt,
         updatedAt: taskProblemResults.updatedAt,
@@ -266,6 +281,7 @@ export async function loadStageStepLocks(
 
   const steps: LockStep[] = [];
   const done = new Set<string>();
+  const clearedForUnlock = new Set<string>();
   for (const lesson of lessonRows) {
     const mappings = rowsByLesson.get(lesson.id);
     steps.push({
@@ -279,6 +295,24 @@ export async function loadStageStepLocks(
         : lesson.completed
     )
       done.add(lesson.id);
+    if (
+      mappings?.every(({ taskId, problemId }) => {
+        const task = byTask.get(taskId);
+        return (
+          task?.counted.has(problemId) ||
+          task?.saved.some(
+            (row) =>
+              row.problemId === problemId &&
+              (row.contentHash === task.contentHash ||
+                (!!hashes.get(taskId)?.get(task.contentHash)?.hashes[problemId] &&
+                  hashes.get(taskId)?.get(task.contentHash)?.hashes[problemId] ===
+                    hashes.get(taskId)?.get(row.contentHash)?.hashes[problemId])) &&
+              (row.styleStatus === "pending" || row.styleStatus === "fix"),
+          )
+        );
+      })
+    )
+      clearedForUnlock.add(lesson.id);
   }
 
   const authoredByTask = new Map(
@@ -287,8 +321,9 @@ export async function loadStageStepLocks(
       new Map(task.problems.map((problem, index) => [problem.id, { ...problem, index }])),
     ]),
   );
+  const unlockDone = new Set([...done, ...clearedForUnlock]);
   for (const [index, lesson] of lessonRows.entries()) {
-    const presented = presentProblemStep(steps, index, done);
+    const presented = presentProblemStep(steps, index, done, unlockDone);
     if (!presented) continue;
     for (const row of rowsByLesson.get(lesson.id) ?? []) {
       const problem = authoredByTask.get(row.taskId)?.get(row.problemId);

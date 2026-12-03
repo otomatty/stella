@@ -42,6 +42,14 @@ export interface CurrentTask {
   currentProblem?: { id: string; label: string };
   folderProblems?: { id: string; source: string; label: string; locked: boolean }[];
   problemSteps?: true;
+  hasStyle?: boolean;
+  styleProblems?: {
+    id: string;
+    label: string;
+    source?: string;
+    folder?: string;
+    status: "pending-style" | "fix-style";
+  }[];
   /** 古い配布の書き出しが終わるまで、確認と提出を出さない。 */
   problemActionsAvailable?: boolean;
 }
@@ -124,11 +132,22 @@ function render(): void {
   const rel =
     lastEditorFile && path.relative(current.root, lastEditorFile).split(path.sep).join("/");
   const folderProblem = current.folderProblems?.find(({ source }) => rel?.startsWith(`${source}/`));
-  const currentProblem = folderProblem ?? current.currentProblem;
+  const styleProblem =
+    current.styleProblems?.find(
+      ({ source, folder }) =>
+        (source && source === rel) || (folder && rel?.startsWith(`${folder}/`)),
+    ) ?? (!current.currentProblem ? current.styleProblems?.[0] : undefined);
+  const currentProblem = styleProblem ?? folderProblem ?? current.currentProblem;
   const label = [current.problemTaskCode ?? current.title, currentProblem?.label]
     .filter(Boolean)
     .join(" ");
-  stateItem.text = `$(star) ${label} ・ 提出 ${progress.passed}/${progress.total}`;
+  const state =
+    styleProblem?.status === "pending-style"
+      ? "AI が確認中"
+      : styleProblem?.status === "fix-style"
+        ? "書き方を直す"
+        : `提出 ${progress.passed}/${progress.total}`;
+  stateItem.text = `$(star) ${label} ・ ${state}`;
   stateItem.tooltip = `「${current.title}」の進み具合を表示します`;
   readmeItem.text = "$(book) 課題";
   readmeItem.tooltip = `「${current.title}」の進み具合といまやることを表示します`;
@@ -144,7 +163,8 @@ function render(): void {
   } else if (
     current.problemActionsAvailable === false ||
     !currentProblem ||
-    folderProblem?.locked
+    folderProblem?.locked ||
+    styleProblem?.status === "pending-style"
   ) {
     // 解ける問題が無いあいだは出さない。古い deferred の書き出し待ちも出さない。
     submitItem.hide();
@@ -282,7 +302,8 @@ export function registerTaskStatus(context: vscode.ExtensionContext): void {
       void refreshProblemActions().catch(() => undefined);
     }),
     vscode.window.onDidChangeWindowState(({ focused }) => {
-      if (focused && current?.problemSteps) void refreshProblemActions().catch(() => undefined);
+      if (focused && (current?.problemSteps || current?.hasStyle))
+        void refreshProblemActions().catch(() => undefined);
     }),
     vscode.workspace.onDidSaveTextDocument(({ uri }) => {
       if (uri.scheme !== "file") return;

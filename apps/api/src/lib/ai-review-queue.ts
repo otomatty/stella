@@ -1,6 +1,5 @@
 /**
  * AI レビューの待ち行列。リースと直近 60 秒の取得数を同じ D1 の文で確かめる。
- * 段階 14 で書き方の照合から処理をつなぐ。
  */
 import { and, eq, isNull, lt, or, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
@@ -9,7 +8,7 @@ import { aiReviewJobs } from "../db/schema.js";
 /** AI を呼ぶ回数の上限 (AI エンドポイントの `AI_RATE_LIMITER` と同じ 60 秒に 20 回)。 */
 export const AI_REVIEW_RATE_LIMIT = { limit: 20, windowMs: 60_000 };
 /**
- * AI の呼び出しをやり直す上限。超えたら「AI が判定できなかった」として人に回す。
+ * AI の呼び出しをやり直す上限。超えたら呼び出し側で「AI が判定できなかった」として確定する。
  * 想定外の失敗 (例外) も同じ上限で止める (リースを取った回数で数える)。
  */
 export const MAX_AI_REVIEW_ATTEMPTS = 3;
@@ -18,7 +17,7 @@ export const AI_REVIEW_TIMEOUTS = { afterSubmit: 20_000, sweep: 60_000 };
 /** やり直しまでの間隔 (1 回目の失敗 → 1 分、2 回目 → 5 分)。 */
 const RETRY_BACKOFF_MS = [60_000, 300_000];
 /** 提出に当てるときのロック待ちで取れなかった場合の、次の試行までの間隔。 */
-const BUSY_BACKOFF_MS = 30_000;
+const BUSY_BACKOFF_MS = AI_REVIEW_RATE_LIMIT.windowMs;
 /** 終わった行を消すまでの期間。リースの数え方に使うのは直近 60 秒だけ。 */
 const FINISHED_RETENTION_MS = 24 * 60 * 60 * 1000;
 
@@ -131,6 +130,7 @@ export async function processAiReviewQueue(
     concurrency?: number;
     submissionId?: string;
     now?: () => number;
+    retryOnError?: boolean;
   },
 ): Promise<JobOutcome[]> {
   const now = opts.now ?? Date.now;
@@ -166,7 +166,7 @@ export async function processAiReviewQueue(
       } catch (e) {
         console.error("[ai-review] job failed", job.submissionId, e);
         const error = e instanceof Error ? e.message : "unknown";
-        if (job.attempts >= MAX_AI_REVIEW_ATTEMPTS) {
+        if (job.attempts >= MAX_AI_REVIEW_ATTEMPTS && !opts.retryOnError) {
           await finishJob(db, job, now(), error);
           outcomes.push("gave-up");
         } else {
@@ -180,7 +180,7 @@ export async function processAiReviewQueue(
   return outcomes;
 }
 
-/** cron: 古い終了済みの行を消す。処理は段階 14 でつなぐ。 */
+/** cron: 古い終了済みの行を消す。 */
 export async function runAiReviewSweep(db: Db, now: () => number = Date.now) {
   await db
     .delete(aiReviewJobs)

@@ -1,3 +1,8 @@
+import {
+  overrideStyleReview,
+  processProblemStyleReviews,
+  recentStyleReviews,
+} from "../lib/problem-style-review.js";
 /**
  * 課題提出 / 添削 API (旧 submissions テーブル + RLS + notify_review_completed トリガー / Issue #8)。
  *
@@ -248,7 +253,12 @@ submissionsRoute.get("/api/submissions", async (c) => {
       .leftJoin(latestAi, isLatestAi)
       .leftJoin(tasks, eq(tasks.id, submissions.taskId))
       .leftJoin(sections, eq(sections.id, tasks.sectionId))
-      .where(learnerOrUnknown(submissions.studentId))
+      .where(
+        and(
+          learnerOrUnknown(submissions.studentId),
+          sql`${submissions.submissionMode} is not 'style-review'`,
+        ),
+      )
       .orderBy(desc(submissions.submittedAt));
 
     return c.json({
@@ -415,8 +425,22 @@ submissionsRoute.post("/api/submissions", async (c) => {
     if (raw && typeof raw === "object" && "taskId" in raw) {
       const profile = await profileFor(db, caller.id);
       const created = await createTaskSubmission(db, caller, c.env, raw);
-      // 問題の提出はテストの記録だけを返し、AI の待ち行列には積まない。
-      if (isProblemSubmissionResult(created)) return c.json(created, 201);
+      if (isProblemSubmissionResult(created)) {
+        if (created.styleAttemptId) {
+          let ctx: Pick<ExecutionContext, "waitUntil"> | undefined;
+          try {
+            ctx = c.executionCtx;
+          } catch {
+            /* cron picks up the job */
+          }
+          ctx?.waitUntil(
+            processProblemStyleReviews(db, c.env, created.styleAttemptId).catch((error) =>
+              console.error("[problem-style] queue processing failed", error),
+            ),
+          );
+        }
+        return c.json(created, 201);
+      }
       return c.json({ row: toRow(created, profile) }, 201);
     }
     const body = raw as {
@@ -514,6 +538,35 @@ submissionsRoute.get("/api/submissions/mine", async (c) => {
     });
   } catch (err) {
     return errorResponse(c, err);
+  }
+});
+
+submissionsRoute.get("/api/submissions/problem-style-reviews", async (c) => {
+  try {
+    const { caller, db } = await getCaller(c);
+    requireAdmin(caller);
+    return c.json({ rows: await recentStyleReviews(db) });
+  } catch (error) {
+    return errorResponse(c, error);
+  }
+});
+
+submissionsRoute.patch("/api/submissions/problem-style-reviews/:id", async (c) => {
+  try {
+    const { caller, db } = await getCaller(c);
+    requireAdmin(caller);
+    const body = await c.req.json().catch(() => null);
+    if (
+      (body?.decision !== "accept" && body?.decision !== "fix") ||
+      typeof body.reason !== "string" ||
+      !body.reason.trim() ||
+      body.reason.length > 500
+    )
+      throw new ApiError("判定と理由を入力してください", 400);
+    await overrideStyleReview(db, caller, c.req.param("id"), body.decision, body.reason.trim());
+    return c.json({ ok: true });
+  } catch (error) {
+    return errorResponse(c, error);
   }
 });
 

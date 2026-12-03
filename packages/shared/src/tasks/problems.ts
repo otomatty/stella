@@ -13,6 +13,25 @@ export const PROBLEM_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
 export const PROBLEM_STATEMENT_LIMIT = 8_000;
 
+export type StyleCondition = {
+  kind: "lint" | "use" | "avoid";
+  target: string;
+  description?: string;
+};
+
+export interface StyleFinding {
+  condition: number;
+  matched: boolean;
+  locations: { file: string; line: number; column: number }[];
+}
+
+export type StyleReviewStatus = "pending" | "fix" | "accept" | "unavailable";
+
+export interface StyleReviewFeedback {
+  reason: string;
+  examples: { condition: number; before: string; after: string }[];
+}
+
 export type CheckProblemRunner = "git-record" | "env-diagnose" | "ci-deploy";
 
 export function isCheckProblemRunner(runner: RunnerId | null): runner is CheckProblemRunner {
@@ -26,6 +45,7 @@ export interface TaskProblem {
   check?: true;
   statement?: string;
   after?: string;
+  style?: StyleCondition[];
 }
 
 export function problemCheckPath(problem: Pick<TaskProblem, "id" | "check">): string | undefined {
@@ -92,6 +112,39 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+export function readStyleConditions(raw: unknown): StyleCondition[] | undefined {
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > 20) return undefined;
+  const result: StyleCondition[] = [];
+  for (const item of raw) {
+    if (!isObject(item)) return undefined;
+    const { kind, target, description } = item;
+    if (kind !== "lint" && kind !== "use" && kind !== "avoid") return undefined;
+    const pattern =
+      kind === "lint"
+        ? /^(?:[a-z][a-z-]*\/)?[a-z][a-z0-9-]*$/
+        : /^[\p{ID_Start}$_][\p{ID_Continue}$-]*(?:\.[\p{ID_Start}$_][\p{ID_Continue}$-]*)*$/u;
+    if (typeof target !== "string" || target.length > 100 || !pattern.test(target))
+      return undefined;
+    if (
+      description !== undefined &&
+      (typeof description !== "string" || !description.trim() || description.length > 200)
+    )
+      return undefined;
+    if (
+      Object.keys(item).some((key) => key !== "kind" && key !== "target" && key !== "description")
+    )
+      return undefined;
+    if (result.some((condition) => condition.kind === kind && condition.target === target))
+      return undefined;
+    result.push({
+      kind,
+      target,
+      ...(typeof description === "string" ? { description: description.trim() } : {}),
+    });
+  }
+  return result;
+}
+
 /**
  * `problems` は 1 件以上で、書ける手順だけを通す。
  * `runner` が null なのは、runner 自体がまだ不正なとき。
@@ -121,6 +174,12 @@ export function readProblems(
     const id = typeof item.id === "string" ? item.id : "";
     const title = typeof item.title === "string" ? item.title.trim() : "";
     const check = item.check === true;
+    const style = readStyleConditions(item.style);
+    if (item.style !== undefined && (!style || check || checkRunner)) {
+      errors.push(
+        `${at}.style はファイルやフォルダーの問題に 1〜20 件の有効な条件を指定してください`,
+      );
+    }
     if (item.check !== undefined && !check) {
       errors.push(`${at}.check は true を指定するか省略してください`);
     }
@@ -130,6 +189,9 @@ export function readProblems(
           ? `${at}.check に true を指定してください (ファイルやフォルダーの問題は static-preview または手順が vitest・typescript・playwright・next の課題で使えます)`
           : `${at}.check は git-record・env-diagnose・ci-deploy で使えます`,
       );
+    }
+    if (runner === "static-preview" && style?.some(({ kind }) => kind === "lint")) {
+      errors.push(`${at}.style の lint は JavaScript・TypeScript の runner で使えます`);
     }
     const statement = typeof item.statement === "string" ? item.statement : undefined;
     if (item.statement !== undefined) {
@@ -173,6 +235,7 @@ export function readProblems(
         ...(check ? { check } : {}),
         ...(statement !== undefined ? { statement } : {}),
         ...(after ? { after } : {}),
+        ...(style ? { style } : {}),
       });
     }
   }
@@ -343,7 +406,7 @@ export async function problemFingerprints(
 ): Promise<Record<string, string>> {
   if (!definition.problems?.length) return {};
   const distributedPaths = new Set(Object.keys(files));
-  const problems = definition.problems.map(({ id, title, folder, check, statement }) => {
+  const problems = definition.problems.map(({ id, title, folder, check, statement, style }) => {
     const checkPath = problemCheckPath({ id, check });
     if (checkPath) return { id, title, check, statement, sources: [], paths: [checkPath] };
     const paths = problemFiles(definition.runner, id, folder);
@@ -351,7 +414,7 @@ export async function problemFingerprints(
     const sources = folder
       ? [...distributedPaths].filter((path) => isProblemSource(paths, path)).sort()
       : [paths.source];
-    return { id, title, folder, statement, sources, paths: [...sources, paths.test] };
+    return { id, title, folder, statement, style, sources, paths: [...sources, paths.test] };
   });
   const ownerByPath = new Map(
     problems.flatMap(({ id, paths }) => paths.map((path) => [path, id] as const)),
@@ -429,12 +492,12 @@ export async function problemFingerprints(
     importsByPath.set(path, paths);
     return paths;
   };
-  const problemPaths = new Map(problems.map(({ id, paths }) => [id, paths]));
+  const problemById = new Map(problems.map((problem) => [problem.id, problem]));
 
   return Object.fromEntries(
     await Promise.all(
       [...ownHashes].map(async ([id, ownHash]) => {
-        const paths = problemPaths.get(id);
+        const paths = problemById.get(id)?.paths;
         const dependencies = new Set<string>([id]);
         const visited = new Set(paths);
         for (const path of visited) {
@@ -444,12 +507,25 @@ export async function problemFingerprints(
             if (!owner || dependencies.has(owner)) continue;
             dependencies.add(owner);
             // 依存先の雛形とテストの両方をたどる。循環は visited と dependencies で止まる。
-            for (const related of problemPaths.get(owner) ?? []) visited.add(related);
+            for (const related of problemById.get(owner)?.paths ?? []) visited.add(related);
           }
         }
-        if (dependencies.size === 1) return [id, ownHash];
-        const hashes = [...dependencies].sort().map((key) => [key, ownHashes.get(key)]);
-        return [id, await sha256Hex(encoder.encode(JSON.stringify(hashes)))];
+        const base =
+          dependencies.size === 1
+            ? ownHash
+            : await sha256Hex(
+                encoder.encode(
+                  JSON.stringify([...dependencies].sort().map((key) => [key, ownHashes.get(key)])),
+                ),
+              );
+        const style = problemById.get(id)?.style;
+        // 書き方の条件の変更は、その条件を持つ問題の指紋だけに入る。
+        return [
+          id,
+          style === undefined
+            ? base
+            : await sha256Hex(encoder.encode(JSON.stringify([base, style]))),
+        ];
       }),
     ),
   );

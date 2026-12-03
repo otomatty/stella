@@ -35,6 +35,7 @@ import {
   sortQueue,
   testsPassedRows,
 } from "@/lib/review-queue";
+import { ProblemStyleReviews } from "./ProblemStyleReviews";
 import { ReviewMetricsPanel } from "./ReviewMetricsPanel";
 import { TaskBoardPanel } from "./TaskBoardPanel";
 
@@ -119,6 +120,9 @@ export const ReviewQueue = ({
             <>
               <TabsTrigger value="tests-passed" icon={<ClipboardList />}>
                 テストで合格した提出
+              </TabsTrigger>
+              <TabsTrigger value="problem-style" icon={<Sparkles />}>
+                書き方のレビュー
               </TabsTrigger>
               <TabsTrigger value="metrics" icon={<BarChart />}>
                 見直しの数字
@@ -308,6 +312,9 @@ export const ReviewQueue = ({
                   </TableBody>
                 </Table>
               </Card>
+            </TabsContent>
+            <TabsContent value="problem-style">
+              <ProblemStyleReviews />
             </TabsContent>
             <TabsContent value="metrics">
               <ReviewMetricsPanel />

@@ -159,8 +159,17 @@ export function guideProblems(input: TaskGuideInput) {
       folder: folder ? (local?.folder ?? problemSource(input.manifest, id)) : undefined,
       hasLocalSource: local?.onDisk === true,
       lockReason: local?.lockReason,
-      status: local?.status ?? (remote?.status === "passed" ? "submitted" : "not-submitted"),
+      status:
+        local?.status ??
+        (remote?.styleStatus === "pending"
+          ? "pending-style"
+          : remote?.styleStatus === "fix"
+            ? "fix-style"
+            : remote?.status === "passed"
+              ? "submitted"
+              : "not-submitted"),
       resultSource: remote?.source,
+      styleFeedback: remote?.styleFeedback,
       failed: local?.failed,
       lock,
     };
@@ -171,12 +180,15 @@ type GuideProblem = ReturnType<typeof guideProblems>[number];
 
 export function problemNow(input: TaskGuideInput, items = guideProblems(input)) {
   if (input.releaseError) return { kind: "waiting", current: undefined } as const;
-  const currentId =
-    input.selectedProblemId ?? (input.problems && problemToWorkOn(input.problems)?.id);
+  const selected = items.find(
+    ({ id, status }) => id === input.selectedProblemId && status !== "pending-style",
+  );
+  const currentId = selected?.id ?? (input.problems && problemToWorkOn(input.problems)?.id);
   const current = items.find(
     (item) =>
       !item.lock &&
       (item.source || item.check) &&
+      item.status !== "pending-style" &&
       (input.problems ? item.id === currentId : item.status !== "submitted"),
   );
   if (current) {
@@ -189,8 +201,14 @@ export function problemNow(input: TaskGuideInput, items = guideProblems(input)) 
           : "edit";
     return { kind, current, run } as const;
   }
-  const pending = items.filter(({ status }) => status !== "submitted");
-  if (!pending.length) return { kind: "done", current: undefined } as const;
+  const pending = items.filter(
+    ({ status }) => status !== "submitted" && status !== "pending-style",
+  );
+  if (!pending.length)
+    return {
+      kind: items.some(({ status }) => status === "pending-style") ? "style-pending" : "done",
+      current: undefined,
+    } as const;
   if (input.problemPreparationError) return { kind: "waiting", current: undefined } as const;
   const next = input.problemResults?.problems.find(({ id }) =>
     pending.some((item) => item.id === id),
@@ -215,13 +233,17 @@ export function problemCellGroups(
             style: "submitted",
             text: item.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み",
           }
-        : item.lock
-          ? { style: "locked", text: "未解放" }
-          : item.failed || (active && (now.kind === "failed" || now.kind === "error"))
-            ? { style: "failed", text: active ? "いまの問題・要確認" : "要確認" }
-            : active
-              ? { style: "current", text: "いまの問題" }
-              : { style: "pending", text: PROBLEM_STATUS_LABELS[item.status] };
+        : item.status === "pending-style"
+          ? { style: "style-pending", text: "AI が確認中" }
+          : item.status === "fix-style"
+            ? { style: "failed", text: "書き方を直す" }
+            : item.lock
+              ? { style: "locked", text: "未解放" }
+              : item.failed || (active && (now.kind === "failed" || now.kind === "error"))
+                ? { style: "failed", text: active ? "いまの問題・要確認" : "要確認" }
+                : active
+                  ? { style: "current", text: "いまの問題" }
+                  : { style: "pending", text: PROBLEM_STATUS_LABELS[item.status] };
     (item.label === "応用" ? advanced : drills).push({ label: item.label, ...status });
   }
   return { drills, advanced };
@@ -495,6 +517,20 @@ function problemFileLocation(root: string, problemId: string, file: string, line
   );
 }
 
+export function styleChecksHtml(manifest: TaskManifest, run: RunResult): string {
+  const conditions = manifest.problems.find(({ id }) => id === run.problemId)?.style;
+  if (!conditions || !Array.isArray(run.style)) return "";
+  const rows = run.style.flatMap((finding) => {
+    const item = finding && conditions[finding.condition];
+    if (!item || typeof finding.matched !== "boolean") return [];
+    const text = item.description ?? item.target;
+    return [
+      `<li>${finding.matched ? "✓ 条件に一致" : "△ 条件に合っていない"} ・ ${escapeHtml(text)}</li>`,
+    ];
+  });
+  return rows.length ? `<ul class="style-conditions">${rows.join("")}</ul>` : "";
+}
+
 function problemChecks(input: TaskGuideInput, run?: RunResult): string {
   if (!run) return "";
   const chips: StepSummary[] = [];
@@ -579,6 +615,12 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
         ? link("stella.openTaskWebPage", [input.stageId], "Web で次の課題を選ぶ", "button")
         : "",
     );
+  if (now.kind === "style-pending")
+    return card(
+      "waiting",
+      "AI が書き方を確認中",
+      "<p>確認が終わると Web の通知に結果が届きます。</p>",
+    );
   if (now.kind === "video") {
     const { next, item } = now;
     const video = next.refs?.find(({ auto, lessonId }) => auto && lessonId === next.afterLessonId);
@@ -602,8 +644,28 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
     );
   const { id, label, title, source, check, statement } = now.current;
   const instructions = statement ? markdownToHtml(statement, { os: input.os }) : "";
-  const details = instructions + problemChecks(input, now.run);
+  const details =
+    instructions +
+    (now.run ? styleChecksHtml(input.manifest, now.run) : "") +
+    problemChecks(input, now.run);
   const submit = (text: string) => link("stella.submitTask", [root, id], text, "button");
+  if (now.current.status === "fix-style") {
+    const feedback = now.current.styleFeedback;
+    const examples =
+      feedback?.examples
+        .map(
+          ({ before, after }) =>
+            `<div><p>いまの書き方</p><pre>${escapeHtml(before)}</pre><p>直した書き方の例</p><pre>${escapeHtml(after)}</pre></div>`,
+        )
+        .join("") ?? "";
+    return card(
+      "failed",
+      `${label} の書き方を直す`,
+      `<p>${escapeHtml(feedback?.reason ?? "書き方の条件を確かめてください。")}</p>${examples}${details}`,
+      submit("直して確認して提出"),
+      consultLink(root, id),
+    );
+  }
   if (now.kind === "error")
     return card(
       "error",
@@ -653,6 +715,13 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
   const { root, manifest, problemResults } = input;
   const items = guideProblems(input);
   const now = problemNow(input, items);
+  const reviewing = items
+    .filter(({ status }) => status === "pending-style")
+    .map(({ label }) => label);
+  const reviewingBanner =
+    reviewing.length && now.kind !== "style-pending"
+      ? `<p class="style-reviewing">${reviewing.join("・")} は AI が書き方を確認中です。次の問題に進めます。</p>`
+      : "";
   const activeId = now.current?.id ?? (now.kind === "video" ? now.item.id : undefined);
   const refs = problemResults?.problems.find(({ id }) => id === activeId)?.refs;
   return [
@@ -660,6 +729,7 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
     '<div class="guide problem-guide">',
     problemProgressHtml(items, now),
     checkProgressSlot(input.check),
+    reviewingBanner,
     problemNowHtml(input, now),
     problemTestExamplesHtml(input, now),
     input.releaseError ? `<p>${escapeHtml(input.releaseError)}</p>` : "",
@@ -776,6 +846,8 @@ export const GUIDE_CSS = `
     }
     .problem-cell.locked { background: var(--vscode-editor-inactiveSelectionBackground); }
     .problem-cell.submitted { background: var(--vscode-testing-iconPassed); }
+    .style-reviewing { color: var(--vscode-editorWarning-foreground); }
+    .problem-cell.style-pending { background: var(--vscode-editorWarning-foreground); }
     .problem-cell.current { background: var(--vscode-focusBorder); }
     .problem-cell.failed { background: var(--vscode-testing-iconFailed); }
     .problem-count { color: var(--vscode-descriptionForeground); margin: 0.3rem 0 0.9rem; }

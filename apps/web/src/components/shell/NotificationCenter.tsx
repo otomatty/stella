@@ -45,11 +45,13 @@ interface NotificationCenterProps {
   /** お知らせのステージ指定に使う (任意。 空なら全員)。 */
   stages: Stage[];
   onOpenSubmission?: (submissionId: string) => void;
+  onOpenProblemLesson?: (stageId: string, lessonId: string) => void;
   onOpenLessonThread?: (stageId: string, lessonId: string, threadId: string) => void;
 }
 
 const TYPE_META: Record<NotificationType, { icon: typeof Bell; tone: string; label: string }> = {
   announcement: { icon: Megaphone, tone: "text-brand", label: "お知らせ" },
+  problem_style_review: { icon: Check, tone: "text-brand", label: "書き方の確認" },
   review_completed: { icon: Check, tone: "text-success", label: "レビュー完了" },
   review_comment: { icon: MessageCircle, tone: "text-brand", label: "管理者からのコメント" },
   assignment_due: { icon: Bell, tone: "text-warning", label: "課題期限" },
@@ -74,6 +76,7 @@ export const NotificationCenter = ({
   stages,
   onOpenSubmission,
   onOpenLessonThread,
+  onOpenProblemLesson,
 }: NotificationCenterProps) => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -199,6 +202,13 @@ export const NotificationCenter = ({
                             thread_id
                           ) {
                             onOpenLessonThread(stage_id, lesson_id, thread_id);
+                            setOpen(false);
+                          }
+                        }
+                        if (n.type === "problem_style_review" && onOpenProblemLesson) {
+                          const { stage_id, lesson_id } = n.payload ?? {};
+                          if (typeof stage_id === "string" && typeof lesson_id === "string") {
+                            onOpenProblemLesson(stage_id, lesson_id);
                             setOpen(false);
                           }
                         }

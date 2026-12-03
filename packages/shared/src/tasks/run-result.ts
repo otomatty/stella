@@ -11,6 +11,7 @@
 import type { CiRunClaim } from "./ci-run.js";
 import type { EnvironmentTool } from "./environment.js";
 import type { RunnerId } from "./runners.js";
+import type { StyleFinding } from "./problems.js";
 
 export type StepStatus = "passed" | "failed" | "error" | "skipped";
 
@@ -33,7 +34,8 @@ export type RunStepId =
   | "git"
   | "static"
   | "diagnose"
-  | "files";
+  | "files"
+  | "style";
 
 export interface TestCaseResult {
   name: string;
@@ -100,6 +102,7 @@ export interface RunResult {
    * (問題を持たない課題の結果の形を変えないため)。
    */
   problemId?: string;
+  style?: StyleFinding[];
   /**
    * 1 問の実行で、その問題のファイルが相対 import している提出対象の別のファイル (間接の import も含む)。
    * 確認のあとに変えたら確認し直しにする。無ければ省略 (問題を持たない課題の結果の形を変えないため)。

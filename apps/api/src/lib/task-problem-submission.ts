@@ -1,6 +1,11 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
-import { problemCheckPath, problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
+import {
+  problemCheckPath,
+  problemFiles,
+  readStyleConditions,
+  type TaskProblem,
+} from "@stella/shared/tasks/problems";
 import { isRunnerId, type RunnerId } from "@stella/shared/tasks/runners";
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
 import { CI_PROBLEM_LABELS } from "@stella/shared/tasks/ci-run";
@@ -8,7 +13,10 @@ import { readProblemChecks } from "@stella/shared/tasks/manifest";
 import { verifyTaskSubmission, type TaskSubmissionInput } from "@stella/shared/tasks/submission";
 import type { Db } from "../db/client.js";
 import {
+  aiReviewJobs,
   sections,
+  taskProblemStyleAttempts,
+  skillEvidence,
   stages,
   submissions,
   taskPrivate,
@@ -32,15 +40,17 @@ import {
   type SavedProblemResult,
   type ProblemRevisionHashes,
 } from "./task-problem-hashes.js";
-import { autoCompleteStagesIfMet } from "./stage-auto-complete.js";
+import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
 import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "./task-problem-steps.js";
 import {
   recomputeTaskProgress,
+  resetPassedAt,
   reviewTaskSubmission,
   taskSubmissionLockId,
 } from "./task-submission.js";
 
 import { checkCiRun, type CiRunCheckOptions } from "./ci-run-check.js";
+import { inSubquery } from "./sql-in.js";
 import { legacyTaskPassAt } from "./task-pass-source.js";
 
 /** 問題の提出の応答。課題の提出行とは別。 */
@@ -49,6 +59,8 @@ export interface ProblemSubmissionResult {
   passedProblems: number;
   totalProblems: number;
   taskPassed: boolean;
+  styleStatus?: "pending";
+  styleAttemptId?: string;
 }
 
 export function isProblemSubmissionResult<T extends { id: string }>(
@@ -113,6 +125,7 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
     const check = "check" in item && item.check === true;
     const statement =
       "statement" in item && typeof item.statement === "string" ? item.statement : undefined;
+    const style = "style" in item ? readStyleConditions(item.style) : undefined;
     problems.push({
       id,
       title,
@@ -120,6 +133,7 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
       ...(check ? { check: true } : {}),
       ...(statement === undefined ? {} : { statement }),
       ...(after ? { after } : {}),
+      ...(style ? { style } : {}),
     });
   }
   return {
@@ -161,6 +175,56 @@ export function pendingProblemCompletion(userId: string, taskId: string) {
     isNull(submissions.aiReviewStatus),
     sql`json_type(case when json_valid(${submissions.taskSnapshot}) then ${submissions.taskSnapshot} end, '$.manifest.problems') = 'array'`,
   );
+}
+
+/** 合格時に同じ問題の書き方を数えた自動判定だけを取り消す。 */
+function usesStyleResult(problemId: string) {
+  return sql<boolean>`exists (
+    select 1 from json_each(
+      case when json_valid(${submissions.taskSnapshot}) then ${submissions.taskSnapshot} end, '$.manifest.problems'
+    ) p where case when p.type = 'object' then json_extract(p.value, '$.id') = ${problemId} and json_type(p.value, '$.style') = 'array' end
+  )`;
+}
+
+export function revokeStyledProblemTaskPass(
+  db: Db,
+  userId: string,
+  taskId: string,
+  problemId: string,
+  now: Date,
+  reason: string,
+  reviewerId?: string,
+) {
+  const scope = { studentId: userId, taskId };
+  const affected = and(
+    eq(submissions.studentId, userId),
+    eq(submissions.taskId, taskId),
+    eq(submissions.verdict, "pass"),
+    eq(submissions.reviewSource, "tests"),
+    usesStyleResult(problemId),
+  );
+  return [
+    db
+      .delete(skillEvidence)
+      .where(
+        inSubquery(
+          skillEvidence.submissionId,
+          db.select({ id: submissions.id }).from(submissions).where(affected),
+        ),
+      ),
+    db
+      .update(submissions)
+      .set({
+        verdict: "resubmit",
+        status: "resubmit",
+        reviewedAt: now,
+        reviewerId: reviewerId ?? null,
+        reviewNotes: reason,
+      })
+      .where(affected),
+    recomputeTaskProgress(db, scope, now),
+    resetPassedAt(db, scope),
+  ] as const;
 }
 
 function nextAttempt(userId: string, taskId: string) {
@@ -286,6 +350,7 @@ export async function completeCarriedProblemTask(
   taskId: string,
   expectedHash: string,
   hashCache?: ProblemHashCache,
+  afterStyleReview = false,
 ): Promise<boolean | "refresh"> {
   const locked = await withResourceLock(
     db,
@@ -323,7 +388,7 @@ export async function completeCarriedProblemTask(
       if (progress?.status === "passed" || progress?.status === "ai-passed")
         return { passed: true };
       // 人が差し戻した課題は、一覧を開いただけでは合格し直さない。
-      if (progress?.status === "resubmit") return { passed: false };
+      if (progress?.status === "resubmit" && !afterStyleReview) return { passed: false };
       const [pass] = await db
         .select({ id: submissions.id })
         .from(submissions)
@@ -355,7 +420,7 @@ export async function completeCarriedProblemTask(
       const results = counted.filter((row) => currentIds.has(row.problemId));
       if (
         results.length !== problems.length ||
-        !results.some((row) => row.contentHash !== expectedHash)
+        (!afterStyleReview && !results.some((row) => row.contentHash !== expectedHash))
       )
         return { passed: false };
 
@@ -402,7 +467,7 @@ export async function completeCarriedProblemTask(
     },
     { ttlMs: 120_000 },
   );
-  if (!locked.ran) return false;
+  if (!locked.ran) return afterStyleReview ? "refresh" : false;
   if (locked.value.completionId) {
     try {
       await reviewTaskSubmission(db, caller, locked.value.completionId, "pass", "", "tests");
@@ -495,6 +560,11 @@ export async function submitTaskProblem(
     sha256: files ? await sha256Hex(JSON.stringify(files)) : (file?.sha256 ?? ""),
   };
   const now = new Date();
+  const styleFindings = problem?.style ? input.localResult.style : undefined;
+  const styleStatus: "pending" | null = styleFindings?.some(({ matched }) => !matched)
+    ? "pending"
+    : null;
+  const styleAttemptId = styleFindings ? crypto.randomUUID() : null;
   const metadata = await problemCompletionMetadata(db, task);
 
   const locked = await withResourceLock(
@@ -509,6 +579,8 @@ export async function submitTaskProblem(
           path: taskProblemResults.path,
           code: taskProblemResults.code,
           files: taskProblemResults.files,
+          styleStatus: taskProblemResults.styleStatus,
+          styleAttemptId: taskProblemResults.styleAttemptId,
         })
         .from(taskProblemResults)
         .where(
@@ -529,7 +601,11 @@ export async function submitTaskProblem(
         .where(and(eq(taskProgress.userId, caller.id), eq(taskProgress.taskId, task.id)))
         .limit(1);
       const passedSubmissions = await db
-        .select({ id: submissions.id, reviewSource: submissions.reviewSource })
+        .select({
+          id: submissions.id,
+          reviewSource: submissions.reviewSource,
+          usesStyle: (styleStatus ? usesStyleResult(problemId) : sql<boolean>`0`).mapWith(Boolean),
+        })
         .from(submissions)
         .where(
           and(
@@ -538,10 +614,14 @@ export async function submitTaskProblem(
             eq(submissions.verdict, "pass"),
           ),
         );
-      const taskAlreadyPassed =
-        progress?.status === "passed" ||
-        progress?.status === "ai-passed" ||
-        passedSubmissions.length > 0;
+      const revokePass =
+        styleStatus &&
+        passedSubmissions.some((row) => row.reviewSource === "tests" && row.usesStyle);
+      const taskAlreadyPassed = revokePass
+        ? passedSubmissions.some((row) => row.reviewSource !== "tests" || !row.usesStyle)
+        : progress?.status === "passed" ||
+          progress?.status === "ai-passed" ||
+          passedSubmissions.length > 0;
       const canReplaceManualPass =
         passedSubmissions.length > 0 &&
         passedSubmissions.every((row) => row.reviewSource === "manual");
@@ -608,12 +688,10 @@ export async function submitTaskProblem(
         )
       )
         assertCurrentProblemSubmission(input.contentHash, task.contentHash);
-      const completedIds = countedProblemIds(
-        submitted,
-        task.contentHash,
-        taskAlreadyPassed,
-        hashes,
+      const results = submitted.map((row) =>
+        row.problemId === problemId ? { ...row, styleStatus } : row,
       );
+      const completedIds = countedProblemIds(results, task.contentHash, taskAlreadyPassed, hashes);
       const passedProblems = currentProblems.filter((problem) =>
         completedIds.has(problem.id),
       ).length;
@@ -631,7 +709,8 @@ export async function submitTaskProblem(
             ...snapshot,
             problemDependencies,
             attempts: 1,
-            firstPassedAt: now,
+            firstPassedAt: styleStatus ? new Date(0) : now,
+            ...(styleAttemptId ? { styleStatus, styleAttemptId } : {}),
             updatedAt: now,
           })
           .onConflictDoUpdate({
@@ -649,14 +728,86 @@ export async function submitTaskProblem(
               manualReason: null,
               manualBy: null,
               manualAt: null,
-              firstPassedAt: sql`case when ${taskProblemResults.source} = 'manual' then ${now.getTime()} else ${taskProblemResults.firstPassedAt} end`,
+              styleStatus,
+              styleAttemptId,
+              styleReviewId: null,
+              firstPassedAt: styleStatus
+                ? sql`case when ${taskProblemResults.source} = 'manual' then 0 else ${taskProblemResults.firstPassedAt} end`
+                : sql`case when ${taskProblemResults.source} = 'manual' or ${taskProblemResults.firstPassedAt} = 0 then ${now.getTime()} else ${taskProblemResults.firstPassedAt} end`,
               attempts: sql`${taskProblemResults.attempts} + 1`,
             },
           }),
       ];
+      const previousAttempt = saved.find((row) => row.problemId === problemId);
+      if (previousAttempt?.styleStatus === "pending" && previousAttempt.styleAttemptId) {
+        writes.push(
+          db
+            .update(taskProblemStyleAttempts)
+            .set({ status: "superseded" })
+            .where(eq(taskProblemStyleAttempts.id, previousAttempt.styleAttemptId)),
+        );
+      }
+      if (styleAttemptId && styleFindings) {
+        // The existing queue and review tables are keyed by submission id. This
+        // anchor has no task/learner relation in the general submissions feed.
+        writes.unshift(
+          db.insert(submissions).values({
+            id: styleAttemptId,
+            submissionMode: "style-review",
+            stageTitle: task.stageTitle,
+            sectionTitle: task.sectionTitle,
+            assignmentTitle: problem?.title ?? problemId,
+            code: "",
+            submittedAt: now,
+            taskPrivateHash: metadata.privateVersion?.hash,
+          }),
+          db.insert(taskProblemStyleAttempts).values({
+            id: styleAttemptId,
+            userId: caller.id,
+            taskId: task.id,
+            problemId,
+            contentHash: input.contentHash,
+            findings: styleFindings,
+            conditions: problem?.style,
+            status: styleStatus,
+            submittedAt: now,
+          }),
+        );
+        if (styleStatus && metadata.privateVersion)
+          writes.push(
+            db
+              .insert(taskPrivateVersions)
+              .values({
+                taskId: task.id,
+                privateHash: metadata.privateVersion.hash,
+                files: metadata.privateVersion.files,
+                createdAt: now,
+              })
+              .onConflictDoNothing(),
+          );
+        if (styleStatus)
+          writes.push(
+            db.insert(aiReviewJobs).values({
+              submissionId: styleAttemptId,
+              nextAttemptAt: now,
+              enqueuedAt: now,
+            }),
+          );
+      }
+      if (revokePass)
+        writes.push(
+          ...revokeStyledProblemTaskPass(
+            db,
+            caller.id,
+            task.id,
+            problemId,
+            now,
+            "書き方を確認しています",
+          ),
+        );
       const personalIds = canReplaceManualPass
         ? countedProblemIds(
-            submitted.filter((row) => row.source === "tests"),
+            results.filter((row) => row.source === "tests"),
             task.contentHash,
             false,
             hashes,
@@ -687,12 +838,19 @@ export async function submitTaskProblem(
         totalProblems,
         taskPassed: taskAlreadyPassed,
         completionId,
+        revokedPass: revokePass && !taskAlreadyPassed,
       };
     },
     { ttlMs: 120_000 },
   );
   if (!locked.ran) throw new ApiError("別の提出を保存中です。もう一度提出してください", 409);
   let taskPassed = locked.value.taskPassed;
+  if (locked.value.revokedPass)
+    await reclaimAutoCertificatesIfUnmet(db, {
+      actor: caller,
+      userId: caller.id,
+      stageIds: [task.stageId],
+    });
   if (locked.value.completionId) {
     await reviewTaskSubmission(db, caller, locked.value.completionId, "pass", "", "tests");
     taskPassed = true;
@@ -708,5 +866,6 @@ export async function submitTaskProblem(
     passedProblems: locked.value.passedProblems,
     totalProblems: locked.value.totalProblems,
     taskPassed,
+    ...(styleStatus && styleAttemptId ? { styleStatus, styleAttemptId } : {}),
   };
 }

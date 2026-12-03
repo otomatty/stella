@@ -78,6 +78,8 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆�
 
 `task.json` に任意のコマンドは書けません。拡張が runner ごとの固定手順で実行します。
 
+想定の書き方を照合する問題には `problems[i].style` を書きます。各項目は `{ "kind": "lint" | "use" | "avoid", "target": "...", "description": "..." }` の形です。`lint` は型情報が不要な oxlint の規則名、`use`・`avoid` は名前・呼び出し・構文 (HTML では要素名) を指定します。問題文の「条件」または `statement` とそろえ、`private/solution/` の解答を全条件に通します。確認だけの問題には書けません。AI の判断に回す条件は課題共通の lint のエラーに入れません。書式と例は `packages/content/ADDING_STAGE.md` を参照してください。
+
 ## 5. 知識問題
 
 - まとめ (`doc.md`) は廃止しました (#278)。

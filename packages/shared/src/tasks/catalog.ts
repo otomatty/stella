@@ -1,3 +1,4 @@
+import type { StyleReviewStatus } from "./problems.js";
 import type {
   ProblemResultSource,
   ProblemStepState,
@@ -39,6 +40,8 @@ export interface TaskProblemItem {
   statement?: string;
   resultSource?: ProblemResultSource;
   firstPassedAt?: string | null;
+  styleStatus?: StyleReviewStatus;
+  hasStyle?: true;
   state: ProblemStepState;
   /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
   manual?: boolean;

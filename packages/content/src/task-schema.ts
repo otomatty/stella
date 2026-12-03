@@ -166,12 +166,13 @@ export function toRuntimeManifest(
     ...(task.toolchain === undefined ? {} : { toolchain: task.toolchain }),
     checks: task.checks,
     environment,
-    problems: task.problems.map(({ id, title, folder, check, statement }) => ({
+    problems: task.problems.map(({ id, title, folder, check, statement, style }) => ({
       id,
       title,
       ...(folder ? { folder } : {}),
       ...(check ? { check } : {}),
       ...(statement === undefined ? {} : { statement }),
+      ...(style === undefined ? {} : { style }),
     })),
     ...(task.problems.some((problem) => problem.after) ? { problemSteps: true } : {}),
   };

@@ -79,7 +79,23 @@ modules/<unit>/
 
 `task.json` の必須項目は `id`（`<ステージ>/<単元>/<課題>`）・`title`・`kind`・`pattern`・`skills`・`runner`・`environment`・`submit`・`review`・`sources`・`estimatedMinutes` です。 確認 A と B を組にするときは同じ単元に置き、同じ `pattern` を指定します。
 
-問題つきの課題は、同じ課題の中を 1 問 1 ファイルまたは 1 フォルダーで確認・提出します。`problems` に `{ "id", "title" }` を 1 件以上書きます。`id` は英小文字・数字で始め、英小文字・数字・ハイフンだけです。課題の中で重複しません。書けるのは `static-preview` と、手順が Vitest・TypeScript の runner です。ファイルは ID から決まり、`ts-test` などは `src/<id>.ts` と `tests/<id>.test.ts`、`node-test`・`dom-test` は `src/<id>.js` と `tests/<id>.test.js`、`static-preview` は `src/<id>.html` と `tests/<id>.checks.json` を使う。フォルダー単位では `folder: true` を指定し、編集対象を `src/<id>/` に置きます。`review` は書かなくてよく、読み込み後は空のルーブリックになります。`submit.explanation` と `submit.debuggingRecord` は `false` でよいです。AI の一次レビューは通さず、問題が全部そろった提出を `review_source = 'tests'` で合格にします。合否は手元のテストが通ったという申告で、サーバーはコードを実行しません。
+問題つきの課題は、同じ課題の中を 1 問 1 ファイルまたは 1 フォルダーで確認・提出します。`problems` に `{ "id", "title" }` を 1 件以上書きます。`id` は英小文字・数字で始め、英小文字・数字・ハイフンだけです。課題の中で重複しません。書けるのは `static-preview` と、手順が Vitest・TypeScript の runner です。ファイルは ID から決まり、`ts-test` などは `src/<id>.ts` と `tests/<id>.test.ts`、`node-test`・`dom-test` は `src/<id>.js` と `tests/<id>.test.js`、`static-preview` は `src/<id>.html` と `tests/<id>.checks.json` を使う。フォルダー単位では `folder: true` を指定し、編集対象を `src/<id>/` に置きます。`review` は書かなくてよく、読み込み後は空のルーブリックになります。`submit.explanation` と `submit.debuggingRecord` は `false` でよいです。書き方の条件から外れた提出だけ AI が確認し、問題が全部そろった提出を `review_source = 'tests'` で合格にします。合否は手元のテストが通ったという申告で、サーバーはコードを実行しません。
+
+想定の書き方を照合する場合は、問題の `style` に条件を 1〜20 件書きます。
+
+```json
+"style": [
+  { "kind": "lint", "target": "prefer-const", "description": "再代入しない変数は const を使います" },
+  { "kind": "use", "target": "Math.floor", "description": "分を整数に丸めます" },
+  { "kind": "avoid", "target": "Math.round", "description": "最も近い整数への丸めは使いません" }
+]
+```
+
+- `lint` の `target` は型情報が不要な oxlint の規則名です。`typescript/no-explicit-any` のようにプラグイン名も指定できます。課題の `package.json` とロックファイルに固定版の oxlint を入れます。この規則は課題共通の lint 設定と独立して、その問題の JavaScript・TypeScript に当たります。AI の判断に回したい条件を、同時に課題共通のエラーにも指定すると提出前に止まります。
+- `use` と `avoid` は JavaScript・TypeScript の名前、`Math.floor` のようなメソッド呼び出し、`const`・`let`・`for`・`if`・`any` などの構文を照合します。`if-boolean-return` は `if/else` の両方の分岐が反対の真偽値を返す形に当たります。HTML では `main` などの要素名を照合します。フォルダー問題ではその問題の提出ファイルが対象です。確認だけの問題には指定できません。
+- `description` は省略できます。受講者に分かる短い説明を書き、問題ファイル冒頭の「条件」または `statement` とそろえます。教材の検査は定義・規則名と `private/solution/` を重ねた解答の照合結果を確かめます。問題文と条件の対応は執筆レビューで確認します。
+- 条件は問題の指紋に含まれます。テストが通れば条件から外れても提出でき、AI が妥当な別解か判断します。条件がある課題は VS Code 拡張 0.19.0 以上を使います。
+
 
 動画のあとに問題を出すには、同じステージの、その単元か前の単元のトピック ID を、全問の `after` に書きます（例 `"after": "1-1-7"`）。レッスン一覧では動画の直後に問題が並びます。`after` が `steps.md` のあるレッスンの最後のトピックを指す場合は、手順ページの直後に問題が並びます。動画のレッスンを完了し、一覧で一つ前の問題を提出すると解けます。最初の問題は動画の完了だけで解けます。この課題には課題文のレッスンを作らず、課題文は VS Code の課題パネルで読みます。問題を提出するとその問題のレッスンが完了し、課題の状態は全問そろったときだけ合格に更新します。
 
