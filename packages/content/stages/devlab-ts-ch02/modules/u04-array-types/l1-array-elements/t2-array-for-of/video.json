@@ -21,7 +21,7 @@
       "show": true,
       "beats": [
         {
-          "say": "町の図書室の三日間の貸出冊数です。",
+          "say": "町の図書室で、三日間に貸し出した冊数です。",
           "part": {
             "line": 0,
             "text": "counts"
@@ -185,8 +185,8 @@
           ]
         },
         {
-          "say": "C は、毎回、配列に入っている値の個数を表示します。",
-          "speech": "シー は、毎回、配列に入っている値の個数を表示します。",
+          "say": "C は、毎回、counts.length を表示します。",
+          "speech": "シー は、毎回、カウンツ ドット レングス を表示します。",
           "focus": [7],
           "mark": [
             {
@@ -276,6 +276,14 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
           "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは再代入が可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "x = 2; // 再代入ができる"
         }
       ],
       "panel": {
@@ -349,8 +357,8 @@
           ]
         },
         {
-          "say": "A は、それまでの合計を、その日の冊数で上書きします。",
-          "speech": "エー は、それまでの合計を、その日の冊数で上書きします。",
+          "say": "A は、total に count を代入します。",
+          "speech": "エー は、トータル に カウント を代入します。",
           "focus": [4],
           "mark": [
             {
@@ -360,8 +368,8 @@
           ]
         },
         {
-          "say": "B は、これまでの合計に、取り出した冊数を足します。",
-          "speech": "ビー は、これまでの合計に、取り出した冊数を足します。",
+          "say": "B は、total に count を足します。",
+          "speech": "ビー は、トータル に カウント を足します。",
           "focus": [6],
           "mark": [
             {
@@ -371,8 +379,8 @@
           ]
         },
         {
-          "say": "C は、毎回、記録の日数を足しています。",
-          "speech": "シー は、毎回、記録の日数を足しています。",
+          "say": "C は、total に counts.length を足します。",
+          "speech": "シー は、トータル に カウンツ ドット レングス を足します。",
           "focus": [8],
           "mark": [
             {
@@ -390,8 +398,16 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
           "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは再代入が可能です。"
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3b9682718cd129f7da7c992f518c6fa5184eabfc31ff98d39fe9df5990057d99"
+  }
 }
