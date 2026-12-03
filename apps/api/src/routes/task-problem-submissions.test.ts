@@ -3298,7 +3298,6 @@ async function problemInput(
     problemId,
     files: [{ path, content: Buffer.from(source).toString("base64") }],
     explanation: "",
-    support: [],
     protected: built.protectedFiles,
     localResult: {
       schemaVersion: 1,

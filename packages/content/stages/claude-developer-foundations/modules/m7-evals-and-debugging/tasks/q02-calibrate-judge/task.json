@@ -20,10 +20,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "attempts-or-passed"
-  },
   "sources": [
     "SRC-anthropic-agent-evals-20261118",
     "SRC-claude-docs-eval-grading-20261031"

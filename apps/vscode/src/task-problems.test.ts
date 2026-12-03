@@ -26,7 +26,7 @@ import {
 } from "./task-problems.js";
 import { installTask } from "./task-distribution.js";
 import { loadTaskProblems as loadEditorTaskProblems } from "./task-update-guard.js";
-import type { SubmissionNotes } from "./task-submission.js";
+import type { SubmissionDraft } from "./submission-form-view.js";
 
 const documents = vi.hoisted(
   () => [] as { isDirty: boolean; uri: { scheme: string; fsPath: string } }[],
@@ -224,7 +224,7 @@ describe("問題の提出", () => {
       path.join(root, ".stella", "problem-runs", "q01-add.json"),
       JSON.stringify(run),
     );
-    const body = await prepareProblemSubmission(root, "q01-add", []);
+    const body = await prepareProblemSubmission(root, "q01-add");
     expect(body.problemId).toBe("q01-add");
     expect(body.mode).toBe("submit");
     expect(body.explanation).toBe("");
@@ -244,7 +244,7 @@ describe("問題の提出", () => {
       JSON.stringify(run),
     );
     await writeFile(path.join(root, "src", "q01-add.ts"), "export const add = 2;\n");
-    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+    await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
       "保存して、もう一度「提出する」を押してください",
     );
   });
@@ -262,19 +262,19 @@ describe("問題の提出", () => {
     const run = await passedRun(root, "q01-add");
     run.files = [await hashFile(root, source)];
     await saveRunResult(root, run);
-    expect(
-      (await prepareProblemSubmission(root, "q01-add", [])).files.map(({ path }) => path),
-    ).toEqual([source]);
+    expect((await prepareProblemSubmission(root, "q01-add")).files.map(({ path }) => path)).toEqual(
+      [source],
+    );
     expect(problemForPath(folderManifest, "src/q01-add/nested/helper.ts")?.id).toBe("q01-add");
     expect(problemForPath(folderManifest, "src/q01-add-other/answer.ts")).toBeUndefined();
     const added = path.join(root, "src/q01-add/optional.ts");
     await writeFile(added, "export {};");
-    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+    await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
       "確認後にファイルが変わっています",
     );
     await rm(added);
     await rm(path.join(root, source));
-    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+    await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
       "確認後にファイルが変わっています",
     );
   });
@@ -291,7 +291,7 @@ describe("問題の提出", () => {
       path.join(root, ".stella", "distribution.json"),
       JSON.stringify({ taskId: manifest.id, contentHash: "cd".repeat(32) }),
     );
-    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+    await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
       "確認した課題のバージョンが変わっています。もう一度「提出する」を押してください",
     );
   });
@@ -305,7 +305,7 @@ describe("問題の提出", () => {
       JSON.stringify(run),
     );
 
-    const body = await prepareProblemSubmission(root, "q01-add", []);
+    const body = await prepareProblemSubmission(root, "q01-add");
     expect(body.files.map((file) => file.path)).toEqual(["src/q01-add.ts"]);
     expect(body.localResult.importedFiles).toEqual(run.importedFiles);
   });
@@ -324,7 +324,7 @@ describe("問題の提出", () => {
       if (change === "変更") await writeFile(importedPath, "export const sub = 2;\n");
       else await rm(importedPath);
 
-      await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow(
+      await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
         "保存して、もう一度「提出する」を押してください",
       );
     },
@@ -341,7 +341,7 @@ describe("問題の提出", () => {
     );
     await writeFile(path.join(root, "src", "q02-sub.ts"), "export const sub = 2;\n");
 
-    const body = await prepareProblemSubmission(root, "q01-add", []);
+    const body = await prepareProblemSubmission(root, "q01-add");
     expect(body.mode).toBe("submit");
     expect(body.files.map((file) => file.path)).toEqual(["src/q01-add.ts"]);
     expect(body.localResult).not.toHaveProperty("importedFiles");
@@ -356,12 +356,12 @@ describe("問題の提出", () => {
       path.join(root, ".stella", "problem-runs", "q01-add.json"),
       JSON.stringify(run),
     );
-    await expect(prepareProblemSubmission(root, "q01-add", [])).rejects.toThrow("すべて通って");
+    await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow("すべて通って");
   });
 });
 
 describe("問題の相談", () => {
-  const notes: SubmissionNotes = {
+  const notes: SubmissionDraft = {
     explanation: "足す処理を書き直しましたが、負数のテストが通りません。",
     debuggingRecord: {
       reproduction: "負数を渡す",
@@ -370,7 +370,6 @@ describe("問題の相談", () => {
       fix: "戻り値を見直しました",
       regression: "負数のテストを確認しました",
     },
-    support: [{ kind: "instructor", at: "2026-11-09T00:00:00.000Z" }],
   };
 
   it("確認後に変えたファイルと今の保護ファイルのハッシュを、失敗した問題の結果と送る", async () => {
@@ -576,9 +575,9 @@ describe("問題の段階", () => {
     const result = await loadTaskProblems(root, staged, { trainingRoot: training });
 
     expect(result.releasePending).toBe(true);
-    expect(
-      vi.mocked(apiRequest).mock.calls.some((call) => /bundle|fixed-start/.test(String(call[0]))),
-    ).toBe(false);
+    expect(vi.mocked(apiRequest).mock.calls.some((call) => /bundle/.test(String(call[0])))).toBe(
+      false,
+    );
     await expect(readFile(path.join(root, "src/q02-sub.ts"))).rejects.toMatchObject({
       code: "ENOENT",
     });
@@ -679,7 +678,7 @@ describe("問題の段階", () => {
       expect(run.outcome).toBe("passed");
       expect(run.protected).toContainEqual(await hashFile(root, q02Test));
       await saveRunResult(root, { ...run, taskContentHash: updated.contentHash });
-      const input = await prepareProblemSubmission(root, "q01-add", []);
+      const input = await prepareProblemSubmission(root, "q01-add");
       expect((await verifyTaskSubmission(input, updated)).check).toEqual({
         matched: true,
         reasons: [],

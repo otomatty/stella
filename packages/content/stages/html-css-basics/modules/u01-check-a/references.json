@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "html-css-basics/u01-check-a@4",
-  "contentHash": "80ddb61b9108b6d0da0030d6f2e53ecff3511bb9e73429988d1301ffb7dd97d1",
+  "contentHash": "02d52ef1c57a3744c4ea244a3cf03144511ab1fd186cd561d63de76beda99858",
   "environmentRef": "static-web-02@1",
   "uses": [
     {

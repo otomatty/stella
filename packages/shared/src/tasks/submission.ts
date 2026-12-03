@@ -12,9 +12,6 @@ import {
   type RunResult,
 } from "./run-result.js";
 import { RUNNERS } from "./runners.js";
-import { SUPPORT_KINDS } from "./submission-support.js";
-
-export { SUPPORT_KINDS, SUPPORT_LABELS } from "./submission-support.js";
 
 export const SUBMISSION_LIMITS = {
   files: 50,
@@ -29,11 +26,6 @@ export const PROBLEM_FOLDER_LIMITS = {
   fileBytes: PROBLEM_FILE_BYTES,
   totalBytes: 256 * 1024,
 };
-export interface SupportEvent {
-  kind: (typeof SUPPORT_KINDS)[number];
-  at: string;
-  detail?: string;
-}
 export interface DebuggingRecord {
   reproduction: string;
   expected: string;
@@ -53,7 +45,6 @@ export interface TaskSubmissionInput {
   explanation: string;
   shareReflection?: boolean;
   debuggingRecord?: DebuggingRecord;
-  support: SupportEvent[];
 }
 export interface MachineCheck {
   matched: boolean;
@@ -138,20 +129,6 @@ export function isRunResult(v: unknown): v is RunResult {
     )
   );
 }
-export function isSupportLog(v: unknown): v is SupportEvent[] {
-  return (
-    Array.isArray(v) &&
-    v.length <= 200 &&
-    v.every(
-      (e) =>
-        object(e) &&
-        SUPPORT_KINDS.includes(e.kind as SupportEvent["kind"]) &&
-        typeof e.at === "string" &&
-        Number.isFinite(Date.parse(e.at)) &&
-        (e.detail === undefined || (typeof e.detail === "string" && e.detail.length <= 2000)),
-    )
-  );
-}
 export function parseTaskSubmission(v: unknown): TaskSubmissionInput {
   if (
     !object(v) ||
@@ -163,7 +140,6 @@ export function parseTaskSubmission(v: unknown): TaskSubmissionInput {
     (v.problemId !== undefined && (typeof v.problemId !== "string" || !isProblemId(v.problemId))) ||
     !isRunResult(v.localResult) ||
     !hashedFiles(v.protected) ||
-    !isSupportLog(v.support) ||
     typeof v.explanation !== "string" ||
     v.explanation.length > 20000 ||
     (v.shareReflection !== undefined && typeof v.shareReflection !== "boolean") ||
@@ -183,9 +159,10 @@ export function parseTaskSubmission(v: unknown): TaskSubmissionInput {
       ))
   )
     throw new Error("修正記録の形式が不正です");
-  if (JSON.stringify({ ...v, files: [] }).length > SUBMISSION_LIMITS.metadataBytes)
+  const { support: _legacySupport, ...body } = v;
+  if (JSON.stringify({ ...body, files: [] }).length > SUBMISSION_LIMITS.metadataBytes)
     throw new Error("提出の記録が大きすぎます");
-  const input = v as unknown as TaskSubmissionInput;
+  const input = body as unknown as TaskSubmissionInput;
   // CI の申告は知っている項目だけで組み直して残す (受講者の入力の余分な項目を保存しない)。
   const ci = parseCiRunClaim(input.localResult.ci);
   if (ci) input.localResult = { ...input.localResult, ci };

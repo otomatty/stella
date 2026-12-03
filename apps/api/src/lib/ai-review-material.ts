@@ -163,7 +163,6 @@ export async function loadMaterial(
       explanation: row.explanation ?? "",
       debuggingRecord: row.debuggingRecord ?? null,
       localResult: row.localResult ?? null,
-      support: row.supportLog ?? [],
       ciRun: row.machineCheck?.ci ?? null,
     },
   };

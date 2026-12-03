@@ -21,11 +21,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "attempts-or-passed",
-    "attempts": 5
-  },
   "sources": [
     "SRC-claude-code-sdk-permissions-20261031",
     "SRC-claude-code-permission-rules-20261031",

@@ -2,11 +2,7 @@ import { and, asc, desc, eq, gt, inArray, isNull, ne, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { addStudyDays, studyDateStartMs, toStudyDate } from "@stella/shared/study/activity";
-import {
-  forcedHumanReasons,
-  isAssessmentKind,
-  type RouteReason,
-} from "@stella/shared/review/ai-review";
+import { forcedHumanReasons, type RouteReason } from "@stella/shared/review/ai-review";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import {
   contentHash,
@@ -52,9 +48,6 @@ import {
   submitTaskProblem,
 } from "./task-problem-submission.js";
 import { loadTaskProblemHashes } from "./task-problem-hashes.js";
-import { withRecordedFixedStart } from "./task-fixed-start.js";
-import { withRecordedHelp } from "./task-help.js";
-import { hasRecordedSupport, isAssistedSubmission } from "./task-support.js";
 import { inIds, inSubquery } from "./sql-in.js";
 
 async function sha256Hex(text: string): Promise<string> {
@@ -163,33 +156,9 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
   let committed = false;
   try {
     const now = new Date();
-    // 固定した開始点の受け取りとヒント・解答例・解説を開いた記録 (#36) は、提出の時刻を決めてから
-    // 読む (提出の処理中の受け取り・開いた記録を読み漏らさない)。読み漏れた記録があっても、記録が
-    // 提出の時刻より前なら `hasRecordedSupport` が AI の判定の直前とスキルの証拠を作るときに数える。
-    const supportScope = { userId: caller.id, taskId: task.id };
-    const supportLog = await withRecordedHelp(
-      db,
-      supportScope,
-      await withRecordedFixedStart(db, supportScope, input.support, now),
-      now,
-    );
-    // 照合の食い違い・確認A・Bの支援・相談は、AI の結果を待たずに人のキューへ入れる (07 §6.3)。
-    // それでも AI の下書きは作るので、どちらも AI の待ち行列には積む。確認A・Bの支援は、提出の
-    // 申告に加えてサーバーの記録 (課題の AI チャット・相談、#38) も見る。支援記録は LMS が足した
-    // 固定した開始点 (後の課題の開始点が、この課題の実装を含んでいた場合も) と、開いたヒント・
-    // 解答例・解説 (#36) を含めたものを見る。
     const forced = forcedHumanReasons({
-      kind: bundle.manifest.kind,
       mode: input.mode,
       machineCheck: verified.check,
-      support: supportLog,
-      recordedSupport:
-        isAssessmentKind(bundle.manifest.kind) &&
-        (await hasRecordedSupport(db, {
-          studentId: caller.id,
-          taskId: task.id,
-          submittedAt: now,
-        })),
     });
     const progressStatus = forced.length === 0 ? "submitted" : "instructor-pending";
     // 非公開の素材 (解答例・観点) の版を、課題の版と同じ時点で記録する。課題の版のハッシュは
@@ -219,7 +188,6 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
           explanation: input.explanation,
           shareReflection: input.mode === "submit" && input.shareReflection === true,
           debuggingRecord: input.debuggingRecord ?? null,
-          supportLog,
           machineCheck: verified.check,
           taskSnapshot: { ...bundle, files: { "README.md": bundle.files["README.md"] ?? "" } },
           assessedSkills: definition.skills.assesses,
@@ -429,27 +397,13 @@ export class AiReviewNotApplicable extends ApiError {
 }
 
 /**
- * AI が合格にしようとした提出が、当てる直前に人に回す条件に当たった (例: 確定までの間に
- * 確認A・Bの支援の記録が届いた)。結果を捨てずに「人に回す」へ切り替えるために分ける。
+ * AI が合格にしようとした提出が、当てる直前に人に回す条件に当たった。結果を捨てずに「人に回す」へ切り替えるために分ける。
  */
 export class AiReviewNeedsHuman extends ApiError {
   constructor(readonly reasons: RouteReason[]) {
     super("この提出は人のレビューが必要です", 409);
     this.name = "AiReviewNeedsHuman";
   }
-}
-
-/** 確認A・Bで、提出より前にサーバーが記録した支援があるか (提出の申告とは別、#38)。 */
-export async function assessmentRecordedSupport(
-  db: Db,
-  row: Pick<typeof submissions.$inferSelect, "studentId" | "taskId" | "taskKind" | "submittedAt">,
-) {
-  if (!isAssessmentKind(row.taskKind ?? "") || !row.studentId || !row.taskId) return false;
-  return hasRecordedSupport(db, {
-    studentId: row.studentId,
-    taskId: row.taskId,
-    submittedAt: row.submittedAt,
-  });
 }
 
 /** 課題のロック (提出の保存・確定と共有)。確認A・Bの組のロックより先に取る。 */
@@ -473,14 +427,11 @@ async function assertAiApplicable(
   if (!row.aiReviewStatus || !allowed.includes(row.aiReviewStatus))
     throw new AiReviewNotApplicable();
   if (outcome === "confirmed") {
-    // 人に回す条件は、AI の結果を記録したあとに届いた支援の記録も含めて当てる直前に確かめ直す。
+    // 人に回す条件は、結果を当てる直前に確かめ直す。
     // 当たれば呼び出し側が「人に回す」に切り替える (確認待ちのまま残さない)。
     const forced = forcedHumanReasons({
-      kind: row.taskKind,
       mode: row.submissionMode,
       machineCheck: row.machineCheck ?? null,
-      support: row.supportLog ?? null,
-      recordedSupport: await assessmentRecordedSupport(db, row),
     });
     if (forced.length > 0) throw new AiReviewNeedsHuman(forced);
   }
@@ -909,25 +860,20 @@ export async function reviewTaskSubmission(
     }
     if (notice && source !== "tests") statements.push(db.insert(notifications).values(notice));
     if (verdict === "pass") {
-      // 提出の申告に加え、この提出より前の AI チャット・相談などの記録も支援に数える (#38)。
-      const assisted = await isAssistedSubmission(db, {
-        ...row,
-        studentId: row.studentId,
-        taskId: row.taskId,
-      });
       const basis =
-        !assisted && row.taskKind === "assessment-b" && scope
+        row.taskKind === "assessment-b" && scope
           ? await retentionBasis(db, row.studentId, scope)
           : null;
       for (const skillId of row.assessedSkills) {
-        const level = assisted ? "supported" : unassistedLevel(basis, row.submittedAt, skillId);
+        const level = retentionLevel(basis, row.submittedAt, skillId);
         statements.push(
           db.insert(skillEvidence).values({
             userId: row.studentId,
             skillId,
             level,
             submissionId: id,
-            assisted,
+            // 廃止予定の NOT NULL 列なので、固定値で保存する。
+            assisted: false,
             createdAt: now,
           }),
         );
@@ -1049,7 +995,6 @@ async function retentionBasis(
     .where(
       and(
         eq(skillEvidence.userId, studentId),
-        eq(skillEvidence.assisted, false),
         eq(submissions.studentId, studentId),
         eq(submissions.taskContentHash, tasks.contentHash),
         inIds(
@@ -1064,8 +1009,8 @@ async function retentionBasis(
   };
 }
 
-/** 支援なしで合格した確認Bの水準。 */
-function unassistedLevel(
+/** 合格した確認Bの水準。 */
+function retentionLevel(
   basis: { due: number; skills: Set<string> } | null,
   submittedAt: Date,
   skillId: string,
@@ -1076,8 +1021,8 @@ function unassistedLevel(
 }
 
 /**
- * 確認Aの判定を確定・訂正したあと、同じ組の確認Bの支援なしの証跡の水準を付け直す。
- * Aの合格を取り消せば定着は自力に戻り、合格に戻せば定着に戻る。支援付きの証跡は変えない。
+ * 確認Aの判定を確定・訂正したあと、同じ組の確認Bの証跡の水準を付け直す。
+ * Aの合格を取り消せば定着は確認済みに戻り、合格に戻せば定着に戻る。
  */
 async function recomputeRetained(db: Db, studentId: string, scope: AssessmentScope) {
   const rows = await db
@@ -1098,13 +1043,12 @@ async function recomputeRetained(db: Db, studentId: string, scope: AssessmentSco
         eq(tasks.pattern, scope.pattern),
         // 退役した類題の履歴は更新しない。
         isNull(tasks.variantOf),
-        eq(skillEvidence.assisted, false),
       ),
     );
   if (rows.length === 0) return;
   const basis = await retentionBasis(db, studentId, scope);
   const [first, ...rest] = rows.flatMap((r) => {
-    const level = unassistedLevel(basis, r.submittedAt, r.skillId);
+    const level = retentionLevel(basis, r.submittedAt, r.skillId);
     return level === r.level
       ? []
       : [db.update(skillEvidence).set({ level }).where(eq(skillEvidence.id, r.id))];

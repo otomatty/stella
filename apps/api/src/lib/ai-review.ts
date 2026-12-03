@@ -41,7 +41,6 @@ import { autoCompleteStagesIfMet } from "./stage-auto-complete.js";
 import {
   AiReviewNeedsHuman,
   AiReviewNotApplicable,
-  assessmentRecordedSupport,
   escalateTaskSubmission,
   reviewTaskSubmission,
 } from "./task-submission.js";
@@ -56,14 +55,11 @@ export { type LoadedMaterial, loadMaterial } from "./ai-review-material.js";
 
 type SubmissionRow = typeof submissions.$inferSelect;
 
-/** AI の判定によらず人に回す条件のうち、提出の行とサーバーの記録で分かるもの。 */
-export async function submissionForcedReasons(db: Db, row: SubmissionRow): Promise<RouteReason[]> {
+/** AI の判定によらず人に回す条件のうち、提出の行で分かるもの。 */
+export function submissionForcedReasons(row: SubmissionRow): RouteReason[] {
   return forcedHumanReasons({
-    kind: row.taskKind ?? "basic",
     mode: row.submissionMode,
     machineCheck: row.machineCheck ?? null,
-    support: row.supportLog ?? null,
-    recordedSupport: await assessmentRecordedSupport(db, row),
   });
 }
 
@@ -118,7 +114,7 @@ export async function runAiReview(
     detail: e instanceof Error ? e.message.slice(0, 500) : "教材を読み出せません",
   }));
   const kind = row.taskKind ?? "basic";
-  const forced = await submissionForcedReasons(db, row);
+  const forced = submissionForcedReasons(row);
   let call: AiCallResult & { provider?: AiReviewProvider | null };
   let provider: AiReviewProvider | null = null;
   let prompt: BuiltReviewPrompt | null = null;
@@ -246,7 +242,7 @@ export async function applyAiReview(
   } catch (e) {
     if (e instanceof AiReviewNotApplicable) return "superseded";
     if (e instanceof AiReviewNeedsHuman) {
-      // 記録したあとに人に回す条件に当たった (支援の記録が後から届いた等)。結果を「人に回す」に
+      // 記録したあとに人に回す条件に当たった。結果を「人に回す」に
       // 切り替えて当てる。ロックを取れなければ次の試行で同じ結果 (人に回す) を当て直す。
       await db
         .update(aiReviews)
@@ -351,7 +347,12 @@ export async function latestAiReview(db: Db, submissionId: string) {
     .where(eq(aiReviews.submissionId, submissionId))
     .orderBy(desc(aiReviews.createdAt))
     .limit(1);
-  return latest ?? null;
+  return latest
+    ? {
+        ...latest,
+        routeReasons: latest.routeReasons.filter((reason) => ROUTE_REASONS.includes(reason)),
+      }
+    : null;
 }
 
 /**

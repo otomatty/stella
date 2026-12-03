@@ -20,10 +20,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": [
     "SRC-dev-env-explorer-20261107",
     "SRC-dev-env-files-20261107"

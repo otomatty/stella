@@ -19,7 +19,6 @@ import {
   isRunResult,
   problemFolderSubmissionIssue,
   PROBLEM_FOLDER_LIMITS,
-  type SupportEvent,
   type TaskSubmissionInput,
 } from "@stella/shared/tasks/submission";
 import { apiRequest, apiSession } from "./api.js";
@@ -32,18 +31,14 @@ import {
   sha256Hex,
 } from "./runner/files.js";
 import { loadTask } from "./runner/run-task.js";
-import { taskBundleUrl, taskFixedStartUrl } from "./task-bundle-url.js";
+import type { SubmissionDraft } from "./submission-form-view.js";
+import { taskBundleUrl } from "./task-bundle-url.js";
 import {
   hasDeferredDistribution,
   protectedTaskFiles,
   releaseDeferredFiles,
 } from "./task-distribution.js";
-import {
-  readDistribution,
-  readRecordedSupport,
-  SUBMIT_AGAIN,
-  type SubmissionNotes,
-} from "./task-submission.js";
+import { readDistribution, SUBMIT_AGAIN } from "./task-submission.js";
 
 /** 未提出、手元の確認が合格、サーバーに提出済み。 */
 export type ProblemWorkStatus = "not-submitted" | "local-passed" | "submitted";
@@ -390,14 +385,10 @@ async function readTaskProblems(
           async (receipt) => {
             const signal = AbortSignal.timeout(4_000);
             const options = { signal, ...(session === undefined ? {} : { session }) };
-            const { bundle } =
-              receipt.variant === "fixed-start"
-                ? await apiRequest<TaskBundleResponse>(taskFixedStartUrl(), {
-                    ...options,
-                    method: "POST",
-                    body: { taskId: manifest.id },
-                  })
-                : await apiRequest<TaskBundleResponse>(taskBundleUrl(manifest.id), options);
+            const { bundle } = await apiRequest<TaskBundleResponse>(
+              taskBundleUrl(manifest.id),
+              options,
+            );
             if (session !== apiSession()) throw new Error("LMS への接続が変わりました");
             if (bundle.manifest.id !== manifest.id || bundle.contentHash !== receipt.contentHash)
               throw new Error(
@@ -444,16 +435,15 @@ const RECHECK = `確認後にファイルが変わっています。${SUBMIT_AGA
 export async function prepareProblemSubmission(
   root: string,
   problemId: string,
-  support: SupportEvent[],
 ): Promise<TaskSubmissionInput> {
-  return prepareProblemInput(root, problemId, "submit", { explanation: "", support });
+  return prepareProblemInput(root, problemId, "submit", { explanation: "" });
 }
 
 /** 相談は、確認後に書き直したファイルと、その問題の実行結果を送る。 */
 export async function prepareProblemConsultation(
   root: string,
   problemId: string,
-  notes: SubmissionNotes,
+  notes: SubmissionDraft,
 ): Promise<TaskSubmissionInput> {
   return prepareProblemInput(root, problemId, "consult", notes);
 }
@@ -462,7 +452,7 @@ async function prepareProblemInput(
   root: string,
   problemId: string,
   mode: "submit" | "consult",
-  notes: SubmissionNotes,
+  notes: SubmissionDraft,
 ): Promise<TaskSubmissionInput> {
   const loaded = await loadTask(root);
   if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
@@ -568,7 +558,7 @@ export async function sendProblemSubmission(
   problemId: string,
   session?: number,
 ): Promise<ProblemSubmitResponse> {
-  const body = await prepareProblemSubmission(root, problemId, await readRecordedSupport(root));
+  const body = await prepareProblemSubmission(root, problemId);
   return apiRequest<ProblemSubmitResponse>("/api/submissions", {
     method: "POST",
     body,
@@ -579,7 +569,7 @@ export async function sendProblemSubmission(
 export async function sendProblemConsultation(
   root: string,
   problemId: string,
-  notes: SubmissionNotes,
+  notes: SubmissionDraft,
   session?: number,
 ): Promise<{ id: string; attempt: number }> {
   const body = await prepareProblemConsultation(root, problemId, notes);

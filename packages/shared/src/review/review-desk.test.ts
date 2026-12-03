@@ -28,7 +28,6 @@ describe("人に回した提出のキューの分け方", () => {
     expect(group("no-rubric")).toBe("ai-failed");
     expect(group("rubric-unmet", "low-confidence")).toBe("rule");
     expect(group("test-fitting")).toBe("rule");
-    expect(group("unallowed-support")).toBe("rule");
     expect(group("low-confidence", "solution-leak")).toBe("confidence");
     expect(group("rubric-undetermined")).toBe("confidence");
     // 理由の記録が無いのに人に回っている提出は、AI の判定が無い側に置く。

@@ -167,7 +167,7 @@ beforeEach(async () => {
     extensionPath: path.join(state.home, "extension"),
     subscriptions: [],
   } as unknown as ExtensionContext;
-  state.apiRequest.mockResolvedValue({ bundle, fixedStart: false });
+  state.apiRequest.mockResolvedValue({ bundle });
 });
 afterEach(async () => {
   await rm(state.home, { recursive: true, force: true });
@@ -318,7 +318,6 @@ describe("課題を開く", () => {
           ".stella/task.json": Buffer.from(JSON.stringify(modernManifest)).toString("base64"),
         },
       },
-      fixedStart: false,
     });
     await openDistributedTask(context, taskId);
     expect(state.showInformationMessage).not.toHaveBeenCalled();
@@ -1054,7 +1053,7 @@ describe("課題を開いた画面", () => {
             taskPassed: false,
           };
         }
-        return { bundle: problemBundle, fixedStart: false };
+        return { bundle: problemBundle };
       });
       state.folders = [training];
       await openDistributedTask(context, taskId, requested);
@@ -1087,7 +1086,7 @@ describe("課題を開いた画面", () => {
         ).toString("base64"),
       },
     };
-    state.apiRequest.mockResolvedValue({ bundle: many, fixedStart: false });
+    state.apiRequest.mockResolvedValue({ bundle: many });
     state.folders = [training];
     await openDistributedTask(context, taskId);
     const opened = state.showTextDocument.mock.calls.map(
@@ -1118,7 +1117,7 @@ describe("課題を開いた画面", () => {
         ).toString("base64"),
       },
     };
-    state.apiRequest.mockResolvedValue({ bundle: withImage, fixedStart: false });
+    state.apiRequest.mockResolvedValue({ bundle: withImage });
     state.folders = [training];
     state.unopenable.add(path.join(taskRoot(), "index.js"));
     await openDistributedTask(context, taskId);
@@ -1166,74 +1165,10 @@ describe("課題を開いた画面", () => {
         ...bundle,
         files: { ...bundle.files, ".stella/task.json": Buffer.from("{}").toString("base64") },
       },
-      fixedStart: false,
     });
     state.folders = [training];
     await openDistributedTask(context, taskId);
     expect(state.showTextDocument).not.toHaveBeenCalled();
     expect(state.executeCommand).toHaveBeenCalledWith("stella.showTaskReadme", taskRoot());
-  });
-});
-
-describe("固定した開始点から始める", () => {
-  const fixedBundle: TaskBundle = {
-    ...bundle,
-    files: { ...bundle.files, "index.js": Buffer.from("works so far").toString("base64") },
-  };
-  async function run() {
-    registerTaskOpening(context);
-    const handler = state.commands.get("stella.startFromFixedStart");
-    if (!handler) throw new Error("command not registered");
-    await handler();
-  }
-  beforeEach(async () => {
-    state.folders = [training];
-    await openDistributedTask(context, taskId);
-    await writeFile(path.join(taskRoot(), "index.js"), "broken learner code");
-    state.activeFile = path.join(taskRoot(), "README.md");
-    state.showTextDocument.mockClear();
-  });
-  it("確認のうえで隣のフォルダーに準備し、元の課題フォルダーは変えない", async () => {
-    state.apiRequest
-      .mockResolvedValueOnce({ bundle, fixedStart: true })
-      .mockResolvedValueOnce({ bundle: fixedBundle });
-    state.showWarningMessage.mockResolvedValueOnce("固定した開始点を使う");
-    await run();
-    expect(state.apiRequest).toHaveBeenNthCalledWith(
-      2,
-      `/api/tasks/bundle?taskId=course%2Funit%2Fq1&extension=${extensionVersion}`,
-    );
-    expect(state.apiRequest).toHaveBeenLastCalledWith(
-      `/api/tasks/fixed-start?extension=${extensionVersion}`,
-      {
-        method: "POST",
-        body: { taskId },
-      },
-    );
-    const fixed = path.join(training, "course/unit/q1-fixed-start");
-    expect(await readFile(path.join(fixed, "index.js"), "utf8")).toBe("works so far");
-    expect(JSON.parse(await readFile(path.join(fixed, ".stella/support.json"), "utf8"))).toEqual([
-      expect.objectContaining({ kind: "fixed-start" }),
-    ]);
-    expect(await readFile(path.join(taskRoot(), "index.js"), "utf8")).toBe("broken learner code");
-    readmeOpened(fixed);
-  });
-  it("取り消したら LMS に記録を求めない", async () => {
-    state.apiRequest.mockResolvedValueOnce({ bundle, fixedStart: true });
-    state.showWarningMessage.mockResolvedValueOnce(undefined);
-    await run();
-    expect(state.apiRequest).toHaveBeenCalledTimes(2);
-    expect(state.apiRequest).not.toHaveBeenCalledWith(
-      expect.stringContaining("/api/tasks/fixed-start"),
-      expect.anything(),
-    );
-  });
-  it("開始点の無い課題では案内だけを出す", async () => {
-    state.apiRequest.mockResolvedValueOnce({ bundle, fixedStart: false });
-    await run();
-    expect(state.showInformationMessage).toHaveBeenCalledWith(
-      expect.stringContaining("固定した開始点がありません"),
-    );
-    expect(state.showWarningMessage).not.toHaveBeenCalled();
   });
 });

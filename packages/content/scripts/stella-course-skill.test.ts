@@ -97,7 +97,6 @@ describe("scaffold.mjs", () => {
       pattern: string;
       checks: { lint: boolean };
       submit: { files: string[]; explanation: boolean };
-      support: { hintLevels: number };
     };
     expect(nodeTask).toMatchObject({
       id: "demo/m0/q01-greet",
@@ -106,7 +105,6 @@ describe("scaffold.mjs", () => {
       pattern: "html-page",
       toolchain: 2,
       checks: { lint: true, format: true },
-      support: { hintLevels: 2, solutionUnlock: "after-hints" },
     });
     expect(nodeTask.submit.files).toContain("src/greet.js");
     expect(nodeTask.submit.explanation).toBe(false);
@@ -115,7 +113,6 @@ describe("scaffold.mjs", () => {
       greet,
     );
     expect(readFileSync(join(nodeDir, "tests", "greet.test.js"), "utf8")).toContain("greet");
-    expect(readFileSync(join(nodeDir, "hints.md"), "utf8")).toContain("## ヒント2");
     expect(existsSync(join(nodeDir, "private", "variants"))).toBe(false);
 
     writeFileSync(join(nodeDir, "starter", "src", "greet.js"), "export const kept = true;\n");
@@ -164,18 +161,12 @@ describe("scaffold.mjs", () => {
       readFileSync(join(stages, "demo", "modules", "m0", "tasks", "q02-next", "task.json"), "utf8"),
     ) as {
       pattern: string;
-      support: { hintLevels: number; solutionUnlock: string };
+      support?: { aiChat: false };
       submit: { explanation: boolean };
     };
     expect(task.pattern).toBe("from-sibling");
-    expect(task.support).toEqual({ hintLevels: 0, solutionUnlock: "passed" });
+    expect(task.support).toEqual({ aiChat: false });
     expect(task.submit.explanation).toBe(true);
-    expect(
-      readFileSync(
-        join(stages, "demo", "modules", "m0", "tasks", "q02-next", "hints.md"),
-        "utf8",
-      ).trim(),
-    ).toMatch(/^<!--/);
   });
 });
 

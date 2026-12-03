@@ -20,8 +20,6 @@ import { ApiError, type Caller } from "./authz.js";
 import { canAccessTask } from "./task-access.js";
 import { loadCodingRuleSet } from "./coding-rule-set.js";
 import { withResourceLock } from "./resource-lock.js";
-import { withRecordedFixedStart } from "./task-fixed-start.js";
-import { withRecordedHelp } from "./task-help.js";
 import {
   loadTaskProblemHashes,
   loadProblemRevisionHashes,
@@ -156,26 +154,13 @@ function nextAttempt(userId: string, taskId: string) {
   return sql`(select coalesce(max(attempt), 0) + 1 from submissions where student_id = ${userId} and task_id = ${taskId})`;
 }
 
-async function problemCompletionMetadata(
-  db: Db,
-  userId: string,
-  task: ProblemTask,
-  now: Date,
-  support: TaskSubmissionInput["support"] = [],
-) {
-  const scope = { userId, taskId: task.id };
-  const supportLog = await withRecordedHelp(
-    db,
-    scope,
-    await withRecordedFixedStart(db, scope, support, now),
-    now,
-  );
+async function problemCompletionMetadata(db: Db, task: ProblemTask) {
   const ruleSetHash = (await loadCodingRuleSet(db, task.stageSlug)).hash;
   const privateVersion =
     task.privateFiles === null
       ? null
       : { hash: await sha256Hex(task.privateFiles), files: task.privateFiles };
-  return { supportLog, ruleSetHash, privateVersion };
+  return { ruleSetHash, privateVersion };
 }
 
 type SubmissionInsert = typeof submissions.$inferInsert;
@@ -189,11 +174,7 @@ async function appendProblemCompletion(
   assesses: string[],
   writes: BatchItem<"sqlite">[],
   now: Date,
-  {
-    supportLog,
-    ruleSetHash,
-    privateVersion,
-  }: Awaited<ReturnType<typeof problemCompletionMetadata>>,
+  { ruleSetHash, privateVersion }: Awaited<ReturnType<typeof problemCompletionMetadata>>,
   local?: Pick<SubmissionInsert, "localResult" | "testHashes" | "machineCheck">,
 ) {
   const [pending] = await db
@@ -210,7 +191,6 @@ async function appendProblemCompletion(
     machineCheck: local?.machineCheck ?? null,
     explanation: "",
     debuggingRecord: null,
-    supportLog,
     taskSnapshot: { ...bundle, files: { "README.md": bundle.files["README.md"] ?? "" } },
     assessedSkills: assesses,
     stageTitle: task.stageTitle,
@@ -391,7 +371,7 @@ export async function completeCarriedProblemTask(
         );
         return { passed: true };
       }
-      const metadata = await problemCompletionMetadata(db, caller.id, task, now);
+      const metadata = await problemCompletionMetadata(db, task);
       const writes: BatchItem<"sqlite">[] = [];
       const completionId = await appendProblemCompletion(
         db,
@@ -466,7 +446,7 @@ export async function submitTaskProblem(
     sha256: files ? await sha256Hex(JSON.stringify(files)) : (file?.sha256 ?? ""),
   };
   const now = new Date();
-  const metadata = await problemCompletionMetadata(db, caller.id, task, now, input.support);
+  const metadata = await problemCompletionMetadata(db, task);
 
   const locked = await withResourceLock(
     db,

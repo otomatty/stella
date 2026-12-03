@@ -21,10 +21,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "attempts-or-passed"
-  },
   "sources": [
     "SRC-claude-docs-tool-use-20261031",
     "SRC-claude-docs-handle-tool-calls-20261031",

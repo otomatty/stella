@@ -24,10 +24,6 @@
     ],
     "escalateWhen": []
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": ["SRC-mdn-html-20261005"],
   "estimatedMinutes": 30,
   "protected": ["tests/**"],

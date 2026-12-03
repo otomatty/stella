@@ -178,7 +178,7 @@ export function UserCurrentStage({
                     <Badge variant="warning">確認が {task.local_failure_streak} 回失敗</Badge>
                   ) : (
                     <Badge variant={taskVariant[task.state]}>
-                      {task.assisted ? "支援付きで合格" : TASK_STATUS_LABELS[task.state]}
+                      {TASK_STATUS_LABELS[task.state]}
                     </Badge>
                   )}
                 </li>

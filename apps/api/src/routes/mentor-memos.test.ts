@@ -22,8 +22,6 @@ import {
   submissions,
   taskLocalRuns,
   taskProgress,
-  taskFixedStartUses,
-  taskHelpOpens,
   tasks,
   tenants,
 } from "../db/schema.js";
@@ -38,8 +36,7 @@ import {
   runMentorMemoCron,
 } from "../lib/mentor-memo.js";
 import { notifyStumbles } from "../lib/stumble-alerts.js";
-import { buildMentorMemoPrompt, MENTOR_MEMO_PROMPT_VERSION } from "../lib/mentor-memo-prompt.js";
-import { helpSupportEvents } from "../lib/task-help.js";
+import { MENTOR_MEMO_PROMPT_VERSION } from "../lib/mentor-memo-prompt.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { mentorMemosRoute } from "./mentor-memos.js";
@@ -189,7 +186,6 @@ async function seedWeek() {
       id: "s2",
       submissionMode: "consult",
       submittedAt: at("2026-10-09T01:00:00Z"),
-      // 前の試行の支援が繰り返し載っても 1 件に数える。
       supportLog: [{ kind: "hint", at: "2026-10-07T00:30:00.000Z" }],
     },
   ]);
@@ -457,12 +453,12 @@ describe("週次の育成メモを書く (cron)", () => {
       passedTaskCount: 1,
       passedTasks: [{ title: "はじめてのページ", kind: "basic" }],
       skills: {
-        counts: { supported: 0, independent: 1, retained: 0 },
-        changed: [{ skill: "HTML", level: "independent" }],
+        counts: { independent: 1, retained: 0 },
+        changed: [],
       },
       stumbles: { idle: 1 },
       failureStreaks: [{ title: "はじめてのページ", streak: 4 }],
-      support: { hint: 1, consult: 1 },
+      consultations: 1,
       reviews: {
         aiConfirmed: 0,
         aiEscalated: 1,
@@ -566,8 +562,8 @@ describe("週次の育成メモを書く (cron)", () => {
     expect((await memoRows())[0]).toMatchObject({ source: "fallback", failure: "refusal" });
   });
 
-  it("週が閉じてもすぐには書かず、猶予の間に届いた提出の支援を前の週に数えてから書く", async () => {
-    // 月曜 09:00 (日本時間)。前の週は閉じたが、日曜に使った支援がまだ届いていない。
+  it("週が閉じてから猶予を置き、翌週の提出は前の週に数えない", async () => {
+    // 月曜 09:00 (日本時間)。前の週は閉じた直後。
     const monday = new Date("2026-10-12T00:00:00Z");
     expect(await runMentorMemoCron(env, db, () => monday.getTime())).toEqual([]);
     expect((await memoRows())[0]).toMatchObject({ weekStart: WEEK, state: "queued" });
@@ -582,7 +578,6 @@ describe("週次の育成メモを書く (cron)", () => {
       code: "",
       submissionMode: "submit",
       submittedAt: new Date("2026-10-12T02:00:00Z"),
-      supportLog: [{ kind: "solution", at: "2026-10-11T10:00:00.000Z" }],
     });
     // 猶予 (週の終わりから 24 時間) の間は書かない。
     expect(await runMentorMemoCron(env, db, () => monday.getTime() + 14 * 3_600_000)).toEqual([]);
@@ -590,123 +585,12 @@ describe("週次の育成メモを書く (cron)", () => {
     expect(
       await runMentorMemoCron(env, db, () => new Date("2026-10-12T15:01:00Z").getTime()),
     ).toEqual(["fallback"]);
-    expect((await memoRows())[0]?.material?.support).toMatchObject({ solution: 1 });
-  });
-
-  it("固定した開始点は受け取った週の支援に数え、提出に写った同じ受け取りとは重ねない", async () => {
-    await db.insert(taskFixedStartUses).values({
-      userId: "learner",
-      taskId: "practice",
-      contentHash: HASH,
-      usedAt: new Date("2026-10-07T00:00:00Z"),
-    });
-    // 受け取ったあと、まだ提出していない。
-    await runMentorMemoCron(env, db, () => NOW.getTime());
-    expect((await memoRows())[0]?.material?.support).toEqual({ "fixed-start": 1 });
-
-    // 提出すると、拡張の記録 (受け取りと時刻が少し違う) とサーバーの写しが支援に載る。
-    await db.delete(mentorMemos);
-    await db.insert(submissions).values({
-      id: "with-fixed-start",
-      studentId: "learner",
-      taskId: "practice",
-      taskContentHash: HASH,
-      taskKind: "basic",
-      stageTitle: "開発環境",
-      assignmentTitle: "はじめてのページ",
-      code: "",
-      submissionMode: "submit",
-      submittedAt: new Date("2026-10-08T00:00:00Z"),
-      supportLog: [
-        { kind: "fixed-start", at: "2026-10-07T00:00:04.000Z", detail: "固定した開始点から始めた" },
-        { kind: "fixed-start", at: "2026-10-07T00:00:00.000Z" },
-      ],
-    });
-    await runMentorMemoCron(env, db, () => NOW.getTime());
-    expect((await memoRows())[0]?.material?.support).toEqual({ "fixed-start": 1 });
-  });
-
-  it("ヒント・解答例・解説を開いた記録は開いた週の支援に数え、提出に写った同じ記録とは重ねない", async () => {
-    const open = (item: "hint" | "solution", level: number, at: string, contentHash = HASH) => ({
-      userId: "learner",
-      taskId: "practice",
-      item,
-      level,
-      contentHash,
-      privateHash: "b".repeat(64),
-      afterPass: false,
-      openedAt: new Date(at),
-    });
-    const opens = [
-      // 前の週に開いた段は、この週には数えない。
-      open("hint", 1, "2026-09-30T00:00:00Z"),
-      open("hint", 2, "2026-10-06T00:00:00Z"),
-      // 版を変えて開き直した同じ段は重ねない (段ごとに最初の 1 回)。
-      open("hint", 2, "2026-10-07T00:00:00Z", "c".repeat(64)),
-      open("solution", 0, "2026-10-08T00:00:00Z"),
-    ];
-    await db.insert(taskHelpOpens).values(opens);
-    // 開いたあと、まだ提出していない。
-    await runMentorMemoCron(env, db, () => NOW.getTime());
-    expect((await memoRows())[0]?.material?.support).toEqual({ hint: 1, solution: 1 });
-
-    // 提出すると、開いた記録の写し (`withRecordedHelp`) が支援に載る。
-    await db.delete(mentorMemos);
-    await db.insert(submissions).values({
-      id: "with-help",
-      studentId: "learner",
-      taskId: "practice",
-      taskContentHash: HASH,
-      taskKind: "basic",
-      stageTitle: "開発環境",
-      assignmentTitle: "はじめてのページ",
-      code: "",
-      submissionMode: "submit",
-      submittedAt: new Date("2026-10-09T00:00:00Z"),
-      supportLog: helpSupportEvents(
-        opens.map((o) => ({
-          item: o.item,
-          level: o.level,
-          openedAt: o.openedAt,
-          afterPass: o.afterPass,
-        })),
-      ),
-    });
-    await runMentorMemoCron(env, db, () => NOW.getTime());
-    expect((await memoRows())[0]?.material?.support).toEqual({ hint: 1, solution: 1 });
-  });
-
-  it("週末に使った支援を週明けに提出しても、支援の時刻の週に数える (提出の数は提出の日時で数える)", async () => {
-    await seedWeek();
-    await db.insert(submissions).values({
-      id: "monday",
-      studentId: "learner",
-      taskId: "practice",
-      taskContentHash: HASH,
-      taskKind: "basic",
-      stageTitle: "開発環境",
-      assignmentTitle: "はじめてのページ",
-      code: "",
-      submissionMode: "submit",
-      submittedAt: new Date("2026-10-12T01:00:00Z"),
-      supportLog: [
-        // 日曜 19:00 (日本時間) に解答を開き、月曜に提出した。
-        { kind: "solution", at: "2026-10-11T10:00:00.000Z" },
-        // 前の試行と同じ支援は 1 件のまま。
-        { kind: "hint", at: "2026-10-07T00:30:00.000Z" },
-        // 次の週に使った支援は数えない。
-        { kind: "instructor", at: "2026-10-11T16:00:00.000Z" },
-      ],
-    });
-    await runMentorMemoCron(env, db, () => NOW.getTime());
-    const [memo] = await memoRows();
-    expect(memo?.material?.support).toEqual({ hint: 1, consult: 1, solution: 1 });
-    expect(memo?.material?.activity).toMatchObject({ activeDays: 4, submissions: 2 });
+    expect((await memoRows())[0]?.material?.activity.submissions).toBe(0);
   });
 
   it("材料を集められないまま試行の上限に達したら、作れなかったメモとして終える", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    database.sqlite.exec("drop table task_help_opens");
+    database.sqlite.exec("drop table skill_evidence");
     let at = NOW.getTime();
     for (let i = 1; i < MAX_MEMO_ATTEMPTS; i++) {
       expect(await runMentorMemoCron(env, db, () => at)).toEqual(["retry"]);
@@ -721,7 +605,7 @@ describe("週次の育成メモを書く (cron)", () => {
       leaseId: null,
       summary: null,
     });
-    expect(memo?.lastError).toContain("task_help_opens");
+    expect(memo?.lastError).toContain("skill_evidence");
     // 終えたメモはもう取らない。
     expect(await runMentorMemoCron(env, db, () => at + 15 * MIN)).toEqual([]);
     // 講師の画面には「作れなかった」として出し、対応は受け付けない。
@@ -835,26 +719,6 @@ describe("つまずきの知らせをメモの材料に載せる", () => {
       await keepActive();
       for (const [i, id] of ["e1", "e2", "e3"].entries()) await escalated(id, 10 - i);
     },
-    "hints-exhausted": async () => {
-      await keepActive();
-      await db
-        .update(tasks)
-        .set({
-          definition: JSON.stringify({ support: { hintLevels: 2, solutionUnlock: "after-hints" } }),
-        })
-        .where(eq(tasks.id, "practice"));
-      await db.insert(taskHelpOpens).values(
-        [1, 2].map((level) => ({
-          userId: "learner",
-          taskId: "practice",
-          item: "hint" as const,
-          level,
-          contentHash: HASH,
-          privateHash: HASH,
-          openedAt: new Date(IN_WEEK.getTime() - (3 - level) * 3_600_000),
-        })),
-      );
-    },
   };
 
   it.each(Object.keys(setups))("%s の知らせが材料に載る", async (signal) => {
@@ -928,24 +792,6 @@ describe("講師の画面 (GET /api/mentor-memos)", () => {
     expect(JSON.stringify(body)).not.toContain("leaseId");
     const other = await json<List>(await list("teacher", "?week=2026-09-28"));
     expect(other.memos).toEqual([]);
-  });
-
-  it("保存済みの材料にある旧種別や未知の種別は API と AI の入力から除く", async () => {
-    database.sqlite.exec(`
-      update mentor_memos
-      set material = json_set(material, '$.support."ai-chat"', 3, '$.support.obsolete', 2)
-    `);
-    const [saved] = await memoRows();
-    expect(saved?.material?.support).toMatchObject({ "ai-chat": 3, obsolete: 2 });
-    if (!saved?.material) throw new Error("メモの材料がありません");
-
-    const response = await list("teacher");
-    expect(response.status).toBe(200);
-    const { memos } = await json<List>(response);
-    expect(memos[0]?.material?.support).toEqual({ hint: 1, consult: 1 });
-    const prompt = JSON.stringify(buildMentorMemoPrompt(saved.material).messages);
-    expect(prompt).toContain("hint");
-    expect(prompt).not.toMatch(/ai-chat|obsolete/);
   });
 
   it("別の講師も同じメモを読み、受講者本人は読めない", async () => {

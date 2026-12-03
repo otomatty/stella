@@ -69,18 +69,15 @@ modules/<unit>/
     README.md           # 課題文と参照リンク (problems が無い課題に必須)
     starter/            # 内容を作業フォルダー直下へ配布
     tests/              # tests/ として配布
-    fixed-start/        # 任意。前の実装が壊れていて進めない受講者向けの「固定した開始点」
-    hints.md
     private/
       solution/         # starter を上書きした状態で手元のランナーに合格する解答例
-      explanation.md
       review.md
       mutants/          # 任意。解答例に重ねると検査に落ちる典型的な誤答
 ```
 
 `unit.json` は `{"plannedHours": 3, "skills": {"uses": [], "assesses": ["html-document"]}, "reuses": []}` の形です。スキルとパターンは `packages/content/skills.json`・`patterns.json` に `{ id, title }` で登録します。実行環境は `environments/<id>.json` に `id`・`version`・`requirements` を書きます。requirements は拡張の環境検査と同じ Node.js・npm・Git の版指定 (`min`・`maxMajor`・`majors`) です。Node.js は奇数版 (23 など) に対応しない道具が多いので、`"majors": [22, 24]` のように使える版を並べます。OS・ブラウザー・ライブラリの版もこの台帳に記録します。版を更新する際は ID を新しくし、過去の環境を残してください。
 
-`task.json` の必須項目は `id`（`<ステージ>/<単元>/<課題>`）・`title`・`kind`・`pattern`・`skills`・`runner`・`environment`・`submit`・`review`・`support`・`sources`・`estimatedMinutes` です。 確認 A と B を組にするときは同じ単元に置き、同じ `pattern` を指定します。
+`task.json` の必須項目は `id`（`<ステージ>/<単元>/<課題>`）・`title`・`kind`・`pattern`・`skills`・`runner`・`environment`・`submit`・`review`・`sources`・`estimatedMinutes` です。 確認 A と B を組にするときは同じ単元に置き、同じ `pattern` を指定します。
 
 問題つきの課題は、同じ課題の中を 1 問 1 ファイルまたは 1 フォルダーで確認・提出します。`problems` に `{ "id", "title" }` を 1 件以上書きます。`id` は英小文字・数字で始め、英小文字・数字・ハイフンだけです。課題の中で重複しません。書けるのは `static-preview` と、手順が Vitest・TypeScript の runner です。ファイルは ID から決まり、`ts-test` などは `src/<id>.ts` と `tests/<id>.test.ts`、`node-test`・`dom-test` は `src/<id>.js` と `tests/<id>.test.js`、`static-preview` は `src/<id>.html` と `tests/<id>.checks.json` を使う。フォルダー単位では `folder: true` を指定し、編集対象を `src/<id>/` に置きます。`review` は書かなくてよく、読み込み後は空のルーブリックになります。`submit.explanation` と `submit.debuggingRecord` は `false` でよいです。AI の一次レビューは通さず、問題が全部そろった提出を `review_source = 'tests'` で合格にします。合否は手元のテストが通ったという申告で、サーバーはコードを実行しません。
 
@@ -90,7 +87,6 @@ modules/<unit>/
 
 問題つきの課題には `README.md` を置きません (置くと検査で止まります)。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます。`references.json` の出典の対応先は従来どおり `tasks/<課題>/README.md` です。
 
-`problem-hints/<問題ID>.md` に、問題ごとの公開ヒントを Markdown で書けます。課題パネルの「この問題のヒント」で読め、開いても支援の記録に残りません。画像と OS 別ブロック (`:::os`) は使えません。解放条件と閲覧記録がある課題全体のヒントは `hints.md` に書きます。
 
 - `submit`: `files`（相対glob）、`explanation`、`debuggingRecord`。自力・統合・確認は説明必須、修正は修正記録必須です。
 - `review`: `rules` に適用するコーディング規則 `{ id, required }`、`rubric` に課題固有の項目 `{ id, criterion, required }`、`escalateWhen` に人に回す追加条件 (`optional-unmet`・`major-finding`) を書きます。必須の項目は `rules` と `rubric` を合わせて1つ以上要ります。`criterion` は「関数名が戻り値の意味を表している」のようにコードを見て当否を決められる文にし、「1〜5で採点」のような尺度や問いにしません。
@@ -99,33 +95,7 @@ modules/<unit>/
 
   任意の `example` は、課題と別の題材を `context`（60文字以内）に書き、同じ題材で直す前の `ng` と直した後の `ok` を比べます。コードはそれぞれ1〜20行、1行120文字以内です。解答例のコードを写さないでください。`content:check` は `problem`・`why`・`ng`・`ok` を `private/solution/` と照合します。
 - コーディング規則の正本は [coding-rules.md](coding-rules.md) (プログラム共通) と `stages/<slug>/coding-rules.md` (ステージの追加分) です。課題が指せるのは共通の規則と自分のステージの規則だけで、導入より前の課題では必須にできません。後のステージでも使う規則は共通の規則に書きます。書式は coding-rules.md の冒頭を参照してください。
-- `support`: `hintLevels`（ヒントの段数）と `solutionUnlock`（取り組み中に解答例を開ける条件）。解答を「隠す」より「出す順番」を決める項目で、種別ごとに書ける値が決まっています（07 §8。判定は `@stella/shared/tasks/help` の `TASK_HELP_POLICIES`）。
-
-  | 種別 | `solutionUnlock` | ヒント | 合格後 |
-  | --- | --- | --- | --- |
-  | 基礎・接続 | `after-hints`（ヒントを最後まで開いた次の段で解答例）か `passed` | 開ける | 解答例と解説を自動で開く |
-  | 自力・修正 | `attempts-or-passed`（決まった回数の挑戦のあとか合格後）か `passed` | 開ける | 解答例と解説（別解・選び方の理由） |
-  | 統合 | `passed` | 0段（取り組み中は仕様・状態見本・API 契約だけ） | 解答例（とレビューの所見） |
-  | 確認A・B | `passed` | 0段（公式ドキュメントと文法の参照だけ） | 確認Aだけ解答例。確認Bは出さない |
-
-  どの種別でも `never` を選べ、取り組み中も合格後も解答例と解説を出さない（選考の課題など。拡張は解答例・解説の欄を出さない。確認B と同じ見え方）。ヒントを出さないなら `hintLevels` を 0 にする。
-
-  `attempts` は `attempts-or-passed` の回数で、省略すると5回（`SOLUTION_UNLOCK_ATTEMPTS`）です。1回の挑戦は、手元の確認で失敗した1回（環境のエラーは数えない）と、提出1回（相談を含む）です。ほかの条件には書けません。
-
-  アプリ内の AI チャットは廃止し、現在は機能から `support.aiChat` を参照していません。今後の MCP で AI に課題文を渡さない印として使う予定なので、確認A・B などには引き続き `aiChat: false` を書きます。
-- `hints.md`: ヒントの段を `## ヒント<番号> <題>` の見出しで分けます。番号は1から順に振り、段の数を `support.hintLevels` とそろえます。段の順は「方針 → 手がかりのコード」で、解答例は書きません（`private/solution/` が最後の段として出ます）。段の中では `###` 以下の見出しとコードブロックを使えます。最初の見出しより前に本文は置けません。ヒント0段の課題は空（かコメントだけ）にします。題は段を開いたときに見出しとして出ます（開く前は「ヒント2」のように番号だけ）。`content:check` が形と段の数を検査します。
-
-  ````markdown
-  ## ヒント1 方針
-
-  見出しは `h1` 要素の中の文字です。…
-
-  ## ヒント2 手がかりのコード
-
-  ```html
-  <h1>（ここに指定の見出しを書きます）</h1>
-  ```
-  ````
+- `support.aiChat` は任意です。MCP で AI に課題文を渡さない印として、確認A・B などには `false` を指定します。
 
 - `protected`・`toolchain`・`checks`・`static` は拡張用manifestと同じ形です。`.stella/task.json` は生成時に環境要件を解決し、実行に必要な項目だけを取り出します。任意コマンドは定義できません。
 - CI と公開の課題 (`"runner": "ci-deploy"`) は、確かめる GitHub Actions のワークフローを `"ci": { "workflow": ".github/workflows/deploy.yml" }` と書きます (必須。ほかの runner には書けません)。パスは受講者のリポジトリの一番上からで、`.github/workflows/` の下の `.yml`・`.yaml` に限り、`submit.files` か `protected` に当たるようにします (提出してレビューで読むか、配布して改変を照合する)。受講者は自分の公開リポジトリに push し、Actions の実行が成功したら拡張に実行の URL と公開先の URL を入力して提出します。提出を受けた API が GitHub の公開 API で、実行が成功で終わったこと・手元と同じコミットの実行であること・このワークフローの実行であることを確かめ、確かめられない・食い違う提出は講師の確認待ちにします (07 §5.5)。課題文には、公開リポジトリにすること・課題フォルダーをリポジトリの一番上にすること・Pages などの公開の設定を書きます。ひな形は `templates/runners/ci-deploy/` です。`content:check` は CI を動かさず、解答例を重ねた配布ファイルにワークフローがそろうことだけを確かめます。
@@ -144,11 +114,10 @@ oxlint の規則と例外は `packages/content/lint/` で runner → ステー�
 
 開発ラボG 研修の React 課題は `ts-test` を使います。`tsconfig.json` に `.ts` と `.tsx` を含め、`tsc --noEmit` のあとに Vitest と jsdom で画面を確かめます。提出には `src/**/*.ts` と `src/**/*.tsx` を指定し、テストと設定は `protected` に入れます。Hono の課題も `ts-test` を使い、Hono の版は研修の starter と環境台帳に記録します。
 
-課題は D1 の `tasks`、非公開の素材は `task_private` (最新) と素材の内容ハッシュごとの `task_private_versions` (追記だけ)、状態は `task_progress`、コーディング規則は `coding_rules` に投入します。解答例・`private/review.md` (観点とよくある違反)・規則・ルーブリックは AI の一次レビューの入力になり、AI は提出を受け付けた時点の素材の版を読みます。公開APIは一覧の必要項目と許可した bundle だけを返します。ヒント・解答例 (`private/solution/`)・解説 (`private/explanation.md`) は、解放条件を満たした受講者が拡張の課題パネルで開いたときだけ `/api/tasks/help` が返し、開いたことを記録します (提出は「支援付き」になります。罰ではなく記録です)。`private/review.md` はどの条件でも受講者へ返しません。非公開の素材 (`private/` と `hints.md`) は合わせて配布一式と同じ大きさまでです (D1 の 1 行に収めるため)。
+課題は D1 の `tasks`、非公開の素材は `task_private` (最新) と素材の内容ハッシュごとの `task_private_versions` (追記だけ)、状態は `task_progress`、コーディング規則は `coding_rules` に投入します。解答例・`private/review.md` (観点とよくある違反)・規則・ルーブリックは AI の一次レビューの入力になり、AI は提出を受け付けた時点の素材の版を読みます。公開APIは一覧の必要項目と許可した bundle だけを返します。`private/review.md` はどの条件でも受講者へ返しません。非公開の素材 (`private/`) は合わせて配布一式と同じ大きさまでです (D1 の 1 行に収めるため)。
 
 LMS は7状態と「VS Code で開く」を表示します。課題文のレッスンにも同じボタンが出ます (seed が `tasks.lesson_id` で結ぶ)。拡張は学習フォルダー (既定は `~/web-training`。受講者が初回に選ぶ) の `<ステージ>/<単元>/<課題>/` へ準備し、既存のファイルを上書きしません。
 
-`fixed-start/` は任意です。前の課題で作った成果物を使う課題で、その実装が壊れていて先へ進めない受講者に配る一式を置きます。starter の代わりに作業フォルダー直下へ置かれ、tests・`.stella/task.json` と、問題の無い課題の README は通常の配布と同じです。`protected` に当たるファイルは変えられず、この課題の解答例 (`private/solution/`) と同じファイルは置けません。確認A・Bには置けません。課題のフォルダー名を `-fixed-start` で終わらせることもできません (学習フォルダーで開始点のフォルダー名に使うため)。`content:check` は開始点に解答例を重ねて手元のランナーに通ることも確かめます。通常の配布一式と開始点は、それぞれ 1 ファイル 1MiB・合計 1.2MB までです (D1 の 1 行に収めるため。`TASK_BUNDLE_LIMITS`)。開始点を置く課題は `task.json` に `"fixedStart": { "covers": ["<ステージ>/<単元>/<課題>"] }` を書き、開始点が動く実装を含む前の課題を示します。順序から推測しないので必須で、同じステージでこの課題より前の課題だけを書けます (自分自身・重複は不可。開始点の無い課題には書けません)。開始点は bundle に混ぜず D1 `task_fixed_starts` に入り、受講者が拡張のコマンドで求めたときだけ API が返して、使ったことを `covers` と一緒に記録します (その課題と `covers` の課題の、受け取ったあとの提出は「支援付き」になります。開始点を写せば前の課題も出せるためで、受け取る前の提出は変わりません)。手元の合格は修了の判定と分けて記録します。課題文は資料用のテキストレッスンにも載ります。
 
 WindowsとmacOSで手順が違うところは、課題文の `README.md` に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）を書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。書き方と画像の置き方（`<名前>.windows.png` / `<名前>.macos.png`）は [STYLE_GUIDE.md の OS 別の手順](STYLE_GUIDE.md#os別の手順osのルール) です。Web と VS Code は OS のタブで出し、既定は受講者の OS です。
 

@@ -27,7 +27,6 @@ function material(ciRun: CiRunCheck | null): ReviewMaterial {
       explanation: "",
       debuggingRecord: null,
       localResult: null,
-      support: [],
       ciRun,
     },
   };

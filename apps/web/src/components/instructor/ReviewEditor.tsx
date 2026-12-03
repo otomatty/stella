@@ -32,7 +32,6 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { SUPPORT_LABELS } from "@stella/shared/tasks/submission-support";
 import { formatGradingSummaryText } from "@stella/shared/review/grading-summary";
 import {
   type EvidenceRef,
@@ -85,7 +84,6 @@ const BROKEN_RECORD_LABELS: Record<string, string> = {
   local_result: "手元の実行結果",
   test_hashes: "テストのハッシュ",
   debugging_record: "修正の記録",
-  support_log: "支援の記録",
   task_snapshot: "提出時の課題文",
   grading_summary: "自動の確認の記録",
 };
@@ -651,12 +649,6 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
                     </p>
                   ))
                 : null}
-              <p className="text-sm mt-3">
-                支援:{" "}
-                {taskDetail
-                  ? taskDetail.supportLog?.map((e) => SUPPORT_LABELS[e.kind]).join(" / ") || "なし"
-                  : ""}
-              </p>
               {taskDetail?.localResult?.steps.map((step) => (
                 <p className="text-sm" key={step.id}>
                   {step.label}: {step.summary}

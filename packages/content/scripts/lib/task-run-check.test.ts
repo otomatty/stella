@@ -164,7 +164,6 @@ function fixture(runner: TaskManifest["runner"]): TaskSeed {
       skills: { uses: [], assesses: [] },
       submit: { ...manifest.submit, explanation: false, debuggingRecord: false },
       review: { rubric: [], escalateWhen: [] },
-      support: { hintLevels: 0, solutionUnlock: "passed" },
       sources: [],
       estimatedMinutes: 10,
     },

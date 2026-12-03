@@ -21,10 +21,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "attempts-or-passed"
-  },
   "sources": [
     "SRC-mcp-tools-spec-20260728",
     "SRC-mcp-resources-spec-20260728"

@@ -1,5 +1,5 @@
 import { type Context, type Handler, Hono } from "hono";
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { loadProblemRevisionHashes, type ProblemHashCache } from "../lib/task-problem-hashes.js";
 import {
   completeCarriedProblemTask,
@@ -7,7 +7,6 @@ import {
   readTaskDefinition,
 } from "../lib/task-problem-submission.js";
 import {
-  bundleSizeProblem,
   parsePublicTaskBundle,
   type TaskBundleResponse,
   type TaskProblemItem,
@@ -27,13 +26,11 @@ import { type ProblemResultSource, problemStepLabel } from "@stella/shared/tasks
 import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
 import { type LocalRunReport, parseLocalRunReport } from "@stella/shared/tasks/local-report";
-import { parseHelpContentHash, parseHelpOpenRequest } from "@stella/shared/tasks/help";
 import type { Db } from "../db/client.js";
 import type { Env } from "../env.js";
 import {
   sections,
-  taskFixedStarts,
-  taskFixedStartUses,
+  submissions,
   taskProblemResults,
   taskProgress,
   taskRevisions,
@@ -41,7 +38,6 @@ import {
 } from "../db/schema.js";
 import { ApiError, type Caller, errorResponse, getCaller } from "../lib/authz.js";
 import { canAccessTask, canAccessTasks } from "../lib/task-access.js";
-import { getTaskHelp, openTaskHelp } from "../lib/task-help.js";
 import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "../lib/task-problem-steps.js";
 import { loadTaskRefs } from "../lib/task-refs.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
@@ -503,11 +499,7 @@ function requireTaskExtensionVersion(c: Context<{ Bindings: Env }>, required: st
     throw new ApiError(extensionUpgradeMessage(required), 426);
 }
 
-/**
- * 課題の配布ファイル (README・starter・tests・`.stella/task.json`)。private/・ヒント・
- * 固定した開始点は返さない。固定した開始点は「あるか」だけを返し、本体は下の POST で渡す。
- * ヒント・解答例・解説は解放条件を見て `/api/tasks/help` が返す。
- */
+/** 課題の公開配布ファイル (README・starter・tests・`.stella/task.json`)。 */
 tasksRoute.get("/api/tasks/bundle", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
@@ -518,11 +510,9 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
         contentHash: tasks.contentHash,
         stageId: sections.stageId,
         variantOf: tasks.variantOf,
-        fixedStartHash: taskFixedStarts.contentHash,
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
-      .leftJoin(taskFixedStarts, eq(taskFixedStarts.taskId, tasks.id))
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
     if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
@@ -533,7 +523,6 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
     );
     const response: TaskBundleResponse = {
       bundle,
-      fixedStart: row.fixedStartHash === row.contentHash,
     };
     return c.json(response);
   } catch (err) {
@@ -598,128 +587,47 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
   }
 });
 
-/**
- * 版の定義 (教材の task.json) から、固定した開始点が実装を含む前の課題を読む。開始点のある
- * 版の定義と内容ハッシュは同じ seed で入るので、配る版 (`contentHash`) の定義を読めばよい。
- */
-function fixedStartCovers(definition: string): string[] | null {
-  const parsed = JSON.parse(definition) as { fixedStart?: { covers?: unknown } };
-  const covers = parsed.fixedStart?.covers;
-  return Array.isArray(covers) && covers.length > 0 && covers.every((id) => typeof id === "string")
-    ? covers
-    : null;
-}
+tasksRoute.post("/api/tasks/fixed-start", (c) =>
+  c.json({ error: "固定した開始点の配布は終了しました" }, 410),
+);
+tasksRoute.get("/api/tasks/help", (c) =>
+  c.json({ error: "ヒント・解答例・解説の提供は終了しました" }, 410),
+);
+tasksRoute.post("/api/tasks/help/open", (c) =>
+  c.json({ error: "ヒント・解答例・解説の提供は終了しました" }, 410),
+);
 
-/**
- * 固定した開始点を渡す (01 §4・07 §4.4)。前の実装が壊れていて先へ進めない受講者向けで、
- * 前の課題の動く実装を含みうるので、渡す前に利用を記録する。記録できなければ渡さない。
- * 記録は提出の支援記録に `fixed-start` を足す根拠になる (lib/task-fixed-start.ts)。開始点が
- * 実装を含む前の課題も受け取りの行に残し、それらの課題の以後の提出も支援付きにする。
- */
-tasksRoute.post("/api/tasks/fixed-start", async (c) => {
+tasksRoute.get("/api/tasks/review-status", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
-    let body: unknown;
-    try {
-      body = await c.req.json();
-    } catch {
-      throw new ApiError("invalid JSON", 400);
-    }
-    if (!body || typeof body !== "object" || !("taskId" in body) || typeof body.taskId !== "string")
-      throw new ApiError("taskId is required", 400);
-    const [row] = await db
+    const [task] = await db
       .select({
         id: tasks.id,
-        bundle: tasks.bundle,
-        contentHash: tasks.contentHash,
-        definition: tasks.definition,
         stageId: sections.stageId,
         variantOf: tasks.variantOf,
-        files: taskFixedStarts.files,
-        fixedStartHash: taskFixedStarts.contentHash,
+        contentHash: tasks.contentHash,
+        progress: { status: taskProgress.status, contentHash: taskProgress.contentHash },
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
-      .leftJoin(taskFixedStarts, eq(taskFixedStarts.taskId, tasks.id))
-      .where(and(eq(tasks.id, body.taskId), eq(tasks.active, true)))
+      .leftJoin(
+        taskProgress,
+        and(eq(taskProgress.taskId, tasks.id), eq(taskProgress.userId, caller.id)),
+      )
+      .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row, "write")))
+    if (!task || !(await canAccessTask(db, caller, task)))
       throw new ApiError("task not found", 404);
-    // seed 後に版が変わった開始点 (古い版のテストと組んだもの) は配らない。
-    if (!row.files || row.fixedStartHash !== row.contentHash)
-      throw new ApiError("この課題には固定した開始点がありません", 404);
-    const { manifest } = parsePublicTaskBundle(JSON.parse(row.bundle));
-    const bundle = parsePublicTaskBundle({
-      manifest,
-      contentHash: row.contentHash,
-      files: JSON.parse(row.files),
+    const [latest] = await db
+      .select({ id: submissions.id })
+      .from(submissions)
+      .where(and(eq(submissions.studentId, caller.id), eq(submissions.taskId, task.id)))
+      .orderBy(desc(submissions.submittedAt), desc(submissions.attempt))
+      .limit(1);
+    return c.json({
+      status: stageTaskState(c.req.query("contentHash") ?? task.contentHash, task.progress),
+      latestSubmission: latest ?? null,
     });
-    requireTaskExtensionVersion(
-      c,
-      requiredExtensionVersionForFiles(manifest, Object.keys(bundle.files)),
-    );
-    // 教材の検査で止めているはずの大きさ。D1 に入ってしまっても配らず、利用も記録せずにログへ残す。
-    const tooLarge = bundleSizeProblem(bundle.files);
-    if (tooLarge) {
-      console.error("[tasks] 固定した開始点が上限を超えています", row.id, tooLarge);
-      throw new ApiError("固定した開始点を配れません。管理者に相談してください", 500);
-    }
-    await db
-      .insert(taskFixedStartUses)
-      .values({
-        userId: caller.id,
-        taskId: row.id,
-        contentHash: row.contentHash,
-        usedAt: new Date(),
-        coveredTaskIds: fixedStartCovers(row.definition),
-      })
-      .onConflictDoNothing();
-    return c.json({ bundle });
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-/**
- * ヒント・解答例・解説の解放の状態 (#36・07 §8)。`contentHash` は受講者の手元の版 (配布記録) で、
- * 本文はその版の素材のうち、その版で開いた記録があり今も開ける素材だけに付く。レビューの観点は返さない。読むだけで記録はしない。
- */
-tasksRoute.get("/api/tasks/help", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    let contentHash: string | undefined;
-    try {
-      contentHash = parseHelpContentHash(c.req.query("contentHash"));
-    } catch (e) {
-      throw new ApiError(e instanceof Error ? e.message : "invalid contentHash", 400);
-    }
-    return c.json(await getTaskHelp(db, caller, c.req.query("taskId") ?? "", contentHash));
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-/**
- * ヒント 1 段・解答例・解説のどれかを開く。解放条件はサーバーが判定し、満たさなければ 403、
- * 手元の版 (`contentHash`) の素材が分からなければ 409 で何も返さない。開いたことを出した版で
- * 記録してから本文を返す (提出の支援記録に入る。罰ではなく記録)。
- */
-tasksRoute.post("/api/tasks/help/open", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    let raw: unknown;
-    try {
-      raw = await c.req.json();
-    } catch {
-      throw new ApiError("invalid JSON", 400);
-    }
-    let request: ReturnType<typeof parseHelpOpenRequest>;
-    try {
-      request = parseHelpOpenRequest(raw);
-    } catch (e) {
-      throw new ApiError(e instanceof Error ? e.message : "invalid request", 400);
-    }
-    return c.json(await openTaskHelp(db, caller, request));
   } catch (err) {
     return errorResponse(c, err);
   }

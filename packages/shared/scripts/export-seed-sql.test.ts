@@ -883,19 +883,14 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
     expect(sql).not.toContain("mutantRemoves");
   });
 
-  it("課題の private/ とヒントは task_private にだけ入り、配布 bundle・レッスンに出ない", () => {
+  it("課題の private/ は task_private にだけ入り、配布 bundle・レッスンに出ない", () => {
     const stagesDir = new URL("../../content/stages/", import.meta.url);
     const taskDir = new URL(
       "dev-env-basics/modules/u02-first-task/tasks/q01-first-page/",
       stagesDir,
     );
-    const explanation = new URL("private/explanation.md", taskDir);
     const statements = sql.split("\n");
-    for (const file of [
-      new URL("private/solution/src/q01-first-page.html", taskDir),
-      explanation,
-      new URL("hints.md", taskDir),
-    ]) {
+    for (const file of [new URL("private/solution/src/q01-first-page.html", taskDir)]) {
       const encoded = readFileSync(file).toString("base64");
       const carrying = statements.filter((line) => line.includes(encoded));
       expect(carrying.length, file.pathname).toBeGreaterThan(0);
@@ -909,9 +904,6 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
         file.pathname,
       ).toBe(true);
     }
-    const lastLine = readFileSync(explanation, "utf8").trim().split("\n").at(-1);
-    expect(lastLine, explanation.pathname).toBeTruthy();
-    expect(sql, explanation.pathname).not.toContain(lastLine);
   });
 
   it("最初の課題は手順のあとに問題レッスンを置き、課題文レッスンと固定した開始点を持たない", () => {
@@ -937,7 +929,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
         `insert into tasks \\([^)]*lesson_id\\) values \\('${taskId}',.*null\\) on conflict`,
       ),
     );
-    expect(sql).toContain(`delete from task_fixed_starts where task_id = '${taskId}';`);
+    expect(sql).not.toContain("task_fixed_starts");
   });
 
   it("checkout の範囲のコーディング規則だけを入れ替える", () => {

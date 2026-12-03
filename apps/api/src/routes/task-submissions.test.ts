@@ -232,7 +232,6 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
       "local_result",
       "test_hashes",
       "debugging_record",
-      "support_log",
       "machine_check",
     ];
     for (const [path, as] of [
@@ -250,6 +249,7 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     });
     const { row: full } = await json<{ row: Record<string, unknown> }>(detail);
     for (const key of detailKeys) expect(full).toHaveProperty(key);
+    expect(full).not.toHaveProperty("support_log");
     expect(full.task_snapshot).toMatchObject({ contentHash: fixture.bundle.contentHash });
   });
   it("上限の50ファイルをD1の100バインド制限内で保存し、51件目は保存しない", async () => {
@@ -404,11 +404,15 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     }
   });
 
-  it("支援付きの合格と AI の合格を区別する", async () => {
-    fixture.input.support = [{ kind: "hint", at: "2026-10-05T00:00:00Z" }];
+  it("旧拡張が添えた支援を無視し、AI の合格と証拠を保存する", async () => {
+    Object.assign(fixture.input, { support: [{ kind: "hint", at: "2026-10-05T00:00:00Z" }] });
     const row = await submit();
     await reviewTaskSubmission(db, caller, row.id, "pass", "", "ai");
-    expect((await db.select().from(skillEvidence))[0].level).toBe("supported");
+    expect((await db.select().from(skillEvidence))[0]).toMatchObject({
+      level: "independent",
+      assisted: false,
+    });
+    expect((await db.select().from(submissions))[0].supportLog).toBeNull();
     expect((await db.select().from(taskProgress))[0].status).toBe("ai-passed");
     expect((await taskCompletionCounts(db, "stage", ["learner"])).passed.get("learner")?.size).toBe(
       1,
@@ -774,14 +778,6 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         html: "independent",
         css: "retained",
       });
-    });
-
-    it("確認Aが支援付きの合格なら、Bを定着にしない", async () => {
-      const aPassed = Date.now() - 10 * DAY;
-      await passA(aPassed);
-      await db.update(skillEvidence).set({ assisted: true, level: "supported" });
-      const b = await passCheck("check-b", "assessment-b", new Date(aPassed + 8 * DAY));
-      expect(await levelOf(b)).toBe("independent");
     });
   });
 

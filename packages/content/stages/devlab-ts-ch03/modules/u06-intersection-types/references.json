@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch03/u06-intersection-types@8",
-  "contentHash": "278c37a81a600c92d73213b8e0b73eba04a7fe633c52474b01fce20283d01f0b",
+  "contentHash": "6b5e7003760ee191ac636da200a7fdbff12759ebf01543edbe8bd238b117ed35",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

@@ -21,10 +21,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": [
     "SRC-mdn-html-20261005"
   ],

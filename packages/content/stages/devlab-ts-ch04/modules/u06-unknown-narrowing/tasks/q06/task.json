@@ -108,11 +108,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-statements-unknown",
     "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"

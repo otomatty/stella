@@ -1,32 +1,18 @@
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import remarkParse from "remark-parse";
-import { unified } from "unified";
-import { visit } from "unist-util-visit";
-import { parseOsBlocks } from "../../shared/src/markdown/os-blocks.js";
 import { checkSolutionLeak } from "../../shared/src/review/solution-leak.js";
 import {
   validateEnvironmentRequirement,
   type EnvironmentRequirement,
 } from "../../shared/src/tasks/environment.js";
-import {
-  isSafeRelativePattern,
-  readProblemStaticChecks,
-  type TaskManifest,
-} from "../../shared/src/tasks/manifest.js";
-import {
-  bundleSizeProblem,
-  FIXED_START_SUFFIX,
-  type TaskBundle,
-} from "../../shared/src/tasks/catalog.js";
-import { parseTaskHints } from "../../shared/src/tasks/help.js";
+import { isSafeRelativePattern, readProblemStaticChecks } from "../../shared/src/tasks/manifest.js";
+import { bundleSizeProblem, type TaskBundle } from "../../shared/src/tasks/catalog.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import {
   isProblemSource,
   type ProblemPaths,
   problemFiles,
-  readProblems,
 } from "../../shared/src/tasks/problems.js";
 import { matchesPattern } from "../../shared/src/tasks/submission.js";
 import {
@@ -63,12 +49,6 @@ export interface TaskSeed {
   /** 検査専用の削除指定。配布・seed の素材には含めない。 */
   solutionRemoves?: string[];
   mutantRemoves?: Record<string, string[]>;
-  /**
-   * 固定した開始点 (任意。`fixed-start/`)。starter の代わりに置く一式で、tests・README・
-   * `.stella/task.json` は通常の配布と同じ。前の課題の動く実装を含みうるので bundle に混ぜず、
-   * 受講者が求めたときだけ API が返す。
-   */
-  fixedStart?: Record<string, string>;
   /**
    * 典型的な誤答 (任意。`private/mutants/<名前>/`)。解答例に重ねると手元の
    * 固定ランナーの検査で落ちるはずのファイル。`content:check` が落ちることを確かめる。seed は
@@ -243,11 +223,9 @@ interface UnitContext {
 /** 課題に必ず置くファイルとフォルダー。 */
 const TASK_REQUIRED_PATHS = [
   "README.md",
-  "hints.md",
   "starter",
   "tests",
   "private/solution",
-  "private/explanation.md",
   "private/review.md",
 ] as const;
 
@@ -372,36 +350,6 @@ function assertListedSources(
   }
 }
 
-const problemHintParser = unified().use(remarkParse).freeze();
-
-function addProblemHints(taskDir: string, manifest: TaskManifest): void {
-  const dir = join(taskDir, "problem-hints");
-  const info = lstatSync(dir, { throwIfNoEntry: false });
-  if (!info) return;
-  if (!manifest.problems)
-    throw new Error(`problem-hints/ は問題つきの課題だけに置けます: ${manifest.id}`);
-  if (!info.isDirectory()) throw new Error(`problem-hints/ がディレクトリではありません: ${dir}`);
-
-  const problemsByFile = new Map(manifest.problems.map((problem) => [`${problem.id}.md`, problem]));
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const file = join(dir, entry.name);
-    const problem = problemsByFile.get(entry.name);
-    if (!entry.isFile() || !problem)
-      throw new Error(`problem-hints/ には問題 ID と一致する .md だけを置けます: ${file}`);
-    const hint = readFileSync(file, "utf8").trim();
-    visit(problemHintParser.parse(hint), (node) => {
-      if (node.type === "image" || node.type === "imageReference")
-        throw new Error(`問題ごとのヒントに画像は書けません: ${file}`);
-    });
-    const { segments, issues } = parseOsBlocks(hint);
-    if (segments.some((segment) => segment.kind === "os") || issues.length)
-      throw new Error(`問題ごとのヒントに :::os は書けません: ${file}`);
-    problem.hint = hint;
-  }
-  const { errors } = readProblems(manifest.problems, manifest.runner);
-  if (errors.length) throw new Error(`${dir}: ${errors.join("\n")}`);
-}
-
 /**
  * 課題 1 つを読み、配布一式と非公開の素材を組み立てる。
  */
@@ -415,22 +363,12 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
         `.stella-mutant.json は git-record の誤答フォルダー直下だけに置けます: ${dir}`,
       );
   }
-  // 学習フォルダーでは `<課題>-fixed-start/` を固定した開始点に使う。課題と取り違えない。
-  if (taskId.endsWith(FIXED_START_SUFFIX))
-    throw new Error(
-      `課題のフォルダー名を ${FIXED_START_SUFFIX} で終わらせることはできません: ${taskId}`,
-    );
   const raw = record(json(join(taskDir, "task.json")));
   const environment = readEnvironment(root, raw.environment);
   const definition = parseTaskDefinition(raw, environment);
   if (definition.id !== `${stageId}/${unitId}/${taskId}`)
     throw new Error(`task.id とディレクトリが一致しません: ${definition.id}`);
-  if (definition.problems?.some(({ hint }) => hint !== undefined))
-    throw new Error(
-      `問題ごとのヒントは problem-hints/<問題ID>.md に書いてください: ${definition.id}`,
-    );
   const runtime = toRuntimeManifest(definition, environment);
-  addProblemHints(taskDir, runtime);
   if (!ctx.patterns.has(definition.pattern))
     throw new Error(`未知のパターン: ${definition.pattern}`);
   assertKnownSkills([...definition.skills.uses, ...definition.skills.assesses], ctx.skills);
@@ -469,7 +407,6 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
     referencedMarkdown(readme, taskReferences, referenceMap, readmeId, "full"),
   ).toString("base64");
   // 公開の問題ごとのヒントは manifest に入れる。課題全体のヒント・解答例・解説は
-  // 解放条件 (07 §8) を満たした受講者にだけ API (`/api/tasks/help`) が返す。
   const manifestFile = Buffer.from(JSON.stringify(manifest, null, 2)).toString("base64");
   /** starter (または固定した開始点) に tests・README・task.json を足した配布一式。 */
   const assemble = (starter: Record<string, string>) => {
@@ -499,33 +436,26 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   const files = assemble(starter);
   const tooLarge = bundleSizeProblem(files);
   if (tooLarge) throw new Error(`${tooLarge}: ${definition.id}`);
-  const hints = readFileSync(join(taskDir, "hints.md"));
-  assertHintSteps(hints.toString("utf8"), definition);
   const reviewFile = join(taskDir, "private/review.md");
   const solutionRemoves: string[] = [];
   const privateFiles: Record<string, string> = {
     ...collectFiles(join(taskDir, "private/solution"), "solution", false, solutionRemoves),
-    "explanation.md": readFileSync(join(taskDir, "private/explanation.md")).toString("base64"),
   };
   assertRubricGuides(definition, starter, testFiles, privateFiles);
   if (existsSync(reviewFile))
     privateFiles["review.md"] = readFileSync(reviewFile).toString("base64");
-  privateFiles["hints.md"] = hints.toString("base64");
   for (const path of solutionRemoves) assertRemovable(path, definition);
   // 非公開の素材は D1 の 1 行 (task_private) に入り、API が 1 回の要求で読む。配布一式と同じ上限。
   const privateTooLarge = bundleSizeProblem(privateFiles);
   if (privateTooLarge)
-    throw new Error(`非公開の素材 (private/・hints.md) の${privateTooLarge}: ${definition.id}`);
-  const fixedStart = readFixedStart(taskDir, definition, starter, files, privateFiles, assemble);
+    throw new Error(`非公開の素材 (private/) の${privateTooLarge}: ${definition.id}`);
   const mutantRemoves: Record<string, string[]> = {};
   const mutants = readMutants(taskDir, definition, starter, privateFiles, mutantRemoves);
-  // 固定した開始点の無い課題は、これまでと同じ版 (contentHash) のままにする。
   const contentHash = createHash("sha256")
     .update(
       JSON.stringify({
         definition: taskRevisionDefinition(definition),
         files,
-        ...(fixedStart ? { fixedStart } : {}),
       }),
     )
     .digest("hex");
@@ -538,7 +468,6 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
     privateFiles,
     ...(solutionRemoves.length ? { solutionRemoves } : {}),
     ...(Object.keys(mutantRemoves).length ? { mutantRemoves } : {}),
-    ...(fixedStart ? { fixedStart } : {}),
     ...(mutants ? { mutants } : {}),
     directory: taskDir,
   };
@@ -654,95 +583,4 @@ function readMutants(
     mutants[name] = files;
   }
   return Object.keys(mutants).length === 0 ? undefined : mutants;
-}
-
-/**
- * `hints.md` を段に分けられ、段の数が `support.hintLevels` と一致することを確かめる。
- * 段は `## ヒント<番号> <題>` で始める (方針 → 手がかりのコード の順。解答例は最後の段として
- * `private/solution/` から出すので hints.md には書かない)。ヒント 0 段の課題は本文の無い hints.md。
- */
-export function assertHintSteps(markdown: string, definition: TaskDefinition): void {
-  const parsed = parseTaskHints(markdown);
-  if (!parsed.ok) throw new Error(`${parsed.errors.join("\n")} (${definition.id})`);
-  if (parsed.hints.length !== definition.support.hintLevels)
-    throw new Error(
-      `hints.md の段の数 (${parsed.hints.length}) が support.hintLevels (${definition.support.hintLevels}) と一致しません: ${definition.id}`,
-    );
-}
-
-/**
- * `fixed-start/` (任意) を読み、配布一式を組み立てる。提出の照合が通常の配布と同じ
- * テスト・設定で行われるよう protected のファイルは変えさせず、この課題の解答例も配らない。
- */
-function readFixedStart(
-  taskDir: string,
-  definition: TaskDefinition,
-  starter: Record<string, string>,
-  files: Record<string, string>,
-  privateFiles: Record<string, string>,
-  assemble: (starter: Record<string, string>) => Record<string, string>,
-): Record<string, string> | undefined {
-  const dir = join(taskDir, "fixed-start");
-  let stat: ReturnType<typeof lstatSync>;
-  try {
-    stat = lstatSync(dir);
-  } catch {
-    if (definition.fixedStart)
-      throw new Error(`fixedStart は fixed-start/ のある課題だけに書けます: ${definition.id}`);
-    return undefined;
-  }
-  if (stat.isSymbolicLink() || !stat.isDirectory())
-    throw new Error(`fixed-start はディレクトリにしてください: ${definition.id}`);
-  // 確認A・Bは公式ドキュメントの参照だけで解く (07 §8)。支援になる開始点は置かない。
-  if (definition.kind.startsWith("assessment-"))
-    throw new Error(`確認A・Bには固定した開始点を置けません: ${definition.id}`);
-  // 開始点は前の課題の動く実装を含む。どの課題の実装かを推測せず教材に書かせ、受け取った
-  // 受講者のそれらの課題の提出も支援付きにする (写して前の課題を出せるため)。
-  if (!definition.fixedStart)
-    throw new Error(
-      `fixed-start/ のある課題には fixedStart.covers (開始点が実装を含む前の課題) が必要です: ${definition.id}`,
-    );
-  const fixedStart = assemble(collectFiles(dir));
-  const tooLarge = bundleSizeProblem(fixedStart);
-  if (tooLarge) throw new Error(`固定した開始点の${tooLarge}: ${definition.id}`);
-  const protectedOf = (all: Record<string, string>) =>
-    Object.keys(all)
-      .filter((path) => matchesPattern(path, definition.protected))
-      .sort();
-  const expected = protectedOf(files);
-  const actual = protectedOf(fixedStart);
-  if (
-    expected.length !== actual.length ||
-    expected.some((path, i) => path !== actual[i] || files[path] !== fixedStart[path])
-  )
-    throw new Error(
-      `固定した開始点ではテスト・設定 (protected) を変えられません: ${definition.id}`,
-    );
-  for (const [key, value] of Object.entries(privateFiles)) {
-    if (!key.startsWith("solution/")) continue;
-    const rel = key.slice("solution/".length);
-    if (fixedStart[rel] === value && starter[rel] !== value)
-      throw new Error(
-        `固定した開始点に、この課題の解答例と同じファイルは置けません: ${rel} (${definition.id})`,
-      );
-  }
-  return fixedStart;
-}
-
-/**
- * 固定した開始点が実装を含む課題 (`fixedStart.covers`) は、同じステージでこの課題より前の課題に限る。
- * `tasks` は 1 つのステージの課題をステージの順 (単元 → 課題) に並べたもの。
- */
-export function assertFixedStartCovers(tasks: TaskSeed[]): void {
-  const earlier = new Set<string>();
-  for (const task of tasks) {
-    for (const id of task.definition.fixedStart?.covers ?? [])
-      if (!earlier.has(id))
-        throw new Error(
-          tasks.some((t) => t.definition.id === id)
-            ? `fixedStart.covers: この課題より前の課題だけを書けます: ${id} (${task.definition.id})`
-            : `fixedStart.covers: 同じステージの課題が見つかりません: ${id} (${task.definition.id})`,
-        );
-    earlier.add(task.definition.id);
-  }
 }

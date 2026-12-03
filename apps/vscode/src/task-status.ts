@@ -123,7 +123,7 @@ function renderState(
     const icon = passed ? "pass-filled" : inReview ? "clock" : "error";
     item.text = `$(${icon}) ${label}`;
     item.tooltip = `${taskTitle}の LMS での状態は「${label}」です`;
-    item.command = { command: "stella.showTaskHelp", title: label, arguments: [task.root] };
+    item.command = { command: "stella.showTaskReview", title: label, arguments: [task.root] };
   } else if (lastRun) {
     const { outcome, tests } = lastRun;
     const labels = {

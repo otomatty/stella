@@ -49,7 +49,6 @@ export async function submissionFixture(manifestOverride: Partial<TaskManifest> 
     mode: "submit",
     files: [{ path: "index.html", content: bundle.files["index.html"] }],
     explanation: "見出しを配置しました",
-    support: [],
     protected: protectedFiles,
     localResult: {
       schemaVersion: 1,

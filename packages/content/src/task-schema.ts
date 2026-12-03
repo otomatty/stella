@@ -7,11 +7,6 @@ import type { TaskProblem } from "../../shared/src/tasks/problems.js";
 import type { EnvironmentRequirement } from "../../shared/src/tasks/environment.js";
 import { ESCALATE_WHEN, type RubricGuide } from "../../shared/src/review/ai-review.js";
 import { parseRubricGuide } from "../../shared/src/review/rubric-guide.js";
-import {
-  SOLUTION_UNLOCKS,
-  TASK_HELP_POLICIES,
-  type SolutionUnlock,
-} from "../../shared/src/tasks/help.js";
 
 export interface SkillRefs {
   uses: string[];
@@ -50,16 +45,7 @@ export interface TaskDefinition {
     rubric: { id: string; criterion: string; required: boolean; guide?: RubricGuide }[];
     escalateWhen: string[];
   };
-  /**
-   * ヒントの段数と、取り組み中に解答例を開ける条件 (07 §8)。種別ごとに書ける値は
-   * `TASK_HELP_POLICIES` が決める。`attempts` は `attempts-or-passed` の回数 (省略すると既定)。
-   */
-  support: {
-    hintLevels: number;
-    solutionUnlock: SolutionUnlock;
-    attempts?: number;
-    aiChat?: false;
-  };
+  support?: { aiChat: false };
   sources: string[];
   estimatedMinutes: number;
   protected: string[];
@@ -69,12 +55,6 @@ export interface TaskDefinition {
   git?: TaskManifest["git"];
   /** CI と公開 (`ci-deploy`) の課題が指定する GitHub Actions のワークフロー。ci-deploy の課題に必須。 */
   ci?: TaskManifest["ci"];
-  /**
-   * 固定した開始点 (`fixed-start/`) が動く実装を含む前の課題 (課題 ID)。開始点を受け取った
-   * 受講者は、これらの課題の以後の提出も支援付きになる。開始点のある課題だけが書き、無い課題は
-   * 持たない (定義を変えずに課題の内容ハッシュを保つため)。
-   */
-  fixedStart?: { covers: string[] };
 }
 
 function object(raw: unknown, at: string): Record<string, unknown> {
@@ -220,39 +200,11 @@ export function parseTaskDefinition(
       if (!(ESCALATE_WHEN as readonly string[]).includes(condition))
         throw new Error(`review.escalateWhen: ${ESCALATE_WHEN.join(" / ")} のどれかにしてください`);
   }
-  const support = object(value.support, "support");
-  if (support.aiChat !== undefined && support.aiChat !== false)
+  const support = value.support === undefined ? undefined : object(value.support, "support");
+  if (support?.aiChat !== undefined && support.aiChat !== false)
     throw new Error("support.aiChat: 無効にする課題にだけ false と書いてください");
-  if (!Number.isInteger(support.hintLevels) || Number(support.hintLevels) < 0)
-    throw new Error("support.hintLevels: 0 以上の整数が必要です");
-  if (!(SOLUTION_UNLOCKS as readonly unknown[]).includes(support.solutionUnlock))
-    throw new Error(`support.solutionUnlock: ${SOLUTION_UNLOCKS.join(" / ")} のどれかが必要です`);
-  const solutionUnlock = support.solutionUnlock as SolutionUnlock;
-  // 回数は省略すると既定 (SOLUTION_UNLOCK_ATTEMPTS)。回数で開かない課題には書かせない。
-  if (support.attempts !== undefined && solutionUnlock !== "attempts-or-passed")
-    throw new Error("support.attempts: solutionUnlock が attempts-or-passed の課題だけに書けます");
-  const attempts =
-    support.attempts === undefined ? undefined : positive(support.attempts, "support.attempts");
-  if (attempts !== undefined && !Number.isInteger(attempts))
-    throw new Error("support.attempts: 整数が必要です");
   const explanation = boolean(submit.explanation, "submit.explanation");
   const debuggingRecord = boolean(submit.debuggingRecord, "submit.debuggingRecord");
-  const kind = parsed.manifest.kind;
-  const assessment = kind.startsWith("assessment-");
-  // 解放の順番は種別ごとに決まっている (07 §8)。教材は種別の方針の中でだけ選べる。
-  const policy = TASK_HELP_POLICIES[kind];
-  // 確認A・Bも `never` を選べる。ヒントなしは変わらない。それ以外は合格後だけ。
-  if (
-    assessment &&
-    (support.hintLevels !== 0 || (solutionUnlock !== "passed" && solutionUnlock !== "never"))
-  )
-    throw new Error("確認A・B: ヒントなし、解答は合格後にしてください");
-  if (!policy.hints && support.hintLevels !== 0)
-    throw new Error("統合: 取り組み中は仕様・参照元だけを使うので、ヒントは 0 段にしてください");
-  if (!policy.solutionUnlocks.includes(solutionUnlock))
-    throw new Error(
-      `support.solutionUnlock: ${kind} の課題は ${policy.solutionUnlocks.join(" / ")} のどれかにしてください`,
-    );
   if (
     !problemTask &&
     ["independent", "integration", "assessment-a", "assessment-b"].includes(parsed.manifest.kind) &&
@@ -261,27 +213,6 @@ export function parseTaskDefinition(
     throw new Error("自力・統合・確認: 説明欄が必要です");
   if (!problemTask && parsed.manifest.kind === "debug" && !debuggingRecord)
     throw new Error("修正課題: 修正記録が必要です");
-  // ステージの中の順序 (前の課題か) はステージの課題をすべて読んでから確かめる (assertFixedStartCovers)。
-  const fixedStart =
-    value.fixedStart === undefined
-      ? undefined
-      : (() => {
-          const covers = stringList(
-            object(value.fixedStart, "fixedStart").covers,
-            "fixedStart.covers",
-          );
-          if (covers.length === 0)
-            throw new Error(
-              "fixedStart.covers: 開始点が実装を含む前の課題を 1 つ以上書いてください",
-            );
-          for (const id of covers) {
-            if (id.split("/").length !== 3)
-              throw new Error(`fixedStart.covers: <ステージ>/<単元>/<課題> が必要です: ${id}`);
-            if (id === parsed.manifest.id)
-              throw new Error("fixedStart.covers: この課題自身は書けません");
-          }
-          return { covers };
-        })();
   return {
     ...parsed.manifest,
     ...(problems ? { problems } : {}),
@@ -291,15 +222,9 @@ export function parseTaskDefinition(
     skills: parseSkills(value.skills, "skills"),
     submit: { files: parsed.manifest.submit.files, explanation, debuggingRecord },
     review: { ...(rules ? { rules } : {}), rubric, escalateWhen },
-    support: {
-      hintLevels: Number(support.hintLevels),
-      solutionUnlock,
-      ...(attempts === undefined ? {} : { attempts }),
-      ...(support.aiChat === false ? { aiChat: false } : {}),
-    },
+    ...(support?.aiChat === false ? { support: { aiChat: false } } : {}),
     sources: stringList(value.sources, "sources"),
     estimatedMinutes: positive(value.estimatedMinutes, "estimatedMinutes"),
-    ...(fixedStart ? { fixedStart } : {}),
   };
 }
 

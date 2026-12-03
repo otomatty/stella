@@ -22,10 +22,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": [
     "SRC-mdn-dom-input-value-20261119",
     "SRC-mdn-js-trim-20261119",

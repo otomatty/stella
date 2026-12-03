@@ -46,11 +46,9 @@ function addTask(
     `<!doctype html>\n<html lang="ja">\n<head><meta charset="utf-8"><title>課題</title></head>\n<body><h1>${text}</h1></body>\n</html>\n`;
   const files: Record<string, string> = {
     "README.md": `# 課題 ${name}\n\n\`index.html\` の見出しを「${heading}」に変えます。\n`,
-    "hints.md": "",
     "starter/index.html": html("ここを変更します"),
     "tests/README.md": "# 手元の確認\n",
     "private/solution/index.html": html(heading),
-    "private/explanation.md": `${MARKER} 解説\n`,
     "private/review.md": `${MARKER} 観点\n`,
     // 典型的な誤答 (見出しを変え忘れる)。
     "private/mutants/m01-unchanged/index.html": html("ここを変更します"),
@@ -66,7 +64,6 @@ function addTask(
       ...base,
       id: `dev-env-basics/m0-first-page/${name}`,
       title: `課題 ${name}`,
-      support: { hintLevels: 0, solutionUnlock: "passed" },
       static: {
         checks: [
           { type: "html-document", path: "index.html" },

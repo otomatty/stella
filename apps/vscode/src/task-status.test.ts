@@ -858,7 +858,7 @@ describe("ステータスバーの課題の状態", () => {
       text: label,
       tooltip: expect.stringContaining("最初のページを作る"),
       command: {
-        command: local ? "stella.showLastResult" : "stella.showTaskHelp",
+        command: local ? "stella.showLastResult" : "stella.showTaskReview",
         arguments: [root],
       },
     });

@@ -68,7 +68,7 @@ export async function prepareComparison(
     example,
     prompt,
     loaded,
-    forced: await submissionForcedReasons(db, row),
+    forced: submissionForcedReasons(row),
     priorAiResubmits: isEvidenceKind(row.taskKind ?? "basic")
       ? 0
       : await consecutiveAiResubmits(db, row),

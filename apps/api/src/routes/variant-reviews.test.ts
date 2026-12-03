@@ -37,7 +37,6 @@ const encode = (text: string) => Buffer.from(text).toString("base64");
 const DEFINITION = JSON.stringify({
   submit: { explanation: false, debuggingRecord: false },
   skills: { assesses: ["html"] },
-  support: { hintLevels: 0, solutionUnlock: "passed" },
 });
 describe("退役した類題 (#39)", () => {
   let database: ReturnType<typeof sqliteD1>;
@@ -178,7 +177,7 @@ describe("退役した類題 (#39)", () => {
     request(app(), env, path, { method: "POST", token: tokens[as], body: JSON.stringify(body) });
   const bundleOf = (taskId: string, as = "learner") =>
     get(`/api/tasks/bundle?${new URLSearchParams({ taskId })}`, as);
-  it("出題済みの退役した類題は、配布・ヘルプ・提出・手元の結果・一覧・支援の記録のどこからも返さない", async () => {
+  it("出題済みの退役した類題は、配布・レビュー状態・提出・手元の結果・一覧・確認の記録のどこからも返さない", async () => {
     const target = variantId("v-check-1");
     const fixture = await submissionFixture({ id: target, kind: "independent" });
     await db.insert(variantReviews).values({
@@ -194,10 +193,9 @@ describe("退役した類題 (#39)", () => {
       issuedAt: new Date("2026-10-01"),
     });
     expect((await bundleOf(target)).status).toBe(404);
-    expect((await get(`/api/tasks/help?taskId=${encodeURIComponent(target)}`)).status).toBe(404);
-    expect((await post("/api/tasks/help/open", { taskId: target, item: "solution" })).status).toBe(
-      404,
-    );
+    expect(
+      (await get(`/api/tasks/review-status?taskId=${encodeURIComponent(target)}`)).status,
+    ).toBe(404);
     expect(
       (await post("/api/tasks/local-result", { taskId: target, contentHash: "a".repeat(64) }))
         .status,

@@ -482,7 +482,7 @@ describe("seed の書き込み行数", () => {
       task.definition = {
         ...task.definition,
         title: `${task.definition.title} (改)`,
-        support: { hintLevels: 2, solutionUnlock: "passed" },
+        support: { aiChat: false },
       };
       task.bundle = { ...task.bundle, contentHash: "f".repeat(64) };
     });
@@ -744,10 +744,7 @@ describe("seed の書き込み行数", () => {
         const after = rowOf(db);
         expect(after.title).toBe(`${before.title} (改)`);
         expect(after.content_hash).toBe("f".repeat(64));
-        expect(JSON.parse(after.definition).support).toEqual({
-          hintLevels: 2,
-          solutionUnlock: "passed",
-        });
+        expect(JSON.parse(after.definition).support).toEqual({ aiChat: false });
       } finally {
         db.close();
       }

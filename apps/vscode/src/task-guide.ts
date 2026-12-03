@@ -10,7 +10,6 @@
  */
 
 import { TASK_STATUS_LABELS, type TaskStatus } from "@stella/shared/tasks/catalog";
-import { TASK_HELP_POLICIES } from "@stella/shared/tasks/help";
 import {
   readProblemStaticChecks,
   type StaticCheck,
@@ -27,7 +26,7 @@ import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks
 import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
 import { isRunResult } from "@stella/shared/tasks/submission";
 import type { OsName } from "@stella/shared/markdown/os-blocks";
-import { escapeHtml, markdownToHtml } from "./markdown-html.js";
+import { escapeHtml } from "./markdown-html.js";
 import { checkProgressHtml, type TaskCheckView } from "./task-check-progress-view.js";
 import { listFiles, matchEditableFiles, readFileInRoot } from "./runner/files.js";
 import {
@@ -57,7 +56,7 @@ export const GUIDE_COMMANDS = [
   "stella.runTask",
   "stella.submitTask",
   "stella.consultTask",
-  "stella.showTaskHelp",
+  "stella.showTaskReview",
   "stella.showTaskReadme",
   "stella.showRunLog",
   "stella.openWalkthrough",
@@ -190,8 +189,6 @@ export interface TaskGuideInput {
   edit: EditFiles;
   lastRun?: GuideRun;
   taskStatus?: TaskStatus;
-  /** 問題つきの課題で、LMS が案内するヒント・解答例・解説へのリンクの文言。 */
-  helpLabel?: string;
   /** 問題つきの課題の、問題ごとの状態。未指定なら一覧を未提出として出す。 */
   problems?: ProblemState[];
   selectedProblemId?: string;
@@ -302,11 +299,8 @@ function logLink(): string {
   return link("stella.showRunLog", [], "実行ログ");
 }
 
-function helpLine({ manifest, root }: TaskGuideInput): string {
-  const label = TASK_HELP_POLICIES[manifest.kind].hints
-    ? "ヒント・解答・レビューの結果"
-    : "レビューの結果";
-  return `<p class="help">${link("stella.showTaskHelp", [root], label)} ・ ${consultLink(root)} ・ ${logLink()}</p>`;
+function helpLine({ root }: TaskGuideInput): string {
+  return `<p class="help">${link("stella.showTaskReview", [root], "レビューの結果")} ・ ${consultLink(root)} ・ ${logLink()}</p>`;
 }
 
 function taskNowCard(input: TaskGuideInput): string {
@@ -334,7 +328,7 @@ const GUIDE_STEPS = ["課題文を読む", "編集して保存", "提出", "レ�
 
 function taskProgress(input: TaskGuideInput): { step: number; card: string } {
   const { taskStatus, lastRun, root } = input;
-  const review = link("stella.showTaskHelp", [root], "レビューの結果を見る");
+  const review = link("stella.showTaskReview", [root], "レビューの結果を見る");
   switch (taskStatus) {
     case "passed":
     case "ai-passed": {
@@ -817,13 +811,11 @@ function checkProgressSlot(check: TaskCheckView | undefined): string {
 }
 
 function buildProblemGuideHtml(input: TaskGuideInput): string {
-  const { root, manifest, problemResults, helpLabel } = input;
+  const { root, manifest, problemResults } = input;
   const items = guideProblems(input);
   const now = problemNow(input, items);
-  const hint = manifest.problems?.find(({ id }) => id === now.current?.id)?.hint;
   const activeId = now.current?.id ?? (now.kind === "video" ? now.item.id : undefined);
   const refs = problemResults?.problems.find(({ id }) => id === activeId)?.refs;
-  const help = helpLabel ? `${link("stella.showTaskHelp", [root], escapeHtml(helpLabel))} ・ ` : "";
   return [
     `<header class="problem-header"><h1>${escapeHtml(manifest.title)}</h1>${link("stella.showTaskReadme", [root], "表示を更新する")}</header>`,
     '<div class="guide problem-guide">',
@@ -831,12 +823,9 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
     checkProgressSlot(input.check),
     problemNowHtml(input, now),
     problemTestExamplesHtml(input, now),
-    hint
-      ? `<details class="problem-hint"><summary>この問題のヒント</summary>${markdownToHtml(hint)}</details>`
-      : "",
     input.releaseError ? `<p>${escapeHtml(input.releaseError)}</p>` : "",
     problemRefsHtml(refs),
-    `<footer><p class="help">${help}${consultLink(root, now.current?.id)} ・ ${logLink()}</p>${problemRefsHtml(problemResults?.refs)}</footer>`,
+    `<footer><p class="help">${consultLink(root, now.current?.id)} ・ ${logLink()}</p>${problemRefsHtml(problemResults?.refs)}</footer>`,
     "</div>",
   ].join("\n");
 }
@@ -998,8 +987,6 @@ export const GUIDE_CSS = `
     }
     .test-examples code, .test-example-types code { overflow-wrap: anywhere; }
     .test-example-types, .test-examples-more { margin: 0.25rem 0 0.6rem; }
-    .problem-hint { margin: 0.6rem 0; }
-    .problem-hint summary { cursor: pointer; font-weight: 600; }
     .problem-guide footer { border-top: 1px solid var(--vscode-panel-border); padding-top: 0.4rem; }
     .help { margin: 0.5rem 0 0.25rem; }
     .readme-title { margin-top: 1.5rem; }`;

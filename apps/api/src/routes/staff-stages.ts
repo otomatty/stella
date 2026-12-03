@@ -1,4 +1,4 @@
-import { and, asc, count, countDistinct, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
@@ -15,7 +15,6 @@ import {
   codingRules,
   sections,
   stages,
-  taskHelpOpens,
   taskLocalRuns,
   taskPrivate,
   taskProgress,
@@ -29,26 +28,6 @@ import { parsePrerequisites } from "../lib/skill-map-data.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 
 export const staffStagesRoute = new Hono<{ Bindings: Env }>();
-
-function readSupport(definition: string): StaffStageTask["support"] {
-  try {
-    const parsed: unknown = JSON.parse(definition);
-    if (typeof parsed !== "object" || parsed === null || !("support" in parsed)) return null;
-    const support = parsed.support;
-    if (
-      typeof support !== "object" ||
-      support === null ||
-      !("hintLevels" in support) ||
-      typeof support.hintLevels !== "number" ||
-      !("solutionUnlock" in support) ||
-      typeof support.solutionUnlock !== "string"
-    )
-      return null;
-    return { hintLevels: support.hintLevels, solutionUnlock: support.solutionUnlock };
-  } catch {
-    return null;
-  }
-}
 
 /** 一覧と詳細で、受講者だけを同じ状態・開始条件で数える。 */
 async function taskCounts(db: Db, filter: SQL) {
@@ -132,7 +111,6 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
         kind: tasks.kind,
         estimatedMinutes: tasks.estimatedMinutes,
         lessonId: tasks.lessonId,
-        definition: tasks.definition,
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -142,11 +120,10 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
       return c.json({ tasks: [], prerequisites } satisfies StaffStageTasksResponse);
 
     const countsOf = await taskCounts(db, inSubquery(tasks.id, eligible));
-    const result: StaffStageTask[] = rows.map(({ definition, ...task }) => {
+    const result: StaffStageTask[] = rows.map((task) => {
       return {
         ...task,
         kind: task.kind as TaskKind,
-        support: readSupport(definition),
         counts: countsOf(task.id),
       };
     });
@@ -232,7 +209,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
             : [];
         })
       : [];
-    const [countsOf, ruleRows, opens, revisions, ordered] = await Promise.all([
+    const [countsOf, ruleRows, revisions, ordered] = await Promise.all([
       taskCounts(db, eq(tasks.id, taskId)),
       ruleRefs.length === 0
         ? []
@@ -249,16 +226,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
                 ruleRefs.map((ref) => ref.id),
               ),
             ),
-      db
-        .select({
-          item: taskHelpOpens.item,
-          level: taskHelpOpens.level,
-          learners: countDistinct(taskHelpOpens.userId),
-        })
-        .from(taskHelpOpens)
-        .where(and(eq(taskHelpOpens.taskId, taskId), learnerOnly(taskHelpOpens.userId)))
-        .groupBy(taskHelpOpens.item, taskHelpOpens.level)
-        .orderBy(asc(taskHelpOpens.level)),
       db
         .select({ contentHash: taskRevisions.contentHash, createdAt: taskRevisions.createdAt })
         .from(taskRevisions)
@@ -298,7 +265,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         explanation: submission.explanation === true,
         debuggingRecord: submission.debuggingRecord === true,
       },
-      support: readSupport(row.task.definition),
       codingRules: ruleRefs.map((ref) => ({
         id: ref.id,
         title: ruleRows.find((rule) => rule.id === ref.id)?.title ?? ref.id,
@@ -306,13 +272,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         required: ref.required,
       })),
       counts: countsOf(taskId),
-      helpOpens: {
-        hints: opens
-          .filter((open) => open.item === "hint")
-          .map(({ level, learners }) => ({ level, learners })),
-        solution: opens.find((open) => open.item === "solution")?.learners ?? 0,
-        explanation: opens.find((open) => open.item === "explanation")?.learners ?? 0,
-      },
       revisions: revisions.map((revision) => ({
         ...revision,
         createdAt: revision.createdAt.toISOString(),

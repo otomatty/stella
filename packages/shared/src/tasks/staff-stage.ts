@@ -8,7 +8,6 @@ export interface StaffStageTask {
   kind: TaskKind;
   estimatedMinutes: number;
   lessonId: string | null;
-  support: { hintLevels: number; solutionUnlock: string } | null;
   counts: {
     started: number;
     localPassed: number;
@@ -64,14 +63,8 @@ export interface StaffTaskDetail {
   reviewNotes: string | null;
   rubric: { id: string; criterion: string; required: boolean }[];
   submission: { explanation: boolean; debuggingRecord: boolean };
-  support: StaffStageTask["support"];
   codingRules: { id: string; title: string; statement: string; required: boolean }[];
   counts: StaffStageTask["counts"];
-  helpOpens: {
-    hints: { level: number; learners: number }[];
-    solution: number;
-    explanation: number;
-  };
   revisions: { contentHash: string; createdAt: string }[];
   neighbors: {
     previous: { id: string; title: string } | null;

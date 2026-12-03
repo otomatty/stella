@@ -118,7 +118,6 @@ export interface Submission {
   machineCheck?: import("../tasks/submission.js").MachineCheck;
   explanation?: string;
   debuggingRecord?: import("../tasks/submission.js").DebuggingRecord;
-  supportLog?: import("../tasks/submission.js").SupportEvent[];
   taskFiles?: { path: string; text: string }[];
   /** 新形式の提出の AI 一次レビューの状態。旧形式は null。 */
   aiReviewStatus?: import("./ai-review.js").AiReviewStatus | null;

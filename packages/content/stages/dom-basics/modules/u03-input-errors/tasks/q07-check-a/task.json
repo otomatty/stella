@@ -28,11 +28,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "passed",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-mdn-dom-submit-event-20261119",
     "SRC-mdn-dom-prevent-default-20261119",

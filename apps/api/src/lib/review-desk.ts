@@ -11,7 +11,6 @@
  */
 
 import {
-  isAssessmentKind,
   ROUTE_REASON_LABELS,
   ROUTE_REASONS,
   type RouteReason,
@@ -485,7 +484,7 @@ function reasonsOf(raw: string | null, fallback: RouteReason[]): RouteReason[] {
 
 /**
  * AI の記録がまだ無い、人に回した提出の理由。提出の時点で人に回す条件 (相談・照合の食い違い・
- * 確認A・Bの支援) だけを、一覧に載せている列から決める (`forcedHumanReasons` と同じ順)。
+ * CI の照合) だけを、一覧に載せている列から決める (`forcedHumanReasons` と同じ順)。
  */
 export function submittedRouteReasons(input: {
   taskKind: string | null;
@@ -503,8 +502,6 @@ export function submittedRouteReasons(input: {
   );
   if (ci === "mismatch") reasons.push("ci-mismatch");
   else if (ci === "unverifiable") reasons.push("ci-unverified");
-  if (reasons.length === 0 && isAssessmentKind(input.taskKind ?? ""))
-    reasons.push("unallowed-support");
   return reasons;
 }
 
@@ -815,7 +812,7 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
       aiReviewStatus: r.aiReviewStatus,
       confidence: r.confidence,
       routeReasons:
-        r.routeReasons ??
+        r.routeReasons?.filter((reason) => ROUTE_REASONS.includes(reason)) ??
         (r.aiReviewStatus === "escalated" ? submittedRouteReasons(r) : ([] as RouteReason[])),
       rubric,
       findingCount: r.findings?.length ?? 0,

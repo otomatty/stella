@@ -24,20 +24,17 @@ import {
   type MentorMemoOutput,
   type MentorMemoView,
   parseMentorMemoOutput,
-  readMemoSupport,
   STUMBLE_SIGNALS,
   type StumbleSignal,
 } from "@stella/shared/mentoring/weekly-memo";
-import { aiConfirmedVerdict, type RouteReason } from "@stella/shared/review/ai-review";
+import {
+  aiConfirmedVerdict,
+  ROUTE_REASONS,
+  type RouteReason,
+} from "@stella/shared/review/ai-review";
 import { addStudyDays, studyDateStartMs, toStudyDate } from "@stella/shared/study/activity";
 import { studyWeekStart } from "@stella/shared/study/week";
-import { helpSupportKind } from "@stella/shared/tasks/help";
-import { SUPPORT_KINDS } from "@stella/shared/tasks/submission-support";
-import {
-  isConsultSupportDetail,
-  type EvidenceLevel,
-  type SupportRecordKind,
-} from "@stella/shared/tasks/support-record";
+import type { EvidenceLevel } from "@stella/shared/tasks/support-record";
 import { and, asc, desc, eq, exists, gte, isNull, lt, lte, notExists, or, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { hasOnlyManualTaskPass } from "./task-pass-source.js";
@@ -52,8 +49,6 @@ import {
   studyActivity,
   submissionReviews,
   submissions,
-  taskFixedStartUses,
-  taskHelpOpens,
   taskLocalRuns,
   taskProgress,
   tasks,
@@ -85,10 +80,7 @@ export function memoWeekOf(today: string): string {
   return addStudyDays(studyWeekStart(today), -7);
 }
 
-/**
- * 週が閉じてから書くまでの猶予。支援の記録は提出に添えて届くので、日曜に使った支援は月曜以降の
- * 提出で初めて届く。猶予の間に届いた支援を前の週に数えてから書く (猶予を過ぎて届いたものは数えない)。
- */
+/** 週が閉じてから書くまでの猶予。 */
 export const MEMO_GRACE_MS = 24 * 60 * 60_000;
 
 /** cron が止まって積み損ねた週をさかのぼる上限 (前の週を含めた週の数)。 */
@@ -258,8 +250,7 @@ export async function leaseMentorMemo(
   return leased ? { ...leased, leaseId } : null;
 }
 
-const LEVEL_RANK: Record<EvidenceLevel, number> = { supported: 0, independent: 1, retained: 2 };
-const DECLARED_SUPPORT_KINDS: readonly string[] = SUPPORT_KINDS;
+const LEVEL_RANK: Record<EvidenceLevel, number> = { independent: 1, retained: 2 };
 
 /**
  * 1 人・1 週間の材料を集める。どの読み出しも受講者と期間で絞る。
@@ -272,155 +263,117 @@ export async function collectMemoMaterial(
   const weekEnd = addStudyDays(weekStart, 6);
   const from = new Date(studyDateStartMs(weekStart));
   const to = new Date(studyDateStartMs(addStudyDays(weekStart, 7)));
-  const [
-    days,
-    sinceWeek,
-    passed,
-    evidence,
-    stumbles,
-    streaks,
-    fixedStarts,
-    helpOpens,
-    aiResults,
-    humanReviews,
-  ] = await Promise.all([
-    db
-      .select({
-        date: studyActivity.date,
-        watchedSec: studyActivity.watchedSec,
-        completed: studyActivity.completedLessons,
-      })
-      .from(studyActivity)
-      .where(
-        and(
-          eq(studyActivity.userId, learner.id),
-          gte(studyActivity.date, weekStart),
-          lte(studyActivity.date, weekEnd),
+  const [days, submitted, passed, evidence, stumbles, streaks, aiResults, humanReviews] =
+    await Promise.all([
+      db
+        .select({
+          date: studyActivity.date,
+          watchedSec: studyActivity.watchedSec,
+          completed: studyActivity.completedLessons,
+        })
+        .from(studyActivity)
+        .where(
+          and(
+            eq(studyActivity.userId, learner.id),
+            gte(studyActivity.date, weekStart),
+            lte(studyActivity.date, weekEnd),
+          ),
         ),
-      ),
-    // 週の始まりから生成の時点までの提出。支援の記録は提出に添えて届くので、週末に使った支援が
-    // 翌週の提出に載ることがある。提出の数は提出の日時で、支援は支援の時刻で週に配る。
-    db
-      .select({
-        at: submissions.submittedAt,
-        mode: submissions.submissionMode,
-        taskId: submissions.taskId,
-        supportLog: submissions.supportLog,
-      })
-      .from(submissions)
-      .where(
-        and(
-          eq(submissions.studentId, learner.id),
-          sql`(${submissions.reviewSource} is null or ${submissions.reviewSource} <> 'manual')`,
-          gte(submissions.submittedAt, from),
+      db
+        .select({
+          at: submissions.submittedAt,
+          mode: submissions.submissionMode,
+        })
+        .from(submissions)
+        .where(
+          and(
+            eq(submissions.studentId, learner.id),
+            sql`(${submissions.reviewSource} is null or ${submissions.reviewSource} <> 'manual')`,
+            gte(submissions.submittedAt, from),
+            lt(submissions.submittedAt, to),
+          ),
         ),
-      ),
-    db
-      .select({ title: tasks.title, kind: tasks.kind })
-      .from(taskProgress)
-      .innerJoin(tasks, eq(tasks.id, taskProgress.taskId))
-      .where(
-        and(
-          eq(taskProgress.userId, learner.id),
-          sql`not ${hasOnlyManualTaskPass(taskProgress.userId, taskProgress.taskId)}`,
-          gte(taskProgress.passedAt, from),
-          lt(taskProgress.passedAt, to),
+      db
+        .select({ title: tasks.title, kind: tasks.kind })
+        .from(taskProgress)
+        .innerJoin(tasks, eq(tasks.id, taskProgress.taskId))
+        .where(
+          and(
+            eq(taskProgress.userId, learner.id),
+            sql`not ${hasOnlyManualTaskPass(taskProgress.userId, taskProgress.taskId)}`,
+            gte(taskProgress.passedAt, from),
+            lt(taskProgress.passedAt, to),
+          ),
+        )
+        .orderBy(asc(taskProgress.passedAt)),
+      db
+        .select({
+          skillId: skillEvidence.skillId,
+          title: skills.title,
+          level: skillEvidence.level,
+          at: skillEvidence.createdAt,
+        })
+        .from(skillEvidence)
+        .innerJoin(skills, eq(skills.id, skillEvidence.skillId))
+        .where(and(eq(skillEvidence.userId, learner.id), lt(skillEvidence.createdAt, to))),
+      // つまずきの通知 ID は作る側と同じ接頭辞 (`stumbleIdPrefix`) で始まるので、主キーの範囲で引く。
+      db
+        .select({
+          id: notifications.id,
+          signal: sql<string | null>`json_extract(${notifications.payload}, '$.signal')`,
+        })
+        .from(notifications)
+        .where(
+          and(
+            or(...STUMBLE_SIGNALS.map((signal) => stumbleIdRange(signal, learner.id))),
+            eq(notifications.type, "learner_stumble"),
+            sql`json_extract(${notifications.payload}, '$.learner_id') = ${learner.id}`,
+            gte(notifications.createdAt, from),
+            lt(notifications.createdAt, to),
+          ),
         ),
-      )
-      .orderBy(asc(taskProgress.passedAt)),
-    db
-      .select({
-        skillId: skillEvidence.skillId,
-        title: skills.title,
-        level: skillEvidence.level,
-        at: skillEvidence.createdAt,
-      })
-      .from(skillEvidence)
-      .innerJoin(skills, eq(skills.id, skillEvidence.skillId))
-      .where(and(eq(skillEvidence.userId, learner.id), lt(skillEvidence.createdAt, to))),
-    // つまずきの通知 ID は作る側と同じ接頭辞 (`stumbleIdPrefix`) で始まるので、主キーの範囲で引く。
-    db
-      .select({
-        id: notifications.id,
-        signal: sql<string | null>`json_extract(${notifications.payload}, '$.signal')`,
-      })
-      .from(notifications)
-      .where(
-        and(
-          or(...STUMBLE_SIGNALS.map((signal) => stumbleIdRange(signal, learner.id))),
-          eq(notifications.type, "learner_stumble"),
-          sql`json_extract(${notifications.payload}, '$.learner_id') = ${learner.id}`,
-          gte(notifications.createdAt, from),
-          lt(notifications.createdAt, to),
+      db
+        .select({ title: tasks.title, streak: taskLocalRuns.failureStreak })
+        .from(taskLocalRuns)
+        .innerJoin(tasks, eq(tasks.id, taskLocalRuns.taskId))
+        .where(
+          and(eq(taskLocalRuns.userId, learner.id), gte(taskLocalRuns.failureStreak, STREAK_MIN)),
+        )
+        .orderBy(desc(taskLocalRuns.failureStreak))
+        .limit(5),
+      // その週に提出へ当てた AI の結果 (受講者に見せたかどうかによらず、講師向けの集計に使う)。
+      db
+        .select({
+          submissionId: aiReviews.submissionId,
+          outcome: aiReviews.outcome,
+          proposedVerdict: aiReviews.proposedVerdict,
+          reasons: aiReviews.routeReasons,
+          results: aiReviews.rubricResults,
+        })
+        .from(aiReviews)
+        .innerJoin(submissions, eq(submissions.id, aiReviews.submissionId))
+        .where(
+          and(
+            eq(submissions.studentId, learner.id),
+            eq(aiReviews.disposition, "applied"),
+            gte(aiReviews.appliedAt, from),
+            lt(aiReviews.appliedAt, to),
+          ),
         ),
-      ),
-    db
-      .select({ title: tasks.title, streak: taskLocalRuns.failureStreak })
-      .from(taskLocalRuns)
-      .innerJoin(tasks, eq(tasks.id, taskLocalRuns.taskId))
-      .where(
-        and(eq(taskLocalRuns.userId, learner.id), gte(taskLocalRuns.failureStreak, STREAK_MIN)),
-      )
-      .orderBy(desc(taskLocalRuns.failureStreak))
-      .limit(5),
-    // 固定した開始点の受け取り。受け取りの正本はこの表で、提出の支援記録に載るのはその写し
-    // (サーバーの写しか拡張の記録)。提出していなくても、受け取った週の支援に数える。
-    db
-      .select({ usedAt: taskFixedStartUses.usedAt })
-      .from(taskFixedStartUses)
-      .where(
-        and(
-          eq(taskFixedStartUses.userId, learner.id),
-          gte(taskFixedStartUses.usedAt, from),
-          lt(taskFixedStartUses.usedAt, to),
+      db
+        .select({ verdict: submissionReviews.verdict })
+        .from(submissionReviews)
+        .innerJoin(submissions, eq(submissions.id, submissionReviews.submissionId))
+        .where(
+          and(
+            eq(submissions.studentId, learner.id),
+            eq(submissionReviews.source, "human"),
+            gte(submissionReviews.createdAt, from),
+            lt(submissionReviews.createdAt, to),
+          ),
         ),
-      ),
-    // ヒント・解答例・解説を開いた記録。開いた記録の正本はこの表で、提出の支援記録に載るのは
-    // その写し (`withRecordedHelp`)。段ごとに最初に開いた時刻で週に配るので、週より前の記録も読む。
-    db
-      .select({
-        taskId: taskHelpOpens.taskId,
-        item: taskHelpOpens.item,
-        level: taskHelpOpens.level,
-        openedAt: taskHelpOpens.openedAt,
-      })
-      .from(taskHelpOpens)
-      .where(and(eq(taskHelpOpens.userId, learner.id), lt(taskHelpOpens.openedAt, to)))
-      .orderBy(asc(taskHelpOpens.openedAt)),
-    // その週に提出へ当てた AI の結果 (受講者に見せたかどうかによらず、講師向けの集計に使う)。
-    db
-      .select({
-        submissionId: aiReviews.submissionId,
-        outcome: aiReviews.outcome,
-        proposedVerdict: aiReviews.proposedVerdict,
-        reasons: aiReviews.routeReasons,
-        results: aiReviews.rubricResults,
-      })
-      .from(aiReviews)
-      .innerJoin(submissions, eq(submissions.id, aiReviews.submissionId))
-      .where(
-        and(
-          eq(submissions.studentId, learner.id),
-          eq(aiReviews.disposition, "applied"),
-          gte(aiReviews.appliedAt, from),
-          lt(aiReviews.appliedAt, to),
-        ),
-      ),
-    db
-      .select({ verdict: submissionReviews.verdict })
-      .from(submissionReviews)
-      .innerJoin(submissions, eq(submissions.id, submissionReviews.submissionId))
-      .where(
-        and(
-          eq(submissions.studentId, learner.id),
-          eq(submissionReviews.source, "human"),
-          gte(submissionReviews.createdAt, from),
-          lt(submissionReviews.createdAt, to),
-        ),
-      ),
-  ]);
+    ]);
 
-  const submitted = sinceWeek.filter((s) => s.at < to);
   const activeDates = new Set(
     days.filter((d) => d.watchedSec > 0 || d.completed > 0).map((d) => d.date),
   );
@@ -431,7 +384,7 @@ export async function collectMemoMaterial(
     const map = new Map<string, { title: string; level: EvidenceLevel }>();
     for (const e of evidence) {
       if (e.at >= before) continue;
-      const level = e.level as EvidenceLevel;
+      const level = e.level === "retained" ? "retained" : "independent";
       const current = map.get(e.skillId);
       if (!current || LEVEL_RANK[level] > LEVEL_RANK[current.level])
         map.set(e.skillId, { title: e.title, level });
@@ -440,7 +393,7 @@ export async function collectMemoMaterial(
   };
   const atEnd = best(to);
   const atStart = best(from);
-  const counts: Record<EvidenceLevel, number> = { supported: 0, independent: 0, retained: 0 };
+  const counts: Record<EvidenceLevel, number> = { independent: 0, retained: 0 };
   const changed: { skill: string; level: EvidenceLevel }[] = [];
   for (const [skillId, latest] of atEnd) {
     counts[latest.level]++;
@@ -461,46 +414,6 @@ export async function collectMemoMaterial(
       stumbleCounts[signal] = (stumbleCounts[signal] ?? 0) + 1;
     }
 
-  // 支援の量。講師への相談は相談の提出の日時、提出に添えた支援は支援そのものの時刻で週に配る。
-  // 添えた支援は試行ごとに繰り返し載るので、種類と時刻で 1 件にまとめる (`loadTaskSupport` と同じ)。
-  // 人のレビューは `reviews` で数える。
-  const support: Partial<Record<SupportRecordKind, number>> = {};
-  const add = (kind: SupportRecordKind) => {
-    support[kind] = (support[kind] ?? 0) + 1;
-  };
-  if (fixedStarts.length > 0) support["fixed-start"] = fixedStarts.length;
-  // 開いた記録は段ごと (解答例・解説はそれぞれ) に最初の 1 回を、開いた時刻の週に数える
-  // (`loadTaskSupport` と同じ。版を変えて開き直した分は重ねない)。提出に写った同じ記録は数えない。
-  const helpCopies = new Set<string>();
-  const firstOpens = new Set<string>();
-  for (const o of helpOpens) {
-    const kind = helpSupportKind(o.item);
-    helpCopies.add(`${o.taskId}|${kind}|${o.openedAt.toISOString()}`);
-    const first = `${o.taskId}|${o.item}|${o.level}`;
-    if (firstOpens.has(first)) continue;
-    firstOpens.add(first);
-    if (o.openedAt >= from) add(kind);
-  }
-  const seen = new Set<string>();
-  for (const s of submitted) if (s.mode === "consult") add("consult");
-  for (const s of sinceWeek) {
-    for (const e of s.supportLog ?? []) {
-      if (!DECLARED_SUPPORT_KINDS.includes(e.kind)) continue;
-      // 固定した開始点は受け取りの記録で数えた。提出に載った写しは時刻がずれることもある
-      // (拡張は手元の時刻で残す) ので、時刻で突き合わせず、写しは数えない。
-      if (e.kind === "fixed-start") continue;
-      if (s.mode === "consult" && e.kind === "instructor" && isConsultSupportDetail(e.detail))
-        continue;
-      const at = new Date(e.at);
-      if (Number.isNaN(at.getTime()) || at < from || at >= to) continue;
-      if (helpCopies.has(`${s.taskId}|${e.kind}|${at.toISOString()}`)) continue;
-      const key = `${e.kind}|${at.toISOString()}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      add(e.kind);
-    }
-  }
-
   // 1 つの提出に 2 度当てた結果は無いが、念のため提出ごとに 1 件で数える。
   const bySubmission = new Map(aiResults.map((r) => [r.submissionId, r]));
   const escalationReasons: Partial<Record<RouteReason, number>> = {};
@@ -517,8 +430,10 @@ export async function collectMemoMaterial(
     if (verdict === "resubmit") aiResubmitted++;
     else {
       aiEscalated++;
-      for (const reason of r.reasons)
-        escalationReasons[reason] = (escalationReasons[reason] ?? 0) + 1;
+      for (const reason of r.reasons) {
+        if (ROUTE_REASONS.includes(reason))
+          escalationReasons[reason] = (escalationReasons[reason] ?? 0) + 1;
+      }
     }
     for (const item of r.results)
       if (
@@ -532,6 +447,7 @@ export async function collectMemoMaterial(
 
   return {
     week: { start: weekStart, end: weekEnd },
+    consultations: submitted.filter((s) => s.mode === "consult").length,
     activity: {
       activeDays: activeDates.size,
       studyMinutes: Math.round(days.reduce((a, d) => a + d.watchedSec, 0) / 60),
@@ -543,7 +459,6 @@ export async function collectMemoMaterial(
     skills: { counts, changed: changed.slice(0, 10) },
     stumbles: stumbleCounts,
     failureStreaks: streaks,
-    support,
     reviews: {
       aiConfirmed,
       aiResubmitted,
@@ -802,10 +717,39 @@ type MemoRow = typeof mentorMemos.$inferSelect;
 
 /** 講師の画面に返す形。リースや使用量など運用の列は返さない。 */
 export function mentorMemoView(row: MemoRow, learnerName: string): MentorMemoView {
-  const material: (MentorMemoMaterial & { pace?: unknown }) | null = row.material
-    ? { ...row.material }
-    : null;
-  if (material) delete material.pace;
+  const material: (MentorMemoMaterial & { pace?: unknown; support?: { consult?: number } }) | null =
+    row.material ? { ...row.material } : null;
+  if (material) {
+    delete material.pace;
+    material.consultations ??= material.support?.consult ?? 0;
+    delete material.support;
+    material.skills = {
+      counts: {
+        independent:
+          material.skills.counts.independent +
+          ((material.skills.counts as { supported?: number }).supported ?? 0),
+        retained: material.skills.counts.retained,
+      },
+      changed: material.skills.changed.map(({ skill, level }) => ({
+        skill,
+        level: level === "retained" ? "retained" : "independent",
+      })),
+    };
+    material.reviews = {
+      ...material.reviews,
+      escalationReasons: Object.fromEntries(
+        Object.entries(material.reviews.escalationReasons).filter(([reason]) =>
+          ROUTE_REASONS.includes(reason as RouteReason),
+        ),
+      ),
+    };
+    material.stumbles = Object.fromEntries(
+      STUMBLE_SIGNALS.flatMap((signal) => {
+        const count = material.stumbles[signal];
+        return count === undefined ? [] : [[signal, count]];
+      }),
+    );
+  }
   return {
     id: row.id,
     learnerId: row.learnerId,
@@ -819,7 +763,7 @@ export function mentorMemoView(row: MemoRow, learnerName: string): MentorMemoVie
     suggestedAction: row.suggestedAction,
     actionReason: row.actionReason,
     messageDraft: row.messageDraft,
-    material: material ? { ...material, support: readMemoSupport(material.support) } : null,
+    material,
     model: row.model,
     promptVersion: row.promptVersion,
     generatedAt: row.generatedAt?.toISOString() ?? null,

@@ -465,10 +465,9 @@ describe("ユーザー管理", () => {
             task_id: "task",
             unit_title: "単元",
             state: "passed",
-            assisted: true,
             local_failure_streak: 0,
           },
-          { task_id: "stale", state: "not-started", assisted: false, local_failure_streak: 3 },
+          { task_id: "stale", state: "not-started", local_failure_streak: 3 },
         ],
         concerns: [
           {
@@ -511,9 +510,6 @@ describe("ユーザー管理", () => {
         current_stage: "recent",
         current_stage_tasks: [],
       });
-
-      db.sqlite.exec("update task_help_opens set opened_at = 250 where user_id = 'taken'");
-      expect(await json(await fetchAdmin(detail))).toMatchObject({ current_stage: "focus" });
     });
   });
 
@@ -641,14 +637,14 @@ describe("ユーザー管理", () => {
         from: "2026-09-06",
         to: "2026-11-28",
         cells: [
-          { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 2, score: 7 },
+          { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 1, score: 6 },
           { weekday: 0, hour: 3, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 1, hour: 1, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 5, hour: 4, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 6, hour: 0, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
         ],
-        weekday_totals: [8, 1, 0, 0, 0, 1, 1],
-        hour_totals: [8, 1, 0, 1, 1, ...Array(19).fill(0)],
+        weekday_totals: [7, 1, 0, 0, 0, 1, 1],
+        hour_totals: [7, 1, 0, 1, 1, ...Array(19).fill(0)],
         active_days: 5,
         midnight_days: 4,
         hours_recorded_since: "2026-08-01",

@@ -1,12 +1,7 @@
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import { canSubmit, type RunResult } from "@stella/shared/tasks/run-result";
-import {
-  isRunResult,
-  isSupportLog,
-  type SupportEvent,
-  type TaskSubmissionInput,
-} from "@stella/shared/tasks/submission";
+import { isRunResult, type TaskSubmissionInput } from "@stella/shared/tasks/submission";
 import { apiRequest, apiSession } from "./api.js";
 import {
   hashFiles,
@@ -20,9 +15,6 @@ import { type LoadedTask, loadTask } from "./runner/run-task.js";
 import type { SubmissionDraft } from "./submission-form-view.js";
 import { taskBundleUrl } from "./task-bundle-url.js";
 
-export interface SubmissionNotes extends SubmissionDraft {
-  support: SupportEvent[];
-}
 async function optionalJson(root: string, file: string): Promise<unknown> {
   try {
     return JSON.parse(new TextDecoder().decode(await readFileInRoot(root, file, 1024 * 1024)));
@@ -31,24 +23,13 @@ async function optionalJson(root: string, file: string): Promise<unknown> {
     throw e;
   }
 }
-export async function readSubmissionNotes(root: string): Promise<SubmissionNotes | undefined> {
+export async function readSubmissionNotes(root: string): Promise<SubmissionDraft | undefined> {
   const raw = await optionalJson(root, ".stella/submission-notes.json");
   if (!raw) return undefined;
-  if (
-    typeof raw !== "object" ||
-    !("explanation" in raw) ||
-    typeof raw.explanation !== "string" ||
-    !("support" in raw) ||
-    !isSupportLog(raw.support)
-  )
+  if (typeof raw !== "object" || !("explanation" in raw) || typeof raw.explanation !== "string")
     throw new Error("提出の記録を読み出せません");
-  return raw as SubmissionNotes;
-}
-export async function readRecordedSupport(root: string): Promise<SupportEvent[]> {
-  const raw = await optionalJson(root, ".stella/support.json");
-  if (raw === undefined) return [];
-  if (!isSupportLog(raw)) throw new Error("支援の記録を読み出せません");
-  return raw;
+  const { support: _legacySupport, ...notes } = raw as SubmissionDraft & { support?: unknown };
+  return notes;
 }
 /** #31 の配布処理と同じ sidecar を読み、実行時にも版を控える。 */
 export async function readDistribution(
@@ -71,7 +52,7 @@ export async function readDistribution(
 export async function prepareTaskSubmission(
   root: string,
   mode: "submit" | "consult",
-  notes: SubmissionNotes,
+  notes: SubmissionDraft,
   bundle: TaskBundle,
   resubmitTaskId?: string,
 ): Promise<TaskSubmissionInput> {
@@ -97,7 +78,7 @@ export async function prepareLocalTaskSubmission(
   loaded: Extract<LoadedTask, { ok: true }>,
   mode: "submit" | "consult",
   resubmitTaskId?: string,
-): Promise<Omit<TaskSubmissionInput, keyof SubmissionNotes>> {
+): Promise<Omit<TaskSubmissionInput, keyof SubmissionDraft>> {
   const { root } = loaded;
   const raw = JSON.parse(
     new TextDecoder().decode(await readFileInRoot(root, ".stella/last-run.json", 1024 * 1024)),
@@ -164,7 +145,7 @@ export async function prepareLocalTaskSubmission(
 export async function sendTaskSubmission(
   root: string,
   mode: "submit" | "consult",
-  notes: SubmissionNotes,
+  notes: SubmissionDraft,
   session = apiSession(),
   resubmitTaskId?: string,
 ): Promise<{ id: string; attempt: number }> {

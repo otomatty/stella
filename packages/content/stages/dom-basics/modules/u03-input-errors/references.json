@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "dom-basics/u03-input-errors@7",
-  "contentHash": "027c15bf9806517d550bfe52a6a31437ebb27b578c26e722565259acac20d154",
+  "contentHash": "30c9be454a158fccdfe79ca6f04490ec16304d6a853164552ded70f6a0fa8d66",
   "environmentRef": "dom-test-01@1",
   "uses": [
     {

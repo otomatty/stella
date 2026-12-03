@@ -20,8 +20,7 @@ import {
   type CiRunCheck,
 } from "@stella/shared/tasks/ci-run";
 import type { RunResult } from "@stella/shared/tasks/run-result";
-import type { DebuggingRecord, SupportEvent } from "@stella/shared/tasks/submission";
-import { SUPPORT_LABELS } from "@stella/shared/tasks/submission-support";
+import type { DebuggingRecord } from "@stella/shared/tasks/submission";
 
 /**
  * 指示と入力の組み立てを変えたら上げる。レビュー結果ごとに記録する。
@@ -64,7 +63,6 @@ export interface ReviewMaterial {
     explanation: string;
     debuggingRecord: DebuggingRecord | null;
     localResult: RunResult | null;
-    support: SupportEvent[];
     /** CI と公開の課題で、システムが GitHub で実行を確かめた結果 (07 §5.5)。ほかは null。 */
     ciRun?: CiRunCheck | null;
   };
@@ -89,7 +87,7 @@ const INSTRUCTIONS_2026_11_19_1 = `あなたは STELLA (Web 開発の研修) の
 6. 配布したテスト (受講者も持っている)
 7. 解答例 (レビュー担当だけが読む参考。受講者には見せない)
 8. 観点とよくある違反
-9. 提出 (行番号付きのファイル・説明・修正記録・手元の結果・CI の照合・支援の記録)
+9. 提出 (行番号付きのファイル・説明・修正記録・手元の結果・CI の照合)
 
 # ルーブリックの判定 (rubric)
 - ルーブリックのすべての項目について、id をそのまま使い、result を次のどれかにします。
@@ -148,7 +146,7 @@ const INSTRUCTIONS_2026_10_06_2 = `あなたは STELLA (Web 開発の研修) の
 5. ルーブリック (判定する項目と、必須・任意の区別)
 6. 解答例 (レビュー担当だけが読む参考。受講者には見せない)
 7. 観点とよくある違反
-8. 提出 (行番号付きのファイル・説明・修正記録・手元の結果・CI の照合・支援の記録)
+8. 提出 (行番号付きのファイル・説明・修正記録・手元の結果・CI の照合)
 
 # ルーブリックの判定 (rubric)
 - ルーブリックのすべての項目について、id をそのまま使い、result を次のどれかにします。
@@ -204,7 +202,7 @@ const INSTRUCTIONS_2026_10_06_1 = `あなたは STELLA (Web 開発の研修) の
 5. ルーブリック (判定する項目と、必須・任意の区別)
 6. 解答例 (レビュー担当だけが読む参考。受講者には見せない)
 7. 観点とよくある違反
-8. 提出 (行番号付きのファイル・説明・修正記録・手元の結果・支援の記録)
+8. 提出 (行番号付きのファイル・説明・修正記録・手元の結果)
 
 # ルーブリックの判定 (rubric)
 - ルーブリックのすべての項目について、id をそのまま使い、result を次のどれかにします。
@@ -451,11 +449,6 @@ export function buildAiReviewPrompt(
     lines.set(name, n.lines);
     parts.push(`<record name="${name}" lines="${n.lines}">\n${n.body}\n</record>`);
   }
-  parts.push(
-    `支援の記録: ${
-      material.submission.support.map((e) => SUPPORT_LABELS[e.kind]).join(" / ") || "なし"
-    }`,
-  );
   const submissionBlock = parts.join("\n\n");
   const variableChars =
     taskBlock.length +

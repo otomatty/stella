@@ -122,17 +122,13 @@
         "title": "STELLA: 学習フォルダーを選ぶ"
       },
       {
-        "command": "stella.startFromFixedStart",
-        "title": "STELLA: 固定した開始点から始める"
-      },
-      {
         "command": "stella.showTaskReadme",
         "title": "STELLA: 課題文を表示する",
         "icon": "$(book)"
       },
       {
-        "command": "stella.showTaskHelp",
-        "title": "STELLA: ヒント・解答・レビューの結果を表示する"
+        "command": "stella.showTaskReview",
+        "title": "STELLA: レビューの結果を表示する"
       },
       {
         "command": "stella.openWalkthrough",
@@ -178,8 +174,8 @@
           {
             "id": "review",
             "title": "レビューの結果を見る",
-            "description": "提出すると AI がレビューし、必要なときは管理者が確認します。結果は課題文のパネルと Web の通知に届きます。合格すると、この課題は完了です。\n[レビューの結果を表示する](command:stella.showTaskHelp)",
-            "completionEvents": ["onCommand:stella.showTaskHelp"],
+            "description": "提出すると AI がレビューし、必要なときは管理者が確認します。結果は課題文のパネルと Web の通知に届きます。合格すると、この課題は完了です。\n[レビューの結果を表示する](command:stella.showTaskReview)",
+            "completionEvents": ["onCommand:stella.showTaskReview"],
             "media": {
               "svg": "media/walkthrough/review.svg",
               "altText": "右の課題文の進行バーで最後のレビューの段を強調した VS Code の画面"

@@ -20,10 +20,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": [
     "SRC-claude-docs-streaming-20261031",
     "SRC-claude-docs-streaming-deltas-20261031"

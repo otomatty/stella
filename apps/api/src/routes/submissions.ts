@@ -165,7 +165,6 @@ function toRow(
     local_result: s.localResult,
     test_hashes: s.testHashes,
     debugging_record: s.debuggingRecord,
-    support_log: s.supportLog,
     machine_check: s.machineCheck,
     task_snapshot: s.taskSnapshot,
   };

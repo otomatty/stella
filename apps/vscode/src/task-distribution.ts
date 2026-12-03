@@ -11,11 +11,7 @@ import {
   stat,
 } from "node:fs/promises";
 import path from "node:path";
-import {
-  FIXED_START_SUFFIX,
-  parsePublicTaskBundle,
-  type TaskBundle,
-} from "@stella/shared/tasks/catalog";
+import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import { starterCodeHash } from "@stella/shared/tasks/starter-code";
 import type { HashedFile } from "@stella/shared/tasks/run-result";
@@ -25,7 +21,6 @@ import {
   TASK_MANIFEST_PATH,
   type TaskManifest,
 } from "@stella/shared/tasks/manifest";
-import type { SupportEvent } from "@stella/shared/tasks/submission";
 import { isProblemSource, problemFiles } from "@stella/shared/tasks/problems";
 import {
   createNewFile,
@@ -36,9 +31,6 @@ import {
   sha256Hex,
 } from "./runner/files.js";
 
-/** 通常の配布と、前の実装が壊れていて進めないときの「固定した開始点」(01 §4)。 */
-export type TaskVariant = "standard" | "fixed-start";
-
 /**
  * `.stella/distribution.json` は配布した版を控える。
  * `deferred` は古い段階的配布の記録だけを読む。新しい配布では書かない。
@@ -46,7 +38,6 @@ export type TaskVariant = "standard" | "fixed-start";
 interface Receipt {
   taskId: string;
   contentHash: string;
-  variant?: "fixed-start";
   /** 古い拡張が後から配るつもりで控えたパス。値は保護ファイルのハッシュか、編集対象なら null。 */
   deferred?: Record<string, HashedFile | null>;
   files?: FileHashes;
@@ -91,11 +82,9 @@ export class TaskInstallConflict extends Error {
   }
 }
 
-/** 学習フォルダーからの課題フォルダーの場所。固定した開始点は元の課題の隣の別フォルダー。 */
-export function taskFolderSegments(taskId: string, variant: TaskVariant = "standard"): string[] {
-  const segments = taskId.split("/");
-  if (variant === "fixed-start") segments[segments.length - 1] += FIXED_START_SUFFIX;
-  return segments;
+/** 学習フォルダーからの課題フォルダーの場所。 */
+export function taskFolderSegments(taskId: string): string[] {
+  return taskId.split("/");
 }
 
 function errorCode(error: unknown) {
@@ -330,25 +319,13 @@ function readBundleEntries(bundle: TaskBundle): [string, Buffer][] {
 }
 
 /** 配布ファイルと拡張の記録を、準備先からの相対パスとバイト列で並べる。 */
-function filesToWrite(
-  bundle: TaskBundle,
-  variant: TaskVariant,
-  now: Date,
-): [rel: string, data: Buffer][] {
+function filesToWrite(bundle: TaskBundle): [rel: string, data: Buffer][] {
   const entries = readBundleEntries(bundle);
   const receipt: Receipt = {
     taskId: bundle.manifest.id,
     contentHash: bundle.contentHash,
-    ...(variant === "fixed-start" ? { variant } : {}),
     files: fileHashes(entries),
   };
-  if (variant === "fixed-start") {
-    // 提出は `.stella/support.json` を支援記録に含める。サーバーも受け取りを記録している。
-    const support: SupportEvent[] = [
-      { kind: "fixed-start", at: now.toISOString(), detail: "固定した開始点から始めた" },
-    ];
-    entries.push([".stella/support.json", Buffer.from(`${JSON.stringify(support, null, 2)}\n`)]);
-  }
   // 配布記録は最後に書く。途中で止まった準備は「配布済み」に見せない。
   entries.push([RECEIPT_PATH, Buffer.from(JSON.stringify(receipt))]);
   return entries;
@@ -398,7 +375,7 @@ function hasDeferred(receipt: Receipt | "invalid" | undefined): receipt is Recei
 
 type DeferredBundleSource =
   | TaskBundle
-  | ((receipt: { variant?: "fixed-start"; contentHash: string }) => Promise<TaskBundle>);
+  | ((receipt: { contentHash: string }) => Promise<TaskBundle>);
 
 /**
  * 古い段階的配布が `deferred` に控えたファイルを、今の版の配布物からすべて書き、
@@ -445,7 +422,6 @@ async function writeDeferredRelease(
       ? parsePublicTaskBundle(
           await source({
             contentHash: receipt.contentHash,
-            ...(receipt.variant ? { variant: receipt.variant } : {}),
           }),
         )
       : parsePublicTaskBundle(source);
@@ -475,7 +451,6 @@ async function writeDeferredRelease(
   const next: Receipt = {
     taskId: receipt.taskId,
     contentHash: receipt.contentHash,
-    ...(receipt.variant ? { variant: receipt.variant } : {}),
     ...(recordedFiles ? { files: { ...recordedFiles, ...released } } : {}),
   };
   await writeDistributionUpdate(
@@ -808,8 +783,6 @@ function backupDirectory(contentHash: string): string {
 }
 
 type InstallOptions = {
-  variant?: TaskVariant;
-  now?: Date;
   loadRevisionFiles?: (taskId: string, contentHash: string) => Promise<unknown>;
   onUpdated?: (backupDir?: string) => void;
 } & DistributionGuards;
@@ -830,13 +803,9 @@ async function updateDistribution(
   let oldFiles = receipt.files;
   const requiresReadme = !bundle.manifest.problems?.length;
   if (!isFileHashes(oldFiles, requiresReadme)) {
-    // 固定した開始点の雛形は通常配布の履歴とは異なる。
-    const loaded =
-      receipt.variant === "fixed-start"
-        ? undefined
-        : await options
-            .loadRevisionFiles?.(receipt.taskId, receipt.contentHash)
-            .catch(() => undefined);
+    const loaded = await options
+      .loadRevisionFiles?.(receipt.taskId, receipt.contentHash)
+      .catch(() => undefined);
     const files = recordedFiles(loaded);
     if (!isFileHashes(files, requiresReadme))
       throw new TaskInstallConflict("updated", root, await changedFiles(root, bundle));
@@ -865,8 +834,7 @@ async function updateDistribution(
     if (
       !(error instanceof TaskInstallConflict) ||
       error.reason !== "updated" ||
-      !options.loadRevisionFiles ||
-      receipt.variant === "fixed-start"
+      !options.loadRevisionFiles
     )
       throw error;
     let loaded: unknown;
@@ -899,7 +867,6 @@ async function updateDistribution(
     {
       taskId: receipt.taskId,
       contentHash: bundle.contentHash,
-      ...(receipt.variant ? { variant: receipt.variant } : {}),
       files: fileHashes(entries),
     },
     options,
@@ -941,15 +908,12 @@ export async function installTask(
   options: InstallOptions = {},
 ) {
   const parsed = parsePublicTaskBundle(bundle);
-  const key = path.resolve(
-    await realpath(trainingRoot),
-    ...taskFolderSegments(parsed.manifest.id, options.variant),
-  );
+  const key = path.resolve(await realpath(trainingRoot), ...taskFolderSegments(parsed.manifest.id));
   return serializeInstallation(key, () => installTaskFiles(trainingRoot, parsed, options));
 }
 
 /**
- * 課題を学習フォルダーの `<ステージ>/<単元>/<課題>/` (固定した開始点は `<課題>-fixed-start/`) へ
+ * 課題を学習フォルダーの `<ステージ>/<単元>/<課題>/` へ
  * 置き、課題フォルダーの絶対パスを返す。
  *
  * - 初めての配布は一時フォルダーで完成させてから名前を付け替える (途中で止まっても半端に残さない)。
@@ -963,14 +927,13 @@ async function installTaskFiles(
   bundle: TaskBundle,
   options: InstallOptions,
 ): Promise<string> {
-  const variant = options.variant ?? "standard";
   const paths = assertDistributable(bundle);
   // 学習フォルダー自体は受講者が選んだ場所 (リンクの先でもよい)。返すパスもこの表記にそろえ、
   // ワークスペースのフォルダーとの比較がずれないようにする。中ではリンクをたどらない。
   const base = path.resolve(trainingRoot);
   if (!(await stat(base)).isDirectory())
     throw new Error(`学習フォルダーがフォルダーではありません: ${trainingRoot}`);
-  const segments = taskFolderSegments(bundle.manifest.id, variant);
+  const segments = taskFolderSegments(bundle.manifest.id);
   const parent = await ensureDirectoryIn(base, segments.slice(0, -1));
   const root = path.join(parent, segments[segments.length - 1]);
   const rootInfo = await info(root);
@@ -982,8 +945,7 @@ async function installTaskFiles(
   if (receipt === "invalid")
     throw new TaskInstallConflict("occupied", root, [".stella/distribution.json"]);
   if (receipt) {
-    const sameTask =
-      receipt.taskId === bundle.manifest.id && (receipt.variant ?? "standard") === variant;
+    const sameTask = receipt.taskId === bundle.manifest.id;
     if (!sameTask) throw new TaskInstallConflict("occupied", root, [".stella/distribution.json"]);
     if (receipt.contentHash !== bundle.contentHash)
       await updateDistribution(base, root, bundle, receipt, options);
@@ -997,7 +959,7 @@ async function installTaskFiles(
     await prepareProblemDirectories(root, bundle.manifest, true);
     return root;
   }
-  const entries = filesToWrite(bundle, variant, options.now ?? new Date());
+  const entries = filesToWrite(bundle);
   if (rootInfo && (await readdir(root)).length > 0) {
     const clashes = await collisions(
       root,

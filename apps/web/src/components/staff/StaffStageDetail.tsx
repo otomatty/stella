@@ -40,7 +40,6 @@ import {
   prerequisitesLabel,
   LESSON_TYPE_LABELS,
   parseStaffStageTab,
-  taskSupportLabel,
   type StaffTaskFilter,
   type StaffStageSection,
 } from "./staff-stage-detail";
@@ -269,7 +268,6 @@ const TASK_TABLE_HEADINGS = [
   "提出",
   "合格",
   "確認待ち",
-  "ヒント / 解答例",
 ] as const;
 
 function TaskTableHeader() {
@@ -504,9 +502,6 @@ function TasksTab({
                         ))}
                         <TableCell className="text-right">
                           <WaitingCount count={task.counts.waiting} />
-                        </TableCell>
-                        <TableCell className="min-w-48 whitespace-normal text-xs text-ink-2">
-                          {taskSupportLabel(task.support)}
                         </TableCell>
                       </TableRow>
                     ))

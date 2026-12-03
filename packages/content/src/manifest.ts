@@ -38,7 +38,6 @@ import { sortNatural } from "./natural-order.mjs";
 import { parseQuiz } from "./parse-quiz.js";
 import { parseKnowledge, readKnowledgeMetadata } from "./parse-knowledge.js";
 import {
-  assertFixedStartCovers,
   assertKnownSkills,
   readEnvironment,
   readUnit,
@@ -822,7 +821,6 @@ function buildOneStage(
     });
   }
 
-  assertFixedStartCovers(tasks);
   insertProblemSteps(sections, tasks, stepsAfterTopic);
 
   // タイポしたキーの演習が黙って消えないように、未使用キーはビルドで落とす。

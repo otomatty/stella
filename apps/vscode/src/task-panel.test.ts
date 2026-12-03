@@ -226,7 +226,7 @@ describe("buildTaskPanelHtml", () => {
     expect(html).toContain("<pre>expected [ 7 ]</pre>");
     expect(html).toContain("&lt;never&gt;");
     expect(html).toContain(
-      '<p class="links"><a href="command:stella.consultTask">管理者に相談</a> ・ <a href="command:stella.showRunLog">実行ログを表示</a> ・ <a href="command:stella.showTaskHelp">ヒント・解答・レビューの結果</a></p>',
+      '<p class="links"><a href="command:stella.consultTask">管理者に相談</a> ・ <a href="command:stella.showRunLog">実行ログを表示</a> ・ <a href="command:stella.showTaskReview">レビューの結果</a></p>',
     );
     expect(html).toContain("src/filter.js:8:5");
     expect(html.indexOf('<div class="test-fail">')).toBeLessThan(html.indexOf("✓ 空配列"));
@@ -354,7 +354,7 @@ describe("buildTaskPanelHtml", () => {
       '<p class="links"><a href="command:stella.showRunLog">実行ログを表示</a></p>',
     );
     expect(html).not.toContain("command:stella.submitTask");
-    expect(html).not.toContain("command:stella.showTaskHelp");
+    expect(html).not.toContain("command:stella.showTaskReview");
   });
 
   it("課題の外からの環境診断でエラーが出たときは、送信の案内を出さない", () => {
@@ -577,7 +577,7 @@ describe("buildTaskPanelHtml", () => {
       result: result({ outcome: "passed", files: [], steps: [] }),
     });
     expect(html).toContain('href="command:stella.consultTask">管理者に相談</a>');
-    expect(html).toContain('href="command:stella.showTaskHelp">レビューの結果</a>');
+    expect(html).toContain('href="command:stella.showTaskReview">レビューの結果</a>');
   });
 
   it("定義の誤りを一覧にする", () => {
@@ -716,7 +716,7 @@ describe("課題文のパネル", () => {
     );
     expect(html).toContain("<h1>整数から &lt;k&gt; 以上を選ぶ</h1>");
     expect(html).toContain('aria-label="いまやること"');
-    expect(html).not.toMatch(/class="(?:meta|readme-title)"|ヒント・解答・レビューの結果/);
+    expect(html).not.toMatch(/class="(?:meta|readme-title)"|レビューの結果/);
     expect(html).not.toContain("参照元");
     expect(
       withoutNonce(

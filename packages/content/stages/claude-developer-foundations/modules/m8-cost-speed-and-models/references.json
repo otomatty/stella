@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m8-cost-speed-and-models@5",
-  "contentHash": "72ca677f50310ec1feb7ce0a16ac6b78b98974c0153aa2602e71f22a0b1bb3a0",
+  "contentHash": "1f42db5b083b3efe14cd79df55f90611671f44526ed2f633178d721c7fc9f4ab",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

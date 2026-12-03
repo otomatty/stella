@@ -149,30 +149,6 @@ function provisional(content, stages, stage, unit, taskName) {
   };
 }
 
-function supportFor(kind) {
-  if (kind === "basic" || kind === "connection") {
-    return { hintLevels: 2, solutionUnlock: "after-hints" };
-  }
-  if (kind === "independent" || kind === "debug") {
-    return { hintLevels: 2, solutionUnlock: "attempts-or-passed" };
-  }
-  return { hintLevels: 0, solutionUnlock: "passed" };
-}
-
-function hintsMarkdown(levels) {
-  if (levels === 0) return "<!-- 確認と統合の課題はヒントを置きません。 -->\n";
-  const sections = [];
-  for (let level = 1; level <= levels; level++) {
-    const title = level === 1 ? "方針" : "手がかりのコード";
-    const body =
-      level === 1
-        ? "課題文の入力と出力に合う処理を、編集するファイルに書きます。"
-        : "テンプレートの例を、この課題の入出力に合わせて書き換えます。";
-    sections.push(`## ヒント${level} ${title}\n\n${body}`);
-  }
-  return `${sections.join("\n\n")}\n`;
-}
-
 function assertNoSymlink(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
@@ -220,7 +196,6 @@ function main() {
   segment(unit, "--unit");
   segment(task, "--task");
   segment(runner, "--runner");
-  if (task.endsWith("-fixed-start")) fail("--task を -fixed-start で終わらせることはできません");
   if (!KINDS.includes(kind)) fail(`--kind は ${KINDS.join(" / ")} のどれかにしてください`);
 
   const templateDir = join(content, "templates", "runners", runner);
@@ -238,7 +213,6 @@ function main() {
   if (existsSync(taskDir)) fail(`課題フォルダーが既にあります。上書きしません: ${taskDir}`);
 
   const picked = provisional(content, stages, stage, unit, task);
-  const support = supportFor(kind);
   const explanation = ["independent", "integration", "assessment-a", "assessment-b"].includes(kind);
   const definition = {
     id: `${stage}/${unit}/${task}`,
@@ -263,7 +237,7 @@ function main() {
       ],
       escalateWhen: [],
     },
-    support,
+    ...(kind.startsWith("assessment-") ? { support: { aiChat: false } } : {}),
     sources: picked.sources,
     estimatedMinutes: 45,
     protected: fields.protected,
@@ -286,11 +260,6 @@ function main() {
     join(taskDir, "README.md"),
     `# ${title.trim()}\n\n入力、出力、制約、例を書きます。受講者が編集するファイルは ${edited} です。\n\n` +
       "<!-- 執筆者向け。AI が「満たさない」を付けたときの直し方は task.json の review.rubric の項目に guide として書けます。問題点に行番号やファイル名を入れず、NG / OK は課題と別の題材で、解答例を写さずに書きます。 -->\n",
-  );
-  writeFileSync(join(taskDir, "hints.md"), hintsMarkdown(support.hintLevels));
-  writeFileSync(
-    join(taskDir, "private", "explanation.md"),
-    "# 解説\n\n合格後に読む解説を書きます。\n",
   );
   writeFileSync(
     join(taskDir, "private", "review.md"),

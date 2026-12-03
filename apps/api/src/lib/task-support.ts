@@ -1,23 +1,11 @@
-/**
- * 課題ごとの支援の記録と、手元の確認の要約 (#38・07 §6.5)。
- *
- * - 手元の確認は受講者・課題ごとに回数だけを持つ (`task_local_runs`)。
- * - 支援の記録は、提出に添えた支援・相談・人のレビュー・ヒント・解答例・解説を開いた記録
- *   (`task_help_opens`) を課題ごとに束ねて返す。
- */
-
-import { and, desc, eq, exists, inArray, isNull, lt, lte, or, sql, type SQL } from "drizzle-orm";
-import { alias } from "drizzle-orm/sqlite-core";
+import { and, desc, eq, exists, inArray, isNull, sql } from "drizzle-orm";
 import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
 import type { LocalRunReport } from "@stella/shared/tasks/local-report";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
-import { SUPPORT_KINDS } from "@stella/shared/tasks/submission-support";
-import { helpOpenDetail, helpSupportKind } from "@stella/shared/tasks/help";
-import {
-  isConsultSupportDetail,
-  type EvidenceLevel,
-  type SupportRecordEvent,
-  type TaskSupportRecord,
+import type {
+  EvidenceLevel,
+  SupportRecordEvent,
+  TaskSupportRecord,
 } from "@stella/shared/tasks/support-record";
 import type { Db } from "../db/client.js";
 import {
@@ -27,17 +15,12 @@ import {
   stages,
   submissionReviews,
   submissions,
-  taskFixedStartUses,
-  taskHelpOpens,
   taskLocalRuns,
   tasks,
 } from "../db/schema.js";
-import { fixedStartUsesOf } from "./task-fixed-start.js";
-import { helpOpensOf } from "./task-help.js";
 
 /** 1 課題あたりに返す記録の件数。回数 (`counts`) は全件で数える。 */
 const EVENTS_PER_TASK = 50;
-const DETAIL_MAX = 200;
 
 /**
  * 手元の確認 1 回ぶんを要約に足す 1 文。同じ組の同時の報告も 1 文ずつ原子的に積まれる。
@@ -100,97 +83,11 @@ export function localRunUpsert(
     });
 }
 
-/**
- * 提出までにサーバーに記録された支援を照合する SQL 条件。受講者・課題・提出時刻には
- * 値か、一覧などで照合する提出行の列を渡す。
- *
- * 同じ課題で以前に講師に相談した提出、提出時点までに受け取った固定した開始点 (#31)、
- * ヒント・解答例・解説を開いた記録 (#36) を数える。固定した開始点には、この課題の開始点に
- * 加えて、この課題の実装を含む後の課題の開始点も含める。合格後に開いた素材も、
- * その後の提出には数える。
- *
- * 人のレビューは数えない。再提出の指摘を受けて直すのは通常の流れで、数えると一度で
- * 通らなかった提出がすべて支援付きになるため (03 §7 の「講師による実装指示」とは別)。
- */
-export function recordedSupportCondition(
-  db: Db,
-  scope: { userId: string | SQL; taskId: string | SQL; submittedAt: Date | SQL },
-) {
-  const consult = alias(submissions, "earlier_consult");
-  return or(
-    exists(
-      db
-        .select({ one: sql`1` })
-        .from(taskFixedStartUses)
-        .where(and(fixedStartUsesOf(scope), lte(taskFixedStartUses.usedAt, scope.submittedAt))),
-    ),
-    exists(
-      db
-        .select({ one: sql`1` })
-        .from(taskHelpOpens)
-        .where(and(helpOpensOf(scope), lte(taskHelpOpens.openedAt, scope.submittedAt))),
-    ),
-    exists(
-      db
-        .select({ one: sql`1` })
-        .from(consult)
-        .where(
-          and(
-            eq(consult.studentId, scope.userId),
-            eq(consult.taskId, scope.taskId),
-            eq(consult.submissionMode, "consult"),
-            lt(consult.submittedAt, scope.submittedAt),
-          ),
-        ),
-    ),
-  );
-}
-
-/**
- * 1 件の提出について、提出の申告 (`support_log`) や相談としての提出に加え、
- * 以前の支援記録があるかを `recordedSupportCondition` で調べる。
- * この提出自身の申告と提出モードは `isAssistedSubmission` が別に確認する。
- */
-export async function hasRecordedSupport(
-  db: Db,
-  row: { studentId: string; taskId: string; submittedAt: Date },
-): Promise<boolean> {
-  const found = await db.get(
-    sql`select 1 where ${recordedSupportCondition(db, {
-      userId: row.studentId,
-      taskId: row.taskId,
-      submittedAt: row.submittedAt,
-    })}`,
-  );
-  return Boolean(found);
-}
-
-/**
- * 合格した提出が支援付きか。提出に添えた支援 (受講者の申告と LMS が足した記録)・講師への相談
- * としての提出・その提出より前のサーバーの記録 (`hasRecordedSupport`) のどれかがあれば支援付き。
- */
-export async function isAssistedSubmission(
-  db: Db,
-  row: {
-    studentId: string;
-    taskId: string;
-    submittedAt: Date;
-    supportLog: readonly unknown[] | null;
-    submissionMode: string | null;
-  },
-): Promise<boolean> {
-  return (
-    (row.supportLog?.length ?? 0) > 0 ||
-    row.submissionMode === "consult" ||
-    (await hasRecordedSupport(db, row))
-  );
-}
-
-const LEVEL_RANK: Record<EvidenceLevel, number> = { supported: 0, independent: 1, retained: 2 };
+const LEVEL_RANK: Record<EvidenceLevel, number> = { independent: 1, retained: 2 };
 const VERDICT_LABELS = { pass: "合格", resubmit: "再提出", fail: "不合格" } as const;
 
 /**
- * 受講者 1 人の課題ごとの支援の記録。`stageId` を渡すとそのステージの有効な課題をすべて返し、
+ * 受講者 1 人の課題ごとの相談・レビュー・確認の記録。`stageId` を渡すとそのステージの有効な課題をすべて返し、
  * 省略すると記録のある課題だけを返す。認可は呼び出し側で済ませる。
  *
  * どの読み出しも課題 → 単元 → ステージをたどり、ステージの名前を一緒に返す。
@@ -233,7 +130,7 @@ export async function loadTaskSupport(
     stageTitle: stages.title,
     order: sql<number>`${sections.order} * 100000 + ${tasks.order}`,
   };
-  const [stageTasks, submitted, reviews, runs, evidence, opens] = await Promise.all([
+  const [stageTasks, submitted, reviews, runs, evidence] = await Promise.all([
     scope.stageId
       ? db
           .select(meta)
@@ -246,7 +143,6 @@ export async function loadTaskSupport(
       .select({
         ...meta,
         mode: submissions.submissionMode,
-        supportLog: submissions.supportLog,
         submittedAt: submissions.submittedAt,
       })
       .from(submissions)
@@ -287,19 +183,6 @@ export async function loadTaskSupport(
         and(where, eq(skillEvidence.userId, scope.userId), eq(submissions.studentId, scope.userId)),
       )
       .orderBy(desc(submissions.submittedAt)),
-    db
-      .select({
-        ...meta,
-        item: taskHelpOpens.item,
-        level: taskHelpOpens.level,
-        afterPass: taskHelpOpens.afterPass,
-        at: taskHelpOpens.openedAt,
-      })
-      .from(taskHelpOpens)
-      .innerJoin(tasks, eq(tasks.id, taskHelpOpens.taskId))
-      .innerJoin(sections, eq(sections.id, tasks.sectionId))
-      .innerJoin(stages, eq(stages.id, sections.stageId))
-      .where(and(where, eq(taskHelpOpens.userId, scope.userId))),
   ]);
 
   type Meta = { [K in keyof typeof meta]: (typeof stageTasks)[number][K] };
@@ -330,58 +213,21 @@ export async function loadTaskSupport(
     return r;
   };
   const push = (r: ReturnType<typeof recordOf>, event: SupportRecordEvent) => {
-    // 同じ支援の記録は試行ごとの提出に繰り返し載るので、種類と時刻で 1 件にまとめる。
-    const key = `${event.source}|${event.kind}|${event.at}`;
+    const key = `${event.kind}|${event.at}`;
     if (r.seen.has(key)) return;
     r.seen.add(key);
     r.all.push(event);
   };
 
   for (const t of stageTasks) recordOf(t);
-  // ヒント・解答例・解説を開いた記録は、開いたときに 1 件ずつ出す (提出が無くても見える)。版を
-  // 変えて開き直した分は重ねない (素材・段ごとに最初の 1 件)。提出の支援記録には同じ記録が LMS の
-  // 分として同じ時刻で写るので (`withRecordedHelp`)、そちらは数えない。
-  const openedAt = new Set<string>();
-  const firstOpens = new Set<string>();
-  for (const o of [...opens].sort((a, b) => a.at.getTime() - b.at.getTime())) {
-    const first = `${o.taskId}|${o.item}|${o.level}`;
-    if (firstOpens.has(first)) continue;
-    firstOpens.add(first);
-    const kind = helpSupportKind(o.item);
-    const at = o.at.toISOString();
-    openedAt.add(`${o.taskId}|${kind}|${at}`);
-    push(recordOf(o), {
-      kind,
-      at,
-      source: "recorded",
-      detail: helpOpenDetail({ item: o.item, level: o.level, afterPass: o.afterPass }),
-    });
-  }
   for (const s of submitted) {
     const r = recordOf(s);
-    if (s.mode === "consult")
-      push(r, { kind: "consult", at: s.submittedAt.toISOString(), source: "submission" });
-    for (const e of s.supportLog ?? []) {
-      if (!(SUPPORT_KINDS as readonly string[]).includes(e.kind)) continue;
-      // 相談の提出に拡張が足す「講師への相談」は、上の相談そのものと同じ出来事。
-      if (s.mode === "consult" && e.kind === "instructor" && isConsultSupportDetail(e.detail))
-        continue;
-      const at = new Date(e.at);
-      if (Number.isNaN(at.getTime())) continue;
-      if (openedAt.has(`${s.taskId}|${e.kind}|${at.toISOString()}`)) continue;
-      push(r, {
-        kind: e.kind,
-        at: at.toISOString(),
-        source: "declared",
-        ...(e.detail ? { detail: e.detail.slice(0, DETAIL_MAX) } : {}),
-      });
-    }
+    if (s.mode === "consult") push(r, { kind: "consult", at: s.submittedAt.toISOString() });
   }
   for (const v of reviews)
     push(recordOf(v), {
       kind: "human-review",
       at: v.at.toISOString(),
-      source: "submission",
       detail: VERDICT_LABELS[v.verdict],
     });
   for (const { run, ...m } of runs) {
@@ -405,7 +251,7 @@ export async function loadTaskSupport(
     if (!latest.has(e.taskId)) latest.set(e.taskId, e.submissionId);
     if (latest.get(e.taskId) !== e.submissionId) continue;
     const r = recordOf(e);
-    const level = e.level as EvidenceLevel;
+    const level = e.level === "retained" ? "retained" : "independent";
     if (!r.level || LEVEL_RANK[level] < LEVEL_RANK[r.level]) r.level = level;
   }
 

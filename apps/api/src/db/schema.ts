@@ -373,12 +373,7 @@ export const taskRevisions = sqliteTable(
     definition: text("definition").notNull(),
     bundle: text("bundle").notNull(),
     createdAt: tsNow("created_at"),
-    /**
-     * この版を配っていたときの非公開の素材の版 (`task_private_versions.private_hash`)。seed がこの版を
-     * 今の版として入れるたびに書き直すので、前の版には「その版が今の版だった最後の素材」が残る。
-     * 手元の版が古い受講者に、その版のヒント・解答例・解説を出すのに使う (#36)。素材の版を
-     * 記録する前の版は null (分からないので素材を出さない) (0054)。
-     */
+    /** 廃止した課題のヒント・解答の素材の版へのひも付け。 */
     privateHash: text("private_hash"),
     problemHashes: text("problem_hashes"),
   },
@@ -527,7 +522,7 @@ export const variantReviews = sqliteTable(
     variantTaskId: text("variant_task_id").references(() => tasks.id, { onDelete: "cascade" }),
     issuedAt: ts("issued_at"),
     passedAt: ts("passed_at"),
-    /** 合格が支援付きだったか (`isAssistedSubmission`)。合格前は null。 */
+    /** 廃止された支援付き区分の保存済みデータ。 */
     passedAssisted: integer("passed_assisted", { mode: "boolean" }),
     /**
      * 人が類題の合格を覆して「出した」に戻した日時 (0061)。戻した出題は、ほかの類題を出していても
@@ -1650,7 +1645,7 @@ export const submissions = sqliteTable(
     }),
     debuggingRecord:
       safeJson<import("@stella/shared/tasks/submission").DebuggingRecord>("debugging_record"),
-    supportLog: safeJson<import("@stella/shared/tasks/submission").SupportEvent[]>("support_log"),
+    supportLog: safeJson<{ kind: string; at: string; detail?: string }[]>("support_log"),
     machineCheck: safeJson<import("@stella/shared/tasks/submission").MachineCheck>("machine_check"),
     taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskBundle>("task_snapshot"),
     assessedSkills: json<string[]>("assessed_skills", []),

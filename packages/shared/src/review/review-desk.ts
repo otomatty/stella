@@ -50,7 +50,6 @@ const GROUP_OF_REASON: Record<RouteReason, Exclude<ReviewQueueGroup, "legacy">> 
   "ai-resubmit-repeated": "rule",
   "task-condition": "rule",
   // 確認A・Bで使ってはいけない支援を使った (課題の決まりの違反)。
-  "unallowed-support": "rule",
   "rubric-undetermined": "confidence",
   "test-fitting": "rule",
   "low-confidence": "confidence",

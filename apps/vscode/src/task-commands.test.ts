@@ -870,13 +870,11 @@ describe("stella.submitTask", () => {
 });
 
 describe("提出の振り返り画面", () => {
-  it("提出に入力欄を重ねず、下書きと自動記録した支援を保存する", async () => {
+  it("提出に入力欄を重ねず、下書きを保存する", async () => {
     const root = await makeTask(staticTask, { "index.html": "<h1>今日の学習予定</h1>" });
     state.folders = [root];
     state.activeFile = path.join(root, "index.html");
     await run("stella.runTask");
-    const support = [{ kind: "fixed-start", at: "2026-11-03T00:00:00.000Z" }];
-    await writeFile(path.join(root, ".stella", "support.json"), JSON.stringify(support));
     await run("stella.submitTask", root);
     expect(vscodeMock.showInputBox).not.toHaveBeenCalled();
     expect(vscodeMock.showSubmissionForm).toHaveBeenCalledWith(
@@ -891,7 +889,6 @@ describe("提出の振り返り画面", () => {
     const saved = JSON.parse(
       await readFile(path.join(root, ".stella", "submission-notes.json"), "utf8"),
     );
-    expect(saved.support).toEqual(support);
     expect(saved.explanation).toBe("見出しを変え、表示を確認しました。");
     state.dirtyDocs = [
       { isDirty: true, uri: { scheme: "file", fsPath: state.activeFile }, save: async () => true },
@@ -1003,7 +1000,9 @@ describe("提出後の案内", () => {
         ),
       );
       expect(
-        apiRequest.mock.calls.filter(([url]) => String(url).startsWith("/api/tasks/help?")),
+        apiRequest.mock.calls.filter(([url]) =>
+          String(url).startsWith("/api/tasks/review-status?"),
+        ),
       ).toHaveLength(2);
     },
   );
@@ -1015,7 +1014,7 @@ describe("提出後の案内", () => {
       "結果を見る",
       "Web で開く",
     );
-    expect(vscodeMock.executeCommand).toHaveBeenCalledWith("stella.showTaskHelp", root);
+    expect(vscodeMock.executeCommand).toHaveBeenCalledWith("stella.showTaskReview", root);
     expect(vscodeMock.openExternal).not.toHaveBeenCalled();
   });
 
@@ -1225,16 +1224,16 @@ describe("課題文のパネル・ステータスバー・エディターの右�
     expect(apiRequest).not.toHaveBeenCalled();
   });
 
-  const helpEndpoint = `/api/tasks/help?taskId=${encodeURIComponent(staticTask.id)}&contentHash=${"ab".repeat(32)}`;
+  const reviewEndpoint = `/api/tasks/review-status?taskId=${encodeURIComponent(staticTask.id)}&contentHash=${"ab".repeat(32)}`;
   const readGuide = () =>
     vscodeMock.showTaskReadme.mock.lastCall?.[0].guide as Omit<TaskGuideInput, "os">;
 
-  it("配布記録の版で取得し、状態だけを進め方に渡す", async () => {
+  it("手元の版のレビュー状態だけを進め方に渡す", async () => {
     const { root } = await trainingTask();
     await writeDistribution(root);
     apiRequest.mockResolvedValueOnce({ status: "submitted", notes: "レビューの所見" });
     await run("stella.showTaskReadme", root);
-    expect(apiRequest).toHaveBeenCalledWith(helpEndpoint, {
+    expect(apiRequest).toHaveBeenCalledWith(reviewEndpoint, {
       session: 1,
       signal: expect.any(AbortSignal),
     });
@@ -1255,7 +1254,7 @@ describe("課題文のパネル・ステータスバー・エディターの右�
       }
       apiRequest.mockResolvedValueOnce({ status: "resubmit" });
       await run("stella.consultTask", root);
-      expect(apiRequest.mock.calls.filter(([url]) => url === helpEndpoint)).toHaveLength(
+      expect(apiRequest.mock.calls.filter(([url]) => url === reviewEndpoint)).toHaveLength(
         openGuide ? 2 : 1,
       );
       expect(vscodeMock.showSubmissionForm).toHaveBeenCalledWith(
@@ -1279,7 +1278,6 @@ describe("課題文のパネル・ステータスバー・エディターの右�
           body: expect.objectContaining({
             mode: "consult",
             localResult: expect.objectContaining({ outcome: "passed" }),
-            support: [expect.objectContaining({ kind: "instructor" })],
           }),
         }),
       );
@@ -1314,7 +1312,7 @@ describe("課題文のパネル・ステータスバー・エディターの右�
 
       apiRequest.mockResolvedValueOnce({ status });
       await run("stella.consultTask", root);
-      expect(apiRequest.mock.calls.filter(([url]) => url === helpEndpoint)).toHaveLength(2);
+      expect(apiRequest.mock.calls.filter(([url]) => url === reviewEndpoint)).toHaveLength(2);
       if (status === "resubmit") {
         expect(vscodeMock.showSubmissionForm).toHaveBeenCalledWith(
           expect.objectContaining({ mode: "consult" }),
@@ -1872,9 +1870,9 @@ describe("問題つきの課題", () => {
     ]);
   });
 
-  const problemHelpEndpoint = `/api/tasks/help?taskId=${encodeURIComponent(problemTask.id)}&contentHash=${"ab".repeat(32)}`;
+  const problemReviewEndpoint = `/api/tasks/review-status?taskId=${encodeURIComponent(problemTask.id)}&contentHash=${"ab".repeat(32)}`;
 
-  it("課題文は問題ごとの状態と、配布した版のヒント・解答の状態を取得する", async () => {
+  it("課題文は問題ごとの状態とレビュー状態を取得する", async () => {
     const root = await problemRoot();
     await unlink(path.join(root, "README.md"));
     await run("stella.showTaskReadme", root);
@@ -1883,7 +1881,7 @@ describe("問題つきの課題", () => {
       `/api/tasks/problem-results?taskId=${encodeURIComponent(problemTask.id)}`,
     );
     expect(apiRequest).toHaveBeenCalledWith(
-      problemHelpEndpoint,
+      problemReviewEndpoint,
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
     expect(vscodeMock.showTaskReadme.mock.lastCall?.[0].guide).toMatchObject({
@@ -1892,74 +1890,6 @@ describe("問題つきの課題", () => {
         expect.objectContaining({ id: "q02-sub" }),
       ],
     });
-  });
-
-  const notOffered = { state: "locked", reason: "not-offered" };
-  it.each([
-    ["ヒントあり", [{ state: "available", level: 1 }], notOffered, notOffered, "ヒント・解答"],
-    [
-      "合格後に解答例と解説を表示",
-      [],
-      { state: "locked", reason: "passed" },
-      { state: "locked", reason: "passed" },
-      "解答・解説",
-    ],
-    ["素材なし", [], notOffered, notOffered, undefined],
-    ["通信失敗", undefined, notOffered, notOffered, undefined],
-    ["未接続", undefined, notOffered, notOffered, undefined],
-  ] as const)(
-    "%s の課題パネルにヒント・解答の入口を出し分ける",
-    async (scenario, hints, solution, explanation, label) => {
-      const root = await problemRoot();
-      if (scenario === "未接続") vscodeMock.getSecret.mockResolvedValue(undefined);
-      apiRequest.mockImplementation(async (url) => {
-        if (url !== problemHelpEndpoint) return {};
-        if (!hints) throw new Error("offline");
-        return { hints, solution, explanation };
-      });
-      await run("stella.showTaskReadme", root);
-      const html = buildTaskGuideHtml({
-        ...vscodeMock.showTaskReadme.mock.lastCall?.[0].guide,
-        os: "windows",
-      });
-      if (label) {
-        const href = `command:stella.showTaskHelp?${encodeURIComponent(JSON.stringify([root]))}`;
-        expect(html).toContain(`<footer><p class="help"><a href="${href}">${label}</a>`);
-      } else {
-        expect(html).not.toContain("command:stella.showTaskHelp");
-      }
-      expect(html).toContain("管理者に相談");
-      expect(html).toContain("実行ログ");
-
-      state.readmeRoot = root;
-      const onVisible = vscodeMock.onTaskReadmeVisible.mock.lastCall?.[0];
-      onVisible(root);
-      await vi.waitFor(() => expect(vscodeMock.showTaskReadme).toHaveBeenCalledTimes(2));
-      expect(apiRequest.mock.calls.filter(([url]) => url === problemHelpEndpoint)).toHaveLength(
-        scenario === "未接続" ? 0 : 1,
-      );
-    },
-  );
-
-  it("接続が切り替わると、問題つきの課題のヒント・解答の状態を取り直す", async () => {
-    const root = await problemRoot();
-    apiRequest.mockImplementation(async (url) =>
-      url === problemHelpEndpoint ? { hints: [{ state: "available", level: 1 }] } : {},
-    );
-    await run("stella.showTaskReadme", root);
-    expect(vscodeMock.showTaskReadme.mock.lastCall?.[0].guide.helpLabel).toBe("ヒント・解答");
-
-    state.readmeRoot = root;
-    apiRequest.mockResolvedValue({ hints: [], solution: notOffered, explanation: notOffered });
-    await auth.setToken("new-token");
-    await vi.waitFor(() => expect(vscodeMock.showTaskReadme).toHaveBeenCalledTimes(2));
-    expect(vscodeMock.showTaskReadme.mock.lastCall?.[0].guide).not.toHaveProperty("helpLabel");
-
-    const onVisible = vscodeMock.onTaskReadmeVisible.mock.lastCall?.[0];
-    onVisible(root);
-    await vi.waitFor(() => expect(vscodeMock.showTaskReadme).toHaveBeenCalledTimes(3));
-    expect(vscodeMock.showTaskReadme.mock.lastCall?.[0].guide).not.toHaveProperty("helpLabel");
-    expect(apiRequest.mock.calls.filter(([url]) => url === problemHelpEndpoint)).toHaveLength(2);
   });
 
   it("refs の無い応答でも、未解放の問題を課題パネルに渡す", async () => {
@@ -2565,7 +2495,7 @@ describe("問題つきの課題", () => {
   it("ファイルが変わっていて確認に通らなければ問題を送らない", async () => {
     const root = await problemRoot(undefined, "failed");
     apiRequest.mockImplementation(async (url) =>
-      url === problemHelpEndpoint ? { hints: [{ state: "available", level: 1 }] } : {},
+      url === problemReviewEndpoint ? { status: "not-started" } : {},
     );
     const failed = JSON.parse(
       await readFile(path.join(root, ".stella", "problem-runs", "q01-add.json"), "utf8"),
@@ -2588,7 +2518,6 @@ describe("問題つきの課題", () => {
       expect.objectContaining({
         guide: expect.objectContaining({
           problemRun: expect.objectContaining({ outcome: "failed", problemId: "q01-add" }),
-          helpLabel: "ヒント・解答",
         }),
       }),
       {},
@@ -2628,7 +2557,6 @@ describe("問題つきの課題", () => {
         files: [{ path: "src/q01-add.ts", content: expect.any(String) }],
         localResult: expect.objectContaining({ outcome: "failed", problemId: "q01-add" }),
         explanation: "足す処理のテストが通りません。",
-        support: [expect.objectContaining({ kind: "instructor" })],
       }),
     });
     expect(vscodeMock.sendTaskSubmission).not.toHaveBeenCalled();

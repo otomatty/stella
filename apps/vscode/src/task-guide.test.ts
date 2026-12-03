@@ -206,7 +206,7 @@ describe("buildTaskGuideHtml", () => {
     expect(commandArgs(html, "stella.runTask")).toEqual([[input.root]]);
     expect(commandArgs(html, "stella.submitTask")).toEqual([[input.root]]);
     expect(commandArgs(html, "stella.consultTask")).toEqual([[input.root]]);
-    expect(commandArgs(html, "stella.showTaskHelp")).toEqual([[input.root]]);
+    expect(commandArgs(html, "stella.showTaskReview")).toEqual([[input.root]]);
     expect(html).toContain('href="command:stella.showRunLog"');
     expect(html.match(/class="button"/g)).toHaveLength(1);
     expect(html).not.toMatch(/<script/i);
@@ -277,7 +277,7 @@ describe("buildTaskGuideHtml", () => {
     expect(html).toContain(`<div class="now-card passed"><p class="now-title">${title}</p>`);
     expect(html).toContain("この課題は完了です。");
     expect(html).toContain("レビューの結果を見る");
-    expect(commandArgs(html, "stella.showTaskHelp")).toEqual([[input.root], [input.root]]);
+    expect(commandArgs(html, "stella.showTaskReview")).toEqual([[input.root], [input.root]]);
     expect(commandArgs(html, "stella.submitTask")).toEqual([]);
   });
 
@@ -298,7 +298,7 @@ describe("buildTaskGuideHtml", () => {
     expect(html).toContain(body);
     expect(html).toContain("レビューの結果を見る");
     expect(html).toContain("表示を更新する");
-    expect(commandArgs(html, "stella.showTaskHelp")).toEqual([[input.root], [input.root]]);
+    expect(commandArgs(html, "stella.showTaskReview")).toEqual([[input.root], [input.root]]);
     expect(commandArgs(html, "stella.showTaskReadme")).toEqual([[input.root]]);
     expect(commandArgs(html, "stella.submitTask")).toEqual([]);
   });
@@ -316,7 +316,7 @@ describe("buildTaskGuideHtml", () => {
     expect(html).toContain("レビューの結果を見て直し、保存してもう一度提出します。");
     const actions = /<p class="actions">(.*?)<\/p>/.exec(html)?.[1] ?? "";
     expect(commandArgs(actions, "stella.submitTask")).toEqual([[input.root]]);
-    expect(commandArgs(actions, "stella.showTaskHelp")).toEqual([[input.root]]);
+    expect(commandArgs(actions, "stella.showTaskReview")).toEqual([[input.root]]);
     expect(commandArgs(actions, "stella.consultTask")).toEqual([[input.root]]);
   });
 
@@ -524,7 +524,7 @@ describe("buildTaskGuideHtml", () => {
     const manifest: TaskManifest = {
       ...staticManifest,
       runner: "ts-test",
-      problems: [{ id: "q01-add", title: "<足す>", hint: "**ヒント**\n\n<script>危険</script>" }],
+      problems: [{ id: "q01-add", title: "<足す>" }],
     };
     const item = { id: "q01-add", title: "<足す>", source: "src/<q01-add>.ts" };
     const input = guide({ manifest, problems: [{ ...item, status: "not-submitted" }] });
@@ -535,9 +535,6 @@ describe("buildTaskGuideHtml", () => {
       "<code>src/&lt;q01-add&gt;.ts</code></a> に書いて保存したら、確認して提出します。",
     );
     expect(html).not.toMatch(/<足す>|<q01-add>/);
-    expect(html).toContain('<details class="problem-hint"><summary>この問題のヒント</summary>');
-    expect(html).toContain("<strong>ヒント</strong>");
-    expect(html).toContain("&lt;script&gt;危険&lt;/script&gt;");
     expect(html).not.toContain("<script>");
     expect(commandArgs(html, "stella.openTaskFile")).toEqual([[input.root, item.source]]);
 
@@ -550,30 +547,7 @@ describe("buildTaskGuideHtml", () => {
     expect(completed).not.toContain("この問題のヒント");
   });
 
-  it("いまの問題にヒントが無ければほかの問題のヒントは表示しない", () => {
-    const manifest: TaskManifest = {
-      ...staticManifest,
-      runner: "ts-test",
-      problems: [
-        { id: "q01-add", title: "足す", hint: "足し算のヒント" },
-        { id: "q02-sub", title: "引く" },
-      ],
-    };
-    const html = buildTaskGuideHtml(
-      guide({
-        manifest,
-        problems: [
-          { id: "q01-add", title: "足す", source: "src/q01-add.ts", status: "submitted" },
-          { id: "q02-sub", title: "引く", source: "src/q02-sub.ts", status: "not-submitted" },
-        ],
-      }),
-    );
-    expect(html).toContain("問2 引く");
-    expect(html).not.toContain("この問題のヒント");
-    expect(html).not.toContain("足し算のヒント");
-  });
-
-  it("ヒントの無い種別では「レビューの結果」とだけ出す", () => {
+  it("確認課題には「レビューの結果」へのリンクを出す", () => {
     const html = buildTaskGuideHtml(
       guide({ manifest: { ...staticManifest, kind: "assessment-b" } }),
     );
@@ -646,7 +620,7 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
     problemSteps: true,
     problems: [
       { id: "q01", title: "最初の問題" },
-      { id: "q02", title: "次の問題", hint: "次の問題のヒント" },
+      { id: "q02", title: "次の問題" },
       { id: "q03", title: "その次の問題" },
       { id: "extra", title: "最後の応用問題" },
       { id: "more", title: "前の問題が必要" },

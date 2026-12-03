@@ -26,7 +26,6 @@ import {
   type RunResult,
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
-import { CONSULT_SUPPORT_DETAIL } from "@stella/shared/tasks/support-record";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import * as vscode from "vscode";
 import { apiSession } from "./api.js";
@@ -44,13 +43,12 @@ import {
   saveRunResult,
 } from "./runner/run-task.js";
 import type { SharedToolsPaths } from "./runner/shared-tools.js";
-import { isRunResult, type SupportEvent } from "@stella/shared/tasks/submission";
+import { isRunResult } from "@stella/shared/tasks/submission";
 import { readFileInRoot, resolveFileInRoot, writeStateFile } from "./runner/files.js";
 import type { CiRunInput } from "./runner/steps.js";
 import {
   prepareLocalTaskSubmission,
   readDistribution,
-  readRecordedSupport,
   readSubmissionNotes,
   sendTaskSubmission,
   SUBMIT_AGAIN,
@@ -137,7 +135,6 @@ function showBusy(): void {
     if (choice === ABORT_RUN) run.abort();
   });
 }
-export { helpUrl } from "./task-state.js";
 
 function findSubmissionLesson(
   lessons: readonly CatalogLesson[],
@@ -764,7 +761,7 @@ async function submitTaskCommand(
         plan === "git" || plan === "ci" || dirtyTaskDocuments(root).length > 0
           ? undefined
           : await (selection
-              ? prepareProblemSubmission(root, selection.id, [])
+              ? prepareProblemSubmission(root, selection.id)
               : prepareLocalTaskSubmission(loaded, "submit")
             ).catch(() => undefined);
       let problemId = previous?.localResult.problemId;
@@ -833,22 +830,8 @@ async function submitTaskCommand(
       }
     }
     const saved = await readSubmissionNotes(root);
-    const notesFor = async (draft: SubmissionDraft) => {
-      const support: SupportEvent[] = [...(saved?.support ?? [])];
-      for (const event of await readRecordedSupport(root)) {
-        if (
-          !support.some(
-            (item) =>
-              item.kind === event.kind && item.at === event.at && item.detail === event.detail,
-          )
-        )
-          support.push(event);
-      }
-      return { ...draft, support };
-    };
     const save = async (draft: SubmissionDraft) => {
-      const notes = await notesFor(draft);
-      await writeStateFile(root, "submission-notes.json", `${JSON.stringify(notes, null, 2)}\n`);
+      await writeStateFile(root, "submission-notes.json", `${JSON.stringify(draft, null, 2)}\n`);
     };
     showSubmissionForm(
       {
@@ -877,16 +860,9 @@ async function submitTaskCommand(
                   ? "保存していない変更があります。保存してもう一度確認してください"
                   : `保存していない変更があります。${SUBMIT_AGAIN}`,
               );
-            const notes = await notesFor(draft);
-            if (mode === "consult")
-              notes.support.push({
-                kind: "instructor",
-                at: new Date().toISOString(),
-                detail: CONSULT_SUPPORT_DETAIL,
-              });
             try {
-              if (problem) await sendProblemConsultation(root, problem.id, notes, session);
-              else await sendTaskSubmission(root, mode, notes, session, resubmitTaskId);
+              if (problem) await sendProblemConsultation(root, problem.id, draft, session);
+              else await sendTaskSubmission(root, mode, draft, session, resubmitTaskId);
             } catch (error) {
               if (!(error instanceof AuthSessionChanged)) throw error;
               void vscode.window.showWarningMessage(SUBMISSION_SESSION_CHANGED);
@@ -908,7 +884,7 @@ async function submitTaskCommand(
               )
               .then(async (choice) => {
                 if (choice === result)
-                  await vscode.commands.executeCommand("stella.showTaskHelp", root);
+                  await vscode.commands.executeCommand("stella.showTaskReview", root);
                 else if (choice === OPEN_SUBMISSION_WEB)
                   await vscode.env.openExternal(vscode.Uri.parse(webUrl));
               });
@@ -1233,7 +1209,7 @@ async function renderTaskReadme(
     }
   }
   if (problems && session !== apiSession()) return;
-  const { lastRun, lmsStatus, helpLabel } = getTaskState(root, manifest.id) ?? {};
+  const { lastRun, lmsStatus } = getTaskState(root, manifest.id) ?? {};
   const server = problems?.server;
   const stageId =
     problems &&
@@ -1256,7 +1232,6 @@ async function renderTaskReadme(
         ...(problemRun ? { problemRun, problemTestLines } : {}),
         ...(problemTestSource ? { problemTestSource } : {}),
         ...(stageId ? { stageId } : {}),
-        ...(problems && helpLabel && !refresh.skipLms ? { helpLabel } : {}),
         ...(!manifest.problems && lmsStatus && !refresh.skipLms && session === apiSession()
           ? { taskStatus: lmsStatus }
           : {}),

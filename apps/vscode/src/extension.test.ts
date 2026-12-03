@@ -37,7 +37,7 @@ vi.mock("./tree.js", () => ({ registerLearningSidebar: vi.fn() }));
 vi.mock("./grader-host.js", () => ({ initGraderHost: () => ({ dispose: vi.fn() }) }));
 vi.mock("./task-code-lens.js", () => ({ registerTaskCodeLens: vi.fn() }));
 vi.mock("./task-commands.js", () => ({ registerTaskCommands: vi.fn() }));
-vi.mock("./task-help.js", () => ({ registerTaskHelp: vi.fn() }));
+vi.mock("./task-review-panel.js", () => ({ registerTaskReviewPanel: vi.fn() }));
 vi.mock("./task-status.js", () => ({ registerTaskStatus: vi.fn() }));
 vi.mock("./exercise-panel.js", () => ({}));
 vi.mock("./grader.js", () => ({}));

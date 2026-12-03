@@ -20,11 +20,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "attempts-or-passed",
-    "attempts": 5
-  },
   "sources": [
     "SRC-claude-docs-prompt-caching-20261031",
     "SRC-claude-docs-caching-structure-20261031",

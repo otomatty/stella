@@ -79,10 +79,9 @@ export interface TaskBundle {
   files: Record<string, string>;
 }
 
-/** `GET /api/tasks/bundle` の応答。`fixedStart` はこの版に固定した開始点があるか。 */
+/** `GET /api/tasks/bundle` の応答。 */
 export interface TaskBundleResponse {
   bundle: TaskBundle;
-  fixedStart: boolean;
 }
 
 /**
@@ -113,12 +112,6 @@ export function bundleSizeProblem(files: Record<string, string>): string | undef
     return `配布ファイルの合計が大きすぎます (${total} バイト。${TASK_BUNDLE_LIMITS.totalBytes} バイトまで)`;
   return undefined;
 }
-
-/**
- * 固定した開始点を置くフォルダー名の接尾辞 (`<課題>-fixed-start/`)。元の課題フォルダーの
- * 隣に別のフォルダーとして置き、学習者のファイルに触れない。課題 ID の末尾には使えない。
- */
-export const FIXED_START_SUFFIX = "-fixed-start";
 
 /**
  * API・配布・教材検査で同じ公開境界を使い、余分な top-level 情報を除く。

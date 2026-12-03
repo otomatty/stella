@@ -346,7 +346,6 @@ describe("runTask (Vitest の手順)", () => {
             localResult: again,
             protected: again.protected,
             explanation: "境界値を含めて確認しました",
-            support: [],
           },
           { manifest: task, contentHash: "a".repeat(64), files: encodedFiles },
         )

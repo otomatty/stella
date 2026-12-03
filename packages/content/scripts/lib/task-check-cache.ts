@@ -34,7 +34,6 @@ export interface TaskCheckCacheInput {
   solutionRemoves?: string[];
   mutants?: Record<string, Record<string, string>>;
   mutantRemoves?: Record<string, string[]>;
-  fixedStart?: Record<string, string>;
   environment?: string;
   toolFingerprint: string;
 }
@@ -64,7 +63,6 @@ export function taskCheckCacheKey(input: TaskCheckCacheInput): string {
           solutionRemoves: input.solutionRemoves ?? [],
           mutants: input.mutants ?? {},
           mutantRemoves: input.mutantRemoves ?? {},
-          fixedStart: input.fixedStart ?? {},
           environment: input.environment,
           toolFingerprint: input.toolFingerprint,
         }),
@@ -84,7 +82,6 @@ export function taskCheckCacheInput(task: TaskSeed, toolFingerprint: string): Ta
     solutionRemoves: task.solutionRemoves,
     mutants: task.mutants,
     mutantRemoves: task.mutantRemoves,
-    fixedStart: task.fixedStart,
     environment: task.definition.environment,
     toolFingerprint,
   };

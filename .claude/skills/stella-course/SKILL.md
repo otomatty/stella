@@ -1,6 +1,6 @@
 ---
 name: stella-course
-description: "STELLA のステージ・課題・知識問題を作るスキル。format 2 のステージを新しく書く、単元や課題を足す・直す、既存の研修教材 (Markdown の問題集、PDF、コード) を STELLA の課題に移す・分割する、課題 (task.json、README、starter、tests、解答例、誤答、ヒント) を足す・直す、C# の課題を作る、特定の受講者向けの Extra ステージを作る、といった依頼で使う。"
+description: "STELLA のステージ・課題・知識問題を作るスキル。format 2 のステージを新しく書く、単元や課題を足す・直す、既存の研修教材 (Markdown の問題集、PDF、コード) を STELLA の課題に移す・分割する、課題 (task.json、README、starter、tests、解答例、誤答) を足す・直す、C# の課題を作る、特定の受講者向けの Extra ステージを作る、といった依頼で使う。"
 ---
 
 # STELLA のステージと課題 (format 2) を作る
@@ -69,7 +69,7 @@ node "$SKILL/scripts/scaffold.mjs" task \
   --runner <runner> --kind <kind> --title "<題>"
 ```
 
-scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`hints.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/explanation.md`、`private/review.md` も置きます。既存の課題フォルダーがあるときは何も書きません。oxlint の規則は `packages/content/lint/` で定義します。scaffold のあとに `bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出し、生成物は手で直さないでください。
+scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/review.md` も置きます。既存の課題フォルダーがあるときは何も書きません。oxlint の規則は `packages/content/lint/` で定義します。scaffold のあとに `bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出し、生成物は手で直さないでください。
 
 問題つきの課題を作るときは README.md を置かず、各問題ファイルの先頭に `// 問N` で始まるコメントを書きます。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) を記し、共通のルール・進め方・教材の URL は書きません。手がかりは `task.json` の `refs` に書きます。
 
@@ -78,20 +78,19 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題
 1. 例の実装とテストを、その課題の入出力に書き換える。解答例は `private/solution/` に置き、starter に重ねるとテストが通る状態にする。
 2. `submit.files` を、受講者が編集するファイルに合わせる。`protected` はテンプレートの設定とテストを残す。
 3. 問題の無い課題のルーブリックは、コードを見て当否を決められる文を `criterion` に書く。
-4. `hints.md` の段数を `support.hintLevels` とそろえる。確認 A・B と統合は 0 段。
-5. 単元の `references.json` に、出典の対応先として `tasks/<課題>/README.md` を足す (問題つきの課題も同じパス)。`sources` とその `sourceRefs` を同じ ID にする。
+4. 単元の `references.json` に、出典の対応先として `tasks/<課題>/README.md` を足す (問題つきの課題も同じパス)。`sources` とその `sourceRefs` を同じ ID にする。
 
 `task.json` に任意のコマンドは書けません。拡張が runner ごとの固定手順で実行します。
 
 ## 5. 知識問題
 
-- まとめ (`doc.md`) は廃止しました (#278)。解答の解説は `private/explanation.md` に書き、ヒント・解答の仕組みで出します。
+- まとめ (`doc.md`) は廃止しました (#278)。
 - 知識問題はレッスンの `knowledge.md`。設問の見出しは `### Q1. 設問文`、直後に `<!-- kind: single; skills: <スキルID> -->`。種別は `single` / `multiple` / `boolean`。選択肢と `<details>` の解答は `ADDING_STAGE.md` の見本に合わせます。正誤は `A. 正しい` / `B. 誤り` の 2 択、複数選択の正解は `**A, C** — 解説`。
 - 選択肢は表示のたびに並び替わります。他の選択肢を記号や位置で指さないことと、単一選択で長さをそろえることは `ADDING_STAGE.md` の知識問題の段落に従います。
 - 対応する教材を絞るには、設問の注記に任意の `; topic: t1-new-file, t2-rename` を足します。同じレッスンフォルダー内で `slides.md` を持つトピックのディレクトリ名をカンマ区切りで指定します。省略時は同じフォルダーの全トピックのスライドが対応し、スライドが無ければ `steps.md`、手順も無ければ対応する教材はありません。
 - 操作の説明など、時間を空けて思い出す必要のない問題は「今日の復習」と「特訓」の対象外にします。ステージ全体には `stage.json` の `"review": false` (format 1 / 2)、個別の設問には `skills:` のあとに `; review: no` を書きます。`; review: yes` で対象に含めます。`topic:` と `review:` は順不同で1回ずつ書けます。設問の指定を優先し、両方を省略すると復習対象です。
 - format 2 では `practice.md` を配信しません。実装は課題、知識は `knowledge.md` に分けます。
-- Windows と macOS で手順が違う説明は、課題文の `README.md` に `:::os` で書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。進め方の決まりもここに置きます。まとめや解説は書きません。スライド、動画、知識問題、ヒントは OS に依存しない文にします。記法は `STYLE_GUIDE.md` の「OS別の手順」。
+- Windows と macOS で手順が違う説明は、課題文の `README.md` に `:::os` で書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。進め方の決まりもここに置きます。まとめや解説は書きません。スライド、動画、知識問題は OS に依存しない文にします。記法は `STYLE_GUIDE.md` の「OS別の手順」。
 - 図解は `.claude/skills/diagram-design/` の手順で作ります。人に見せたくない内容は図に入れないでください。図解とサムネイルは公開の R2 に置かれ、slug とファイル名から URL を組み立てられます。
 
 ## 6. 検査する
@@ -120,7 +119,6 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題
 ## よくある誤り
 
 - 旧形式の `practice.md` と `exercises` のまま format 2 の課題を書こうとする。format 2 の実装課題は `tasks/<課題>/`。
-- `hints.md` の段数と `support.hintLevels` が違う。確認 A・B にヒントを書く。
 - 解答例を starter の中に残す。starter は受講者に配られます。通る実装は `private/solution/`。
 - 隠したテストで合否を付けようとする。サーバーはコードを実行しません。落とす条件は、配布する `tests/` に書くか、`private/review.md` に書いて AI と講師の材料にします。
 - 課題を足したのに `references.json` と `contentHash` を更新しない。

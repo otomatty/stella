@@ -1,6 +1,6 @@
 # 課題の設計
 
-形式の正本は `packages/content/src/task-schema.ts` (`parseTaskDefinition`)、読み込みは `src/task-content.ts`、書き方の一覧は `ADDING_STAGE.md` の「新カリキュラムの format 2」。種別ごとのヒントと解答の解放は `packages/shared/src/tasks/help.ts` の `TASK_HELP_POLICIES`。ここは、どの種別を選ぶか、既存の問題集をどこで切るか、下書きに何を埋めるかです。
+形式の正本は `packages/content/src/task-schema.ts` (`parseTaskDefinition`)、読み込みは `src/task-content.ts`、書き方の一覧は `ADDING_STAGE.md` の「新カリキュラムの format 2」。ここは、どの種別を選ぶか、既存の問題集をどこで切るか、下書きに何を埋めるかです。
 
 ## 種別
 
@@ -8,19 +8,15 @@
 
 `task.json` の `kind` は次のどれかです。
 
-| kind | 使うとき | ヒント | 取り組み中の解答 | 提出 |
-| --- | --- | --- | --- | --- |
-| `basic` | 同じ書き方を、値・条件・境界・組合せ・利用場面を変えて繰り返す | 開ける。既定は 2 段、`after-hints` | ヒントを最後まで開いた次 | 説明は不要 |
-| `connection` | 前に習った処理や部品を、今の課題へ 1 つ以上つなぐ | basic と同じ | basic と同じ | 説明は不要 |
-| `independent` | 処理の選び方を自分で決める。別の題材にする | 開ける。`attempts-or-passed` か `passed` | 決まった回数の挑戦のあとか、合格後。回数を書くときは `support.attempts` (省略すると 5) | `submit.explanation: true` |
-| `debug` | 誤りのあるコードを直す。誤りは starter に置く | independent と同じ | independent と同じ | `submit.debuggingRecord: true` |
-| `integration` | パックの節目で、既存の画面や機能へ組み込む | 0 段。取り組み中は仕様と参照元だけ | `passed` のみ | 説明が必要 |
-| `assessment-a` | 未見の確認。公式ドキュメントと文法の参照はしてよい | 0 段 | `passed` のみ。合格後に解答例 | 説明が必要 |
-| `assessment-b` | A の合格から 7 日後の、別問題での定着確認 | 0 段 | `passed` のみ。確認 B の解答例は受講者に出さない | 説明が必要 |
-
-確認 A・B にヒントは置けません。`solutionUnlock` は `passed` だけです。統合もヒントは 0 段です。
-
-基礎・接続の `solutionUnlock` は `after-hints` か `passed`。自力・修正は `attempts-or-passed` か `passed`。表に無い組み合わせは `content:check` が落とします。
+|  kind | 使うとき | 提出  |
+|  --- | --- | ---  |
+|  `basic` | 同じ書き方を、値・条件・境界・組合せ・利用場面を変えて繰り返す | 説明は不要  |
+|  `connection` | 前に習った処理や部品を、今の課題へ 1 つ以上つなぐ | 説明は不要  |
+|  `independent` | 処理の選び方を自分で決める。別の題材にする | `submit.explanation: true`  |
+|  `debug` | 誤りのあるコードを直す。誤りは starter に置く | `submit.debuggingRecord: true`  |
+|  `integration` | パックの節目で、既存の画面や機能へ組み込む | 説明が必要  |
+|  `assessment-a` | 未見の確認。公式ドキュメントと文法の参照はしてよい | 説明が必要  |
+|  `assessment-b` | A の合格から 7 日後の、別問題での定着確認 | 説明が必要  |
 
 確認 B を、練習した同じ問題の再提出にしないでください。A で自力、B で時間を空けた別問題、です。
 
@@ -39,7 +35,6 @@
 
 修正演習の典型的な誤りは starter に置きます。手元で確かめられる runner の課題には任意で `private/mutants/<誤答>/` を置けます。検査では解答例に重ねると不合格になることを確かめます。
 
-ヒントは `hints.md` の段に書きます。段の順は「方針 → 手がかりのコード」で、解答そのものは書きません。支援の記録 (自力、ヒントあり、解答参照) は STELLA が開いた事実から取ります。教材に自己申告の欄を足さないでください。
 
 ## 問題つきの課題
 
@@ -47,7 +42,6 @@
 
 問題つきの課題は README.md を置きません。問題文、例、その問題の条件 (テスト・ESLint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりにする動画のトピック ID は `refs` に書きます。
 
-`problem-hints/<問題ID>.md` に、問題ごとの公開ヒントを Markdown で書けます。課題パネルの「この問題のヒント」で読め、開いても支援の記録に残りません。画像と OS 別ブロック (`:::os`) は使えません。解放条件と閲覧記録がある課題全体のヒントは `hints.md` に書きます。
 
 動画のあとに問題を出すには、同じステージの、その単元か前の単元のトピック ID を、全問の `after` に書きます（例 `"after": "1-1-7"`）。レッスン一覧では動画の直後に問題が並びます。動画のレッスンを完了し、一覧で一つ前の問題を提出すると解けます。最初の問題は動画の完了だけで解けます。
 
@@ -80,15 +74,13 @@ tasks/<task>/
   tests/                 # 配布するテスト。protected
   hints.md
   private/solution/      # starter に重ねるとランナーが合格する
-  private/explanation.md
   private/review.md      # 受講者には返さない
   private/mutants/       # 任意
 ```
 
 名前を変える・ファイルを消す課題は、`private/solution/.stella-solution.json` に `{ "remove": ["memo.txt"] }` のように元のファイルの相対パスを書きます。
-解答例を重ねたあとに削除され、この指定は配布・解答表示には入りません。誤答でも `private/mutants/<名前>/` の直下に同じ形式で置けます。
+解答例を重ねたあとに削除され、この指定は配布には入りません。誤答でも `private/mutants/<名前>/` の直下に同じ形式で置けます。
 
-`fixed-start/` と `fixedStart.covers` は、前の課題の実装が壊れて先へ進めない受講者へ配るときだけです。確認 A・B には置けません。条件は `ADDING_STAGE.md` の fixed-start の節です。
 
 ### task.json の項目
 
@@ -109,9 +101,6 @@ tasks/<task>/
 | `review.rubric` | `{ id, criterion, required, guide? }`。`criterion` は当否を決められる文。尺度 (1〜5) や疑問文にしない。必須項目は rubric と rules を合わせて 1 つ以上 |
 | `review.rules` | 任意。`coding-rules.md` とステージの `coding-rules.md` の id。導入より前の課題では必須にできない |
 | `review.escalateWhen` | `optional-unmet` か `major-finding`。無ければ空配列 |
-| `support.hintLevels` | `hints.md` の段数と一致。確認と統合は 0 |
-| `support.solutionUnlock` | 種別の表のどれか |
-| `support.attempts` | `attempts-or-passed` のときだけ。省略すると 5 |
 | `support.aiChat` | 任意。アプリ内の AI チャットは廃止し、現在は機能から参照していない。今後の MCP で AI に課題文を渡さない印として使うため、確認A・B などには引き続き `false` を書く |
 | `sources` | 単元の `references.json` に、`tasks/<課題>/README.md` の使用箇所として書いた参照元 ID と同じ配列 (問題つきの課題も同じパス) |
 | `estimatedMinutes` | 正の数。同じ書き方のまとまりなら 30〜60 を目安にする |
@@ -119,13 +108,11 @@ tasks/<task>/
 | `checks.lint` / `checks.format` | テンプレートの値。C# は両方 `false`。lint をしない課題だけ `false` にする |
 | `static` | `static-preview` だけ。`checks` が 1 つ以上 |
 | `ci.workflow` | `ci-deploy` だけ。`.github/workflows/` の下の yml。`submit.files` か `protected` に当たるパス |
-| `fixedStart.covers` | `fixed-start/` がある課題だけ。同じステージで、この課題より前の課題 ID |
 
 `schemaVersion` は教材の `task.json` には書きません。読み込みが 1 を足します。
 
 `guide` は AI が「満たさない」を付けたときに受講者に見せる直し方です。`title` は「〜する」の形、`problem` は行番号やファイル名を挙げずに問題点を1文で、`why` は理由を書きます。任意の `example` は課題と別の題材を `context` に書き、解答例を写さずに `ng` と `ok` のコードを比べます。
 
-`hints.md` の見出しは `## ヒント1 方針` のように、1 から順の番号と題です。最初の見出しより前に本文を置かないでください。0 段の課題は空か、コメントだけにします。段の中の見出しは `###` 以下です。
 
 `README.md` に教材内の画像は使えません。配布されないので、受講者には壊れた画像になります。
 
@@ -135,7 +122,6 @@ id の各部分は英小文字・数字で始め、続けて英小文字・数�
 
 種別の頭文字は、03 の記号に合わせると後から追いやすいです。基礎 `q`、接続 `c`、自力 `s`、修正 `r`、統合 `t`、確認 A `a`、確認 B `b`。見本の `q01-first-page` がこの形です。
 
-フォルダー名を `-fixed-start` で終わらせないでください。学習フォルダーが、固定した開始点のフォルダーにその接尾辞を使います。
 
 ファイル名は英数字にします。macOS の濁点の正規化で、提出の glob から外れるのを避けます。
 

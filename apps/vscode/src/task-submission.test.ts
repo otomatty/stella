@@ -7,7 +7,6 @@ import { version as extensionVersion } from "../package.json";
 import { setTaskBundleExtensionVersion } from "./task-bundle-url.js";
 import {
   prepareTaskSubmission,
-  readRecordedSupport,
   readSubmissionNotes,
   sendTaskSubmission,
 } from "./task-submission.js";
@@ -17,7 +16,7 @@ vi.mock("./api.js", () => ({ apiRequest: vi.fn(), apiSession: () => 7 }));
 describe("確認した課題の提出", () => {
   let root: string;
   let fixture: Awaited<ReturnType<typeof submissionFixture>>;
-  const notes = { explanation: "実装の説明", support: [] };
+  const notes = { explanation: "実装の説明" };
   beforeEach(async () => {
     vi.clearAllMocks();
     setTaskBundleExtensionVersion(extensionVersion);
@@ -100,8 +99,8 @@ describe("確認した課題の提出", () => {
     await expect(prepareTaskSubmission(root, "submit", notes, fixture.bundle)).rejects.toThrow(
       "保存して、もう一度「提出する」を押してください",
     );
-    await symlink(path.join(root, "README.md"), path.join(root, ".stella/support.json"));
-    await expect(readRecordedSupport(root)).rejects.toThrow();
+    await symlink(path.join(root, "README.md"), path.join(root, ".stella/submission-notes.json"));
+    await expect(readSubmissionNotes(root)).rejects.toThrow();
   });
   it("API に結果とファイルをまとめて送る", async () => {
     vi.mocked(apiRequest)

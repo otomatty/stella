@@ -25,7 +25,6 @@ import {
   taskPrivateVersions,
   taskProgress,
   taskRevisions,
-  taskHelpOpens,
   tasks,
   tenants,
 } from "../db/schema.js";
@@ -915,13 +914,18 @@ describe("提出の AI 一次レビュー (実 SQLite / R2)", () => {
       });
       const row = await submit();
       expect(row.ai_review_status).toBe("queued");
-      // 提出のあとで支援の記録を読めなくなった (AI を呼ぶ前に毎回例外になる)。
-      database.sqlite.exec("drop table task_help_opens");
+      complete.mockResolvedValue(answer(aiOutput()));
+      // 通常のレビュー結果の保存だけを失敗させ、上限到達時の失敗記録は保存できるようにする。
+      database.sqlite.exec(`
+        create trigger fail_ai_review_insert before insert on ai_reviews
+        when new.failure is not 'error'
+        begin select raise(abort, 'review insert failed'); end
+      `);
       expect(await runUntilGiveUp()).toEqual(["gave-up"]);
-      expect(complete).not.toHaveBeenCalled();
+      expect(complete).toHaveBeenCalledTimes(3);
       const [job] = await db.select().from(aiReviewJobs);
       expect(job).toMatchObject({ state: "done", attempts: 3 });
-      expect(job?.lastError).toContain("task_help_opens");
+      expect(job?.lastError).toContain("ai_reviews");
       expect((await reviews())[0]).toMatchObject({
         outcome: "escalated",
         failure: "error",
@@ -1064,88 +1068,6 @@ describe("提出の AI 一次レビュー (実 SQLite / R2)", () => {
       routeReasons: ["solution-leak"],
     });
     expect((await detail(row.id, token)).ai_feedback).toBeNull();
-  });
-
-  describe("サーバーが記録した支援 (ヒントの表示)", () => {
-    const recordSupport = (openedAt: Date) =>
-      db.insert(taskHelpOpens).values({
-        userId: "learner",
-        taskId: fixture.input.taskId,
-        item: "hint",
-        level: 1,
-        contentHash: fixture.input.contentHash,
-        privateHash: "private",
-        openedAt,
-      });
-    const passAll = () => {
-      const out = aiOutput();
-      out.rubric = out.rubric.slice(1);
-      return answer(out);
-    };
-    beforeEach(async () => {
-      await db.delete(tasks);
-      await seedTask("assessment-a", {
-        rubric: [{ id: "heading", criterion: "見出しが内容を表している", required: true }],
-        escalateWhen: [],
-      });
-    });
-
-    it("確認Aの前にヒントを開いていれば、提出の時点で人に回し、AI は合格にしない", async () => {
-      await recordSupport(new Date(Date.now() - 60_000));
-      complete.mockResolvedValue(passAll());
-      const row = await submit();
-      expect(row.ai_review_status).toBe("escalated");
-      expect(await progress()).toBe("instructor-pending");
-      await run();
-      expect((await reviews())[0]).toMatchObject({
-        outcome: "escalated",
-        routeReasons: ["unallowed-support"],
-        proposedVerdict: "pass",
-      });
-      const [saved] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      expect(saved).toMatchObject({ verdict: null, aiReviewStatus: "escalated" });
-      expect((await detail(row.id, token)).ai_feedback).toBeNull();
-    });
-
-    it("AI の結果を記録したあとに届いた記録でも、合格にせず人に回す (確認待ちのまま残さない)", async () => {
-      const row = await submit();
-      expect(row.ai_review_status).toBe("queued");
-      const [saved] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      // AI の呼び出し中に、提出より前の時刻の記録が書き込まれた (遅れて届いた記録)。
-      complete.mockImplementation(async () => {
-        await recordSupport(new Date((saved?.submittedAt.getTime() ?? Date.now()) - 1_000));
-        return passAll();
-      });
-      expect(await run()).toEqual(["applied"]);
-      expect((await reviews())[0]).toMatchObject({
-        outcome: "escalated",
-        routeReasons: ["unallowed-support"],
-        disposition: "applied",
-      });
-      const [after] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      expect(after).toMatchObject({ verdict: null, aiReviewStatus: "escalated" });
-      expect(await progress()).toBe("instructor-pending");
-      expect(await db.select().from(skillEvidence)).toHaveLength(0);
-    });
-
-    it("練習では記録があっても AI で確定でき、証拠は支援付きになる", async () => {
-      await db.delete(tasks);
-      await seedTask("basic", {
-        rubric: [{ id: "heading", criterion: "見出しが内容を表している", required: true }],
-        escalateWhen: [],
-      });
-      await recordSupport(new Date(Date.now() - 60_000));
-      complete.mockResolvedValue(passAll());
-      const row = await submit();
-      expect(row.ai_review_status).toBe("queued");
-      expect(await run()).toEqual(["applied"]);
-      expect((await reviews())[0]).toMatchObject({ outcome: "confirmed", routeReasons: [] });
-      expect(await progress()).toBe("ai-passed");
-      expect((await db.select().from(skillEvidence))[0]).toMatchObject({
-        level: "supported",
-        assisted: true,
-      });
-    });
   });
 
   it("相談・照合の食い違いは提出の時点で講師の確認待ちにし、AI は下書きだけを作る", async () => {

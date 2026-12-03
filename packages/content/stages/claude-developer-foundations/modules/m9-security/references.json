@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m9-security@4",
-  "contentHash": "1da4df8d167cd6f88a1a7e0b41063d982a6e7f826a8dba408685e15be9bf26a2",
+  "contentHash": "9efc9a75d0634fdc2918bcdc134977cd9ef5b073fba1baeb2002d39de3f81c28",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

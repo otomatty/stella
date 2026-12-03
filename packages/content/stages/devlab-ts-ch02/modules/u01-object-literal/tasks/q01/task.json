@@ -127,11 +127,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
     "SRC-typescriptbook-values-types-variables-object-shorthand-property-names"

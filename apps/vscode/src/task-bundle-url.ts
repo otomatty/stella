@@ -20,7 +20,3 @@ export function taskBundleUrl(taskId: string): string {
 export function taskRevisionFilesUrl(taskId: string, contentHash: string): string {
   return distributionUrl("revision-files", { taskId, contentHash });
 }
-
-export function taskFixedStartUrl(): string {
-  return distributionUrl("fixed-start");
-}

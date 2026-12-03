@@ -34,11 +34,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-object-oriented-class-constructor",
     "SRC-typescriptbook-object-oriented-class-fields",

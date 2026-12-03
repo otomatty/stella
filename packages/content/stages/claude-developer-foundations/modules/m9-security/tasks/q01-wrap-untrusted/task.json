@@ -20,10 +20,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": [
     "SRC-claude-docs-jailbreaks-20261031",
     "SRC-claude-docs-handle-tool-calls-20261031"

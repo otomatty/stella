@@ -126,7 +126,6 @@ const toolFingerprint = createHash("sha256")
 for (const task of selected) {
   // 公開境界は毎回見る。キャッシュが飛ばすのは解答例と誤答の実行だけ。
   parsePublicTaskBundle(task.bundle);
-  if (task.fixedStart) parsePublicTaskBundle({ ...task.bundle, files: task.fixedStart });
 }
 const cacheKeys = new Set<string>();
 const deps = new DependencyPool();
@@ -144,16 +143,13 @@ try {
       }
       await solutionPasses(task, task.bundle.files, "配布ファイル", { deps });
       // 固定した開始点からも解答例が通ることを確かめる。
-      if (task.fixedStart) await solutionPasses(task, task.fixedStart, "固定した開始点", { deps });
       // 典型的な誤答 がテストで落ちること。
       const mutants = await mutantsFail(task, { deps });
       if (!noCache) {
         mkdirSync(cacheDir, { recursive: true });
         writeFileSync(cacheFile, "");
       }
-      return `${label} — 解答例合格・private の配布なし${
-        task.fixedStart ? "・固定した開始点あり" : ""
-      }${mutants > 0 ? `・誤答 ${mutants} 件が不合格` : ""}`;
+      return `${label} — 解答例合格・private の配布なし${mutants > 0 ? `・誤答 ${mutants} 件が不合格` : ""}`;
     },
     (line) => console.log(line),
   );

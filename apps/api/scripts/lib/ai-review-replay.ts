@@ -301,7 +301,7 @@ async function prepareOne(
       material: judgeMaterialOf(loaded),
       // 人に回す条件は今の記録で当てる。本番も AI の結果を当てる直前に、後から届いた支援の
       // 記録を含めて確かめ直す (`assertAiApplicable`) ので、本番の最終的な扱いと同じになる。
-      forced: await submissionForcedReasons(deps.db, row),
+      forced: submissionForcedReasons(row),
       priorAiResubmits: isEvidenceKind(kind) ? 0 : await consecutiveAiResubmits(deps.db, row),
       lines: [...(built[0]?.prompt.lines ?? new Map<string, number>())],
     },

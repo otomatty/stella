@@ -13,13 +13,11 @@ import {
   notifications,
   profiles,
   sections,
-  skillEvidence,
   skills,
   stages,
   studyActivity,
   submissionReviews,
   submissions,
-  taskFixedStartUses,
   taskHelpOpens,
   taskLocalRuns,
   taskProgress,
@@ -33,7 +31,6 @@ import {
   REVIEW_ESCALATION_STREAK,
   weekdaysBetween,
 } from "../lib/stumble-alerts.js";
-import { reviewTaskSubmission } from "../lib/task-submission.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { submissionsRoute } from "./submissions.js";
@@ -326,18 +323,16 @@ describe("支援の記録 (GET /api/task-support)", () => {
     });
   }
 
-  it("受講者に相談・申告・レビュー・解答例の表示・手元の確認を課題ごとに返す", async () => {
+  it("受講者に相談・レビュー・手元の確認を課題ごとに返す", async () => {
     await seedSupport();
     const res = await get("/api/task-support?stageId=stage", "learner");
     expect(res.status, await res.clone().text()).toBe(200);
     const { tasks: records } = await json<{ tasks: TaskSupportRecord[] }>(res);
     expect(records.map((r) => r.taskId)).toEqual(["practice", "second", "B"]);
     const [practice] = records;
-    // 申告は試行ごとに繰り返し載っても 1 件。相談に付く「講師への相談」は相談そのものと数える。
-    expect(practice?.counts).toEqual({ consult: 1, hint: 1, "human-review": 1, solution: 1 });
-    expect(practice?.events).toContainEqual(
-      expect.objectContaining({ kind: "solution", source: "recorded" }),
-    );
+    // 旧版の申告・開封を除き、相談とレビューを残す。
+    expect(practice?.counts).toEqual({ consult: 1, "human-review": 1 });
+    expect(practice?.events).toContainEqual(expect.objectContaining({ kind: "consult" }));
     expect(practice?.localRuns).toMatchObject({
       failed: 1,
       failureStreak: 1,
@@ -384,74 +379,6 @@ describe("支援の記録 (GET /api/task-support)", () => {
       await get("/api/task-support?userId=learner", "teacher"),
     );
     expect(teacher.tasks.map((r) => r.taskId)).toEqual(["practice"]);
-  });
-});
-
-describe("支援の記録を習得の水準に反映する", () => {
-  const caller = {
-    id: "teacher",
-    role: "admin" as const,
-    name: "担当講師",
-    email: null,
-  };
-  async function submitAt(id: string, at: Date, mode: "submit" | "consult" = "submit") {
-    await db.insert(submissions).values({
-      id,
-      studentId: "learner",
-      taskId: "practice",
-      taskContentHash: HASH,
-      taskKind: "basic",
-      submissionMode: mode,
-      supportLog: [],
-      assessedSkills: ["html"],
-      stageTitle: "開発環境",
-      assignmentTitle: "課題1",
-      code: "",
-      submittedAt: at,
-    });
-  }
-  const levelOf = async (id: string) =>
-    (await db.select().from(skillEvidence).where(eq(skillEvidence.submissionId, id)))[0];
-
-  it.each(["hint", "solution", "explanation", "fixed-start"] as const)(
-    "提出より前の支援 (%s) は支援付き。提出の後の支援は数えない",
-    async (kind) => {
-      const record = async (at: string) => {
-        const owner = { userId: "learner", taskId: "practice", contentHash: HASH };
-        if (kind === "fixed-start") {
-          await db.insert(taskFixedStartUses).values({ ...owner, usedAt: new Date(at) });
-        } else {
-          await db.insert(taskHelpOpens).values({
-            ...owner,
-            item: kind,
-            level: kind === "hint" ? 1 : 0,
-            privateHash: "private",
-            openedAt: new Date(at),
-          });
-        }
-      };
-
-      await submitAt("before", new Date("2026-10-05T01:00:00Z"));
-      await record("2026-10-05T02:00:00Z");
-      await submitAt("after", new Date("2026-10-05T03:00:00Z"));
-      await reviewTaskSubmission(db, caller, "before", "pass", "ok");
-      expect(await levelOf("before")).toMatchObject({ level: "independent", assisted: false });
-      await reviewTaskSubmission(db, caller, "after", "pass", "ok");
-      expect(await levelOf("after")).toMatchObject({ level: "supported", assisted: true });
-    },
-  );
-
-  it("同じ課題で先に講師へ相談していれば支援付き。人のレビューだけなら自力", async () => {
-    await submitAt("first", new Date("2026-10-05T00:00:00Z"));
-    await reviewTaskSubmission(db, caller, "first", "resubmit", "直してください");
-    await submitAt("second", new Date("2026-10-05T01:00:00Z"));
-    await reviewTaskSubmission(db, caller, "second", "pass", "ok");
-    expect(await levelOf("second")).toMatchObject({ level: "independent" });
-
-    await submitAt("consult", new Date("2026-10-06T00:00:00Z"), "consult");
-    await submitAt("third", new Date("2026-10-06T01:00:00Z"));
-    await reviewTaskSubmission(db, caller, "third", "pass", "ok");
-    expect(await levelOf("third")).toMatchObject({ level: "supported" });
   });
 });
 
@@ -885,153 +812,6 @@ describe("つまずきの検知 (cron)", () => {
         await judged("escalated", ["rubric-unmet"], { at: new Date(old.getTime() + i * HOUR) });
       await notifyStumbles(db, now);
       expect(await escalationAlerts()).toEqual([]);
-    });
-  });
-
-  describe("ヒントを最後まで開く", () => {
-    const NEXT = "b".repeat(64);
-    const minutesAgo = (n: number) => new Date(now.getTime() - n * 60_000);
-    /** 課題の今の版の方針 (`support`)。 */
-    const support = (taskId: string, hintLevels: number, solutionUnlock = "after-hints") =>
-      db
-        .update(tasks)
-        .set({
-          definition: JSON.stringify({
-            skills: { assesses: ["html"] },
-            support: { hintLevels, solutionUnlock },
-          }),
-        })
-        .where(eq(tasks.id, taskId));
-    /** ヒントを 1 段開いた記録 (`POST /api/tasks/help/open` が残すもの)。 */
-    const open = (
-      taskId: string,
-      level: number,
-      at: Date,
-      opts: { afterPass?: boolean; contentHash?: string; userId?: string } = {},
-    ) =>
-      db.insert(taskHelpOpens).values({
-        userId: opts.userId ?? "learner",
-        taskId,
-        item: "hint",
-        level,
-        contentHash: opts.contentHash ?? HASH,
-        privateHash: HASH,
-        afterPass: opts.afterPass ?? false,
-        openedAt: at,
-      });
-    const hintAlerts = async () =>
-      (await stumbles()).filter((n) => n.payload.signal === "hints-exhausted");
-
-    beforeEach(async () => {
-      await keepActive();
-      await support("practice", 3);
-      await support("second", 2, "passed");
-    });
-
-    it("合格前に最後の段まで開くと担当講師に 1 度だけ知らせ、途中の段では知らせない", async () => {
-      await open("practice", 1, minutesAgo(120));
-      await open("practice", 2, minutesAgo(90));
-      await notifyStumbles(db, now);
-      expect(await hintAlerts()).toEqual([]);
-
-      await open("practice", 3, minutesAgo(30));
-      await notifyStumbles(db, now);
-      await notifyStumbles(db, now);
-      const sent = await hintAlerts();
-      expect(sent).toHaveLength(1);
-      expect(sent[0]).toMatchObject({
-        userId: "teacher",
-        title: "受講者さんがヒントを最後まで開きました",
-        payload: { learner_id: "learner", signal: "hints-exhausted", task_ids: ["practice"] },
-      });
-      expect(sent[0]?.body).toContain(
-        "「課題1」で、合格前にヒントを最後の段 (3段目) まで開きました",
-      );
-      expect(sent[0]?.body).toContain("次は解答例を開ける段です");
-      expect(sent[0]?.body).toContain("責めずに");
-      // 翌日も、期間の最後まで、同じ出来事を送り直さない。
-      await notifyStumbles(db, new Date(now.getTime() + 24 * HOUR));
-      await notifyStumbles(db, new Date(now.getTime() + 70 * HOUR));
-      expect(await hintAlerts()).toHaveLength(1);
-    });
-
-    it("合格後に開いた段と、今は合格している課題は知らせない", async () => {
-      await open("practice", 1, minutesAgo(60));
-      await open("practice", 2, minutesAgo(50));
-      await open("practice", 3, minutesAgo(40), { afterPass: true });
-      await open("second", 1, minutesAgo(60));
-      await open("second", 2, minutesAgo(50));
-      await db
-        .insert(taskProgress)
-        .values({ userId: "learner", taskId: "second", contentHash: HASH, status: "ai-passed" });
-      await notifyStumbles(db, now);
-      expect(await hintAlerts()).toEqual([]);
-    });
-
-    it("ヒントが 0 段の課題 (確認A・B・統合と、段を持たない課題) は知らせない", async () => {
-      // 確認 B は定義に段を書いても 0 段として扱う (種別の方針がヒントを持たない)。
-      await support("B", 2, "passed");
-      await open("B", 1, minutesAgo(60));
-      await open("B", 2, minutesAgo(50));
-      await support("practice", 0, "passed");
-      await open("practice", 1, minutesAgo(40));
-      await notifyStumbles(db, now);
-      expect(await hintAlerts()).toEqual([]);
-    });
-
-    it("最後の段に届いたのが期間より前なら、新しい版で開き直しても知らせない", async () => {
-      const old = new Date(now.getTime() - 4 * 24 * HOUR);
-      await open("practice", 1, old);
-      await open("practice", 2, old);
-      await open("practice", 3, old);
-      await open("practice", 3, minutesAgo(30), { contentHash: NEXT });
-      await notifyStumbles(db, now);
-      expect(await hintAlerts()).toEqual([]);
-    });
-
-    it("段の進み具合は版をまたいで数える", async () => {
-      const old = new Date(now.getTime() - 5 * 24 * HOUR);
-      await open("practice", 1, old);
-      await open("practice", 2, old);
-      await open("practice", 3, minutesAgo(30), { contentHash: NEXT });
-      await notifyStumbles(db, now);
-      expect((await hintAlerts()).map((n) => n.payload.task_ids)).toEqual([["practice"]]);
-    });
-
-    it("同じ日に最後まで開いた課題は 1 通にまとめ、送った後に届いた課題は翌日に回す", async () => {
-      await open("second", 1, minutesAgo(100));
-      await open("second", 2, minutesAgo(90));
-      for (const level of [1, 2, 3]) await open("practice", level, minutesAgo(80 - level));
-      await notifyStumbles(db, now);
-      let sent = await hintAlerts();
-      expect(sent.map((n) => n.payload.task_ids)).toEqual([["second", "practice"]]);
-      expect(sent[0]?.body).toContain("「課題2」");
-      expect(sent[0]?.body).toContain("(ほか1件の課題でも最後まで開いています)");
-      // 解答例を開く条件が「合格後」の課題は、解答例の案内を添えない。
-      expect(sent[0]?.body).not.toContain("解答例");
-
-      await db.delete(notifications);
-      await db.delete(taskHelpOpens);
-      for (const level of [1, 2, 3]) await open("practice", level, minutesAgo(10));
-      await notifyStumbles(db, now);
-      await open("second", 1, new Date(now.getTime() + HOUR));
-      await open("second", 2, new Date(now.getTime() + HOUR));
-      await notifyStumbles(db, new Date(now.getTime() + 2 * HOUR));
-      expect((await hintAlerts()).map((n) => n.payload.task_ids)).toEqual([["practice"]]);
-      const nextDay = new Date(now.getTime() + 24 * HOUR);
-      await notifyStumbles(db, nextDay);
-      await notifyStumbles(db, nextDay);
-      sent = await hintAlerts();
-      expect(sent.map((n) => n.payload.task_ids)).toEqual([["practice"], ["second"]]);
-    });
-
-    it("割り当てが無くても、有効な受講者がヒントを使い切れば知らせる", async () => {
-      for (const level of [1, 2, 3])
-        await open("practice", level, minutesAgo(30), { userId: "peer" });
-      await notifyStumbles(db, now);
-      const sent = await allStumbles();
-      expect(sent.map((n) => n.userId).sort()).toEqual(["teacher", "teacher2"]);
-      expect(sent.every((n) => n.payload.learner_id === "peer")).toBe(true);
     });
   });
 

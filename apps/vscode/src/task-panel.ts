@@ -4,13 +4,12 @@
  * 出典の HTTP(S) リンクと、許可した再実行・ログ表示のコマンドだけを使う。
  * 課題文 (README.md) を OS のタブ付きで開くパネル (先頭に「進め方」) も、ここに置く。
  *
- * 課題のパネル (課題文・確認の結果・ヒント) は、狭いときは同じグループのタブにまとめる。
+ * 課題のパネル (課題文・確認の結果・レビューの結果) は、狭いときは同じグループのタブにまとめる。
  * 広いときは、左の列でファイルを開いていれば右の列 (2 列目) にそろえる (`sideColumn`)。
  */
 
 import { randomBytes } from "node:crypto";
 import { type CiRunClaim, safeHttpsHref } from "@stella/shared/tasks/ci-run";
-import { TASK_HELP_POLICIES } from "@stella/shared/tasks/help";
 import { TASK_KIND_LABELS, type TaskManifest } from "@stella/shared/tasks/manifest";
 import { isFolderProblem } from "@stella/shared/tasks/problems";
 import {
@@ -275,9 +274,9 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
       ? commandControl("管理者に相談", `command:stella.consultTask${submissionArgs}`, false)
       : "",
     `<a href="command:stella.showRunLog">実行ログを表示</a>`,
-    input.standalone
+    input.standalone || manifest.problems?.length
       ? ""
-      : `<a href="command:stella.showTaskHelp${commandArgs}">${TASK_HELP_POLICIES[manifest.kind].hints ? "ヒント・解答・レビューの結果" : "レビューの結果"}</a>`,
+      : `<a href="command:stella.showTaskReview${commandArgs}">レビューの結果</a>`,
   ];
   const problemLine = result.problemId
     ? `<p class="meta">問題 <code>${escapeHtml(result.problemId)}</code></p>`
@@ -445,7 +444,7 @@ export function showTaskPanel(input: TaskPanelInput, options: { reveal?: boolean
         "stella.showRunLog",
         "stella.submitTask",
         "stella.consultTask",
-        "stella.showTaskHelp",
+        "stella.showTaskReview",
       ],
     });
     trackTaskSidePanel(currentPanel);

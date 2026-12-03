@@ -22,7 +22,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { fetchStaffTaskDetail } from "@/lib/staff-stage-api";
 import { StaffEnrollButton } from "./StaffEnrollButton";
-import { taskSupportLabel } from "./staff-stage-detail";
 import {
   parseStaffTaskTab,
   staffTaskCounts,
@@ -418,23 +417,6 @@ function Overview({
               ))}
             </dl>
             <p className="text-xs text-ink-3">受講者だけの人数です。管理者は含みません。</p>
-          </Panel>
-          <Panel title="ヒントと解答の出し方">
-            <p>{taskSupportLabel(data.support)}</p>
-            <p>
-              {[
-                ...(data.support
-                  ? Array.from({ length: data.support.hintLevels }, (_, index) => index + 1)
-                  : data.helpOpens.hints.map((hint) => hint.level)
-                ).map(
-                  (level) =>
-                    `ヒント${level} ${data.helpOpens.hints.find((hint) => hint.level === level)?.learners ?? 0} 人`,
-                ),
-                `解答例 ${data.helpOpens.solution} 人`,
-                `解説 ${data.helpOpens.explanation} 人`,
-              ].join(" · ")}
-            </p>
-            <p className="text-xs text-ink-3">中身は受講者と同じ VS Code の課題パネルで確かめる</p>
           </Panel>
           <Panel title="スキルと出典">
             <dl className="space-y-3">

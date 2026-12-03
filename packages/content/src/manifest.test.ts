@@ -142,15 +142,12 @@ describe("buildContentManifest", () => {
         submit: { files: ["src/**/*.js"], explanation: false, debuggingRecord: false },
         protected: ["tests/**"],
         checks: { lint: false, format: false },
-        support: { hintLevels: 1, solutionUnlock: "after-hints" },
         sources: [],
         estimatedMinutes: 10,
       }),
       [`${taskDir}/starter/src/q01.js`]: "// Q01 足す\n// 2 つの整数を足す。\n",
       [`${taskDir}/tests/q01.test.js`]: "// 足し算を確認するテストの見本\n",
-      [`${taskDir}/hints.md`]: "## ヒント1 足し算\n\n+ を使う。\n",
       [`${taskDir}/private/solution/src/q01.js`]: "export const sum = (a, b) => a + b;\n",
-      [`${taskDir}/private/explanation.md`]: "2 つの整数を足した結果を返す。\n",
     };
     try {
       for (const [path, contents] of Object.entries(files)) {

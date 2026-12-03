@@ -9,7 +9,7 @@ export const onDidChangeAuth = didChangeAuth.event;
 
 /**
  * 接続の世代が進んだ直後に、同期的に知らせる。トークンを書き換える前 (await の前) に発火するので、
- * 前の受講者の表示 (課題パネルの解答例など) を、新しいトークンが読まれる前に消すのに使う。
+ * 前の受講者の表示 (課題のレビュー結果など) を、新しいトークンが読まれる前に消すのに使う。
  * カタログの読み直しのように新しいトークンが要る処理は、書き換えのあとの `onDidChangeAuth` を使う。
  */
 export const onDidChangeAuthSession = didChangeAuthSession.event;
