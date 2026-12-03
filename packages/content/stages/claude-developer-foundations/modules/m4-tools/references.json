@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m4-tools@4",
-  "contentHash": "f26811c1875326241c163c23a413ca71790f515c0e89b2a8a39873f002bb1584",
+  "unitId": "claude-developer-foundations/m4-tools@5",
+  "contentHash": "87604a020a650dfaf99d6a4b3c02ed4d35a4ee43ffa1ee101a90c8d779db60f5",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -10,7 +10,8 @@
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-define-tools-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-errors-20261031"
+        "SRC-claude-docs-tool-errors-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
       "usedFor": "ツールのループを確かめる教材独自の知識問題5問の正答と解説",
       "authorship": "original-exercise",
@@ -68,7 +69,9 @@
         "SRC-claude-docs-strict-tool-use-20261031",
         "SRC-claude-docs-structured-considerations-20261031",
         "SRC-anthropic-writing-tools-20261031",
-        "SRC-claude-docs-structured-combined-20261031"
+        "SRC-claude-docs-structured-combined-20261031",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
       "usedFor": "ツールの設計を確かめる教材独自の知識問題7問の正答と解説",
       "authorship": "original-exercise",
@@ -133,7 +136,10 @@
       "sourceRefs": [
         "SRC-anthropic-writing-tools-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-troubleshooting-20261031"
+        "SRC-claude-docs-tool-troubleshooting-20261031",
+        "SRC-claude-docs-tool-runner-20261126",
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
       "usedFor": "結果の形と承認を確かめる教材独自の知識問題4問の正答と解説",
       "authorship": "original-exercise",

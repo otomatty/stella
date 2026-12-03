@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m3-prompt-and-output@7",
-  "contentHash": "72dc5f7632cf74ac5e9ade0d95b7f4d85ac283fc47cdcdd7eacc397447245edd",
+  "contentHash": "a88c80b3b3ee68d2b3d9a4f3eaac3fcb72d6da9f8cb0949686d0a4f9313043d2",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -10,9 +10,11 @@
         "SRC-claude-docs-prompting-20261031",
         "SRC-anthropic-context-engineering-20261031",
         "SRC-claude-docs-hallucinations-20261031",
-        "SRC-claude-developer-guide-v11-20261118"
+        "SRC-claude-developer-guide-v11-20261118",
+        "SRC-claude-docs-messages-system-20261031",
+        "SRC-claude-docs-evals-20261031"
       ],
-      "usedFor": "プロンプトを確かめる教材独自の知識問題7問の正答と解説",
+      "usedFor": "プロンプトの指示と改訂を確かめる教材独自の知識問題8問の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -73,7 +75,7 @@
         "SRC-claude-docs-prompting-20261031",
         "SRC-claude-developer-guide-v11-20261118"
       ],
-      "usedFor": "出力の形を確かめる教材独自の知識問題6問の正答と解説",
+      "usedFor": "出力形式と受け取った値の検証を確かめる教材独自の知識問題8問の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -134,9 +136,10 @@
         "SRC-claude-docs-search-results-20261126",
         "SRC-claude-docs-structured-combined-20261031",
         "SRC-claude-contextual-retrieval-20261126",
-        "SRC-anthropic-context-engineering-20261031"
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
-      "usedFor": "資料に基づいて答えるを確かめる教材独自の知識問題10問の正答と解説",
+      "usedFor": "資料に基づく回答を確かめる教材独自の知識問題10問の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

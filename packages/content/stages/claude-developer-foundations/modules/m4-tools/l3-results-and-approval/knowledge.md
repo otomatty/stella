@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-troubleshooting-20261031]
+sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-troubleshooting-20261031, SRC-claude-docs-tool-runner-20261126, SRC-claude-docs-strict-tool-use-20261031, SRC-claude-developer-guide-v11-20261118]
 ---
 ## 知識問題
 
@@ -31,30 +31,59 @@ sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-c
 
 </details>
 
-### Q3. 通知の宛先一覧を表示する機能と、実際に通知を送るツールがあります。送信される前に、必ず人が宛先と本文を確認できるようにするにはどうしますか？
-<!-- kind: single; skills: claude-tool-use; topic: t3-approve-before-run -->
+### Q3. 書店の催事チームは、会員への案内の宛先を調べ、文面を確定したあとに通知を送るアプリを作っています。宛先の照会は自由に行えますが、通知は担当者が宛先と本文を見て承認してから送り、送信後は取り消せません。試行では、アプリが確認画面を用意していても送信を止められませんでした。アプリから送る機能を保ち、未承認の送信を確実に止める変更はどれですか？
+<!-- kind: single; skills: claude-tool-use; topic: t3-approve-before-run; exam: D7.2 -->
 
-- A. system に、送信前は必ず利用者に確認するよう書く
-- B. 送信の tool_use を受け取ったら、アプリが宛先と本文を表示し、承認されたときだけ送信する
-- C. アプリで送信を済ませ、Claude が回答を返す前に送信内容を表示する
+```text
+list_recipients("読書会") → 予約者14人
+tool_use: name="send_notice", input={group:"予約者14人", body:"会場は西店です"}
+アプリの処理順: send_notice を実行（送信済み）→ 確認画面を表示
+担当者が画面で選んだ結果: 拒否
+```
+
+- A. `system` に送信前は承認を待つと書き、アプリは受け取った呼び出しを今までどおり実行する
+- B. 送信直後に確認画面をすぐ開き、拒否されたら宛先と本文を担当者に知らせる
+- C. 宛先の照会は続け、通知を送るツールはアプリから外して担当者の手作業に変える
+- D. 送信の `tool_use` を受けて宛先と本文を表示し、承認があったときだけ送信関数を呼ぶ
 
 <details>
 <summary>解答</summary>
 
-**B** — 人が判断する間は送信関数を呼びません。拒否された場合も、アプリが実行しなかったことをツール結果にして返せます。
+**D** — 記録では拒否できる画面が出た時点で、予約者14人にはすでに通知が送られています。送信の呼び出しを受けてから確認を表示し、承認まで送信関数を呼ばなければ、照会は続けつつ拒否された通知を止められます。拒否は実行しなかった旨をツール結果として返せます。
+
+- 「`system` に送信前は承認を待つと書き」: Claude が確認を求める順番を伝えることはできます。送信の呼び出しが届いた場合にアプリが即時実行する処理は残るため、承認を強制できません。
+- 「送信直後に確認画面をすぐ開き」: 担当者は誤った通知の内容に早く気付けます。送信済みの通知は取り消せないので、直後に拒否しても手遅れです。
+- 「通知を送るツールはアプリから外して」: アプリ経由の未承認の送信はなくせます。承認された場合にはアプリから送るという業務も行えなくなります。
+
+D7.2 決定論的なガードレールと最小権限 ／ 復習: 4-3-3「実行前に承認を取る」
 
 </details>
 
-### Q4. Claude が、スキーマにない項目をツールの入力に作ってしまいます。適切な直し方はどれですか？
-<!-- kind: single; skills: claude-evals; topic: t4-tool-misuse -->
+### Q4. 書店の窓口は、取り置きの期限と配送の到着予定をそれぞれ別のツールで調べています。取り置きの照会が落ちたため、チームは照会の用途と引数を記録で確かめました。利用したツールと番号は正しく、配送の照会にも問題はありませんでした。今の入力項目 (`holdId` だけ) を変えずに、記録にある取り置き照会の失敗を生成段階で防ぐ最も直接の修正はどれですか？
+<!-- kind: single; skills: claude-evals; topic: t4-tool-misuse; exam: D8.1 -->
 
-- A. ツールの定義に strict: true を付ける
-- B. ツールの名前を長くする
-- C. max_tokens を小さくする
+```text
+依頼: 「取り置き H-23 の期限を教えて」
+lookup_hold の input_schema 抜粋: properties.holdId.type="string"、required=["holdId"]、additionalProperties=false
+lookup_hold の定義: strict の指定なし
+tool_use: name="lookup_hold", input={holdId:"H-23", includeDeadline:true}
+実行結果: 未定義の項目 includeDeadline があるため拒否
+```
+
+- A. `lookup_hold` に `strict: true` を付け、既存の入力スキーマを維持する
+- B. `lookup_hold` の説明に配送照会との使い分けを足し、入力スキーマはそのまま使う
+- C. 最終回答のスキーマに期限を必須で加え、取り置きの期限を本文に必ず含める
+- D. 実行直前に `includeDeadline` を削り、今のツール定義のまま照会を実行する
 
 <details>
 <summary>解答</summary>
 
-**A** — strict にすると、入力が input_schema どおりになります。別のツールが呼ばれるときは、いつ使うかで説明を書き分けます。
+**A** — 記録には目的に合うツールと正しい `holdId` があり、拒否された理由は余分な `includeDeadline` です。`strict: true` にすると入力が既存のスキーマに従い、定義にない項目を生成する失敗を防げます。
+
+- 「配送照会との使い分けを足し」: 間違ったツールを選ぶときは、用途の説明を分けると判断しやすくなります。今回はすでに `lookup_hold` が選ばれており、用途の説明では余分な項目を防げません。
+- 「最終回答のスキーマに期限を必須で加え」: 期限が答えの本文に抜ける問題には、最終回答の形を指定するのが役立ちます。今回の失敗はツールの入力で起き、回答のスキーマはその入力に効きません。
+- 「実行直前に `includeDeadline` を削り」: 今回の引数なら、削除した後に照会を実行できます。受け取り側での処理なので、定義にない項目が生成されること自体は防げません。
+
+D8.1 ツールの設計とレスポンスの整形 ／ 復習: 4-3-4「ツールの誤用を直す」
 
 </details>

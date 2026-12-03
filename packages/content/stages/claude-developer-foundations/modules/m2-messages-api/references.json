@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m2-messages-api@9",
-  "contentHash": "ca473b27ff06409ac34e6e5e584a7cce176f44d96186c072c4d0a35e655f1b97",
+  "contentHash": "2fa8ad64fc4e53f3360c87108c34ea38ba840a44647c3c0f40646cf78a25ee3c",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -11,7 +11,7 @@
         "SRC-claude-docs-messages-system-20261031",
         "SRC-claude-api-messages-create-20261031"
       ],
-      "usedFor": "リクエストと応答を確かめる教材独自の知識問題4問の正答と解説",
+      "usedFor": "リクエストと応答を確かめる教材独自の知識問題4問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -68,7 +68,7 @@
         "SRC-claude-docs-stop-vs-errors-20261031",
         "SRC-claude-docs-errors-20261031"
       ],
-      "usedFor": "止まった理由を確かめる教材独自の知識問題6問の正答と解説",
+      "usedFor": "止まった理由を確かめる教材独自の知識問題6問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -113,7 +113,7 @@
         "SRC-claude-docs-ts-sdk-20261031",
         "SRC-claude-docs-request-size-limits-20261126"
       ],
-      "usedFor": "エラーと送り直しを確かめる教材独自の知識問題6問の正答と解説",
+      "usedFor": "エラーと送り直しを確かめる教材独自の知識問題6問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -175,7 +175,7 @@
         "SRC-claude-docs-stop-reasons-20261031",
         "SRC-claude-docs-handle-stream-errors-20261126"
       ],
-      "usedFor": "ストリーミングを確かめる教材独自の知識問題7問の正答と解説",
+      "usedFor": "ストリーミングを確かめる教材独自の知識問題7問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -236,7 +236,7 @@
         "SRC-claude-docs-batch-20261031",
         "SRC-claude-docs-batch-usage-20261031"
       ],
-      "usedFor": "急がない処理を確かめる教材独自の知識問題7問の正答と解説",
+      "usedFor": "急がない処理を確かめる教材独自の知識問題7問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -285,7 +285,7 @@
         "SRC-claude-docs-vision-20261031",
         "SRC-claude-docs-pdf-20261031"
       ],
-      "usedFor": "ファイルと画像を確かめる教材独自の知識問題4問の正答と解説",
+      "usedFor": "ファイルと画像を確かめる教材独自の知識問題4問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -313,9 +313,11 @@
         "SRC-claude-docs-app-system-prompts-20261126",
         "SRC-claude-docs-messages-20261031",
         "SRC-claude-docs-structured-considerations-20261031",
-        "SRC-claude-docs-files-20261031"
+        "SRC-claude-docs-files-20261031",
+        "SRC-claude-docs-messages-system-20261031",
+        "SRC-claude-code-memory-20261031"
       ],
-      "usedFor": "アプリの境界を確かめる教材独自の知識問題7問の正答と解説",
+      "usedFor": "アプリの境界を確かめる教材独自の知識問題9問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

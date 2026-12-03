@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m5-workflows-and-agents@7",
-  "contentHash": "0e25283ee4d6a7d20bb1cf82059fd32b774c3046aca60245ac6d0701b76eee1d",
+  "contentHash": "de0b7835a9fcc9d66dec211224fea71a30751e163409aee2c9109c281c3f0740",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -70,8 +70,7 @@
         "SRC-claude-sdk-hook-callbacks-20261126",
         "SRC-claude-code-sdk-permission-rules-20261031",
         "SRC-claude-code-sdk-permissions-20261031",
-        "SRC-claude-sdk-hook-failure-20261126",
-        "SRC-claude-sdk-settings-sources-20261126"
+        "SRC-claude-sdk-hook-failure-20261126"
       ],
       "usedFor": "レッスン5-5の知識問題。必ず止めたい呼び出しはフックで止める・許可は順に判定される・フックが失敗したときを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
