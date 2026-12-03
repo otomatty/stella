@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m9-security@4",
-  "contentHash": "ce4b662516572fc7b6c12ea25e645f5adc89edcea13301f83c7eb7f4e8ae6ee6",
+  "unitId": "claude-developer-foundations/m9-security@5",
+  "contentHash": "cd0552a8c497bf7279d461dc139d6c0e0904af31030c964892e0877b8bb33c6c",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -60,6 +60,30 @@
         "SRC-claude-docs-jailbreaks-20261031"
       ],
       "usedFor": "最小権限、allowedTools が書いたツールを確認なしにするだけでほかを消さないこと、dontAsk・disallowedTools・bypassPermissions の働き",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-prompt-injection/t4-block-exfiltration/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-sdk-secure-deployment-20261031",
+        "SRC-claude-docs-jailbreaks-20261031",
+        "SRC-claude-docs-web-fetch-security-20261203"
+      ],
+      "usedFor": "信頼できない文章を処理するときの流出経路、通信先の許可リスト、不要なツールを渡さないこと。URL の検査は画面への応用例。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-prompt-injection/t5-layer-defenses/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-jailbreaks-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-code-sdk-secure-deployment-20261031"
+      ],
+      "usedFor": "入力のふるい分け、外の文章をデータとして渡す方法、最小権限と通信先の制限を重ねる考え方。",
       "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -142,6 +166,19 @@
         "SRC-claude-code-sdk-mcp-20261031"
       ],
       "usedFor": "教材独自の課題。作業の種類から allowedTools を最小にし、Bash を決まったコマンドに絞り、MCP のツールを名前で許可し、dontAsk と disallowedTools でほかを断る設定の受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q03-fix-key-exposure/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": [
+        "SRC-claude-docs-authentication-keys-20261126",
+        "SRC-claude-docs-workspaces-20261126",
+        "SRC-claude-docs-usage-cost-analytics-20261126"
+      ],
+      "usedFor": "教材独自の課題。キーをサーバーに保管し環境ごとに分ける受入条件と、キー別・ワークスペース別に使用量を照合する証拠。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

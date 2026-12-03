@@ -7910,6 +7910,23 @@
       }
     },
     {
+      "id": "SRC-claude-docs-web-fetch-security-20261203",
+      "title": "Web fetch tool",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "section": "URL validation",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-idempotent-20261203",
       "title": "Idempotent",
       "publisher": "MDN Web Docs",
