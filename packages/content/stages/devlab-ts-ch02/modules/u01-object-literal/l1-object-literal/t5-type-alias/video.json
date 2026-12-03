@@ -234,8 +234,8 @@
           ]
         },
         {
-          "say": "C は、Book は、文字列だけを表す型になっています。",
-          "speech": "シーは、ブックは、文字列だけを表す型になっています。",
+          "say": "C では、Book が文字列だけを表す型になっています。",
+          "speech": "シーでは、ブックが文字列だけを表す型になっています。",
           "focus": [6, 7],
           "mark": [
             {
@@ -484,6 +484,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "8e5079f7d1782598deb546024c691427cebc9976dea3a80f6b4c3779c21d22d0"
+    "sayHash": "c3c68488cb88ccf7eef44d3a89b955190e99ae9a5ac7bd20a292cdd83e8d59a3"
   }
 }
