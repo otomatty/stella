@@ -52,6 +52,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
           "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-literals-20261203",
+          "quote": "a list of zero or more expressions, each of which represents an array element, enclosed in square brackets ([])."
         }
       ]
     },

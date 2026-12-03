@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u06-tuples@6",
-  "contentHash": "83ff2f5275a45b355cdad7d623bed4b4124c105dbc587a90357d1ba92e5ce82d",
+  "unitId": "devlab-ts-ch02/u06-tuples@7",
+  "contentHash": "5a7f5e316773c8ab1b26057e8691fc8018c20b884218cf3c52f04c9aa3e102d1",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-tuple-basics/t1-tuple-type/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-tuple"],
-      "usedFor": "「並び順と型が決まった配列」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「並び順と型が決まった配列」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -18,15 +18,19 @@
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-typescriptbook-values-types-variables-tuple"
       ],
-      "usedFor": "「配列を変数に分けて取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「配列を変数に分けて取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-tuple-basics/t3-parameter-destructuring/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-functions-destructuring-assignment-parameters"],
-      "usedFor": "「引数の位置で配列を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-tuple"
+      ],
+      "usedFor": "「引数の位置で配列を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -46,9 +50,10 @@
     {
       "contentId": "l2-tuple-applications/t1-split/slides.md",
       "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-string-split-20261203"
       ],
-      "usedFor": "「文字列を区切って配列にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「文字列を区切って配列にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -57,17 +62,26 @@
       "contentId": "l2-tuple-applications/t2-destructuring-default/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-mdn-js-destructuring-20261203"
       ],
-      "usedFor": "「取り出せないときの値を決める」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「取り出せないときの値を決める」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-tuple-applications/t3-arrow-return-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-tuple"],
-      "usedFor": "「アロー関数の戻り値に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-functions-arrow-functions"
+      ],
+      "usedFor": "「アロー関数の戻り値に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -282,8 +282,8 @@
           "quote": "letは再代入が可能です。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
-          "quote": "x = 2; // 再代入ができる"
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
         }
       ],
       "panel": {
@@ -396,12 +396,12 @@
           "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
-          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
-        },
-        {
           "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
           "quote": "letは再代入が可能です。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
         }
       ]
     }

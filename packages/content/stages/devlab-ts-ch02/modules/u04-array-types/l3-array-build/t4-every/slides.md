@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-filter]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-filter, SRC-mdn-js-array-every-20261203]
 id: 4-3-4
 title: すべての要素が条件に合うかを調べる
 takeaway: "every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。"

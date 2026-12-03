@@ -722,6 +722,22 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-addition-assignment-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment",
+      "quoteHash": "1abec3ff75efd13cc8ae6d0b8547d07c692012ab9530a5a0fca00705d6a553ee",
+      "checkedAt": "2026-12-03T02:44:27.995Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-every-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+      "quoteHash": "2edaa47774f10d6153c457cfe1496b716cf3795931ffed102c62072b262e57f4",
+      "checkedAt": "2026-12-03T02:44:29.102Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "205d098871f55f17cf70d18ff8ae160e5834e0f2b34ce6407e79678d9f1ab2dc",
@@ -733,7 +749,7 @@
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "507fdee3b9b341979731795672a362141778c4fdb62879d0a28ff6a9c1643245",
-      "checkedAt": "2026-12-03T02:29:03.587Z",
+      "checkedAt": "2026-12-03T02:44:29.542Z",
       "method": "browser",
       "result": "found"
     },
@@ -749,7 +765,7 @@
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "c231027b2aa735b670b9e214e74624b70bdd0679b14084281235d699868a0325",
-      "checkedAt": "2026-12-03T02:14:02.204Z",
+      "checkedAt": "2026-12-03T02:33:37.763Z",
       "method": "browser",
       "result": "found"
     },
@@ -757,7 +773,7 @@
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "c6024b13a560ff86b0e1e9b746e8bc77e9ace4e9a9e96890910a8e24456f39e3",
-      "checkedAt": "2026-12-03T02:14:02.204Z",
+      "checkedAt": "2026-12-03T02:33:37.763Z",
       "method": "browser",
       "result": "found"
     },
@@ -765,7 +781,7 @@
       "ref": "SRC-mdn-js-array-from",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
       "quoteHash": "193e4c9db9e3e8dfc6afb47cf54d13d2eef3640f873da2374b37db1cc6ca533e",
-      "checkedAt": "2026-12-03T02:14:03.419Z",
+      "checkedAt": "2026-12-03T02:33:39.024Z",
       "method": "browser",
       "result": "found"
     },
@@ -773,7 +789,7 @@
       "ref": "SRC-mdn-js-array-from",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
       "quoteHash": "977b5b821ff24a5bbe2b746ff93042e0864f212242a69103e7940bb3e59bd29d",
-      "checkedAt": "2026-12-03T02:14:03.421Z",
+      "checkedAt": "2026-12-03T02:33:39.025Z",
       "method": "browser",
       "result": "found"
     },
@@ -781,7 +797,7 @@
       "ref": "SRC-mdn-js-array-from",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
       "quoteHash": "97bb5afeee6b963b483b4d2d98ae442ca2e4364ddc134265cb625b3c78f826b2",
-      "checkedAt": "2026-12-03T02:14:03.421Z",
+      "checkedAt": "2026-12-03T02:33:39.025Z",
       "method": "browser",
       "result": "found"
     },
@@ -789,7 +805,7 @@
       "ref": "SRC-mdn-js-array-from",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
       "quoteHash": "f7ba9e664cf79c0f3a7561002e91f9d96031caf1a07d17e55d9d640e3ce25456",
-      "checkedAt": "2026-12-03T02:14:03.421Z",
+      "checkedAt": "2026-12-03T02:33:39.025Z",
       "method": "browser",
       "result": "found"
     },
@@ -806,6 +822,14 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/join",
       "quoteHash": "a54cd2a33531ce1b55cf3f96a807e8e7f0fbab3bdc5603703343cc1c0a7b054a",
       "checkedAt": "2026-11-30T17:13:26.585Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-literals-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals",
+      "quoteHash": "6a070e5754e56ff6be5eb7ac6c065e064507ca38095d544e47a41e6bf166ebf5",
+      "checkedAt": "2026-12-03T02:44:29.166Z",
       "method": "browser",
       "result": "found"
     },
@@ -966,6 +990,14 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString",
       "quoteHash": "ef7718520a9c30234b01a375932ecd552c8b9f7fe021d1bbabd2622b5a64b721",
       "checkedAt": "2026-11-30T17:21:30.738Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-destructuring-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+      "quoteHash": "3ac8c7efae75e922613cb40cab9d8dab20f9a7725ff02d63c5e4e40e080498a3",
+      "checkedAt": "2026-12-03T02:44:26.635Z",
       "method": "browser",
       "result": "found"
     },
@@ -1378,6 +1410,38 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-string-split-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+      "quoteHash": "6790682d0a5ec28b64d9288dba92d2af83c16751904654c486026728dd7f6104",
+      "checkedAt": "2026-12-03T02:44:25.048Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-split-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+      "quoteHash": "cb5ddb121f9023aace697c806fa5d3e35b9565b06409b5b7c66d61e71dbb5b53",
+      "checkedAt": "2026-12-03T02:44:25.047Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-split-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+      "quoteHash": "d27253cd352bf30dd74a4dd7220f83387472c86756d0403b681d0090177b1e50",
+      "checkedAt": "2026-12-03T02:44:25.042Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-split-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+      "quoteHash": "d3b8a64ee36245fe7e123eb49e938055aa6d88779bc673182219745ddfe04512",
+      "checkedAt": "2026-12-03T02:44:25.041Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-string-tolowercase",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase",
       "quoteHash": "25ee6afa5c32740c09332c650561c01fc65e776500982d753dbb35ef1f196dd0",
@@ -1532,6 +1596,14 @@
     {
       "ref": "SRC-typescriptbook-functions-arrow-functions",
       "url": "https://typescriptbook.jp/reference/functions/arrow-functions",
+      "quoteHash": "83c7210032e6bfac17cdf12b95ad291ceee7205c76c0dbfd9633b48eefd6517d",
+      "checkedAt": "2026-12-03T02:44:26.973Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-arrow-functions",
+      "url": "https://typescriptbook.jp/reference/functions/arrow-functions",
       "quoteHash": "a459cd1f6df1b94ce5e982ca008e603b47f0b6726d49c89b7cdc7771ead22156",
       "checkedAt": "2026-12-03T02:29:01.739Z",
       "method": "browser",
@@ -1556,6 +1628,30 @@
     {
       "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
       "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "71ab96955eebf4f481a1338cbbe7d6508e9584ca230482aae596117610dfd9ba",
+      "checkedAt": "2026-12-03T02:44:25.614Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "841c729cec3832a602851737b184e26a9fa50a6758aa9f3a3e6a5bcf60990d73",
+      "checkedAt": "2026-12-03T02:44:25.615Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "954cf6361b1d3299c202386aa4fe771e7ef5919b2a88fd45cc3eba212cd46b9a",
+      "checkedAt": "2026-12-03T02:44:25.615Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
       "quoteHash": "c66b7064b25bd3a8df927aae7b83fce2aa154536fa6f38ad505e3682d84c999e",
       "checkedAt": "2026-12-03T01:58:55.992Z",
       "method": "browser",
@@ -1566,6 +1662,14 @@
       "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
       "quoteHash": "e5bbb723993f91c711cca9440d6b2e9e8304d754be51f0ea5a295916e3e8e0da",
       "checkedAt": "2026-12-03T01:58:55.992Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "e636307fd8d11e0d464ad12b420ff93ce7f4051e1f32d2b4be9a38592b42c1d8",
+      "checkedAt": "2026-12-03T02:44:25.615Z",
       "method": "browser",
       "result": "found"
     },
@@ -1605,7 +1709,7 @@
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "570d92201e0f9adccf8a156fda504d245fceb2c70948374200d71e973dc06437",
-      "checkedAt": "2026-11-30T20:04:23.367Z",
+      "checkedAt": "2026-12-03T02:44:26.837Z",
       "method": "browser",
       "result": "found"
     },
@@ -1893,7 +1997,7 @@
       "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
       "url": "https://typescriptbook.jp/reference/tsconfig/nouncheckedindexedaccess",
       "quoteHash": "125caaeca62d1486bf82427493aa6b07fe80bc1885a3c92ae600315a155a2488",
-      "checkedAt": "2026-12-03T02:14:03.561Z",
+      "checkedAt": "2026-12-03T02:33:39.047Z",
       "method": "browser",
       "result": "found"
     },
@@ -1909,7 +2013,7 @@
       "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
       "url": "https://typescriptbook.jp/reference/tsconfig/nouncheckedindexedaccess",
       "quoteHash": "609b4d2da7a9cf9721e0e7a9b3f3e769d6b0b6ab251f39943c7e289c0c583202",
-      "checkedAt": "2026-12-03T02:14:03.561Z",
+      "checkedAt": "2026-12-03T02:33:39.046Z",
       "method": "browser",
       "result": "found"
     },
@@ -2085,7 +2189,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "023d2dbf75ef68697307c1113d08698b2c4f357f5061b7e9820fde9d308e25ba",
-      "checkedAt": "2026-12-03T02:31:55.420Z",
+      "checkedAt": "2026-12-03T02:44:26.898Z",
       "method": "browser",
       "result": "found"
     },
@@ -2093,7 +2197,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "03f134350a11179af2cc90b094d6fb9f07ef637371493889cf68a1a1c8505d45",
-      "checkedAt": "2026-12-03T02:14:02.419Z",
+      "checkedAt": "2026-12-03T02:33:37.520Z",
       "method": "browser",
       "result": "found"
     },
@@ -2109,7 +2213,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "11b8e8052bb39d101375a2bd366f32cb75d246d451a7b83b0d34a8d095cd8446",
-      "checkedAt": "2026-12-03T02:29:03.486Z",
+      "checkedAt": "2026-12-03T02:33:37.514Z",
       "method": "browser",
       "result": "found"
     },
@@ -2117,7 +2221,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "193a82f409792090341d829b306c1a9e4c840d2f597cd7d17445aa1e2a582082",
-      "checkedAt": "2026-12-03T02:14:02.417Z",
+      "checkedAt": "2026-12-03T02:33:37.514Z",
       "method": "browser",
       "result": "found"
     },
@@ -2125,7 +2229,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "28f0a8dce156cfa0f27c350039d4b39bf9783405fe5d3673913a80b15650eda1",
-      "checkedAt": "2026-12-03T02:14:02.419Z",
+      "checkedAt": "2026-12-03T02:33:37.520Z",
       "method": "browser",
       "result": "found"
     },
@@ -2141,7 +2245,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "5a5682874ee7896bce04fb44c8e79620c2a98f3761b8c7b0d19dff91f4cf7377",
-      "checkedAt": "2026-12-03T02:14:02.417Z",
+      "checkedAt": "2026-12-03T02:33:37.515Z",
       "method": "browser",
       "result": "found"
     },
@@ -2149,7 +2253,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "5db9fae0a2c3903c74e1dbb9170c64c59335bbc16f1d4755de0b3b89083c2025",
-      "checkedAt": "2026-12-03T02:29:03.489Z",
+      "checkedAt": "2026-12-03T02:44:26.898Z",
       "method": "browser",
       "result": "found"
     },
@@ -2157,7 +2261,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "625759b8e7ffcc24b07ddf2c97c336259cc4eb12e7607c3182b16100f9d89a7f",
-      "checkedAt": "2026-12-03T02:14:02.419Z",
+      "checkedAt": "2026-12-03T02:33:37.519Z",
       "method": "browser",
       "result": "found"
     },
@@ -2173,7 +2277,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "700e678e81c027029b63e7054ad636dd2bb3dd47601ff638a4b934d0f027b60e",
-      "checkedAt": "2026-12-03T02:29:03.486Z",
+      "checkedAt": "2026-12-03T02:44:26.898Z",
       "method": "browser",
       "result": "found"
     },
@@ -2181,7 +2285,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "88bee35e7ef62f717915b5b070a0f240a528571087d41e4bf1c4362a913a9b07",
-      "checkedAt": "2026-12-03T02:14:02.418Z",
+      "checkedAt": "2026-12-03T02:33:37.519Z",
       "method": "browser",
       "result": "found"
     },
@@ -2189,7 +2293,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "962a850d16334c765795866d4a6186108007408be0a402bde0a1b5d8f79a051f",
-      "checkedAt": "2026-12-03T02:31:55.420Z",
+      "checkedAt": "2026-12-03T02:44:26.898Z",
       "method": "browser",
       "result": "found"
     },
@@ -2206,6 +2310,30 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-operations",
       "quoteHash": "af84ccc988ed054b6450b30789f177082182a1be678dc74023e8b11e789c7ba3",
       "checkedAt": "2026-12-03T02:29:03.486Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/destructuring-assignment-from-array",
+      "quoteHash": "192fa6d42d3555d2a6ae208c5bc07c7463b00fc1b3a24ae30f1117eb3d8c88d4",
+      "checkedAt": "2026-12-03T02:44:25.390Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/destructuring-assignment-from-array",
+      "quoteHash": "55299fcdad4d62c977fde6f0ebe1b2b325e7953a823a85eb9c6191a29c305d58",
+      "checkedAt": "2026-12-03T02:44:25.390Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/destructuring-assignment-from-array",
+      "quoteHash": "786beb63423155791c43f7f08b2ab1f47c77f0cbed488988317e735abaa266eb",
+      "checkedAt": "2026-12-03T02:44:25.390Z",
       "method": "browser",
       "result": "found"
     },
@@ -2229,7 +2357,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array",
       "quoteHash": "190f191dda011fbd500b6f21ce5e4074034ca49f369235b80bac7daf3ce70a02",
-      "checkedAt": "2026-12-03T02:29:00.573Z",
+      "checkedAt": "2026-12-03T02:44:28.064Z",
       "method": "browser",
       "result": "found"
     },
@@ -2253,7 +2381,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array",
       "quoteHash": "cfa7edc6752f8094699e2c0d6439b40b31d3b68715210c733b2cda6ed9a369c8",
-      "checkedAt": "2026-12-03T02:29:00.573Z",
+      "checkedAt": "2026-12-03T02:44:28.064Z",
       "method": "browser",
       "result": "found"
     },
@@ -2269,7 +2397,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/readonly-array",
       "quoteHash": "47eef9f8317002ee842e9529bd1e39463f67edf27d938abbd5bcbf99fde9be7a",
-      "checkedAt": "2026-12-03T02:14:02.167Z",
+      "checkedAt": "2026-12-03T02:33:37.798Z",
       "method": "browser",
       "result": "found"
     },
@@ -2293,7 +2421,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/readonly-array",
       "quoteHash": "a66be908fc754d164800c8b33d3bbaffdfe6822247058cb1449e898d5edc1432",
-      "checkedAt": "2026-12-03T02:29:00.766Z",
+      "checkedAt": "2026-12-03T02:33:37.799Z",
       "method": "browser",
       "result": "found"
     },
@@ -2317,7 +2445,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/spread-syntax-for-array",
       "quoteHash": "0cb67727caae2f1f857b3e55f72f948d927e0d73dcea45b46214af2bb9f2331c",
-      "checkedAt": "2026-12-03T02:14:02.102Z",
+      "checkedAt": "2026-12-03T02:33:37.937Z",
       "method": "browser",
       "result": "found"
     },
@@ -2325,7 +2453,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/spread-syntax-for-array",
       "quoteHash": "58c7ee8b6233497b71ee694749e3d449fa114b3c8091a9684b79303f2323db73",
-      "checkedAt": "2026-12-03T02:14:02.102Z",
+      "checkedAt": "2026-12-03T02:33:37.938Z",
       "method": "browser",
       "result": "found"
     },
@@ -2341,7 +2469,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/type-annotation-of-array",
       "quoteHash": "3148d36c96794cc7d49d9be10e58ec3793a7024cc9a3283b1698c42c91ed70ad",
-      "checkedAt": "2026-12-03T02:31:55.246Z",
+      "checkedAt": "2026-12-03T02:44:28.219Z",
       "method": "browser",
       "result": "found"
     },
@@ -2613,7 +2741,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
       "url": "https://typescriptbook.jp/reference/values-types-variables/let-and-const",
       "quoteHash": "3230ffb6b4c54f45e634c23b1938bbbe17c51b1467ea43ca26848e2350fa2f1b",
-      "checkedAt": "2026-12-03T02:29:00.790Z",
+      "checkedAt": "2026-12-03T02:44:28.352Z",
       "method": "browser",
       "result": "found"
     },
@@ -2621,7 +2749,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
       "url": "https://typescriptbook.jp/reference/values-types-variables/let-and-const",
       "quoteHash": "60544210fe7c53433076cae8f25b95f8248483821c3499b3f8d2978120e90aff",
-      "checkedAt": "2026-12-03T02:31:55.465Z",
+      "checkedAt": "2026-12-03T02:44:28.352Z",
       "method": "browser",
       "result": "found"
     },
@@ -3117,7 +3245,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "a78350e46216e74f58e671f785994c8ccc908745bb57cabefa82effbf41c0b35",
-      "checkedAt": "2026-12-03T02:14:03.589Z",
+      "checkedAt": "2026-12-03T02:33:39.292Z",
       "method": "browser",
       "result": "found"
     },
@@ -3198,6 +3326,38 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/structural-subtyping",
       "quoteHash": "67315d36e943c32f6c38895c098ca943769e00c161f04bb6611a28fd16961e72",
       "checkedAt": "2026-11-30T23:28:00.268Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-tuple",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
+      "quoteHash": "7029b2263b5d1abcf814744d50621619705db27681387df06e0e1cda2994fcbc",
+      "checkedAt": "2026-12-03T02:44:25.543Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-tuple",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
+      "quoteHash": "7e0a636821fcc006016bf90b694a36b3adab9ae806dc32db57dbcc5be632b887",
+      "checkedAt": "2026-12-03T02:44:25.544Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-tuple",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
+      "quoteHash": "a7e512740967a811f5988c51ff6eb61ba97a1daf8ef6c6ca0292da3d8129dc20",
+      "checkedAt": "2026-12-03T02:44:25.543Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-tuple",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
+      "quoteHash": "c654843132d0124a315c166c270eb69e32394577e831228c4b47abf70bd921de",
+      "checkedAt": "2026-12-03T02:44:25.543Z",
       "method": "browser",
       "result": "found"
     },
@@ -5358,29 +5518,20 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l1-array-elements/t2-array-for-of/video.json",
       "scene": "add-each-count-answer",
-      "contentHash": "9fdda0a4f086ed19eeee3cdef75210d361acaadb3954d4fc7db2693b148fe6ca",
-      "checkedAt": "2026-12-03T02:29:24.014Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "答えは B です。 / B は、total に count を足します。",
-          "reason": "total += count; のように += 演算子で変数に値を足せることは、sources および previousSources の引用に示されていません。"
-        },
-        {
-          "claim": "C は、total に counts.length を足します。",
-          "reason": "total += counts.length; のように += 演算子で変数に値を足せることは、sources および previousSources の引用に示されていません。"
-        }
-      ]
+      "contentHash": "39e828ba03f26c6949245c23a286f45952e1960fd3f635a51cfbbb6ac752f487",
+      "checkedAt": "2026-12-03T02:44:29.822Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l1-array-elements/t2-array-for-of/video.json",
       "scene": "add-each-count-quiz",
-      "contentHash": "730dd5a0983e81feb9315cee4ab9fd84b6df2aeb5b80a409b6af7ebc536273ff",
-      "checkedAt": "2026-12-03T02:20:12.979Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "f7cb88a26ca2f09ef940373f16c53800507c96ac46e9458639cd4dda9d8ce332",
+      "checkedAt": "2026-12-03T02:44:29.819Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l1-array-elements/t2-array-for-of/video.json",
@@ -5421,16 +5572,11 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l1-array-elements/t2-array-for-of/video.json",
       "scene": "running-total",
-      "contentHash": "691f3dd9557141cfdd6a5006c8bd47a799184589c16c1202ee37a8ea26548eb1",
-      "checkedAt": "2026-12-03T02:29:11.418Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "total += count で取り出した値を同じ合計に足せること",
-          "reason": "引用では = による再代入（x = 2）や let の再代入可能性は示されているが、+= 演算子の書き方や動作についての根拠が含まれていない。"
-        }
-      ]
+      "contentHash": "37078c48093284416e0423ca0244492d690b67567739caba3053d13f3cb47761",
+      "checkedAt": "2026-12-03T02:44:29.815Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l1-array-elements/t3-array-index/video.json",
@@ -5786,70 +5932,65 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "append-days",
-      "contentHash": "5e37c8a38bd8c6bf494ba7ae0bafa49a2dcbd63e2e9afe2dd254adffbc436294",
-      "checkedAt": "2026-12-03T02:12:25.831Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "097753e208eaea97db05fe43ed36e4e7e646f53b9d262c84e8f3a95115377a61",
+      "checkedAt": "2026-12-03T02:44:29.837Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "append-week-days-answer",
-      "contentHash": "5241fa71c1d666cce4bcde5b7ebb958f1e671b2ae23a019187b56db03c6f09d6",
-      "checkedAt": "2026-12-03T02:12:40.159Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "2db9bbb689de97ab80375a6dcaf93d448905ddd5f59b70365edde56a0c01616f",
+      "checkedAt": "2026-12-03T02:44:29.844Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "append-week-days-quiz",
-      "contentHash": "76bd5ca8d4ba8c14f8d03903bd29b1ce4eabe71cf56294426eaa6e37824a6cb5",
-      "checkedAt": "2026-12-03T02:31:01.226Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "035423b9705a4d49f95ffd5ba2102871e51577511cbf132255b4957a5e9b7c0a",
+      "checkedAt": "2026-12-03T02:44:29.840Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "empty-days-type-answer",
-      "contentHash": "327700f16f4c4210b4134ca42279e58188be3fcffa56a8b06e8e268e40520f19",
-      "checkedAt": "2026-12-03T02:30:54.702Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "90f0fab94db6bfc474b4bcfbc4df9e868dad3d9e2ee51f71586963b70f829597",
+      "checkedAt": "2026-12-03T02:44:29.832Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "empty-days-type-quiz",
-      "contentHash": "ed47ec56a51e508ac9bd77c24f3cfffcc264128aca4c6d902dfbf6ed0ca7be32",
-      "checkedAt": "2026-12-03T02:12:03.349Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "e9fd14599344e995e15a6bb0613c79646f96f174f234ee7023cdb9e2847fd418",
+      "checkedAt": "2026-12-03T02:44:29.829Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "result-grows",
-      "contentHash": "5af6caa66d8b23fc5d03a383631ece0118982c62889ec90ce488e55ab37afead",
-      "checkedAt": "2026-12-03T02:12:48.986Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "8d0bf9205b8d688cd2aaa08ec4f306a7c9a526391b85283e3af7e948f940c9b2",
+      "checkedAt": "2026-12-03T02:44:29.847Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t2-push/video.json",
       "scene": "start-empty",
-      "contentHash": "87e6ec4be8d1472e63c87775904b57fc195c7eee01eba22684ba653daf9641cb",
-      "checkedAt": "2026-12-03T02:31:55.511Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "[] は空の配列である",
-          "reason": "引用には要素の型の後ろに [] をつけて number[] のように配列の型注釈を書くことのみが記されており、値としての [] が空の配列を表すことについての裏付けがない。"
-        }
-      ]
+      "contentHash": "3b7c6a06e5d881a426e1b1c8d2993155f81d92a354617440f396c197c4f7c3aa",
+      "checkedAt": "2026-12-03T02:44:29.826Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t3-for-each/video.json",
@@ -5935,385 +6076,555 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u04-array-types/l3-array-build/t4-every/video.json",
       "scene": "corrected-count",
-      "contentHash": "3991a7bbf2ec481880ab6071f00ec705b39fe6121b93b2615839f2a43d737333",
-      "checkedAt": "2026-12-03T02:31:20.330Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "全部の要素が条件に合うと、全体は true です。（console.log(busyEveryDay); // true）",
-          "reason": "引用には every が「列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする」としかなく、すべての要素が条件に合うときに true を返すことは明記されていません。"
-        }
-      ]
+      "contentHash": "0a430597bb51a7915ac2c197d5631f7fd31d8e06d8ad078826edc47c83556057",
+      "checkedAt": "2026-12-03T02:44:29.852Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t1-array-spread/video.json",
       "scene": "append",
       "contentHash": "2e2a55894a693cf50598e5f04f8dd44abdfdd871c5e8c64cdc10f46075b51416",
-      "checkedAt": "2026-12-03T02:14:03.631Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:33:46.369Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "エラーの文として「Property 'push' does not exist on type 'readonly string[]'.」が表示されること",
+          "reason": "引用には読み取り専用の配列にはコンパイル時にpushメソッドが無いことになる旨はありますが、具体的な英語のエラーメッセージの内容は記載されていません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t1-array-spread/video.json",
       "scene": "read-lists",
       "contentHash": "e2dc8fd23324f3e492ec540a0f447fba9ed4926a6267d21273939d8d3c5df686",
-      "checkedAt": "2026-12-03T02:14:03.654Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:13.336Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t1-array-spread/video.json",
       "scene": "returned",
       "contentHash": "e43808890dd6709c20e2f56704c94cfe68b47b9059534c590701fa3bbfcc2188",
-      "checkedAt": "2026-12-03T02:14:03.625Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:33:39.352Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t1-array-spread/video.json",
       "scene": "spread-placement-answer",
       "contentHash": "c06db3c5adcc94b676713886f943ea1193427f698da9f6743f0623e8229979d6",
-      "checkedAt": "2026-12-03T02:14:03.643Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:04.682Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t1-array-spread/video.json",
       "scene": "spread-placement-quiz",
       "contentHash": "e73f7e1126687708da8d7bbb30c8bbea95ac27de76598130a267cda72476365c",
-      "checkedAt": "2026-12-03T02:14:03.637Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:33:59.063Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "from-end",
       "contentHash": "744c4b12a6362f74260572d1698ec25a6152f5b660c9395c431f9c6d5c72acb0",
-      "checkedAt": "2026-12-03T02:14:03.682Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:46.037Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "終わりの -1 は、後ろから数えて最後の位置です。",
+          "reason": "引用には「slice 配列の一部を切り出して返す」とあるだけで、slice の引数に負の数（-1）を指定すると後ろから数えるという仕様の根拠がありません。"
+        },
+        {
+          "claim": "最後の川の音は入らず、手前の三冊が残ります。（titles.slice(0, -1) の結果が [\"海の図鑑\", \"星の地図\", \"森の手紙\"] になる）",
+          "reason": "引用には「slice 配列の一部を切り出して返す」とあるだけで、終了位置の要素が含まれないことや、slice(0, -1) で末尾の要素を除いた配列が返ることの根拠がありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "negative-end-answer",
       "contentHash": "234cacf3f320da40ff91405b8992853d2c140e6a03aa1825e90f52fcbf5993d5",
-      "checkedAt": "2026-12-03T02:14:03.694Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:35:57.190Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "A（titles.slice(-2)）は、後ろから二冊目が開始位置なので、後ろの二冊を取ります。",
+          "reason": "引用には「slice 配列の一部を切り出して返す」「非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。」としかなく、slice に負の引数を渡したときに後ろから数えた位置が開始位置になり末尾まで切り出されるという仕様の根拠がない。"
+        },
+        {
+          "claim": "B（titles.slice(0, 3)）は、位置三の手前までなので、先頭から三冊入ります。",
+          "reason": "引用には slice の第1引数・第2引数の意味や、終了位置の手前までが切り出されるという仕様の根拠がない。"
+        },
+        {
+          "claim": "C（titles.slice(0, -2)）は、後ろから二冊目の手前までを取り出します。",
+          "reason": "引用には slice の第2引数に負の数を指定したときに後ろから数えた位置の手前までが切り出されるという仕様の根拠がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "negative-end-quiz",
       "contentHash": "0a56897949fde92dc242c9b6e03042f8ff667a32f7bdca02460d872b6c51a4e1",
-      "checkedAt": "2026-12-03T02:14:03.688Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:56.075Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "後ろから数えた位置で切る（sliceに負の数を渡して後ろから数えた位置を指定する仕様）",
+          "reason": "引用には「slice 配列の一部を切り出して返す」「非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。」としか書かれておらず、sliceの引数に負の数を指定して後ろから数えた位置で切り出せることの裏付けがない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "range-answer",
       "contentHash": "e2891cc8510657037a5053333e8bf19fb127db093b5f53c6f93f820fdcfa2cab",
-      "checkedAt": "2026-12-03T02:14:03.676Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:37.347Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "titles.slice(1, 2) は位置二の手前で止まるので「星の地図」だけになり、titles.slice(1, 3) は位置一と二を取り出すため答えは B である",
+          "reason": "引用には「slice 配列の一部を切り出して返す」としかなく、sliceの開始位置・終了位置の引数の意味や、終了位置の手前で止まる（終了位置を含まない）仕様についての根拠がない。"
+        },
+        {
+          "claim": "titles.slice(1) のように終わりを省くと、末尾（「川の音」）まで入る",
+          "reason": "引用にはsliceの第2引数（終了位置）を省略した場合に配列の末尾まで含まれるという仕様の根拠がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "range-quiz",
       "contentHash": "b1e91502bbb257c2ef6cfd42a7cf934d2dbfdb8e14f7a86bed9635883b4aab06",
-      "checkedAt": "2026-12-03T02:14:03.670Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:31.879Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "shelf",
       "contentHash": "47ffbb041955ae7557120f17c72c08a51d186585ee8262eaa1b72613b2d51195",
-      "checkedAt": "2026-12-03T02:14:03.659Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:18.071Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "最初の海の図鑑は、位置ゼロです。",
+          "reason": "引用には「slice\t配列の一部を切り出して返す」としか書かれておらず、配列の最初の要素の位置が0であることの根拠がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t2-array-slice/video.json",
       "scene": "slice-range",
       "contentHash": "be4a3fda4752c2b31d24b9862c9357041c73db04206c9b830ae99e6e02879dc9",
-      "checkedAt": "2026-12-03T02:14:03.665Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:34:23.638Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "slice の一つ目の引数は取り出す開始位置であり、その位置の要素から取り出す",
+          "reason": "引用には「slice 配列の一部を切り出して返す」としか書かれておらず、一つ目の引数が開始位置であることや開始位置の要素が含まれることの裏付けがない。"
+        },
+        {
+          "claim": "終わりの引数を省くと最後の要素まで含まれる（titles.slice(1) が [\"星の地図\", \"森の手紙\", \"川の音\"] になる）",
+          "reason": "引用には二つ目の引数を省略した場合の挙動についての記述がない。"
+        },
+        {
+          "claim": "終わりの引数に指定した位置の要素は含まれず手前までが取り出される（titles.slice(0, 2) が位置0と1の [\"海の図鑑\", \"星の地図\"] になる）",
+          "reason": "引用には二つ目の引数の意味や、終了位置の要素が含まれないことについての記述がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "filter-index-answer",
       "contentHash": "56118245f38d12338c16b58cfaa113ffe30fac1e4b4e79f63c2f3a534bd19452",
-      "checkedAt": "2026-12-03T02:14:03.719Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:38:29.641Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "位置一が二冊目、位置二が三冊目に対応する（インデックスが0始まりであること）",
+          "reason": "sourcesおよびpreviousSourcesの引用には、配列のインデックスが0から始まることや、位置一が二冊目・位置二が三冊目に対応することの裏付けがありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "filter-index-quiz",
       "contentHash": "408f93e7f2930765660c8374087fdfaf8dced9f2c75fcdd40b96ac9b28ccf07b",
-      "checkedAt": "2026-12-03T02:14:03.710Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:36:29.336Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "label",
       "contentHash": "38eac659a968e65f6205d9832a618a09c92f059b17632e10ff52f8d8d23525b6",
-      "checkedAt": "2026-12-03T02:14:03.724Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:38:41.077Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "Array.prototype.map のコールバック関数が第2引数として位置（インデックス i）を受け取ること（titles.map((title, i) => ...)）",
+          "reason": "map に関する引用（SRC-typescriptbook-values-types-variables-array-array-operations）にはコールバックの引数（要素とインデックス）の記述がなく、2つの引数 (element, index) を受け取るとする引用（SRC-mdn-js-array-from）は Array.from の mapFn に関する説明であり、Array.prototype.map の根拠になっていません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "map-index-answer",
       "contentHash": "50d0e7d6ff81a76cf38008e6dc7020dd069843a3f5f9e7c9db925388db9e5f9f",
-      "checkedAt": "2026-12-03T02:14:03.735Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:39:03.424Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "配列の位置（インデックス）が 0 から始まり、位置 0 が先頭、位置 1 が二冊目を指すこと（「A は、位置ゼロを選ぶので、先頭に印が付きます。」「二冊目だけに印を付ける答え」として「答えは B です。」「B は、位置一だけに予約の印を足します。」）",
+          "reason": "sources および previousSources の引用には、配列のインデックスが 0 始まりであること（0 が先頭、1 が二冊目であること）の記載がない。"
+        },
+        {
+          "claim": "titles.map に渡す関数が第2引数として位置（インデックス）を受け取ること",
+          "reason": "引用されている SRC-mdn-js-array-from は Array.from の mapFn に関する記述であり、配列の map メソッドに渡す関数が第2引数としてインデックスを受け取ることの裏付けになっていない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "map-index-quiz",
       "contentHash": "49b0f0804a6b013995b7cd492671086ebaf288a881bc2c95baa48354214a49c7",
-      "checkedAt": "2026-12-03T02:14:03.729Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:38:55.861Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "remove",
       "contentHash": "b74429c3fa30a132a60ce2b23a30d42a8e7c1528e930873bb307f5b33c23b194",
-      "checkedAt": "2026-12-03T02:14:03.705Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:36:14.974Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "関数の一つ目の引数には、題名が入ります。",
+          "reason": "引用には、filter に渡す関数の一つ目の引数に配列の現在の要素が入ることの記載がありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l1-new-arrays/t3-index-callback/video.json",
       "scene": "shelf",
       "contentHash": "0a186e1241337e2ad0d45afd2738d810dad0907a237d1d20605c11c7c5452de6",
-      "checkedAt": "2026-12-03T02:14:03.700Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:36:07.310Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "一覧での位置は、ゼロから数えて一です。",
+          "reason": "引用には「配列内で処理中の現在の要素のインデックスです。」としかなく、配列の位置（インデックス）が0から数えられることの裏付けがない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "copy-before-sort-answer",
       "contentHash": "8e6ad21059e5c963ecf79fd0a75a6fa4b5984ecf6183173cdd18f1d20594b219",
-      "checkedAt": "2026-12-03T02:14:03.766Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:40:48.925Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "[...titles] で配列のコピーが作られる",
+          "reason": "sources および previousSources の引用には、コピーした配列に対して破壊的操作を行えばもとの配列が変更されないことは書かれているが、スプレッド構文（[...titles]）によって配列をコピーできることについての記述はない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "copy-before-sort-quiz",
       "contentHash": "7e0c08a08ec9aa7fb42032526002a9140712ab0a6efc1f52ad2f8f4a5d83d10a",
-      "checkedAt": "2026-12-03T02:14:03.762Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:40:42.194Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "direct-sort",
       "contentHash": "1b316919c0b31a5f9c564523f2be8b691382af59881b91e1cf540117ce002b2c",
-      "checkedAt": "2026-12-03T02:14:03.745Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:39:52.414Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "sort は呼び出した配列の順番を変え、並べ替えが元の一覧にも現れる",
+          "reason": "引用には「sort 配列の要素をソートする」および「破壊的なメソッドは、配列の内容や配列の要素の順番を変更する操作をともなうメソッドです。」としか書かれておらず、sort が破壊的なメソッドであることや元の配列の順番を変更することの裏付けがない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "return-order",
       "contentHash": "aed18a6bf6438e57a82e65fb6b890b4463b6e3693c0ccecb794ee80a16df0df0",
-      "checkedAt": "2026-12-03T02:14:03.740Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:39:18.600Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "sort-copy",
       "contentHash": "6f52fe665093e12504b9d75eecc4f9d323203414be0965eb62012d8cbd413dda",
-      "checkedAt": "2026-12-03T02:14:03.759Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:40:26.545Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "読み取り専用の配列を `readonly string[]` と書くこと",
+          "reason": "引用には読み取り専用の配列に破壊的操作のメソッドが無いことは書かれているが、`readonly string[]` という型構文についての記載がない。"
+        },
+        {
+          "claim": "`[...titles]` のように角かっこで配列のコピーを作ること",
+          "reason": "引用にはコピーした配列に対して破壊的操作を行えばもとの配列が変更されないことは書かれているが、`[...titles]`（スプレッド構文）で配列をコピーする方法についての記載がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "sort-target-answer",
       "contentHash": "28cd7ad92ac37f60c766e203f08df9cf786fd9a1c924c9a1afec4e3a57dbe196",
-      "checkedAt": "2026-12-03T02:14:03.755Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:40:16.564Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "B は、元の一覧も、題名で並べ替えた順になります。",
+          "reason": "引用には「sort は配列の要素をソートする」ことと「破壊的なメソッドは配列の内容や要素の順番を変更する」ことしか書かれておらず、sort が破壊的なメソッドであり元の配列も変更されるという裏付けがありません。"
+        },
+        {
+          "claim": "答えは B です。（[\"星の地図\", \"森の手紙\", \"海の図鑑\"] になる）",
+          "reason": "引用には「配列の要素をソートする」としかなく、日本語の文字列を sort() したときに「星の地図」「森の手紙」「海の図鑑」の順に並べ替えられるというソート順の根拠がありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t1-copy-then-sort/video.json",
       "scene": "sort-target-quiz",
       "contentHash": "0929993ac7d3bfc5e28d84a2c701fea2d232408c9c781e3e5254b3dcd793730a",
-      "checkedAt": "2026-12-03T02:14:03.751Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:40:09.450Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "biggest-first-answer",
       "contentHash": "0ad13f695c888093e56d350fe9553abaaec353384d481df96e873e96c0707d52",
-      "checkedAt": "2026-12-03T02:14:03.793Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:42:02.651Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "A は、小さい数を前に置く引き算です。",
+          "reason": "引用には「sort 配列の要素をソートする」とあるだけで、sort に (a, b) => a - b を渡すと小さい数が前に並ぶという仕様の記載がありません。"
+        },
+        {
+          "claim": "B は、文字列で比べるので、冊数の多い順にはなりません。",
+          "reason": "引用には引数なしの sort() が要素を文字列として比較するという仕様の記載がありません。"
+        },
+        {
+          "claim": "答えは C です。C は、大きい数を前に置く引き算です。",
+          "reason": "引用には sort に (a, b) => b - a を渡すと大きい数が前に並び、多い順になるという仕様の記載がありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "biggest-first-quiz",
       "contentHash": "419926d020464b4b45ed34f92a4556b20b26c9d8f91a7be33496be3e59120401",
-      "checkedAt": "2026-12-03T02:14:03.790Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:41:56.987Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "compare-counts",
       "contentHash": "2dea5d4c50fd3d23d9b8e71f3bb1e28ce0c859447476aaf1896efaa798d2b058",
-      "checkedAt": "2026-12-03T02:14:03.786Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:41:39.628Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "sort に比較関数（(a, b) => ...）を渡し、二つの数を受け取って並ぶ順を決められる",
+          "reason": "引用には「sort 配列の要素をソートする」とあるだけで、sort に比較関数を渡して並び順を指定できることについての記述がない。"
+        },
+        {
+          "claim": "比較関数の結果が負の数だと a を前に置き、正の数だと b を前に置き、ゼロなら元の順を保つ",
+          "reason": "引用には比較関数の戻り値の符号（負・正・0）と要素の並び順の関係についての記述がない。"
+        },
+        {
+          "claim": "a - b は小さい順（[9, 10, 100]）、b - a は大きい順（[100, 10, 9]）に並ぶ",
+          "reason": "引用には引き算を使った比較関数で昇順や降順に並び替えられることについての記述がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "counts",
       "contentHash": "d42af990286f36d046197d76c6aff6a564dd45f27788b7ade91c35240ae7fe4f",
-      "checkedAt": "2026-12-03T02:14:03.771Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:41:03.270Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "default-order-answer",
       "contentHash": "b7ebca14aef4503bca25f992b55b41adb0f5bc2d28347a94ddd9317e89f75c1e",
-      "checkedAt": "2026-12-03T02:14:03.783Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:41:25.964Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "引数なしの sort() の答えは B（[10, 100, 9]）であり、文字列として比べるため 1 で始まる二つが先になる",
+          "reason": "引用には「sort\t配列の要素をソートする」とコピーした配列への破壊的操作に関する記述しかなく、引数なしの sort() が要素を文字列として比較することや、結果が [10, 100, 9] になることの根拠が示されていない。"
+        },
+        {
+          "claim": "C は並べ替える前の月順のままである",
+          "reason": "コードの配列 [10, 9, 100] が月順であるという根拠は引用にもコードにも示されていない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "default-order-quiz",
       "contentHash": "efa1d56e1f158bb5eed3d78e5639d7c21f7862ce75b01b3cfa507b930fcac953",
-      "checkedAt": "2026-12-03T02:14:03.779Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:41:18.857Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t2-compare-function/video.json",
       "scene": "default-sort",
       "contentHash": "9dd05d4420bfaa8cfa698bde8e7ac226bbf39700c1b4f957b20212b4830a066d",
-      "checkedAt": "2026-12-03T02:14:03.775Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:41:09.616Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "引数を渡さないと、数も文字列にして比べます。",
+          "reason": "引用には「sort 配列の要素をソートする」としかなく、引数を渡さない場合に数値を文字列に変換して比較する仕様の裏付けがありません。"
+        },
+        {
+          "claim": "10 と 100 は、9 よりも先に並びます。どちらも先頭の数字が一だからです。（コードのコメント // [10, 100, 9]）",
+          "reason": "引用には引数なしの sort() による具体的な並べ替え結果や、先頭の文字で比較されることの裏付けがありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "oldest-first",
       "contentHash": "dffe0ceee3b211587b4d87ee88c5a4746c24286a5ecca5b6c9e8d4ccf8279596",
-      "checkedAt": "2026-12-03T02:14:03.797Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:42:13.724Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "reverse-copy",
       "contentHash": "24d473783668602b634ef6efb515e04ddc2666b1ba8bd36d4a2b7f287a9c3447",
-      "checkedAt": "2026-12-03T02:14:03.814Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:42:51.016Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "reverse-effect-answer",
       "contentHash": "cd3c85fffa8dca7f41559f8dffa5d57ec1d78ccb808ed95faa2a1de5633c967c",
-      "checkedAt": "2026-12-03T02:14:03.811Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:42:42.097Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "titles.reverse() によって配列の順番が逆になる",
+          "reason": "引用は「このメソッドは配列の順番も逆にしてしまうので注意が必要です。」とあるのみで、そのメソッド名が reverse であることが示されていない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "reverse-effect-quiz",
       "contentHash": "520529a1e513928aa04f71c7fb8ba056b1e38f177abf756aae9208eb6901986c",
-      "checkedAt": "2026-12-03T02:14:03.805Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:42:35.280Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "titles.reverse();",
+          "reason": "引用には「このメソッドは配列の順番も逆にしてしまうので注意が必要です。」としかなく、対象のメソッド名が reverse であることの裏付けが根拠に含まれていません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "reverse-in-place",
       "contentHash": "cd90f18e9f191dc62a5df701c54f107e98ee5f841c5300ee6c9314f8764d59c6",
-      "checkedAt": "2026-12-03T02:14:03.801Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:42:22.521Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "配列の並びを逆にするメソッド名が reverse であること（reverse は呼び出した配列を逆順にします。 / titles.reverse();）",
+          "reason": "引用には「このメソッドは配列の順番も逆にしてしまうので注意が必要です。」とあるのみで、そのメソッドの名前が reverse であることは記載されていません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "reverse-target-answer",
       "contentHash": "1139ad39eccbc986a6ce77e19f10f0a72077205a9cfa7d0dcc29974006acbb15",
-      "checkedAt": "2026-12-03T02:14:03.821Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:13.223Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t3-reverse/video.json",
       "scene": "reverse-target-quiz",
       "contentHash": "ee5255a2d6f946556ed972abd86b7b98a5e1b21323e57aa2e3f3dd65db649228",
-      "checkedAt": "2026-12-03T02:14:03.818Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:06.083Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "guard-and-swap",
       "contentHash": "11d0b790140e4e05f64875f0a8214697033f67dbf354eb6f9043658cf1959b18",
-      "checkedAt": "2026-12-03T02:14:03.840Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:59.859Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
@@ -6328,10 +6639,19 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "readonly-index",
       "contentHash": "c7d852d47e83fe789f928c83b2a7846d913c8f6781e81cfeb62dc85a291b3134",
-      "checkedAt": "2026-12-03T02:14:03.825Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:18.984Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "// Index signature in type 'readonly string[]' only permits reading.",
+          "reason": "引用には「配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。」とあるだけで、この具体的なエラーメッセージが出ることの裏付けがありません。"
+        },
+        {
+          "claim": "元の一覧の先頭に代入すると、エラーが出ます。",
+          "reason": "引用には読み取り専用の配列型を作れることのみが記されており、要素への代入時にエラーが出るという直接の記載がありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
@@ -6346,37 +6666,55 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "swap-reads-quiz",
       "contentHash": "35dbef4ccf855607d38ffec444652c4990efa280fd64031f32f29c7b522754ef",
-      "checkedAt": "2026-12-03T02:14:03.843Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:44:08.370Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "writable-copy",
       "contentHash": "c78ba289acc565dc94ae5dac37cf416d30aa6b005487e22ac92bdc467bbcb4cb",
-      "checkedAt": "2026-12-03T02:14:03.829Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:28.592Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "スプレッド構文（[...titles]）で読み取り専用配列のコピーを作ると書き換えられる配列になること（タイトル「コピーなら番号を指定して書ける」、台詞「代入するのは、書き換えられるコピーです。」）",
+          "reason": "引用には「スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。」とあるのみで、[...titles] という記法や、readonly 配列をコピーすると書き換え可能になることの裏付けがない。"
+        },
+        {
+          "claim": "copied[0] の角かっこの 0 が先頭の書き込み位置を表し、番号を指定して要素を書き換えられること（台詞「角かっこのゼロは、書き込む位置です。」「先頭だけを変えると、二つとも星の地図です。」）",
+          "reason": "引用には配列の角かっこによる番号指定や、0 が先頭を指すこと、要素への代入によって書き換えられることに関する記述がない。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "write-copy-answer",
       "contentHash": "633c21c9450bc78da29bc8419f0c71cfa47678d5ba047188540e59c441b6a39c",
-      "checkedAt": "2026-12-03T02:14:03.836Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:46.478Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "B は、コピーの位置ゼロなので、先頭に書き込めます。",
+          "reason": "引用にはスプレッド構文で作成したコピーが元の配列と異なる実体を持つことしか書かれておらず、読み取り専用の配列をスプレッド構文でコピーすると書き込み可能になることや、インデックスの0が先頭を指すことの裏付けがありません。"
+        },
+        {
+          "claim": "C は、位置一を指定しているので、二冊目に書きます。",
+          "reason": "引用には配列のインデックスの1が二番目（二冊目）の要素を指すことの裏付けがありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "write-copy-quiz",
       "contentHash": "52eba2d92cc8216816aa9e6a705b27f19e07f874b9e69b38ed09ca2812742744",
-      "checkedAt": "2026-12-03T02:14:03.833Z",
-      "result": "unjudged",
-      "unsupported": [],
-      "reason": "GEMINI_API_KEY がありません"
+      "checkedAt": "2026-12-03T02:43:41.032Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t5-array-from/video.json",
@@ -6473,6 +6811,384 @@
       "scene": "read-book-pair",
       "contentHash": "14c8780283141cd6615cb86177c50a198913aadbb20192d8d323663e9bed0c03",
       "checkedAt": "2026-12-03T02:14:03.894Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "make-record",
+      "contentHash": "6ae3107472ef78f8761a0c02d7f7027329752b36f18f0b324c1142873877236c",
+      "checkedAt": "2026-12-03T02:44:29.589Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "return-record-answer",
+      "contentHash": "709751b510d9871691ae622abfcc0cd454a757ebaec8e6533b0da09d9c6c8826",
+      "checkedAt": "2026-12-03T02:44:29.624Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "return-record-quiz",
+      "contentHash": "4a3e9a1a9407f402277d734c4763505c8dbc2ce59e471b88ff792639a31c681a",
+      "checkedAt": "2026-12-03T02:44:29.618Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "return-type-answer",
+      "contentHash": "1bca0513b377792330fd504531b3af1570331f3417c8bc0909d639f5997c9099",
+      "checkedAt": "2026-12-03T02:44:29.601Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "return-type-quiz",
+      "contentHash": "1c75d4ee9a393a6ec906393b35c8ddbba6396971cce718a92c82b7c36bccc24b",
+      "checkedAt": "2026-12-03T02:44:29.595Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "too-short",
+      "contentHash": "2aaa64b554b719f75589e841a5d598e6ef2b1a541e6b4e0b6c54505e39ab313b",
+      "checkedAt": "2026-12-03T02:44:29.612Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t1-tuple-type/video.json",
+      "scene": "wrong-order",
+      "contentHash": "0813f1a8cb100dd0d0a5b1fbde18bd01069cfc827c056d512a29047ab050f1ad",
+      "checkedAt": "2026-12-03T02:44:29.606Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t2-array-destructuring/video.json",
+      "scene": "read-by-index",
+      "contentHash": "b574a77e70ea1fd13ee5af05c68c51f7c8cee3084a3c9547fb409a58717643a3",
+      "checkedAt": "2026-12-03T02:44:29.630Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t2-array-destructuring/video.json",
+      "scene": "rename-for-notice",
+      "contentHash": "60e5e5a70244a8a8c55ecb241211c12b87e84dfa3304de7ecdedea58875a01e3",
+      "checkedAt": "2026-12-03T02:44:29.660Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t2-array-destructuring/video.json",
+      "scene": "unpack",
+      "contentHash": "08381373de913d6a0d450c0647de99db3452eef05d45573ab39e67bf87a30500",
+      "checkedAt": "2026-12-03T02:44:29.635Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t2-array-destructuring/video.json",
+      "scene": "unpack-loans-answer",
+      "contentHash": "32f0bedb394d9c6762a52b658d5a05c54f0ba059effcd3f21d347b18b90757ce",
+      "checkedAt": "2026-12-03T02:44:29.646Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t2-array-destructuring/video.json",
+      "scene": "unpack-loans-quiz",
+      "contentHash": "7d2655c917689ce74baa7af13ffaa65e0b278e06722c6046e83543c65342622e",
+      "checkedAt": "2026-12-03T02:44:29.640Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "call-print-loans-answer",
+      "contentHash": "0dc4d143c577e9669a2e6ac7defb2c16bbea2eb6765f09563bfda31ea6d8889f",
+      "checkedAt": "2026-12-03T02:44:29.701Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "call-print-loans-quiz",
+      "contentHash": "4acd9e50fca8c5f2ef3b3941448a6e806ec7b76a8f3bd6eedc5909cae32c2a7f",
+      "checkedAt": "2026-12-03T02:44:29.696Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "declare-parameter-answer",
+      "contentHash": "41a397e4a0e2cf7918eb5bf269b786eecb72ce5aa5d04d1bd2a5f8960c500455",
+      "checkedAt": "2026-12-03T02:44:29.685Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "declare-parameter-quiz",
+      "contentHash": "ef95923eb4025be9370a57399d8572a42dcbf7a7fa61d881bf244136addfd216",
+      "checkedAt": "2026-12-03T02:44:29.680Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "in-parameter",
+      "contentHash": "20e8326caf733e8238ffbb572bea1ab76893e707e0b7cc5ce7ecaca5d72cdd2b",
+      "checkedAt": "2026-12-03T02:44:29.673Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "inside-body",
+      "contentHash": "88e3aacaa4134b3f7ba34aaf2c280972446ec5962dcb337ea0bc24aa58dc9544",
+      "checkedAt": "2026-12-03T02:44:29.666Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l1-tuple-basics/t3-parameter-destructuring/video.json",
+      "scene": "pass-tuple",
+      "contentHash": "509fe09400d4e98ddad1bd858bf1ef04cdfab364d3529383d8b2946cec1272b5",
+      "checkedAt": "2026-12-03T02:44:29.691Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "count-parts",
+      "contentHash": "68cec36392ca7d1341cf6238d4122967188bd1a05e2c45a00f253b12adbf147b",
+      "checkedAt": "2026-12-03T02:44:29.726Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "shelf-label",
+      "contentHash": "3002fd221bd0060fb23b322a02e330dab2cd4cb2afe05399e98d5cf9e07bfcb9",
+      "checkedAt": "2026-12-03T02:44:29.707Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "split-at-space",
+      "contentHash": "7805c9f4a4a999bc5c24b7cde78d102459df8a674a9fba00ee79cbeefff5a6a3",
+      "checkedAt": "2026-12-03T02:44:29.712Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "split-shelf-answer",
+      "contentHash": "d52f6adc96fc613fd5c32f1d2877ff929896802e263615223d03f1e9b552ceec",
+      "checkedAt": "2026-12-03T02:44:29.722Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "split-shelf-quiz",
+      "contentHash": "8a1ebea0c216f2ec8281b04d56a35d644b294faf2213a0f62839d8e9ef8b1489",
+      "checkedAt": "2026-12-03T02:44:29.717Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "without-separator-answer",
+      "contentHash": "c3164d9667a5d69fccdb5f6c3b0432fcee9c3eb0a444bee6280002deeff98e5b",
+      "checkedAt": "2026-12-03T02:44:29.736Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t1-split/video.json",
+      "scene": "without-separator-quiz",
+      "contentHash": "a8b1f8ba892d5df0a3cbe957ba473d08099b0c207e47547c3f84944a1118e3f1",
+      "checkedAt": "2026-12-03T02:44:29.732Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "fill-level-answer",
+      "contentHash": "c3a3a7088d107ffff4cd50ca1a495335c59f3979bf2a95972ad15a8553566f51",
+      "checkedAt": "2026-12-03T02:44:29.770Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "fill-level-quiz",
+      "contentHash": "ca70840d2c6672a1bcfd4c486bc8abe8049e73a5bbe400f3ae9e91cb66a08805",
+      "checkedAt": "2026-12-03T02:44:29.766Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "missing-level",
+      "contentHash": "09c84c8b914627e64408cc15899d682074a5b6e29db9037d9b673f9f675504ce",
+      "checkedAt": "2026-12-03T02:44:29.739Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "missing-result-answer",
+      "contentHash": "bcb2b7b1876083c56abbfbc3ee8cd2cf90245f86e3adf7148e69a1098f23ccf7",
+      "checkedAt": "2026-12-03T02:44:29.749Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "missing-result-quiz",
+      "contentHash": "ede30727bf62eb37eff0dcbad0fcaad0b5fca26019c69656ec5faaf4d5c929b6",
+      "checkedAt": "2026-12-03T02:44:29.743Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "return-error",
+      "contentHash": "82f178d3a4f97cbe0a627c7be337405f89f478e484fb99d5f587522bc52a21c9",
+      "checkedAt": "2026-12-03T02:44:29.755Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "try-both-labels",
+      "contentHash": "d2cb7b4b1cb35f83abbce75e3f4a02281b8aad901eb5f3dd01c15a73c58a66ec",
+      "checkedAt": "2026-12-03T02:44:29.774Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t2-destructuring-default/video.json",
+      "scene": "use-default",
+      "contentHash": "323d670ebf7251bde685e75df3e81634b3857838a3869f0c2abb868ac745539a",
+      "checkedAt": "2026-12-03T02:44:29.761Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "annotate-arrow",
+      "contentHash": "16c413181bd90768df7d731334b5478e76582aa7f2f536c46631e15928b585e8",
+      "checkedAt": "2026-12-03T02:44:29.797Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "array-inference",
+      "contentHash": "667a031721d6100addd4c5bc369285aff9d7460175805db1fbca481394ec8072",
+      "checkedAt": "2026-12-03T02:44:29.783Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "arrow-position-answer",
+      "contentHash": "c6241d8e7f20cf8160d666a43f1ddacbe5b7ee239f1fba504a8d90aa0d594159",
+      "checkedAt": "2026-12-03T02:44:29.805Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "arrow-position-quiz",
+      "contentHash": "bf48433582655336d8e4eb6d0e30f2a37cb5f3887dfeef1f0b46be9dfe7f0dc5",
+      "checkedAt": "2026-12-03T02:44:29.801Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "infer-row-answer",
+      "contentHash": "8f5847d897c558ff40f0e9ae24d8caff0255bcda5aa57710a07151a94976a74c",
+      "checkedAt": "2026-12-03T02:44:29.793Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "infer-row-quiz",
+      "contentHash": "634191a5a4c0f736fd09fded88c5cd1d65bed1c551442cc4c04e417f226b6ab7",
+      "checkedAt": "2026-12-03T02:44:29.787Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "print-widths",
+      "contentHash": "d3c8ee921981380e23b64c2de0ef03a37b9a45077a9672d63b3059abc55e47ad",
+      "checkedAt": "2026-12-03T02:44:29.809Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
+      "scene": "spine-labels",
+      "contentHash": "4cd3f5424bad1aef4d671bfb47a4a61b718f3c98358b751c1f278b3dc353ac86",
+      "checkedAt": "2026-12-03T02:44:29.779Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"

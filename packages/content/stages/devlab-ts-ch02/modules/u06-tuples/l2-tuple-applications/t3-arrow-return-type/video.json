@@ -1,0 +1,469 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`(title, i): [number, string] => [i, title]` と書き、`map` の結果をタプルの配列にできる。",
+    "stuck": "map で二つの値を返しても、型を書かないと一組の形が決まらない。",
+    "points": ["アロー関数は、引数のかっこの後ろに戻り値の型を書けます。"],
+    "leaveOut": ["map の型引数", "const アサーション", "配列の位置を返す処理"]
+  },
+  "summary": [
+    "引数のかっこの後ろに戻り値の型を書きます。",
+    "矢印の前で、一組の型を決めます。",
+    "map の結果はタプルの配列です。"
+  ],
+  "scenes": [
+    {
+      "id": "spine-labels",
+      "kind": "code",
+      "role": "example",
+      "title": "背表紙に必要な文字数を調べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        }
+      ],
+      "code": [
+        "const titles = [\"風の地図\", \"森の手紙帳\"];",
+        "const rows = titles.map((title) => [title, title.length]);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "図書室で、背表紙のラベルに必要な文字数を調べます。",
+          "part": {
+            "line": 0,
+            "text": "titles"
+          }
+        },
+        {
+          "say": "題名ごとに、題名と文字数の組を作ります。",
+          "part": {
+            "line": 1,
+            "text": "[title, title.length]"
+          },
+          "type": [1]
+        }
+      ]
+    },
+    {
+      "id": "array-inference",
+      "kind": "code",
+      "role": "explain",
+      "title": "通常の配列の集まりになる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+        }
+      ],
+      "code": [
+        "function labelWidths(titles: string[]): [string, number][] {",
+        "  const rows = titles.map((title) => [title, title.length]);",
+        "  return rows;",
+        "}",
+        "// Type of rows: (string | number)[][]",
+        "// Target requires 2 element(s) but source may have fewer."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "rows の内側は、文字列と数値が入る配列と推論されます。",
+          "speech": "ロウズの内側は、文字列と数値が入る配列と推論されます。",
+          "part": {
+            "line": 4,
+            "text": "(string | number)[][]"
+          },
+          "type": [4]
+        },
+        {
+          "say": "関数の戻り値は、組の形を決めた配列です。",
+          "part": {
+            "line": 0,
+            "text": "[string, number][]"
+          }
+        },
+        {
+          "say": "二つの要素がそろう保証がないので、エラーです。",
+          "part": {
+            "line": 5,
+            "text": "requires 2"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "type": [5]
+        }
+      ]
+    },
+    {
+      "id": "infer-row-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "型を書いていないときの一組",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        }
+      ],
+      "code": [
+        "const titles = [\"風の地図\", \"森の手紙帳\"];",
+        "const rows = titles.map((title) => [title, title.length]);",
+        "// rows[0] に入る一組の型",
+        "type Row = [string, number]; // A",
+        "type Row = (string | number)[]; // B",
+        "type Row = string[]; // C"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "この関数が作る配列の、内側の一組の型はどれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "infer-row-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "型を書いていないときの一組の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        }
+      ],
+      "code": [
+        "const titles = [\"風の地図\", \"森の手紙帳\"];",
+        "const rows = titles.map((title) => [title, title.length]);",
+        "// rows[0] に入る一組の型",
+        "type Row = [string, number]; // A",
+        "type Row = (string | number)[]; // B",
+        "type Row = string[]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、二つの位置に型を決めていますが、今回は指定していません。",
+          "speech": "エーは、二つの位置に型を決めていますが、今回は指定していません。",
+          "part": {
+            "line": 3,
+            "text": "[string, number]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列か数値を要素に持つ配列です。",
+          "speech": "ビーは、文字列か数値を要素に持つ配列です。",
+          "part": {
+            "line": 4,
+            "text": "(string | number)[]"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、文字列だけの配列なので、文字数の数値を入れられません。",
+          "speech": "シーは、文字列だけの配列なので、文字数の数値を入れられません。",
+          "part": {
+            "line": 5,
+            "text": "string[]"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "annotate-arrow",
+      "kind": "code",
+      "role": "syntax",
+      "title": "矢印の前で一組の型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ],
+      "code": [
+        "function labelWidths(titles: string[]): [string, number][] {",
+        "  const rows = titles.map(",
+        "    (title): [string, number] => [title, title.length],",
+        "  );",
+        "  return rows;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "引数のかっこの後ろに戻り値の型を書きます。",
+          "part": {
+            "line": 2,
+            "text": "(title)"
+          }
+        },
+        {
+          "say": "矢印の前で、一組の型を決めます。",
+          "part": {
+            "line": 2,
+            "text": ": [string, number]"
+          }
+        },
+        {
+          "say": "返す式には、型と同じ順に題名と文字数を並べます。",
+          "part": {
+            "line": 2,
+            "text": "[title, title.length]"
+          }
+        },
+        {
+          "say": "map の結果はタプルの配列です。",
+          "speech": "マップの結果はタプルの配列です。",
+          "part": {
+            "line": 0,
+            "text": "[string, number][]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arrow-position-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "一組の戻り値の型を書く位置",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ],
+      "code": [
+        "const titles = [\"風の地図\", \"森の手紙帳\"];",
+        "// map に渡すアロー関数を選ぶ",
+        "titles.map((title: string) => [title, title.length]); // A",
+        "titles.map((title): string[] => [title]); // B",
+        "titles.map((title): [string, number] => [title, title.length]); // C"
+      ],
+      "show": [0, 1],
+      "think": 8,
+      "beats": [
+        {
+          "say": "アロー関数の戻り値をタプルにする行はどれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "arrow-position-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "一組の戻り値の型を書く位置の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ],
+      "code": [
+        "const titles = [\"風の地図\", \"森の手紙帳\"];",
+        "// map に渡すアロー関数を選ぶ",
+        "titles.map((title: string) => [title, title.length]); // A",
+        "titles.map((title): string[] => [title]); // B",
+        "titles.map((title): [string, number] => [title, title.length]); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、型を付けたのは引数だけです。",
+          "speech": "エーは、型を付けたのは引数だけです。",
+          "part": {
+            "line": 2,
+            "text": "title: string"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列の配列を返す型なので、文字数が入りません。",
+          "speech": "ビーは、文字列の配列を返す型なので、文字数が入りません。",
+          "part": {
+            "line": 3,
+            "text": "string[]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、矢印の前に、一組の型を書いています。",
+          "speech": "シーは、矢印の前に、一組の型を書いています。",
+          "part": {
+            "line": 4,
+            "text": ": [string, number]"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "print-widths",
+      "kind": "code",
+      "role": "apply",
+      "title": "題名ごとの組を表示する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ],
+      "code": [
+        "function labelWidths(titles: string[]): [string, number][] {",
+        "  const rows = titles.map(",
+        "    (title): [string, number] => [title, title.length],",
+        "  );",
+        "  return rows;",
+        "}",
+        "console.log(labelWidths([\"風の地図\", \"森の手紙帳\"]));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "\"風の地図\"",
+            "result": "[\"風の地図\", 4]"
+          },
+          {
+            "call": "\"森の手紙帳\"",
+            "result": "[\"森の手紙帳\", 5]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "風の地図は四文字なので、この組になります。",
+          "focus": [6],
+          "type": [6],
+          "row": [0]
+        },
+        {
+          "say": "森の手紙帳は五文字なので、次の組が入ります。",
+          "focus": [1, 2],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

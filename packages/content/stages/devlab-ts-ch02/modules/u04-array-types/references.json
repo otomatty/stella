@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u04-array-types@7",
-  "contentHash": "cba638744feb26baf58e8ab56ac2c5f345947ce248d318870597a0a0aac3640d",
+  "contentHash": "7184fed884b028b101ff630692a2255f625b74d0377613b07ed8d9035fc64613",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -19,7 +19,8 @@
       "contentId": "l1-array-elements/t2-array-for-of/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
-        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array"
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-mdn-js-addition-assignment-20261203"
       ],
       "usedFor": "「配列の要素を順に取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -133,7 +134,8 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-array-operations",
         "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
-        "SRC-typescriptbook-values-types-variables-let-and-const"
+        "SRC-typescriptbook-values-types-variables-let-and-const",
+        "SRC-mdn-js-array-literals-20261203"
       ],
       "usedFor": "「空の配列に要素を足していく」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -155,7 +157,8 @@
       "contentId": "l3-array-build/t4-every/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-array-operations",
-        "SRC-mdn-js-array-filter"
+        "SRC-mdn-js-array-filter",
+        "SRC-mdn-js-array-every-20261203"
       ],
       "usedFor": "「すべての要素が条件に合うかを調べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",

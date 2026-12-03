@@ -226,6 +226,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
           "quote": "every\t列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする"
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "Otherwise, if callbackFn returns a truthy value for all elements, every() returns true."
         }
       ]
     }

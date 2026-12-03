@@ -1,0 +1,486 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const [last = \"\", first = \"\"] = parts;` と書き、要素が無いときに入る値を決められる。",
+    "stuck": "段の番号を取り出せないラベルがあり、二つの文字列を返す型に合わない。",
+    "points": ["分割代入の変数に = で既定値を書くと、要素が無いときにその値が入ります。"],
+    "leaveOut": ["null の扱い", "関数の引数全体の既定値"]
+  },
+  "summary": [
+    "要素がないと、undefined が入ります。",
+    "変数名の後ろに = で既定値を書きます。",
+    "要素があるときは、その値を使います。"
+  ],
+  "scenes": [
+    {
+      "id": "missing-level",
+      "kind": "code",
+      "role": "example",
+      "title": "段がないラベルを分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "このオプション有効状態で、配列T[]から分割代入するとT型もしくはundefined型を示すT | undefined型になります。"
+        }
+      ],
+      "code": ["const parts = \"西棚\".split(\"-\");", "const [shelf, level] = parts;"],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["shelf", "level"]
+      },
+      "beats": [
+        {
+          "say": "図書室のラベルには、棚の名前だけのものもあります。",
+          "part": {
+            "line": 0,
+            "text": "\"西棚\""
+          }
+        },
+        {
+          "say": "二つ目の値を入れる先は level です。",
+          "speech": "二つ目の値を入れる先はレベルです。",
+          "part": {
+            "line": 1,
+            "text": "level"
+          },
+          "type": [1]
+        },
+        {
+          "say": "要素がないと、undefined が入ります。",
+          "speech": "要素がないと、アンディファインドが入ります。",
+          "focus": [1],
+          "set": {
+            "shelf": "\"西棚\"",
+            "level": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-result-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "段の値がなかったとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const parts = \"西棚\".split(\"-\");",
+        "const [shelf, level] = parts;",
+        "const expected = \"\"; // A",
+        "const expected = \"西棚\"; // B",
+        "const expected = undefined; // C"
+      ],
+      "show": [0, 1],
+      "think": 8,
+      "beats": [
+        {
+          "say": "二つ目の変数 level に入る値はどれでしょうか。",
+          "speech": "二つ目の変数レベルに入る値はどれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "missing-result-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "段の値がなかったときの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const parts = \"西棚\".split(\"-\");",
+        "const [shelf, level] = parts;",
+        "const expected = \"\"; // A",
+        "const expected = \"西棚\"; // B",
+        "const expected = undefined; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、空文字列を入れる設定は書いていません。",
+          "speech": "エーは、空文字列を入れる設定は書いていません。",
+          "part": {
+            "line": 2,
+            "text": "\"\""
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、西棚は配列の先頭にあるので、shelf に入ります。",
+          "speech": "ビーは、西棚は配列の先頭にあるので、シェルフに入ります。",
+          "part": {
+            "line": 3,
+            "text": "\"西棚\""
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、二つ目の要素がないので、undefined が入ります。",
+          "speech": "シーは、二つ目の要素がないので、アンディファインドが入ります。",
+          "part": {
+            "line": 4,
+            "text": "undefined"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return-error",
+      "kind": "code",
+      "role": "explain",
+      "title": "二つの文字列が必要なとき",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "このオプション有効状態で、配列T[]から分割代入するとT型もしくはundefined型を示すT | undefined型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        }
+      ],
+      "code": [
+        "function shelfFields(label: string): [string, string] {",
+        "  const parts = label.split(\"-\");",
+        "  const [shelf, level] = parts;",
+        "  return [shelf, level];",
+        "}",
+        "// Type 'string | undefined' is not assignable to type 'string'."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "関数は戻り値に二つの文字列を求めています。",
+          "part": {
+            "line": 0,
+            "text": "[string, string]"
+          }
+        },
+        {
+          "say": "課題の設定では、どちらの変数にも欠ける可能性が残ります。",
+          "part": {
+            "line": 2,
+            "text": "[shelf, level]"
+          }
+        },
+        {
+          "say": "文字列を返す位置に値がない可能性があると、エラーです。",
+          "part": {
+            "line": 5,
+            "text": "string | undefined"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "type": [5]
+        }
+      ]
+    },
+    {
+      "id": "use-default",
+      "kind": "code",
+      "role": "syntax",
+      "title": "段がなければ未記入にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The default value is used when the property is not present, or has value undefined."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        }
+      ],
+      "code": [
+        "const parts = \"西棚\".split(\"-\");",
+        "const [shelf = \"不明\", level = \"未記入\"] = parts;"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["level"]
+      },
+      "beats": [
+        {
+          "say": "空いている段の欄には、未記入と入れます。",
+          "part": {
+            "line": 1,
+            "text": "\"未記入\""
+          },
+          "type": [1]
+        },
+        {
+          "say": "値がないときに使う値を、既定値と呼びます。",
+          "term": {
+            "text": "既定値",
+            "ruby": "きていち",
+            "note": "値がないときに使う値"
+          }
+        },
+        {
+          "say": "変数名の後ろに = で既定値を書きます。",
+          "speech": "変数名の後ろにイコールで既定値を書きます。",
+          "part": {
+            "line": 1,
+            "text": "level = \"未記入\""
+          },
+          "set": {
+            "level": "\"未記入\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "fill-level-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "段の欄に既定値を書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The default value is used when the property is not present, or has value undefined."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        }
+      ],
+      "code": [
+        "const parts = \"西棚\".split(\"-\");",
+        "const [shelf, level] = parts; // A",
+        "const [shelf = \"不明\", level = \"未記入\"] = parts; // B",
+        "const [shelf = \"未記入\", level] = parts; // C"
+      ],
+      "show": [0],
+      "think": 8,
+      "beats": [
+        {
+          "say": "段がないときに level に未記入が入る行はどれでしょうか。",
+          "speech": "段がないときにレベルに未記入が入る行はどれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "fill-level-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "段の欄に既定値を書くの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The default value is used when the property is not present, or has value undefined."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        }
+      ],
+      "code": [
+        "const parts = \"西棚\".split(\"-\");",
+        "const [shelf, level] = parts; // A",
+        "const [shelf = \"不明\", level = \"未記入\"] = parts; // B",
+        "const [shelf = \"未記入\", level] = parts; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、level に既定値がないので、undefined が入ります。",
+          "speech": "エーは、レベルに既定値がないので、アンディファインドが入ります。",
+          "part": {
+            "line": 1,
+            "text": "[shelf, level]"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、level の後ろに未記入を指定しています。",
+          "speech": "ビーは、レベルの後ろに未記入を指定しています。",
+          "part": {
+            "line": 2,
+            "text": "level = \"未記入\""
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、既定値を付けたのは shelf です。",
+          "speech": "シーは、既定値を付けたのはシェルフです。",
+          "part": {
+            "line": 3,
+            "text": "shelf = \"未記入\""
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-both-labels",
+      "kind": "code",
+      "role": "apply",
+      "title": "段がある場合とない場合",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-destructuring-20261203",
+          "quote": "The default value is used when the property is not present, or has value undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        }
+      ],
+      "code": [
+        "function shelfFields(label: string): [string, string] {",
+        "  const parts = label.split(\"-\");",
+        "  const [shelf = \"不明\", level = \"未記入\"] = parts;",
+        "  return [shelf, level];",
+        "}",
+        "console.log(shelfFields(\"西棚-9\"));",
+        "console.log(shelfFields(\"西棚\"));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfFields(\"西棚-9\")",
+            "result": "[\"西棚\", \"9\"]"
+          },
+          {
+            "call": "shelfFields(\"西棚\")",
+            "result": "[\"西棚\", \"未記入\"]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "これで、関数は二つの文字列を返せます。",
+          "part": {
+            "line": 3,
+            "text": "[shelf, level]"
+          }
+        },
+        {
+          "say": "要素があるときは、その値を使います。",
+          "focus": [5],
+          "type": [5],
+          "row": [0]
+        },
+        {
+          "say": "段がないときだけ、二つ目に未記入が入ります。",
+          "focus": [6],
+          "type": [6],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const [title, count] = pair;` で、並び順のとおりに変数へ取り出せる。",
+    "stuck": "配列の番号だけでは、題名と貸出回数のどちらを使っているか分かりにくい。",
+    "points": ["角かっこの中に変数を並べると、配列の要素を並び順のとおりに取り出せます。"],
+    "leaveOut": ["要素の読み飛ばし", "残りの要素の取り出し"]
+  },
+  "summary": [
+    "角かっこに変数を並べます。",
+    "位置に合わせて値が入ります。",
+    "変数名を変えても、値の順番は同じです。"
+  ],
+  "scenes": [
+    {
+      "id": "read-by-index",
+      "kind": "code",
+      "role": "example",
+      "title": "番号で取り出す貸出記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "const [num, str, bool]: [number, string, boolean] = tuple();"
+        }
+      ],
+      "code": [
+        "const pair: [string, number] = [\"風の地図\", 17];",
+        "console.log(pair[0]); // \"風の地図\"",
+        "console.log(pair[1]); // 17"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "貸出記録を、題名と回数の組にしています。",
+          "part": {
+            "line": 0,
+            "text": "[string, number]"
+          }
+        },
+        {
+          "say": "pair のゼロ番は、風の地図です。",
+          "speech": "ペアのゼロ番は、風の地図です。",
+          "part": {
+            "line": 1,
+            "text": "pair[0]"
+          },
+          "type": [1]
+        },
+        {
+          "say": "pair の一番は、貸し出した回数です。",
+          "speech": "ペアの一番は、貸し出した回数です。",
+          "part": {
+            "line": 2,
+            "text": "pair[1]"
+          },
+          "type": [2]
+        }
+      ]
+    },
+    {
+      "id": "unpack",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名と貸出回数に名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "const [num, str, bool]: [number, string, boolean] = tuple();"
+        }
+      ],
+      "code": [
+        "const pair: [string, number] = [\"風の地図\", 17];",
+        "const [title, count] = pair;"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["title", "count"]
+      },
+      "beats": [
+        {
+          "say": "角かっこに変数を並べます。",
+          "part": {
+            "line": 1,
+            "text": "[title, count]"
+          },
+          "type": [1]
+        },
+        {
+          "say": "一つ目の値が、title に入ります。",
+          "speech": "一つ目の値が、タイトルに入ります。",
+          "part": {
+            "line": 1,
+            "text": "title"
+          },
+          "set": {
+            "title": "\"風の地図\""
+          }
+        },
+        {
+          "say": "二つ目の値が、count に入ります。",
+          "speech": "二つ目の値が、カウントに入ります。",
+          "part": {
+            "line": 1,
+            "text": "count"
+          },
+          "set": {
+            "count": "17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unpack-loans-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "題名と貸出回数を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "const [num, str, bool]: [number, string, boolean] = tuple();"
+        }
+      ],
+      "code": [
+        "const pair: [string, number] = [\"風の地図\", 17];",
+        "const [count, title] = pair; // A",
+        "const title = pair; // B",
+        "const [title, count] = pair; // C"
+      ],
+      "show": [0],
+      "think": 8,
+      "beats": [
+        {
+          "say": "題名を title に、貸出回数を count に入れる行はどれでしょうか。",
+          "speech": "題名をタイトルに、貸出回数をカウントに入れる行はどれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "unpack-loans-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "題名と貸出回数を取り出すの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "const [num, str, bool]: [number, string, boolean] = tuple();"
+        }
+      ],
+      "code": [
+        "const pair: [string, number] = [\"風の地図\", 17];",
+        "const [count, title] = pair; // A",
+        "const title = pair; // B",
+        "const [title, count] = pair; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、先頭の題名が count に入ります。",
+          "speech": "エーは、先頭の題名がカウントに入ります。",
+          "part": {
+            "line": 1,
+            "text": "count"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、title に配列が丸ごと入ります。",
+          "speech": "ビーは、タイトルに配列が丸ごと入ります。",
+          "part": {
+            "line": 2,
+            "text": "= pair"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、位置に合わせて値が入ります。",
+          "speech": "シーは、位置に合わせて値が入ります。",
+          "part": {
+            "line": 3,
+            "text": "[title, count]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rename-for-notice",
+      "kind": "code",
+      "role": "apply",
+      "title": "名前を変えて案内文に使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "const [num, str, bool]: [number, string, boolean] = tuple();"
+        }
+      ],
+      "code": [
+        "const pair: [string, number] = [\"風の地図\", 17];",
+        "const [bookTitle, total] = pair;",
+        "console.log(`「${bookTitle}」は${total}回貸し出されました`);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "変数名を変えても、値の順番は同じです。",
+          "part": {
+            "line": 1,
+            "text": "[bookTitle, total]"
+          },
+          "type": [1]
+        },
+        {
+          "say": "名前があるので、案内文で値の意味が分かります。",
+          "focus": [2],
+          "type": [2]
+        }
+      ]
+    }
+  ]
+}
