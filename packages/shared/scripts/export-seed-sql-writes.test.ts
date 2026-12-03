@@ -42,17 +42,14 @@ import { videoKeys, videoManifestKey } from "../../content/src/material-video.js
 
 type Manifest = ReturnType<typeof buildContentManifest>;
 
-const fixture = vi.hoisted(() => ({ mutate: null as ((manifest: Manifest) => void) | null }));
+const fixture = vi.hoisted(() => ({ manifest: undefined as Manifest | undefined }));
 
 vi.mock("@stella/content", async (importOriginal) => {
   const real = await importOriginal<typeof import("@stella/content")>();
   return {
     ...real,
-    buildContentManifest: (...args: Parameters<typeof real.buildContentManifest>) => {
-      const manifest = real.buildContentManifest(...args);
-      fixture.mutate?.(manifest);
-      return manifest;
-    },
+    buildContentManifest: (...args: Parameters<typeof real.buildContentManifest>) =>
+      args.length === 0 && fixture.manifest ? fixture.manifest : real.buildContentManifest(...args),
   };
 });
 
@@ -74,13 +71,40 @@ afterAll(() => {
   rmSync(manifestDir, { recursive: true, force: true });
 });
 
+let baseManifest: Promise<Manifest> | undefined;
+const sqlCache = new Map<string, string>();
+const statementsCache = new Map<string, readonly string[]>();
+
+function splitSql(sql: string): readonly string[] {
+  const cached = statementsCache.get(sql);
+  if (cached) return cached;
+  const statements = splitSqlStatements(sql);
+  statementsCache.set(sql, statements);
+  return statements;
+}
+
 /** seed の SQL を同じプロセスで組み立てる。`mutate` で教材 (manifest) を書き換えられる。 */
 async function exportSql(
   mutate?: (manifest: Manifest) => void,
   videoPath?: string,
   contentOnly = false,
 ): Promise<string> {
-  fixture.mutate = mutate ?? null;
+  baseManifest ??= vi
+    .importActual<typeof import("@stella/content")>("@stella/content")
+    .then((real) => real.buildContentManifest());
+  const manifest = structuredClone(await baseManifest);
+  // 教材を変えずに値を読み取る mutate も、キャッシュの照合前に毎回呼ぶ。
+  mutate?.(manifest);
+  const hash = createHash("sha256")
+    .update(JSON.stringify(manifest))
+    .update(contentOnly ? "1" : "0")
+    .update(videoPath ? "1" : "0");
+  if (videoPath) hash.update(readFileSync(videoPath));
+  const key = hash.digest("hex");
+  const cached = sqlCache.get(key);
+  if (cached !== undefined) return cached;
+
+  fixture.manifest = manifest;
   vi.stubEnv("DIALECT", "sqlite");
   vi.stubEnv("CONTENT_ONLY", contentOnly ? "1" : "0");
   if (videoPath) vi.stubEnv("VIDEO_MANIFEST", videoPath);
@@ -95,9 +119,11 @@ async function exportSql(
   } finally {
     spy.mockRestore();
     vi.unstubAllEnvs();
-    fixture.mutate = null;
+    fixture.manifest = undefined;
   }
-  return logs.join("\n");
+  const sql = logs.join("\n");
+  sqlCache.set(key, sql);
+  return sql;
 }
 
 function migratedDb(): DatabaseSync {
@@ -124,14 +150,16 @@ function describeStatement(statement: string): string {
 }
 
 /** seed-d1 と同じ分割で 1 文ずつ流し、行を書いた文と行数を返す。 */
-function apply(db: DatabaseSync, sql: string): Record<string, number> {
-  const totalChanges = () =>
-    Number((db.prepare("select total_changes() as n").get() as { n: number }).n);
+function apply(db: DatabaseSync, sql: string | readonly string[]): Record<string, number> {
+  const changes = db.prepare("select total_changes() as n");
+  const totalChanges = () => Number((changes.get() as { n: number }).n);
   const writes: Record<string, number> = {};
-  for (const statement of splitSqlStatements(sql)) {
-    const before = totalChanges();
+  let before = totalChanges();
+  for (const statement of typeof sql === "string" ? splitSql(sql) : sql) {
     db.exec(statement);
-    const rows = totalChanges() - before;
+    const after = totalChanges();
+    const rows = after - before;
+    before = after;
     if (rows > 0) {
       const key = describeStatement(statement);
       writes[key] = (writes[key] ?? 0) + rows;
@@ -345,28 +373,45 @@ describe("seed の書き込み行数", () => {
     SEED_TIMEOUT,
   );
 
+  const videoLessonId = stableUuid(`lesson:ses:${COURSE}:${LESSON}`);
+  const successfulVideoPath = `lesson-video/ses/${COURSE}/${LESSON}/new.mp4`;
+  const withVideoLesson =
+    (hasNarration: boolean, type: "slides" | "text" = "slides") =>
+    (manifest: Manifest) => {
+      const lesson = manifest.stages
+        .find((s) => s.id === COURSE)
+        ?.sections?.flatMap((s) => s.lessons)
+        .find((l) => l.id === LESSON);
+      if (!lesson) throw new Error("lesson missing");
+      lesson.hasNarration = hasNarration;
+      lesson.type = type;
+    };
+  const readVideoLesson = (db: DatabaseSync) =>
+    db
+      .prepare("select video_path, video_issue, video_scenes from lessons where id = ?")
+      .get(videoLessonId);
+  function writeSuccessfulVideoManifest(): string {
+    const file = join(manifestDir, "video-success-manifest.json");
+    writeFileSync(
+      file,
+      JSON.stringify({
+        [videoManifestKey(COURSE, LESSON)]: {
+          video: successfulVideoPath,
+          captions: "c.vtt",
+          poster: "p.jpg",
+          durationSec: 30,
+        },
+      }),
+    );
+    return file;
+  }
+
   it(
     "動画の成功で理由を消し、失敗は動画を残して理由だけ書き、未実行と別ステージは保持する",
     async () => {
       const db = migratedDb();
       const file = join(manifestDir, "video-issue-manifest.json");
-      const id = stableUuid(`lesson:ses:${COURSE}:${LESSON}`);
-      const path = `lesson-video/ses/${COURSE}/${LESSON}/new.mp4`;
-      const mutate =
-        (hasNarration: boolean, type: "slides" | "text" = "slides") =>
-        (manifest: Manifest) => {
-          const lesson = manifest.stages
-            .find((s) => s.id === COURSE)
-            ?.sections?.flatMap((s) => s.lessons)
-            .find((l) => l.id === LESSON);
-          if (!lesson) throw new Error("lesson missing");
-          lesson.hasNarration = hasNarration;
-          lesson.type = type;
-        };
-      const current = () =>
-        db
-          .prepare("select video_path, video_issue, video_scenes from lessons where id = ?")
-          .get(id);
+      const current = () => readVideoLesson(db);
       const failedWithPreviousVideo = {
         video_path: "old.mp4",
         video_issue: "読み上げの失敗 '理由'",
@@ -382,7 +427,7 @@ describe("seed の書き込み行数", () => {
             },
           }),
         );
-        const failed = await exportSql(mutate(true), file);
+        const failed = await exportSql(withVideoLesson(true), file);
         apply(db, failed);
         expect(current()).toEqual({
           video_path: null,
@@ -392,11 +437,11 @@ describe("seed の書き込み行数", () => {
         expect(apply(db, failed)).toEqual({});
         db.prepare(
           "update lessons set video_path = 'old.mp4', video_issue = '前の理由', video_scenes = ? where id = ?",
-        ).run(JSON.stringify(VIDEO_SCENES), id);
+        ).run(JSON.stringify(VIDEO_SCENES), videoLessonId);
         expect(total(apply(db, failed))).toBe(1);
         expect(current()).toEqual(failedWithPreviousVideo);
         expect(apply(db, failed)).toEqual({});
-        expect(apply(db, await exportSql(mutate(true)))).toEqual({});
+        expect(apply(db, await exportSql(withVideoLesson(true)))).toEqual({});
         for (const entry of [
           undefined,
           { stageSlug: "another-stage", error: "別の理由" },
@@ -406,29 +451,41 @@ describe("seed の書き込み行数", () => {
             file,
             JSON.stringify(entry ? { [videoManifestKey(COURSE, LESSON)]: entry } : {}),
           );
-          expect(apply(db, await exportSql(mutate(true), file))).toEqual({});
+          expect(apply(db, await exportSql(withVideoLesson(true), file))).toEqual({});
           expect(current()).toEqual(failedWithPreviousVideo);
         }
-        writeFileSync(
-          file,
-          JSON.stringify({
-            [videoManifestKey(COURSE, LESSON)]: {
-              video: path,
-              captions: "c.vtt",
-              poster: "p.jpg",
-              durationSec: 30,
-            },
-          }),
-        );
-        const succeeded = await exportSql(mutate(true), file);
+        const succeeded = await exportSql(withVideoLesson(true), writeSuccessfulVideoManifest());
         expect(total(apply(db, succeeded))).toBe(1);
-        expect(current()).toEqual({ video_path: path, video_issue: null, video_scenes: null });
+        expect(current()).toEqual({
+          video_path: successfulVideoPath,
+          video_issue: null,
+          video_scenes: null,
+        });
         expect(apply(db, succeeded)).toEqual({});
-        for (const change of [mutate(false), mutate(true, "text")]) {
-          db.prepare("update lessons set video_issue = '古い理由' where id = ?").run(id);
+      } finally {
+        db.close();
+      }
+    },
+    SEED_TIMEOUT,
+  );
+
+  it(
+    "台本を削除するか本文に変更すると、動画と失敗理由を消す",
+    async () => {
+      const db = migratedDb();
+      try {
+        const file = writeSuccessfulVideoManifest();
+        const succeeded = await exportSql(withVideoLesson(true), file);
+        apply(db, succeeded);
+        for (const change of [withVideoLesson(false), withVideoLesson(true, "text")]) {
+          db.prepare("update lessons set video_issue = '古い理由' where id = ?").run(videoLessonId);
           const cleared = await exportSql(change, file);
           expect(total(apply(db, cleared))).toBe(1);
-          expect(current()).toEqual({ video_path: null, video_issue: null, video_scenes: null });
+          expect(readVideoLesson(db)).toEqual({
+            video_path: null,
+            video_issue: null,
+            video_scenes: null,
+          });
           expect(apply(db, cleared)).toEqual({});
         }
       } finally {
@@ -500,7 +557,7 @@ describe("seed の書き込み行数", () => {
         if (!lesson) throw new Error("変える教材が見つかりません");
         lesson.markdown = "";
       });
-      const revision = splitSqlStatements(empty).find(
+      const revision = splitSql(empty).find(
         (statement) =>
           statement.startsWith("insert into lesson_revisions ") &&
           statement.includes(`select '${id}',`),
@@ -590,13 +647,13 @@ describe("seed の書き込み行数", () => {
   );
 
   it("どの文も D1 の 1 文の上限に収まる (Node の課題は lockfile を配るので配布一式が大きい)", () => {
-    const statements = splitSqlStatements(sql);
-    expect(() => chunkStatements(statements, MAX_CHUNK_BYTES)).not.toThrow();
+    const statements = splitSql(sql);
+    expect(() => chunkStatements([...statements], MAX_CHUNK_BYTES)).not.toThrow();
   });
 
   it("小さい単元は従来の upsert 1 文で書く", () => {
     const id = stableUuid(`section:ses:${COURSE}:u00-start`);
-    const statements = splitSqlStatements(sql).filter(
+    const statements = splitSql(sql).filter(
       (statement) =>
         /^(insert into|update) content_units /.test(statement) && statement.includes(id),
     );
@@ -647,14 +704,14 @@ describe("seed の書き込み行数", () => {
     () => {
       const db = migratedDb();
       try {
-        const statements = splitSqlStatements(sql);
+        const statements = splitSql(sql);
         const first = statements.findIndex(
           (statement) =>
             statement.startsWith('update content_units set "references" = "references" ||') &&
             statement.includes(`section_id = '${referencesSection}'`),
         );
         expect(first).toBeGreaterThanOrEqual(0);
-        apply(db, statements.slice(0, first + 1).join("\n"));
+        apply(db, statements.slice(0, first + 1));
         const partial = String(readUnitReferences(db));
         expect(partial.length).toBeGreaterThan(0);
         expect(partial.length).toBeLessThan(references.length);
@@ -688,13 +745,11 @@ describe("seed の書き込み行数", () => {
       const db = migratedDb();
       try {
         // 版の記録の先頭の断片を書いたところで止まった seed (続きの断片と差し替えが流れていない)。
-        const stopped = splitSqlStatements(largeSql)
-          .filter(
-            (s) =>
-              !s.startsWith("update task_revisions set bundle = bundle ||") &&
-              !s.startsWith("update tasks set title"),
-          )
-          .join("\n");
+        const stopped = splitSql(largeSql).filter(
+          (s) =>
+            !s.startsWith("update task_revisions set bundle = bundle ||") &&
+            !s.startsWith("update tasks set title"),
+        );
         apply(db, stopped);
         // 配布一式がそろうまで、新しい課題は受講者に出さない (開くと JSON が読めないため)。
         expect(db.prepare("select active, bundle from tasks where id = ?").get(id)).toEqual({
@@ -735,9 +790,7 @@ describe("seed の書き込み行数", () => {
         // 新しい版の記録を書いたところで止まった seed (差し替えの文が流れていない)。
         apply(
           db,
-          splitSqlStatements(revised)
-            .filter((s) => !s.startsWith("update tasks set title"))
-            .join("\n"),
+          splitSql(revised).filter((s) => !s.startsWith("update tasks set title")),
         );
         expect(rowOf(db)).toEqual(before);
         apply(db, revised);
@@ -968,7 +1021,7 @@ describe("大きな非公開素材の seed", () => {
       const db = migratedDb();
       try {
         apply(db, sql);
-        const statements = splitSqlStatements(sql);
+        const statements = splitSql(sql);
         const firstAppend = statements.find(
           (statement) =>
             statement.startsWith("update task_private_versions set files = files ||") &&
@@ -990,7 +1043,7 @@ describe("大きな非公開素材の seed", () => {
 
         let currentWrites = 0;
         for (const statement of statements) {
-          const writes = apply(db, statement);
+          const writes = apply(db, [statement]);
           if (
             !statement.includes(taskId) ||
             !/^(?:insert into|update) task_private(?:_versions)?\b/.test(statement)
