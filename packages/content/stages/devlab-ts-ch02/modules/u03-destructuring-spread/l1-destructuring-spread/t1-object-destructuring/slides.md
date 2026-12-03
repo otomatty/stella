@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 3-1-1
 title: プロパティを変数に取り出す
 takeaway: "分割代入は、プロパティと同じ名前の変数に値を取り出します。"

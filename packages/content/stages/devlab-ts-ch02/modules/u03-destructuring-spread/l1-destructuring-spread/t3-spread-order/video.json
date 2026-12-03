@@ -1,0 +1,195 @@
+{
+  "schema": 2,
+  "summary": [
+    "同じ名前のプロパティは、後ろに書いた値が残ります。",
+    "訂正にない項目は、元の値が残ります。"
+  ],
+  "brief": {
+    "goal": "2 つのオブジェクトをスプレッドで重ねたとき、同じ名前のプロパティは後ろの値になることを説明できる。",
+    "stuck": "本と訂正内容に同じプロパティがあるとき、どちらの値が残るか分からない。",
+    "points": ["同じ名前のプロパティは、後ろに書いた値が残ります。"],
+    "leaveOut": ["入れ子のコピー", "オプションプロパティの既定値", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "both-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "元の本と訂正の内容を見る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const merged = { ...obj1, ...obj2 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const fix = { pages: 320, shelf: \"B-1\" };"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "元の記録では、図鑑は 240 ページです。",
+          "speech": "元の記録では、図鑑は二百四十ページです。",
+          "part": {
+            "line": 1,
+            "text": "pages: 240"
+          }
+        },
+        {
+          "say": "ページ数と棚の記号を直す連絡が届きました。",
+          "type": [2],
+          "focus": [2]
+        },
+        {
+          "say": "二つを重ねると、どちらのページ数が残るでしょうか。",
+          "focus": [1, 2],
+          "pause": 2
+        }
+      ]
+    },
+    {
+      "id": "fix-last",
+      "kind": "code",
+      "role": "explain",
+      "title": "本のあとに訂正を重ねる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const merged = { ...obj1, ...obj2 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const fix = { pages: 320, shelf: \"B-1\" };",
+        "",
+        "const revised = { ...book, ...fix };"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["title", "pages", "shelf"]
+      },
+      "beats": [
+        {
+          "say": "まず、book のプロパティを写します。",
+          "speech": "まず、ブックのプロパティを写します。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "...book"
+          },
+          "set": {
+            "title": "\"海の図鑑\"",
+            "pages": "240",
+            "shelf": "\"A-3\""
+          }
+        },
+        {
+          "say": "次に fix から写すと、ページ数と棚の記号が変わります。",
+          "speech": "次にフィックスから写すと、ページ数と棚の記号が変わります。",
+          "part": {
+            "line": 4,
+            "text": "...fix"
+          },
+          "set": {
+            "pages": "320",
+            "shelf": "\"B-1\""
+          }
+        },
+        {
+          "say": "訂正にない項目は、元の値が残ります。",
+          "part": {
+            "line": 1,
+            "text": "title: \"海の図鑑\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "original-last",
+      "kind": "code",
+      "role": "apply",
+      "title": "順番だけを逆にして確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const merged = { ...obj1, ...obj2 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const fix = { pages: 320, shelf: \"B-1\" };",
+        "",
+        "const revised = { ...book, ...fix };",
+        "const reversed = { ...fix, ...book };",
+        "",
+        "console.log(reversed.pages);",
+        "console.log(reversed.shelf);"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "reversed.pages",
+            "result": "240"
+          },
+          {
+            "call": "reversed.shelf",
+            "result": "\"A-3\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "同じ本と訂正を、順番だけ逆にして重ねます。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "...fix, ...book"
+          }
+        },
+        {
+          "say": "後ろの book から、元のページ数が入ります。",
+          "speech": "後ろのブックから、元のページ数が入ります。",
+          "type": [7],
+          "row": [0],
+          "part": {
+            "line": 7,
+            "text": "reversed.pages"
+          }
+        },
+        {
+          "say": "棚の記号も、後ろの book の値です。",
+          "speech": "棚の記号も、後ろのブックの値です。",
+          "type": [8],
+          "row": [1],
+          "part": {
+            "line": 8,
+            "text": "reversed.shelf"
+          }
+        },
+        {
+          "say": "同じ名前のプロパティは、後ろに書いた値が残ります。",
+          "focus": [4, 5]
+        }
+      ]
+    }
+  ]
+}

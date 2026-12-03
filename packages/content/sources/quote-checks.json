@@ -1442,6 +1442,38 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "6b9dea2cd99419fa2141d1c543c53eb97f0ed864cae02d495c0d6339ff8d0624",
+      "checkedAt": "2026-12-03T00:55:29.262Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "c66b7064b25bd3a8df927aae7b83fce2aa154536fa6f38ad505e3682d84c999e",
+      "checkedAt": "2026-12-03T00:55:29.262Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "e5bbb723993f91c711cca9440d6b2e9e8304d754be51f0ea5a295916e3e8e0da",
+      "checkedAt": "2026-12-03T00:55:29.262Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+      "url": "https://typescriptbook.jp/reference/functions/destructuring-assignment-parameters",
+      "quoteHash": "e8c7fabbc87046e46b52257496594beb1d4c8af16e06b8f8996f37512e5bb03f",
+      "checkedAt": "2026-12-03T00:55:29.262Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "14cf0c045fce38afef203e94a63de7708544326a13af2bd394ac6a1e8e0c021e",
@@ -2298,6 +2330,54 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/destructuring-assignment-from-objects",
+      "quoteHash": "2a52833519c936ea3b14e15bce8f26d28f895e7e3bc5275e08236841182576b4",
+      "checkedAt": "2026-12-03T00:55:28.836Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/destructuring-assignment-from-objects",
+      "quoteHash": "774ca4b5ff9ac1d5276d9c95400142635a996fade653fe36a4b79fb6af00b6a9",
+      "checkedAt": "2026-12-03T00:55:28.835Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/destructuring-assignment-from-objects",
+      "quoteHash": "b79b57c807aa4cc9c233471b53029f0a0211449ae8916b0e50a0f316eeca2354",
+      "checkedAt": "2026-12-03T00:55:28.835Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/destructuring-assignment-from-objects",
+      "quoteHash": "c4c51d9ddadda3a3232ea9db231c43bc289137dfa3cd44af00eafd45cc3a590b",
+      "checkedAt": "2026-12-03T00:55:28.836Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/destructuring-assignment-from-objects",
+      "quoteHash": "c6c1005a4a8ebb0bdcf2b50da331631cffdacd76fcb06ad1e6fc3a48ee51eb99",
+      "checkedAt": "2026-12-03T00:55:28.835Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/destructuring-assignment-from-objects",
+      "quoteHash": "e7c9168e12ae91156483944885eb5a477b1a9e4fff882c29cf30335b6ab59348",
+      "checkedAt": "2026-12-03T00:55:28.836Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/excess-property-checking",
       "quoteHash": "6fecfbb10bac47c0b2eecbe917c4a80f87a15da788a8a032b51d9300eac21a38",
@@ -2525,7 +2605,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "01cb341affd2186fe6e38cd4dbe4b91bc3dc531fa9afc99dca955fd64d755f07",
-      "checkedAt": "2026-11-30T23:28:00.248Z",
+      "checkedAt": "2026-12-03T00:55:29.204Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
+      "quoteHash": "0e26edcad627bf6c726e4473e435221641e997ccd1beccd07572cb7cd5299a45",
+      "checkedAt": "2026-12-03T00:55:29.205Z",
       "method": "browser",
       "result": "found"
     },
@@ -2556,8 +2644,16 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
+      "quoteHash": "6eb15cadfc3a011379cca8f9fc8bdf5ac5f5a3093f1310d36fb7a2998c13d726",
+      "checkedAt": "2026-12-03T00:55:29.205Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "8f8a24300dc6079ebc281016fa17d26428893c7dfcb8e36a800273dd0a941e1e",
-      "checkedAt": "2026-11-30T19:45:12.480Z",
+      "checkedAt": "2026-12-03T00:55:29.205Z",
       "method": "browser",
       "result": "found"
     },
@@ -2565,7 +2661,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "9ad829c56542e6d7448d6cb8d1ea1b2243b030580ebb16fbe6e90be0b6795bf4",
-      "checkedAt": "2026-11-30T23:28:00.248Z",
+      "checkedAt": "2026-12-03T00:55:29.205Z",
       "method": "browser",
       "result": "found"
     },
@@ -2621,7 +2717,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "7436ec2fa7bba7e803adb79759428b526da335c1f6b0ddbddd51ed2c08359af7",
-      "checkedAt": "2026-11-30T23:27:30.928Z",
+      "checkedAt": "2026-12-03T00:55:28.940Z",
       "method": "browser",
       "result": "found"
     },
@@ -4165,6 +4261,141 @@
       "scene": "keep-both",
       "contentHash": "2e083317e59185e5d487b3ac0a9df92f0fc6ea9ac3d90723c2ddba67fc9605e2",
       "checkedAt": "2026-12-03T00:35:51.290Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t1-object-destructuring/video.json",
+      "scene": "dot-access",
+      "contentHash": "ed49b8acac0451c713f59d9815a351c99865843eea99e1c0939a7c1f46903794",
+      "checkedAt": "2026-12-03T00:55:29.308Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t1-object-destructuring/video.json",
+      "scene": "missing-property",
+      "contentHash": "69b877b4e629dce7c7638f349909ff776376db57d96d377df1c47b7daf941612",
+      "checkedAt": "2026-12-03T00:55:29.317Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t1-object-destructuring/video.json",
+      "scene": "pick-properties",
+      "contentHash": "2b11027ebf3e39a8aba0484ed212a0e06359cbad66027d982ab1f1c630ce2df8",
+      "checkedAt": "2026-12-03T00:55:29.313Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t2-object-spread/video.json",
+      "scene": "compare-copies",
+      "contentHash": "572663de45d8faa3e2600825cf3a5221c208b21c7a860f988c34c83fd186e637",
+      "checkedAt": "2026-12-03T00:55:29.332Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t2-object-spread/video.json",
+      "scene": "copy-then-override",
+      "contentHash": "d13c20ae24504efd3b043dd4f5fc3a731916bda76b54c5abaea7367382a7ae44",
+      "checkedAt": "2026-12-03T00:55:29.328Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t2-object-spread/video.json",
+      "scene": "manual-copy",
+      "contentHash": "60417a5c3db52ca55d3a03661bbd810c99b0c96f1b6bef47638a37106f69520c",
+      "checkedAt": "2026-12-03T00:55:29.325Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t3-spread-order/video.json",
+      "scene": "both-inputs",
+      "contentHash": "1da4c1c04475b958184e04dc70bbbd95ddf61b7c2a5af5c70de860f0f617b67d",
+      "checkedAt": "2026-12-03T00:55:29.335Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t3-spread-order/video.json",
+      "scene": "fix-last",
+      "contentHash": "33af287169b395dc7a5e2b499ca56160cb8070b5f244033b7e0ce4da2f97760d",
+      "checkedAt": "2026-12-03T00:55:29.340Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t3-spread-order/video.json",
+      "scene": "original-last",
+      "contentHash": "c2e42b9e508826f7e1c2aeae03ee668dec8f6aae0c51909930d3731cf9db51d5",
+      "checkedAt": "2026-12-03T00:55:29.344Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t4-parameter-destructuring/video.json",
+      "scene": "in-parameter",
+      "contentHash": "1e5f9b7ee5bfb7eced6d627dfda8cd9b2de7ae091f28c3a4cac0ad47a112aed1",
+      "checkedAt": "2026-12-03T00:55:29.351Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t4-parameter-destructuring/video.json",
+      "scene": "inside-function",
+      "contentHash": "8e741fa0c34cd8d1e870b7f3169e398a8b25bbadb78b2df97e9b7bc8d563b059",
+      "checkedAt": "2026-12-03T00:55:29.348Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t4-parameter-destructuring/video.json",
+      "scene": "same-call",
+      "contentHash": "578507f9a04ed60ef463bb34eb7edf74dc1f8b73c85999980d634236a590dc4a",
+      "checkedAt": "2026-12-03T00:55:29.355Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t5-rename/video.json",
+      "scene": "choose-name",
+      "contentHash": "e098a1a2f5d5092f09ed4e985c0a88cffe968621b091f79271dddcc6740c6e0d",
+      "checkedAt": "2026-12-03T00:55:29.363Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t5-rename/video.json",
+      "scene": "shelf-label",
+      "contentHash": "2860c25dd8f9125ca3e8a470856e7a5951398f12bc553bf0a74c659b2d2145ca",
+      "checkedAt": "2026-12-03T00:55:29.359Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u03-destructuring-spread/l1-destructuring-spread/t5-rename/video.json",
+      "scene": "which-name",
+      "contentHash": "76182707b75541ee8ab3ecb883ae91fa327f19524796905cc5744746c0200260",
+      "checkedAt": "2026-12-03T00:55:29.366Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"

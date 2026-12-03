@@ -1,0 +1,174 @@
+{
+  "schema": 2,
+  "summary": [
+    "引数の位置の波かっこに、取り出す名前を書きます。",
+    "本全体の型は、波かっこの後ろに書きます。",
+    "呼び出すときは、本を一つ渡します。"
+  ],
+  "brief": {
+    "goal": "`function f({ title }: Book)` と書き、関数の中でプロパティを直接使える。",
+    "stuck": "関数の先頭で行う分割代入を引数へ移すとき、型注釈の位置や本の渡し方が分からない。",
+    "points": ["引数の位置に波かっこを書くと、プロパティを直接受け取れます。"],
+    "leaveOut": ["分割代入しながらの名前の変更", "引数の既定値", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "inside-function",
+      "kind": "code",
+      "role": "example",
+      "title": "関数の先頭で本から値を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "function formatBook(book: Book): string {",
+        "  const { title, pages } = book;",
+        "  return `${title}は${pages}ページです`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図鑑の案内文を作る関数は、本を一つ受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "book: Book"
+          }
+        },
+        {
+          "say": "関数の先頭で、題名とページ数を取り出しています。",
+          "focus": [2]
+        },
+        {
+          "say": "案内文では、取り出した二つの変数を使います。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "in-parameter",
+      "kind": "code",
+      "role": "syntax",
+      "title": "取り出す名前を引数の位置へ移す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "function foo({ a, b }: { a: number; b: number }) {}"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "function formatBook(book: Book): string {",
+        "  const { title, pages } = book;",
+        "function formatBook({ title, pages }: Book): string {",
+        "  return `${title}は${pages}ページです`;",
+        "}"
+      ],
+      "show": [0, 1, 2, 4, 5],
+      "beats": [
+        {
+          "say": "引数の位置の波かっこに、取り出す名前を書きます。",
+          "clear": [1, 2],
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "{ title, pages }"
+          }
+        },
+        {
+          "say": "本全体の型は、波かっこの後ろに書きます。",
+          "part": {
+            "line": 3,
+            "text": ": Book"
+          }
+        },
+        {
+          "say": "案内文では、title と pages をそのまま使えます。",
+          "speech": "案内文では、タイトルとページズをそのまま使えます。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "same-call",
+      "kind": "code",
+      "role": "apply",
+      "title": "これまでどおり本を一つ渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "foo({ a: 1, b: 2, c: 3 });"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "function formatBook({ title, pages }: Book): string {",
+        "  return `${title}は${pages}ページです`;",
+        "}",
+        "",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "console.log(formatBook(book));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "formatBook(book)",
+            "result": "\"海の図鑑は240ページです\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "案内する図鑑には、棚の記号もあります。",
+          "type": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "shelf: \"A-3\""
+          }
+        },
+        {
+          "say": "呼び出すときは、本を一つ渡します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "(book)"
+          }
+        },
+        {
+          "say": "関数の中では、波かっこに書いた二つの値を使います。",
+          "part": {
+            "line": 1,
+            "text": "{ title, pages }"
+          }
+        },
+        {
+          "say": "案内文は、関数を書き換える前と同じです。",
+          "row": [0],
+          "focus": [6]
+        }
+      ]
+    }
+  ]
+}
