@@ -20,6 +20,7 @@
       "code": [
         "function extensionDays(weeks: number): number[] {",
         "  const result: number[] = [];",
+        "",
         "  return result;",
         "}"
       ],
@@ -44,6 +45,7 @@
           "part": {
             "line": 1,
             "text": "[]",
+            "nth": 2,
             "note": "空の配列"
           }
         }
@@ -346,6 +348,7 @@
         "  const result: number[] = [];",
         "  for (let week = 1; week <= weeks; week++) {",
         "    result.push(week * 7);",
+        "",
         "  }",
         "  return result;",
         "}",
@@ -355,7 +358,7 @@
       "beats": [
         {
           "say": "三週までの日数を並べます。",
-          "focus": [7],
+          "focus": [8],
           "set": {
             "result": "[]"
           }
@@ -395,7 +398,7 @@
         },
         {
           "say": "三つの日数を並べた配列が返ります。",
-          "focus": [5]
+          "focus": [6]
         }
       ],
       "sources": [
