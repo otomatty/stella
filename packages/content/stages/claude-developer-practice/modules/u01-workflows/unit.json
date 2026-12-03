@@ -1,8 +1,16 @@
 {
-  "plannedHours": 0.3,
+  "plannedHours": 0.7,
   "skills": {
     "uses": [],
-    "assesses": ["claude-agent-sdk", "claude-workflows", "claude-agentic-choice"]
+    "assesses": [
+      "claude-agent-sdk",
+      "claude-workflows",
+      "claude-agentic-choice",
+      "claude-safety",
+      "claude-tool-use",
+      "claude-stop-reason",
+      "claude-context-management"
+    ]
   },
   "reuses": []
 }
