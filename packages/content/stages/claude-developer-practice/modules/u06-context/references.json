@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u06-context@1",
-  "contentHash": "f9827ad63ee74e8393407fa905acfd2f434b88e9ad48b478cfdb88233255c91d",
+  "unitId": "claude-developer-practice/u06-context@2",
+  "contentHash": "512eba7bce8df46e0fdf8c8867dd034fe8558a08e9e3c4f818b59dd1efacb962",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,18 @@
       "contentId": "l3-abstain/knowledge.md",
       "sourceRefs": ["SRC-claude-docs-hallucinations-20261031"],
       "usedFor": "「写っていない製造番号を扱う」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-prune-results/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-context-editing-20261126",
+        "SRC-claude-docs-manage-tool-context-20261126",
+        "SRC-claude-docs-context-windows-20261031"
+      ],
+      "usedFor": "「読み終えたログが枠を埋める」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

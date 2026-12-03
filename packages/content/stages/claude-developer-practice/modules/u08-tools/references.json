@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u08-tools@1",
-  "contentHash": "5cbf92eb1f79b911818d67bb8057d6a2dbf7b5a3caba133ba45c973d8eafb508",
+  "unitId": "claude-developer-practice/u08-tools@2",
+  "contentHash": "1982da1c31997b5d4c399ae638efc35ba9c23e014f5313283830a1d71de0734b",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,18 @@
       "contentId": "l3-tool-pages/knowledge.md",
       "sourceRefs": ["SRC-mcp-tools-spec-20260728"],
       "usedFor": "「新しい MCP ツールが一覧に見当たらない」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-mechanism/knowledge.md",
+      "sourceRefs": [
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-docs-tool-use-20261031"
+      ],
+      "usedFor": "「機能の出し方を選ぶ」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
