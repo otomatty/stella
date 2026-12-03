@@ -1,22 +1,36 @@
 ---
 durationMinutes: 120
 title: 模擬試験（70問・120分）
-sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-writing-tools-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-headless-20261118, SRC-claude-code-hooks-guide-20261031, SRC-claude-code-memory-20261031, SRC-claude-code-memory-load-20261126, SRC-claude-code-permission-modes-20261126, SRC-claude-code-plugin-dependencies-20261126, SRC-claude-code-plugins-20261118, SRC-claude-code-sdk-hosting-20261126, SRC-claude-code-sdk-mcp-20261031, SRC-claude-code-sdk-permission-rules-20261031, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-sessions-20261031, SRC-claude-code-sdk-subagents-20261031, SRC-claude-code-sdk-subagents-create-20261031, SRC-claude-code-settings-20261031, SRC-claude-code-skill-config-20261126, SRC-claude-code-skills-20261118, SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-api-key-20261031, SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-usage-20261031, SRC-claude-docs-caching-structure-20261031, SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-compaction-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-cost-intelligence-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-effort-set-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-eval-grading-20261031, SRC-claude-docs-evals-20261031, SRC-claude-docs-files-20261031, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-latency-20261031, SRC-claude-docs-mcp-connector-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-model-ids-20261031, SRC-claude-docs-pdf-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-docs-rate-limits-20261031, SRC-claude-docs-refusals-20261031, SRC-claude-docs-server-tools-20261126, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-streaming-20261031, SRC-claude-docs-streaming-deltas-20261031, SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-thinking-20261031, SRC-claude-docs-token-counting-20261031, SRC-claude-docs-tool-errors-20261031, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-tool-use-when-20261031, SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-vision-20261031, SRC-claude-managed-agents-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-hooks-20261118]
+sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-writing-tools-20261031, SRC-claude-api-messages-create-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-headless-20261118, SRC-claude-code-hooks-guide-20261031, SRC-claude-code-memory-20261031, SRC-claude-code-memory-load-20261126, SRC-claude-code-permission-modes-20261126, SRC-claude-code-plugin-dependencies-20261126, SRC-claude-code-plugins-20261118, SRC-claude-code-sdk-hosting-20261126, SRC-claude-code-sdk-mcp-20261031, SRC-claude-code-sdk-permission-rules-20261031, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-sessions-20261031, SRC-claude-code-sdk-subagents-20261031, SRC-claude-code-sdk-subagents-create-20261031, SRC-claude-code-settings-20261031, SRC-claude-code-skill-config-20261126, SRC-claude-code-skills-20261118, SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-api-key-20261031, SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-usage-20261031, SRC-claude-docs-caching-structure-20261031, SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-compaction-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-cost-intelligence-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-effort-set-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-eval-grading-20261031, SRC-claude-docs-evals-20261031, SRC-claude-docs-files-20261031, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-docs-handle-stream-errors-20261126, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-latency-20261031, SRC-claude-docs-mcp-connector-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-mid-conversation-system-20261126, SRC-claude-docs-model-ids-20261031, SRC-claude-docs-pdf-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-docs-rate-limits-20261031, SRC-claude-docs-refusals-20261031, SRC-claude-docs-request-size-limits-20261126, SRC-claude-docs-server-tools-20261126, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-streaming-20261031, SRC-claude-docs-streaming-deltas-20261031, SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-thinking-20261031, SRC-claude-docs-token-counting-20261031, SRC-claude-docs-tool-errors-20261031, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-tool-use-when-20261031, SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-vision-20261031, SRC-claude-managed-agents-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-hooks-20261118]
 ---
 ## 知識問題
 
-### Q1. 問い合わせ窓口で通常の Messages API を使っています。「先ほどの青い方を 2 個に」という依頼が届きました。サーバーには前の質問と、青・白の候補を出した応答が残っています。次のリクエストをどう作りますか。
+### Q1. 貸出機材の問い合わせ窓口は、候補を表示したあとに利用者の変更を受け付けます。会話ログには候補の色と在庫番号が残っていますが、変更のリクエストには直近の発言しか入っていません。そのため、利用者が選んだ機材とは別の在庫番号が案内されました。利用者の選択を元の候補に結び付けるには、次の `messages` をどう組み立てますか。
 <!-- kind: single; skills: claude-messages-request; exam: D2.1 -->
 
-- A. 前の応答の id と今回の依頼だけを messages に入れる
-- B. 直前の会話往復に今回の依頼を足す
-- C. 今回の依頼を 2 回並べ、直近の候補を補ってもらう
-- D. 直前の user の質問と今回の変更を送り、候補の色はアプリで保存した assistant の応答から省く
+```text
+保存した応答の id: msg_87
+保存した user: 「ライトの貸出候補を出して」
+保存した assistant: 「青は L-17、白は L-21 です」
+今回の user: 「青い方を2台にしてください」
+現行の送信: messages=[{role:"user",content:"青い方を2台にしてください"}]
+```
+
+- A. 保存した質問と今回の依頼を送り、色と在庫番号は利用者に聞き直す
+- B. 保存した質問と応答を元の役割で並べ、その末尾に今回の依頼を足す
+- C. 保存した応答の id と今回の依頼を送り、API に前の回答を参照させる
+- D. 今回の依頼を送り、出力トークンの上限を増やして候補を詳しく答えさせる
 
 <details>
 <summary>解答</summary>
 
-**B** — 「青い方」は前の応答にある候補を指します。この呼び出し方ではサーバー側で履歴を組み直す必要があります。応答の id だけでは候補の中身が届きません。（範囲 D2 Applications and Integration。復習 2-1-1・Using the Messages API）
+**B** — 色と在庫番号の組は、保存した `assistant` の発言にあります。通常の Messages API では会話の状態をアプリが持つため、その発言までを元の順で送り、末尾に利用者の変更を加えると、「青い方」を L-17 に結び付けられます。
+
+- 「色と在庫番号は利用者に聞き直す」: 足りない情報を利用者に確認すれば、在庫番号を推測せずに済みます。保存済みの候補を送らないため、今回の依頼だけで選択を元の候補に結び付けられません。
+- 「保存した応答の id と今回の依頼を送り」: 保存した回答を探すキーとしては応答の ID が使えそうです。通常の呼び出しでその ID を渡しても `assistant` の発言は復元されず、L-17 と青の対応は届きません。
+- 「出力トークンの上限を増やして」: 応答が途中で切れて在庫番号だけ欠ける場合には、上限の調整が役立ちます。今回は入力に色と番号の対応がなく、出力を長くしても保存した候補を参照できません。
+
+D2.1 Messages APIの仕組み ／ 復習: 2-1-1「会話は毎回まとめて送る」
 
 </details>
 
@@ -93,18 +107,33 @@ D1.1 アーキテクチャとランタイムの選択 ／ 復習: 5-2-1「段に
 
 </details>
 
-### Q6. 複数の利用者が使う要約 API で、運営者が決めた文体と、利用者が要約したい本文を別々に組み立てます。毎回の呼び出しで正しく渡せる実装はどれですか。
-<!-- kind: single; skills: claude-messages-request; exam: D2.1 -->
+### Q6. 広報チームは、claude.ai と社内ポータルの両方で催事の報告を要約しています。同じ本文で、ポータルだけが報告者の一人称をそのまま使いました。チームには来場者向けの文体を維持しつつ、報告者が見たことも要約に残す方針があります。記録を基に、二つの画面の結果が分かれた原因を最も直接に確かめる方法はどれですか。
+<!-- kind: single; skills: claude-app-boundary, claude-messages-request; exam: D2.2 -->
 
-- A. 本文も文体の指定も system に追記する
-- B. 利用者の入力を assistant、文体を user に入れる
-- C. 文体はトップレベルの system、依頼と本文は user に置く
-- D. 文体の指定を最初の assistant 発言として保存し、次の user に運営者の文体と利用者の入力をまとめる
+```text
+使用したモデルの版: 両方とも同じ
+claude.ai の会話冒頭: 「来場者向けに、報告者を三人称で書いて」
+ポータルが送った system: 「催事の報告を短くまとめる」
+両方に渡した報告: 「私は西口で列を整理した。この一人称を残して。」
+claude.ai の要約: 「報告者は西口で列を整理した」
+ポータルの要約: 「私は西口で列を整理した」
+```
+
+- A. ポータルの結果を三人称に置換し、整形後の文を claude.ai の結果と比較する
+- B. ポータルを別のモデルに替え、現在の system と報告を使って再度比較する
+- C. ポータルの system に三人称の方針を足し、同じ報告を user の内容として再送する
+- D. 報告の一人称を含む文を先に除き、現在の system のまま残りの記述を要約する
 
 <details>
 <summary>解答</summary>
 
-**C** — 文体は運営者の共通指示です。本文を system に混ぜると、誰の指示かを区別しにくくなります。Messages API の system は messages 配列の外に置きます。（範囲 D2 Applications and Integration。復習 2-1-2・Using the Messages API）
+**C** — claude.ai の会話冒頭に入力した方針は、このポータルの API リクエストには引き継がれません。ポータル自身の `system` に運営者の方針を加え、同じ報告を `user` に残せば、利用者側の文面と食い違う方針がどこで渡されるかを確かめられます。
+
+- 「ポータルの結果を三人称に置換し」: 表示された人称だけなら、生成後に置換して二つの見た目を近づけられます。整形後の比較では、生成時に三人称の方針が渡らなかったことの影響を検証できません。
+- 「ポータルを別のモデルに替え」: 文体の差がモデル固有の傾向なら、モデルを切り替えた比較に意味があります。記録ではモデルの版は同じで、替えてもポータルのリクエストには欠けている方針が入りません。
+- 「報告の一人称を含む文を先に除き」: 一人称の表現ごと取り除けば、それが要約に残るのを防げそうです。列を整理したという事実も落ち、報告者が見たことを残す条件を破ります。
+
+D2.2 アプリケーション境界とサーフェスごとの動作 ／ 復習: 2-7-2「API にアプリの前提はない」・2-7-1「system は運用者の指示」
 
 </details>
 
@@ -181,18 +210,32 @@ D1.1 アーキテクチャとランタイムの選択 ／ 復習: 5-1-2「単純
 
 </details>
 
-### Q11. 応答の content に text「確認します」、tool_use、text「照会中です」がこの順で入りました。ツールの実行を別の処理に任せ、画面には表示用の文をすべて残します。どの読み方にしますか。
+### Q11. 図書館の端末は、蔵書を照会しながら途中の案内を表示します。ツールの実行は別の処理に任せていますが、今の画面は応答の先頭のブロックだけを読みます。今回の照会では、受け取りの条件が表示から抜けました。既存のツール処理を保ち、位置や個数にかかわらず表示用の文をすべて残す読み方はどれですか。
 <!-- kind: single; skills: claude-messages-request; exam: D2.1 -->
 
-- A. 先頭のブロックの text を 1 回だけ表示する
-- B. 最後に見つけた text で画面全体を置き換える
-- C. text ブロックを元の順で表示する
-- D. tool_use の手前で表示用の文字列を確定し、それ以降の text はツール用の説明として省く
+```text
+content[0]: {type:"text", text:"蔵書を照会します。"}
+content[1]: {type:"text", text:"受け取りには貸出カードが必要です。"}
+content[2]: {type:"tool_use", id:"toolu_7", name:"lookup_copy", input:{book:"BK-31"}}
+実行ログ: lookup_copy を実行済み
+表示: 「蔵書を照会します。」
+```
+
+- A. content の先頭と末尾に text があれば、それぞれの文面を画面に並べる
+- B. content の末尾の text だけを採用し、先頭の案内は固定の見出しに置き換える
+- C. content を順に読み、text の文面をつなぎ、tool_use は既存の実行処理に渡す
+- D. ツール応答から表示文を組み立て、今回の content はツール実行にだけ使う
 
 <details>
 <summary>解答</summary>
 
-**C** — 先頭だけでも最後だけでも文が欠けます。tool_use は別の処理に渡し、表示用のブロックだけを元の順に集めます。（範囲 D2 Applications and Integration。復習 2-1-4・Using the Messages API）
+**C** — `content` は型の異なるブロックの配列で、表示する文は `type: "text"` の各ブロックに入ります。その型で全体を読み分けると、二つの案内を順に表示し、蔵書照会の `tool_use` を既存の処理に渡せます。
+
+- 「先頭と末尾に text があれば」: 先頭の案内に加え、応答の終わりに書かれた案内も拾える方法です。この応答の末尾は `tool_use` で、貸出カードの案内は読む対象に入らない中ほどにあります。
+- 「末尾の text だけを採用し」: 最後のテキストブロックを探せば、今回欠けた貸出カードの案内は拾えます。先頭で Claude が伝えた照会の案内は固定の見出しに変わり、二つの文をそのまま残せません。
+- 「ツール応答から表示文を組み立て」: 照会データを定型表示する画面なら、モデルの文に頼らず案内を組み立てられます。今回の要件である `content` 内の案内は表示に使われず、Claude の二つの文も復元されません。
+
+D2.1 Messages APIの仕組み ／ 復習: 2-1-4「応答はブロックの配列」
 
 </details>
 
@@ -313,18 +356,31 @@ D1.2 Agent SDKによる構築とフック ／ 復習: 5-5-1「必ず止めたい
 
 </details>
 
-### Q18. 試験環境だけで新モデルを評価し、合格するまで本番の呼び出し先を固定します。運用担当が選ぶ手順はどれですか。
-<!-- kind: single; skills: claude-evals; exam: D2.3 -->
+### Q18. 交通局の案内文生成サービスでは、新しいモデルを検証環境で採点し、合格してから本番へ反映します。検証ジョブと本番のリクエストは、同じモデル ID の設定を読んでいます。そのため、検証用の値に差し替えると次の本番リクエストにも反映される状態です。検証の間は本番の版を固定し、合格した版を後から反映できる設定はどれですか。
+<!-- kind: single; skills: claude-model-selection, claude-evals; exam: D2.3 -->
 
-- A. 評価環境と本番の両方を先に更新し、問題が起きたら比較する
-- B. 本番のモデル ID を記録し、新しい ID で同じ入力を評価してから設定を切り替える
-- C. モデル名をプロンプトに記入し、同じ API リクエストで 2 つのバージョンに答えさせる
-- D. モデル名だけを固定し、個別のバージョンは評価後に調べる
+```text
+共有設定: {"model":"claude-sonnet-4-6"}
+本番の Messages API: model = 共有設定.model
+検証ジョブの Messages API: model = 共有設定.model
+次に検証する ID: claude-opus-5-5 / 評価結果: 未採点
+```
+
+- A. 共有の model を候補版に切り替え、採点が不合格なら元の値へ戻す
+- B. 本番と検証に別々の完全なモデル ID を設定し、合格後に本番の値を更新する
+- C. 共有の model は現行版に固定し、検証の system に候補版の名前を書く
+- D. 候補版の ID は検証ジョブのログに残し、共有の model で本番と検証を実行する
 
 <details>
 <summary>解答</summary>
 
-**B** — 呼び出し先はリクエストのモデル ID で指定します。比較したバージョンを記録して設定を切り替えれば、挙動が変わった時点を追えます。（範囲 D4 Eval, Testing, and Debugging。復習 1-2-1・7-1-3・Model IDs and versioning / Define success criteria and build evaluations）
+**B** — 実際に呼び出す版は、各リクエストが `model` に指定する完全な ID で決まります。設定を環境ごとに分ければ、本番は `claude-sonnet-4-6` を使い続け、検証で合格した `claude-opus-5-5` だけを後から本番へ反映できます。
+
+- 「採点が不合格なら元の値へ戻す」: 共有設定の切り戻しは、不具合が出たあとに旧版へ復帰する方法として使えます。採点前から本番が候補版を参照するので、未評価の版を本番に出してしまいます。
+- 「検証の system に候補版の名前を書く」: 動作の比較で指示を変えたい場合、検証環境の `system` だけを変えることがあります。モデルは `model` で選ばれるため、指示の中に候補版の名前を書いても現行版が実行されます。
+- 「候補版の ID は検証ジョブのログに残し」: 評価に使った版を追うために、ID を記録しておくことには意味があります。共有設定が指す現行版を採点した記録に候補版の ID が残り、実際に評価した版と食い違います。
+
+D2.3 設定とSDLCへの統合 ／ 復習: 1-2-1「モデルを ID で指す」
 
 </details>
 
@@ -343,18 +399,31 @@ D1.2 Agent SDKによる構築とフック ／ 復習: 5-5-1「必ず止めたい
 
 </details>
 
-### Q20. 非ストリーミングの 2 件を比べます。依頼甲は HTTP 200、stop_reason が refusal。依頼乙は HTTP 529 です。利用者に返す結果と再試行をどう分けますか。
-<!-- kind: single; skills: claude-stop-reason; exam: D2.4 -->
+### Q20. 稽古の記録を要約する機能は、受信中の文を画面に出し、失敗の原因を運用ログに残します。二件の要約で通信が途中で終わり、今は両方が「接続切断」と記録されています。運用チームは、API が過負荷を通知した件数と、通知なしに受信が途切れた件数を別々に集計します。表示中の二件を中断として扱い、記録を正しく分ける変更はどれですか。
+<!-- kind: single; skills: claude-streaming, claude-api-errors; exam: D2.4 -->
 
-- A. 両方とも設定した回数まで、同じ内容で自動再試行する
-- B. 甲は拒否を通知し、乙だけ期限内に再試行する
-- C. 甲は出力の上限を増やして再試行し、乙は拒否を伝える
-- D. 甲と乙の両方を通信障害として記録し、次回は出力トークンの上限を増やして再送する
+```text
+稽古 R21: HTTP 200 → message_start → content_block_delta
+          → {"type":"error","error":{"type":"overloaded_error"}} → 接続終了
+稽古 R22: HTTP 200 → message_start → content_block_delta → 接続切断
+どちらも message_stop の受信なし
+```
+
+- A. R21 は API の過負荷、R22 は途中切断として記録し、両方の要約を中断にする
+- B. R21 と R22 は最初の HTTP 200 に従って成功にし、途切れた文に注記を添える
+- C. R21 と R22 は接続が閉じた時点で中断にし、運用ログでは両方を過負荷と数える
+- D. 両方を同じ条件で送り直し、再送後の HTTP ステータスから元の中断原因を決める
 
 <details>
 <summary>解答</summary>
 
-**B** — 甲では API から完了した応答があり、モデルの停止理由を扱います。乙はサービスの過負荷です。HTTP ステータスと stop_reason を別々に見ると対応を選べます。（範囲 D2 Applications and Integration。復習 2-2-3・Refusals and fallback / Stop reasons and fallback）
+**A** — ストリーム開始時の HTTP 200 のあとでも、`error` イベントは届きます。R21 はその `error.type` が過負荷を示し、R22 はエラーイベントも `message_stop` もなく接続が切れているため、受信途中の切断と記録します。
+
+- 「最初の HTTP 200 に従って成功にし」: 通常の HTTP 呼び出しなら、ステータスは成功とエラーを分ける手がかりです。ストリーム開始時の値では、そのあとに受け取ったエラーや切断を判定できません。
+- 「両方を過負荷と数える」: R21 では過負荷が確認され、両方とも接続が途中で終わった点は共通します。R22 には過負荷を示す通知が届かず、同じ原因だと集計する根拠がありません。
+- 「再送後の HTTP ステータスから元の中断原因を決める」: 一時障害からの復旧を確かめるには、時間を置いた再送が役立つ場合があります。再送は別の呼び出しなので、そのステータスから元の二件の終了理由は判定できません。
+
+D2.4 統合のレジリエンス ／ 復習: 2-4-5「途中で届くエラー」
 
 </details>
 
@@ -430,33 +499,57 @@ D1.2 Agent SDKによる構築とフック ／ 復習: 5-3-2「サブエージェ
 
 </details>
 
-### Q25. 同じ日に HTTP 400（入力形式が不正）、401（認証失敗）、429（レート制限）、529（過負荷）が記録されました。リクエスト内容や資格情報を変えずに、待って再試行する候補を 2 つ選んでください。
+### Q25. 研究所のチームは、保存済みの観測メモから見出しを生成するジョブを運用しています。失敗した依頼の中には、今の再送処理で同じエラーが繰り返されるものがあります。再送は回数と期限を制限し、入力の修正が必要なものは担当者に戻します。次の記録を読み、依頼を変えずに行う再試行として適切なものを2つ選んでください。
 <!-- kind: multiple; skills: claude-api-errors; exam: D2.4 -->
 
-- A. 400
-- B. 401
-- C. 429
-- D. 529
+```text
+note-72: HTTP 413 / エラー本文の要約: リクエスト全体が大きすぎる
+note-73: HTTP 429 / error.type=rate_limit_error / retry-after: 8
+note-74: HTTP 529 / error.type=overloaded_error
+```
+
+- A. note-73 を待機キューへ移し、空いたワーカーで2秒後に再送する
+- B. note-72 を待機キューへ移し、同じサイズの入力を再送する
+- C. note-73 を待機キューへ移し、指定された8秒を待って再送する
+- D. note-74 を待機キューへ移し、間隔を空けて再送する
 
 <details>
 <summary>解答</summary>
 
-**C, D** — 送信量やサーバー負荷は時間とともに変わります。入力の形式や資格情報に問題がある場合は、原因を直してから送ります。再試行は回数や期限を決めて行います。（範囲 D2 Applications and Integration。復習 2-3-1・Claude API errors）
+**C, D** — note-73 は送信レートの制限に達したため、`retry-after` が示す8秒を待ってから再送できます。note-74 は API の一時的な過負荷で、間隔を空けると通ることがあります。どちらもジョブの回数上限と期限の範囲で再送します。
+
+- 「空いたワーカーで2秒後に再送する」: アプリの待ち行列だけが混んでいるなら、空いたワーカーを使うと待ち時間を縮められます。今回は API が8秒の待機を求めているので、2秒後の再送はその指定を守れません。
+- 「同じサイズの入力を再送する」: キューで間隔を空けると、単位時間あたりに送るデータの量は減ります。note-72 の制限は1回のリクエスト全体にかかるため、送信間隔を広げても同じ大きさの入力は受け付けられません。
+
+D2.4 統合のレジリエンス ／ 復習: 2-3-1「送り直せるエラー」・2-3-2「送り直しの間隔」・2-3-5「送り直さないエラー」
 
 </details>
 
-### Q26. 問い合わせの処理期限まであと 4 秒です。API が 429 と retry-after: 10 を返しました。期限後に届く応答は破棄する契約です。次に何をしますか。
+### Q26. 駅の案内端末では、乗客の質問に短い制限時間内で回答します。生成が時間内に終わらなければ端末に再入力を案内し、期限後の結果は保存しません。今回、初回の送信はエラーになり、応答に再試行の間隔が示されました。この依頼の次の処理として最も適切なのはどれですか。
 <!-- kind: single; skills: claude-api-errors; exam: D2.4 -->
 
-- A. 4 秒ぎりぎりまで毎秒再試行する
-- B. 10 秒後に自動で再試行し、結果だけ破棄する
-- C. この依頼を打ち切り、再依頼を案内する
-- D. 即時のリクエストだけを別ワーカーへ引き継ぎ、同じレート制限下で 4 秒以内に結果が返るまで再試行する
+```text
+エラー受信: 09:20:06
+HTTP 429 / error.type=rate_limit_error / retry-after: 10
+端末の処理期限: 09:20:10
+期限後の応答: 破棄
+```
+
+- A. 期限までの4秒を使い、1秒ずつ間隔を空けて再試行する
+- B. 10秒後に裏で再試行し、完了した応答は予定どおり破棄する
+- C. この依頼は再試行せずに打ち切り、端末で再入力を案内する
+- D. 受信担当を別ワーカーに替え、同じ送信枠で今すぐ再試行する
 
 <details>
 <summary>解答</summary>
 
-**C** — 再試行可能になるのは処理期限の後です。待機時間と期限を照合すれば、使われない応答への課金と再試行の集中を防げます。（範囲 D2 Applications and Integration。復習 2-3-2・Claude API errors / Rate limits / TypeScript SDK）
+**C** — `retry-after: 10` に従うと、次に送れるのは09:20:16以降です。処理期限の09:20:10に間に合う送信はできないので、再送せずに端末を再入力の案内へ進めます。
+
+- 「1秒ずつ間隔を空けて再試行する」: 残り時間が短いとき、短い待機で回復の機会を増やせそうです。期限までの各再試行は指定された10秒より前になり、まだ使えない送信枠に向かいます。
+- 「10秒後に裏で再試行し」: ヘッダーの待機時間を守りつつ端末を待たせない方法にはなります。今回は期限後の結果に用途がなく、破棄する応答を作るために再送が走ります。
+- 「受信担当を別ワーカーに替え」: 特定ワーカーの接続だけに問題があるなら、別のワーカーに引き継ぐと回復する場合があります。今回は同じ送信枠に対する429なので、担当を変えても指定された待機時間は変わりません。
+
+D2.4 統合のレジリエンス ／ 復習: 2-3-2「送り直しの間隔」
 
 </details>
 
@@ -578,18 +671,31 @@ D1.1 アーキテクチャとランタイムの選択 ／ 復習: 5-2-3「並べ
 
 </details>
 
-### Q34. ほぼ同じ件数を送っているのに、長い相談が増えた日だけ 429 が増えました。どの制限に達したかを調べるために、最初に何を記録しますか。
-<!-- kind: single; skills: claude-api-errors; exam: D2.4 -->
+### Q34. 展示の音声ガイドを作るチームは、原稿を短くする指示を共有メモで管理しています。CI も本番も実行時にそのメモの最新版を取りに行きます。モデルとコードの版は同じですが、以前の評価と本番で使われた指示を比べられませんでした。次回の変更から、評価を通った指示と本番で使う指示を同じ版にそろえる運用はどれですか。
+<!-- kind: single; skills: claude-prompt-design, claude-evals; exam: D2.3 -->
 
-- A. 成功・失敗ごとの HTTP ステータスだけを数える
-- B. API 応答のレート制限ヘッダーで、リクエスト数と入力・出力トークンの残量を確かめる
-- C. 応答の stop_reason の種類だけを数える
-- D. 出力の最大長と実際の出力の比を集計する
+```text
+CI: commit=4c21 / model=claude-opus-5-5 / 評価セット=guide-v2
+    prompt=guide-shared:latest / 28件合格
+本番: commit=4c21 / model=claude-opus-5-5 / prompt=guide-shared:latest
+記録される指示情報: 共有メモの名前だけ / 実行時の本文は保存していない
+```
+
+- A. CI が通ってすぐ本番へ反映し、両環境で共有メモの最新版を読み込む
+- B. CI で案内文の出力例を保存し、指示は本番で共有メモから取得する
+- C. モデル ID を構成ファイルに書き、指示は現行どおり最新版から取得する
+- D. 指示を Git に入れ、CI で評価したコミットの指示を本番の配布物に含める
 
 <details>
 <summary>解答</summary>
 
-**B** — 件数が同じでも、相談が長ければ使うトークンは増えます。どの枠の残りが減ったかを時刻とともに記録すれば、送る量を調整できます。（範囲 D2 Applications and Integration。復習 2-3-4・Rate limits）
+**D** — 現在の `guide-shared:latest` は、同じコードのコミットでも取得時点によって指示の本文が変わります。指示も Git に入れ、評価したコミットから本番の配布物を作れば、同じ評価セットで比べた指示と本番の指示を版で照合できます。
+
+- 「CI が通ってすぐ本番へ反映し」: 評価と反映の間隔を短くすると、間に共有メモが更新される機会は減ります。本番は取得時点の最新版を読むので、その短い間に更新があっても評価済みの本文に固定できません。
+- 「CI で案内文の出力例を保存し」: 出力例があれば、前回の結果との違いを人が確認できます。出力例は元の指示を再現せず、本番が評価済みの指示を使う仕組みにもなりません。
+- 「モデル ID を構成ファイルに書き」: モデルの違いが混ざる場合には、ID の固定で比較条件をそろえられます。この記録ではすでに同じ ID を使っており、変わり得るのは共有メモの本文です。
+
+D2.3 設定とSDLCへの統合 ／ 復習: 7-2-2「プロンプトをバージョンで管理する」
 
 </details>
 
@@ -608,18 +714,31 @@ D1.1 アーキテクチャとランタイムの選択 ／ 復習: 5-2-3「並べ
 
 </details>
 
-### Q36. チャットの完了までは平均 8 秒です。品質を保ったまま読み始めを早くしたい一方、通信が切れた文章は完了した回答として保存できません。どの受け取り方を選びますか。
-<!-- kind: single; skills: claude-streaming; exam: D2.4 -->
+### Q36. 劇場の制作チームは、一つの公演について、告知文と字幕用の短文を別のタブで編集しています。二つのタブで下書きを交互に続ける必要がありますが、字幕側の更新が告知側の会話にも入っています。さらに字幕側で返る JSON には、字幕エディターが受け取れない告知用の項目が入っています。記録を基に、二つのタブの履歴と入出力の契約を両方守る設計はどれですか。
+<!-- kind: single; skills: claude-app-boundary, claude-context-management, claude-structured-output; exam: D2.2 -->
 
-- A. 全文を受け取ってから、文字を少しずつ画面に描く
-- B. 届いたテキストを表示し、正常終了したときだけ完成した回答として保存する
-- C. 先頭のテキストが届いた時点で完了を記録し、残りは届けば追加する
-- D. 最初の text_delta で回答のレコードを完了にして、通信が閉じるまでに届いた文字をそこへ順次追記する
+```text
+現在の履歴キー: (user=U42, performance=E8)
+最新の履歴: 告知タブ「開場時刻を加えて」 → 字幕タブ「字幕を短くして」
+タブが受け取る JSON: 告知は headline と notice（文字列） / 字幕は lines（文字列の配列）
+字幕タブへの現在の出力: {"headline":"春の公演","notice":"開場は18時"}
+```
+
+- A. 履歴は今のキーで追記し、開いているタブに応じて返却用のスキーマだけ変える
+- B. 履歴をタブ別に保存し、各タブの回答に共通の告知用スキーマを適用する
+- C. 履歴はタブ別に保存し、出力は両方の形式を含む共通の JSON にそろえる
+- D. 履歴をタブ別に追記し、各タブに返す出力をそのタブのスキーマで検証する
 
 <details>
 <summary>解答</summary>
 
-**B** — 読み始めるまでの時間と、全文が確定する時点は違います。途中の表示を許しつつ、切断・エラーなら完了記録を残さない設計にします。（範囲 D2 Applications and Integration。復習 2-4-1・Streaming messages / Claude API errors）
+**D** — 今のキーでは同じ担当者と公演の二つの履歴が混ざるため、タブを区別する値もキーに含め、各履歴に追記します。選んだ履歴で生成した出力は、返却前にタブ固有のスキーマで検証し、字幕には `lines` の契約を満たすデータを返します。
+
+- 「スキーマだけ変える」: 字幕タブに告知用の項目を返す不具合は、返却時の検証で止められます。履歴の読み書きは共通のキーのままなので、次に告知を編集するときも字幕タブの依頼が告知の会話に混ざります。
+- 「共通の告知用スキーマを適用する」: タブ別の履歴で文脈が分かれ、告知側の既存の出力契約も維持できます。字幕エディターが読む `lines` は告知用の契約に含まれません。
+- 「両方の形式を含む共通の JSON にそろえる」: 共通の形式にまとめると、返却処理を一つにそろえられます。字幕側にも受け取れない告知用の項目が届くため、タブごとの既存契約を守れません。
+
+D2.2 アプリケーション境界とサーフェスごとの動作 ／ 復習: 2-7-3「履歴は足すだけにする」
 
 </details>
 
@@ -666,18 +785,33 @@ D1.1 アーキテクチャとランタイムの選択 ／ 復習: 5-4-2「動か
 
 </details>
 
-### Q39. ストリーミングで本文が届き続け、まだ stop_reason が分かりません。上限で切れた場合と正常な終了を区別したいです。何を見ますか。
-<!-- kind: single; skills: claude-streaming; exam: D2.4 -->
+### Q39. 製造チームは、部品表と設置手順の原稿を一つのリポジトリで管理しています。Claude Code を使うローカル作業では、部品表を開いて変更点を要約します。一方、CI はファイルを開かず、部品表の変更点を起動時の依頼に直接含めます。CI でも部品表固有の指示を使い、設置手順の作業にその指示を広げない方法はどれですか。
+<!-- kind: single; skills: claude-code-config; exam: D2.3 -->
 
-- A. 先頭の text_delta の最後の文字
-- B. 終盤の message_delta の stop_reason を読み、正常終了も確認する
-- C. 最初に HTTP 200 を受けた時刻
-- D. 文字列を最後に追加した content_block_stop を調べ、それを今回の応答全体の stop_reason として記録する
+```text
+ローカルと CI の起動ディレクトリ: リポジトリのルート
+指示ファイル: どちらも Git で共有済み
+./CLAUDE.md: 「要約に製品名を入れる」
+./parts/CLAUDE.md: 「部品番号の先頭の0を残す」
+ローカル: parts/motor.txt を開く → 部品番号 0042
+CI: 依頼に本文を直接入力。配下のファイル参照なし → 部品番号 42
+```
+
+- A. 部品表の CI ジョブを parts/ から起動し、設置手順のジョブはルートから起動する
+- B. 部品表の指示をルートの CLAUDE.md へ移し、全ジョブを今の場所から起動する
+- C. ローカルのホームの CLAUDE.md に部品表の指示を足し、CI の起動場所は保つ
+- D. ルートの CLAUDE.md を部品表のフォルダーにも複製し、部品表の CI の起動場所は保つ
 
 <details>
 <summary>解答</summary>
 
-**B** — 本文の区切りは回答の完了を表しません。終盤の停止理由を保存して、通信が途中で切れた場合も別の状態として扱います。（範囲 D2 Applications and Integration。復習 2-4-2・Streaming messages）
+**A** — ルートから起動した場合、`parts/CLAUDE.md` は配下のファイルを読むなどしてその場所を扱うときに読み込まれます。部品表のジョブを `parts/` から起動すれば、その場所の指示と親にある共通の指示が起動時に届きます。
+
+- 「部品表の指示をルートの CLAUDE.md へ移し」: ルートの指示なら、今の起動方法でも部品表のジョブの開始時に読み込めます。設置手順を扱うセッションにも同じ部品表用の指示が届きます。
+- 「ローカルのホームの CLAUDE.md に部品表の指示を足し」: 自分の端末で繰り返し使う指示を用意するには、ホームのファイルが使えます。リポジトリを取得して動く CI が受け取る指示には、その端末の変更は含まれません。
+- 「ルートの CLAUDE.md を部品表のフォルダーにも複製し」: 部品表のフォルダーを直接扱う作業では、共有の指示をそこでも確認できます。今回の CI はルートで起動し部品表のフォルダーを参照しないため、配下に置く内容を変えても部品表の指示は届きません。
+
+D2.3 設定とSDLCへの統合 ／ 復習: 6-1-2「CLAUDE.md は重ねて読まれる」
 
 </details>
 
@@ -738,18 +872,31 @@ D3.1 Claude Codeの操作 ／ 復習: 6-2-2「権限モードを選ぶ」
 
 </details>
 
-### Q43. 10 万件の過去アンケートを分類します。結果が数時間後でもよく、24 時間以内に完了しなかった分は翌日処理し直せます。同じ窓口には即時応答が必要な新着相談もあります。どれを選びますか。
+### Q43. 施設の運営チームは、保管していたアンケートの原文を分類します。元の記述を保ったまま、一件ずつ分類結果が必要です。時間のかかる非同期処理を使える仕事なので、初回の送信を一つのバッチにまとめました。全件を対象にしたまま、次の記録が示す送信失敗を最も直接に直す方法はどれですか。
 <!-- kind: single; skills: claude-batches; exam: D2.1 -->
 
-- A. すべて同じバッチに入れ、新着だけ先に結果を表示する
-- B. 過去分は上限内の Message Batches、新着は同期の Messages API で処理する
-- C. 過去分も新着も同期にし、過去分の送信を最優先する
-- D. 新着だけを短いバッチに分け、応答を待つ
+```text
+Message Batches API: requests.length=80,000
+送信する JSON の実測サイズ: 310 MB
+応答: HTTP 413 / リクエスト全体が大きすぎる
+分類対象: 各アンケートの原文 / 結果はアンケートごとに保存
+```
+
+- A. 各依頼の max_tokens を下げ、送信する80,000件を一つのバッチに保つ
+- B. JSON のバイト数と件数を確認して分割し、上限内の複数のバッチに分ける
+- C. 二つのモデルを使い分け、長い原文の model だけ変更して一括で送る
+- D. 長いアンケートを短く切り詰め、1バッチに入る大きさにそろえて送る
 
 <details>
 <summary>解答</summary>
 
-**B** — 過去分は非同期処理を待てます。バッチの完了時刻には幅があるため、新着への即時応答は別経路で維持します。（範囲 D2 Applications and Integration。復習 2-5-2・2-5-3・Batch processing）
+**B** — 一つのバッチにはリクエスト10万件と256 MBの両方の上限があります。今回は件数より先に実測サイズが上限に達したため、送信データを上限内に分ければ原文を保ったまま全件を分類できます。
+
+- 「各依頼の max_tokens を下げ」: 出力が長くなりすぎる場合は、生成の上限を下げると応答量を抑えられます。今回の413は送信した JSON の大きさに対するもので、出力上限を下げても入力原文のバイト数は減りません。
+- 「長い原文の model だけ変更して」: 個々の長い入力がモデルのコンテキスト上限に達したなら、モデルの変更が候補になります。ここで達したのはバッチ全体の送信サイズの上限なので、モデルを変えても一括送信は収まりません。
+- 「長いアンケートを短く切り詰め」: 原文を削ればバッチの送信サイズを減らせます。今回は各アンケートの元の記述を分類に使う条件があり、削った記述は結果に反映できません。
+
+D2.1 Messages APIの仕組み ／ 復習: 2-5-2「急がない大量の処理」
 
 </details>
 
@@ -796,18 +943,32 @@ D1.3 エージェントパターンの診断 ／ 復習: 5-3-2「サブエージ
 
 </details>
 
-### Q46. アンケート 100 件をバッチに入れました。出力の先頭は入力の 87 件目で、1 件だけ処理が失敗しています。元のアンケートに結果を結び、失敗分を特定する方法はどれですか。
+### Q46. 研究会の事務局は、アンケート100件を分類するためバッチに送りました。結果を先頭から順番に保存したところ、入力の先頭にあるアンケートに別の分類が付いていました。エラーの行も同じ結果に含まれるため、そのアンケートを調査対象として特定する必要があります。次の抜粋にある各結果を、元のアンケートに正しく結び付ける処理はどれですか。
 <!-- kind: single; skills: claude-batches; exam: D2.1 -->
 
-- A. 結果の行番号を入力の行番号に結び、空いた番号を再送する
-- B. 回答本文から元のアンケートを推測し、先頭から順に保存する
-- C. custom_id で照合し、各結果の成否を調べる
-- D. 入力を時刻順に並べて送り、同じ時刻順で返る前提で結果を照合し、エラー行だけを監視用の ID で保存する
+```text
+入力行1: custom_id=survey-001
+入力行2: custom_id=survey-002
+入力行87: custom_id=survey-087
+結果行1: {"custom_id":"survey-087","result":{"type":"succeeded",…}}
+結果行2: {"custom_id":"survey-001","result":{"type":"errored",…}}
+```
+
+- A. 結果の行番号で保存し、errored の行番号を入力の調査対象にする
+- B. succeeded の結果だけ照合し、errored は件数だけを集計する
+- C. custom_id で入力と照合し、result.type ごとに保存と調査に分ける
+- D. 回答本文と質問の類似度で照合し、候補が曖昧な結果だけを調査に回す
 
 <details>
 <summary>解答</summary>
 
-**C** — 結果の並びは入力順とは限りません。id で結べば途中の失敗も正しい対象に対応し、成功した項目を重ねて処理せずに済みます。（範囲 D2 Applications and Integration。復習 2-5-4・Batch processing）
+**C** — バッチ結果は入力順とは限らず、入力と結果を結ぶ値は `custom_id` です。この例では `survey-087` に分類を保存し、`result.type` が `errored` の `survey-001` を調査対象にします。
+
+- 「結果の行番号で保存し」: 一覧処理が入力順を維持する仕様なら、行番号だけの照合でも対応が取れます。この結果では1行目が入力87行目に対応するため、成功結果も調査対象もずれます。
+- 「errored は件数だけを集計する」: バッチ全体の失敗率を監視する目的なら、失敗を件数で控えるだけでも役に立ちます。今回はどのアンケートが失敗したかを確認する必要があり、件数だけでは `survey-001` を特定できません。
+- 「回答本文と質問の類似度で照合し」: 対応用の ID がない文書同士なら、本文の似た箇所をたどって候補を探す方法があります。失敗した行には分類結果の本文がなく、成功した行でも似たアンケート同士を確実には区別できません。
+
+D2.1 Messages APIの仕組み ／ 復習: 2-5-4「バッチの結果を受け取る」
 
 </details>
 
@@ -826,18 +987,31 @@ D1.3 エージェントパターンの診断 ／ 復習: 5-3-2「サブエージ
 
 </details>
 
-### Q48. 同じ手引き PDF を使う質問を 200 件処理します。ネットワーク計測では、PDF の再送がボトルネックです。対応する Claude API 環境で、アップロード回数を減らす方法はどれですか。
+### Q48. 港の案内窓口は、同じ手引き PDF を見ながら別々の質問に答えます。手引きは Files API に登録済みですが、質問を送るアプリには以前の添付処理が残っています。送信の記録では、質問のたびに同じ PDF の本体が転送されていました。PDF の図表を入力に保ち、質問ごとに本体を再送する経路をなくす変更はどれですか。
 <!-- kind: single; skills: claude-files-and-media; exam: D2.4 -->
 
-- A. リクエストごとに PDF を Base64 に変換して送る
-- B. Files API へ 1 回送信し、後続は document の source で file_id を指定する
-- C. 最初の応答の id だけを後続に渡し、PDF を覚えているものとして質問する
-- D. 固定の PDF を毎回 Base64 でリクエストに入れ、プロンプトキャッシュを付ければネットワーク転送も省略できると見込む
+```text
+登録済みファイル: id=file_port_guide / MIME=application/pdf
+200件の各 Messages リクエストの添付:
+  {type:"document", source:{type:"base64", media_type:"application/pdf", data:"…"}}
+質問本文は200件で異なる
+```
+
+- A. PDF を Base64 にした文字列だけをアプリで使い回し、同じブロックで送る
+- B. document の source を type:"file" に替え、登録済みの file_id を指定する
+- C. 最初の応答の id を各質問と一緒に送り、既に参照した PDF を使うよう頼む
+- D. PDF から抽出したテキストを毎回送り、元の文書ブロックはリクエストから外す
 
 <details>
 <summary>解答</summary>
 
-**B** — 再利用するのはアップロード済みのファイルです。リクエストの本文から PDF の再送を省けます。入力トークンにかかる費用は別に見積もります。（範囲 D2 Applications and Integration。復習 2-6-1・Files API）
+**B** — 登録済み PDF の ID を `document` ブロックの `source.file_id` に指定し、参照方式を `source.type: "file"` に切り替えます。質問ごとに違う本文を送りながら、図表を含む同じ PDF を本体の再送なしで参照できます。
+
+- 「Base64 にした文字列だけをアプリで使い回し」: 変換結果を保存しておけば、アプリが毎回エンコードする手間は省けます。同じ文字列が各リクエストの `data` に入るため、ネットワークでの再送は残ります。
+- 「最初の応答の id を各質問と一緒に送り」: 過去に手引きで回答した記録があれば、その応答を参照して続けられそうに見えます。応答 ID は PDF の `file_id` と別の値で、今回の入力に PDF を含めることはできません。
+- 「PDF から抽出したテキストを毎回送り」: テキストだけで答えられる質問なら、送信するデータ量を減らせます。図表が手がかりになる場合に、入力に保つ必要がある元の PDF を参照できなくなります。
+
+D2.4 統合のレジリエンス ／ 復習: 2-6-1「何度も使うファイル」
 
 </details>
 
@@ -915,18 +1089,31 @@ D1.2 Agent SDKによる構築とフック ／ 復習: 5-3-1「エージェント
 
 </details>
 
-### Q53. 修理票 1 枚の写真と、複数ページの取扱説明書 PDF を同時に照合します。対応するモデルで、元の図や表を保ったまま入力を作る方法はどれですか。
-<!-- kind: single; skills: claude-files-and-media; exam: D2.1 -->
+### Q53. 修理の受付画面では、担当者が利用者の写真と公開の取扱説明書を照合します。組織は一つのワークスペースに写真を登録していますが、各受付で使える写真はその受付にひも付く一枚です。試験では別の受付のファイル ID を指定すると、そちらの写真が Claude への入力に入りました。公開説明書との照合を保ちながら、受付外の写真が Claude に渡る経路を閉じる方法はどれですか。
+<!-- kind: single; skills: claude-app-boundary, claude-files-and-media; exam: D2.2 -->
 
-- A. 両方を text に入れ、ファイル名を付けて送る
-- B. PDF の全ページを連結した値を 1 つの image として送る
-- C. 写真は image、PDF は document にする
-- D. 写真と PDF を同じ document の中にまとめ、単一の source に含めれば入力形式の違いも読み分けられると考える
+```text
+担当者が開いている受付: R17 → 登録写真 file_r17
+同じワークスペースの別受付: R23 → 登録写真 file_r23
+ブラウザーの送信: {ticket:"R17", photo:"file_r23"}
+Claude への送信: image.source.file_id="file_r23"、公開説明書は document
+```
+
+- A. 照会に使う file_id は受信した値のまま、system で R17 の写真だけ使うよう指示する
+- B. file_id が同じワークスペースに属するか確かめ、見つかった写真を照会に使う
+- C. 利用権限を確認した受付の登録情報から file_id を引き、公開説明書と一緒に渡す
+- D. 写真の送信をやめ、公開説明書と受付に保存した写真のファイル名を照会に使う
 
 <details>
 <summary>解答</summary>
 
-**C** — 写真と PDF では対応するコンテンツブロックが違います。どの資料を比較するかを質問文に添えると、複数の資料を同じ依頼に含められます。（範囲 D2 Applications and Integration。復習 2-6-2・PDF support / Vision）
+**C** — ワークスペースで利用できるファイルの範囲は、アプリが一件の受付で使う写真の範囲より広くなります。サーバーで許可した受付 R17 の登録情報から `file_r17` を選べば、ブラウザーから別の値が来ても Claude には R17 の写真と公開説明書だけが渡ります。
+
+- 「system で R17 の写真だけ使うよう指示する」: 照会の対象を Claude に伝える指示としては自然です。入力ブロックを作る段階で `file_r23` を選んでいるため、指示どおりに答えたとしても対象外の写真はすでに送られています。
+- 「同じワークスペースに属するか確かめ」: Files API がファイルを参照できる範囲を調べる条件としては意味があります。R17 と R23 の写真は同じワークスペースにあるので、この検査では受付の境界を守れません。
+- 「公開説明書と受付に保存した写真のファイル名を照会に使う」: 写真本体を送らないので、対象外の写真が添付される経路はなくなります。名前からは写っている箇所を確認できず、写真と説明書を照合する業務が成立しません。
+
+D2.2 アプリケーション境界とサーフェスごとの動作 ／ 復習: 2-7-3「履歴は足すだけにする」
 
 </details>
 
