@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-practice/u05-optimization@3",
-  "contentHash": "a5ccbb8b7c4634e6c6b891e63a1be3c00985be461b54f21c0deae5a529b2d1a9",
+  "contentHash": "b95cc80ed156adcb12685d5adaa165ffdad2a6abf2800ad071e69083e49348fb",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

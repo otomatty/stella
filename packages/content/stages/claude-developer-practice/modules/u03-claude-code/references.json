@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-practice/u03-claude-code@4",
-  "contentHash": "88d9d5e61cc735f517f91007f304648adb0ebff7370ae90dafe2cd5dc70d98ae",
+  "contentHash": "af1f50a6ba03397b204b42434cc227d3637ec783224a15ddc59fbfe7283b1b31",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
