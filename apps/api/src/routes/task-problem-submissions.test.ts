@@ -395,6 +395,87 @@ describe("問題の提出", () => {
     },
   );
 
+  describe("管理者の書き方の判定の上書き (accept)", () => {
+    const [first, second] = PROBLEMS;
+    const problems = [{ ...first, style: [{ kind: "use" as const, target: "const" }] }, second];
+    async function reachFix() {
+      const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = [{ condition: 0, matched: false, locations: [] }];
+      const response = await post(input);
+      const { styleAttemptId } = await json<{ styleAttemptId: string }>(response);
+      await post(await problemInput(CURRENT, problems, second.id));
+      const provider = vi
+        .spyOn(reviewCompletion, "callAiReview")
+        .mockImplementation(async (_env, _prompt, _schema, parse) => {
+          const output = parse(
+            JSON.stringify({
+              decision: "fix",
+              reason: "書き方の確認結果",
+              examples: [{ condition: 0, before: "let value = 1", after: "const value = 1" }],
+            }),
+          );
+          if (!output) throw new Error("判定の形式が違います");
+          return { ok: true, output, model: "fixture", provider: "anthropic", usage: {} };
+        });
+      try {
+        expect(await processProblemStyleReviews(db, env, styleAttemptId)).toEqual(["applied"]);
+      } finally {
+        provider.mockRestore();
+      }
+      return styleAttemptId;
+    }
+    function accept(id: string) {
+      return request(app(), env, `/api/submissions/problem-style-reviews/${id}`, {
+        token: instructorToken,
+        method: "PATCH",
+        body: JSON.stringify({ decision: "accept", reason: "管理者が確認しました" }),
+      });
+    }
+
+    it("合格の保存が一度混んでいても、やり直して課題を合格にする", async () => {
+      await useOriginalProblems(problems);
+      const id = await reachFix();
+      const real = problemSubmission.completeCarriedProblemTask;
+      const spy = vi
+        .spyOn(problemSubmission, "completeCarriedProblemTask")
+        .mockResolvedValueOnce("refresh")
+        .mockImplementation(real);
+      try {
+        const response = await accept(id);
+        expect(response.status, await response.clone().text()).toBe(200);
+        expect(spy).toHaveBeenCalledTimes(2);
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await (await problemResults()).json()).toMatchObject({ taskPassed: true });
+    });
+
+    it("保存できないときは 503 を返し、同じ判定の再保存で 409 にせず課題を合格にする", async () => {
+      await useOriginalProblems(problems);
+      const id = await reachFix();
+      const spy = vi
+        .spyOn(problemSubmission, "completeCarriedProblemTask")
+        .mockResolvedValue("refresh");
+      try {
+        const failed = await accept(id);
+        expect(failed.status).toBe(503);
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await (await problemResults()).json()).toMatchObject({ taskPassed: false });
+      const again = await accept(id);
+      expect(again.status, await again.clone().text()).toBe(200);
+      expect(await (await problemResults()).json()).toMatchObject({ taskPassed: true });
+    });
+  });
+
   it("確認だけの CI 問題は GitHub で照合が通ったときだけ空の提出を保存する", async () => {
     const [problem] = PROBLEMS.map((item) => ({
       ...item,

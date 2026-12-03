@@ -594,6 +594,21 @@ export async function recentStyleReviews(db: Db) {
     .limit(100);
 }
 
+const FINISH_RETRY_DELAYS_MS = [250, 750];
+
+async function finishTaskWithRetry(db: Db, attempt: Attempt, caller: Caller) {
+  for (let i = 0; ; i++) {
+    if ((await finishTask(db, attempt, caller)) !== false) return;
+    const delay = FINISH_RETRY_DELAYS_MS[i];
+    if (delay === undefined) break;
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+  throw new ApiError(
+    "課題の合格の保存が混み合っています。少し待ってからもう一度保存してください",
+    503,
+  );
+}
+
 export async function overrideStyleReview(
   db: Db,
   caller: Caller,
@@ -607,6 +622,18 @@ export async function overrideStyleReview(
     .where(eq(taskProblemStyleAttempts.id, id))
     .limit(1);
   if (!attempt) throw new ApiError("レビューが見つかりません", 404);
+  if (decision === "accept") {
+    // 前回は判定を保存できたが課題の合格を保存できなかった場合の再保存。判定は書き直さず、合格の保存だけやり直す。
+    const [current] = await db
+      .select({ styleStatus: taskProblemResults.styleStatus })
+      .from(taskProblemResults)
+      .where(resultScope(attempt))
+      .limit(1);
+    if (attempt.status === "accept" && current?.styleStatus === "accept") {
+      await finishTaskWithRetry(db, attempt, caller);
+      return;
+    }
+  }
   const status = await applyStyleReview(
     db,
     attempt,
@@ -616,7 +643,7 @@ export async function overrideStyleReview(
   );
   if (status !== "applied")
     throw new ApiError("判定が変更されました。レビューを開き直してください", 409);
-  if (decision === "accept") await finishTask(db, attempt, caller);
+  if (decision === "accept") await finishTaskWithRetry(db, attempt, caller);
   else {
     const [stage] = await db
       .select({ id: sections.stageId })
