@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -115,7 +116,7 @@ describe("scaffold.mjs", () => {
     );
     expect(readFileSync(join(nodeDir, "tests", "greet.test.js"), "utf8")).toContain("greet");
     expect(readFileSync(join(nodeDir, "hints.md"), "utf8")).toContain("## ヒント2");
-    expect(readFileSync(join(nodeDir, "private", "variants", ".gitkeep"), "utf8")).toBe("");
+    expect(existsSync(join(nodeDir, "private", "variants"))).toBe(false);
 
     writeFileSync(join(nodeDir, "starter", "src", "greet.js"), "export const kept = true;\n");
     const again = run(scaffold, taskArgs(stages, "node-test", "q01-greet"));

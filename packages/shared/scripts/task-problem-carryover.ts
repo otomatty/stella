@@ -1,7 +1,7 @@
 import type { TaskSeed } from "@stella/content";
 
 type Move = { from: string; stageId: string };
-type Task = Pick<TaskSeed, "stageId" | "variantOf"> & {
+type Task = Pick<TaskSeed, "stageId"> & {
   definition: Pick<TaskSeed["definition"], "id" | "problems">;
   bundle: Pick<TaskSeed["bundle"], "contentHash">;
 };
@@ -13,9 +13,7 @@ export const DEVLAB_TASK_PROBLEM_MOVES: readonly Move[] = Array.from({ length: 9
 
 export function taskProblemCarryoverTargets<T extends Task>(move: Move, tasks: readonly T[]): T[] {
   if (tasks.some((task) => task.definition.id === move.from)) return [];
-  return tasks.filter(
-    (task) => task.stageId === move.stageId && !task.variantOf && task.definition.problems?.length,
-  );
+  return tasks.filter((task) => task.stageId === move.stageId && task.definition.problems?.length);
 }
 
 export function taskProblemCarryoverStatements(

@@ -55,7 +55,6 @@ import { loadTaskProblemHashes } from "./task-problem-hashes.js";
 import { withRecordedFixedStart } from "./task-fixed-start.js";
 import { withRecordedHelp } from "./task-help.js";
 import { hasRecordedSupport, isAssistedSubmission } from "./task-support.js";
-import { reopenVariantStatements, variantRetentionSkills } from "./variant-reviews.js";
 import { inIds, inSubquery } from "./sql-in.js";
 
 async function sha256Hex(text: string): Promise<string> {
@@ -87,7 +86,6 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
     .leftJoin(taskPrivate, eq(taskPrivate.taskId, tasks.id))
     .where(and(eq(tasks.id, input.taskId), eq(tasks.active, true)))
     .limit(1);
-  // 予備の類題 (#39) は出題した受講者だけが提出できる。
   if (!task || !(await canAccessTask(db, caller, task, "write")))
     throw new ApiError("課題が見つかりません", 404);
   const [revision] = await db
@@ -666,14 +664,13 @@ export async function reviewTaskSubmission(
     .limit(1);
   // 確認A・Bは同じ単元・パターンの組で定着を判定するので、組のレビューを直列化する。
   // 課題ごとのロック (提出の保存と共有) の内側で取るので、取る順序は常に 課題 → 組。
-  // 予備の類題 (#39) は組に入れない。時間を空けて確認できたかは出題の記録で決める。
+  // 退役した類題は確認A・Bの組から除く。
   const scope: AssessmentScope | undefined =
     meta &&
     meta.variantOf === null &&
     (initial.taskKind === "assessment-a" || initial.taskKind === "assessment-b")
       ? { sectionId: meta.sectionId, pattern: meta.pattern }
       : undefined;
-  const variantPattern = meta?.variantOf ? meta.pattern : null;
   const review = async () => {
     const [row] = await db.select().from(submissions).where(eq(submissions.id, id)).limit(1);
     if (!row?.taskId || !row.studentId) throw new ApiError("課題の提出が見つかりません", 404);
@@ -792,7 +789,7 @@ export async function reviewTaskSubmission(
       );
     const overturned = source === "human" && aiVerdict !== null && overridesAi(aiVerdict, verdict);
     // この提出の合格を取り消す (AI の合格を覆す・人の合格を訂正する)。人の訂正では初回の合格日を
-    // 残す (講師が自分の判定を直しただけで確認Bの予定をずらさない) が、類題はやり直させる。
+    // 残す (講師が自分の判定を直しただけで確認Bの予定をずらさない)。
     const revoked = row.verdict === "pass" && verdict !== "pass";
     const confirmedReview = overturned ? await appliedAiReview(db, id, "confirmed") : null;
     // 人に回した提出の最初の判定。AI の判定案と食い違えば覆した記録を残す。
@@ -922,25 +919,8 @@ export async function reviewTaskSubmission(
         !assisted && row.taskKind === "assessment-b" && scope
           ? await retentionBasis(db, row.studentId, scope)
           : null;
-      // 時間を空けた類題 (#39) の自力の合格は、出題より前に同じパターンで自力の証拠があるスキルを
-      // 「時間を空けて確認」にする (確認Bの定着と同じ考え方)。
-      const spaced =
-        !assisted && variantPattern
-          ? await variantRetentionSkills(db, {
-              studentId: row.studentId,
-              taskId: row.taskId,
-              pattern: variantPattern,
-              submittedAt: row.submittedAt,
-            })
-          : null;
       for (const skillId of row.assessedSkills) {
-        const level = assisted
-          ? "supported"
-          : spaced
-            ? spaced.has(skillId)
-              ? "retained"
-              : "independent"
-            : unassistedLevel(basis, row.submittedAt, skillId);
+        const level = assisted ? "supported" : unassistedLevel(basis, row.submittedAt, skillId);
         statements.push(
           db.insert(skillEvidence).values({
             userId: row.studentId,
@@ -982,15 +962,6 @@ export async function reviewTaskSubmission(
     // 進捗を付け直した後に置く (トリガーが残した覆した合格の日付を上書きする)。
     if (overturned && revoked)
       statements.push(resetPassedAt(db, { studentId: row.studentId, taskId: row.taskId }));
-    // 類題 (#39) の合格を人が合格以外にしたら、出題の記録を「出した」に戻す (やり直させる)。
-    if (variantPattern && revoked)
-      statements.push(
-        ...(await reopenVariantStatements(
-          db,
-          { studentId: row.studentId, taskId: row.taskId },
-          now,
-        )),
-      );
     await db.batch(statements);
     // 確認Aの判定が変わると、同じ組の確認Bの定着の前提も変わる。
     if (scope && row.taskKind === "assessment-a") await recomputeRetained(db, row.studentId, scope);
@@ -1051,7 +1022,7 @@ async function retentionBasis(
         eq(tasks.kind, "assessment-a"),
         eq(tasks.pattern, scope.pattern),
         eq(tasks.active, true),
-        // 予備の類題 (#39) は出題した受講者にしか出ないので、確認Bの前提の確認Aに数えない。
+        // 退役した類題は確認Bの前提に数えない。
         isNull(tasks.variantOf),
       ),
     );
@@ -1125,7 +1096,7 @@ async function recomputeRetained(db: Db, studentId: string, scope: AssessmentSco
         eq(submissions.taskKind, "assessment-b"),
         eq(tasks.sectionId, scope.sectionId),
         eq(tasks.pattern, scope.pattern),
-        // 類題の確認Bの水準は出題の記録で決める (`variantRetentionSkills`)。ここで付け直さない。
+        // 退役した類題の履歴は更新しない。
         isNull(tasks.variantOf),
         eq(skillEvidence.assisted, false),
       ),

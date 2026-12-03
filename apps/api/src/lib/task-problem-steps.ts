@@ -7,7 +7,7 @@ import {
 import type { TaskProblem } from "@stella/shared/tasks/problems";
 import type { RunnerId } from "@stella/shared/tasks/runners";
 import { lockKindOfLessonType, type LockStep } from "@stella/shared/tasks/step-lock";
-import { and, asc, eq, isNotNull, isNull, or } from "drizzle-orm";
+import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import {
   lessonProgress,
@@ -93,17 +93,12 @@ export async function loadStageStepLocks(
   userId: string,
   stageId: string,
   options: {
-    variantTaskId?: string;
     hashCache?: ProblemHashCache;
     verifyPassedTaskId?: string;
   } = {},
 ) {
   const stageTasks = and(eq(sections.stageId, stageId), eq(tasks.active, true));
   const listedTasks = and(stageTasks, isNull(tasks.variantOf));
-  // 出題された類題の結果も読めるが、ステージの問題レッスンには数えない。
-  const resultTasks = options.variantTaskId
-    ? and(stageTasks, or(isNull(tasks.variantOf), eq(tasks.id, options.variantTaskId)))
-    : listedTasks;
   const [lessonRows, stepRows, definitions, results] = await Promise.all([
     db
       .select({
@@ -150,7 +145,7 @@ export async function loadStageStepLocks(
         taskProgress,
         and(eq(taskProgress.taskId, tasks.id), eq(taskProgress.userId, userId)),
       )
-      .where(resultTasks),
+      .where(listedTasks),
     db
       .select({
         taskId: taskProblemResults.taskId,
@@ -164,7 +159,7 @@ export async function loadStageStepLocks(
       .from(taskProblemResults)
       .innerJoin(tasks, eq(tasks.id, taskProblemResults.taskId))
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
-      .where(and(resultTasks, eq(taskProblemResults.userId, userId))),
+      .where(and(listedTasks, eq(taskProblemResults.userId, userId))),
   ]);
 
   const byTask = new Map<string, StageProblemTask>();

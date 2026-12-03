@@ -195,7 +195,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         estimatedMinutes: 20,
         lessonId: "detail-lesson",
         contentHash: "a".repeat(64),
-        parentTaskId: null,
         manifest: { ...manifest, checks: { lint: false, format: false }, protected: [] },
       },
       stage: { id: "stage", slug: "stage", title: "未公開のステージ" },
@@ -210,7 +209,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       counts: emptyCounts,
       helpOpens: { hints: [], solution: 0, explanation: 0 },
       revisions: [],
-      variants: [],
     });
     expect(result).not.toHaveProperty("problems");
     const serialized = JSON.stringify(result);
@@ -420,7 +418,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     });
   });
 
-  it("版は新しい順、類題は非アクティブも返し、前後は単元と課題の順で類題を除く", async () => {
+  it("版は新しい順、前後は単元と課題の順で退役した類題を除く", async () => {
     await prepareDetail();
     await prepareDetail("stage/unit/variant", detailId);
     await prepareDetail("stage/unit/inactive-variant", detailId);
@@ -450,17 +448,10 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       { contentHash: "new", createdAt: "2026-02-01T00:00:00.000Z" },
       { contentHash: "old", createdAt: "2026-01-01T00:00:00.000Z" },
     ]);
-    expect(result.variants).toEqual([
-      { id: "stage/unit/inactive-variant", title: "課題の詳細", active: false },
-      { id: "stage/unit/variant", title: "課題の詳細", active: true },
-    ]);
     expect(result.neighbors).toEqual({
       previous: { id: "second", title: "second" },
       next: { id: "third", title: "third" },
     });
-    const variant = await detail("stage/unit/inactive-variant");
-    expect(variant.task.parentTaskId).toBe(detailId);
-    expect(variant.neighbors).toEqual({ previous: null, next: null });
   });
 
   it("前後の課題は無効な課題を飛ばす", async () => {
@@ -530,7 +521,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     expect((await get(role)).status).toBe(200);
   });
 
-  it("単元・課題順に返し、非アクティブ・類題・別ステージを除き、supportと類題数を返す", async () => {
+  it("単元・課題順に返し、非アクティブ・類題・別ステージを除き、supportを返す", async () => {
     const result = await getTasks();
     expect(result.map((task) => task.id)).toEqual(["first", "second", "third"]);
     expect(result[0]).toEqual({
@@ -541,13 +532,9 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       estimatedMinutes: 15,
       lessonId: "task-lesson",
       support: { hintLevels: 2, solutionUnlock: "after-hints" },
-      variantCount: 1,
       counts: emptyCounts,
     });
-    expect(result.slice(1).map((task) => [task.variantCount, task.lessonId])).toEqual([
-      [0, null],
-      [0, null],
-    ]);
+    expect(result.slice(1).map((task) => task.lessonId)).toEqual([null, null]);
     for (const task of result) {
       expect(task).not.toHaveProperty("definition");
       expect(task).not.toHaveProperty("bundle");

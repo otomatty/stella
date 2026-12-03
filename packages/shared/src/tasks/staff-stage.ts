@@ -9,7 +9,6 @@ export interface StaffStageTask {
   estimatedMinutes: number;
   lessonId: string | null;
   support: { hintLevels: number; solutionUnlock: string } | null;
-  variantCount: number;
   counts: {
     started: number;
     localPassed: number;
@@ -49,7 +48,6 @@ export interface StaffTaskDetail {
     estimatedMinutes: number;
     lessonId: string | null;
     contentHash: string;
-    parentTaskId: string | null;
     manifest: TaskManifest;
   };
   stage: { id: string; slug: string; title: string };
@@ -75,7 +73,6 @@ export interface StaffTaskDetail {
     explanation: number;
   };
   revisions: { contentHash: string; createdAt: string }[];
-  variants: { id: string; title: string; active: boolean }[];
   neighbors: {
     previous: { id: string; title: string } | null;
     next: { id: string; title: string } | null;

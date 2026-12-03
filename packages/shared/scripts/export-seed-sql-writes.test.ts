@@ -860,7 +860,7 @@ describe("seed の書き込み行数", () => {
   );
 
   it(
-    "教材から外れた課題だけを止め、残っている課題は書き直さない",
+    "教材から外れた類題だけを無効化し、行と親の課題 ID を保持する",
     () => {
       const db = migratedDb();
       try {
@@ -870,8 +870,8 @@ describe("seed の書き込み行数", () => {
         expect(before.every((task) => task.active === 1)).toBe(true);
         const taskId = String(before[0]?.id);
         db.prepare(
-          `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, active)
-         select 'retired-task', section_id, title, kind, pattern, skills, estimated_minutes, "order" + 1, content_hash, definition, bundle, 1 from tasks where id = ?`,
+          `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, active, variant_of)
+         select 'retired-task', section_id, title, kind, pattern, skills, estimated_minutes, "order" + 1, content_hash, definition, bundle, 1, id from tasks where id = ?`,
         ).run(taskId);
         const writes = apply(db, sql);
         expect(total(writes)).toBe(1);
@@ -879,9 +879,9 @@ describe("seed の書き込み行数", () => {
         expect(
           db.prepare("select id, active from tasks where id <> 'retired-task' order by id").all(),
         ).toEqual(before);
-        expect(db.prepare("select active from tasks where id = 'retired-task'").get()).toEqual({
-          active: 0,
-        });
+        expect(
+          db.prepare("select active, variant_of from tasks where id = 'retired-task'").get(),
+        ).toEqual({ active: 0, variant_of: taskId });
         expect(apply(db, sql)).toEqual({});
       } finally {
         db.close();
@@ -1056,7 +1056,7 @@ describe("問題のない課題の seed", () => {
     expect(sql).toContain(`select '${lessonId}', s.id,`);
     expect(sql).toMatch(
       new RegExp(
-        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*'${lessonId}', null\\) on conflict`,
+        `insert into tasks \\([^)]*lesson_id\\) values \\('${taskId}',.*'${lessonId}'\\) on conflict`,
       ),
     );
   });

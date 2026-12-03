@@ -14,9 +14,7 @@
  *
  * どの種別でも `never` を選ぶと、解答例と解説を出さない。
  *
- * 予備の類題 (`private/variants/`) は親の課題の素材として返さない。類題はそれぞれ自分の課題として
- * seed され、出題した受講者にだけ、その類題の種別の方針でこの表を当てる (#39)。レビューの観点
- * (`private/review.md`) は受講者へは返さない。
+ * レビューの観点は受講者へ返さない。
  */
 
 import type { TaskStatus } from "./catalog.js";
@@ -292,7 +290,7 @@ export function staleHelpAccess(access: TaskHelpAccess): TaskHelpAccess {
 /** 課題の版 (配布記録の contentHash) の形。 */
 export const HELP_CONTENT_HASH = /^[a-f0-9]{64}$/;
 
-/** 開いた記録に残す素材の種類。予備の類題・レビューの観点はここに無い (受講者へ返さない)。 */
+/** 開いた記録に残す素材の種類。レビューの観点はここに無い (受講者へ返さない)。 */
 export const HELP_ITEMS = ["hint", "solution", "explanation"] as const;
 export type HelpItem = (typeof HELP_ITEMS)[number];
 

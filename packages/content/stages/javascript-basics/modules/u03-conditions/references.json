@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "javascript-basics/u03-conditions@7",
-  "contentHash": "d1939bca3452ba7f64d1cae86ba7b42ca1e49f72f10888741eb98c7fe85a1771",
+  "unitId": "javascript-basics/u03-conditions@8",
+  "contentHash": "5625917ef485e2494fc5c8b631b409c769dfab0e6fed759f0148718c6c44d709",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

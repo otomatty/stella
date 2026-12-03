@@ -786,7 +786,7 @@ function buildOneStage(
     }
 
     if (config.format === 2) {
-      // 動画のあとに出す問題と類題 (#39) では、課題文は VS Code で読む。
+      // 動画のあとに出す問題では、課題文は VS Code で読む。
       for (const task of tasks.filter((t) => t.unitId === moduleDir)) {
         if (task.lessonId === null) continue;
         const readme = task.bundle.files["README.md"];
@@ -822,8 +822,7 @@ function buildOneStage(
     });
   }
 
-  // 固定した開始点が実装を含むのはステージの課題だけ (類題は出題した受講者にしか配らない)。
-  assertFixedStartCovers(tasks.filter((t) => !t.variantOf));
+  assertFixedStartCovers(tasks);
   insertProblemSteps(sections, tasks, stepsAfterTopic);
 
   // タイポしたキーの演習が黙って消えないように、未使用キーはビルドで落とす。
@@ -836,7 +835,7 @@ function buildOneStage(
     );
   }
 
-  if (config.completion === "tasks" && !tasks.some((task) => !task.variantOf)) {
+  if (config.completion === "tasks" && tasks.length === 0) {
     throw new Error(`stages/${slug}/stage.json の completion: tasks には課題が必要です。`);
   }
 

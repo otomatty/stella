@@ -168,7 +168,6 @@ export async function hasRecordedSupport(
 /**
  * 合格した提出が支援付きか。提出に添えた支援 (受講者の申告と LMS が足した記録)・講師への相談
  * としての提出・その提出より前のサーバーの記録 (`hasRecordedSupport`) のどれかがあれば支援付き。
- * スキルの証拠の水準 (`reviewTaskSubmission`) と、類題を出す時期 (#39) が同じ判定を使う。
  */
 export async function isAssistedSubmission(
   db: Db,
@@ -204,6 +203,7 @@ export async function loadTaskSupport(
   scope: { userId: string; stageId?: string; readableOnly?: boolean },
 ): Promise<TaskSupportRecord[]> {
   const where = and(
+    isNull(tasks.variantOf),
     scope.stageId ? eq(sections.stageId, scope.stageId) : undefined,
     scope.readableOnly
       ? and(
@@ -240,8 +240,7 @@ export async function loadTaskSupport(
           .from(tasks)
           .innerJoin(sections, eq(sections.id, tasks.sectionId))
           .innerJoin(stages, eq(stages.id, sections.stageId))
-          // 予備の類題 (#39) はステージの課題として並べない (出題した類題は記録があれば出る)。
-          .where(and(where, eq(tasks.active, true), isNull(tasks.variantOf)))
+          .where(and(where, eq(tasks.active, true)))
       : Promise.resolve([]),
     db
       .select({

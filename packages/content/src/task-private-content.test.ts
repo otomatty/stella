@@ -1,12 +1,4 @@
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  unlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,18 +7,18 @@ import { parsePublicTaskBundle } from "../../shared/src/tasks/catalog.js";
 import { mutantsFail, solutionPasses } from "../scripts/lib/task-run-check.js";
 import { buildContentManifest } from "./manifest.js";
 
-/** 予備の類題 (#39) の書き方と検査。見本の課題に類題を足した一時の教材で確かめる。 */
+/** 見本の課題の解答例・誤答と評価項目を一時の教材で検査する。 */
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sample = join(content, "src/__fixtures__/format2-sample");
-const PARENT = "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page";
-const MARKER = "VARIANT_PRIVATE_MARKER_39";
+const SAMPLE_TASK = "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page";
+const MARKER = "TASK_PRIVATE_MARKER";
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "stella-variants-"));
+  const root = mkdtempSync(join(tmpdir(), "stella-task-fixture-"));
   roots.push(root);
   mkdirSync(join(root, "stages"));
   cpSync(sample, join(root, "stages/dev-env-basics"), {
@@ -37,43 +29,43 @@ function fixture() {
   return root;
 }
 
-const parentTask = () =>
+const sampleDefinition = () =>
   JSON.parse(
     readFileSync(join(sample, "modules/m0-first-page/tasks/q01-first-page/task.json"), "utf8"),
   ) as Record<string, unknown>;
 
-/** 親の課題の類題を 1 問置く。`patch` で task.json を書き換える。 */
-function addVariant(
+/** 見本の単元に課題を 1 問置く。`patch` で task.json を書き換える。 */
+function addTask(
   root: string,
   name: string,
   heading: string,
   patch: Record<string, unknown> = {},
 ): string {
-  const dir = join(root, PARENT, "private/variants", name);
+  const dir = join(root, SAMPLE_TASK, "..", name);
   const html = (text: string) =>
-    `<!doctype html>\n<html lang="ja">\n<head><meta charset="utf-8"><title>類題</title></head>\n<body><h1>${text}</h1></body>\n</html>\n`;
+    `<!doctype html>\n<html lang="ja">\n<head><meta charset="utf-8"><title>課題</title></head>\n<body><h1>${text}</h1></body>\n</html>\n`;
   const files: Record<string, string> = {
-    "README.md": `# 類題 ${name}\n\n\`index.html\` の見出しを「${heading}」に変えます。\n`,
+    "README.md": `# 課題 ${name}\n\n\`index.html\` の見出しを「${heading}」に変えます。\n`,
     "hints.md": "",
     "starter/index.html": html("ここを変更します"),
     "tests/README.md": "# 手元の確認\n",
     "private/solution/index.html": html(heading),
     "private/explanation.md": `${MARKER} 解説\n`,
     "private/review.md": `${MARKER} 観点\n`,
-    // 典型的な誤答 (見出しを変え忘れる)。類題には 1 つ以上が要る。
+    // 典型的な誤答 (見出しを変え忘れる)。
     "private/mutants/m01-unchanged/index.html": html("ここを変更します"),
   };
   for (const [rel, text] of Object.entries(files)) {
     mkdirSync(dirname(join(dir, rel)), { recursive: true });
     writeFileSync(join(dir, rel), text);
   }
-  const base = parentTask();
+  const base = sampleDefinition();
   writeFileSync(
     join(dir, "task.json"),
     JSON.stringify({
       ...base,
       id: `dev-env-basics/m0-first-page/${name}`,
-      title: `類題 ${name}`,
+      title: `課題 ${name}`,
       support: { hintLevels: 0, solutionUnlock: "passed" },
       static: {
         checks: [
@@ -87,15 +79,13 @@ function addVariant(
   return dir;
 }
 
-const CHECK = {
-  kind: "independent",
-  submit: { files: ["index.html"], explanation: true, debuggingRecord: false },
-};
-
 describe("評価項目の直し方ガイド", () => {
-  it.each([false, true])("解答例の行を写した ok はエラーになる (類題: %s)", (variant) => {
+  it.each(["見本の課題", "追加の課題"])("解答例の行を写した ok はエラーになる (%s)", (example) => {
     const root = fixture();
-    const dir = variant ? addVariant(root, "v01-guide", "類題の見出し") : join(root, PARENT);
+    const dir =
+      example === "追加の課題"
+        ? addTask(root, "q02-guide", "案内の見出し")
+        : join(root, SAMPLE_TASK);
     const file = join(dir, "task.json");
     const raw = JSON.parse(readFileSync(file, "utf8"));
     const rubric = raw.review.rubric[0];
@@ -123,7 +113,7 @@ describe("評価項目の直し方ガイド", () => {
 
   it("ガイドだけを足すと定義に入り、課題の内容ハッシュが変わる", () => {
     const root = fixture();
-    const file = join(root, PARENT, "task.json");
+    const file = join(root, SAMPLE_TASK, "task.json");
     const raw = JSON.parse(readFileSync(file, "utf8"));
     const load = () => {
       const task = buildContentManifest(join(root, "stages")).tasks.find(
@@ -149,7 +139,7 @@ describe("評価項目の直し方ガイド", () => {
   });
 });
 
-describe("予備の類題", () => {
+describe("通常課題の解答例・誤答・パターン", () => {
   const gitPatch = {
     runner: "git-record",
     git: { checks: [{ type: "committed", paths: ["index.html"] }] },
@@ -161,7 +151,7 @@ describe("予備の類題", () => {
 
   it("解答例の削除指定を素材から分け、公開 bundle と解答表示用素材に含めない", async () => {
     const root = fixture();
-    const dir = join(root, PARENT);
+    const dir = join(root, SAMPLE_TASK);
     const control = '{ "remove": ["memo.txt"] }\n';
     writeMarker(dir, "starter/memo.txt", "引き継ぎメモ\n");
     writeMarker(dir, "private/solution/.stella-solution.json", control);
@@ -191,14 +181,14 @@ describe("予備の類題", () => {
 
   it("誤答の削除だけの指定も読み、解答に重ねたあとに適用する", async () => {
     const root = fixture();
-    const dir = addVariant(root, "v01-remove", "削除");
+    const dir = addTask(root, "q02-remove", "削除");
     writeMarker(
       dir,
       "private/mutants/m02-remove/.stella-solution.json",
       '{"remove":["index.html"]}',
     );
-    const task = buildContentManifest(join(root, "stages")).tasks.find((t) => t.variantOf);
-    if (!task) throw new Error("類題がありません");
+    const task = buildContentManifest(join(root, "stages")).tasks.find((t) => t.directory === dir);
+    if (!task) throw new Error("課題がありません");
     expect(task.mutants?.["m02-remove"]).toEqual({});
     expect(task.mutantRemoves).toEqual({ "m02-remove": ["index.html"] });
     expect(JSON.stringify(task.bundle)).not.toContain(".stella-solution.json");
@@ -215,7 +205,7 @@ describe("予備の類題", () => {
     "private/mutants/m02-control/nested/.stella-solution.json",
   ])("解答例・誤答の直下以外の削除指定を拒む: %s", (rel) => {
     const root = fixture();
-    const dir = addVariant(root, "v01-remove", "削除");
+    const dir = addTask(root, "q02-remove", "削除");
     writeMarker(dir, rel, '{"remove":["index.html"]}');
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(/解答例・誤答の直下/);
   });
@@ -244,7 +234,7 @@ describe("予備の類題", () => {
   ])("解答例・誤答の不正な削除指定を読み込み時に拒む: %s", (value) => {
     for (const rel of ["private/solution", "private/mutants/m02-control"]) {
       const root = fixture();
-      const dir = addVariant(root, "v01-remove", "削除");
+      const dir = addTask(root, "q02-remove", "削除");
       writeMarker(dir, `${rel}/.stella-solution.json`, value);
       expect(() => buildContentManifest(join(root, "stages"))).toThrow();
     }
@@ -255,7 +245,7 @@ describe("予備の類題", () => {
     (path) => {
       for (const rel of ["private/solution", "private/mutants/m02-control"]) {
         const root = fixture();
-        const dir = addVariant(root, "v01-remove", "削除");
+        const dir = addTask(root, "q02-remove", "削除");
         writeMarker(dir, `${rel}/.stella-solution.json`, JSON.stringify({ remove: [path] }));
         expect(() => buildContentManifest(join(root, "stages"))).toThrow(/protected.*管理ファイル/);
       }
@@ -264,7 +254,7 @@ describe("予備の類題", () => {
 
   it("誤答では存在しないファイルの削除指定も拒む", () => {
     const root = fixture();
-    const dir = addVariant(root, "v01-remove", "削除");
+    const dir = addTask(root, "q02-remove", "削除");
     writeMarker(
       dir,
       "private/mutants/m02-control/.stella-solution.json",
@@ -281,13 +271,13 @@ describe("予備の類題", () => {
     { skipCommit: false, skipGitignore: true, skipIdentity: true },
   ])("git-record の誤答直下の制御ファイルを読み、公開しない: %j", (config) => {
     const root = fixture();
-    const dir = addVariant(root, "v01-git", "Git", gitPatch);
+    const dir = addTask(root, "q02-git", "Git", gitPatch);
     const rel = "private/mutants/m02-control/.stella-mutant.json";
     const encoded = Buffer.from(JSON.stringify(config)).toString("base64");
     writeMarker(dir, rel, JSON.stringify(config));
-    const task = buildContentManifest(join(root, "stages")).tasks.find((t) => t.variantOf);
+    const task = buildContentManifest(join(root, "stages")).tasks.find((t) => t.directory === dir);
     expect(task).toBeDefined();
-    if (!task) throw new Error("類題がありません");
+    if (!task) throw new Error("課題がありません");
     expect(task.mutants?.["m02-control"]).toEqual({ ".stella-mutant.json": encoded });
     expect(JSON.stringify(task.bundle)).not.toContain(".stella-mutant.json");
     expect(JSON.stringify(parsePublicTaskBundle(task.bundle))).not.toContain(".stella-mutant.json");
@@ -296,7 +286,7 @@ describe("予備の類題", () => {
 
   it("ほかの runner では starter に同名ファイルがあっても拒む", () => {
     const root = fixture();
-    const dir = addVariant(root, "v01-static", "静的");
+    const dir = addTask(root, "q02-static", "静的");
     writeMarker(dir, "private/mutants/m02-control/.stella-mutant.json", "{}");
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(/git-record.*直下/);
     writeMarker(dir, "starter/.stella-mutant.json", "{}");
@@ -312,7 +302,7 @@ describe("予備の類題", () => {
     "private/mutants/m02-control/nested/.stella-mutant.json",
   ])("git-record でも誤答直下以外では拒む: %s", (rel) => {
     const root = fixture();
-    const dir = addVariant(root, "v01-git", "Git", gitPatch);
+    const dir = addTask(root, "q02-git", "Git", gitPatch);
     writeMarker(dir, rel, "{}");
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(/git-record.*直下/);
   });
@@ -332,54 +322,15 @@ describe("予備の類題", () => {
     '{"skipIdentity":[]}',
   ])("読み込み時に不正な制御ファイルを拒む: %s", (value) => {
     const root = fixture();
-    const dir = addVariant(root, "v01-git", "Git", gitPatch);
+    const dir = addTask(root, "q02-git", "Git", gitPatch);
     writeMarker(dir, "private/mutants/m02-control/.stella-mutant.json", value);
     expect(() => buildContentManifest(join(root, "stages"))).toThrow();
   });
 
-  it("課題として読み、親の素材・レッスン・PDF に混ぜない", () => {
+  it("台帳にないパターンを通常課題に指定すると落とす", () => {
     const root = fixture();
-    addVariant(root, "v01-profile", "VARIANT_ONLY_PROFILE_MARKER_39", CHECK);
-    addVariant(root, "v02-hobby", "好きなこと");
-    const manifest = buildContentManifest(join(root, "stages"));
-    const parent = manifest.tasks.find((t) => t.definition.id.endsWith("/q01-first-page"));
-    const variants = manifest.tasks.filter((t) => t.variantOf);
-    expect(
-      variants.map((v) => [v.definition.id, v.definition.kind, v.variantOf, v.lessonId]),
-    ).toEqual([
-      ["dev-env-basics/m0-first-page/v01-profile", "independent", parent?.definition.id, null],
-      ["dev-env-basics/m0-first-page/v02-hobby", "basic", parent?.definition.id, null],
-    ]);
-    // 親の非公開の素材に類題を入れない (類題はそれぞれ自分の行に入る)。
-    expect(Object.keys(parent?.privateFiles ?? {}).some((k) => k.startsWith("variants/"))).toBe(
-      false,
-    );
-    for (const variant of variants) {
-      // 配布一式は課題と同じ公開境界を通り、類題の非公開の素材を含まない。
-      const bundle = parsePublicTaskBundle(variant.bundle);
-      expect(bundle.manifest.id).toBe(variant.definition.id);
-      expect(JSON.stringify(variant.bundle)).not.toContain(Buffer.from(MARKER).toString("base64"));
-      expect(variant.privateFiles["solution/index.html"]).toBeDefined();
-      // 参照元は親の課題文のものを使う。
-      expect(bundle.manifest.references).toEqual(parent?.bundle.manifest.references);
-    }
-    // 類題は課題文のレッスンを作らない (Web の課題一覧に出ない)。
-    const lessons = JSON.stringify(manifest.stages);
-    expect(lessons).not.toContain("v01-profile");
-    expect(lessons).not.toContain("VARIANT_ONLY_PROFILE_MARKER_39");
-  });
-
-  it("類題のパターンが親と違えば落とす", () => {
-    const root = fixture();
-    addVariant(root, "v01-other", "別", { pattern: "unknown-pattern" });
+    addTask(root, "q02-unknown-pattern", "パターンの確認", { pattern: "unknown-pattern" });
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(/未知のパターン/);
-    const patterns = JSON.parse(readFileSync(join(root, "patterns.json"), "utf8")) as unknown[];
-    writeFileSync(
-      join(root, "patterns.json"),
-      JSON.stringify([...patterns, { id: "other-pattern", title: "別のパターン" }]),
-    );
-    addVariant(root, "v01-other", "別", { pattern: "other-pattern" });
-    expect(() => buildContentManifest(join(root, "stages"))).toThrow(/親の課題.*と違います/);
   });
 
   it("パターンの台帳の重複を落とす", () => {
@@ -389,83 +340,34 @@ describe("予備の類題", () => {
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(/重複/);
   });
 
-  it("類題の形の誤り (tests・解答例・task.json の欠け、統合、入れ子の予備、開始点) を落とす", () => {
-    for (const [mutate, message] of [
-      [(dir: string) => rmSync(join(dir, "tests"), { recursive: true }), /tests が必要/],
-      [
-        (dir: string) => rmSync(join(dir, "private/solution"), { recursive: true }),
-        /private\/solution が必要/,
-      ],
-      [(dir: string) => unlinkSync(join(dir, "task.json")), /ENOENT|task\.json/],
-      [(dir: string) => mkdirSync(join(dir, "private/variants")), /private\/variants を置けません/],
-      [
-        (dir: string) => mkdirSync(join(dir, "private/variant-templates")),
-        /private\/variant-templates を置けません/,
-      ],
-      [(dir: string) => mkdirSync(join(dir, "fixed-start")), /fixed-start を置けません/],
-    ] as const) {
-      const root = fixture();
-      mutate(addVariant(root, "v01-broken", "壊れた類題"));
-      expect(() => buildContentManifest(join(root, "stages"))).toThrow(message);
-    }
-    const root = fixture();
-    addVariant(root, "v01-integration", "統合", {
-      kind: "integration",
-      submit: { files: ["index.html"], explanation: true, debuggingRecord: false },
-    });
-    expect(() => buildContentManifest(join(root, "stages"))).toThrow(/類題の kind/);
-  });
-
-  it("類題の ID の重複 (課題と同じ名前・ID とフォルダーの不一致) を落とす", () => {
-    const same = fixture();
-    addVariant(same, "q01-first-page", "同じ名前");
-    expect(() => buildContentManifest(join(same, "stages"))).toThrow(/ID が重複/);
-    const mismatch = fixture();
-    addVariant(mismatch, "v01-a", "ずれ", { id: "dev-env-basics/m0-first-page/v01-b" });
-    expect(() => buildContentManifest(join(mismatch, "stages"))).toThrow(/一致しません/);
-  });
-
-  it("予備のフォルダーには類題のフォルダーと .gitkeep だけを置ける", () => {
-    const root = fixture();
-    writeFileSync(join(root, PARENT, "private/variants/README.md"), "メモ");
-    expect(() => buildContentManifest(join(root, "stages"))).toThrow(/1 問 1 フォルダー/);
-  });
-
-  it("類題には典型的な誤答が要り、受講者が書き換えるファイルだけを置ける", () => {
-    const none = fixture();
-    rmSync(join(addVariant(none, "v01-none", "誤答なし"), "private/mutants"), { recursive: true });
-    expect(() => buildContentManifest(join(none, "stages"))).toThrow(/典型的な誤答/);
-    const empty = fixture();
-    const emptyDir = addVariant(empty, "v01-empty", "誤答が空");
-    rmSync(join(emptyDir, "private/mutants/m01-unchanged"), { recursive: true });
-    writeFileSync(join(emptyDir, "private/mutants/.gitkeep"), "");
-    expect(() => buildContentManifest(join(empty, "stages"))).toThrow(/典型的な誤答/);
+  it("誤答には受講者が書き換えるファイルだけを置ける", () => {
     for (const [rel, message] of [
       ["tests/README.md", /protected/],
       ["other.html", /starter・解答例にあるファイルだけ/],
     ] as const) {
       const root = fixture();
-      const dir = addVariant(root, "v01-bad", "誤答の誤り");
+      const dir = addTask(root, "q02-bad", "誤答の誤り");
       mkdirSync(dirname(join(dir, "private/mutants/m02", rel)), { recursive: true });
       writeFileSync(join(dir, "private/mutants/m02", rel), "x");
       expect(() => buildContentManifest(join(root, "stages"))).toThrow(message);
     }
     // 誤答は配布一式にも非公開の素材 (D1) にも入れない。
     const root = fixture();
-    addVariant(root, "v01-ok", "誤答あり");
-    const variant = buildContentManifest(join(root, "stages")).tasks.find((t) => t.variantOf);
-    expect(Object.keys(variant?.mutants ?? {})).toEqual(["m01-unchanged"]);
-    expect(Object.keys(variant?.privateFiles ?? {}).some((k) => k.includes("mutants"))).toBe(false);
-    expect(Object.keys(variant?.bundle.files ?? {}).some((k) => k.includes("mutants"))).toBe(false);
+    const dir = addTask(root, "q02-ok", "誤答あり");
+    const task = buildContentManifest(join(root, "stages")).tasks.find((t) => t.directory === dir);
+    expect(Object.keys(task?.mutants ?? {})).toEqual(["m01-unchanged"]);
+    expect(Object.keys(task?.privateFiles ?? {}).some((k) => k.includes("mutants"))).toBe(false);
+    expect(Object.keys(task?.bundle.files ?? {}).some((k) => k.includes("mutants"))).toBe(false);
   });
 
   it("誤答は解答例に重ねて手元の検査で落ちることを確かめ、通ってしまう誤答を落とす", async () => {
     const root = fixture();
-    const dir = addVariant(root, "v01-check", "確かめる");
-    const load = () => buildContentManifest(join(root, "stages")).tasks.find((t) => t.variantOf);
-    const variant = load();
-    if (!variant) throw new Error("類題がありません");
-    expect(await mutantsFail(variant)).toBe(1);
+    const dir = addTask(root, "q02-check", "確かめる");
+    const load = () =>
+      buildContentManifest(join(root, "stages")).tasks.find((t) => t.directory === dir);
+    const task = load();
+    if (!task) throw new Error("課題がありません");
+    expect(await mutantsFail(task)).toBe(1);
     // 解答例と同じ見出しの「誤答」はテストで落ちない (テストがその誤りを見逃している)。
     cpSync(
       join(dir, "private/solution/index.html"),
@@ -473,7 +375,7 @@ describe("予備の類題", () => {
       { recursive: true },
     );
     const weak = load();
-    if (!weak) throw new Error("類題がありません");
+    if (!weak) throw new Error("課題がありません");
     await expect(mutantsFail(weak)).rejects.toThrow(/誤答 m02-same .*落ちません/);
   });
 });

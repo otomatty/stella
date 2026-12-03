@@ -127,7 +127,6 @@ export const SEED_INPUT_PATHS = [
   "packages/shared/src/tasks/starter-code.ts",
   "packages/shared/src/tasks/submission-support.ts",
   "packages/shared/src/tasks/submission.ts",
-  "packages/shared/src/tasks/variants.ts",
   "apps/web/src/data/seed-catalog.ts",
   "apps/web/src/components/learner/slides-skin.css",
   "apps/api/scripts/seed-d1.ts",

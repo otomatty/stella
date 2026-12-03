@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-training/u03-confirm-record@6",
-  "contentHash": "0d9171e63d255c63b08cf449e07cc2467887b1de37ec78ae741d6b8a245c1892",
+  "contentHash": "3374dd5ef2195cb85eedf7e4b44c75024e47e434d2f6cac0d83b179908c87b13",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

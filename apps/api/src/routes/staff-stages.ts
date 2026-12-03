@@ -142,19 +142,11 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
       return c.json({ tasks: [], prerequisites } satisfies StaffStageTasksResponse);
 
     const countsOf = await taskCounts(db, inSubquery(tasks.id, eligible));
-    const variants = await db
-      .select({ taskId: tasks.variantOf, count: count() })
-      .from(tasks)
-      .where(and(eq(tasks.active, true), inSubquery(tasks.variantOf, eligible)))
-      .groupBy(tasks.variantOf);
-
-    const variantsByTask = new Map(variants.map((row) => [row.taskId, row.count]));
     const result: StaffStageTask[] = rows.map(({ definition, ...task }) => {
       return {
         ...task,
         kind: task.kind as TaskKind,
         support: readSupport(definition),
-        variantCount: variantsByTask.get(task.id) ?? 0,
         counts: countsOf(task.id),
       };
     });
@@ -194,7 +186,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
       .innerJoin(stages, eq(stages.id, sections.stageId))
       .leftJoin(taskPrivate, eq(taskPrivate.taskId, tasks.id))
-      .where(eq(tasks.id, taskId));
+      .where(and(eq(tasks.id, taskId), isNull(tasks.variantOf)));
     if (!row) throw new ApiError("課題が見つかりません", 404);
     let definition: unknown;
     try {
@@ -240,7 +232,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
             : [];
         })
       : [];
-    const [countsOf, ruleRows, opens, revisions, variants, ordered] = await Promise.all([
+    const [countsOf, ruleRows, opens, revisions, ordered] = await Promise.all([
       taskCounts(db, eq(tasks.id, taskId)),
       ruleRefs.length === 0
         ? []
@@ -273,11 +265,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         .where(eq(taskRevisions.taskId, taskId))
         .orderBy(desc(taskRevisions.createdAt)),
       db
-        .select({ id: tasks.id, title: tasks.title, active: tasks.active })
-        .from(tasks)
-        .where(eq(tasks.variantOf, taskId))
-        .orderBy(asc(tasks.order), asc(tasks.id)),
-      db
         .select({ id: tasks.id, title: tasks.title })
         .from(tasks)
         .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -298,7 +285,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         estimatedMinutes: row.task.estimatedMinutes,
         lessonId: row.task.lessonId,
         contentHash: row.task.contentHash,
-        parentTaskId: row.task.variantOf,
         manifest: bundle.manifest,
       },
       stage: row.stage,
@@ -331,7 +317,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         ...revision,
         createdAt: revision.createdAt.toISOString(),
       })),
-      variants,
       neighbors: {
         previous: ordered[index - 1] ?? null,
         next: index < 0 ? null : (ordered[index + 1] ?? null),

@@ -187,12 +187,6 @@ export function StaffStageDetail({ stageId }: { stageId: string }) {
             <span>
               人の確認待ち <WaitingCount count={waiting} />
             </span>
-            <span>
-              類題のある課題{" "}
-              <strong>
-                {data.tasks.filter((task) => task.variantCount > 0).length} / {data.tasks.length}
-              </strong>
-            </span>
             {videos && videos.total > 0 ? (
               <span className="flex items-center gap-2">
                 <span>
@@ -276,7 +270,6 @@ const TASK_TABLE_HEADINGS = [
   "合格",
   "確認待ち",
   "ヒント / 解答例",
-  "類題",
 ] as const;
 
 function TaskTableHeader() {
@@ -284,10 +277,7 @@ function TaskTableHeader() {
     <TableHeader>
       <TableRow>
         {TASK_TABLE_HEADINGS.map((title, index) => (
-          <TableHead
-            key={title}
-            className={(index >= 2 && index <= 6) || index === 8 ? "text-right" : ""}
-          >
+          <TableHead key={title} className={index >= 2 && index <= 6 ? "text-right" : ""}>
             {title}
           </TableHead>
         ))}
@@ -359,7 +349,7 @@ function StaffStageDetailSkeleton() {
                 {["first-unit", "second-unit"].map((unit) => (
                   <Fragment key={unit}>
                     <TableRow className="bg-sunken">
-                      <TableCell colSpan={9}>
+                      <TableCell colSpan={8}>
                         <Skeleton className="h-4 w-64 max-w-full" />
                       </TableCell>
                     </TableRow>
@@ -379,9 +369,6 @@ function StaffStageDetailSkeleton() {
                         ))}
                         <TableCell className="min-w-48">
                           <Skeleton className="h-3.5 w-40 max-w-full" />
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <Skeleton className="ml-auto h-4 w-6 max-w-full" />
                         </TableCell>
                       </TableRow>
                     ))}
@@ -474,14 +461,14 @@ function TasksTab({
               .map((section) => (
                 <Fragment key={section.section.id}>
                   <TableRow className="bg-sunken">
-                    <TableCell colSpan={9} className="font-semibold">
+                    <TableCell colSpan={8} className="font-semibold">
                       {section.section.title} · 教材 {section.lessonCount} 件 ·{" "}
                       {section.tasks.length} 課題
                     </TableCell>
                   </TableRow>
                   {section.visible.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={9} className="text-ink-3">
+                      <TableCell colSpan={8} className="text-ink-3">
                         この単元に課題はありません
                       </TableCell>
                     </TableRow>
@@ -521,9 +508,6 @@ function TasksTab({
                         <TableCell className="min-w-48 whitespace-normal text-xs text-ink-2">
                           {taskSupportLabel(task.support)}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          {task.variantCount}
-                        </TableCell>
                       </TableRow>
                     ))
                   )}
@@ -531,7 +515,7 @@ function TasksTab({
               ))}
             {matches.every((section) => (filtering ? section.visible.length === 0 : false)) ? (
               <TableRow>
-                <TableCell colSpan={9} className="text-ink-3">
+                <TableCell colSpan={8} className="text-ink-3">
                   該当する課題はありません
                 </TableCell>
               </TableRow>

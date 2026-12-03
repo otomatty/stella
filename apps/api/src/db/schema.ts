@@ -351,11 +351,7 @@ export const tasks = sqliteTable(
     active: integer("active", { mode: "boolean" }).notNull().default(true),
     /** seed が課題ごとに作る課題文のレッスン (`lessons.id`)。そのレッスンの「VS Code で開く」が課題を配る。 */
     lessonId: text("lesson_id"),
-    /**
-     * 類題 (`tasks/<課題>/private/variants/<類題>/`) なら親の課題 ID (#39・0057)。類題はステージの
-     * 課題一覧・修了の判定に出さず (`isNull(tasks.variantOf)` で絞る)、出題した受講者
-     * (`variant_reviews`) にだけ配る。親が教材から外れても類題のままにするため外部キーにしない。
-     */
+    /** 退役した類題の親課題 ID。通常課題の一覧・配布・修了判定から履歴を除くために使う。 */
     variantOf: text("variant_of"),
   },
   (t) => ({
@@ -478,7 +474,7 @@ export const taskHelpOpens = sqliteTable(
     taskId: text("task_id")
       .notNull()
       .references(() => tasks.id, { onDelete: "cascade" }),
-    /** `hint` / `solution` / `explanation`。予備の類題とレビューの観点は開けないので無い。 */
+    /** `hint` / `solution` / `explanation`。レビューの観点は開けないので無い。 */
     item: text("item", { enum: ["hint", "solution", "explanation"] }).notNull(),
     /** ヒントの段 (1〜)。解答例・解説は 0。 */
     level: integer("level").notNull().default(0),
@@ -501,13 +497,7 @@ export const taskHelpOpens = sqliteTable(
   }),
 );
 
-/**
- * 受講者ごとの類題の出題 (#39・07 §7.2・03 §7)。1 行 = 受講者・パターンの 1 回の出題で、
- * `step` は 1 から順。出す時期と目的は `@stella/shared/tasks/variants` の `nextVariantSlot` が決め、
- * 今日の類題の画面を開いたときに積む・出す (`lib/variant-reviews.ts`)。
- * 受講者・パターンの同じ段を 2 度積まない・同じ類題を 2 度出さない・出したまま合格していない類題は
- * 受講者ごとに 1 つ (人が合格を覆して戻した出題は除く)、を一意制約で守る。
- */
+/** 退役した類題の出題履歴 (#39)。 */
 export const variantReviews = sqliteTable(
   "variant_reviews",
   {

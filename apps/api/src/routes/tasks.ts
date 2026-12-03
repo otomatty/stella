@@ -117,8 +117,8 @@ async function stageTaskList(
     const stageId = c.req.param("stageId");
     if (!(await canAccessTasks(db, caller, stageId)))
       throw new ApiError("task stage not found", 404);
-    // definition と bundle と task_private は一覧の SELECT に含めない。予備の類題 (#39) は
-    // ステージの課題一覧に出さない (出題した受講者にだけ、今日の類題として出す)。
+    // definition と bundle と task_private は一覧の SELECT に含めない。退役した類題は
+    // ステージの課題一覧から除く。
     const rows = await db
       .select({
         id: tasks.id,
@@ -424,7 +424,6 @@ async function problemResults(
       });
     }
     const locks = await loadStageStepLocks(db, caller.id, row.stageId, {
-      variantTaskId: row.variantOf === null ? undefined : row.id,
       hashCache,
     });
     const problemTask = locks.byTask.get(row.id);
@@ -526,7 +525,6 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
       .leftJoin(taskFixedStarts, eq(taskFixedStarts.taskId, tasks.id))
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    // 予備の類題は出題した受講者にだけ配る (#39)。
     if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
     const bundle = parsePublicTaskBundle(JSON.parse(row.bundle));
     requireTaskExtensionVersion(
@@ -684,8 +682,7 @@ tasksRoute.post("/api/tasks/fixed-start", async (c) => {
 
 /**
  * ヒント・解答例・解説の解放の状態 (#36・07 §8)。`contentHash` は受講者の手元の版 (配布記録) で、
- * 本文はその版の素材のうち、その版で開いた記録があり今も開ける素材だけに付く。予備の類題と
- * レビューの観点は返さない。読むだけで記録はしない。
+ * 本文はその版の素材のうち、その版で開いた記録があり今も開ける素材だけに付く。レビューの観点は返さない。読むだけで記録はしない。
  */
 tasksRoute.get("/api/tasks/help", async (c) => {
   try {

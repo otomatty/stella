@@ -10,8 +10,7 @@
  *   解答例を開く条件・挑戦の回数) が今の版と同じときだけで、判定は今の版の表で行う。方針が違えば
  *   素材を出さず、受け取り直しを案内する。
  * - 返すのはヒント (`hints.md` の段)・解答例 (`solution/`)・解説 (`explanation.md`) だけで、
- *   予備の類題 (`variants/`) とレビューの観点 (`review.md`) はどの条件でも返さない。類題 (#39) は
- *   それぞれ自分の課題の行として入り、出題した受講者にだけ、その類題の種別の方針で素材を返す。
+ *   レビューの観点 (`review.md`) はどの条件でも返さない。
  * - 開いたら `task_help_opens` に記録してから返す (記録できなければ返さない)。記録は提出の支援
  *   記録に足し (`withRecordedHelp`)、水準と確認A・Bの人に回す判定 (`hasRecordedSupport`) にも効く。
  *   固定した開始点 (`task_fixed_start_uses` → `withRecordedFixedStart`) と同じ形にそろえている。
@@ -280,9 +279,7 @@ async function loadServed(
 }
 
 /**
- * 受講者が読める課題 (`canAccessTask`: 公開中の format 2 で、受講中か修了。予備の
- * 類題は出題した受講者だけ、#39) の解放の判定に要るものを集める。読めない課題は 404 (課題がある
- * かどうかも返さない)。類題の解放の条件は、その類題の種別の方針 (`taskHelpAccess`) に従う。
+ * 受講者が読める課題を `canAccessTask` で確かめ、素材の解放を判定するために必要な情報を集める。
  */
 async function loadHelpContext(
   db: Db,

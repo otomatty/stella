@@ -934,7 +934,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
     expect(problemRow).toContain(`'${taskId}', 'q01-first-page'`);
     expect(sql).toMatch(
       new RegExp(
-        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*null, null\\) on conflict`,
+        `insert into tasks \\([^)]*lesson_id\\) values \\('${taskId}',.*null\\) on conflict`,
       ),
     );
     expect(sql).toContain(`delete from task_fixed_starts where task_id = '${taskId}';`);

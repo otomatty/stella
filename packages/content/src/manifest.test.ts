@@ -151,7 +151,6 @@ describe("buildContentManifest", () => {
       [`${taskDir}/hints.md`]: "## ヒント1 足し算\n\n+ を使う。\n",
       [`${taskDir}/private/solution/src/q01.js`]: "export const sum = (a, b) => a + b;\n",
       [`${taskDir}/private/explanation.md`]: "2 つの整数を足した結果を返す。\n",
-      [`${taskDir}/private/variants/.gitkeep`]: "",
     };
     try {
       for (const [path, contents] of Object.entries(files)) {
@@ -1321,7 +1320,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
         ]);
         expect(
           tasks
-            .filter((task) => task.stageId === slug && !task.variantOf)
+            .filter((task) => task.stageId === slug)
             .map(({ definition, bundle }) => [
               definition.id,
               definition.kind,
@@ -1342,7 +1341,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
             title: "続きは準備中 確認クイズ",
           }),
         ]);
-        expect(tasks.filter((task) => task.stageId === slug && !task.variantOf)).toHaveLength(8);
+        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(8);
       } else if (slug === "dom-basics") {
         expect(stage?.format).toBe(2);
         expect(sectionIds).toEqual(["u03-input-errors", "u99-coming-soon"]);
@@ -1352,7 +1351,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
             title: "続きは準備中 確認クイズ",
           }),
         ]);
-        expect(tasks.filter((task) => task.stageId === slug && !task.variantOf)).toHaveLength(8);
+        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(8);
       } else {
         expect(sectionIds).toEqual(["m0-orientation"]);
         expect(

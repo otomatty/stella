@@ -288,8 +288,6 @@ function main() {
       "<!-- 執筆者向け。AI が「満たさない」を付けたときの直し方は task.json の review.rubric の項目に guide として書けます。問題点に行番号やファイル名を入れず、NG / OK は課題と別の題材で、解答例を写さずに書きます。 -->\n",
   );
   writeFileSync(join(taskDir, "hints.md"), hintsMarkdown(support.hintLevels));
-  mkdirSync(join(taskDir, "private", "variants"), { recursive: true });
-  writeFileSync(join(taskDir, "private", "variants", ".gitkeep"), "");
   writeFileSync(
     join(taskDir, "private", "explanation.md"),
     "# 解説\n\n合格後に読む解説を書きます。\n",

@@ -70,20 +70,19 @@ describe("課題詳細の表示", () => {
       { label: "合格", count: 1 },
     ]);
   });
-  it("GitHubのソース・類題・変更履歴へパスの区切りを保ってリンクする", () => {
+  it("GitHubのソース・変更履歴へパスの区切りを保ってリンクする", () => {
     const path = "packages/content/stages/example/modules/unit/tasks/q01";
     const root = "https://github.com/otomatty/stella";
     expect(taskGithubUrl(path)).toBe(`${root}/tree/main/${path}`);
-    expect(taskGithubUrl(path, "variants")).toBe(`${root}/tree/main/${path}/private/variants`);
     expect(taskGithubUrl(path, "history")).toBe(`${root}/commits/main/${path}`);
     expect(taskGithubUrl("path/日本語 #?")).toBe(
       `${root}/tree/main/path/${encodeURIComponent("日本語 #?")}`,
     );
   });
   it("タブの既定値は概要で、不正な検索パラメーターも概要へ戻す", () => {
-    for (const value of [undefined, null, "", "invalid", ["statement"]])
+    for (const value of [undefined, null, "", "invalid", "variants", ["statement"]])
       expect(parseStaffTaskTab(value)).toBe("overview");
-    for (const value of ["overview", "statement", "submissions", "variants", "revisions"])
+    for (const value of ["overview", "statement", "submissions", "revisions"])
       expect(parseStaffTaskTab(value)).toBe(value);
   });
 });

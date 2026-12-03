@@ -244,7 +244,6 @@ describe("問題つきの課題のファイル", () => {
       "private/solution/src/q02-split-bill.ts": "export const split = 1;\n",
       "private/explanation.md": "解説\n",
       "private/review.md": "観点\n",
-      "private/variants/.gitkeep": "",
       ...files,
     };
     body["task.json"] = JSON.stringify(task);
@@ -386,16 +385,6 @@ describe("問題つきの課題のファイル", () => {
     expect(() => build(root)).toThrow(/問題つきの課題だけに置けます/);
   });
 
-  it("類題に problem-hints/ を置けない", () => {
-    const root = place({
-      "private/variants/v01/problem-hints/q01-add-tax.md": "ヒント",
-      "private/variants/v01/task.json": JSON.stringify(
-        problemTask({ id: "dev-env-basics/m0-first-page/v01" }),
-      ),
-    });
-    expect(() => build(root)).toThrow(/類題には problem-hints\/ を置けません/);
-  });
-
   it("同じ単元と前の単元の手がかりを順番に解決し、配布物と指紋を保つ", async () => {
     const root = place({});
     const before = build(root).tasks.find((t) => t.definition.id === problemTask().id);
@@ -462,20 +451,6 @@ describe("問題つきの課題のファイル", () => {
       /q02-problems.*refs には動画のトピック ID を書きます.*m0-first-page\/l9-missing/,
     );
   });
-
-  it.each([{ refs: ["0-1-1"] }, { problems: [{ ...problemTask().problems[0], refs: ["0-1-1"] }] }])(
-    "類題には refs を書けない",
-    (patch) => {
-      const root = place({});
-      const variant = join(root, unit, "private/variants/v01");
-      mkdirSync(variant);
-      writeFileSync(
-        join(variant, "task.json"),
-        JSON.stringify(problemTask({ ...patch, id: "dev-env-basics/m0-first-page/v01" })),
-      );
-      expect(() => build(root)).toThrow(/類題.*v01.*refs.*0-1-1/);
-    },
-  );
 
   it("問題レッスンの題名と重なる説明を省き、雛形の補足を本文に残す", () => {
     const problems = [...problemTask().problems, { id: "q03-same", title: "同じ題" }].map(
@@ -604,18 +579,6 @@ describe("問題つきの課題のファイル", () => {
     const root = place({ "README.md": "課題\n" });
     expect(() => build(root)).toThrow(
       /問題つきの課題には README\.md を置きません。.*\/\/ 問N.*refs.*dev-env-basics\/m0-first-page\/q02-problems/,
-    );
-  });
-
-  it("問題つきの類題に README.md を置けない", () => {
-    const root = place({
-      "private/variants/v01/README.md": "類題\n",
-      "private/variants/v01/task.json": JSON.stringify(
-        problemTask({ id: "dev-env-basics/m0-first-page/v01" }),
-      ),
-    });
-    expect(() => build(root)).toThrow(
-      /問題つきの課題には README\.md を置きません。.*dev-env-basics\/m0-first-page\/v01/,
     );
   });
 

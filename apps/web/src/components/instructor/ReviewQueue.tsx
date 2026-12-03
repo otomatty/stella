@@ -16,7 +16,6 @@ import {
   ClipboardList,
   Edit,
   ListTree,
-  RotateCcw,
   Sparkles,
 } from "@/lib/icons";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -50,7 +49,6 @@ import {
 import { AiPassedList } from "./AiPassedList";
 import { ReviewMetricsPanel } from "./ReviewMetricsPanel";
 import { TaskBoardPanel } from "./TaskBoardPanel";
-import { VariantStockPanel } from "./VariantStockPanel";
 
 interface ReviewQueueProps {
   setPage: (p: string) => void;
@@ -68,7 +66,6 @@ type GroupFilter = "all" | ReviewQueueGroup | "ai-checking";
  * - AI が判定した提出: いつでも確認できる (確認済み・コメント・覆す)。
  * - テストで合格した提出: 受け取った提出から、テストで確定した行を新しい順に読む。判定は変えない。
  * - 見直しの数字: しきい値の月次見直しに使う割合。
- * - 類題の在庫: コードの復習の類題が足りないパターンと、在庫切れで待っている受講者 (#39)。
  */
 export const ReviewQueue = ({
   setPage,
@@ -144,9 +141,6 @@ export const ReviewQueue = ({
               </TabsTrigger>
               <TabsTrigger value="metrics" icon={<BarChart />}>
                 見直しの数字
-              </TabsTrigger>
-              <TabsTrigger value="variant-stock" icon={<RotateCcw />}>
-                類題の在庫
               </TabsTrigger>
             </>
           ) : null}
@@ -350,9 +344,6 @@ export const ReviewQueue = ({
             </TabsContent>
             <TabsContent value="metrics">
               <ReviewMetricsPanel />
-            </TabsContent>
-            <TabsContent value="variant-stock">
-              <VariantStockPanel />
             </TabsContent>
           </>
         ) : null}

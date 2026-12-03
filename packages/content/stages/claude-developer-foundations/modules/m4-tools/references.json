@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m4-tools@4",
-  "contentHash": "f26811c1875326241c163c23a413ca71790f515c0e89b2a8a39873f002bb1584",
+  "contentHash": "626d4414f119a2a7f00d8aac4eab37a61beb581d747597b103277625807f7b69",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

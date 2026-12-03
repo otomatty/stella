@@ -1,6 +1,6 @@
 ---
 name: stella-course
-description: "STELLA のステージ・課題・知識問題を作るスキル。format 2 のステージを新しく書く、単元や課題を足す・直す、既存の研修教材 (Markdown の問題集、PDF、コード) を STELLA の課題に移す・分割する、課題 (task.json、README、starter、tests、解答例、誤答、ヒント、類題) を足す・直す、C# の課題を作る、特定の受講者向けの Extra ステージを作る、といった依頼で使う。"
+description: "STELLA のステージ・課題・知識問題を作るスキル。format 2 のステージを新しく書く、単元や課題を足す・直す、既存の研修教材 (Markdown の問題集、PDF、コード) を STELLA の課題に移す・分割する、課題 (task.json、README、starter、tests、解答例、誤答、ヒント) を足す・直す、C# の課題を作る、特定の受講者向けの Extra ステージを作る、といった依頼で使う。"
 ---
 
 # STELLA のステージと課題 (format 2) を作る
@@ -69,9 +69,9 @@ node "$SKILL/scripts/scaffold.mjs" task \
   --runner <runner> --kind <kind> --title "<題>"
 ```
 
-scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`hints.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/explanation.md`、`private/review.md`、`private/variants/.gitkeep` も置きます。既存の課題フォルダーがあるときは何も書きません。oxlint の規則は `packages/content/lint/` で定義します。scaffold のあとに `bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出し、生成物は手で直さないでください。
+scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`hints.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/explanation.md`、`private/review.md` も置きます。既存の課題フォルダーがあるときは何も書きません。oxlint の規則は `packages/content/lint/` で定義します。scaffold のあとに `bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出し、生成物は手で直さないでください。
 
-問題つきの課題を作るときは README.md を置かず、各問題ファイルの先頭に `// 問N` で始まるコメントを書きます。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) を記し、共通のルール・進め方・教材の URL は書きません。手がかりは `task.json` の `refs` に書きます (類題では使えません)。
+問題つきの課題を作るときは README.md を置かず、各問題ファイルの先頭に `// 問N` で始まるコメントを書きます。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) を記し、共通のルール・進め方・教材の URL は書きません。手がかりは `task.json` の `refs` に書きます。
 
 書いたあとにやること。
 
@@ -100,7 +100,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題
 
 落ちたら、エラーが指す文書の規則に戻って教材を直します。検査を通すために、テストの期待値を緩める、`protected` からテストや設定を外す、誤答を消す、ということはしないでください。
 
-解答例は、拡張と同じランナーで実行されます。Node 系は `npm ci` をします。C# は .NET SDK 10 の `dotnet test` です。類題の `private/mutants/` は、解答例に重ねると不合格になることまで検査します。
+解答例は、拡張と同じランナーで実行されます。Node 系は `npm ci` をします。C# は .NET SDK 10 の `dotnet test` です。通常課題の `private/mutants/` は、解答例に重ねると不合格になることまで検査します。
 
 ## 7. 受講者に出す
 
@@ -109,7 +109,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題
 
 ## やってはいけないこと
 
-- 解答例、講師用の追加ケース、未出題の確認問題を `private/` の外に置かない。予備の確認は `private/variants/` の類題にし、未出題のまま配らない。
+- 解答例、講師用の追加ケースを `private/` の外に置かない。
 - 受講者の提出物や、個人の学習記録を教材に入れない。
 - 人に見せたくない内容を、図解、サムネイル、課題文の画像に入れない。
 - 検査を通すために tests や protected を弱めない。

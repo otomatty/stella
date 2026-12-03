@@ -21,7 +21,6 @@ const task: StaffStageTask = {
   estimatedMinutes: 30,
   lessonId: "task-lesson",
   support: null,
-  variantCount: 2,
   counts: {
     started: 4,
     localPassed: 3,
