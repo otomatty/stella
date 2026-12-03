@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
 id: 5-2-2
 title: 数の大小で並べる
 takeaway: "sort に比較関数を渡すと、数の大小で並べ替えられます。"

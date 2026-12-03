@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-functions-rest-parameters]
 id: 4-3-1
 title: 配列を引数に広げて渡す
 takeaway: "配列の前に ... を書くと、要素を 1 つずつの引数として渡せます。"

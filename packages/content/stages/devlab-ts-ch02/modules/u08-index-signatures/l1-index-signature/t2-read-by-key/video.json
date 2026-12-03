@@ -1,0 +1,417 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`stock[title]` で値を取り出し、キーが無いときは `undefined` になるので `??` で補える。",
+    "stuck": "ドットの後ろに変数名を書いたり、存在しないキーからも数値が返ると思ったりする。",
+    "points": ["角かっこで変数の値をキーにして読み、キーがなければ ?? で冊数を補う。"],
+    "leaveOut": ["プロトタイプ由来のプロパティや型アサーションは扱わない。"]
+  },
+  "summary": ["角かっこは変数の値をキーにします。", "キーがなければ疑問符二つの右の値を使います。"],
+  "scenes": [
+    {
+      "id": "dot-key",
+      "role": "example",
+      "title": "ドットの後ろはキーの名前",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "object.propertyName の構文では、 propertyName は有効な JavaScript の 識別子でなければならず、予約語であっても構いません。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "propertyName アクセスするプロパティの識別子名です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"雨の庭\";",
+        "console.log(stock.title);",
+        "// => undefined"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "利用者が調べたい題名を title に入れます。",
+          "speech": "利用者が調べたい題名をタイトルに入れます。",
+          "focus": [3]
+        },
+        {
+          "say": "stock.title は、title というキーを探します。",
+          "type": [4],
+          "speech": "ストックドットタイトルは、タイトルというキーを探します。",
+          "part": {
+            "line": 4,
+            "text": "stock.title"
+          }
+        },
+        {
+          "say": "そのキーは登録していないので、undefined です。",
+          "type": [5],
+          "speech": "そのキーは登録していないので、アンディファインドです。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "read-dynamic",
+      "role": "syntax",
+      "title": "題名を角かっこで渡す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"雨の庭\";",
+        "console.log(stock[title]);",
+        "// => 7"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "角かっこは変数の値をキーにします。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "[title]"
+          }
+        },
+        {
+          "say": "title に入っている雨の庭を探します。",
+          "speech": "タイトルに入っている雨の庭を探します。",
+          "part": {
+            "line": 3,
+            "text": "雨の庭"
+          }
+        },
+        {
+          "say": "雨の庭の在庫は七冊です。",
+          "type": [5],
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "pick-key-quiz",
+      "role": "quiz",
+      "title": "変数から題名を渡す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "ドット記法とブラケット記法の 2 通りがあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"雨の庭\";",
+        "console.log(stock.title); // A",
+        "console.log(stock[title]); // B",
+        "console.log(stock[\"title\"]); // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "変数に入っている題名の冊数を出す行はどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "pick-key-answer",
+      "role": "answer",
+      "title": "変数から題名を渡すの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "object.propertyName の構文では、 propertyName は有効な JavaScript の 識別子でなければならず、予約語であっても構いません。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "object[expression] の構文では、expression はプロパティ名を表す文字列またはシンボルに評価される必要があります。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "propertyName アクセスするプロパティの識別子名です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"雨の庭\";",
+        "console.log(stock.title); // A",
+        "console.log(stock[title]); // B",
+        "console.log(stock[\"title\"]); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [5]
+        },
+        {
+          "say": "A は、ドットの後ろの title を名前として探します。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、ドットの後ろのタイトルを名前として探します。",
+          "focus": [4]
+        },
+        {
+          "say": "B は、変数の中の雨の庭をキーにします。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、変数の中の雨の庭をキーにします。",
+          "focus": [5]
+        },
+        {
+          "say": "C は、文字列の title がキーになります。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、文字列のタイトルがキーになります。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "missing-title",
+      "role": "syntax",
+      "title": "未登録の題名を数値に補う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"Type '{0}' is not assignable to type '{1}'.\": { \"category\": \"Error\", \"code\": 2322"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"霧の橋\";",
+        "const count: number = stock[title];",
+        "// TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+        "// Type 'undefined' is not assignable to type 'number'.",
+        "const count: number = stock[title] ?? 0;",
+        "console.log(count); // => 0"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "霧の橋はまだ登録していません。",
+          "part": {
+            "line": 3,
+            "text": "霧の橋"
+          }
+        },
+        {
+          "say": "課題の設定では、読んだ値が undefined になることがあります。",
+          "type": [4],
+          "speech": "課題の設定では、読んだ値がアンディファインドになることがあります。",
+          "part": {
+            "line": 4,
+            "text": "stock[title]"
+          }
+        },
+        {
+          "say": "そのまま数値に代入すると、型のエラーが出ます。",
+          "type": [5, 6],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 6]
+        },
+        {
+          "say": "キーがなければ 疑問符二つの右の値を使います。",
+          "clear": [4, 5, 6],
+          "type": [7],
+          "speech": "キーがなければクエスチョンマーク二つの右の値を使います。",
+          "part": {
+            "line": 7,
+            "text": "?? 0"
+          }
+        },
+        {
+          "say": "霧の橋は、案内では零冊です。",
+          "type": [8],
+          "focus": [8]
+        }
+      ]
+    },
+    {
+      "id": "pick-default-quiz",
+      "role": "quiz",
+      "title": "冊数を補う式",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"霧の橋\";",
+        "const count = 0 ?? stock[title]; // A",
+        "const count = stock[title]; // B",
+        "const count = stock[title] ?? 0; // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "登録済みの値を使い、無いときだけ零にする行はどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "pick-default-answer",
+      "role": "answer",
+      "title": "冊数を補う式の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const title = \"霧の橋\";",
+        "const count = 0 ?? stock[title]; // A",
+        "const count = stock[title]; // B",
+        "const count = stock[title] ?? 0; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。",
+          "focus": [6]
+        },
+        {
+          "say": "A は、左が常に零なので、在庫の値を使えません。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、左が常に零なので、在庫の値を使えません。",
+          "focus": [4]
+        },
+        {
+          "say": "B は、補う値がないので、未登録では undefined です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、補う値がないので、未登録ではアンディファインドです。",
+          "focus": [5]
+        },
+        {
+          "say": "C は、先に在庫を読み、値が無いときだけ零を使います。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、先に在庫を読み、値が無いときだけ零を使います。",
+          "focus": [6]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a43b689a463f19d75af662c7473e6fc3f4f791339a4b495c137bb85ff31e9c1c"
+  }
+}

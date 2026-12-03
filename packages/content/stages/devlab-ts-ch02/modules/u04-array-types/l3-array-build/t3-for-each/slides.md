@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-functions-arrow-functions]
 id: 4-3-3
 title: 位置も受け取ってくり返す
 takeaway: "forEach は、要素とその位置を関数に渡してくり返します。"

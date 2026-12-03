@@ -1,0 +1,428 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const result: number[] = [];` と型を書いた空の配列を作り、`push` で要素を足して返せる。",
+    "stuck": "これから足す値の型と、足した後に返す値をどう書くか分からない。",
+    "points": ["型を書いた空の配列を用意し、push で計算結果を順に足します。"],
+    "leaveOut": ["空の配列の型推論の詳細", "配列の先頭へ足す方法", "課題の解答"]
+  },
+  "summary": [
+    "空の配列に、これから入れる要素の型を書きます。",
+    "push で、同じ配列の最後に要素を足します。",
+    "できた配列は、変数を指定して返します。"
+  ],
+  "scenes": [
+    {
+      "id": "start-empty",
+      "kind": "code",
+      "role": "syntax",
+      "title": "日数を入れる空の配列",
+      "code": [
+        "function extensionDays(weeks: number): number[] {",
+        "  const result: number[] = [];",
+        "",
+        "  return result;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室では、貸出を一週間ずつ延長できます。",
+          "part": {
+            "line": 0,
+            "text": "weeks"
+          }
+        },
+        {
+          "say": "結果を入れる result には、数値の配列の型を書きます。",
+          "part": {
+            "line": 1,
+            "text": "number[]"
+          }
+        },
+        {
+          "say": "result には、これから日数を入れていきます。",
+          "part": {
+            "line": 1,
+            "text": "[]",
+            "nth": 2,
+            "note": "空の配列"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-literals-20261203",
+          "quote": "a list of zero or more expressions, each of which represents an array element, enclosed in square brackets ([])."
+        }
+      ]
+    },
+    {
+      "id": "empty-days-type-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "空の配列の型",
+      "code": [
+        "// A",
+        "const result: number[] = [];",
+        "// B",
+        "const result: string[] = [];",
+        "// C",
+        "const result: number = 0;"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "日数を数値として入れられる空の配列はどれでしょうか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "empty-days-type-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "空の配列の型の答え",
+      "code": [
+        "// A",
+        "const result: number[] = [];",
+        "// B",
+        "const result: string[] = [];",
+        "// C",
+        "const result: number = 0;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えは エー です。",
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、数値の配列の型を書いています。",
+          "speech": "エー は、数値の配列の型を書いています。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、number ではなく string の配列の型です。",
+          "speech": "ビー は、ナンバー ではなく ストリング の配列の型です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、配列を作らず、数値を一つ入れています。",
+          "speech": "シー は、配列を作らず、数値を一つ入れています。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ]
+    },
+    {
+      "id": "append-days",
+      "kind": "code",
+      "role": "syntax",
+      "title": "週ごとに日数を足す",
+      "code": [
+        "function extensionDays(weeks: number): number[] {",
+        "  const result: number[] = [];",
+        "  for (let week = 1; week <= weeks; week++) {",
+        "    result.push(week * 7);",
+        "  }",
+        "  return result;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一週目から、指定された週までをくり返します。",
+          "focus": [2]
+        },
+        {
+          "say": "週の数に七を掛けて、延長する日数を計算します。",
+          "part": {
+            "line": 3,
+            "text": "week * 7"
+          }
+        },
+        {
+          "say": "push で、同じ配列の最後に要素を足します。",
+          "speech": "プッシュ で、同じ配列の最後に要素を足します。",
+          "part": {
+            "line": 3,
+            "text": "push"
+          },
+          "term": {
+            "text": "push"
+          }
+        },
+        {
+          "say": "できた配列は、変数を指定して返します。",
+          "part": {
+            "line": 5,
+            "text": "result"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "const nums = [1, 2]; nums.push(3); console.log(nums); [ 1, 2, 3 ]"
+        }
+      ]
+    },
+    {
+      "id": "append-week-days-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "延長する日数を足す",
+      "code": [
+        "function extensionDays(weeks: number): number[] {",
+        "  const result: number[] = [];",
+        "  for (let week = 1; week <= weeks; week++) {",
+        "// A",
+        "    result.push(week);",
+        "// B",
+        "    result = [week * 7];",
+        "// C",
+        "    result.push(week * 7);",
+        "  }",
+        "  return result;",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "くり返しの中で、その週までの日数を最後に足す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8, 9, 10, 11]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "constは変数への再代入が禁止されています。"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "append-week-days-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "延長する日数を足すの答え",
+      "code": [
+        "function extensionDays(weeks: number): number[] {",
+        "  const result: number[] = [];",
+        "  for (let week = 1; week <= weeks; week++) {",
+        "// A",
+        "    result.push(week);",
+        "// B",
+        "    result = [week * 7];",
+        "// C",
+        "    result.push(week * 7);",
+        "  }",
+        "  return result;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えは シー です。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、日数に直さず、週の数を足しています。",
+          "speech": "エー は、日数に直さず、週の数を足しています。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、const の変数に配列を入れ直そうとしてエラーになります。",
+          "speech": "ビー は、コンスト の変数に配列を入れ直そうとしてエラーになります。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、七を掛けた日数を、今ある配列の最後に足します。",
+          "speech": "シー は、七を掛けた日数を、今ある配列の最後に足します。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "constは変数への再代入が禁止されています。"
+        }
+      ]
+    },
+    {
+      "id": "result-grows",
+      "kind": "code",
+      "role": "apply",
+      "title": "配列の中身の変化",
+      "code": [
+        "function extensionDays(weeks: number): number[] {",
+        "  const result: number[] = [];",
+        "  for (let week = 1; week <= weeks; week++) {",
+        "    result.push(week * 7);",
+        "",
+        "  }",
+        "  return result;",
+        "}",
+        "console.log(extensionDays(3)); // [7, 14, 21]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "三週までの日数を並べます。",
+          "focus": [8],
+          "set": {
+            "result": "[]"
+          }
+        },
+        {
+          "say": "一週目に、七日を足します。",
+          "part": {
+            "line": 3,
+            "text": "push",
+            "note": "一週目"
+          },
+          "set": {
+            "result": "[7]"
+          }
+        },
+        {
+          "say": "二週目に、十四日を足します。",
+          "part": {
+            "line": 3,
+            "text": "push",
+            "note": "二週目"
+          },
+          "set": {
+            "result": "[7, 14]"
+          }
+        },
+        {
+          "say": "三週目に、二十一日を足します。",
+          "part": {
+            "line": 3,
+            "text": "push",
+            "note": "三週目"
+          },
+          "set": {
+            "result": "[7, 14, 21]"
+          }
+        },
+        {
+          "say": "三つの日数を並べた配列が返ります。",
+          "focus": [6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "const nums = [1, 2]; nums.push(3); console.log(nums); [ 1, 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["result"]
+      }
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3b47176f73c14806a990c0e17aebb04a8453cac41f380254dc6370bf36f64996"
+  }
+}

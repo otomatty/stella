@@ -1,0 +1,387 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`for (const [title, count] of Object.entries(stock))` で、キーと値を同時に取り出せる。",
+    "stuck": "冊数だけを取り出すと、それがどの本の冊数だったか分からなくなる。",
+    "points": ["Object.entries の各組を for-of の変数の位置で分け、題名と冊数を一緒に使う。"],
+    "leaveOut": ["並べ替えや、すべての組を連結して一行にする処理は扱わない。"]
+  },
+  "summary": [
+    "各組は、先頭が題名、二つ目が冊数です。",
+    "組を分けると、題名と冊数を一緒に使えます。"
+  ],
+  "scenes": [
+    {
+      "id": "title-and-count",
+      "role": "example",
+      "title": "補充の札に題名と冊数を使う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "// 補充の札には、残り二冊未満の本を出す"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "残りが二冊未満なら、補充の札を出します。",
+          "focus": [3]
+        },
+        {
+          "say": "冊数を調べるとき、その本の題名も必要です。",
+          "part": {
+            "line": 1,
+            "text": "月の港: 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paired-rows",
+      "role": "syntax",
+      "title": "キーと値を組のまま取り出す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "console.log(pairs);",
+        "// => [[\"雨の庭\", 7], [\"月の港\", 0], [\"雪の駅\", 9]]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "在庫から、題名と冊数を組のまま取り出します。",
+          "part": {
+            "line": 3,
+            "text": "(stock)"
+          }
+        },
+        {
+          "say": "組の配列を返すのが Object.entries です。",
+          "term": {
+            "text": "entries",
+            "note": "Object.entries"
+          },
+          "speech": "組の配列を返すのがオブジェクトドットエントリーズです。",
+          "part": {
+            "line": 3,
+            "text": "Object.entries"
+          }
+        },
+        {
+          "say": "各組は、先頭が題名、二つ目が冊数です。",
+          "part": {
+            "line": 5,
+            "text": "[\"月の港\", 0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "entry-row-quiz",
+      "role": "quiz",
+      "title": "題名と冊数が入った組",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "const pair = [\"月の港\", 0]; // A",
+        "const pair = [0, \"月の港\"]; // B",
+        "const pair = { 月の港: 0 }; // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "月の港の題名と冊数が入る組はどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "entry-row-answer",
+      "role": "answer",
+      "title": "題名と冊数が入った組の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "const pair = [\"月の港\", 0]; // A",
+        "const pair = [0, \"月の港\"]; // B",
+        "const pair = { 月の港: 0 }; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはエーです。",
+          "focus": [4]
+        },
+        {
+          "say": "A は、題名が先、冊数が次の組です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "speech": "エーは、題名が先、冊数が次の組です。",
+          "part": {
+            "line": 4,
+            "text": "[\"月の港\", 0]"
+          }
+        },
+        {
+          "say": "B は、冊数と題名の順番が逆です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、冊数と題名の順番が逆です。",
+          "focus": [5]
+        },
+        {
+          "say": "C は、キーと値を持つオブジェクトのままです。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、キーと値を持つオブジェクトのままです。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "unpack-rows",
+      "role": "apply",
+      "title": "補充の札に題名と冊数を表示する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "for (const [title, count] of Object.entries(stock)) {",
+        "  if (count < 2) {",
+        "    console.log(`補充 ${title} 残り${count}冊`);",
+        "  }",
+        "}",
+        "// => 補充 月の港 残り0冊"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "for-of の変数の位置に、角かっこで二つ並べます。",
+          "speech": "フォーオブの変数の位置に、角かっこで二つ並べます。",
+          "part": {
+            "line": 3,
+            "text": "[title, count]"
+          }
+        },
+        {
+          "say": "冊数が二未満か確かめます。",
+          "part": {
+            "line": 4,
+            "text": "count < 2"
+          }
+        },
+        {
+          "say": "組を分けると、題名と冊数を一緒に使えます。",
+          "focus": [5]
+        },
+        {
+          "say": "補充の札が出るのは、零冊の月の港です。",
+          "focus": [8]
+        }
+      ]
+    },
+    {
+      "id": "unpack-entry-quiz",
+      "role": "quiz",
+      "title": "題名と冊数を分ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "for (const title of pairs) { console.log(title); } // A",
+        "for (const [title, count] of pairs) { console.log(title, count); } // B",
+        "for (const [count, title] of pairs) { console.log(title, count); } // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "題名を title に、冊数を count に入れる書き方はどれでしょうか。",
+          "type": [4, 5, 6],
+          "speech": "題名をタイトルに、冊数をカウントに入れる書き方はどれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "unpack-entry-answer",
+      "role": "answer",
+      "title": "題名と冊数を分けるの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "for (const title of pairs) { console.log(title); } // A",
+        "for (const [title, count] of pairs) { console.log(title, count); } // B",
+        "for (const [count, title] of pairs) { console.log(title, count); } // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [5]
+        },
+        {
+          "say": "A は、組全体が title に入ります。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、組全体がタイトルに入ります。",
+          "focus": [4]
+        },
+        {
+          "say": "B は、先頭の題名が title に入ります。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、先頭の題名がタイトルに入ります。",
+          "focus": [5]
+        },
+        {
+          "say": "C は、先頭の題名が count に入ってしまいます。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、先頭の題名がカウントに入ってしまいます。",
+          "focus": [6]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a9664a8144f4bbbd8f327957c910dc4c668f73db2691f000ed382493a9a48af3"
+  }
+}

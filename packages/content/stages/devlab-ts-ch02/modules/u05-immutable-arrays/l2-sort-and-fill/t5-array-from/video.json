@@ -1,0 +1,277 @@
+{
+  "schema": 2,
+  "summary": [
+    "length に作る配列の長さを入れます。",
+    "二つ目の引数は、各要素の値を返す関数です。",
+    "席数を変えると、空きの個数も変わります。"
+  ],
+  "brief": {
+    "goal": "Array.from({ length }, () => value) で、決まった長さの配列を作れる。",
+    "stuck": "席の数に合わせて配列を作りたいが、同じ値を手で何回も書いてしまう。",
+    "points": ["Array.from に長さと、各要素に入れる値を返す関数を渡します。"],
+    "leaveOut": ["位置ごとに違う値を作る方法", "配列の穴"]
+  },
+  "scenes": [
+    {
+      "id": "reading-seats",
+      "kind": "code",
+      "role": "example",
+      "title": "開室時の閲覧席を用意する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "from() メソッドは、新しい配列の長さを表す単一の引数を受け入れるコンストラクター関数で呼び出すことができます。"
+        }
+      ],
+      "code": ["const size = 4;", "const seatLabel = \"空き\";"],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室の閲覧席は、四つあります。",
+          "focus": [0]
+        },
+        {
+          "say": "開室前は、どの席も空きです。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "create-seats",
+      "kind": "code",
+      "role": "syntax",
+      "title": "長さと各席の値を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "items オブジェクトのインデックスプロパティが欠けている場合、新しい配列では undefined になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列風のオブジェクトが渡された場合、コンストラクターは配列風オブジェクトの正規化された長さで呼び出されます。最終的な length は反復処理が完了したときに再び設定されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列の各要素に対して呼び出す関数です。指定された場合、配列に追加されるすべての値は最初にこの関数に渡され、代わりに mapFn の返値が配列に追加されます。"
+        }
+      ],
+      "code": [
+        "const size = 4;",
+        "const seatLabel = \"空き\";",
+        "const seats = Array.from({ length: size }, () => seatLabel);",
+        "console.log(seats);",
+        "// [\"空き\", \"空き\", \"空き\", \"空き\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "length に作る配列の長さを入れます。",
+          "speech": "レングスにつくるはいれつのながさをいれます。",
+          "part": {
+            "line": 2,
+            "text": "length: size"
+          }
+        },
+        {
+          "say": "二つ目の引数は、各要素の値を返す関数です。",
+          "part": {
+            "line": 2,
+            "text": "() => seatLabel"
+          }
+        },
+        {
+          "say": "こうして配列を作るのが Array.from です。",
+          "speech": "こうしてはいれつをつくるのが、アレイドットフロムです。",
+          "part": {
+            "line": 2,
+            "text": "Array.from"
+          },
+          "term": {
+            "text": "Array.from",
+            "note": "配列を作る"
+          }
+        },
+        {
+          "say": "関数が四回呼ばれて、空きが四つ入ります。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "seat-arguments-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "席数と値を渡す形を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "from() メソッドは、新しい配列の長さを表す単一の引数を受け入れるコンストラクター関数で呼び出すことができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列の各要素に対して呼び出す関数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "代わりに mapFn の返値が配列に追加されます。"
+        }
+      ],
+      "code": [
+        "const size = 4;",
+        "const seatLabel = \"空き\";",
+        "",
+        "// A",
+        "Array.from({ length: size }, seatLabel);",
+        "// B",
+        "Array.from({ length: size }, () => seatLabel);",
+        "// C",
+        "Array.from({ length: 1 }, () => seatLabel);"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "四席ぶんの空きを作る行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "seat-arguments-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "席数と値を渡す形を選ぶの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "items オブジェクトのインデックスプロパティが欠けている場合、新しい配列では undefined になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列風のオブジェクトが渡された場合、コンストラクターは配列風オブジェクトの正規化された長さで呼び出されます。最終的な length は反復処理が完了したときに再び設定されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列の各要素に対して呼び出す関数です。指定された場合、配列に追加されるすべての値は最初にこの関数に渡され、代わりに mapFn の返値が配列に追加されます。"
+        }
+      ],
+      "code": [
+        "const size = 4;",
+        "const seatLabel = \"空き\";",
+        "",
+        "// A",
+        "Array.from({ length: size }, seatLabel);",
+        "// B",
+        "Array.from({ length: size }, () => seatLabel);",
+        "// C",
+        "Array.from({ length: 1 }, () => seatLabel);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、関数が必要なところに文字列を渡しています。",
+          "speech": "エーは、かんすうがひつようなところにもじれつをわたしています。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は長さが四で、毎回同じ値を返す関数を渡しています。",
+          "speech": "ビーはながさがよんで、まいかいおなじあたいをかえすかんすうをわたしています。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、長さが一なので、空きは一つだけです。",
+          "speech": "シーは、ながさがいちなので、あきはひとつだけです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-size",
+      "kind": "code",
+      "role": "apply",
+      "title": "席数を引数で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "items オブジェクトのインデックスプロパティが欠けている場合、新しい配列では undefined になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列風のオブジェクトが渡された場合、コンストラクターは配列風オブジェクトの正規化された長さで呼び出されます。最終的な length は反復処理が完了したときに再び設定されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "配列の各要素に対して呼び出す関数です。指定された場合、配列に追加されるすべての値は最初にこの関数に渡され、代わりに mapFn の返値が配列に追加されます。"
+        }
+      ],
+      "code": [
+        "const seatLabel = \"空き\";",
+        "function makeSeatList(size: number): string[] {",
+        "  return Array.from({ length: size }, () => seatLabel);",
+        "}",
+        "console.log(makeSeatList(4));",
+        "// [\"空き\", \"空き\", \"空き\", \"空き\"]",
+        "console.log(makeSeatList(6));",
+        "// [\"空き\", \"空き\", \"空き\", \"空き\", \"空き\", \"空き\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "席数を引数で受け取れば、別の部屋にも使えます。",
+          "part": {
+            "line": 1,
+            "text": "size: number"
+          }
+        },
+        {
+          "say": "受け取った席数を、そのまま長さにします。",
+          "part": {
+            "line": 2,
+            "text": "length: size"
+          }
+        },
+        {
+          "say": "四席を指定すると、空きが四つです。",
+          "focus": [5]
+        },
+        {
+          "say": "席数を変えると、空きの個数も変わります。",
+          "focus": [7]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "93ff8b8e7671fef5b1e6f39e2493ff53f278c41dd8c7350077eef29d95ef6dea"
+  }
+}

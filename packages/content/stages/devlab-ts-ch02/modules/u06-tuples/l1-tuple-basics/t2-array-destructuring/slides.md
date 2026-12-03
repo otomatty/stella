@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-values-types-variables-tuple]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
 id: 6-1-2
 title: 配列を変数に分けて取り出す
 takeaway: "角かっこの中に変数を並べると、配列の要素を並び順のとおりに取り出せます。"

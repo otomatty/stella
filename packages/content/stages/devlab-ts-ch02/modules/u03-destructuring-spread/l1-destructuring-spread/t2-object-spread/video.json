@@ -1,0 +1,331 @@
+{
+  "schema": 2,
+  "summary": [
+    "三つのドットで、元の本のプロパティを写します。",
+    "写したあとに、直したページ数を書きます。",
+    "元の本のページ数は、そのまま残ります。"
+  ],
+  "brief": {
+    "goal": "`{ ...book, pages: 320 }` で、1 つのプロパティだけを変えた新しいオブジェクトを作れる。",
+    "stuck": "元の本を残してページ数だけ直したいが、変えない値も一つずつ書いて写している。",
+    "points": [
+      "スプレッド構文で写したあとにプロパティを書くと、その値だけを変えたコピーになります。"
+    ],
+    "leaveOut": ["二つのオブジェクトの重ね方", "入れ子のコピー", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "manual-copy",
+      "kind": "code",
+      "role": "example",
+      "title": "元の本を残してページ数を直す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const obj2 = { ...obj, b: 100 };"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "const revised = {",
+        "  title: book.title,",
+        "  pages: 320,",
+        "  shelf: book.shelf,",
+        "};"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "図鑑のページ数を数え直すと、320 ページありました。",
+          "speech": "図鑑のページ数を数え直すと、三百二十ページありました。",
+          "part": {
+            "line": 1,
+            "text": "pages: 240"
+          }
+        },
+        {
+          "say": "元の記録を残し、訂正した本を別に作ります。",
+          "type": [3, 4, 5, 6, 7],
+          "focus": [5]
+        },
+        {
+          "say": "変えない題名と棚の記号も、一つずつ写しています。",
+          "focus": [4, 6]
+        }
+      ]
+    },
+    {
+      "id": "copy-then-override",
+      "kind": "code",
+      "role": "syntax",
+      "title": "まとめて写してから訂正する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const obj2 = { ...obj, b: 100 };"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "const revised = { ...book, pages: 320 };"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["title", "pages", "shelf"]
+      },
+      "beats": [
+        {
+          "say": "三つのドットで、元の本のプロパティを写します。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "...book"
+          },
+          "set": {
+            "title": "\"海の図鑑\"",
+            "pages": "240",
+            "shelf": "\"A-3\""
+          }
+        },
+        {
+          "say": "この書き方を、スプレッド構文と呼びます。",
+          "term": {
+            "text": "スプレッド構文",
+            "ruby": "スプレッドこうぶん",
+            "note": "プロパティをまとめて写す"
+          }
+        },
+        {
+          "say": "写したあとに、直したページ数を書きます。",
+          "part": {
+            "line": 3,
+            "text": "pages: 320"
+          },
+          "set": {
+            "pages": "320"
+          }
+        }
+      ]
+    },
+    {
+      "id": "override-after-spread-quiz",
+      "role": "quiz",
+      "title": "ページ数を直したコピー",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const obj2 = { ...obj, b: 100 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const revised = { pages: 320, ...book };",
+        "// B",
+        "const revised = { ...book, pages: 320 };",
+        "// C",
+        "const revised = { ...book };"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "元の本を残し、ページ数だけを直したコピーを作る行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "override-after-spread-answer",
+      "role": "answer",
+      "title": "ページ数を直したコピーの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "const obj2 = { ...obj, b: 100 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const revised = { pages: 320, ...book };",
+        "// B",
+        "const revised = { ...book, pages: 320 };",
+        "// C",
+        "const revised = { ...book };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、本をあとから写すので、ページ数が元の値に戻ります。",
+          "speech": "エーは、本をあとから写すので、ページ数が元の値に戻ります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、本を写したあとでページ数を指定し、その値だけを変えます。",
+          "speech": "ビーは、本を写したあとでページ数を指定し、その値だけを変えます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、元のプロパティを写すだけなので、ページ数は元の値です。",
+          "speech": "シーは、元のプロパティを写すだけなので、ページ数は元の値です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-copies",
+      "kind": "code",
+      "role": "apply",
+      "title": "元の本とコピーの値を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "const revised = { ...book, pages: 320 };",
+        "",
+        "console.log(book.pages);",
+        "console.log(revised.pages);",
+        "console.log(revised.title === book.title);",
+        "console.log(revised.shelf === book.shelf);"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "book.pages",
+            "result": "240"
+          },
+          {
+            "call": "revised.pages",
+            "result": "320"
+          },
+          {
+            "call": "revised.title === book.title",
+            "result": "true"
+          },
+          {
+            "call": "revised.shelf === book.shelf",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "元の本のページ数は、そのまま残ります。",
+          "type": [5],
+          "row": [0],
+          "part": {
+            "line": 5,
+            "text": "book.pages"
+          }
+        },
+        {
+          "say": "新しい本のページ数だけが、320 になりました。",
+          "speech": "新しい本のページ数だけが、三百二十になりました。",
+          "type": [6],
+          "row": [1],
+          "part": {
+            "line": 6,
+            "text": "revised.pages"
+          }
+        },
+        {
+          "say": "題名は、元の本と同じです。",
+          "type": [7],
+          "row": [2],
+          "focus": [7]
+        },
+        {
+          "say": "棚の記号も、元の本と同じです。",
+          "type": [8],
+          "row": [3],
+          "focus": [8]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "081cc0dec428132f1edc1834ff14170a0f1121a932a62790cc6982be637713cf"
+  }
+}

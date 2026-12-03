@@ -1,0 +1,413 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`for (const count of counts)` で要素を 1 つずつ取り出し、合計を求められる。",
+    "stuck": "配列を回るたびに入る値と、合計を持つ変数の役割が混ざる。",
+    "points": ["for-of で先頭から取り出した要素を合計に足します。"],
+    "leaveOut": ["位置を一緒に受け取る方法", "途中での中断", "課題の解答"]
+  },
+  "summary": [
+    "配列に並んだ一つ一つの値を、要素と呼びます。",
+    "for-of は、配列の要素を先頭から取り出します。",
+    "取り出した冊数を、同じ合計に足します。"
+  ],
+  "scenes": [
+    {
+      "id": "loans",
+      "kind": "code",
+      "role": "example",
+      "title": "一日ごとの貸出冊数",
+      "code": ["const counts = [12, 8, 15];"],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室で、三日間に貸し出した冊数です。",
+          "part": {
+            "line": 0,
+            "text": "counts"
+          }
+        },
+        {
+          "say": "日ごとの冊数を足して、三日間の合計を求めます。",
+          "part": {
+            "line": 0,
+            "text": "[12, 8, 15]"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        }
+      ]
+    },
+    {
+      "id": "read-elements",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭から取り出す",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "for (const count of counts) {",
+        "  console.log(count);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "配列に並んだ一つ一つの値を、要素と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "12"
+          },
+          "term": {
+            "text": "要素",
+            "ruby": "ようそ",
+            "note": "配列に入った一つの値"
+          }
+        },
+        {
+          "say": "for-of は、配列の要素を先頭から取り出します。",
+          "speech": "フォーオブ は、配列の要素を先頭から取り出します。",
+          "part": {
+            "line": 1,
+            "text": "of counts"
+          }
+        },
+        {
+          "say": "一回ごとに、次の冊数が count に入ります。",
+          "speech": "一回ごとに、次の冊数が カウント に入ります。",
+          "part": {
+            "line": 2,
+            "text": "count"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ]
+    },
+    {
+      "id": "read-an-element-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "くり返し一回で受け取る値",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "for (const count of counts) {",
+        "// A",
+        "  console.log(counts);",
+        "// B",
+        "  console.log(count);",
+        "// C",
+        "  console.log(counts.length);",
+        "}"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "くり返し一回で、その日の冊数だけを表示する行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "read-an-element-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "くり返し一回で受け取る値の答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "for (const count of counts) {",
+        "// A",
+        "  console.log(counts);",
+        "// B",
+        "  console.log(count);",
+        "// C",
+        "  console.log(counts.length);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、一回で三日分の配列を表示します。",
+          "speech": "エー は、一回で三日分の配列を表示します。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、その回に受け取った冊数だけを表示します。",
+          "speech": "ビー は、その回に受け取った冊数だけを表示します。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、毎回、counts.length を表示します。",
+          "speech": "シー は、毎回、カウンツ ドット レングス を表示します。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        }
+      ]
+    },
+    {
+      "id": "running-total",
+      "kind": "code",
+      "role": "apply",
+      "title": "合計が増える順番",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "let total = 0;",
+        "for (const count of counts) {",
+        "  total += count;",
+        "}",
+        "console.log(total);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "合計を入れる total は、ゼロから始めます。",
+          "speech": "合計を入れる トータル は、ゼロから始めます。",
+          "part": {
+            "line": 1,
+            "text": "0"
+          },
+          "set": {
+            "total": "0"
+          }
+        },
+        {
+          "say": "取り出した冊数を、同じ合計に足します。",
+          "part": {
+            "line": 3,
+            "text": "total += count"
+          }
+        },
+        {
+          "say": "一日目の 12 を足すと、合計は 12 です。",
+          "speech": "一日目の 十二 を足すと、合計は 十二 です。",
+          "focus": [3],
+          "set": {
+            "count": "12",
+            "total": "12"
+          }
+        },
+        {
+          "say": "二日目の 8 を足すと、合計は二十です。",
+          "speech": "二日目の 八 を足すと、合計は二十です。",
+          "focus": [3],
+          "set": {
+            "count": "8",
+            "total": "20"
+          }
+        },
+        {
+          "say": "三日目の 15 を足すと、合計は 35 です。",
+          "speech": "三日目の 十五 を足すと、合計は 三十五 です。",
+          "focus": [3],
+          "set": {
+            "count": "15",
+            "total": "35"
+          }
+        },
+        {
+          "say": "くり返しが終わると、三日間の合計を表示します。",
+          "focus": [5]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは再代入が可能です。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["count", "total"]
+      }
+    },
+    {
+      "id": "add-each-count-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "合計に足す行",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "let total = 0;",
+        "for (const count of counts) {",
+        "// A",
+        "  total = count;",
+        "// B",
+        "  total += count;",
+        "// C",
+        "  total += counts.length;",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "くり返しの中で、その日の冊数を合計に足す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8, 9]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "add-each-count-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "合計に足す行の答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "let total = 0;",
+        "for (const count of counts) {",
+        "// A",
+        "  total = count;",
+        "// B",
+        "  total += count;",
+        "// C",
+        "  total += counts.length;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、total に count を代入します。",
+          "speech": "エー は、トータル に カウント を代入します。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、total に count を足します。",
+          "speech": "ビー は、トータル に カウント を足します。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、total に counts.length を足します。",
+          "speech": "シー は、トータル に カウンツ ドット レングス を足します。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは再代入が可能です。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3b9682718cd129f7da7c992f518c6fa5184eabfc31ff98d39fe9df5990057d99"
+  }
+}

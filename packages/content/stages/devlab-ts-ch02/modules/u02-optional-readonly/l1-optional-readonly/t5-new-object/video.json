@@ -1,0 +1,413 @@
+{
+  "schema": 2,
+  "summary": [
+    "元の記録から題名の値を写します。",
+    "新しい記録に、受け取った日付を入れます。",
+    "元の記録は、返した日が無いまま残ります。"
+  ],
+  "brief": {
+    "goal": "書き換えたい値だけを変え、ほかの値を写した新しいオブジェクトを返す関数を書ける。",
+    "stuck": "元の貸出記録を残したいが、そこへ返した日を代入すると貸出時点の状態が変わる。",
+    "points": ["値を変えたいときは、ほかの値を写した新しいオブジェクトを作ります。"],
+    "leaveOut": ["スプレッド構文", "入れ子のオブジェクトのコピー", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "direct-assignment",
+      "kind": "code",
+      "role": "example",
+      "title": "直接代入すると元の記録が変わる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "console.log(loan.returnedOn);",
+        "// => undefined",
+        "",
+        "loan.returnedOn = \"12月5日\";",
+        "console.log(loan.returnedOn);",
+        "// => \"12月5日\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "貸し出した時点の記録には、返した日がありません。",
+          "type": [2, 3],
+          "focus": [2, 3]
+        },
+        {
+          "say": "元の記録に直接代入すると、その記録の日付が変わります。",
+          "part": {
+            "line": 5,
+            "text": "loan.returnedOn"
+          },
+          "type": [5]
+        },
+        {
+          "say": "読み直すと、元の記録にも 12月5日 が入っています。",
+          "speech": "読み直すと、元の記録にも十二月五日が入っています。",
+          "type": [6, 7],
+          "focus": [6, 7]
+        }
+      ]
+    },
+    {
+      "id": "mutate-loan-quiz",
+      "role": "quiz",
+      "title": "元の記録を書き換える行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "// A",
+        "const returnedOn = \"12月5日\";",
+        "// B",
+        "loan.returnedOn = \"12月5日\";",
+        "// C",
+        "const date = loan.returnedOn;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "最初の貸出記録に、返した日を書き込む行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "mutate-loan-answer",
+      "role": "answer",
+      "title": "元の記録を書き換える行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "// A",
+        "const returnedOn = \"12月5日\";",
+        "// B",
+        "loan.returnedOn = \"12月5日\";",
+        "// C",
+        "const date = loan.returnedOn;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、日付を別の変数に入れるので、貸出記録は変わりません。",
+          "speech": "エーは、日付を別の変数に入れるので、貸出記録は変わりません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、記録のプロパティに代入するので、元の記録が変わります。",
+          "speech": "ビーは、記録のプロパティに代入するので、元の記録が変わります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、記録から日付を読んで、別の変数に入れるだけです。",
+          "speech": "シーは、記録から日付を読んで、別の変数に入れるだけです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-new",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名を写し日付を入れた記録を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "const obj: { readonly foo: number } = { foo: 1 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "function markReturned(loan: Loan, returnedOn: string): Loan {",
+        "  return { title: loan.title, returnedOn };",
+        "}"
+      ],
+      "show": [0, 1, 3],
+      "beats": [
+        {
+          "say": "貸出時点の記録を残せるように、新しい記録を返します。",
+          "part": {
+            "line": 2,
+            "text": "{ title: loan.title, returnedOn }"
+          },
+          "type": [2]
+        },
+        {
+          "say": "元の記録から題名の値を写します。",
+          "part": {
+            "line": 2,
+            "text": "title: loan.title"
+          }
+        },
+        {
+          "say": "新しい記録に、受け取った日付を入れます。",
+          "part": {
+            "line": 1,
+            "text": "returnedOn: string"
+          }
+        },
+        {
+          "say": "日付は名前が同じなので、省略記法で書けます。",
+          "part": {
+            "line": 2,
+            "text": "returnedOn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-original-loan-quiz",
+      "role": "quiz",
+      "title": "元を残して新しい記録を返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "function markReturned(loan: Loan, returnedOn: string): Loan {",
+        "",
+        "// A",
+        "  return loan;",
+        "// B",
+        "  loan.returnedOn = returnedOn;",
+        "  return loan;",
+        "// C",
+        "  return { title: loan.title, returnedOn: returnedOn };",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "元の記録を残し、返した日を入れた記録を返す書き方はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "keep-original-loan-answer",
+      "role": "answer",
+      "title": "元を残して新しい記録を返すの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "function markReturned(loan: Loan, returnedOn: string): Loan {",
+        "",
+        "// A",
+        "  return loan;",
+        "// B",
+        "  loan.returnedOn = returnedOn;",
+        "  return loan;",
+        "// C",
+        "  return { title: loan.title, returnedOn: returnedOn };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、受け取った記録を返すだけなので、新しい日付は入りません。",
+          "speech": "エーは、受け取った記録を返すだけなので、新しい日付は入りません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、受け取った記録の日付を直接書き換えています。",
+          "speech": "ビーは、受け取った記録の日付を直接書き換えています。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名を写し、日付を入れた新しい記録を作っています。",
+          "speech": "シーは、題名を写し、日付を入れた新しい記録を作っています。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-both",
+      "kind": "code",
+      "role": "apply",
+      "title": "元の記録と新しい記録を読み比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "JavaScriptの特徴はオブジェクトリテラル{}という記法を用いて、簡単にオブジェクトを生成できる点です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "function markReturned(loan: Loan, returnedOn: string): Loan {",
+        "  return { title: loan.title, returnedOn };",
+        "}",
+        "",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "const returnedLoan = markReturned(loan, \"12月5日\");",
+        "console.log(loan.returnedOn);",
+        "console.log(returnedLoan.returnedOn);"
+      ],
+      "show": [0, 1, 2, 3, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "loan.returnedOn",
+            "result": "undefined"
+          },
+          {
+            "call": "returnedLoan.returnedOn",
+            "result": "\"12月5日\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "元の記録と日付を渡して、新しい記録を受け取ります。",
+          "type": [6],
+          "focus": [6]
+        },
+        {
+          "say": "元の記録は、返した日が無いまま残ります。",
+          "type": [7],
+          "focus": [7],
+          "row": [0]
+        },
+        {
+          "say": "新しい記録には、12月5日 が入っています。",
+          "speech": "新しい記録には、十二月五日が入っています。",
+          "type": [8],
+          "focus": [8],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "69b0e382f3397ce0ad4d308dc791b3c118c26d3130bb776b26881920b3c0c3df"
+  }
+}
