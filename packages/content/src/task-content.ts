@@ -6,12 +6,19 @@ import {
   validateEnvironmentRequirement,
   type EnvironmentRequirement,
 } from "../../shared/src/tasks/environment.js";
-import { isSafeRelativePattern, readProblemStaticChecks } from "../../shared/src/tasks/manifest.js";
+import {
+  isSafeRelativePattern,
+  readProblemChecks,
+  readProblemStaticChecks,
+  TASK_MANIFEST_MAX_BYTES,
+} from "../../shared/src/tasks/manifest.js";
 import { bundleSizeProblem, type TaskBundle } from "../../shared/src/tasks/catalog.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import {
   isProblemSource,
   type ProblemPaths,
+  isCheckProblemRunner,
+  problemCheckPath,
   problemFiles,
 } from "../../shared/src/tasks/problems.js";
 import { matchesPattern } from "../../shared/src/tasks/submission.js";
@@ -23,6 +30,7 @@ import {
   referencedMarkdown,
 } from "./source-references.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
+import { parseOsBlocks } from "../../shared/src/markdown/os-blocks.js";
 import { sortNatural } from "./natural-order.mjs";
 import {
   parseTaskDefinition,
@@ -283,6 +291,22 @@ export function assertProblemFiles(taskDir: string, definition: TaskDefinition):
   if (!problems) return;
   const sources: ProblemPaths[] = [];
   for (const problem of problems) {
+    if (problem.statement) {
+      const at = `${definition.id} の問題 ${problem.id} の statement`;
+      const { issues: diagnostics } = parseOsBlocks(problem.statement);
+      if (diagnostics.length)
+        throw new Error(
+          diagnostics.map(({ line, message }) => `${at}:${line} ${message}`).join("\n"),
+        );
+    }
+    const checkPath = problemCheckPath(problem);
+    if (checkPath && isCheckProblemRunner(definition.runner)) {
+      const file = join(taskDir, checkPath);
+      if (!lstatSync(file, { throwIfNoEntry: false })?.isFile())
+        throw new Error(`問題 ${problem.id} に ${checkPath} が必要です: ${definition.id}`);
+      readProblemChecks(definition.runner, readFileSync(file, "utf8"), checkPath);
+      continue;
+    }
     const files = problemFiles(definition.runner, problem.id, problem.folder);
     if (!files) throw new Error(`problems はこの runner では使えません: ${definition.id}`);
     sources.push(files);
@@ -379,13 +403,19 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   if (definition.problems && hasReadme) {
     const comment = definition.runner === "static-preview" ? "<!-- 問N ... -->" : "// 問N";
     throw new Error(
-      `問題つきの課題には README.md を置きません。問題文と条件は問題ファイルの ${comment} のコメントに、手がかりは task.json の refs に書きます。課題 ID ${definition.id}`,
+      `問題つきの課題には README.md を置きません。ファイル単位の問題文は ${comment} のコメントに、確認だけの問題やフォルダー単位の問題文は statement に、手がかりは task.json の refs に書きます。課題 ID ${definition.id}`,
     );
   }
   for (const rel of TASK_REQUIRED_PATHS) {
     // 問題つきの課題は AI の一次レビューを通さないので、観点の review.md は置かない。
     if (rel === "private/review.md" && definition.problems) continue;
     if (rel === "README.md" && definition.problems) continue;
+    if (
+      (rel === "starter" || rel === "private/solution") &&
+      definition.problems?.some(({ check }) => check) &&
+      lstatSync(join(taskDir, rel), { throwIfNoEntry: false }) === undefined
+    )
+      continue;
     if (!existsSync(join(taskDir, rel)) || lstatSync(join(taskDir, rel)).isSymbolicLink())
       throw new Error(`課題に ${rel} が必要です: ${definition.id}`);
   }
@@ -406,8 +436,13 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   const readmeFile = Buffer.from(
     referencedMarkdown(readme, taskReferences, referenceMap, readmeId, "full"),
   ).toString("base64");
-  // 公開の問題ごとのヒントは manifest に入れる。課題全体のヒント・解答例・解説は
-  const manifestFile = Buffer.from(JSON.stringify(manifest, null, 2)).toString("base64");
+  const manifestBytes = Buffer.from(JSON.stringify(manifest, null, 2));
+  if (
+    manifest.problems?.some(({ statement }) => statement !== undefined) &&
+    manifestBytes.length > TASK_MANIFEST_MAX_BYTES
+  )
+    throw new Error(`問題文を含む .stella/task.json は 64KiB までです: ${definition.id}`);
+  const manifestFile = manifestBytes.toString("base64");
   /** starter (または固定した開始点) に tests・README・task.json を足した配布一式。 */
   const assemble = (starter: Record<string, string>) => {
     const files: Record<string, string> = {};
@@ -432,15 +467,17 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
     files[".stella/task.json"] = manifestFile;
     return files;
   };
-  const starter = collectFiles(join(taskDir, "starter"));
+  const starterPath = join(taskDir, "starter");
+  const starter = existsSync(starterPath) ? collectFiles(starterPath) : {};
   const files = assemble(starter);
   const tooLarge = bundleSizeProblem(files);
   if (tooLarge) throw new Error(`${tooLarge}: ${definition.id}`);
   const reviewFile = join(taskDir, "private/review.md");
   const solutionRemoves: string[] = [];
-  const privateFiles: Record<string, string> = {
-    ...collectFiles(join(taskDir, "private/solution"), "solution", false, solutionRemoves),
-  };
+  const solutionPath = join(taskDir, "private/solution");
+  const privateFiles = existsSync(solutionPath)
+    ? collectFiles(solutionPath, "solution", false, solutionRemoves)
+    : {};
   assertRubricGuides(definition, starter, testFiles, privateFiles);
   if (existsSync(reviewFile))
     privateFiles["review.md"] = readFileSync(reviewFile).toString("base64");

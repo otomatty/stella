@@ -31,6 +31,8 @@ export function requiredExtensionVersionForFiles(
   paths: readonly string[],
 ): string | null {
   if (!manifest.problems?.length) return null;
+  if (manifest.problems.some((problem) => problem.check || problem.statement !== undefined))
+    return "0.19.0";
   if (manifest.problems.some((problem) => problem.folder)) return "0.18.0";
   return (
     EXTENSION_REQUIREMENTS.problemRunners[manifest.runner] ??

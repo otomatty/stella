@@ -36,8 +36,6 @@ export const LIMITS = {
   totalBytes: 5 * 1024 * 1024,
   /** 配布ファイル (ハッシュを取るだけで送らない) の 1 ファイルの上限。lockfile も収まる大きさ。 */
   protectedFileBytes: 10 * 1024 * 1024,
-  /** `.stella/task.json` の上限。信頼の確認より前に読むので小さく抑える。 */
-  manifestBytes: 64 * 1024,
 } as const;
 
 function formatLimit(bytes: number): string {

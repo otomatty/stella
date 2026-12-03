@@ -291,6 +291,98 @@ describe("問題の提出", () => {
     }>(response);
   }
 
+  it("確認だけの CI 問題は GitHub で照合が通ったときだけ空の提出を保存する", async () => {
+    const [problem] = PROBLEMS.map((item) => ({
+      ...item,
+      check: true as const,
+      statement: "公開先を確認する。",
+    }));
+    const checkPath = `tests/${problem.id}.checks.json`;
+    const workflow = ".github/workflows/publish.yml";
+    const original = await problemBundle(CURRENT, PROBLEMS);
+    const manifest: TaskManifest = {
+      ...original.bundle.manifest,
+      runner: "ci-deploy",
+      problems: [problem],
+      submit: { files: [] },
+      protected: [checkPath],
+    };
+    const manifestText = JSON.stringify(manifest);
+    const checkText = JSON.stringify({ workflow });
+    const files = {
+      ".stella/task.json": Buffer.from(manifestText).toString("base64"),
+      [checkPath]: Buffer.from(checkText).toString("base64"),
+    };
+    const bundle = JSON.stringify({ manifest, contentHash: CURRENT, files });
+    const definition = JSON.stringify({
+      ...original.definition,
+      runner: manifest.runner,
+      problems: [problem],
+    });
+    await db.batch([
+      db.update(tasks).set({ definition, bundle }).where(eq(tasks.id, TASK_ID)),
+      db.update(taskRevisions).set({ definition, bundle }).where(eq(taskRevisions.taskId, TASK_ID)),
+    ]);
+
+    const input = await problemInput(CURRENT, PROBLEMS, problem.id);
+    input.files = [];
+    input.protected = [
+      {
+        path: checkPath,
+        bytes: Buffer.byteLength(checkText),
+        sha256: await hashBytes(Buffer.from(checkText)),
+      },
+    ];
+    const commit = "b".repeat(40);
+    input.localResult = {
+      ...input.localResult,
+      runner: "ci-deploy",
+      files: [],
+      protected: input.protected,
+      manifestSha256: await hashBytes(Buffer.from(manifestText)),
+      ci: {
+        runUrl: "https://github.com/yamada/sample/actions/runs/42",
+        deployUrl: "https://yamada.github.io/sample/",
+        commit,
+      },
+    };
+    const run = {
+      id: 42,
+      head_sha: commit,
+      path: workflow,
+      status: "completed",
+      conclusion: "success",
+      repository: { full_name: "yamada/sample", private: false },
+    };
+    const fetchRun = vi.spyOn(globalThis, "fetch");
+    try {
+      fetchRun.mockResolvedValueOnce(
+        Response.json({ ...run, path: ".github/workflows/another.yml" }),
+      );
+      const mismatch = await post(input);
+      expect(mismatch.status).toBe(409);
+      expect(await mismatch.text()).toContain("ci-mismatch");
+      fetchRun.mockResolvedValueOnce(new Response(null, { status: 503 }));
+      const unverified = await post(input);
+      expect(unverified.status).toBe(503);
+      expect(await unverified.text()).toContain("時間をおいて出し直してください");
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      fetchRun.mockResolvedValueOnce(Response.json(run));
+      const verified = await post(input);
+      expect(verified.status, await verified.clone().text()).toBe(201);
+      expect(fetchRun).toHaveBeenLastCalledWith(
+        "https://api.github.com/repos/yamada/sample/actions/runs/42",
+        expect.objectContaining({ redirect: "manual" }),
+      );
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { problemId: problem.id, files: [], code: "", path: checkPath, source: "tests" },
+      ]);
+      expect(objects.size).toBe(0);
+    } finally {
+      fetchRun.mockRestore();
+    }
+  });
+
   it("フォルダー問題の提出を保存し、本人はファイルごとに読み返せる", async () => {
     const [first, second] = PROBLEMS;
     const problems = [{ ...first, folder: true as const }, second];

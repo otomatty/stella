@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "sample/setup/git-record-check-problems",
+  "kind": "basic",
+  "title": "学習フォルダーを Git で管理する",
+  "runner": "git-record",
+  "problems": [
+    {
+      "id": "q01-init",
+      "title": "学習フォルダーを Git で管理する",
+      "check": true,
+      "statement": "VS Code で学習フォルダーを開き、ターミナルで `git init` を実行します。"
+    },
+    {
+      "id": "q02-identity",
+      "title": "Git の名前とメールを設定する",
+      "check": true,
+      "statement": "学習フォルダーで `git config --local user.name \"Your Name\"` と `git config --local user.email \"you@example.com\"` を実行します。自分の名前とコミット用メールアドレスを使ってください。"
+    }
+  ],
+  "submit": {
+    "files": []
+  },
+  "protected": [
+    "tests/*.checks.json"
+  ]
+}

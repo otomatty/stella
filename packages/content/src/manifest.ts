@@ -452,6 +452,7 @@ function unwrapProblemIntroduction(text: string): string {
 
 /** 画面に題名があるので、雛形のコメントから問題を解くための補足だけを本文にする。 */
 function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string): string {
+  if (problem.statement !== undefined) return problem.statement;
   const path = problemFiles(task.definition.runner, problem.id)?.source;
   const file = path ? task.bundle.files[path] : undefined;
   const source = file ? Buffer.from(file, "base64").toString("utf8") : "";

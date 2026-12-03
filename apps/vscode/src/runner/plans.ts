@@ -28,7 +28,12 @@ export function buildPlan(manifest: TaskManifest): StepDefinition[] {
   if (manifest.checks.format) checks.push(manifest.toolchain === 2 ? bunFormatStep : formatStep);
   switch (RUNNERS[manifest.runner].plan) {
     case "git":
-      return [...(manifest.static?.checks.length ? [staticStep] : []), gitRecordStep];
+      return [
+        ...(manifest.static?.checks.length && !manifest.problems?.some(({ check }) => check)
+          ? [staticStep]
+          : []),
+        gitRecordStep,
+      ];
     case "static":
       return [staticStep];
     case "diagnose":

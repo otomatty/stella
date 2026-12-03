@@ -220,11 +220,18 @@ async function stageTaskList(
         const stepByProblem = new Map(problemSteps?.map((step) => [step.id, step]));
         const problemItems = problems.flatMap<TaskProblemItem>((problem, index) => {
           const paths = runner && problemFiles(runner, problem.id, problem.folder);
-          if (!paths) return [];
-          const source = paths.folder ? `${paths.source}/` : paths.source;
+          if (!paths && !problem.check) return [];
+          const source = paths?.folder ? `${paths.source}/` : paths?.source;
+          const statement = problem.statement === undefined ? {} : { statement: problem.statement };
           const step = stepByProblem.get(problem.id);
           if (step)
-            return [{ ...step, ...(step.resultSource === "legacy-pass" ? {} : { source }) }];
+            return [
+              {
+                ...step,
+                ...statement,
+                ...(source && step.resultSource !== "legacy-pass" ? { source } : {}),
+              },
+            ];
           const state = passed.has(problem.id)
             ? "submitted"
             : problem.after
@@ -237,7 +244,8 @@ async function stageTaskList(
               title: problem.title,
               label: problemStepLabel(problem.title, index),
               ...completion,
-              ...(completion.resultSource === "legacy-pass" ? {} : { source }),
+              ...statement,
+              ...(source && completion.resultSource !== "legacy-pass" ? { source } : {}),
               state,
               ...(state === "submitted" && manualResults.has(problem.id) ? { manual: true } : {}),
               refs: problemRefs(problem.id).filter((ref) => !ref.auto),

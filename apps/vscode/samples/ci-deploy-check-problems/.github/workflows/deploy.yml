@@ -1,0 +1,20 @@
+name: Publish sample
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - run: |
+          mkdir site
+          echo '<!doctype html><html lang="ja"><meta charset="utf-8"><title>公開の見本</title><h1>公開できました</h1></html>' > site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4

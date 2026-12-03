@@ -527,3 +527,89 @@ describe("TypeScript の見本の型検査とテスト", () => {
     });
   }, 20_000);
 });
+describe("確認だけの問題の見本", () => {
+  const exec = promisify(execFile);
+  const ci = {
+    runUrl: "https://github.com/yamada/ci-deploy-sample/actions/runs/1",
+    deployUrl: "https://yamada.github.io/ci-deploy-sample/",
+  };
+
+  it("環境診断は選んだ道具だけを調べる", async () => {
+    const loaded = await loadTask(sample("env-diagnose-check-problems"));
+    if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+    const run = (problem: string, node: string | null) =>
+      runTask({ ...loaded, problem, toolchain: { node, npm: null } });
+    const missing = await run("q01-node", null);
+    expect(missing.outcome).toBe("failed");
+    const node = await run("q01-node", process.execPath);
+    expect(node.outcome).toBe("passed");
+    expect(node.steps[0]?.tests?.map(({ name }) => name)).toEqual([
+      expect.stringMatching(/^Node\.js /),
+    ]);
+    const git = await run("q02-git", null);
+    expect(git.outcome).toBe("passed");
+    expect(git.steps[0]?.tests?.map(({ name }) => name)).toEqual([expect.stringMatching(/^Git /)]);
+    expect(git.files).toEqual([]);
+  });
+
+  it("Git の初期化と名前・メールの設定を問題ごとに確認する", async () => {
+    const learning = await mkdtemp(path.join(tmpdir(), "stella-git-problems-"));
+    try {
+      const root = path.join(learning, "sample", "setup", "git-record-check-problems");
+      await mkdir(path.dirname(root), { recursive: true });
+      await cp(sample("git-record-check-problems"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      const git = (...args: string[]) => exec("git", args, { cwd: learning });
+      const run = (problem: string) => runTask({ ...loaded, problem });
+      expect((await run("q01-init")).outcome).toBe("failed");
+      await git("init", "--template=", "--quiet");
+      const initialized = await run("q01-init");
+      expect(initialized.outcome).toBe("passed");
+      expect(initialized.problemId).toBe("q01-init");
+      expect(initialized.files).toEqual([]);
+      expect(initialized.steps[0]?.tests).toHaveLength(1);
+      expect((await run("q02-identity")).outcome).toBe("failed");
+      await git("config", "--local", "user.name", "STELLA Learner");
+      await git("config", "--local", "user.email", "learner@example.invalid");
+      expect((await run("q02-identity")).outcome).toBe("passed");
+    } finally {
+      await rm(learning, { recursive: true, force: true });
+    }
+  });
+
+  it("CI は指定のファイルがコミットされると実行と公開先を控える", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-ci-problems-"));
+    try {
+      await cp(sample("ci-deploy-check-problems"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      const git = (...args: string[]) =>
+        exec(
+          "git",
+          [
+            "-c",
+            "user.name=STELLA Learner",
+            "-c",
+            "user.email=learner@example.invalid",
+            "-c",
+            "commit.gpgSign=false",
+            ...args,
+          ],
+          { cwd: root },
+        );
+      await git("init", "--template=", "--quiet");
+      const run = () => runTask({ ...loaded, problem: "q01-publish", ci });
+      expect((await run()).outcome).toBe("failed");
+      await git("add", "-A");
+      await git("commit", "--quiet", "-m", "Publish sample");
+      const result = await run();
+      expect(result.outcome).toBe("passed");
+      expect(result.files).toEqual([]);
+      expect(result.ci).toEqual({ ...ci, commit: (await git("rev-parse", "HEAD")).stdout.trim() });
+      expect(canSubmit(result, true)).toBe(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});

@@ -9,6 +9,8 @@ import { stat } from "node:fs/promises";
 import path from "node:path";
 import {
   parseTaskManifest,
+  readProblemChecks,
+  TASK_MANIFEST_MAX_BYTES,
   TASK_MANIFEST_PATH,
   type TaskManifest,
 } from "@stella/shared/tasks/manifest";
@@ -21,7 +23,9 @@ import {
 } from "@stella/shared/tasks/run-result";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import {
+  isCheckProblemRunner,
   isProblemSource,
+  problemCheckPath,
   type ProblemPaths,
   problemFiles,
   relativeImportSpecifiers,
@@ -104,7 +108,7 @@ export async function loadTask(root: string): Promise<LoadedTask> {
   let normalized: Uint8Array;
   try {
     normalized = normalizeForHash(
-      await readFileInRoot(root, TASK_MANIFEST_PATH, LIMITS.manifestBytes),
+      await readFileInRoot(root, TASK_MANIFEST_PATH, TASK_MANIFEST_MAX_BYTES),
     );
   } catch (error) {
     const message =
@@ -348,9 +352,17 @@ export function unmetNeed(
 function resolveRunProblem(
   manifest: TaskManifest,
   requested: string | undefined,
-): { ok: true; problem?: StepContext["problem"] } | { ok: false; summary: string } {
-  if (requested === undefined) return { ok: true };
+):
+  | { ok: true; problem?: StepContext["problem"]; checkPath?: string }
+  | { ok: false; summary: string } {
+  if (requested === undefined) {
+    return manifest.problems?.some(({ check }) => check)
+      ? { ok: false, summary: "確認する問題を選んでください" }
+      : { ok: true };
+  }
   const found = manifest.problems?.find((item) => item.id === requested);
+  const checkPath = found && problemCheckPath(found);
+  if (checkPath) return { ok: true, checkPath };
   const files = found ? problemFiles(manifest.runner, found.id, found.folder) : null;
   if (!found || !files) {
     return { ok: false, summary: `問題 ${requested} はこの課題にありません` };
@@ -568,11 +580,37 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
   report({ type: "plan", steps: plannedSteps });
 
   const before =
-    selected.problem?.folder && hasFilesStep
+    (selected.problem?.folder || selected.checkPath) && hasFilesStep
       ? await collectFiles(root, manifest, selected.problem)
       : undefined;
   if (before) ctx.submitFiles = before.files.map(({ path }) => path);
-  const steps = await executePlan(plan, ctx, options, report);
+  const checkPath = selected.checkPath;
+  const runner = manifest.runner;
+  const executionPlan =
+    checkPath && isCheckProblemRunner(runner)
+      ? plan.map(
+          (step): StepDefinition => ({
+            ...step,
+            async run(context) {
+              try {
+                const source = await readFileInRoot(root, checkPath, LIMITS.protectedFileBytes);
+                context.problemChecks = readProblemChecks(
+                  runner,
+                  source.toString("utf8"),
+                  checkPath,
+                );
+              } catch (error) {
+                return {
+                  status: "error",
+                  summary: error instanceof Error ? error.message : String(error),
+                };
+              }
+              return step.run(context);
+            },
+          }),
+        )
+      : plan;
+  const steps = await executePlan(executionPlan, ctx, options, report);
   let files: HashedFile[] = [];
   let protectedFiles: HashedFile[] = [];
   let imported: HashedFile[] = [];
@@ -614,7 +652,7 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     protected: protectedFiles,
     manifestSha256: options.manifestSha256,
     ...(ctx.outputs.ci ? { ci: ctx.outputs.ci } : {}),
-    ...(selected.problem ? { problemId: selected.problem.id } : {}),
+    ...(options.problem ? { problemId: options.problem } : {}),
     ...(imported.length > 0 ? { importedFiles: imported } : {}),
   };
 }

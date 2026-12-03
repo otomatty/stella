@@ -11,11 +11,25 @@ import { RUNNERS, type RunnerId, type RunnerPlanKind } from "./runners.js";
 /** `^[a-z0-9][a-z0-9-]*$`。`..`・空白・`-p:` はここに当たらない。 */
 export const PROBLEM_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
+export const PROBLEM_STATEMENT_LIMIT = 8_000;
+
+export type CheckProblemRunner = "git-record" | "env-diagnose" | "ci-deploy";
+
+export function isCheckProblemRunner(runner: RunnerId | null): runner is CheckProblemRunner {
+  return runner === "git-record" || runner === "env-diagnose" || runner === "ci-deploy";
+}
+
 export interface TaskProblem {
   id: string;
   title: string;
   folder?: true;
+  check?: true;
+  statement?: string;
   after?: string;
+}
+
+export function problemCheckPath(problem: Pick<TaskProblem, "id" | "check">): string | undefined {
+  return problem.check ? `tests/${problem.id}.checks.json` : undefined;
 }
 
 export function isProblemId(value: string): boolean {
@@ -49,8 +63,14 @@ export function isProblemSource(paths: ProblemPaths, path: string): boolean {
   return paths.folder ? path.startsWith(`${paths.source}/`) : path === paths.source;
 }
 
-export function isFolderProblem(manifest: Pick<TaskManifest, "problems">, id?: string): boolean {
-  return manifest.problems?.some((problem) => problem.id === id && problem.folder) ?? false;
+export function allowsEmptyProblemSubmission(
+  manifest: Pick<TaskManifest, "problems">,
+  id?: string,
+): boolean {
+  return (
+    manifest.problems?.some((problem) => problem.id === id && (problem.folder || problem.check)) ??
+    false
+  );
 }
 
 /** 書けない runner や不正な ID は null。 */
@@ -80,7 +100,8 @@ export function readProblems(
 ): { problems?: TaskProblem[]; errors: string[] } {
   if (raw === undefined) return { errors: [] };
   const errors: string[] = [];
-  if (runner === null || !problemFileExtensions(runner)) {
+  const checkRunner = isCheckProblemRunner(runner);
+  if (runner === null || (!checkRunner && !problemFileExtensions(runner))) {
     errors.push("problems は static-preview または手順が vitest・typescript の課題だけに書けます");
   }
   if (!Array.isArray(raw) || raw.length === 0) {
@@ -98,11 +119,35 @@ export function readProblems(
     }
     const id = typeof item.id === "string" ? item.id : "";
     const title = typeof item.title === "string" ? item.title.trim() : "";
+    const check = item.check === true;
+    if (item.check !== undefined && !check) {
+      errors.push(`${at}.check は true を指定するか省略してください`);
+    }
+    if (check !== checkRunner) {
+      errors.push(
+        checkRunner
+          ? `${at}.check に true を指定してください (ファイルやフォルダーの問題は static-preview または手順が vitest・typescript の課題で使えます)`
+          : `${at}.check は git-record・env-diagnose・ci-deploy で使えます`,
+      );
+    }
+    const statement = typeof item.statement === "string" ? item.statement : undefined;
+    if (item.statement !== undefined) {
+      if (!statement?.trim() || statement.length > PROBLEM_STATEMENT_LIMIT) {
+        errors.push(
+          `${at}.statement は空でない ${PROBLEM_STATEMENT_LIMIT} 文字以内の Markdown で書いてください`,
+        );
+      }
+      if (!check && item.folder !== true) {
+        errors.push(`${at}.statement は確認だけの問題かフォルダー単位の問題に書いてください`);
+      }
+    }
     const folder = item.folder === true ? true : undefined;
     if (item.folder !== undefined && !folder) {
       errors.push(`${at}.folder は true を指定するか省略してください`);
     }
-    if (folder && runner && !problemFiles(runner, id, folder)) {
+    if (folder && check) {
+      errors.push(`${at} に folder と check は同時に指定できません`);
+    } else if (folder && runner && !problemFiles(runner, id, folder)) {
       errors.push(`${at}.folder はこの ID または runner では使えません`);
     }
     if (!isProblemId(id)) {
@@ -124,6 +169,8 @@ export function readProblems(
         id,
         title,
         ...(folder ? { folder } : {}),
+        ...(check ? { check } : {}),
+        ...(statement !== undefined ? { statement } : {}),
         ...(after ? { after } : {}),
       });
     }
@@ -295,13 +342,15 @@ export async function problemFingerprints(
 ): Promise<Record<string, string>> {
   if (!definition.problems?.length) return {};
   const distributedPaths = new Set(Object.keys(files));
-  const problems = definition.problems.map(({ id, title, folder }) => {
+  const problems = definition.problems.map(({ id, title, folder, check, statement }) => {
+    const checkPath = problemCheckPath({ id, check });
+    if (checkPath) return { id, title, check, statement, sources: [], paths: [checkPath] };
     const paths = problemFiles(definition.runner, id, folder);
     if (!paths) throw new Error(`問題のファイル名が不正です: ${id}`);
     const sources = folder
       ? [...distributedPaths].filter((path) => isProblemSource(paths, path)).sort()
       : [paths.source];
-    return { id, title, folder, sources, paths: [...sources, paths.test] };
+    return { id, title, folder, statement, sources, paths: [...sources, paths.test] };
   });
   const ownerByPath = new Map(
     problems.flatMap(({ id, paths }) => paths.map((path) => [path, id] as const)),
@@ -336,7 +385,7 @@ export async function problemFingerprints(
   );
   const ownHashes = new Map(
     await Promise.all(
-      problems.map(async ({ id, title, folder, sources, paths }) => {
+      problems.map(async ({ id, title, folder, check, statement, sources, paths }) => {
         const problem = paths.map((path, index) => {
           if (!Object.hasOwn(files, path))
             throw new Error(`問題の配布ファイルがありません: ${path}`);
@@ -346,7 +395,14 @@ export async function problemFingerprints(
         });
         const hash = await sha256Hex(
           encoder.encode(
-            JSON.stringify([sharedHash, title, problem, ...(folder ? ["folder"] : [])]),
+            JSON.stringify([
+              sharedHash,
+              title,
+              problem,
+              ...(folder ? ["folder"] : []),
+              ...(check ? ["check"] : []),
+              ...(statement === undefined ? [] : [{ statement }]),
+            ]),
           ),
         );
         return [id, hash] as const;

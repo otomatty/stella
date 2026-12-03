@@ -19,7 +19,11 @@ import path from "node:path";
 import { type CiRunClaim, deployUrlProblem, runUrlProblem } from "@stella/shared/tasks/ci-run";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { problemStepLabel } from "@stella/shared/tasks/problem-steps";
-import { isFolderProblem, problemFiles } from "@stella/shared/tasks/problems";
+import {
+  allowsEmptyProblemSubmission,
+  problemCheckPath,
+  problemFiles,
+} from "@stella/shared/tasks/problems";
 import {
   canSubmit,
   type RunOutcome,
@@ -395,8 +399,14 @@ async function previousCiClaim(root: string, taskId: string): Promise<CiRunClaim
  * 形だけを確かめ、GitHub には問い合わせない。前回の確認で控えた URL を初期値にする。
  * 取り消したら undefined (確認しない)。
  */
-async function askCiRun(root: string, manifest: TaskManifest): Promise<CiRunInput | undefined> {
-  const previous = await previousCiClaim(root, manifest.id);
+async function askCiRun(
+  root: string,
+  manifest: TaskManifest,
+  problemId?: string,
+): Promise<CiRunInput | undefined> {
+  const previous = problemId
+    ? (await readProblemRun(root, manifest.id, problemId))?.ci
+    : await previousCiClaim(root, manifest.id);
   const runUrl = await vscode.window.showInputBox({
     title: "CI の実行 (1/2)",
     prompt:
@@ -527,10 +537,19 @@ async function checkTask(
     if (manifestSha256 !== current.manifestSha256) selection = undefined;
     ({ manifest, manifestSha256 } = current);
   }
+  const selectProblem = () =>
+    selectTaskProblem(
+      root,
+      manifest,
+      options.forSubmission ? options.openPath : requestedProblemPath(root, options.requested),
+      options.requestedProblem,
+      options.forSubmission,
+    );
   // CI と公開の課題は、手元では GitHub の実行の URL と公開先を控え、コミットを確かめるだけ。
   let ci: CiRunInput | undefined;
   if (manifest.runner === "ci-deploy") {
-    ci = await askCiRun(root, manifest);
+    if (manifest.problems?.length) selection ??= await selectProblem();
+    ci = await askCiRun(root, manifest, selection?.id);
     if (!ci) return;
   }
   const action = options.forSubmission ? "提出の前に確認しています" : "課題を確認しています";
@@ -543,13 +562,7 @@ async function checkTask(
       );
       return undefined;
     });
-    selection ??= await selectTaskProblem(
-      root,
-      manifest,
-      options.forSubmission ? options.openPath : requestedProblemPath(root, options.requested),
-      options.requestedProblem,
-      options.forSubmission,
-    );
+    selection ??= await selectProblem();
     const problem = selection?.id;
     const problemIndex = manifest.problems?.findIndex(({ id }) => id === problem) ?? -1;
     const problemTitle = manifest.problems?.[problemIndex]?.title;
@@ -627,7 +640,7 @@ async function checkTask(
     }
     finishTaskCheck({ root, manifest, result, saved: result.outcome !== "cancelled" });
     const panel = { kind: "result" as const, manifest, result, root };
-    const submitReady = canSubmit(result, isFolderProblem(manifest, result.problemId));
+    const submitReady = canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId));
     const snapshot = selection?.snapshot;
     const showProblemGuide =
       options.forSubmission &&
@@ -758,7 +771,10 @@ async function submitTaskCommand(
       if (manifest.problems?.length && !selection) throw new Error("提出する問題がありません");
       const plan = RUNNERS[manifest.runner].plan;
       const previous =
-        plan === "git" || plan === "ci" || dirtyTaskDocuments(root).length > 0
+        plan === "git" ||
+        plan === "ci" ||
+        manifest.problems?.some(({ check }) => check) ||
+        dirtyTaskDocuments(root).length > 0
           ? undefined
           : await (selection
               ? prepareProblemSubmission(root, selection.id)
@@ -779,7 +795,10 @@ async function submitTaskCommand(
         });
         if (
           !checked ||
-          !canSubmit(checked.result, isFolderProblem(checked.manifest, checked.result.problemId))
+          !canSubmit(
+            checked.result,
+            allowsEmptyProblemSubmission(checked.manifest, checked.result.problemId),
+          )
         )
           return;
         ({ manifest, selection } = checked);
@@ -820,7 +839,7 @@ async function submitTaskCommand(
       }
       if (!isRunResult(result) || result.taskId !== manifest.id)
         throw new Error("先にこの課題を確認してください");
-      if (canSubmit(result, isFolderProblem(manifest, result.problemId))) {
+      if (canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId))) {
         if (!manifest.problems?.length) {
           await refreshTaskState(root, manifest.id, { forceLms: true });
           if (session === apiSession() && getTaskState(root, manifest.id)?.lmsStatus === "resubmit")
@@ -957,7 +976,7 @@ async function openNextProblemAfterSubmission(
   session: number | undefined,
 ): Promise<void> {
   if (
-    !next ||
+    !next?.source ||
     next.id === problemId ||
     previous.states.some(({ id, status }) => id === problemId && status === "submitted") ||
     releasePending ||
@@ -1202,7 +1221,11 @@ async function renderTaskReadme(
   const problemTestLines = await failedTestLines(root, problemRun);
   let problemTestSource: { problemId: string; source: string } | undefined;
   if (current) {
-    const test = problemFiles(manifest.runner, current.id, current.folder ? true : undefined)?.test;
+    const problem = manifest.problems?.find(({ id }) => id === current.id);
+    const test =
+      problem &&
+      (problemCheckPath(problem) ??
+        problemFiles(manifest.runner, problem.id, problem.folder)?.test);
     if (test && /(?:\.test\.[jt]s|\.checks\.json)$/.test(test)) {
       const source = await readTestSource(root, path.resolve(root, test));
       if (source) problemTestSource = { problemId: current.id, source };

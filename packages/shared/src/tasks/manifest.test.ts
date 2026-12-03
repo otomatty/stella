@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isSafeRelativePattern, parseTaskManifest, readProblemStaticChecks } from "./manifest.js";
+import {
+  isSafeRelativePattern,
+  parseTaskManifest,
+  readProblemChecks,
+  readProblemStaticChecks,
+} from "./manifest.js";
 
 function base(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
@@ -642,5 +647,45 @@ describe("問題別の HTML の確認", () => {
     expect(() =>
       readProblemStaticChecks(JSON.stringify([{ ...checks[0], tag: "H1" }]), files),
     ).toThrow("小文字のタグ名");
+  });
+});
+
+describe("確認だけの問題", () => {
+  const problem = { id: "git", title: "Git を確認", check: true, statement: "**Git** を入れる。" };
+  const task = base({
+    runner: "env-diagnose",
+    submit: { files: [] },
+    protected: ["tests/*.checks.json"],
+    problems: [problem],
+  });
+
+  it("提出ファイルを持たない確認の定義を読む", () => {
+    expect(parseTaskManifest(task)).toMatchObject({ ok: true, manifest: { problems: [problem] } });
+  });
+
+  it("folder との併用、長すぎる本文、未保護の確認を落とす", () => {
+    for (const invalid of [
+      { ...task, problems: [{ ...problem, folder: true }] },
+      { ...task, problems: [{ ...problem, statement: "a".repeat(8_001) }] },
+      { ...task, protected: [] },
+      { ...task, submit: { files: ["src/git.js"] } },
+      base({ problems: [{ id: "git", title: "Git", statement: "ファイルに書く。" }] }),
+    ])
+      expect(parseTaskManifest(invalid).ok).toBe(false);
+  });
+
+  it("runner に対応する確認だけを受け付ける", () => {
+    const file = "tests/git.checks.json";
+    expect(
+      readProblemChecks("git-record", '[{"type":"commit-count","min":1}]', file),
+    ).toMatchObject({
+      runner: "git-record",
+      checks: [{ type: "commit-count", min: 1 }],
+    });
+    expect(() =>
+      readProblemChecks("git-record", '[{"type":"ignored","path":"../outside"}]', file),
+    ).toThrow();
+    expect(() => readProblemChecks("env-diagnose", '{"git":{"min":true}}', file)).toThrow();
+    expect(() => readProblemChecks("ci-deploy", '{"workflow":"deploy.yml"}', file)).toThrow();
   });
 });

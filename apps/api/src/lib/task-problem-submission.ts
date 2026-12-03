@@ -1,8 +1,10 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
-import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
+import { problemCheckPath, problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
 import { isRunnerId, type RunnerId } from "@stella/shared/tasks/runners";
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
+import { CI_PROBLEM_LABELS } from "@stella/shared/tasks/ci-run";
+import { readProblemChecks } from "@stella/shared/tasks/manifest";
 import { verifyTaskSubmission, type TaskSubmissionInput } from "@stella/shared/tasks/submission";
 import type { Db } from "../db/client.js";
 import {
@@ -38,6 +40,7 @@ import {
   taskSubmissionLockId,
 } from "./task-submission.js";
 
+import { checkCiRun, type CiRunCheckOptions } from "./ci-run-check.js";
 import { legacyTaskPassAt } from "./task-pass-source.js";
 
 /** 問題の提出の応答。課題の提出行とは別。 */
@@ -107,7 +110,17 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
     seen.add(id);
     const after = "after" in item && typeof item.after === "string" ? item.after : "";
     const folder = "folder" in item && item.folder === true ? true : undefined;
-    problems.push({ id, title, ...(folder ? { folder } : {}), ...(after ? { after } : {}) });
+    const check = "check" in item && item.check === true;
+    const statement =
+      "statement" in item && typeof item.statement === "string" ? item.statement : undefined;
+    problems.push({
+      id,
+      title,
+      ...(folder ? { folder } : {}),
+      ...(check ? { check: true } : {}),
+      ...(statement === undefined ? {} : { statement }),
+      ...(after ? { after } : {}),
+    });
   }
   return {
     problems: problems.length > 0 ? problems : null,
@@ -415,6 +428,7 @@ export async function submitTaskProblem(
   input: TaskSubmissionInput,
   task: ProblemTask,
   bundle: TaskBundle,
+  ciOptions?: CiRunCheckOptions,
 ): Promise<ProblemSubmissionResult> {
   if (!input.problemId) throw new ApiError("拡張を更新してください", 400);
   const problemId = input.problemId;
@@ -427,20 +441,55 @@ export async function submitTaskProblem(
   if (!verified.check.matched) throw new ApiError(verified.check.reasons.join("\n"), 400);
   const problem = bundle.manifest.problems?.find(({ id }) => id === problemId);
   const paths = problem && problemFiles(bundle.manifest.runner, problemId, problem.folder);
-  if (!paths) throw new ApiError("問題の ID が一覧にありません", 400);
+  const checkPath = problem && problemCheckPath(problem);
+  const source = paths?.source ?? checkPath;
+  if (!source) throw new ApiError("問題の ID が一覧にありません", 400);
+  if (checkPath && bundle.manifest.runner === "ci-deploy") {
+    const claim = input.localResult.ci;
+    if (!claim) throw new ApiError("CI の実行結果がありません", 400);
+    let workflow: string;
+    try {
+      const text = new TextDecoder().decode(
+        Uint8Array.from(atob(bundle.files[checkPath]), (c) => c.charCodeAt(0)),
+      );
+      const definition = readProblemChecks("ci-deploy", text, checkPath);
+      if (definition.runner !== "ci-deploy") throw new Error("ワークフローの指定が必要です");
+      workflow = definition.workflow;
+    } catch {
+      throw new ApiError("課題のワークフローの指定を読めません", 503);
+    }
+    const result = await checkCiRun({ claim, workflow }, ciOptions);
+    if (result.status !== "verified") {
+      const reasons = result.problems.map((reason) => CI_PROBLEM_LABELS[reason]).join("。");
+      if (result.status === "mismatch")
+        throw new ApiError(
+          `CI の照合に食い違いがあります (ci-mismatch)。${reasons}。実行を確かめて出し直してください。`,
+          409,
+        );
+      throw new ApiError(
+        `CI の実行を照合できません (ci-unverified)。${reasons}。時間をおいて出し直してください。`,
+        503,
+      );
+    }
+  }
   const [file] = verified.files;
-  if (!file && !paths.folder) throw new ApiError("提出するファイルが不足しています", 400);
-  const code = paths.folder ? "" : new TextDecoder().decode(file?.data);
-  const files = paths.folder
+  if (!file && !paths?.folder && !checkPath)
+    throw new ApiError("提出するファイルが不足しています", 400);
+  const code = paths?.folder || checkPath ? "" : new TextDecoder().decode(file?.data);
+  const files = paths?.folder
     ? input.files
         .map(({ path, content }) => ({ path, content }))
         .sort((a, b) => a.path.localeCompare(b.path))
-    : null;
-  const problemDependencies = files
-    ? submittedFolderDependencies(bundle, problemId, files)
-    : submittedProblemDependencies(bundle, paths.source, code);
+    : checkPath
+      ? []
+      : null;
+  const problemDependencies = checkPath
+    ? []
+    : files
+      ? submittedFolderDependencies(bundle, problemId, files)
+      : submittedProblemDependencies(bundle, source, code);
   const snapshot = {
-    path: paths.source,
+    path: source,
     code,
     files,
     sha256: files ? await sha256Hex(JSON.stringify(files)) : (file?.sha256 ?? ""),

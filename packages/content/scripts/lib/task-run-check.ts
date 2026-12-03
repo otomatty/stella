@@ -14,7 +14,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { LEARNING_FOLDER_GITIGNORE } from "../../../shared/src/tasks/learning-folder.js";
-import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
+import { isCheckProblemRunner, problemCheckPath } from "../../../shared/src/tasks/problems.js";
+import {
+  readProblemChecks,
+  type GitCheck,
+  type TaskManifest,
+} from "../../../shared/src/tasks/manifest.js";
 import type { RunResult } from "../../../shared/src/tasks/run-result.js";
 import { parseGitMutant, type TaskSeed } from "../../src/task-content.js";
 import { runTask } from "../../../../apps/vscode/src/runner/run-task.js";
@@ -76,6 +81,8 @@ async function runFiles(
   files: Record<string, string>,
   options: RunCheckOptions = {},
   mutant: GitMutant = {},
+  problem?: string,
+  gitChecks?: GitCheck[],
 ): Promise<RunResult> {
   if (options.run) return options.run(task.bundle.manifest, files);
   const temporary = await mkdtemp(join(tmpdir(), "stella-solution-"));
@@ -94,7 +101,14 @@ async function runFiles(
       await writeFile(join(root, key), Buffer.from(value, "base64"));
     }
     const env = isGit ? gitCheckEnv(options.env ?? process.env) : options.env;
-    if (isGit) await prepareGit(task, learning, root, env as NodeJS.ProcessEnv, mutant);
+    if (isGit)
+      await prepareGit(
+        learning,
+        root,
+        env as NodeJS.ProcessEnv,
+        mutant,
+        gitChecks ?? task.bundle.manifest.git?.checks ?? [],
+      );
     const context = {
       manifest: task.bundle.manifest,
       ...(task.bundle.manifest.toolchain === 2 && task.bundle.manifest.checks.format
@@ -106,6 +120,7 @@ async function runFiles(
     return await runTask({
       root,
       manifestSha256: "",
+      problem,
       ...context,
     });
   } finally {
@@ -131,11 +146,11 @@ function gitCheckEnv(base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 async function prepareGit(
-  task: TaskSeed,
   learning: string,
   root: string,
   env: NodeJS.ProcessEnv,
   mutant: GitMutant,
+  checks: GitCheck[],
 ): Promise<void> {
   const exec = promisify(execFile);
   const git = (args: string[]) =>
@@ -153,10 +168,7 @@ async function prepareGit(
   if (!mutant.skipGitignore)
     await writeFile(join(learning, ".gitignore"), LEARNING_FOLDER_GITIGNORE);
   if (mutant.skipCommit) return;
-  const count = Math.max(
-    1,
-    ...(task.bundle.manifest.git?.checks ?? []).map((c) => (c.type === "commit-count" ? c.min : 1)),
-  );
+  const count = Math.max(1, ...checks.map((c) => (c.type === "commit-count" ? c.min : 1)));
   for (let n = 1; n <= count; n++) {
     if (n > 1) await writeFile(join(root, `.stella-check-${n}`), "check\n");
     await git(["add", "-A"]);
@@ -188,6 +200,26 @@ function checkDiagnose(task: TaskSeed): void {
     throw new Error(`${task.definition.id}: env-diagnose に誤答は置けません`);
 }
 
+function checkDefinitions(task: TaskSeed, files: Record<string, string>) {
+  const { runner, problems } = task.bundle.manifest;
+  if (!isCheckProblemRunner(runner)) return [];
+  return (problems ?? []).flatMap((problem) => {
+    const path = problemCheckPath(problem);
+    return path
+      ? [
+          {
+            id: problem.id,
+            definition: readProblemChecks(
+              runner,
+              Buffer.from(files[path], "base64").toString("utf8"),
+              path,
+            ),
+          },
+        ]
+      : [];
+  });
+}
+
 const stepsOf = (result: Awaited<ReturnType<typeof runFiles>>) =>
   result.steps.map((s) => `${s.label}: ${s.summary}`).join("\n");
 
@@ -198,11 +230,28 @@ export async function solutionPasses(
   label: string,
   options: RunCheckOptions = {},
 ): Promise<void> {
+  const files = withSolution(task, distributed);
+  const definitions = checkDefinitions(task, files);
+  if (definitions.length) {
+    for (const { id, definition } of definitions) {
+      if (definition.runner === "ci-deploy" && !Object.hasOwn(files, definition.workflow))
+        throw new Error(
+          `${task.definition.id}: ${label}にワークフロー ${definition.workflow} がありません (${id})`,
+        );
+      if (definition.runner === "git-record") {
+        const result = await runFiles(task, files, options, {}, id, definition.checks);
+        if (result.outcome !== "passed")
+          throw new Error(
+            `${task.definition.id}: ${label}に解答例を重ねても ${id} の確認に通りません\n${stepsOf(result)}`,
+          );
+      }
+    }
+    return;
+  }
   if (task.bundle.manifest.runner === "env-diagnose") {
     checkDiagnose(task);
     return;
   }
-  const files = withSolution(task, distributed);
   // CI と公開の課題は受講者の GitHub Actions で動くので、手元ではワークフローのファイルが
   // そろうことだけを確かめる (拡張の手順は実行の URL とコミットを控えるだけ。07 §5.5)。
   if (task.bundle.manifest.runner === "ci-deploy") {
@@ -227,7 +276,7 @@ export async function solutionPasses(
  */
 export async function mutantsFail(task: TaskSeed, options: RunCheckOptions = {}): Promise<number> {
   if (task.bundle.manifest.runner === "env-diagnose") {
-    checkDiagnose(task);
+    if (!task.bundle.manifest.problems?.length) checkDiagnose(task);
     return 0;
   }
   const mutants = Object.entries(task.mutants ?? {});
@@ -236,8 +285,24 @@ export async function mutantsFail(task: TaskSeed, options: RunCheckOptions = {})
     for (const path of task.mutantRemoves?.[name] ?? []) delete files[path];
     const setup = task.bundle.manifest.runner === "git-record" ? gitMutant(mutant) : {};
     if (task.bundle.manifest.runner === "git-record") delete files[".stella-mutant.json"];
-    const result = await runFiles(task, files, options, setup);
-    if (result.outcome !== "failed")
+    const definitions = checkDefinitions(task, files);
+    const results = definitions.length
+      ? await Promise.all(
+          definitions.flatMap(({ id, definition }) =>
+            definition.runner === "git-record"
+              ? [runFiles(task, files, options, setup, id, definition.checks)]
+              : [],
+          ),
+        )
+      : [await runFiles(task, files, options, setup)];
+    const result =
+      results.find(({ outcome }) => outcome === "failed") ??
+      results.find(({ outcome }) => outcome === "error") ??
+      results[0];
+    if (
+      results.some(({ outcome }) => outcome === "error" || outcome === "cancelled") ||
+      result.outcome !== "failed"
+    )
       throw new Error(
         `${task.definition.id}: 誤答 ${name} を解答例に重ねても、手元の検査で落ちません (${result.outcome})。テストか検査を足してください\n${stepsOf(result)}`,
       );

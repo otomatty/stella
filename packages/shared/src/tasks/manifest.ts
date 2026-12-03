@@ -13,13 +13,22 @@ import picomatch from "picomatch";
 import { isCiWorkflowPath } from "./ci-run.js";
 import { type EnvironmentRequirement, validateEnvironmentRequirement } from "./environment.js";
 import { parsePublicSourceReferences, type PublicSourceReference } from "./source-reference.js";
-import { type ProblemPaths, type TaskProblem, isProblemSource, readProblems } from "./problems.js";
+import {
+  type ProblemPaths,
+  type TaskProblem,
+  isProblemSource,
+  problemCheckPath,
+  readProblems,
+  type CheckProblemRunner,
+} from "./problems.js";
 import { isRunnerId, RUNNER_IDS, RUNNERS, type RunnerId } from "./runners.js";
 
 /** 課題フォルダーの中で、拡張が使うディレクトリ。 */
 export const TASK_STATE_DIR = ".stella";
 /** 課題の定義ファイル (課題フォルダーからの相対パス)。 */
 export const TASK_MANIFEST_PATH = `${TASK_STATE_DIR}/task.json`;
+/** 信頼の確認より前に読む定義のサイズ上限。 */
+export const TASK_MANIFEST_MAX_BYTES = 64 * 1024;
 
 export const TASK_KINDS = [
   "basic",
@@ -202,6 +211,50 @@ function validateGitCheck(raw: unknown, at: string, errors: string[]): void {
   }
 }
 
+export type ProblemCheckDefinition =
+  | { runner: "git-record"; checks: GitCheck[] }
+  | { runner: "env-diagnose"; environment: EnvironmentRequirement }
+  | { runner: "ci-deploy"; workflow: string };
+
+export function readProblemChecks(
+  runner: CheckProblemRunner,
+  text: string,
+  file: string,
+): ProblemCheckDefinition {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text.replace(/^\uFEFF/, ""));
+  } catch {
+    throw new Error(`${file} を JSON として読めません`);
+  }
+  switch (runner) {
+    case "git-record": {
+      if (!Array.isArray(raw) || !raw.length)
+        throw new Error(`${file} は確認項目を 1 件以上含む配列で書いてください`);
+      const errors: string[] = [];
+      raw.forEach((check, index) => {
+        validateGitCheck(check, `${file}[${index}]`, errors);
+      });
+      if (errors.length) throw new Error(errors.join("\n"));
+      return { runner, checks: raw as GitCheck[] };
+    }
+    case "env-diagnose": {
+      const errors = validateEnvironmentRequirement(raw, file);
+      if (errors.length) throw new Error(errors.join("\n"));
+      const environment = raw as EnvironmentRequirement;
+      if (!environment.node && !environment.npm && !environment.git)
+        throw new Error(`${file} には node / npm / git の要件が 1 件以上必要です`);
+      return { runner, environment };
+    }
+    case "ci-deploy":
+      if (!isObject(raw) || !isCiWorkflowPath(raw.workflow))
+        throw new Error(
+          `${file} の workflow は .github/workflows/ の下の .yml・.yaml のパスで書いてください`,
+        );
+      return { runner, workflow: raw.workflow };
+  }
+}
+
 function validateStaticCheck(raw: unknown, at: string, errors: string[]): void {
   if (!isObject(raw)) {
     errors.push(`${at} はオブジェクトで書いてください`);
@@ -309,12 +362,17 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     errors.push(`runner は ${RUNNER_IDS.join(" / ")} のどれかにしてください`);
   }
 
+  const problems = readProblems(raw.problems, isRunnerId(raw.runner) ? raw.runner : null);
+  errors.push(...problems.errors);
+  const checkProblems = problems.problems?.filter(({ check }) => check) ?? [];
   let submitFiles: string[] = [];
   if (!isObject(raw.submit)) {
     errors.push("submit はオブジェクトで書いてください");
   } else {
     submitFiles = readPatterns(raw.submit.files, "submit.files", errors);
-    if (submitFiles.length === 0 && raw.runner !== "env-diagnose") {
+    if (checkProblems.length && submitFiles.length) {
+      errors.push("確認だけの問題では submit.files を空にしてください");
+    } else if (!checkProblems.length && submitFiles.length === 0 && raw.runner !== "env-diagnose") {
       errors.push("submit.files に提出するファイルを 1 つ以上書いてください");
     }
   }
@@ -322,6 +380,11 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   const protectedPatterns =
     raw.protected === undefined ? [] : readPatterns(raw.protected, "protected", errors);
 
+  for (const problem of checkProblems) {
+    const file = problemCheckPath(problem);
+    if (file && !protectedPatterns.some((pattern) => picomatch(pattern, { dot: true })(file)))
+      errors.push(`問題の確認の定義は protected に入れてください: ${file}`);
+  }
   let checks = { lint: false, format: false };
   if (raw.checks !== undefined) {
     if (!isObject(raw.checks)) {
@@ -423,11 +486,11 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
       gitChecks = raw.git.checks as GitCheck[];
     }
   }
-  if (raw.runner === "git-record" && !gitChecks?.length)
+  if (raw.runner === "git-record" && !checkProblems.length && !gitChecks?.length)
     errors.push("runner が git-record の課題には git.checks が 1 件以上要ります");
 
   let ci: TaskManifest["ci"];
-  if (raw.ci !== undefined) {
+  if (raw.ci !== undefined && !checkProblems.length) {
     const workflow = isObject(raw.ci) ? raw.ci.workflow : undefined;
     if (raw.runner !== "ci-deploy") {
       errors.push("ci は runner が ci-deploy の課題だけに書けます");
@@ -446,7 +509,7 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     } else {
       ci = { workflow };
     }
-  } else if (raw.runner === "ci-deploy") {
+  } else if (raw.runner === "ci-deploy" && !checkProblems.length) {
     errors.push(
       "runner が ci-deploy の課題には ci.workflow (確かめる GitHub Actions のワークフロー) が要ります",
     );
@@ -461,8 +524,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
-  const problems = readProblems(raw.problems, isRunnerId(raw.runner) ? raw.runner : null);
-  errors.push(...problems.errors);
   if (raw.runner === "static-preview" && !problems.problems && !staticChecks?.length) {
     errors.push("runner が static-preview の課題には static.checks が要ります");
   }

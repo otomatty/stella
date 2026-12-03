@@ -3,7 +3,13 @@ import type { TaskBundle } from "./catalog.js";
 import { type CiRunCheck, parseCiRunClaim } from "./ci-run.js";
 import { normalizeForHash, sha256Hex } from "./hash.js";
 import { isSafeRelativePattern } from "./manifest.js";
-import { isProblemId, isProblemSource, type ProblemPaths, problemFiles } from "./problems.js";
+import {
+  problemCheckPath,
+  isProblemId,
+  isProblemSource,
+  type ProblemPaths,
+  problemFiles,
+} from "./problems.js";
 import {
   canSubmit,
   decideOutcome,
@@ -234,11 +240,15 @@ function problemFileReasons(
   if (!problemId) return [];
   const listed = manifest.problems?.find((problem) => problem.id === problemId);
   const paths = listed && problemFiles(manifest.runner, problemId, listed.folder);
-  if (!paths) return ["問題の ID が一覧にありません"];
+  if (!paths && !listed?.check) return ["問題の ID が一覧にありません"];
   const reasons: string[] = [];
   if (input.localResult.problemId !== problemId)
     reasons.push("実行結果の問題と提出の問題が一致しません");
-  if (paths.folder) return reasons;
+  if (listed?.check) {
+    if (files.length) reasons.push("確認だけの問題はファイルを提出しません");
+    return reasons;
+  }
+  if (!paths || paths.folder) return reasons;
   if (!files.some((file) => file.path === paths.source))
     reasons.push("提出するファイルが不足しています");
   if (files.length !== 1 || files.some((file) => file.path !== paths.source))
@@ -252,11 +262,12 @@ export async function verifyTaskSubmission(
   bundle: TaskBundle,
 ): Promise<{ check: MachineCheck; files: (HashedFile & { data: Uint8Array })[] }> {
   const manifest = bundle.manifest;
-  const folder = manifest.problems?.find(({ id, folder }) => id === input.problemId && folder);
+  const problem = manifest.problems?.find(({ id }) => id === input.problemId);
+  const folder = problem?.folder ? problem : undefined;
   const folderPaths = folder && problemFiles(manifest.runner, folder.id, folder.folder);
   if (
     input.mode === "consult" &&
-    manifest.problems?.some((problem) => problem.folder) &&
+    manifest.problems?.some((problem) => problem.folder || problem.check) &&
     !manifest.problems.some(({ id }) => id === input.problemId)
   )
     throw new Error("相談する問題を指定してください");
@@ -289,7 +300,7 @@ export async function verifyTaskSubmission(
   )
     reasons.push("課題と実行結果が一致しません");
   if (
-    !canSubmit(input.localResult, Boolean(folderPaths)) ||
+    !canSubmit(input.localResult, Boolean(folderPaths || problem?.check)) ||
     decideOutcome(input.localResult.steps) !== "passed"
   )
     reasons.push("手元の確認がすべて通っていません");
@@ -301,6 +312,9 @@ export async function verifyTaskSubmission(
   if (input.problemId) reasons.push(...problemFileReasons(input, manifest, files));
   else if (manifest.submit.files.some((p) => !files.some((f) => matchesPattern(f.path, [p]))))
     reasons.push("提出するファイルが不足しています");
+  const checkPath = problem && problemCheckPath(problem);
+  if (checkPath && !Object.hasOwn(bundle.files, checkPath))
+    reasons.push("配布した問題の確認の定義がありません");
   const expectedProtected: HashedFile[] = [];
   for (const [path, encoded] of Object.entries(bundle.files)) {
     if (matchesPattern(path, manifest.protected)) {
@@ -343,7 +357,13 @@ export async function verifyTaskSubmission(
 /** 提出に必要な手順。deps は準備の再利用 (skipped) を、呼び出し側が今までどおり許す。 */
 function requiredSteps(manifest: TaskBundle["manifest"]): string[] {
   const plan = RUNNERS[manifest.runner].plan;
-  if (plan === "git") return [...(manifest.static?.checks.length ? ["static"] : []), "git"];
+  if (plan === "git")
+    return [
+      ...(manifest.static?.checks.length && !manifest.problems?.some(({ check }) => check)
+        ? ["static"]
+        : []),
+      "git",
+    ];
   if (plan === "static") return ["static"];
   if (plan === "diagnose") return ["diagnose"];
   if (plan === "ci") return ["test"];

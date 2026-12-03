@@ -11,7 +11,7 @@
 import { randomBytes } from "node:crypto";
 import { type CiRunClaim, safeHttpsHref } from "@stella/shared/tasks/ci-run";
 import { TASK_KIND_LABELS, type TaskManifest } from "@stella/shared/tasks/manifest";
-import { isFolderProblem } from "@stella/shared/tasks/problems";
+import { allowsEmptyProblemSubmission } from "@stella/shared/tasks/problems";
 import {
   canSubmit,
   RUN_OUTCOME_LABELS,
@@ -270,7 +270,7 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
   const links = [
     !input.standalone &&
     outcome !== "cancelled" &&
-    !canSubmit(result, isFolderProblem(manifest, result.problemId))
+    !canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId))
       ? commandControl("管理者に相談", `command:stella.consultTask${submissionArgs}`, false)
       : "",
     `<a href="command:stella.showRunLog">実行ログを表示</a>`,
@@ -662,6 +662,7 @@ function updateReadmeLayout(panel: vscode.WebviewPanel, message: unknown): void 
   )
     return;
 
+  if (readmeInput?.guide?.manifest.problems?.some(({ check }) => check)) return;
   const editor = leftTextEditor();
   const group = vscode.window.tabGroups.all.find((group) => group.viewColumn === panel.viewColumn);
   const layout = decideReadmeLayout({
@@ -736,7 +737,8 @@ export function showTaskReadme(
   };
   const html = buildTaskReadmeHtml(nextInput);
   const title = `課題: ${input.title}`;
-  const beside = hasLeftEditor() && !compact;
+  const beside =
+    !input.guide?.manifest.problems?.some(({ check }) => check) && hasLeftEditor() && !compact;
   readmeRoot = input.root;
   if (!readmePanel) {
     const panel = vscode.window.createWebviewPanel(

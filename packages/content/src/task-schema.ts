@@ -259,10 +259,12 @@ export function toRuntimeManifest(
     ...(task.ci ? { ci: task.ci } : {}),
     ...(task.problems?.length
       ? {
-          problems: task.problems.map(({ id, title, folder }) => ({
+          problems: task.problems.map(({ id, title, folder, check, statement }) => ({
             id,
             title,
             ...(folder ? { folder } : {}),
+            ...(check ? { check } : {}),
+            ...(statement === undefined ? {} : { statement }),
           })),
         }
       : {}),

@@ -203,6 +203,11 @@ export function TaskProblemsOverview({
               <p className="text-base font-bold">
                 {action.problem.label} {action.problem.title}
               </p>
+              {action.problem.statement ? (
+                <div className="prose-lms">
+                  <LessonMarkdown>{action.problem.statement}</LessonMarkdown>
+                </div>
+              ) : null}
               <OpenInVscodeButton taskId={task.id} problemId={action.problem.id} />
             </>
           ) : action.kind === "video" ? (

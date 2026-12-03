@@ -30,6 +30,33 @@ const files = {
 };
 
 describe("問題の指紋", () => {
+  it("確認だけの問題の定義と問題文の変更は、その問題の指紋だけを変える", async () => {
+    const first = { id: "q1", title: "問1", check: true as const, statement: "Git を入れる。" };
+    const second = { id: "q2", title: "問2", check: true as const };
+    const checkTask = {
+      runner: "env-diagnose" as const,
+      checks: definition.checks,
+      problems: [first, second],
+    };
+    const files = {
+      "tests/q1.checks.json": btoa('{"git":{}}'),
+      "tests/q2.checks.json": btoa('{"npm":{}}'),
+    };
+    const before = await problemFingerprints(checkTask, files);
+    const editedStatement = await problemFingerprints(
+      { ...checkTask, problems: [{ ...first, statement: "Git の版を調べる。" }, second] },
+      files,
+    );
+    const editedChecks = await problemFingerprints(checkTask, {
+      ...files,
+      "tests/q1.checks.json": btoa('{"git":{"min":"2.40.0"}}'),
+    });
+    for (const result of [editedStatement, editedChecks]) {
+      expect(result.q1).not.toBe(before.q1);
+      expect(result.q2).toBe(before.q2);
+    }
+  });
+
   it.each([
     [
       "ts-test",

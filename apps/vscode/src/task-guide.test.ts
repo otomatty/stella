@@ -1058,3 +1058,33 @@ it("全問提出後は課題の合格状態と、ステージが分かるとき�
     "Web で次の課題を選ぶ",
   );
 });
+
+it("編集ファイルのない問題に問題文の OS タブと確認することを出す", () => {
+  const html = buildTaskGuideHtml(
+    guide({
+      manifest: {
+        ...staticManifest,
+        runner: "env-diagnose",
+        problems: [
+          {
+            id: "q01",
+            title: "Git のバージョンを確認する",
+            check: true,
+            statement: ":::os windows\nPowerShell を開く\n:::\n:::os macos\nターミナルを開く\n:::",
+          },
+        ],
+        submit: { files: [] },
+      },
+      problems: [{ id: "q01", title: "Git のバージョンを確認する", status: "not-submitted" }],
+      problemTestSource: { problemId: "q01", source: '{"git":{"min":"2.40.0"}}' },
+      os: "macos",
+    }),
+  );
+  expect(html).toContain('value="macos" checked');
+  expect(html).toContain("PowerShell を開く");
+  expect(html).toContain("ターミナルを開く");
+  expect(html).toContain("確認すること");
+  expect(html).toContain("<td>Git</td><td>2.40.0 以上</td>");
+  expect(html).toContain("確認して提出");
+  expect(html).not.toContain("stella.openTaskFile");
+});

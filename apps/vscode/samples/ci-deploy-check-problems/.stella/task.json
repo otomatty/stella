@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "sample/setup/ci-deploy-check-problems",
+  "kind": "basic",
+  "title": "公開した実行を確かめる",
+  "runner": "ci-deploy",
+  "problems": [
+    {
+      "id": "q01-publish",
+      "title": "公開した実行を確かめる",
+      "check": true,
+      "statement": "課題フォルダーを公開リポジトリのルートにし、配布ファイルをコミットして GitHub に push します。Settings → Pages で公開元に GitHub Actions を選び、Actions から `Publish sample` を実行します。成功した実行と公開されたページの URL を入力してください。"
+    }
+  ],
+  "submit": {
+    "files": []
+  },
+  "protected": [
+    "tests/*.checks.json",
+    ".github/workflows/deploy.yml"
+  ]
+}

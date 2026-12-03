@@ -108,7 +108,7 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
     Array.isArray(definition.problems) &&
     definition.problems.length > 0
   )
-    return submitTaskProblem(db, caller, input, task, bundle);
+    return submitTaskProblem(db, caller, input, task, bundle, { token: env.GITHUB_API_TOKEN });
   if (input.mode === "submit" && definition.submit.explanation && !input.explanation.trim())
     throw new ApiError("説明を記入してください", 400);
   if (
@@ -127,7 +127,11 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
   // 機械の照合と一緒に残す (07 §5.5)。照合できない・食い違うときは人に回る (forcedHumanReasons)。
   // 提出の時点で 1 回だけ問い合わせ、応答は 5 秒で打ち切る。GitHub が一時的に落ちていても
   // 待ち行列でやり直さず、講師が実行と公開先のリンクを開いて確かめる (人のキューで必ず受け止める)。
-  if (bundle.manifest.runner === "ci-deploy" && input.localResult.ci)
+  if (
+    bundle.manifest.runner === "ci-deploy" &&
+    !bundle.manifest.problems?.length &&
+    input.localResult.ci
+  )
     verified.check.ci = await checkCiRun(
       { claim: input.localResult.ci, workflow: bundle.manifest.ci?.workflow },
       { token: env.GITHUB_API_TOKEN },

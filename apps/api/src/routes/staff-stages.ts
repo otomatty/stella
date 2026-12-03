@@ -172,21 +172,25 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
       throw new ApiError("課題の定義が不正です", 500);
     }
     const bundle = parsePublicTaskBundle(JSON.parse(row.task.bundle));
-    const problems = bundle.manifest.problems?.flatMap(({ id, title, folder }, index) => {
-      const paths = problemFiles(bundle.manifest.runner, id, folder);
-      if (!paths) return [];
-      const code = decodeBase64(bundle.files[paths.source]);
-      const statement = code === null ? undefined : problemStatementFromSource(code, paths?.source);
-      return [
-        {
-          id,
-          title,
-          label: problemStepLabel(title, index),
-          source: paths.folder ? `${paths.source}/` : paths.source,
-          statement: statement ? [statement.heading, ...statement.details].join("\n") : null,
-        },
-      ];
-    });
+    const problems = bundle.manifest.problems?.flatMap(
+      ({ id, title, folder, check, statement: markdown }, index) => {
+        const paths = problemFiles(bundle.manifest.runner, id, folder);
+        if (!paths && !check) return [];
+        const code = paths ? decodeBase64(bundle.files[paths.source]) : null;
+        const statement =
+          code === null ? undefined : problemStatementFromSource(code, paths?.source);
+        return [
+          {
+            id,
+            title,
+            label: problemStepLabel(title, index),
+            source: paths?.folder ? `${paths.source}/` : (paths?.source ?? ""),
+            statement:
+              markdown ?? (statement ? [statement.heading, ...statement.details].join("\n") : null),
+          },
+        ];
+      },
+    );
     // 配布用 manifest に含まれないレビュー・提出要件は元の定義から読む。
     const metadata = definitionObject(definition);
     const review = definitionObject(metadata.review);

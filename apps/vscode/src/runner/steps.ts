@@ -23,6 +23,7 @@ import {
   runUrlProblem,
 } from "@stella/shared/tasks/ci-run";
 import {
+  type ProblemCheckDefinition,
   readProblemStaticChecks,
   TASK_STATE_DIR,
   type TaskManifest,
@@ -85,6 +86,7 @@ export interface StepContext {
    * 無い実行は課題全体 (content:check を含む)。
    */
   problem?: { id: string } & ProblemPaths;
+  problemChecks?: ProblemCheckDefinition;
   /** 道具の版を書き込む (環境診断が使う)。 */
   toolVersions: Partial<Record<EnvironmentTool, string>>;
   /** CI と公開の課題で、受講者が入力した実行・公開先の URL (拡張の入力欄から)。 */
@@ -863,7 +865,10 @@ export const diagnoseStep: StepDefinition = {
   id: "diagnose",
   label: "開発環境の診断",
   async run(ctx) {
-    const environment = ctx.manifest.environment;
+    const environment =
+      ctx.problemChecks?.runner === "env-diagnose"
+        ? ctx.problemChecks.environment
+        : ctx.manifest.environment;
     // 課題が要件を書いた道具だけを調べる。dev-env-basics では Node.js・npm を入れる単元
     // (06 U04) のあとに Git を入れる単元 (U05) が来るので、U04 の診断で Git が無いことを
     // 不合格にしない。要件が 1 つも無いとき (課題の外からの診断) は Node.js・npm・Git だけ。
@@ -948,7 +953,10 @@ export const ciStep: StepDefinition = {
       (p): p is string => p !== null,
     );
     if (problems.length > 0) return { status: "failed", summary: problems.join("。") };
-    const workflow = ctx.manifest.ci?.workflow;
+    const workflow =
+      ctx.problemChecks?.runner === "ci-deploy"
+        ? ctx.problemChecks.workflow
+        : ctx.manifest.ci?.workflow;
     if (!workflow) {
       return { status: "error", summary: "課題の定義に、確かめるワークフローがありません" };
     }
@@ -1065,7 +1073,10 @@ export const gitRecordStep: StepDefinition = {
   id: "git",
   label: "Git の記録の確認",
   async run(ctx) {
-    const checks = ctx.manifest.git?.checks;
+    const checks =
+      ctx.problemChecks?.runner === "git-record"
+        ? ctx.problemChecks.checks
+        : ctx.manifest.git?.checks;
     if (!checks?.length)
       return { status: "error", summary: "課題の定義に git.checks がありません" };
     const git = await findExecutable("git", ctx.env, ctx.platform);

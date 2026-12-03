@@ -36,6 +36,7 @@ export interface TaskProblemItem {
   title: string;
   label: string;
   source?: string;
+  statement?: string;
   resultSource?: ProblemResultSource;
   firstPassedAt?: string | null;
   state: ProblemStepState;

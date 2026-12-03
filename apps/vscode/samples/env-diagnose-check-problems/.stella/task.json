@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "sample/setup/env-diagnose-check-problems",
+  "kind": "basic",
+  "title": "Node.js を確認する",
+  "runner": "env-diagnose",
+  "problems": [
+    {
+      "id": "q01-node",
+      "title": "Node.js を確認する",
+      "check": true,
+      "statement": "Node.js をインストールし、VS Code を開き直します。\n\n:::os windows\nPowerShell で `node --version` を実行します。\n:::\n:::os macos\nターミナルで `node --version` を実行します。\n:::"
+    },
+    {
+      "id": "q02-git",
+      "title": "Git を確認する",
+      "check": true,
+      "statement": "Git をインストールしたあと、ターミナルで `git --version` を実行します。"
+    }
+  ],
+  "submit": {
+    "files": []
+  },
+  "protected": [
+    "tests/*.checks.json"
+  ]
+}

@@ -24,6 +24,15 @@ function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
 }
 
 describe("requiredExtensionVersion", () => {
+  it.each([
+    manifest({ runner: "git-record", problems: [{ id: "q01", title: "確認する", check: true }] }),
+    manifest({ problems: [{ id: "q01", title: "作る", folder: true, statement: "問題文" }] }),
+  ])("確認だけの問題と問題文は 0.19.0 以上が要る", (task) => {
+    expect(requiredExtensionVersion(task)).toBe("0.19.0");
+    expect(requiredExtensionVersionForFiles(task, [".stella/task.json"])).toBe("0.19.0");
+    expect(extensionSatisfies("0.18.0", "0.19.0")).toBe(false);
+  });
+
   it("toolchain 2 は拡張 0.14.0 以上が要る", () => {
     const task = manifest({
       toolchain: 2,
