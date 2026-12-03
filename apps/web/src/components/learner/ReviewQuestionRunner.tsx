@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { ExplanationMarkdown } from "./ExplanationMarkdown";
 import { InlineMarkdown } from "./InlineMarkdown";
 import { LessonMarkdown } from "./MarkdownSlides";
 import { QuizChoices, toggleChoice } from "./QuizChoices";
@@ -176,9 +177,9 @@ export function ReviewQuestionRunner({
               {feedback.correct ? "正解!" : "不正解"}
             </p>
             {feedback.explanation ? (
-              <p className="text-sm text-muted-foreground mt-1">
-                <InlineMarkdown>{feedback.explanation}</InlineMarkdown>
-              </p>
+              <ExplanationMarkdown className="text-sm text-muted-foreground mt-1">
+                {feedback.explanation}
+              </ExplanationMarkdown>
             ) : null}
             {feedback.became_mastered ? (
               <p role="status" className="mt-2 text-sm font-semibold text-success">

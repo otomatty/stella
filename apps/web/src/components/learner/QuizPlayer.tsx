@@ -28,6 +28,7 @@ import type {
   QuizQuestionResult,
 } from "@stella/shared/cms/types";
 import { shuffleLearnerQuizQuestions } from "@stella/shared/quiz/shuffle";
+import { ExplanationMarkdown } from "./ExplanationMarkdown";
 import { InlineMarkdown } from "./InlineMarkdown";
 import { LessonMarkdown } from "./MarkdownSlides";
 
@@ -414,7 +415,8 @@ export function QuizPlayer({ lessonId, onComplete }: QuizPlayerProps) {
 
               {qResult?.explanation ? (
                 <div className="mt-2 text-xs text-ink-2 pt-3 border-t border-dashed border-border">
-                  <strong>解説:</strong> <InlineMarkdown>{qResult.explanation}</InlineMarkdown>
+                  <strong>解説:</strong>
+                  <ExplanationMarkdown>{qResult.explanation}</ExplanationMarkdown>
                 </div>
               ) : null}
             </Card>
