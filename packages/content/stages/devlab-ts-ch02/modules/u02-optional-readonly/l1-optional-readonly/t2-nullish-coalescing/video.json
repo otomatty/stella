@@ -1,0 +1,202 @@
+{
+  "schema": 2,
+  "summary": [
+    "右には、日付が無いときに使う値を書きます。",
+    "日付があれば、左の日付をそのまま使います。"
+  ],
+  "brief": {
+    "goal": "member.nickname ?? member.name のように、?? の右に代わりの値を書ける。",
+    "stuck": "返却日が無い記録も文字列にしたいが、日付をそのまま返すと undefined の可能性が残る。",
+    "points": ["?? の右には、左の値が無いときに使う値を書きます。"],
+    "leaveOut": [
+      "null を含む貸出の型",
+      "論理和演算子との比較",
+      "条件による処理の分岐",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "missing-date",
+      "kind": "code",
+      "role": "example",
+      "title": "日付をそのままでは返せない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "Type 'null' is not assignable to type 'number | undefined'."
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "function returnDateText(loan: Loan): string {",
+        "  return loan.returnedOn;",
+        "}",
+        "",
+        "// Type 'string | undefined' is not assignable to type 'string'.",
+        "//   Type 'undefined' is not assignable to type 'string'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "海の図鑑の貸出状況を、文字列で表示します。",
+          "part": {
+            "line": 1,
+            "text": "): string"
+          }
+        },
+        {
+          "say": "返した日が無い記録では、読み出すと undefined になります。",
+          "speech": "返した日が無い記録では、読み出すとアンディファインドになります。",
+          "part": {
+            "line": 2,
+            "text": "loan.returnedOn"
+          }
+        },
+        {
+          "say": "このまま返すと、戻り値が文字列に限られずエラーになります。",
+          "type": [5, 6],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 6]
+        }
+      ]
+    },
+    {
+      "id": "fallback",
+      "kind": "code",
+      "role": "syntax",
+      "title": "日付の代わりの値を書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "function returnDateText(loan: Loan): string {",
+        "  return loan.returnedOn ?? \"貸出中\";",
+        "}"
+      ],
+      "show": [0, 1, 3],
+      "beats": [
+        {
+          "say": "日付の式に続けて、疑問符を二つ書きます。",
+          "part": {
+            "line": 2,
+            "text": "??"
+          },
+          "type": [2]
+        },
+        {
+          "say": "疑問符二つは、日付の代わりを選ぶ記号です。",
+          "speech": "クエスチョンマーク二つは、日付の代わりを選ぶ記号です。",
+          "term": {
+            "text": "??",
+            "note": "値が無いときの代わりを選ぶ"
+          }
+        },
+        {
+          "say": "右には、日付が無いときに使う値を書きます。",
+          "part": {
+            "line": 2,
+            "text": "\"貸出中\""
+          }
+        },
+        {
+          "say": "日付があれば、左の日付をそのまま使います。",
+          "part": {
+            "line": 2,
+            "text": "loan.returnedOn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "both-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "日付の有無で返す値を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "function returnDateText(loan: Loan): string {",
+        "  return loan.returnedOn ?? \"貸出中\";",
+        "}",
+        "",
+        "const returned: Loan = { title: \"海の図鑑\", returnedOn: \"12月5日\" };",
+        "const pending: Loan = { title: \"海の図鑑\" };",
+        "console.log(returnDateText(returned));",
+        "console.log(returnDateText(pending));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "returnDateText(returned)",
+            "result": "\"12月5日\""
+          },
+          {
+            "call": "returnDateText(pending)",
+            "result": "\"貸出中\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "返した日がある記録では、12月5日が返ります。",
+          "speech": "返した日がある記録では、十二月五日が返ります。",
+          "part": {
+            "line": 5,
+            "text": "\"12月5日\""
+          },
+          "type": [5, 7],
+          "row": [0]
+        },
+        {
+          "say": "返した日が無い記録では、右に書いた貸出中が返ります。",
+          "part": {
+            "line": 2,
+            "text": "\"貸出中\""
+          },
+          "type": [6, 8],
+          "row": [1]
+        },
+        {
+          "say": "どちらの記録でも、関数の戻り値は文字列です。",
+          "part": {
+            "line": 1,
+            "text": "): string"
+          }
+        }
+      ]
+    }
+  ]
+}

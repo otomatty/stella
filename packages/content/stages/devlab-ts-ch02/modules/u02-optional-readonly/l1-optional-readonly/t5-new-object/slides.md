@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-readonly-property]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-readonly-property, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-values-types-variables-object-shorthand-property-names]
 id: 2-1-5
 title: 変えるときは新しいオブジェクトを作る
 takeaway: "値を変えたいときは、ほかの値を写した新しいオブジェクトを作ります。"

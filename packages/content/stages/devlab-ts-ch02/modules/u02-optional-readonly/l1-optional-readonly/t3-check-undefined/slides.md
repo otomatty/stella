@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-undefined-vs-null]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
 id: 2-1-3
 title: 値があるかを確かめる
 takeaway: "値があるかどうかは、undefined と比べて確かめます。"

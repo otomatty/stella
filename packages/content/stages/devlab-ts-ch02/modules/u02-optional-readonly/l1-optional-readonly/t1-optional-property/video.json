@@ -1,0 +1,206 @@
+{
+  "schema": 2,
+  "summary": [
+    "無くてもよいプロパティには、名前の後ろに疑問符を書きます。",
+    "省いたプロパティの値は、undefined になります。"
+  ],
+  "brief": {
+    "goal": "プロパティ名の後ろに ? を書き、取り出した値の型が string | undefined になることを説明できる。",
+    "stuck": "返した日がまだ無い貸出も同じ型で扱いたいが、日付を省く書き方と読み出したときの型が分からない。",
+    "points": ["プロパティ名の後ろに ? を書くと、そのプロパティは無くてもよくなります。"],
+    "leaveOut": [
+      "代わりの値の指定",
+      "値の有無による分岐",
+      "exactOptionalPropertyTypes",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "optional-date",
+      "kind": "code",
+      "role": "syntax",
+      "title": "返した日を省ける型にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "TypeScriptで、オブジェクトプロパティのオプショナルを型付けするには、プロパティ名の後ろに?を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "// 本を貸し出したときの記録",
+        "const loan: Loan = { title: \"海の図鑑\" };"
+      ],
+      "show": [1, 2],
+      "beats": [
+        {
+          "say": "町の図書室で、海の図鑑を貸し出しました。",
+          "part": {
+            "line": 2,
+            "text": "\"海の図鑑\""
+          }
+        },
+        {
+          "say": "貸し出した時点では、返した日はまだ分かりません。",
+          "focus": [2]
+        },
+        {
+          "say": "無くてもよいプロパティには、名前の後ろに疑問符を書きます。",
+          "part": {
+            "line": 0,
+            "text": "returnedOn?",
+            "note": "省略可"
+          },
+          "type": [0]
+        },
+        {
+          "say": "このような項目を、オプションプロパティと呼びます。",
+          "term": {
+            "text": "オプションプロパティ",
+            "note": "省いてもよいプロパティ"
+          }
+        },
+        {
+          "say": "title には疑問符が無いので、題名は必要です。",
+          "speech": "タイトルには疑問符が無いので、題名は必要です。",
+          "part": {
+            "line": 0,
+            "text": "title: string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-date",
+      "kind": "code",
+      "role": "apply",
+      "title": "返した日を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "Type 'null' is not assignable to type 'number | undefined'."
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "const returned: Loan = { title: \"海の図鑑\", returnedOn: \"12月5日\" };",
+        "",
+        "console.log(loan.returnedOn);",
+        "console.log(returned.returnedOn);"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "loan.returnedOn",
+            "result": "undefined"
+          },
+          {
+            "call": "returned.returnedOn",
+            "result": "\"12月5日\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "返却の前と後の記録を、どちらも Loan で用意しました。",
+          "speech": "返却の前と後の記録を、どちらもローンで用意しました。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "省いたプロパティの値は、undefined になります。",
+          "speech": "省いたプロパティの値は、アンディファインドになります。",
+          "type": [4],
+          "focus": [4],
+          "row": [0]
+        },
+        {
+          "say": "日付が入っていれば、その文字列を取り出せます。",
+          "type": [5],
+          "focus": [5],
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "string-error",
+      "kind": "code",
+      "role": "note",
+      "title": "文字列で返すときの型エラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "width?: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "Type 'null' is not assignable to type 'number | undefined'."
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "function returnDateText(loan: Loan): string {",
+        "  return loan.returnedOn;",
+        "}",
+        "",
+        "// Type 'string | undefined' is not assignable to type 'string'.",
+        "//   Type 'undefined' is not assignable to type 'string'."
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "返した日を返す関数に、戻り値の型を string と書きます。",
+          "speech": "返した日を返す関数に、戻り値の型をストリングと書きます。",
+          "part": {
+            "line": 1,
+            "text": "): string"
+          }
+        },
+        {
+          "say": "日付をそのまま返すと、TypeScript がエラーを出します。",
+          "speech": "日付をそのまま返すと、タイプスクリプトがエラーを出します。",
+          "type": [5, 6],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 6]
+        },
+        {
+          "say": "この型は、string または undefined です。",
+          "speech": "この型は、ストリングまたはアンディファインドです。",
+          "part": {
+            "line": 5,
+            "text": "string | undefined"
+          }
+        },
+        {
+          "say": "undefined の可能性があるので、string としては返せません。",
+          "speech": "アンディファインドの可能性があるので、ストリングとしては返せません。",
+          "focus": [6]
+        }
+      ]
+    }
+  ]
+}

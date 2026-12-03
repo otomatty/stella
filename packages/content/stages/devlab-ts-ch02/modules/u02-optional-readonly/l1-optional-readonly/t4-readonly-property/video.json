@@ -1,0 +1,174 @@
+{
+  "schema": 2,
+  "summary": [
+    "記録を作るときには、題名を入れられます。",
+    "読み取り専用の題名には、あとから代入できません。"
+  ],
+  "brief": {
+    "goal": "プロパティ名の前に readonly を書き、代入するとエラーになることを説明できる。",
+    "stuck": "貸した本の題名への代入を検出しつつ、記録を作るときは題名を入れたい。",
+    "points": ["readonly を付けたプロパティには、あとから代入できません。"],
+    "leaveOut": ["入れ子のオブジェクト", "実行時に書き換えを防ぐ方法", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "protect-title",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名を読み取り専用にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "const obj: { readonly foo: number } = { foo: 1 };"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };"
+      ],
+      "show": [1],
+      "beats": [
+        {
+          "say": "海の図鑑の貸出記録です。",
+          "part": {
+            "line": 1,
+            "text": "\"海の図鑑\""
+          }
+        },
+        {
+          "say": "題名への代入を検査する印を、title の前に書きます。",
+          "speech": "題名への代入を検査する印を、タイトルの前に書きます。",
+          "part": {
+            "line": 0,
+            "text": "readonly"
+          },
+          "type": [0]
+        },
+        {
+          "say": "読み取り専用にするこの印を、readonly と読みます。",
+          "speech": "読み取り専用にするこの印を、リードオンリーと読みます。",
+          "term": {
+            "text": "readonly",
+            "note": "プロパティを読み取り専用に"
+          }
+        },
+        {
+          "say": "記録を作るときには、題名を入れられます。",
+          "part": {
+            "line": 1,
+            "text": "title: \"海の図鑑\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "record-date",
+      "kind": "code",
+      "role": "apply",
+      "title": "返した日はあとから記録できる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "const obj: { readonly foo: number } = { foo: 1 };"
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "",
+        "loan.returnedOn = \"12月5日\";",
+        "console.log(loan.returnedOn);",
+        "// => \"12月5日\""
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "returnedOn は、あとから分かった日付を入れる欄です。",
+          "speech": "リターンドオンは、あとから分かった日付を入れる欄です。",
+          "part": {
+            "line": 0,
+            "text": "returnedOn?: string"
+          }
+        },
+        {
+          "say": "readonly が無いので、日付をあとから代入できます。",
+          "speech": "リードオンリーが無いので、日付をあとから代入できます。",
+          "type": [3],
+          "focus": [3]
+        },
+        {
+          "say": "読み出すと、代入した 12月5日 が出ます。",
+          "speech": "読み出すと、代入した十二月五日が出ます。",
+          "type": [4, 5],
+          "focus": [4, 5]
+        }
+      ]
+    },
+    {
+      "id": "readonly-error",
+      "kind": "code",
+      "role": "note",
+      "title": "題名への代入で出る型エラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyは指定したそのプロパティだけが読み取り専用になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用のプロパティに値を代入しようとすると、TypeScriptコンパイラーが代入不可の旨を警告するようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "Cannot assign to 'foo' because it is a read-only property."
+        }
+      ],
+      "code": [
+        "type Loan = { readonly title: string; returnedOn?: string };",
+        "const loan: Loan = { title: \"海の図鑑\" };",
+        "loan.returnedOn = \"12月5日\";",
+        "",
+        "loan.title = \"山の図鑑\";",
+        "// Cannot assign to 'title' because it is a read-only property."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "次に、同じ記録の題名を山の図鑑に変えようとします。",
+          "part": {
+            "line": 4,
+            "text": "loan.title"
+          },
+          "type": [4]
+        },
+        {
+          "say": "TypeScript が、題名への代入を型のエラーとして示します。",
+          "speech": "タイプスクリプトが、題名への代入を型のエラーとして示します。",
+          "type": [5],
+          "focus": [5],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "読み取り専用の題名には、あとから代入できません。",
+          "part": {
+            "line": 5,
+            "text": "read-only property"
+          }
+        }
+      ]
+    }
+  ]
+}

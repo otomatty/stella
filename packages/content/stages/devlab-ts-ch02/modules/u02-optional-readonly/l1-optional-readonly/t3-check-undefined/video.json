@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "summary": [
+    "返した日があるか、undefined と比べて確かめます。",
+    "日付が無ければ、最後の return に進みます。"
+  ],
+  "brief": {
+    "goal": "!== undefined と比べて、値があるときと無いときで処理を分けられる。",
+    "stuck": "日付を補うだけでは足りず、返却日の有無で案内文そのものを変えたい。",
+    "points": ["値があるかどうかは、undefined と比べて確かめます。"],
+    "leaveOut": ["null も含む値の判定", "値の真偽による判定", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "compare-date",
+      "kind": "code",
+      "role": "syntax",
+      "title": "返した日があるか確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "function describeLoan(loan: Loan): string {",
+        "  if (loan.returnedOn !== undefined) {",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 3, 4],
+      "beats": [
+        {
+          "say": "海の図鑑の記録を受け取り、返却の状況を案内します。",
+          "focus": [1]
+        },
+        {
+          "say": "返した日があるか、undefined と比べて確かめます。",
+          "speech": "返した日があるか、アンディファインドと比べて確かめます。",
+          "part": {
+            "line": 2,
+            "text": "undefined"
+          },
+          "type": [2]
+        },
+        {
+          "say": "!== は、二つの値が等しくないときに成り立ちます。",
+          "speech": "ノットイコールは、二つの値が等しくないときに成り立ちます。",
+          "part": {
+            "line": 2,
+            "text": "!==",
+            "note": "等しくない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-branches",
+      "kind": "code",
+      "role": "explain",
+      "title": "条件で返す案内文を変える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptはifやforループなどの制御フローを分析することで、コードが実行されるタイミングでの型の可能性を判断しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "type Loan = { title: string; returnedOn?: string };",
+        "function describeLoan(loan: Loan): string {",
+        "  if (loan.returnedOn !== undefined) {",
+        "    return `${loan.title}は${loan.returnedOn}に返却済みです`;",
+        "  }",
+        "  return `${loan.title}は貸出中です`;",
+        "}"
+      ],
+      "show": [0, 1, 2, 4, 6],
+      "beats": [
+        {
+          "say": "日付があれば、if の中に進みます。",
+          "speech": "日付があれば、イフの中に進みます。",
+          "part": {
+            "line": 2,
+            "text": "loan.returnedOn !== undefined"
+          }
+        },
+        {
+          "say": "if の中では、返した日の型は string です。",
+          "speech": "イフの中では、返した日の型はストリングです。",
+          "part": {
+            "line": 3,
+            "text": "loan.returnedOn"
+          },
+          "type": [3]
+        },
+        {
+          "say": "返した日を入れて、返却済みの案内文を返します。",
+          "focus": [3]
+        },
+        {
+          "say": "日付が無ければ、最後の return に進みます。",
+          "speech": "日付が無ければ、最後のリターンに進みます。",
+          "type": [5],
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "both-messages",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ本の二つの案内文を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "code": [
+        "const returned: Loan = { title: \"海の図鑑\", returnedOn: \"12月5日\" };",
+        "const pending: Loan = { title: \"海の図鑑\" };",
+        "",
+        "console.log(describeLoan(returned));",
+        "console.log(describeLoan(pending));"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "describeLoan(returned)",
+            "result": "\"海の図鑑は12月5日に返却済みです\""
+          },
+          {
+            "call": "describeLoan(pending)",
+            "result": "\"海の図鑑は貸出中です\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "日付のある記録では、返却済みの文が出ます。",
+          "type": [3],
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "日付の無い記録では、貸出中の文が出ます。",
+          "type": [4],
+          "focus": [4],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}
