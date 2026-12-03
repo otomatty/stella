@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-typescriptbook-array-tuple-quick-reference-20261203, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-typescriptbook-array-tuple-quick-reference-20261203, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-typescript-compiler-array-literals-6-0-2-20261203]
 id: 5-2-4
 title: コピーの要素を入れ替える
 takeaway: "コピーした配列なら、角かっこの番号に代入して要素を書き換えられます。"

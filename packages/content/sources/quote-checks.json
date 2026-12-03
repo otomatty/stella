@@ -866,6 +866,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-array-join",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/join",
+      "quoteHash": "b48271a3d9ec6f1ae3e93a7069199ad128d8996753853e62af9ce944e5740548",
+      "checkedAt": "2026-12-03T04:12:54.694Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-array-literals-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals",
       "quoteHash": "6a070e5754e56ff6be5eb7ac6c065e064507ca38095d544e47a41e6bf166ebf5",
@@ -886,6 +894,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals",
       "quoteHash": "e5f431a3df06c8fee6298ffc7c546415659bc3aa3ebca93dd3f1edae4ed78d27",
       "checkedAt": "2026-12-03T03:57:53.893Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-literals-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals",
+      "quoteHash": "e98f0a204c495a3507d6e5b01002aad6956824ac358f3dec577b1cf4f4b5fb03",
+      "checkedAt": "2026-12-03T04:12:54.552Z",
       "method": "browser",
       "result": "found"
     },
@@ -1386,6 +1402,30 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-negative-infinity-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/NEGATIVE_INFINITY",
+      "quoteHash": "14d2591ca75d52f8a4836a0aa45c023baf0b728e86be2bf73ecc7f350c06b431",
+      "checkedAt": "2026-12-03T04:12:57.460Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-negative-infinity-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/NEGATIVE_INFINITY",
+      "quoteHash": "e9bbfd691fa7480a243497b7b653a60aed1462126342c39a9a99200f5f712210",
+      "checkedAt": "2026-12-03T04:12:57.460Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+      "quoteHash": "dc217dc90e4eb9845e68819d91c84712e6fefd91d2cc23cc9e062c7484dc165c",
+      "checkedAt": "2026-12-03T04:13:48.330Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-number-tofixed",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
       "quoteHash": "b4065bf2d1b95beaffc924f0cbcaa652c706d82b2c06566761c531b9767a1cbc",
@@ -1442,6 +1482,54 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-object-entries-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "quoteHash": "ad657e3c6f162dbf28988b14398b979234dc3f166be6538ae4cb69e72e484c6a",
+      "checkedAt": "2026-12-03T04:12:55.710Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-initializer-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
+      "quoteHash": "1a737be46380bc7fb52f840b924174d49298b1233b07dd0efe43d2e874db84a2",
+      "checkedAt": "2026-12-03T04:12:52.849Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-initializer-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
+      "quoteHash": "6223f2f1d5aa5ceb38ea61ca95aec0084811f8455e89f369c307cf490d4e8212",
+      "checkedAt": "2026-12-03T04:12:52.849Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-initializer-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
+      "quoteHash": "e2f6f33357372fe64ad17222962bc25794a6ca9fb6786bfdc4f82ec7f8922ec1",
+      "checkedAt": "2026-12-03T04:12:52.849Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-keys-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "quoteHash": "8394b66cb89543b6a9bebacf10cc347e8c38e014007e03f1462db3f15cff06ff",
+      "checkedAt": "2026-12-03T04:12:52.952Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-values-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "quoteHash": "64f59a875b688b7a220fa98d0ed3e21dbcdf9d3fcd949f39ebcb836984b2b685",
+      "checkedAt": "2026-12-03T04:12:54.455Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-optional-chaining-20261130",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
       "quoteHash": "b6f469943c2a4c9c9adefca66f1877b71d4d0ccdfb6ccfb47009a4b643598c16",
@@ -1454,6 +1542,30 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
       "quoteHash": "94ab709fb2619fe72556fa419871b82b6cc54babe16771f44a32b6875a375105",
       "checkedAt": "2026-12-03T03:57:52.710Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-property-accessors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
+      "quoteHash": "bcf17abc6c9e28e732a647808a9fca43be314618dcd8d7acb14c2bf3ccb3302e",
+      "checkedAt": "2026-12-03T04:13:48.526Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-property-accessors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
+      "quoteHash": "d09e7c75a4e1ed6d5752c4b8b0517c7f6bf8c1a1ea3b92d5501b2ddcdd9020fa",
+      "checkedAt": "2026-12-03T04:13:48.526Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-property-accessors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
+      "quoteHash": "d0b236306b8669850e13b4f19d7e26d707ba3123a214e20b32cca9e6d32b230f",
+      "checkedAt": "2026-12-03T04:13:48.526Z",
       "method": "browser",
       "result": "found"
     },
@@ -1798,6 +1910,94 @@
       "url": "https://oida.dev/typescript-array-includes/",
       "quoteHash": "a80c871ed7ac5717f33eb12d283362b914f6a7cbc4889a0f4db6b581f4ea1047",
       "checkedAt": "2026-11-30T18:49:16.392Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/checker.ts",
+      "quoteHash": "2142546aa6b154b9e1c4d5cbbebd0522a804c8905134a862c982ad428501b406",
+      "checkedAt": "2026-12-03T04:13:03.877Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/checker.ts",
+      "quoteHash": "8a29ad9a67d4d229cf18b15cbb8929ab318ae50f3c8c0b1f8bf11a251d117847",
+      "checkedAt": "2026-12-03T04:13:03.904Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "3e37de66947d48e73526b2eed8ebb5ef385510e4cfb5b1acfa99cd55bfbc59b9",
+      "checkedAt": "2026-12-03T04:12:49.175Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "6fc30c78f937dd7c451029d913d5e1d394c539af0fb9f4c5fe25428162466f86",
+      "checkedAt": "2026-12-03T04:12:49.173Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "7807f8ad0fdc6baa260bf0e5ea8e0491cc422fb18ac674a827188833a41c737e",
+      "checkedAt": "2026-12-03T04:12:49.176Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "7aceb22138380608fcb6ecb4ef586aa40961e550896cce6f5fa47a220a8cff47",
+      "checkedAt": "2026-12-03T04:12:49.166Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "89afc71e68c903d2af9756d258a815c7374108ca2a28ed8fc0b29239af9a326c",
+      "checkedAt": "2026-12-03T04:12:49.171Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "89b7f6b63f8d09c8ea7448103cfeba6f4d9c88382787574fb9510f2344d1e26a",
+      "checkedAt": "2026-12-03T04:12:49.170Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "b9e64e635aef237425173a6569c40963f86df8ea02373fb98b8ba91eeac42fb4",
+      "checkedAt": "2026-12-03T04:13:47.579Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-deep-dive-index-signature-name-20261203",
+      "url": "https://raw.githubusercontent.com/basarat/typescript-book/master/docs/types/index-signatures.md",
+      "quoteHash": "820185b316d0b001de434c7cf88936294c309dc1558624150c00d91be3315c03",
+      "checkedAt": "2026-12-03T04:12:50.761Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-handbook-index-signatures-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md",
+      "quoteHash": "9a17b7805fd290179101503a7f19f61ebe05ccf21d96bb8745a3462500791a39",
+      "checkedAt": "2026-12-03T04:12:50.564Z",
       "method": "browser",
       "result": "found"
     },
@@ -7013,16 +7213,11 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
       "scene": "writable-copy",
-      "contentHash": "d24b3d2b9c82134e1faf2e31e007add71ce9620e47d46a8c5c2007caccf34cfb",
-      "checkedAt": "2026-12-03T03:49:41.115Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "readonly配列をスプレッド構文でコピーすると書き換えられる配列になる（「コピーなら番号を指定して書ける」「代入するのは、書き換えられるコピーです。」）",
-          "reason": "引用にはスプレッド構文で元の配列とは異なる実体のコピーが作られることや通常の配列への代入例はあるが、readonly配列をスプレッド構文でコピーすると書き換え可能な配列になるという記述がない。"
-        }
-      ]
+      "contentHash": "0f34aad6557a4754358497ec0e3d62af61d5217e3c3fa8fba6f8d02a972f5bd3",
+      "checkedAt": "2026-12-03T04:13:08.270Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t4-assign-by-index/video.json",
@@ -7090,16 +7285,11 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t6-object-array/video.json",
       "scene": "book-comparison",
-      "contentHash": "8fe2ad1be00f789e6aeb0edf3e7c5abf78b62207ef6337b99f4555269827ccc2",
-      "checkedAt": "2026-12-03T03:51:03.488Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "本のまま引くと型のエラーが出る（The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.）",
-          "reason": "引用にはJavaScriptの算術演算子が数値をオペランドに取ることしか書かれておらず、TypeScriptで型のエラーが出ることや、'any'・'number'・'bigint'・enum型を求めるエラーメッセージについての裏付けがない。"
-        }
-      ]
+      "contentHash": "603771ac01aca1ddb08a494f02acf362e5da87abe7ce0951bb7449cbb7854ca7",
+      "checkedAt": "2026-12-03T04:13:08.320Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t6-object-array/video.json",
@@ -7122,16 +7312,11 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t6-object-array/video.json",
       "scene": "compare-book-pages-answer",
-      "contentHash": "1f8c69774b091da157652441e5a7697eabae106c5b84a4874084d98f3e2e4574",
-      "checkedAt": "2026-12-03T03:51:20.838Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "C は、引き算に本をそのまま使うので、型のエラーです。",
-          "reason": "引用にはJavaScriptの算術演算子が数値をオペランドに取ることしか書かれておらず、オブジェクトを引き算に使うと型のエラーになることの裏付けがありません。"
-        }
-      ]
+      "contentHash": "c2f8e3502cb9fa0305bdcb1389b5e82287e2dc74429ddad8d589e5936ccb0fac",
+      "checkedAt": "2026-12-03T04:13:08.332Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u05-immutable-arrays/l2-sort-and-fill/t6-object-array/video.json",
@@ -7469,16 +7654,11 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
       "scene": "array-inference",
-      "contentHash": "5fca6968c52b2d02c2baee9100066bc59eec03fd803011bc127427dd54436e75",
-      "checkedAt": "2026-12-03T03:55:19.644Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "Target requires 2 element(s) but source may have fewer.",
-          "reason": "この具体的なコンパイルエラーメッセージは、sources および previousSources の引用にも添付画像にも記載されていません。"
-        }
-      ]
+      "contentHash": "cda0ddba06d54ee1eb24ed934d9bac51e1d3cebb8e7b5943217116ec77f35d88",
+      "checkedAt": "2026-12-03T04:13:08.344Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u06-tuples/l2-tuple-applications/t3-arrow-return-type/video.json",
@@ -7798,108 +7978,74 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t1-index-signature/video.json",
       "scene": "fixed-titles",
-      "contentHash": "f2b0abb326cfe5ba3781c128fb803d76c4d48b2e4735fca5679713f7cd6fe501",
-      "checkedAt": "2026-12-03T03:57:59.480Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "TS2353",
-          "reason": "引用には「Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'.」としかなく、エラー番号がTS2353であることは記載されていません。"
-        }
-      ]
+      "contentHash": "7f126afa0492afca251397b6cc6eac9ece563d37fe42c8304bdf3c0dbeb03335",
+      "checkedAt": "2026-12-03T04:13:07.876Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t1-index-signature/video.json",
       "scene": "more-titles",
-      "contentHash": "5bf020bdfbe6dcf14bdd47a97d1cedc24831d88f5438ab7f854d247c9939e1b8",
-      "checkedAt": "2026-12-03T03:58:59.423Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "型の title は、キーの意味を伝えるための名前です。",
-          "reason": "提示された引用には「[K: string]: number;」の形式は記載されているが、Kにあたる識別子（title）がキーの意味を伝えるための名前であることや、任意の名前に変えられることについての記述がない。"
-        }
-      ]
+      "contentHash": "4a0509a87d2e5ea1a4965d58d620e69bb43459eee9474e54e580c553af880003",
+      "checkedAt": "2026-12-03T04:13:07.902Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t1-index-signature/video.json",
       "scene": "stock-type",
-      "contentHash": "7673964a0f42ccab69ffc6c821bdbc49186a742b7d721ba8691ecc986858c0fc",
-      "checkedAt": "2026-12-03T03:58:08.398Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "キーの名前を列挙しないこの書き方が、インデックスシグネチャです。",
-          "reason": "引用では「インデックス型」と書かれており、「インデックスシグネチャ」という名称は引用中に記載されていません。"
-        }
-      ]
+      "contentHash": "ba4f9ef2cc4a5b5fc061cf48e2bdd9afd41036b60bf3c2ab8f34aeb894ed27c0",
+      "checkedAt": "2026-12-03T04:13:07.885Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t2-read-by-key/video.json",
       "scene": "dot-key",
-      "contentHash": "b03bba9d568d7ff8a61a08195e10d41d98a6d4c43c859d3b987e82c3f6c57d14",
-      "checkedAt": "2026-12-03T03:59:09.313Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "ドットの後ろはキーの名前であり、stock.title は title というキーを探す",
-          "reason": "SRC-mdn-js-property-accessors の引用は「ドット記法とブラケット記法の 2 通りがあります。」と述べているだけで、ドット記法ではドットの後ろが変数ではなくキーの名前として扱われることの裏付けがありません。"
-        }
-      ]
+      "contentHash": "d50c4f2a37f78c265c8055f018c44a93cbf2cda2a92b1dd44c6086daf353cf93",
+      "checkedAt": "2026-12-03T04:13:48.570Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t2-read-by-key/video.json",
       "scene": "missing-title",
-      "contentHash": "e47b56ea718e3fb3a7aae251d2aeebdf9ccfe71961e315ef9bc266db05f9467d",
-      "checkedAt": "2026-12-03T03:59:48.640Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "そのまま数値に代入すると型のエラーが出ること、およびエラーコード TS2322 とそのエラーメッセージ（Type 'number | undefined' is not assignable to type 'number'. / Type 'undefined' is not assignable to type 'number'.）",
-          "reason": "根拠の引用には、noUncheckedIndexedAccess を有効にした場合にインデックス型のプロパティが指定した型と undefined のユニオン型になることまでしか記載されておらず、number 型への代入で型エラーになることや TS2322 のエラーメッセージについての裏付けがない。"
-        },
-        {
-          "claim": "演算子 ??（疑問符二つ）を使うと、キーがない（undefined の）ときに右の値を使うこと",
-          "reason": "根拠の引用には「expr1 が null でも undefined でもない場合は expr1 を返し、そうでなければ expr2 を返す」としか書かれておらず、それが ??（疑問符二つ）という記号の演算子であることの裏付けがない。"
-        }
-      ]
+      "contentHash": "b3732fdf7e090bada174548981519ea534f1bdaa96d776b0c666d6c93261abe2",
+      "checkedAt": "2026-12-03T04:13:48.596Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t2-read-by-key/video.json",
       "scene": "pick-default-answer",
-      "contentHash": "500af8949fe2a9aad0dfd2e6be48bb7bbacbc355e574411c33dd404040e1748e",
-      "checkedAt": "2026-12-03T04:00:10.488Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "cec09822e3151dc278663aa2db4922331665d7a49e79ba1e42835fd5645c362c",
+      "checkedAt": "2026-12-03T04:13:48.605Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t2-read-by-key/video.json",
       "scene": "pick-default-quiz",
-      "contentHash": "3e79b56cb0f73d78dd0a41f6939d055256e8a77c1029935fb1a46ff4d0fd9ebd",
-      "checkedAt": "2026-12-03T04:00:01.976Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "ec276050a87d57817df3cc8bb5f5992a1d6f8fbe3e4881b623444c89f89982bd",
+      "checkedAt": "2026-12-03T04:13:48.600Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t2-read-by-key/video.json",
       "scene": "pick-key-answer",
-      "contentHash": "e86ea1ee7649c16cc7f0c635963c67dead5c483c961be51ba95260f9d35171c8",
-      "checkedAt": "2026-12-03T03:59:33.671Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "A は、ドットの後ろの title を名前として探します。",
-          "reason": "引用には「ドット記法とブラケット記法の 2 通りがあります。」とあるのみで、ドット記法がドットの後ろの識別子をそのままプロパティ名として探す（変数として評価しない）という挙動についての記述がない。"
-        }
-      ]
+      "contentHash": "64b5d3d3ed92dc4ac60df99388799d59dc7d7db6ec25d9812d025948b6ef6b49",
+      "checkedAt": "2026-12-03T04:13:48.591Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t2-read-by-key/video.json",
@@ -7922,66 +8068,47 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t3-computed-key/video.json",
       "scene": "computed-title",
-      "contentHash": "5c150b677d718e26ca3a63753defd46a553fe60bb4a3849556b28d7389d22d30",
-      "checkedAt": "2026-12-03T04:00:28.456Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "角かっこの中の変数から、キーを決めます。",
-          "reason": "引用には式でプロパティ名を計算すること（computing property names with expressions.）のみが書かれており、角かっこ（[]）を使ってキーを指定する構文の根拠が引用に含まれていません。"
-        }
-      ]
+      "contentHash": "868b4d013d73785a0d24c758c3f835294e71b0b603dd06878d97f0437617d133",
+      "checkedAt": "2026-12-03T04:13:07.956Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t3-computed-key/video.json",
       "scene": "copy-result",
-      "contentHash": "4e0eef2dd1b6d6354c68bd80c06f282167474926baf0d06a065c45b3313a0a06",
-      "checkedAt": "2026-12-03T04:00:59.318Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "6e9e283846e40d3baa56bebe3a2ab68f4b36c5c11a18541badecf37941441b3d",
+      "checkedAt": "2026-12-03T04:13:07.975Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t3-computed-key/video.json",
       "scene": "key-in-copy-answer",
-      "contentHash": "61be6fb991f3fa2c3bc5fd6f3b527030ac24d998d922013fd82f853ba15c84ba",
-      "checkedAt": "2026-12-03T04:00:45.380Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "[title]: count のように角括弧で囲むことで、変数の中の値（雪の駅）をキーにできること",
-          "reason": "引用には「computing property names with expressions.」とあるだけで、角括弧 [] を使って変数の値をプロパティ名にする構文が示されていません。"
-        },
-        {
-          "claim": "...stock を書くことで既存のオブジェクトのプロパティ（雨の庭）を新しいオブジェクトに写せること",
-          "reason": "引用にはスプレッド構文で既存のプロパティを上書きした新しいオブジェクトを作成できるとありますが、... を使う記法や、上書きせずに既存のプロパティをそのまま引き継ぐ挙動が示されていません。"
-        }
-      ]
+      "contentHash": "71493e0046d2a726514d1112bfe56f510762f8df73e5d738655d2890482d90dd",
+      "checkedAt": "2026-12-03T04:13:07.966Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t3-computed-key/video.json",
       "scene": "key-in-copy-quiz",
-      "contentHash": "997d0cb13fc98b9938f3321af2b0d0be196bdb96742b5d4e264c503e20353b9c",
-      "checkedAt": "2026-12-03T04:00:39.392Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "1078bfb03d04c3e25267c2e1323fc5fa7fe14d876a247fce4c942c92878844c4",
+      "checkedAt": "2026-12-03T04:13:07.961Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l1-index-signature/t3-computed-key/video.json",
       "scene": "literal-title",
-      "contentHash": "1fcd0163577aac6c30dc066be9f6cfac788e213f21e2421d087fccc05a6c8e00",
-      "checkedAt": "2026-12-03T04:00:16.991Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "コロンの左に変数名 title をそのまま書くと、変数の値ではなく title という文字列がそのままキー名になり、{ 雨の庭: 7, title: 9 } になる",
-          "reason": "引用されているMDNの記述は、オブジェクトリテラルが波括弧で囲まれたプロパティ名と値のペアのリストであると述べているだけで、コロンの左に書いた変数名が評価されずそのままキー名になることや、このコードの実行結果については裏付けていない。"
-        }
-      ]
+      "contentHash": "c3b8af1d5ff8f04e75dcbcf82f0c5f50351d63f17e45756acd58f73282d45d2e",
+      "checkedAt": "2026-12-03T04:13:07.951Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t1-object-keys/video.json",
@@ -7995,85 +8122,56 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t1-object-keys/video.json",
       "scene": "catalogue-line",
-      "contentHash": "5ecd35892c98da2381b0388431556f992db4e13f9ddd1d08d52b17c91e5389aa",
-      "checkedAt": "2026-12-03T04:01:43.135Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "join に、題名の間に入れる読点を渡します。",
-          "reason": "引用「全要素を連結した文字列を返す」には、メソッド名が join であることや、引数に要素の間に入れる区切り文字を渡せることの記載がありません。"
-        }
-      ]
+      "contentHash": "7bb3398afea4839d82dd73e2ad306958f2abff3a39f41e7d396d76b89d4cf117",
+      "checkedAt": "2026-12-03T04:13:08.002Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t1-object-keys/video.json",
       "scene": "keys-array",
-      "contentHash": "3aab16a3696881c6bbbd73d34533edea06bb90c0f2ca8c2ee54decbc5f916636",
-      "checkedAt": "2026-12-03T04:01:15.364Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "Object.keys はキーの配列（string[]）を返す",
-          "reason": "引用には「for (const key of Object.keys(foo)) { console.log(key);」とあるだけで、Object.keys の戻り値が配列（string[]）であることは明示されていない。"
-        }
-      ]
+      "contentHash": "8ba2e7fe5802fcb65e9bb1c171b82ecab30462dd7df294414e639bd3af1af4e0",
+      "checkedAt": "2026-12-03T04:13:07.982Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t1-object-keys/video.json",
       "scene": "keys-call-answer",
-      "contentHash": "d8bbde9333762df16546719811549f74fd6add601f3facf8e505806c8b5be6dd",
-      "checkedAt": "2026-12-03T04:01:33.683Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "B は、在庫のキーを文字列の配列にします。",
-          "reason": "引用には Object.keys(foo) を for...of で使うコード例があるだけで、Object.keys がキーを文字列の配列にするという説明は書かれていない。"
-        },
-        {
-          "claim": "C は、在庫全体が、配列の一要素になります。",
-          "reason": "配列リテラル [stock] がオブジェクト全体を配列の1要素にするという根拠が引用に含まれていない。"
-        }
-      ]
+      "contentHash": "07c372335bbe8342625c1519d32cfcb40e5b15b409bbe7148fd2a783ffeb4a04",
+      "checkedAt": "2026-12-03T04:13:07.995Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t1-object-keys/video.json",
       "scene": "keys-call-quiz",
-      "contentHash": "20ec4d63e35e1762163e73aadeb2ccd86f27827517751e4c854c17d70492d4f8",
-      "checkedAt": "2026-12-03T04:01:26.684Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "05a675dfd1daba66ff7d99132538baea448982ba7adaf7d4765a67b7991211a1",
+      "checkedAt": "2026-12-03T04:13:07.988Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t2-object-values/video.json",
       "scene": "copies-result-answer",
-      "contentHash": "e1d10fc3afee32e79452239d286883bd02915c80936128334422b63b4e90f6d5",
-      "checkedAt": "2026-12-03T04:03:20.206Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "Object.valuesの戻り値が配列になること（冊数の配列として[7, 0, 9]が得られること）",
-          "reason": "引用には「Object.valuesの戻り値をfor-of文でループする方法があります」とあり、プロパティの値を反復処理できることは示されているが、戻り値が配列であることは記載されていない。"
-        }
-      ]
+      "contentHash": "75bd826931df782fc67f8b006b47bf2309de122cefdc902b7f858c895ee8d008",
+      "checkedAt": "2026-12-03T04:13:08.023Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t2-object-values/video.json",
       "scene": "copies-result-quiz",
-      "contentHash": "681addd5e296057c0d2b3dcf80dbda05c51d978c485a313c2d82e8b47a5df72b",
-      "checkedAt": "2026-12-03T04:03:10.200Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "Object.values(stock) の戻り値（copies）が配列であること（「冊数の配列」「copies に入る配列」）",
-          "reason": "引用には「Object.valuesの戻り値をfor-of文でループする方法があります。」とあるのみで、Object.values の戻り値が配列であることは述べられていない。"
-        }
-      ]
+      "contentHash": "6321ea0d5c5ede28bcc3273e169bd4df8e16ec7d136b6d1e43832b7e8df2a744",
+      "checkedAt": "2026-12-03T04:13:08.016Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t2-object-values/video.json",
@@ -8087,81 +8185,62 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t2-object-values/video.json",
       "scene": "counts-array",
-      "contentHash": "7374b619b5ed45e128a236628b0884a78d76401992b8d3ff555308369bcb562f",
-      "checkedAt": "2026-12-03T04:02:56.613Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "Object.values は値の配列を返す（タイトル「値だけを配列で受け取る」、say「値の配列を返すのが Object.values です。」、コードの number[] や [7, 0, 9]）",
-          "reason": "引用には「Object.valuesの戻り値をfor-of文でループする方法があります」と「for (const value of Object.values(foo)) { console.log(value);」とあるだけで、Object.values の戻り値が配列であることは述べられていない。"
-        }
-      ]
+      "contentHash": "88bca633b586b46f9277c25b2a688829a0fdac79e94d2c489000a268f67fdc09",
+      "checkedAt": "2026-12-03T04:13:08.009Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t2-object-values/video.json",
       "scene": "stock-total",
-      "contentHash": "051f30a09eaa8dc12fde89449a819b3d887cb3039d677394d75176d626d1d461",
-      "checkedAt": "2026-12-03T04:03:39.251Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "dd25066bb14b9a502d500856b3f27440d9fdf29d35acc8a7c1bbfb2fe0d3e140",
+      "checkedAt": "2026-12-03T04:13:08.030Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t3-write-by-key/video.json",
       "scene": "empty-tally",
-      "contentHash": "ea343cabaa630fd5d7b6d48bf1dfcd6ee8f1db73e6bd2933b308f85e0658b251",
-      "checkedAt": "2026-12-03T04:03:46.803Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "644ad956d570cd31c035758265660d1efb76eac22560b0fa57ffabb2a2425393",
+      "checkedAt": "2026-12-03T04:13:08.038Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t3-write-by-key/video.json",
       "scene": "increment-tally",
-      "contentHash": "9c46efb3383345172285e5aad10f576e9cbfc6dbbd71a136aeb733a9585c5a24",
-      "checkedAt": "2026-12-03T04:03:53.896Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "// TS2532: Object is possibly 'undefined'.",
-          "reason": "sourcesおよびpreviousSourcesの引用には、TS2532というエラーコードや「Object is possibly 'undefined'.」というエラーメッセージの記載がない。"
-        },
-        {
-          "claim": "??（疑問符二つ）でundefinedのときに0を補うこと",
-          "reason": "sourcesの引用「Returns expr1 if it is neither null nor undefined; otherwise, returns expr2.」には演算子「??」の記載がなく、疑問符二つがその動作をすることの裏付けがない。"
-        }
-      ]
+      "contentHash": "19dffe3197fd9c512011d18ca514fa4739648f3a2f5648d2e334debee26af444",
+      "checkedAt": "2026-12-03T04:13:08.043Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t3-write-by-key/video.json",
       "scene": "raise-count-answer",
-      "contentHash": "04990cfec6e9c90acee32ef0d03adbdc81a07dd5c4e3961d4effd1daf1095f38",
-      "checkedAt": "2026-12-03T04:04:14.537Z",
-      "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "B は、最初は値が無いので、そのまま足すと型エラーです。",
-          "reason": "引用では noUncheckedIndexedAccess を有効にした場合にインデックス型のプロパティが指定した型と undefined のユニオン型になることしか述べられておらず、そのまま足し算をすると型エラーになることの裏付けがない。"
-        }
-      ]
+      "contentHash": "b617bd4740edc71e149f0c771501b970cf77d3e841d70ca64ad189373818324d",
+      "checkedAt": "2026-12-03T04:13:08.051Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t3-write-by-key/video.json",
       "scene": "raise-count-quiz",
-      "contentHash": "554a6bcdc9f149c7852c62b09a669eefeee20f7d1c368d1aa2a3d2768c17f078",
-      "checkedAt": "2026-12-03T04:04:08.495Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "6a983cdab0d86187c59e8a399867f4cd8c9aafe44273083c65e3b90b4be8b571",
+      "checkedAt": "2026-12-03T04:13:08.047Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t3-write-by-key/video.json",
       "scene": "two-returns",
-      "contentHash": "19b02571b83d38bc93fa7d67f1f2b485643217e8a50509088cca237438c57fde",
-      "checkedAt": "2026-12-03T03:07:28.456Z",
+      "contentHash": "299333f2115052970d064df11f89ccb4310a48f494342dfe42bef51fd63d2096",
+      "checkedAt": "2026-12-03T04:13:08.057Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8169,8 +8248,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t4-object-entries/video.json",
       "scene": "entry-row-answer",
-      "contentHash": "1ffb24bc82ce4946f13823c04ad4728c44e946c9f2b68ba57d41b6a523313d75",
-      "checkedAt": "2026-12-03T03:07:28.461Z",
+      "contentHash": "649abcc09017e59a0717a1480c30044f2e738c64ecb7425f6d6bcc1190e4bdc0",
+      "checkedAt": "2026-12-03T04:13:08.077Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8178,8 +8257,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t4-object-entries/video.json",
       "scene": "entry-row-quiz",
-      "contentHash": "4544fe3974cac00082f16b11e8086b4ac2dcc0fc90061e6264efdcb5a12fa5f1",
-      "checkedAt": "2026-12-03T03:07:28.460Z",
+      "contentHash": "dfd9b248ba232ce79ca70245df9c6445ac6308a153b04af2f7ab432f99c03c11",
+      "checkedAt": "2026-12-03T04:13:08.071Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8187,8 +8266,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t4-object-entries/video.json",
       "scene": "paired-rows",
-      "contentHash": "9bfcae3290a6e8b139922673af1d2dbd2e6d6e8b89949ff157aa7e9ca70d89a9",
-      "checkedAt": "2026-12-03T03:07:28.459Z",
+      "contentHash": "f1f8e88951e142c1017734c1b67da8215e5fed6fdc73ffe256a634293c20e776",
+      "checkedAt": "2026-12-03T04:13:08.065Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8205,8 +8284,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t4-object-entries/video.json",
       "scene": "unpack-entry-answer",
-      "contentHash": "0a1069a3da85f1eed431e639053d25053d233edba8aeec357f6a58ede3bc9481",
-      "checkedAt": "2026-12-03T03:07:28.464Z",
+      "contentHash": "b07ace2a2744acddafd2e876cc7eeb83372e741bec48ef7a421c471647c6e9da",
+      "checkedAt": "2026-12-03T04:13:08.092Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8214,8 +8293,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t4-object-entries/video.json",
       "scene": "unpack-entry-quiz",
-      "contentHash": "1dd7a4f8aa20d318e4abae18f98c9ff04f79c545a6fa7ae9ebcfbfa8668c441e",
-      "checkedAt": "2026-12-03T03:07:28.463Z",
+      "contentHash": "1d1072ecab2432177b998a54870af8ff5131cdb91dc81c769ac52119141e2486",
+      "checkedAt": "2026-12-03T04:13:08.088Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8223,8 +8302,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t4-object-entries/video.json",
       "scene": "unpack-rows",
-      "contentHash": "af76a6e3adc059d62e6442fb6964a65892f24c6b9141b12f6e11f13b26b4f513",
-      "checkedAt": "2026-12-03T03:07:28.462Z",
+      "contentHash": "38a7f0941476fc7cf282fb05f6be47eb99e08e4c0b438ca9b70e091a3a6d4b22",
+      "checkedAt": "2026-12-03T04:13:08.082Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8232,8 +8311,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t5-declare-later/video.json",
       "scene": "first-comparison",
-      "contentHash": "cddbff3910ca340fcd4b136e14b1de29097b17421e3c58b793e5bc72650b38c6",
-      "checkedAt": "2026-12-03T03:07:28.470Z",
+      "contentHash": "4511e3d82a9a3d413fe02e459aede3f8f2e57091eabbc02838f3d871b534fbbf",
+      "checkedAt": "2026-12-03T04:13:08.117Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8250,8 +8329,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t5-declare-later/video.json",
       "scene": "largest-start-answer",
-      "contentHash": "cd13552ac3349fb39639bc59ae939df0063d4b84a8d9d0e806bdd04f6ea99167",
-      "checkedAt": "2026-12-03T03:07:28.473Z",
+      "contentHash": "86adc1a8dfeca635150ab0f66be69722163e6bd0c6be40f6c4db2d6b49d2397a",
+      "checkedAt": "2026-12-03T04:13:08.126Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8259,8 +8338,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t5-declare-later/video.json",
       "scene": "largest-start-quiz",
-      "contentHash": "344d4082c7fc45dc8563cc6ca618f588539737e02b2db0d0be37017ea74126d1",
-      "checkedAt": "2026-12-03T03:07:28.472Z",
+      "contentHash": "7346fd60d7f5863205fbbf3c5e043111d6be7332748f5017c3f946bc3bbe891e",
+      "checkedAt": "2026-12-03T04:13:08.122Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8286,8 +8365,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l2-keys-values/t5-declare-later/video.json",
       "scene": "title-variable-answer",
-      "contentHash": "1caeea417a18bb047bfc78e6e257e15c19c3dc698f6002b4f3511109cab625af",
-      "checkedAt": "2026-12-03T03:07:28.469Z",
+      "contentHash": "83e035db79d862f62795fcf4fabd1d3796e1042066f1a25a2fb9ba9d613bb476",
+      "checkedAt": "2026-12-03T04:13:08.112Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8304,8 +8383,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t1-array-values/video.json",
       "scene": "append-array-answer",
-      "contentHash": "b8659952ce8742acd84b62040192d44960442d8452e08d85698286b3c1b8808a",
-      "checkedAt": "2026-12-03T03:07:28.481Z",
+      "contentHash": "b4e0a9525ed3e61c5ebc667c30fcd20066fc0e73aef5a77e7870b30ab566ff0d",
+      "checkedAt": "2026-12-03T04:13:08.157Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8313,8 +8392,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t1-array-values/video.json",
       "scene": "append-array-quiz",
-      "contentHash": "34988437c7c48cc1edd7e6fc9565d735aef45c1beb2d1584ab1b6bd9e71689fc",
-      "checkedAt": "2026-12-03T03:07:28.480Z",
+      "contentHash": "821116e269fc55b15ac5277ec497c3a83b5a31fa1a57701bffcc1825c834e41f",
+      "checkedAt": "2026-12-03T04:13:08.153Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8322,8 +8401,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t1-array-values/video.json",
       "scene": "append-title",
-      "contentHash": "59a30a6c14b37e53df1a1b655f50035d7a6b9c5a86aa4574990f47aa1e70d9cc",
-      "checkedAt": "2026-12-03T03:07:28.479Z",
+      "contentHash": "82315ea2fc375bf70418f0ed3e2db7ca8c94bdb73b286a6aa3fb0910ef037517",
+      "checkedAt": "2026-12-03T04:13:08.149Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8331,8 +8410,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t1-array-values/video.json",
       "scene": "shelf-after",
-      "contentHash": "d6775c530f49f4792cb0a01a97a04b7a5a36aa7747e5a4b474fdac576d884f2b",
-      "checkedAt": "2026-12-03T03:07:28.483Z",
+      "contentHash": "6ae6b9b12cb80bdd4fc65fffacaf1b865907b1edac48f952ed618f8ced7e7a45",
+      "checkedAt": "2026-12-03T04:13:08.161Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8340,8 +8419,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t1-array-values/video.json",
       "scene": "shelf-type-answer",
-      "contentHash": "43d5bbb028256fdc8abd18d29a1a7e9f9f5b69ae83bd9adc5fa62f7b7477c292",
-      "checkedAt": "2026-12-03T03:07:28.478Z",
+      "contentHash": "1f7ab10d2dc269180c7102dc49069400054d51ae439621c71a12388fc0331684",
+      "checkedAt": "2026-12-03T04:13:08.145Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8358,8 +8437,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t1-array-values/video.json",
       "scene": "shelf-with-titles",
-      "contentHash": "2128010045078d6fb07fe94f4cd99adafccc5d1b16dcdf7ebba3d7d20e3ca182",
-      "checkedAt": "2026-12-03T03:07:28.475Z",
+      "contentHash": "fa870e83c0b1267d792ca4a940574b1c06cd3576829ab48a1497d3b5d4d22d89",
+      "checkedAt": "2026-12-03T04:13:08.135Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8367,8 +8446,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "build-label-answer",
-      "contentHash": "46e90d702a0dd8d11b90461a02a3c9ac2086e939fd5955b28731676f8df62f0b",
-      "checkedAt": "2026-12-03T03:07:28.492Z",
+      "contentHash": "6e45e77f07a55bb3bafa28ad496bfb018ff8a0aeaf03b452881204e65c7c480f",
+      "checkedAt": "2026-12-03T04:13:08.189Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8376,8 +8455,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "build-label-quiz",
-      "contentHash": "61a0ec49a078de3843f5500441480564d1df21d3a5052e7c7ceab027cf125868",
-      "checkedAt": "2026-12-03T03:07:28.491Z",
+      "contentHash": "75ae5f04121ad9cff10a2a9031a531c6a1be0e53c71167caffe761e621a434d4",
+      "checkedAt": "2026-12-03T04:13:08.184Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8385,8 +8464,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "join-labels",
-      "contentHash": "61bb2b00b068610893f7ac2791a14a66fc0bd6264d9b176e0bee20dd57363132",
-      "checkedAt": "2026-12-03T03:07:28.493Z",
+      "contentHash": "4c95c175d80606123f1c04391fc8c93f7ac4d5b769e0e84e2a304c5944ef080c",
+      "checkedAt": "2026-12-03T04:13:08.195Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8394,8 +8473,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "join-notice-answer",
-      "contentHash": "e372eaa9de64c1b960c8949f1e77d25ca4d6728c4c3a38444478f942670595d2",
-      "checkedAt": "2026-12-03T03:07:28.495Z",
+      "contentHash": "ff1665442312ffbd236c093271eb6bc011af9051e813ce4089b0776489686f16",
+      "checkedAt": "2026-12-03T04:13:08.209Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8403,8 +8482,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "join-notice-quiz",
-      "contentHash": "a6bcdbd3f832768860ac18aa9ce9a4d3216a89da49632c88489ad6f1e1ef8c28",
-      "checkedAt": "2026-12-03T03:07:28.494Z",
+      "contentHash": "555b86501af4f941d76bd4ea01ae290525d8cb58d786528b9f543aa47bd4dae3",
+      "checkedAt": "2026-12-03T04:13:08.202Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8412,8 +8491,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "labels-from-pairs",
-      "contentHash": "939de2f08fc29469f00e1a576be690b4762557c55d0aac2789e4c979862dc0d9",
-      "checkedAt": "2026-12-03T03:07:28.489Z",
+      "contentHash": "188aff1510a8f78b79542c704e79731c7f339243d91e497cdda51b085fd50685",
+      "checkedAt": "2026-12-03T04:13:08.176Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8421,8 +8500,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t2-entries-to-text/video.json",
       "scene": "notice-pairs",
-      "contentHash": "08adecfadee7b5e0105ae16b3e683329173c6a36f5873cef628cb3a76c6ed6c4",
-      "checkedAt": "2026-12-03T03:07:28.488Z",
+      "contentHash": "fbb781c88b78ff32e6e5f6154ee4f1b2e3d7f584faaaa26fca34fe2237083f94",
+      "checkedAt": "2026-12-03T04:13:08.169Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8430,8 +8509,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "missing-return",
-      "contentHash": "e935e0b662666c67024a41a77efc2db0a8b2a261cbd2dce008108c2172f9b9a8",
-      "checkedAt": "2026-12-03T03:07:28.501Z",
+      "contentHash": "37cadfb5f57dcdf6baff22701599321970e941e9f5b2d62759c7f7af5e661c77",
+      "checkedAt": "2026-12-03T04:13:08.241Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8439,8 +8518,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "other-branch-answer",
-      "contentHash": "9681a2db28dab9a4678f1c2daaa668a2f8a88673ece8f3de4fd61147bd842ca4",
-      "checkedAt": "2026-12-03T03:07:28.503Z",
+      "contentHash": "9de790ea35e3af792b6cdd45f15a7bec0611ef5376424d3f63a9d7567c9eab85",
+      "checkedAt": "2026-12-03T04:13:08.255Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8448,8 +8527,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "other-branch-quiz",
-      "contentHash": "4418a0e6efe52aea42420b7bcd2121fb64eb0c7b4193fd17aefb3d0d9738248f",
-      "checkedAt": "2026-12-03T03:07:28.502Z",
+      "contentHash": "917040e7914ac09009bcb5d58fdb449baad4dbdcd372dadaec8c7d0023dd93e2",
+      "checkedAt": "2026-12-03T04:13:08.248Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8457,8 +8536,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "print-labels",
-      "contentHash": "fbfa1eaa8d7730baa925b669884eb42b327643ec3e4a80073ae591f24f391b92",
-      "checkedAt": "2026-12-03T03:07:28.504Z",
+      "contentHash": "b88489b8c8cb79acb59a7e0b925fb7bb0a879375535f81df99178780cfa024df",
+      "checkedAt": "2026-12-03T04:13:08.262Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8466,8 +8545,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "return-string",
-      "contentHash": "87f9b2b7c05ae09c1e618268d6588ae0987b7f7f6c70b38670b22fc502e30e63",
-      "checkedAt": "2026-12-03T03:07:28.498Z",
+      "contentHash": "6c08083c699563e6361016e3526dbd44205a0b46610c6f1aa4dac736e1eec21e",
+      "checkedAt": "2026-12-03T04:13:08.222Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8484,8 +8563,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "zero-branch-answer",
-      "contentHash": "ca09f253dfb318194e4a69af8936186bc0347f8659b8582538e3490d310c26ab",
-      "checkedAt": "2026-12-03T03:07:28.500Z",
+      "contentHash": "c981ab6fe32f88c85759a736377a4e1788f06917d4711742b501358be06da99c",
+      "checkedAt": "2026-12-03T04:13:08.235Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"
@@ -8493,8 +8572,8 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u08-index-signatures/l3-group-and-format/t3-arrow-block/video.json",
       "scene": "zero-branch-quiz",
-      "contentHash": "2f5014ab43c89cb539b7f2c0ac80d4945c0b7dd04acb436b6e33a52c0ec5aa91",
-      "checkedAt": "2026-12-03T03:07:28.499Z",
+      "contentHash": "56a18db53a1ec5983098f81eb6a2ac6674b9932a3d6a7ff6895576fec133c2b6",
+      "checkedAt": "2026-12-03T04:13:08.228Z",
       "result": "unjudged",
       "unsupported": [],
       "reason": "GEMINI_API_KEY がありません"

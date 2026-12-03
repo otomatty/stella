@@ -15,8 +15,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
@@ -57,12 +57,12 @@
           "quote": "JavaScriptでは分割代入構文は関数の引数でも使えます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
         }
       ],
       "code": [
@@ -108,12 +108,12 @@
           "quote": "JavaScriptでは分割代入構文は関数の引数でも使えます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
         }
       ],
       "code": [
@@ -145,12 +145,12 @@
           "quote": "JavaScriptでは分割代入構文は関数の引数でも使えます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
         }
       ],
       "code": [
@@ -217,12 +217,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "全要素を連結した文字列を返す"
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "join() は Array インスタンスのメソッドで、この配列のすべての要素を、カンマまたは指定された区切り文字列で区切って連結した新しい文字列を返します。"
         }
       ],
       "code": [
@@ -267,12 +267,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "全要素を連結した文字列を返す"
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "join() は Array インスタンスのメソッドで、この配列のすべての要素を、カンマまたは指定された区切り文字列で区切って連結した新しい文字列を返します。"
         }
       ],
       "code": [
@@ -299,12 +299,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "join() は Array インスタンスのメソッドで、この配列のすべての要素を、カンマまたは指定された区切り文字列で区切って連結した新しい文字列を返します。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "全要素を連結した文字列を返す"
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "以下の例は、3 個の要素を持つ配列 a を作成し、デフォルト引数、カンマとスペース、そして「と」と空文字を使った 4 パターンの結合を行っています。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
         }
       ],
       "code": [

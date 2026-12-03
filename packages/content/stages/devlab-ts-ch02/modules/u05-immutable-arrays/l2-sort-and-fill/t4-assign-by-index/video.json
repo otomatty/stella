@@ -73,12 +73,12 @@
           "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
         },
         {
-          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
-          "quote": "colors[1] = \"yellow\";"
+          "ref": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+          "quote": "getUnionType(sameMap(elementTypes, (t, i) => elementFlags[i] & ElementFlags.Variadic ? getIndexedAccessTypeOrUndefined(t, numberType) || anyType : t), UnionReduction.Subtype) : strictNullChecks ? implicitNeverType : undefinedWideningType, inConstContext, ));"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
-          "quote": "インデックス番号は0始まりです。"
+          "ref": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+          "quote": "function createArrayType(elementType: Type, readonly?: boolean): ObjectType { return createTypeFromGenericGlobalType(readonly ? globalReadonlyArrayType : globalArrayType, [elementType]);"
         }
       ],
       "code": [

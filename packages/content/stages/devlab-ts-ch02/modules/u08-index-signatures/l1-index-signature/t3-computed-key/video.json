@@ -15,12 +15,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "An object literal is a list of zero or more pairs of property names and associated values of an object, enclosed in curly braces ({})."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "You notate a list of key: value pairs delimited by commas."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "Object literals support the spread syntax. It copies own enumerable properties from a provided object onto a new object."
         }
       ],
       "code": [
@@ -69,12 +73,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "computing property names with expressions."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "The object initializer syntax also supports computed property names. That allows you to put an expression in square brackets [], that will be computed and used as the property name."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "Object literals support the spread syntax. It copies own enumerable properties from a provided object onto a new object."
         }
       ],
       "code": [
@@ -118,16 +122,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "An object literal is a list of zero or more pairs of property names and associated values of an object, enclosed in curly braces ({})."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "You notate a list of key: value pairs delimited by commas."
         },
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "computing property names with expressions."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "The object initializer syntax also supports computed property names. That allows you to put an expression in square brackets [], that will be computed and used as the property name."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "Object literals support the spread syntax. It copies own enumerable properties from a provided object onto a new object."
         }
       ],
       "code": [
@@ -154,16 +158,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "An object literal is a list of zero or more pairs of property names and associated values of an object, enclosed in curly braces ({})."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "You notate a list of key: value pairs delimited by commas."
         },
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "computing property names with expressions."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "The object initializer syntax also supports computed property names. That allows you to put an expression in square brackets [], that will be computed and used as the property name."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "Object literals support the spread syntax. It copies own enumerable properties from a provided object onto a new object."
         }
       ],
       "code": [
@@ -229,12 +233,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-literals-20261203",
-          "quote": "computing property names with expressions."
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "The object initializer syntax also supports computed property names. That allows you to put an expression in square brackets [], that will be computed and used as the property name."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "Object literals support the spread syntax. It copies own enumerable properties from a provided object onto a new object."
         }
       ],
       "code": [

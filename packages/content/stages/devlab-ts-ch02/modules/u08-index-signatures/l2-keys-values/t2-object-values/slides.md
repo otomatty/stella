@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-mdn-js-addition-assignment-20261203]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-object-values-20261203, SRC-mdn-js-object-keys-20261203]
 id: 8-2-2
 title: 値の一覧を取り出す
 takeaway: "Object.values は、オブジェクトの値を並べた配列を返します。"

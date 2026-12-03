@@ -54,8 +54,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
@@ -107,8 +107,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
@@ -140,8 +140,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
@@ -215,12 +215,16 @@
       "kind": "code",
       "sources": [
         {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
           "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
           "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
-          "quote": "for-of文は、配列の要素をひとつひとつ処理する場合、for文よりもシンプルに書けるのが特徴です。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
         }
       ],
       "code": [
@@ -268,12 +272,16 @@
       "kind": "code",
       "sources": [
         {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
           "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
           "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
-          "quote": "for-of文は、配列の要素をひとつひとつ処理する場合、for文よりもシンプルに書けるのが特徴です。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
         }
       ],
       "code": [
@@ -302,12 +310,16 @@
       "kind": "code",
       "sources": [
         {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
           "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
           "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
-          "quote": "for-of文は、配列の要素をひとつひとつ処理する場合、for文よりもシンプルに書けるのが特徴です。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
         }
       ],
       "code": [

@@ -61,12 +61,12 @@
           "quote": "const array1 = [1, 2, 3]; const array1: number[] const array2 = [1, 2, 3] as const; const array2: readonly [1, 2, 3]"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-union",
-          "quote": "type List = (string | number)[];"
-        },
-        {
           "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
           "quote": "タプル型を使うと、配列の要素数と要素の型が固定される。"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "Target requires {0} element(s) but source may have fewer."
         }
       ],
       "code": [

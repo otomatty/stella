@@ -21,6 +21,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
           "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescript-handbook-index-signatures-20261203",
+          "quote": "Sometimes you don't know all the names of a type's properties ahead of time, but you do know the shape of the values. In those cases you can use an index signature to describe the types of possible values, for example:"
         }
       ],
       "code": [
@@ -97,6 +101,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
           "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        },
+        {
+          "ref": "SRC-typescript-handbook-index-signatures-20261203",
+          "quote": "Sometimes you don't know all the names of a type's properties ahead of time, but you do know the shape of the values. In those cases you can use an index signature to describe the types of possible values, for example:"
         }
       ],
       "code": [
@@ -164,8 +172,8 @@
           "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
         },
         {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
@@ -224,8 +232,8 @@
           "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
         },
         {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
@@ -263,8 +271,8 @@
           "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
         },
         {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
@@ -343,6 +351,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
           "quote": "const arr2 = [...arr, 4];"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
         }
       ],
       "code": [

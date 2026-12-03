@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-mdn-js-comparison-20261119, SRC-typescript-compiler-diagnostics-6-0-2-20261203, SRC-mdn-js-nullish-coalescing-20261203]
 id: 8-2-3
 title: 空のオブジェクトに書き足す
 takeaway: "型を書いた空のオブジェクトには、角かっこのキーに代入して値を書き足せます。"

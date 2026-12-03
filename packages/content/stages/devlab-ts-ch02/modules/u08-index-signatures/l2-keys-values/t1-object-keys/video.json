@@ -53,8 +53,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "An array of strings representing the given object's own enumerable string-keyed property keys."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
@@ -106,12 +106,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
-          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "An array of strings representing the given object's own enumerable string-keyed property keys."
         },
         {
           "ref": "SRC-mdn-js-property-accessors",
@@ -142,16 +138,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
-          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "An array of strings representing the given object's own enumerable string-keyed property keys."
         },
         {
           "ref": "SRC-mdn-js-property-accessors",
-          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+          "quote": "object[expression] の構文では、expression はプロパティ名を表す文字列またはシンボルに評価される必要があります。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-literals-20261203",
+          "quote": "An array literal is a list of zero or more expressions, each of which represents an array element, enclosed in square brackets ([])."
         }
       ],
       "code": [
@@ -217,12 +213,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "An array of strings representing the given object's own enumerable string-keyed property keys."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "全要素を連結した文字列を返す"
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "join() は Array インスタンスのメソッドで、この配列のすべての要素を、カンマまたは指定された区切り文字列で区切って連結した新しい文字列を返します。"
         }
       ],
       "code": [

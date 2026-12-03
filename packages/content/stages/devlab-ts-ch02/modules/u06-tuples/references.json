@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u06-tuples@7",
-  "contentHash": "763a9e7997116d7ef612ae8dde3477e1e9907bc695b1b3621f66b3768af29c5e",
+  "contentHash": "77b5e1b3227132ff1024991b2831b466ea1cc8c7736200571106baff6a408c1f",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -90,7 +90,8 @@
         "SRC-typescriptbook-values-types-variables-const-assertion",
         "SRC-typescriptbook-values-types-variables-union",
         "SRC-typescriptbook-array-tuple-quick-reference-20261203",
-        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array"
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
       ],
       "usedFor": "「アロー関数の戻り値に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",

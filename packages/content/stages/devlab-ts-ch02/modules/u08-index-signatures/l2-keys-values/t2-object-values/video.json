@@ -50,8 +50,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+          "ref": "SRC-mdn-js-object-values-20261203",
+          "quote": "The Object.values() static method returns an array of a given object's own enumerable string-keyed property values."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
@@ -102,16 +102,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+          "ref": "SRC-mdn-js-object-values-20261203",
+          "quote": "The Object.values() static method returns an array of a given object's own enumerable string-keyed property values."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const value of Object.values(foo)) { console.log(value);"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "An array of strings representing the given object's own enumerable string-keyed property keys."
         }
       ],
       "code": [
@@ -140,16 +136,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+          "ref": "SRC-mdn-js-object-values-20261203",
+          "quote": "The Object.values() static method returns an array of a given object's own enumerable string-keyed property values."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "for (const value of Object.values(foo)) { console.log(value);"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "An array of strings representing the given object's own enumerable string-keyed property keys."
         }
       ],
       "code": [
@@ -216,8 +208,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+          "ref": "SRC-mdn-js-object-values-20261203",
+          "quote": "The Object.values() static method returns an array of a given object's own enumerable string-keyed property values."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
