@@ -4,7 +4,12 @@ import { pathToFileURL } from "node:url";
 import type { storyboardAssets } from "../../src/storyboard-assets.js";
 import { clipReference } from "../../src/video-storyboard.js";
 import { runFfmpeg } from "./scene-encode.js";
-export { storyboardAssets, videoContentHash } from "../../src/storyboard-assets.js";
+export {
+  storyboardAssetFiles,
+  storyboardAssets,
+  videoContentHash,
+  type StoryboardAssetFiles,
+} from "../../src/storyboard-assets.js";
 
 /** mark ごとに一度だけ取り出し、全場面で同じ画像列を使う。work は呼び出し側が finally で消す。 */
 export async function extractClipFrames(

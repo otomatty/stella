@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   SCENE_SFX_PEAK_DBFS,
   SCENE_SFX_SECONDS,
+  mixSceneSfx,
   sceneSfxCues,
   synthesizeSceneSfx,
+  type SceneSfxCue,
 } from "./scene-sfx.js";
 import { sceneTimelines, sceneVideoSequence } from "./scene-timeline.js";
 import { viewFrame } from "./scene-view.js";
@@ -34,6 +36,33 @@ describe.each([24000, 48000])("%sHzの効果音", (rate) => {
       );
     },
   );
+});
+
+it("返したPCMを書き換えても次の合成結果は変わらない", () => {
+  const pcm = synthesizeSceneSfx("switch", 16000);
+  const original = pcm.slice();
+  pcm.fill(123);
+  expect(synthesizeSceneSfx("switch", 16000)).toEqual(original);
+});
+
+it("音の重なり・末尾の切り詰め・クランプが従来のミックスと一致する", () => {
+  const rate = 8000;
+  const duration = 0.31;
+  const cues: SceneSfxCue[] = [
+    ...Array.from({ length: 24 }, () => ({ kind: "switch" as const, at: 0.01256 })),
+    { kind: "title", at: 0.25 },
+  ];
+  const sum = new Int32Array(Math.ceil(duration * rate));
+  for (const { kind, at } of cues) {
+    const offset = Math.round(at * rate);
+    synthesizeSceneSfx(kind, rate).forEach((sample, i) => {
+      if (offset + i < sum.length) sum[offset + i] += sample;
+    });
+  }
+  const reference = Int16Array.from(sum, (sample) => Math.max(-32768, Math.min(32767, sample)));
+  expect(reference.includes(-32768)).toBe(true);
+  expect(reference.includes(32767)).toBe(true);
+  expect(mixSceneSfx(cues, rate, duration)).toEqual(reference);
 });
 
 const scene: ViewScene = {
