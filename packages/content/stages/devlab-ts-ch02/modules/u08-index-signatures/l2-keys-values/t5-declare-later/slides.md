@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-let-and-const, SRC-typescriptbook-tsconfig-strictnullchecks, SRC-typescriptbook-values-types-variables-number]
 id: 8-2-5
 title: あとで入れる変数に型を書く
 takeaway: "あとで値を入れる変数は、let に型を書いて先に用意します。"

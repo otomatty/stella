@@ -1,0 +1,431 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`{ [shelf: string]: string[] }` の型を書き、キーごとの配列に要素を足した新しい配列を入れられる。",
+    "stuck": "同じ棚に二冊目を加えたいとき、題名の文字列で一覧を上書きしてしまう。",
+    "points": [
+      "値の型を題名の配列にして、棚ごとに題名を足した配列を作って代入する。"
+    ],
+    "leaveOut": [
+      "本の一覧全体を一度に棚別にする関数は扱わない。"
+    ]
+  },
+  "summary": [
+    "棚ごとに題名の配列を持たせます。",
+    "前の題名を写し、新しい題名を足します。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-with-titles",
+      "role": "example",
+      "title": "棚のキーに題名の配列を置く",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        }
+      ],
+      "code": [
+        "const byShelf: { [shelf: string]: string[] } = {",
+        "  資料棚: [\"冬の風\"],",
+        "};",
+        "console.log(byShelf[\"資料棚\"]); // => [\"冬の風\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室では、資料棚にある本の題名をまとめます。",
+          "part": {
+            "line": 1,
+            "text": "資料棚"
+          }
+        },
+        {
+          "say": "棚ごとに題名の配列を持たせます。",
+          "part": {
+            "line": 0,
+            "text": "string[]"
+          }
+        },
+        {
+          "say": "資料棚には、いま冬の風が置かれています。",
+          "part": {
+            "line": 3,
+            "text": "[\"冬の風\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-type-quiz",
+      "role": "quiz",
+      "title": "棚ごとの配列の型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        }
+      ],
+      "code": [
+        "// 棚の名前は文字列。一つの棚に題名の配列を持つ",
+        "type ShelfTitles = { [shelf: string]: string }; // A",
+        "type ShelfTitles = { [shelf: string]: string[] }; // B",
+        "type ShelfTitles = string[]; // C"
+      ],
+      "show": [
+        0
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚の名前ごとに題名の配列を持てる型はどれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-type-answer",
+      "role": "answer",
+      "title": "棚ごとの配列の型の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        }
+      ],
+      "code": [
+        "// 棚の名前は文字列。一つの棚に題名の配列を持つ",
+        "type ShelfTitles = { [shelf: string]: string }; // A",
+        "type ShelfTitles = { [shelf: string]: string[] }; // B",
+        "type ShelfTitles = string[]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "A は、棚の値に入るのは、題名一つ分の文字列です。",
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、棚の値に入るのは、題名一つ分の文字列です。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "B は、棚ごとに、文字列を複数入れられます。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、棚ごとに、文字列を複数入れられます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "C は、それだけでは棚の名前をキーにできません。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、それだけでは棚の名前をキーにできません。",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "append-title",
+      "role": "syntax",
+      "title": "棚の配列を写して一冊足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const arr2 = [...arr, 4];"
+        }
+      ],
+      "code": [
+        "const byShelf: { [shelf: string]: string[] } = {",
+        "  資料棚: [\"冬の風\"],",
+        "};",
+        "const shelf = \"資料棚\";",
+        "const title = \"雨の庭\";",
+        "const previous = byShelf[shelf] ?? [];",
+        "byShelf[shelf] = [...previous, title];"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "雨の庭も資料棚に入れることにします。",
+          "focus": [
+            3,
+            4
+          ]
+        },
+        {
+          "say": "棚が未登録なら、疑問符二つで空の配列を補います。",
+          "type": [
+            5
+          ],
+          "speech": "棚が未登録なら、クエスチョンマーク二つで空の配列を補います。",
+          "part": {
+            "line": 5,
+            "text": "?? []"
+          }
+        },
+        {
+          "say": "前の題名を写し、新しい題名を足します。",
+          "type": [
+            6
+          ],
+          "part": {
+            "line": 6,
+            "text": "[...previous, title]"
+          }
+        },
+        {
+          "say": "できた配列を、同じ棚の値にします。",
+          "part": {
+            "line": 6,
+            "text": "byShelf[shelf]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "append-array-quiz",
+      "role": "quiz",
+      "title": "棚の配列に新しい題名を足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const arr2 = [...arr, 4];"
+        }
+      ],
+      "code": [
+        "const byShelf: { [shelf: string]: string[] } = {",
+        "  資料棚: [\"冬の風\"],",
+        "};",
+        "const shelf = \"資料棚\";",
+        "const title = \"雨の庭\";",
+        "const previous = byShelf[shelf] ?? [];",
+        "byShelf[shelf] = [title]; // A",
+        "byShelf[shelf] = [...previous]; // B",
+        "byShelf[shelf] = [...previous, title]; // C"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "冬の風を残して雨の庭も入れる代入はどれでしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "append-array-answer",
+      "role": "answer",
+      "title": "棚の配列に新しい題名を足すの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const arr2 = [...arr, 4];"
+        }
+      ],
+      "code": [
+        "const byShelf: { [shelf: string]: string[] } = {",
+        "  資料棚: [\"冬の風\"],",
+        "};",
+        "const shelf = \"資料棚\";",
+        "const title = \"雨の庭\";",
+        "const previous = byShelf[shelf] ?? [];",
+        "byShelf[shelf] = [title]; // A",
+        "byShelf[shelf] = [...previous]; // B",
+        "byShelf[shelf] = [...previous, title]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "A は、雨の庭だけの配列になり、冬の風が消えます。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、雨の庭だけの配列になり、冬の風が消えます。",
+          "focus": [
+            6
+          ]
+        },
+        {
+          "say": "B は、元の題名を写しただけで、雨の庭は加わりません。",
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、元の題名を写しただけで、雨の庭は加わりません。",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "say": "C は、冬の風を写した配列の末尾に、雨の庭を加えます。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、冬の風を写した配列の末尾に、雨の庭を加えます。",
+          "focus": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-after",
+      "role": "apply",
+      "title": "元の配列と更新後の棚を表示する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "obj[\"d\"] = 5; // OK"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const arr2 = [...arr, 4];"
+        }
+      ],
+      "code": [
+        "const byShelf: { [shelf: string]: string[] } = {",
+        "  資料棚: [\"冬の風\"],",
+        "};",
+        "const shelf = \"資料棚\";",
+        "const title = \"雨の庭\";",
+        "const previous = byShelf[shelf] ?? [];",
+        "byShelf[shelf] = [...previous, title];",
+        "console.log(previous);       // => [\"冬の風\"]",
+        "console.log(byShelf[shelf]); // => [\"冬の風\", \"雨の庭\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "元の配列の中身は、そのままです。",
+          "part": {
+            "line": 7,
+            "text": "[\"冬の風\"]"
+          }
+        },
+        {
+          "say": "棚の値は、二つの題名を入れた新しい配列です。",
+          "part": {
+            "line": 8,
+            "text": "[\"冬の風\", \"雨の庭\"]"
+          }
+        }
+      ]
+    }
+  ]
+}

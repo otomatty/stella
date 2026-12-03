@@ -1,0 +1,424 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Object.entries(stock).map(([title, count]) => ...).join(\", \")` で、キーと値を 1 つの文字列にできる。",
+    "stuck": "組の配列をそのままつなぐと、各組に題名と冊数の文が作られない。",
+    "points": [
+      "キーと値を分けて一組ずつ文に変えてから、区切りを挟んでつなぐ。"
+    ],
+    "leaveOut": [
+      "冊数に応じて文面を変える処理は扱わない。"
+    ]
+  },
+  "summary": [
+    "一組ずつ、題名と冊数を文にします。",
+    "読点を挟んで、一つの文字列につなぎます。"
+  ],
+  "scenes": [
+    {
+      "id": "notice-pairs",
+      "role": "example",
+      "title": "掲示に使う題名と冊数の組",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "console.log(pairs);",
+        "// => [[\"雨の庭\", 7], [\"月の港\", 0], [\"雪の駅\", 9]]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の在庫を、掲示用の一行にします。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "題名と冊数は、まだ組のままです。",
+          "part": {
+            "line": 5,
+            "text": "[\"雨の庭\", 7]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "labels-from-pairs",
+      "role": "syntax",
+      "title": "各組を短い文に変える",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは分割代入構文は関数の引数でも使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "const labels = pairs.map(([title, count]) => `${title}は${count}冊`);",
+        "console.log(labels);",
+        "// => [\"雨の庭は7冊\", \"月の港は0冊\", \"雪の駅は9冊\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "引数の位置で、組を題名と冊数に分けます。",
+          "part": {
+            "line": 4,
+            "text": "([title, count])"
+          }
+        },
+        {
+          "say": "一組ずつ、題名と冊数を文にします。",
+          "part": {
+            "line": 4,
+            "text": "`${title}は${count}冊`"
+          }
+        },
+        {
+          "say": "map の結果は、まだ文字列の配列です。",
+          "speech": "マップの結果は、まだ文字列の配列です。",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-label-quiz",
+      "role": "quiz",
+      "title": "両方の値を使う文",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは分割代入構文は関数の引数でも使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "const labels = pairs.map(([title]) => title); // A",
+        "const labels = pairs.map(([title, count]) => `${title}は${count}冊`); // B",
+        "const labels = pairs.map(([title, count]) => count); // C"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "各組を、雨の庭は七冊のような文に変える行はどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-label-answer",
+      "role": "answer",
+      "title": "両方の値を使う文の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは分割代入構文は関数の引数でも使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "const labels = pairs.map(([title]) => title); // A",
+        "const labels = pairs.map(([title, count]) => `${title}は${count}冊`); // B",
+        "const labels = pairs.map(([title, count]) => count); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "A は、題名だけを取り出すので、冊数が文に入りません。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、題名だけを取り出すので、冊数が文に入りません。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "B は、題名と冊数を分けて、両方を文に入れます。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、題名と冊数を分けて、両方を文に入れます。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "C は、冊数だけを返すので、数値の配列になります。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、冊数だけを返すので、数値の配列になります。",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join-labels",
+      "role": "apply",
+      "title": "文の配列を読点でつなぐ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "全要素を連結した文字列を返す"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const pairs = Object.entries(stock);",
+        "const labels = pairs.map(([title, count]) => `${title}は${count}冊`);",
+        "const notice = labels.join(\"、\");",
+        "console.log(notice);",
+        "// => \"雨の庭は7冊、月の港は0冊、雪の駅は9冊\""
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "先に、掲示に使う文の配列を作ります。",
+          "part": {
+            "line": 4,
+            "text": "labels"
+          }
+        },
+        {
+          "say": "join に読点を渡します。",
+          "type": [
+            5
+          ],
+          "speech": "ジョインに読点を渡します。",
+          "part": {
+            "line": 5,
+            "text": "join(\"、\")"
+          }
+        },
+        {
+          "say": "読点を挟んで、一つの文字列につなぎます。",
+          "type": [
+            6,
+            7
+          ],
+          "focus": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join-notice-quiz",
+      "role": "quiz",
+      "title": "文を読点でつないだ結果",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "全要素を連結した文字列を返す"
+        }
+      ],
+      "code": [
+        "const labels = [",
+        "  \"雨の庭は7冊\", \"月の港は0冊\", \"雪の駅は9冊\",",
+        "];",
+        "const notice = labels.join(\"\"); // A",
+        "const notice = labels; // B",
+        "const notice = labels.join(\"、\"); // C"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "三つの文を読点でつないだ一行にする式はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join-notice-answer",
+      "role": "answer",
+      "title": "文を読点でつないだ結果の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "全要素を連結した文字列を返す"
+        }
+      ],
+      "code": [
+        "const labels = [",
+        "  \"雨の庭は7冊\", \"月の港は0冊\", \"雪の駅は9冊\",",
+        "];",
+        "const notice = labels.join(\"\"); // A",
+        "const notice = labels; // B",
+        "const notice = labels.join(\"、\"); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "A は、一行になりますが、文の間に読点が入りません。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、一行になりますが、文の間に読点が入りません。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "B は、文の配列のままです。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、文の配列のままです。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "C は、文と文の間に読点が入り、一行になります。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、文と文の間に読点が入り、一行になります。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

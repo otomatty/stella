@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array]
 id: 8-2-4
 title: キーと値を組で取り出す
 takeaway: "Object.entries は、キーと値の組を並べた配列を返します。"

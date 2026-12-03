@@ -1,0 +1,278 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Object.keys(stock)` で、キーを並べた配列を取り出せる。",
+    "stuck": "題名だけを表示したいときも、別の一覧に題名を手で書き直してしまう。",
+    "points": [
+      "Object.keys に在庫を渡すと、登録した題名だけを配列として受け取れる。"
+    ],
+    "leaveOut": [
+      "数値に見えるキーの順序や列挙可能性は扱わない。"
+    ]
+  },
+  "summary": [
+    "題名がキー、冊数が値です。",
+    "キーの配列をつないで、案内の一行にできます。"
+  ],
+  "scenes": [
+    {
+      "id": "catalogue",
+      "role": "example",
+      "title": "題名だけを案内に載せる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室で扱っている本の題名を、案内に載せます。",
+          "part": {
+            "line": 1,
+            "text": "雨の庭"
+          }
+        },
+        {
+          "say": "題名がキー、冊数が値です。",
+          "part": {
+            "line": 1,
+            "text": "月の港: 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys-array",
+      "role": "syntax",
+      "title": "在庫から題名を抜き出す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const titles: string[] = Object.keys(stock);",
+        "console.log(titles);",
+        "// => [\"雨の庭\", \"月の港\", \"雪の駅\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "取り出したい在庫を、丸かっこの中に渡します。",
+          "part": {
+            "line": 3,
+            "text": "(stock)"
+          }
+        },
+        {
+          "say": "キーの配列を返すのが Object.keys です。",
+          "term": {
+            "text": "Object.keys",
+            "note": "キーを並べた配列を返す"
+          },
+          "speech": "キーの配列を返すのがオブジェクトドットキーズです。",
+          "part": {
+            "line": 3,
+            "text": "Object.keys"
+          }
+        },
+        {
+          "say": "結果には、零冊の月の港も含まれます。",
+          "part": {
+            "line": 5,
+            "text": "月の港"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys-call-quiz",
+      "role": "quiz",
+      "title": "題名の配列を得る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const titles = stock[\"keys\"]; // A",
+        "const titles = Object.keys(stock); // B",
+        "const titles = [stock]; // C"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "在庫から題名だけを配列にする行はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keys-call-answer",
+      "role": "answer",
+      "title": "題名の配列を得るの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const titles = stock[\"keys\"]; // A",
+        "const titles = Object.keys(stock); // B",
+        "const titles = [stock]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "A は、在庫の中で keys という名前を探します。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、在庫の中でキーズという名前を探します。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "B は、在庫のキーを文字列の配列にします。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、在庫のキーを文字列の配列にします。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "C は、在庫全体が、配列の一要素になります。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、在庫全体が、配列の一要素になります。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalogue-line",
+      "role": "apply",
+      "title": "題名の配列を一行につなぐ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "全要素を連結した文字列を返す"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const titles = Object.keys(stock);",
+        "console.log(titles.join(\"、\"));",
+        "// => \"雨の庭、月の港、雪の駅\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "join に、題名の間に入れる読点を渡します。",
+          "speech": "ジョインに、題名の間に入れる読点を渡します。",
+          "part": {
+            "line": 4,
+            "text": "join(\"、\")"
+          }
+        },
+        {
+          "say": "キーの配列をつないで、案内の一行にできます。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

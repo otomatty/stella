@@ -1,0 +1,329 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "型を書いた空のオブジェクトを作り、`counts[word] = (counts[word] ?? 0) + 1;` で数を積み上げられる。",
+    "stuck": "空のオブジェクトにどう書き足すか、最初の一冊をどう数えるかでつまずく。",
+    "points": [
+      "インデックス型の空のオブジェクトに、今の冊数を読んで一冊分を足し、同じキーへ代入する。"
+    ],
+    "leaveOut": [
+      "ループで一覧を集計する関数や、任意の外部入力をキーにする設計は扱わない。"
+    ]
+  },
+  "summary": [
+    "キーを決めず、空のオブジェクトから始めます。",
+    "読んだ値に一を足し、同じキーに戻します。"
+  ],
+  "scenes": [
+    {
+      "id": "empty-tally",
+      "role": "example",
+      "title": "返却を数える空の記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const object = {};"
+        }
+      ],
+      "code": [
+        "const returns: { [shelf: string]: number } = {};",
+        "const shelf = \"児童棚\";",
+        "// 今日の返却が来た棚を一つずつ記録"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却された冊数を、返却先の棚ごとに記録します。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "キーを決めず、空のオブジェクトから始めます。",
+          "part": {
+            "line": 0,
+            "text": "{}"
+          }
+        },
+        {
+          "say": "最初に児童棚へ戻す本が来ました。",
+          "part": {
+            "line": 1,
+            "text": "児童棚"
+          }
+        }
+      ]
+    },
+    {
+      "id": "increment-tally",
+      "role": "syntax",
+      "title": "同じ棚を読んで書く",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "obj[\"d\"] = 5; // OK"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "code": [
+        "const returns: { [shelf: string]: number } = {};",
+        "const shelf = \"児童棚\";",
+        "returns[shelf] = returns[shelf] + 1;",
+        "// TS2532: Object is possibly 'undefined'.",
+        "returns[shelf] = (returns[shelf] ?? 0) + 1;"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "beats": [
+        {
+          "say": "代入の左は、児童棚に書き込む場所です。",
+          "type": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "returns[shelf]"
+          }
+        },
+        {
+          "say": "右で読む冊数は、最初は undefined です。",
+          "speech": "右で読む冊数は、最初はアンディファインドです。",
+          "part": {
+            "line": 2,
+            "text": "returns[shelf]",
+            "nth": 2
+          }
+        },
+        {
+          "say": "値が無いまま一を足すと、型のエラーが出ます。",
+          "type": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "先に 疑問符二つで零を補います。",
+          "type": [
+            4
+          ],
+          "clear": [
+            2,
+            3
+          ],
+          "speech": "先にクエスチョンマーク二つで零を補います。",
+          "part": {
+            "line": 4,
+            "text": "?? 0"
+          }
+        },
+        {
+          "say": "読んだ値に一を足し、同じキーに戻します。",
+          "part": {
+            "line": 4,
+            "text": "+ 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "raise-count-quiz",
+      "role": "quiz",
+      "title": "最初も次も数えられる代入",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "obj[\"d\"] = 5; // OK"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "code": [
+        "const returns: { [shelf: string]: number } = {};",
+        "const shelf = \"児童棚\";",
+        "returns[shelf] = (returns[shelf] ?? 0) + 1; // A",
+        "returns[shelf] = returns[shelf] + 1; // B",
+        "returns[shelf] = 1; // C"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "最初の一冊も次の一冊も数えられる行はどれでしょうか。",
+          "type": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raise-count-answer",
+      "role": "answer",
+      "title": "最初も次も数えられる代入の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "コンパイラーオプションのnoUncheckedIndexedAccessを有効にした場合、インデックス型では、プロパティの型は自動的にプロパティに指定した型とundefined型のユニオン型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "obj[\"d\"] = 5; // OK"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "code": [
+        "const returns: { [shelf: string]: number } = {};",
+        "const shelf = \"児童棚\";",
+        "returns[shelf] = (returns[shelf] ?? 0) + 1; // A",
+        "returns[shelf] = returns[shelf] + 1; // B",
+        "returns[shelf] = 1; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはエーです。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "A は、冊数が無いときだけ零にして、一を足します。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "エーは、冊数が無いときだけ零にして、一を足します。",
+          "part": {
+            "line": 2,
+            "text": "?? 0"
+          }
+        },
+        {
+          "say": "B は、最初は値が無いので、そのまま足すと型エラーです。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、最初は値が無いので、そのまま足すと型エラーです。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "C は、すでに冊数が入っていても、一で上書きします。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、すでに冊数が入っていても、一で上書きします。",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-returns",
+      "role": "apply",
+      "title": "同じ棚への返却を続けて記録する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "obj[\"d\"] = 5; // OK"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const returns: { [shelf: string]: number } = {};",
+        "const shelf = \"児童棚\";",
+        "returns[shelf] = (returns[shelf] ?? 0) + 1;",
+        "console.log(returns); // => { 児童棚: 1 }",
+        "returns[shelf] = (returns[shelf] ?? 0) + 1;",
+        "console.log(returns); // => { 児童棚: 2 }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一冊目では、零を補って児童棚に一が入ります。",
+          "focus": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "二冊目では、記録に入った一を使います。",
+          "part": {
+            "line": 4,
+            "text": "returns[shelf] ?? 0"
+          }
+        },
+        {
+          "say": "児童棚の返却は二冊になりました。",
+          "part": {
+            "line": 5,
+            "text": "児童棚: 2"
+          }
+        }
+      ]
+    }
+  ]
+}

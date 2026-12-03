@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
 id: 8-3-1
 title: 値に配列を持たせる
 takeaway: "インデックスシグネチャの値の型には、配列の型も書けます。"

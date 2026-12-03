@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-mdn-js-property-accessors, SRC-typescriptbook-values-types-variables-array-array-operations]
 id: 8-2-1
 title: キーの一覧を取り出す
 takeaway: "Object.keys は、オブジェクトのキーを並べた配列を返します。"

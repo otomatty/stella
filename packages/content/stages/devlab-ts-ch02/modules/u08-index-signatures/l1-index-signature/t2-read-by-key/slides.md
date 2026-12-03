@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-mdn-js-property-accessors, SRC-mdn-js-comparison-20261119]
 id: 8-1-2
 title: 変数のキーで値を取り出す
 takeaway: "角かっこに変数を書くと、その変数の値をキーにして値を取り出せます。"

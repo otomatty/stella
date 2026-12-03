@@ -1,0 +1,301 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Object.values(stock)` で値を並べた配列を取り出し、`for-of` で合計を求められる。",
+    "stuck": "在庫の合計を出したいのに、題名を取り出して一つずつ引き直そうとする。",
+    "points": [
+      "Object.values から冊数だけを配列で受け取り、for-of で合計する。"
+    ],
+    "leaveOut": [
+      "キーと値を同時に使う処理は扱わない。"
+    ]
+  },
+  "summary": [
+    "この配列に入るのは冊数だけです。",
+    "冊数を一つずつ合計に加えます。"
+  ],
+  "scenes": [
+    {
+      "id": "count-stock",
+      "role": "example",
+      "title": "題名ごとの冊数を確認する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室に在庫が全部で何冊あるか調べます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "足し合わせたいのは、題名に付いた冊数です。",
+          "part": {
+            "line": 1,
+            "text": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "counts-array",
+      "role": "syntax",
+      "title": "値だけを配列で受け取る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const value of Object.values(foo)) { console.log(value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const copies: number[] = Object.values(stock);",
+        "console.log(copies); // => [7, 0, 9]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "丸かっこの中に在庫を渡します。",
+          "part": {
+            "line": 3,
+            "text": "(stock)"
+          }
+        },
+        {
+          "say": "値の配列を返すのが Object.values です。",
+          "term": {
+            "text": "values",
+            "note": "Object.values"
+          },
+          "speech": "値の配列を返すのがオブジェクトドットバリューズです。",
+          "part": {
+            "line": 3,
+            "text": "Object.values"
+          }
+        },
+        {
+          "say": "この配列に入るのは冊数だけです。",
+          "part": {
+            "line": 4,
+            "text": "[7, 0, 9]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copies-result-quiz",
+      "role": "quiz",
+      "title": "冊数の配列を予想する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const value of Object.values(foo)) { console.log(value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const copies = Object.values(stock);",
+        "const result = [7, 9]; // A",
+        "const result = [\"雨の庭\", \"月の港\", \"雪の駅\"]; // B",
+        "const result = [7, 0, 9]; // C"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "copies に入る配列と同じ値の並びはどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6
+          ],
+          "speech": "コピーズに入る配列と同じ値の並びはどれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "copies-result-answer",
+      "role": "answer",
+      "title": "冊数の配列を予想するの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const key of Object.keys(foo)) { console.log(key);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const value of Object.values(foo)) { console.log(value);"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const copies = Object.values(stock);",
+        "const result = [7, 9]; // A",
+        "const result = [\"雨の庭\", \"月の港\", \"雪の駅\"]; // B",
+        "const result = [7, 0, 9]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。",
+          "focus": [
+            6
+          ]
+        },
+        {
+          "say": "A は、零も在庫に登録した値なので、結果に入ります。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、零も在庫に登録した値なので、結果に入ります。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "B は、並んでいるのはキーなので、冊数は分かりません。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、並んでいるのはキーなので、冊数は分かりません。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "C は、零も含めて、登録した冊数がすべて並びます。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、零も含めて、登録した冊数がすべて並びます。",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stock-total",
+      "role": "apply",
+      "title": "冊数を一つずつ足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "プロパティの値だけを反復処理する場合は、Object.valuesの戻り値をfor-of文でループする方法があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for-of文は、配列の要素をひとつひとつ処理する場合、for文よりもシンプルに書けるのが特徴です。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const copies = Object.values(stock);",
+        "let total = 0;",
+        "for (const count of copies) {",
+        "  total += count;",
+        "}",
+        "console.log(total); // => 16"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "合計は零から始めます。",
+          "part": {
+            "line": 4,
+            "text": "0"
+          }
+        },
+        {
+          "say": "for-of で、配列から冊数を一つずつ受け取ります。",
+          "speech": "フォーオブで、配列から冊数を一つずつ受け取ります。",
+          "part": {
+            "line": 5,
+            "text": "count of copies"
+          }
+        },
+        {
+          "say": "冊数を一つずつ合計に加えます。",
+          "focus": [
+            6
+          ]
+        },
+        {
+          "say": "七と零と九を足すと、十六冊です。",
+          "part": {
+            "line": 8,
+            "text": "16"
+          }
+        }
+      ]
+    }
+  ]
+}

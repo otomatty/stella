@@ -1,0 +1,506 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "アロー関数の本体を `{ }` で書き、`if` と `return` で要素ごとに返す値を分けられる。",
+    "stuck": "波かっこで本体を書いても、最後の式が自動で返ると思う。",
+    "points": [
+      "波かっこでアロー関数の本体を書き、if の内と外それぞれで表示する文字列を return する。"
+    ],
+    "leaveOut": [
+      "在庫全体の集計や関数型の宣言は扱わない。"
+    ]
+  },
+  "summary": [
+    "波かっこの中に if を書きます。",
+    "どちらの道でも return で文を返します。"
+  ],
+  "scenes": [
+    {
+      "id": "same-label",
+      "role": "example",
+      "title": "冊数で札の文を変えたい",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "const stock: { [title: string]: number } = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "const labelCopies = (count: number) => `棚に${count}冊`;",
+        "console.log(labelCopies(0)); // => \"棚に0冊\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室では、本の在庫を案内する札を出します。",
+          "part": {
+            "line": 1,
+            "text": "月の港: 0"
+          }
+        },
+        {
+          "say": "いまは零冊でも、ほかの本と同じ文面です。",
+          "part": {
+            "line": 4,
+            "text": "棚に0冊"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-string",
+      "role": "syntax",
+      "title": "零冊とそれ以外で別の文を返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  if (count === 0) {",
+        "    return \"貸出中\";",
+        "  }",
+        "  return `棚に${count}冊`;",
+        "};"
+      ],
+      "show": [
+        0,
+        5
+      ],
+      "beats": [
+        {
+          "say": "矢印の後ろに波かっこを置きます。",
+          "part": {
+            "line": 0,
+            "text": "=> {"
+          }
+        },
+        {
+          "say": "波かっこの中に if を書きます。",
+          "type": [
+            1,
+            3
+          ],
+          "speech": "波かっこの中にイフを書きます。",
+          "part": {
+            "line": 1,
+            "text": "if"
+          }
+        },
+        {
+          "say": "零冊なら、ここで貸出中を返します。",
+          "type": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "return \"貸出中\""
+          }
+        },
+        {
+          "say": "一冊以上なら、ここで冊数の文を返します。",
+          "type": [
+            4
+          ],
+          "part": {
+            "line": 4,
+            "text": "return"
+          }
+        },
+        {
+          "say": "どちらの道でも return で文を返します。",
+          "speech": "どちらの道でもリターンで文を返します。",
+          "focus": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-branch-quiz",
+      "role": "quiz",
+      "title": "零冊のときだけ貸出中にする",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  // A・B・C のどれかをここに置く",
+        "  return `棚に${count}冊`;",
+        "};",
+        "if (count > 0) { return \"貸出中\"; } // A",
+        "if (count === 0) { return \"貸出中\"; } // B",
+        "if (count === 0) { \"貸出中\"; } // C"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "零冊のときだけ貸出中という文を返す行はどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-branch-answer",
+      "role": "answer",
+      "title": "零冊のときだけ貸出中にするの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  // A・B・C のどれかをここに置く",
+        "  return `棚に${count}冊`;",
+        "};",
+        "if (count > 0) { return \"貸出中\"; } // A",
+        "if (count === 0) { return \"貸出中\"; } // B",
+        "if (count === 0) { \"貸出中\"; } // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "A は、一冊以上で貸出中を返してしまいます。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、一冊以上で貸出中を返してしまいます。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "B は、零冊のときに、その場で貸出中を返します。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、零冊のときに、その場で貸出中を返します。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "C は、零冊でも文を返さず、次の行に進みます。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、零冊でも文を返さず、次の行に進みます。",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-return",
+      "role": "note",
+      "title": "冊数の文を返し忘れたとき",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "戻り値がない関数の戻り値を取得したときもundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  if (count === 0) {",
+        "    return \"貸出中\";",
+        "  }",
+        "};",
+        "// TS2366: Function lacks ending return statement",
+        "// and return type does not include 'undefined'."
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "冊数の文を返す行を外してみます。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "七冊では条件が成り立たず、何も返さず終わります。",
+          "part": {
+            "line": 1,
+            "text": "count === 0"
+          }
+        },
+        {
+          "say": "戻り値を string としたので、型のエラーが出ます。",
+          "type": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 0,
+              "kind": "cross"
+            }
+          ],
+          "speech": "戻り値をストリングとしたので、型のエラーが出ます。",
+          "focus": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-branch-quiz",
+      "role": "quiz",
+      "title": "冊数の文を返す最後の行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "戻り値がない関数の戻り値を取得したときもundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  if (count === 0) {",
+        "    return \"貸出中\";",
+        "  }",
+        "  // A・B・C のどれかをここに置く",
+        "};",
+        "console.log(`棚に${count}冊`); // A",
+        "`棚に${count}冊`; // B",
+        "return `棚に${count}冊`; // C"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "零冊以外でも文字列を返す最後の行はどれでしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-branch-answer",
+      "role": "answer",
+      "title": "冊数の文を返す最後の行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "戻り値がない関数の戻り値を取得したときもundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  if (count === 0) {",
+        "    return \"貸出中\";",
+        "  }",
+        "  // A・B・C のどれかをここに置く",
+        "};",
+        "console.log(`棚に${count}冊`); // A",
+        "`棚に${count}冊`; // B",
+        "return `棚に${count}冊`; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "A は、コンソールに表示するだけで、関数からは返しません。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、コンソールに表示するだけで、関数からは返しません。",
+          "focus": [
+            6
+          ]
+        },
+        {
+          "say": "B は、文字列を作るだけで、戻り値にはなりません。",
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、文字列を作るだけで、戻り値にはなりません。",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "say": "C は、冊数を埋め込んだ文を、関数から返します。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、冊数を埋め込んだ文を、関数から返します。",
+          "focus": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "print-labels",
+      "role": "apply",
+      "title": "札の二つの文を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ],
+      "code": [
+        "const labelCopies = (count: number): string => {",
+        "  if (count === 0) {",
+        "    return \"貸出中\";",
+        "  }",
+        "  return `棚に${count}冊`;",
+        "};",
+        "console.log(labelCopies(0)); // => \"貸出中\"",
+        "console.log(labelCopies(7)); // => \"棚に7冊\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "月の港は零冊なので、貸出中と表示されます。",
+          "part": {
+            "line": 6,
+            "text": "貸出中"
+          }
+        },
+        {
+          "say": "雨の庭には七冊あるので、冊数が表示されます。",
+          "part": {
+            "line": 7,
+            "text": "棚に7冊"
+          }
+        }
+      ]
+    }
+  ]
+}

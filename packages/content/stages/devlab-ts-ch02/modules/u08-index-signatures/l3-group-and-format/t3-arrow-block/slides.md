@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-arrow-functions]
+sourceRefs: [SRC-typescriptbook-functions-arrow-functions, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-tsconfig-strictnullchecks]
 id: 8-3-3
 title: アロー関数の中で場合を分ける
 takeaway: "アロー関数の本体を波かっこで書くと、if と return で返す値を分けられます。"

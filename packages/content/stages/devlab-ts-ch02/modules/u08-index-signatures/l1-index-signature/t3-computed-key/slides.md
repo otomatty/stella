@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-mdn-js-array-literals-20261203, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
 id: 8-1-3
 title: 変数をキーにしてプロパティを書く
 takeaway: "オブジェクトリテラルのキーを角かっこで囲むと、変数の値がキーになります。"

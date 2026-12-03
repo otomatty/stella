@@ -1,0 +1,484 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "最大を探すときに、`let top: string | undefined;` と `let best = -Infinity;` を先に用意できる。",
+    "stuck": "集計前に題名を仮決めしたり、最大値の初期値を零にして負の値を見落としたりする。",
+    "points": [
+      "比較の前に、候補なしを表せる題名の変数と、負の無限大から始める数の変数を用意する。"
+    ],
+    "leaveOut": [
+      "同点の扱いや数値そのものが無限大の入力は扱わない。"
+    ]
+  },
+  "summary": [
+    "候補がまだないときは、undefined です。",
+    "零より小さい値も、最初の候補にできます。"
+  ],
+  "scenes": [
+    {
+      "id": "signed-changes",
+      "role": "example",
+      "title": "在庫の増減を比べる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const changes = { 雨の庭: -4, 月の港: -2 };",
+        "// 増減がいちばん大きい本を探す"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室で、在庫の増減を記録しました。",
+          "part": {
+            "line": 0,
+            "text": "changes"
+          }
+        },
+        {
+          "say": "雨の庭は四冊減り、月の港は二冊減りました。",
+          "part": {
+            "line": 0,
+            "text": "雨の庭: -4, 月の港: -2"
+          }
+        },
+        {
+          "say": "記録が空なら、候補の題名は決まりません。",
+          "focus": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prepare-title",
+      "role": "syntax",
+      "title": "題名が未定のまま置ける変数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは変数の初期値なしで変数定義できます。初期値なしの変数の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは再代入が可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "let candidate: string | undefined;",
+        "console.log(candidate); // => undefined",
+        "candidate = \"月の港\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "初期値を書かず、let で変数を用意します。",
+          "speech": "初期値を書かず、レットで変数を用意します。",
+          "part": {
+            "line": 0,
+            "text": "let"
+          }
+        },
+        {
+          "say": "候補がまだないときは、undefined です。",
+          "speech": "候補がまだないときは、アンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "undefined"
+          }
+        },
+        {
+          "say": "あとで入れる題名に合わせて、string も型に含めます。",
+          "speech": "あとで入れる題名に合わせて、ストリングも型に含めます。",
+          "part": {
+            "line": 0,
+            "text": "string"
+          }
+        },
+        {
+          "say": "候補が見つかったら、その題名を入れられます。",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "title-variable-quiz",
+      "role": "quiz",
+      "title": "候補の題名を入れる変数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは変数の初期値なしで変数定義できます。初期値なしの変数の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "constを用いた変数宣言の書き方は次のようになります。初期値は必須です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 題名は未定のまま読み取れ、見つかれば文字列を代入する",
+        "let candidate: string; // A",
+        "let candidate: string | undefined; // B",
+        "const candidate: string | undefined; // C"
+      ],
+      "show": [
+        0
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "題名が決まる前もあとも使える変数の宣言はどれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "title-variable-answer",
+      "role": "answer",
+      "title": "候補の題名を入れる変数の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは変数の初期値なしで変数定義できます。初期値なしの変数の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "constを用いた変数宣言の書き方は次のようになります。初期値は必須です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 題名は未定のまま読み取れ、見つかれば文字列を代入する",
+        "let candidate: string; // A",
+        "let candidate: string | undefined; // B",
+        "const candidate: string | undefined; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "A は、型に未定の値がなく、代入する前は読み取れません。",
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、型に未定の値がなく、代入する前は読み取れません。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "B は、未定の値と題名の文字列を、どちらも扱えます。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、未定の値と題名の文字列を、どちらも扱えます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "C は、const には初期値が必要で、あとで代入もできません。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、コンストには初期値が必要で、あとで代入もできません。",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-comparison",
+      "role": "syntax",
+      "title": "負の増減も候補にする初期値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "Infinityは無限大を表す変数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "let peak = 0;",
+        "console.log(-4 > peak); // => false",
+        "let peak = -Infinity;",
+        "console.log(-4 > peak); // => true"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "beats": [
+        {
+          "say": "最大値を零で始めると、最初のマイナス四より大きいです。",
+          "part": {
+            "line": 0,
+            "text": "0"
+          }
+        },
+        {
+          "say": "この比較は成り立たず、雨の庭が候補に入りません。",
+          "part": {
+            "line": 1,
+            "text": "false"
+          }
+        },
+        {
+          "say": "比較の初めに、peak を負の無限大にします。",
+          "clear": [
+            0,
+            1
+          ],
+          "type": [
+            2
+          ],
+          "speech": "比較の初めに、ピークを負の無限大にします。",
+          "part": {
+            "line": 2,
+            "text": "-Infinity"
+          }
+        },
+        {
+          "say": "零より小さい値も、最初の候補にできます。",
+          "type": [
+            3
+          ],
+          "part": {
+            "line": 3,
+            "text": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "largest-start-quiz",
+      "role": "quiz",
+      "title": "負の増減を拾える初期値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "Infinityは無限大を表す変数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const changes = { 雨の庭: -4, 月の港: -2 };",
+        "let peak = 0; // A",
+        "let peak = Infinity; // B",
+        "let peak = -Infinity; // C"
+      ],
+      "show": [
+        0
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "負の増減も、最初の候補にできる初期化はどれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "largest-start-answer",
+      "role": "answer",
+      "title": "負の増減を拾える初期値の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "Infinityは無限大を表す変数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const changes = { 雨の庭: -4, 月の港: -2 };",
+        "let peak = 0; // A",
+        "let peak = Infinity; // B",
+        "let peak = -Infinity; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "A は、どちらの増減も零より小さいので、候補になりません。",
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、どちらの増減も零より小さいので、候補になりません。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "B は、正の無限大より大きい増減はありません。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、正の無限大より大きい増減はありません。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "C は、どちらの増減も負の無限大より大きい値です。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、どちらの増減も負の無限大より大きい値です。",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-candidate",
+      "role": "apply",
+      "title": "比べながら題名と増減を入れる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "for (const [key, value] of Object.entries(foo)) { console.log(key, value);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "letは再代入が可能です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const changes = { 雨の庭: -4, 月の港: -2 };",
+        "let candidate: string | undefined;",
+        "let peak = -Infinity;",
+        "for (const [title, change] of Object.entries(changes)) {",
+        "  if (change > peak) {",
+        "    candidate = title;",
+        "    peak = change;",
+        "  }",
+        "}",
+        "console.log(candidate); // => \"月の港\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "ループの前に、題名と比較用の数を用意します。",
+          "focus": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "覚えている数より大きい増減を見つけます。",
+          "part": {
+            "line": 4,
+            "text": "change > peak"
+          }
+        },
+        {
+          "say": "そのとき、題名と増減をどちらも入れ替えます。",
+          "focus": [
+            5,
+            6
+          ]
+        },
+        {
+          "say": "マイナス二の月の港が、最後の候補です。",
+          "part": {
+            "line": 9,
+            "text": "月の港"
+          }
+        }
+      ]
+    }
+  ]
+}

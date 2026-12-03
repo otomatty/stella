@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-functions-arrow-functions]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-functions-arrow-functions, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-array-array-operations]
 id: 8-3-2
 title: 組を文字列にしてつなぐ
 takeaway: "Object.entries の結果に map と join を続けると、キーと値を 1 つの文字列にできます。"

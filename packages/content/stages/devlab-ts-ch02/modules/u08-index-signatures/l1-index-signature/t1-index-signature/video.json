@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "題名ごとの在庫数のように、キーの名前が決まらないオブジェクトの型を `{ [title: string]: number }` と書ける。",
+    "stuck": "在庫の題名が増えるたびに、型にも題名を書く必要があると思う。",
+    "points": [
+      "角かっこの中にキーの型、外のコロンの後ろに値の型を書けば、題名を列挙せず在庫の型を表せる。"
+    ],
+    "leaveOut": [
+      "Record や数値・シンボルのキーは扱わない。"
+    ]
+  },
+  "summary": [
+    "キーは文字列、値は数値です。",
+    "題名が増えても、型はそのままです。"
+  ],
+  "scenes": [
+    {
+      "id": "fixed-titles",
+      "role": "example",
+      "title": "題名を型に列挙した在庫",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+          "quote": "Object literal may only specify known properties, and 'y' does not exist in type '{ x: number; }'."
+        }
+      ],
+      "code": [
+        "type Stock = { 雨の庭: number; 月の港: number };",
+        "const stock: Stock = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "// TS2353: Object literal may only specify known properties,",
+        "// and '雪の駅' does not exist in type 'Stock'."
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "町の図書室では、題名ごとに在庫の冊数を記録します。",
+          "part": {
+            "line": 2,
+            "text": "雨の庭: 7"
+          }
+        },
+        {
+          "say": "型に書いた題名は、雨の庭と月の港です。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "雪の駅が増えると、型にそのキーがないと出ます。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ],
+          "type": [
+            4,
+            5
+          ],
+          "focus": [
+            2,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stock-type",
+      "role": "syntax",
+      "title": "キーと値の型を決める",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型{ [K: string]: number }には、値がnumber型であれば、aやbなど定義されていないフィールドに代入できます。"
+        }
+      ],
+      "code": [
+        "type Stock = {",
+        "  [title: string]: number;",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "角かっこの中に、キーの型を string と書きます。",
+          "speech": "角かっこの中に、キーの型をストリングと書きます。",
+          "part": {
+            "line": 1,
+            "text": "[title: string]"
+          }
+        },
+        {
+          "say": "角かっこの外に、値の型を number と書きます。",
+          "speech": "角かっこの外に、値の型をナンバーと書きます。",
+          "part": {
+            "line": 1,
+            "text": "number"
+          }
+        },
+        {
+          "say": "キーの名前を列挙しないこの書き方が、インデックスシグネチャです。",
+          "term": {
+            "text": "インデックスシグネチャ",
+            "note": "キーと値の型を指定"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-stock-type-quiz",
+      "role": "quiz",
+      "title": "題名ごとの在庫の型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型{ [K: string]: number }には、値がnumber型であれば、aやbなど定義されていないフィールドに代入できます。"
+        }
+      ],
+      "code": [
+        "// 題名は文字列、冊数は数値",
+        "type Stock = { title: number }; // A",
+        "type Stock = { [title: string]: number }; // B",
+        "type Stock = { [title: string]: string }; // C"
+      ],
+      "show": [
+        0
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "題名ごとの冊数を持てる在庫の型はどれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-stock-type-answer",
+      "role": "answer",
+      "title": "題名ごとの在庫の型の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "[K: string]: number;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型{ [K: string]: number }には、値がnumber型であれば、aやbなど定義されていないフィールドに代入できます。"
+        }
+      ],
+      "code": [
+        "// 題名は文字列、冊数は数値",
+        "type Stock = { title: number }; // A",
+        "type Stock = { [title: string]: number }; // B",
+        "type Stock = { [title: string]: string }; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはビーです。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "A は、title という名前のプロパティを一つ求めます。",
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、タイトルという名前のプロパティを一つ求めます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "B は、キーは文字列、値は数値です。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、キーは文字列、値は数値です。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "C は、値が文字列なので、数値の冊数は入りません。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "シーは、値が文字列なので、数値の冊数は入りません。",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more-titles",
+      "role": "apply",
+      "title": "同じ型で新しい題名を扱う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型{ [K: string]: number }には、値がnumber型であれば、aやbなど定義されていないフィールドに代入できます。"
+        }
+      ],
+      "code": [
+        "type Stock = { [title: string]: number };",
+        "const stock: Stock = {",
+        "  雨の庭: 7, 月の港: 0, 雪の駅: 9,",
+        "};",
+        "console.log(stock);",
+        "// => { 雨の庭: 7, 月の港: 0, 雪の駅: 9 }"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "型の title は、キーの意味を伝えるための名前です。",
+          "speech": "型のタイトルは、キーの意味を伝えるための名前です。",
+          "part": {
+            "line": 0,
+            "text": "title"
+          }
+        },
+        {
+          "say": "題名が増えても、型はそのままです。",
+          "part": {
+            "line": 2,
+            "text": "雪の駅: 9"
+          }
+        },
+        {
+          "say": "三つの題名と、それぞれの冊数が表示されます。",
+          "type": [
+            4,
+            5
+          ],
+          "focus": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}
