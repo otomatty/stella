@@ -1,0 +1,58 @@
+{
+  "id": "claude-developer-foundations/m6-claude-code-and-mcp/q03-fix-unpinned-model",
+  "title": "評価に使うモデルを固定する",
+  "kind": "debug",
+  "pattern": "eval-compare",
+  "skills": {
+    "uses": [
+      "claude-code-config"
+    ],
+    "assesses": [
+      "claude-code-config",
+      "claude-evals"
+    ]
+  },
+  "runner": "node-test",
+  "environment": "node-test-02",
+  "submit": {
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
+    "debuggingRecord": false
+  },
+  "support": {
+    "hintLevels": 2,
+    "solutionUnlock": "attempts-or-passed"
+  },
+  "sources": [
+    "SRC-claude-code-model-config-20261126",
+    "SRC-claude-docs-model-ids-20261031",
+    "SRC-claude-docs-evals-20261031"
+  ],
+  "estimatedMinutes": 35,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    ".oxlintrc.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    "tests/**"
+  ],
+  "toolchain": 2,
+  "checks": {
+    "lint": true,
+    "format": true
+  },
+  "problems": [
+    {
+      "id": "q03-01-resolve-run-config",
+      "title": "評価に使うモデルを固定する",
+      "after": "6-8-2",
+      "refs": [
+        "6-8-1"
+      ]
+    }
+  ]
+}

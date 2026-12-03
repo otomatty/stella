@@ -1,0 +1,61 @@
+{
+  "id": "claude-developer-foundations/m6-claude-code-and-mcp/q05-fix-capability-placement",
+  "title": "機能の提供先を選び直す",
+  "kind": "debug",
+  "pattern": "classify-and-route",
+  "skills": {
+    "uses": [
+      "claude-tool-use"
+    ],
+    "assesses": [
+      "claude-tool-design",
+      "claude-mcp"
+    ]
+  },
+  "runner": "node-test",
+  "environment": "node-test-02",
+  "submit": {
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
+    "debuggingRecord": false
+  },
+  "support": {
+    "hintLevels": 2,
+    "solutionUnlock": "attempts-or-passed"
+  },
+  "sources": [
+    "SRC-claude-docs-tool-use-20261031",
+    "SRC-claude-docs-define-tools-20261031",
+    "SRC-mcp-tools-spec-20260728",
+    "SRC-claude-agent-skills-20261118"
+  ],
+  "estimatedMinutes": 40,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    ".oxlintrc.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    "tests/**"
+  ],
+  "toolchain": 2,
+  "checks": {
+    "lint": true,
+    "format": true
+  },
+  "problems": [
+    {
+      "id": "q05-01-choose-delivery",
+      "title": "機能の提供先を選び直す",
+      "after": "6-7-3",
+      "refs": [
+        "4-1-4",
+        "6-7-1",
+        "6-7-2"
+      ]
+    }
+  ]
+}
