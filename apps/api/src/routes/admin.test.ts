@@ -1161,6 +1161,46 @@ describe("受講者の削除 (POST /api/admin/users/delete、実 SQLite)", () =>
     ]);
   });
 
+  it("受講者を消すと書き方のレビューの目印の行と AI レビューも消え、他の受講者のものは残る", async () => {
+    run(`INSERT INTO stages (id, tenant_id, slug, title, status, created_at, updated_at)
+      VALUES ('style-stage', 'ses', 'style-stage', 'ステージ', 'published', 1, 1)`);
+    run(`INSERT INTO sections (id, stage_id, title, "order", created_at)
+      VALUES ('style-section', 'style-stage', '単元', 0, 1)`);
+    run(`INSERT INTO tasks
+      (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+      VALUES ('task', 'style-section', '課題', 'html', 'p', '[]', 1, 0, 'hash', '{}', '{}')`);
+    const anchor = `INSERT INTO submissions
+      (id, tenant_id, submission_mode, stage_title, assignment_title, code, submitted_at)
+     VALUES (?, 'ses', 'style-review', 'ステージ', '問題', '', 1)`;
+    const attempt = `INSERT INTO task_problem_style_attempts
+      (id, user_id, task_id, problem_id, content_hash, submitted_at)
+     VALUES (?, ?, 'task', 'q01', 'hash', 1)`;
+    const review = `INSERT INTO ai_reviews (
+      id, submission_id, tenant_id, task_id, task_content_hash, task_kind,
+      outcome, prompt_version, threshold_version, created_at
+    ) VALUES (?, ?, 'ses', 'task', 'hash', 'html', 'confirmed', 'p', 't', 1)`;
+    run(anchor, "anchor-learner");
+    run(attempt, "anchor-learner", LEARNER);
+    run(review, "air-anchor-learner", "anchor-learner");
+    run(anchor, "anchor-other");
+    run(attempt, "anchor-other", OTHER);
+    run(review, "air-anchor-other", "anchor-other");
+
+    const res = await remove({ userId: LEARNER, confirmEmail: "learner@example.com" });
+    expect(res.status).toBe(200);
+    expect(await json(res)).toEqual({ ok: true, deleted: { submissions: 3 } });
+    expect(countRows("SELECT count(*) AS n FROM submissions WHERE id = ?", "anchor-learner")).toBe(
+      0,
+    );
+    expect(
+      countRows("SELECT count(*) AS n FROM ai_reviews WHERE id = ?", "air-anchor-learner"),
+    ).toBe(0);
+    expect(countRows("SELECT count(*) AS n FROM submissions WHERE id = ?", "anchor-other")).toBe(1);
+    expect(countRows("SELECT count(*) AS n FROM ai_reviews WHERE id = ?", "air-anchor-other")).toBe(
+      1,
+    );
+  });
+
   it("受講者を消すと提出・接続・認証が消え、監査の個人情報だけ外れる", async () => {
     const activityHour = `INSERT INTO study_activity_hours
       (id, tenant_id, user_id, date, hour, watched_sec, created_at, updated_at)

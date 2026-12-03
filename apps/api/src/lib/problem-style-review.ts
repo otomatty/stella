@@ -25,6 +25,7 @@ import {
   tasks,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
+import { learnerOnly } from "./learner-scope.js";
 import { callAiReview } from "./ai-review-completion.js";
 import {
   AI_REVIEW_TIMEOUTS,
@@ -539,11 +540,14 @@ export async function recentStyleReviews(db: Db) {
     .innerJoin(submissions, eq(submissions.id, taskProblemStyleAttempts.id))
     .innerJoin(aiReviews, eq(aiReviews.id, taskProblemStyleAttempts.reviewId))
     .where(
-      exists(
-        db
-          .select({ id: taskProblemResults.styleAttemptId })
-          .from(taskProblemResults)
-          .where(eq(taskProblemResults.styleAttemptId, taskProblemStyleAttempts.id)),
+      and(
+        learnerOnly(taskProblemStyleAttempts.userId),
+        exists(
+          db
+            .select({ id: taskProblemResults.styleAttemptId })
+            .from(taskProblemResults)
+            .where(eq(taskProblemResults.styleAttemptId, taskProblemStyleAttempts.id)),
+        ),
       ),
     )
     .orderBy(desc(taskProblemStyleAttempts.submittedAt))
