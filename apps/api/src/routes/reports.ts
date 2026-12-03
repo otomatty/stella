@@ -40,7 +40,7 @@ import { ApiError, errorResponse, getCaller, requireAdmin } from "../lib/authz.j
 import { inIds } from "../lib/sql-in.js";
 import type { Env } from "../env.js";
 
-import { learnerOnly, learnerOrUnknown } from "../lib/learner-scope.js";
+import { learnerOnly, learnerOrUnknown, notStyleReviewAnchor } from "../lib/learner-scope.js";
 import {
   isProblemTaskOverviewLesson,
   loadCompletedProblemSteps,
@@ -328,6 +328,7 @@ async function gradesReport(
 
   const subConds = [
     learnerOrUnknown(submissions.studentId),
+    notStyleReviewAnchor(),
     range.from ? gte(submissions.submittedAt, range.from) : undefined,
     range.to ? lte(submissions.submittedAt, range.to) : undefined,
   ];

@@ -35,7 +35,7 @@ import {
   isStaffRole,
   requireReturning,
 } from "../lib/authz.js";
-import { learnerOrUnknown } from "../lib/learner-scope.js";
+import { learnerOrUnknown, notStyleReviewAnchor } from "../lib/learner-scope.js";
 import { googleAvatarUrl } from "../lib/auth-users.js";
 import { clientIp } from "../lib/audit.js";
 import { noteSubmissionStumble } from "../lib/discovery-stumble.js";
@@ -253,12 +253,7 @@ submissionsRoute.get("/api/submissions", async (c) => {
       .leftJoin(latestAi, isLatestAi)
       .leftJoin(tasks, eq(tasks.id, submissions.taskId))
       .leftJoin(sections, eq(sections.id, tasks.sectionId))
-      .where(
-        and(
-          learnerOrUnknown(submissions.studentId),
-          sql`${submissions.submissionMode} is not 'style-review'`,
-        ),
-      )
+      .where(and(learnerOrUnknown(submissions.studentId), notStyleReviewAnchor()))
       .orderBy(desc(submissions.submittedAt));
 
     return c.json({
