@@ -131,7 +131,7 @@
         "const updated = [...titles, title];"
       ],
       "show": [0, 1, 2, 3, 4],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "新しい題名を先頭に置く行はどれでしょうか。",

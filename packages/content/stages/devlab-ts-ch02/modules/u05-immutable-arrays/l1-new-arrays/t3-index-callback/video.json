@@ -21,6 +21,10 @@
         {
           "ref": "SRC-mdn-js-array-filter",
           "quote": "配列内で処理中の現在の要素のインデックスです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
         }
       ],
       "code": [
@@ -51,7 +55,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-array-filter",
-          "quote": "配列内で処理中の現在の要素のインデックスです。"
+          "quote": "element 配列内で処理中の現在の要素です。 index 配列内で処理中の現在の要素のインデックスです。"
         },
         {
           "ref": "SRC-mdn-js-array-filter",
@@ -124,7 +128,7 @@
         "titles.filter((title, i) => i !== 1);"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "三冊目だけを外す行はどれでしょうか。",
@@ -140,11 +144,15 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-array-filter",
-          "quote": "配列内で処理中の現在の要素のインデックスです。"
+          "quote": "element 配列内で処理中の現在の要素です。 index 配列内で処理中の現在の要素のインデックスです。"
         },
         {
           "ref": "SRC-mdn-js-array-filter",
           "quote": "この関数は、配列の要素を保持する場合は真値、保持しない場合は偽値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
         }
       ],
       "code": [
@@ -214,12 +222,16 @@
       "title": "位置ゼロだけ予約の印を付ける",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "Array.prototype.map passes 3 arguments: the element, the index, and the array."
         },
         {
-          "ref": "SRC-mdn-js-array-from",
-          "quote": "mapFn は配列全体を持たずに 2 つの引数 (element, index) を受け取るだけです。"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
         }
       ],
       "code": [
@@ -297,7 +309,7 @@
         "(title: string, i: number) => `${title}（予約）`;"
       ],
       "show": [0, 1, 2, 3, 4],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "二冊目の題名だけに予約の印を付ける関数はどれでしょうか。",
@@ -312,12 +324,16 @@
       "title": "二冊目だけに印を付ける答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "Array.prototype.map passes 3 arguments: the element, the index, and the array."
         },
         {
-          "ref": "SRC-mdn-js-array-from",
-          "quote": "mapFn は配列全体を持たずに 2 つの引数 (element, index) を受け取るだけです。"
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
         }
       ],
       "code": [

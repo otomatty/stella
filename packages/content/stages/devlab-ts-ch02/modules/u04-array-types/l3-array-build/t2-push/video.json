@@ -85,7 +85,7 @@
           "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "empty-days-type-answer",
@@ -254,7 +254,7 @@
           "quote": "constは変数への再代入が禁止されています。"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "append-week-days-answer",

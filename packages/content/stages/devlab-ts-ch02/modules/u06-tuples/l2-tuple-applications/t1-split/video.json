@@ -131,7 +131,7 @@
         "label.split(\"\"); // C"
       ],
       "show": [0],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "棚と段を二つの文字列に分ける行はどれでしょうか。",
@@ -283,7 +283,7 @@
         "const expected = [\"北棚\"]; // C"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "このとき parts と同じ結果になる値はどれでしょうか。",

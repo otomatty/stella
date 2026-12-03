@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-arrow-functions]
+sourceRefs: [SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-arrow-functions, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-array-tuple-quick-reference-20261203, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array]
 id: 6-2-3
 title: アロー関数の戻り値に型を書く
 takeaway: "アロー関数は、引数のかっこの後ろに戻り値の型を書けます。"

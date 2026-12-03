@@ -91,7 +91,7 @@
         "const date = loan.returnedOn;"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "最初の貸出記録に、返した日を書き込む行はどれでしょうか。",
@@ -259,7 +259,7 @@
         "  return { title: loan.title, returnedOn: returnedOn };"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "元の記録を残し、返した日を入れた記録を返す書き方はどれでしょうか。",

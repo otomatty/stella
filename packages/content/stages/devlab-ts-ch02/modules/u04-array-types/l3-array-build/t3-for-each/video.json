@@ -142,7 +142,7 @@
           "quote": "arr.forEach((value, i) => { console.log(value, i); // a 0 // b 1 // c 2 の順で出力される });"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "show-day-and-count-answer",

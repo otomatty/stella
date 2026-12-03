@@ -150,6 +150,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
           "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
         }
       ],
       "code": [

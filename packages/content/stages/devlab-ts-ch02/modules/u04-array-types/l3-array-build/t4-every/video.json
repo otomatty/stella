@@ -124,7 +124,7 @@
           "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "check-all-loans-answer",

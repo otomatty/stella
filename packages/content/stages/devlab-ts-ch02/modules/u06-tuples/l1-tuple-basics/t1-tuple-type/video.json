@@ -91,7 +91,7 @@
         "type LoanRecord = [number, string]; // C"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "この関数の戻り値に合う型はどれでしょうか。",
@@ -112,6 +112,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-tuple",
           "quote": "実行する関数のPromise<T>のジェネリクスの部分とタプルの型の順番は一致します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
         }
       ],
       "code": [
@@ -190,8 +194,8 @@
           "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "実行する関数のPromise<T>のジェネリクスの部分とタプルの型の順番は一致します。"
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "Type 'number' is not assignable to type 'string'.\nType 'string' is not assignable to type 'number'."
         }
       ],
       "code": [
@@ -245,8 +249,12 @@
           "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "タプル型を使うと、配列の要素数と要素の型が固定される。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "Argument of type '[]' is not assignable to parameter of type '[number]'. Source has 0 element(s) but target requires 1."
         }
       ],
       "code": [
@@ -308,7 +316,7 @@
         "return [\"風の地図\", 17]; // C"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "エラーにならない戻り値はどれでしょうか。",
@@ -323,16 +331,16 @@
       "title": "型と個数が合う戻り値の答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "タプル型を使うと、配列の要素数と要素の型が固定される。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "Argument of type '[]' is not assignable to parameter of type '[number]'. Source has 0 element(s) but target requires 1."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "実行する関数のPromise<T>のジェネリクスの部分とタプルの型の順番は一致します。"
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "Type 'number' is not assignable to type 'string'.\nType 'string' is not assignable to type 'number'."
         }
       ],
       "code": [

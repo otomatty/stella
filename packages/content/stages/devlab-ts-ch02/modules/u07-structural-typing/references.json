@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u07-structural-typing@9",
-  "contentHash": "a6e1341b64fc04a30a63bff6cdc3b420bce216da7ba19e3beb5909133817f8bc",
+  "contentHash": "88760abe040d47b0354f230c1e9fefd2df7d8de3afd540ef231b9a29f322e970",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -18,7 +18,8 @@
         "SRC-typescriptbook-values-types-variables-structural-subtyping",
         "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "「オブジェクトの配列の型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",

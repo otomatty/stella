@@ -98,7 +98,7 @@
         "function buildBook(book: { title: string; pages: number }) {"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "二つの値を受け取り、戻り値に本の型を書いた行はどれでしょうか。",
@@ -318,7 +318,7 @@
         "  return { title: title, pages: pages };"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "受け取った題名とページ数を入れて返す行はどれでしょうか。",

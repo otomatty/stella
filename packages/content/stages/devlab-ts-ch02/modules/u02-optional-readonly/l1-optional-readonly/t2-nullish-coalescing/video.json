@@ -161,7 +161,7 @@
         "  return loan.returnedOn;"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "日付があれば日付を返し、無ければ貸出中を返す行はどれでしょうか。",

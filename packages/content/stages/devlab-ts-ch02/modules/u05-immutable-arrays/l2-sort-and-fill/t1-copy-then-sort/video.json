@@ -43,12 +43,8 @@
       "title": "並べ替えが元の一覧にも現れる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "破壊的なメソッドは、配列の内容や配列の要素の順番を変更する操作をともなうメソッドです。"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted. The default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code unit values."
         }
       ],
       "code": [
@@ -115,7 +111,7 @@
         "[\"森の手紙\", \"海の図鑑\", \"星の地図\"];"
       ],
       "show": [0, 1, 2, 3, 4, 5],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "元の一覧を表示した結果はどれでしょうか。",
@@ -130,12 +126,8 @@
       "title": "元の並びを読む答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "破壊的なメソッドは、配列の内容や配列の要素の順番を変更する操作をともなうメソッドです。"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted. The default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code unit values."
         }
       ],
       "code": [
@@ -208,15 +200,15 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
           "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
         }
       ],
       "code": [
@@ -304,7 +296,7 @@
         "const sorted = [...titles];"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "返却順を残して題名で並べ替える行はどれでしょうか。",
@@ -320,15 +312,15 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
           "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
         }
       ],
       "code": [

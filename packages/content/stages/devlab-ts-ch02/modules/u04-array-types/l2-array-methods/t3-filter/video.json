@@ -120,7 +120,7 @@
           "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "keep-busy-days-answer",

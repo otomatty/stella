@@ -74,7 +74,7 @@
           "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "title-array-type-answer",
@@ -284,7 +284,7 @@
           "quote": "Property 'push' does not exist on type 'readonly number[]'."
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "keep-input-readonly-answer",

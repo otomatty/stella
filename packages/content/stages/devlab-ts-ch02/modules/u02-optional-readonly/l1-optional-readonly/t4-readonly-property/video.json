@@ -92,7 +92,7 @@
         "type Loan = { title: string; returnedOn?: string };"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "題名だけを読み取り専用にする型はどれでしょうか。",
@@ -306,7 +306,7 @@
         "loan.returnedOn = \"12月5日\";"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "型のエラーを出さずに代入できる行はどれでしょうか。",

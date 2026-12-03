@@ -152,7 +152,7 @@
         "  return { title, pages: \"pages\" };"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "両方の引数を使い、名前を一回ずつ書いた行はどれでしょうか。",
@@ -324,7 +324,7 @@
         "  return { title: name, pages };"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "題名の引数が name のとき、本を返す行はどれでしょうか。",

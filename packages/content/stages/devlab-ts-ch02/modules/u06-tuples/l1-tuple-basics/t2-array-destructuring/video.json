@@ -25,6 +25,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-tuple",
           "quote": "const [num, str, bool]: [number, string, boolean] = tuple();"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
         }
       ],
       "code": [
@@ -140,7 +144,7 @@
         "const [title, count] = pair; // C"
       ],
       "show": [0],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "題名を title に、貸出回数を count に入れる行はどれでしょうか。",

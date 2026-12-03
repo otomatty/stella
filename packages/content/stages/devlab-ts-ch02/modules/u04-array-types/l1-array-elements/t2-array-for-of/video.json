@@ -132,7 +132,7 @@
           "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "read-an-element-answer",
@@ -325,7 +325,7 @@
           "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "add-each-count-answer",

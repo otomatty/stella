@@ -50,8 +50,8 @@
       "title": "元の配列で呼んだ結果を調べる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "このメソッドは配列の順番も逆にしてしまうので注意が必要です。"
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。最初の要素が最後の要素に、最後の要素が最初の要素になります。"
         }
       ],
       "code": [
@@ -93,8 +93,8 @@
       "title": "逆順になった一覧を選ぶ",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "このメソッドは配列の順番も逆にしてしまうので注意が必要です。"
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。最初の要素が最後の要素に、最後の要素が最初の要素になります。"
         }
       ],
       "code": [
@@ -112,7 +112,7 @@
         "[\"森の手紙\", \"海の図鑑\", \"星の地図\"];"
       ],
       "show": [0, 1, 2, 3, 4, 5],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "呼び出したあとの一覧はどれでしょうか。",
@@ -127,8 +127,8 @@
       "title": "逆順になった一覧を選ぶの答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "このメソッドは配列の順番も逆にしてしまうので注意が必要です。"
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。最初の要素が最後の要素に、最後の要素が最初の要素になります。"
         }
       ],
       "code": [
@@ -269,7 +269,7 @@
         "const recentFirst = [...titles.reverse()];"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "元の一覧を残して逆順を作る行はどれでしょうか。",

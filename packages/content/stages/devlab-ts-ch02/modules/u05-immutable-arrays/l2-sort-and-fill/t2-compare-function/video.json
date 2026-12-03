@@ -46,12 +46,12 @@
       "title": "引数なしで並べた結果を調べる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
         }
       ],
       "code": [
@@ -109,7 +109,7 @@
         "[10, 9, 100];"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "引数を渡さずに並べ替えた結果はどれでしょうか。",
@@ -124,12 +124,12 @@
       "title": "引数なしで出る順を読むの答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
         }
       ],
       "code": [
@@ -198,12 +198,16 @@
       "title": "引き算の結果で並ぶ順を決める",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A function that determines the order of the elements. The function is called with the following arguments: a The first element for comparison. Will never be undefined. b The second element for comparison. Will never be undefined."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "compareFn(a, b) return value\tsort order\n> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
         }
       ],
       "code": [
@@ -321,7 +325,7 @@
         "[...counts].sort((a, b) => b - a);"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "貸出冊数が多い順に並ぶ行はどれでしょうか。",
@@ -336,12 +340,16 @@
       "title": "貸出冊数の多い月を先に出すの答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "compareFn(a, b) return value\tsort order\n> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
         }
       ],
       "code": [

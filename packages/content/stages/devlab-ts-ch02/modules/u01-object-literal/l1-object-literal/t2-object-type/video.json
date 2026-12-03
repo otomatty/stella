@@ -157,7 +157,7 @@
         "function formatBook(book: { title: number; pages: string }): string {"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "この本を受け取る関数の書き出しはどれでしょうか。",
@@ -445,7 +445,7 @@
         "formatBook({ title: \"海の図鑑\", pages: pages });"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "プロパティが足りず、型のエラーになる呼び出しはどれでしょうか。",

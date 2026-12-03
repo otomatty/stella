@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-filter, SRC-mdn-js-array-from]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-filter, SRC-mdn-js-array-from, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-array-map-20261203]
 id: 5-1-3
 title: 位置を使って除く・置き換える
 takeaway: "filter や map に渡す関数は、2 つ目の引数で要素の位置を受け取れます。"

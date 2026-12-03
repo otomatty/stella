@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u05-immutable-arrays@7",
-  "contentHash": "fbbce803fe2a781e065a69e57e657ecd016b9d308dca8d3d0c512e60a44c3b97",
+  "contentHash": "36b2efc628802cf63df3f7071fbdca3fbd06e52dd57a816125cc6971b2c6c09b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -17,7 +17,11 @@
     },
     {
       "contentId": "l1-new-arrays/t2-array-slice/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-slice-20261203"
+      ],
       "usedFor": "「配列の一部を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -28,7 +32,9 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-array-operations",
         "SRC-mdn-js-array-filter",
-        "SRC-mdn-js-array-from"
+        "SRC-mdn-js-array-from",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-map-20261203"
       ],
       "usedFor": "「位置を使って除く・置き換える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -50,7 +56,9 @@
       "contentId": "l2-sort-and-fill/t1-copy-then-sort/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-array-operations",
-        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
       ],
       "usedFor": "「コピーしてから並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -59,7 +67,11 @@
     },
     {
       "contentId": "l2-sort-and-fill/t2-compare-function/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+      ],
       "usedFor": "「数の大小で並べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -67,7 +79,10 @@
     },
     {
       "contentId": "l2-sort-and-fill/t3-reverse/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-array-reverse"
+      ],
       "usedFor": "「逆順にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -78,7 +93,9 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
       ],
       "usedFor": "「コピーの要素を入れ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -101,7 +118,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-values-types-variables-array-array-operations",
-        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
       ],
       "usedFor": "「オブジェクトの配列を並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",

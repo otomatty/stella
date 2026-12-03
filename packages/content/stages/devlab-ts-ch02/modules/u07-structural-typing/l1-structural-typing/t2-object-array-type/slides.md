@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-structural-subtyping, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-structural-subtyping, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 7-1-2
 title: オブジェクトの配列の型
 takeaway: "オブジェクトの型の後ろに [] を付けると、その形のオブジェクトの配列の型になります。"

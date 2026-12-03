@@ -92,7 +92,7 @@
         "const expected = undefined; // C"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "二つ目の変数 level に入る値はどれでしょうか。",
@@ -195,8 +195,8 @@
           "quote": "このオプション有効状態で、配列T[]から分割代入するとT型もしくはundefined型を示すT | undefined型になります。"
         },
         {
-          "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "Type 'string | undefined' is not assignable to type 'string'."
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-tuple",
@@ -327,7 +327,7 @@
         "const [shelf = \"未記入\", level] = parts; // C"
       ],
       "show": [0],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "段がないときに level に未記入が入る行はどれでしょうか。",

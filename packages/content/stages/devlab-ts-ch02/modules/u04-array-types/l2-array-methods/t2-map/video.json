@@ -139,7 +139,7 @@
           "quote": "[1, 2, 3].map((num) => num + 1); // 型注釈が省略可"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "points-expression-answer",

@@ -136,7 +136,7 @@
         "function formatBook(title: string, pages: number): string {"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "本を一つ渡して、引数の位置で二つの値を取り出す行はどれでしょうか。",
@@ -315,7 +315,7 @@
         "console.log(formatBook(book));"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "この関数に本を渡して、案内文を表示できる行はどれでしょうか。",

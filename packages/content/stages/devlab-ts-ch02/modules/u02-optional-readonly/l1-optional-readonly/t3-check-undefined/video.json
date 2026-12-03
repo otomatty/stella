@@ -94,7 +94,7 @@
         "if (loan !== undefined) {"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "返した日があるときに成り立つ条件はどれでしょうか。",
@@ -271,7 +271,7 @@
         "  const date: string = loan.returnedOn;"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "この条件の中で、日付の型に合う行はどれでしょうか。",

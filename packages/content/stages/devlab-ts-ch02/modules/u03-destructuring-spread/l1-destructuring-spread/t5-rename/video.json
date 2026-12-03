@@ -155,7 +155,7 @@
         "const { label: title } = book;"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "本の題名を変数 label に取り出す行はどれでしょうか。",
@@ -347,7 +347,7 @@
         "console.log(label);"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "分割代入で作った変数から、札の文字を表示する行はどれでしょうか。",

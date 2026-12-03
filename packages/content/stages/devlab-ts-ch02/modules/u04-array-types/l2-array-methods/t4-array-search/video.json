@@ -121,7 +121,7 @@
           "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "exact-title-answer",
@@ -267,7 +267,7 @@
           "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "title-position-answer",

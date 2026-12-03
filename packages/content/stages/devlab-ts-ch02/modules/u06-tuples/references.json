@@ -1,12 +1,17 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch02/u06-tuples@7",
-  "contentHash": "b8ca366be978f668c7c067a61b4d74d7ef51cb34879a7942562cca8b6af39cb9",
+  "contentHash": "763a9e7997116d7ef612ae8dde3477e1e9907bc695b1b3621f66b3768af29c5e",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-tuple-basics/t1-tuple-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-tuple"],
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters"
+      ],
       "usedFor": "「並び順と型が決まった配列」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -16,7 +21,8 @@
       "contentId": "l1-tuple-basics/t2-array-destructuring/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-values-types-variables-tuple"
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
       ],
       "usedFor": "「配列を変数に分けて取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -66,7 +72,8 @@
         "SRC-mdn-js-string-split-20261203",
         "SRC-typescriptbook-functions-function-declaration",
         "SRC-typescriptbook-values-types-variables-tuple",
-        "SRC-mdn-js-destructuring-20261203"
+        "SRC-mdn-js-destructuring-20261203",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
       ],
       "usedFor": "「取り出せないときの値を決める」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
@@ -79,7 +86,11 @@
         "SRC-typescriptbook-values-types-variables-tuple",
         "SRC-typescriptbook-values-types-variables-array-array-operations",
         "SRC-typescriptbook-functions-function-declaration",
-        "SRC-typescriptbook-functions-arrow-functions"
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array"
       ],
       "usedFor": "「アロー関数の戻り値に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",

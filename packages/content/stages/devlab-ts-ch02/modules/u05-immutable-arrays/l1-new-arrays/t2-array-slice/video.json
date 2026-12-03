@@ -21,6 +21,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
           "quote": "slice\t配列の一部を切り出して返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
         }
       ],
       "code": [
@@ -50,12 +54,16 @@
       "title": "開始から終わりの手前まで",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "slice\t配列の一部を切り出して返す"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to start extraction, converted to an integer."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
         }
       ],
       "code": [
@@ -129,7 +137,7 @@
         "titles.slice(1);"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "星の地図と森の手紙だけを取り出す行はどれでしょうか。",
@@ -144,12 +152,16 @@
       "title": "真ん中の二冊を取り出すの答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "slice\t配列の一部を切り出して返す"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to start extraction, converted to an integer."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
         }
       ],
       "code": [
@@ -220,11 +232,15 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "slice\t配列の一部を切り出して返す"
+          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
         }
       ],
       "code": [
@@ -263,12 +279,12 @@
       "title": "後ろから数えた位置で切る",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "slice\t配列の一部を切り出して返す"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
         }
       ],
       "code": [
@@ -284,7 +300,7 @@
         "titles.slice(0, -2);"
       ],
       "show": [0, 1, 2, 3],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "後ろの二冊を除いた一覧を作る行はどれでしょうか。",
@@ -299,12 +315,16 @@
       "title": "後ろから数えた位置で切るの答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "slice\t配列の一部を切り出して返す"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "In this example, slice(-2) extracts the last two elements of the array."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
         }
       ],
       "code": [

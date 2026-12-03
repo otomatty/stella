@@ -179,7 +179,7 @@
         "const book = { title: title; pages: pages };"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "題名とページ数をセットにできるコードはどれでしょうか。",
@@ -365,7 +365,7 @@
         "console.log(book.title);"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "本のオブジェクトから題名を取り出す行はどれでしょうか。",

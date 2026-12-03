@@ -112,7 +112,7 @@
         "function printLoans(title: string, count: number) {} // C"
       ],
       "show": [],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "引数の位置で一つの組を分けて取り出す書き方はどれでしょうか。",
@@ -212,8 +212,8 @@
           "quote": "一方、TypeScriptでは分割代入引数に対応するオブジェクトプロパティや配列要素が無いと、コンパイルエラーになります。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "Argument of type '[]' is not assignable to parameter of type '[number]'. Source has 0 element(s) but target requires 1."
         }
       ],
       "code": [
@@ -277,7 +277,7 @@
         "printLoans([\"風の地図\"]); // C"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "題名と貸出回数を渡せる呼び出しはどれでしょうか。",

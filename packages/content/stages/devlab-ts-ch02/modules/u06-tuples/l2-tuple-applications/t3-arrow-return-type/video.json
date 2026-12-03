@@ -57,16 +57,16 @@
       "title": "通常の配列の集まりになる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array1 = [1, 2, 3]; const array1: number[] const array2 = [1, 2, 3] as const; const array2: readonly [1, 2, 3]"
         },
         {
-          "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "type List = (string | number)[];"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "タプル型を使うと、配列の要素数と要素の型が固定される。"
         }
       ],
       "code": [
@@ -139,7 +139,7 @@
         "type Row = string[]; // C"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "この関数が作る配列で、内側の一組の型はどれでしょうか。",
@@ -154,16 +154,16 @@
       "title": "型を書いていないときの一組の答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array1 = [1, 2, 3]; const array1: number[] const array2 = [1, 2, 3] as const; const array2: readonly [1, 2, 3]"
         },
         {
-          "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "戻り値の型注釈を省略した場合、コンパイラーがコードから型推論します。"
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "type List = (string | number)[];"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-tuple",
-          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
         }
       ],
       "code": [
@@ -318,7 +318,7 @@
         "titles.map((title): [string, number] => [title, title.length]); // C"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "アロー関数の戻り値をタプルにする行はどれでしょうか。",
@@ -341,8 +341,8 @@
           "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
         }
       ],
       "code": [

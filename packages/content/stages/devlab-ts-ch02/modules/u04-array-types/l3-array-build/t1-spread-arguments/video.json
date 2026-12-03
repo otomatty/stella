@@ -173,7 +173,7 @@
           "quote": "Argument of type 'number[]' is not assignable to parameter of type 'number'."
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "spread-daily-counts-answer",

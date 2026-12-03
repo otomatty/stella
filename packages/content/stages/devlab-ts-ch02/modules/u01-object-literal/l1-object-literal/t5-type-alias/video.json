@@ -160,7 +160,7 @@
         "type Book = string;"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "この本の型に Book と名前を付けた行はどれでしょうか。",
@@ -352,7 +352,7 @@
         "function formatBook(book: string): Book {"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "引数の型に、作った型の名前を使う行はどれでしょうか。",

@@ -64,16 +64,16 @@
       "title": "比較関数でページ数を引く",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "Arrays of objects can be sorted by comparing the value of one of their properties."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value. The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-          "quote": "let box: { width: number; height: number };"
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
         }
       ],
       "code": [
@@ -167,7 +167,7 @@
         "[...books].sort((a, b) => a - b);"
       ],
       "show": [0, 1, 2, 3, 4, 5, 6],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "ページ数の多い本から並ぶ行はどれでしょうか。",
@@ -182,16 +182,16 @@
       "title": "多いページ数を先にする答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "sort\t配列の要素をソートする"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "compareFn(a, b) return value\tsort order\n> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-          "quote": "let box: { width: number; height: number };"
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value. The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
         }
       ],
       "code": [

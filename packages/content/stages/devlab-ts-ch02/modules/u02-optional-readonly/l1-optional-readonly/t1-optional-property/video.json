@@ -105,7 +105,7 @@
         "type Loan = { title: string; returnedOn: string | undefined };"
       ],
       "show": [0, 1],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "題名だけで貸出記録を作れる型はどれでしょうか。",
@@ -348,7 +348,7 @@
         "const date: string | undefined = loan.returnedOn;"
       ],
       "show": [0, 1, 2],
-      "think": 8,
+      "think": 5,
       "beats": [
         {
           "say": "どの貸出記録から読んでも、日付の型に合う行はどれでしょうか。",

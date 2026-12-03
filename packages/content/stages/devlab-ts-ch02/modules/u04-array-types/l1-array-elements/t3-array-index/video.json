@@ -93,7 +93,7 @@
           "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "read-past-end-answer",
@@ -296,7 +296,7 @@
           "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
         }
       ],
-      "think": 8
+      "think": 5
     },
     {
       "id": "choose-headline-answer",
