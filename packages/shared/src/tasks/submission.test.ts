@@ -205,17 +205,29 @@ describe("提出の機械照合", () => {
   });
 });
 
-describe("C# の課題の提出", () => {
-  it("deps・build・test が通れば照合に通り、build が無いと不足になる", async () => {
+describe("Next.js の課題の提出", () => {
+  it("deps・browsers・build・e2e が通れば照合に通り、build が無いと不足になる", async () => {
     const { input, bundle } = await submissionFixture({
-      runner: "dotnet-test",
+      runner: "next-app",
       checks: { lint: false, format: false },
     });
-    input.localResult.steps = [step("deps"), step("build"), step("test"), step("files")];
+    input.localResult.steps = [
+      step("deps"),
+      step("browsers"),
+      step("build"),
+      step("e2e"),
+      step("files"),
+    ];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
-    input.localResult.steps = [step("deps", "skipped"), step("build"), step("test"), step("files")];
+    input.localResult.steps = [
+      step("deps", "skipped"),
+      step("browsers"),
+      step("build"),
+      step("e2e"),
+      step("files"),
+    ];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
-    input.localResult.steps = [step("deps"), step("test"), step("files")];
+    input.localResult.steps = [step("deps"), step("browsers"), step("e2e"), step("files")];
     expect((await verifyTaskSubmission(input, bundle)).check.reasons).toContain(
       "必要な確認の結果が不足しています",
     );

@@ -18,8 +18,7 @@
     "onUri",
     "onView:stella.lessons",
     "onStartupFinished",
-    "onLanguage:typescript",
-    "onLanguage:csharp"
+    "onLanguage:typescript"
   ],
   "capabilities": {
     "untrustedWorkspaces": {

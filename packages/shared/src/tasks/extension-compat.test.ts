@@ -37,20 +37,23 @@ describe("requiredExtensionVersion", () => {
     expect(extensionSatisfies("0.14.0", "0.14.0")).toBe(true);
   });
 
-  it.each(["ts-test", "dotnet-test"] as const)("%s は 0.6.0 以上が要る", (runner) => {
-    expect(requiredExtensionVersion(manifest({ runner }))).toBe("0.6.0");
+  it.each([
+    ["ts-test", "0.6.0"],
+    ["git-record", "0.7.0"],
+  ] as const)("%s は %s 以上が要る", (runner, version) => {
+    expect(requiredExtensionVersion(manifest({ runner }))).toBe(version);
   });
 
-  it.each(["ts-test", "dotnet-test"] as const)(
-    "%s の問題つき課題は runner より高い 0.8.0 以上が要る",
-    (runner) => {
-      expect(
-        requiredExtensionVersion(
-          manifest({ runner, problems: [{ id: "q01", title: "型を付ける" }] }),
-        ),
-      ).toBe("0.8.0");
-    },
-  );
+  it.each([
+    ["ts-test", "0.8.0"],
+    ["node-test", "0.17.0"],
+  ] as const)("%s の問題つき課題は %s 以上が要る", (runner, version) => {
+    expect(
+      requiredExtensionVersion(
+        manifest({ runner, problems: [{ id: "q01", title: "型を付ける" }] }),
+      ),
+    ).toBe(version);
+  });
 
   it("git-record は 0.7.0 以上が要る", () => {
     expect(requiredExtensionVersion(manifest({ runner: "git-record" }))).toBe("0.7.0");
@@ -58,7 +61,7 @@ describe("requiredExtensionVersion", () => {
 
   it("ほかの runner には最低版の要件がない", () => {
     for (const runner of RUNNER_IDS) {
-      if (runner === "ts-test" || runner === "dotnet-test" || runner === "git-record") continue;
+      if (runner === "ts-test" || runner === "git-record") continue;
       expect(requiredExtensionVersion(manifest({ runner })), runner).toBeNull();
     }
   });

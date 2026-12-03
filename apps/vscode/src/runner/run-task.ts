@@ -58,7 +58,7 @@ import {
   type StepDefinition,
   TIMEOUTS,
 } from "./steps.js";
-import { findExecutable, type NpmInvocation, resolveDotnet, resolveNpm } from "./toolchain.js";
+import { findExecutable, type NpmInvocation, resolveNpm } from "./toolchain.js";
 
 export type LoadedTask =
   | { ok: true; root: string; manifest: TaskManifest; manifestSha256: string }
@@ -145,7 +145,7 @@ export interface RunTaskOptions {
   platform?: NodeJS.Platform;
   env?: NodeJS.ProcessEnv;
   /** 道具の場所を差し替える (テスト用)。 */
-  toolchain?: { node: string | null; npm: NpmInvocation | null; dotnet?: string | null };
+  toolchain?: { node: string | null; npm: NpmInvocation | null };
   sharedTools?: SharedToolsPaths;
   now?: () => Date;
   /** CI と公開の課題で、受講者が入力した実行・公開先の URL (07 §5.5)。 */
@@ -394,17 +394,11 @@ async function createStepContext(
   const env = childEnv(options.env ?? process.env);
   const runner = RUNNERS[manifest.runner];
 
-  const toolchain = options.toolchain
-    ? {
-        node: options.toolchain.node,
-        npm: options.toolchain.npm,
-        dotnet: options.toolchain.dotnet ?? null,
-      }
-    : runner.plan === "dotnet"
-      ? { node: null, npm: null, dotnet: await resolveDotnet(env, platform) }
-      : runner.requiresNode || runner.plan === "diagnose"
-        ? { ...(await resolveToolchain(env, platform)), dotnet: null }
-        : { node: null, npm: null, dotnet: null };
+  const toolchain =
+    options.toolchain ??
+    (runner.requiresNode || runner.plan === "diagnose"
+      ? await resolveToolchain(env, platform)
+      : { node: null, npm: null });
 
   const exec = (
     spec: Omit<ProcessSpec, "env"> & { env?: NodeJS.ProcessEnv },
@@ -432,7 +426,6 @@ async function createStepContext(
     env,
     node: toolchain.node,
     npm: toolchain.npm,
-    dotnet: toolchain.dotnet,
     ...(sharedTools
       ? {
           prepareBun: () =>
@@ -633,7 +626,6 @@ support.json
 deps.json
 browsers.json
 tmp/
-dotnet/
 problem-runs/
 `;
 

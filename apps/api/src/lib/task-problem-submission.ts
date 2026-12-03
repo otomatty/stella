@@ -91,7 +91,13 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
   const assesses = Array.isArray(record.skills?.assesses)
     ? record.skills.assesses.filter((id): id is string => typeof id === "string")
     : [];
-  if (!Array.isArray(record.problems) || record.problems.length === 0)
+  const runner = isRunnerId(record.runner) ? record.runner : undefined;
+  // runner を持たない旧版の定義もある。明示された未知の runner では問題を数えない。
+  if (
+    (record.runner !== undefined && !runner) ||
+    !Array.isArray(record.problems) ||
+    record.problems.length === 0
+  )
     return { problems: null, assesses };
   const problems: TaskProblem[] = [];
   const seen = new Set<string>();
@@ -108,7 +114,7 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
   return {
     problems: problems.length > 0 ? problems : null,
     assesses,
-    ...(isRunnerId(record.runner) ? { runner: record.runner } : {}),
+    ...(runner ? { runner } : {}),
   };
 }
 

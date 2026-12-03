@@ -55,11 +55,11 @@ const manifest: TaskManifest = {
   checks: { lint: false, format: false },
 };
 
-const dotnet: TaskManifest = {
+const dom: TaskManifest = {
   ...manifest,
-  runner: "dotnet-test",
+  runner: "dom-test",
   problems: [{ id: "q01-add", title: "足す" }],
-  submit: { files: ["src/**/*.cs"] },
+  submit: { files: ["src/**/*.js"] },
   protected: ["tests/**"],
 };
 
@@ -199,8 +199,8 @@ describe("ファイルから問題を決める", () => {
     ]) {
       expect(problemForPath(manifest, rel), rel).toBeUndefined();
     }
-    expect(problemForPath(dotnet, "src/q01-add.cs")?.id).toBe("q01-add");
-    expect(problemForPath(dotnet, "src/q01-add.ts")).toBeUndefined();
+    expect(problemForPath(dom, "src/q01-add.js")?.id).toBe("q01-add");
+    expect(problemForPath(dom, "src/q01-add.ts")).toBeUndefined();
   });
 
   it("開いている問題のファイルを優先し、違えば次の未提出、全部済みなら 1 問目", () => {

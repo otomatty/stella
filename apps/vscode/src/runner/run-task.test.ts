@@ -1026,12 +1026,12 @@ describe("findTaskRoot / loadTask / saveRunResult", () => {
   });
 });
 
-describe("runTask (C# の手順)", () => {
-  it(".NET SDK が無いと準備で止まり、あとの手順を省く", async () => {
-    const root = await makeTask({ "src/Answers.cs": "class A {}" });
+describe("runTask (TypeScript の手順)", () => {
+  it("Node.js が無いと準備で止まり、あとの手順を省く", async () => {
+    const root = await makeTask({ "src/greet.ts": 'export const greet = () => "hi";' });
     const task = manifest({
-      runner: "dotnet-test",
-      submit: { files: ["src/Answers.cs"] },
+      runner: "ts-test",
+      submit: { files: ["src/greet.ts"] },
       protected: ["tests/**"],
       checks: { lint: false, format: false },
     });
@@ -1039,16 +1039,16 @@ describe("runTask (C# の手順)", () => {
       root,
       manifest: task,
       manifestSha256: "a".repeat(64),
-      toolchain: { node: null, npm: null, dotnet: null },
+      toolchain: { node: null, npm: null },
     });
     const steps = result.steps.filter((step) => step.id !== "files");
     expect(steps.map((step) => [step.id, step.status])).toEqual([
       ["deps", "error"],
-      ["build", "skipped"],
+      ["typecheck", "skipped"],
       ["test", "skipped"],
     ]);
     expect(steps[0]?.summary).toBe(
-      ".NET SDK が見つかりません。教材の手順で .NET SDK を入れてから、VS Code を再起動してください",
+      "Node.js が見つかりません。教材の手順で Node.js を入れてから、VS Code を再起動してください",
     );
     expect(steps[1]?.summary).toBe("前の手順が環境の問題で止まったため省略しました");
     expect(steps[2]?.summary).toBe("前の手順が環境の問題で止まったため省略しました");
@@ -1059,14 +1059,14 @@ describe("runTask (C# の手順)", () => {
 function stepDefinition(needs?: StepDefinition["needs"]): StepDefinition {
   return {
     id: "test",
-    label: "テスト (xUnit)",
+    label: "テスト (Vitest)",
     ...(needs ? { needs } : {}),
     run: async () => ({ status: "passed", summary: "ok" }),
   };
 }
 
 function doneStep(status: RunStepResult["status"]): RunStepResult {
-  return { id: "build", label: "ビルド (C#)", status, summary: status, durationMs: 0 };
+  return { id: "build", label: "ビルド (Next.js)", status, summary: status, durationMs: 0 };
 }
 
 describe("unmetNeed", () => {
@@ -1154,15 +1154,15 @@ describe("importedEditableFiles", () => {
     ).toEqual([expected]);
   });
 
-  it("import が無いファイルと C# の using は何も返さない", async () => {
+  it("import が無いファイルと相対パスでない import は何も返さない", async () => {
     const root = await makeTask({
       "src/problem.ts": "export const value = 1;\n",
-      "src/problem.cs": "using System;\nclass Problem {}\n",
-      "src/System.ts": "export {};\n",
+      "src/problem.js": 'import "some-package";\n',
+      "src/some-package.ts": "export {};\n",
     });
-    const editable = ["src/problem.ts", "src/problem.cs", "src/System.ts"];
+    const editable = ["src/problem.ts", "src/problem.js", "src/some-package.ts"];
     expect(await importedEditableFiles(root, "src/problem.ts", editable)).toEqual([]);
-    expect(await importedEditableFiles(root, "src/problem.cs", editable)).toEqual([]);
+    expect(await importedEditableFiles(root, "src/problem.js", editable)).toEqual([]);
   });
 
   it("読み取れないファイルは飛ばす", async () => {

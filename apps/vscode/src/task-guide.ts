@@ -266,7 +266,6 @@ function firstRunInstructions(manifest: TaskManifest): string {
     playwright: "ブラウザーでの操作テスト",
     next: "ビルドとブラウザーでの操作テスト",
     ci: "手元のコミットと GitHub Actions の実行の照合",
-    dotnet: "C# のコードのビルドとテスト",
   };
   const checks = [manifest.checks.lint ? "lint" : "", manifest.checks.format ? "整形" : ""].filter(
     Boolean,
@@ -276,7 +275,7 @@ function firstRunInstructions(manifest: TaskManifest): string {
   const lines = [
     `提出の前に、${what[plan]}${extraChecks}が自動で走ります。通らなければ何も送りません。`,
   ];
-  if (requiresNode || plan === "dotnet") {
+  if (requiresNode) {
     lines.push(
       "課題を開くと必要なパッケージの準備が始まります。終わる前に確認すると、準備が終わるまで待ちます。",
       "VS Code にフォルダーを信頼するか尋ねられたら、信頼すると実行できます。",

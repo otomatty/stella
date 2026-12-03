@@ -402,7 +402,10 @@ export async function loadProblemRevisionHashes(
     select task_id, content_hash, problem_hashes,
       case when usable then null else definition end definition,
       case when usable then null else bundle end bundle,
-      json_extract(case when json_valid(bundle) then bundle end, '$.manifest.runner') runner,
+      coalesce(
+        json_extract(case when json_valid(bundle) then bundle end, '$.manifest.runner'),
+        json_extract(case when json_valid(definition) then definition end, '$.runner')
+      ) runner,
       (select json_group_array(json_extract(p.value, '$.id'))
        from json_each(case when json_valid(bundle) then bundle end, '$.manifest.problems') p
        where json_extract(p.value, '$.folder') = 1) folder_ids,

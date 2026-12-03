@@ -265,7 +265,7 @@ M01は `static-web-02` を使い、Node.js・npm・Gitの導入や診断を求�
 学習フォルダーと配布先の並びは引き継ぐ。`javascript-basics` の冒頭で、このフォルダーのローカルの `init`・`add`・`commit`・`diff`・`log` を扱う。名前とメールはリポジトリだけに設定する。`git-record` と `diagnose-git-01` で確かめる。`html-css-basics` ではGitを使わず、先に進めた人はそのあいだGitの記録がない。単元ごとにcommitする習慣は `javascript-basics` から始める。
 
 - リポジトリのルートは学習フォルダー。ステージや課題ごとには作らない。
-- 管理しないもの: `node_modules/`、`.stella/last-run.json`(手元の確認の結果)、`.stella/dotnet/`(C#のビルド)。
+- 管理しないもの: `node_modules/`、`.stella/last-run.json`(手元の確認の結果)。
 - `ci-deploy` の課題で学習リポジトリをそのまま使うか別に作るかは、そのステージで決める。
 
 ### 9.5 確認A・B、修了と島

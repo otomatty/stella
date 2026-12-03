@@ -2,7 +2,6 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { DOTNET_PROTECTED_FILES } from "@stella/shared/tasks/dotnet";
 import type { RunResult } from "@stella/shared/tasks/run-result";
 import { type ExtensionContext, TabInputText, Uri } from "vscode";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -377,17 +376,7 @@ async function run(command: string, ...args: unknown[]): Promise<void> {
 describe("課題を開いたときの依存パッケージの準備", () => {
   async function taskRoot(runner = "node-test"): Promise<string> {
     const { static: _static, ...base } = staticTask;
-    const manifest =
-      runner === "static-preview"
-        ? staticTask
-        : runner === "dotnet-test"
-          ? {
-              ...base,
-              runner,
-              submit: { files: ["src/**/*.cs"] },
-              protected: [...DOTNET_PROTECTED_FILES, "tests/**"],
-            }
-          : { ...base, runner };
+    const manifest = runner === "static-preview" ? staticTask : { ...base, runner };
     const root = await makeTask(manifest, { "index.html": "<h1>今日の学習予定</h1>" });
     expect(await loadTask(root)).toMatchObject({ ok: true });
     state.folders = [path.dirname(root)];
@@ -408,28 +397,25 @@ describe("課題を開いたときの依存パッケージの準備", () => {
     return { resolve, reject };
   }
 
-  it.each(["node-test", "dotnet-test"])(
-    "%s の同じフォルダーで準備を 1 回だけ行う",
-    async (runner) => {
-      const root = await taskRoot(runner);
-      const pending = holdPreparation();
-      const preparing = startTaskPreparation(root);
-      const status = state.statusItems.find(({ id }) => id === "stella.taskPreparation");
-      try {
-        expect(preparing).toBeDefined();
-        expect(startTaskPreparation(root)).toBe(preparing);
-        await vi.waitFor(() => expect(prepareTaskDependencies).toHaveBeenCalledOnce());
-        expect(status?.visible).toBe(true);
-      } finally {
-        pending.resolve([]);
-        await preparing;
-      }
-      expect(status?.visible).toBe(false);
-      expect(saveRunResult).not.toHaveBeenCalled();
-      expect(apiRequest).not.toHaveBeenCalled();
-      expect(vscodeMock.showInformationMessage).not.toHaveBeenCalled();
-    },
-  );
+  it.each(["node-test", "dom-test"])("%s の同じフォルダーで準備を 1 回だけ行う", async (runner) => {
+    const root = await taskRoot(runner);
+    const pending = holdPreparation();
+    const preparing = startTaskPreparation(root);
+    const status = state.statusItems.find(({ id }) => id === "stella.taskPreparation");
+    try {
+      expect(preparing).toBeDefined();
+      expect(startTaskPreparation(root)).toBe(preparing);
+      await vi.waitFor(() => expect(prepareTaskDependencies).toHaveBeenCalledOnce());
+      expect(status?.visible).toBe(true);
+    } finally {
+      pending.resolve([]);
+      await preparing;
+    }
+    expect(status?.visible).toBe(false);
+    expect(saveRunResult).not.toHaveBeenCalled();
+    expect(apiRequest).not.toHaveBeenCalled();
+    expect(vscodeMock.showInformationMessage).not.toHaveBeenCalled();
+  });
 
   it("信頼していないフォルダーや Node を使わない HTML の課題では準備しない", async () => {
     const node = await taskRoot();

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { DOTNET_PROTECTED_FILES } from "@stella/shared/tasks/dotnet";
 import {
   staffTaskSourcePath,
   type StaffTaskDetail,
@@ -223,7 +222,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
 
   it.each([
     ["node-test", "js", "問1 足す"],
-    ["dotnet-test", "cs", "Q01 ★ 足す"],
+    ["http-mock", "ts", "Q01 ★ 足す"],
   ])("%s の問題文を配布ファイルから取得する", async (runner, ext, heading) => {
     await prepareDetail();
     const problems = [
@@ -240,7 +239,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
             runner,
             problems,
             submit: { files: [`src/**/*.${ext}`] },
-            ...(ext === "cs" ? { protected: [...DOTNET_PROTECTED_FILES, "tests/**"] } : {}),
           },
           contentHash: "a".repeat(64),
           files: {

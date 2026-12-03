@@ -165,8 +165,8 @@ describe("確認結果の診断", () => {
       step("typecheck", "型の確認 (TypeScript)", {
         lint: [lint("src.ts", { line: -3, column: 1.5, message: "型エラー" })],
       }),
-      step("build", "ビルド (.NET)", {
-        lint: [lint("src.cs", { line: 2, column: 0, ruleId: "CS1002" })],
+      step("build", "ビルド (Next.js)", {
+        lint: [lint("app/page.tsx", { line: 2, column: 0, ruleId: "TS1005" })],
       }),
     ]);
     expect(state.created).toHaveBeenCalledExactlyOnceWith("stella");
@@ -189,10 +189,10 @@ describe("確認結果の診断", () => {
       },
     ]);
     expect(forFile("src.ts")?.[1]?.code).toBeUndefined();
-    expect(forFile("src.cs")).toMatchObject([
+    expect(forFile("app/page.tsx")).toMatchObject([
       {
         source: "STELLA (ビルド)",
-        code: "CS1002",
+        code: "TS1005",
         range: { start: { line: 1, character: 0 } },
       },
     ]);

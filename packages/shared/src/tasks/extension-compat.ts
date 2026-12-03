@@ -12,7 +12,6 @@ const EXTENSION_REQUIREMENTS: {
   runners: {
     "git-record": "0.7.0",
     "ts-test": "0.6.0",
-    "dotnet-test": "0.6.0",
   },
   problemRunners: {
     "node-test": "0.17.0",

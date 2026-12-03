@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { TaskManifest } from "./manifest.js";
 import {
+  encodeProblemHashes,
   problemFingerprints,
   relativeImportSpecifiers,
   readRelativeImports,
@@ -29,6 +30,82 @@ const files = {
 };
 
 describe("問題の指紋", () => {
+  it.each([
+    [
+      "ts-test",
+      false,
+      "src/q1.ts",
+      "tests/q1.test.ts",
+      "2716b8b80cc2ca5053fb88b3b62d9dd70f5d7e56cada214521b450f69c177070",
+    ],
+    [
+      "ts-test",
+      true,
+      "src/q1/main.ts",
+      "tests/q1.test.ts",
+      "0e6ba0a91aacc40e6230e6f6d1a873d34d9addb129a6b5d44b33c87f31304d13",
+    ],
+    [
+      "node-test",
+      false,
+      "src/q1.js",
+      "tests/q1.test.js",
+      "2e39936717edf041d5d0d41222239434f798a2899e21c764352e4c3668a4d445",
+    ],
+    [
+      "node-test",
+      true,
+      "src/q1/main.js",
+      "tests/q1.test.js",
+      "a6ee0f23d0557c110f3590e2dd218e5b3f7a345436599277a150477f0d3b3d6d",
+    ],
+    [
+      "dom-test",
+      false,
+      "src/q1.js",
+      "tests/q1.test.js",
+      "416e76e0633e2b13cd85a0cebb6ba576126e80c1652280c2f764af48909a648b",
+    ],
+    [
+      "dom-test",
+      true,
+      "src/q1/main.js",
+      "tests/q1.test.js",
+      "ea6d90e4e69b29cfbb80227171cf49dcb8f7e0e7dda270913d7354eba179fbad",
+    ],
+    [
+      "static-preview",
+      false,
+      "src/q1.html",
+      "tests/q1.checks.json",
+      "044022fb092db891e970bc8c0c8353e86c048774d47fc05ebefe192d48812aa4",
+    ],
+    [
+      "static-preview",
+      true,
+      "src/q1/main.html",
+      "tests/q1.checks.json",
+      "11a8536804cb5ea14a3c1fc7d5b77f69d527c6796ccc11b897f95304eff7d1c2",
+    ],
+  ] as const)(
+    "退役前の版 3 の指紋と一致する (%s, folder=%s)",
+    async (runner, folder, source, test, hash) => {
+      const manifest = {
+        ...definition,
+        runner,
+        problems: [{ id: "q1", title: "Question 1", ...(folder ? { folder: true as const } : {}) }],
+      };
+      const hashes = await problemFingerprints(manifest, {
+        [source]: btoa("starter\n"),
+        [test]: btoa("test\n"),
+        "package.json": btoa('{"devDependencies":{"eslint":"9.0.0","vitest":"5.0.0"}}'),
+      });
+      expect(encodeProblemHashes(hashes)).toBe(
+        JSON.stringify({ version: 3, hashes: { q1: hash } }),
+      );
+    },
+  );
+
   it("フォルダーの追加・変更・削除は、その問題と参照する問題の指紋を変える", async () => {
     const manifest = {
       ...definition,

@@ -300,7 +300,6 @@ packages/content/
 | `db` | sql-basics, auth-basics | PostgreSQL(PGlite。決定、下記) |
 | `next-app` | nextjs-basics | `next build`と、`next start`で開いた画面のPlaywright |
 | `ci-deploy` | deploy-ops-basics, fullstack-capstone | GitHub Actions・公開先。CIの結果を提出に添える(§5.5、実装済み) |
-| `dotnet-test` | C# の基礎 (`csharp-foundations`、2026-12-03 退役) | .NET SDK 10・xUnit。手元でビルドとテストを動かす |
 | `quickjs`(旧) | fe-kamoku-b | 今のまま |
 
 2026-11-16のオーナー決定(#220のrunnerの案A)により、`design-quality-basics`・`code-reading-basics`・`fullstack-capstone` に新しいrunnerは作らない。前2つは題材の言語の既存runner(`node-test`・`react-test`・`e2e`など)とテストで確かめ、レビュー・説明・ADRはAIの一次レビューと人で判定する。`fullstack-capstone` は `ci-deploy` を主にし、PRとCIの記録を証拠にする。
@@ -345,7 +344,7 @@ runnerごとの課題テンプレート(`package.json`・lockfile・テストと
 - **拡張のコマンド:** `STELLA: 課題を確認する`、`STELLA: 開発環境を診断する`、`STELLA: 実行ログを表示する`。結果はパネルと`.stella/last-run.json`に残る。
 - **安全面:** Workspace Trustで信頼したフォルダーでだけプロセスを起動する。`stella.serverUrl`・`stella.webUrl`はユーザー設定だけを読む。
 - **確認:** Vitest・ESLint・Prettier・Playwrightの実際の出力で読み取りを確かめた。見本の課題は`apps/vscode/samples/`。
-- **runnerごとのテンプレート:** `node-test`・`dom-test`・`http-mock`・`react-test`・`storybook`・`api-test`・`db`・`e2e`・`next-app`の9つを`packages/content/templates/runners/`に置いた。それぞれから作った見本(直す前の状態)を`apps/vscode/samples/`に足した。CIと公開の`ci-deploy`のテンプレートと見本も足した(下記)。C#の`dotnet-test`のテンプレートと見本も足した。TypeScriptの`ts-test`のテンプレートと見本も足した。
+- **runnerごとのテンプレート:** `node-test`・`dom-test`・`http-mock`・`react-test`・`storybook`・`api-test`・`db`・`e2e`・`next-app`の9つを`packages/content/templates/runners/`に置いた。それぞれから作った見本(直す前の状態)を`apps/vscode/samples/`に足した。CIと公開の`ci-deploy`のテンプレートと見本も足した(下記)。TypeScriptの`ts-test`のテンプレートと見本も足した。C# の基礎と専用 runner は 2026-12-03 に退役した (#428)。
   - Linuxで、9つの見本を実際の手順(`npm ci`→ESLint・Prettier→Vitest/Playwright/`next build`)で実行し、直す前は要修正、直した後は合格になることを確かめた。日本語と空白を含むフォルダーで実行した。ブラウザーの準備(`playwright install chromium`)の手順だけは、検証した環境でブラウザーをダウンロードしなかったため通していない(入っていたChromiumを使った)。
   - テンプレートと手順の食い違い(道具の有無、固定の版、lockfileが公開レジストリだけを指すこと、他のOS用のネイティブ部品がlockfileにあること、環境の要件で通るNode.jsの版がすべての依存の`engines`を満たすこと)は`templates.test.ts`、見本の定義は`samples.test.ts`が確かめる。
   - `api-test`はHonoにした。`app.request()`でポートを開かずにテストでき、ポートの衝突やWindowsのファイアウォールの確認が起きない。2026-11-16にAPIの主教材をExpressと決めたため(#220の案A)、テンプレートは#224(バックエンド3ステージ)でExpressに作り直し、それまではHonoのままとする。作り直しでは、ポートを開かずに試せる今の利点、特にWindowsのファイアウォールの確認が出ないことを保てるかを、supertestが127.0.0.1のその場限りのポートで動く方式などで確かめる。

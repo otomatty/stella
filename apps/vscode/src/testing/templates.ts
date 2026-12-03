@@ -3,11 +3,12 @@
  * 拡張の見本 (`apps/vscode/samples/`) を読む。
  */
 
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, symlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RunnerId } from "@stella/shared/tasks/runners";
 import { listFiles } from "../runner/files.js";
+import type { RunTaskOptions } from "../runner/run-task.js";
 
 export const CONTENT_DIR = fileURLToPath(new URL("../../../../packages/content/", import.meta.url));
 export const TEMPLATES_DIR = path.join(CONTENT_DIR, "templates", "runners");
@@ -33,18 +34,8 @@ export const TEMPLATE_RUNNERS = [
  */
 export const CI_TEMPLATE_RUNNER = "ci-deploy" as const satisfies RunnerId;
 
-/**
- * C# のテンプレート。Node.js の道具 (npm の lockfile・ESLint・Prettier) を使わないので
- * `TEMPLATE_RUNNERS` には入れず、フォルダーの一覧だけに入れる。検査は別に書く。
- */
-export const DOTNET_TEMPLATE_RUNNER = "dotnet-test" as const satisfies RunnerId;
-
 /** `packages/content/templates/runners/` のフォルダー。 */
-export const TEMPLATE_DIRS = [
-  ...TEMPLATE_RUNNERS,
-  CI_TEMPLATE_RUNNER,
-  DOTNET_TEMPLATE_RUNNER,
-] as const;
+export const TEMPLATE_DIRS = [...TEMPLATE_RUNNERS, CI_TEMPLATE_RUNNER] as const;
 
 /** テンプレートの task-fields.json。課題の task.json に写す runner まわりの項目。 */
 export interface TaskFields {
@@ -115,4 +106,21 @@ export async function templateManifest(
     environment: { ...env.requirements, id: `${env.id}@${env.version}` },
     ...overrides,
   };
+}
+
+/** テストではネットワークを使わず、リポジトリの tsc と Vitest を使う。 */
+export async function linkTypeScriptTools(root: string): Promise<RunTaskOptions["toolchain"]> {
+  const modules = path.join(root, "node_modules");
+  await mkdir(modules);
+  for (const [name, relative] of [
+    ["vitest", "../../../../node_modules/vitest"],
+    ["typescript", "../../node_modules/typescript"],
+  ]) {
+    await symlink(
+      fileURLToPath(new URL(relative, import.meta.url)),
+      path.join(modules, name),
+      "junction",
+    );
+  }
+  return { node: process.execPath, npm: { file: process.execPath, prefixArgs: ["-e", "", "--"] } };
 }

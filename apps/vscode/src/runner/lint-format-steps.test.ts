@@ -54,7 +54,6 @@ async function context(outcome: Partial<ProcessOutcome> = {}) {
     env: {},
     node: process.execPath,
     npm: null,
-    dotnet: null,
     submitFiles: ["src/a.ts", "src/b.ts", "README.md"],
     outputs: {},
     toolVersions: {},

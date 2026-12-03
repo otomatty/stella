@@ -1,7 +1,4 @@
 const QUOTES = ['"', "'", "`"];
-const QUALIFIED_METHOD =
-  /^[\p{ID_Start}_][\p{ID_Continue}]*(?:\.[\p{ID_Start}_][\p{ID_Continue}]*)*$/u;
-
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -23,11 +20,5 @@ export function findTestLine(source: string, testName: string): number | undefin
   );
   const lines = source.split(/\r\n?|\n/);
   const quotedLine = lines.findIndex((line) => quotedTitle.test(line));
-  if (quotedLine !== -1) return quotedLine;
-
-  if (!QUALIFIED_METHOD.test(title)) return undefined;
-  const method = title.slice(title.lastIndexOf(".") + 1);
-  const declaration = new RegExp(`(?<![\\p{ID_Continue}_.])${escapeRegExp(method)}\\s*\\(`, "u");
-  const methodLine = lines.findIndex((line) => declaration.test(line));
-  return methodLine === -1 ? undefined : methodLine;
+  return quotedLine === -1 ? undefined : quotedLine;
 }

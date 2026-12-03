@@ -167,7 +167,7 @@ describe("parseTaskManifest", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors).toEqual([
-      "environment.python は使えません (使えるのは node / npm / git / dotnet)",
+      "environment.python は使えません (使えるのは node / npm / git)",
       'environment.node.min は "22.12.0" のようなバージョン番号で書いてください',
     ]);
   });
@@ -237,45 +237,46 @@ describe("parseTaskManifest (CI と公開の課題)", () => {
   });
 });
 
-describe("parseTaskManifest (C# の課題)", () => {
-  const dotnet = (overrides: Record<string, unknown> = {}) =>
-    base({
-      id: "csharp-basics/u02/t01",
-      title: "合計を求める",
-      runner: "dotnet-test",
-      submit: { files: ["src/**/*.cs"] },
-      protected: [
-        "Task.csproj",
-        "packages.lock.json",
-        "Directory.Build.props",
-        "Directory.Build.targets",
-        "NuGet.config",
-        "tests/**",
-      ],
-      ...overrides,
-    });
-
-  it("dotnet-test の定義を通す", () => {
-    expect(parseTaskManifest(dotnet()).ok).toBe(true);
+const typescript = (overrides: Record<string, unknown> = {}) =>
+  base({
+    id: "typescript-basics/u02/t01",
+    title: "合計を求める",
+    runner: "ts-test",
+    submit: { files: ["src/**/*.ts"] },
+    protected: [
+      "tsconfig.json",
+      "package-lock.json",
+      "package.json",
+      "eslint.config.js",
+      "vitest.config.js",
+      "tests/**",
+    ],
+    checks: { lint: true },
+    ...overrides,
   });
 
-  it("checks.lint は使えない", () => {
-    const result = parseTaskManifest(dotnet({ checks: { lint: true } }));
+describe("parseTaskManifest (TypeScript の提出範囲)", () => {
+  it("ts-test の定義を通す", () => {
+    expect(parseTaskManifest(typescript()).ok).toBe(true);
+  });
+
+  it("整形を指定しても lint を省けない", () => {
+    const result = parseTaskManifest(typescript({ checks: { lint: false, format: true } }));
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors).toContain(
-      "runner が dotnet-test の課題では checks.lint・checks.format を使えません (ESLint・Prettier は C# を検査しません)",
+      "runner が ts-test の課題では checks.lint を true にしてください (any や @ts-ignore による型の逃げを ESLint で止めるため)",
     );
   });
 
-  it("protected に Task.csproj が要る", () => {
+  it("protected に tsconfig.json が要る", () => {
     const result = parseTaskManifest(
-      dotnet({
+      typescript({
         protected: [
-          "packages.lock.json",
-          "Directory.Build.props",
-          "Directory.Build.targets",
-          "NuGet.config",
+          "package-lock.json",
+          "package.json",
+          "eslint.config.js",
+          "vitest.config.js",
           "tests/**",
         ],
       }),
@@ -283,33 +284,33 @@ describe("parseTaskManifest (C# の課題)", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors).toContain(
-      "runner が dotnet-test の課題では protected に Task.csproj を入れてください",
+      "runner が ts-test の課題では protected に tsconfig.json を入れてください",
     );
   });
 
-  it("submit.files に packages.lock.json を入れられない", () => {
+  it("submit.files に package-lock.json を入れられない", () => {
     const result = parseTaskManifest(
-      dotnet({ submit: { files: ["src/**/*.cs", "packages.lock.json"] } }),
+      typescript({ submit: { files: ["src/**/*.ts", "package-lock.json"] } }),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors).toContain(
-      "packages.lock.json は配布したファイルなので submit.files に入れられません",
+      "package-lock.json は配布したファイルなので submit.files に入れられません",
     );
   });
 
   it("protected に tests/** という文字列が要る", () => {
     const message =
-      "runner が dotnet-test の課題では protected に tests/** を入れてください (配布したテストの改変を提出で照合するため)";
-    for (const testsPattern of [undefined, "tests/AnswersTests.cs", "tests/*.cs"] as const) {
+      "runner が ts-test の課題では protected に tests/** を入れてください (配布したテストの改変を提出で照合するため)";
+    for (const testsPattern of [undefined, "tests/AnswersTests.ts", "tests/*.ts"] as const) {
       const result = parseTaskManifest(
-        dotnet({
+        typescript({
           protected: [
-            "Task.csproj",
-            "packages.lock.json",
-            "Directory.Build.props",
-            "Directory.Build.targets",
-            "NuGet.config",
+            "tsconfig.json",
+            "package-lock.json",
+            "package.json",
+            "eslint.config.js",
+            "vitest.config.js",
             ...(testsPattern === undefined ? [] : [testsPattern]),
           ],
         }),
@@ -318,56 +319,38 @@ describe("parseTaskManifest (C# の課題)", () => {
       if (result.ok) return;
       expect(result.errors, String(testsPattern)).toContain(message);
     }
-    expect(parseTaskManifest(dotnet()).ok).toBe(true);
+    expect(parseTaskManifest(typescript()).ok).toBe(true);
   });
 
   it("submit.files は src/ の下のパターンだけ", () => {
     const message =
-      "runner が dotnet-test の課題では submit.files を src/ の下のパターンにしてください (受講者のコードは src/ に置き、tests/ は配布したテストのため)";
+      "runner が ts-test の課題では submit.files を src/ の下のパターンにしてください (tsconfig.json が型を確かめるのは src/ と tests/ のため)";
     for (const pattern of [
-      "**/ConsoleOutput.cs",
-      "**/*.cs",
-      "tests/ConsoleOutput.cs",
-      "Answers.cs",
+      "**/ConsoleOutput.ts",
+      "**/*.ts",
+      "tests/ConsoleOutput.ts",
+      "Answers.ts",
     ]) {
-      const result = parseTaskManifest(dotnet({ submit: { files: [pattern] } }));
+      const result = parseTaskManifest(typescript({ submit: { files: [pattern] } }));
       expect(result.ok, pattern).toBe(false);
       if (result.ok) return;
       expect(result.errors, pattern).toContain(message);
     }
-    expect(parseTaskManifest(dotnet({ submit: { files: ["src/**/*.cs"] } })).ok).toBe(true);
+    expect(parseTaskManifest(typescript({ submit: { files: ["src/**/*.ts"] } })).ok).toBe(true);
   });
 
-  it("submit.files に src/**/*.cs という文字列が要る", () => {
+  it("submit.files に src/**/*.ts という文字列が要る", () => {
     const message =
-      "runner が dotnet-test の課題では submit.files に src/**/*.cs を入れてください (コンパイルする src/ の .cs をすべて提出するため)";
-    const result = parseTaskManifest(dotnet({ submit: { files: ["src/Answers.cs"] } }));
+      "runner が ts-test の課題では submit.files に src/**/*.ts を入れてください (型を確かめる src/ の .ts をすべて提出するため)";
+    const result = parseTaskManifest(typescript({ submit: { files: ["src/Answers.ts"] } }));
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors).toContain(message);
-    expect(parseTaskManifest(dotnet({ submit: { files: ["src/**/*.cs"] } })).ok).toBe(true);
+    expect(parseTaskManifest(typescript({ submit: { files: ["src/**/*.ts"] } })).ok).toBe(true);
   });
 });
 
 describe("parseTaskManifest (TypeScript の課題)", () => {
-  const typescript = (overrides: Record<string, unknown> = {}) =>
-    base({
-      id: "typescript-basics/u01/t01",
-      title: "合計を求める",
-      runner: "ts-test",
-      submit: { files: ["src/**/*.ts"] },
-      protected: [
-        "package.json",
-        "package-lock.json",
-        "tsconfig.json",
-        "eslint.config.js",
-        "vitest.config.js",
-        "tests/**",
-      ],
-      checks: { lint: true },
-      ...overrides,
-    });
-
   it("ts-test の定義を通す", () => {
     expect(parseTaskManifest(typescript()).ok).toBe(true);
   });
@@ -467,7 +450,7 @@ describe("parseTaskManifest (問題)", () => {
     { id: "q02-split-bill", title: "割り勘" },
   ];
 
-  it("vitest・typescript・dotnet の課題は問題を読む", () => {
+  it("Vitest・TypeScript・HTML の課題は問題を読む", () => {
     const node = parseTaskManifest(base({ problems }));
     expect(node.ok).toBe(true);
     if (!node.ok) return;
@@ -489,22 +472,9 @@ describe("parseTaskManifest (問題)", () => {
       }),
     );
     expect(typescript.ok).toBe(true);
-    const dotnet = parseTaskManifest(
-      base({
-        runner: "dotnet-test",
-        submit: { files: ["src/**/*.cs"] },
-        protected: [
-          "Task.csproj",
-          "packages.lock.json",
-          "Directory.Build.props",
-          "Directory.Build.targets",
-          "NuGet.config",
-          "tests/**",
-        ],
-        problems,
-      }),
-    );
-    expect(dotnet.ok).toBe(true);
+    const html = parseTaskManifest(base({ runner: "static-preview", problems }));
+    expect(html.ok).toBe(true);
+    if (html.ok) expect(html.manifest.problems).toEqual(problems);
   });
 
   it("問題の無い課題にはキーを足さない", () => {

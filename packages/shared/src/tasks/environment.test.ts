@@ -89,12 +89,12 @@ describe("describeRequirement", () => {
   });
 });
 
-describe(".NET SDK の版", () => {
-  const requirement = { min: "10.0.100", majors: [10] };
+describe("npm の版", () => {
+  const requirement = { min: "10.8.0", majors: [10] };
 
-  it("10 系の 10.0.100 以上を通す", () => {
-    expect(validateEnvironmentRequirement({ dotnet: requirement }, "environment")).toEqual([]);
-    expect(checkToolVersion("10.0.400", requirement)).toEqual({ ok: true, version: [10, 0, 400] });
+  it("10 系の 10.8.0 以上を通す", () => {
+    expect(validateEnvironmentRequirement({ npm: requirement }, "environment")).toEqual([]);
+    expect(checkToolVersion("10.9.4", requirement)).toEqual({ ok: true, version: [10, 9, 4] });
     expect(checkToolVersion("9.0.100", requirement)).toMatchObject({
       ok: false,
       reason: "too-old",

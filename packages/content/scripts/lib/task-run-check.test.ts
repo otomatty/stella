@@ -125,7 +125,7 @@ const checks: GitCheck[] = [
   { type: "commit-count", min: 3 },
   { type: "ignored", path: "node_modules/probe" },
   { type: "ignored", path: ".stella/last-run.json" },
-  { type: "ignored", path: ".stella/dotnet/output" },
+  { type: "ignored", path: "tools/node_modules/.vite/probe" },
 ];
 
 /** 教材を読まず、配布物と解答例を持つ課題を組み立てる。 */

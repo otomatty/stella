@@ -61,7 +61,6 @@
     "./vscode/auth-exchange": "./src/vscode/auth-exchange.ts",
     "./vscode/exercise-paths": "./src/vscode/exercise-paths.ts",
     "./tasks/runners": "./src/tasks/runners.ts",
-    "./tasks/dotnet": "./src/tasks/dotnet.ts",
     "./tasks/manifest": "./src/tasks/manifest.ts",
     "./tasks/manual-completion": "./src/tasks/manual-completion.ts",
     "./tasks/problems": "./src/tasks/problems.ts",

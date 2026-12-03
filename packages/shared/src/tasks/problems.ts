@@ -29,7 +29,6 @@ type ProblemFileExtensions = readonly [source: string, test: string];
 
 const PROBLEM_RUNNER_EXTENSIONS: Partial<Record<RunnerId, ProblemFileExtensions>> = {
   "ts-test": ["ts", "test.ts"],
-  "dotnet-test": ["cs", "test.cs"],
   "node-test": ["js", "test.js"],
   "dom-test": ["js", "test.js"],
   "static-preview": ["html", "checks.json"],
@@ -37,7 +36,6 @@ const PROBLEM_RUNNER_EXTENSIONS: Partial<Record<RunnerId, ProblemFileExtensions>
 const PROBLEM_PLAN_EXTENSIONS: Partial<Record<RunnerPlanKind, ProblemFileExtensions>> = {
   vitest: ["ts", "test.ts"],
   typescript: ["ts", "test.ts"],
-  dotnet: ["cs", "test.cs"],
 };
 
 function problemFileExtensions(runner: RunnerId): ProblemFileExtensions | undefined {
@@ -62,7 +60,7 @@ export function isFolderProblem(manifest: Pick<TaskManifest, "problems">, id?: s
 export function problemFiles(runner: RunnerId, id: string, folder?: true): ProblemPaths | null {
   const extensions = problemFileExtensions(runner);
   if (!extensions || !isProblemId(id)) return null;
-  if (folder && (id === "shared" || RUNNERS[runner].plan === "dotnet")) return null;
+  if (folder && id === "shared") return null;
   const [source, test] = extensions;
   return {
     source: folder ? `src/${id}` : `src/${id}.${source}`,
@@ -86,9 +84,7 @@ export function readProblems(
   if (raw === undefined) return { errors: [] };
   const errors: string[] = [];
   if (runner === null || !problemFileExtensions(runner)) {
-    errors.push(
-      "problems は static-preview または手順が vitest・typescript・dotnet の課題だけに書けます",
-    );
+    errors.push("problems は static-preview または手順が vitest・typescript の課題だけに書けます");
   }
   if (!Array.isArray(raw) || raw.length === 0) {
     errors.push("problems は 1 件以上の配列で書いてください");
@@ -253,7 +249,7 @@ const fingerprintTooling = {
   scripts: new Set(["lint", "format", "typecheck"]),
 };
 
-type ProblemHashDefinition = Pick<TaskManifest, "runner" | "problems" | "checks" | "environment">;
+type ProblemHashDefinition = Pick<TaskManifest, "runner" | "problems" | "checks">;
 
 export const PROBLEM_HASH_VERSION = 3;
 
@@ -309,7 +305,6 @@ export async function problemFingerprints(
   files: Readonly<Record<string, string>>,
 ): Promise<Record<string, string>> {
   if (!definition.problems?.length) return {};
-  const plan = RUNNERS[definition.runner].plan;
   // hint は実行に影響しないため、配布用の .stella/task.json と同様に指紋に含めない。
   const distributedPaths = new Set(Object.keys(files));
   const problems = definition.problems.map(({ id, title, folder }) => {
@@ -338,15 +333,15 @@ export async function problemFingerprints(
         return [];
       return [[path, name === "package.json" ? packageFingerprint(files[path]) : files[path]]];
     });
-  const dotnet = plan === "dotnet" ? definition.environment?.dotnet : undefined;
   const encoder = new TextEncoder();
+  // 版 3 の既存の指紋と一致するよう、予約されていた環境情報の位置を保つ。
   const sharedHash = await sha256Hex(
     encoder.encode(
       JSON.stringify([
         definition.runner,
         definition.checks.lint,
         definition.checks.format,
-        [dotnet?.min, dotnet?.maxMajor, dotnet?.majors],
+        [null, null, null],
         sharedFiles,
       ]),
     ),
@@ -370,7 +365,6 @@ export async function problemFingerprints(
       }),
     ),
   );
-  if (plan === "dotnet") return Object.fromEntries(ownHashes);
 
   const decoder = new TextDecoder();
   const starterPaths = new Set(problems.flatMap(({ sources }) => sources));

@@ -370,7 +370,6 @@ function requiredSteps(manifest: TaskBundle["manifest"]): string[] {
   if (plan === "static") return ["static"];
   if (plan === "diagnose") return ["diagnose"];
   if (plan === "ci") return ["test"];
-  if (plan === "dotnet") return ["deps", "build", "test"];
   if (plan === "typescript")
     return [
       "deps",

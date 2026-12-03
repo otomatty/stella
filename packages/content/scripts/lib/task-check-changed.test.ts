@@ -3,7 +3,7 @@ import { taskCheckChangedStages } from "./task-check-changed.js";
 
 describe("taskCheckChangedStages", () => {
   it.each([
-    "packages/content/environments/dotnet.json",
+    "packages/content/environments/ts-test-02.json",
     "packages/content/src/manifest.ts",
     "packages/content/src/task-content.ts",
     "packages/content/src/task-schema.ts",
@@ -35,7 +35,7 @@ describe("taskCheckChangedStages", () => {
     expect(
       taskCheckChangedStages([
         "packages/content/stages/typescript-basics/stage.json",
-        "packages/content/environments/dotnet.json",
+        "packages/content/environments/ts-test-02.json",
       ]),
     ).toBeUndefined();
   });

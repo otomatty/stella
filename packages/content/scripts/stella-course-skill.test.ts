@@ -84,7 +84,7 @@ describe("scaffold.mjs", () => {
     expect(result.stdout).toContain("--runner");
   });
 
-  it("node-test と dotnet-test の形を作り、既存のフォルダーは上書きしない", () => {
+  it("node-test と ts-test の形を作り、既存のフォルダーは上書きしない", () => {
     const stages = tempDir();
     const node = run(scaffold, taskArgs(stages, "node-test", "q01-greet"));
     expect(node.status, node.stderr).toBe(0);
@@ -123,28 +123,30 @@ describe("scaffold.mjs", () => {
     expect(again.stderr).toContain("上書きしません");
     expect(readFileSync(join(nodeDir, "starter", "src", "greet.js"), "utf8")).toContain("kept");
 
-    const dotnet = run(scaffold, taskArgs(stages, "dotnet-test", "q02-sum", "debug"));
-    expect(dotnet.status, dotnet.stderr).toBe(0);
-    const dotnetDir = join(stages, "demo", "modules", "m0", "tasks", "q02-sum");
-    const dotnetTask = JSON.parse(readFileSync(join(dotnetDir, "task.json"), "utf8")) as {
+    const typescript = run(scaffold, taskArgs(stages, "ts-test", "q02-sum", "debug"));
+    expect(typescript.status, typescript.stderr).toBe(0);
+    const typescriptDir = join(stages, "demo", "modules", "m0", "tasks", "q02-sum");
+    const typescriptTask = JSON.parse(readFileSync(join(typescriptDir, "task.json"), "utf8")) as {
       runner: string;
       checks: { lint: boolean; format: boolean };
       submit: { debuggingRecord: boolean };
       pattern: string;
       protected: string[];
     };
-    expect(dotnetTask.runner).toBe("dotnet-test");
-    expect(dotnetTask.checks).toEqual({ lint: false, format: false });
-    expect(dotnetTask.submit.debuggingRecord).toBe(true);
-    expect(dotnetTask.pattern).toBe("html-page");
-    expect(dotnetTask.protected).toContain("Task.csproj");
-    expect(readFileSync(join(dotnetDir, "starter", "src", "Answers.cs"), "utf8")).toContain(
-      "class Answers",
+    expect(typescriptTask.runner).toBe("ts-test");
+    expect(typescriptTask.checks).toEqual({ lint: true, format: true });
+    expect(typescriptTask.submit.debuggingRecord).toBe(true);
+    expect(typescriptTask.pattern).toBe("html-page");
+    expect(typescriptTask.protected).toContain("tsconfig.json");
+    expect(readFileSync(join(typescriptDir, "starter", "src", "greet.ts"), "utf8")).toContain(
+      "export function greet",
     );
     expect(
-      readFileSync(join(dotnetDir, "private", "solution", "src", "Answers.cs"), "utf8"),
-    ).toContain("class Answers");
-    expect(readFileSync(join(dotnetDir, "tests", "AnswersTests.cs"), "utf8")).toContain("Fact");
+      readFileSync(join(typescriptDir, "private", "solution", "src", "greet.ts"), "utf8"),
+    ).toContain("export function greet");
+    expect(readFileSync(join(typescriptDir, "tests", "greet.test.ts"), "utf8")).toContain(
+      "expectTypeOf",
+    );
   });
 
   it("同じ単元の既存の課題から pattern と skills を写す", () => {
@@ -188,9 +190,9 @@ describe("install-skill.mjs", () => {
     expect(readFileSync(join(dest, "stella-course", "SKILL.md"), "utf8")).toContain(
       "name: stella-course",
     );
-    expect(readFileSync(join(dest, "stella-course", "references", "csharp.md"), "utf8")).toContain(
-      "dotnet-test",
-    );
+    expect(
+      readFileSync(join(dest, "stella-course", "references", "task-design.md"), "utf8"),
+    ).toContain("ts-test");
     expect(() => readFileSync(previous, "utf8")).toThrow();
     const source = JSON.parse(readFileSync(join(dest, "stella-course", "SOURCE.json"), "utf8")) as {
       repository: string;

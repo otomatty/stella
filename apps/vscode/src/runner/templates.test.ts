@@ -1,9 +1,8 @@
 import { execFile } from "node:child_process";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { DOTNET_OUTPUT_DIR, DOTNET_PROTECTED_FILES } from "@stella/shared/tasks/dotnet";
 import {
   checkToolVersion,
   formatVersion,
@@ -16,11 +15,10 @@ import { isSafeRelativePattern, parseTaskManifest } from "@stella/shared/tasks/m
 import { canSubmit } from "@stella/shared/tasks/run-result";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import { describe, expect, it } from "vitest";
-import { liveDotnet } from "../testing/dotnet.js";
 import { satisfiesRange } from "../testing/semver-range.js";
 import {
   CI_TEMPLATE_RUNNER,
-  DOTNET_TEMPLATE_RUNNER,
+  linkTypeScriptTools,
   readEnvironmentFile,
   readJson,
   readTaskFields,
@@ -32,7 +30,7 @@ import {
   templateManifest,
 } from "../testing/templates.js";
 import { matchPatterns } from "./files.js";
-import { loadTask, runTask } from "./run-task.js";
+import { runTask } from "./run-task.js";
 import { requiredPackages } from "./steps.js";
 
 /**
@@ -368,269 +366,173 @@ describe("CI と公開のテンプレート (ci-deploy)", () => {
   });
 });
 
-interface NuGetLockEntry {
-  type?: string;
-  requested?: string;
-  resolved?: string;
-  contentHash?: string;
-}
+describe("TypeScript テンプレートの型検査と配布設定", () => {
+  const runner = "ts-test";
 
-const live = await liveDotnet();
-
-describe("C# のテンプレート (dotnet-test)", () => {
-  const runner = DOTNET_TEMPLATE_RUNNER;
-
-  it("task-fields.json の runner が dotnet-test で、課題の定義として通る", async () => {
+  it("runner と開発環境を配布用の定義に写せる", async () => {
     const fields = await readTaskFields(runner);
-    expect(fields.runner).toBe("dotnet-test");
+    expect(fields.runner).toBe(runner);
     const parsed = parseTaskManifest(await templateManifest(runner));
-    expect(parsed.ok ? [] : parsed.errors).toEqual([]);
+    expect(parsed).toMatchObject({
+      ok: true,
+      manifest: { runner, environment: { id: `${fields.environment}@1` } },
+    });
   });
 
-  it("提出・配布のパターンがテンプレートのファイルに当たり、提出ファイルは配布と重ならない", async () => {
+  it("提出対象から型設定と配布テストを除く", async () => {
     const fields = await readTaskFields(runner);
     const files = await templateFiles(runner);
-    expect(matchPatterns(files, fields.submit.files).unmatched).toEqual([]);
-    expect(matchPatterns(files, fields.protected).unmatched).toEqual([]);
-    expect(fields.protected).toEqual(
-      expect.arrayContaining([...DOTNET_PROTECTED_FILES, "tests/**"]),
+    const prot = matchPatterns(files, fields.protected);
+    const submit = matchPatterns(files, fields.submit.files);
+    expect(prot.unmatched).toEqual([]);
+    expect(submit.unmatched).toEqual([]);
+    expect(prot.files).toEqual(
+      expect.arrayContaining([
+        "tsconfig.json",
+        "vitest.config.js",
+        "package-lock.json",
+        "tests/greet.test.ts",
+      ]),
     );
-    const prot = matchPatterns(files, fields.protected).files;
-    const submit = matchPatterns(files, fields.submit.files).files;
-    expect(submit.filter((file) => prot.includes(file))).toEqual([]);
+    expect(submit.files).toEqual(["src/greet.ts"]);
+    expect(submit.files.filter((file) => prot.files.includes(file))).toEqual([]);
   });
 
-  it("ファイル名は印字できる ASCII だけで、生成物や作業フォルダーを含まない", async () => {
-    for (const file of await templateFiles(runner)) {
+  it("印字できる ASCII のソースと設定だけを配り、生成物を含まない", async () => {
+    const files = await templateFiles(runner);
+    expect(files).toContain("src/greet.ts");
+    for (const file of files) {
       expect(isSafeRelativePattern(file), file).toBe(true);
-      expect(/^[\x20-\x7e]+$/.test(file), file).toBe(true);
+      expect(file, file).toMatch(/^[\x20-\x7e]+$/);
+      expect(file, file).not.toMatch(
+        /(?:^|\/)(?:dist|\.stella|private|node_modules)(?:\/|$)|\.tsbuildinfo$/,
+      );
+    }
+  });
+
+  it("型検査の範囲は src と tests で、使う道具の版が環境台帳と一致する", async () => {
+    const fields = await readTaskFields(runner);
+    const env = await readEnvironmentFile(fields.environment);
+    const pkg = await readJson<PackageJson>(templateFile(runner, "package.json"));
+    expect(pkg.devDependencies).toEqual(env.libraries);
+    for (const version of Object.values(env.libraries)) expect(version).toMatch(EXACT_VERSION);
+    expect(pkg.scripts?.typecheck).toBe("tsc --noEmit -p tsconfig.json");
+    const tsconfig = await readJson(templateFile(runner, "tsconfig.json"));
+    expect(tsconfig).toMatchObject({
+      compilerOptions: { strict: true, noEmit: true },
+      include: ["src/**/*.ts", "tests/**/*.ts"],
+    });
+    expect(fields.submit.files).toEqual(["src/**/*.ts"]);
+  });
+
+  it("lockfile は型検査とテストの道具の版と取得元を固定する", async () => {
+    const env = await readEnvironmentFile((await readTaskFields(runner)).environment);
+    const lock = await readJson<{ packages: Record<string, LockEntry> }>(
+      templateFile(runner, "package-lock.json"),
+    );
+    expect(lock.packages[""].devDependencies).toEqual(env.libraries);
+    for (const [name, version] of Object.entries(env.libraries)) {
+      expect(lock.packages[`node_modules/${name}`]).toMatchObject({
+        version,
+        resolved: expect.stringMatching(/^https:\/\/registry\.npmjs\.org\//),
+        integrity: expect.stringMatching(/^sha512-/),
+      });
+    }
+  });
+
+  it("テンプレートは JS や型宣言ファイルを出力しない", async () => {
+    const config = await readJson<{ compilerOptions: Record<string, unknown> }>(
+      templateFile(runner, "tsconfig.json"),
+    );
+    expect(config.compilerOptions.noEmit).toBe(true);
+    expect(config.compilerOptions).not.toHaveProperty("outDir");
+    expect(config.compilerOptions.incremental).toBeUndefined();
+  });
+
+  async function withTemplate(check: (root: string) => Promise<void>) {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-ts-template-"));
+    try {
+      await cp(path.join(TEMPLATES_DIR, runner, "starter"), root, { recursive: true });
+      await cp(path.join(TEMPLATES_DIR, runner, "tests"), path.join(root, "tests"), {
+        recursive: true,
+      });
+      await check(root);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  }
+
+  async function fixture(root: string, overrides?: Record<string, unknown>) {
+    const parsed = parseTaskManifest(await templateManifest(runner, overrides));
+    if (!parsed.ok) throw new Error(parsed.errors.join("\n"));
+    const toolchain = await linkTypeScriptTools(root);
+    const manifest = { ...parsed.manifest, checks: { lint: false, format: false } };
+    return (problem?: string) =>
+      runTask({ root, manifest, manifestSha256: "", toolchain, problem });
+  }
+
+  it("テンプレートの型検査とテストが通り、2 回目は依存の準備を省略する", async () => {
+    await withTemplate(async (root) => {
+      const run = await fixture(root);
+      const first = await run();
+      expect(first.steps.map(({ id, status }) => [id, status])).toEqual([
+        ["deps", "passed"],
+        ["typecheck", "passed"],
+        ["test", "passed"],
+        ["files", "passed"],
+      ]);
       expect(
-        file
-          .split("/")
-          .some((segment) =>
-            ["bin", "obj", ".stella", "private", "node_modules"].includes(segment),
-          ),
-        file,
-      ).toBe(false);
-    }
-  });
+        first.steps.find(({ id }) => id === "test")?.tests?.map(({ status }) => status),
+      ).toEqual(["passed", "passed"]);
+      expect(canSubmit(first)).toBe(true);
+      const second = await run();
+      expect(second.steps[0]).toMatchObject({
+        id: "deps",
+        status: "skipped",
+        summary: "準備済みです",
+      });
+      expect(canSubmit(second)).toBe(true);
+    });
+  }, 20_000);
 
-  it("PackageReference は固定の版で、環境台帳の libraries と TargetFramework に合う", async () => {
-    const csproj = await readFile(templateFile(runner, "Task.csproj"), "utf8");
-    const refs = [
-      ...csproj.matchAll(/<PackageReference\s+Include="([^"]+)"\s+Version="([^"]+)"\s*\/>/g),
-    ];
-    for (const match of refs) expect(match[2], match[1]).toMatch(/^\d+\.\d+\.\d+$/);
-    const env = await readEnvironmentFile((await readTaskFields(runner)).environment);
-    expect(Object.fromEntries(refs.map((match) => [match[1], match[2]]))).toEqual(env.libraries);
-    const framework = /<TargetFramework>\s*net(\d+)\.0\s*<\/TargetFramework>/.exec(csproj);
-    const major = Number(framework?.[1]);
-    expect((env.requirements.dotnet as ToolRequirement).majors).toContain(major);
-    expect(csproj).toContain("<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>");
-    expect(csproj).toContain("<EnableDefaultCompileItems>false</EnableDefaultCompileItems>");
-    const compile = [...csproj.matchAll(/<Compile\s+Include="([^"]+)"\s*\/>/g)].map(
-      (match) => match[1],
-    );
-    expect(compile).toEqual([
-      "src/**/*.cs",
-      "tests/**/*.cs",
-      "src/$(StellaProblem).cs",
-      "tests/$(StellaProblem).test.cs",
-    ]);
-    expect(csproj).toContain('<Compile Remove="tests/**/*.test.cs" />');
-    expect(csproj).toContain('<Compile Remove="tests/*Tests.cs" />');
-    expect((await readTaskFields(runner)).submit.files).toEqual(["src/**/*.cs"]);
-  });
-
-  it("packages.lock.json は Task.csproj の直接参照を固定し、各項目に contentHash がある", async () => {
-    const env = await readEnvironmentFile((await readTaskFields(runner)).environment);
-    const lock = await readJson<{
-      version: number;
-      dependencies: Record<string, Record<string, NuGetLockEntry>>;
-    }>(templateFile(runner, "packages.lock.json"));
-    expect(lock.version).toBe(1);
-    const graph = lock.dependencies["net10.0"];
-    expect(graph).toBeDefined();
-    if (!graph) return;
-    const direct = Object.fromEntries(
-      Object.entries(graph).flatMap(([name, entry]) =>
-        entry.type === "Direct" ? [[name, entry.resolved]] : [],
-      ),
-    );
-    expect(direct).toEqual(env.libraries);
-    for (const [name, entry] of Object.entries(graph)) {
-      if (entry.type === "Direct") {
-        expect(entry.requested, name).toBe(`[${env.libraries[name]}, )`);
-        expect(entry.resolved, name).toBe(env.libraries[name]);
-      }
-      expect(entry.contentHash, name).toEqual(expect.any(String));
-      expect(entry.contentHash?.length, name).toBeGreaterThan(0);
-    }
-  });
-
-  it("出力先は .stella/dotnet で、NuGet の取得元は nuget.org だけ", async () => {
-    const props = await readFile(templateFile(runner, "Directory.Build.props"), "utf8");
-    expect(props).toContain(`<BaseOutputPath>$(MSBuildThisFileDirectory)${DOTNET_OUTPUT_DIR}/bin/`);
-    expect(props).toContain(
-      `<BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)${DOTNET_OUTPUT_DIR}/obj/`,
-    );
-    const targets = await readFile(templateFile(runner, "Directory.Build.targets"), "utf8");
-    expect(targets).toContain("<Project");
-    const nuget = await readFile(templateFile(runner, "NuGet.config"), "utf8");
-    expect(nuget).toContain("<clear />");
-    expect([...nuget.matchAll(/value="([^"]+)"/g)].map((match) => match[1])).toEqual([
-      "https://api.nuget.org/v3/index.json",
-    ]);
-  });
-
-  it.runIf(live.run)(
-    "テンプレートを本物の dotnet で通し、2 回目は依存パッケージの準備を省略する",
-    async () => {
-      if (live.command === null) throw new Error(live.reason);
-      const dir = await mkdtemp(path.join(tmpdir(), "stella-dotnet-template-"));
-      try {
-        await cp(path.join(TEMPLATES_DIR, runner, "starter"), dir, { recursive: true });
-        await cp(path.join(TEMPLATES_DIR, runner, "tests"), path.join(dir, "tests"), {
-          recursive: true,
-        });
-        await mkdir(path.join(dir, ".stella"), { recursive: true });
-        await writeFile(
-          path.join(dir, ".stella", "task.json"),
-          `${JSON.stringify(await templateManifest(runner), null, 2)}\n`,
-        );
-        const loaded = await loadTask(dir);
-        if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
-        const run = () =>
-          runTask({
-            root: loaded.root,
-            manifest: loaded.manifest,
-            manifestSha256: loaded.manifestSha256,
-          });
-        const first = await run();
-        expect(first.outcome).toBe("passed");
-        expect(
-          first.steps
-            .filter((step) => step.id === "deps" || step.id === "build" || step.id === "test")
-            .map((step) => [step.id, step.status]),
-        ).toEqual([
-          ["deps", "passed"],
-          ["build", "passed"],
-          ["test", "passed"],
-        ]);
-        const tests = first.steps.find((step) => step.id === "test")?.tests ?? [];
-        expect(tests.length).toBeGreaterThanOrEqual(4);
-        expect(tests.every((test) => test.status === "passed")).toBe(true);
-        expect(canSubmit(first)).toBe(true);
-        const second = await run();
-        expect(second.steps.find((step) => step.id === "deps")?.status).toBe("skipped");
-      } finally {
-        // Windows では dotnet test のあと testhost.exe が少しの間ロックされ、削除が EPERM になる。
-        await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-      }
-    },
-    300_000,
-  );
-
-  it.runIf(live.run)(
-    "壊れた別の問題があっても、指定した問題の build と test は通る",
-    async () => {
-      if (live.command === null) throw new Error(live.reason);
-      const dir = await mkdtemp(path.join(tmpdir(), "stella-dotnet-problem-"));
-      try {
-        await cp(path.join(TEMPLATES_DIR, runner, "starter"), dir, { recursive: true });
-        await cp(path.join(TEMPLATES_DIR, runner, "tests"), path.join(dir, "tests"), {
-          recursive: true,
-        });
-        await writeFile(
-          path.join(dir, "src", "a.cs"),
-          "public static class ProblemA { public static int Broken( => 1 }\n",
-        );
-        await writeFile(
-          path.join(dir, "src", "b.cs"),
-          "public static class ProblemB { public static int Double(int n) => n * 2; }\n",
-        );
-        await writeFile(
-          path.join(dir, "tests", "b.test.cs"),
-          [
-            "public class ProblemBTests {",
-            "    [Fact]",
-            "    public void Doubles() { Assert.Equal(4, ProblemB.Double(2)); }",
-            "}",
-            "",
-          ].join("\n"),
-        );
-        await mkdir(path.join(dir, ".stella"), { recursive: true });
-        const manifest = await templateManifest(runner, {
-          problems: [
-            { id: "a", title: "壊れている" },
-            { id: "b", title: "通る" },
-          ],
-        });
-        await writeFile(
-          path.join(dir, ".stella", "task.json"),
-          `${JSON.stringify(manifest, null, 2)}\n`,
-        );
-        const loaded = await loadTask(dir);
-        if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
-        const run = (problem?: string) =>
-          runTask({
-            root: loaded.root,
-            manifest: loaded.manifest,
-            manifestSha256: loaded.manifestSha256,
-            ...(problem ? { problem } : {}),
-          });
-        const whole = await run();
-        expect(whole.steps.find((step) => step.id === "build")?.status).toBe("failed");
-        expect(whole).not.toHaveProperty("problemId");
-        const focused = await run("b");
-        expect(focused.problemId).toBe("b");
-        expect(
-          focused.steps
-            .filter((step) => step.id === "build" || step.id === "test")
-            .map((step) => [step.id, step.status]),
-        ).toEqual([
-          ["build", "passed"],
-          ["test", "passed"],
-        ]);
-        expect(focused.files.map((file) => file.path)).toEqual(["src/b.cs"]);
-        expect(focused.protected.map((file) => file.path)).toEqual(
-          expect.arrayContaining(["tests/b.test.cs", "tests/AnswersTests.cs"]),
-        );
-      } finally {
-        await rm(dir, { recursive: true, force: true });
-      }
-    },
-    300_000,
-  );
-});
-
-it("共有の tsgolint の lockfile に対象 OS と CPU のネイティブ部品がそろう", async () => {
-  const resources = new URL("../../resources/tools/tsgolint/", import.meta.url);
-  const pkg = JSON.parse(await readFile(new URL("package.json", resources), "utf8")) as {
-    dependencies: Record<string, string>;
-  };
-  const lock = JSON.parse(await readFile(new URL("package-lock.json", resources), "utf8")) as {
-    packages: Record<string, LockEntry>;
-  };
-  const version = "7.0.2007";
-  expect(pkg.dependencies).toEqual({ "oxlint-tsgolint": version });
-  expect(lock.packages[""]?.dependencies).toEqual(pkg.dependencies);
-  const wrapper = lock.packages["node_modules/oxlint-tsgolint"];
-  expect(wrapper?.version).toBe(version);
-  const expected = Object.fromEntries(
-    ["darwin", "linux", "win32"].flatMap((os) =>
-      ["arm64", "x64"].map((cpu) => {
-        const name = `@oxlint-tsgolint/${os}-${cpu}`;
-        expect(lock.packages[`node_modules/${name}`]).toMatchObject({
-          version,
-          cpu: [cpu],
-          os: [os],
-          optional: true,
-          integrity: expect.stringMatching(/^sha512-/),
-        });
-        return [name, version];
-      }),
-    ),
-  );
-  expect(wrapper?.optionalDependencies).toEqual(expected);
+  it("壊れた別の問題があっても、選んだ問題の型検査とテストは通る", async () => {
+    await withTemplate(async (root) => {
+      await writeFile(path.join(root, "src", "a.ts"), 'export const broken: number = "wrong";');
+      await writeFile(
+        path.join(root, "src", "b.ts"),
+        "export const double = (n: number) => n * 2;",
+      );
+      await writeFile(
+        path.join(root, "tests", "b.test.ts"),
+        [
+          'import { expect, test } from "vitest";',
+          'import { double } from "../src/b";',
+          'test("double", () => expect(double(2)).toBe(4));',
+        ].join("\n"),
+      );
+      const run = await fixture(root, {
+        problems: [
+          { id: "a", title: "壊れている" },
+          { id: "b", title: "通る" },
+        ],
+      });
+      const whole = await run();
+      expect(whole.steps.find(({ id }) => id === "typecheck")?.status).toBe("failed");
+      expect(whole).not.toHaveProperty("problemId");
+      const selected = await run("b");
+      expect(selected.problemId).toBe("b");
+      expect(
+        selected.steps
+          .filter(({ id }) => id === "typecheck" || id === "test")
+          .map(({ id, status }) => [id, status]),
+      ).toEqual([
+        ["typecheck", "passed"],
+        ["test", "passed"],
+      ]);
+      expect(selected.files.map(({ path }) => path)).toEqual(["src/b.ts"]);
+      expect(selected.protected.map(({ path }) => path)).toEqual(
+        expect.arrayContaining(["tests/b.test.ts", "tests/greet.test.ts"]),
+      );
+    });
+  }, 20_000);
 });

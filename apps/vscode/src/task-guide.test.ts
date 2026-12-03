@@ -154,7 +154,7 @@ describe("readLastRun", () => {
           },
           {
             id: "build",
-            label: "ビルド（C#）",
+            label: "ビルド（Next.js）",
             status: "error",
             durationMs: 1,
             summary: "ビルドに失敗",
@@ -447,19 +447,19 @@ describe("buildTaskGuideHtml", () => {
     expect(html).toContain("GitHub Actions の実行の URL と公開先の URL を尋ねます。");
   });
 
-  it("Git の課題はコミットを、C# の課題は開いたときの準備とフォルダーの信頼を案内する", () => {
+  it("Git の課題はコミットを、TypeScript の課題は開いたときの準備とフォルダーの信頼を案内する", () => {
     const git = buildTaskGuideHtml(
       guide({ manifest: { ...staticManifest, runner: "git-record" } }),
     );
     expect(git).toContain("学習フォルダーでコミットします。");
     expect(git).toContain("学習フォルダーの Git の記録と設定の確認が自動で走ります。");
 
-    const dotnet = buildTaskGuideHtml(
-      guide({ manifest: { ...staticManifest, runner: "dotnet-test" } }),
+    const typescript = buildTaskGuideHtml(
+      guide({ manifest: { ...staticManifest, runner: "ts-test" } }),
     );
-    expect(dotnet).toContain("C# のコードのビルドとテストが自動で走ります。");
-    expect(dotnet).toContain("課題を開くと必要なパッケージの準備が始まります。");
-    expect(dotnet).toContain("VS Code にフォルダーを信頼するか尋ねられたら");
+    expect(typescript).toContain("型の確認 (tsc) とテストが自動で走ります。");
+    expect(typescript).toContain("課題を開くと必要なパッケージの準備が始まります。");
+    expect(typescript).toContain("VS Code にフォルダーを信頼するか尋ねられたら");
   });
 
   it("保存のキーは OS に合わせる", () => {

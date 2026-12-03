@@ -6,7 +6,6 @@ import {
   SKILL_MAP_APPEARANCES,
 } from "../../shared/src/skill-map/appearances.js";
 import { SKILL_MAP_ISLAND_CATEGORIES } from "../../shared/src/skill-map/islands.js";
-import { DOTNET_PROTECTED_FILES } from "../../shared/src/tasks/dotnet.js";
 import { describe, expect, it } from "vitest";
 import { buildContentManifest, collectStageThumbnails } from "./manifest.js";
 import { parseSlides } from "./parse-slides.js";
@@ -111,7 +110,7 @@ describe("buildContentManifest", () => {
     const stage = "stages/fixture-calculation";
     const unit = `${stage}/modules/u01`;
     const taskDir = `${unit}/tasks/q01-add`;
-    const environment = "dotnet-test-01";
+    const environment = "node-test-02";
     const skills = { uses: [], assesses: ["addition"] };
     const files = {
       "skills.json": JSON.stringify([{ id: "addition", title: "足し算" }]),
@@ -137,20 +136,20 @@ describe("buildContentManifest", () => {
         kind: "basic",
         pattern: "addition",
         skills,
-        runner: "dotnet-test",
+        runner: "node-test",
         environment,
         problems: [{ id: "q01", title: "足す" }],
-        submit: { files: ["src/**/*.cs"], explanation: false, debuggingRecord: false },
-        protected: [...DOTNET_PROTECTED_FILES, "tests/**"],
+        submit: { files: ["src/**/*.js"], explanation: false, debuggingRecord: false },
+        protected: ["tests/**"],
         checks: { lint: false, format: false },
         support: { hintLevels: 1, solutionUnlock: "after-hints" },
         sources: [],
         estimatedMinutes: 10,
       }),
-      [`${taskDir}/starter/src/q01.cs`]: "// Q01 足す\n// 2 つの整数を足す。\n",
-      [`${taskDir}/tests/q01.test.cs`]: "// 足し算を確認するテストの見本\n",
+      [`${taskDir}/starter/src/q01.js`]: "// Q01 足す\n// 2 つの整数を足す。\n",
+      [`${taskDir}/tests/q01.test.js`]: "// 足し算を確認するテストの見本\n",
       [`${taskDir}/hints.md`]: "## ヒント1 足し算\n\n+ を使う。\n",
-      [`${taskDir}/private/solution/src/q01.cs`]: "class Add { int Sum(int a, int b) => a + b; }\n",
+      [`${taskDir}/private/solution/src/q01.js`]: "export const sum = (a, b) => a + b;\n",
       [`${taskDir}/private/explanation.md`]: "2 つの整数を足した結果を返す。\n",
       [`${taskDir}/private/variants/.gitkeep`]: "",
     };
@@ -159,12 +158,6 @@ describe("buildContentManifest", () => {
         const file = join(root, path);
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, contents);
-      }
-      for (const name of DOTNET_PROTECTED_FILES) {
-        cpSync(
-          new URL(`../templates/runners/dotnet-test/starter/${name}`, import.meta.url),
-          join(root, taskDir, "starter", name),
-        );
       }
       mkdirSync(join(root, "environments"));
       cpSync(
