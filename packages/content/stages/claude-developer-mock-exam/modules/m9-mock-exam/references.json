@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-mock-exam/m9-mock-exam@7",
-  "contentHash": "a74a9eb673ffa54817adc20934ecdd5bf8b4c732512a02795ce07f69760cfcbf",
+  "contentHash": "ff4c8c2bad7c740ff8d609e4264651f79018ddbf4160291d9a734fe55974bbc4",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -85,6 +85,7 @@
     {
       "contentId": "l1-mock-exam/knowledge.md",
       "sourceRefs": [
+        "SRC-anthropic-agent-evals-20261118",
         "SRC-anthropic-context-engineering-20261031",
         "SRC-anthropic-effective-agents-20261031",
         "SRC-anthropic-effective-agents-defs-20261031",
@@ -112,6 +113,7 @@
         "SRC-claude-docs-api-key-20261031",
         "SRC-claude-docs-app-system-prompts-20261126",
         "SRC-claude-docs-batch-20261031",
+        "SRC-claude-docs-batch-caching-20261031",
         "SRC-claude-docs-batch-usage-20261031",
         "SRC-claude-docs-caching-structure-20261031",
         "SRC-claude-docs-choosing-model-20261031",
@@ -146,6 +148,7 @@
         "SRC-claude-docs-request-size-limits-20261126",
         "SRC-claude-docs-server-tools-20261126",
         "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-stop-vs-errors-20261031",
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031",
         "SRC-claude-docs-strict-tool-use-20261031",

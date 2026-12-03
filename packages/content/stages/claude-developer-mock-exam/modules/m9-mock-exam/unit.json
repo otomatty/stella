@@ -44,7 +44,10 @@
       "claude-model-selection",
       "claude-prompt-design",
       "claude-streaming",
-      "claude-structured-output"
+      "claude-structured-output",
+      "claude-grounding",
+      "claude-prompt-caching",
+      "claude-token-cost"
     ]
   },
   "reuses": []
