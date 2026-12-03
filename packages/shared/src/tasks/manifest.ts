@@ -11,16 +11,24 @@
 
 import picomatch from "picomatch";
 import { isCiWorkflowPath } from "./ci-run.js";
-import { DOTNET_PROTECTED_FILES } from "./dotnet.js";
 import { type EnvironmentRequirement, validateEnvironmentRequirement } from "./environment.js";
 import { parsePublicSourceReferences, type PublicSourceReference } from "./source-reference.js";
-import { type ProblemPaths, type TaskProblem, isProblemSource, readProblems } from "./problems.js";
+import {
+  type ProblemPaths,
+  type TaskProblem,
+  isProblemSource,
+  problemCheckPath,
+  readProblems,
+  type CheckProblemRunner,
+} from "./problems.js";
 import { isRunnerId, RUNNER_IDS, RUNNERS, type RunnerId } from "./runners.js";
 
 /** 課題フォルダーの中で、拡張が使うディレクトリ。 */
 export const TASK_STATE_DIR = ".stella";
 /** 課題の定義ファイル (課題フォルダーからの相対パス)。 */
 export const TASK_MANIFEST_PATH = `${TASK_STATE_DIR}/task.json`;
+/** 信頼の確認より前に読む定義のサイズ上限。 */
+export const TASK_MANIFEST_MAX_BYTES = 64 * 1024;
 
 export const TASK_KINDS = [
   "basic",
@@ -103,11 +111,8 @@ export interface TaskManifest {
   title: string;
   kind: TaskKind;
   runner: RunnerId;
-  /**
-   * 課題の中の問題。確認・提出の単位。無い課題はキーを持たない
-   * (今の課題の内容ハッシュを変えないため)。
-   */
-  problems?: TaskProblem[];
+  /** 確認・提出の単位。 */
+  problems: TaskProblem[];
   problemSteps?: true;
   submit: {
     /** 提出するファイルの glob。提出と採点で読むのはここに当たるファイルだけ。 */
@@ -121,15 +126,6 @@ export interface TaskManifest {
   toolchain?: 2;
   references?: PublicSourceReference[];
   environment?: EnvironmentRequirement;
-  static?: { checks: StaticCheck[] };
-  git?: { checks: GitCheck[] };
-  /**
-   * CI と公開 (`ci-deploy`) の課題が指定する GitHub Actions のワークフロー
-   * (リポジトリの一番上からのパス。例 `.github/workflows/deploy.yml`)。提出を受けた API が、
-   * 受講者の申告した実行がこのワークフローのものかを確かめる (07 §5.5)。ci-deploy の課題に必須で、
-   * ほかの runner には書けない。
-   */
-  ci?: { workflow: string };
 }
 
 export type ParseTaskManifestResult =
@@ -200,6 +196,50 @@ function validateGitCheck(raw: unknown, at: string, errors: string[]): void {
     (typeof raw.min !== "number" || !Number.isInteger(raw.min) || raw.min < 1)
   ) {
     errors.push(`${at}.min は 1 以上の整数で書いてください`);
+  }
+}
+
+export type ProblemCheckDefinition =
+  | { runner: "git-record"; checks: GitCheck[] }
+  | { runner: "env-diagnose"; environment: EnvironmentRequirement }
+  | { runner: "ci-deploy"; workflow: string };
+
+export function readProblemChecks(
+  runner: CheckProblemRunner,
+  text: string,
+  file: string,
+): ProblemCheckDefinition {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text.replace(/^\uFEFF/, ""));
+  } catch {
+    throw new Error(`${file} を JSON として読めません`);
+  }
+  switch (runner) {
+    case "git-record": {
+      if (!Array.isArray(raw) || !raw.length)
+        throw new Error(`${file} は確認項目を 1 件以上含む配列で書いてください`);
+      const errors: string[] = [];
+      raw.forEach((check, index) => {
+        validateGitCheck(check, `${file}[${index}]`, errors);
+      });
+      if (errors.length) throw new Error(errors.join("\n"));
+      return { runner, checks: raw as GitCheck[] };
+    }
+    case "env-diagnose": {
+      const errors = validateEnvironmentRequirement(raw, file);
+      if (errors.length) throw new Error(errors.join("\n"));
+      const environment = raw as EnvironmentRequirement;
+      if (!environment.node && !environment.npm && !environment.git)
+        throw new Error(`${file} には node / npm / git の要件が 1 件以上必要です`);
+      return { runner, environment };
+    }
+    case "ci-deploy":
+      if (!isObject(raw) || !isCiWorkflowPath(raw.workflow))
+        throw new Error(
+          `${file} の workflow は .github/workflows/ の下の .yml・.yaml のパスで書いてください`,
+        );
+      return { runner, workflow: raw.workflow };
   }
 }
 
@@ -310,12 +350,17 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     errors.push(`runner は ${RUNNER_IDS.join(" / ")} のどれかにしてください`);
   }
 
+  const problems = readProblems(raw.problems, isRunnerId(raw.runner) ? raw.runner : null);
+  errors.push(...problems.errors);
+  const checkProblems = problems.problems?.filter(({ check }) => check) ?? [];
   let submitFiles: string[] = [];
   if (!isObject(raw.submit)) {
     errors.push("submit はオブジェクトで書いてください");
   } else {
     submitFiles = readPatterns(raw.submit.files, "submit.files", errors);
-    if (submitFiles.length === 0 && raw.runner !== "env-diagnose") {
+    if (checkProblems.length && submitFiles.length) {
+      errors.push("確認だけの問題では submit.files を空にしてください");
+    } else if (!checkProblems.length && submitFiles.length === 0 && raw.runner !== "env-diagnose") {
       errors.push("submit.files に提出するファイルを 1 つ以上書いてください");
     }
   }
@@ -323,6 +368,11 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   const protectedPatterns =
     raw.protected === undefined ? [] : readPatterns(raw.protected, "protected", errors);
 
+  for (const problem of checkProblems) {
+    const file = problemCheckPath(problem);
+    if (file && !protectedPatterns.some((pattern) => picomatch(pattern, { dot: true })(file)))
+      errors.push(`問題の確認の定義は protected に入れてください: ${file}`);
+  }
   let checks = { lint: false, format: false };
   if (raw.checks !== undefined) {
     if (!isObject(raw.checks)) {
@@ -353,45 +403,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
 
   if (raw.environment !== undefined) {
     errors.push(...validateEnvironmentRequirement(raw.environment, "environment"));
-  }
-
-  if (raw.runner === "dotnet-test") {
-    // ESLint・Prettier は C# を検査しない。lint・整形の有無で手順を増やさない。
-    if (checks.lint || checks.format) {
-      errors.push(
-        "runner が dotnet-test の課題では checks.lint・checks.format を使えません (ESLint・Prettier は C# を検査しません)",
-      );
-    }
-    for (const file of DOTNET_PROTECTED_FILES) {
-      if (!protectedPatterns.some((pattern) => picomatch(pattern, { dot: true })(file))) {
-        errors.push(`runner が dotnet-test の課題では protected に ${file} を入れてください`);
-      }
-      if (submitFiles.some((pattern) => picomatch(pattern, { dot: true })(file))) {
-        errors.push(`${file} は配布したファイルなので submit.files に入れられません`);
-      }
-    }
-    // 設定ファイルだけでは tests/ を覆えない。当たり判定ではなく tests/** という文字列を必須にする
-    // (tests/AnswersTests.cs だけ、tests/*.cs では配布したテスト全体を照合できない)。
-    if (!protectedPatterns.includes("tests/**")) {
-      errors.push(
-        "runner が dotnet-test の課題では protected に tests/** を入れてください (配布したテストの改変を提出で照合するため)",
-      );
-    }
-    // コンパイルするのは src/**/*.cs と tests/**/*.cs だけ。受講者のコードは src/ に置く。
-    // 有限個の仮のファイル名では **/ConsoleOutput.cs のように tests/ へ当たるパターンを取りこぼすので、
-    // どのパターンも src/ で始まることを求める (tests/ には当たりえない)。
-    if (submitFiles.some((pattern) => !pattern.startsWith("src/"))) {
-      errors.push(
-        "runner が dotnet-test の課題では submit.files を src/ の下のパターンにしてください (受講者のコードは src/ に置き、tests/ は配布したテストのため)",
-      );
-    }
-    // src/Answers.cs だけだと、分けた src/Helper.cs がビルドに入るのに提出の照合から外れる。
-    // 当たり判定ではなく src/**/*.cs という文字列を必須にする。
-    if (!submitFiles.includes("src/**/*.cs")) {
-      errors.push(
-        "runner が dotnet-test の課題では submit.files に src/**/*.cs を入れてください (コンパイルする src/ の .cs をすべて提出するため)",
-      );
-    }
   }
 
   if (raw.runner === "ts-test") {
@@ -440,58 +451,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
-  let staticChecks: StaticCheck[] | undefined;
-  if (raw.static !== undefined) {
-    if (!isObject(raw.static) || !Array.isArray(raw.static.checks)) {
-      errors.push("static.checks は配列で書いてください");
-    } else {
-      raw.static.checks.forEach((check, index) => {
-        validateStaticCheck(check, `static.checks[${index}]`, errors);
-      });
-      staticChecks = raw.static.checks as StaticCheck[];
-    }
-  }
-
-  let gitChecks: GitCheck[] | undefined;
-  if (raw.git !== undefined) {
-    if (!isObject(raw.git) || !Array.isArray(raw.git.checks))
-      errors.push("git.checks は配列で書いてください");
-    else {
-      raw.git.checks.forEach((check, index) => {
-        validateGitCheck(check, `git.checks[${index}]`, errors);
-      });
-      gitChecks = raw.git.checks as GitCheck[];
-    }
-  }
-  if (raw.runner === "git-record" && !gitChecks?.length)
-    errors.push("runner が git-record の課題には git.checks が 1 件以上要ります");
-
-  let ci: TaskManifest["ci"];
-  if (raw.ci !== undefined) {
-    const workflow = isObject(raw.ci) ? raw.ci.workflow : undefined;
-    if (raw.runner !== "ci-deploy") {
-      errors.push("ci は runner が ci-deploy の課題だけに書けます");
-    } else if (!isCiWorkflowPath(workflow)) {
-      errors.push(
-        "ci.workflow は .github/workflows/ の下の .yml・.yaml のパスで書いてください (例 .github/workflows/deploy.yml)",
-      );
-    } else if (
-      ![...submitFiles, ...protectedPatterns].some((pattern) =>
-        picomatch(pattern, { dot: true })(workflow),
-      )
-    ) {
-      // レビューで読む (提出) か、改変を照合する (配布) ファイルにする。どちらでもないと、
-      // 実行したワークフローの中身を誰も確かめない。
-      errors.push("ci.workflow は submit.files か protected に当たるパスにしてください");
-    } else {
-      ci = { workflow };
-    }
-  } else if (raw.runner === "ci-deploy") {
-    errors.push(
-      "runner が ci-deploy の課題には ci.workflow (確かめる GitHub Actions のワークフロー) が要ります",
-    );
-  }
-
   let references: PublicSourceReference[] | undefined;
   if (raw.references !== undefined) {
     try {
@@ -501,16 +460,11 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
-  const problems = readProblems(raw.problems, isRunnerId(raw.runner) ? raw.runner : null);
-  errors.push(...problems.errors);
-  if (raw.runner === "static-preview" && !problems.problems && !staticChecks?.length) {
-    errors.push("runner が static-preview の課題には static.checks が要ります");
-  }
-  if (raw.problemSteps !== undefined && (raw.problemSteps !== true || !problems.problems)) {
-    errors.push("problemSteps は problems のある課題に true を指定できます");
+  if (raw.problemSteps !== undefined && raw.problemSteps !== true) {
+    errors.push("problemSteps は true を指定してください");
   }
 
-  if (errors.length > 0) return { ok: false, errors };
+  if (errors.length > 0 || !problems.problems) return { ok: false, errors };
 
   const manifest: TaskManifest = {
     schemaVersion: 1,
@@ -518,6 +472,7 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     title: (raw.title as string).trim(),
     kind: raw.kind as TaskKind,
     runner: raw.runner as RunnerId,
+    problems: problems.problems,
     submit: { files: submitFiles },
     protected: protectedPatterns,
     checks,
@@ -525,10 +480,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   if (raw.environment !== undefined)
     manifest.environment = raw.environment as EnvironmentRequirement;
   if (references) manifest.references = references;
-  if (staticChecks) manifest.static = { checks: staticChecks };
-  if (gitChecks) manifest.git = { checks: gitChecks };
-  if (ci) manifest.ci = ci;
-  if (problems.problems) manifest.problems = problems.problems;
   if (raw.problemSteps === true) manifest.problemSteps = true;
   if (raw.toolchain === 2) manifest.toolchain = 2;
   return { ok: true, manifest };

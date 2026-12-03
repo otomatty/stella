@@ -1,4 +1,8 @@
 // 問15 true なら 1、false なら 0 を返す
-//     例: bitOf(true) → 1
-// 引数や戻り値が決まった値だけを取る場合は、リテラル型を | でつないで型注釈を書いてください。
+// 引数: flag（boolean）
+// 出力: true なら 1、false なら 0
+// 例:
+//   bitOf(true) → 1
+//   bitOf(false) → 0
+// 条件: 引数は boolean。戻り値は、リテラル型を | でつないだ型注釈（0 | 1）にする。number とは書かない。
 export function bitOf() {}

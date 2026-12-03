@@ -675,6 +675,7 @@ for (const unit of content.units) {
 }
 // 教材から外れた課題だけを止める。以前はステージの課題を毎回全部 active = 0 にしてから
 // 下の upsert で 1 に戻していて、内容が同じでも全課題を 2 回ずつ書いていた。
+// 退役した類題もここで無効化し、課題の行と出題履歴は保持する。
 for (const stage of content.stages.filter((c) => c.format === 2)) {
   const stageId = stageIdMap.get(`ses:${stage.id}`);
   if (!stageId) throw new Error(`format 2 stage missing: ${stage.id}`);
@@ -690,19 +691,17 @@ for (const [order, task] of content.tasks.entries()) {
   const sectionId = sectionIdMap.get(`ses:${task.stageId}:${task.unitId}`);
   if (!sectionId) throw new Error(`task section missing: ${d.id}`);
   // 課題文のレッスン (manifest が課題ごとに作る) と結び、Web の「VS Code で開く」に使う。
-  // 予備の類題 (#39) はレッスンを持たず、親の課題 ID (variant_of) を持つ。出題した受講者にだけ配る。
   const lessonId =
     task.lessonId === null ? "null" : strLit(lessonUuid("ses", task.stageId, task.lessonId));
-  const variantOf = task.variantOf ? strLit(task.variantOf) : "null";
   // 配布一式 (bundle) は Node の課題だと D1 の 1 文に収まらないので、課題の行・版の記録・
-  // 差し替えの 3 段で書く。1) 課題の行は置き場所 (単元・順・レッスン・類題の親) だけを書く。
+  // 差し替えの 3 段で書く。1) 課題の行は置き場所 (単元・順・レッスン) だけを書く。
   // 版に結びつく項目 (定義とそこから決まる列・版・配布一式・公開) は 3) で 1 文で入れる。途中で
   // 止まった seed が、新しい定義と古い配布一式の混ざった課題を残さないためで、ヒント・解答例の
-  // 出し方は版と定義の組で決まる (#36)。新しい課題は空の配布一式・止めた状態で入れ、3) で公開する。
+  //新しい課題は空の配布一式・止めた状態で入れ、3) で公開する。
   const contentHash = strLit(task.bundle.contentHash);
   const definition = strLit(JSON.stringify(d));
   lines.push(
-    `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, active, lesson_id, variant_of) values (${strLit(d.id)}, ${strLit(sectionId)}, ${strLit(d.title)}, ${strLit(d.kind)}, ${strLit(d.pattern)}, ${strLit(JSON.stringify(d.skills))}, ${d.estimatedMinutes}, ${order}, ${contentHash}, ${definition}, '', 0, ${lessonId}, ${variantOf}) on conflict (id) ${doUpdate("tasks", ["section_id", '"order"', "lesson_id", "variant_of"])};`,
+    `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, active, lesson_id) values (${strLit(d.id)}, ${strLit(sectionId)}, ${strLit(d.title)}, ${strLit(d.kind)}, ${strLit(d.pattern)}, ${strLit(JSON.stringify(d.skills))}, ${d.estimatedMinutes}, ${order}, ${contentHash}, ${definition}, '', 0, ${lessonId}) on conflict (id) ${doUpdate("tasks", ["section_id", '"order"', "lesson_id"])};`,
   );
   const refs = task.refs ?? [];
   if (refs.length > 0) {
@@ -727,9 +726,6 @@ for (const [order, task] of content.tasks.entries()) {
   // 配布一式と同じく task_private_versions に先頭だけを入れて、残りは長さが一致するときだけ足す。
   const [privateHead = "", ...privateRest] = splitUtf8(privateJson, LITERAL_PART_BYTES);
   const privateVersionWhere = `task_id = ${strLit(d.id)} and private_hash = ${strLit(privateHash)}`;
-  // 配った版の定義と配布物は上書きしない。素材の版 (private_hash) だけは、この版を今の版として
-  // 入れるたびに書き直す。前の版には「その版が今の版だった最後の素材」が残り、手元の版が古い
-  // 受講者にその版のヒント・解答例・解説を出すのに使う (#36)。
   // 2) 版の記録は配布一式を断片に分け、前から順に足す。足すのは記録が途中までのとき
   // (書いた長さが断片の手前と同じとき) だけなので、流し直しても二重に足さず、途中で止まった
   // seed は次の seed が続きから埋める。
@@ -749,7 +745,7 @@ for (const [order, task] of content.tasks.entries()) {
     : "null";
   const revision = `task_id = ${strLit(d.id)} and content_hash = ${contentHash}`;
   lines.push(
-    `insert into task_revisions (task_id, content_hash, definition, bundle, created_at, private_hash, problem_hashes) values (${strLit(d.id)}, ${contentHash}, ${definition}, ${strLit(bundleHead)}, ${nowExpr()}, ${strLit(privateHash)}, ${problemHashes}) on conflict (task_id, content_hash) ${doUpdate("task_revisions", ["private_hash", "problem_hashes"])};`,
+    `insert into task_revisions (task_id, content_hash, definition, bundle, created_at, problem_hashes) values (${strLit(d.id)}, ${contentHash}, ${definition}, ${strLit(bundleHead)}, ${nowExpr()}, ${problemHashes}) on conflict (task_id, content_hash) ${doUpdate("task_revisions", ["problem_hashes"])};`,
   );
   let bundleBytes = Buffer.byteLength(bundleHead);
   for (const part of bundleRest) {
@@ -790,12 +786,6 @@ for (const [order, task] of content.tasks.entries()) {
   // 先頭と長さが同じ修正も取りこぼさず、同じ内容なら書かない。途中までの素材を読ませることもない。
   lines.push(
     `insert into task_private (task_id, files) select task_id, files from task_private_versions where ${privateVersionWhere} and length(cast(files as blob)) = ${privateBytes} on conflict (task_id) ${doUpdate("task_private", ["files"])};`,
-  );
-  // 固定した開始点は bundle と分けて持ち、教材から外したら消す (古い版を配らない)。
-  lines.push(
-    task.fixedStart
-      ? `insert into task_fixed_starts (task_id, content_hash, files) values (${strLit(d.id)}, ${strLit(task.bundle.contentHash)}, ${strLit(JSON.stringify(task.fixedStart))}) on conflict (task_id) ${doUpdate("task_fixed_starts", ["content_hash", "files"])};`
-      : `delete from task_fixed_starts where task_id = ${strLit(d.id)};`,
   );
 }
 

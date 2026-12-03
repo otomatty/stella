@@ -36,12 +36,11 @@ describe("taskProblemCarryoverStatements", () => {
     expect(taskProblemCarryoverStatements(moves, [first, task(from, ["q01-01"])])).toEqual([]);
   });
 
-  it("移し先ごとの問題 ID を使い、類題・別ステージ・問題の無い課題を除く", () => {
+  it("移し先ごとの問題 ID を使い、別ステージ・問題の無い課題を除く", () => {
     const statements = taskProblemCarryoverStatements(moves, [
       first,
-      { ...task("variant", ["variant-problem"]), variantOf: firstId },
       { ...task("other", ["other-stage-problem"]), stageId: "devlab-ts-ch02" },
-      { ...task("without-problems", []), definition: { id: "without-problems" } },
+      task("without-problems", []),
       second,
     ]);
     expect(statements).toHaveLength(6);

@@ -1,18 +1,18 @@
+import { styleChecksHtml } from "./task-guide.js";
 /**
  * 「課題を確認する」の結果パネル。スクリプトは動かさず、HTML だけを描く。
  * 先頭に確認の要約と提出のボタンを置き、直すところのある手順を先に出す。
  * 出典の HTTP(S) リンクと、許可した再実行・ログ表示のコマンドだけを使う。
- * 課題文 (README.md) を OS のタブ付きで開くパネル (先頭に「進め方」) も、ここに置く。
+ * 問題ごとの進み具合と次の操作を出す課題パネルもここに置く。
  *
- * 課題のパネル (課題文・確認の結果・ヒント) は、狭いときは同じグループのタブにまとめる。
+ * 課題のパネル (課題文・確認の結果・レビューの結果) は、狭いときは同じグループのタブにまとめる。
  * 広いときは、左の列でファイルを開いていれば右の列 (2 列目) にそろえる (`sideColumn`)。
  */
 
 import { randomBytes } from "node:crypto";
 import { type CiRunClaim, safeHttpsHref } from "@stella/shared/tasks/ci-run";
-import { TASK_HELP_POLICIES } from "@stella/shared/tasks/help";
 import { TASK_KIND_LABELS, type TaskManifest } from "@stella/shared/tasks/manifest";
-import { isFolderProblem } from "@stella/shared/tasks/problems";
+import { allowsEmptyProblemSubmission } from "@stella/shared/tasks/problems";
 import {
   canSubmit,
   RUN_OUTCOME_LABELS,
@@ -35,13 +35,11 @@ import {
   seconds,
   type TaskCheckView,
 } from "./task-check-progress-view.js";
-import { defaultOsForPlatform, escapeHtml, markdownToHtml, OS_TABS_CSS } from "./markdown-html.js";
+import { defaultOsForPlatform, escapeHtml } from "./markdown-html.js";
 import {
   buildTaskGuideHtml,
   GUIDE_COMMANDS,
   GUIDE_CSS,
-  guideMetaText,
-  stripLeadingTitle,
   type TaskGuideInput,
 } from "./task-guide.js";
 import {
@@ -249,7 +247,11 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
   for (const step of result.steps) {
     const tests = countTests(step.tests);
     steps.push({ label: shortStepLabel(step.label), status: step.status, tests });
-    if (step.status === "failed" || step.status === "error") {
+    if (
+      step.status === "failed" ||
+      step.status === "error" ||
+      (step.id === "style" && step.lint?.length)
+    ) {
       repairs.push(renderStep(step, tests));
     } else {
       passedSteps.push(renderPassedStep(step));
@@ -271,13 +273,10 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
   const links = [
     !input.standalone &&
     outcome !== "cancelled" &&
-    !canSubmit(result, isFolderProblem(manifest, result.problemId))
+    !canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId))
       ? commandControl("管理者に相談", `command:stella.consultTask${submissionArgs}`, false)
       : "",
     `<a href="command:stella.showRunLog">実行ログを表示</a>`,
-    input.standalone
-      ? ""
-      : `<a href="command:stella.showTaskHelp${commandArgs}">${TASK_HELP_POLICIES[manifest.kind].hints ? "ヒント・解答・レビューの結果" : "レビューの結果"}</a>`,
   ];
   const problemLine = result.problemId
     ? `<p class="meta">問題 <code>${escapeHtml(result.problemId)}</code></p>`
@@ -289,9 +288,10 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
     referencesHtml(manifest.references),
     `<div class="summary ${outcome}"><span class="summary-mark" aria-hidden="true">${STEP_MARKS[outcome === "cancelled" ? "skipped" : outcome]}</span><div class="summary-text"><p class="summary-title">${RUN_OUTCOME_LABELS[outcome]}</p>${summaryLine ? `<p class="summary-sub">${summaryLine}</p>` : ""}</div>${action}</div>`,
     stepChips(steps),
+    styleChecksHtml(manifest, result),
     ...repairs,
     passedSteps.length ? `<ul class="passed-steps">${passedSteps.join("\n")}</ul>` : "",
-    ciClaimHtml(result.ci, manifest.ci?.workflow),
+    ciClaimHtml(result.ci, undefined),
     `<p class="links">${links.filter(Boolean).join(" ・ ")}</p>`,
     `<p class="hint">${escapeHtml(result.platform)}${versions ? ` ・ ${escapeHtml(versions)}` : ""} ・ ${seconds(result.durationMs)}</p>`,
   ].join("\n");
@@ -445,7 +445,6 @@ export function showTaskPanel(input: TaskPanelInput, options: { reveal?: boolean
         "stella.showRunLog",
         "stella.submitTask",
         "stella.consultTask",
-        "stella.showTaskHelp",
       ],
     });
     trackTaskSidePanel(currentPanel);
@@ -487,7 +486,7 @@ export function updateTaskPanelCheck(
 }
 
 // ---------------------------------------------------------------
-// 課題文 (README.md)
+// 課題のパネル
 // ---------------------------------------------------------------
 
 const README_VIEW_TYPE = "stella.taskReadme";
@@ -509,19 +508,13 @@ export function onTaskReadmeVisible(listener: (root: string) => void): vscode.Di
 
 export interface TaskReadmeInput {
   title: string;
-  markdown: string;
   os?: OsName;
-  /** 課題の定義を読めたときの「進め方」。読めなければ課題文だけを出す。 */
-  guide?: Omit<TaskGuideInput, "os" | "check">;
+  /** 問題の進み具合と手元の確認結果。 */
+  guide: Omit<TaskGuideInput, "os" | "check">;
   check?: TaskCheckView;
 }
 
-/**
- * 課題文のパネルの HTML。描画はレッスンのドキュメントと同じで、生の HTML は文字のまま出す。
- * OS 別のブロックは `os` (既定は `process.platform` の OS) のタブを開いておく (07 §11)。
- * 課題の定義を読めたときは、見出しの下に「進め方」を置き、課題文の先頭の同じ見出しは外す。
- * 課題文の中のリンクは HTTP(S) と mailto だけで、コマンドのリンクは「進め方」にしか出ない。
- */
+/** 課題パネルの HTML。問題文の OS 別タブは使用中の OS を最初に表示する。 */
 export function buildTaskReadmeHtml(input: TaskReadmeInput): string {
   return taskReadmePage(input, true);
 }
@@ -530,17 +523,7 @@ function taskReadmePage(input: TaskReadmeInput, reportInitialLayout: boolean): s
   const nonce = randomBytes(16).toString("base64");
   const os = input.os ?? defaultOsForPlatform();
   const guide = input.guide;
-  const body = guide?.manifest.problems?.length
-    ? `${buildTaskGuideHtml({ ...guide, os, check: input.check })}\n${referencesHtml(guide.manifest.references)}`
-    : guide
-      ? [
-          `<h1>${escapeHtml(input.title)}</h1>`,
-          `<p class="meta">${escapeHtml(guideMetaText(guide.manifest))}</p>`,
-          buildTaskGuideHtml({ ...guide, os, check: input.check }),
-          `<h2 class="readme-title">課題文</h2>`,
-          markdownToHtml(stripLeadingTitle(input.markdown, input.title), { os }),
-        ].join("\n")
-      : markdownToHtml(input.markdown, { os });
+  const body = `${buildTaskGuideHtml({ ...guide, os, check: input.check })}\n${referencesHtml(guide.manifest.references)}`;
   const busy = taskBusy() !== undefined;
   const bodyClass = [input.check ? "checking" : "", busy ? "busy" : ""].filter(Boolean).join(" ");
   const content = busy
@@ -591,7 +574,7 @@ function taskReadmePage(input: TaskReadmeInput, reportInitialLayout: boolean): s
     }
     body.checking .now-card, #check-progress:empty { display: none; }
     body.busy a[href^="command:stella.submitTask"], body.busy a[href^="command:stella.runTask"], body.busy a[href^="command:stella.consultTask"] { pointer-events: none; opacity: 0.5; cursor: default; }
-${CHECK_PROGRESS_CSS}${OS_TABS_CSS}${GUIDE_CSS}${guide?.manifest.problems?.length ? FAILED_TEST_CSS : ""}
+${CHECK_PROGRESS_CSS}${GUIDE_CSS}${FAILED_TEST_CSS}
   </style>
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
@@ -663,6 +646,7 @@ function updateReadmeLayout(panel: vscode.WebviewPanel, message: unknown): void 
   )
     return;
 
+  if (readmeInput?.guide?.manifest.problems?.some(({ check }) => check)) return;
   const editor = leftTextEditor();
   const group = vscode.window.tabGroups.all.find((group) => group.viewColumn === panel.viewColumn);
   const layout = decideReadmeLayout({
@@ -737,7 +721,8 @@ export function showTaskReadme(
   };
   const html = buildTaskReadmeHtml(nextInput);
   const title = `課題: ${input.title}`;
-  const beside = hasLeftEditor() && !compact;
+  const beside =
+    !input.guide?.manifest.problems?.some(({ check }) => check) && hasLeftEditor() && !compact;
   readmeRoot = input.root;
   if (!readmePanel) {
     const panel = vscode.window.createWebviewPanel(

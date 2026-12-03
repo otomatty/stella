@@ -19,27 +19,79 @@
   "problems": [
     {
       "id": "q09-01-is-text",
-      "title": "【型ガード】文字列か"
+      "title": "【型ガード】文字列か",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-02-is-num",
-      "title": "【型ガード】NaN でない数値か"
+      "title": "【型ガード】NaN でない数値か",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Number.isNaN",
+          "description": "NaN の判定に Number.isNaN を使います"
+        },
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-03-is-bool",
-      "title": "【型ガード】真偽値か"
+      "title": "【型ガード】真偽値か",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-04-is-string-array",
-      "title": "【型ガード】すべての要素が文字列の配列か"
+      "title": "【型ガード】すべての要素が文字列の配列か",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Array.isArray",
+          "description": "配列かどうかの判定に Array.isArray を使います"
+        },
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-05-is-present",
-      "title": "【型ガード】string | null を受け取り、null でないか"
+      "title": "【型ガード】string | null を受け取り、null でないか",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-06-is-defined-number",
-      "title": "【型ガード】number | undefined を受け取り、undefined でないか"
+      "title": "【型ガード】number | undefined を受け取り、undefined でないか",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-07-is-user",
@@ -71,11 +123,25 @@
     },
     {
       "id": "q09-14-assert-text",
-      "title": "【アサーション】文字列でなければ \"文字列ではありません\" の Error を投げる"
+      "title": "【アサーション】文字列でなければ \"文字列ではありません\" の Error を投げる",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-15-assert-defined",
-      "title": "【アサーション】string | undefined を受け取り、undefined なら \"値がありません\" の Error を投げる"
+      "title": "【アサーション】string | undefined を受け取り、undefined なら \"値がありません\" の Error を投げる",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-16-assert-user",
@@ -87,15 +153,36 @@
     },
     {
       "id": "q09-18-is-email-like",
-      "title": "【型ガード】「@」を含む文字列か"
+      "title": "【型ガード】「@」を含む文字列か",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-19-is-point",
-      "title": "【型ガード】x と y が数値のオブジェクトか"
+      "title": "【型ガード】x と y が数値のオブジェクトか",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-20-is-color-name",
-      "title": "【型ガード】文字列が \"red\"、\"green\"、\"blue\" のどれかか"
+      "title": "【型ガード】文字列が \"red\"、\"green\"、\"blue\" のどれかか",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q09-type-guards",
@@ -109,11 +196,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-functions-type-guard-functions",
     "SRC-typescriptbook-functions-assertion-functions"

@@ -7,6 +7,7 @@ import { cors } from "hono/cors";
 
 import type { Env } from "./env.js";
 import { getDb } from "./db/client.js";
+import { processProblemStyleReviews } from "./lib/problem-style-review.js";
 import { runAiReviewSweep } from "./lib/ai-review-queue.js";
 import { runSubmissionOrphanCleanup } from "./lib/submission-orphan-cleanup.js";
 import { resolveCorsOrigin } from "./lib/cors.js";
@@ -121,16 +122,19 @@ app.route("/", searchRoute);
 
 export default {
   fetch: app.fetch,
-  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+    if (controller.cron === "* * * * *") {
+      const db = getDb(env);
+      ctx.waitUntil(
+        processProblemStyleReviews(db, env)
+          .then(() => runAiReviewSweep(db))
+          .catch((error) => console.error("[cron] problem style review failed", error)),
+      );
+      return;
+    }
     ctx.waitUntil(
       runSubmissionOrphanCleanup(env, getDb(env)).catch((e) => {
         console.error("[cron] submission orphan cleanup failed", e);
-      }),
-    );
-    // 提出直後に処理しきれなかった AI 一次レビュー (時間切れ・やり直し・ロック待ち) を拾う。
-    ctx.waitUntil(
-      runAiReviewSweep(env, getDb(env)).catch((e) => {
-        console.error("[cron] ai review sweep failed", e);
       }),
     );
     ctx.waitUntil(

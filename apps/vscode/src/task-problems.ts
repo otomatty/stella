@@ -1,3 +1,4 @@
+import type { StyleReviewFeedback, StyleReviewStatus } from "@stella/shared/tasks/problems";
 /**
  * 問題つきの課題の一覧・状態・提出の本文。
  *
@@ -13,13 +14,18 @@ import {
 } from "@stella/shared/tasks/problem-steps";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
-import { isProblemSource, problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
+import {
+  isProblemSource,
+  problemCheckPath,
+  problemFiles,
+  type TaskProblem,
+} from "@stella/shared/tasks/problems";
 import { canSubmit, type RunResult } from "@stella/shared/tasks/run-result";
+import { RUNNERS } from "@stella/shared/tasks/runners";
 import {
   isRunResult,
   problemFolderSubmissionIssue,
   PROBLEM_FOLDER_LIMITS,
-  type SupportEvent,
   type TaskSubmissionInput,
 } from "@stella/shared/tasks/submission";
 import { apiRequest, apiSession } from "./api.js";
@@ -32,33 +38,35 @@ import {
   sha256Hex,
 } from "./runner/files.js";
 import { loadTask } from "./runner/run-task.js";
-import { taskBundleUrl, taskFixedStartUrl } from "./task-bundle-url.js";
+import { taskBundleUrl } from "./task-bundle-url.js";
 import {
   hasDeferredDistribution,
   protectedTaskFiles,
   releaseDeferredFiles,
 } from "./task-distribution.js";
-import {
-  readDistribution,
-  readRecordedSupport,
-  SUBMIT_AGAIN,
-  type SubmissionNotes,
-} from "./task-submission.js";
+import { readDistribution, SUBMIT_AGAIN } from "./task-submission.js";
 
 /** 未提出、手元の確認が合格、サーバーに提出済み。 */
-export type ProblemWorkStatus = "not-submitted" | "local-passed" | "submitted";
+export type ProblemWorkStatus =
+  | "not-submitted"
+  | "local-passed"
+  | "submitted"
+  | "pending-style"
+  | "fix-style";
 
 export const PROBLEM_STATUS_LABELS: Readonly<Record<ProblemWorkStatus, string>> = {
   "not-submitted": "未提出",
   "local-passed": "未提出",
   submitted: "提出済み",
+  "pending-style": "AI が確認中",
+  "fix-style": "書き方を直す",
 };
 
 export interface ProblemState {
   id: string;
   title: string;
   /** 課題フォルダーからの相対パス (`src/<id>.<ext>`)。 */
-  source: string;
+  source?: string;
   folder?: string;
   status: ProblemWorkStatus;
   /** サーバーがロックしているときの、提出を止める理由。 */
@@ -72,6 +80,8 @@ export interface ServerProblem {
   id: string;
   title: string;
   status: "passed" | "not-submitted";
+  styleStatus?: StyleReviewStatus;
+  styleFeedback?: StyleReviewFeedback | null;
   firstPassedAt: string | null;
   source?: ProblemResultSource | null;
   state?: ProblemStepState;
@@ -91,6 +101,7 @@ export interface ProblemResults {
 }
 
 export interface ProblemSubmitResponse {
+  styleStatus?: "pending";
   problemId: string;
   passedProblems: number;
   totalProblems: number;
@@ -114,7 +125,9 @@ export function problemWorkStatus(
 
 export function problemSource(manifest: TaskManifest, id: string): string | null {
   const problem = manifest.problems?.find((item) => item.id === id);
-  return problemFiles(manifest.runner, id, problem?.folder)?.source ?? null;
+  return problem?.check
+    ? null
+    : (problemFiles(manifest.runner, id, problem?.folder)?.source ?? null);
 }
 
 /**
@@ -134,17 +147,18 @@ export function problemForPath(manifest: TaskManifest, rel: string): TaskProblem
 export function problemForTestPath(manifest: TaskManifest, rel: string): TaskProblem | undefined {
   const normalized = rel.replaceAll("\\", "/");
   return manifest.problems?.find(
-    (problem) => problemFiles(manifest.runner, problem.id)?.test === normalized,
+    (problem) =>
+      (problemCheckPath(problem) ?? problemFiles(manifest.runner, problem.id)?.test) === normalized,
   );
 }
 
 /** 提出済みでない最初の問題。全部提出済みなら undefined。 */
 export function nextUnsubmittedProblem(states: readonly ProblemState[]): ProblemState | undefined {
-  return states.find((state) => state.status !== "submitted");
+  return states.find((state) => state.status !== "submitted" && state.status !== "pending-style");
 }
 
 export function problemToWorkOn(states: readonly ProblemState[]): ProblemState | undefined {
-  return states.find((state) => state.status !== "submitted" && !state.lockReason);
+  return nextUnsubmittedProblem(states.filter((state) => !state.lockReason));
 }
 
 export function problemTaskProgress(manifest: TaskManifest, problems: TaskProblems) {
@@ -168,6 +182,23 @@ export function problemTaskProgress(manifest: TaskManifest, problems: TaskProble
     problemProgress: problems.progress,
     problemSteps: manifest.problemSteps,
     problemTaskCode: manifest.id.split("/").at(-1),
+    hasStyle: manifest.problems.some(({ style }) => style !== undefined),
+    styleProblems: problems.states.flatMap(({ id, title, status, source, folder }) =>
+      status === "pending-style" || status === "fix-style"
+        ? [
+            {
+              id,
+              source,
+              folder,
+              status,
+              label: problemStepLabel(
+                title,
+                manifest.problems.findIndex((p) => p.id === id),
+              ),
+            },
+          ]
+        : [],
+    ),
     ...(folders.length ? { folderProblems: folders } : {}),
     currentProblem: next && {
       id: next.id,
@@ -256,7 +287,44 @@ export async function readProblemRun(
         await readFileInRoot(root, `.stella/problem-runs/${problemId}.json`, 1024 * 1024),
       ),
     );
-    if (!isRunResult(raw) || raw.taskId !== taskId || raw.problemId !== problemId) return undefined;
+    if (
+      !isRunResult(raw) ||
+      raw.taskId !== taskId ||
+      raw.problemId !== problemId ||
+      typeof raw.outcome !== "string" ||
+      !Object.hasOwn(RUNNERS, raw.runner) ||
+      Object.values(raw.toolVersions).some((value) => typeof value !== "string")
+    )
+      return undefined;
+    // 提出用の検証に加え、結果パネルが使う任意の表示項目も確かめる。
+    if (
+      raw.steps.some(
+        (step) =>
+          typeof step.status !== "string" ||
+          step.tests?.some(
+            ({ status, file, message }) =>
+              typeof status !== "string" ||
+              (file !== undefined && typeof file !== "string") ||
+              (message !== undefined && typeof message !== "string"),
+          ) ||
+          (step.logTail !== undefined && typeof step.logTail !== "string") ||
+          (step.files !== undefined &&
+            (!Array.isArray(step.files) || step.files.some((file) => typeof file !== "string"))) ||
+          (step.lint !== undefined &&
+            (!Array.isArray(step.lint) ||
+              step.lint.some(
+                (finding) =>
+                  !finding ||
+                  typeof finding.file !== "string" ||
+                  typeof finding.line !== "number" ||
+                  typeof finding.column !== "number" ||
+                  (finding.ruleId !== null && typeof finding.ruleId !== "string") ||
+                  typeof finding.message !== "string" ||
+                  (finding.severity !== "error" && finding.severity !== "warning"),
+              ))),
+      )
+    )
+      return undefined;
     return raw;
   } catch {
     return undefined;
@@ -278,20 +346,26 @@ export async function loadProblemStates(
   const states: ProblemState[] = [];
   for (const problem of manifest.problems ?? []) {
     const paths = problemFiles(manifest.runner, problem.id, problem.folder);
-    if (!paths) continue;
+    if (!paths && !problem.check) continue;
     const local = await readProblemRun(root, manifest.id, problem.id);
     const lockReason = gated ? problemLockedReason(remote.get(problem.id)) : undefined;
-    const folderFiles = paths.folder
+    const folderFiles = paths?.folder
       ? await listFiles(root, LIMITS.walkedFiles, paths).catch(() => [])
       : [];
-    const source = folderFiles[0] ?? paths.source;
-    const onDisk = await isFileInRoot(root, source);
+    const source = folderFiles[0] ?? paths?.source;
+    const onDisk = source && (await isFileInRoot(root, source));
+    const styleStatus = remote.get(problem.id)?.styleStatus;
     states.push({
       id: problem.id,
       title: problem.title,
-      source,
-      ...(paths.folder ? { folder: paths.source } : {}),
-      status: problemWorkStatus(passed.has(problem.id), local?.outcome),
+      ...(source ? { source } : {}),
+      ...(paths?.folder ? { folder: paths.source } : {}),
+      status:
+        styleStatus === "pending"
+          ? "pending-style"
+          : styleStatus === "fix"
+            ? "fix-style"
+            : problemWorkStatus(passed.has(problem.id), local?.outcome),
       ...(lockReason ? { lockReason } : {}),
       ...(onDisk ? { onDisk } : {}),
       ...(local?.outcome === "failed" || local?.outcome === "error" ? { failed: true } : {}),
@@ -390,14 +464,10 @@ async function readTaskProblems(
           async (receipt) => {
             const signal = AbortSignal.timeout(4_000);
             const options = { signal, ...(session === undefined ? {} : { session }) };
-            const { bundle } =
-              receipt.variant === "fixed-start"
-                ? await apiRequest<TaskBundleResponse>(taskFixedStartUrl(), {
-                    ...options,
-                    method: "POST",
-                    body: { taskId: manifest.id },
-                  })
-                : await apiRequest<TaskBundleResponse>(taskBundleUrl(manifest.id), options);
+            const { bundle } = await apiRequest<TaskBundleResponse>(
+              taskBundleUrl(manifest.id),
+              options,
+            );
             if (session !== apiSession()) throw new Error("LMS への接続が変わりました");
             if (bundle.manifest.id !== manifest.id || bundle.contentHash !== receipt.contentHash)
               throw new Error(
@@ -444,43 +514,44 @@ const RECHECK = `確認後にファイルが変わっています。${SUBMIT_AGA
 export async function prepareProblemSubmission(
   root: string,
   problemId: string,
-  support: SupportEvent[],
 ): Promise<TaskSubmissionInput> {
-  return prepareProblemInput(root, problemId, "submit", { explanation: "", support });
+  return prepareProblemInput(root, problemId, "submit", "");
 }
 
 /** 相談は、確認後に書き直したファイルと、その問題の実行結果を送る。 */
 export async function prepareProblemConsultation(
   root: string,
   problemId: string,
-  notes: SubmissionNotes,
+  explanation: string,
 ): Promise<TaskSubmissionInput> {
-  return prepareProblemInput(root, problemId, "consult", notes);
+  return prepareProblemInput(root, problemId, "consult", explanation);
 }
 
 async function prepareProblemInput(
   root: string,
   problemId: string,
   mode: "submit" | "consult",
-  notes: SubmissionNotes,
+  explanation: string,
 ): Promise<TaskSubmissionInput> {
   const loaded = await loadTask(root);
   if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
   const { manifest } = loaded;
   const problem = manifest.problems?.find(({ id }) => id === problemId);
   const paths = problem && problemFiles(manifest.runner, problemId, problem.folder);
-  if (!paths) {
+  if (!paths && !problem?.check) {
     throw new Error("この課題の問題ではありません");
   }
   const result = await readProblemRun(root, manifest.id, problemId);
   if (!result) throw new Error("この問題の実行結果がありません。先に確認してください");
-  if (mode === "submit" && !canSubmit(result, paths.folder))
+  if (mode === "submit" && !canSubmit(result, Boolean(paths?.folder || problem?.check)))
     throw new Error("手元の確認がすべて通ってから提出してください");
-  if (mode === "consult" && canSubmit(result, paths.folder))
+  if (mode === "consult" && canSubmit(result, Boolean(paths?.folder || problem?.check)))
     throw new Error("手元の確認が通っています。「提出」を使ってください");
-  const sources = paths.folder
+  const sources = paths?.folder
     ? await listFiles(root, PROBLEM_FOLDER_LIMITS.files, paths)
-    : [paths.source];
+    : paths
+      ? [paths.source]
+      : [];
   const files: TaskSubmissionInput["files"] = [];
   const hashes: RunResult["files"] = [];
   let total = 0;
@@ -488,15 +559,15 @@ async function prepareProblemInput(
     const bytes = await readFileInRoot(
       root,
       path,
-      paths.folder ? PROBLEM_FOLDER_LIMITS.fileBytes : LIMITS.fileBytes,
+      paths?.folder ? PROBLEM_FOLDER_LIMITS.fileBytes : LIMITS.fileBytes,
     );
     total += bytes.byteLength;
-    if (paths.folder && total > PROBLEM_FOLDER_LIMITS.totalBytes)
+    if (paths?.folder && total > PROBLEM_FOLDER_LIMITS.totalBytes)
       throw new Error("1 問の提出ファイルの合計は 256KiB までです");
     files.push({ path, content: bytes.toString("base64") });
     hashes.push({ path, sha256: sha256Hex(normalizeForHash(bytes)), bytes: bytes.byteLength });
   }
-  if (paths.folder) {
+  if (paths?.folder) {
     const issue = problemFolderSubmissionIssue(paths, manifest, hashes);
     if (issue) throw new Error(issue);
   }
@@ -549,7 +620,7 @@ async function prepareProblemInput(
     throw new Error(
       mode === "consult"
         ? "確認した課題のバージョンが変わっています。もう一度確認してください"
-        : "確認した課題のバージョンが変わっています。もう一度「提出する」を押してください",
+        : "確認した課題のバージョンが変わっています。もう一度「確認して提出」を押してください",
     );
   return {
     taskId: manifest.id,
@@ -559,7 +630,7 @@ async function prepareProblemInput(
     files,
     localResult: result,
     protected: protectedHashes,
-    ...notes,
+    explanation,
   };
 }
 
@@ -568,7 +639,7 @@ export async function sendProblemSubmission(
   problemId: string,
   session?: number,
 ): Promise<ProblemSubmitResponse> {
-  const body = await prepareProblemSubmission(root, problemId, await readRecordedSupport(root));
+  const body = await prepareProblemSubmission(root, problemId);
   return apiRequest<ProblemSubmitResponse>("/api/submissions", {
     method: "POST",
     body,
@@ -579,10 +650,10 @@ export async function sendProblemSubmission(
 export async function sendProblemConsultation(
   root: string,
   problemId: string,
-  notes: SubmissionNotes,
+  explanation: string,
   session?: number,
 ): Promise<{ id: string; attempt: number }> {
-  const body = await prepareProblemConsultation(root, problemId, notes);
+  const body = await prepareProblemConsultation(root, problemId, explanation);
   const response = await apiRequest<{ row: { id: string; attempt: number } }>("/api/submissions", {
     method: "POST",
     body,

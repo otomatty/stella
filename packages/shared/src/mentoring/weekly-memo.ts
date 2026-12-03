@@ -11,12 +11,7 @@
 
 import type { RouteReason } from "../review/ai-review.js";
 import { ROUTE_REASON_LABELS } from "../review/ai-review.js";
-import {
-  EVIDENCE_LEVEL_LABELS,
-  type EvidenceLevel,
-  SUPPORT_RECORD_LABELS,
-  type SupportRecordKind,
-} from "../tasks/support-record.js";
+import { EVIDENCE_LEVEL_LABELS, type EvidenceLevel } from "../tasks/support-record.js";
 
 /** つまずきの検知の種類 (`notifications.payload.signal`)。 */
 export const STUMBLE_SIGNALS = [
@@ -24,7 +19,6 @@ export const STUMBLE_SIGNALS = [
   "idle",
   "assessment-b",
   "review-escalations",
-  "hints-exhausted",
 ] as const;
 export type StumbleSignal = (typeof STUMBLE_SIGNALS)[number];
 export const STUMBLE_SIGNAL_LABELS: Record<StumbleSignal, string> = {
@@ -32,7 +26,6 @@ export const STUMBLE_SIGNAL_LABELS: Record<StumbleSignal, string> = {
   idle: "学習が止まる",
   "assessment-b": "確認Bに落ちる",
   "review-escalations": "人に回した・AI が再提出にした提出が続く",
-  "hints-exhausted": "ヒントを最後まで開く",
 };
 
 /** 講師に勧める対応。message = 一言の声掛け、watch = 様子見。 */
@@ -53,6 +46,7 @@ export interface MentorMemoMaterial {
     completedLessons: number;
     submissions: number;
   };
+  consultations?: number;
   /** その週に初めて合格した課題 (最大 10 件) と総数。 */
   passedTasks: { title: string; kind: string }[];
   passedTaskCount: number;
@@ -66,8 +60,6 @@ export interface MentorMemoMaterial {
   stumbles: Partial<Record<StumbleSignal, number>>;
   /** 生成した時点で続いている手元の失敗 (最大 5 件)。 */
   failureStreaks: { title: string; streak: number }[];
-  /** その週の支援の量 (人のレビューは `reviews` で数える)。 */
-  support: Partial<Record<SupportRecordKind, number>>;
   reviews: {
     aiConfirmed: number;
     /** 旧版のメモには無い。 */
@@ -142,19 +134,6 @@ export const MENTOR_MEMO_OUTPUT_SCHEMA = {
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
-/** 保存済みの材料に含まれる旧種別など、現在の支援の種類にないキーを読み飛ばす。 */
-export function readMemoSupport(support: unknown): MentorMemoMaterial["support"] {
-  if (!isObject(support)) return {};
-  return Object.fromEntries(
-    Object.entries(support).filter(
-      ([kind, count]) =>
-        Object.hasOwn(SUPPORT_RECORD_LABELS, kind) &&
-        typeof count === "number" &&
-        Number.isFinite(count),
-    ),
-  );
-}
-
 const text = (v: unknown, max: number): v is string =>
   typeof v === "string" && v.trim().length > 0 && v.length <= max;
 
@@ -207,6 +186,7 @@ export function materialFacts(m: MentorMemoMaterial): string[] {
   facts.push(
     `合格した課題: ${m.passedTaskCount}件${m.passedTasks.length ? ` (${m.passedTasks.map((t) => `「${t.title}」`).join("")})` : ""}`,
   );
+  if (m.consultations) facts.push(`管理者への相談: ${m.consultations}件`);
   const levels = listCounts(m.skills.counts, EVIDENCE_LEVEL_LABELS);
   facts.push(
     `スキル: ${levels || "まだ証拠がありません"}${m.skills.changed.length ? ` · この週に上がった ${m.skills.changed.map((s) => `${s.skill} (${EVIDENCE_LEVEL_LABELS[s.level]})`).join("、")}` : ""}`,
@@ -217,7 +197,6 @@ export function materialFacts(m: MentorMemoMaterial): string[] {
     facts.push(
       `続いている手元の失敗: ${m.failureStreaks.map((s) => `「${s.title}」${s.streak}回`).join("、")}`,
     );
-  facts.push(`支援: ${listCounts(readMemoSupport(m.support), SUPPORT_RECORD_LABELS) || "なし"}`);
   const r = m.reviews;
   const reasons = listCounts(r.escalationReasons, ROUTE_REASON_LABELS);
   facts.push(
@@ -236,7 +215,7 @@ export function fallbackAction(m: MentorMemoMaterial): MemoAction {
     sum(m.stumbles) > 0 ||
     m.failureStreaks.length > 0 ||
     m.reviews.aiEscalated > 0 ||
-    (m.support.consult ?? 0) > 0 ||
+    (m.consultations ?? 0) > 0 ||
     m.activity.activeDays === 0
   )
     return "message";

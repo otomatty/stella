@@ -1,0 +1,22 @@
+{
+  "runner": "git-record",
+  "environment": "static-web-02",
+  "submit": {
+    "files": []
+  },
+  "protected": [
+    "tests/*.checks.json"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q03-record",
+      "title": "学習の変更をコミットする",
+      "check": true,
+      "statement": "課題フォルダーから 3 つ上の学習フォルダーで Git を初期化し、名前とメールをローカル設定してください。notes.txt に今日の学習記録を追記し、.gitignore と一緒にコミットしてください。node_modules/ と .stella/last-run.json は Git の記録から除外してください。"
+    }
+  ]
+}

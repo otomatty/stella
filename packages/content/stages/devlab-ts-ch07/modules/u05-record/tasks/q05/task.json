@@ -21,11 +21,25 @@
   "problems": [
     {
       "id": "q05-01-category-count",
-      "title": "型 CategoryCount を、キーが Category、値が数値の Record として作る"
+      "title": "型 CategoryCount を、キーが Category、値が数値の Record として作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Record",
+          "description": "キーと値の対応を Record で表します"
+        }
+      ]
     },
     {
       "id": "q05-02-schedule",
-      "title": "型 Schedule を、キーが Weekday、値が文字列の配列の Record として作る"
+      "title": "型 Schedule を、キーが Weekday、値が文字列の配列の Record として作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Record",
+          "description": "キーと値の対応を Record で表します"
+        }
+      ]
     },
     {
       "id": "q05-03-empty-counts",
@@ -111,11 +125,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-type-reuse-utility-types-record"
   ],

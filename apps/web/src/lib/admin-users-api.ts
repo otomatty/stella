@@ -106,7 +106,6 @@ export interface AdminUserDetailData {
     title: string;
     unit_title: string;
     state: TaskStatus;
-    assisted: boolean;
     local_failure_streak: number;
   }[];
   concerns: { signal: string; title: string; body: string; created_at: string }[];

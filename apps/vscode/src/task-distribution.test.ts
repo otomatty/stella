@@ -45,6 +45,7 @@ afterEach(async () => {
 const bundle: TaskBundle = {
   manifest: {
     schemaVersion: 1,
+    problems: [{ id: "answer", title: "問題" }],
     id: "course/unit/q1",
     title: "課題",
     kind: "basic",
@@ -274,6 +275,34 @@ describe("課題の配布", () => {
       contentHash: updated.contentHash,
       files: makeHashes(updated.files),
     });
+  });
+  it("HTML の問題は雛形の行コメントだけが変わった編集中のファイルを残す", async () => {
+    const training = await root();
+    const manifest: TaskBundle["manifest"] = {
+      ...bundle.manifest,
+      runner: "static-preview",
+      problems: [{ id: "q1", title: "問1" }],
+      submit: { files: ["src/q1.html"] },
+      protected: ["tests/**"],
+    };
+    const oldHtml = "<!-- 問1 旧\n  説明 -->\n<h1>Title</h1>\n";
+    const newHtml = "<!-- 問1 新 -->\n\n<h1>Title</h1>\n";
+    const common = { ".stella/task.json": JSON.stringify(manifest), "tests/q1.checks.json": "{}" };
+    const first = nextBundle({ ...common, "src/q1.html": oldHtml });
+    const taskRoot = await installTask(training, {
+      ...first,
+      contentHash: bundle.contentHash,
+      manifest,
+    });
+    await writeFile(path.join(taskRoot, "src/q1.html"), "<p>learner</p>");
+    const updated = { ...nextBundle({ ...common, "src/q1.html": newHtml }), manifest };
+    const loadRevisionFiles = vi.fn(async () => ({
+      files: makeHashes(first.files),
+      codeHashes: { "src/q1.html": await starterCodeHash(Buffer.from(oldHtml), "src/q1.html") },
+    }));
+    expect(await installTask(training, updated, { loadRevisionFiles })).toBe(taskRoot);
+    expect(await readFile(path.join(taskRoot, "src/q1.html"), "utf8")).toBe("<p>learner</p>");
+    expect((await readReceipt(taskRoot)).files).toEqual(makeHashes(updated.files));
   });
   it("新しい版で保護されたファイルはコメントだけの変更でも衝突する", async () => {
     const training = await root();
@@ -1242,52 +1271,6 @@ describe("課題の配布", () => {
       expect(await readdir(training)).toEqual([]);
     },
   );
-});
-
-describe("固定した開始点", () => {
-  const fixedStart: TaskBundle = {
-    ...bundle,
-    files: { ...bundle.files, "index.js": Buffer.from("works so far").toString("base64") },
-  };
-  const now = new Date("2026-10-06T00:00:00.000Z");
-  it("元の課題フォルダーに触れず、隣のフォルダーに置いて使ったことを記録する", async () => {
-    const training = await root();
-    const original = await installTask(training, bundle);
-    await writeFile(path.join(original, "index.js"), "broken learner code");
-    const fixed = await installTask(training, fixedStart, { variant: "fixed-start", now });
-    expect(fixed).toBe(path.join(training, "course/unit/q1-fixed-start"));
-    expect(await readFile(path.join(original, "index.js"), "utf8")).toBe("broken learner code");
-    expect(await readFile(path.join(fixed, "index.js"), "utf8")).toBe("works so far");
-    expect(JSON.parse(await readFile(path.join(fixed, ".stella/support.json"), "utf8"))).toEqual([
-      { kind: "fixed-start", at: now.toISOString(), detail: "固定した開始点から始めた" },
-    ]);
-    expect(
-      JSON.parse(await readFile(path.join(fixed, ".stella/distribution.json"), "utf8")),
-    ).toEqual({
-      taskId: bundle.manifest.id,
-      contentHash: bundle.contentHash,
-      variant: "fixed-start",
-      files: makeHashes(fixedStart.files),
-    });
-    // 開き直しても記録や作業を書き換えない。
-    await writeFile(path.join(fixed, "index.js"), "learner continues");
-    expect(await installTask(training, fixedStart, { variant: "fixed-start" })).toBe(fixed);
-    expect(await readFile(path.join(fixed, "index.js"), "utf8")).toBe("learner continues");
-  });
-  it("通常の配布記録があるフォルダーを固定した開始点として扱わない", async () => {
-    const training = await root();
-    const fixed = path.join(training, "course/unit/q1-fixed-start");
-    await mkdir(path.join(fixed, ".stella"), { recursive: true });
-    await writeFile(
-      path.join(fixed, ".stella/distribution.json"),
-      JSON.stringify({ taskId: bundle.manifest.id, contentHash: bundle.contentHash }),
-    );
-    const conflict = await conflictOf(
-      installTask(training, fixedStart, { variant: "fixed-start" }),
-    );
-    expect(conflict.reason).toBe("occupied");
-    expect(conflict.files).toEqual([".stella/distribution.json"]);
-  });
 });
 
 describe("問題つきの課題の配布", () => {

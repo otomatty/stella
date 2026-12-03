@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LessonRow, StageWithChildren } from "@stella/shared/cms/types";
 import type { StaffStageTask } from "@stella/shared/tasks/staff-stage";
-import { SOLUTION_UNLOCK_ATTEMPTS } from "@stella/shared/tasks/help";
 import {
   adjacentStageLessons,
   lessonVideoStatus,
@@ -10,7 +9,6 @@ import {
   groupStageSections,
   prerequisitesLabel,
   parseStaffStageTab,
-  taskSupportLabel,
 } from "./staff-stage-detail";
 
 const task: StaffStageTask = {
@@ -20,8 +18,6 @@ const task: StaffStageTask = {
   kind: "basic",
   estimatedMinutes: 30,
   lessonId: "task-lesson",
-  support: null,
-  variantCount: 2,
   counts: {
     started: 4,
     localPassed: 3,
@@ -39,21 +35,6 @@ describe("stage detail", () => {
       expect(parseStaffStageTab(value)).toBe("tasks");
     for (const value of ["outline", "learners"] as const)
       expect(parseStaffStageTab(value)).toBe(value);
-  });
-  it("ヒントとすべての解答例の条件を表示する", () => {
-    expect(taskSupportLabel(null)).toBe("—");
-    expect(taskSupportLabel({ hintLevels: 0, solutionUnlock: "never" })).toBe(
-      "ヒント: なし / 解答例: 出さない",
-    );
-    expect(taskSupportLabel({ hintLevels: 3, solutionUnlock: "after-hints" })).toBe(
-      "ヒント: 3 段 / 解答例: ヒントのあと",
-    );
-    expect(taskSupportLabel({ hintLevels: 1, solutionUnlock: "attempts-or-passed" })).toBe(
-      `ヒント: 1 段 / 解答例: ${SOLUTION_UNLOCK_ATTEMPTS} 回か合格後`,
-    );
-    expect(taskSupportLabel({ hintLevels: 0, solutionUnlock: "passed" })).toBe(
-      "ヒント: なし / 解答例: 合格後",
-    );
   });
   it("種別・確認待ち・題か ID の条件を組み合わせて絞る", () => {
     const other: StaffStageTask = {

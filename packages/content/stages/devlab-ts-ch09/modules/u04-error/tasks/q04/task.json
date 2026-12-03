@@ -47,11 +47,35 @@
     },
     {
       "id": "q04-07-validation-error",
-      "title": "Error を継承したクラス ValidationError を書く"
+      "title": "Error を継承したクラス ValidationError を書く",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Error",
+          "description": "Error を継承して作ります"
+        },
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q04-08-timeout-error",
-      "title": "Error を継承したクラス TimeoutError を書く"
+      "title": "Error を継承したクラス TimeoutError を書く",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Error",
+          "description": "Error を継承して作ります"
+        },
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q04-09-http-status-of",
@@ -113,11 +137,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-builtin-api-error",
     "SRC-typescriptbook-statements-exception"

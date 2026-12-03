@@ -1,3 +1,4 @@
+import type { StyleReviewStatus } from "./problems.js";
 import { blockingStep, type LockStep } from "./step-lock.js";
 
 export type ProblemResultSource = "tests" | "manual" | "legacy-pass";
@@ -36,6 +37,8 @@ export interface TaskProblemStepSummary {
   manual?: boolean;
   resultSource?: ProblemResultSource;
   firstPassedAt?: string | null;
+  styleStatus?: StyleReviewStatus;
+  hasStyle?: true;
 }
 
 /** 問番号は教材の problems の位置、提出の順序はレッスン一覧の位置で決まります。 */
@@ -53,12 +56,13 @@ export function presentProblemStep(
   steps: readonly LockStep[],
   index: number,
   done: ReadonlySet<string>,
+  unlocked: ReadonlySet<string> = done,
 ): PresentedProblemStep | null {
   const step = steps[index];
   if (step?.kind !== "problem") return null;
   if (done.has(step.id)) return { state: "submitted", blocking: null };
 
-  const blocking = blockingStep(steps, index, done);
+  const blocking = blockingStep(steps, index, unlocked);
   if (!blocking) return { state: "open", blocking: null };
   return { state: blocking.kind === "problem" ? "locked-previous" : "locked-video", blocking };
 }

@@ -7,6 +7,7 @@ import {
   profiles,
   sections,
   stages,
+  submissions,
   taskProblemResults,
   tasks,
   tenants,
@@ -104,5 +105,48 @@ describe("受講状況レポートの問題レッスン (実 SQLite)", () => {
     expect(await report()).toEqual([
       expect.objectContaining({ completed_lessons: 2, total_lessons: 2, progress_pct: 100 }),
     ]);
+  });
+});
+
+describe("成績レポートの書き方の照合の足場 (実 SQLite)", () => {
+  const fixture = sqliteD1();
+  const env = { DB: fixture.binding, AUTH_JWT_SECRET: "test-secret" } as Env;
+  const db = getDb(env);
+  afterEach(() => fixture.sqlite.close());
+
+  it("成績レポートに書き方の照合の足場 (style-review) の提出を出さず、合計にも数えない", async () => {
+    await db.batch([
+      db.insert(tenants).values({ id: "ses", name: "テスト" }),
+      db.insert(profiles).values([
+        { id: "learner", displayName: "受講者", role: "student" },
+        { id: "boss", displayName: "管理者", role: "admin" },
+      ]),
+      db.insert(submissions).values([
+        {
+          id: "real",
+          studentId: "learner",
+          stageTitle: "ステージ",
+          assignmentTitle: "課題",
+          code: "code",
+        },
+        {
+          id: "anchor",
+          studentId: null,
+          stageTitle: "ステージ",
+          assignmentTitle: "課題",
+          code: "",
+          submissionMode: "style-review",
+        },
+      ]),
+    ]);
+    const { app } = mountTestApp(env, reportsRoute);
+    const token = await signAccessToken("test-secret", "boss", "boss@example.com");
+    const response = await request(app, env, "/api/reports/grades", { token });
+    expect(response.status, await response.clone().text()).toBe(200);
+    const { report } = await json<{
+      report: { rows: { user_id: string | null }[]; total: number };
+    }>(response);
+    expect(report.total).toBe(1);
+    expect(report.rows.map((r) => r.user_id)).toEqual(["learner"]);
   });
 });

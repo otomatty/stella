@@ -9,7 +9,7 @@ import type {
   MessageParam,
   TextBlockParam,
 } from "@anthropic-ai/sdk/resources/messages/messages.js";
-import { type MentorMemoMaterial, readMemoSupport } from "@stella/shared/mentoring/weekly-memo";
+import type { MentorMemoMaterial } from "@stella/shared/mentoring/weekly-memo";
 
 /** 指示と入力の組み立てを変えたら上げる。メモごとに記録する。 */
 export const MENTOR_MEMO_PROMPT_VERSION = "2026-11-30.1";
@@ -25,10 +25,10 @@ const INSTRUCTIONS = `あなたは STELLA (Web 開発の研修) で、担当講�
 # 入力の読み方
 - activity: その週に学習の記録がある日数、視聴の分数、完了したレッスン、提出の数。
 - passedTasks / passedTaskCount: その週に初めて合格した課題。
-- skills: スキルの水準ごとの数 (supported = 支援付き、independent = 自力で確認、retained = 時間を空けて確認) と、その週に上がったスキル。
-- stumbles: その週に担当講師へ送ったつまずきの知らせ (local-failures = 同じ課題で手元の失敗が続く、idle = 学習が止まる、assessment-b = 確認Bに落ちる、review-escalations = 人に回る提出が続く、hints-exhausted = 合格前にヒントを最後の段まで開いた)。ヒントを開くのは支援の記録で、罰ではありません。行き詰まっているかもしれない合図として読みます。
+- consultations: 管理者への相談件数。
+- skills: スキルの水準ごとの数 (independent = 確認済み、retained = 時間を空けて確認) と、その週に上がったスキル。
+- stumbles: その週に担当講師へ送ったつまずきの知らせ (local-failures = 同じ課題で手元の失敗が続く、idle = 学習が止まる、assessment-b = 確認Bに落ちる、review-escalations = 人に回る提出が続く)。
 - failureStreaks: 今も続いている手元の失敗。
-- support: その週の支援 (hint = ヒント、solution = 解答の表示、fixed-start = 固定した開始点、instructor = 講師の実装支援、ai-answer = AI の解答生成、consult = 講師への相談)。
 - reviews: その週の AI の一次レビュー (aiConfirmed = AI で合格、aiResubmitted = AI が再提出にした、aiEscalated = 講師の確認に回った) と回った理由、満たせなかった必須項目、講師の判定 (humanPass・humanResubmit)。
 
 # 書くもの
@@ -48,13 +48,12 @@ export function buildMentorMemoPrompt(material: MentorMemoMaterial): {
   system: TextBlockParam[];
   messages: MessageParam[];
 } {
-  const input = { ...material, support: readMemoSupport(material.support) };
   return {
     system: [{ type: "text", text: INSTRUCTIONS }],
     messages: [
       {
         role: "user",
-        content: `次の材料から育成メモを書いてください。\n\n<material>\n${JSON.stringify(input, null, 2)}\n</material>`,
+        content: `次の材料から育成メモを書いてください。\n\n<material>\n${JSON.stringify(material, null, 2)}\n</material>`,
       },
     ],
   };

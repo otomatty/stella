@@ -292,7 +292,7 @@ describe("export-seed-sql (sqlite)", () => {
     expect(sql).not.toContain(`delete from sections where stage_id = '${webFundamentals}');`);
   });
 
-  it("退役した19ステージの安定 UUID を削除し、引き継ぐ6ステージは削除しない", () => {
+  it("退役した20ステージの安定 UUID を削除し、引き継ぐ6ステージは削除しない", () => {
     const retired = [
       "it-basics",
       "modern-css-basics",
@@ -313,6 +313,7 @@ describe("export-seed-sql (sqlite)", () => {
       "cicd-basics",
       "linux-ops-basics",
       "observability-basics",
+      "csharp-foundations",
     ];
     for (const slug of retired) {
       const id = stableUuid(`course:ses:${slug}`);
@@ -687,6 +688,18 @@ describe("export-seed-sql (sqlite)", () => {
       values ('upgrade-learner', 'ses', 'student', '受講者', 1)`);
 
       const retired = stageId("typescript-basics");
+      const retiredCsharp = stageId("csharp-foundations");
+      db.prepare(`insert into stages (id, tenant_id, slug, title, status, format, created_at, updated_at)
+        values (?, 'ses', 'csharp-foundations', 'C# の基礎', 'published', 2, 1, 1)`).run(
+        retiredCsharp,
+      );
+      db.prepare(`insert into sections (id, stage_id, title, "order", created_at)
+        values ('old-csharp-section', ?, '旧 C# 単元', 0, 1)`).run(retiredCsharp);
+      const retiredTask = "csharp-foundations/u01/q01";
+      db.prepare(`insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+        values (?, 'old-csharp-section', '旧 C# 課題', 'basic', 'calc', '{"uses":[],"assesses":[]}', 10, 0, 'old', '{}', '{}')`).run(
+        retiredTask,
+      );
       db.prepare(`insert into stages (id, tenant_id, slug, title, status, created_at, updated_at)
       values (?, 'ses', 'typescript-basics', '旧教材', 'published', 1, 1)`).run(retired);
       db.prepare(`insert into sections (id, stage_id, title, "order", created_at)
@@ -716,7 +729,7 @@ describe("export-seed-sql (sqlite)", () => {
         "sql-basics",
         "auth-basics",
       ];
-      for (const slug of ["typescript-basics", ...reused]) {
+      for (const slug of ["typescript-basics", "csharp-foundations", ...reused]) {
         db.prepare(`insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at)
         values (?, 'ses', 'upgrade-learner', ?, 'active', 1)`).run(
           `enrollment-${slug}`,
@@ -775,6 +788,7 @@ describe("export-seed-sql (sqlite)", () => {
       db.exec(sql);
       expect(db.prepare("select count(*) as count from lesson_revisions").get()).toEqual(revisions);
       expect(db.prepare("select id from stages where id = ?").get(retired)).toBeUndefined();
+      expect(db.prepare("select id from stages where id = ?").get(retiredCsharp)).toBeUndefined();
       for (const [table, column, value] of [
         ["sections", "id", "old-section"],
         ["sections", "id", "reused-old-section"],
@@ -793,6 +807,10 @@ describe("export-seed-sql (sqlite)", () => {
         ["quiz_attempts", "id", "old-attempt"],
         ["enrollments", "id", "enrollment-typescript-basics"],
         ["certificates", "id", "certificate-typescript-basics"],
+        ["sections", "id", "old-csharp-section"],
+        ["tasks", "id", retiredTask],
+        ["enrollments", "id", "enrollment-csharp-foundations"],
+        ["certificates", "id", "certificate-csharp-foundations"],
       ] as const) {
         expect(
           db.prepare(`select * from ${table} where ${column} = ?`).get(value),
@@ -855,7 +873,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
   it("解答例の削除指定を private の素材・公開 bundle・seed SQL に入れない", () => {
     const control = readFileSync(
       new URL(
-        "../../content/stages/html-css-basics/modules/u00-files/tasks/q03-rename/private/solution/.stella-solution.json",
+        "../../content/stages/html-css-basics/modules/u00-files/tasks/files/private/solution/.stella-solution.json",
         import.meta.url,
       ),
     );
@@ -865,19 +883,14 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
     expect(sql).not.toContain("mutantRemoves");
   });
 
-  it("課題の private/ とヒントは task_private にだけ入り、配布 bundle・レッスンに出ない", () => {
+  it("課題の private/ は task_private にだけ入り、配布 bundle・レッスンに出ない", () => {
     const stagesDir = new URL("../../content/stages/", import.meta.url);
     const taskDir = new URL(
       "dev-env-basics/modules/u02-first-task/tasks/q01-first-page/",
       stagesDir,
     );
-    const explanation = new URL("private/explanation.md", taskDir);
     const statements = sql.split("\n");
-    for (const file of [
-      new URL("private/solution/src/q01-first-page.html", taskDir),
-      explanation,
-      new URL("hints.md", taskDir),
-    ]) {
+    for (const file of [new URL("private/solution/src/q01-first-page.html", taskDir)]) {
       const encoded = readFileSync(file).toString("base64");
       const carrying = statements.filter((line) => line.includes(encoded));
       expect(carrying.length, file.pathname).toBeGreaterThan(0);
@@ -891,9 +904,6 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
         file.pathname,
       ).toBe(true);
     }
-    const lastLine = readFileSync(explanation, "utf8").trim().split("\n").at(-1);
-    expect(lastLine, explanation.pathname).toBeTruthy();
-    expect(sql, explanation.pathname).not.toContain(lastLine);
   });
 
   it("最初の課題は手順のあとに問題レッスンを置き、課題文レッスンと固定した開始点を持たない", () => {
@@ -906,7 +916,10 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
       "problem-u02-first-task-q01-first-page-q01-first-page",
     );
     const readme = lessonUuid("ses", stage, "task-u02-first-task-q01-first-page");
-    const lessonRows = sql.split("\n").filter((line) => line.startsWith("insert into lessons "));
+    // 問題レッスンの本文は複数行なので、行ではなく ";\n" 区切りの 1 文として取る。
+    const lessonRows = sql
+      .split(";\n")
+      .filter((statement) => statement.startsWith("insert into lessons "));
     expect(lessonRows.some((line) => line.includes(`select '${readme}', s.id,`))).toBe(false);
     expect(lessonRows.find((line) => line.includes(`select '${steps}', s.id,`))).toContain(
       "'はじめての課題の手順', 'text', 4,",
@@ -916,10 +929,10 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
     expect(problemRow).toContain(`'${taskId}', 'q01-first-page'`);
     expect(sql).toMatch(
       new RegExp(
-        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*null, null\\) on conflict`,
+        `insert into tasks \\([^)]*lesson_id\\) values \\('${taskId}',.*null\\) on conflict`,
       ),
     );
-    expect(sql).toContain(`delete from task_fixed_starts where task_id = '${taskId}';`);
+    expect(sql).not.toContain("task_fixed_starts");
   });
 
   it("checkout の範囲のコーディング規則だけを入れ替える", () => {

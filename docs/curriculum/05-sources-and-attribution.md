@@ -41,7 +41,7 @@ MDNはWeb技術の学習・参照用資料として使う。HTMLやJavaScriptの
 | DOM・イベント | MDNの該当するWeb APIのページ | [WHATWG DOM Standard](https://dom.spec.whatwg.org/) | 要素の取得、変更、イベント、伝播、ブラウザの機能 |
 | fetch・HTTP | MDNの該当API・HTTP解説 | [WHATWG Fetch Standard](https://fetch.spec.whatwg.org/)、[RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) | 非同期通信、応答、メソッド、状態コード、オリジン |
 | TypeScript | [公式Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) | [公式Docs](https://www.typescriptlang.org/docs/)のReference、TSConfig、リリース情報 | 型、絞り込み、関数、オブジェクト、コンパイラ設定 |
-| C#との比較・既存教材 | [Microsoft Learn C#ガイド](https://learn.microsoft.com/ja-jp/dotnet/csharp/) | 同サイトの言語リファレンス・仕様と採用版の.NET API | 型、条件、配列、関数等の共通点と違い |
+| C#との比較 | [Microsoft Learn C#ガイド](https://learn.microsoft.com/ja-jp/dotnet/csharp/) | 同サイトの言語リファレンス・仕様と採用版の.NET API | 型、条件、配列、関数等の共通点と違い |
 
 JavaScriptの言語機能と、DOM・fetch等の実行環境が提供する機能を分けて説明する。TypeScriptの型確認と、実行時の入力検証も別の仕組みとして扱う。CSSは単一の「CSS3」の資料で済ませず、該当するモジュールの文書とブラウザ対応を確認する。
 
@@ -260,7 +260,7 @@ JSONの検査やリンクの応答確認だけでは、資料が説明の根拠�
 
 教材を公開する前、次の受講期を開始する前、技術を更新する時に、対象版、参照先、コード、受入条件を再確認する。受講途中の参照元や問題を上書きせず、変更した単元を新しい版として公開する。重大な誤りを修正する場合は、影響を受ける課題・評価と受講者を特定して訂正を案内する。
 
-既存のC#教材にも同じ記載方針を適用する。ただし、現在の教材すべての出典を確認済みとは扱わない。単元ごとにMicrosoft Learn等と照合し、独自課題の表示、参照元、対象のC#・.NET版を順次整える。
+C# の基礎は 2026-12-03 に退役した (#428)。C# 教材を作るときも、単元ごとに Microsoft Learn 等と照合し、独自課題の表示、参照元、対象の C#・.NET 版を記録する。
 
 ## 10 学習者自身が調べられるようにする
 

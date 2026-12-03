@@ -4,10 +4,8 @@ import {
   extensionSatisfies,
   extensionUpgradeMessage,
   requiredExtensionVersion,
-  requiredExtensionVersionForFiles,
 } from "./extension-compat.js";
 import type { TaskManifest } from "./manifest.js";
-import { RUNNER_IDS } from "./runners.js";
 
 function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
   return {
@@ -16,6 +14,7 @@ function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
     title: "型を付ける",
     kind: "basic",
     runner: "ts-test",
+    problems: [{ id: "q01", title: "型を付ける" }],
     submit: { files: ["src/main.ts"] },
     protected: [],
     checks: { lint: false, format: false },
@@ -24,6 +23,14 @@ function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
 }
 
 describe("requiredExtensionVersion", () => {
+  it.each([
+    manifest({ runner: "git-record", problems: [{ id: "q01", title: "確認する", check: true }] }),
+    manifest({ problems: [{ id: "q01", title: "作る", folder: true, statement: "問題文" }] }),
+  ])("確認だけの問題と問題文は 0.19.0 以上が要る", (task) => {
+    expect(requiredExtensionVersion(task)).toBe("0.19.0");
+    expect(extensionSatisfies("0.18.0", "0.19.0")).toBe(false);
+  });
+
   it("toolchain 2 は拡張 0.14.0 以上が要る", () => {
     const task = manifest({
       toolchain: 2,
@@ -32,78 +39,25 @@ describe("requiredExtensionVersion", () => {
       problemSteps: true,
     });
     expect(requiredExtensionVersion(task)).toBe("0.14.0");
-    expect(requiredExtensionVersion(task, [".stella/task.json"])).toBe("0.14.0");
     expect(extensionSatisfies("0.13.0", "0.14.0")).toBe(false);
     expect(extensionSatisfies("0.14.0", "0.14.0")).toBe(true);
   });
 
-  it.each(["ts-test", "dotnet-test"] as const)("%s は 0.6.0 以上が要る", (runner) => {
-    expect(requiredExtensionVersion(manifest({ runner }))).toBe("0.6.0");
-  });
-
-  it.each(["ts-test", "dotnet-test"] as const)(
-    "%s の問題つき課題は runner より高い 0.8.0 以上が要る",
-    (runner) => {
-      expect(
-        requiredExtensionVersion(
-          manifest({ runner, problems: [{ id: "q01", title: "型を付ける" }] }),
-        ),
-      ).toBe("0.8.0");
-    },
-  );
-
-  it("git-record は 0.7.0 以上が要る", () => {
-    expect(requiredExtensionVersion(manifest({ runner: "git-record" }))).toBe("0.7.0");
-  });
-
-  it("ほかの runner には最低版の要件がない", () => {
-    for (const runner of RUNNER_IDS) {
-      if (runner === "ts-test" || runner === "dotnet-test" || runner === "git-record") continue;
-      expect(requiredExtensionVersion(manifest({ runner })), runner).toBeNull();
-    }
-  });
-
-  it("runner の要件がなくても、問題つきなら 0.8.0 以上が要る", () => {
-    expect(
-      requiredExtensionVersion(
-        manifest({ runner: "http-mock", problems: [{ id: "q01", title: "型を付ける" }] }),
-      ),
-    ).toBe("0.8.0");
-  });
-
-  it.each(["node-test", "dom-test", "static-preview"] as const)(
-    "%s の問題つき課題は配布に 0.17.0 以上が要る",
-    (runner) => {
-      const task = manifest({ runner, problems: [{ id: "q01", title: "実装する" }] });
-      expect(requiredExtensionVersion(task)).toBe("0.17.0");
-      for (const paths of [[".stella/task.json"], ["README.md", ".stella/task.json"]]) {
-        expect(requiredExtensionVersion(task, paths)).toBe("0.17.0");
-        expect(requiredExtensionVersionForFiles(task, paths)).toBe("0.17.0");
-      }
-      expect(extensionSatisfies("0.16.2", "0.17.0")).toBe(false);
-      expect(extensionSatisfies("0.17.0", "0.17.0")).toBe(true);
-    },
-  );
-
   it.each([
-    [undefined, "0.8.0"],
-    [true, "0.11.0"],
-  ] as const)(
-    "README のない問題つき課題は 0.12.0 以上が要る (problemSteps: %s)",
-    (problemSteps, previousMinimum) => {
-      const task = manifest({ problems: [{ id: "q01", title: "型を付ける" }], problemSteps });
-      expect(requiredExtensionVersion(task)).toBe(previousMinimum);
-      expect(requiredExtensionVersion(task, ["README.md", ".stella/task.json"])).toBe(
-        previousMinimum,
-      );
-      expect(requiredExtensionVersion(task, ["docs/README.md", ".stella/task.json"])).toBe(
-        "0.12.0",
-      );
-    },
-  );
+    ["ts-test", "0.12.0"],
+    ["http-mock", "0.12.0"],
+    ["node-test", "0.17.0"],
+    ["dom-test", "0.17.0"],
+    ["static-preview", "0.17.0"],
+    ["e2e", "0.19.0"],
+    ["next-app", "0.19.0"],
+  ] as const)("%s の問題つき課題は %s 以上が要る", (runner, version) => {
+    expect(requiredExtensionVersion(manifest({ runner }))).toBe(version);
+  });
 
-  it("問題のない課題の最低版はファイル一覧で変わらない", () => {
-    expect(requiredExtensionVersion(manifest(), [".stella/task.json"])).toBe("0.6.0");
+  it("フォルダーの問題は 0.18.0 以上が要る", () => {
+    const task = manifest({ problems: [{ id: "q01", title: "作る", folder: true }] });
+    expect(requiredExtensionVersion(task)).toBe("0.18.0");
   });
 });
 

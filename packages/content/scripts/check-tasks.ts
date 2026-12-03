@@ -115,6 +115,7 @@ const toolFingerprint = createHash("sha256")
       { root: BUN_RESOURCES_DIR, base: repoRoot },
       { root: join(repoRoot, "packages/content/templates/runners"), base: repoRoot },
       { root: join(repoRoot, "packages/shared/src/tasks"), base: repoRoot },
+      { root: join(repoRoot, "packages/shared/src/grading/style-syntax.ts"), base: repoRoot },
       { root: join(repoRoot, "packages/content/scripts/lib/task-run-check.ts"), base: repoRoot },
       { root: join(repoRoot, "packages/content/scripts/lib/task-check-pool.ts"), base: repoRoot },
     ]),
@@ -126,7 +127,6 @@ const toolFingerprint = createHash("sha256")
 for (const task of selected) {
   // 公開境界は毎回見る。キャッシュが飛ばすのは解答例と誤答の実行だけ。
   parsePublicTaskBundle(task.bundle);
-  if (task.fixedStart) parsePublicTaskBundle({ ...task.bundle, files: task.fixedStart });
 }
 const cacheKeys = new Set<string>();
 const deps = new DependencyPool();
@@ -138,22 +138,19 @@ try {
       const cacheKey = taskCheckCacheKey(taskCheckCacheInput(task, toolFingerprint));
       cacheKeys.add(cacheKey);
       const cacheFile = join(cacheDir, cacheKey);
-      const label = `${task.variantOf ? `類題 (${task.variantOf} の予備)` : "課題"}: ${task.definition.id}`;
+      const label = `課題: ${task.definition.id}`;
       if (!noCache && existsSync(cacheFile)) {
         return `${label} — キャッシュ (解答例と誤答の実行を飛ばしました)`;
       }
       await solutionPasses(task, task.bundle.files, "配布ファイル", { deps });
       // 固定した開始点からも解答例が通ることを確かめる。
-      if (task.fixedStart) await solutionPasses(task, task.fixedStart, "固定した開始点", { deps });
-      // 典型的な誤答 (類題は必須、#39) がテストで落ちること。
+      // 典型的な誤答 がテストで落ちること。
       const mutants = await mutantsFail(task, { deps });
       if (!noCache) {
         mkdirSync(cacheDir, { recursive: true });
         writeFileSync(cacheFile, "");
       }
-      return `${label} — 解答例合格・private の配布なし${
-        task.fixedStart ? "・固定した開始点あり" : ""
-      }${mutants > 0 ? `・誤答 ${mutants} 件が不合格` : ""}`;
+      return `${label} — 解答例合格・private の配布なし${mutants > 0 ? `・誤答 ${mutants} 件が不合格` : ""}`;
     },
     (line) => console.log(line),
   );
@@ -166,7 +163,4 @@ if (!stage && !changed && !noCache && existsSync(cacheDir)) {
     if (entry.isFile() && !cacheKeys.has(entry.name)) unlinkSync(join(cacheDir, entry.name));
   }
 }
-const variants = selected.filter((task) => task.variantOf).length;
-console.log(
-  `${stage ? `${stage} の` : ""}新形式の課題: ${selected.length - variants} 件・予備の類題: ${variants} 件`,
-);
+console.log(`${stage ? `${stage} の` : ""}新形式の課題: ${selected.length} 件`);

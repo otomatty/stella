@@ -6,6 +6,7 @@ const manifest = {
   title: "課題",
   kind: "basic",
   runner: "node-test",
+  problems: [{ id: "index", title: "作る" }],
   submit: { files: ["src/**"] },
 };
 describe("課題の公開境界", () => {

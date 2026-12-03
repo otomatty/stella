@@ -38,7 +38,6 @@ import { sortNatural } from "./natural-order.mjs";
 import { parseQuiz } from "./parse-quiz.js";
 import { parseKnowledge, readKnowledgeMetadata } from "./parse-knowledge.js";
 import {
-  assertFixedStartCovers,
   assertKnownSkills,
   readEnvironment,
   readUnit,
@@ -48,7 +47,7 @@ import {
 } from "./task-content.js";
 import { parseSlides } from "./parse-slides.js";
 import { splitSlides } from "./split-slides.js";
-import { assertTaskRules, type CodingRule, readCodingRules } from "./coding-rules.js";
+import { type CodingRule, readCodingRules } from "./coding-rules.js";
 import type { StageColor, StageConfig, QuizSeed } from "./types.js";
 
 /** 既存コード互換。新ステージのテナントは stage.json の tenantId。 */
@@ -453,6 +452,7 @@ function unwrapProblemIntroduction(text: string): string {
 
 /** 画面に題名があるので、雛形のコメントから問題を解くための補足だけを本文にする。 */
 function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string): string {
+  if (problem.statement !== undefined) return problem.statement;
   const path = problemFiles(task.definition.runner, problem.id)?.source;
   const file = path ? task.bundle.files[path] : undefined;
   const source = file ? Buffer.from(file, "base64").toString("utf8") : "";
@@ -786,19 +786,16 @@ function buildOneStage(
     }
 
     if (config.format === 2) {
-      // 動画のあとに出す問題と類題 (#39) では、課題文は VS Code で読む。
+      // 動画のあとに出す問題では、課題文は VS Code で読む。
       for (const task of tasks.filter((t) => t.unitId === moduleDir)) {
         if (task.lessonId === null) continue;
-        const readme = task.bundle.files["README.md"];
-        const problems = task.definition.problems;
         lessons.push({
           id: task.lessonId,
-          title: problems ? `${task.definition.title}の問題` : `${task.definition.title} 課題文`,
+          title: `${task.definition.title}の問題`,
           type: "text",
-          duration: problems ? `${problems.length} 問` : "5分",
+          duration: `${task.definition.problems.length} 問`,
           status: "todo",
-          markdown:
-            problems || readme === undefined ? "" : Buffer.from(readme, "base64").toString("utf8"),
+          markdown: "",
         });
       }
     }
@@ -822,8 +819,6 @@ function buildOneStage(
     });
   }
 
-  // 固定した開始点が実装を含むのはステージの課題だけ (類題は出題した受講者にしか配らない)。
-  assertFixedStartCovers(tasks.filter((t) => !t.variantOf));
   insertProblemSteps(sections, tasks, stepsAfterTopic);
 
   // タイポしたキーの演習が黙って消えないように、未使用キーはビルドで落とす。
@@ -836,7 +831,7 @@ function buildOneStage(
     );
   }
 
-  if (config.completion === "tasks" && !tasks.some((task) => !task.variantOf)) {
+  if (config.completion === "tasks" && tasks.length === 0) {
     throw new Error(`stages/${slug}/stage.json の completion: tasks には課題が必要です。`);
   }
 
@@ -1037,36 +1032,7 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
   assertPrerequisiteCycles(stages);
   resolveTaskRefs(tasks, stages, refLessonsByStage);
 
-  // 課題が指すコーディング規則の存在・範囲・導入済みかを確かめる (07 §6.4.1)。
-  // 前提は準備中のステージ (modules が無い) を経由しうるので、全ステージの stage.json から引く。
   const codingRules = readCodingRules(dirname(stagesRoot));
-  const prerequisites = new Map<string, string[]>();
-  const prerequisitesOf = (slug: string): string[] => {
-    if (!prerequisites.has(slug)) {
-      const file = join(stagesRoot, slug, "stage.json");
-      const raw = existsSync(file)
-        ? (JSON.parse(readFileSync(file, "utf8")) as { prerequisites?: unknown })
-        : {};
-      prerequisites.set(
-        slug,
-        Array.isArray(raw.prerequisites)
-          ? raw.prerequisites.filter((p): p is string => typeof p === "string")
-          : [],
-      );
-    }
-    return prerequisites.get(slug) ?? [];
-  };
-  for (const task of tasks)
-    assertTaskRules(
-      {
-        id: task.definition.id,
-        stageId: task.stageId,
-        unitId: task.unitId,
-        rules: task.definition.review.rules ?? [],
-      },
-      codingRules,
-      prerequisitesOf,
-    );
 
   return { stages, quizzes, tasks, units, codingRules };
 }

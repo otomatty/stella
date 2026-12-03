@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import {
   SKILL_MAP_APPEARANCE_PREREQUISITES,
   SKILL_MAP_APPEARANCES,
@@ -81,7 +81,17 @@ describe("buildContentManifest", () => {
     expect(lessons?.[7]).toMatchObject({
       title: "問1 税込価格を返す",
       type: "text",
-      markdown: "税率10%。税額の1円未満は切り捨て\n\n例: addTax(1000) → 1100",
+      markdown: [
+        "税率10%。税額の1円未満は切り捨て",
+        "",
+        "入力: price（税抜きの価格。0 以上の整数の円）  ",
+        "出力: 税込価格（number）。税額は price の 10% で、1円未満は切り捨てる。税額を price に足した値を返す  ",
+        "例:  ",
+        "addTax(1000) → 1100  ",
+        "addTax(980) → 1078（税額は 98）  ",
+        "addTax(5) → 5（税額は 0.5 の切り捨てで 0）  ",
+        "条件: 税額を計算した結果は、名前を付けた const の変数に入れてから使う。",
+      ].join("\n"),
     });
     expect(lessons?.find((lesson) => lesson.id.endsWith("q01-q01-let-const"))?.title).toBe(
       "応用 letとconst（応用問題）",
@@ -105,51 +115,75 @@ describe("buildContentManifest", () => {
   });
 
   it("動画で解放しない問題つきの課題にも一覧用のレッスンを作る", () => {
-    const task = tasks.find(
-      ({ definition }) => definition.id === "csharp-foundations/m13-date-check/q01-check-date8",
-    );
-    expect(task?.bundle.files).not.toHaveProperty("README.md");
-    const lesson = stages
-      .find(({ id }) => id === task?.stageId)
-      ?.sections?.find(({ id }) => id === task?.unitId)
-      ?.lessons.find(({ id }) => id === task?.lessonId);
-    expect(lesson).toMatchObject({
-      id: "task-m13-date-check-q01-check-date8",
-      title: `${task?.definition.title}の問題`,
-      duration: "1 問",
-      markdown: "",
-    });
-  });
-
-  it("問題のない課題は今までどおり課題文を載せる", () => {
-    const root = mkdtempSync(join(tmpdir(), "manifest-plain-task-"));
+    const root = mkdtempSync(join(tmpdir(), "manifest-problem-task-"));
+    const stagesRoot = join(root, "stages");
+    const stage = "stages/fixture-calculation";
+    const unit = `${stage}/modules/u01`;
+    const taskDir = `${unit}/tasks/q01-add`;
+    const environment = "node-test-02";
+    const skills = { uses: [], assesses: ["addition"] };
+    const files = {
+      "skills.json": JSON.stringify([{ id: "addition", title: "足し算" }]),
+      "patterns.json": JSON.stringify([{ id: "addition", title: "足し算" }]),
+      "sources/registry.json": JSON.stringify({ schemaVersion: "2.1", sources: [] }),
+      [`${stage}/stage.json`]: JSON.stringify({
+        format: 2,
+        title: "計算の練習",
+        plannedHours: 1,
+        environment,
+      }),
+      [`${unit}/unit.json`]: JSON.stringify({ plannedHours: 1, skills, reuses: [] }),
+      [`${unit}/references.json`]: JSON.stringify({
+        schemaVersion: "2.1",
+        unitId: "fixture-calculation/u01@1",
+        environmentRef: `${environment}@1`,
+        contentHash: "a".repeat(64),
+        uses: [],
+      }),
+      [`${taskDir}/task.json`]: JSON.stringify({
+        id: "fixture-calculation/u01/q01-add",
+        title: "足し算",
+        kind: "basic",
+        pattern: "addition",
+        skills,
+        runner: "node-test",
+        environment,
+        problems: [{ id: "q01", title: "足す" }],
+        submit: { files: ["src/**/*.js"], explanation: false, debuggingRecord: false },
+        protected: ["tests/**"],
+        checks: { lint: false, format: false },
+        sources: [],
+        estimatedMinutes: 10,
+      }),
+      [`${taskDir}/starter/src/q01.js`]: "// Q01 足す\n// 2 つの整数を足す。\n",
+      [`${taskDir}/tests/q01.test.js`]: "// 足し算を確認するテストの見本\n",
+      [`${taskDir}/private/solution/src/q01.js`]: "export const sum = (a, b) => a + b;\n",
+    };
     try {
-      const stagesRoot = join(root, "stages");
+      for (const [path, contents] of Object.entries(files)) {
+        const file = join(root, path);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, contents);
+      }
+      mkdirSync(join(root, "environments"));
       cpSync(
-        new URL("./__fixtures__/format2-sample", import.meta.url),
-        join(stagesRoot, "dev-env-basics"),
-        {
-          recursive: true,
-        },
+        new URL(`../environments/${environment}.json`, import.meta.url),
+        join(root, "environments", `${environment}.json`),
       );
-      for (const name of ["skills.json", "patterns.json", "environments", "sources"])
-        cpSync(new URL(`../${name}`, import.meta.url), join(root, name), { recursive: true });
       const fixture = buildContentManifest(stagesRoot);
       const task = fixture.tasks.find(
-        ({ definition }) => definition.id === "dev-env-basics/m0-first-page/q01-first-page",
+        ({ definition }) => definition.id === "fixture-calculation/u01/q01-add",
       );
-      if (!task) throw new Error("課題文のある課題が見つかりません");
-      expect(task.definition.problems).toBeUndefined();
-      expect(task.lessonId).toBe("task-m0-first-page-q01-first-page");
-      const lessons = fixture.stages[0].sections?.find(({ id }) => id === task.unitId)?.lessons;
-      expect(lessons?.slice(-2).map(({ type }) => type)).toEqual(["quiz", "text"]);
-      const lesson = lessons?.find(({ id }) => id === task.lessonId);
+      if (!task) throw new Error("問題つきの課題が見つかりません");
+      expect(task.bundle.files).not.toHaveProperty("README.md");
+      const lesson = fixture.stages[0].sections
+        ?.find(({ id }) => id === task.unitId)
+        ?.lessons.find(({ id }) => id === task.lessonId);
       expect(lesson).toMatchObject({
-        title: `${task.definition.title} 課題文`,
-        duration: "5分",
-        markdown: expect.stringContaining(
-          Buffer.from(task.bundle.files["README.md"], "base64").toString("utf8"),
-        ),
+        id: "task-u01-q01-add",
+        title: `${task.definition.title}の問題`,
+        duration: "1 問",
+        markdown: "",
       });
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -268,7 +302,7 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("まとめを廃止し、確認クイズと11件の手順のページを配る", () => {
+  it("まとめを廃止し、確認クイズと10件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
     const lessons = stages.flatMap(
@@ -280,7 +314,6 @@ describe("buildContentManifest", () => {
         .filter((lesson) => lesson.id.startsWith("steps-"))
         .map((lesson) => [lesson.title, lesson.public]),
     ).toEqual([
-      ["このステージの進め方", undefined],
       ["VS Code と STELLA 拡張の準備", true],
       ["はじめての課題の手順", undefined],
       ["作業記録を端末で確かめる", undefined],
@@ -1154,7 +1187,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     expect(stages.find((c) => c.id === "dev-env-basics")?.parent).toBeUndefined();
   });
 
-  it("新18ステージが準備中で、退役した19ステージはカタログに残らない", () => {
+  it("新18ステージが準備中で、退役したステージはカタログに残らない", () => {
     const placeholders = [
       "dev-env-basics",
       "html-css-basics",
@@ -1201,8 +1234,9 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "claude-code-skills",
       "claude-code-team",
       "claude-cowork-basics",
+      "csharp-foundations",
     ];
-    expect(stages).toHaveLength(44);
+    expect(stages).toHaveLength(43);
     for (const slug of placeholders) {
       const stage = stages.find((c) => c.id === slug);
       expect(stage, slug).toBeDefined();
@@ -1241,9 +1275,9 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
         ).toEqual([
           [
             "00-1-1",
-            "problem-u00-files-q01-note-file-q01-note-file",
+            "problem-u00-files-files-q01-note-file",
             "00-1-2",
-            "problem-u00-files-q03-rename-q03-rename",
+            "problem-u00-files-files-q03-rename",
             "00-1-3",
             "steps-00-1",
             "quiz-00-1",
@@ -1251,24 +1285,36 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
           [
             "01-1-1",
             "steps-01-1",
-            "problem-u01-check-a-a01-check-a-a01-check-a",
-            "problem-u01-check-a-b01-check-b-b01-check-b",
+            "problem-u01-check-a-check-a-a01-check-a",
+            "problem-u01-check-a-check-a-b01-check-b",
             "quiz-01-1",
           ],
         ]);
         expect(
           tasks
-            .filter((task) => task.stageId === slug && !task.variantOf)
+            .filter((task) => task.stageId === slug)
             .map(({ definition, bundle }) => [
               definition.id,
               definition.kind,
               bundle.manifest.problems?.map(({ id, folder }) => [id, folder]),
             ]),
         ).toEqual([
-          ["html-css-basics/u00-files/q01-note-file", "basic", [["q01-note-file", true]]],
-          ["html-css-basics/u00-files/q03-rename", "basic", [["q03-rename", true]]],
-          ["html-css-basics/u01-check-a/a01-check-a", "assessment-a", [["a01-check-a", true]]],
-          ["html-css-basics/u01-check-a/b01-check-b", "assessment-b", [["b01-check-b", true]]],
+          [
+            "html-css-basics/u00-files/files",
+            "basic",
+            [
+              ["q01-note-file", true],
+              ["q03-rename", true],
+            ],
+          ],
+          [
+            "html-css-basics/u01-check-a/check-a",
+            "assessment-a",
+            [
+              ["a01-check-a", true],
+              ["b01-check-b", true],
+            ],
+          ],
         ]);
       } else if (slug === "javascript-basics") {
         expect(stage?.format).toBe(2);
@@ -1279,7 +1325,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
             title: "続きは準備中 確認クイズ",
           }),
         ]);
-        expect(tasks.filter((task) => task.stageId === slug && !task.variantOf)).toHaveLength(8);
+        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(1);
       } else if (slug === "dom-basics") {
         expect(stage?.format).toBe(2);
         expect(sectionIds).toEqual(["u03-input-errors", "u99-coming-soon"]);
@@ -1289,7 +1335,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
             title: "続きは準備中 確認クイズ",
           }),
         ]);
-        expect(tasks.filter((task) => task.stageId === slug && !task.variantOf)).toHaveLength(8);
+        expect(tasks.filter((task) => task.stageId === slug)).toHaveLength(1);
       } else {
         expect(sectionIds).toEqual(["m0-orientation"]);
         expect(
@@ -1521,7 +1567,6 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "devlab-ts-ch08",
       "devlab-ts-ch09",
       "devlab-training",
-      "csharp-foundations",
       "python-basics",
       "python-testing-ci-basics",
       "test-design-basics",
@@ -1582,7 +1627,12 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     for (const section of training?.sections ?? []) {
       const task = trainingTasks.find(({ unitId }) => unitId === section.id);
       expect(task?.definition.problems).toEqual([
-        { id: task?.definition.id.split("/").at(-1), title: task?.definition.title, folder: true },
+        {
+          id: task?.definition.id.split("/").at(-1),
+          title: task?.definition.title,
+          folder: true,
+          statement: expect.stringMatching(/\S/),
+        },
       ]);
       expect(section.lessons.map(({ type }) => type)).toEqual(["text", "quiz", "text"]);
       expect(section.lessons.at(-1)).toMatchObject({

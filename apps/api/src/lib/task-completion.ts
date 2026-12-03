@@ -12,7 +12,7 @@ import { inIds } from "./sql-in.js";
 
 /**
  * 手元の合格だけでは修了しない。確定した合格は教材更新後も保持する。
- * 予備の類題 (#39) はステージの課題ではないので、分母にも分子にも数えない。
+ * 退役した類題はステージの課題ではないので、分母にも分子にも数えない。
  */
 export async function taskCompletionCounts(db: Db, stageId: string, userIds: string[]) {
   const rows = await db
@@ -49,7 +49,7 @@ export async function taskCompletionCounts(db: Db, stageId: string, userIds: str
  * 受講登録、または 1 人分の指定ステージについて、進捗表示の課題総数と合格数を集計する。
  *
  * 進捗の 100% と星のクリアを食い違わせないよう、修了を判定する `taskCompletionCounts` と
- * 同じ条件で数える。有効な通常課題だけを分母に入れ、予備の類題 (#39) は分母にも分子にも
+ * 同じ条件で数える。有効な通常課題だけを分母に入れ、退役した類題は分母にも分子にも
  * 入れない。分子には確定した合格 (`passed` / `ai-passed`) を数え、教材更新後も保持する。
  * 手元の合格は分子に入れない。課題のない組は返さない (呼び出し側では 0 件として扱う)。
  */

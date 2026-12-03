@@ -351,11 +351,7 @@ export const tasks = sqliteTable(
     active: integer("active", { mode: "boolean" }).notNull().default(true),
     /** seed が課題ごとに作る課題文のレッスン (`lessons.id`)。そのレッスンの「VS Code で開く」が課題を配る。 */
     lessonId: text("lesson_id"),
-    /**
-     * 類題 (`tasks/<課題>/private/variants/<類題>/`) なら親の課題 ID (#39・0057)。類題はステージの
-     * 課題一覧・修了の判定に出さず (`isNull(tasks.variantOf)` で絞る)、出題した受講者
-     * (`variant_reviews`) にだけ配る。親が教材から外れても類題のままにするため外部キーにしない。
-     */
+    /** 退役した類題の親課題 ID。通常課題の一覧・配布・修了判定から履歴を除くために使う。 */
     variantOf: text("variant_of"),
   },
   (t) => ({
@@ -377,12 +373,7 @@ export const taskRevisions = sqliteTable(
     definition: text("definition").notNull(),
     bundle: text("bundle").notNull(),
     createdAt: tsNow("created_at"),
-    /**
-     * この版を配っていたときの非公開の素材の版 (`task_private_versions.private_hash`)。seed がこの版を
-     * 今の版として入れるたびに書き直すので、前の版には「その版が今の版だった最後の素材」が残る。
-     * 手元の版が古い受講者に、その版のヒント・解答例・解説を出すのに使う (#36)。素材の版を
-     * 記録する前の版は null (分からないので素材を出さない) (0054)。
-     */
+    /** 廃止した課題のヒント・解答の素材の版へのひも付け。 */
     privateHash: text("private_hash"),
     problemHashes: text("problem_hashes"),
   },
@@ -478,7 +469,7 @@ export const taskHelpOpens = sqliteTable(
     taskId: text("task_id")
       .notNull()
       .references(() => tasks.id, { onDelete: "cascade" }),
-    /** `hint` / `solution` / `explanation`。予備の類題とレビューの観点は開けないので無い。 */
+    /** `hint` / `solution` / `explanation`。レビューの観点は開けないので無い。 */
     item: text("item", { enum: ["hint", "solution", "explanation"] }).notNull(),
     /** ヒントの段 (1〜)。解答例・解説は 0。 */
     level: integer("level").notNull().default(0),
@@ -501,13 +492,7 @@ export const taskHelpOpens = sqliteTable(
   }),
 );
 
-/**
- * 受講者ごとの類題の出題 (#39・07 §7.2・03 §7)。1 行 = 受講者・パターンの 1 回の出題で、
- * `step` は 1 から順。出す時期と目的は `@stella/shared/tasks/variants` の `nextVariantSlot` が決め、
- * 今日の類題の画面を開いたときに積む・出す (`lib/variant-reviews.ts`)。
- * 受講者・パターンの同じ段を 2 度積まない・同じ類題を 2 度出さない・出したまま合格していない類題は
- * 受講者ごとに 1 つ (人が合格を覆して戻した出題は除く)、を一意制約で守る。
- */
+/** 退役した類題の出題履歴 (#39)。 */
 export const variantReviews = sqliteTable(
   "variant_reviews",
   {
@@ -537,7 +522,7 @@ export const variantReviews = sqliteTable(
     variantTaskId: text("variant_task_id").references(() => tasks.id, { onDelete: "cascade" }),
     issuedAt: ts("issued_at"),
     passedAt: ts("passed_at"),
-    /** 合格が支援付きだったか (`isAssistedSubmission`)。合格前は null。 */
+    /** 廃止された支援付き区分の保存済みデータ。 */
     passedAssisted: integer("passed_assisted", { mode: "boolean" }),
     /**
      * 人が類題の合格を覆して「出した」に戻した日時 (0061)。戻した出題は、ほかの類題を出していても
@@ -610,6 +595,9 @@ export const taskProblemResults = sqliteTable(
     code: text("code").notNull(),
     files: safeJson<{ path: string; content: string }[]>("files"),
     problemDependencies: safeJson<string[]>("problem_dependencies"),
+    styleStatus: text("style_status", { enum: ["pending", "fix", "accept", "unavailable"] }),
+    styleAttemptId: text("style_attempt_id"),
+    styleReviewId: text("style_review_id"),
     sha256: text("sha256").notNull(),
     source: text("source", { enum: ["tests", "manual"] })
       .notNull()
@@ -1595,6 +1583,7 @@ export const notifications = sqliteTable("notifications", {
     enum: [
       "announcement",
       "review_completed",
+      "problem_style_review",
       "assignment_due",
       // つまずきの検知 (#38)。担当講師宛て。
       "learner_stumble",
@@ -1660,9 +1649,9 @@ export const submissions = sqliteTable(
     }),
     debuggingRecord:
       safeJson<import("@stella/shared/tasks/submission").DebuggingRecord>("debugging_record"),
-    supportLog: safeJson<import("@stella/shared/tasks/submission").SupportEvent[]>("support_log"),
+    supportLog: safeJson<{ kind: string; at: string; detail?: string }[]>("support_log"),
     machineCheck: safeJson<import("@stella/shared/tasks/submission").MachineCheck>("machine_check"),
-    taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskBundle>("task_snapshot"),
+    taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskSnapshot>("task_snapshot"),
     assessedSkills: json<string[]>("assessed_skills", []),
     reviewTaskContentHash: text("review_task_content_hash"),
     /** `tests` は問題のテストが揃った提出。AI の合格 (`ai`) とは別。 */
@@ -1726,6 +1715,37 @@ export const submissionFiles = sqliteTable(
     bytes: integer("bytes").notNull(),
   },
   (t) => ({ pk: primaryKey({ columns: [t.submissionId, t.path] }) }),
+);
+export const taskProblemStyleAttempts = sqliteTable(
+  "task_problem_style_attempts",
+  {
+    id: text("id")
+      .primaryKey()
+      .references(() => submissions.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    taskId: text("task_id")
+      .notNull()
+      .references(() => tasks.id, { onDelete: "cascade" }),
+    problemId: text("problem_id").notNull(),
+    contentHash: text("content_hash").notNull(),
+    conditions: json<import("@stella/shared/tasks/problems").StyleCondition[]>("conditions", []),
+    findings: json<import("@stella/shared/tasks/problems").StyleFinding[]>("findings", []),
+    status: text("status", { enum: ["pending", "fix", "accept", "unavailable", "superseded"] }),
+    reviewId: text("review_id"),
+    overrideReason: text("override_reason"),
+    overrideBy: text("override_by"),
+    submittedAt: ts("submitted_at").notNull(),
+  },
+  (t) => ({
+    problemIndex: index("problem_style_attempts_problem_idx").on(
+      t.userId,
+      t.taskId,
+      t.problemId,
+      t.submittedAt,
+    ),
+  }),
 );
 export const submissionReviews = sqliteTable(
   "submission_reviews",
@@ -1832,6 +1852,8 @@ export const aiReviews = sqliteTable(
         "error",
       ],
     }),
+    styleFeedback:
+      safeJson<import("@stella/shared/tasks/problems").StyleReviewFeedback>("style_feedback"),
     model: text("model"),
     promptVersion: text("prompt_version").notNull(),
     thresholdVersion: text("threshold_version").notNull(),

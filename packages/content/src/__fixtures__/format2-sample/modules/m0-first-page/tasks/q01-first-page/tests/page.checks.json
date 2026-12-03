@@ -1,0 +1,13 @@
+[
+  {
+    "type": "html-document",
+    "path": "src/page.html"
+  },
+  {
+    "type": "element-text",
+    "path": "src/page.html",
+    "tag": "h1",
+    "text": "はじめてのページ",
+    "match": "exact"
+  }
+]

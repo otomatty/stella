@@ -307,10 +307,9 @@ describe("進捗から「進行中」を導く (pickActiveStageId)", () => {
   });
 });
 
-describe("C# の島", () => {
+describe("Salesforce案件の島", () => {
   it("割り当てが無いと星が残らない", () => {
-    // loadSkillMapSource と同じ順。stella のカタログに C# のステージは無く、
-    // 外部から入るステージは granted なので、割り当てが無い受講者には島ごと出ない。
+    // loadSkillMapSource と同じ順。島に granted のステージしかなければ、割り当てが無い受講者には島ごと出ない。
     const rows = [
       {
         id: "id-dev-env-basics",
@@ -321,12 +320,12 @@ describe("C# の島", () => {
         category: "基礎",
       },
       {
-        id: "id-csharp-basics",
-        slug: "csharp-basics",
+        id: "id-salesforce-dev-basics",
+        slug: "salesforce-dev-basics",
         audience: "granted",
         prerequisites: JSON.stringify(["dev-env-basics"]),
         parent: "dev-env-basics",
-        category: "C#",
+        category: "Salesforce案件",
       },
     ];
     const slugs = (granted: Set<string>) =>
@@ -334,9 +333,9 @@ describe("C# の島", () => {
         filterIslandStages(filterStagesByAudience(rows, granted), new Set(["id-dev-env-basics"])),
       ).map((row) => row.slug);
     expect(slugs(new Set())).toEqual(["dev-env-basics"]);
-    expect(slugs(new Set(["id-csharp-basics"])).sort()).toEqual([
-      "csharp-basics",
+    expect(slugs(new Set(["id-salesforce-dev-basics"])).sort()).toEqual([
       "dev-env-basics",
+      "salesforce-dev-basics",
     ]);
   });
 });

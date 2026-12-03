@@ -1,11 +1,5 @@
-import {
-  CI_CHECK_STATUS_LABELS,
-  CI_PROBLEM_LABELS,
-  type CiRunCheck,
-  type CiRunClaim,
-  safeHttpsHref,
-} from "@stella/shared/tasks/ci-run";
-import { AlertTriangle, Check } from "@/lib/icons";
+import { type CiRunCheck, type CiRunClaim, safeHttpsHref } from "@stella/shared/tasks/ci-run";
+import { Check } from "@/lib/icons";
 
 interface CiRunPanelProps {
   /** API が GitHub で確かめた結果 (`machine_check.ci`)。 */
@@ -34,8 +28,7 @@ function formatTime(value: string | null | undefined): string {
 
 /**
  * CI と公開 (`ci-deploy`) の課題の、GitHub Actions の実行と公開先 (07 §5.5)。
- * 実行と公開先へのリンク、GitHub の公開 API で確かめた結果と理由を出す。照合できなかった・
- * 食い違ったときは、講師がリンクを開いて確かめる。
+ * 記録された実行と公開先のリンク、照合済みの実行の情報を出す。
  */
 export const CiRunPanel = ({ check, claim }: CiRunPanelProps) => {
   const shown = check?.claim ?? claim;
@@ -56,22 +49,15 @@ export const CiRunPanel = ({ check, claim }: CiRunPanelProps) => {
           手元のコミット: <code>{shown.commit ?? "(記録なし)"}</code>
         </li>
       </ul>
-      {check ? (
+      {verified ? (
         <div className="mt-2">
-          <p className={`flex items-center gap-1 ${verified ? "text-success" : "text-warning"}`}>
-            {verified ? <Check size={13} /> : <AlertTriangle size={13} />}
-            GitHub の照合: {CI_CHECK_STATUS_LABELS[check.status] ?? "照合できませんでした"}
-            <span className="text-ink-3 ml-1">{formatTime(check.checkedAt)}</span>
+          <p className="flex items-center gap-1 text-success">
+            <Check size={13} />
+            GitHub で照合済み
+            <span className="text-ink-3 ml-1">{formatTime(check?.checkedAt)}</span>
           </p>
-          {Array.isArray(check.problems) && check.problems.length > 0 ? (
-            <ul className="list-disc pl-5 text-warning">
-              {check.problems.map((problem) => (
-                <li key={problem}>{CI_PROBLEM_LABELS[problem] ?? problem}</li>
-              ))}
-            </ul>
-          ) : null}
           <p className="text-ink-3 mt-1">
-            課題のワークフロー: <code>{check.workflow ?? "(指定なし)"}</code>
+            課題のワークフロー: <code>{check?.workflow ?? "(指定なし)"}</code>
           </p>
           {run ? (
             <p className="text-ink-3">
@@ -87,12 +73,7 @@ export const CiRunPanel = ({ check, claim }: CiRunPanelProps) => {
             </p>
           ) : null}
         </div>
-      ) : (
-        <p className="text-warning mt-2 flex items-center gap-1">
-          <AlertTriangle size={13} />
-          GitHub の照合の記録がありません。リンクを開いて確かめてください。
-        </p>
-      )}
+      ) : null}
     </section>
   );
 };

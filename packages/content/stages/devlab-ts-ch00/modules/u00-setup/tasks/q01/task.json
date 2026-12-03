@@ -14,7 +14,8 @@
   "problems": [
     {
       "id": "q01-hello",
-      "title": "環境の確認（練習）"
+      "title": "環境の確認（練習）",
+      "after": "0-1-1"
     }
   ],
   "submit": {
@@ -24,11 +25,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [],
   "estimatedMinutes": 15,
   "protected": [

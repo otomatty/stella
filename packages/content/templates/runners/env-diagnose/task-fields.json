@@ -1,0 +1,22 @@
+{
+  "runner": "env-diagnose",
+  "environment": "diagnose-git-01",
+  "submit": {
+    "files": []
+  },
+  "protected": [
+    "tests/*.checks.json"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01-tools",
+      "title": "Node.js・npm・Git を確認する",
+      "check": true,
+      "statement": "ターミナルで node --version、npm --version、git --version を実行し、Node.js 22.13.0 以上の 22 系または 24 系、npm 10.0.0 以上、Git 2.40.0 以上を使える状態にしてください。"
+    }
+  ]
+}

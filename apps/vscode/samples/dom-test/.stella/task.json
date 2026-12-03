@@ -6,7 +6,7 @@
   "runner": "dom-test",
   "submit": {
     "files": [
-      "src/counter.js"
+      "src/q01-counter.js"
     ]
   },
   "protected": [
@@ -18,7 +18,8 @@
     ".prettierrc.json",
     ".prettierignore",
     "index.html",
-    "tests/**"
+    "tests/**",
+    "src/shared/**"
   ],
   "toolchain": 2,
   "checks": {
@@ -37,5 +38,11 @@
     "npm": {
       "min": "10.0.0"
     }
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-counter",
+      "title": "ボタンで数を増やす"
+    }
+  ]
 }

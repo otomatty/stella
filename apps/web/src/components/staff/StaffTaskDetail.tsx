@@ -22,7 +22,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { fetchStaffTaskDetail } from "@/lib/staff-stage-api";
 import { StaffEnrollButton } from "./StaffEnrollButton";
-import { taskSupportLabel } from "./staff-stage-detail";
 import {
   parseStaffTaskTab,
   staffTaskCounts,
@@ -35,7 +34,6 @@ const tabs: { value: StaffTaskTab; label: string }[] = [
   { value: "overview", label: "概要" },
   { value: "statement", label: "課題文" },
   { value: "submissions", label: "提出の状況" },
-  { value: "variants", label: "類題" },
   { value: "revisions", label: "バージョン履歴" },
 ];
 
@@ -140,16 +138,6 @@ export function StaffTaskDetail({ stageId, taskId }: { stageId: string; taskId: 
             }
             title={data.task.title}
             sub={<p className="break-all font-mono text-xs text-ink-3">{data.task.id}</p>}
-            meta={
-              data.task.parentTaskId ? (
-                <p className="text-[13px] text-ink-2">
-                  <TaskLink stageId={stageId} taskId={data.task.parentTaskId}>
-                    {data.task.parentTaskId}
-                  </TaskLink>{" "}
-                  の類題
-                </p>
-              ) : null
-            }
             actions={
               <>
                 <StaffEnrollButton stageId={stageId} onOpenAsLearner={shell.openStageAsLearner} />
@@ -220,30 +208,6 @@ export function StaffTaskDetail({ stageId, taskId }: { stageId: string; taskId: 
                   onOpenDiscovery={() => void navigate({ to: "/discovery" })}
                 />
               </div>
-            </TabsContent>
-            <TabsContent value="variants">
-              <Panel title="類題">
-                {data.variants.length ? (
-                  <ul className="space-y-3">
-                    {data.variants.map((variant) => (
-                      <li key={variant.id} className="space-y-1">
-                        <TaskLink stageId={stageId} taskId={variant.id}>
-                          {variant.title}
-                        </TaskLink>{" "}
-                        {variant.active ? null : <Badge>無効</Badge>}
-                        <p className="break-all font-mono text-xs text-ink-3">{variant.id}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <>
-                    <p>類題はまだありません</p>
-                    <ExternalLink href={taskGithubUrl(data.sourcePath, "variants")}>
-                      GitHub で類題のフォルダーを開く
-                    </ExternalLink>
-                  </>
-                )}
-              </Panel>
             </TabsContent>
             <TabsContent value="revisions">
               <Card className="space-y-4 p-4">
@@ -453,23 +417,6 @@ function Overview({
               ))}
             </dl>
             <p className="text-xs text-ink-3">受講者だけの人数です。管理者は含みません。</p>
-          </Panel>
-          <Panel title="ヒントと解答の出し方">
-            <p>{taskSupportLabel(data.support)}</p>
-            <p>
-              {[
-                ...(data.support
-                  ? Array.from({ length: data.support.hintLevels }, (_, index) => index + 1)
-                  : data.helpOpens.hints.map((hint) => hint.level)
-                ).map(
-                  (level) =>
-                    `ヒント${level} ${data.helpOpens.hints.find((hint) => hint.level === level)?.learners ?? 0} 人`,
-                ),
-                `解答例 ${data.helpOpens.solution} 人`,
-                `解説 ${data.helpOpens.explanation} 人`,
-              ].join(" · ")}
-            </p>
-            <p className="text-xs text-ink-3">中身は受講者と同じ VS Code の課題パネルで確かめる</p>
           </Panel>
           <Panel title="スキルと出典">
             <dl className="space-y-3">

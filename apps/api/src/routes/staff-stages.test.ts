@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { DOTNET_PROTECTED_FILES } from "@stella/shared/tasks/dotnet";
 import {
   staffTaskSourcePath,
   type StaffTaskDetail,
@@ -10,7 +9,6 @@ import {
 import { getDb } from "../db/client.js";
 import {
   codingRules,
-  taskHelpOpens,
   taskPrivate,
   taskRevisions,
   profiles,
@@ -77,9 +75,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         pattern: "page",
         estimatedMinutes: 15,
         contentHash: "hash",
-        definition: JSON.stringify({
-          support: { hintLevels: 2, solutionUnlock: "after-hints", attempts: 5 },
-        }),
+        definition: JSON.stringify({}),
         bundle: "PRIVATE_BUNDLE",
         ...task,
       })),
@@ -105,6 +101,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     title: "課題の詳細",
     kind: "basic",
     runner: "node-test",
+    problems: [{ id: "index", title: "課題の詳細" }],
     submit: { files: ["src/**"] },
   };
   const encode = (text: string) => Buffer.from(text).toString("base64");
@@ -196,7 +193,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         estimatedMinutes: 20,
         lessonId: "detail-lesson",
         contentHash: "a".repeat(64),
-        parentTaskId: null,
         manifest: { ...manifest, checks: { lint: false, format: false }, protected: [] },
       },
       stage: { id: "stage", slug: "stage", title: "未公開のステージ" },
@@ -209,11 +205,9 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         { id: "missing", title: "missing", statement: "", required: false },
       ],
       counts: emptyCounts,
-      helpOpens: { hints: [], solution: 0, explanation: 0 },
       revisions: [],
-      variants: [],
     });
-    expect(result).not.toHaveProperty("problems");
+    expect(result.problems).toMatchObject([{ id: "index" }]);
     const serialized = JSON.stringify(result);
     for (const text of ["SECRET_HINT", "SECRET_SOLUTION", "SECRET_EXPLANATION", "SECRET_VARIANT"]) {
       expect(serialized).not.toContain(text);
@@ -223,7 +217,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
 
   it.each([
     ["node-test", "js", "問1 足す"],
-    ["dotnet-test", "cs", "Q01 ★ 足す"],
+    ["http-mock", "ts", "Q01 ★ 足す"],
   ])("%s の問題文を配布ファイルから取得する", async (runner, ext, heading) => {
     await prepareDetail();
     const problems = [
@@ -240,7 +234,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
             runner,
             problems,
             submit: { files: [`src/**/*.${ext}`] },
-            ...(ext === "cs" ? { protected: [...DOTNET_PROTECTED_FILES, "tests/**"] } : {}),
           },
           contentHash: "a".repeat(64),
           files: {
@@ -287,7 +280,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
             environment: "node-test-01",
             submit: { ...manifest.submit, explanation: true, debuggingRecord: true },
             review: { rubric, rules: [{ id: "missing", required: true }] },
-            support: { hintLevels: 2, solutionUnlock: "after-hints" },
           }),
           JSON.stringify({ manifest: bundledManifest, contentHash: "a".repeat(64), files: {} }),
           detailId,
@@ -300,7 +292,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         { id: "missing", title: "missing", statement: "", required: true },
       ]);
       expect(result.submission).toEqual({ explanation: true, debuggingRecord: true });
-      expect(result.support).toEqual({ hintLevels: 2, solutionUnlock: "after-hints" });
     },
   );
 
@@ -317,7 +308,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         rubric: [null, {}, { id: "item", criterion: 1, required: true }],
       },
       submit: { explanation: "yes", debuggingRecord: {} },
-      support: { hintLevels: "2", solutionUnlock: "passed" },
     },
   ])("定義の形が違っても読めない追加情報は空・nullにする (%j)", async (definition) => {
     await prepareDetail();
@@ -330,7 +320,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     expect(result.rubric).toEqual([]);
     expect(result.codingRules).toEqual([]);
     expect(result.submission).toEqual({ explanation: false, debuggingRecord: false });
-    expect(result.support).toBeNull();
   });
 
   it("定義がJSONとして壊れている場合は500を返す", async () => {
@@ -344,7 +333,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     expect(await response.json()).toEqual({ error: "課題の定義が不正です" });
   });
 
-  it("詳細と一覧で受講者だけのcountsが一致し、素材の開封は版をまたいでも人数で数える", async () => {
+  it("詳細と一覧で受講者だけのcountsが一致する", async () => {
     await prepareDetail();
     await db.insert(taskProgress).values([
       { userId: "student1", taskId: detailId, status: "passed", contentHash: "hash" },
@@ -366,43 +355,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
         lastRunAt: new Date(),
       })),
     );
-    const helpRows = ["student1", "student2", "staff", "admin", "other-admin"].flatMap((userId) =>
-      ["old", "new"].flatMap((contentHash) => [
-        {
-          userId,
-          taskId: detailId,
-          item: "hint" as const,
-          level: 1,
-          contentHash,
-          privateHash: "private",
-        },
-        {
-          userId,
-          taskId: detailId,
-          item: "solution" as const,
-          level: 0,
-          contentHash,
-          privateHash: "private",
-        },
-        {
-          userId,
-          taskId: detailId,
-          item: "explanation" as const,
-          level: 0,
-          contentHash,
-          privateHash: "private",
-        },
-      ]),
-    );
-    for (const row of helpRows) await db.insert(taskHelpOpens).values(row);
-    await db.insert(taskHelpOpens).values({
-      userId: "student1",
-      taskId: detailId,
-      item: "hint",
-      level: 2,
-      contentHash: "new",
-      privateHash: "private",
-    });
     const result = await detail();
     expect(result.counts).toEqual({
       ...emptyCounts,
@@ -412,17 +364,9 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       submitted: 2,
     });
     expect(result.counts).toEqual((await getTasks()).find((task) => task.id === detailId)?.counts);
-    expect(result.helpOpens).toEqual({
-      hints: [
-        { level: 1, learners: 2 },
-        { level: 2, learners: 1 },
-      ],
-      solution: 2,
-      explanation: 2,
-    });
   });
 
-  it("版は新しい順、類題は非アクティブも返し、前後は単元と課題の順で類題を除く", async () => {
+  it("版は新しい順、前後は単元と課題の順で退役した類題を除く", async () => {
     await prepareDetail();
     await prepareDetail("stage/unit/variant", detailId);
     await prepareDetail("stage/unit/inactive-variant", detailId);
@@ -452,17 +396,10 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       { contentHash: "new", createdAt: "2026-02-01T00:00:00.000Z" },
       { contentHash: "old", createdAt: "2026-01-01T00:00:00.000Z" },
     ]);
-    expect(result.variants).toEqual([
-      { id: "stage/unit/inactive-variant", title: "課題の詳細", active: false },
-      { id: "stage/unit/variant", title: "課題の詳細", active: true },
-    ]);
     expect(result.neighbors).toEqual({
       previous: { id: "second", title: "second" },
       next: { id: "third", title: "third" },
     });
-    const variant = await detail("stage/unit/inactive-variant");
-    expect(variant.task.parentTaskId).toBe(detailId);
-    expect(variant.neighbors).toEqual({ previous: null, next: null });
   });
 
   it("前後の課題は無効な課題を飛ばす", async () => {
@@ -476,7 +413,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     });
   });
 
-  it("配布用manifestにないルーブリック・提出要件・支援方針だけを元の定義から返す", async () => {
+  it("配布用manifestにないルーブリック・提出要件だけを元の定義から返す", async () => {
     await prepareDetail();
     const rubric = [{ id: "heading", criterion: "見出しが指定した内容を表す", required: true }];
     await database.binding
@@ -486,7 +423,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
           ...manifest,
           submit: { ...manifest.submit, explanation: true, debuggingRecord: true },
           review: { rubric: rubric.map((item) => ({ ...item, private: "SECRET_RUBRIC" })) },
-          support: { hintLevels: 2, solutionUnlock: "after-hints" },
         }),
         detailId,
       )
@@ -494,7 +430,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     const result = await detail();
     expect(result.rubric).toEqual(rubric);
     expect(result.submission).toEqual({ explanation: true, debuggingRecord: true });
-    expect(result.support).toEqual({ hintLevels: 2, solutionUnlock: "after-hints" });
     expect(result.task.manifest).not.toHaveProperty("review");
     expect(JSON.stringify(result)).not.toContain("SECRET_RUBRIC");
   });
@@ -516,7 +451,6 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     expect(result.codingRules).toEqual([]);
     expect(result.rubric).toEqual([]);
     expect(result.submission).toEqual({ explanation: false, debuggingRecord: false });
-    expect(result.support).toBeNull();
     await database.binding.prepare("delete from tasks where id <> ?").bind(detailId).run();
     expect((await detail()).neighbors).toEqual({ previous: null, next: null });
   });
@@ -532,7 +466,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     expect((await get(role)).status).toBe(200);
   });
 
-  it("単元・課題順に返し、非アクティブ・類題・別ステージを除き、supportと類題数を返す", async () => {
+  it("単元・課題順に返し、非アクティブ・類題・別ステージを除く", async () => {
     const result = await getTasks();
     expect(result.map((task) => task.id)).toEqual(["first", "second", "third"]);
     expect(result[0]).toEqual({
@@ -542,33 +476,13 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       kind: "basic",
       estimatedMinutes: 15,
       lessonId: "task-lesson",
-      support: { hintLevels: 2, solutionUnlock: "after-hints" },
-      variantCount: 1,
       counts: emptyCounts,
     });
-    expect(result.slice(1).map((task) => [task.variantCount, task.lessonId])).toEqual([
-      [0, null],
-      [0, null],
-    ]);
+    expect(result.slice(1).map((task) => task.lessonId)).toEqual([null, null]);
     for (const task of result) {
       expect(task).not.toHaveProperty("definition");
       expect(task).not.toHaveProperty("bundle");
     }
-  });
-
-  it.each([
-    "{",
-    "null",
-    "{}",
-    '{"support":null}',
-    '{"support":{"hintLevels":"2","solutionUnlock":"passed"}}',
-    '{"support":{"hintLevels":2}}',
-  ])("supportを読めない定義 %s はnull", async (definition) => {
-    await database.binding
-      .prepare("update tasks set definition = ? where id = 'first'")
-      .bind(definition)
-      .run();
-    expect((await getTasks())[0]?.support).toBeNull();
   });
 
   it.each([
@@ -672,12 +586,10 @@ describe("課題のリポジトリ内のパス", () => {
   it("3 要素の課題 ID を課題フォルダーにする", () => {
     expect(
       staffTaskSourcePath(
-        "claude-developer-foundations/m4-tools/q01-tool-loop",
+        "claude-developer-foundations/m4-tools/tools",
         "claude-developer-foundations",
       ),
-    ).toBe(
-      "packages/content/stages/claude-developer-foundations/modules/m4-tools/tasks/q01-tool-loop",
-    );
+    ).toBe("packages/content/stages/claude-developer-foundations/modules/m4-tools/tasks/tools");
   });
   it.each([
     "stage",

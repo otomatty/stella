@@ -288,7 +288,7 @@ function osTabsHtml(blocks: readonly OsBlock[], os: OsName, group: number): stri
   return `<div class="os-tabs" role="group" aria-label="OS ごとの手順">${tabs}\n${panels}\n</div>`;
 }
 
-/** OS 別ブロックのタブの見た目。課題文とヒントのパネルが使う。 */
+/** 課題文のパネルに表示する OS 別タブのスタイル。 */
 export const OS_TABS_CSS = `
     .os-tabs {
       margin: 1rem 0;

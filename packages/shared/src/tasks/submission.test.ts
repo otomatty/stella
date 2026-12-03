@@ -6,7 +6,6 @@ import {
   contentHash,
   decodeFile,
   isRunResult,
-  isSupportLog,
   parseTaskSubmission,
   type TaskSubmissionInput,
   verifyTaskSubmission,
@@ -43,12 +42,6 @@ describe("実行結果の形式", () => {
   });
 });
 
-it("提出の支援記録には ai-answer を受け付け、ai-chat を受け付けない", () => {
-  const at = "2026-10-05T00:00:00.000Z";
-  expect(isSupportLog([{ kind: "ai-answer", at }])).toBe(true);
-  expect(isSupportLog([{ kind: "ai-chat", at }])).toBe(false);
-});
-
 describe("提出の機械照合", () => {
   it.each([
     ["node-test", ["deps"], ["test"]],
@@ -68,17 +61,9 @@ describe("提出の機械照合", () => {
       expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
     },
   );
-  it("Git の課題は Git と指定された static の結果を必須にする", async () => {
-    const { input, bundle } = await submissionFixture({
-      runner: "git-record",
-      git: { checks: [{ type: "learning-folder-root" }] },
-      static: { checks: [{ type: "file-absent", path: "old.txt" }] },
-    });
-    input.localResult.steps = [step("static"), step("git"), step("files")];
-    expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
+  it("Git の問題では Git の結果を必須にする", async () => {
+    const { input, bundle } = await submissionFixture({ runner: "git-record" });
     input.localResult.steps = [step("git"), step("files")];
-    expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
-    bundle.manifest.static = undefined;
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
     input.localResult.steps = [step("files")];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
@@ -87,12 +72,9 @@ describe("提出の機械照合", () => {
     const { input, bundle } = await submissionFixture({
       runner: "env-diagnose",
       submit: { files: [] },
-      protected: [],
     });
     input.files = [];
-    input.protected = [];
     input.localResult.files = [];
-    input.localResult.protected = [];
     input.localResult.steps = [step("diagnose")];
     expect((await verifyTaskSubmission(input, bundle)).check).toEqual({
       matched: true,
@@ -102,11 +84,15 @@ describe("提出の機械照合", () => {
     input.localResult.outcome = "failed";
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
   });
-  it("JavaScriptを提出しない課題はlint対象なしの省略を受け入れる", async () => {
+  it("HTML だけを提出するフォルダーの問題は lint 対象なしの省略を受け入れる", async () => {
     const { input, bundle } = await submissionFixture({
       runner: "node-test",
+      problems: [{ id: "page", title: "ページを作る", folder: true }],
+      submit: { files: ["src/page/**"] },
       checks: { lint: true, format: false },
     });
+    input.files[0].path = "src/page/index.html";
+    input.localResult.files[0].path = "src/page/index.html";
     input.localResult.steps = [step("deps", "skipped"), step("lint", "skipped"), step("test")];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
   });
@@ -205,17 +191,29 @@ describe("提出の機械照合", () => {
   });
 });
 
-describe("C# の課題の提出", () => {
-  it("deps・build・test が通れば照合に通り、build が無いと不足になる", async () => {
+describe("Next.js の課題の提出", () => {
+  it("deps・browsers・build・e2e が通れば照合に通り、build が無いと不足になる", async () => {
     const { input, bundle } = await submissionFixture({
-      runner: "dotnet-test",
+      runner: "next-app",
       checks: { lint: false, format: false },
     });
-    input.localResult.steps = [step("deps"), step("build"), step("test"), step("files")];
+    input.localResult.steps = [
+      step("deps"),
+      step("browsers"),
+      step("build"),
+      step("e2e"),
+      step("files"),
+    ];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
-    input.localResult.steps = [step("deps", "skipped"), step("build"), step("test"), step("files")];
+    input.localResult.steps = [
+      step("deps", "skipped"),
+      step("browsers"),
+      step("build"),
+      step("e2e"),
+      step("files"),
+    ];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
-    input.localResult.steps = [step("deps"), step("test"), step("files")];
+    input.localResult.steps = [step("deps"), step("browsers"), step("e2e"), step("files")];
     expect((await verifyTaskSubmission(input, bundle)).check.reasons).toContain(
       "必要な確認の結果が不足しています",
     );
@@ -270,8 +268,6 @@ describe("CI と公開の課題の提出 (07 §5.5)", () => {
   async function ciFixture() {
     const fixture = await submissionFixture({
       runner: "ci-deploy",
-      static: undefined,
-      ci: { workflow: ".github/workflows/deploy.yml" },
     });
     fixture.input.localResult.steps = [step("test"), step("files")];
     return fixture;
@@ -311,7 +307,7 @@ describe("問題の提出の照合", () => {
   async function problemCase(source = "export const add = 1;\n") {
     const manifest: TaskManifest = {
       schemaVersion: 1,
-      id: "csharp-foundations/u01/calc",
+      id: "fixture-calculation/u01/calc",
       title: "計算",
       kind: "basic",
       runner: "http-mock",
@@ -361,7 +357,6 @@ describe("問題の提出の照合", () => {
       problemId: "q01-add",
       files: [{ path: hashed.path, content: Buffer.from(source).toString("base64") }],
       explanation: "",
-      support: [],
       protected: protectedFiles,
       localResult: {
         schemaVersion: 1 as const,

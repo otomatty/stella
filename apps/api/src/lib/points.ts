@@ -17,7 +17,7 @@ import {
   studyDateStartMs,
   toStudyDate,
 } from "@stella/shared/study/activity";
-import { and, desc, eq, gte, isNotNull, isNull, lt, ne, or } from "drizzle-orm";
+import { and, desc, eq, gte, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
 
 import type { Db } from "../db/client.js";
 import { monitorD1Binds } from "../db/monitor-d1-binds.js";
@@ -91,6 +91,7 @@ async function loadPointEvents(
         and(
           eq(taskProblemResults.userId, userId),
           ne(taskProblemResults.source, "manual"),
+          sql`coalesce(${taskProblemResults.styleStatus}, '') not in ('pending', 'fix')`,
           gte(taskProblemResults.firstPassedAt, start),
           lt(taskProblemResults.firstPassedAt, end),
         ),

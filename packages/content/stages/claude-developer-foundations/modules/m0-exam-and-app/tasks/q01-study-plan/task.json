@@ -18,10 +18,6 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 2,
-    "solutionUnlock": "after-hints"
-  },
   "sources": [],
   "estimatedMinutes": 30,
   "protected": [

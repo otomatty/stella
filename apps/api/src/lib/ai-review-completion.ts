@@ -1,9 +1,4 @@
-import {
-  AI_REVIEW_OUTPUT_SCHEMA,
-  type AiFailure,
-  type AiReviewOutput,
-  parseAiReviewOutput,
-} from "@stella/shared/review/ai-review";
+import type { AiFailure } from "@stella/shared/review/ai-review";
 import { completeAnthropicReview } from "./ai-review-anthropic.js";
 import { completeOpenAiReview } from "./ai-review-openai.js";
 import type { BuiltReviewPrompt } from "./ai-review-prompt.js";
@@ -19,17 +14,15 @@ import {
 
 export const MAX_REVIEW_OUTPUT_TOKENS = 16_000;
 
-/** 本番と評価で同じ入力・スキーマ・出力上限を使う。 */
-export function reviewCompletionRequest(prompt: BuiltReviewPrompt, model: string) {
-  return { model, prompt, schema: AI_REVIEW_OUTPUT_SCHEMA, maxTokens: MAX_REVIEW_OUTPUT_TOKENS };
-}
-
-export type AiCallResult =
-  | { ok: true; output: AiReviewOutput; model: string; usage: Record<string, number | null> }
+export type AiCallResult<Output> =
+  | { ok: true; output: Output; model: string; usage: Record<string, number | null> }
   | { ok: false; failure: AiFailure; retryable: boolean; detail: string; model: string | null };
 
 /** 正常終了とスキーマを両方確かめる。途中まで正しい JSON でも確定に使わない。 */
-export function interpretAiCompletion(completion: ReviewCompletion): AiCallResult {
+export function interpretAiCompletion<Output>(
+  completion: ReviewCompletion,
+  parse: (text: string) => Output | null,
+): AiCallResult<Output> {
   if (completion.status === "refusal")
     return {
       ok: false,
@@ -38,8 +31,8 @@ export function interpretAiCompletion(completion: ReviewCompletion): AiCallResul
       detail: "refusal",
       model: completion.model,
     };
-  const output = completion.status === "completed" ? parseAiReviewOutput(completion.text) : null;
-  if (!output)
+  const output = completion.status === "completed" ? parse(completion.text) : null;
+  if (output === null)
     return {
       ok: false,
       failure: "invalid-format",
@@ -51,11 +44,13 @@ export function interpretAiCompletion(completion: ReviewCompletion): AiCallResul
 }
 
 /** 再試行は待ち行列だけが担う。別のプロバイダー・モデルへの自動切り替えはしない。 */
-export async function callAiReview(
+export async function callAiReview<Output>(
   env: AiReviewProviderEnv,
   prompt: BuiltReviewPrompt,
+  schema: Record<string, unknown>,
+  parse: (text: string) => Output | null,
   timeoutMs: number,
-): Promise<AiCallResult & { provider: AiReviewProvider | null }> {
+): Promise<AiCallResult<Output> & { provider: AiReviewProvider | null }> {
   let provider: AiReviewProvider | null = null;
   let model: string | null = null;
   try {
@@ -65,13 +60,16 @@ export async function callAiReview(
     model = resolved.model;
     const args: ReviewCompletionArgs = {
       env,
-      ...reviewCompletionRequest(prompt, model),
+      model,
+      prompt,
+      schema,
+      maxTokens: MAX_REVIEW_OUTPUT_TOKENS,
       timeoutMs,
     };
     const completion = await (provider === "openai"
       ? completeOpenAiReview(args)
       : completeAnthropicReview(args));
-    return { ...interpretAiCompletion(completion), provider };
+    return { ...interpretAiCompletion(completion, parse), provider };
   } catch (error) {
     if (error instanceof ReviewProviderError)
       return {

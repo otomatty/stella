@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 // 結果の出力形式は STELLA の拡張が実行時に指定するので、ここでは決めない。
 export default defineConfig({
   test: {
-    include: ["tests/**/*.test.js"],
+    include: ["tests/**/*.test.{js,ts}"],
     environment: "node",
     hookTimeout: 60_000,
     testTimeout: 20_000,

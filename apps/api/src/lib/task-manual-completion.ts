@@ -6,7 +6,7 @@ import type {
   ManualRevokeResult,
 } from "@stella/shared/tasks/manual-completion";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
-import { problemFiles } from "@stella/shared/tasks/problems";
+import { problemCheckPath, problemFiles } from "@stella/shared/tasks/problems";
 import type { Db } from "../db/client.js";
 import {
   profiles,
@@ -148,6 +148,7 @@ export async function readManualCompletion(
             problemId: taskProblemResults.problemId,
             contentHash: taskProblemResults.contentHash,
             source: taskProblemResults.source,
+            styleStatus: taskProblemResults.styleStatus,
             manualReason: taskProblemResults.manualReason,
             manualAt: taskProblemResults.manualAt,
             path: taskProblemResults.path,
@@ -237,13 +238,13 @@ export function planManualCompletion(
     const bundle = parsePublicTaskBundle(JSON.parse(entry.task.bundle));
     const paths = new Map(
       selected.map((pid) => {
-        const paths = problemFiles(
-          bundle.manifest.runner,
-          pid,
-          problems?.find(({ id }) => id === pid)?.folder,
-        );
-        if (!paths) throw new ApiError("問題のソースのパスを決められません", 400);
-        return [pid, paths.source];
+        const problem = problems?.find(({ id }) => id === pid);
+        const source =
+          problem &&
+          (problemCheckPath(problem) ??
+            problemFiles(bundle.manifest.runner, pid, problem.folder)?.source);
+        if (!source) throw new ApiError("問題のパスを決められません", 400);
+        return [pid, source];
       }),
     );
     return { ...entry, problems, selected, paths, wholeTask: item.problemIds === undefined };
@@ -459,6 +460,9 @@ export async function writeManualCompletion(
                       path: sql`excluded.path`,
                       code: sql`excluded.code`,
                       files: null,
+                      styleStatus: null,
+                      styleAttemptId: null,
+                      styleReviewId: null,
                       sha256: sql`excluded.sha256`,
                       problemDependencies: null,
                       contentHash: sql`excluded.content_hash`,

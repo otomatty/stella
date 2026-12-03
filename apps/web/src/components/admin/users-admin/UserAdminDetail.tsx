@@ -209,7 +209,7 @@ export function UserDetailContent({
         <div className="min-w-0 space-y-4">
           <UserXpBreakdown {...data.level} />
           <UserStageList stages={data.stages} currentStageId={data.current_stage} />
-          <DetailSection title="支援の記録">
+          <DetailSection title="確認・相談の記録">
             <TaskSupportPanel userId={profile.id} />
           </DetailSection>
           <DetailSection title="週次の育成メモ">

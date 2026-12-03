@@ -109,11 +109,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-functions-destructuring-assignment-parameters",
     "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern"

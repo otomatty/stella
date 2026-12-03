@@ -26,6 +26,8 @@ describe("M01 の環境診断の版", () => {
         title: "環境を確かめる",
         kind: "basic",
         runner: raw.runner,
+        problems: [{ id: "diagnose", title: "環境の確認", check: true }],
+        protected: ["tests/**"],
         submit: { files: [] },
         environment,
       });

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "html-css-basics/u00-files@11",
-  "contentHash": "8df26566d87360d103cb80fed8090ae246ede2427eb1cd7be26b8cba4bab7a3f",
+  "unitId": "html-css-basics/u00-files@13",
+  "contentHash": "f3186c2ead2926fa36753c596e24d8af9041a48d9e00bb2effb11e5a2a280f39",
   "environmentRef": "static-web-02@1",
   "uses": [
     {
@@ -58,21 +58,13 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/q01-note-file/README.md",
+      "contentId": "tasks/files/README.md",
       "sourceRefs": [
         "SRC-dev-env-explorer-20261107",
         "SRC-dev-env-editing-20261107",
         "SRC-dev-env-files-20261107",
         "SRC-dev-env-workspaces-20261107"
       ],
-      "usedFor": "フォルダー単位の問題の要件と、作成・保存・名前の変更を確かめる受入条件。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q03-rename/README.md",
-      "sourceRefs": ["SRC-dev-env-explorer-20261107", "SRC-dev-env-files-20261107"],
       "usedFor": "フォルダー単位の問題の要件と、作成・保存・名前の変更を確かめる受入条件。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

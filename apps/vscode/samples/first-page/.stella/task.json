@@ -4,12 +4,22 @@
   "title": "見出しを変えて保存・表示する",
   "kind": "basic",
   "runner": "static-preview",
-  "submit": { "files": ["index.html"] },
-  "static": {
-    "checks": [
-      { "type": "html-document", "path": "index.html" },
-      { "type": "element-text", "path": "index.html", "tag": "h1", "text": "今日の学習予定" },
-      { "type": "links-resolve", "path": "index.html" }
+  "submit": {
+    "files": [
+      "src/q01-heading.html"
     ]
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-heading",
+      "title": "見出しを変えて保存・表示する",
+      "style": [
+        { "kind": "use", "target": "main", "description": "見出しを main 要素で囲みます" },
+        { "kind": "avoid", "target": "font", "description": "font 要素は使いません" }
+      ]
+    }
+  ],
+  "protected": [
+    "tests/**"
+  ]
 }

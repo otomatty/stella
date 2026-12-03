@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,8 +10,6 @@ import {
   readCodingRules,
   listCodingRuleScopes,
 } from "./coding-rules.js";
-import { buildContentManifest } from "./manifest.js";
-import { parseTaskDefinition } from "./task-schema.js";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
 const roots: string[] = [];
@@ -40,16 +38,6 @@ function fixture(common: string, stage = "") {
   writeFileSync(join(root, "stages/dev-env-basics/coding-rules.md"), stage);
   return root;
 }
-function setTaskRules(root: string, rules: unknown) {
-  const file = join(
-    root,
-    "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page/task.json",
-  );
-  const task = JSON.parse(readFileSync(file, "utf8"));
-  task.review.rules = rules;
-  writeFileSync(file, JSON.stringify(task));
-}
-
 describe("コーディング規則の正本", () => {
   it("リポジトリの共通の規則とステージの規則を読み、ID と内容ハッシュを付ける", () => {
     const rules = readCodingRules(content);
@@ -153,60 +141,5 @@ describe("課題が指す規則", () => {
     expect(check("javascript-basics", "m0", [{ id: "REACT-A-01", required: false }])).toThrow(
       "別のステージ",
     );
-  });
-  it("教材の読み込みで、課題の review.rules を確かめる", () => {
-    const ok = fixture(
-      rule("CR-A-01", "dev-env-basics/m0-first-page"),
-      rule("DEV-A-01", "dev-env-basics"),
-    );
-    setTaskRules(ok, [
-      { id: "CR-A-01", required: true },
-      { id: "DEV-A-01", required: false },
-    ]);
-    const manifest = buildContentManifest(join(ok, "stages"));
-    expect(manifest.codingRules.map((r) => r.id)).toEqual(["CR-A-01", "DEV-A-01"]);
-    expect(manifest.tasks[0]?.definition.review.rules).toEqual([
-      { id: "CR-A-01", required: true },
-      { id: "DEV-A-01", required: false },
-    ]);
-    const later = fixture(rule("CR-A-01", "javascript-basics"));
-    setTaskRules(later, [{ id: "CR-A-01", required: true }]);
-    expect(() => buildContentManifest(join(later, "stages"))).toThrow("未習");
-  });
-});
-
-describe("task.json の review", () => {
-  const raw = JSON.parse(
-    readFileSync(
-      join(
-        content,
-        "src/__fixtures__/format2-sample/modules/m0-first-page/tasks/q01-first-page/task.json",
-      ),
-      "utf8",
-    ),
-  );
-  const parse = (review: object) => () =>
-    parseTaskDefinition({ ...raw, review: { ...raw.review, ...review } }, {});
-  it("規則を書かない課題の定義は変えない (内容ハッシュを保つ)", () => {
-    expect(parseTaskDefinition(raw, {}).review).not.toHaveProperty("rules");
-  });
-  it("規則だけで必須項目をそろえられる", () => {
-    expect(parse({ rubric: [], rules: [{ id: "CR-A-01", required: true }] })).not.toThrow();
-    expect(parse({ rubric: [], rules: [{ id: "CR-A-01", required: false }] })).toThrow("必須");
-  });
-  it("尺度や問いのルーブリック・未知の追加条件・規則と同じ ID を止める", () => {
-    expect(
-      parse({ rubric: [{ id: "r", criterion: "読みやすさを1〜5で採点する", required: true }] }),
-    ).toThrow("尺度");
-    expect(parse({ rubric: [{ id: "r", criterion: "見出しは適切か？", required: true }] })).toThrow(
-      "尺度",
-    );
-    expect(parse({ escalateWhen: ["always"] })).toThrow("escalateWhen");
-    expect(parse({ escalateWhen: ["major-finding"] })).not.toThrow();
-    expect(
-      parse({
-        rules: [{ id: "heading", required: true }],
-      }),
-    ).toThrow("規則の ID");
   });
 });

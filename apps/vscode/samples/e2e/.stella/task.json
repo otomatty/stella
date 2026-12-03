@@ -6,7 +6,7 @@
   "runner": "e2e",
   "submit": {
     "files": [
-      "src/main.js"
+      "src/q01-todo/**"
     ]
   },
   "protected": [
@@ -17,8 +17,8 @@
     ".prettierrc.json",
     ".prettierignore",
     "index.html",
-    "src/style.css",
-    "tests/**"
+    "tests/**",
+    "src/shared/**"
   ],
   "toolchain": 2,
   "checks": {
@@ -37,5 +37,13 @@
     "npm": {
       "min": "10.0.0"
     }
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-todo",
+      "title": "追加したら入力欄を空に戻す",
+      "folder": true,
+      "statement": "ToDo を追加したあと、続けて入力できるように入力欄を空にしてフォーカスを戻してください。"
+    }
+  ]
 }

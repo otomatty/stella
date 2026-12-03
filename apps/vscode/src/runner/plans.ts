@@ -10,9 +10,6 @@ import {
   ciStep,
   depsStep,
   diagnoseStep,
-  dotnetBuildStep,
-  dotnetRestoreStep,
-  dotnetTestStep,
   formatStep,
   gitRecordStep,
   lintStep,
@@ -31,7 +28,7 @@ export function buildPlan(manifest: TaskManifest): StepDefinition[] {
   if (manifest.checks.format) checks.push(manifest.toolchain === 2 ? bunFormatStep : formatStep);
   switch (RUNNERS[manifest.runner].plan) {
     case "git":
-      return [...(manifest.static?.checks.length ? [staticStep] : []), gitRecordStep];
+      return [gitRecordStep];
     case "static":
       return [staticStep];
     case "diagnose":
@@ -46,7 +43,5 @@ export function buildPlan(manifest: TaskManifest): StepDefinition[] {
       return [depsStep, browsersStep, ...checks, nextBuildStep, playwrightStep];
     case "ci":
       return [ciStep];
-    case "dotnet":
-      return [dotnetRestoreStep, dotnetBuildStep, dotnetTestStep];
   }
 }

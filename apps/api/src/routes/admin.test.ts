@@ -465,10 +465,9 @@ describe("ユーザー管理", () => {
             task_id: "task",
             unit_title: "単元",
             state: "passed",
-            assisted: true,
             local_failure_streak: 0,
           },
-          { task_id: "stale", state: "not-started", assisted: false, local_failure_streak: 3 },
+          { task_id: "stale", state: "not-started", local_failure_streak: 3 },
         ],
         concerns: [
           {
@@ -511,9 +510,6 @@ describe("ユーザー管理", () => {
         current_stage: "recent",
         current_stage_tasks: [],
       });
-
-      db.sqlite.exec("update task_help_opens set opened_at = 250 where user_id = 'taken'");
-      expect(await json(await fetchAdmin(detail))).toMatchObject({ current_stage: "focus" });
     });
   });
 
@@ -641,14 +637,14 @@ describe("ユーザー管理", () => {
         from: "2026-09-06",
         to: "2026-11-28",
         cells: [
-          { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 2, score: 7 },
+          { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 1, score: 6 },
           { weekday: 0, hour: 3, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 1, hour: 1, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 5, hour: 4, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 6, hour: 0, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
         ],
-        weekday_totals: [8, 1, 0, 0, 0, 1, 1],
-        hour_totals: [8, 1, 0, 1, 1, ...Array(19).fill(0)],
+        weekday_totals: [7, 1, 0, 0, 0, 1, 1],
+        hour_totals: [7, 1, 0, 1, 1, ...Array(19).fill(0)],
         active_days: 5,
         midnight_days: 4,
         hours_recorded_since: "2026-08-01",
@@ -1163,6 +1159,46 @@ describe("受講者の削除 (POST /api/admin/users/delete、実 SQLite)", () =>
     expect(database.sqlite.prepare("SELECT id FROM lesson_comment_posts").all()).toEqual([
       { id: "other-post" },
     ]);
+  });
+
+  it("受講者を消すと書き方のレビューの目印の行と AI レビューも消え、他の受講者のものは残る", async () => {
+    run(`INSERT INTO stages (id, tenant_id, slug, title, status, created_at, updated_at)
+      VALUES ('style-stage', 'ses', 'style-stage', 'ステージ', 'published', 1, 1)`);
+    run(`INSERT INTO sections (id, stage_id, title, "order", created_at)
+      VALUES ('style-section', 'style-stage', '単元', 0, 1)`);
+    run(`INSERT INTO tasks
+      (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
+      VALUES ('task', 'style-section', '課題', 'html', 'p', '[]', 1, 0, 'hash', '{}', '{}')`);
+    const anchor = `INSERT INTO submissions
+      (id, tenant_id, submission_mode, stage_title, assignment_title, code, submitted_at)
+     VALUES (?, 'ses', 'style-review', 'ステージ', '問題', '', 1)`;
+    const attempt = `INSERT INTO task_problem_style_attempts
+      (id, user_id, task_id, problem_id, content_hash, submitted_at)
+     VALUES (?, ?, 'task', 'q01', 'hash', 1)`;
+    const review = `INSERT INTO ai_reviews (
+      id, submission_id, tenant_id, task_id, task_content_hash, task_kind,
+      outcome, prompt_version, threshold_version, created_at
+    ) VALUES (?, ?, 'ses', 'task', 'hash', 'html', 'confirmed', 'p', 't', 1)`;
+    run(anchor, "anchor-learner");
+    run(attempt, "anchor-learner", LEARNER);
+    run(review, "air-anchor-learner", "anchor-learner");
+    run(anchor, "anchor-other");
+    run(attempt, "anchor-other", OTHER);
+    run(review, "air-anchor-other", "anchor-other");
+
+    const res = await remove({ userId: LEARNER, confirmEmail: "learner@example.com" });
+    expect(res.status).toBe(200);
+    expect(await json(res)).toEqual({ ok: true, deleted: { submissions: 3 } });
+    expect(countRows("SELECT count(*) AS n FROM submissions WHERE id = ?", "anchor-learner")).toBe(
+      0,
+    );
+    expect(
+      countRows("SELECT count(*) AS n FROM ai_reviews WHERE id = ?", "air-anchor-learner"),
+    ).toBe(0);
+    expect(countRows("SELECT count(*) AS n FROM submissions WHERE id = ?", "anchor-other")).toBe(1);
+    expect(countRows("SELECT count(*) AS n FROM ai_reviews WHERE id = ?", "air-anchor-other")).toBe(
+      1,
+    );
   });
 
   it("受講者を消すと提出・接続・認証が消え、監査の個人情報だけ外れる", async () => {

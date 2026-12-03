@@ -8,7 +8,7 @@
 
 import { ciCheckStatusFrom } from "../tasks/ci-run.js";
 import type { TaskKind } from "../tasks/manifest.js";
-import type { MachineCheck, SupportEvent } from "../tasks/submission.js";
+import type { MachineCheck } from "../tasks/submission.js";
 
 /**
  * しきい値の版。表 (`MIN_CONFIDENCE`) と人に回す条件を変えたら上げる。
@@ -301,7 +301,6 @@ export const ROUTE_REASONS = [
   "machine-check",
   "ci-mismatch",
   "ci-unverified",
-  "unallowed-support",
   "consult",
   "ai-unavailable",
   "no-rubric",
@@ -319,7 +318,6 @@ export const ROUTE_REASON_LABELS: Record<RouteReason, string> = {
   "machine-check": "機械の照合で食い違いがある",
   "ci-mismatch": "CI の実行が提出と食い違う",
   "ci-unverified": "CI の実行を GitHub で照合できなかった",
-  "unallowed-support": "確認A・Bで許されていない支援の記録がある",
   consult: "受講者が管理者への相談を求めた",
   "ai-unavailable": "AI が判定できなかった",
   "no-rubric": "課題に必須の評価項目がない",
@@ -383,18 +381,11 @@ export const KIND_REVIEW_FOCUS: Record<TaskKind, string> = {
 
 /**
  * AI の判定によらず人に回す条件のうち、提出の時点で分かるもの。
- * 機械の照合の食い違い・確認A・Bの支援・相談は、AI の結果を待たずに人のキューへ入れる。
+ * 機械の照合の食い違い・相談は、AI の結果を待たずに人のキューへ入れる。
  */
 export function forcedHumanReasons(input: {
-  kind: string | null;
   mode: string | null;
   machineCheck: MachineCheck | null;
-  support: SupportEvent[] | null;
-  /**
-   * 提出より前に、サーバーが記録した支援 (課題の AI チャット・講師への相談など) があるか。
-   * 呼び出し側が DB で調べて渡す (この関数は純粋に保つ)。
-   */
-  recordedSupport?: boolean;
 }): RouteReason[] {
   const reasons: RouteReason[] = [];
   if (input.mode === "consult") reasons.push("consult");
@@ -413,13 +404,6 @@ export function forcedHumanReasons(input: {
   const ci = ciCheckStatusFrom(input.machineCheck?.ci);
   if (ci === "mismatch") reasons.push("ci-mismatch");
   else if (ci === "unverifiable") reasons.push("ci-unverified");
-  // 確認A・Bはヒント・解答・固定の開始点・実装支援・AI チャット・相談をどれも使わずに解く (07 §8)。
-  // 提出に添えた申告とサーバーの記録のどちらかがあれば人に回す。
-  if (
-    isAssessmentKind(input.kind ?? "") &&
-    ((input.support?.length ?? 0) > 0 || input.recordedSupport === true)
-  )
-    reasons.push("unallowed-support");
   return reasons;
 }
 

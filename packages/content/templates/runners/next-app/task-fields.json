@@ -3,9 +3,7 @@
   "environment": "next-app-02",
   "submit": {
     "files": [
-      "app/layout.jsx",
-      "app/page.jsx",
-      "app/todo-form.jsx"
+      "src/q01-home/**"
     ]
   },
   "protected": [
@@ -16,11 +14,20 @@
     ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
-    "tests/**"
+    "tests/**",
+    "app/**"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-home",
+      "title": "ページの題名を付ける",
+      "folder": true,
+      "statement": "ToDo のページをビルドできるようにし、ブラウザーのタブに「ToDo」と表示してください。"
+    }
+  ]
 }

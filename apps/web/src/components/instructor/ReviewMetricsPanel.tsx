@@ -140,7 +140,7 @@ export function ReviewMetricsPanel() {
         <>
           <Section
             title="練習の「中」で AI が合格にした提出のうち、人が覆した割合"
-            note={`ステージごと。割合は人が確認した提出に対する覆した提出の割合。${limit(REVIEW_METRIC_ALERTS.practiceMediumOverturned)} を超えたら、そのステージの練習も「中」から人に回すことを検討します。`}
+            note={`ステージごと。割合は人が確認した提出に対する覆した提出の割合。${limit(REVIEW_METRIC_ALERTS.practiceMediumOverturned)} が従来の集計の目安です。`}
           >
             <Table>
               <TableHeader>
@@ -173,15 +173,13 @@ export function ReviewMetricsPanel() {
           </Section>
           <Section
             title="人に回した提出のうち、人がそのまま合格にした割合"
-            note={`種別ごと。${limit(REVIEW_METRIC_ALERTS.escalatedPassedAsIs)} を超える種別は条件が厳しすぎるので、項目の書き方かしきい値を緩めます。理由ごとの内訳も下に出します。`}
+            note={`種別ごと。${limit(REVIEW_METRIC_ALERTS.escalatedPassedAsIs)} が従来の集計の目安です。`}
           >
             <EscalatedTable rows={metrics.escalatedByKind} keyLabel="課題の種別" />
-            <div className="border-t border-border" />
-            <EscalatedTable rows={metrics.escalatedByReason} keyLabel="人に回した理由" />
           </Section>
           <Section
             title="課題ごとの、人に回した割合"
-            note={`AI が判定した提出のうち。${limit(REVIEW_METRIC_ALERTS.taskEscalated)} を超えたら、AI より先に課題文とルーブリックを見直します。`}
+            note={`AI が判定した提出のうち。${limit(REVIEW_METRIC_ALERTS.taskEscalated)} が従来の集計の目安です。`}
           >
             <Table>
               <TableHeader>

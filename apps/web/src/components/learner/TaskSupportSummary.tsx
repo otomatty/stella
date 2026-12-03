@@ -38,8 +38,7 @@ function localRunText(runs: NonNullable<TaskSupportRecord["localRuns"]>): string
 }
 
 /**
- * 課題ごとの支援の記録と習得の水準 (#38・03 §7)。受講者本人と講師で同じ表示にする。
- * 人のレビューも記録に出すが、水準を「支援付き」にはしない。
+ * 課題ごとの確認・相談の記録と習得の水準 (#38・03 §7)。受講者本人と講師で同じ表示にする。
  */
 export function TaskSupportSummary({ record }: { record: TaskSupportRecord }) {
   const counts = Object.entries(record.counts);
@@ -50,7 +49,7 @@ export function TaskSupportSummary({ record }: { record: TaskSupportRecord }) {
           <span>習得: {EVIDENCE_LEVEL_LABELS[record.level ?? "unconfirmed"]}</span>
         ) : null}
         <span>
-          支援の記録:{" "}
+          確認・相談の記録:{" "}
           {counts.length ? counts.map(([kind, n]) => `${label(kind)} ${n}`).join("・") : "なし"}
         </span>
         {record.localRuns ? <span>手元の確認: {localRunText(record.localRuns)}</span> : null}
@@ -60,7 +59,7 @@ export function TaskSupportSummary({ record }: { record: TaskSupportRecord }) {
           <summary className="cursor-pointer">記録を見る</summary>
           <ul className="mt-1 space-y-0.5">
             {record.events.map((e) => (
-              <li key={`${e.source}-${e.kind}-${e.at}`}>
+              <li key={`${e.kind}-${e.at}`}>
                 {formatAt(e.at)} {label(e.kind)}
                 {e.detail ? ` · ${e.detail}` : ""}
               </li>

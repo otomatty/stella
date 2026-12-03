@@ -3,7 +3,7 @@
   "environment": "react-test-02",
   "submit": {
     "files": [
-      "src/Counter.jsx"
+      "src/q01-counter/**"
     ]
   },
   "protected": [
@@ -14,11 +14,20 @@
     ".oxlintrc.json",
     ".prettierrc.json",
     ".prettierignore",
-    "tests/**"
+    "tests/**",
+    "src/shared/**"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-counter",
+      "title": "ボタンで数を増やす部品を直す",
+      "folder": true,
+      "statement": "初期値を表示し、ボタンを押すたびに表示中の数を 1 増やすカウンターを作ってください。"
+    }
+  ]
 }

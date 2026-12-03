@@ -35,19 +35,12 @@ import {
   tenants,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
-import { processAiReviewQueue } from "../lib/ai-review-queue.js";
-import { completeJsonSchema } from "../lib/anthropic-complete.js";
+import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { reviewDeskRoute } from "./review-desk.js";
 import { submissionsRoute } from "./submissions.js";
-
-vi.mock("../lib/anthropic-complete.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../lib/anthropic-complete.js")>();
-  return { ...actual, completeJsonSchema: vi.fn() };
-});
-const complete = vi.mocked(completeJsonSchema);
 
 const SOLUTION = "<!doctype html><html><body><h1>はじめてのページ</h1></body></html>\n";
 
@@ -65,20 +58,6 @@ function aiOutput(over: Partial<AiReviewOutput> = {}): AiReviewOutput {
     ...over,
   };
 }
-function answer(output: AiReviewOutput) {
-  return {
-    text: JSON.stringify(output),
-    stopReason: "end_turn" as const,
-    model: "review-model",
-    usage: {
-      inputTokens: 1,
-      outputTokens: 1,
-      cacheReadInputTokens: 0,
-      cacheCreationInputTokens: 0,
-    },
-  };
-}
-
 describe("講師のレビュー画面 (#34、実 SQLite)", () => {
   let database: ReturnType<typeof sqliteD1>;
   let env: Env;
@@ -86,11 +65,12 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
   let fixture: Awaited<ReturnType<typeof submissionFixture>>;
   const tokens: Record<string, string> = {};
   let objects: Map<string, Uint8Array>;
+  let historicalOutput: AiReviewOutput;
 
   beforeEach(async () => {
     database = sqliteD1();
     objects = new Map();
-    complete.mockReset();
+    historicalOutput = aiOutput();
     env = {
       DB: database.binding,
       AUTH_JWT_SECRET: "test-secret",
@@ -188,15 +168,131 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
     call(path, as, { method: "POST", body: JSON.stringify(body) });
 
   async function submit(as = "learner", mode: "submit" | "consult" = "submit") {
-    const response = await post("/api/submissions", as, { ...fixture.input, mode });
-    expect(response.status, await response.clone().text()).toBe(201);
-    return (await json<{ row: { id: string } }>(response)).row.id;
+    const attempt =
+      (await db.select().from(submissions).where(eq(submissions.studentId, as))).length + 1;
+    const [row] = await db
+      .insert(submissions)
+      .values({
+        studentId: as,
+        taskId: fixture.input.taskId,
+        taskContentHash: fixture.bundle.contentHash,
+        taskKind: "basic",
+        stageTitle: "開発環境",
+        assignmentTitle: "ページを作る",
+        assessedSkills: ["html"],
+        code: "",
+        attempt,
+        submissionMode: mode,
+        aiReviewStatus: mode === "submit" ? "queued" : "escalated",
+      })
+      .returning({ id: submissions.id });
+    return row.id;
   }
-  const runAi = () =>
-    processAiReviewQueue(env, db, { timeoutMs: 1_000, maxJobs: 5, lockWaitMs: 200 });
-  /** AI に判定させて、AI の合格にする。 */
+
+  async function runAi() {
+    const rows = (await db.select().from(submissions)).filter(
+      (row) =>
+        row.verdict === null &&
+        row.taskId &&
+        (row.aiReviewStatus === "queued" || row.submissionMode === "consult"),
+    );
+    const results = [];
+    for (const previous of rows) {
+      const existing = await db
+        .select()
+        .from(aiReviews)
+        .where(eq(aiReviews.submissionId, previous.id));
+      if (existing.length) continue;
+      const now = new Date();
+      const resubmit = historicalOutput.rubric.some(({ result }) => result === "unmet");
+      const proposedVerdict = resubmit ? "resubmit" : "pass";
+      const consult = previous.submissionMode === "consult";
+      const low = historicalOutput.confidence === "low";
+      const escalated = consult || low;
+      await db.insert(aiReviews).values({
+        submissionId: previous.id,
+        taskId: fixture.input.taskId,
+        taskContentHash: fixture.bundle.contentHash,
+        taskKind: "basic",
+        outcome: escalated ? "escalated" : "confirmed",
+        confidence: historicalOutput.confidence,
+        proposedVerdict,
+        routeReasons: consult
+          ? ["consult"]
+          : low
+            ? ["low-confidence"]
+            : resubmit
+              ? ["rubric-unmet"]
+              : [],
+        rubricResults: historicalOutput.rubric.map((item) => ({
+          ...item,
+          criterion:
+            item.id === "heading"
+              ? "見出しが内容を表している"
+              : "課題で求めていない処理・要素を残していない。",
+          required: true,
+          rule: item.id !== "heading",
+        })),
+        disposition: "applied",
+        appliedAt: now,
+        promptVersion: "historic",
+        thresholdVersion: "historic",
+      });
+      await db
+        .update(submissions)
+        .set(
+          escalated
+            ? { aiReviewStatus: "escalated" }
+            : {
+                aiReviewStatus: "confirmed",
+                verdict: proposedVerdict,
+                reviewSource: "ai",
+                status: resubmit ? "resubmit" : "passed",
+                reviewedAt: now,
+              },
+        )
+        .where(eq(submissions.id, previous.id));
+      if (!escalated && !resubmit && previous.studentId) {
+        await db.batch([
+          db
+            .insert(taskProgress)
+            .values({
+              userId: previous.studentId,
+              taskId: fixture.input.taskId,
+              contentHash: fixture.bundle.contentHash,
+              status: "ai-passed",
+              passedAt: now,
+              updatedAt: now,
+            })
+            .onConflictDoNothing(),
+          db.insert(submissionReviews).values({
+            submissionId: previous.id,
+            source: "ai",
+            verdict: "pass",
+            notes: "",
+            createdAt: now,
+          }),
+          db.insert(skillEvidence).values({
+            userId: previous.studentId,
+            skillId: "html",
+            level: "independent",
+            submissionId: previous.id,
+            assisted: false,
+          }),
+        ]);
+        await autoCompleteStagesIfMet(db, {
+          actor: { id: previous.studentId, role: "system", name: "AI" },
+          userId: previous.studentId,
+          stageIds: ["stage"],
+        });
+      }
+      results.push("applied");
+    }
+    return results;
+  }
+
   async function aiPassed(as = "learner", confidence: "high" | "medium" = "high") {
-    complete.mockResolvedValue(answer(aiOutput({ confidence })));
+    historicalOutput = aiOutput({ confidence });
     const id = await submit(as);
     expect(await runAi()).toEqual(["applied"]);
     return id;
@@ -210,7 +306,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
 
   describe("人に回した提出のキュー", () => {
     it("一覧に人に回した理由・確信度・判定案・ステージとパターンを載せる", async () => {
-      complete.mockResolvedValue(answer(aiOutput({ confidence: "low" })));
+      historicalOutput = aiOutput({ confidence: "low" });
       const escalated = await submit();
       await runAi();
       // AI の下書きがまだ無い相談は、提出の時点で分かる理由 (相談) で分ける。
@@ -236,7 +332,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
     });
 
     it("「まだ確定していない」ときだけの確定は 1 回で、2 回目は 409 にし、判定案と違えば記録する", async () => {
-      complete.mockResolvedValue(answer(aiOutput({ confidence: "low" })));
+      historicalOutput = aiOutput({ confidence: "low" });
       const id = await submit();
       await runAi();
       const decide = (verdict: string) =>
@@ -267,7 +363,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
     });
 
     it("判定案どおりに確定したら、覆した記録は残さない", async () => {
-      complete.mockResolvedValue(answer(aiOutput({ confidence: "low" })));
+      historicalOutput = aiOutput({ confidence: "low" });
       const id = await submit();
       await runAi();
       const response = await call(`/api/submissions/${id}`, "teacher", {
@@ -285,14 +381,12 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
         .insert(lessonProgress)
         .values({ userId: "learner", lessonId: "reading", completed: true });
       const output = aiOutput();
-      complete.mockResolvedValue(
-        answer({
-          ...output,
-          rubric: output.rubric.map((item) =>
-            item.id === "heading" ? { ...item, result: "unmet" } : item,
-          ),
-        }),
-      );
+      historicalOutput = {
+        ...output,
+        rubric: output.rubric.map((item) =>
+          item.id === "heading" ? { ...item, result: "unmet" } : item,
+        ),
+      };
       const id = await submit();
       expect(await runAi()).toEqual(["applied"]);
       expect(await row(id)).toMatchObject({
@@ -420,8 +514,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
       expect(learnerView.staff_comments).toEqual([
         expect.objectContaining({ comment: "別解として配列の分割代入も試してみましょう" }),
       ]);
-      // AI で確定した返信は、コメントを足しても受講者に見えたまま。
-      expect(learnerView.ai_feedback).toMatchObject({ message: "提出を確認しました。" });
+      expect(learnerView).not.toHaveProperty("ai_feedback");
     });
 
     it("覆すと、この提出の合格・スキルの証拠・初回の合格日・自動の修了を取り消し、理由を知らせる", async () => {
@@ -466,7 +559,6 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
       // 受講者には AI の返信をもう見せず、覆した理由 (総評) を見せる。
       const learnerView = await detail(id, "learner");
       expect(learnerView).toMatchObject({
-        ai_feedback: null,
         review_notes: "見出しが課題の指定と違います",
       });
       // 覆したあとは、どの操作も 409 (二重の確定を防ぐ)。
@@ -584,7 +676,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
     const kept = await aiPassed("learner", "medium");
     const staffPass = await aiPassed("learner2", "medium");
     await check(staffPass, "overturn", "確認用の提出");
-    complete.mockResolvedValue(answer(aiOutput({ confidence: "low" })));
+    historicalOutput = aiOutput({ confidence: "low" });
     const staffDecided = await submit("learner2");
     await runAi();
     await call(`/api/submissions/${staffDecided}`, "teacher", {
@@ -635,7 +727,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
   it("しきい値の見直しの数字を出し、境目を超えた行に印を付ける", async () => {
     const medium = await aiPassed("learner", "medium");
     await check(medium, "overturn", "命名が規則に合いません");
-    complete.mockResolvedValue(answer(aiOutput({ confidence: "low" })));
+    historicalOutput = aiOutput({ confidence: "low" });
     const escalated = await submit("learner2");
     await runAi();
     await call(`/api/submissions/${escalated}`, "teacher", {
@@ -670,7 +762,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
 
   it("課題ごとの人に回した割合は、AI の結果を当てた提出だけで数える (AI 前の相談は数えない)", async () => {
     await aiPassed("learner", "high");
-    complete.mockResolvedValue(answer(aiOutput({ confidence: "high" })));
+    historicalOutput = aiOutput({ confidence: "high" });
     // 相談は提出の時点で人に回る (ai_review_status = escalated) が、AI はまだ処理していない。
     await submit("learner2", "consult");
     const taskRows = async () =>
@@ -686,7 +778,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
   });
 
   it("照合の記録が壊れた提出があっても、一覧・並べ見・数字を返し、その提出も一覧に出す", async () => {
-    complete.mockResolvedValue(answer(aiOutput({ confidence: "low" })));
+    historicalOutput = aiOutput({ confidence: "low" });
     const decided = await submit("learner");
     await runAi();
     await call(`/api/submissions/${decided}`, "teacher", {
@@ -756,7 +848,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
     it("ルーブリックを改訂しても、前の版の項目の結果を題名つきで残す", async () => {
       const unmet = aiOutput({ confidence: "high" });
       unmet.rubric[1] = { ...unmet.rubric[1], result: "unmet" } as AiReviewOutput["rubric"][number];
-      complete.mockResolvedValue(answer(unmet));
+      historicalOutput = unmet;
       await submit("learner");
       await runAi();
       // 課題の項目 heading を title-heading に改名した (seed で今の定義だけが変わる)。
@@ -788,7 +880,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
     it("受講者ごとの最新の提出と、項目ごとの「満たさない」を数え、発見教材に回せる", async () => {
       const unmet = aiOutput({ confidence: "high" });
       unmet.rubric[1] = { ...unmet.rubric[1], result: "unmet" } as AiReviewOutput["rubric"][number];
-      complete.mockResolvedValue(answer(unmet));
+      historicalOutput = unmet;
       await submit("learner");
       await runAi();
       const latest = await submit("learner");

@@ -1,11 +1,9 @@
 import type { LessonRow, LessonType, StageWithChildren } from "@stella/shared/cms/types";
-import type { SOLUTION_UNLOCK_ATTEMPTS } from "@stella/shared/tasks/help";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
 import type { StaffStageTask } from "@stella/shared/tasks/staff-stage";
 
 // help の実行時 import は Web の解答混入検査で拒否されるため、値はリテラル型で照合する。
 // 共有定数が変われば型検査が失敗し、表示の更新漏れを防ぐ。
-const solutionUnlockAttempts: typeof SOLUTION_UNLOCK_ATTEMPTS = 5;
 
 export type StaffStageTab = "tasks" | "outline" | "learners";
 export function parseStaffStageTab(value: unknown): StaffStageTab {
@@ -30,18 +28,6 @@ export function groupStageSections(stage: StageWithChildren, tasks: readonly Sta
     });
 }
 export type StaffStageSection = ReturnType<typeof groupStageSections>[number];
-
-export function taskSupportLabel(support: StaffStageTask["support"]): string {
-  if (!support) return "—";
-  const hints = support.hintLevels === 0 ? "なし" : `${support.hintLevels} 段`;
-  const solutions: Record<string, string> = {
-    "after-hints": "ヒントのあと",
-    "attempts-or-passed": `${solutionUnlockAttempts} 回か合格後`,
-    passed: "合格後",
-    never: "出さない",
-  };
-  return `ヒント: ${hints} / 解答例: ${solutions[support.solutionUnlock] ?? "—"}`;
-}
 
 export interface StaffTaskFilter {
   kind: TaskKind | "all";

@@ -11,7 +11,6 @@
  */
 
 import {
-  isAssessmentKind,
   ROUTE_REASON_LABELS,
   ROUTE_REASONS,
   type RouteReason,
@@ -37,7 +36,6 @@ import {
   type TaskBoardItem,
   type TaskEscalationMetric,
 } from "@stella/shared/review/review-desk";
-import { ciCheckStatusFrom } from "@stella/shared/tasks/ci-run";
 import { addStudyDays, studyDateStartMs } from "@stella/shared/study/activity";
 import { TASK_KIND_LABELS, type TaskKind } from "@stella/shared/tasks/manifest";
 import {
@@ -72,7 +70,7 @@ import {
 } from "../db/schema.js";
 import { ApiError, type Caller } from "./authz.js";
 import { upsertDiscoveryRequest } from "./discovery-data.js";
-import { learnerOrUnknown } from "./learner-scope.js";
+import { learnerOrUnknown, notStyleReviewAnchor } from "./learner-scope.js";
 import { withResourceLock } from "./resource-lock.js";
 import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
 import { reviewTaskSubmission, taskSubmissionLockId } from "./task-submission.js";
@@ -89,14 +87,6 @@ const reviewer = alias(profiles, "reviewer");
 export const machineMatchedColumn = sql<
   number | null
 >`case when json_valid(${submissions.machineCheck}) then json_extract(${submissions.machineCheck}, '$.matched') end`;
-
-/**
- * CI と公開の課題で、API が GitHub で実行を確かめた結果 (`machine_check.ci.status`、07 §5.5)。
- * CI の課題でなければ NULL。壊れた JSON も NULL にする (上と同じ理由)。
- */
-export const machineCiStatusColumn = sql<
-  string | null
->`case when json_valid(${submissions.machineCheck}) then json_extract(${submissions.machineCheck}, '$.ci.status') end`;
 
 /** 課題のステージ (ステージ)。無い id は null。 */
 async function taskStage(db: Db, taskId: string) {
@@ -373,6 +363,7 @@ export async function listAiPassed(
 ): Promise<{ rows: AiPassedRow[]; truncated: boolean }> {
   const conditions: (SQL | undefined)[] = [
     learnerOrUnknown(submissions.studentId),
+    notStyleReviewAnchor(),
     eq(submissions.aiReviewStatus, "confirmed"),
     sql`coalesce(${aiReviews.proposedVerdict}, 'pass') = ${filters.verdict ?? "pass"}`,
     filters.stageId ? eq(stages.id, filters.stageId) : undefined,
@@ -483,29 +474,8 @@ function reasonsOf(raw: string | null, fallback: RouteReason[]): RouteReason[] {
   return fallback;
 }
 
-/**
- * AI の記録がまだ無い、人に回した提出の理由。提出の時点で人に回す条件 (相談・照合の食い違い・
- * 確認A・Bの支援) だけを、一覧に載せている列から決める (`forcedHumanReasons` と同じ順)。
- */
-export function submittedRouteReasons(input: {
-  taskKind: string | null;
-  submissionMode: string | null;
-  machineMatched: number | null;
-  /** `machine_check.ci.status`。CI の課題でなければ null。 */
-  machineCiStatus?: string | null;
-}): RouteReason[] {
-  const reasons: RouteReason[] = [];
-  if (input.submissionMode === "consult") reasons.push("consult");
-  else if (input.machineMatched !== 1) reasons.push("machine-check");
-  // CI の照合 (07 §5.5)。食い違いと照合できなかったものを分ける (`forcedHumanReasons` と同じ)。
-  const ci = ciCheckStatusFrom(
-    input.machineCiStatus == null ? null : { status: input.machineCiStatus },
-  );
-  if (ci === "mismatch") reasons.push("ci-mismatch");
-  else if (ci === "unverifiable") reasons.push("ci-unverified");
-  if (reasons.length === 0 && isAssessmentKind(input.taskKind ?? ""))
-    reasons.push("unallowed-support");
-  return reasons;
+export function submittedRouteReasons(input: { submissionMode: string | null }): RouteReason[] {
+  return input.submissionMode === "consult" ? ["consult"] : [];
 }
 
 /** レビュー机の人のキューと同じく、旧形式の判定待ちも含める。 */
@@ -517,6 +487,7 @@ export async function loadPendingHumanReviewsByUser(db: Db, userIds: readonly st
       and(
         sql`${submissions.studentId} in (select value from json_each(${JSON.stringify(userIds)}))`,
         learnerOrUnknown(submissions.studentId),
+        notStyleReviewAnchor(),
         eq(submissions.status, "pending"),
         isNull(submissions.verdict),
         or(
@@ -554,6 +525,7 @@ export async function reviewMetrics(
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        notStyleReviewAnchor(),
         eq(aiReviews.outcome, "confirmed"),
         eq(aiReviews.disposition, "applied"),
         sql`coalesce(${aiReviews.proposedVerdict}, 'pass') = 'pass'`,
@@ -584,7 +556,6 @@ export async function reviewMetrics(
       verdict: submissions.verdict,
       submissionMode: submissions.submissionMode,
       machineMatched: machineMatchedColumn,
-      machineCiStatus: machineCiStatusColumn,
       reasons: sql<
         string | null
       >`(select r.route_reasons from ai_reviews r where r.submission_id = "submissions"."id" and r.outcome = 'escalated' order by r.created_at desc limit 1)`,
@@ -593,6 +564,7 @@ export async function reviewMetrics(
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        notStyleReviewAnchor(),
         eq(submissions.aiReviewStatus, "escalated"),
         eq(submissions.reviewSource, "human"),
         gte(submissions.reviewedAt, since),
@@ -660,6 +632,7 @@ export async function reviewMetrics(
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        notStyleReviewAnchor(),
         inArray(submissions.aiReviewStatus, ["confirmed", "escalated"]),
         gte(submissions.submittedAt, since),
       ),
@@ -759,7 +732,6 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
       taskKind: submissions.taskKind,
       submissionMode: submissions.submissionMode,
       machineMatched: machineMatchedColumn,
-      machineCiStatus: machineCiStatusColumn,
       confidence: aiReviews.confidence,
       routeReasons: aiReviews.routeReasons,
       rubricResults: aiReviews.rubricResults,
@@ -774,6 +746,7 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
     .where(
       and(
         learnerOrUnknown(submissions.studentId),
+        notStyleReviewAnchor(),
         eq(submissions.taskId, taskId),
         sql`${submissions.attempt} = (select max(m.attempt) from submissions m where m.student_id = "submissions"."student_id" and m.task_id = "submissions"."task_id")`,
       ),
@@ -815,7 +788,7 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
       aiReviewStatus: r.aiReviewStatus,
       confidence: r.confidence,
       routeReasons:
-        r.routeReasons ??
+        r.routeReasons?.filter((reason) => ROUTE_REASONS.includes(reason)) ??
         (r.aiReviewStatus === "escalated" ? submittedRouteReasons(r) : ([] as RouteReason[])),
       rubric,
       findingCount: r.findings?.length ?? 0,

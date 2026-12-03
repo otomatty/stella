@@ -276,17 +276,13 @@ describe("AI の判定によらず人に回す", () => {
       verdict: null,
     });
   });
-  it("提出の時点で分かる条件 (照合・支援・相談)", () => {
+  it("提出の時点で分かる条件 (照合・相談)", () => {
     const matched = { matched: true, reasons: [] };
-    expect(
-      forcedHumanReasons({ kind: "basic", mode: "submit", machineCheck: matched, support: [] }),
-    ).toEqual([]);
+    expect(forcedHumanReasons({ mode: "submit", machineCheck: matched })).toEqual([]);
     expect(
       forcedHumanReasons({
-        kind: "basic",
         mode: "submit",
         machineCheck: { matched: false, reasons: ["配布したテスト・設定のハッシュが一致しません"] },
-        support: [],
       }),
     ).toEqual(["machine-check"]);
     for (const reason of [
@@ -295,10 +291,8 @@ describe("AI の判定によらず人に回す", () => {
     ]) {
       expect(
         forcedHumanReasons({
-          kind: "basic",
           mode: "consult",
           machineCheck: { matched: false, reasons: [reason] },
-          support: [],
         }),
       ).toEqual(["consult"]);
     }
@@ -306,50 +300,27 @@ describe("AI の判定によらず人に回す", () => {
     const ci = (status: string) => ({ ...matched, ci: { status } }) as never;
     expect(
       forcedHumanReasons({
-        kind: "basic",
         mode: "submit",
         machineCheck: ci("verified"),
-        support: [],
       }),
     ).toEqual([]);
     expect(
       forcedHumanReasons({
-        kind: "basic",
         mode: "submit",
         machineCheck: ci("mismatch"),
-        support: [],
       }),
     ).toEqual(["ci-mismatch"]);
     expect(
       forcedHumanReasons({
-        kind: "basic",
         mode: "submit",
         machineCheck: ci("unverifiable"),
-        support: [],
       }),
     ).toEqual(["ci-unverified"]);
     // 壊れた記録は確かめたことにしない。
-    expect(
-      forcedHumanReasons({ kind: "basic", mode: "submit", machineCheck: ci("??"), support: [] }),
-    ).toEqual(["ci-unverified"]);
-    const hint = [{ kind: "hint" as const, at: "2026-10-05T00:00:00Z" }];
-    // 練習では支援を使ってよい (支援付きとして記録するだけ)。
-    expect(
-      forcedHumanReasons({ kind: "basic", mode: "submit", machineCheck: matched, support: hint }),
-    ).toEqual([]);
-    for (const kind of ["assessment-a", "assessment-b"])
-      expect(
-        forcedHumanReasons({ kind, mode: "submit", machineCheck: matched, support: hint }),
-      ).toEqual(["unallowed-support"]);
-    expect(
-      forcedHumanReasons({ kind: "basic", mode: "submit", machineCheck: null, support: null }),
-    ).toEqual(["machine-check"]);
-    // サーバーが記録した支援 (課題の AI チャット・相談) も、確認A・Bだけ人に回す。
-    const recorded = { mode: "submit", machineCheck: matched, support: [], recordedSupport: true };
-    expect(forcedHumanReasons({ ...recorded, kind: "assessment-b" })).toEqual([
-      "unallowed-support",
+    expect(forcedHumanReasons({ mode: "submit", machineCheck: ci("??") })).toEqual([
+      "ci-unverified",
     ]);
-    expect(forcedHumanReasons({ ...recorded, kind: "basic" })).toEqual([]);
+    expect(forcedHumanReasons({ mode: "submit", machineCheck: null })).toEqual(["machine-check"]);
   });
   it("AI がすべて満たすと答えても、提出の時点の条件があれば人に回す", () => {
     expect(route("basic", ok, { forced: ["consult"] })).toMatchObject({

@@ -1,0 +1,21 @@
+[
+  {
+    "type": "committed",
+    "paths": [
+      "notes.txt",
+      ".gitignore"
+    ]
+  },
+  {
+    "type": "commit-count",
+    "min": 1
+  },
+  {
+    "type": "ignored",
+    "path": "node_modules/probe"
+  },
+  {
+    "type": "ignored",
+    "path": ".stella/last-run.json"
+  }
+]

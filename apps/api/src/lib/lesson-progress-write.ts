@@ -165,6 +165,7 @@ export async function loadCompletedProblemSteps(
     left join sections s on s.id = p.section_id
     left join task_progress tp on tp.task_id = r.task_id and tp.user_id = r.user_id
     where r.user_id in problem_users
+      and coalesce(r.style_status, '') not in ('pending', 'fix')
       and r.task_id in (select scope.problem_task_id from lessons scope
         where scope.problem_id is not null
         ${lessonIds ? sql`and scope.id in (select value from json_each(${JSON.stringify(lessonIds)}))` : sql``})

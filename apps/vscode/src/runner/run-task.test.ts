@@ -114,12 +114,14 @@ const FAKE_PRETTIER = `
 const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const broken = files.filter((f) => require("node:fs").readFileSync(f, "utf8").includes("((("));
 if (broken.length > 0) {
-  console.error("[error] " + broken[0] + ": SyntaxError: Unexpected token (2:1)");
+  require("node:fs").writeSync(2, "[error] " + broken[0] + ": SyntaxError: Unexpected token (2:1)");
   process.exit(2);
 }
 const ugly = files.filter((f) => require("node:fs").readFileSync(f, "utf8").includes("  ;"));
-for (const f of ugly) console.log(f);
-process.exit(ugly.length > 0 ? 1 : 0);
+if (ugly.length > 0) {
+  require("node:fs").writeSync(1, ugly.join("\\n") + "\\n");
+  process.exitCode = 1;
+}
 `;
 
 const FAKE_NPM = `
@@ -131,6 +133,7 @@ fs.writeFileSync("npm-args.json", JSON.stringify(process.argv.slice(2)));
 function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
   return {
     schemaVersion: 1,
+    problems: [{ id: "filter", title: "問題" }],
     id: "javascript-data-basics/u03-filter/q01",
     title: "整数から k 以上を選ぶ",
     kind: "basic",
@@ -259,6 +262,67 @@ if (process.argv.includes("--ignore-scripts")) process.exitCode = 1;`,
   });
 });
 
+describe("runTask (ブラウザー操作の問題)", () => {
+  it.each(["e2e", "next-app"] as const)("%s は選んだ問題のテストに絞る", async (runner) => {
+    const testFile = "tests/q01-demo.spec.js";
+    const root = await makeTask({
+      "package.json": "{}",
+      "package-lock.json": "{}",
+      "npm-cli.cjs": FAKE_NPM,
+      "src/q01-demo/index.js": "",
+      [testFile]: "",
+      ...fakePackage(
+        "@playwright/test",
+        "playwright",
+        `const fs = require("node:fs");
+const args = process.argv.slice(2);
+if (args[0] === "test") {
+  fs.writeFileSync("playwright-args.json", JSON.stringify(args));
+  fs.writeFileSync(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE, JSON.stringify({
+    suites: [{ specs: [{ title: "ToDo", file: ${JSON.stringify(testFile)}, tests: [{ status: "expected" }] }] }]
+  }));
+}`,
+      ),
+      ...fakePackage("next", "next", 'if (process.argv[2] !== "build") process.exit(1);'),
+    });
+    try {
+      const options = {
+        root,
+        manifest: manifest({
+          runner,
+          checks: { lint: false, format: false },
+          submit: { files: ["src/q01-demo/**"] },
+          problems: [{ id: "q01-demo", title: "ToDo", folder: true }],
+        }),
+        manifestSha256: "",
+        toolchain: {
+          node: NODE,
+          npm: { file: NODE, prefixArgs: [path.join(root, "npm-cli.cjs")] },
+        },
+      };
+      const result = await runTask({ ...options, problem: "q01-demo" });
+      expect(result.outcome).toBe("passed");
+      expect(result.files.map(({ path }) => path)).toEqual(["src/q01-demo/index.js"]);
+      expect(result.steps.find(({ id }) => id === "build")?.status).toBe(
+        runner === "next-app" ? "passed" : undefined,
+      );
+      const readArgs = async () =>
+        JSON.parse(await readFile(path.join(root, "playwright-args.json"), "utf8")) as string[];
+      const args = await readArgs();
+      expect(args).toEqual(["test", "--reporter=json", expect.any(String)]);
+      const filter = new RegExp(args[2] ?? "");
+      expect(filter.test(`/task/${testFile}`)).toBe(true);
+      expect(filter.test(String.raw`C:\task\tests\q01-demo.spec.js`)).toBe(true);
+      expect(filter.test("/task/tests/other-q01-demo.spec.js")).toBe(false);
+      expect(filter.test("/task/tests/q01-demoXspecXjs")).toBe(false);
+      await runTask(options);
+      expect(await readArgs()).toEqual(["test", "--reporter=json"]);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("runTask (Vitest の手順)", () => {
   it("依存の準備 → lint → 整形 → テスト → 提出ファイルの確認を通す", async () => {
     const { root, npmCli } = await vitestTask(
@@ -273,6 +337,7 @@ describe("runTask (Vitest の手順)", () => {
       root,
       manifest: task,
       manifestSha256,
+      problem: "filter",
       toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
       log: (text) => logs.push(text),
       onProgress: (event) => events.push(event),
@@ -301,7 +366,7 @@ describe("runTask (Vitest の手順)", () => {
       ]),
     ]);
     expect(result.outcome).toBe("passed");
-    expect(result).not.toHaveProperty("problemId");
+    expect(result.problemId).toBe("filter");
     expect(result).not.toHaveProperty("importedFiles");
     expect(result.toolVersions.node).toBe(process.version);
     expect(result.files.map((f) => f.path)).toEqual(["src/filter.js"]);
@@ -320,6 +385,7 @@ describe("runTask (Vitest の手順)", () => {
       root,
       manifest: task,
       manifestSha256,
+      problem: "filter",
       toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
     });
     expect(again.steps[0]).toMatchObject({
@@ -342,11 +408,11 @@ describe("runTask (Vitest の手順)", () => {
             taskId: task.id,
             contentHash: "a".repeat(64),
             mode: "submit",
+            problemId: "filter",
             files: [{ path: "src/filter.js", content: encodedFiles["src/filter.js"] }],
             localResult: again,
             protected: again.protected,
             explanation: "境界値を含めて確認しました",
-            support: [],
           },
           { manifest: task, contentHash: "a".repeat(64), files: encodedFiles },
         )
@@ -359,6 +425,7 @@ describe("runTask (Vitest の手順)", () => {
       root,
       manifest: manifest(),
       manifestSha256: "m",
+      problem: "filter",
       toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
     });
     expect(afterRemoval.steps[0]).toMatchObject({ id: "deps", status: "passed" });
@@ -372,6 +439,7 @@ describe("runTask (Vitest の手順)", () => {
       root,
       manifest: manifest(),
       manifestSha256: "m",
+      problem: "filter",
       toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
     });
     expect(result.outcome).toBe("failed");
@@ -392,6 +460,7 @@ describe("runTask (Vitest の手順)", () => {
       root,
       manifest: manifest(),
       manifestSha256: "m",
+      problem: "filter",
       toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
     });
     const format = result.steps.find((s) => s.id === "format");
@@ -442,31 +511,6 @@ describe("runTask (Vitest の手順)", () => {
     ]);
   });
 
-  it("提出が多すぎれば lint・整形に渡さず、提出ファイルの確認で要修正にする", async () => {
-    const { root, npmCli } = await vitestTask(
-      "export const f = (v, k) => v.filter((x) => x >= k);\n",
-    );
-    for (let i = 0; i < 51; i++) {
-      await makeFile(root, `src/gen/f${i}.js`, "export {};\n");
-    }
-    const result = await runTask({
-      root,
-      manifest: manifest({ submit: { files: ["src/**/*.js"] } }),
-      manifestSha256: "m",
-      toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
-    });
-    expect(result.steps.map((s) => [s.id, s.status])).toEqual([
-      ["deps", "passed"],
-      ["lint", "skipped"],
-      ["format", "skipped"],
-      ["test", "passed"],
-      ["files", "failed"],
-    ]);
-    expect(result.steps[1]?.summary).toContain("提出するファイルが多すぎる");
-    expect(result.steps[4]?.summary).toContain("提出するファイルが多すぎます");
-    expect(result.outcome).toBe("failed");
-  });
-
   it("問題つきの課題の全体実行は、提出ファイルが 60 件でも lint と整形を実行する", async () => {
     const { root, npmCli } = await vitestTask(
       "export const f = (v, k) => v.filter((x) => x >= k);\n",
@@ -507,29 +551,6 @@ fs.writeFileSync(out, JSON.stringify(files.map((f) => ({ filePath: require("node
     expect(result.outcome).toBe("passed");
   });
 
-  it("問題の無い課題は、提出ファイルが 60 件なら lint と整形を省略する", async () => {
-    const { root, npmCli } = await vitestTask(
-      "export const f = (v, k) => v.filter((x) => x >= k);\n",
-    );
-    for (let i = 0; i < 59; i++) await makeFile(root, `src/gen/f${i}.js`, "export {};\n");
-    const result = await runTask({
-      root,
-      manifest: manifest({ submit: { files: ["src/**/*.js"] } }),
-      manifestSha256: "m",
-      toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
-    });
-    expect(result.steps.map((s) => [s.id, s.status])).toEqual([
-      ["deps", "passed"],
-      ["lint", "skipped"],
-      ["format", "skipped"],
-      ["test", "passed"],
-      ["files", "failed"],
-    ]);
-    expect(result.steps[1]?.summary).toContain("提出するファイルが多すぎる");
-    expect(result.steps[4]?.summary).toContain("提出するファイルが多すぎます");
-    expect(result.outcome).toBe("failed");
-  });
-
   it("提出ファイルや配布ファイルが見つからなければ要修正", async () => {
     const { root, npmCli } = await vitestTask(
       "export const f = (v, k) => v.filter((x) => x >= k);\n",
@@ -552,24 +573,26 @@ fs.writeFileSync(out, JSON.stringify(files.map((f) => ({ filePath: require("node
 describe("runTask (提出の上限)", () => {
   it("上限を超えた提出は要修正にし、ファイルを読み込まない", async () => {
     const root = await makeTask({
-      "index.html": "<h1>x</h1>",
-      "movie.html": "x".repeat(1024 * 1024 + 1),
+      "src/filter.html": "<h1>x</h1>",
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "file-exists", path: "src/filter.html" },
+      ]),
+      "src/movie.html": "x".repeat(1024 * 1024 + 1),
     });
     const result = await runTask({
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["*.html"] },
+        submit: { files: ["src/*.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
       }),
       manifestSha256: "m",
       env: { PATH: "" },
     });
     const files = result.steps.find((s) => s.id === "files");
     expect(files?.status).toBe("failed");
-    expect(files?.summary).toContain("movie.html が大きすぎます");
+    expect(files?.summary).toContain("src/movie.html が大きすぎます");
     expect(result.files).toEqual([]);
     expect(result.outcome).toBe("failed");
   });
@@ -578,22 +601,20 @@ describe("runTask (提出の上限)", () => {
 describe("runTask (HTML の確認)", () => {
   it("Node.js が無くても動く", async () => {
     const root = await makeTask({
-      "index.html":
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "html-document", path: "src/filter.html" },
+        { type: "element-text", path: "src/filter.html", tag: "h1", text: "今日の学習予定" },
+      ]),
+      "src/filter.html":
         '<!doctype html><html lang="ja"><head><meta charset="UTF-8"><title>t</title></head><body><h1>今日の学習予定</h1></body></html>',
     });
     const result = await runTask({
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["index.html"] },
+        submit: { files: ["src/filter.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: {
-          checks: [
-            { type: "html-document", path: "index.html" },
-            { type: "element-text", path: "index.html", tag: "h1", text: "今日の学習予定" },
-          ],
-        },
       }),
       manifestSha256: "m",
       env: { PATH: "" },
@@ -603,15 +624,19 @@ describe("runTask (HTML の確認)", () => {
   });
 
   it("進捗を受け取る処理が投げても実行結果は同じ", async () => {
-    const root = await makeTask({ "index.html": "<h1>x</h1>" });
+    const root = await makeTask({
+      "src/filter.html": "<h1>x</h1>",
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "file-exists", path: "src/filter.html" },
+      ]),
+    });
     const options = {
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["index.html"] },
+        submit: { files: ["src/filter.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
       }),
       manifestSha256: "m",
       now: () => new Date(1_000),
@@ -633,7 +658,12 @@ describe("runTask (HTML の確認)", () => {
 
 describe("runTask (中断)", () => {
   it("始める前に中断されたら、何も確かめていないので合格にしない", async () => {
-    const root = await makeTask({ "index.html": "<h1>x</h1>" });
+    const root = await makeTask({
+      "src/filter.html": "<h1>x</h1>",
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "file-exists", path: "src/filter.html" },
+      ]),
+    });
     const controller = new AbortController();
     controller.abort();
     const events: RunProgress[] = [];
@@ -641,10 +671,9 @@ describe("runTask (中断)", () => {
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["index.html"] },
+        submit: { files: ["src/filter.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
       }),
       manifestSha256: "m",
       signal: controller.signal,
@@ -736,10 +765,10 @@ describe("runTask (CI と公開の課題)", () => {
   };
   const ciManifest = manifest({
     runner: "ci-deploy",
-    submit: { files: [WORKFLOW, "site/**"] },
-    protected: ["tests/**"],
+    submit: { files: [] },
+    protected: ["tests/**", WORKFLOW, "site/**"],
     checks: { lint: false, format: false },
-    ci: { workflow: WORKFLOW },
+    problems: [{ id: "publish", title: "公開を確認", check: true }],
   });
   // 受講者の設定 (署名・既定のブランチなど) に左右されないよう、設定を読まずに Git を動かす。
   const gitEnv = {
@@ -758,6 +787,7 @@ describe("runTask (CI と公開の課題)", () => {
   const files = {
     [WORKFLOW]: "name: Deploy\non: push\n",
     "site/index.html": "<h1>公開</h1>\n",
+    "tests/publish.checks.json": JSON.stringify({ workflow: WORKFLOW }),
     "tests/a.test.js": "// 配布したテスト\n",
     ".gitignore": "node_modules/\nsecret/\n",
   };
@@ -772,6 +802,7 @@ describe("runTask (CI と公開の課題)", () => {
     return runTask({
       root,
       manifest: ciManifest,
+      problem: "publish",
       manifestSha256: "m",
       ci: input ?? undefined,
       env,
@@ -787,8 +818,8 @@ describe("runTask (CI と公開の課題)", () => {
     ]);
     expect(result.outcome).toBe("passed");
     expect(result.ci).toEqual({ ...ci, commit: await git(root, "rev-parse", "HEAD") });
-    expect(canSubmit(result)).toBe(true);
-    expect(result.files.map((f) => f.path)).toEqual([WORKFLOW, "site/index.html"]);
+    expect(canSubmit(result, true)).toBe(true);
+    expect(result.files).toEqual([]);
   });
 
   it("形の悪い URL は Git を起動する前に要修正にし、控えない", async () => {
@@ -932,8 +963,8 @@ describe("findTaskRoot / loadTask / saveRunResult", () => {
         title: "学習予定のページ",
         kind: "independent",
         runner: "static-preview",
-        submit: { files: ["index.html"] },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
+        submit: { files: ["src/index.html"] },
+        problems: [{ id: "index", title: "HTML を確認する" }],
       }),
       "pages/sub/a.html": "",
     });
@@ -971,8 +1002,8 @@ describe("findTaskRoot / loadTask / saveRunResult", () => {
       title: "BOM",
       kind: "basic",
       runner: "static-preview",
-      submit: { files: ["index.html"] },
-      static: { checks: [{ type: "file-exists", path: "index.html" }] },
+      submit: { files: ["src/index.html"] },
+      problems: [{ id: "index", title: "HTML を確認する" }],
     });
     await writeFile(
       path.join(root, ".stella", "task.json"),
@@ -1026,12 +1057,12 @@ describe("findTaskRoot / loadTask / saveRunResult", () => {
   });
 });
 
-describe("runTask (C# の手順)", () => {
-  it(".NET SDK が無いと準備で止まり、あとの手順を省く", async () => {
-    const root = await makeTask({ "src/Answers.cs": "class A {}" });
+describe("runTask (TypeScript の手順)", () => {
+  it("Node.js が無いと準備で止まり、あとの手順を省く", async () => {
+    const root = await makeTask({ "src/greet.ts": 'export const greet = () => "hi";' });
     const task = manifest({
-      runner: "dotnet-test",
-      submit: { files: ["src/Answers.cs"] },
+      runner: "ts-test",
+      submit: { files: ["src/greet.ts"] },
       protected: ["tests/**"],
       checks: { lint: false, format: false },
     });
@@ -1039,16 +1070,16 @@ describe("runTask (C# の手順)", () => {
       root,
       manifest: task,
       manifestSha256: "a".repeat(64),
-      toolchain: { node: null, npm: null, dotnet: null },
+      toolchain: { node: null, npm: null },
     });
     const steps = result.steps.filter((step) => step.id !== "files");
     expect(steps.map((step) => [step.id, step.status])).toEqual([
       ["deps", "error"],
-      ["build", "skipped"],
+      ["typecheck", "skipped"],
       ["test", "skipped"],
     ]);
     expect(steps[0]?.summary).toBe(
-      ".NET SDK が見つかりません。教材の手順で .NET SDK を入れてから、VS Code を再起動してください",
+      "Node.js が見つかりません。教材の手順で Node.js を入れてから、VS Code を再起動してください",
     );
     expect(steps[1]?.summary).toBe("前の手順が環境の問題で止まったため省略しました");
     expect(steps[2]?.summary).toBe("前の手順が環境の問題で止まったため省略しました");
@@ -1059,14 +1090,14 @@ describe("runTask (C# の手順)", () => {
 function stepDefinition(needs?: StepDefinition["needs"]): StepDefinition {
   return {
     id: "test",
-    label: "テスト (xUnit)",
+    label: "テスト (Vitest)",
     ...(needs ? { needs } : {}),
     run: async () => ({ status: "passed", summary: "ok" }),
   };
 }
 
 function doneStep(status: RunStepResult["status"]): RunStepResult {
-  return { id: "build", label: "ビルド (C#)", status, summary: status, durationMs: 0 };
+  return { id: "build", label: "ビルド (Next.js)", status, summary: status, durationMs: 0 };
 }
 
 describe("unmetNeed", () => {
@@ -1154,15 +1185,15 @@ describe("importedEditableFiles", () => {
     ).toEqual([expected]);
   });
 
-  it("import が無いファイルと C# の using は何も返さない", async () => {
+  it("import が無いファイルと相対パスでない import は何も返さない", async () => {
     const root = await makeTask({
       "src/problem.ts": "export const value = 1;\n",
-      "src/problem.cs": "using System;\nclass Problem {}\n",
-      "src/System.ts": "export {};\n",
+      "src/problem.js": 'import "some-package";\n',
+      "src/some-package.ts": "export {};\n",
     });
-    const editable = ["src/problem.ts", "src/problem.cs", "src/System.ts"];
+    const editable = ["src/problem.ts", "src/problem.js", "src/some-package.ts"];
     expect(await importedEditableFiles(root, "src/problem.ts", editable)).toEqual([]);
-    expect(await importedEditableFiles(root, "src/problem.cs", editable)).toEqual([]);
+    expect(await importedEditableFiles(root, "src/problem.js", editable)).toEqual([]);
   });
 
   it("読み取れないファイルは飛ばす", async () => {

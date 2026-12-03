@@ -1,17 +1,15 @@
 /**
  * いま取り組んでいる課題を、ステータスバーとエディターの右上のボタンに出す。
  *
- * - ステータスバー: 課題の状態と「提出する」「課題文」。問題つきの課題は `12/20 問` も出す。
- *   コマンドパレットを知らなくても、画面の下から提出と課題文 (進め方) に戻れるようにする。
+ * - ステータスバー: 現在の問題、提出した問題の数、「確認して提出」、「課題」。
  * - コンテキストキー `stella.inTask`: 開いているファイルが課題フォルダーの中なら true。
- *   エディターの右上の「課題を提出する」「課題を確認する」「課題文を表示する」のボタンの表示条件 (package.json)。
+ *   エディター右上に操作を出す条件 (package.json)。
  *
  * 課題は、開いているファイルの課題フォルダー (ワークスペースの中だけ) で決める。課題文や
  * 結果のパネル (テキストのエディターではない) に移ったときは、直前の課題を出したままにする。
  */
 
 import path from "node:path";
-import { TASK_STATUS_LABELS } from "@stella/shared/tasks/catalog";
 import * as vscode from "vscode";
 import { onDidChangeAuth } from "./auth.js";
 import { findTaskRoot, loadTask, sameTaskRoot } from "./runner/run-task.js";
@@ -31,12 +29,7 @@ import {
   taskBusy,
 } from "./task-run-events.js";
 import { loadTaskProblems } from "./task-update-guard.js";
-import {
-  getTaskState,
-  notifyProblemTaskOpened,
-  onDidChangeTaskState,
-  refreshTaskState,
-} from "./task-state.js";
+import { notifyProblemTaskOpened, onDidChangeTaskState } from "./task-state.js";
 
 export interface CurrentTask {
   root: string;
@@ -49,6 +42,14 @@ export interface CurrentTask {
   currentProblem?: { id: string; label: string };
   folderProblems?: { id: string; source: string; label: string; locked: boolean }[];
   problemSteps?: true;
+  hasStyle?: boolean;
+  styleProblems?: {
+    id: string;
+    label: string;
+    source?: string;
+    folder?: string;
+    status: "pending-style" | "fix-style";
+  }[];
   /** 古い配布の書き出しが終わるまで、確認と提出を出さない。 */
   problemActionsAvailable?: boolean;
 }
@@ -105,51 +106,6 @@ function renderCheck(
   item.command = "stella.showRunLog";
 }
 
-function renderState(
-  item: vscode.StatusBarItem,
-  task: CurrentTask,
-  checkProgress?: CheckProgress,
-): boolean {
-  const state = task.taskId ? getTaskState(task.root, task.taskId) : undefined;
-  const { running, lmsStatus, lastRun } = state ?? {};
-  const passed = lmsStatus === "passed" || lmsStatus === "ai-passed";
-  const inReview = lmsStatus === "submitted" || lmsStatus === "instructor-pending";
-  const resubmit = lmsStatus === "resubmit" && (!lastRun || lastRun.outcome === "passed");
-  const taskTitle = `「${task.title}」`;
-  if (running || checkProgress) {
-    renderCheck(item, task, checkProgress);
-  } else if (passed || inReview || resubmit) {
-    const label = passed ? "合格" : TASK_STATUS_LABELS[lmsStatus];
-    const icon = passed ? "pass-filled" : inReview ? "clock" : "error";
-    item.text = `$(${icon}) ${label}`;
-    item.tooltip = `${taskTitle}の LMS での状態は「${label}」です`;
-    item.command = { command: "stella.showTaskHelp", title: label, arguments: [task.root] };
-  } else if (lastRun) {
-    const { outcome, tests } = lastRun;
-    const labels = {
-      failed: ["$(error) 直すところ", "直すところがあります"],
-      error: ["$(warning) 環境の問題", "環境の問題で確認できませんでした"],
-      passed: ["$(pass) 確認済み", "確認はすべて通りました"],
-    };
-    const [text, summary] = labels[outcome];
-    const counts = outcome === "error" ? undefined : tests;
-    item.text = counts ? `${text} ${counts.passed}/${counts.total}` : text;
-    item.tooltip = `${taskTitle}の前回の確認: ${
-      counts ? `テスト ${counts.total} 件中 ${counts.passed} 件が通りました` : summary
-    }`;
-    item.command = {
-      command: "stella.showLastResult",
-      title: "前回の確認の結果を表示する",
-      arguments: [task.root],
-    };
-  } else {
-    item.hide();
-    return false;
-  }
-  item.show();
-  return Boolean(running || checkProgress || passed || inReview);
-}
-
 function submitShortcutLabel(): string {
   return process.platform === "darwin" ? "⌘⌥Enter" : "Ctrl+Alt+Enter";
 }
@@ -162,76 +118,66 @@ function render(): void {
   );
   void vscode.commands.executeCommand("setContext", "stella.inTask", inTask);
   if (!stateItem || !submitItem || !readmeItem) return;
-  if (!current) {
+  if (!current?.problemProgress) {
     stateItem.hide();
     submitItem.hide();
     readmeItem.hide();
     return;
   }
   const shortcut = submitShortcutLabel();
-  submitItem.text = "$(cloud-upload) 提出する";
-  submitItem.tooltip = `「${current.title}」を確認して提出します。通らなければ何も送りません (${shortcut})`;
-  submitItem.command = {
-    command: "stella.submitTask",
-    title: "提出する",
-    arguments: [current.root],
-  };
-  readmeItem.text = "$(book) 課題文";
-  readmeItem.tooltip = `「${current.title}」の課題文と進め方を表示します`;
-  readmeItem.command = {
-    command: "stella.showTaskReadme",
-    title: "課題文を表示する",
-    arguments: [current.root],
-  };
   const active = activeTaskCheck();
   const checkProgress =
     active && sameTaskRoot(active.root, current.root) ? active.progress : undefined;
   const progress = current.problemProgress;
-  if (progress) {
-    const rel =
-      lastEditorFile && path.relative(current.root, lastEditorFile).split(path.sep).join("/");
-    const folderProblem = current.folderProblems?.find(
-      ({ source }) => rel && rel.startsWith(`${source}/`),
-    );
-    const currentProblem = folderProblem ?? current.currentProblem;
-    const label = [current.problemTaskCode ?? current.title, currentProblem?.label]
-      .filter(Boolean)
-      .join(" ");
-    stateItem.text = `$(star) ${label} ・ 提出 ${progress.passed}/${progress.total}`;
-    stateItem.tooltip = `「${current.title}」の進み具合を表示します`;
-    readmeItem.text = "$(book) 課題";
-    readmeItem.tooltip = `「${current.title}」の進み具合といまやることを表示します`;
-    stateItem.command = readmeItem.command = {
-      command: "stella.showTaskReadme",
-      title: "課題を表示する",
-      arguments: [current.root],
+  const rel =
+    lastEditorFile && path.relative(current.root, lastEditorFile).split(path.sep).join("/");
+  const folderProblem = current.folderProblems?.find(({ source }) => rel?.startsWith(`${source}/`));
+  const styleProblem =
+    current.styleProblems?.find(
+      ({ source, folder }) =>
+        (source && source === rel) || (folder && rel?.startsWith(`${folder}/`)),
+    ) ?? (!current.currentProblem ? current.styleProblems?.[0] : undefined);
+  const currentProblem = styleProblem ?? folderProblem ?? current.currentProblem;
+  const label = [current.problemTaskCode ?? current.title, currentProblem?.label]
+    .filter(Boolean)
+    .join(" ");
+  const state =
+    styleProblem?.status === "pending-style"
+      ? "AI が確認中"
+      : styleProblem?.status === "fix-style"
+        ? "書き方を直す"
+        : `提出 ${progress.passed}/${progress.total}`;
+  stateItem.text = `$(star) ${label} ・ ${state}`;
+  stateItem.tooltip = `「${current.title}」の進み具合を表示します`;
+  readmeItem.text = "$(book) 課題";
+  readmeItem.tooltip = `「${current.title}」の進み具合といまやることを表示します`;
+  stateItem.command = readmeItem.command = {
+    command: "stella.showTaskReadme",
+    title: "課題を表示する",
+    arguments: [current.root],
+  };
+  stateItem.show();
+  if (checkProgress) {
+    renderCheck(submitItem, current, checkProgress);
+    submitItem.show();
+  } else if (
+    current.problemActionsAvailable === false ||
+    !currentProblem ||
+    folderProblem?.locked ||
+    styleProblem?.status === "pending-style"
+  ) {
+    // 解ける問題が無いあいだは出さない。古い deferred の書き出し待ちも出さない。
+    submitItem.hide();
+  } else if (renderBusySubmit(submitItem)) {
+    submitItem.show();
+  } else {
+    submitItem.text = "$(play) 確認して提出";
+    submitItem.tooltip = `${currentProblem.label}を確認して提出します (${shortcut})`;
+    submitItem.command = {
+      command: "stella.submitTask",
+      title: "確認して提出",
+      arguments: [current.root, currentProblem.id],
     };
-    stateItem.show();
-    if (checkProgress) {
-      renderCheck(submitItem, current, checkProgress);
-      submitItem.show();
-    } else if (
-      current.problemActionsAvailable === false ||
-      !currentProblem ||
-      folderProblem?.locked
-    ) {
-      // 解ける問題が無いあいだは出さない。古い deferred の書き出し待ちも出さない。
-      submitItem.hide();
-    } else if (renderBusySubmit(submitItem)) {
-      submitItem.show();
-    } else {
-      submitItem.text = "$(play) 確認して提出";
-      submitItem.tooltip = `${currentProblem.label}を確認して提出します (${shortcut})`;
-      submitItem.command = {
-        command: "stella.submitTask",
-        title: "確認して提出",
-        arguments: [current.root, currentProblem.id],
-      };
-      submitItem.show();
-    }
-  } else if (renderState(stateItem, current, checkProgress)) submitItem.hide();
-  else {
-    renderBusySubmit(submitItem);
     submitItem.show();
   }
   readmeItem.show();
@@ -291,14 +237,9 @@ async function followEditor(editor: vscode.TextEditor | undefined): Promise<void
     ) {
       await refreshProblemActions(true);
     }
-    if (current?.root === root) await refreshCurrentTask();
   } finally {
     if (filesSavedDuringFollow === savedDuringLoad) filesSavedDuringFollow = null;
   }
-}
-
-async function refreshCurrentTask(): Promise<void> {
-  if (current?.taskId) await refreshTaskState(current.root, current.taskId);
 }
 
 let problemRefresh = 0;
@@ -330,13 +271,13 @@ export function registerTaskStatus(context: vscode.ExtensionContext): void {
     vscode.StatusBarAlignment.Left,
     50,
   );
-  submitItem.name = "STELLA: 提出する";
+  submitItem.name = "STELLA: 確認して提出";
   readmeItem = vscode.window.createStatusBarItem(
     "stella.showTaskReadme",
     vscode.StatusBarAlignment.Left,
     49,
   );
-  readmeItem.name = "STELLA: 課題文";
+  readmeItem.name = "STELLA: 課題";
   stateItem = vscode.window.createStatusBarItem(
     "stella.taskState",
     vscode.StatusBarAlignment.Left,
@@ -358,11 +299,11 @@ export function registerTaskStatus(context: vscode.ExtensionContext): void {
       if (root === undefined || root === current?.root) render();
     }),
     onDidChangeAuth(() => {
-      void refreshCurrentTask();
       void refreshProblemActions().catch(() => undefined);
     }),
     vscode.window.onDidChangeWindowState(({ focused }) => {
-      if (focused && current?.problemSteps) void refreshProblemActions().catch(() => undefined);
+      if (focused && (current?.problemSteps || current?.hasStyle))
+        void refreshProblemActions().catch(() => undefined);
     }),
     vscode.workspace.onDidSaveTextDocument(({ uri }) => {
       if (uri.scheme !== "file") return;

@@ -7,24 +7,21 @@ export default {
   title: "新しいファイルを作る",
   summary: "課題フォルダーを選んでからファイルを作り、保存します。",
   topic: "html-css-basics/modules/u00-files/l1-files-and-folders/t1-new-file",
-  task: "html-css-basics/u00-files/q01-note-file",
-  others: [
-    "dev-env-basics/u02-first-task/q01-first-page",
-    "html-css-basics/u01-check-a/a01-check-a",
-  ],
+  task: "html-css-basics/u00-files/files",
+  others: ["dev-env-basics/u02-first-task/q01-first-page", "html-css-basics/u01-check-a/check-a"],
   open: null,
 
   async setup(page) {
     const stage = explorerRow(page, "html-css-basics");
     if ((await stage.getAttribute("aria-expanded")) === "false") await stage.click();
     // この単元の課題は1つだけなので、単元と課題が同じ行にまとまる。
-    const folder = explorerRow(page, "q01-note-file");
+    const folder = explorerRow(page, "files");
     await folder.waitFor({ state: "visible" });
     if ((await folder.getAttribute("aria-expanded")) === "true") await folder.click();
   },
 
   async run(t, { taskRoot, page }) {
-    const folder = explorerRow(page, "q01-note-file");
+    const folder = explorerRow(page, "files");
     const note = explorerRow(page, "note.txt");
     const input = page.locator(".explorer-folders-view input");
     const tab = page.locator('.tabs-container .tab[aria-label^="note.txt"]').first();

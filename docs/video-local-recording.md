@@ -17,7 +17,7 @@
 
 ### 1. `vscode/open-task` — VS Code に課題が開く
 
-課題のファイルと課題文のパネルが開く場面を撮ります。台本は `apps/web/scripts/tutorials/vscode/scenarios/06-open-task.ts` です。
+課題のファイルと課題のパネルが開く場面を撮ります。台本は `apps/web/scripts/tutorials/vscode/scenarios/06-open-task.ts` です。
 
 `vscode/run.ts` は、次の手順で収録します。
 
@@ -32,7 +32,10 @@ Web アプリ側の「押す」場面は撮影済みの `clips/web/open-task` �
 
 ### 2. `vscode/submit` — 確認が通ったあと、提出する
 
-「すべて通りました」のあと「提出」を押し、振り返りを書いて送り、「提出しました」が出る場面を撮ります。台本は `apps/web/scripts/tutorials/vscode/scenarios/07-submit.ts` です。
+「すべて通りました」のあと「提出」を押し、「提出しました」が出る場面を撮ります。
+
+> 2026-12 に問題形式へ統一 (#428)。提出は問題ごとで、説明・振り返りの入力欄はなくなった。台本 (`07-submit.ts`) の `write` 区間 (振り返りの入力) は、撮り直すときに問題の提出に合わせて見直す。
+台本は `apps/web/scripts/tutorials/vscode/scenarios/07-submit.ts` です。
 
 録画の前 (`setup`) に `ctx.openTask()` で課題を開き、見出しを直して確認を通します。録画では `t.mark` で、提出を押す `press-submit`・振り返りを書く `write`・送る `sent` に分けます。送ったあと `GET /api/submissions/mine` で提出一覧を読み、この課題の提出が届いたことを確かめます。
 
@@ -56,7 +59,7 @@ Web アプリ側の「押す」場面は撮影済みの `clips/web/open-task` �
 インストール済みの PC では、更新の画面になるためです。
 OS のファイルの画面 (Windows のエクスプローラー) も撮っていません。
 デスクトップ全体の録画は、PC の中身が映るためです。
-OS 別の手順は課題文 (`README.md`) に書きます。課題文の無い単元では手順のページ (`steps.md`) に書きます。
+OS 別の手順は問題の `statement` か、手順のページ (`steps.md`) に書きます (課題文の `README.md` は 2026-12 に廃止)。
 
 ふだん使いのアプリは、`video:capture` で窓を1つだけ撮れるようになりました。Windows の手元で静止画や動画にできます。準備と撮影の手順は [デスクトップアプリの窓を撮る](../packages/content/VIDEO_GUIDE.md#デスクトップアプリの窓を撮る-videocapture) を参照してください。
 

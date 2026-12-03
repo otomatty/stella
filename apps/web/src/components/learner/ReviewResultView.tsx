@@ -1,8 +1,7 @@
 import { manualCompletionUrl } from "@/lib/manual-completion";
 import { useEffect, useState } from "react";
-import { AI_REVIEW_STATUS_LABELS, FINDING_SEVERITY_LABELS } from "@stella/shared/review/ai-review";
 import type { Submission } from "@stella/shared/review/types";
-import { ChevronDown, ChevronLeft } from "@/lib/icons";
+import { ChevronLeft } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,8 +9,6 @@ import { fetchSubmissionById } from "@/lib/submissions-api";
 import { formatSubmittedAt } from "@/lib/submissions-store";
 import { isBackendConfigured } from "@/lib/backend";
 import { passByLabel } from "@/lib/review-queue";
-import { buildAiFeedbackView } from "@/lib/ai-feedback-view";
-import { AiFeedbackBadge, AiFeedbackResult } from "./AiFeedbackResult";
 
 interface ReviewResultViewProps {
   staff?: boolean;
@@ -124,62 +121,10 @@ export function ReviewResultView({
       </div>
     );
 
-  const feedback = submission.aiFeedback ?? null;
-  const aiView = feedback && !staff ? buildAiFeedbackView(feedback, submission.verdict) : null;
-  if (aiView) {
-    return (
-      <div
-        data-testid="submission-result"
-        className="mx-auto w-full min-w-0 max-w-[880px] space-y-5 wrap-anywhere"
-      >
-        <button
-          type="button"
-          onClick={() => setPage(back.page)}
-          className="inline-flex min-h-11 items-center gap-1 text-sm text-ink-2 hover:text-foreground hover:underline"
-        >
-          <ChevronLeft size={14} className="shrink-0" aria-hidden="true" />
-          {back.label}
-        </button>
-
-        <header className="flex flex-wrap items-start gap-3">
-          <div className="min-w-0 flex-1 basis-60">
-            <h1 className="text-[26px] leading-tight font-semibold tracking-tight">
-              {submission.assignmentTitle}
-            </h1>
-            <p className="mt-1 text-sm text-ink-2">
-              {submission.stageTitle} · {submission.attempt}回目の提出 · AI が確認しました
-            </p>
-          </div>
-          <AiFeedbackBadge resubmit={aiView.resubmit} />
-        </header>
-
-        <AiFeedbackResult view={aiView} taskId={submission.taskId} />
-        <StaffComments comments={submission.staffComments} />
-
-        <details className="group overflow-hidden rounded-xl border border-border bg-card">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 text-sm font-semibold hover:bg-sunken [&::-webkit-details-marker]:hidden">
-            提出したコードをすべて見る
-            <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <SubmittedCode lines={submission.codeLines} />
-        </details>
-
-        <footer className="text-sm leading-relaxed text-ink-2">
-          このレビューは AI が行いました。内容に納得できないときは、人に確認を頼めます。 VS Code
-          の課題文の「進め方」から管理者に相談できます。
-        </footer>
-      </div>
-    );
-  }
-
   const meta = submission.verdict ? verdictMeta[submission.verdict] : null;
   // サーバーは講師が採用した指摘だけを返す。古い応答に備えて画面でも採用済みだけに絞る。
   const suggestions = submission.aiSuggestions.filter((suggestion) => suggestion.adopted === true);
   // 判定前は状態だけを出す。人に回した提出の AI の所見はサーバーが返さない (07 §6.3)。
-  const pendingLabel =
-    submission.aiReviewStatus && submission.aiReviewStatus !== "confirmed"
-      ? AI_REVIEW_STATUS_LABELS[submission.aiReviewStatus]
-      : "レビュー待ち";
   const passLabel = passByLabel(submission);
 
   return (
@@ -205,75 +150,27 @@ export function ReviewResultView({
         {meta ? (
           <Badge variant={meta.variant}>{passLabel ?? meta.label}</Badge>
         ) : (
-          <Badge variant="info">{pendingLabel}</Badge>
+          <Badge variant="info">レビュー待ち</Badge>
         )}
       </div>
 
       <div className="grid gap-4" style={{ gridTemplateColumns: "1fr 1fr" }}>
         <div className="flex flex-col gap-4">
-          {feedback ? (
-            <Card>
-              <CardHeader>
-                <CardTitle>AI のレビュー</CardTitle>
-              </CardHeader>
-              <CardContent className="text-[13px] leading-relaxed text-ink-2">
-                <p className="whitespace-pre-wrap">{feedback.message}</p>
-                {feedback.goodPoints.length > 0 ? (
-                  <>
-                    <h3 className="text-[12px] font-semibold mt-3 mb-1">良かった点</h3>
-                    <ul className="list-disc pl-5">
-                      {feedback.goodPoints.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-                {feedback.nextSteps.length > 0 ? (
-                  <>
-                    <h3 className="text-[12px] font-semibold mt-3 mb-1">次に試すこと</h3>
-                    <ul className="list-disc pl-5">
-                      {feedback.nextSteps.map((step) => (
-                        <li key={step}>{step}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-                {feedback.findings.map((finding) => (
-                  <div
-                    key={`${finding.file}:${finding.startLine}:${finding.comment}`}
-                    className="py-2 border-t border-border mt-2"
-                  >
-                    <div className="flex items-center gap-2 mb-1">
-                      <Badge>
-                        {finding.file} {finding.startLine}
-                        {finding.endLine !== finding.startLine ? `〜${finding.endLine}` : ""}行
-                      </Badge>
-                      <span className="text-[11.5px] font-semibold">
-                        {FINDING_SEVERITY_LABELS[finding.severity]}
-                      </span>
-                    </div>
-                    <p className="text-[12.5px]">{finding.comment}</p>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          ) : (
-            <Card>
-              <CardHeader>
-                <CardTitle>管理者からの総評</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[13px] leading-relaxed text-ink-2 whitespace-pre-wrap">
-                  {submission.reviewNotes ||
-                    (submission.aiReviewStatus === "queued"
-                      ? "AI が確認しています。結果が出たら通知します。"
-                      : submission.aiReviewStatus === "escalated" && !meta
-                        ? "管理者が確認しています。確認待ちの間も、次の課題へ進めます。"
-                        : "総評はまだありません。")}
-                </p>
-              </CardContent>
-            </Card>
-          )}
+          <Card>
+            <CardHeader>
+              <CardTitle>管理者からの総評</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-[13px] leading-relaxed text-ink-2 whitespace-pre-wrap">
+                {submission.reviewNotes ||
+                  (submission.aiReviewStatus === "queued"
+                    ? "AI が確認しています。結果が出たら通知します。"
+                    : submission.aiReviewStatus === "escalated" && !meta
+                      ? "管理者が確認しています。確認待ちの間も、次の課題へ進めます。"
+                      : "総評はまだありません。")}
+              </p>
+            </CardContent>
+          </Card>
 
           <StaffComments comments={submission.staffComments} />
 

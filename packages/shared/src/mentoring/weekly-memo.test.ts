@@ -13,10 +13,9 @@ function material(over: Partial<MentorMemoMaterial> = {}): MentorMemoMaterial {
     activity: { activeDays: 4, studyMinutes: 300, completedLessons: 6, submissions: 2 },
     passedTasks: [{ title: "はじめてのページ", kind: "basic" }],
     passedTaskCount: 1,
-    skills: { counts: { supported: 1, independent: 2, retained: 0 }, changed: [] },
+    skills: { counts: { independent: 3, retained: 0 }, changed: [] },
     stumbles: {},
     failureStreaks: [],
-    support: {},
     reviews: {
       aiConfirmed: 1,
       aiEscalated: 0,
@@ -65,7 +64,7 @@ describe("機械的な要約", () => {
     expect(fallbackAction(material({ reviews: { ...material().reviews, aiEscalated: 1 } }))).toBe(
       "message",
     );
-    expect(fallbackAction(material({ support: { consult: 1 } }))).toBe("message");
+    expect(fallbackAction(material({ consultations: 1 }))).toBe("message");
     expect(fallbackAction(material({ activity: { ...material().activity, activeDays: 0 } }))).toBe(
       "message",
     );
@@ -91,11 +90,10 @@ describe("機械的な要約", () => {
     expect(memo.observations.length).toBeLessThanOrEqual(6);
   });
 
-  it("材料の事実に、活動・支援・レビューの理由を書く", () => {
-    const savedSupport = { hint: 3, consult: 1, "ai-chat": 2, obsolete: 4 };
+  it("材料の事実に、活動・相談・レビューの理由を書く", () => {
     const facts = materialFacts(
       material({
-        support: savedSupport,
+        consultations: 1,
         failureStreaks: [{ title: "フォーム", streak: 5 }],
         reviews: {
           ...material().reviews,
@@ -105,9 +103,7 @@ describe("機械的な要約", () => {
       }),
     );
     expect(facts.join("\n")).toContain("学習の記録: 4日");
-    expect(facts.find((fact) => fact.startsWith("支援:"))).toBe(
-      "支援: 解法のヒント 3 · 管理者への相談 1",
-    );
+    expect(facts).toContain("管理者への相談: 1件");
     expect(facts.join("\n")).toContain("「フォーム」5回");
     expect(facts.join("\n")).toContain("確信度がしきい値に届かない 1");
   });

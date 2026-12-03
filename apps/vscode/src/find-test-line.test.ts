@@ -21,22 +21,22 @@ describe("findTestLine", () => {
     expect(findTestLine(`// case\n${line}`, title)).toBe(1);
   });
 
-  it("C# の完全修飾名と短いメソッド名を探す", () => {
+  it("ドットを含む題は短い関数名や題と区別する", () => {
     const source = [
-      "public void MyMethodLonger() {}",
-      "public void PrefixMyMethod() {}",
-      "public async Task MyMethod () {}",
-      "public void MyMethod() {}",
+      "function myTest() {}",
+      'test("myTest", fn)',
+      'test("Group.myTest", fn)',
+      'test("Group.myTest", otherFn)',
     ].join("\n");
-    expect(findTestLine(source, "Namespace.Class.MyMethod")).toBe(2);
-    expect(findTestLine(source, "MyMethod")).toBe(2);
-    expect(findTestLine("void MyMethod() {}", "Namespace.Class.MyMethod")).toBe(0);
+    expect(findTestLine(source, "Group.myTest")).toBe(2);
+    expect(findTestLine(source, "myTest")).toBe(1);
+    expect(findTestLine("function myTest() {}", "Group.myTest")).toBeUndefined();
   });
 
   it("題が見つからなければ undefined を返す", () => {
     expect(findTestLine('test("abcd", fn)', "a.*d")).toBeUndefined();
     expect(findTestLine(String.raw`test("\"abc", fn)`, "abc")).toBeUndefined();
-    expect(findTestLine("public void Other() {}", "Class.Method")).toBeUndefined();
+    expect(findTestLine("function other() {}", "Class.Method")).toBeUndefined();
     expect(findTestLine('test("", fn)', "")).toBeUndefined();
   });
 });

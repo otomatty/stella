@@ -24,7 +24,7 @@ sourceRefs: ["SRC-dev-env-explorer-20261107", "SRC-dev-env-files-20261107", "SRC
 
 # 課題まで順にたどる
 
-`web-training` → `html-css-basics` → `u00-files` → `q01-note-file` → `src` → `q01-note-file` → `note.txt`
+`web-training` → `html-css-basics` → `u00-files` → `files` → `src` → `q01-note-file` → `note.txt`
 
 1. 一番上のフォルダー名を確かめる
 2. ステージ・単元・課題・`src`・問題の順に展開する
