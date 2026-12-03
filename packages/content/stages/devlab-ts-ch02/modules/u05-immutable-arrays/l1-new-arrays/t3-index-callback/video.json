@@ -1,0 +1,441 @@
+{
+  "schema": 2,
+  "summary": [
+    "二つ目の引数には、元の位置が入ります。",
+    "filter は条件に合う元の題名を残します。",
+    "map では返した題名が同じ位置に入ります。"
+  ],
+  "brief": {
+    "goal": "filter や map に渡す関数の 2 つ目の引数で位置を受け取り、指定した位置の要素だけを除く・置き換える処理を書ける。",
+    "stuck": "関数に題名しか書かず、本が何番目に並んでいるかを判定できない。",
+    "points": [
+      "filter と map に渡す関数は、二つ目の引数で元の位置を受け取ります。"
+    ],
+    "leaveOut": [
+      "三つ目の引数",
+      "複数の条件を組み合わせる処理"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf",
+      "kind": "code",
+      "role": "example",
+      "title": "返却棚の二冊目を位置で見つける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "配列内で処理中の現在の要素のインデックスです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却棚から、二冊目の星の地図が貸し出されました。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "一覧での位置は、ゼロから数えて一です。",
+          "part": {
+            "line": 1,
+            "text": "\"星の地図\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove",
+      "kind": "code",
+      "role": "syntax",
+      "title": "位置一だけを残さない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "配列内で処理中の現在の要素のインデックスです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "この関数は、配列の要素を保持する場合は真値、保持しない場合は偽値を返します。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "const remaining = titles.filter((title, i) => i !== 1);",
+        "console.log(remaining);",
+        "// [\"海の図鑑\", \"森の手紙\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "関数の一つ目の引数には、題名が入ります。",
+          "part": {
+            "line": 3,
+            "text": "title, i"
+          }
+        },
+        {
+          "say": "二つ目の引数には、元の位置が入ります。",
+          "part": {
+            "line": 3,
+            "text": ", i"
+          }
+        },
+        {
+          "say": "filter は条件に合う元の題名を残します。",
+          "speech": "フィルターはじょうけんにあうもとのだいめいをのこします。",
+          "part": {
+            "line": 3,
+            "text": "i !== 1"
+          }
+        },
+        {
+          "say": "位置一で条件が偽になり、星の地図が外れます。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-index-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "三冊目だけを外す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "配列内で処理中の現在の要素のインデックスです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "この関数は、配列の要素を保持する場合は真値、保持しない場合は偽値を返します。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "",
+        "// A",
+        "titles.filter((title, i) => i === 1);",
+        "// B",
+        "titles.filter((title, i) => i !== 2);",
+        "// C",
+        "titles.filter((title, i) => i !== 1);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "think": 8,
+      "beats": [
+        {
+          "say": "三冊目だけを外す行はどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-index-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "三冊目だけを外すの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "配列内で処理中の現在の要素のインデックスです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "この関数は、配列の要素を保持する場合は真値、保持しない場合は偽値を返します。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "",
+        "// A",
+        "titles.filter((title, i) => i === 1);",
+        "// B",
+        "titles.filter((title, i) => i !== 2);",
+        "// C",
+        "titles.filter((title, i) => i !== 1);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、位置一で条件が真になり、二冊目だけが残ります。",
+          "speech": "エーは、いちいちでじょうけんがしんになり、にさつめだけがのこります。",
+          "focus": [
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、位置二だけが偽になり、三冊目が外れます。",
+          "speech": "ビーは、いちにだけがぎになり、さんさつめがはずれます。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、位置一を外すので、二冊目が外れます。",
+          "speech": "シーは、いちいちをはずすので、にさつめがはずれます。",
+          "focus": [
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "kind": "code",
+      "role": "apply",
+      "title": "位置ゼロだけ予約の印を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "mapFn は配列全体を持たずに 2 つの引数 (element, index) を受け取るだけです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "const marked = titles.map((title, i) =>",
+        "  i === 0 ? `${title}（予約）` : title,",
+        ");",
+        "console.log(marked);",
+        "// [\"海の図鑑（予約）\", \"星の地図\", \"森の手紙\"]",
+        "console.log(titles);",
+        "// [\"海の図鑑\", \"星の地図\", \"森の手紙\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "同じ返却棚から、予約の印を付けた一覧を作ります。",
+          "part": {
+            "line": 3,
+            "text": "title, i"
+          }
+        },
+        {
+          "say": "先頭の本だけに、予約の文字を足します。",
+          "part": {
+            "line": 4,
+            "text": "i === 0"
+          }
+        },
+        {
+          "say": "ほかの位置では元の題名を返します。",
+          "part": {
+            "line": 4,
+            "text": ": title"
+          }
+        },
+        {
+          "say": "map では返した題名が同じ位置に入ります。",
+          "speech": "マップではかえしただいめいがおなじいちにはいります。",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "say": "元の一覧には、予約の印は付きません。",
+          "focus": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map-index-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "二冊目だけに印を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "mapFn は配列全体を持たずに 2 つの引数 (element, index) を受け取るだけです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "// titles.map に渡す関数を選ぶ",
+        "",
+        "// A",
+        "(title: string, i: number) => i === 0 ? `${title}（予約）` : title;",
+        "// B",
+        "(title: string, i: number) => i === 1 ? `${title}（予約）` : title;",
+        "// C",
+        "(title: string, i: number) => `${title}（予約）`;"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "think": 8,
+      "beats": [
+        {
+          "say": "二冊目の題名だけに予約の印を付ける関数はどれでしょうか。",
+          "type": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map-index-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二冊目だけに印を付ける答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-mdn-js-array-from",
+          "quote": "mapFn は配列全体を持たずに 2 つの引数 (element, index) を受け取るだけです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "// titles.map に渡す関数を選ぶ",
+        "",
+        "// A",
+        "(title: string, i: number) => i === 0 ? `${title}（予約）` : title;",
+        "// B",
+        "(title: string, i: number) => i === 1 ? `${title}（予約）` : title;",
+        "// C",
+        "(title: string, i: number) => `${title}（予約）`;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、位置ゼロを選ぶので、先頭に印が付きます。",
+          "speech": "エーは、いちゼロをえらぶので、せんとうにしるしがつきます。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、位置一だけに予約の印を足します。",
+          "speech": "ビーは、いちいちだけによやくのしるしをたします。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、位置で分けていないので、すべての題名に印が付きます。",
+          "speech": "シーは、いちでわけていないので、すべてのだいめいにしるしがつきます。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

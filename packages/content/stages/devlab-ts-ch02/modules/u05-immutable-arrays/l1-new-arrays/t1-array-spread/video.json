@@ -1,0 +1,314 @@
+{
+  "schema": 2,
+  "summary": [
+    "角かっこの中で、元の題名を順に広げます。",
+    "新しい題名は書いた位置に入ります。",
+    "元の一覧は二冊のままです。"
+  ],
+  "brief": {
+    "goal": "[...titles, title] で、元の配列を変えずに要素を足した配列を作れる。",
+    "stuck": "返却前の一覧を残したいが、習った push は元の配列を変えてしまう。",
+    "points": [
+      "角かっこの中に ...titles を書き、新しい配列の好きな位置に要素を足します。"
+    ],
+    "leaveOut": [
+      "配列の連結",
+      "オブジェクトを含むコピー"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "returned",
+      "kind": "code",
+      "role": "example",
+      "title": "返却棚に本が一冊戻る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const title = \"森の手紙\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却棚には、海の図鑑と星の地図が並んでいます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "そこへ、森の手紙が戻ってきました。",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "append",
+      "kind": "code",
+      "role": "syntax",
+      "title": "元の二冊を写して末尾に足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const title = \"森の手紙\";",
+        "titles.push(title);",
+        "// Property 'push' does not exist on type 'readonly string[]'.",
+        "const updated = [...titles, title];"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "読み取り専用の配列で push を呼ぶと、エラーです。",
+          "speech": "よみとりせんようのはいれつでプッシュをよぶと、エラーです。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "エラーの文は、この型に push が無いと伝えています。",
+          "speech": "エラーのぶんは、このかたにプッシュがないとつたえています。",
+          "part": {
+            "line": 5,
+            "text": "does not exist"
+          }
+        },
+        {
+          "say": "角かっこの中で、元の題名を順に広げます。",
+          "part": {
+            "line": 6,
+            "text": "...titles"
+          },
+          "clear": [
+            4,
+            5
+          ],
+          "type": [
+            6
+          ]
+        },
+        {
+          "say": "新しい題名は書いた位置に入ります。",
+          "part": {
+            "line": 6,
+            "text": ", title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spread-placement-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭に返却本を足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const title = \"森の手紙\";",
+        "",
+        "// A",
+        "const updated = [titles, title];",
+        "// B",
+        "const updated = [title, ...titles];",
+        "// C",
+        "const updated = [...titles, title];"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "think": 8,
+      "beats": [
+        {
+          "say": "新しい題名を先頭に置く行はどれでしょうか。",
+          "type": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spread-placement-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭に返却本を足すの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const title = \"森の手紙\";",
+        "",
+        "// A",
+        "const updated = [titles, title];",
+        "// B",
+        "const updated = [title, ...titles];",
+        "// C",
+        "const updated = [...titles, title];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、元の配列を、ひとまとまりの要素として入れます。",
+          "speech": "エーは、もとのはいれつを、ひとまとまりのようそとしていれます。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、新しい題名の後ろに、元の二冊を広げます。",
+          "speech": "ビーは、あたらしいだいめいのうしろに、もとのにさつをひろげます。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、新しい題名を、広げた二冊の後ろに置きます。",
+          "speech": "シーは、あたらしいだいめいを、ひろげたにさつのうしろにおきます。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-lists",
+      "kind": "code",
+      "role": "apply",
+      "title": "新旧二つの一覧を表示する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const title = \"森の手紙\";",
+        "const updated = [...titles, title];",
+        "const recentFirst = [title, ...titles];",
+        "console.log(updated);",
+        "// [\"海の図鑑\", \"星の地図\", \"森の手紙\"]",
+        "console.log(recentFirst);",
+        "// [\"森の手紙\", \"海の図鑑\", \"星の地図\"]",
+        "console.log(titles);",
+        "// [\"海の図鑑\", \"星の地図\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "末尾に足した一覧では、森の手紙が最後です。",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "say": "先頭に足した一覧では、森の手紙が最初です。",
+          "focus": [
+            9
+          ]
+        },
+        {
+          "say": "元の一覧は二冊のままです。",
+          "focus": [
+            11
+          ]
+        }
+      ]
+    }
+  ]
+}

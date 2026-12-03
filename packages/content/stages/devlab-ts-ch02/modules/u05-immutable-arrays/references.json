@@ -1,13 +1,16 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u05-immutable-arrays@6",
-  "contentHash": "37f5f77cea89f4fba83ec738b23c68e5255f1a845be9350a11e2cc366d5c8d04",
+  "unitId": "devlab-ts-ch02/u05-immutable-arrays@7",
+  "contentHash": "2480d7b31e0fef1aee6a56f803f984a3d18709d09f80afafbbb902b4d11f63e5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-new-arrays/t1-array-spread/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"],
-      "usedFor": "「要素を足した新しい配列を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+      ],
+      "usedFor": "「要素を足した新しい配列を作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -15,15 +18,19 @@
     {
       "contentId": "l1-new-arrays/t2-array-slice/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
-      "usedFor": "「配列の一部を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「配列の一部を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-new-arrays/t3-index-callback/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
-      "usedFor": "「位置を使って除く・置き換える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-array-filter",
+        "SRC-mdn-js-array-from"
+      ],
+      "usedFor": "「位置を使って除く・置き換える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -41,8 +48,11 @@
     },
     {
       "contentId": "l2-sort-and-fill/t1-copy-then-sort/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
-      "usedFor": "「コピーしてから並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+      ],
+      "usedFor": "「コピーしてから並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -50,7 +60,7 @@
     {
       "contentId": "l2-sort-and-fill/t2-compare-function/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
-      "usedFor": "「数の大小で並べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「数の大小で並べる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -58,7 +68,7 @@
     {
       "contentId": "l2-sort-and-fill/t3-reverse/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
-      "usedFor": "「逆順にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「逆順にする」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -67,9 +77,10 @@
       "contentId": "l2-sort-and-fill/t4-assign-by-index/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-        "SRC-typescriptbook-values-types-variables-array-readonly-array"
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
       ],
-      "usedFor": "「コピーの要素を入れ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「コピーの要素を入れ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -80,7 +91,7 @@
         "SRC-typescriptbook-values-types-variables-array-array-operations",
         "SRC-mdn-js-array-from"
       ],
-      "usedFor": "Array.from に長さと関数を渡して配列を作る説明の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "Array.from に長さと関数を渡して配列を作る説明の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -89,9 +100,10 @@
       "contentId": "l2-sort-and-fill/t6-object-array/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
-      "usedFor": "「オブジェクトの配列を並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「オブジェクトの配列を並べ替える」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

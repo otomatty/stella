@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 5-2-6
 title: オブジェクトの配列を並べ替える
 takeaway: "オブジェクトの配列は、比較関数でプロパティを比べて並べ替えます。"

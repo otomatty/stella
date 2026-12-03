@@ -1,0 +1,415 @@
+{
+  "schema": 2,
+  "summary": [
+    "比較関数の引数には、本が一冊ずつ入ります。",
+    "ページ数を引いて、本の順を決めます。",
+    "題名とページ数は組のまま移ります。"
+  ],
+  "brief": {
+    "goal": "引数に readonly Book[] を書き、比較関数でプロパティを比べて並べ替えられる。",
+    "stuck": "数値と同じように本同士を引いてしまい、比較関数に渡る値が分からない。",
+    "points": [
+      "本の配列をコピーし、比較関数でページ数のプロパティを比べます。"
+    ],
+    "leaveOut": [
+      "複数のプロパティでの並べ替え",
+      "本の中身のコピー"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "book-data",
+      "kind": "code",
+      "role": "example",
+      "title": "題名とページ数を持つ本を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "const books: readonly Book[] = [",
+        "  { title: \"海の図鑑\", pages: 240 },",
+        "  { title: \"星の地図\", pages: 120 },",
+        "  { title: \"森の手紙\", pages: 180 },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一冊の本には、題名とページ数があります。",
+          "part": {
+            "line": 0,
+            "text": "title: string; pages: number"
+          }
+        },
+        {
+          "say": "返却棚の一覧は、読み取り専用にします。",
+          "part": {
+            "line": 1,
+            "text": "readonly Book[]"
+          }
+        },
+        {
+          "say": "ページ数が少ない本から読める一覧を作ります。",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-comparison",
+      "kind": "code",
+      "role": "syntax",
+      "title": "比較関数でページ数を引く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "function listByPageCount(books: readonly Book[]): Book[] {",
+        "  return [...books].sort((a, b) => a - b);",
+        "// The left-hand side of an arithmetic operation must be of type",
+        "// 'any', 'number', 'bigint' or an enum type.",
+        "  return [...books].sort((a, b) => a.pages - b.pages);",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "beats": [
+        {
+          "say": "引数には読み取り専用の本の配列を渡します。",
+          "part": {
+            "line": 1,
+            "text": "books: readonly Book[]"
+          }
+        },
+        {
+          "say": "比較関数の引数には、本が一冊ずつ入ります。",
+          "part": {
+            "line": 2,
+            "text": "(a, b)"
+          }
+        },
+        {
+          "say": "本のまま引くと、型のエラーが出ます。",
+          "part": {
+            "line": 3,
+            "text": "left-hand side"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "ページ数を引いて、本の順を決めます。",
+          "part": {
+            "line": 5,
+            "text": "a.pages - b.pages"
+          },
+          "clear": [
+            2,
+            3,
+            4
+          ],
+          "type": [
+            5
+          ]
+        },
+        {
+          "say": "並べ替える前に、本の配列をコピーします。",
+          "part": {
+            "line": 5,
+            "text": "[...books]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-book-pages-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "多いページ数を先にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "const books: readonly Book[] = [",
+        "  { title: \"海の図鑑\", pages: 240 },",
+        "  { title: \"星の地図\", pages: 120 },",
+        "  { title: \"森の手紙\", pages: 180 },",
+        "];",
+        "",
+        "// A",
+        "[...books].sort((a, b) => b.pages - a.pages);",
+        "// B",
+        "[...books].sort((a, b) => a.pages - b.pages);",
+        "// C",
+        "[...books].sort((a, b) => a - b);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "think": 8,
+      "beats": [
+        {
+          "say": "ページ数の多い本から並ぶ行はどれでしょうか。",
+          "type": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-book-pages-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "多いページ数を先にする答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "const books: readonly Book[] = [",
+        "  { title: \"海の図鑑\", pages: 240 },",
+        "  { title: \"星の地図\", pages: 120 },",
+        "  { title: \"森の手紙\", pages: 180 },",
+        "];",
+        "",
+        "// A",
+        "[...books].sort((a, b) => b.pages - a.pages);",
+        "// B",
+        "[...books].sort((a, b) => a.pages - b.pages);",
+        "// C",
+        "[...books].sort((a, b) => a - b);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、b.pages から a.pages を引きます。",
+          "speech": "エーは、ビードットページズからエードットページズをひきます。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "ページ数が多い本を前に置く引き算です。",
+          "part": {
+            "line": 8,
+            "text": "b.pages - a.pages"
+          }
+        },
+        {
+          "say": "B は、ページ数が小さい本から並べます。",
+          "speech": "ビーは、ページすうがちいさいほんからならべます。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、引き算に本をそのまま使うので、型のエラーです。",
+          "speech": "シーは、ひきざんにほんをそのままつかうので、かたのエラーです。",
+          "focus": [
+            12
+          ],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-order",
+      "kind": "code",
+      "role": "apply",
+      "title": "題名とページ数が一緒に移る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "const books: readonly Book[] = [",
+        "  { title: \"海の図鑑\", pages: 240 },",
+        "  { title: \"星の地図\", pages: 120 },",
+        "  { title: \"森の手紙\", pages: 180 },",
+        "];",
+        "const sorted = listByPageCount(books);",
+        "console.log(sorted.map((book) => book.title));",
+        "// [\"星の地図\", \"森の手紙\", \"海の図鑑\"]",
+        "console.log(books.map((book) => book.title));",
+        "// [\"海の図鑑\", \"星の地図\", \"森の手紙\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "120 ページの星の地図が先頭に来ます。",
+          "speech": "ひゃくにじゅっページのほしのちずがせんとうにきます。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "題名とページ数は組のまま移ります。",
+          "part": {
+            "line": 3,
+            "text": "pages: 120"
+          }
+        },
+        {
+          "say": "元の一覧は、海の図鑑から始まる返却順のままです。",
+          "focus": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-book-pair",
+      "kind": "code",
+      "role": "apply",
+      "title": "先頭の本の題名とページ数を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "let box: { width: number; height: number };"
+        }
+      ],
+      "code": [
+        "const sorted = listByPageCount(books);",
+        "const first = sorted[0];",
+        "if (first !== undefined) {",
+        "  console.log(first.title, first.pages);",
+        "}",
+        "// 星の地図 120"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "並べ替えた一覧から、最初の本を取り出します。",
+          "part": {
+            "line": 1,
+            "text": "sorted[0]"
+          }
+        },
+        {
+          "say": "題名とページ数を一緒に表示します。",
+          "part": {
+            "line": 3,
+            "text": "first.title, first.pages"
+          }
+        },
+        {
+          "say": "星の地図と、そのページ数が表示されます。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-values-types-variables-array-readonly-array]
 id: 5-1-1
 title: 要素を足した新しい配列を作る
 takeaway: "角かっこの中に ...配列 と書くと、要素を写した新しい配列を作れます。"
