@@ -1118,7 +1118,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     expect(practice?.prerequisites).toEqual([foundations?.id]);
     expect(exam?.prerequisites).toEqual([practice?.id]);
     const practiceQuizzes = quizzes.filter((quiz) => quiz.stageId === practice?.id);
-    expect(practiceQuizzes).toHaveLength(63);
+    expect(practiceQuizzes).toHaveLength(68);
     expect(practiceQuizzes.every((quiz) => quiz.questions.length === 1)).toBe(true);
     const last = exam?.sections?.at(-1)?.lessons?.at(-1);
     expect(last).toMatchObject({ type: "quiz", duration: "120分" });
