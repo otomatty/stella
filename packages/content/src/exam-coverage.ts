@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from "node:fs";
 import { dirname, join, sep } from "node:path";
 
-import type { ExamBlueprint } from "./exam-blueprint.js";
+import { EXAM_BLUEPRINT_PATH, type ExamBlueprint } from "./exam-blueprint.js";
 import {
   type KnowledgeQuestion,
   maskFencedCode,
@@ -78,22 +78,20 @@ export function checkExamStyle({ exam, letters, seed }: KnowledgeQuestion): Exam
   if (!exam) return [];
   const { kind, prompt, body, options, explanation } = seed;
   const issues: ExamIssue[] = [];
-  const warn = (message: string) => issues.push({ severity: "warning", message });
+  const addError = (message: string) => issues.push({ severity: "error", message });
 
-  if (options.length !== 4) warn(`選択肢を 4 つにしてください (現在 ${options.length} つ)`);
+  if (options.length !== 4) addError(`選択肢を 4 つにしてください (現在 ${options.length} つ)`);
   if (kind === "multiple") {
     const correctCount = options.filter((option) => option.isCorrect).length;
     if (requestedChoiceCount(`${prompt}\n${body}`) !== correctCount)
-      warn(`問題文に「${correctCount} つ選んでください」のように選ぶ数を書いてください`);
+      addError(`問題文に「${correctCount} つ選んでください」のように選ぶ数を書いてください`);
   } else if (kind !== "single") {
-    warn("出題形式を kind: single または kind: multiple にしてください");
+    addError("出題形式を kind: single または kind: multiple にしてください");
   }
   if ([prompt, body, explanation].some((part) => citesOptionLetter(part, letters))) {
-    issues.push({
-      severity: "error",
-      message:
-        "選択肢は表示のたびに並び替わるので、問題文や解説では記号で指さず本文を引いてください",
-    });
+    addError(
+      "選択肢は表示のたびに並び替わるので、問題文や解説では記号で指さず本文を引いてください",
+    );
   }
 
   const visibleExplanation = maskFencedCode(explanation);
@@ -101,7 +99,7 @@ export function checkExamStyle({ exam, letters, seed }: KnowledgeQuestion): Exam
   const mechanism = visibleExplanation.slice(0, explanationRows[0]?.index);
   const mechanismSentences = sentenceCount(mechanism.trim().split(/\n[ \t]*\n/)[0]);
   if (mechanismSentences < 2 || mechanismSentences > 3)
-    warn("解説の冒頭に正解の仕組みを 2〜3 文で書いてください");
+    addError("解説の冒頭に正解の仕組みを 2〜3 文で書いてください");
 
   const optionsWithoutTicks = options.map(({ label, isCorrect }, index) => ({
     label: label.replaceAll("`", ""),
@@ -114,19 +112,19 @@ export function checkExamStyle({ exam, letters, seed }: KnowledgeQuestion): Exam
     const quote = rawQuote.replaceAll("`", "").trim();
     const matches = quote ? distractors.filter((option) => option.label.includes(quote)) : [];
     if (matches.length > 1) {
-      warn(`「${rawQuote}」は複数の誤答に当てはまります。1 つに絞れる本文を引いてください`);
+      addError(`「${rawQuote}」は複数の誤答に当てはまります。1 つに絞れる本文を引いてください`);
     } else if (matches.length === 1) {
       matches[0].explained++;
       const sentences = sentenceCount(reason);
       if (sentences < 1 || sentences > 2)
-        warn(`「${rawQuote}」が紛らわしい理由と合わない理由を 1〜2 文で書いてください`);
+        addError(`「${rawQuote}」が紛らわしい理由と合わない理由を 1〜2 文で書いてください`);
     } else if (!quote || !optionsWithoutTicks.some((option) => option.label.includes(quote))) {
-      warn(`「${rawQuote}」が選択肢の本文と一致しません。選択肢から本文を引いてください`);
+      addError(`「${rawQuote}」が選択肢の本文と一致しません。選択肢から本文を引いてください`);
     }
   }
   for (const { label, letter, explained } of distractors) {
-    if (explained === 0) warn(`誤答『${letter}. ${label}』を説明する行がありません`);
-    if (explained > 1) warn(`誤答『${letter}. ${label}』を説明する行が重複しています`);
+    if (explained === 0) addError(`誤答『${letter}. ${label}』を説明する行がありません`);
+    if (explained > 1) addError(`誤答『${letter}. ${label}』を説明する行が重複しています`);
   }
 
   const lastParagraph =
@@ -136,13 +134,13 @@ export function checkExamStyle({ exam, letters, seed }: KnowledgeQuestion): Exam
       .at(-1) ?? "";
   const citedIds = new Set(lastParagraph.match(/(?<![A-Za-z0-9_])D[1-8]\.\d+(?![A-Za-z0-9_])/g));
   for (const id of exam) {
-    if (!citedIds.has(id)) warn(`解説の最後の段落に ${id} を書いてください`);
+    if (!citedIds.has(id)) addError(`解説の最後の段落に ${id} を書いてください`);
   }
   if (
     /^[-*+]\s/m.test(lastParagraph) ||
     !/復習[:：][\s\S]*?(?<![\w-])\d+-\d+-\d+(?![\w-])/.test(lastParagraph)
   ) {
-    warn("解説の最後の段落に「復習: 2-4-5」のように復習先のトピック ID を書いてください");
+    addError("解説の最後の段落に「復習: 2-4-5」のように復習先のトピック ID を書いてください");
   }
   return issues;
 }
@@ -157,19 +155,18 @@ function sectionOf(role: keyof ExamBlueprint["stages"], file: string): Section {
 
 export function collectExamCoverage(stagesRoot: string, blueprint: ExamBlueprint): ExamCoverage {
   const untagged = { foundations: 0, practice: 0, drill: 0, mock: 0, other: 0 };
+  const blueprintItems = blueprint.domains.flatMap((domain) => domain.items);
   const items = new Map<string, Record<Section, ItemCount>>(
-    blueprint.domains.flatMap((domain) =>
-      domain.items.map((item) => [
-        item.id,
-        {
-          foundations: { total: 0, examStyle: 0 },
-          practice: { total: 0, examStyle: 0 },
-          drill: { total: 0, examStyle: 0 },
-          mock: { total: 0, examStyle: 0 },
-          other: { total: 0, examStyle: 0 },
-        },
-      ]),
-    ),
+    blueprintItems.map(({ id }) => [
+      id,
+      {
+        foundations: { total: 0, examStyle: 0 },
+        practice: { total: 0, examStyle: 0 },
+        drill: { total: 0, examStyle: 0 },
+        mock: { total: 0, examStyle: 0 },
+        other: { total: 0, examStyle: 0 },
+      },
+    ]),
   );
   const diagnostics: ExamDiagnostic[] = [];
   for (const role of ["foundations", "practice", "mock"] as const) {
@@ -192,6 +189,14 @@ export function collectExamCoverage(stagesRoot: string, blueprint: ExamBlueprint
       for (const question of questions) {
         if (!question.exam) {
           untagged[section]++;
+          if (section === "practice" || section === "drill" || section === "mock") {
+            diagnostics.push({
+              file: path,
+              question: question.question,
+              severity: "error",
+              message: `${SECTION_TITLES[section]}の設問に exam: の注記がありません`,
+            });
+          }
           continue;
         }
         const issues = checkExamStyle(question);
@@ -214,6 +219,31 @@ export function collectExamCoverage(stagesRoot: string, blueprint: ExamBlueprint
       }
     }
   }
+  const { practicePerItem, drillPerItem, mockTotal } = blueprint.targets;
+  const addTargetError = (label: string, count: number, target: number) => {
+    diagnostics.push({
+      file: EXAM_BLUEPRINT_PATH,
+      severity: "error",
+      message: `${label}は設問数の目標を満たしていません (${count} / ${target})`,
+    });
+  };
+
+  let mockCount = 0;
+  for (const { id, mockTarget } of blueprintItems) {
+    const counts = items.get(id);
+    if (!counts) throw new Error(`集計に ${id} がありません`);
+    if (counts.practice.total < practicePerItem)
+      addTargetError(`${id} 一問一答`, counts.practice.total, practicePerItem);
+    if (counts.drill.total < drillPerItem)
+      addTargetError(`${id} 予備演習`, counts.drill.total, drillPerItem);
+    if (counts.mock.total !== mockTarget)
+      addTargetError(`${id} 模試`, counts.mock.total, mockTarget);
+    if (counts.foundations.examStyle < 1)
+      addTargetError(`${id} 基礎（本番の型）`, counts.foundations.examStyle, 1);
+    mockCount += counts.mock.total;
+  }
+  if (mockCount !== mockTotal) addTargetError("模試の合計", mockCount, mockTotal);
+
   return { items, untagged, diagnostics };
 }
 

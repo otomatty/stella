@@ -18,7 +18,9 @@ bun run --filter=@stella/content exam:report
 bun run --filter=@stella/content exam:report exam-report.md
 ```
 
-`check:exam` は出題範囲と注記を検査し、本番の型を満たさない設問を警告します。`exam:report` は項目ごとの設問数、目標、本番の型を満たす数を Markdown の表にします。
+`check:exam` は、本番の型の違反、一問一答・予備演習・模試での `exam:` 注記の漏れ、設問数の目標未達をエラーにし、CI の `check:ci` を失敗させます。各項目で一問一答と予備演習の最低数を満たし、基礎では本番の型を満たす設問を 1 問以上用意します。模試は項目ごとの設問数と合計を目標に一致させます。
+
+`exam:report` は検査に通ったときに、項目ごとの設問数、目標、本番の型を満たす数を Markdown の表にします。
 出力先を相対パスで指定すると、`packages/content` からの相対パスに書き出します。
 
 複数の項目を付けた設問は、それぞれの項目に 1 問ずつ数えます。分野ごとの模試の合計は、その分野の各項目の件数を足した値です。

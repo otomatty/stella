@@ -2,8 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
-import { readExamBlueprint } from "./exam-blueprint.js";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { EXAM_BLUEPRINT_PATH, readExamBlueprint } from "./exam-blueprint.js";
 import { checkExamStyle, collectExamCoverage, formatExamReport } from "./exam-coverage.js";
 import { parseKnowledgeQuestions } from "./parse-knowledge.js";
 
@@ -102,9 +102,9 @@ describe("試験の本番の型", () => {
     ["項目 ID の欠落", source.replace("D5.3 コスト", "D5.30 コスト"), "最後の段落に D5.3"],
     ["復習先の欠落", source.replace("2-4-5", "不明"), "復習先のトピック ID"],
     ["復習先の位置", source.replace(" ／ 復習:", "\n\n復習:"), "最後の段落に D2.4"],
-  ])("%s の理由を警告する", (_, markdown, message) => {
+  ])("%s をエラーにする", (_, markdown, message) => {
     expect(check(markdown)).toContainEqual({
-      severity: "warning",
+      severity: "error",
       message: expect.stringContaining(message),
     });
   });
@@ -139,21 +139,24 @@ describe("試験の本番の型", () => {
   });
 });
 
+const blueprint = readExamBlueprint(fileURLToPath(new URL("../", import.meta.url)));
+const untaggedQuestion = source.replace("; exam: D2.4, D5.3", "").replace("Q7.", "Q8.");
+
+function putQuestion(root: string, stage: string, lesson: string, markdown: string) {
+  const path = join(root, stage, "modules", "m1", lesson, "knowledge.md");
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, markdown);
+}
+
 it("全区分の注記と合格を数え、未知の項目と型の違反を区別して表を出す", () => {
-  const blueprint = readExamBlueprint(fileURLToPath(new URL("../", import.meta.url)));
   const root = mkdtempSync(join(tmpdir(), "stella-exam-coverage-"));
-  const put = (stage: string, lesson: string, markdown: string) => {
-    const path = join(root, stage, "modules", "m1", lesson, "knowledge.md");
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, markdown);
-  };
+  const put = putQuestion.bind(null, root);
   try {
-    const untagged = source.replace("; exam: D2.4, D5.3", "").replace("Q7.", "Q8.");
-    put(blueprint.stages.foundations, "l1-basics", `${source}\n\n${untagged}`);
+    put(blueprint.stages.foundations, "l1-basics", `${source}\n\n${untaggedQuestion}`);
     put(blueprint.stages.practice, "l1-practice", source.replace("2-4-5", "不明"));
     put(blueprint.stages.mock, "l1-domain-drills", source);
     put(blueprint.stages.mock, "l1-mock-exam", source.replace("欠陥を", "選択肢 A が"));
-    put(blueprint.stages.mock, "l0-exam-day", `${source}\n\n${untagged}`);
+    put(blueprint.stages.mock, "l0-exam-day", `${source}\n\n${untaggedQuestion}`);
     put(blueprint.stages.mock, "l2-extra", source.replaceAll("D2.4", "D2.9"));
     const coverage = collectExamCoverage(root, blueprint);
     expect(coverage.untagged).toEqual({ foundations: 1, practice: 0, drill: 0, mock: 0, other: 1 });
@@ -165,7 +168,8 @@ it("全区分の注記と合格を数え、未知の項目と型の違反を区�
       other: { total: 1, examStyle: 1 },
     });
     expect(coverage.items.get("D5.3")?.other.total).toBe(2);
-    expect(coverage.diagnostics).toEqual(
+    const questionDiagnostics = coverage.diagnostics.filter(({ question }) => question);
+    expect(questionDiagnostics).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           severity: "error",
@@ -177,12 +181,12 @@ it("全区分の注記と合格を数え、未知の項目と型の違反を区�
           message: expect.stringContaining("記号で指さず"),
         }),
         expect.objectContaining({
-          severity: "warning",
+          severity: "error",
           message: expect.stringContaining("トピック ID"),
         }),
       ]),
     );
-    expect(coverage.diagnostics).toHaveLength(3);
+    expect(questionDiagnostics).toHaveLength(3);
     const report = formatExamReport(blueprint, coverage);
     expect(report.match(/^\| D[1-8]\.\d+ /gm)).toHaveLength(24);
     expect(report).toContain(
@@ -194,4 +198,126 @@ it("全区分の注記と合格を数え、未知の項目と型の違反を区�
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+describe("注記と設問数の必須条件", () => {
+  const { foundations, practice, mock } = blueprint.stages;
+  const targetBlueprint = {
+    ...blueprint,
+    targets: { practicePerItem: 1, drillPerItem: 1, mockMinPerItem: 1, mockTotal: 2 },
+    domains: blueprint.domains
+      .filter(({ id }) => id === "D2" || id === "D5")
+      .map((domain) => ({
+        ...domain,
+        items: domain.items
+          .filter(({ id }) => id === "D2.4" || id === "D5.3")
+          .map((item) => ({ ...item, mockTarget: 1 })),
+      })),
+  };
+  let root: string;
+  const put = (stage: string, lesson: string, markdown: string) =>
+    putQuestion(root, stage, lesson, markdown);
+  const diagnostics = () => collectExamCoverage(root, targetBlueprint).diagnostics;
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), "stella-exam-coverage-"));
+    put(foundations, "l1-basics", source);
+    put(practice, "l1-practice", source);
+    put(mock, "l1-domain-drills", source);
+    put(mock, "l1-mock-exam", source);
+  });
+
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  it("複数の項目を持つ設問を項目ごとに数え、すべての目標を満たせば通る", () => {
+    expect(diagnostics()).toEqual([]);
+  });
+
+  it("一問一答と予備演習は項目ごとの最低数を超えても通る", () => {
+    const questions = `${source}
+
+${source.replace("Q7.", "Q9.")}`;
+    put(practice, "l1-practice", questions);
+    put(mock, "l1-domain-drills", questions);
+    expect(diagnostics()).toEqual([]);
+  });
+
+  it("注記の漏れは一問一答・予備演習・模試だけでエラーにする", () => {
+    for (const [stage, lesson] of [
+      [foundations, "l1-basics"],
+      [practice, "l1-practice"],
+      [mock, "l1-domain-drills"],
+      [mock, "l1-mock-exam"],
+      [mock, "l0-exam-day"],
+    ]) {
+      put(
+        stage,
+        lesson,
+        `${source}
+
+${untaggedQuestion}`,
+      );
+    }
+    const issues = diagnostics();
+    expect(issues).toEqual(
+      expect.arrayContaining(
+        [
+          [practice, "l1-practice", "一問一答"],
+          [mock, "l1-domain-drills", "予備演習"],
+          [mock, "l1-mock-exam", "模試"],
+        ].map(([stage, lesson, section]) => ({
+          file: `stages/${stage}/modules/m1/${lesson}/knowledge.md`,
+          question: "Q8",
+          severity: "error",
+          message: expect.stringContaining(`${section}の設問に exam:`),
+        })),
+      ),
+    );
+    expect(issues).toHaveLength(3);
+  });
+
+  it.each([
+    [practice, "l1-practice", "一問一答"],
+    [mock, "l1-domain-drills", "予備演習"],
+  ])("%s/%s で項目ごとの最低数を下回るとエラーにする", (stage, lesson, section) => {
+    put(stage, lesson, source.replace("D2.4, D5.3", "D2.4"));
+    expect(diagnostics()).toEqual([
+      {
+        file: EXAM_BLUEPRINT_PATH,
+        severity: "error",
+        message: `D5.3 ${section}は設問数の目標を満たしていません (0 / 1)`,
+      },
+    ]);
+  });
+
+  it.each([
+    ["不足", source.replace("D2.4, D5.3", "D5.3"), ["D2.4 模試 (0 / 1)", "模試の合計 (1 / 2)"]],
+    [
+      "超過",
+      `${source}\n\n${source.replace("Q7.", "Q9.")}`,
+      ["D2.4 模試 (2 / 1)", "D5.3 模試 (2 / 1)", "模試の合計 (4 / 2)"],
+    ],
+  ])("模試が%sすると項目ごとと合計のエラーを出す", (_, markdown, expected) => {
+    put(mock, "l1-mock-exam", markdown);
+    expect(diagnostics()).toEqual(
+      expected.map((entry) => ({
+        file: EXAM_BLUEPRINT_PATH,
+        severity: "error",
+        message: entry.replace(" (", "は設問数の目標を満たしていません ("),
+      })),
+    );
+  });
+
+  it("基礎に注記つきの設問があっても本番の型を満たさなければ目標のエラーにする", () => {
+    put(foundations, "l1-basics", source.replace("2-4-5", "不明"));
+    const coverage = collectExamCoverage(root, targetBlueprint);
+    expect(coverage.items.get("D2.4")?.foundations).toEqual({ total: 1, examStyle: 0 });
+    expect(coverage.diagnostics.filter(({ file }) => file === EXAM_BLUEPRINT_PATH)).toEqual(
+      ["D2.4", "D5.3"].map((id) => ({
+        file: EXAM_BLUEPRINT_PATH,
+        severity: "error",
+        message: `${id} 基礎（本番の型）は設問数の目標を満たしていません (0 / 1)`,
+      })),
+    );
+  });
 });
