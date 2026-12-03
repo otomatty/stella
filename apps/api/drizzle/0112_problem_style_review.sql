@@ -56,3 +56,10 @@ BEGIN
   SELECT lower(hex(randomblob(16))), 'problem_passed', NEW.updated_at, NEW.user_id, s.stage_id, NEW.task_id, NEW.source, NEW.problem_id, NEW.content_hash, NEW.problem_dependencies
   FROM tasks t JOIN sections s ON s.id = t.section_id WHERE t.id = NEW.task_id;
 END;
+--> statement-breakpoint
+-- The anchor submission (and its ai_reviews, by CASCADE) goes away with its attempt row, whichever
+-- path removed it: task, stage or profile deletion. If the anchor was deleted first, this finds nothing.
+CREATE TRIGGER problem_style_attempt_delete_anchor AFTER DELETE ON task_problem_style_attempts
+BEGIN
+  DELETE FROM submissions WHERE id = OLD.id AND submission_mode = 'style-review';
+END;
