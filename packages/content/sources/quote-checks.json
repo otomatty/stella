@@ -1549,7 +1549,7 @@
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
-      "checkedAt": "2026-12-03T01:58:52.648Z",
+      "checkedAt": "2026-12-03T02:02:11.323Z",
       "method": "browser",
       "result": "found"
     },
@@ -2629,7 +2629,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "5c0411959510bb3e320bda577e6cc73254539dd98116f6596888f33dc440023e",
-      "checkedAt": "2026-12-03T01:58:51.306Z",
+      "checkedAt": "2026-12-03T02:02:11.410Z",
       "method": "browser",
       "result": "found"
     },
@@ -2805,7 +2805,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "1f6ed7d44c328ce9fa03389efa02873ae1cfc093f0e1437c1f6a4849cf9b15e8",
-      "checkedAt": "2026-12-03T01:58:52.881Z",
+      "checkedAt": "2026-12-03T02:02:11.414Z",
       "method": "browser",
       "result": "found"
     },
@@ -2813,7 +2813,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "23f5d62b837773f3221fced0e8f91f1c5e7f4574fbbe4f2c9d59662759b559c0",
-      "checkedAt": "2026-11-29T11:28:52.364Z",
+      "checkedAt": "2026-12-03T02:01:07.655Z",
       "method": "browser",
       "result": "found"
     },
@@ -2821,7 +2821,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "8a224cfcb6c2c9496bc1a48b06f8364b89269e350b2feff8e9ab9d4f48cc1cec",
-      "checkedAt": "2026-12-03T01:58:52.881Z",
+      "checkedAt": "2026-12-03T02:02:11.415Z",
       "method": "browser",
       "result": "found"
     },
@@ -2829,7 +2829,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "959cce80ef82c836f63ee2b7a1c37e28bc76520398fcd1b86220d1ea058c5cf0",
-      "checkedAt": "2026-12-03T01:58:52.881Z",
+      "checkedAt": "2026-12-03T02:02:11.415Z",
       "method": "browser",
       "result": "found"
     },
@@ -4436,7 +4436,7 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "different",
       "contentHash": "95cf5b75d1af1dbaec5dd2fcc366ea3a36c3fbf982fd95730cef59b64b6b1fb2",
-      "checkedAt": "2026-12-03T01:32:38.158Z",
+      "checkedAt": "2026-12-03T02:02:32.355Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -4445,7 +4445,7 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "different-names-answer",
       "contentHash": "29bfb11135c8235785df194b6527f9c6962384c56a766e006f12277699c0e07d",
-      "checkedAt": "2026-12-03T01:33:17.491Z",
+      "checkedAt": "2026-12-03T02:03:09.366Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -4454,7 +4454,7 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "different-names-quiz",
       "contentHash": "ae87619720c28b520bf4a8fc555a182a1bbf9d1b1f638da52b26be37f02cf96d",
-      "checkedAt": "2026-12-03T01:33:01.538Z",
+      "checkedAt": "2026-12-03T02:03:02.292Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -4463,7 +4463,7 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "same-names-answer",
       "contentHash": "4c6c1ac783ef20dac426665787107d242df265d8833bdec3f5fe3fbe19caba13",
-      "checkedAt": "2026-12-03T01:32:31.724Z",
+      "checkedAt": "2026-12-03T02:02:26.075Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -4472,7 +4472,7 @@
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "same-names-quiz",
       "contentHash": "7608e13df31015908622e1b7c8a8851ecfa1921cd605817c0a9c6bc452e36e54",
-      "checkedAt": "2026-12-03T01:32:24.048Z",
+      "checkedAt": "2026-12-03T02:02:20.460Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -4480,11 +4480,16 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "shorthand",
-      "contentHash": "ae03ebfd6d6137cc0d385aed55420e1f9b23e5dbfa7ed3c7019a99b5ec82b03c",
-      "checkedAt": "2026-12-03T01:58:35.353Z",
+      "contentHash": "d8c654ec9f12e42e200d7ad02d980c56d2794bc641482ef8b24616208e2f356c",
+      "checkedAt": "2026-12-03T02:02:11.460Z",
       "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "この短い書き方を、省略記法と呼びます。",
+          "reason": "引用には「Shorthand property names」と記載されており、「省略記法」という呼び名についての記載はありません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",

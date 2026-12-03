@@ -112,8 +112,7 @@
           }
         },
         {
-          "say": "英語の Shorthand property names が、省略記法です。",
-          "speech": "英語のショートハンド プロパティ ネームズが、省略記法です。",
+          "say": "この短い書き方を、省略記法と呼びます。",
           "term": {
             "text": "省略記法",
             "ruby": "しょうりゃくきほう",
@@ -415,6 +414,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "12794a9557e6e855a11672ec9c16d5e142416d12d1e488a41cc0fafaa6eb0f5f"
+    "sayHash": "6dd688308c8e52afb80a888d549501fbfc63f7e961806ca10975746f97477cce"
   }
 }
