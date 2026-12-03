@@ -1,13 +1,17 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u02-optional-readonly@6",
-  "contentHash": "d733c9ababd832193399ba81b8ceeb6c8ce3b2f2446c4f0f6aad146749fa676e",
+  "unitId": "devlab-ts-ch02/u02-optional-readonly@8",
+  "contentHash": "99bb712d39bb689b49d2e09bf0ea38726cc9bab504aca0990b8cc4cebf94fa3c",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-optional-readonly/t1-optional-property/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-optional-property"],
-      "usedFor": "「無くてもよいプロパティ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptbook-tsconfig-strictnullchecks"
+      ],
+      "usedFor": "「無くてもよいプロパティ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -16,9 +20,11 @@
       "contentId": "l1-optional-readonly/t2-nullish-coalescing/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-property",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "「値が無いときの代わりを決める」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「値が無いときの代わりを決める」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -27,9 +33,11 @@
       "contentId": "l1-optional-readonly/t3-check-undefined/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-optional-property",
-        "SRC-typescriptbook-values-types-variables-undefined-vs-null"
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
-      "usedFor": "「値があるかを確かめる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「値があるかを確かめる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -37,15 +45,21 @@
     {
       "contentId": "l1-optional-readonly/t4-readonly-property/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-readonly-property"],
-      "usedFor": "「書き換えられないプロパティ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「書き換えられないプロパティ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-optional-readonly/t5-new-object/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-readonly-property"],
-      "usedFor": "「変えるときは新しいオブジェクトを作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-readonly-property",
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names"
+      ],
+      "usedFor": "「変えるときは新しいオブジェクトを作る」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

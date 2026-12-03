@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters]
+sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-values-types-variables-tuple]
 id: 6-1-3
 title: 引数の位置で配列を取り出す
 takeaway: "引数の位置に角かっこと変数を書くと、受け取ったタプルの要素をそのまま使えます。"

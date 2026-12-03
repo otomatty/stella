@@ -1,0 +1,239 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`join(\", \")` で、要素の間に区切りを入れた 1 つの文字列を作れる。",
+    "stuck": "題名の配列をそのまま出すと、案内に使う区切りを指定できない。",
+    "points": ["join に区切りの文字列を渡すと、要素が一つの文字列につながります。"],
+    "leaveOut": ["案内文を配列へ分ける方法", "入れ子の配列", "課題の解答"]
+  },
+  "summary": [
+    "区切りに使う文字列を引数で渡します。",
+    "join は、題名を一つの文字列につなぎます。",
+    "区切りは題名と題名の間に入ります。"
+  ],
+  "scenes": [
+    {
+      "id": "notice-titles",
+      "kind": "code",
+      "role": "example",
+      "title": "新着の題名を一行に並べる",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "console.log(titles);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の新着の題名は、配列に入っています。",
+          "focus": [0]
+        },
+        {
+          "say": "案内板には、区切りを入れて一行で出します。",
+          "focus": [1]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "join\t全要素を連結した文字列を返す"
+        },
+        {
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "配列の各要素を区切る文字列です。省略した場合、配列の要素はカンマ (\",\") で区切られます。"
+        }
+      ]
+    },
+    {
+      "id": "join-separator",
+      "kind": "code",
+      "role": "syntax",
+      "title": "区切りの文字を渡す",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "const notice = titles.join(\"、\");",
+        "console.log(notice); // 海の図鑑、山の図鑑、星の図鑑"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "区切りに使う文字列を引数で渡します。",
+          "part": {
+            "line": 1,
+            "text": "\"、\""
+          }
+        },
+        {
+          "say": "join は、題名を一つの文字列につなぎます。",
+          "speech": "ジョイン は、題名を一つの文字列につなぎます。",
+          "part": {
+            "line": 1,
+            "text": "join"
+          },
+          "term": {
+            "text": "join"
+          }
+        },
+        {
+          "say": "区切りは題名と題名の間に入ります。",
+          "part": {
+            "line": 2,
+            "text": "、"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "配列の各要素を区切る文字列です。省略した場合、配列の要素はカンマ (\",\") で区切られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "join\t全要素を連結した文字列を返す"
+        }
+      ]
+    },
+    {
+      "id": "notice-separator-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "案内に使う区切り",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "const notice = titles.join();",
+        "// B",
+        "const notice = titles.join(\"、\");",
+        "// C",
+        "const notice = titles.join(\"\");"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "題名と題名の間に読点を入れてつなぐ行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "配列の各要素を区切る文字列です。省略した場合、配列の要素はカンマ (\",\") で区切られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "join\t全要素を連結した文字列を返す"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "notice-separator-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "案内に使う区切りの答え",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "const notice = titles.join();",
+        "// B",
+        "const notice = titles.join(\"、\");",
+        "// C",
+        "const notice = titles.join(\"\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、区切りを省いたので、半角のカンマが入ります。",
+          "speech": "エー は、区切りを省いたので、半角のカンマが入ります。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、読点を区切りとして渡しています。",
+          "speech": "ビー は、読点を区切りとして渡しています。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、空の文字列でつなぐので、区切りの文字は入りません。",
+          "speech": "シー は、空の文字列でつなぐので、区切りの文字は入りません。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "配列の各要素を区切る文字列です。省略した場合、配列の要素はカンマ (\",\") で区切られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "join\t全要素を連結した文字列を返す"
+        }
+      ]
+    },
+    {
+      "id": "between-titles",
+      "kind": "code",
+      "role": "apply",
+      "title": "区切りの前後の空白",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "console.log(titles.join(\" / \"));",
+        "// 海の図鑑 / 山の図鑑 / 星の図鑑"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "区切りを、空白で挟んだスラッシュに替えます。",
+          "part": {
+            "line": 1,
+            "text": "\" / \""
+          }
+        },
+        {
+          "say": "引数に書いた空白も、題名の間に入ります。",
+          "focus": [2]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-join",
+          "quote": "配列の各要素を区切る文字列です。省略した場合、配列の要素はカンマ (\",\") で区切られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "join\t全要素を連結した文字列を返す"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "600f093fa7ea650ff2140827e24762668d2f7d9596d6287917d5634a46c5eb80"
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "schema": 2,
+  "summary": [
+    "代入するのは、書き換えられるコピーです。",
+    "二冊の題名を、代入の前に控えます。",
+    "片方でも無ければ、入れ替えません。"
+  ],
+  "brief": {
+    "goal": "コピーした配列の copied[i] = value に代入して、2 つの要素を入れ替えられる。",
+    "stuck": "先に配列へ代入してしまい、元の値や読み取り専用の一覧を保てない。",
+    "points": ["元の値を先に控え、コピーの番号を指定して入れ替えます。"],
+    "leaveOut": ["分割代入での交換", "任意の二つの添字を受け取る関数"]
+  },
+  "scenes": [
+    {
+      "id": "readonly-index",
+      "kind": "code",
+      "role": "example",
+      "title": "読み取り専用の一覧に代入する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "Index signature in type 'readonly number[]' only permits reading."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "titles[0] = \"星の地図\";",
+        "// Index signature in type 'readonly string[]' only permits reading."
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却棚の二冊を入れ替えた一覧を作ります。",
+          "focus": [1]
+        },
+        {
+          "say": "元の一覧の先頭に代入すると、エラーが出ます。",
+          "part": {
+            "line": 3,
+            "text": "titles[0]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この型の番号指定は、読み取りだけに使えます。",
+          "part": {
+            "line": 4,
+            "text": "only permits reading"
+          }
+        }
+      ]
+    },
+    {
+      "id": "writable-copy",
+      "kind": "code",
+      "role": "syntax",
+      "title": "コピーなら番号を指定して書ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
+        },
+        {
+          "ref": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+          "quote": "getUnionType(sameMap(elementTypes, (t, i) => elementFlags[i] & ElementFlags.Variadic ? getIndexedAccessTypeOrUndefined(t, numberType) || anyType : t), UnionReduction.Subtype) : strictNullChecks ? implicitNeverType : undefinedWideningType, inConstContext, ));"
+        },
+        {
+          "ref": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+          "quote": "function createArrayType(elementType: Type, readonly?: boolean): ObjectType { return createTypeFromGenericGlobalType(readonly ? globalReadonlyArrayType : globalArrayType, [elementType]);"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const copied = [...titles];",
+        "copied[0] = \"星の地図\";",
+        "console.log(copied);",
+        "// [\"星の地図\", \"星の地図\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "代入するのは、書き換えられるコピーです。",
+          "part": {
+            "line": 3,
+            "text": "[...titles]"
+          }
+        },
+        {
+          "say": "角かっこのゼロは、書き込む位置です。",
+          "part": {
+            "line": 4,
+            "text": "copied[0]"
+          }
+        },
+        {
+          "say": "先頭だけを変えると、二つとも星の地図です。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "write-copy-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "コピーの一番目だけに書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const copied = [...titles];",
+        "",
+        "// A",
+        "titles[0] = \"星の地図\";",
+        "// B",
+        "copied[0] = \"星の地図\";",
+        "// C",
+        "copied[1] = \"星の地図\";"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "コピーの先頭に星の地図を代入する行はどれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "write-copy-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "コピーの一番目だけに書くの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
+        },
+        {
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "colors[1] = \"yellow\";"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "const copied = [...titles];",
+        "",
+        "// A",
+        "titles[0] = \"星の地図\";",
+        "// B",
+        "copied[0] = \"星の地図\";",
+        "// C",
+        "copied[1] = \"星の地図\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、読み取り専用の元の一覧なので、代入できません。",
+          "speech": "エーは、よみとりせんようのもとのいちらんなので、だいにゅうできません。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、コピーの位置ゼロなので、先頭に書き込めます。",
+          "speech": "ビーは、コピーのいちゼロなので、せんとうにかきこめます。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、位置一を指定しているので、二冊目に書きます。",
+          "speech": "シーは、いちいちをしていしているので、にさつめにかきます。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard-and-swap",
+      "kind": "code",
+      "role": "apply",
+      "title": "二冊の値を控えて交換する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "const third: string | undefined = phoneticCodes[2];"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "Type 'string | undefined' is not assignable to type 'string'."
+        }
+      ],
+      "code": [
+        "function reorderShelf(titles: readonly string[]): string[] {",
+        "  const copied = [...titles];",
+        "  const first = titles[0];",
+        "  const second = titles[1];",
+        "  if (first === undefined || second === undefined) {",
+        "    return copied;",
+        "  }",
+        "  copied[0] = second;",
+        "  copied[1] = first;",
+        "  return copied;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二冊の題名を、代入の前に控えます。",
+          "focus": [2]
+        },
+        {
+          "say": "二冊目が無いこともあるので、値を確かめます。",
+          "focus": [3]
+        },
+        {
+          "say": "片方でも無ければ、入れ替えません。",
+          "focus": [4]
+        },
+        {
+          "say": "二冊目の題名を、コピーの先頭に入れます。",
+          "part": {
+            "line": 7,
+            "text": "second"
+          }
+        },
+        {
+          "say": "控えていた最初の題名を、二冊目に入れます。",
+          "part": {
+            "line": 8,
+            "text": "first"
+          }
+        },
+        {
+          "say": "入れ替えたのはコピーなので、元の順は残ります。",
+          "focus": [9]
+        }
+      ]
+    },
+    {
+      "id": "swap-reads-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "上書き前に控えた題名を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "const third: string | undefined = phoneticCodes[2];"
+        }
+      ],
+      "code": [
+        "// first と second に二冊の題名を控えた",
+        "// copied[0] = second; は実行済み",
+        "",
+        "// A",
+        "copied[1] = copied[0];",
+        "// B",
+        "copied[1] = second;",
+        "// C",
+        "copied[1] = first;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "元の先頭の題名を二冊目に入れる行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "swap-reads-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "上書き前に控えた題名を使うの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "const third: string | undefined = phoneticCodes[2];"
+        }
+      ],
+      "code": [
+        "// first と second に二冊の題名を控えた",
+        "// copied[0] = second; は実行済み",
+        "",
+        "// A",
+        "copied[1] = copied[0];",
+        "// B",
+        "copied[1] = second;",
+        "// C",
+        "copied[1] = first;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A では、コピーの先頭がすでに二冊目の題名です。",
+          "speech": "エーでは、コピーのせんとうがすでににさつめのだいめいです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、二冊目の題名を入れ直すので、二つとも同じです。",
+          "speech": "ビーは、にさつめのだいめいをいれなおすので、ふたつともおなじです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先に控えた最初の題名を、二冊目に入れます。",
+          "speech": "シーは、さきにひかえたさいしょのだいめいを、にさつめにいれます。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-swapped",
+      "kind": "code",
+      "role": "apply",
+      "title": "入れ替えた一覧を表示する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "const third: string | undefined = phoneticCodes[2];"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\",",
+        "];",
+        "console.log(reorderShelf(titles));",
+        "// [\"星の地図\", \"海の図鑑\"]",
+        "console.log(titles);",
+        "// [\"海の図鑑\", \"星の地図\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "新しい一覧では、星の地図が先頭に移りました。",
+          "focus": [4]
+        },
+        {
+          "say": "元の一覧では、海の図鑑が先頭のままです。",
+          "focus": [6]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "e5aa9d9a626f7a78cbada3ed17ca96ef318bdf49ee4125a55ca28eb5b3dca934"
+  }
+}

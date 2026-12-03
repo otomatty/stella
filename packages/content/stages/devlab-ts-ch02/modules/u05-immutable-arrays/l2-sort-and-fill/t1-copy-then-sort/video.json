@@ -1,0 +1,391 @@
+{
+  "schema": 2,
+  "summary": [
+    "sort は呼び出した配列の順番を変えます。",
+    "角かっこでコピーを作ってから並べ替えます。",
+    "元の返却順が残ります。"
+  ],
+  "brief": {
+    "goal": "sort が元の配列を並べ替えてしまうことを確かめ、[...titles].sort() とコピーしてから並べ替えられる。",
+    "stuck": "並べ替えた配列を別の変数に受ければ、元の返却順は残ると思ってしまう。",
+    "points": ["sort は呼び出した配列の順番を変えるので、先にコピーを作ります。"],
+    "leaveOut": ["比較関数", "読み仮名での並べ替え"]
+  },
+  "scenes": [
+    {
+      "id": "return-order",
+      "kind": "code",
+      "role": "example",
+      "title": "棚の本を返却順に用意する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        }
+      ],
+      "code": ["const titles = [", "  \"星の地図\", \"海の図鑑\", \"森の手紙\",", "];"],
+      "show": true,
+      "beats": [
+        {
+          "say": "棚の本は、星の地図、海の図鑑、森の手紙の順です。",
+          "focus": [1]
+        },
+        {
+          "say": "まず、書き換えられる配列で動きを見ます。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "direct-sort",
+      "kind": "code",
+      "role": "example",
+      "title": "並べ替えが元の一覧にも現れる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted. The default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code unit values."
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"星の地図\", \"海の図鑑\", \"森の手紙\",",
+        "];",
+        "const sorted = titles.sort();",
+        "console.log(sorted);",
+        "// [\"星の地図\", \"森の手紙\", \"海の図鑑\"]",
+        "console.log(titles);",
+        "// [\"星の地図\", \"森の手紙\", \"海の図鑑\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "題名で並べ替えると、森の手紙が二番目に来ます。",
+          "focus": [5]
+        },
+        {
+          "say": "sort は呼び出した配列の順番を変えます。",
+          "speech": "ソートはよびだしたはいれつのじゅんばんをかえます。",
+          "part": {
+            "line": 3,
+            "text": "sort"
+          },
+          "term": {
+            "text": "sort",
+            "note": "配列を並べ替える"
+          }
+        },
+        {
+          "say": "元の一覧を表示しても、森の手紙は二番目です。",
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "sort-target-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "直接並べ替えた配列を予想する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドは、配列の内容や配列の要素の順番を変更する操作をともなうメソッドです。"
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"星の地図\", \"海の図鑑\", \"森の手紙\",",
+        "];",
+        "const sorted = titles.sort();",
+        "console.log(titles);",
+        "",
+        "// A",
+        "[\"星の地図\", \"海の図鑑\", \"森の手紙\"];",
+        "// B",
+        "[\"星の地図\", \"森の手紙\", \"海の図鑑\"];",
+        "// C",
+        "[\"森の手紙\", \"海の図鑑\", \"星の地図\"];"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "元の一覧を表示した結果はどれでしょうか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "sort-target-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "元の並びを読む答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted. The default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code unit values."
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"星の地図\", \"海の図鑑\", \"森の手紙\",",
+        "];",
+        "const sorted = titles.sort();",
+        "console.log(titles);",
+        "",
+        "// A",
+        "[\"星の地図\", \"海の図鑑\", \"森の手紙\"];",
+        "// B",
+        "[\"星の地図\", \"森の手紙\", \"海の図鑑\"];",
+        "// C",
+        "[\"森の手紙\", \"海の図鑑\", \"星の地図\"];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、並べ替える前の返却順です。",
+          "speech": "エーは、ならべかえるまえのへんきゃくじゅんです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、元の一覧も、題名で並べ替えた順になります。",
+          "speech": "ビーは、もとのいちらんも、だいめいでならべかえたじゅんになります。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、返却順を逆にした並びです。",
+          "speech": "シーは、へんきゃくじゅんをぎゃくにしたならびです。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort-copy",
+      "kind": "code",
+      "role": "syntax",
+      "title": "読み取り専用の一覧を写す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"星の地図\", \"海の図鑑\", \"森の手紙\",",
+        "];",
+        "titles.sort();",
+        "// Property 'sort' does not exist on type 'readonly string[]'.",
+        "const sorted = [...titles].sort();",
+        "console.log(sorted);",
+        "// [\"星の地図\", \"森の手紙\", \"海の図鑑\"]",
+        "console.log(titles);",
+        "// [\"星の地図\", \"海の図鑑\", \"森の手紙\"]"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "最初の返却順に戻り、読み取り専用にします。",
+          "focus": [0]
+        },
+        {
+          "say": "この型には sort が無いと、エラーが出ます。",
+          "speech": "このかたにはソートがないと、エラーがでます。",
+          "part": {
+            "line": 4,
+            "text": "does not exist"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "角かっこでコピーを作ってから並べ替えます。",
+          "part": {
+            "line": 5,
+            "text": "[...titles]"
+          },
+          "clear": [3, 4],
+          "type": [5]
+        },
+        {
+          "say": "コピーでは、森の手紙が二番目に来ます。",
+          "focus": [7],
+          "type": [6, 7]
+        },
+        {
+          "say": "元の返却順が残ります。",
+          "focus": [9],
+          "type": [8, 9]
+        }
+      ]
+    },
+    {
+      "id": "copy-before-sort-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "元の返却順を保つ行を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"星の地図\", \"海の図鑑\", \"森の手紙\",",
+        "];",
+        "",
+        "// A",
+        "const sorted = [...titles.sort()];",
+        "// B",
+        "const sorted = [...titles].sort();",
+        "// C",
+        "const sorted = [...titles];"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "返却順を残して題名で並べ替える行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "copy-before-sort-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "元の返却順を保つ行を選ぶの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"星の地図\", \"海の図鑑\", \"森の手紙\",",
+        "];",
+        "",
+        "// A",
+        "const sorted = [...titles.sort()];",
+        "// B",
+        "const sorted = [...titles].sort();",
+        "// C",
+        "const sorted = [...titles];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、読み取り専用の元の一覧で呼ぶので、エラーです。",
+          "speech": "エーは、よみとりせんようのもとのいちらんでよぶので、エラーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、先に作ったコピーだけを並べ替えます。",
+          "speech": "ビーは、さきにつくったコピーだけをならべかえます。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、コピーするだけなので、並びは返却順のままです。",
+          "speech": "シーは、コピーするだけなので、ならびはへんきゃくじゅんのままです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1fa54375fbbc9ed69bf6d64ca7d7f848d21b42085b8b1296f72fbdb4d39dbf41"
+  }
+}

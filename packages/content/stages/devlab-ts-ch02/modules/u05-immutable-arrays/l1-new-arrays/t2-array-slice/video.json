@@ -1,0 +1,395 @@
+{
+  "schema": 2,
+  "summary": [
+    "開始位置の本から取り出します。",
+    "終わりに指定した位置の本は入りません。",
+    "元の一覧は四冊のままです。"
+  ],
+  "brief": {
+    "goal": "slice(1) と slice(0, -1) で、先頭や最後を除いた新しい配列を作れる。",
+    "stuck": "開始位置と終わりの位置を混同し、どこまで新しい配列に入るか迷う。",
+    "points": ["slice は開始位置から、終わりの位置の手前までを取り出します。"],
+    "leaveOut": ["splice", "範囲外の引数"]
+  },
+  "scenes": [
+    {
+      "id": "shelf",
+      "kind": "code",
+      "role": "example",
+      "title": "返却棚の四冊を位置で読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "slice\t配列の一部を切り出して返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス番号は0始まりです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却棚にある四冊のうち、一部だけを一覧にします。",
+          "focus": [1]
+        },
+        {
+          "say": "最初の海の図鑑は、位置ゼロです。",
+          "part": {
+            "line": 1,
+            "text": "\"海の図鑑\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "slice-range",
+      "kind": "code",
+      "role": "syntax",
+      "title": "開始から終わりの手前まで",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to start extraction, converted to an integer."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];",
+        "console.log(titles.slice(1));",
+        "// [\"星の地図\", \"森の手紙\", \"川の音\"]",
+        "console.log(titles.slice(0, 2));",
+        "// [\"海の図鑑\", \"星の地図\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "slice の一つ目の引数は、取り出す開始位置です。",
+          "speech": "スライスのひとつめのひきすうは、とりだすかいしいちです。",
+          "part": {
+            "line": 3,
+            "text": "slice(1)"
+          }
+        },
+        {
+          "say": "開始位置の本から取り出します。",
+          "focus": [4]
+        },
+        {
+          "say": "終わりを省くと、最後の川の音まで入ります。",
+          "part": {
+            "line": 3,
+            "text": "slice(1)"
+          }
+        },
+        {
+          "say": "終わりに指定した位置の本は入りません。",
+          "part": {
+            "line": 5,
+            "text": "0, 2"
+          }
+        },
+        {
+          "say": "この結果に入るのは、位置ゼロと一の本です。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "range-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "真ん中の二冊を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "slice\t配列の一部を切り出して返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];",
+        "",
+        "// A",
+        "titles.slice(1, 2);",
+        "// B",
+        "titles.slice(1, 3);",
+        "// C",
+        "titles.slice(1);"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "星の地図と森の手紙だけを取り出す行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "range-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "真ん中の二冊を取り出すの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to start extraction, converted to an integer."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];",
+        "",
+        "// A",
+        "titles.slice(1, 2);",
+        "// B",
+        "titles.slice(1, 3);",
+        "// C",
+        "titles.slice(1);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、位置二の手前で止まるので、星の地図だけです。",
+          "speech": "エーは、いちにのてまえでとまるので、ほしのちずだけです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、位置一と二を取り出します。",
+          "speech": "ビーは、いちいちとにをとりだします。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は終わりを省いているので、川の音まで入ります。",
+          "speech": "シーはおわりをはぶいているので、かわのおとまではいります。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "from-end",
+      "kind": "code",
+      "role": "apply",
+      "title": "最後の本の手前で切る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];",
+        "console.log(titles.slice(0, -1));",
+        "// [\"海の図鑑\", \"星の地図\", \"森の手紙\"]",
+        "console.log(titles);",
+        "// [\"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "終わりの -1 は、後ろから数えて最後の位置です。",
+          "speech": "おわりのマイナスいちは、うしろからかぞえてさいごのいちです。",
+          "part": {
+            "line": 3,
+            "text": "-1"
+          }
+        },
+        {
+          "say": "最後の川の音は入らず、手前の三冊が残ります。",
+          "focus": [4]
+        },
+        {
+          "say": "元の一覧は四冊のままです。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "negative-end-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "後ろから数えた位置で切る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];",
+        "",
+        "// A",
+        "titles.slice(-2);",
+        "// B",
+        "titles.slice(0, 3);",
+        "// C",
+        "titles.slice(0, -2);"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "後ろの二冊を除いた一覧を作る行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "negative-end-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "後ろから数えた位置で切るの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "In this example, slice(-2) extracts the last two elements of the array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Zero-based index at which to end extraction, converted to an integer. slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\", \"川の音\",",
+        "];",
+        "",
+        "// A",
+        "titles.slice(-2);",
+        "// B",
+        "titles.slice(0, 3);",
+        "// C",
+        "titles.slice(0, -2);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、後ろから二冊目が開始位置なので、後ろの二冊を取ります。",
+          "speech": "エーは、うしろからにさつめがかいしいちなので、うしろのにさつをとります。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、位置三の手前までなので、先頭から三冊入ります。",
+          "speech": "ビーは、いちさんのてまえまでなので、せんとうからさんさつはいります。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、後ろから二冊目の手前までを取り出します。",
+          "speech": "シーは、うしろからにさつめのてまえまでをとりだします。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2de1a9c073a9e8ab2d890f0afb4701ea0856b8d339342263eb3b94e9d20398b2"
+  }
+}

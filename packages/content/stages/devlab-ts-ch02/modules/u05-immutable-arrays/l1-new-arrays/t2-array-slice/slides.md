@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-array-slice-20261203]
 id: 5-1-2
 title: 配列の一部を取り出す
 takeaway: "slice は、元の配列を変えずに、一部の要素を取り出した新しい配列を返します。"

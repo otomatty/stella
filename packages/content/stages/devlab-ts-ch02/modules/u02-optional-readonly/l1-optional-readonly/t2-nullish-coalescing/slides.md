@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-undefined-vs-null]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-tsconfig-strictnullchecks, SRC-mdn-js-comparison-20261119]
 id: 2-1-2
 title: 値が無いときの代わりを決める
 takeaway: "?? の右には、左の値が無いときに使う値を書きます。"

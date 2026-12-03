@@ -1,21 +1,27 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u07-structural-typing@8",
-  "contentHash": "1d6cbb91ac4fe47e486423bd0fa278c1d6343d9556b741814af7d62fc2d51016",
+  "unitId": "devlab-ts-ch02/u07-structural-typing@9",
+  "contentHash": "88760abe040d47b0354f230c1e9fefd2df7d8de3afd540ef231b9a29f322e970",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-structural-typing/t1-shape-not-name/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-structural-subtyping"],
-      "usedFor": "「型は形で決まる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「型は形で決まる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-structural-typing/t2-object-array-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-structural-subtyping"],
-      "usedFor": "「オブジェクトの配列の型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-structural-subtyping",
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "「オブジェクトの配列の型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -23,9 +29,10 @@
     {
       "contentId": "l1-structural-typing/t3-rest-elements/slides.md",
       "sourceRefs": [
-        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-destructuring-20261203"
       ],
-      "usedFor": "「先頭と残りに分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「先頭と残りに分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -33,7 +40,7 @@
     {
       "contentId": "l1-structural-typing/t4-excess-property/slides.md",
       "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-excess-property-checking"],
-      "usedFor": "「その場で書いたオブジェクトは厳しく確かめられる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「その場で書いたオブジェクトは厳しく確かめられる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

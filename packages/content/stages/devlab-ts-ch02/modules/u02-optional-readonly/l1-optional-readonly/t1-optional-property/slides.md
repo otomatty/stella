@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-tsconfig-strictnullchecks]
 id: 2-1-1
 title: 無くてもよいプロパティ
 takeaway: "プロパティ名の後ろに ? を書くと、そのプロパティは無くてもよくなります。"

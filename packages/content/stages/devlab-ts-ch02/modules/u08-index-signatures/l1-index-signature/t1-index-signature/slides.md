@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-object-excess-property-checking, SRC-typescript-compiler-diagnostics-6-0-2-20261203, SRC-typescript-handbook-index-signatures-20261203, SRC-typescript-deep-dive-index-signature-name-20261203]
 id: 8-1-1
 title: キーを決めずに値を持つ型
 takeaway: "インデックスシグネチャは、キーの名前を決めずに、キーと値の型だけを書きます。"

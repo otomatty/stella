@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-reverse]
 id: 5-2-3
 title: 逆順にする
 takeaway: "reverse も元の配列を変えるので、コピーしてから逆順にします。"

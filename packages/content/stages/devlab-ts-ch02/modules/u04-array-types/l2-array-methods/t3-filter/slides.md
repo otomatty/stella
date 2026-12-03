@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-filter]
 id: 4-2-3
 title: 条件に合う要素だけを残す
 takeaway: "filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。"
