@@ -84,7 +84,7 @@ tasks/<task>/
 
 ### task.json の項目
 
-必須と任意は `parseTaskDefinition` が見ます。scaffold が埋める仮の値 (pattern、skills、sources、ルーブリック、30〜60 分の `estimatedMinutes`) は、課題に合わせて直します。
+必須と任意は `parseTaskDefinition` が見ます。scaffold が埋める仮の値 (pattern、skills、sources、45 分の `estimatedMinutes`) は、課題に合わせて直します。
 
 | 項目 | 意味 |
 | --- | --- |
@@ -127,7 +127,7 @@ id の各部分は英小文字・数字で始め、続けて英小文字・数�
 
 ## runner
 
-選び方の表の正本は `templates/runners/README.md` です。oxlint の規則は `packages/content/lint/` で定義し、`bun run --filter=@stella/content lint-configs:generate` で書き出します。生成した `.oxlintrc.json` は手で直しません。C# は `dotnet-test` です。テンプレートの無い `static-preview` (HTML の確認) と `env-diagnose` (環境診断) は、見本から写します。
+選び方の表の正本は `templates/runners/README.md` です。oxlint の規則は `packages/content/lint/` で定義し、`bun run --filter=@stella/content lint-configs:generate` で書き出します。生成した `.oxlintrc.json` は手で直しません。すべての runner に問題 1 問のテンプレートがあります。
 
 | フォルダー | runner | 主な道具 |
 | --- | --- | --- |

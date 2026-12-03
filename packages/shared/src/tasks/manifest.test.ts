@@ -509,11 +509,11 @@ describe("parseTaskManifest (問題)", () => {
       ).ok,
     ).toBe(false);
     expect(parseTaskManifest(base({ problems: [{ id: "a", title: "  " }] })).ok).toBe(false);
-    for (const runner of ["env-diagnose", "e2e", "next-app", "ci-deploy"]) {
+    for (const runner of ["env-diagnose", "git-record", "ci-deploy"]) {
       const result = parseTaskManifest(base({ runner, problems: [{ id: "a", title: "題" }] }));
       expect(result.ok, runner).toBe(false);
       if (result.ok) return;
-      expect(result.errors.join("\n")).toMatch(/vitest/);
+      expect(result.errors.join("\n")).toContain("problems[0].check に true を指定してください");
     }
   });
 });

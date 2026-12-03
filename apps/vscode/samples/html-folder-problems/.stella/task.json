@@ -6,5 +6,12 @@
   "runner": "static-preview",
   "submit": { "files": ["src/q01-plan/**"] },
   "protected": ["tests/**"],
-  "problems": [{ "id": "q01-plan", "title": "メモの名前を変えて案内を作る", "folder": true }]
+  "problems": [
+    {
+      "id": "q01-plan",
+      "title": "メモの名前を変えて案内を作る",
+      "folder": true,
+      "statement": "問題フォルダーの memo.txt を plan.txt に変更してください。同じフォルダーに index.html を作り、h1 に「今日の予定」と書いてください。"
+    }
+  ]
 }

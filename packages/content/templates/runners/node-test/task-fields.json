@@ -3,7 +3,7 @@
   "environment": "node-test-02",
   "submit": {
     "files": [
-      "src/greet.js"
+      "src/q01-greet.js"
     ]
   },
   "protected": [
@@ -19,5 +19,11 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-greet",
+      "title": "あいさつの文を返す関数を直す"
+    }
+  ]
 }

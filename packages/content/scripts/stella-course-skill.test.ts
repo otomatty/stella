@@ -105,21 +105,31 @@ describe("scaffold.mjs", () => {
       pattern: "html-page",
       toolchain: 2,
       checks: { lint: true, format: true },
+      problems: [{ id: "q01-greet" }],
     });
-    expect(nodeTask.submit.files).toContain("src/greet.js");
+    expect(nodeTask.submit.files).toContain("src/q01-greet.js");
     expect(nodeTask.submit.explanation).toBe(false);
-    const greet = readFileSync(join(nodeDir, "starter", "src", "greet.js"), "utf8");
-    expect(readFileSync(join(nodeDir, "private", "solution", "src", "greet.js"), "utf8")).toBe(
-      greet,
+    const greet = readFileSync(join(nodeDir, "starter", "src", "q01-greet.js"), "utf8");
+    expect(readFileSync(join(nodeDir, "private", "solution", "src", "q01-greet.js"), "utf8")).toBe(
+      greet.replace(/\$\{name\}`/, () => `\${name}さん\``),
     );
-    expect(readFileSync(join(nodeDir, "tests", "greet.test.js"), "utf8")).toContain("greet");
-    expect(existsSync(join(nodeDir, "private", "variants"))).toBe(false);
+    expect(readFileSync(join(nodeDir, "tests", "q01-greet.test.js"), "utf8")).toContain("greet");
+    expect(greet).toMatch(/^\/\/ 問1 /);
+    for (const file of [
+      "README.md",
+      "hints.md",
+      "private/explanation.md",
+      "private/review.md",
+      "private/variants",
+    ]) {
+      expect(existsSync(join(nodeDir, file)), file).toBe(false);
+    }
 
-    writeFileSync(join(nodeDir, "starter", "src", "greet.js"), "export const kept = true;\n");
+    writeFileSync(join(nodeDir, "starter", "src", "q01-greet.js"), "export const kept = true;\n");
     const again = run(scaffold, taskArgs(stages, "node-test", "q01-greet"));
     expect(again.status).not.toBe(0);
     expect(again.stderr).toContain("上書きしません");
-    expect(readFileSync(join(nodeDir, "starter", "src", "greet.js"), "utf8")).toContain("kept");
+    expect(readFileSync(join(nodeDir, "starter", "src", "q01-greet.js"), "utf8")).toContain("kept");
 
     const typescript = run(scaffold, taskArgs(stages, "ts-test", "q02-sum", "debug"));
     expect(typescript.status, typescript.stderr).toBe(0);
@@ -133,18 +143,33 @@ describe("scaffold.mjs", () => {
     };
     expect(typescriptTask.runner).toBe("ts-test");
     expect(typescriptTask.checks).toEqual({ lint: true, format: true });
-    expect(typescriptTask.submit.debuggingRecord).toBe(true);
+    expect(typescriptTask.submit.debuggingRecord).toBe(false);
     expect(typescriptTask.pattern).toBe("html-page");
     expect(typescriptTask.protected).toContain("tsconfig.json");
-    expect(readFileSync(join(typescriptDir, "starter", "src", "greet.ts"), "utf8")).toContain(
+    expect(readFileSync(join(typescriptDir, "starter", "src", "q01-greet.ts"), "utf8")).toContain(
       "export function greet",
     );
     expect(
-      readFileSync(join(typescriptDir, "private", "solution", "src", "greet.ts"), "utf8"),
+      readFileSync(join(typescriptDir, "private", "solution", "src", "q01-greet.ts"), "utf8"),
     ).toContain("export function greet");
-    expect(readFileSync(join(typescriptDir, "tests", "greet.test.ts"), "utf8")).toContain(
+    expect(readFileSync(join(typescriptDir, "tests", "q01-greet.test.ts"), "utf8")).toContain(
       "expectTypeOf",
     );
+  });
+
+  it("確認だけの課題にも問題文と確認の定義を置く", () => {
+    const stages = tempDir();
+    const result = run(scaffold, taskArgs(stages, "env-diagnose", "q01-tools"));
+    expect(result.status, result.stderr).toBe(0);
+    const dir = join(stages, "demo", "modules", "m0", "tasks", "q01-tools");
+    expect(JSON.parse(readFileSync(join(dir, "task.json"), "utf8"))).toMatchObject({
+      problems: [{ id: "q01-tools", check: true, statement: expect.any(String) }],
+      submit: { files: [] },
+    });
+    expect(
+      JSON.parse(readFileSync(join(dir, "tests", "q01-tools.checks.json"), "utf8")),
+    ).toHaveProperty("node.min");
+    expect(existsSync(join(dir, "private"))).toBe(false);
   });
 
   it("同じ単元の既存の課題から pattern と skills を写す", () => {
@@ -165,8 +190,8 @@ describe("scaffold.mjs", () => {
       submit: { explanation: boolean };
     };
     expect(task.pattern).toBe("from-sibling");
-    expect(task.support).toEqual({ aiChat: false });
-    expect(task.submit.explanation).toBe(true);
+    expect(task.support).toBeUndefined();
+    expect(task.submit.explanation).toBe(false);
   });
 });
 

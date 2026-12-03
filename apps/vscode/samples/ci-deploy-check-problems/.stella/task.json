@@ -9,14 +9,33 @@
       "id": "q01-publish",
       "title": "公開した実行を確かめる",
       "check": true,
-      "statement": "課題フォルダーを公開リポジトリのルートにし、配布ファイルをコミットして GitHub に push します。Settings → Pages で公開元に GitHub Actions を選び、Actions から `Publish sample` を実行します。成功した実行と公開されたページの URL を入力してください。"
+      "statement": "課題フォルダーを公開リポジトリのルートにし、配布ファイルをコミットして GitHub に push してください。Settings → Pages で公開元に GitHub Actions を選び、main のワークフローがテストと公開に成功したあとの実行 URL と公開先の URL を入力してください。"
     }
   ],
   "submit": {
     "files": []
   },
   "protected": [
-    "tests/*.checks.json",
-    ".github/workflows/deploy.yml"
-  ]
+    "package.json",
+    "tests/**",
+    ".github/workflows/deploy.yml",
+    "site/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "environment": {
+    "id": "ci-deploy-01@1",
+    "node": {
+      "min": "22.13.0",
+      "majors": [
+        22,
+        24
+      ]
+    },
+    "git": {
+      "min": "2.40.0"
+    }
+  }
 }

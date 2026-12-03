@@ -3,7 +3,7 @@
   "environment": "dom-test-02",
   "submit": {
     "files": [
-      "src/counter.js"
+      "src/q01-counter.js"
     ]
   },
   "protected": [
@@ -15,11 +15,18 @@
     ".prettierrc.json",
     ".prettierignore",
     "index.html",
-    "tests/**"
+    "tests/**",
+    "src/shared/**"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-counter",
+      "title": "ボタンで数を増やす"
+    }
+  ]
 }

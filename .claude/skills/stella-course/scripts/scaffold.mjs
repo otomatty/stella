@@ -36,7 +36,7 @@ const HELP = `使い方:
   node scripts/scaffold.mjs help
 
 --content は packages/content、--stages は packages/content/stages。
-templates/runners/<runner>/ の starter と tests を課題へ写し、task.json の下書きを書く。
+templates/runners/<runner>/ から問題 1 問の雛形と確認を写す。
 既存の課題フォルダーがあるときは何も書かずに止まる。
 .oxlintrc.json は bun run --filter=@stella/content lint-configs:generate で書き出す。
 `;
@@ -177,6 +177,9 @@ function readFields(templateDir, runner) {
   if (typeof fields.checks !== "object" || fields.checks === null) {
     fail("task-fields.json の checks がありません");
   }
+  if (!Array.isArray(fields.problems) || fields.problems.length !== 1) {
+    fail("task-fields.json の problems に問題を 1 件書いてください");
+  }
   return fields;
 }
 
@@ -200,12 +203,9 @@ function main() {
 
   const templateDir = join(content, "templates", "runners", runner);
   const starterDir = join(templateDir, "starter");
+  const solutionDir = join(templateDir, "solution");
   const testsDir = join(templateDir, "tests");
-  if (!existsSync(starterDir) || !existsSync(testsDir)) {
-    fail(
-      `テンプレートがありません: ${templateDir} (static-preview と env-diagnose は見本の課題から写します)`,
-    );
-  }
+  if (!existsSync(testsDir)) fail(`テンプレートがありません: ${templateDir}`);
   const fields = readFields(templateDir, runner);
   assertNoSymlink(templateDir);
 
@@ -213,7 +213,6 @@ function main() {
   if (existsSync(taskDir)) fail(`課題フォルダーが既にあります。上書きしません: ${taskDir}`);
 
   const picked = provisional(content, stages, stage, unit, task);
-  const explanation = ["independent", "integration", "assessment-a", "assessment-b"].includes(kind);
   const definition = {
     id: `${stage}/${unit}/${task}`,
     title: title.trim(),
@@ -222,28 +221,17 @@ function main() {
     skills: picked.skills,
     runner: fields.runner,
     environment: fields.environment,
+    problems: fields.problems,
     submit: {
       files: fields.submit.files,
-      explanation,
-      debuggingRecord: kind === "debug",
+      explanation: false,
+      debuggingRecord: false,
     },
-    review: {
-      rubric: [
-        {
-          id: "meets-spec",
-          criterion: "課題文の入出力と制約を満たしている",
-          required: true,
-        },
-      ],
-      escalateWhen: [],
-    },
-    ...(kind.startsWith("assessment-") ? { support: { aiChat: false } } : {}),
     sources: picked.sources,
     estimatedMinutes: 45,
     protected: fields.protected,
     ...(fields.toolchain === undefined ? {} : { toolchain: fields.toolchain }),
     checks: fields.checks,
-    ...(fields.ci ? { ci: fields.ci } : {}),
   };
 
   mkdirSync(taskDir, { recursive: true });
@@ -251,20 +239,11 @@ function main() {
     recursive: true,
     filter: (path) => path !== join(starterDir, ".oxlintrc.json"),
   };
-  cpSync(starterDir, join(taskDir, "starter"), starterCopy);
+  if (existsSync(starterDir)) cpSync(starterDir, join(taskDir, "starter"), starterCopy);
   cpSync(testsDir, join(taskDir, "tests"), { recursive: true });
-  cpSync(starterDir, join(taskDir, "private", "solution"), starterCopy);
+  if (existsSync(solutionDir))
+    cpSync(solutionDir, join(taskDir, "private", "solution"), { recursive: true });
   writeFileSync(join(taskDir, "task.json"), `${JSON.stringify(definition, null, 2)}\n`);
-  const edited = fields.submit.files.map((file) => `\`${file}\``).join("、");
-  writeFileSync(
-    join(taskDir, "README.md"),
-    `# ${title.trim()}\n\n入力、出力、制約、例を書きます。受講者が編集するファイルは ${edited} です。\n\n` +
-      "<!-- 執筆者向け。AI が「満たさない」を付けたときの直し方は task.json の review.rubric の項目に guide として書けます。問題点に行番号やファイル名を入れず、NG / OK は課題と別の題材で、解答例を写さずに書きます。 -->\n",
-  );
-  writeFileSync(
-    join(taskDir, "private", "review.md"),
-    "# レビュー\n\nAI と講師が見る点を書きます。受講者には返しません。\n",
-  );
   console.info(taskDir);
 }
 

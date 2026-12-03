@@ -16,6 +16,12 @@
       "title": "Git を確認する",
       "check": true,
       "statement": "Git をインストールしたあと、ターミナルで `git --version` を実行します。"
+    },
+    {
+      "id": "q03-npm",
+      "title": "npm を確認する",
+      "check": true,
+      "statement": "ターミナルで npm --version を実行し、npm 10.0.0 以上が使える状態にしてください。"
     }
   ],
   "submit": {

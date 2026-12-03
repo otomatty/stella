@@ -6,7 +6,7 @@
   "runner": "http-mock",
   "submit": {
     "files": [
-      "src/todos.js"
+      "src/q01-todos/**"
     ]
   },
   "protected": [
@@ -35,5 +35,13 @@
     "npm": {
       "min": "10.0.0"
     }
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-todos",
+      "title": "通信の失敗をエラーにする",
+      "folder": true,
+      "statement": "通信に失敗した場合は状態コードを含むエラーを返してください。成功した場合は未完了の ToDo だけを返してください。"
+    }
+  ]
 }

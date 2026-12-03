@@ -8,7 +8,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   test: {
-    include: ["tests/**/*.test.{js,jsx}"],
+    include: ["tests/**/*.test.{js,jsx,ts}"],
     environment: "jsdom",
     setupFiles: ["./vitest.setup.js"],
   },

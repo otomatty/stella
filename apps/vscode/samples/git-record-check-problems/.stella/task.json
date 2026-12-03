@@ -16,6 +16,12 @@
       "title": "Git の名前とメールを設定する",
       "check": true,
       "statement": "学習フォルダーで `git config --local user.name \"Your Name\"` と `git config --local user.email \"you@example.com\"` を実行します。自分の名前とコミット用メールアドレスを使ってください。"
+    },
+    {
+      "id": "q03-record",
+      "title": "学習の変更をコミットする",
+      "check": true,
+      "statement": "notes.txt に今日の学習記録を追記し、.gitignore と一緒にコミットしてください。node_modules/ と .stella/last-run.json は Git の記録から除外してください。"
     }
   ],
   "submit": {

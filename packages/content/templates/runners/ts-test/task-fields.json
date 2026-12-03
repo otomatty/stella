@@ -20,5 +20,11 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-greet",
+      "title": "あいさつの文を返す関数に型を付けて直す"
+    }
+  ]
 }

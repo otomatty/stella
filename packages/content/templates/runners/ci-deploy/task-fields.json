@@ -2,20 +2,24 @@
   "runner": "ci-deploy",
   "environment": "ci-deploy-01",
   "submit": {
-    "files": [
-      ".github/workflows/deploy.yml",
-      "site/**"
-    ]
+    "files": []
   },
   "protected": [
     "package.json",
-    "tests/**"
+    "tests/**",
+    ".github/workflows/deploy.yml",
+    "site/**"
   ],
   "checks": {
     "lint": false,
     "format": false
   },
-  "ci": {
-    "workflow": ".github/workflows/deploy.yml"
-  }
+  "problems": [
+    {
+      "id": "q01-publish",
+      "title": "公開した実行を確かめる",
+      "check": true,
+      "statement": "課題フォルダーを公開リポジトリのルートにし、配布ファイルをコミットして GitHub に push してください。Settings → Pages で公開元に GitHub Actions を選び、main のワークフローがテストと公開に成功したあとの実行 URL と公開先の URL を入力してください。"
+    }
+  ]
 }

@@ -259,6 +259,67 @@ if (process.argv.includes("--ignore-scripts")) process.exitCode = 1;`,
   });
 });
 
+describe("runTask (ブラウザー操作の問題)", () => {
+  it.each(["e2e", "next-app"] as const)("%s は選んだ問題のテストに絞る", async (runner) => {
+    const testFile = "tests/q01-demo.spec.js";
+    const root = await makeTask({
+      "package.json": "{}",
+      "package-lock.json": "{}",
+      "npm-cli.cjs": FAKE_NPM,
+      "src/q01-demo/index.js": "",
+      [testFile]: "",
+      ...fakePackage(
+        "@playwright/test",
+        "playwright",
+        `const fs = require("node:fs");
+const args = process.argv.slice(2);
+if (args[0] === "test") {
+  fs.writeFileSync("playwright-args.json", JSON.stringify(args));
+  fs.writeFileSync(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE, JSON.stringify({
+    suites: [{ specs: [{ title: "ToDo", file: ${JSON.stringify(testFile)}, tests: [{ status: "expected" }] }] }]
+  }));
+}`,
+      ),
+      ...fakePackage("next", "next", 'if (process.argv[2] !== "build") process.exit(1);'),
+    });
+    try {
+      const options = {
+        root,
+        manifest: manifest({
+          runner,
+          checks: { lint: false, format: false },
+          submit: { files: ["src/q01-demo/**"] },
+          problems: [{ id: "q01-demo", title: "ToDo", folder: true }],
+        }),
+        manifestSha256: "",
+        toolchain: {
+          node: NODE,
+          npm: { file: NODE, prefixArgs: [path.join(root, "npm-cli.cjs")] },
+        },
+      };
+      const result = await runTask({ ...options, problem: "q01-demo" });
+      expect(result.outcome).toBe("passed");
+      expect(result.files.map(({ path }) => path)).toEqual(["src/q01-demo/index.js"]);
+      expect(result.steps.find(({ id }) => id === "build")?.status).toBe(
+        runner === "next-app" ? "passed" : undefined,
+      );
+      const readArgs = async () =>
+        JSON.parse(await readFile(path.join(root, "playwright-args.json"), "utf8")) as string[];
+      const args = await readArgs();
+      expect(args).toEqual(["test", "--reporter=json", expect.any(String)]);
+      const filter = new RegExp(args[2] ?? "");
+      expect(filter.test(`/task/${testFile}`)).toBe(true);
+      expect(filter.test(String.raw`C:\task\tests\q01-demo.spec.js`)).toBe(true);
+      expect(filter.test("/task/tests/other-q01-demo.spec.js")).toBe(false);
+      expect(filter.test("/task/tests/q01-demoXspecXjs")).toBe(false);
+      await runTask(options);
+      expect(await readArgs()).toEqual(["test", "--reporter=json"]);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("runTask (Vitest の手順)", () => {
   it("依存の準備 → lint → 整形 → テスト → 提出ファイルの確認を通す", async () => {
     const { root, npmCli } = await vitestTask(

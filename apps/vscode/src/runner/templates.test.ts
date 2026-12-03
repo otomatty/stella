@@ -11,7 +11,16 @@ import {
   type Version,
   validateEnvironmentRequirement,
 } from "@stella/shared/tasks/environment";
-import { isSafeRelativePattern, parseTaskManifest } from "@stella/shared/tasks/manifest";
+import {
+  isSafeRelativePattern,
+  parseTaskManifest,
+  readProblemChecks,
+} from "@stella/shared/tasks/manifest";
+import {
+  isCheckProblemRunner,
+  problemCheckPath,
+  problemFiles,
+} from "@stella/shared/tasks/problems";
 import { canSubmit } from "@stella/shared/tasks/run-result";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import { describe, expect, it } from "vitest";
@@ -28,6 +37,7 @@ import {
   templateFile,
   templateFiles,
   templateManifest,
+  templateSolution,
 } from "../testing/templates.js";
 import { matchPatterns } from "./files.js";
 import { runTask } from "./run-task.js";
@@ -69,6 +79,40 @@ describe("runner ごとの課題テンプレート", () => {
     const entries = await readdir(TEMPLATES_DIR, { withFileTypes: true });
     const dirs = entries.filter((e) => e.isDirectory()).map((e) => e.name);
     expect(dirs.sort()).toEqual([...TEMPLATE_DIRS].sort());
+  });
+
+  it.each(TEMPLATE_DIRS)("%s の問題 1 問に雛形と確認がそろう", async (runner) => {
+    const fields = await readTaskFields(runner);
+    const parsed = parseTaskManifest(await templateManifest(runner));
+    if (!parsed.ok) throw new Error(parsed.errors.join("\n"));
+    expect(parsed.manifest.problems).toHaveLength(1);
+    const [problem] = fields.problems;
+    const distributed = await templateFiles(runner);
+    const protectedFiles = matchPatterns(distributed, fields.protected).files;
+    const check = problemCheckPath(problem);
+    if (check && isCheckProblemRunner(runner)) {
+      expect(problem.statement).toBeTruthy();
+      expect(protectedFiles).toContain(check);
+      const definition = readProblemChecks(
+        runner,
+        await readFile(templateFile(runner, check), "utf8"),
+        check,
+      );
+      if (definition.runner === "ci-deploy") expect(protectedFiles).toContain(definition.workflow);
+      return;
+    }
+    const paths = problemFiles(runner, problem.id, problem.folder);
+    if (!paths) throw new Error("問題のファイル名が不正です");
+    expect(protectedFiles).toContain(paths.test);
+    const submit = matchPatterns(distributed, fields.submit.files).files;
+    if (problem.folder) {
+      expect(problem.statement).toBeTruthy();
+      expect(submit.every((file) => file.startsWith(`${paths.source}/`))).toBe(true);
+    } else {
+      expect(submit).toContain(paths.source);
+      const starter = await readFile(templateFile(runner, paths.source), "utf8");
+      expect(starter).toMatch(/^(?:\/\/|<!--) 問1 /);
+    }
   });
 
   describe.each(TEMPLATE_RUNNERS)("%s", (runner) => {
@@ -272,7 +316,7 @@ describe("CI と公開のテンプレート (ci-deploy)", () => {
   const runner = CI_TEMPLATE_RUNNER;
   const execFileAsync = promisify(execFile);
 
-  it("task-fields.json が課題の定義として正しく、ワークフローと公開するファイルを提出にする", async () => {
+  it("task-fields.json が課題の定義として正しく、ワークフローと公開するファイルを保護する", async () => {
     const fields = await readTaskFields(runner);
     expect(fields.runner).toBe(runner);
     const parsed = parseTaskManifest(await templateManifest(runner));
@@ -282,10 +326,16 @@ describe("CI と公開のテンプレート (ci-deploy)", () => {
     expect(matchPatterns(files, fields.protected).unmatched).toEqual([]);
     const submit = matchPatterns(files, fields.submit.files).files;
     const prot = matchPatterns(files, fields.protected).files;
-    // ワークフローはレビューで読むので提出、テストと package.json は改変に気づけるよう配布で守る。
-    expect(fields.ci?.workflow).toBe(".github/workflows/deploy.yml");
-    expect(submit).toContain(fields.ci?.workflow);
-    expect(prot).toEqual(expect.arrayContaining(["package.json", "tests/summary.test.js"]));
+    expect(submit).toEqual([]);
+    expect(prot).toEqual(
+      expect.arrayContaining([
+        "package.json",
+        "tests/summary.test.js",
+        "tests/q01-publish.checks.json",
+        ".github/workflows/deploy.yml",
+        "site/index.html",
+      ]),
+    );
     expect(submit.filter((file) => prot.includes(file))).toEqual([]);
     expect(fields.checks).toEqual({ lint: false, format: false });
   });
@@ -391,16 +441,16 @@ describe("TypeScript テンプレートの型検査と配布設定", () => {
         "tsconfig.json",
         "vitest.config.js",
         "package-lock.json",
-        "tests/greet.test.ts",
+        "tests/q01-greet.test.ts",
       ]),
     );
-    expect(submit.files).toEqual(["src/greet.ts"]);
+    expect(submit.files).toEqual(["src/q01-greet.ts"]);
     expect(submit.files.filter((file) => prot.files.includes(file))).toEqual([]);
   });
 
   it("印字できる ASCII のソースと設定だけを配り、生成物を含まない", async () => {
     const files = await templateFiles(runner);
-    expect(files).toContain("src/greet.ts");
+    expect(files).toContain("src/q01-greet.ts");
     for (const file of files) {
       expect(isSafeRelativePattern(file), file).toBe(true);
       expect(file, file).toMatch(/^[\x20-\x7e]+$/);
@@ -474,9 +524,13 @@ describe("TypeScript テンプレートの型検査と配布設定", () => {
   it("テンプレートの型検査とテストが通り、2 回目は依存の準備を省略する", async () => {
     await withTemplate(async (root) => {
       const run = await fixture(root);
-      const first = await run();
+      const initial = await run("q01-greet");
+      expect(initial.outcome).toBe("failed");
+      expect(initial.steps[0]).toMatchObject({ id: "deps", status: "passed" });
+      await cp(templateSolution(runner), root, { recursive: true });
+      const first = await run("q01-greet");
       expect(first.steps.map(({ id, status }) => [id, status])).toEqual([
-        ["deps", "passed"],
+        ["deps", "skipped"],
         ["typecheck", "passed"],
         ["test", "passed"],
         ["files", "passed"],
@@ -485,7 +539,7 @@ describe("TypeScript テンプレートの型検査と配布設定", () => {
         first.steps.find(({ id }) => id === "test")?.tests?.map(({ status }) => status),
       ).toEqual(["passed", "passed"]);
       expect(canSubmit(first)).toBe(true);
-      const second = await run();
+      const second = await run("q01-greet");
       expect(second.steps[0]).toMatchObject({
         id: "deps",
         status: "skipped",
@@ -497,6 +551,7 @@ describe("TypeScript テンプレートの型検査と配布設定", () => {
 
   it("壊れた別の問題があっても、選んだ問題の型検査とテストは通る", async () => {
     await withTemplate(async (root) => {
+      await cp(templateSolution(runner), root, { recursive: true });
       await writeFile(path.join(root, "src", "a.ts"), 'export const broken: number = "wrong";');
       await writeFile(
         path.join(root, "src", "b.ts"),
@@ -531,7 +586,7 @@ describe("TypeScript テンプレートの型検査と配布設定", () => {
       ]);
       expect(selected.files.map(({ path }) => path)).toEqual(["src/b.ts"]);
       expect(selected.protected.map(({ path }) => path)).toEqual(
-        expect.arrayContaining(["tests/b.test.ts", "tests/greet.test.ts"]),
+        expect.arrayContaining(["tests/b.test.ts", "tests/q01-greet.test.ts"]),
       );
     });
   }, 20_000);

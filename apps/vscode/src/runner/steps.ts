@@ -754,9 +754,15 @@ export const playwrightStep: StepDefinition = {
     const bin = await packageBin(ctx, "@playwright/test", "playwright", "Playwright");
     if (isOutcome(bin)) return bin;
     const output = await tmpFile(ctx.root, "playwright.json");
+    const args = [bin.file, "test", "--reporter=json"];
+    if (ctx.problem) {
+      // Playwright は位置引数を絶対パスに対する正規表現として使う。
+      const testPath = ctx.problem.test.replaceAll(".", "\\.").replaceAll("/", "[/\\\\]");
+      args.push(`(?:^|[/\\\\])${testPath}$`);
+    }
     const out = await ctx.exec({
       file: ctx.node as string,
-      args: [bin.file, "test", "--reporter=json"],
+      args,
       cwd: ctx.root,
       timeoutMs: TIMEOUTS.e2e,
       env: { ...ctx.env, PLAYWRIGHT_JSON_OUTPUT_FILE: output },

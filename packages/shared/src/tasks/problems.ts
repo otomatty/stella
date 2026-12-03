@@ -47,6 +47,8 @@ const PROBLEM_RUNNER_EXTENSIONS: Partial<Record<RunnerId, ProblemFileExtensions>
 const PROBLEM_PLAN_EXTENSIONS: Partial<Record<RunnerPlanKind, ProblemFileExtensions>> = {
   vitest: ["ts", "test.ts"],
   typescript: ["ts", "test.ts"],
+  playwright: ["js", "spec.js"],
+  next: ["jsx", "spec.js"],
 };
 
 function problemFileExtensions(runner: RunnerId): ProblemFileExtensions | undefined {
@@ -102,7 +104,7 @@ export function readProblems(
   const errors: string[] = [];
   const checkRunner = isCheckProblemRunner(runner);
   if (runner === null || (!checkRunner && !problemFileExtensions(runner))) {
-    errors.push("problems は static-preview または手順が vitest・typescript の課題だけに書けます");
+    errors.push("この runner では problems を指定できません");
   }
   if (!Array.isArray(raw) || raw.length === 0) {
     errors.push("problems は 1 件以上の配列で書いてください");
@@ -126,7 +128,7 @@ export function readProblems(
     if (check !== checkRunner) {
       errors.push(
         checkRunner
-          ? `${at}.check に true を指定してください (ファイルやフォルダーの問題は static-preview または手順が vitest・typescript の課題で使えます)`
+          ? `${at}.check に true を指定してください (ファイルやフォルダーの問題は static-preview または手順が vitest・typescript・playwright・next の課題で使えます)`
           : `${at}.check は git-record・env-diagnose・ci-deploy で使えます`,
       );
     }

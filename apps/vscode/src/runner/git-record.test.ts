@@ -139,19 +139,22 @@ describe("git-record", () => {
   });
   it("見本を学習フォルダーに置いてコミットすると提出できる", async () => {
     const task = await setup();
-    await cp(new URL("../../samples/git-record/", import.meta.url), task.root, { recursive: true });
+    await cp(new URL("../../samples/git-record-check-problems/", import.meta.url), task.root, {
+      recursive: true,
+    });
     await task.init();
     await task.git("config", "--local", "user.name", "学習者");
     await task.git("config", "--local", "user.email", "student@example.com");
     await task.record();
     const loaded = await loadTask(task.root);
     if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
-    const result = await task.run(loaded.manifest);
-    expect(result.steps.map((s) => [s.id, s.status])).toEqual([
-      ["static", "passed"],
-      ["git", "passed"],
-      ["files", "passed"],
-    ]);
-    expect(canSubmit(result)).toBe(true);
+    for (const problem of ["q01-init", "q02-identity", "q03-record"]) {
+      const result = await runTask({ ...loaded, env: task.env, problem });
+      expect(result.steps.map((s) => [s.id, s.status])).toEqual([
+        ["git", "passed"],
+        ["files", "passed"],
+      ]);
+      expect(canSubmit(result, true)).toBe(true);
+    }
   });
 });

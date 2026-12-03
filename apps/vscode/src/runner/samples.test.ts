@@ -1,10 +1,21 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { problemCheckPath, problemFiles } from "@stella/shared/tasks/problems";
 import { canSubmit } from "@stella/shared/tasks/run-result";
 import { describe, expect, it } from "vitest";
 import {
@@ -13,9 +24,11 @@ import {
   readEnvironmentFile,
   readTaskFields,
   SAMPLES_DIR,
+  TEMPLATE_DIRS,
   TEMPLATE_RUNNERS,
   templateFile,
   templateFiles,
+  templateSolution,
 } from "../testing/templates.js";
 import { listFiles, matchPatterns } from "./files.js";
 import { loadTask, runTask } from "./run-task.js";
@@ -25,6 +38,8 @@ function sample(name: string): string {
   return path.join(SAMPLES_DIR, name);
 }
 
+const FIRST_PAGE_PROBLEM = "q01-heading";
+const FIRST_PAGE_SOURCE = "src/q01-heading.html";
 const FIRST_PAGE_FAILURE =
   "<h1> の文字が「今日の学習予定」になっていません (いまは「Web学習を始めました」)";
 
@@ -132,19 +147,22 @@ describe("samples", () => {
     }
   }, 20_000);
 
-  it("first-page は定義が正しく、見出しを直す前は要修正になる", async () => {
-    const loaded = await loadTask(sample("first-page"));
-    expect(loaded.ok).toBe(true);
-    if (!loaded.ok) return;
-    const result = await runTask({
-      root: loaded.root,
-      manifest: loaded.manifest,
-      manifestSha256: loaded.manifestSha256,
-      env: { PATH: "" },
-    });
-    expect(result.outcome).toBe("failed");
-    const failed = result.steps[0]?.tests?.filter((t) => t.status === "failed");
-    expect(failed?.map((t) => t.message)).toEqual([FIRST_PAGE_FAILURE]);
+  it("first-page は見出しを直す前は要修正になり、直すと通る", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "stella-first-page-"));
+    try {
+      await cp(sample("first-page"), root, { recursive: true });
+      const loaded = await loadTask(root);
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      const run = () => runTask({ ...loaded, env: { PATH: "" }, problem: FIRST_PAGE_PROBLEM });
+      const result = await run();
+      expect(result.outcome).toBe("failed");
+      const failed = result.steps[0]?.tests?.filter((t) => t.status === "failed");
+      expect(failed?.map((t) => t.message)).toEqual([FIRST_PAGE_FAILURE]);
+      await cp(templateSolution("static-preview"), root, { recursive: true });
+      expect((await run()).outcome).toBe("passed");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 
   it("first-page は日本語・空白を含む長いパス (260 文字超) に置いても同じ結果になる", async () => {
@@ -161,13 +179,14 @@ describe("samples", () => {
       manifest: loaded.manifest,
       manifestSha256: loaded.manifestSha256,
       env: { PATH: "" },
+      problem: FIRST_PAGE_PROBLEM,
     });
     expect(result.outcome).toBe("failed");
     expect(result.steps[0]?.tests?.find((t) => t.status === "failed")?.message).toBe(
       FIRST_PAGE_FAILURE,
     );
     // 結果に残るパスは課題フォルダーからの相対パスだけ (受講者の名前やフォルダー名を含めない)。
-    expect(result.files.map((f) => f.path)).toEqual(["index.html"]);
+    expect(result.files.map((f) => f.path)).toEqual([FIRST_PAGE_SOURCE]);
     expect(JSON.stringify(result)).not.toContain("山田");
   });
 
@@ -252,15 +271,38 @@ describe("samples", () => {
   }, 20_000);
 
   it("env-check は定義が正しい", async () => {
-    const loaded = await loadTask(sample("env-check"));
+    const loaded = await loadTask(sample("env-diagnose-check-problems"));
     expect(loaded.ok).toBe(true);
   });
 
   it("テンプレートを用意した runner には、すべて見本がある", async () => {
-    const loaded = await Promise.all(TEMPLATE_RUNNERS.map((runner) => loadTask(sample(runner))));
-    expect(loaded.map((l) => (l.ok ? l.manifest.runner : l.errors.join("\n")))).toEqual([
-      ...TEMPLATE_RUNNERS,
-    ]);
+    const entries = await readdir(SAMPLES_DIR, { withFileTypes: true });
+    const runners = new Set();
+    for (const entry of entries.filter((entry) => entry.isDirectory())) {
+      const loaded = await loadTask(sample(entry.name));
+      if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+      expect(loaded.manifest.problems?.length, entry.name).toBeGreaterThan(0);
+      for (const problem of loaded.manifest.problems ?? []) {
+        const { runner } = loaded.manifest;
+        const check = problemCheckPath(problem);
+        if (check) {
+          expect(problem.statement, entry.name).toBeTruthy();
+          expect(await readFile(path.join(loaded.root, check), "utf8")).not.toBe("");
+          continue;
+        }
+        const paths = problemFiles(runner, problem.id, problem.folder);
+        if (!paths) throw new Error(`問題のファイル名が不正です: ${entry.name}/${problem.id}`);
+        expect(await readFile(path.join(loaded.root, paths.test), "utf8")).not.toBe("");
+        if (paths.folder) {
+          expect(problem.statement, entry.name).toBeTruthy();
+        } else {
+          const source = await readFile(path.join(loaded.root, paths.source), "utf8");
+          expect(source).toMatch(/^(?:<!doctype html>\s*)?(?:\/\/|<!--)\s*問\d+/i);
+        }
+      }
+      runners.add(loaded.manifest.runner);
+    }
+    expect(runners).toEqual(new Set(TEMPLATE_DIRS));
   });
 
   // 依存パッケージを入れて実際に動かす確認は、ネットワークが要るので手で行う (samples/README.md)。
@@ -273,6 +315,7 @@ describe("samples", () => {
         runner,
         submit: fields.submit,
         protected: fields.protected,
+        problems: fields.problems,
         // 見本では lint・整形の手順も通す。
         checks: { lint: true, format: true },
       });
@@ -283,38 +326,40 @@ describe("samples", () => {
       });
     });
 
-    it("提出ファイルのほかはテンプレートと同じで、提出ファイルは直す前の状態になっている", async () => {
+    it("雛形と配布テストが一致し、解答は提出対象だけを書き換える", async () => {
       const files = await listFiles(sample(runner));
       expect(files).toEqual(await templateFiles(runner));
       const fields = await readTaskFields(runner);
       const submit = matchPatterns(files, fields.submit.files).files;
-      const changed: string[] = [];
       for (const file of files) {
-        const actual = await readFile(path.join(sample(runner), ...file.split("/")));
-        const template = await readFile(templateFile(runner, file));
-        if (actual.equals(template)) continue;
-        expect(submit, `${file} はテンプレートと同じにしてください`).toContain(file);
-        changed.push(file);
+        const actual = await readFile(path.join(sample(runner), file));
+        expect(actual.equals(await readFile(templateFile(runner, file))), file).toBe(true);
       }
-      // テンプレートの提出ファイルが「直した後」の形。見本は直す前から始める。
-      expect(changed.length).toBeGreaterThan(0);
+      const solution = await listFiles(templateSolution(runner));
+      expect(solution.length).toBeGreaterThan(0);
+      for (const file of solution) {
+        expect(submit).toContain(file);
+        const solved = await readFile(path.join(templateSolution(runner), file));
+        expect(solved.equals(await readFile(templateFile(runner, file))), file).toBe(false);
+      }
     });
   });
 
   describe("ci-deploy (テンプレートから作った見本)", () => {
     const runner = CI_TEMPLATE_RUNNER;
+    const name = "ci-deploy-check-problems";
     const execFileAsync = promisify(execFile);
 
     it("定義が正しく、テンプレートの項目と環境台帳に合う", async () => {
-      const loaded = await loadTask(sample(runner));
+      const loaded = await loadTask(sample(name));
       if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
       const fields = await readTaskFields(runner);
       expect(loaded.manifest).toMatchObject({
         runner,
         submit: fields.submit,
         protected: fields.protected,
+        problems: fields.problems,
         checks: fields.checks,
-        ci: fields.ci,
       });
       const env = await readEnvironmentFile(fields.environment);
       expect(loaded.manifest.environment).toEqual({
@@ -323,31 +368,20 @@ describe("samples", () => {
       });
     });
 
-    it("提出ファイルのほかはテンプレートと同じで、ワークフローはテストを待たずに公開する (直す前)", async () => {
-      const files = await listFiles(sample(runner));
+    it("公開の見本とテンプレートで、テストと配布ファイルが一致する", async () => {
+      const files = await listFiles(sample(name));
       expect(files).toEqual(await templateFiles(runner));
-      const fields = await readTaskFields(runner);
-      const submit = matchPatterns(files, fields.submit.files).files;
-      const changed: string[] = [];
       for (const file of files) {
-        const actual = await readFile(path.join(sample(runner), ...file.split("/")));
-        if (actual.equals(await readFile(templateFile(runner, file)))) continue;
-        expect(submit, `${file} はテンプレートと同じにしてください`).toContain(file);
-        changed.push(file);
+        const actual = await readFile(path.join(sample(name), file));
+        expect(actual.equals(await readFile(templateFile(runner, file))), file).toBe(true);
       }
-      expect(changed).toEqual([".github/workflows/deploy.yml"]);
       const workflow = await readFile(templateFile(runner, ".github/workflows/deploy.yml"), "utf8");
-      const before = await readFile(
-        path.join(sample(runner), ".github", "workflows", "deploy.yml"),
-        "utf8",
-      );
       expect(workflow).toMatch(/^ {4}needs: test$/m);
-      expect(before).not.toMatch(/needs: test/);
     });
 
     it("見本をリポジトリにしてコミットすると、手元の確認が通って提出できる結果になる", async () => {
       const root = path.join(await mkdtemp(path.join(tmpdir(), "stella-sample-")), "公開 の課題");
-      await cp(sample(runner), root, { recursive: true });
+      await cp(sample(name), root, { recursive: true });
       const env = {
         ...process.env,
         GIT_CONFIG_NOSYSTEM: "1",
@@ -372,6 +406,7 @@ describe("samples", () => {
         manifest: loaded.manifest,
         manifestSha256: loaded.manifestSha256,
         ci,
+        problem: "q01-publish",
         env,
       });
       expect(result.steps.map((step) => [step.id, step.status])).toEqual([
@@ -382,7 +417,7 @@ describe("samples", () => {
         ...ci,
         commit: (await git("rev-parse", "HEAD")).stdout.trim(),
       });
-      expect(canSubmit(result)).toBe(true);
+      expect(canSubmit(result, true)).toBe(true);
       expect(JSON.stringify(result)).not.toContain(root);
     });
   });
@@ -390,7 +425,7 @@ describe("samples", () => {
 
 describe("TypeScript の見本の型検査とテスト", () => {
   const runner = "ts-test";
-  const sourceFile = "src/greet.ts";
+  const sourceFile = "src/q01-greet.ts";
 
   it("見本は環境台帳の Node.js・npm の要件と型付き lint の指定を持つ", async () => {
     const loaded = await loadTask(sample(runner));
@@ -407,20 +442,18 @@ describe("TypeScript の見本の型検査とテスト", () => {
     expect(loaded.manifest.submit).toEqual(fields.submit);
   });
 
-  it("テンプレートと異なるのは修正対象の TypeScript ファイルだけ", async () => {
+  it("TypeScript の解答が変更するファイルは修正対象だけ", async () => {
     const files = await listFiles(sample(runner));
     expect(files).toEqual(await templateFiles(runner));
-    const changed = [];
-    for (const file of files) {
-      const actual = await readFile(path.join(sample(runner), file));
-      if (!actual.equals(await readFile(templateFile(runner, file)))) changed.push(file);
-    }
-    expect(changed).toEqual([sourceFile]);
+    expect(await listFiles(templateSolution(runner))).toEqual([sourceFile]);
+    const solved = await readFile(path.join(templateSolution(runner), sourceFile));
+    expect(solved.equals(await readFile(path.join(sample(runner), sourceFile)))).toBe(false);
   });
 
   async function withSample(
     check: (root: string, runAt: () => ReturnType<typeof runTask>) => Promise<void>,
     subdir = "task",
+    problem: string | null = "q01-greet",
   ) {
     const base = await mkdtemp(path.join(tmpdir(), "stella-ts-sample-"));
     const root = path.join(base, subdir);
@@ -430,7 +463,9 @@ describe("TypeScript の見本の型検査とテスト", () => {
       if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
       const toolchain = await linkTypeScriptTools(root);
       const manifest = { ...loaded.manifest, checks: { lint: false, format: false } };
-      await check(root, () => runTask({ ...loaded, manifest, toolchain }));
+      await check(root, () =>
+        runTask({ ...loaded, manifest, toolchain, problem: problem ?? undefined }),
+      );
     } finally {
       await rm(base, { recursive: true, force: true });
     }
@@ -451,7 +486,7 @@ describe("TypeScript の見本の型検査とテスト", () => {
         }),
       );
 
-      await cp(templateFile(runner, sourceFile), path.join(root, sourceFile));
+      await cp(templateSolution(runner), root, { recursive: true });
       const fixed = await run();
       expect(fixed.outcome).toBe("passed");
       expect(canSubmit(fixed)).toBe(true);
@@ -471,7 +506,7 @@ describe("TypeScript の見本の型検査とテスト", () => {
       });
       expect(failed.steps.find(({ id }) => id === "test")).toMatchObject({
         status: "failed",
-        tests: [expect.objectContaining({ file: "tests/greet.test.ts", status: "failed" })],
+        tests: [expect.objectContaining({ file: "tests/q01-greet.test.ts", status: "failed" })],
       });
     });
   }, 20_000);
@@ -500,7 +535,7 @@ describe("TypeScript の見本の型検査とテスト", () => {
   it("日本語と空白を含むパスでも、テンプレートの答えで通る", async () => {
     await withSample(
       async (root, run) => {
-        await cp(templateFile(runner, sourceFile), path.join(root, sourceFile));
+        await cp(templateSolution(runner), root, { recursive: true });
         const result = await run();
         expect(result.outcome).toBe("passed");
         expect(canSubmit(result)).toBe(true);
@@ -510,21 +545,25 @@ describe("TypeScript の見本の型検査とテスト", () => {
   }, 20_000);
 
   it("src の外の Helper.ts は型検査と提出から外れ、src に置くと両方に入る", async () => {
-    await withSample(async (root, run) => {
-      await cp(templateFile(runner, sourceFile), path.join(root, sourceFile));
-      await writeFile(path.join(root, "helper.ts"), "export const value: string = 1;\n");
-      const outside = await run();
-      expect(outside.steps.find(({ id }) => id === "typecheck")?.status).toBe("passed");
-      expect(outside.files.map(({ path }) => path)).toEqual([sourceFile]);
+    await withSample(
+      async (root, run) => {
+        await cp(templateSolution(runner), root, { recursive: true });
+        await writeFile(path.join(root, "helper.ts"), "export const value: string = 1;\n");
+        const outside = await run();
+        expect(outside.steps.find(({ id }) => id === "typecheck")?.status).toBe("passed");
+        expect(outside.files.map(({ path }) => path)).toEqual([sourceFile]);
 
-      await rename(path.join(root, "helper.ts"), path.join(root, "src/helper.ts"));
-      const inside = await run();
-      expect(inside.steps.find(({ id }) => id === "typecheck")).toMatchObject({
-        status: "failed",
-        lint: [expect.objectContaining({ file: "src/helper.ts", ruleId: "TS2322" })],
-      });
-      expect(inside.files.map(({ path }) => path)).toEqual([sourceFile, "src/helper.ts"]);
-    });
+        await rename(path.join(root, "helper.ts"), path.join(root, "src/helper.ts"));
+        const inside = await run();
+        expect(inside.steps.find(({ id }) => id === "typecheck")).toMatchObject({
+          status: "failed",
+          lint: [expect.objectContaining({ file: "src/helper.ts", ruleId: "TS2322" })],
+        });
+        expect(inside.files.map(({ path }) => path)).toEqual(["src/helper.ts", sourceFile]);
+      },
+      "task",
+      null,
+    );
   }, 20_000);
 });
 describe("確認だけの問題の見本", () => {
@@ -573,6 +612,18 @@ describe("確認だけの問題の見本", () => {
       await git("config", "--local", "user.name", "STELLA Learner");
       await git("config", "--local", "user.email", "learner@example.invalid");
       expect((await run("q02-identity")).outcome).toBe("passed");
+      expect((await run("q03-record")).outcome).toBe("failed");
+      await writeFile(path.join(root, "notes.txt"), "今日の学習\nGit で変更を記録しました。\n");
+      await git("add", "-A");
+      await git("-c", "commit.gpgSign=false", "commit", "--quiet", "-m", "学習を記録");
+      const recorded = await run("q03-record");
+      expect(recorded.outcome).toBe("passed");
+      expect(recorded.steps[0]?.tests?.map(({ status }) => status)).toEqual([
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+      ]);
     } finally {
       await rm(learning, { recursive: true, force: true });
     }
@@ -608,6 +659,14 @@ describe("確認だけの問題の見本", () => {
       expect(result.files).toEqual([]);
       expect(result.ci).toEqual({ ...ci, commit: (await git("rev-parse", "HEAD")).stdout.trim() });
       expect(canSubmit(result, true)).toBe(true);
+      const workflow = path.join(root, ".github/workflows/deploy.yml");
+      await writeFile(
+        workflow,
+        (await readFile(workflow, "utf8")).replace("    needs: test\n", ""),
+      );
+      const changed = await run();
+      expect(changed.outcome).toBe("failed");
+      expect(changed.steps[0]?.files).toContain(".github/workflows/deploy.yml");
     } finally {
       await rm(root, { recursive: true, force: true });
     }

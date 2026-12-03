@@ -58,7 +58,7 @@ modules/<unit>/
 
 種別、既存教材の分割、`task.json` の項目、フォルダー名は `references/task-design.md`。C# は `references/csharp.md`。
 
-runner を選び、テンプレートから始めます。次の scaffold は `problems` の無い課題の雛形を作ります。`static-preview` と `env-diagnose` にテンプレートは無いので、見本の課題から写します。それ以外は次です。`$SKILL` はこの SKILL.md があるフォルダーです。
+runner を選び、scaffold で問題 1 問の雛形を作ります。`$SKILL` はこの SKILL.md があるフォルダーです。
 
 ```bash
 SKILL=.claude/skills/stella-course   # ユーザー全体に入れたものなら ~/.claude/skills/stella-course
@@ -69,16 +69,12 @@ node "$SKILL/scripts/scaffold.mjs" task \
   --runner <runner> --kind <kind> --title "<題>"
 ```
 
-scaffold は `templates/runners/<runner>/` の `starter/` と `tests/` を課題へ写し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。課題の内容に合わせて直します。`README.md`、`private/solution/` (テンプレートの、テストが通る実装)、`private/review.md` も置きます。既存の課題フォルダーがあるときは何も書きません。oxlint の規則は `packages/content/lint/` で定義します。scaffold のあとに `bun run --filter=@stella/content lint-configs:generate` で `.oxlintrc.json` を書き出し、生成物は手で直さないでください。
+scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆時の検証に使う `solution/` があれば `private/solution/` を用意し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。既存の課題フォルダーがあるときは上書きを止めます。oxlint の設定は `bun run --filter=@stella/content lint-configs:generate` で書き出します。
 
-問題つきの課題を作るときは README.md を置かず、各問題ファイルの先頭に `// 問N` で始まるコメントを書きます。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) を記し、共通のルール・進め方・教材の URL は書きません。手がかりは `task.json` の `refs` に書きます。
-
-書いたあとにやること。
-
-1. 例の実装とテストを、その課題の入出力に書き換える。解答例は `private/solution/` に置き、starter に重ねるとテストが通る状態にする。
-2. `submit.files` を、受講者が編集するファイルに合わせる。`protected` はテンプレートの設定とテストを残す。
-3. 問題の無い課題のルーブリックは、コードを見て当否を決められる文を `criterion` に書く。
-4. 単元の `references.json` に、出典の対応先として `tasks/<課題>/README.md` を足す (問題つきの課題も同じパス)。`sources` とその `sourceRefs` を同じ ID にする。
+1. 問題文、雛形、テストを課題の入出力に合わせます。ファイル問題の文は先頭の `// 問N` (HTML は `<!-- 問N ... -->`) に、フォルダー問題と確認だけの問題の文は `statement` に書きます。手がかりは `task.json` の `refs` に書きます。
+2. `submit.files` を受講者が編集するファイルに合わせ、`protected` に設定と配布テストを残します。確認だけの問題は `submit.files` を空にし、`tests/<id>.checks.json` で確認内容を定義します。
+3. コードを書く課題は、`private/solution/` を starter に重ねるとテストが通る状態にします。
+4. 単元の `references.json` の出典の対応先には、問題形式でも登録用のパス `tasks/<課題>/README.md` を使います。`sources` とその `sourceRefs` は同じ ID にします。
 
 `task.json` に任意のコマンドは書けません。拡張が runner ごとの固定手順で実行します。
 
