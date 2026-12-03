@@ -62,11 +62,35 @@
     },
     {
       "id": "q07-12-fail",
-      "title": "message の Error を投げる関数"
+      "title": "message の Error を投げる関数",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Error",
+          "description": "Error オブジェクトを作って投げます"
+        },
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q07-13-unreachable",
-      "title": "\"ここには来ないはずです\" の Error を投げる関数"
+      "title": "\"ここには来ないはずです\" の Error を投げる関数",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Error",
+          "description": "Error オブジェクトを作って投げます"
+        },
+        {
+          "kind": "avoid",
+          "target": "any",
+          "description": "any は使わず、型を具体的に書きます"
+        }
+      ]
     },
     {
       "id": "q07-14-to-fruit",

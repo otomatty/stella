@@ -1,5 +1,12 @@
 // 問5 型 ArticleSummary を、Article から id と title を取り出して作る
-// プロパティを手で書き並べず、Pick で型を作ります。
+//
+// 入力: 定義済みの型 Article
+// 出力: export する型 ArticleSummary。Article から id と title だけを取り出した型（{ id: number; title: string }）と同じになる
+// 例:
+//   const a: ArticleSummary = { id: 1, title: "はじめに" }  // 代入できる
+//   const a: ArticleSummary = { id: 1 }  // 代入できない（title が足りない）
+// 条件:
+//   - プロパティを手で書き並べず、Pick を使って作る
 
 export type Article = {
   id: number;

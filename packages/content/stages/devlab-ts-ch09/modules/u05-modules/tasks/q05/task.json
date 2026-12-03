@@ -43,7 +43,14 @@
     },
     {
       "id": "q05-06-with-tax",
-      "title": "q05-modules.lib から priceWithTax を import し、それを使って、税込みの金額を返す withTax を書く"
+      "title": "q05-modules.lib から priceWithTax を import し、それを使って、税込みの金額を返す withTax を書く",
+      "style": [
+        {
+          "kind": "use",
+          "target": "priceWithTax",
+          "description": "税込みの計算は import した priceWithTax に任せます"
+        }
+      ]
     },
     {
       "id": "q05-07-price-label",
@@ -51,11 +58,25 @@
     },
     {
       "id": "q05-08-welcome",
-      "title": "q05-modules.lib のデフォルト exportを import し、greet の後ろに \"！\" を付けて返す welcome を書く"
+      "title": "q05-modules.lib のデフォルト exportを import し、greet の後ろに \"！\" を付けて返す welcome を書く",
+      "style": [
+        {
+          "kind": "use",
+          "target": "greet",
+          "description": "デフォルト export の greet を import して使います"
+        }
+      ]
     },
     {
       "id": "q05-09-site-title",
-      "title": "q05-modules.lib の export をすべて shop という名前でまとめて import し、shop.SITE_NAME を使って siteTitle を書く"
+      "title": "q05-modules.lib の export をすべて shop という名前でまとめて import し、shop.SITE_NAME を使って siteTitle を書く",
+      "style": [
+        {
+          "kind": "use",
+          "target": "shop",
+          "description": "import * as shop でまとめて import した shop を使います"
+        }
+      ]
     },
     {
       "id": "q05-10-cheapest",

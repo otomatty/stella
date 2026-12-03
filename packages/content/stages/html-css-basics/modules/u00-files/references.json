@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "html-css-basics/u00-files@13",
-  "contentHash": "09ade318e3d6aee48474cd011ad1ac9c794942a032fc33ee6fbb74001b02d49d",
+  "contentHash": "f3186c2ead2926fa36753c596e24d8af9041a48d9e00bb2effb11e5a2a280f39",
   "environmentRef": "static-web-02@1",
   "uses": [
     {

@@ -65,7 +65,14 @@
     },
     {
       "id": "q01-12-item",
-      "title": "型 Item を、関数 makeItem の戻り値の型として作る"
+      "title": "型 Item を、関数 makeItem の戻り値の型として作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "ReturnType",
+          "description": "関数の戻り値の型を ReturnType で取り出します"
+        }
+      ]
     },
     {
       "id": "q01-13-click-handler",

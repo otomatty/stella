@@ -27,42 +27,113 @@
     {
       "id": "q01-01-free-shipping",
       "title": "送料無料か",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-02-adult",
       "title": "成人か",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-03-perfect-score",
       "title": "満点か",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "lint",
+          "target": "eqeqeq",
+          "description": "値の比較には === を使います"
+        },
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-04-has-stock",
       "title": "在庫があるか",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-05-match-product-code",
       "title": "商品コードが同じか",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "lint",
+          "target": "eqeqeq",
+          "description": "値の比較には === を使います"
+        },
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-06-past-deadline",
       "title": "締切を過ぎたか",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-07-over-capacity",
       "title": "定員を超えたか",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q01-08-empty-text",
       "title": "空文字か",
-      "after": "3-1-1"
+      "after": "3-1-1",
+      "style": [
+        {
+          "kind": "lint",
+          "target": "eqeqeq",
+          "description": "値の比較には === を使います"
+        },
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q02-01-score-grade",
@@ -97,17 +168,38 @@
     {
       "id": "q03-01-member-discount",
       "title": "会員割引を使えるか",
-      "after": "3-2-1"
+      "after": "3-2-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q03-02-send-notice",
       "title": "通知を送れるか",
-      "after": "3-2-1"
+      "after": "3-2-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q03-03-pickup-hour",
       "title": "受け取り時間内か",
-      "after": "3-2-1"
+      "after": "3-2-1",
+      "style": [
+        {
+          "kind": "avoid",
+          "target": "if-boolean-return",
+          "description": "条件式の結果をそのまま返します (if で true / false を返し分けません)"
+        }
+      ]
     },
     {
       "id": "q03-04-accept-request",
@@ -120,6 +212,13 @@
       "after": "3-2-2",
       "refs": [
         "3-1-1"
+      ],
+      "style": [
+        {
+          "kind": "lint",
+          "target": "eqeqeq",
+          "description": "値の比較には === を使います"
+        }
       ]
     },
     {
@@ -136,6 +235,13 @@
       "after": "3-2-2",
       "refs": [
         "3-2-1"
+      ],
+      "style": [
+        {
+          "kind": "use",
+          "target": "Math.floor",
+          "description": "税の端数の切り捨てに Math.floor を使います"
+        }
       ]
     },
     {
@@ -168,6 +274,13 @@
       "after": "3-2-2",
       "refs": [
         "3-1-1"
+      ],
+      "style": [
+        {
+          "kind": "lint",
+          "target": "eqeqeq",
+          "description": "値の比較には === を使います"
+        }
       ]
     },
     {

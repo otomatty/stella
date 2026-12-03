@@ -916,7 +916,10 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
       "problem-u02-first-task-q01-first-page-q01-first-page",
     );
     const readme = lessonUuid("ses", stage, "task-u02-first-task-q01-first-page");
-    const lessonRows = sql.split("\n").filter((line) => line.startsWith("insert into lessons "));
+    // 問題レッスンの本文は複数行なので、行ではなく ";\n" 区切りの 1 文として取る。
+    const lessonRows = sql
+      .split(";\n")
+      .filter((statement) => statement.startsWith("insert into lessons "));
     expect(lessonRows.some((line) => line.includes(`select '${readme}', s.id,`))).toBe(false);
     expect(lessonRows.find((line) => line.includes(`select '${steps}', s.id,`))).toContain(
       "'はじめての課題の手順', 'text', 4,",

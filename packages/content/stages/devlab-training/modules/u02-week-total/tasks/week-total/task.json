@@ -47,7 +47,8 @@
     {
       "id": "week-total",
       "title": "指定した週の合計を出す",
-      "folder": true
+      "folder": true,
+      "statement": "`src/week-total/sum-week.ts` の `sumWeek` を完成させ、指定した週の作業時間の合計を分単位で返します。あわせて `src/week-total/other-week.test.ts` に自分のテストを 1 つ書きます。\n\n- 入力は作業記録の配列と対象週 (例 `2026-W10`) です。型は `src/shared/records.ts` で読めます。\n- 出力は、`week` が対象週と同じ記録の `minutes` を足した数です。確定も下書きも足します。`minutes` が `null` の記録は 0 分として扱います。\n- 対象週の記録が 1 件もないときは 0 を返します。別の週の記録は合計に入れません。\n- 例: 同じ週の確定 30 分と下書き 20 分 → 50、記録のない週 → 0。\n- `other-week.test.ts` には、対象週の記録に別の週の 60 分を加える前後で `sumWeek` の戻り値が変わらないことを確かめるテストを書きます。`expect` を使い、加える前の値と加えたあとの値を比べます。\n\n確認では、`sumWeek` の戻り値を上の例で確かめ、あなたのテストも通るかを見ます。"
     }
   ]
 }

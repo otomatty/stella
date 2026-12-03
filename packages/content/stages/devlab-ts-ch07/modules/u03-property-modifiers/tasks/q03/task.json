@@ -21,19 +21,47 @@
   "problems": [
     {
       "id": "q03-01-partial-options",
-      "title": "型 PartialOptions を Options から作る"
+      "title": "型 PartialOptions を Options から作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Partial",
+          "description": "すべてのプロパティを省略可能にする Partial を使います"
+        }
+      ]
     },
     {
       "id": "q03-02-required-profile",
-      "title": "型 RequiredProfile を Profile から作る"
+      "title": "型 RequiredProfile を Profile から作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Required",
+          "description": "すべてのプロパティを必須にする Required を使います"
+        }
+      ]
     },
     {
       "id": "q03-03-readonly-options",
-      "title": "型 ReadonlyOptions を Options から作る"
+      "title": "型 ReadonlyOptions を Options から作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Readonly",
+          "description": "すべてのプロパティを読み取り専用にする Readonly を使います"
+        }
+      ]
     },
     {
       "id": "q03-04-readonly-profile",
-      "title": "型 ReadonlyProfile を Profile から作る"
+      "title": "型 ReadonlyProfile を Profile から作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Readonly",
+          "description": "すべてのプロパティを読み取り専用にする Readonly を使います"
+        }
+      ]
     },
     {
       "id": "q03-05-with-defaults",

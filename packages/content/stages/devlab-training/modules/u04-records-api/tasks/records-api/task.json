@@ -52,7 +52,8 @@
     {
       "id": "records-api",
       "title": "週報の記録を API で返す",
-      "folder": true
+      "folder": true,
+      "statement": "`src/records-api/app.ts` の `createApp` を完成させ、Hono の 2 つの API を作ります。\n\n**GET `/weeks/:week/records`**\n\n- 200 と、JSON で `{ week, records, total }` を返します。`records` は指定週の記録だけ (未入力の時間の記録も残す)、`total` はその週の合計分数です。合計は配布済みの `sumWeek` で、下書きも含めて出します。\n- 記録のない週は、`records` を空の配列、`total` を 0 にして 200 で返します。\n- 週は年 4 桁、大文字の `W`、週番号 2 桁の形 (例 `2026-W10`) です。形が違う (`2026-W1`・`26-W10`・`2026-w10`・`2026-W10extra`) ときは 400 と `{ \"error\": \"理由を伝える文\" }` を返します。週番号が暦に存在するかは確かめません。\n\n**POST `/records/:id/confirm`**\n\n- URL の ID の記録を探し、状態を `confirmed` にして、200 とその記録を返します。\n- 更新はメモリに保持し、同じアプリの次の GET にも反映します。\n- ID が見つからないときは 404 と `{ \"error\": \"理由を伝える文\" }` を返します。\n\n確認では、アプリに直接リクエストを送って、上の状態コードと本文を確かめます。`error` は空でない文字列であれば構いません。"
     }
   ]
 }

@@ -14,6 +14,7 @@
 // orderTotal(1500, 2, true) → 3570
 //
 // 途中の金額を変数に置きます。
+// 税の切り捨てには `Math.floor` を使います。
 
 export function orderTotal(unitPrice, quantity, isMember) {
   void unitPrice;

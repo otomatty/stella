@@ -276,6 +276,34 @@ describe("課題の配布", () => {
       files: makeHashes(updated.files),
     });
   });
+  it("HTML の問題は雛形の行コメントだけが変わった編集中のファイルを残す", async () => {
+    const training = await root();
+    const manifest: TaskBundle["manifest"] = {
+      ...bundle.manifest,
+      runner: "static-preview",
+      problems: [{ id: "q1", title: "問1" }],
+      submit: { files: ["src/q1.html"] },
+      protected: ["tests/**"],
+    };
+    const oldHtml = "<!-- 問1 旧\n  説明 -->\n<h1>Title</h1>\n";
+    const newHtml = "<!-- 問1 新 -->\n\n<h1>Title</h1>\n";
+    const common = { ".stella/task.json": JSON.stringify(manifest), "tests/q1.checks.json": "{}" };
+    const first = nextBundle({ ...common, "src/q1.html": oldHtml });
+    const taskRoot = await installTask(training, {
+      ...first,
+      contentHash: bundle.contentHash,
+      manifest,
+    });
+    await writeFile(path.join(taskRoot, "src/q1.html"), "<p>learner</p>");
+    const updated = { ...nextBundle({ ...common, "src/q1.html": newHtml }), manifest };
+    const loadRevisionFiles = vi.fn(async () => ({
+      files: makeHashes(first.files),
+      codeHashes: { "src/q1.html": await starterCodeHash(Buffer.from(oldHtml), "src/q1.html") },
+    }));
+    expect(await installTask(training, updated, { loadRevisionFiles })).toBe(taskRoot);
+    expect(await readFile(path.join(taskRoot, "src/q1.html"), "utf8")).toBe("<p>learner</p>");
+    expect((await readReceipt(taskRoot)).files).toEqual(makeHashes(updated.files));
+  });
   it("新しい版で保護されたファイルはコメントだけの変更でも衝突する", async () => {
     const training = await root();
     const commented = "starter\r\n\r\n// note\r\n";

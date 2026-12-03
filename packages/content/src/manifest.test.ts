@@ -81,7 +81,17 @@ describe("buildContentManifest", () => {
     expect(lessons?.[7]).toMatchObject({
       title: "問1 税込価格を返す",
       type: "text",
-      markdown: "税率10%。税額の1円未満は切り捨て\n\n例: addTax(1000) → 1100",
+      markdown: [
+        "税率10%。税額の1円未満は切り捨て",
+        "",
+        "入力: price（税抜きの価格。0 以上の整数の円）  ",
+        "出力: 税込価格（number）。税額は price の 10% で、1円未満は切り捨てる。税額を price に足した値を返す  ",
+        "例:  ",
+        "addTax(1000) → 1100  ",
+        "addTax(980) → 1078（税額は 98）  ",
+        "addTax(5) → 5（税額は 0.5 の切り捨てで 0）  ",
+        "条件: 税額を計算した結果は、名前を付けた const の変数に入れてから使う。",
+      ].join("\n"),
     });
     expect(lessons?.find((lesson) => lesson.id.endsWith("q01-q01-let-const"))?.title).toBe(
       "応用 letとconst（応用問題）",
@@ -1617,7 +1627,12 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     for (const section of training?.sections ?? []) {
       const task = trainingTasks.find(({ unitId }) => unitId === section.id);
       expect(task?.definition.problems).toEqual([
-        { id: task?.definition.id.split("/").at(-1), title: task?.definition.title, folder: true },
+        {
+          id: task?.definition.id.split("/").at(-1),
+          title: task?.definition.title,
+          folder: true,
+          statement: expect.stringMatching(/\S/),
+        },
       ]);
       expect(section.lessons.map(({ type }) => type)).toEqual(["text", "quiz", "text"]);
       expect(section.lessons.at(-1)).toMatchObject({

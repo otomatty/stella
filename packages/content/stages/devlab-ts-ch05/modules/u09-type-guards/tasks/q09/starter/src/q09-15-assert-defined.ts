@@ -1,4 +1,13 @@
 // 問15 【アサーション】string | undefined を受け取り、undefined なら "値がありません" の Error を投げる。戻り値の型は asserts value is string
-//     例: assertDefined(undefined) → Error
+//
+// 入力: value（string | undefined）
+// 出力: 戻り値はなし。value が文字列なら何もしない。undefined なら Error "値がありません" を投げる
+// 例:
+//   assertDefined("a") → 何も起きない
+//   assertDefined(undefined) → Error "値がありません" を投げる
+// 条件:
+//   - 戻り値の型はアサーション（asserts value is …）にする
+//   - 引数に型注釈を付ける
+//   - any は使わない
 
 export function assertDefined() {}

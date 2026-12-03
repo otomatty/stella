@@ -21,27 +21,69 @@
   "problems": [
     {
       "id": "q04-01-user-name",
-      "title": "型 UserName を、User から name だけを取り出して作る"
+      "title": "型 UserName を、User から name だけを取り出して作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Pick",
+          "description": "必要なプロパティだけを取り出す Pick を使います"
+        }
+      ]
     },
     {
       "id": "q04-02-user-contact",
-      "title": "型 UserContact を、User から name と email を取り出して作る"
+      "title": "型 UserContact を、User から name と email を取り出して作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Pick",
+          "description": "必要なプロパティだけを取り出す Pick を使います"
+        }
+      ]
     },
     {
       "id": "q04-03-safe-user",
-      "title": "型 SafeUser を、User から password を除いて作る"
+      "title": "型 SafeUser を、User から password を除いて作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Omit",
+          "description": "不要なプロパティを除く Omit を使います"
+        }
+      ]
     },
     {
       "id": "q04-04-new-user",
-      "title": "型 NewUser を、User から id を除いて作る"
+      "title": "型 NewUser を、User から id を除いて作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Omit",
+          "description": "不要なプロパティを除く Omit を使います"
+        }
+      ]
     },
     {
       "id": "q04-05-article-summary",
-      "title": "型 ArticleSummary を、Article から id と title を取り出して作る"
+      "title": "型 ArticleSummary を、Article から id と title を取り出して作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Pick",
+          "description": "必要なプロパティだけを取り出す Pick を使います"
+        }
+      ]
     },
     {
       "id": "q04-06-article-draft",
-      "title": "型 ArticleDraft を、Article から id と publishedAt を除いて作る"
+      "title": "型 ArticleDraft を、Article から id と publishedAt を除いて作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Omit",
+          "description": "不要なプロパティを除く Omit を使います"
+        }
+      ]
     },
     {
       "id": "q04-07-to-contact",
