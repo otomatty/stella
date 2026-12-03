@@ -1,0 +1,248 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`(count) => count * 2` の、引数・矢印・返す式の 3 つの部分を指して説明できる。",
+    "stuck": "短い関数でも、引数と返す式をどこに書くか分からない。",
+    "points": ["式を返すアロー関数は、引数、矢印、返す式の順に書きます。"],
+    "leaveOut": ["引数の丸かっこの省略", "複数の文を書く形", "課題の解答"]
+  },
+  "summary": [
+    "引数を丸かっこの中に書きます。",
+    "矢印の右に、返す値を求める式を書きます。",
+    "式を一つ書けば、その値がそのまま返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "long-form",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出冊数からスタンプを求める",
+      "code": ["function toStamps(count: number): number {", "  return count * 2;", "}"],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室では、本一冊につきスタンプが二個付きます。",
+          "focus": [0]
+        },
+        {
+          "say": "スタンプを数える計算は、掛け算一つです。",
+          "part": {
+            "line": 1,
+            "text": "count * 2"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ]
+    },
+    {
+      "id": "arrow-parts",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引数と矢印と式",
+      "code": ["const toStamps = (count: number) => count * 2;"],
+      "show": true,
+      "beats": [
+        {
+          "say": "引数を丸かっこの中に書きます。",
+          "part": {
+            "line": 0,
+            "text": "(count: number)"
+          }
+        },
+        {
+          "say": "矢印の右に、返す値を求める式を書きます。",
+          "part": {
+            "line": 0,
+            "text": "count * 2"
+          }
+        },
+        {
+          "say": "この矢印を使う関数を、アロー関数と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "=>"
+          },
+          "term": {
+            "text": "アロー関数",
+            "ruby": "アローかんすう",
+            "note": "矢印を使って書く関数"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "TypeScriptのアロー関数では、引数に型注釈が書けます。"
+        }
+      ]
+    },
+    {
+      "id": "stamp-arrow-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "式を返す短い関数",
+      "code": [
+        "// A",
+        "const toStamps = (count: number) => { count * 2; };",
+        "// B",
+        "const toStamps = (count: number) => count * 2;",
+        "// C",
+        "const toStamps = () => 2;"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "受け取った冊数の二倍を、式で返す関数はどれでしょうか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "TypeScriptのアロー関数では、引数に型注釈が書けます。"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "stamp-arrow-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "式を返す短い関数の答え",
+      "code": [
+        "// A",
+        "const toStamps = (count: number) => { count * 2; };",
+        "// B",
+        "const toStamps = (count: number) => count * 2;",
+        "// C",
+        "const toStamps = () => 2;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、波かっこの中で計算しますが、return がありません。",
+          "speech": "エー は、波かっこの中で計算しますが、リターン がありません。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、矢印の右の式で冊数を二倍して返します。",
+          "speech": "ビー は、矢印の右の式で冊数を二倍して返します。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、引数を受け取らず、いつも二を返します。",
+          "speech": "シー は、引数を受け取らず、いつも二を返します。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "TypeScriptのアロー関数では、引数に型注釈が書けます。"
+        }
+      ]
+    },
+    {
+      "id": "run-arrow",
+      "kind": "code",
+      "role": "apply",
+      "title": "冊数を渡して結果を確かめる",
+      "code": [
+        "const toStamps = (count: number) => count * 2;",
+        "console.log(toStamps(12)); // 24",
+        "console.log(toStamps(8)); // 16"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "式を一つ書けば、その値がそのまま返ります。",
+          "part": {
+            "line": 0,
+            "text": "count * 2"
+          }
+        },
+        {
+          "say": "toStamps に 12 を渡すと、24 個です。",
+          "speech": "トゥースタンプス に 十二 を渡すと、二十四 個です。",
+          "focus": [1]
+        },
+        {
+          "say": "同じ関数に 8 を渡せば、十六個です。",
+          "speech": "同じ関数に 八 を渡せば、十六個です。",
+          "focus": [2]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ]
+    }
+  ]
+}

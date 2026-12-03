@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-functions-arrow-functions, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array]
 id: 4-2-2
 title: すべての要素を変える
 takeaway: "map は、要素を 1 つずつ変えた新しい配列を作ります。"

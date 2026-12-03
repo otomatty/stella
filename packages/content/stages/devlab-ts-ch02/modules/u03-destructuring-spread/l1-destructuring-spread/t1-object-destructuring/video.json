@@ -290,7 +290,7 @@
         "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
         "",
         "const { author } = book;",
-        "// TS2339: Property 'author' does not exist on type 'Book'."
+        "// Property 'author' does not exist on type 'Book'."
       ],
       "show": [0, 1, 2],
       "beats": [
@@ -398,8 +398,8 @@
           ]
         },
         {
-          "say": "A は、題名とページ数は、どちらも本にあるプロパティです。",
-          "speech": "エーは、題名とページ数は、どちらも本にあるプロパティです。",
+          "say": "A の題名とページ数は、どちらも本にあるプロパティです。",
+          "speech": "エーの題名とページ数は、どちらも本にあるプロパティです。",
           "focus": [3, 4],
           "mark": [
             {
@@ -409,8 +409,8 @@
           ]
         },
         {
-          "say": "B は、棚の記号は、本の型にあるので取り出せます。",
-          "speech": "ビーは、棚の記号は、本の型にあるので取り出せます。",
+          "say": "B の棚の記号は、本の型にあるので取り出せます。",
+          "speech": "ビーの棚の記号は、本の型にあるので取り出せます。",
           "focus": [5, 6],
           "mark": [
             {
@@ -432,5 +432,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c8077b7f4bd4e188f2936fe514babc787685c14c09e3832001b205789d652347"
+  }
 }

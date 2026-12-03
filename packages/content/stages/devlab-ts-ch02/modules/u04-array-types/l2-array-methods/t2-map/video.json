@@ -1,0 +1,267 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`map` にアロー関数を渡し、要素を 1 つずつ変えた新しい配列を作れる。戻り値の型に `number[]` を書ける。",
+    "stuck": "各日の冊数からポイントを計算したいが、計算結果をどう並べ直すか分からない。",
+    "points": ["map に計算する関数を渡すと、結果を並べた新しい配列ができます。"],
+    "leaveOut": ["条件で要素を減らす方法", "位置を使う方法", "課題の解答"]
+  },
+  "summary": [
+    "map は要素ごとに渡した関数を呼びます。",
+    "返った値を、同じ順に新しい配列に並べます。",
+    "元の貸出冊数はそのまま残ります。"
+  ],
+  "scenes": [
+    {
+      "id": "before-points",
+      "kind": "code",
+      "role": "example",
+      "title": "日ごとの貸出とポイント",
+      "code": ["const counts = [12, 8, 15];", "const pointsPerBook = 10;"],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の貸出冊数を日ごとに記録しています。",
+          "focus": [0]
+        },
+        {
+          "say": "一冊十ポイントで、日ごとのポイントを出します。",
+          "part": {
+            "line": 1,
+            "text": "10"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ]
+    },
+    {
+      "id": "map-each-day",
+      "kind": "code",
+      "role": "syntax",
+      "title": "各日の計算を渡す",
+      "code": [
+        "function loanPoints(counts: readonly number[]): number[] {",
+        "  return counts.map((count) => count * 10);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "矢印の右に、一日分の計算を書きます。",
+          "part": {
+            "line": 1,
+            "text": "count * 10"
+          }
+        },
+        {
+          "say": "map は要素ごとに渡した関数を呼びます。",
+          "speech": "マップ は要素ごとに渡した関数を呼びます。",
+          "part": {
+            "line": 1,
+            "text": "map"
+          },
+          "term": {
+            "text": "map"
+          }
+        },
+        {
+          "say": "count の型は、元の配列の要素から決まります。",
+          "speech": "カウント の型は、元の配列の要素から決まります。",
+          "part": {
+            "line": 1,
+            "text": "(count)"
+          }
+        },
+        {
+          "say": "返った値を、同じ順に新しい配列に並べます。",
+          "focus": [1]
+        },
+        {
+          "say": "戻り値には、数値の配列の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": ": number[]"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "[1, 2, 3].map((num) => num + 1); // 型注釈が省略可"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ]
+    },
+    {
+      "id": "points-expression-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "ポイントの配列を作る",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "const points = counts.map((count) => count + 10);",
+        "// B",
+        "const points = counts.map(() => 10);",
+        "// C",
+        "const points: number[] = counts.map((count) => count * 10);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "一冊十ポイントで、日ごとのポイントを並べる行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "[1, 2, 3].map((num) => num + 1); // 型注釈が省略可"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "points-expression-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "ポイントの配列を作るの答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "const points = counts.map((count) => count + 10);",
+        "// B",
+        "const points = counts.map(() => 10);",
+        "// C",
+        "const points: number[] = counts.map((count) => count * 10);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えは シー です。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、各日の冊数に十を足した値を並べます。",
+          "speech": "エー は、各日の冊数に十を足した値を並べます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、冊数を使わないので、どの日も十ポイントです。",
+          "speech": "ビー は、冊数を使わないので、どの日も十ポイントです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、冊数を十倍した値を、一日ずつ並べます。",
+          "speech": "シー は、冊数を十倍した値を、一日ずつ並べます。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "[1, 2, 3].map((num) => num + 1); // 型注釈が省略可"
+        }
+      ]
+    },
+    {
+      "id": "point-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "変換結果と元の冊数",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "function loanPoints(counts: readonly number[]): number[] {",
+        "  return counts.map((count) => count * 10);",
+        "}",
+        "const points = loanPoints(counts);",
+        "console.log(points); // [120, 80, 150]",
+        "console.log(counts); // [12, 8, 15]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一日目の 12 冊は百二十ポイントです。",
+          "speech": "一日目の 十二 冊は百二十ポイントです。",
+          "part": {
+            "line": 5,
+            "text": "120"
+          }
+        },
+        {
+          "say": "残りの日も、同じ順でポイントが並びます。",
+          "part": {
+            "line": 5,
+            "text": "80, 150"
+          }
+        },
+        {
+          "say": "元の貸出冊数はそのまま残ります。",
+          "focus": [6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "非破壊的なメソッドは、操作に配列の変更をともなわないメソッドです。"
+        }
+      ]
+    }
+  ]
+}

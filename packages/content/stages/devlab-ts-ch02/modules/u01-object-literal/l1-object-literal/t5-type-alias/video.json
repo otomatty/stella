@@ -212,8 +212,8 @@
           ]
         },
         {
-          "say": "A は、型の string を値として使うのでエラーです。",
-          "speech": "エーは、型のストリングを値として使うのでエラーです。",
+          "say": "A は、type ではなく const で書いているので、型の宣言になりません。",
+          "speech": "エーは、タイプではなくコンストで書いているので、型の宣言になりません。",
           "focus": [2, 3],
           "mark": [
             {
@@ -484,6 +484,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "c3c68488cb88ccf7eef44d3a89b955190e99ae9a5ac7bd20a292cdd83e8d59a3"
+    "sayHash": "f088e739e22fbe851505f82bf719db8e33e87c12fe447e374dafee730da4e1b1"
   }
 }

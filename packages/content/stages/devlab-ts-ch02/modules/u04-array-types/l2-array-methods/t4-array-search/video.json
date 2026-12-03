@@ -1,0 +1,348 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "文字列で使った `includes` と `indexOf` を、配列の要素を探すのに使える。",
+    "stuck": "文字列での部分一致と、配列の要素全体の一致を混同する。",
+    "points": ["配列では、includes で有無を、indexOf で一致する要素の位置を調べます。"],
+    "leaveOut": ["検索の開始位置を指定する方法", "オブジェクトの一致", "課題の解答"]
+  },
+  "summary": [
+    "includes は、一致する要素があるかを返します。",
+    "配列では、要素全体が一致するかを調べます。",
+    "indexOf は、最初に一致した要素の番号を返します。"
+  ],
+  "scenes": [
+    {
+      "id": "search-shelf",
+      "kind": "code",
+      "role": "example",
+      "title": "棚で探したい本",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "const wanted = \"山の図鑑\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室に届いた新着の題名です。",
+          "focus": [0]
+        },
+        {
+          "say": "この中から山の図鑑を探します。",
+          "focus": [1]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "includes\t配列に任意の要素が含まれているかをtrueかfalseで返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        }
+      ]
+    },
+    {
+      "id": "search-presence",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名があるかを調べる",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "console.log(titles.includes(\"山の図鑑\")); // true",
+        "console.log(titles.includes(\"山\")); // false"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "includes は、一致する要素があるかを返します。",
+          "speech": "インクルーズ は、一致する要素があるかを返します。",
+          "part": {
+            "line": 1,
+            "text": "includes"
+          }
+        },
+        {
+          "say": "配列では、要素全体が一致するかを調べます。",
+          "part": {
+            "line": 2,
+            "text": "\"山\""
+          }
+        },
+        {
+          "say": "山だけの題名は無いので、false が出ます。",
+          "speech": "山だけの題名は無いので、フォルス が出ます。",
+          "part": {
+            "line": 2,
+            "text": "false"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "includes\t配列に任意の要素が含まれているかをtrueかfalseで返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        }
+      ]
+    },
+    {
+      "id": "exact-title-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "新着にある題名を調べる",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "console.log(titles.includes(\"図鑑\"));",
+        "// B",
+        "console.log(titles.includes(\"山の図鑑\"));",
+        "// C",
+        "console.log(titles.indexOf(\"山の図鑑\"));"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "山の図鑑が見つかり、結果を真偽値で受け取れる行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "includes\t配列に任意の要素が含まれているかをtrueかfalseで返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "exact-title-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "新着にある題名を調べるの答え",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "console.log(titles.includes(\"図鑑\"));",
+        "// B",
+        "console.log(titles.includes(\"山の図鑑\"));",
+        "// C",
+        "console.log(titles.indexOf(\"山の図鑑\"));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、図鑑だけの題名は無いので、false です。",
+          "speech": "エー は、図鑑だけの題名は無いので、フォルス です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名全体が一致する要素があり、true です。",
+          "speech": "ビー は、題名全体が一致する要素があり、トゥルー です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名は見つかりますが、返すのは番号です。",
+          "speech": "シー は、題名は見つかりますが、返すのは番号です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "includes\t配列に任意の要素が含まれているかをtrueかfalseで返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        }
+      ]
+    },
+    {
+      "id": "search-position",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名の番号を受け取る",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "console.log(titles.indexOf(\"山の図鑑\")); // 1"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "indexOf は、最初に一致した要素の番号を返します。",
+          "speech": "インデックスオブ は、最初に一致した要素の番号を返します。",
+          "part": {
+            "line": 1,
+            "text": "indexOf"
+          }
+        },
+        {
+          "say": "番号はゼロから数えるので、二冊目は一です。",
+          "part": {
+            "line": 1,
+            "text": "1"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        }
+      ]
+    },
+    {
+      "id": "title-position-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "見つかった位置を調べる",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "console.log(titles.indexOf(\"海の図鑑\"));",
+        "// B",
+        "console.log(titles.includes(\"山の図鑑\"));",
+        "// C",
+        "console.log(titles.indexOf(\"山の図鑑\"));"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "山の図鑑が置かれている位置を、番号で受け取る行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "includes\t配列に任意の要素が含まれているかをtrueかfalseで返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "title-position-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "見つかった位置を調べるの答え",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "console.log(titles.indexOf(\"海の図鑑\"));",
+        "// B",
+        "console.log(titles.includes(\"山の図鑑\"));",
+        "// C",
+        "console.log(titles.indexOf(\"山の図鑑\"));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えは シー です。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、一冊目の海の図鑑を探すので、番号ゼロです。",
+          "speech": "エー は、一冊目の海の図鑑を探すので、番号ゼロです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、有無を調べるので、番号は返りません。",
+          "speech": "ビー は、有無を調べるので、番号は返りません。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、山の図鑑の位置を探すので、番号一が返ります。",
+          "speech": "シー は、山の図鑑の位置を探すので、番号一が返ります。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "includes\t配列に任意の要素が含まれているかをtrueかfalseで返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "indexOf\t引数に与えられた内容と同じ内容を持つ最初の配列要素のインデックスを返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        }
+      ]
+    }
+  ]
+}

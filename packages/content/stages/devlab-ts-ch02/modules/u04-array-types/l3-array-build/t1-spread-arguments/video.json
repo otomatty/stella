@@ -1,0 +1,254 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Math.max(...counts)` で、配列の要素を 1 つずつの引数として渡せる。",
+    "stuck": "数値の引数を並べる場所に、配列を一つの値として渡してしまう。",
+    "points": ["配列の前に ... を書くと、要素を一つずつの引数として渡せます。"],
+    "leaveOut": ["空の配列を渡した結果", "残余引数の定義", "課題の解答"]
+  },
+  "summary": [
+    "Math.max は渡された数の中から最大値を返します。",
+    "配列の前に ... を書いて要素を広げます。",
+    "広げた要素が、一つずつの引数になります。"
+  ],
+  "scenes": [
+    {
+      "id": "separate-numbers",
+      "kind": "code",
+      "role": "example",
+      "title": "数値を並べて渡す",
+      "code": ["const counts = [12, 8, 15];", "console.log(Math.max(12, 8, 15)); // 15"],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出がいちばん多かった日の冊数を調べます。",
+          "focus": [0]
+        },
+        {
+          "say": "Math.max は渡された数の中から最大値を返します。",
+          "speech": "マス・マックス は渡された数の中から最大値を返します。",
+          "part": {
+            "line": 1,
+            "text": "Math.max"
+          }
+        },
+        {
+          "say": "数を一つずつ、引数として渡しています。",
+          "part": {
+            "line": 1,
+            "text": "12, 8, 15"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "これは、引数に与えられた数値の中から最大値を返します。"
+        }
+      ]
+    },
+    {
+      "id": "array-type-error",
+      "kind": "code",
+      "role": "note",
+      "title": "配列のまま渡した場合",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "console.log(Math.max(counts));",
+        "// Argument of type 'number[]' is not assignable to parameter of type",
+        "// 'number'."
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "冊数を並べた counts を、そのまま渡してみます。",
+          "speech": "冊数を並べた カウンツ を、そのまま渡してみます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "一つの引数には数値が必要だと、エラーが出ます。",
+          "focus": [2, 3]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "これは、引数に与えられた数値の中から最大値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "Argument of type 'number[]' is not assignable to parameter of type 'number'."
+        }
+      ]
+    },
+    {
+      "id": "unpack-counts",
+      "kind": "code",
+      "role": "syntax",
+      "title": "要素を一つずつ渡す",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "console.log(Math.max(...counts)); // 15",
+        "// Math.max(12, 8, 15) と同じ"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "配列の前に ... を書いて要素を広げます。",
+          "speech": "配列の前に ドット三つ を書いて要素を広げます。",
+          "part": {
+            "line": 1,
+            "text": "..."
+          }
+        },
+        {
+          "say": "広げた要素が、一つずつの引数になります。",
+          "part": {
+            "line": 2,
+            "text": "12, 8, 15"
+          }
+        },
+        {
+          "say": "この三日間では、最大の貸出冊数は 15 です。",
+          "speech": "この三日間では、最大の貸出冊数は 十五 です。",
+          "part": {
+            "line": 1,
+            "text": "15"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "これは、引数に与えられた数値の中から最大値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "const highest = Math.max(...scores);"
+        }
+      ]
+    },
+    {
+      "id": "spread-daily-counts-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "数値を引数に広げる",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "console.log(Math.max(counts));",
+        "// B",
+        "console.log(Math.max(...counts));",
+        "// C",
+        "console.log(Math.max(counts.length));"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "配列の冊数を一つずつ渡せる呼び出しはどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "const highest = Math.max(...scores);"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "Argument of type 'number[]' is not assignable to parameter of type 'number'."
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "spread-daily-counts-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "数値を引数に広げるの答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "console.log(Math.max(counts));",
+        "// B",
+        "console.log(Math.max(...counts));",
+        "// C",
+        "console.log(Math.max(counts.length));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、配列を一つ渡すので、数値が必要な場所でエラーです。",
+          "speech": "エー は、配列を一つ渡すので、数値が必要な場所でエラーです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、配列を広げて、冊数を数値の引数として渡します。",
+          "speech": "ビー は、配列を広げて、冊数を数値の引数として渡します。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、貸出冊数ではなく、配列の長さを数値一つとして渡します。",
+          "speech": "シー は、貸出冊数ではなく、配列の長さを数値一つとして渡します。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "const highest = Math.max(...scores);"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "Argument of type 'number[]' is not assignable to parameter of type 'number'."
+        }
+      ]
+    }
+  ]
+}

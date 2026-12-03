@@ -237,8 +237,8 @@
           ]
         },
         {
-          "say": "B は、名前と値の組を、カンマで区切っています。",
-          "speech": "ビーは、名前と値の組を、カンマで区切っています。",
+          "say": "B は、プロパティ名と値の組を、カンマで区切っています。",
+          "speech": "ビーは、プロパティ名と値の組を、カンマで区切っています。",
           "focus": [4, 5],
           "mark": [
             {
@@ -248,8 +248,8 @@
           ]
         },
         {
-          "say": "C は、セミコロンで区切っているので、構文エラーになります。",
-          "speech": "シーは、セミコロンで区切っているので、構文エラーになります。",
+          "say": "C は、区切りがカンマではなくセミコロンです。",
+          "speech": "シーは、区切りがカンマではなくセミコロンです。",
           "focus": [6, 7],
           "mark": [
             {
@@ -271,8 +271,8 @@
           "quote": "const person = { name: \"Bob\", age: 25 };"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-          "quote": "object型の使用はお勧めしません。第1の理由は、object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "obj.b.c = 100; console.log(obj.b.c);"
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
@@ -449,6 +449,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "ed46e12474b5822180814134fbd75b8bca8c7374ef1d8c1fc70b60be190919d7"
+    "sayHash": "fcd655adc9bcd3f2174e2663d15deffe7d820387477f8d7b07a05128f7080f84"
   }
 }

@@ -230,8 +230,8 @@
           ]
         },
         {
-          "say": "C は、本に無い label を左に書いているので、型のエラーになります。",
-          "speech": "シーは、本に無いラベルを左に書いているので、型のエラーになります。",
+          "say": "C は、左に label を書いていて、名前の向きが逆です。",
+          "speech": "シーは、左にラベルを書いていて、名前の向きが逆です。",
           "focus": [7, 8],
           "mark": [
             {
@@ -268,7 +268,7 @@
         "const { title: label } = book;",
         "console.log(book.title);",
         "console.log(title);",
-        "// TS2304: Cannot find name 'title'."
+        "// title という変数は作られていない"
       ],
       "show": [0, 1, 2, 3],
       "panel": {
@@ -299,8 +299,8 @@
           }
         },
         {
-          "say": "変数 title を使うと、名前が見つからないと出ます。",
-          "speech": "変数タイトルを使うと、名前が見つからないと出ます。",
+          "say": "変数 title は作られていないので、使えません。",
+          "speech": "変数タイトルは作られていないので、使えません。",
           "type": [5, 6],
           "mark": [
             {
@@ -310,7 +310,7 @@
           ],
           "part": {
             "line": 6,
-            "text": "Cannot find name"
+            "text": "作られていない"
           }
         }
       ]
@@ -434,5 +434,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "19d573782e0a9ceba0680d2ddc9473e48d07b851a323e5ec947ce6ae28f78e2b"
+  }
 }

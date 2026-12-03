@@ -1,0 +1,233 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`every` に真偽値を返す関数を渡し、全部の要素が条件に合うときだけ `true` になる判定を書ける。",
+    "stuck": "条件に合う日があるだけで、全体が true になると思ってしまう。",
+    "points": ["every は、すべての要素が渡した関数の条件に合うときだけ true を返します。"],
+    "leaveOut": ["空の配列を判定した結果", "条件に合う要素だけの配列を作る方法", "課題の解答"]
+  },
+  "summary": [
+    "調べる条件を、真偽値を返す関数で渡します。",
+    "一つでも条件に合わないと、全体は false です。",
+    "全部の要素が条件に合うと、全体は true です。"
+  ],
+  "scenes": [
+    {
+      "id": "all-days-goal",
+      "kind": "code",
+      "role": "example",
+      "title": "一日ずつ貸出の条件を確かめる",
+      "code": ["const counts = [12, 8, 15];", "const target = 10;"],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の三日間の貸出冊数です。",
+          "focus": [0]
+        },
+        {
+          "say": "三日とも十冊以上だったかを調べます。",
+          "part": {
+            "line": 1,
+            "text": "10"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "every\t列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする"
+        }
+      ]
+    },
+    {
+      "id": "check-every-day",
+      "kind": "code",
+      "role": "syntax",
+      "title": "全体を真偽値にする",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "const busyEveryDay = counts.every((count) => count >= 10);",
+        "// 一日目: 12 >= 10 は true",
+        "// 二日目: 8 >= 10 は false",
+        "console.log(busyEveryDay); // false"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "調べる条件を、真偽値を返す関数で渡します。",
+          "part": {
+            "line": 1,
+            "text": "count >= 10"
+          }
+        },
+        {
+          "say": "すべての要素が条件に合うかを、every で調べます。",
+          "speech": "すべての要素が条件に合うかを、エブリー で調べます。",
+          "part": {
+            "line": 1,
+            "text": "every"
+          },
+          "term": {
+            "text": "every"
+          }
+        },
+        {
+          "say": "一日目は、十冊以上です。",
+          "focus": [2]
+        },
+        {
+          "say": "二日目の 8 冊は、条件に合いません。",
+          "speech": "二日目の 八 冊は、条件に合いません。",
+          "focus": [3]
+        },
+        {
+          "say": "一つでも条件に合わないと、全体は false です。",
+          "speech": "一つでも条件に合わないと、全体は フォルス です。",
+          "focus": [4]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "every\t列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする"
+        }
+      ]
+    },
+    {
+      "id": "check-all-loans-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "全体の結果を受け取る",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "const busyEveryDay = counts.filter((count) => count >= 10);",
+        "// B",
+        "const busyEveryDay = counts.every((count) => count >= 10);",
+        "// C",
+        "const busyEveryDay = counts.every((count) => count <= 10);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "三日とも十冊以上かを真偽値で受け取る行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "every\t列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "check-all-loans-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "全体の結果を受け取るの答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "const busyEveryDay = counts.filter((count) => count >= 10);",
+        "// B",
+        "const busyEveryDay = counts.every((count) => count >= 10);",
+        "// C",
+        "const busyEveryDay = counts.every((count) => count <= 10);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、十冊以上の日の冊数を、配列に集めます。",
+          "speech": "エー は、十冊以上の日の冊数を、配列に集めます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、十冊以上という条件が、全部の要素に合うかを調べます。",
+          "speech": "ビー は、十冊以上という条件が、全部の要素に合うかを調べます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、三日とも十冊以下かを調べています。",
+          "speech": "シー は、三日とも十冊以下かを調べています。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "every\t列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        }
+      ]
+    },
+    {
+      "id": "corrected-count",
+      "kind": "code",
+      "role": "apply",
+      "title": "二日目の冊数を訂正する",
+      "code": [
+        "const counts = [12, 11, 15];",
+        "const busyEveryDay = counts.every((count) => count >= 10);",
+        "console.log(busyEveryDay); // true"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二日目を数え直すと、十一冊でした。",
+          "part": {
+            "line": 0,
+            "text": "11"
+          }
+        },
+        {
+          "say": "全部の要素が条件に合うと、全体は true です。",
+          "speech": "全部の要素が条件に合うと、全体は トゥルー です。",
+          "focus": [2]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "every\t列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストする"
+        }
+      ]
+    }
+  ]
+}

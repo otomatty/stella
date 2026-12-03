@@ -1,0 +1,410 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "受け取るだけの配列の引数に `readonly string[]` を書き、要素を足そうとするとエラーになることを説明できる。",
+    "stuck": "題名の配列を読むだけの関数で、誤って要素を足せる型のままにしてしまう。",
+    "points": ["読むだけの配列を受け取る引数には、配列の型の前に readonly を書きます。"],
+    "leaveOut": ["配列のコピー", "実行時に配列を凍結する方法", "課題の解答"]
+  },
+  "summary": [
+    "文字列を並べた配列の型は、ストリング配列型です。",
+    "配列の型の前に readonly を書きます。",
+    "読み取り専用の配列に push は使えません。"
+  ],
+  "scenes": [
+    {
+      "id": "title-array",
+      "kind": "code",
+      "role": "example",
+      "title": "新着の題名を並べた配列",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "const displayTitles: string[] = titles;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室の新着の題名を、配列に並べます。",
+          "focus": [0]
+        },
+        {
+          "say": "文字列を並べた配列の型は、ストリング配列型です。",
+          "part": {
+            "line": 1,
+            "text": "string[]"
+          },
+          "term": {
+            "text": "string[]",
+            "ruby": "ストリングはいれつがた",
+            "note": "文字列の配列の型"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ]
+    },
+    {
+      "id": "title-array-type-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "題名の配列の型",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "const displayTitles: string = titles;",
+        "// B",
+        "const displayTitles: string[] = titles;",
+        "// C",
+        "const displayTitles: number[] = titles;"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "題名を並べた配列を受け取れる型注釈はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "title-array-type-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "題名の配列の型の答え",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "const displayTitles: string = titles;",
+        "// B",
+        "const displayTitles: string[] = titles;",
+        "// C",
+        "const displayTitles: number[] = titles;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列を一つ受け取る型です。",
+          "speech": "エー は、文字列を一つ受け取る型です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列の配列を受け取れます。",
+          "speech": "ビー は、文字列の配列を受け取れます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、数値の配列を受け取る型です。",
+          "speech": "シー は、数値の配列を受け取る型です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        }
+      ]
+    },
+    {
+      "id": "readonly-input",
+      "kind": "code",
+      "role": "syntax",
+      "title": "読むだけの引数の型",
+      "code": [
+        "function arrivalNotice(titles: readonly string[]): string {",
+        "  return `新着は${titles.length}冊です`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "案内文を作る関数では、冊数だけを読みます。",
+          "part": {
+            "line": 1,
+            "text": "titles.length"
+          }
+        },
+        {
+          "say": "配列の型の前に readonly を書きます。",
+          "speech": "配列の型の前に リードオンリー を書きます。",
+          "part": {
+            "line": 0,
+            "text": "readonly"
+          }
+        },
+        {
+          "say": "型は、引数の名前に続けて書きます。",
+          "part": {
+            "line": 0,
+            "text": "titles:"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ]
+    },
+    {
+      "id": "reject-push",
+      "kind": "code",
+      "role": "note",
+      "title": "引数に要素を足した場合",
+      "code": [
+        "function arrivalNotice(titles: readonly string[]): string {",
+        "  titles.push(\"月の図鑑\");",
+        "  // Property 'push' does not exist on type 'readonly string[]'.",
+        "  return `新着は${titles.length}冊です`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "試しに、関数の中で題名を足します。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "エラーは、この型に push がないと伝えています。",
+          "speech": "エラーは、この型に プッシュ がないと伝えています。",
+          "focus": [2]
+        },
+        {
+          "say": "この型を、読み取り専用の配列と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "readonly string[]"
+          },
+          "term": {
+            "text": "読み取り専用の配列",
+            "ruby": "よみとりせんようのはいれつ",
+            "note": "読み出しだけに使う配列"
+          }
+        },
+        {
+          "say": "読み取り専用の配列に push は使えません。",
+          "speech": "読み取り専用の配列に プッシュ は使えません。",
+          "part": {
+            "line": 1,
+            "text": "push"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "Property 'push' does not exist on type 'readonly number[]'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ]
+    },
+    {
+      "id": "keep-input-readonly-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "変更を防ぐ引数の型",
+      "code": [
+        "// A",
+        "function arrivalNotice(titles: string[]) {}",
+        "// B",
+        "function arrivalNotice(titles: readonly string) {}",
+        "// C",
+        "function arrivalNotice(titles: readonly string[]) {}"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "題名の配列を受け取り、書き換えを防ぐ宣言はどれでしょうか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "Property 'push' does not exist on type 'readonly number[]'."
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "keep-input-readonly-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "変更を防ぐ引数の型の答え",
+      "code": [
+        "// A",
+        "function arrivalNotice(titles: string[]) {}",
+        "// B",
+        "function arrivalNotice(titles: readonly string) {}",
+        "// C",
+        "function arrivalNotice(titles: readonly string[]) {}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えは シー です。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、書き換えられる配列を受け取る型です。",
+          "speech": "エー は、書き換えられる配列を受け取る型です。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列一つの型に readonly は付けられません。",
+          "speech": "ビー は、文字列一つの型に リードオンリー は付けられません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、配列の型の前に readonly を付けています。",
+          "speech": "シー は、配列の型の前に リードオンリー を付けています。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "Property 'push' does not exist on type 'readonly number[]'."
+        }
+      ]
+    },
+    {
+      "id": "read-length",
+      "kind": "code",
+      "role": "apply",
+      "title": "普通の配列を渡す",
+      "code": [
+        "function arrivalNotice(titles: readonly string[]): string {",
+        "  return `新着は${titles.length}冊です`;",
+        "}",
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "console.log(arrivalNotice(titles));",
+        "// 新着は3冊です"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "呼び出す側の普通の配列も渡せます。",
+          "part": {
+            "line": 4,
+            "text": "titles"
+          }
+        },
+        {
+          "say": "関数の中では、配列の length を読みます。",
+          "speech": "関数の中では、配列の レングス を読みます。",
+          "part": {
+            "line": 1,
+            "text": "length"
+          }
+        },
+        {
+          "say": "案内には、新着は三冊です、と表示されます。",
+          "focus": [5]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "逆のパターンとして、普通の配列を読み取り専用配列に代入することは可能です。"
+        }
+      ]
+    }
+  ]
+}

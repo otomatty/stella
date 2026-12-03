@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array]
 id: 4-2-4
 title: 配列の中を探す
 takeaway: "includes と indexOf は、配列の要素を探すのにも使えます。"

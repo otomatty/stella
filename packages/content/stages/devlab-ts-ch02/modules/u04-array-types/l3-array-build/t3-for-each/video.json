@@ -1,0 +1,262 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`forEach((count, i) => { ... })` で、要素とその位置を受け取って処理できる。",
+    "stuck": "冊数と一緒に日付の順番を出したいが、関数のどちらの引数が位置か分からない。",
+    "points": ["forEach に渡す関数の一つ目の引数で要素を、二つ目で位置を受け取ります。"],
+    "leaveOut": ["元の配列の書き換え", "くり返しの中断", "課題の解答"]
+  },
+  "summary": [
+    "一つ目の引数に、要素が入ります。",
+    "二つ目の引数は、ゼロから始まる位置です。",
+    "位置に一を足すと、何日目かが分かります。"
+  ],
+  "scenes": [
+    {
+      "id": "count-with-day",
+      "kind": "code",
+      "role": "example",
+      "title": "冊数に何日目かを添える",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "for (const count of counts) {",
+        "  console.log(count);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出冊数に、何日目かを添えて表示します。",
+          "focus": [0]
+        },
+        {
+          "say": "今のくり返しで受け取っているのは冊数です。",
+          "part": {
+            "line": 1,
+            "text": "count"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (const value of arr) { console.log(value); // a b cの順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "arr.forEach((value, i) => { console.log(value, i); // a 0 // b 1 // c 2 の順で出力される });"
+        }
+      ]
+    },
+    {
+      "id": "receive-position",
+      "kind": "code",
+      "role": "syntax",
+      "title": "要素と位置を受け取る",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "counts.forEach((count, i) => {",
+        "  console.log(`${i + 1}日目: ${count}冊`);",
+        "});"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一つ目の引数に、要素が入ります。",
+          "part": {
+            "line": 1,
+            "text": "count,",
+            "note": "冊数"
+          }
+        },
+        {
+          "say": "二つ目の引数は、ゼロから始まる位置です。",
+          "part": {
+            "line": 1,
+            "text": "i)",
+            "note": "位置"
+          }
+        },
+        {
+          "say": "このように要素ごとに関数を呼ぶのが forEach です。",
+          "speech": "このように要素ごとに関数を呼ぶのが フォーイーチ です。",
+          "part": {
+            "line": 1,
+            "text": "forEach"
+          },
+          "term": {
+            "text": "forEach"
+          }
+        },
+        {
+          "say": "位置に一を足すと、何日目かが分かります。",
+          "part": {
+            "line": 2,
+            "text": "i + 1"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "forEachメソッドに渡したコールバック関数が、要素ごとに実行されます。forEachには戻り値がありません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "arr.forEach((value, i) => { console.log(value, i); // a 0 // b 1 // c 2 の順で出力される });"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "show-day-and-count-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "冊数に日順を添える",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "counts.forEach((i, count) => console.log(i + 1, count));",
+        "// B",
+        "counts.forEach((count, i) => console.log(i + 1, count));",
+        "// C",
+        "counts.forEach((count, i) => console.log(i, count));"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "一日目からの順番と冊数を、その順で表示する行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "forEachメソッドに渡したコールバック関数が、要素ごとに実行されます。forEachには戻り値がありません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "arr.forEach((value, i) => { console.log(value, i); // a 0 // b 1 // c 2 の順で出力される });"
+        }
+      ],
+      "think": 8
+    },
+    {
+      "id": "show-day-and-count-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "冊数に日順を添えるの答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "counts.forEach((i, count) => console.log(i + 1, count));",
+        "// B",
+        "counts.forEach((count, i) => console.log(i + 1, count));",
+        "// C",
+        "counts.forEach((count, i) => console.log(i, count));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引数の役割が逆で、冊数に一を足しています。",
+          "speech": "エー は、引数の役割が逆で、冊数に一を足しています。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、二つ目の引数に一を足し、そのあとに冊数を表示します。",
+          "speech": "ビー は、二つ目の引数に一を足し、そのあとに冊数を表示します。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、位置をそのまま使うので、最初にゼロが出ます。",
+          "speech": "シー は、位置をそのまま使うので、最初にゼロが出ます。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "forEachメソッドに渡したコールバック関数が、要素ごとに実行されます。forEachには戻り値がありません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "arr.forEach((value, i) => { console.log(value, i); // a 0 // b 1 // c 2 の順で出力される });"
+        }
+      ]
+    },
+    {
+      "id": "day-output",
+      "kind": "code",
+      "role": "apply",
+      "title": "三日分の表示",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "counts.forEach((count, i) => {",
+        "  console.log(`${i + 1}日目: ${count}冊`);",
+        "});",
+        "// 1日目: 12冊",
+        "// 2日目: 8冊",
+        "// 3日目: 15冊"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "位置がゼロなら、一日目として 12 冊と表示します。",
+          "speech": "位置がゼロなら、一日目として 十二 冊と表示します。",
+          "focus": [4]
+        },
+        {
+          "say": "位置が一になり、二日目の 8 冊を表示します。",
+          "speech": "位置が一になり、二日目の 八 冊を表示します。",
+          "focus": [5]
+        },
+        {
+          "say": "最後は、三日目の 15 冊が出ます。",
+          "speech": "最後は、三日目の 十五 冊が出ます。",
+          "focus": [6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "forEachメソッドに渡したコールバック関数が、要素ごとに実行されます。forEachには戻り値がありません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "arr.forEach((value, i) => { console.log(value, i); // a 0 // b 1 // c 2 の順で出力される });"
+        }
+      ]
+    }
+  ]
+}
