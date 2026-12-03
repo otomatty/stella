@@ -7,7 +7,7 @@ import {
   type StyleReviewStatus,
 } from "@stella/shared/tasks/problems";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
-import { and, desc, eq, exists } from "drizzle-orm";
+import { and, desc, eq, exists, isNotNull, isNull } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import type { Db } from "../db/client.js";
 import {
@@ -352,6 +352,43 @@ async function applyStyleReview(
   return locked.ran ? locked.value : "busy";
 }
 
+/**
+ * 書き方の照合の記録が無いジョブは、旧ルーブリックの AI 確認待ちだった課題全体の提出。
+ * この処理では扱えないので、待ちのまま残さず人のレビューへ回す (まだ待ちのときだけ)。
+ */
+async function escalateLegacyQueuedSubmission(db: Db, submissionId: string) {
+  const [moved] = await db
+    .update(submissions)
+    .set({ aiReviewStatus: "escalated" })
+    .where(
+      and(
+        eq(submissions.id, submissionId),
+        eq(submissions.aiReviewStatus, "queued"),
+        isNull(submissions.verdict),
+        isNotNull(submissions.taskId),
+      ),
+    )
+    .returning({
+      id: submissions.id,
+      taskId: submissions.taskId,
+      taskContentHash: submissions.taskContentHash,
+      taskKind: submissions.taskKind,
+    });
+  if (!moved) return;
+  await db.insert(aiReviews).values({
+    id: crypto.randomUUID(),
+    submissionId: moved.id,
+    taskId: moved.taskId ?? "",
+    taskContentHash: moved.taskContentHash ?? "",
+    taskKind: moved.taskKind ?? "",
+    outcome: "escalated",
+    routeReasons: ["ai-unavailable"],
+    failure: "unavailable",
+    promptVersion: VERSION,
+    thresholdVersion: VERSION,
+  });
+}
+
 export async function processProblemStyleReviews(db: Db, env: Env, submissionId?: string) {
   const timeoutMs = submissionId ? AI_REVIEW_TIMEOUTS.afterSubmit : AI_REVIEW_TIMEOUTS.sweep;
   return processAiReviewQueue(
@@ -362,7 +399,10 @@ export async function processProblemStyleReviews(db: Db, env: Env, submissionId?
         .from(taskProblemStyleAttempts)
         .where(eq(taskProblemStyleAttempts.id, job.submissionId))
         .limit(1);
-      if (!attempt) return { status: "skipped" };
+      if (!attempt) {
+        await escalateLegacyQueuedSubmission(db, job.submissionId);
+        return { status: "skipped" };
+      }
       const [result] = await db
         .select()
         .from(taskProblemResults)
