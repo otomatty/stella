@@ -240,7 +240,7 @@ export function formatExamReport(blueprint: ExamBlueprint, coverage: ExamCoverag
       rows.push(
         `| ${[
           `${item.id} ${item.titleJa}`,
-          `${domain.weight}%の分野`,
+          `${domain.id} ${domain.weight}%`,
           item.topics.length,
           item.tasks.length,
           counts.foundations.total,

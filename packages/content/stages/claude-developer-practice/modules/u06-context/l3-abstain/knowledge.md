@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-hallucinations-20261031]
 ## 知識問題
 
 ### Q1. 備品写真から製造番号を台帳へ転記します。ラベルの末尾が画面の外にあり、担当者なら撮り直せます。存在しない番号を台帳に作らずに作業を続ける指示はどれですか。
-<!-- kind: single; skills: claude-grounding -->
+<!-- kind: single; skills: claude-grounding; exam: D6.4 -->
 
 - A. 過去の番号の並びから末尾を補い、自信度も出す
 - B. 末尾を読めない場合は『要再撮影』を返し、担当者にラベル全体を写してもらう

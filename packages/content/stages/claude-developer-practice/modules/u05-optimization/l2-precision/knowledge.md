@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-cost-intelligence-20261031]
 ## 知識問題
 
 ### Q1. 部品名を台帳のコードに直す処理で、定型名は安価なモデルがすべて正答します。複数候補が残る略称だけは高価なモデルの方が正確です。どちらも同じ評価セットで確かめました。どの方式の総費用と正解率を検証しますか。
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; exam: D5.2 -->
 
 - A. 台帳に候補が一つなら安価な処理で確定し、複数なら高精度な処理へ回す
 - B. すべての依頼を両方のモデルに送り、常に安価な方の出力を使う

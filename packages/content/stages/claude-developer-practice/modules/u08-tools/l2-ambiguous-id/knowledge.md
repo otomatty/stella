@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-define-tools-20261031]
 ## 知識問題
 
 ### Q1. 備品を返却するツールは借り手の姓だけを引数にしています。利用者の画面で借り手は一人に絞れますが、台帳には同姓の借り手が3人います。意図した1件だけを処理する設計はどれですか。
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
 
 - A. 同じ姓の貸出をすべて返却扱いにする
 - B. 台帳順で先頭の人を選び、後から利用者に一覧を見せる

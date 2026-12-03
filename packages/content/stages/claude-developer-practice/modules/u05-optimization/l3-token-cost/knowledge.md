@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-choosing-model-20261031]
 ## 知識問題
 
 ### Q1. 席予約の案内を1万件生成します。この試算では1,000トークンあたり入力1円、出力4円です。1件あたり入力500トークン、出力100トークンで、割引はありません。予算はいくら必要ですか。
-<!-- kind: single; skills: claude-token-cost -->
+<!-- kind: single; skills: claude-token-cost; exam: D5.3 -->
 
 - A. 6,000円。入力と出力の合計600トークンに入力単価を掛ける
 - B. 24,000円。入力と出力の合計600トークンに出力単価を掛ける

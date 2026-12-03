@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-code-skills-20261118]
 ## 知識問題
 
 ### Q1. 議事録を参加者へ配布する Claude Code スキルがあります。普段は下書きの校正だけを行い、担当者が明示的にスキルを呼んだときだけ配布の手順を読み込ませます。どの設定が合いますか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. 説明に『便利なときは配る』と書き、Claude に毎回判断させる
 - B. スキルの先頭に disable-model-invocation: true を指定し、担当者がコマンドで呼ぶ

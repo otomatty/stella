@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-code-sdk-secure-deployment-20261031]
 ## 知識問題
 
 ### Q1. 運用ログの公開用翻訳を作ります。元のログには、別サービスの認証ヘッダーが混じることがあります。翻訳処理に渡す手順はどれですか。
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.3 -->
 
 - A. 送信前に対象の項目だけを抽出し、認証ヘッダーを除いたサンプルで入出力を確認する
 - B. ログ全体を渡して『鍵は出力に書かない』と頼む

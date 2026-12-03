@@ -5,7 +5,7 @@ sourceRefs: [SRC-mcp-tools-spec-20260728]
 ## 知識問題
 
 ### Q1. 在庫サーバーのツール一覧を表示するクライアントを実装しました。tools/list の最初の応答には20件と nextCursor があり、追加された棚卸し用ツールは見当たりません。どのように全件を確認しますか。
-<!-- kind: single; skills: claude-mcp -->
+<!-- kind: single; skills: claude-mcp; exam: D8.2 -->
 
 - A. 使いたい名前を推測して一覧に追加する
 - B. 返されたカーソルを次の tools/list に渡し、続きがなくなるまで結果を集める

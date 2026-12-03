@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-eval-grading-20261031]
 ## 知識問題
 
 ### Q1. 研修のお知らせから開始日を YYYY-MM-DD で抽出します。200件すべてに事務局が確定した正解日があり、合格条件は日付の完全一致です。採点のばらつきを避ける方法はどれですか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 日付を文字列として正解と突き合わせ、一致か不一致かを記録する
 - B. 同じモデルに3回尋ねて、いちばん多い出力を正解日とする

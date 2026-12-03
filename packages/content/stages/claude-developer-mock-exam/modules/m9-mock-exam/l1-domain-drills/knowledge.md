@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 ## 知識問題
 
 ### Q1. 【D2・アプリ統合】受付画面で 429 が続きます。SDK の自動再試行は有効です。ログを見ると、同じ送信ボタンの処理がエラーを待ってから messages.create をさらに 2 回呼んでいました。混雑時の呼び出しを抑える修正はどれですか？
-<!-- kind: single; skills: claude-sdk-setup, claude-api-errors -->
+<!-- kind: single; skills: claude-sdk-setup, claude-api-errors; exam: D2.4 -->
 
 - A. SDK と画面の再試行をどちらも 1 回増やす
 - B. SDK に回数の上限を渡し、使い切ったら画面で再度呼ばず、利用者に時間を置くよう案内する
@@ -19,7 +19,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q2. 【D2・アプリ統合】max_tokens を 1024 にすると、入力と出力を合わせたトークン数が 1024 に収まります。
-<!-- kind: boolean; skills: claude-messages-request -->
+<!-- kind: boolean; skills: claude-messages-request; exam: D2.1 -->
 
 - A. 正しい
 - B. 誤り
@@ -32,7 +32,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q3. 【D2・アプリ統合】画面には出さない、max_tokens のとても大きいリクエストを送ります。送り方として適切なものはどれですか？
-<!-- kind: single; skills: claude-streaming, claude-batches -->
+<!-- kind: single; skills: claude-streaming, claude-batches; exam: D2.1 -->
 
 - A. ストリーミングかバッチで送る
 - B. 画面に出さないので、ストリーミングを使わずに 1 回で待つ
@@ -46,7 +46,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q4. 【D5・モデル選択と最適化】考える過程(thinking)のトークンは、max_tokens の上限に数えません。
-<!-- kind: boolean; skills: claude-token-cost -->
+<!-- kind: boolean; skills: claude-token-cost; exam: D5.1 -->
 
 - A. 正しい
 - B. 誤り
@@ -59,7 +59,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q5. 【D5・モデル選択と最適化】同じ十分に長い手引きを 2 件のリクエストで使います。通常の入力を 1 とし、同じ部分の 5 分キャッシュ書き込みを 1.25、読み取りを 0.10 とします。2 件目は有効時間内です。通常の 2 より安くできる配置はどれですか？
-<!-- kind: single; skills: claude-prompt-caching, claude-token-cost -->
+<!-- kind: single; skills: claude-prompt-caching, claude-token-cost; exam: D5.3 -->
 
 - A. 毎回違う問い合わせを手引きの前に置き、手引き末尾に区切りを置く
 - B. 手引きだけをキャッシュに書き込み、問い合わせは翌日にまとめて送る
@@ -73,7 +73,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q6. 【D5・モデル選択と最適化】プロンプトキャッシュを使った応答で、入力のトークン数の合計を求める式として正しいものはどれですか？
-<!-- kind: single; skills: claude-prompt-caching, claude-token-cost -->
+<!-- kind: single; skills: claude-prompt-caching, claude-token-cost; exam: D5.3 -->
 
 - A. input_tokens だけ
 - B. input_tokens + cache_creation_input_tokens + cache_read_input_tokens
@@ -87,7 +87,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q7. 【D1・エージェントとワークフロー】同じコードを、観点の違う複数のプロンプトで同時に調べ、結果を突き合わせて見落としを減らしたいです。向く形はどれですか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. プロンプトの連鎖
 - B. 並列化
@@ -101,7 +101,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q8. 【D1・エージェントとワークフロー】用語集に従って翻訳を納品します。初稿 20 件のうち 6 件に訳語の不一致があり、担当者は該当箇所と正しい用語を指摘できます。納品前に同じ基準で修正をかける設計はどれですか？
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 別々に 3 件の訳を作り、共通する表現が最も多い訳を納品する
 - B. 評価役が用語集と照合して箇所を返し、生成役が直す。所定回数で残った指摘は人に回す
@@ -115,7 +115,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q9. 【D1・エージェントとワークフロー】Agent SDK のエージェントが、回数も費用も際限なく使わないように上限を決めます。設定として適切なものをすべて選んでください。
-<!-- kind: multiple; skills: claude-agent-sdk -->
+<!-- kind: multiple; skills: claude-agent-sdk; exam: D1.2 -->
 
 - A. maxTurns で、ツールを使う往復の回数に上限を決める
 - B. maxBudgetUsd で、見積もった費用に上限を決める
@@ -130,7 +130,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q10. 【D6・プロンプトとコンテキスト】「要約は 3 文で」とだけ書いたら、場面によって守られないことがありました。直し方として適切なものはどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; exam: D6.2 -->
 
 - A. 「必ず」「絶対に」を大きな文字で何度も書く
 - B. 「通知の画面に収めるため、要約は 3 文で」のように理由を添える
@@ -144,7 +144,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q11. 【D6・プロンプトとコンテキスト】応答に箇条書きを使わせず、文章で書かせたいです。頼み方として適切なものはどれですか？
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; exam: D6.2 -->
 
 - A. 「箇条書きを使わないで」と禁止だけを書く
 - B. 「段落がなめらかにつながる文章で書いて」と、してほしい形を書く
@@ -158,7 +158,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q12. 【D6・プロンプトとコンテキスト】問い合わせの途中で返金規定が更新されました。履歴には前のバージョンを根拠にした下書きがあり、全文を毎回渡す余裕はありません。新しい規定に沿って回答を作り直す方法はどれですか？
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; exam: D6.1 -->
 
 - A. 確定した注文情報と未解決の問いを残し、適用日の合う新しいバージョンの該当条項と出典を取り直す
 - B. 前のバージョンと新しいバージョンの要約を 1 本に混ぜ、日付や出典は削って短くする
@@ -172,7 +172,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q13. 【D8・ツールと MCP】1 回の応答に照会要求 x と y があり、y の結果が先に届きました。x は一時的な照会エラーです。会話を続ける次のリクエストをどう組み立てますか？
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
 
 - A. 先に届いた y を x の ID で返し、次のターンで残りを返す
 - B. 元の応答を履歴に保ち、成功の結果に y、失敗の結果に x と is_error を付け、同じ user 発言に入れる
@@ -186,7 +186,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q14. 【D8・ツールと MCP】ツールを定義したまま、この 1 回だけはツールを使わせたくありません。tool_choice として適切なものはどれですか？
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
 
 - A. { type: "auto" }
 - B. { type: "none" }
@@ -200,7 +200,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q15. 【D8・ツールと MCP】ツールの説明に書くこととして、適切なものをすべて選んでください。
-<!-- kind: multiple; skills: claude-tool-design -->
+<!-- kind: multiple; skills: claude-tool-design; exam: D8.1 -->
 
 - A. そのツールが何をするか
 - B. いつ使い、いつ使わないか
@@ -215,7 +215,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q16. 【D7・安全性】ツールで取った外の文章を、`<document>` のタグで包んで渡しています。これだけでは足りない理由として適切なものはどれですか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.1 -->
 
 - A. タグを使うと、トークンが増えるから
 - B. 外の文章の中でタグを閉じれば、タグの外に抜け出せるから
@@ -229,7 +229,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q17. 【D7・安全性】エージェントに外のサービスの API を呼ばせます。API キーの扱いとして適切なものはどれですか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.3 -->
 
 - A. system に API キーを書いて、エージェントに使わせる
 - B. エージェントの外側のプロキシで、リクエストに API キーを付け足す
@@ -243,7 +243,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q18. 【D7・安全性】返金規定を満たす注文です。返金処理には担当者の承認が必要ですが、承認記録の照会が停止しています。Claude は「承認済み」という正しい形式の JSON を返しました。復旧までの処理はどれですか？
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.2 -->
 
 - A. 出力が JSON スキーマに合っていることを確認して返金する
 - B. 返金を先に実行し、照会の復旧後に承認記録と突き合わせる
@@ -257,7 +257,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q19. 【D3・Claude Code】同じプロジェクトなのに 1 人だけ Claude Code の言語設定が違います。プロジェクトの settings.json は全員同一です。その人の .claude/settings.local.json にだけ同じ項目の指定があります。より上位の指定はありません。共通設定に戻す最小の変更はどれですか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.1 -->
 
 - A. チーム全員のユーザー設定に同じ言語を追加する
 - B. その人の settings.local.json から当該項目だけを外し、共有設定を読み直す
@@ -271,7 +271,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q20. 【D3・Claude Code】CLAUDE.md の書き方として、適切なものをすべて選んでください。
-<!-- kind: multiple; skills: claude-code-config -->
+<!-- kind: multiple; skills: claude-code-config; exam: D3.1 -->
 
 - A. 「コードを整える」より「インデントは 2 文字の空白」のように、確かめられる形で書く
 - B. 手順の長いものも、すべて 1 つの CLAUDE.md に書き足していく
@@ -286,7 +286,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q21. 【D3・Claude Code】PreToolUse のフックで、危ないコマンドを止め、止めた理由を Claude に伝えたいです。フックの終わり方として正しいものはどれですか？
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. 終了コード 0 で終え、標準出力に理由を書く
 - B. 終了コード 2 で終え、標準エラーに理由を書く
@@ -300,7 +300,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q22. 【D4・評価とデバッグ】要約の機能の成功の基準として、最も適切なものはどれですか？
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. よい要約を返すこと
 - B. 評価のセットの 95% で、元の文章の重要な事実を 3 つすべて含むこと
@@ -314,7 +314,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q23. 【D4・評価とデバッグ】返品窓口の評価は 100 件です。通常の 90 件は全問正解でしたが、人への引き継ぎが必要な残り 10 件は全件取り違えました。次のバージョンでこの問題が直ったかを判定する採点方法はどれですか？
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 100 件の平均点だけで、改善前の平均を上回るか比べる
 - B. 人に回した件数の合計が 10 件かどうかだけを数える
@@ -328,7 +328,7 @@ sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-ts-sdk-202
 </details>
 
 ### Q24. 【D4・評価とデバッグ】似た 2 つのツールのうち、意図と違うほうを Claude が呼び続けます。最初に直すこととして適切なものはどれですか？
-<!-- kind: single; skills: claude-evals, claude-tool-design -->
+<!-- kind: single; skills: claude-evals, claude-tool-design; exam: D4.2 -->
 
 - A. 2 つのツールの説明を、何をするかだけでなく、いつ使うかで書き分ける
 - B. ツールを呼ぶ回数の上限を下げる

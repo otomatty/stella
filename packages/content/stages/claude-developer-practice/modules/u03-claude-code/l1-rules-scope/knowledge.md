@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-code-memory-20261031]
 ## 知識問題
 
 ### Q1. 同じリポジトリの日本語訳だけに、長い用字表を適用します。担当者全員でバージョンをそろえ、別の言語を扱うときには読み込ませたくありません。どこに置きますか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. 全員のホームに同じ CLAUDE.md を手でコピーする
 - B. リポジトリの最上位の CLAUDE.md に用字表の全文を追記する

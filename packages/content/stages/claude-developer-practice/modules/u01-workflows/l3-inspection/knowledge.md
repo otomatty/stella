@@ -5,7 +5,7 @@ sourceRefs: [SRC-anthropic-effective-agents-defs-20261031]
 ## 知識問題
 
 ### Q1. 設備の異音を調べます。調べる部品は、直前の点検写真に何が写ったかで決まります。調査は最大4回、部品の交換は別の担当者が行います。どの設計が合いますか。
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; exam: D1.1 -->
 
 - A. すべての部品を決まった順に撮影し、常に4枚目だけで判断する
 - B. 交換までを自動化し、分からない場合は調査を際限なく続ける

@@ -19,7 +19,7 @@ sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-docs-batch-20261031, SRC
 </details>
 
 ### Q2. 5 万件の短い問い合わせ履歴を分類します。全体は 100 MB、依頼者は画面を閉じています。翌日以降に集計でき、期限までに完了しなかった分は後で再処理できます。費用を抑える案はどれですか？
-<!-- kind: single; skills: claude-cert-exam-plan, claude-batches -->
+<!-- kind: single; skills: claude-cert-exam-plan, claude-batches; exam: D5.3 -->
 
 - A. 各件をストリーミングで送り、先頭の文字が返ったら次の件を始める
 - B. Message Batches API に送り、結果を照合して未完了の件を拾う

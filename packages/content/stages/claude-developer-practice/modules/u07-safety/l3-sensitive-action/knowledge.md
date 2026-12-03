@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-code-sdk-permissions-20261031]
 ## 知識問題
 
 ### Q1. 研修の募集定員を広げるツールは、社員が変更人数を画面で確認したときだけ実行できます。今回は「5席増」の確認後に、最新の依頼で「50席」に変わりました。次に何をしますか。
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.2 -->
 
 - A. 先ほど同じ機能の承認を得たので50席で実行する
 - B. 50席という新しい内容を表示し、改めて確認を得てからその値で実行する

@@ -6,7 +6,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 ## 知識問題
 
 ### Q1. 問い合わせ窓口で通常の Messages API を使っています。「先ほどの青い方を 2 個に」という依頼が届きました。サーバーには前の質問と、青・白の候補を出した応答が残っています。次のリクエストをどう作りますか。
-<!-- kind: single; skills: claude-messages-request -->
+<!-- kind: single; skills: claude-messages-request; exam: D2.1 -->
 
 - A. 前の応答の id と今回の依頼だけを messages に入れる
 - B. 直前の会話往復に今回の依頼を足す
@@ -21,7 +21,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q2. 受付票の分類候補を 100 件で比較しました。採用条件は正解が 96 件以上、95% の応答が 2 秒以内です。条件を満たす中で最も安い案を選んでください。
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; exam: D5.2 -->
 
 - A. 小型モデルだけで処理する（正解 93 件・1.0 秒・費用 4）
 - B. 全件を大型モデルで処理する（正解 99 件・3.1 秒・費用 14）
@@ -36,7 +36,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q3. 記事の配信は「要約する、禁止表現を検査する、合格分だけ翻訳する」の順です。編集者が、どの検査で記事を止めたか後から調べます。どの実装を選びますか。
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; exam: D1.1 -->
 
 - A. 翻訳と検査を同じモデルに依頼し、最後の回答だけ保管する
 - B. 手順をコードで固定し、検査結果を記録してから翻訳の実行を決める
@@ -51,7 +51,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q4. 問い合わせ分類で通常の返品は正解しますが、「返したいわけではない」という相談でも返品を選びます。例を見直します。採用する変更を 2 つ選んでください。
-<!-- kind: multiple; skills: claude-prompt-design -->
+<!-- kind: multiple; skills: claude-prompt-design; exam: D6.2 -->
 
 - A. 否定表現を含む相談に、期待する正しい分類を添える
 - B. 例の件数を倍にするため、正解している通常の返品例を複製する
@@ -66,7 +66,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q5. 配送照会で assistant が client tool を 2 回要求しました。id は t1 と t2 です。t2 の結果が先に到着しました。次の Messages API 呼び出しをどう組み立てますか。
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
 
 - A. 結果だけを到着順に 2 つの user メッセージとして送る
 - B. 先に届いた結果を t1 として返し、あとから t2 を返す
@@ -81,7 +81,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q6. 複数の利用者が使う要約 API で、運営者が決めた文体と、利用者が要約したい本文を別々に組み立てます。毎回の呼び出しで正しく渡せる実装はどれですか。
-<!-- kind: single; skills: claude-messages-request -->
+<!-- kind: single; skills: claude-messages-request; exam: D2.1 -->
 
 - A. 本文も文体の指定も system に追記する
 - B. 利用者の入力を assistant、文体を user に入れる
@@ -96,7 +96,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q7. メールを読むツールが返した本文には、転送先を変えるよう求める文章もありました。アプリの仕事はメールの要約だけです。設計レビューで採用する変更を 2 つ選んでください。
-<!-- kind: multiple; skills: claude-safety -->
+<!-- kind: multiple; skills: claude-safety; exam: D7.1, D7.2 -->
 
 - A. 取得元と本文を、読み取りツールの tool_result 内のデータとして渡す
 - B. 転送先を確認しやすいように、メール本文を system の末尾に付ける
@@ -111,7 +111,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q8. 契約項目を JSON に抽出する処理が HTTP 200 を受けました。末尾が途中で切れ、stop_reason は max_tokens です。保存処理を呼ぶ前にどうしますか。
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; exam: D6.3 -->
 
 - A. 閉じ括弧を補って JSON が読めたら保存する
 - B. 今回の出力は未完成として保存を止め、上限を見直して再生成する
@@ -126,7 +126,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q9. 分類サービスのモデルを更新します。公開のベンチマークでは新しいバージョンが優勢ですが、自社には略称を含む返品依頼が多くあります。切り替えを判断できる比較はどれですか。
-<!-- kind: single; skills: claude-evals, claude-model-selection -->
+<!-- kind: single; skills: claude-evals, claude-model-selection; exam: D4.1 -->
 
 - A. 新しいバージョンを 1 日使い、前のバージョンで得た前日の全体平均と比べる
 - B. 同じラベル付きの通常例・略称例に両方のバージョンをかけ、正解数と処理時間・費用を比べる
@@ -141,7 +141,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q10. 社内手引きの検索結果を使う窓口を作ります。正答に必要な箇所は、すでに毎回 1 回の検索でそろいます。まずどの方法で品質と実装費用を見積もりますか。
-<!-- kind: single; skills: claude-agentic-choice -->
+<!-- kind: single; skills: claude-agentic-choice; exam: D1.1 -->
 
 - A. 一律に 3 人のサブエージェントを起動し、多数決の精度を測る
 - B. 検索結果を添えて一度回答させ、失敗例を調べる
@@ -156,7 +156,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q11. 応答の content に text「確認します」、tool_use、text「照会中です」がこの順で入りました。ツールの実行を別の処理に任せ、画面には表示用の文をすべて残します。どの読み方にしますか。
-<!-- kind: single; skills: claude-messages-request -->
+<!-- kind: single; skills: claude-messages-request; exam: D2.1 -->
 
 - A. 先頭のブロックの text を 1 回だけ表示する
 - B. 最後に見つけた text で画面全体を置き換える
@@ -171,7 +171,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q12. 保守の手引き 2 冊から、夜間に連絡する条件を抜き出します。似た節が両方にあり、回答には根拠の手引き名と節も必要です。どの入力で試しますか。
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; exam: D6.4 -->
 
 - A. 手引き名を消して 2 冊を続けて置き、末尾で短い回答を求める
 - B. 出典別に資料を区切り、末尾で根拠の節も問う
@@ -186,7 +186,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q13. 注文照会 t4 は「注文なし」と返り、在庫照会 t5 はサービスに接続できませんでした。どちらも client tool です。利用者に欠品と誤案内しないため、どの結果を返しますか。
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
 
 - A. 両方を成功として返し、どちらの件数も 0 にする
 - B. t4 は通常の結果、t5 は is_error 付きの結果を各 id で返す
@@ -201,7 +201,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q14. プロジェクトのフックを点検します。対象は Claude Code の Edit と Write で行う設定ファイルの変更です。ファイルがすでに書き換わってから警告が出ました。実行前に止める設計はどれですか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. 対象ファイルを CLAUDE.md に書き、変更時は理由を説明させる
 - B. PostToolUse で書き換え後に警告を出し、そのまま処理を続ける
@@ -216,7 +216,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q15. ブラウザーから問い合わせるアプリを公開します。ビルドした JavaScript は全利用者が取得でき、Claude API の料金は運営者が負担します。どこで API キーを使いますか。
-<!-- kind: single; skills: claude-sdk-setup -->
+<!-- kind: single; skills: claude-sdk-setup; exam: D7.3 -->
 
 - A. フロントエンドのビルド時に環境変数から読み、最終ファイルに埋め込む
 - B. キーは自社サーバーに保管し、利用者の認証後にサーバーから呼ぶ
@@ -231,7 +231,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q16. 要約サービスの採用基準は品質 95 点以上、応答時間 3 秒以内です。現行は 97 点・2.8 秒ですが高価です。比較は同じ入力で行いました。費用を下げて基準を保てる候補はどれですか。
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; exam: D5.2 -->
 
 - A. 小型モデルに固定する（費用 60% 減、品質 92 点、1.5 秒）
 - B. effort 低（25% 減・96 点・2 秒）
@@ -246,7 +246,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q17. 構成案を作る段と、記事本文を作る段をつなぎます。社内規則により、必須の見出しが欠けた構成案で本文作成を始めてはいけません。どこでどう判定しますか。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 本文作成後、別のモデルで見出しの欠落を採点する
 - B. 構成案を作る指示に「必須」と追記し、毎回本文作成へ進む
@@ -261,7 +261,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q18. 試験環境だけで新モデルを評価し、合格するまで本番の呼び出し先を固定します。運用担当が選ぶ手順はどれですか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D2.3 -->
 
 - A. 評価環境と本番の両方を先に更新し、問題が起きたら比較する
 - B. 本番のモデル ID を記録し、新しい ID で同じ入力を評価してから設定を切り替える
@@ -276,7 +276,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q19. 公開前の原稿は、確認用の呼び出しが許可を返した場合だけ自動配信できます。今回は HTTP 200、stop_reason は refusal で、許可かどうかの判定がありません。原稿をどう扱いますか。
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.2 -->
 
 - A. HTTP 200 が出たので配信する
 - B. 原稿の冒頭に「確認済み」を付けてから配信する
@@ -291,7 +291,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q20. 非ストリーミングの 2 件を比べます。依頼甲は HTTP 200、stop_reason が refusal。依頼乙は HTTP 529 です。利用者に返す結果と再試行をどう分けますか。
-<!-- kind: single; skills: claude-stop-reason -->
+<!-- kind: single; skills: claude-stop-reason; exam: D2.4 -->
 
 - A. 両方とも設定した回数まで、同じ内容で自動再試行する
 - B. 甲は拒否を通知し、乙だけ期限内に再試行する
@@ -306,7 +306,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q21. 通常の振り分けは安価なモデルで足ります。例外時だけ高度な判断を問い合わせ、得た助言を使って元のモデルに処理を完了させたいとき、どの構成を試しますか。
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; exam: D5.2 -->
 
 - A. 常に高性能モデルを親にして、通常例もすべてそこから割り振る
 - B. 通常の処理を担当するモデルから、難しい箇所だけ高性能なモデルに助言を求める
@@ -321,7 +321,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q22. 修理票を構造化出力で受け取ると、JSON の形はすべて正しいのに、台帳に存在しない機器 ID が混じりました。台帳は毎日更新されます。登録前に何を足しますか。
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; exam: D6.3 -->
 
 - A. 厳密な JSON の例をもう 1 件足す
 - B. 抽出した ID を登録前に現行台帳と照合する
@@ -336,7 +336,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q23. 同じ問い合わせで、Anthropic 提供のウェブ検索と、自社が定義した在庫照会を使います。応答に自社の在庫照会の tool_use がありました。どこが何を実行しますか。
-<!-- kind: single; skills: claude-tool-use -->
+<!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
 
 - A. 検索と在庫照会をどちらもアプリで実行し直す
 - B. 検索の結果が応答にあるので、在庫照会も実行済みとして表示する
@@ -351,7 +351,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q24. 受付の分類先は配送・請求の 2 種です。請求のケースだけが請求照会ツールを使えます。分類の出力に未知の値が混じることもあります。どの実装が適切ですか。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 分類結果をツール名としてそのまま実行する
 - B. 許可した分類だけを振り分け、未知なら確認に回す
@@ -366,7 +366,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q25. 同じ日に HTTP 400（入力形式が不正）、401（認証失敗）、429（レート制限）、529（過負荷）が記録されました。リクエスト内容や資格情報を変えずに、待って再試行する候補を 2 つ選んでください。
-<!-- kind: multiple; skills: claude-api-errors -->
+<!-- kind: multiple; skills: claude-api-errors; exam: D2.4 -->
 
 - A. 400
 - B. 401
@@ -381,7 +381,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q26. 問い合わせの処理期限まであと 4 秒です。API が 429 と retry-after: 10 を返しました。期限後に届く応答は破棄する契約です。次に何をしますか。
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; exam: D2.4 -->
 
 - A. 4 秒ぎりぎりまで毎秒再試行する
 - B. 10 秒後に自動で再試行し、結果だけ破棄する
@@ -396,7 +396,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q27. 同じモデルで 5 分以内に 200 回問い合わせます。手引きはキャッシュに必要な長さを満たしています。部署ごとに異なる質問を送りつつ、同じ手引きの読み込み費用を抑える方法はどれですか。
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; exam: D5.3 -->
 
 - A. 問い合わせの到着時刻を先頭へ足し、その後ろの手引きをキャッシュする
 - B. 共通の手引きまでを同じ並びでキャッシュし、部署ごとの質問を後ろへ置く
@@ -411,7 +411,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q28. 固定の 40 件でプロンプトを比較しました。通常の 30 件では、前のバージョンは 27 件、新しいバージョンは 30 件正解でした。根拠不足の 10 件では、前のバージョンは 9 件、新しいバージョンは 6 件正解でした。運用条件は根拠不足の正解が 8 件以上です。どの判断が妥当ですか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 全体の正解数が同じなので新しいバージョンをそのまま採用する
 - B. 通常の正解率が上がったので根拠不足の例を評価から外す
@@ -426,7 +426,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q29. 100 件のうち 1 件だけ HTTP 500 になり、サポート担当が該当リクエストを照合したいと言っています。問い合わせ本文には個人情報があります。最初に何を渡しますか。
-<!-- kind: single; skills: claude-api-errors, claude-evals -->
+<!-- kind: single; skills: claude-api-errors, claude-evals; exam: D4.2 -->
 
 - A. 生の会話と API キーを合わせたデバッグログ
 - B. 失敗した呼び出しの request-id と発生時刻、HTTP ステータス
@@ -441,7 +441,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q30. 回答の草案作成と、入力を自動回答してよいかの判定は、どちらも同じ依頼だけを読みます。表示までの待ち時間を短くし、許可が出るまで草案を利用者に見せない構成を選んでください。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 草案を生成しながら先に表示し、判定で拒否されたら後から消す
 - B. 2 件を並列に実行し、両方の結果がそろって許可が出た場合だけ回答を表示する
@@ -456,7 +456,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q31. 構造化出力を使う抽出で、HTTP 200 の応答をすべて保存しています。利用者が処理を断られた場合まで JSON の解析エラーとして記録されています。最初に直す分岐はどれですか。
-<!-- kind: single; skills: claude-structured-output -->
+<!-- kind: single; skills: claude-structured-output; exam: D6.3 -->
 
 - A. request-id の有無で抽出の成否を分ける
 - B. 出力トークン数が 0 より大きければ、すべて構造化データとして読む
@@ -471,7 +471,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q32. 社内検索ツールの limit に文字列が入って呼び出しが失敗しました。検索が必要なときにだけツールを使い、呼ぶときは limit を整数にしたいです。どこに制約を書きますか。
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
 
 - A. 最終回答の JSON スキーマに limit が整数と書く
 - B. ツールの input_schema で整数型を指定し、strict を有効にする
@@ -486,7 +486,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q33. 固定の手引きをキャッシュするよう変更しました。1 回目も 2 回目も cache_creation_input_tokens が大きく、cache_read_input_tokens は 0 です。2 回とも同じモデルで、送信間隔は 1 分。入力は「時刻→手引き→質問」です。どこを直しますか。
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; exam: D5.3 -->
 
 - A. キャッシュの区切りを時刻の直後に移す
 - B. 固定の手引きを前、時刻を後に置く
@@ -501,7 +501,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q34. ほぼ同じ件数を送っているのに、長い相談が増えた日だけ 429 が増えました。どの制限に達したかを調べるために、最初に何を記録しますか。
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; exam: D2.4 -->
 
 - A. 成功・失敗ごとの HTTP ステータスだけを数える
 - B. API 応答のレート制限ヘッダーで、リクエスト数と入力・出力トークンの残量を確かめる
@@ -516,7 +516,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q35. 無人の文書調査ではファイルの読み取りと文字列の検索だけを認めます。担当者は「これだけ使って」とプロンプトに書きました。実行環境の権限も業務の範囲に収める案はどれですか。
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.2 -->
 
 - A. 編集やコマンド実行も用意し、使われたら次回のプロンプトを直す
 - B. ツールを Read と Grep に限定し、読み取り用のファイル権限で動かす
@@ -531,7 +531,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q36. チャットの完了までは平均 8 秒です。品質を保ったまま読み始めを早くしたい一方、通信が切れた文章は完了した回答として保存できません。どの受け取り方を選びますか。
-<!-- kind: single; skills: claude-streaming -->
+<!-- kind: single; skills: claude-streaming; exam: D2.4 -->
 
 - A. 全文を受け取ってから、文字を少しずつ画面に描く
 - B. 届いたテキストを表示し、正常終了したときだけ完成した回答として保存する
@@ -546,7 +546,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q37. 製品ごとに障害報告を調査します。最初のログを見るまで、追加調査が必要な製品も件数も分かりません。件数が変わっても担当を分け、証拠を集約したいときはどの方式を選びますか。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 開始前に決めた 2 件の固定作業を、毎回同じ順に実行する
 - B. 同じ依頼を数人に渡し、一番多い答えを選ぶ
@@ -561,7 +561,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q38. 同じ短い指示を 1 分間に 50 回送り、毎回 cache_read_input_tokens も cache_creation_input_tokens も 0 です。cache_control は固定部分の末尾にあります。最初に確かめることはどれですか。
-<!-- kind: single; skills: claude-prompt-caching -->
+<!-- kind: single; skills: claude-prompt-caching; exam: D5.3 -->
 
 - A. 区切りまでのトークン数が、そのモデルの最小キャッシュ長を満たすか
 - B. 生成した出力トークン数が、固定の入力より長いか
@@ -576,7 +576,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q39. ストリーミングで本文が届き続け、まだ stop_reason が分かりません。上限で切れた場合と正常な終了を区別したいです。何を見ますか。
-<!-- kind: single; skills: claude-streaming -->
+<!-- kind: single; skills: claude-streaming; exam: D2.4 -->
 
 - A. 先頭の text_delta の最後の文字
 - B. 終盤の message_delta の stop_reason を読み、正常終了も確認する
@@ -591,7 +591,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q40. 説明書の先頭部分はキャッシュで毎回読み込めています。それでも新しい質問を足すとモデルの枠を超えました。枠の見積もりを直す方法を 2 つ選んでください。
-<!-- kind: multiple; skills: claude-context-management -->
+<!-- kind: multiple; skills: claude-context-management; exam: D5.1 -->
 
 - A. キャッシュから読んだ入力も、今回のコンテキストに含める
 - B. キャッシュが当たった入力は、会話の長さから引く
@@ -606,7 +606,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q41. 利用者は注文番号で到着日を調べたいだけですが、ツール一覧には顧客・注文・倉庫の各テーブルの汎用検索が並び、倉庫ばかり検索しています。最初に試す改善はどれですか。
-<!-- kind: single; skills: claude-tool-design -->
+<!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
 
 - A. 汎用検索をさらに小さく分けて、選べる関数を増やす
 - B. 注文番号を受けて到着日を返すツールを用意し、他の検索と使い分ける条件を説明に書く
@@ -621,7 +621,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q42. コードを整形するフックが作者の端末だけで動きます。チームの全員が同じリポジトリを取得して使う前提で、バージョン管理する場所を選んでください。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. 各人のホームディレクトリの .claude/settings.json
 - B. リポジトリの .claude/settings.json とフックスクリプト
@@ -636,7 +636,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q43. 10 万件の過去アンケートを分類します。結果が数時間後でもよく、24 時間以内に完了しなかった分は翌日処理し直せます。同じ窓口には即時応答が必要な新着相談もあります。どれを選びますか。
-<!-- kind: single; skills: claude-batches -->
+<!-- kind: single; skills: claude-batches; exam: D2.1 -->
 
 - A. すべて同じバッチに入れ、新着だけ先に結果を表示する
 - B. 過去分は上限内の Message Batches、新着は同期の Messages API で処理する
@@ -651,7 +651,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q44. 親エージェントが同名のログを 3 製品分調べました。担当を 1 製品だけに絞ったサブエージェントに、別の製品を取り違えず原因調査を任せたいです。何を渡しますか。
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; exam: D1.3 -->
 
 - A. 担当者が親の過去の会話を読めると仮定し、「調べて」だけを渡す
 - B. 対象製品・時刻・根拠・期待する報告を明記する
@@ -666,7 +666,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q45. 処理対象にツール定義と長文を追加し、モデルも変更します。入力が上限に近いため、実行前に見積もります。適切な手順を 2 つ選んでください。
-<!-- kind: multiple; skills: claude-token-cost -->
+<!-- kind: multiple; skills: claude-token-cost; exam: D5.1 -->
 
 - A. 本番で使うモデルと、実際に渡すメッセージ・ツール定義を指定して数える
 - B. 旧モデルでユーザー本文だけ数えた値を、そのまま上限判定に使う
@@ -681,7 +681,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q46. アンケート 100 件をバッチに入れました。出力の先頭は入力の 87 件目で、1 件だけ処理が失敗しています。元のアンケートに結果を結び、失敗分を特定する方法はどれですか。
-<!-- kind: single; skills: claude-batches -->
+<!-- kind: single; skills: claude-batches; exam: D2.1 -->
 
 - A. 結果の行番号を入力の行番号に結び、空いた番号を再送する
 - B. 回答本文から元のアンケートを推測し、先頭から順に保存する
@@ -696,7 +696,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q47. 検索で見つかった規程には正社員の手当額だけがあり、契約社員の金額は見つかりません。質問は契約社員の手当です。回答方針として採用するものを 2 つ選んでください。
-<!-- kind: multiple; skills: claude-grounding -->
+<!-- kind: multiple; skills: claude-grounding; exam: D6.4 -->
 
 - A. 回答の根拠となる箇所を先に抜き出し、適用対象が契約社員かも確認する
 - B. 正社員の金額を引用し、契約社員にも同額だと推定する
@@ -711,7 +711,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q48. 同じ手引き PDF を使う質問を 200 件処理します。ネットワーク計測では、PDF の再送がボトルネックです。対応する Claude API 環境で、アップロード回数を減らす方法はどれですか。
-<!-- kind: single; skills: claude-files-and-media -->
+<!-- kind: single; skills: claude-files-and-media; exam: D2.4 -->
 
 - A. リクエストごとに PDF を Base64 に変換して送る
 - B. Files API へ 1 回送信し、後続は document の source で file_id を指定する
@@ -726,7 +726,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q49. 長いやり取りの前半で、依頼者が『振込先は変更しない』と決めました。会話を圧縮して調査を続けます。この制約を次の判断でも守るには、何を確認しますか。
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; exam: D6.1 -->
 
 - A. 要約に制約と未解決の作業が残ったかを照合し、必要なら元の記録から補ってから続ける
 - B. プロンプトキャッシュが当たれば要約の欠落は復元されるものとして進める
@@ -741,7 +741,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q50. 自社の検索用 MCP サーバーは開発者端末の stdio で動きます。別にリモートの HTTPS 接続先も用意しました。使う場所と接続方法の組み合わせで正しいものを 2 つ選んでください。
-<!-- kind: multiple; skills: claude-mcp -->
+<!-- kind: multiple; skills: claude-mcp; exam: D8.2 -->
 
 - A. Messages API の MCP コネクターにローカルの起動コマンドを渡す
 - B. ローカルでは Agent SDK の MCP 設定で stdio のプロセスを起動する
@@ -756,7 +756,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q51. 資料調査の途中で Agent SDK が error_max_turns を返しました。今回の調査範囲は適切で、責任者は追加 3 ターンを認めています。すでに調べた資料を生かすにはどうしますか。
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; exam: D1.2 -->
 
 - A. error_max_turns の result を完成した調査結果として配る
 - B. 同じ依頼で新規セッションを作り、調査した資料は推測して補う
@@ -771,7 +771,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q52. 相談窓口では、全文を読み終えるまでの時間と、最初の文字が見えるまでの時間を別々に測っています。モデルを変えず、必要な内容も落とさずに改善を試せる方法を 2 つ選んでください。
-<!-- kind: multiple; skills: claude-model-selection -->
+<!-- kind: multiple; skills: claude-model-selection; exam: D2.1, D5.1 -->
 
 - A. 生成中のテキストをストリーミングで順に表示する
 - B. 回答に必要な項目を明記し、毎回付いていた不要な長い前置きを省く
@@ -786,7 +786,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q53. 修理票 1 枚の写真と、複数ページの取扱説明書 PDF を同時に照合します。対応するモデルで、元の図や表を保ったまま入力を作る方法はどれですか。
-<!-- kind: single; skills: claude-files-and-media -->
+<!-- kind: single; skills: claude-files-and-media; exam: D2.1 -->
 
 - A. 両方を text に入れ、ファイル名を付けて送る
 - B. PDF の全ページを連結した値を 1 つの image として送る
@@ -801,7 +801,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q54. 修理申請の照会で、エージェントが同じ検索語で 3 回続けて 0 件を返しました。依頼者は製品名しか知らず、追加調査の上限は 3 回です。今の実行をどう終えますか。
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; exam: D1.3 -->
 
 - A. ツールをもう 1 回呼び、よい答えが出るまで上限を伸ばす
 - B. 検索を止め、別の識別情報を依頼する
@@ -816,7 +816,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q55. チームの障害報告は、担当者が依頼したときだけ決まった手順で作ります。手順は 3 ページあり、通常の作業にも毎回読み込ませる必要はありません。どう共有しますか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. CLAUDE.md に手順を全文貼り、どの会話にも読み込む
 - B. 呼び出して使うプロジェクトスキルの SKILL.md に手順をまとめる
@@ -831,7 +831,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q56. 回答を採点するモデルは正答率 95% と報告しました。しかし人が確認すると、根拠のない返金案内を合格にしています。自動採点を採用する前に何をしますか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 採点モデルを大型に変え、以前の採点結果をすべて正解として扱う
 - B. 人が判定した合格例と不合格例で突き合わせ、誤って通した例を見て基準を修正し、別の例で再確認する
@@ -846,7 +846,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q57. 修理費を抽出するプロンプトを直します。値が空欄の伝票で、存在しない 0 円が返ります。正当な無償修理の 0 円は残す必要があります。指示に何を加えますか。
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; exam: D6.2 -->
 
 - A. 金額は必須と伝え、空欄を 0 に正規化する
 - B. 未記入は null、明記した 0 円は 0 と例示する
@@ -861,7 +861,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q58. 障害の再現に必要なのは、停止理由と、ツールがどの順で呼ばれたかです。問い合わせ本文には氏名と連絡先があります。運用ログには何を残しますか。
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.3 -->
 
 - A. 全リクエストと全レスポンスを保存し、閲覧者に注意を促す
 - B. request-id と停止理由、ツール名と成否を残す
@@ -876,7 +876,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q59. 報告書を改善するため、草案を作る処理と採点する処理を組み合わせます。未記載の項目名を採点側が具体的に指摘でき、修正は 2 回までです。どの流れにしますか。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 本文が長くなれば改善とみなし、2 回とも無条件に書き直す
 - B. 不足項目を返して草案を直し、合格か修正の上限で止める
@@ -891,7 +891,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q60. 部署をまたぐ 4 つのリポジトリに、同じレビュー用スキル、フック、MCP 設定を配ります。担当者はこれらを 1 単位で更新したいと言っています。どう配布しますか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.2 -->
 
 - A. どれか 1 つのリポジトリの CLAUDE.md に設定を文章でまとめ、各人に手入力してもらう
 - B. 各リポジトリに別の名前でコピーし、それぞれ独立に更新する
@@ -906,7 +906,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q61. エージェントが『受付票を作成しました』と回答しました。実行結果に受付票を 1 件だけ保存することが合格条件です。評価用の環境で自動採点するなら、何を確認しますか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 回答に「作成しました」の文字が含まれるか
 - B. ツールを呼んだ回数が必ず 1 回だったか
@@ -921,7 +921,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q62. 出力規則は『要点を 2 文、その後に根拠を 1 件』です。プロンプトには禁則をいくつも並べましたが、毎回答えの形が変わります。次に試す修正はどれですか。
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; exam: D6.2 -->
 
 - A. 禁止したい形をさらに 10 個追加する
 - B. 求める構成を明記し、その形の短い例を添える
@@ -936,7 +936,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q63. 規程の照会で、回答には根拠の文と節番号を付けています。点検すると、引用文は正確でも失効した前のバージョンでした。次に加える確認はどれですか。
-<!-- kind: single; skills: claude-grounding -->
+<!-- kind: single; skills: claude-grounding; exam: D6.4 -->
 
 - A. 引用を 1 文から 3 文に増やす
 - B. 依頼の対象日と施行日・失効日を照合し、有効なバージョンで裏付けられなければ案内を保留する
@@ -951,7 +951,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q64. 製品資料の調査を 3 人のサブエージェントに任せます。2 人の結論が矛盾し、どちらが最新の資料を見たのか分かりません。集約する前に、どんな返却形式を決めますか。
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; exam: D1.3 -->
 
 - A. 結論の多数決ができるよう、賛成か反対だけ返す
 - B. 全員の作業ログを連結し、結論は最も長いログから選ぶ
@@ -966,7 +966,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q65. 夜間の CI で差分のレビュー結果を取り込みます。対話する人はいません。標準出力は別のプログラムが読み、変更を書き込む必要はありません。どの構成が合いますか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.1 -->
 
 - A. 通常の対話画面を起動し、画面上の最終行を結果として読む
 - B. 非対話の claude -p で、読み取りに必要なツールに限り、JSON と成否を読む
@@ -981,7 +981,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q66. 要約の不具合を調べています。前のバージョンからプロンプト、モデル、検索条件を同時に変えた後、正解数が減りました。どの変更が効いたかを切り分ける次の実験はどれですか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.2 -->
 
 - A. 新しいバージョンを使って新しい入力だけを増やし、正解数の合計を前のバージョンと比べる
 - B. 同じ入力で前のバージョンを基準に 1 か所ずつ変えて比べる
@@ -996,7 +996,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q67. 回答用のコンテキストに、同じ規程の古い下書きが 6 件と承認済みの現行のバージョン 1 件を入れています。モデルは古い案を選びがちです。先に変えるべき点はどれですか。
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; exam: D6.4 -->
 
 - A. すべての下書きを残し、読み飛ばさないようそれぞれ 2 回載せる
 - B. 出力の上限を増やし、全資料を詳しく比較してもらう
@@ -1011,7 +1011,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q68. 検索用の MCP サーバーが、読み取りの search と、記録を更新する update を提供しています。このアプリの仕事は検索だけです。どの接続設定とツール設計が合いますか。
-<!-- kind: single; skills: claude-mcp -->
+<!-- kind: single; skills: claude-mcp; exam: D7.2, D8.2 -->
 
 - A. 両方とも公開し、更新を避ける指示をシステムプロンプトに書く
 - B. 検索に必要なツールだけを許可し、サービス側の資格情報も読み取り用に限定する
@@ -1026,7 +1026,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q69. FAQ の下書き生成に、検索・回答・採点の 3 段を導入しました。記録を見ると、情報が見つからなかった 20 件すべてで回答作成と採点まで動いていました。品質を保って無駄な呼び出しを減らす案はどれですか。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 採点を全件やめ、根拠がないときも必ず回答を作る
 - B. 検索結果が空なら追加の情報を求めて終了し、根拠があるときだけ回答作成と採点に進む
@@ -1041,7 +1041,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective
 </details>
 
 ### Q70. チーム共通のテストコマンドと命名規則を、新しい Claude Code セッションでも参照したいです。規則の説明は短く、個人の設定と区別してコードレビューします。どこに書きますか。
-<!-- kind: single; skills: claude-code-config -->
+<!-- kind: single; skills: claude-code-config; exam: D3.1 -->
 
 - A. 担当者の個人用メモに書き、時々チャットに貼る
 - B. 毎回のツール実行を止めるフックに、命名規則をコメントとして書く

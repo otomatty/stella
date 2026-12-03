@@ -5,7 +5,7 @@ sourceRefs: [SRC-anthropic-context-engineering-20261031]
 ## 知識問題
 
 ### Q1. 3時間の会議録から会計担当が知りたいのは、備品予算について決まった上限とその発言箇所です。決定は会議の途中にあり、全文はモデルの枠に入りません。どの部分を渡しますか。
-<!-- kind: single; skills: claude-context-management -->
+<!-- kind: single; skills: claude-context-management; exam: D6.4 -->
 
 - A. 最後の議題を優先し、末尾から枠に入る文字数だけを残す
 - B. 『予算』の登場回数と発言者の人数だけを渡す

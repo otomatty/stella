@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-code-sdk-secure-deployment-20261031]
 ## 知識問題
 
 ### Q1. 会議室の予約照会で、同名の予約者が別の部署にもいます。利用者は自部署の予約だけを読めます。検索ツールが結果を Claude に返す前にどこで確認しますか。
-<!-- kind: single; skills: claude-safety -->
+<!-- kind: single; skills: claude-safety; exam: D7.2 -->
 
 - A. 検索結果の全件を渡し、『他部署は回答しない』とだけ指示する
 - B. 利用者が質問に書いた部署名を採用して検索する

@@ -31,8 +31,22 @@
           "titleJa": "アーキテクチャとランタイムの選択",
           "summaryJa": "業務要件・エラー許容度・監査の制約から、ワークフローとエージェントのどちらにするか、オーケストレーターとサブエージェントへの分け方、自前のハーネスかマネージドな実行環境かを選ぶ。",
           "mockTarget": 4,
-          "topics": [],
-          "tasks": []
+          "topics": [
+            "5-1-1",
+            "5-1-2",
+            "5-1-3",
+            "5-1-4",
+            "5-2-1",
+            "5-2-2",
+            "5-2-3",
+            "5-2-4",
+            "5-2-5",
+            "5-4-2"
+          ],
+          "tasks": [
+            "claude-developer-foundations/m5-workflows-and-agents/q01-router",
+            "claude-developer-foundations/m5-workflows-and-agents/q02-chain-with-gate"
+          ]
         },
         {
           "id": "D1.2",
@@ -40,8 +54,8 @@
           "titleJa": "Agent SDKによる構築とフック",
           "summaryJa": "Agent SDK の定義と実行ループを組み立て、毎回必要な処理をフックに任せる。",
           "mockTarget": 4,
-          "topics": [],
-          "tasks": []
+          "topics": ["5-3-1", "5-3-2", "5-3-3", "5-4-1", "5-5-1", "5-5-2", "5-5-3"],
+          "tasks": ["claude-developer-foundations/m5-workflows-and-agents/q03-stop-conditions"]
         },
         {
           "id": "D1.3",
@@ -49,7 +63,7 @@
           "titleJa": "エージェントパターンの診断",
           "summaryJa": "実行記録から、ループが止まらない原因や情報が混ざる箇所を見つけ、終了条件や処理の分け方を直す。",
           "mockTarget": 4,
-          "topics": [],
+          "topics": ["5-3-2", "5-4-1", "5-4-3", "5-7-1", "5-7-2"],
           "tasks": []
         }
       ]
@@ -66,8 +80,33 @@
           "titleJa": "Messages APIの仕組み",
           "summaryJa": "入力と応答の仕様に合わせて Messages API のリクエストと応答処理を組み立て、用途に応じて即時処理かバッチ処理を選ぶ。",
           "mockTarget": 4,
-          "topics": [],
-          "tasks": []
+          "topics": [
+            "1-2-3",
+            "2-1-1",
+            "2-1-2",
+            "2-1-3",
+            "2-1-4",
+            "2-2-1",
+            "2-2-2",
+            "2-2-3",
+            "2-2-4",
+            "2-4-1",
+            "2-4-2",
+            "2-4-3",
+            "2-5-1",
+            "2-5-2",
+            "2-5-4",
+            "2-6-2",
+            "4-1-1",
+            "4-1-2"
+          ],
+          "tasks": [
+            "claude-developer-foundations/m2-messages-api/q01-build-messages",
+            "claude-developer-foundations/m2-messages-api/q02-route-stop-reason",
+            "claude-developer-foundations/m2-messages-api/q04-collect-stream",
+            "claude-developer-foundations/m2-messages-api/q05-batch-requests",
+            "claude-developer-foundations/m10-final-review/q01-support-assistant"
+          ]
         },
         {
           "id": "D2.2",
@@ -75,7 +114,7 @@
           "titleJa": "アプリケーション境界とサーフェスごとの動作",
           "summaryJa": "利用する画面や API ごとに指示とデータの通り道をたどり、セッションの分け方と入出力の形式を決める。",
           "mockTarget": 3,
-          "topics": [],
+          "topics": ["2-7-1", "2-7-2", "2-7-3"],
           "tasks": []
         },
         {
@@ -84,7 +123,17 @@
           "titleJa": "設定とSDLCへの統合",
           "summaryJa": "開発・CI・本番で読み込まれる設定をたどり、指示やモデルの版をどこで固定するか決める。",
           "mockTarget": 3,
-          "topics": [],
+          "topics": [
+            "1-2-1",
+            "6-1-1",
+            "6-1-2",
+            "6-1-4",
+            "6-1-5",
+            "6-4-3",
+            "6-8-1",
+            "6-8-2",
+            "7-2-2"
+          ],
           "tasks": []
         },
         {
@@ -93,8 +142,11 @@
           "titleJa": "統合のレジリエンス",
           "summaryJa": "イベントやエラーの記録から、応答の終了判定、再試行、ファイルの取り込みのどこを直すか特定する。",
           "mockTarget": 4,
-          "topics": [],
-          "tasks": []
+          "topics": ["2-3-1", "2-3-2", "2-3-3", "2-3-4", "2-3-5", "2-4-4", "2-4-5", "2-6-1"],
+          "tasks": [
+            "claude-developer-foundations/m2-messages-api/q03-retry-transient",
+            "claude-developer-foundations/m2-messages-api/q06-fix-stream-end"
+          ]
         }
       ]
     },
@@ -110,8 +162,8 @@
           "titleJa": "Claude Codeの操作",
           "summaryJa": "使う画面と作業内容に合わせて、Claude Code のセッション、指示ファイル、権限、実行モードを使い分ける。",
           "mockTarget": 3,
-          "topics": [],
-          "tasks": []
+          "topics": ["6-1-2", "6-1-3", "6-1-4", "6-2-1", "6-2-2", "6-3-1", "6-3-2"],
+          "tasks": ["claude-developer-foundations/m6-claude-code-and-mcp/q02-decide-tool-call"]
         },
         {
           "id": "D3.2",
@@ -119,7 +171,7 @@
           "titleJa": "Claude Codeのカスタマイズと拡張",
           "summaryJa": "チームの繰り返し作業に合う拡張手段を選び、ほかの人が導入して使える形にまとめる。",
           "mockTarget": 3,
-          "topics": [],
+          "topics": ["6-1-3", "6-2-3", "6-4-1", "6-4-2", "6-4-3"],
           "tasks": []
         }
       ]
@@ -136,8 +188,11 @@
           "titleJa": "評価の設計",
           "summaryJa": "品質目標を測る指標と比較用の問題を用意し、モデルによる採点が人の判定と合うかを確かめる。",
           "mockTarget": 3,
-          "topics": [],
-          "tasks": []
+          "topics": ["7-1-1", "7-1-2", "7-1-3", "7-1-4"],
+          "tasks": [
+            "claude-developer-foundations/m7-evals-and-debugging/q01-eval-compare",
+            "claude-developer-foundations/m7-evals-and-debugging/q02-calibrate-judge"
+          ]
         },
         {
           "id": "D4.2",
@@ -145,8 +200,8 @@
           "titleJa": "障害モードの診断",
           "summaryJa": "再現手順や実行記録をもとに、アプリの処理とモデルの出力のどちらで失敗したかを突き止め、原因を直す。",
           "mockTarget": 4,
-          "topics": [],
-          "tasks": []
+          "topics": ["2-2-3", "7-3-1", "7-3-2", "7-3-3", "7-3-4", "7-3-5"],
+          "tasks": ["claude-developer-foundations/m7-evals-and-debugging/q03-triage-failures"]
         }
       ]
     },
@@ -162,7 +217,7 @@
           "titleJa": "生成の仕組みとモデルのオプション",
           "summaryJa": "トークンの上限や生成結果のばらつきを踏まえ、推論量などの設定を変えたときの動作を説明する。",
           "mockTarget": 3,
-          "topics": [],
+          "topics": ["1-1-2", "1-1-3", "8-1-2", "8-4-1", "8-4-2"],
           "tasks": []
         },
         {
@@ -171,7 +226,7 @@
           "titleJa": "モデルティアの選択とリリース計画",
           "summaryJa": "品質・応答時間・費用の条件に合うモデルを選び、版を切り替える前に確かめる振る舞いを決める。",
           "mockTarget": 2,
-          "topics": [],
+          "topics": ["1-2-1", "8-1-1", "8-1-3", "8-4-3", "8-6-1", "8-6-2"],
           "tasks": []
         },
         {
@@ -180,8 +235,22 @@
           "titleJa": "コストの診断と最適化",
           "summaryJa": "使用量の内訳から費用がかかる処理を見つけ、キャッシュやバッチで減らせる額を見積もる。",
           "mockTarget": 3,
-          "topics": [],
-          "tasks": []
+          "topics": [
+            "2-5-3",
+            "8-2-1",
+            "8-2-2",
+            "8-2-3",
+            "8-3-1",
+            "8-3-2",
+            "8-3-3",
+            "8-5-1",
+            "8-5-2"
+          ],
+          "tasks": [
+            "claude-developer-foundations/m8-cost-speed-and-models/q01-cache-friendly-prompt",
+            "claude-developer-foundations/m8-cost-speed-and-models/q02-estimate-cost",
+            "claude-developer-foundations/m8-cost-speed-and-models/q03-place-breakpoints"
+          ]
         }
       ]
     },
@@ -197,7 +266,7 @@
           "titleJa": "長時間実行セッションのコンテキスト管理",
           "summaryJa": "長い作業で指示や情報が埋もれた原因を見つけ、履歴の圧縮、ツール出力の整理、セッションの分割を使い分ける。",
           "mockTarget": 3,
-          "topics": [],
+          "topics": ["5-6-1", "5-6-2", "5-6-3", "5-6-4", "5-6-5", "5-6-6", "6-3-2"],
           "tasks": []
         },
         {
@@ -206,8 +275,8 @@
           "titleJa": "プロンプトの改訂",
           "summaryJa": "期待と異なる出力を手がかりに指示の置き場所や例を見直し、以前できていたことも引き続きできるか確かめる。",
           "mockTarget": 2,
-          "topics": [],
-          "tasks": []
+          "topics": ["2-1-2", "3-1-1", "3-1-2", "3-1-3", "3-1-4", "7-2-2"],
+          "tasks": ["claude-developer-foundations/m3-prompt-and-output/q01-tagged-prompt"]
         },
         {
           "id": "D6.3",
@@ -215,8 +284,11 @@
           "titleJa": "構造化出力と防御的パース",
           "summaryJa": "モデルの応答をスキーマで検証し、形式が崩れた応答や自由文を後続の処理に安全に渡せるか判断する。",
           "mockTarget": 2,
-          "topics": [],
-          "tasks": []
+          "topics": ["3-2-1", "3-2-2", "3-2-3", "4-2-3", "4-2-5"],
+          "tasks": [
+            "claude-developer-foundations/m3-prompt-and-output/q02-extraction-schema",
+            "claude-developer-foundations/m10-final-review/q01-support-assistant"
+          ]
         },
         {
           "id": "D6.4",
@@ -224,8 +296,8 @@
           "titleJa": "グラウンディングと出典の引用",
           "summaryJa": "資料の量と更新頻度から全文を渡すか必要箇所を検索するかを選び、根拠の引用と資料に答えがない場合の応答を指定する。",
           "mockTarget": 3,
-          "topics": [],
-          "tasks": []
+          "topics": ["3-3-1", "3-3-2", "3-3-3", "3-3-4", "3-3-5"],
+          "tasks": ["claude-developer-foundations/m3-prompt-and-output/q03-grounded-answer"]
         }
       ]
     },
@@ -241,8 +313,8 @@
           "titleJa": "プロンプトインジェクションとジェイルブレイクへの防御",
           "summaryJa": "信頼できない入力が指示として扱われる経路を調べ、情報の流出や意図しない操作を防ぐ対策を組み合わせる。",
           "mockTarget": 2,
-          "topics": [],
-          "tasks": []
+          "topics": ["9-1-1", "9-1-2"],
+          "tasks": ["claude-developer-foundations/m9-security/q01-wrap-untrusted"]
         },
         {
           "id": "D7.2",
@@ -250,8 +322,11 @@
           "titleJa": "決定論的なガードレールと最小権限",
           "summaryJa": "操作に必要な権限を絞り、危険な処理をモデルの判断に頼らず実行前に止める。",
           "mockTarget": 2,
-          "topics": [],
-          "tasks": []
+          "topics": ["4-3-3", "5-5-1", "6-2-1", "9-1-3"],
+          "tasks": [
+            "claude-developer-foundations/m9-security/q02-least-privilege",
+            "claude-developer-foundations/m6-claude-code-and-mcp/q02-decide-tool-call"
+          ]
         },
         {
           "id": "D7.3",
@@ -259,7 +334,7 @@
           "titleJa": "APIキーと認証情報の取り扱い",
           "summaryJa": "API キーをサーバー側に保管し、用途と環境で分けて発行・更新し、使われ方を監視する。",
           "mockTarget": 2,
-          "topics": [],
+          "topics": ["1-2-4", "9-2-1", "9-2-2", "9-2-3", "9-2-4", "9-2-5"],
           "tasks": []
         }
       ]
@@ -276,8 +351,25 @@
           "titleJa": "ツールの設計とレスポンスの整形",
           "summaryJa": "ツールの責務に合わせて引数・説明・戻り値を設計し、失敗時の扱いと実行前に承認する条件を決める。",
           "mockTarget": 3,
-          "topics": [],
-          "tasks": []
+          "topics": [
+            "4-1-1",
+            "4-1-2",
+            "4-1-3",
+            "4-2-1",
+            "4-2-2",
+            "4-2-3",
+            "4-2-4",
+            "4-2-5",
+            "4-3-1",
+            "4-3-2",
+            "4-3-3",
+            "4-3-4"
+          ],
+          "tasks": [
+            "claude-developer-foundations/m4-tools/q01-tool-loop",
+            "claude-developer-foundations/m4-tools/q02-fix-tool-error",
+            "claude-developer-foundations/m10-final-review/q01-support-assistant"
+          ]
         },
         {
           "id": "D8.2",
@@ -285,8 +377,8 @@
           "titleJa": "MCPサーバーの開発と統合",
           "summaryJa": "提供するツール・資料・プロンプトを MCP サーバーに組み込み、導入先に合う接続方式と認証を選ぶ。",
           "mockTarget": 2,
-          "topics": [],
-          "tasks": []
+          "topics": ["6-5-1", "6-5-2", "6-5-3", "6-5-4", "6-6-1", "6-6-2", "6-6-3"],
+          "tasks": ["claude-developer-foundations/m6-claude-code-and-mcp/q01-mcp-catalog"]
         },
         {
           "id": "D8.3",
@@ -294,7 +386,7 @@
           "titleJa": "機能の提供手段の選択",
           "summaryJa": "機能の置き場所、保守担当、呼び出し方を比べ、組み込みツール・独自ツール・スキル・MCP から選ぶ。",
           "mockTarget": 2,
-          "topics": [],
+          "topics": ["4-1-4", "6-4-2", "6-7-1", "6-7-2"],
           "tasks": []
         }
       ]

@@ -5,7 +5,7 @@ sourceRefs: [SRC-mcp-resources-spec-20260728]
 ## 知識問題
 
 ### Q1. MCP 対応の社内アプリで、利用者が一覧から1つの会場を選びます。選んだ会場の座席図を毎回その URI で読めれば十分です。どの機能が合いますか。
-<!-- kind: single; skills: claude-mcp -->
+<!-- kind: single; skills: claude-mcp; exam: D8.2 -->
 
 - A. 会場別の座席図をリソースとして公開し、ホストが選択した URI を読み取る
 - B. すべての座席図をプロンプト名に含めて公開する

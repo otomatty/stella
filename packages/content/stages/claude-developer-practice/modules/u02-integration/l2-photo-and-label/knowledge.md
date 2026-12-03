@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-vision-20261031]
 ## 知識問題
 
 ### Q1. 検品画面は箱の写真を2枚送り、箱番号ごとに傷の有無を記録します。写真は毎回撮り直し、箱番号はカメラに写りません。モデルがどの箱を見たか分かる入力はどれですか。
-<!-- kind: single; skills: claude-files-and-media -->
+<!-- kind: single; skills: claude-files-and-media; exam: D2.1 -->
 
 - A. 2枚を送って最後に『一つ目と二つ目を適切に扱って』とだけ付ける
 - B. 2枚のファイル名に番号を付け、番号を伝えず画像データだけを送る

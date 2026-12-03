@@ -5,7 +5,7 @@ sourceRefs: [SRC-anthropic-effective-agents-20261031]
 ## 知識問題
 
 ### Q1. 施設アンケートの全回答について、設備の故障と接客への不満を別々に数えます。1件に両方が書かれることもあります。片方の担当が取りこぼさない割り振りはどれですか。
-<!-- kind: single; skills: claude-workflows -->
+<!-- kind: single; skills: claude-workflows; exam: D1.1 -->
 
 - A. 全回答を両方の担当に渡し、それぞれ該当する回答 ID を返してもらう
 - B. 各回答で主題を一つだけ選び、該当する担当にだけ渡す

@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-code-sdk-sessions-20261031]
 ## 知識問題
 
 ### Q1. 雑誌の校正が中断し、同じ端末で昨日は3件の作業をしました。どの会話にもメモが残っています。編集者から許可が出た記事だけを続けるには、どう再開しますか。
-<!-- kind: single; skills: claude-agent-sdk -->
+<!-- kind: single; skills: claude-agent-sdk; exam: D1.2 -->
 
 - A. 最後に開いた会話を無条件で続ける
 - B. 記事の管理番号に記録したセッション ID を指定して再開する

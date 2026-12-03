@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-evals-20261031]
 ## 知識問題
 
 ### Q1. 配送希望日の抽出を100件で比較しました。変更前も変更後も90件正解です。変更前に通っていた例が壊れていないかを判断するため、何を記録しますか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 各バージョンに含まれる入力の平均文字数だけを比べる
 - B. 正解数が同じなので、すべての結果を同一と記録する

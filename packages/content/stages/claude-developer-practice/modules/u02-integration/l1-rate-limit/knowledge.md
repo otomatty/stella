@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-rate-limits-20261031]
 ## 知識問題
 
 ### Q1. 問い合わせは毎分10件のままですが、長い議事録を添付するようになってから 429 が増えました。応答ヘッダーではリクエスト件数に余裕があり、入力トークンの残りは0です。まず調整するのはどれですか。
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; exam: D2.4 -->
 
 - A. 各呼び出しの出力上限だけを倍にする
 - B. 入力の量を見ながら送信を分散し、指定された再試行時間まで待つ

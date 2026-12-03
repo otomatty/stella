@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-errors-20261031]
 ## 知識問題
 
 ### Q1. 帳票アプリを更新した直後、同じ入力の再送がすべて HTTP 400 で失敗しました。応答には『未対応のフィールド名』とあります。当番が先に行う対応はどれですか。
-<!-- kind: single; skills: claude-api-errors -->
+<!-- kind: single; skills: claude-api-errors; exam: D2.4 -->
 
 - A. 今回追加した項目を仕様と突き合わせ、リクエストを直して1件で確認する
 - B. 再試行の上限を増やし、同じ本文が受理されるのを待つ

@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-prompting-20261031]
 ## 知識問題
 
 ### Q1. 窓口の閉鎖理由を分類しています。『日曜は終日休館』と『日曜は17時で閉館』が同じ分類に入ります。この二つを分けたいとき、例として何を足しますか。
-<!-- kind: single; skills: claude-prompt-design -->
+<!-- kind: single; skills: claude-prompt-design; exam: D6.2 -->
 
 - A. 両方の文と正しいラベルを対にして示し、終日と時刻指定で判断が変わることを伝える
 - B. 終日休館の例だけをさらに20件足す

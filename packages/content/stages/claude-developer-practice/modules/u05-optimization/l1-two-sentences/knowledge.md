@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-latency-20261031]
 ## 知識問題
 
 ### Q1. 店舗検索が返す答えは店名と営業時間だけで足ります。最初の文字はすぐ出ますが、余分な紹介文が長く、表示が終わるまで8秒かかります。まずどの変更を測りますか。
-<!-- kind: single; skills: claude-model-selection -->
+<!-- kind: single; skills: claude-model-selection; exam: D5.1 -->
 
 - A. 紹介文も含めて長文を一括表示し、最初の文字を出すのを遅らせる
 - B. 必要な二項目に出力を絞り、正確さと最後の文字までの時間を測る

@@ -186,7 +186,7 @@ it("全区分の注記と合格を数え、未知の項目と型の違反を区�
     const report = formatExamReport(blueprint, coverage);
     expect(report.match(/^\| D[1-8]\.\d+ /gm)).toHaveLength(24);
     expect(report).toContain(
-      "| D2.4 統合のレジリエンス | 20%の分野 | 0 | 0 | 1 | ⚠ 1 / 3 | 1 / 1 | ⚠ 1 / 4 | 3 / 5 |",
+      "| D2.4 統合のレジリエンス | D2 20% | 8 | 2 | 1 | ⚠ 1 / 3 | 1 / 1 | ⚠ 1 / 4 | 3 / 5 |",
     );
     expect(report).toContain("- その他 1 問");
     expect(report).toContain("| D2 アプリケーションと統合 | ⚠ 1 / 14 |");

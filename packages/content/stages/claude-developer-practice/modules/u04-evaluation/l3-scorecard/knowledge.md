@@ -5,7 +5,7 @@ sourceRefs: [SRC-claude-docs-eval-grading-20261031]
 ## 知識問題
 
 ### Q1. システム停止の案内文を採点します。『丁寧』の一言だけでは、採点者によって同じ文の点が割れました。自動採点を試す前に何を決めますか。
-<!-- kind: single; skills: claude-evals -->
+<!-- kind: single; skills: claude-evals; exam: D4.1 -->
 
 - A. 案内文の文字数が最多のものを満点にする
 - B. 合格と不合格を分ける条件を具体化し、人が判定した複数の例で基準を合わせる

@@ -19,7 +19,7 @@ function fixture(): ExamBlueprint {
 }
 
 function withContent(
-  patch: (blueprint: ExamBlueprint) => void,
+  patch: ((blueprint: ExamBlueprint) => void) | undefined,
   check: (root: string) => void,
 ): void {
   const root = mkdtempSync(join(tmpdir(), "stella-exam-blueprint-"));
@@ -46,9 +46,16 @@ function withContent(
       JSON.stringify({ id: "another-stage/m1/sample" }),
     );
     write("stages/another-stage/modules/m1/tasks/task.json", '{"id":"outside-task-dir"}');
+    // 一時ディレクトリには、このテストで書いたトピックと課題だけがある。
+    for (const domain of blueprint.domains) {
+      for (const item of domain.items) {
+        item.topics = [];
+        item.tasks = [];
+      }
+    }
     blueprint.domains[0].items[0].topics = ["2-4-5"];
     blueprint.domains[0].items[0].tasks = ["another-stage/m1/sample"];
-    patch(blueprint);
+    patch?.(blueprint);
     write(EXAM_BLUEPRINT_PATH, JSON.stringify(blueprint));
     check(root);
   } finally {
@@ -154,15 +161,12 @@ describe("試験の出題範囲の正本", () => {
   });
 
   it("基礎ステージのトピック ID と別ステージの課題 ID を参照できる", () => {
-    withContent(
-      () => {},
-      (root) => {
-        expect(readExamBlueprint(root).domains[0].items[0]).toMatchObject({
-          topics: ["2-4-5"],
-          tasks: ["another-stage/m1/sample"],
-        });
-      },
-    );
+    withContent(undefined, (root) => {
+      expect(readExamBlueprint(root).domains[0].items[0]).toMatchObject({
+        topics: ["2-4-5"],
+        tasks: ["another-stage/m1/sample"],
+      });
+    });
   });
   it("台帳に無い参照元を拒否する", () => {
     withContent(
