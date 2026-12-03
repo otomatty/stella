@@ -1,7 +1,6 @@
 {
   "schema": 2,
   "summary": [
-    "関連する値は、オブジェクトにまとめます。",
     "波かっこの中に、プロパティ名と値を書きます。",
     "値は、ドットとプロパティ名で取り出します。"
   ],
@@ -54,7 +53,7 @@
           }
         },
         {
-          "say": "題名とページ数は、どちらも同じ本の値です。",
+          "say": "題名とページ数を、セットにして扱いたいです。",
           "focus": [1, 3]
         }
       ]
@@ -77,25 +76,18 @@
       ],
       "beats": [
         {
-          "say": "別々だった題名とページ数を、近くに並べます。"
+          "say": "二つの値を、それぞれの名前と組にします。"
         },
         {
-          "say": "この二つの関連する値を、一つにまとめます。"
-        },
-        {
-          "say": "名前を付けた値をまとめたものを、オブジェクトと呼びます。",
+          "say": "名前を付けた値のまとまりを、オブジェクトと呼びます。",
           "term": {
             "text": "オブジェクト",
             "note": "名前を付けた値のまとまり"
           }
         },
         {
-          "say": "それぞれの値に、title と pages という名前を付けます。",
-          "speech": "それぞれの値に、タイトルとページズという名前を付けます。"
-        },
-        {
-          "say": "まとめた全体には、book という名前を付けます。",
-          "speech": "まとめた全体には、ブックという名前を付けます。"
+          "say": "この本のオブジェクトは、book という名前で扱います。",
+          "speech": "この本のオブジェクトは、ブックという名前で扱います。"
         }
       ]
     },
@@ -125,7 +117,7 @@
       "show": [0],
       "beats": [
         {
-          "say": "関連する値は、オブジェクトにまとめます。",
+          "say": "今度は、この形をコードで書いてみます。",
           "type": [1],
           "focus": [1]
         },
@@ -158,6 +150,113 @@
             "text": "オブジェクトリテラル",
             "note": "波かっこで値をまとめる書き方"
           }
+        }
+      ]
+    },
+    {
+      "id": "make-object-quiz",
+      "role": "quiz",
+      "title": "本の値をセットにする",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "// title に題名、pages にページ数が入っている",
+        "",
+        "// A",
+        "const book = title;",
+        "// B",
+        "const book = { title: title, pages: pages };",
+        "// C",
+        "const book = { title: title; pages: pages };"
+      ],
+      "show": [0, 1],
+      "think": 8,
+      "beats": [
+        {
+          "say": "題名とページ数をセットにできるコードはどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "make-object-answer",
+      "role": "answer",
+      "title": "本の値をセットにするの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        }
+      ],
+      "code": [
+        "// title に題名、pages にページ数が入っている",
+        "",
+        "// A",
+        "const book = title;",
+        "// B",
+        "const book = { title: title, pages: pages };",
+        "// C",
+        "const book = { title: title; pages: pages };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名の文字列だけを入れています。",
+          "speech": "エーは、題名の文字列だけを入れています。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、名前と値の組を、カンマで区切っています。",
+          "speech": "ビーは、名前と値の組を、カンマで区切っています。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、セミコロンで区切っているため、構文エラーです。",
+          "speech": "シーは、セミコロンで区切っているため、構文エラーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
         }
       ]
     },
@@ -237,6 +336,113 @@
             "text": "book.pages"
           },
           "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "read-title-quiz",
+      "role": "quiz",
+      "title": "本から題名を読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "box.width;"
+        }
+      ],
+      "code": [
+        "// book には題名とページ数のプロパティがある",
+        "",
+        "// A",
+        "console.log(book.pages);",
+        "// B",
+        "console.log(title);",
+        "// C",
+        "console.log(book.title);"
+      ],
+      "show": [0, 1],
+      "think": 8,
+      "beats": [
+        {
+          "say": "本のオブジェクトから題名を取り出す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "read-title-answer",
+      "role": "answer",
+      "title": "本から題名を読むの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "box.width;"
+        }
+      ],
+      "code": [
+        "// book には題名とページ数のプロパティがある",
+        "",
+        "// A",
+        "console.log(book.pages);",
+        "// B",
+        "console.log(title);",
+        "// C",
+        "console.log(book.title);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、pages を指定しているので、ページ数が出ます。",
+          "speech": "エーは、ページズを指定しているので、ページ数が出ます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、book を指定していないので、本の中の値は読めません。",
+          "speech": "ビーは、ブックを指定していないので、本の中の値は読めません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、book のドットの後ろに、題名の title を指定しています。",
+          "speech": "シーは、ブックのドットの後ろに、題名のタイトルを指定しています。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }

@@ -1493,7 +1493,7 @@
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "2b69d42114424de5ad5e5f2bd85d66ab3757a51b116f259f936120139171e6d5",
-      "checkedAt": "2026-11-30T23:27:41.447Z",
+      "checkedAt": "2026-12-03T01:08:24.348Z",
       "method": "browser",
       "result": "found"
     },
@@ -1508,8 +1508,16 @@
     {
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
+      "quoteHash": "633189a4621b235b006cb7c1be086067dae835f62515b689003fd4b1ac007ac2",
+      "checkedAt": "2026-12-03T01:08:24.348Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-functions-function-declaration",
+      "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "7b3d6e798d6629cd8e944e4b9778681f36e0f8638de6d87182becf5492baca95",
-      "checkedAt": "2026-11-30T02:13:39.916Z",
+      "checkedAt": "2026-12-03T01:08:24.348Z",
       "method": "browser",
       "result": "found"
     },
@@ -1517,7 +1525,7 @@
       "ref": "SRC-typescriptbook-functions-function-declaration",
       "url": "https://typescriptbook.jp/reference/functions/function-declaration",
       "quoteHash": "da717ab0f10c9babffae8c53fba5dff1f9db5813548af956badf805a2e7bc547",
-      "checkedAt": "2026-11-30T16:46:37.499Z",
+      "checkedAt": "2026-12-03T01:08:24.348Z",
       "method": "browser",
       "result": "found"
     },
@@ -1541,7 +1549,7 @@
       "ref": "SRC-typescriptbook-functions-function-parameters",
       "url": "https://typescriptbook.jp/reference/functions/function-parameters",
       "quoteHash": "5dc1f55a5f13911fb5cfcdc6bf32aadc32fba9d3913faf7689e33edd23f3b9bf",
-      "checkedAt": "2026-11-30T20:10:13.809Z",
+      "checkedAt": "2026-12-03T01:08:23.084Z",
       "method": "browser",
       "result": "found"
     },
@@ -1557,7 +1565,7 @@
       "ref": "SRC-typescriptbook-functions-function-parameters",
       "url": "https://typescriptbook.jp/reference/functions/function-parameters",
       "quoteHash": "75217e3a572e7bf08dafcc97504aa06fd7a85b2d78d20bae8da307cdb5e766f6",
-      "checkedAt": "2026-11-30T00:00:04.334Z",
+      "checkedAt": "2026-12-03T01:08:23.081Z",
       "method": "browser",
       "result": "found"
     },
@@ -2397,7 +2405,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "5c0411959510bb3e320bda577e6cc73254539dd98116f6596888f33dc440023e",
-      "checkedAt": "2026-11-29T23:14:25.910Z",
+      "checkedAt": "2026-12-03T01:08:22.814Z",
       "method": "browser",
       "result": "found"
     },
@@ -2405,7 +2413,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "6bf58bf5c9d4834d576aaaf457e9694d80b22d2f8769dc74b894ebb3adf461af",
-      "checkedAt": "2026-12-03T00:35:50.923Z",
+      "checkedAt": "2026-12-03T01:08:22.813Z",
       "method": "browser",
       "result": "found"
     },
@@ -2485,7 +2493,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "cd913fbda9bbfc0f9d6b111cdbc86bd9ee2cc2b770408089fab797d807de8126",
-      "checkedAt": "2026-11-30T23:27:47.068Z",
+      "checkedAt": "2026-12-03T01:08:22.970Z",
       "method": "browser",
       "result": "found"
     },
@@ -2501,7 +2509,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "f8bfdbcd53494544f278f1e275437a01550c604b4712302b44261cdff1a8e52a",
-      "checkedAt": "2026-11-29T23:14:25.833Z",
+      "checkedAt": "2026-12-03T01:08:22.970Z",
       "method": "browser",
       "result": "found"
     },
@@ -2573,7 +2581,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "1f6ed7d44c328ce9fa03389efa02873ae1cfc093f0e1437c1f6a4849cf9b15e8",
-      "checkedAt": "2026-11-29T13:55:30.850Z",
+      "checkedAt": "2026-12-03T01:08:24.311Z",
       "method": "browser",
       "result": "found"
     },
@@ -2589,7 +2597,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "8a224cfcb6c2c9496bc1a48b06f8364b89269e350b2feff8e9ab9d4f48cc1cec",
-      "checkedAt": "2026-11-29T13:55:30.850Z",
+      "checkedAt": "2026-12-03T01:08:24.311Z",
       "method": "browser",
       "result": "found"
     },
@@ -2597,7 +2605,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "959cce80ef82c836f63ee2b7a1c37e28bc76520398fcd1b86220d1ea058c5cf0",
-      "checkedAt": "2026-12-03T00:35:50.754Z",
+      "checkedAt": "2026-12-03T01:08:24.311Z",
       "method": "browser",
       "result": "found"
     },
@@ -2677,7 +2685,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "3124e0b749c75f16fbb67866f5941d61f61e725f728c2233f4299d6cfede00b5",
-      "checkedAt": "2026-11-30T23:27:30.928Z",
+      "checkedAt": "2026-12-03T01:08:23.101Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
+      "quoteHash": "3a698029f08fe25843634dfb3365228e7b470dbea2682b5593ed63f2cc9b218f",
+      "checkedAt": "2026-12-03T01:08:23.094Z",
       "method": "browser",
       "result": "found"
     },
@@ -2685,7 +2701,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "3d6c2673ea6d3198df8ecf72e62d68294a8e7c324df861b151ad0bce8ec6861d",
-      "checkedAt": "2026-11-29T23:14:26.384Z",
+      "checkedAt": "2026-12-03T01:08:23.101Z",
       "method": "browser",
       "result": "found"
     },
@@ -2701,7 +2717,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "5d275ae07157a9bc62baa6527ef52b615b113f57ee2b55fd2733d3043ff83235",
-      "checkedAt": "2026-11-29T13:55:55.358Z",
+      "checkedAt": "2026-12-03T01:08:23.101Z",
       "method": "browser",
       "result": "found"
     },
@@ -2709,7 +2725,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "61d22108821c0605d5edd0f10339b33cea939811454d927969067c90a3586261",
-      "checkedAt": "2026-11-30T19:56:48.549Z",
+      "checkedAt": "2026-12-03T01:08:23.100Z",
       "method": "browser",
       "result": "found"
     },
@@ -2725,7 +2741,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "a78350e46216e74f58e671f785994c8ccc908745bb57cabefa82effbf41c0b35",
-      "checkedAt": "2026-11-29T13:58:17.651Z",
+      "checkedAt": "2026-12-03T01:08:23.095Z",
       "method": "browser",
       "result": "found"
     },
@@ -2733,7 +2749,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "e97163543b56f27ee77a45acaaed07737850f210c4f3f564e2fac4fa9af385b7",
-      "checkedAt": "2026-11-29T13:58:17.651Z",
+      "checkedAt": "2026-12-03T01:08:23.095Z",
       "method": "browser",
       "result": "found"
     },
@@ -2741,7 +2757,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "ef74ea7fdad16f37d0afe09eed9d1efe3af9a7f4b08cb5b70965ba4fed403001",
-      "checkedAt": "2026-11-30T23:27:43.536Z",
+      "checkedAt": "2026-12-03T01:08:23.095Z",
       "method": "browser",
       "result": "found"
     },
@@ -2821,7 +2837,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "5a00fbda3b733d45f75d5dc40ae61c917b621ed2cf9d79932823fa8ff0e16b4d",
-      "checkedAt": "2026-11-30T11:03:17.474Z",
+      "checkedAt": "2026-12-03T01:08:24.416Z",
       "method": "browser",
       "result": "found"
     },
@@ -2837,7 +2853,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "5e502d99389537d1969b93969d34452a4ac604a347c238aaba9001a30426dbd5",
-      "checkedAt": "2026-11-29T13:55:55.285Z",
+      "checkedAt": "2026-12-03T01:08:24.416Z",
       "method": "browser",
       "result": "found"
     },
@@ -2845,7 +2861,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "78ac4ff489172df497faf7a9e41537fa31b279bd64d733d580bf70e56f2f67fe",
-      "checkedAt": "2026-11-30T18:58:17.502Z",
+      "checkedAt": "2026-12-03T01:08:24.416Z",
       "method": "browser",
       "result": "found"
     },
@@ -2869,7 +2885,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "c8d1899dcc698b41a58b1741ee36dafa9373b86ce14f0b04ce5476fd142c76dd",
-      "checkedAt": "2026-11-30T18:58:17.501Z",
+      "checkedAt": "2026-12-03T01:08:24.415Z",
       "method": "browser",
       "result": "found"
     },
@@ -2885,7 +2901,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "e77f93173458c22fc8c0ad1be176ae2acf70ea1aa4b012c3e4a6c790edb55fc1",
-      "checkedAt": "2026-11-30T19:53:04.573Z",
+      "checkedAt": "2026-12-03T01:08:24.416Z",
       "method": "browser",
       "result": "found"
     },
@@ -3944,38 +3960,74 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
       "scene": "access",
-      "contentHash": "fc8a6f8895301f14211f793aa4bf314bdb5e676e94acd7aa82c06001f660d2cb",
-      "checkedAt": "2026-11-29T13:53:39.854Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "c01837d0031298b6694c39fcb4218a0ec85c2253be85fac548446c639e1c8f10",
+      "checkedAt": "2026-12-03T01:08:24.498Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
       "scene": "bundle",
-      "contentHash": "de6b854d87c6acc368d4a075a001eae7a1a0c7cdb43075154ce81596bbb37d88",
-      "checkedAt": "2026-11-29T13:53:26.405Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "ad9952e42949e3ff51452f518dd53c4acec6a89111e4cea136e587eaee54678d",
+      "checkedAt": "2026-12-03T01:08:24.472Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
       "scene": "literal",
-      "contentHash": "e63de6ca71fbb00c5d919bc632083972a8b0256329fea4a1395a0dc4c303af68",
-      "checkedAt": "2026-11-29T13:53:33.450Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "231346d9808c0b5656dd80ea0aa78de2e5f8ffd2035e938ca7032d92f3e4276d",
+      "checkedAt": "2026-12-03T01:08:24.480Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
+      "scene": "make-object-answer",
+      "contentHash": "b6cb4046f54860572f35077ada2fb12b1dcd2865bfd105c3441960effbbe8fe6",
+      "checkedAt": "2026-12-03T01:08:24.492Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
+      "scene": "make-object-quiz",
+      "contentHash": "5e4ec482498b328ead511e2534ba653575767bf857280243d7d42291aa0d4292",
+      "checkedAt": "2026-12-03T01:08:24.488Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
+      "scene": "read-title-answer",
+      "contentHash": "943aad341c1384e52164f6fbef1e43c3f49722dd1ca5de26518e5be31a2a383c",
+      "checkedAt": "2026-12-03T01:08:24.508Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
+      "scene": "read-title-quiz",
+      "contentHash": "fab7e0d5dd3329e88af6c5ff75edae6952462434c365611e91783765a65a2384",
+      "checkedAt": "2026-12-03T01:08:24.504Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t1-object-values/video.json",
       "scene": "separate",
-      "contentHash": "5eb7134a950c4760ae0ce96e3740439ee2fbfb7ed6c1e295f12661fa7c34f268",
-      "checkedAt": "2026-11-29T13:53:19.720Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "4ffd51096ed24744465908857bd10c0ebc0987da1eba21e40ad080d0b34ad681",
+      "checkedAt": "2026-12-03T01:08:24.463Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
@@ -3989,29 +4041,47 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
       "scene": "call",
-      "contentHash": "2130a3b9a1f6412da93c013c6fe361bd486348076a7a259d3f1fe0999b8d9d6f",
-      "checkedAt": "2026-11-29T13:58:35.057Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "a34597f8ab93a49122a33e9ee588af730b96de8b2d75b63f234fe35903f07c21",
+      "checkedAt": "2026-12-03T01:08:24.528Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
       "scene": "compare",
-      "contentHash": "f2ce4ae90b9f3f18c7f21ebe7fa5d107e57d685458d512958435a2b313d95093",
-      "checkedAt": "2026-11-29T13:58:48.317Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "f6ad078535e3dbfa119d125a854b5e3f18c423e1e72dfdce4d7b88bdfa5b2975",
+      "checkedAt": "2026-12-03T01:08:24.534Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
       "scene": "missing",
-      "contentHash": "6c6068a2976559480eee8213809d555ee766bd4a70206cd4b8033dfba6ef84ed",
-      "checkedAt": "2026-11-29T13:58:55.969Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "ad48d0136232765349b4a4b19cada918ff1505989cd70ea7b919324b0c9209f1",
+      "checkedAt": "2026-12-03T01:08:24.538Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
+      "scene": "missing-book-key-answer",
+      "contentHash": "c20fb8b86251b07508c25faf27a79c03b776958222cd169a9fe8bb1ba4f0a0fb",
+      "checkedAt": "2026-12-03T01:08:24.556Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
+      "scene": "missing-book-key-quiz",
+      "contentHash": "99d24fff84a9d66c619c22c237a58d1e34414b52d4e5568b7dd7ffd2452d3ef8",
+      "checkedAt": "2026-12-03T01:08:24.543Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
@@ -4023,31 +4093,85 @@
       "unsupported": []
     },
     {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
+      "scene": "write-book-type-answer",
+      "contentHash": "699af802bc60c758e4d89e95edbfd6291a06311f0e6f41d0842c775ce5915219",
+      "checkedAt": "2026-12-03T01:08:24.522Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t2-object-type/video.json",
+      "scene": "write-book-type-quiz",
+      "contentHash": "77f938979f00fd33289a8b8d20af4a8e86540ad52d8b1f892cc38cfb48e299d5",
+      "checkedAt": "2026-12-03T01:08:24.514Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
       "scene": "build",
-      "contentHash": "232d328c32464612746eecd433b2e9419f5a35d616aa520fbdf699130011c51a",
-      "checkedAt": "2026-11-29T13:54:54.881Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "2f122c718d2684beb5d711a07aa94c2a16a82643fd5922dd25500ab5184a1517",
+      "checkedAt": "2026-12-03T01:08:24.571Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
+      "scene": "declare-result-answer",
+      "contentHash": "8ace8f78bcb51d607e0e45d33a5a16e4c4f7480f663432e4980404599d40fa1b",
+      "checkedAt": "2026-12-03T01:08:24.567Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
+      "scene": "declare-result-quiz",
+      "contentHash": "4b506ed1b557307b20e512f952f00fd6527e287525c3ca158f442589837c480f",
+      "checkedAt": "2026-12-03T01:08:24.562Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
       "scene": "flow",
-      "contentHash": "716459a37912d684255070ffe4f04afd2fc799d8d4930f8ecab7c03c4181e8de",
-      "checkedAt": "2026-11-29T23:14:33.980Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "645833bf20bb71430c2d8f0f47660fef3c54cda901f47e67d0f20b9963605fd6",
+      "checkedAt": "2026-12-03T01:08:24.586Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
       "scene": "pair",
-      "contentHash": "7c13bf9569d43821bf0459b390811a4f2fd28b85233170a7cf3c9a6951f96130",
-      "checkedAt": "2026-11-29T23:14:26.494Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "359da78c6c9ee2af64a04e034566cf212e79a154ea046140d487f296d572cb9b",
+      "checkedAt": "2026-12-03T01:08:24.574Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
+      "scene": "return-book-answer",
+      "contentHash": "4c46a8b40f8ca901b1d488b584e62e4eee43112013443d3ad309998e650dbb86",
+      "checkedAt": "2026-12-03T01:08:24.582Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
+      "scene": "return-book-quiz",
+      "contentHash": "ebb450eaac27302b0c451fc4fdd405b0b57ba7b17d813133a8c1590712f8b0d9",
+      "checkedAt": "2026-12-03T01:08:24.578Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
@@ -4061,11 +4185,11 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t3-return-object/video.json",
       "scene": "use",
-      "contentHash": "0353c219109fc06cec473db9392366fafea5bc0aa066ec6ffe22d24a95babf98",
-      "checkedAt": "2026-11-29T13:55:18.333Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "7afb0ac697b9b444575dc478aaf1092dfe6b44f130cdd2d5e418e4ccf32ca792",
+      "checkedAt": "2026-12-03T01:08:24.590Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
@@ -4079,29 +4203,83 @@
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "different",
-      "contentHash": "06a3044396938c6d0b346f446a2395b1ea3d26272352d9e85644a0edc416d8b3",
-      "checkedAt": "2026-11-29T13:55:44.670Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "95cf5b75d1af1dbaec5dd2fcc366ea3a36c3fbf982fd95730cef59b64b6b1fb2",
+      "checkedAt": "2026-12-03T01:08:24.613Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
+      "scene": "different-names-answer",
+      "contentHash": "29bfb11135c8235785df194b6527f9c6962384c56a766e006f12277699c0e07d",
+      "checkedAt": "2026-12-03T01:08:24.624Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
+      "scene": "different-names-quiz",
+      "contentHash": "ae87619720c28b520bf4a8fc555a182a1bbf9d1b1f638da52b26be37f02cf96d",
+      "checkedAt": "2026-12-03T01:08:24.618Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
+      "scene": "same-names-answer",
+      "contentHash": "73c1a53a079f9e2c2db8e5e566a741466332eb30df6ada1b81779db7a6e88e47",
+      "checkedAt": "2026-12-03T01:08:24.601Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
+      "scene": "same-names-quiz",
+      "contentHash": "7608e13df31015908622e1b7c8a8851ecfa1921cd605817c0a9c6bc452e36e54",
+      "checkedAt": "2026-12-03T01:08:24.598Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t4-shorthand/video.json",
       "scene": "shorthand",
-      "contentHash": "233336516a71381c22347b6a51a756e8990e4f0aae30478647e0c1f58eaea11e",
-      "checkedAt": "2026-11-29T13:55:36.976Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "d8c654ec9f12e42e200d7ad02d980c56d2794bc641482ef8b24616208e2f356c",
+      "checkedAt": "2026-12-03T01:08:24.594Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
       "scene": "define",
-      "contentHash": "418e68acff785a8d6141e8edbbac4f7eda4b0acb4a1c8f38c00111b72ddd02c4",
-      "checkedAt": "2026-11-29T13:56:02.673Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "3b57cabd2deb214fd7444b3af15b9d8866dd9a1848780aa9daa628ad84286061",
+      "checkedAt": "2026-12-03T01:08:24.630Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
+      "scene": "define-alias-answer",
+      "contentHash": "2962633fdafc85dad0ea55b1ef98115805245496a804dfde2d4b487555dea980",
+      "checkedAt": "2026-12-03T01:08:24.642Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
+      "scene": "define-alias-quiz",
+      "contentHash": "26c8f2356ed11e06a945dc7b9d3adfb17ef45fb607da3df39f99ff91e5d2b96f",
+      "checkedAt": "2026-12-03T01:08:24.634Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
@@ -4114,21 +4292,39 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
+      "scene": "reuse-alias-answer",
+      "contentHash": "46b3ef1d445e4490855d957bc7961816ebb1a23aa568954473adf43a543b425f",
+      "checkedAt": "2026-12-03T01:08:24.659Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
+      "scene": "reuse-alias-quiz",
+      "contentHash": "5823954ae42c3e33a8aed67c5c6f9558ab04a8a9ce9d3c7d8baa476e4b86b355",
+      "checkedAt": "2026-12-03T01:08:24.655Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
       "scene": "same",
-      "contentHash": "907a60022bd30d3237f3ca8b39ff82ad3a2ad95b9b797007d7d382b445d72ce7",
-      "checkedAt": "2026-11-29T13:56:14.347Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "fc11fecdc69e5faf80a51341d6db6b107de58e3e117dd653bd4592bba9cbd603",
+      "checkedAt": "2026-12-03T01:08:24.663Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u01-object-literal/l1-object-literal/t5-type-alias/video.json",
       "scene": "use",
-      "contentHash": "ef79d4318d0d7a80b6773e2b26be4cb7c211917f696cc457f5f410bcc348d2c6",
-      "checkedAt": "2026-11-29T13:56:08.048Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "8eb5c9e4c91e246fe966973c92db4a77163138fd8e3210ca3c94a99ba2c75356",
+      "checkedAt": "2026-12-03T01:08:24.650Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "GEMINI_API_KEY がありません"
     },
     {
       "storyboard": "stages/devlab-ts-ch02/modules/u02-optional-readonly/l1-optional-readonly/t1-optional-property/video.json",

@@ -110,6 +110,131 @@
             "line": 4,
             "text": "{ title, pages }"
           }
+        },
+        {
+          "say": "この短い書き方を、省略記法と呼びます。",
+          "term": {
+            "text": "省略記法",
+            "ruby": "しょうりゃくきほう",
+            "note": "同じ名前を一回書く"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-names-quiz",
+      "role": "quiz",
+      "title": "同じ名前を省略する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "",
+        "// A",
+        "  return { title: title, pages: pages };",
+        "// B",
+        "  return { title, pages };",
+        "// C",
+        "  return { title, pages: \"pages\" };"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "両方の引数を使い、名前を一回ずつ書いた行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "same-names-answer",
+      "role": "answer",
+      "title": "同じ名前を省略するの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "",
+        "// A",
+        "  return { title: title, pages: pages };",
+        "// B",
+        "  return { title, pages };",
+        "// C",
+        "  return { title, pages: \"pages\" };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、本は返せますが、二つの名前をそれぞれ二回書いています。",
+          "speech": "エーは、本は返せますが、二つの名前をそれぞれ二回書いています。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、両方とも引数とプロパティ名が同じなので、省略できます。",
+          "speech": "ビーは、両方とも引数とプロパティ名が同じなので、省略できます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、ページ数に、引数の数値ではなく文字列が入ります。",
+          "speech": "シーは、ページ数に、引数の数値ではなく文字列が入ります。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
         }
       ]
     },
@@ -165,6 +290,124 @@
             "line": 4,
             "text": "pages"
           }
+        }
+      ]
+    },
+    {
+      "id": "different-names-quiz",
+      "role": "quiz",
+      "title": "名前が違うときに書く",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "function buildBook(name: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "",
+        "// A",
+        "  return { name, pages };",
+        "// B",
+        "  return { title, pages };",
+        "// C",
+        "  return { title: name, pages };"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "題名の引数が name のとき、本を返す行はどれでしょうか。",
+          "speech": "題名の引数がネームのとき、本を返す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "different-names-answer",
+      "role": "answer",
+      "title": "名前が違うときに書くの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "function buildBook(name: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "",
+        "// A",
+        "  return { name, pages };",
+        "// B",
+        "  return { title, pages };",
+        "// C",
+        "  return { title: name, pages };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名のプロパティ名が name になってしまいます。",
+          "speech": "エーは、題名のプロパティ名がネームになってしまいます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、引数に title がないので、題名に入れる値が見つかりません。",
+          "speech": "ビーは、引数にタイトルがないので、題名に入れる値が見つかりません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、title に name の値を入れるので、両方の名前を書きます。",
+          "speech": "シーは、タイトルにネームの値を入れるので、両方の名前を書きます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }

@@ -22,7 +22,7 @@ const enterTransform = (x: number, y: number, amount: number) =>
   `translate(${x} ${y}) scale(${0.94 + 0.06 * amount})`;
 
 // 通常の文だけを数えます。term の文は共通処理が重ねて表示します。
-// 0: 二つの値、1: 中央へまとめる、2: プロパティ名、3: book。
+// 0: 値を並べてプロパティ名を添える、1: book。
 export default function ObjectBundle({ beats }: MotionProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -39,10 +39,10 @@ export default function ObjectBundle({ beats }: MotionProps) {
           }),
         );
   const opening = enter(0);
-  const travel = interpolate(at(1), [0, 1.2], [0, 1], clamp);
-  const braces = enter(1, 0.8);
-  const names = enter(2);
-  const book = enter(3);
+  const travel = interpolate(at(0), [0.35, 1.55], [0, 1], clamp);
+  const braces = enter(0, 1.15);
+  const names = enter(0, 1.55);
+  const book = enter(1);
   const titleX = interpolate(travel, [0, 1], [520, 1080]);
   const titleY = interpolate(travel, [0, 1], [520, 420]);
   const pagesX = interpolate(travel, [0, 1], [1400, 1080]);

@@ -98,6 +98,11 @@
           "part": {
             "line": 1,
             "text": "type"
+          },
+          "term": {
+            "text": "type",
+            "ruby": "タイプ",
+            "note": "型に名前を付ける語"
           }
         },
         {
@@ -122,6 +127,122 @@
             "ruby": "かたエイリアス",
             "note": "名前を付けた型"
           }
+        }
+      ]
+    },
+    {
+      "id": "define-alias-quiz",
+      "role": "quiz",
+      "title": "本の型に名前を付ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type UserObject = { id: number; name: string };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        }
+      ],
+      "code": [
+        "// 文字列の題名と数値のページ数を持つ本の型",
+        "",
+        "// A",
+        "const Book = { title: string, pages: number };",
+        "// B",
+        "type Book = { title: string; pages: number };",
+        "// C",
+        "type Book = string;"
+      ],
+      "show": [0, 1],
+      "think": 8,
+      "beats": [
+        {
+          "say": "この本の型に Book と名前を付けた行はどれでしょうか。",
+          "speech": "この本の型にブックと名前を付けた行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "define-alias-answer",
+      "role": "answer",
+      "title": "本の型に名前を付けるの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスを宣言するにはtypeキーワードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type UserObject = { id: number; name: string };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        }
+      ],
+      "code": [
+        "// 文字列の題名と数値のページ数を持つ本の型",
+        "",
+        "// A",
+        "const Book = { title: string, pages: number };",
+        "// B",
+        "type Book = { title: string; pages: number };",
+        "// C",
+        "type Book = string;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、型の string を値として使うのでエラーです。",
+          "speech": "エーは、型のストリングを値として使うのでエラーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、type で、題名とページ数を持つ型に名前を付けています。",
+          "speech": "ビーは、タイプで、題名とページ数を持つ型に名前を付けています。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、Book は、文字列だけを表す型になっています。",
+          "speech": "シーは、ブックは、文字列だけを表す型になっています。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
         }
       ]
     },
@@ -197,6 +318,127 @@
             "text": "\"海の図鑑は240ページです\""
           },
           "pause": 2
+        }
+      ]
+    },
+    {
+      "id": "reuse-alias-quiz",
+      "role": "quiz",
+      "title": "名前を引数の型に使う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number): number {"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "// 関数の1行目を選ぶ",
+        "",
+        "// A",
+        "function formatBook(book: Book): string {",
+        "// B",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "// C",
+        "function formatBook(book: string): Book {"
+      ],
+      "show": [0, 1, 2],
+      "think": 8,
+      "beats": [
+        {
+          "say": "引数の型に、作った型の名前を使う行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "reuse-alias-answer",
+      "role": "answer",
+      "title": "名前を引数の型に使うの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number): number {"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number };",
+        "// 関数の1行目を選ぶ",
+        "",
+        "// A",
+        "function formatBook(book: Book): string {",
+        "// B",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "// C",
+        "function formatBook(book: string): Book {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引数のコロンの後ろに、型の名前を使っています。",
+          "speech": "エーは、引数のコロンの後ろに、型の名前を使っています。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": ": Book"
+          },
+          "focus": [3, 4]
+        },
+        {
+          "say": "B は、引数に、型の中身をもう一度書いています。",
+          "speech": "ビーは、引数に、型の中身をもう一度書いています。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、Book を戻り値の型に使っていて、引数は文字列です。",
+          "speech": "シーは、ブックを戻り値の型に使っていて、引数は文字列です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
         }
       ]
     },
