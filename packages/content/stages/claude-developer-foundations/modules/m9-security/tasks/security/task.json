@@ -35,6 +35,15 @@
       "id": "q02-01-permissions-for",
       "title": "要るツールだけを許可する",
       "after": "9-1-3"
+    },
+    {
+      "id": "q03-01-protect-api-key",
+      "title": "注文サポートの API キー漏れを直す",
+      "after": "9-2-5",
+      "refs": [
+        "9-2-1",
+        "9-2-3"
+      ]
     }
   ],
   "submit": {
@@ -50,9 +59,12 @@
     "SRC-claude-code-sdk-permissions-20261031",
     "SRC-claude-code-sdk-permission-rules-20261031",
     "SRC-claude-code-permission-rules-20261031",
-    "SRC-claude-code-sdk-mcp-20261031"
+    "SRC-claude-code-sdk-mcp-20261031",
+    "SRC-claude-docs-authentication-keys-20261126",
+    "SRC-claude-docs-workspaces-20261126",
+    "SRC-claude-docs-usage-cost-analytics-20261126"
   ],
-  "estimatedMinutes": 100,
+  "estimatedMinutes": 130,
   "protected": [
     "package.json",
     "package-lock.json",

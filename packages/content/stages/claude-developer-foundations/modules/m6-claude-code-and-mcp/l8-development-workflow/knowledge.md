@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20261031, SRC-claude-code-github-actions-20261126, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-settings-20261031]
+sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20261031, SRC-claude-code-github-actions-20261126, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-settings-20261031, SRC-claude-code-permission-modes-20261126, SRC-claude-code-permission-rules-20261031]
 ---
 ## 知識問題
 
@@ -31,30 +31,59 @@ sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20
 
 </details>
 
-### Q3. 確認済みのリポジトリのバージョンで、夜間に在庫レポートを読み取って要約します。呼びかけを待たずに実行し、確認が必要な操作の許可は読み取りに絞りたいです。何を指定しますか？
-<!-- kind: single; skills: claude-code-config; topic: t2-ci-secrets -->
+### Q3. 書店の運用チームは、毎晩の CI で返品の要約を引き継ぎファイルに保存します。試行では、確認済みのリポジトリの作業ディレクトリから返品記録を読めましたが、ファイルへの書き出しは拒否されました。認証は機能しており、実行中に承認する人はいません。今の権限モードを保ち、指定された出力先にだけ書き込めるようにする変更はどれですか？
+<!-- kind: single; skills: claude-code-config; topic: t2-ci-secrets; exam: D2.3 -->
 
-- A. シークレットを参照し、`prompt` を省いて `claude_args` で読み取りを許可する
-- B. シークレットを参照し、`prompt` と `dontAsk` を指定して `Read` を事前に許可する
-- C. シークレットを参照し、`prompt` に「編集しない」と書いて権限確認を省く
+```text
+uses: anthropics/claude-code-action@v1
+with.anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+with.prompt: reports/returns.md を要約し、handoff/returns.md に書き出す
+with.claude_args: "--permission-mode dontAsk"
+試行: reports/returns.md の読み取りは成功、handoff/returns.md への書き込みは承認が必要なため拒否
+```
+
+- A. `claude_args` に `--allowedTools "Edit(handoff/**)"` を足す
+- B. `claude_args` に `--allowedTools "Edit(./handoff/returns.md)"` を足す
+- C. 権限はそのままで、`prompt` に書き出しは承認済みと明記する
+- D. 権限はそのままで、`prompt` を変更し、要約は応答本文にだけ返す
 
 <details>
 <summary>解答</summary>
 
-**B** — `prompt` を渡すと呼びかけを待ちません。API キーはシークレットから渡し、`dontAsk` と作業に要る許可を組み合わせます。
+**B** — 記録はすでに読めており、`dontAsk` で拒否されたのは承認が必要な書き込みです。`Edit(./handoff/returns.md)` を許可すると、ファイルを書き出す操作を指定の1ファイルに絞って事前に承認できます。
+
+- 「`--allowedTools "Edit(handoff/**)"` を足す」: 引き継ぎ用のディレクトリに書き出せるようにする設定です。指定の1ファイル以外も許可するため、必要な範囲を超えます。
+- 「書き出しは承認済みと明記する」: プロンプトで意図を強調することはできます。権限ルールは変わらず、`dontAsk` では今回の書き出しが拒否されます。
+- 「要約は応答本文にだけ返す」: ファイルを変更せずに要約を読めます。引き継ぎに必要なファイルが作られません。
+
+D2.3 設定とSDLCへの統合 ／ 復習: 6-8-2「CI で動かす」
 
 </details>
 
-### Q4. 倉庫データを読む MCP サーバーを手元だけに登録しています。確認済みのバージョンを使う CI では、そのツールが見つかりません。どの対応を選びますか？
-<!-- kind: single; skills: claude-code-config; topic: t2-ci-secrets -->
+### Q4. 書店の配送チームは、締切の一覧を作る CI ジョブから倉庫の MCP ツールを呼び出そうとしています。開発端末では接続と読み取りを確認済みです。CI では同じツールを許可した状態で起動していますが、ツールの一覧に表示されません。認証情報を Git に保存せず、下の記録にある差を埋めて CI から接続する対応はどれですか？
+<!-- kind: single; skills: claude-code-config; topic: t2-ci-secrets; exam: D2.3 -->
 
-- A. CI の `prompt` にツールの名前を追記して同じジョブを実行する
-- B. ツールを追加で許可する引数を書き、接続の設定は手元だけに置く
-- C. 接続の設定を `.mcp.json` で共有し、必要な認証情報を CI に渡す
+```text
+ツール名: get_dispatch_cutoff
+開発端末: 倉庫 MCP を個人の設定に登録、接続用の認証情報あり
+CI が取得する確認済みのリポジトリ: .mcp.json なし
+CI: ツールの許可あり、倉庫 MCP の認証情報なし
+```
+
+- A. `.mcp.json` で接続先を共有し、倉庫の認証情報は CI のシークレットから渡す
+- B. CI の `prompt` にツールの用途と名前を加え、個人の登録はそのままにする
+- C. 接続先と倉庫の認証情報を両方 `.mcp.json` に書き、同じファイルを共有する
+- D. CI に倉庫の認証情報だけを渡してツールを再度許可し、接続先は個人の設定に残す
 
 <details>
 <summary>解答</summary>
 
-**C** — 手元だけの MCP の登録は CI に届きません。接続の設定を取得したリポジトリから読み込めるようにし、認証情報は CI で用意します。
+**A** — ツールの許可はサーバーの接続設定を作らないため、CI にも共有の `.mcp.json` で接続先を届けます。認証情報はリポジトリに保存せず、CI のシークレットから実行時に渡します。
+
+- 「`prompt` にツールの用途と名前を加え」: ツールが使える状態なら、用途の説明はどれを選ぶかの手がかりになります。CI には接続先が登録されていないため、依頼文を変えても一覧には出ません。
+- 「接続先と倉庫の認証情報を両方 `.mcp.json` に書き」: 必要な値を一つのファイルから用意できる構成です。秘密を Git に含めるとリポジトリを取得できる人にも渡るため、CI のシークレットで扱います。
+- 「倉庫の認証情報だけを渡してツールを再度許可し」: 認証の準備は接続に必要です。どのサーバーに接続するかが CI に届かないため、許可を重ねてもツールは見つかりません。
+
+D2.3 設定とSDLCへの統合 ／ 復習: 6-8-2「CI で動かす」
 
 </details>

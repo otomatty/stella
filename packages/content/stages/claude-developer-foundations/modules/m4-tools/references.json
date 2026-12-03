@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m4-tools@5",
-  "contentHash": "0ef59553d6120470cc0a01340e166821c75a03638b6bfa9c30ea5c402786ce97",
+  "unitId": "claude-developer-foundations/m4-tools@6",
+  "contentHash": "97b1dfd1ec953d6899e7d3ce91e705cb7b52e8948519883c89300e4f77e28a90",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -10,7 +10,8 @@
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-define-tools-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-errors-20261031"
+        "SRC-claude-docs-tool-errors-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
       "usedFor": "ツールのループを確かめる教材独自の知識問題5問の正答と解説",
       "authorship": "original-exercise",
@@ -27,7 +28,7 @@
       "usedFor": "自分で定義したツールは Claude が呼び出しを求めアプリが実行すること、tools の name・description・input_schema、stop_reason の tool_use と tool_use ブロック",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l1-tool-loop/t2-return-results/slides.md",
@@ -38,7 +39,7 @@
       "usedFor": "tool_result を tool_use_id で結び、次の user の発言で返すこと、置く位置と並べ方、複数の呼び出しの結果をまとめること、end_turn まで繰り返すこととツールランナー",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l1-tool-loop/t3-return-errors/slides.md",
@@ -46,7 +47,7 @@
       "usedFor": "ツールの失敗を is_error 付きの tool_result で返すこと、何が起き次に何をすればよいかを書くこと、正しくない呼び出しを返すと呼び直されること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l1-tool-loop/t4-server-tools/slides.md",
@@ -58,7 +59,7 @@
       "usedFor": "クライアントツールとサーバーツールの違い、Anthropic が形を決めたクライアントツール、サーバーツールのエラーを返す必要がないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l2-tool-design/knowledge.md",
@@ -68,7 +69,9 @@
         "SRC-claude-docs-strict-tool-use-20261031",
         "SRC-claude-docs-structured-considerations-20261031",
         "SRC-anthropic-writing-tools-20261031",
-        "SRC-claude-docs-structured-combined-20261031"
+        "SRC-claude-docs-structured-combined-20261031",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
       "usedFor": "ツールの設計を確かめる教材独自の知識問題7問の正答と解説",
       "authorship": "original-exercise",
@@ -81,7 +84,7 @@
       "usedFor": "ツールの説明を性能に最も効くものとし、何をし・いつ使い・何を返すかと入力の意味・注意を 3〜4 文以上で書くこと、input_examples",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l2-tool-design/t2-tool-choice/slides.md",
@@ -92,7 +95,7 @@
       "usedFor": "tool_choice の auto・any・tool・none と、最新のモデルで any・tool が 400 エラーになること、system の指示でツールを使う場面を調整すること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l2-tool-design/t3-strict/slides.md",
@@ -103,7 +106,7 @@
       "usedFor": "strict: true で tool_use の input が input_schema どおりになること、スキーマの決まりが構造化出力と同じこと、構造化出力との違い",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l2-tool-design/t4-fewer-tools/slides.md",
@@ -126,14 +129,17 @@
       "usedFor": "構造化出力が答えの本文の形を、strict がツールの入力の形を決めること、書く場所の違い、同じリクエストで両方を使えること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l3-results-and-approval/knowledge.md",
       "sourceRefs": [
         "SRC-anthropic-writing-tools-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-troubleshooting-20261031"
+        "SRC-claude-docs-tool-troubleshooting-20261031",
+        "SRC-claude-docs-tool-runner-20261126",
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-developer-guide-v11-20261118"
       ],
       "usedFor": "結果の形と承認を確かめる教材独自の知識問題4問の正答と解説",
       "authorship": "original-exercise",
@@ -180,7 +186,7 @@
       "usedFor": "ツールの誤用を説明・スキーマ・strict から直すこと、症状ごとの直し方",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "tasks/tools/README.md",

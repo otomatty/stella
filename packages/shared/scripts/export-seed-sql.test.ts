@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { splitSqlStatements } from "../../../apps/api/scripts/lib/d1-remote.js";
+import { MAX_CHUNK_BYTES, splitSqlStatements } from "../../../apps/api/scripts/lib/d1-remote.js";
 import { lessonUuid } from "./seed-ids.js";
 
 function stableUuid(key: string): string {
@@ -991,6 +991,8 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
 });
 
 const legacyTaskLessonId = vi.hoisted(() => "task-fixture-unit-q01-legacy");
+const longQuizSource = vi.hoisted(() => "'".repeat(39_997) + "😀日本語".repeat(10_000));
+const shortQuizSource = vi.hoisted(() => "短いクイズの本文 '例'\n");
 
 // quiz は教材ステージにだけ紐づける。fixtures 側に同じ lesson.id が現れても
 // quiz を生やさないガードが消えたら落ちるよう、@stella/content を差し替えて検証する。
@@ -1022,27 +1024,37 @@ vi.mock("@stella/content", async () => {
             {
               id: "s1",
               title: "セクション 1",
-              lessons: [{ id: collidingLessonId, title: "確認クイズ", type: "quiz" }],
+              lessons: [
+                { id: collidingLessonId, title: "確認クイズ", type: "quiz" },
+                { id: "short-revision-quiz", title: "短いクイズ", type: "quiz" },
+              ],
             },
           ],
         },
       ],
       quizzes: [
-        {
-          stageId: "salesforce-dev-basics",
-          lessonId: collidingLessonId,
-          passScore: 80,
-          questions: [
-            { prompt: "問", explanation: "解説", options: [{ label: "正", isCorrect: true }] },
-          ],
-        },
-      ],
+        { lessonId: collidingLessonId, sourceText: longQuizSource },
+        { lessonId: "short-revision-quiz", sourceText: shortQuizSource },
+      ].map((quiz) => ({
+        ...quiz,
+        stageId: "salesforce-dev-basics",
+        passScore: 80,
+        questions: [
+          { prompt: "問", explanation: "解説", options: [{ label: "正", isCorrect: true }] },
+        ],
+      })),
     }),
   };
 });
 
 describe("教材レッスンの seed", () => {
   let statements: string[] = [];
+  const revisionStatements = (id: string) =>
+    statements.filter(
+      (statement) =>
+        /^(?:insert into|update|delete from) lesson_revisions /.test(statement) &&
+        statement.includes(`'${id}'`),
+    );
 
   beforeAll(async () => {
     vi.stubEnv("DIALECT", "sqlite");
@@ -1061,10 +1073,65 @@ describe("教材レッスンの seed", () => {
   }, 60_000);
 
   it("同じ lesson.id を持つ fixtures レッスンには quiz を emit しない", () => {
-    // 教材ステージ側の 1 件だけ。ガードが無ければ fixtures 側でも emit されて 2 件になる。
+    // 教材ステージ側の 2 件だけ。ガードが無ければ fixtures 側でも emit されて 3 件になる。
     expect(
       statements.filter((statement) => statement.startsWith("insert into quizzes ")),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
+  });
+
+  it.each([false, true])(
+    "長いクイズの本文を D1 の上限内で保存する (中断あり: %s)",
+    (interrupted) => {
+      const id = lessonUuid("ses", "salesforce-dev-basics", "l1");
+      const revision = revisionStatements(id);
+      expect(
+        revision.filter((statement) => statement.startsWith("update ")).length,
+      ).toBeGreaterThan(1);
+      for (const statement of revision)
+        expect(Buffer.byteLength(statement)).toBeLessThan(MAX_CHUNK_BYTES);
+
+      const db = new DatabaseSync(":memory:");
+      try {
+        db.exec(`
+        create table lessons (id text primary key);
+        create table lesson_revisions (
+          lesson_id text references lessons(id), revision integer, source_hash text,
+          markdown text, source text, created_by text, created_at integer,
+          primary key (lesson_id, revision)
+        );
+      `);
+        db.prepare("insert into lessons (id) values (?)").run(id);
+        const rows = db.prepare("select revision, markdown from lesson_revisions");
+        if (interrupted) {
+          db.exec(revision.slice(0, 3).join("\n"));
+          expect(rows.get()?.markdown).not.toBe(longQuizSource);
+        }
+        const sql = revision.join("\n");
+        db.exec(sql);
+        expect(rows.all()).toEqual([{ revision: 1, markdown: longQuizSource }]);
+        const changes = db.prepare("select total_changes() as count");
+        const before = changes.get();
+        db.exec(sql);
+        expect(rows.all()).toEqual([{ revision: 1, markdown: longQuizSource }]);
+        expect(changes.get()).toEqual(before);
+      } finally {
+        db.close();
+      }
+    },
+  );
+
+  it("短いクイズの本文は従来の insert 1 文で保存する", () => {
+    const id = lessonUuid("ses", "salesforce-dev-basics", "short-revision-quiz");
+    const hash = createHash("sha256").update(shortQuizSource).digest("hex");
+    expect(revisionStatements(id)).toEqual([
+      `delete from lesson_revisions where lesson_id = '${id}' and source_hash = 'pre-versioning';`,
+      [
+        "insert into lesson_revisions (lesson_id, revision, source_hash, markdown, source, created_by, created_at)",
+        `select '${id}', coalesce((select max(r.revision) from lesson_revisions r where r.lesson_id = '${id}'), 0) + 1, '${hash}', '短いクイズの本文 ''例''\n', 'seed', null, cast(unixepoch('subsec') * 1000 as integer)`,
+        `from lessons l where l.id = '${id}'`,
+        `and coalesce((select r.source_hash from lesson_revisions r where r.lesson_id = '${id}' order by r.revision desc limit 1), '') <> '${hash}';`,
+      ].join(" "),
+    ]);
   });
 
   it("基礎の旧形式の課題文にも、新しい名前空間で UUID を発行する", () => {

@@ -6,18 +6,41 @@
   "skills": {
     "uses": [
       "claude-tool-use",
-      "claude-tool-design"
+      "claude-tool-design",
+      "claude-code-config"
     ],
     "assesses": [
       "claude-mcp",
       "claude-tool-design",
       "claude-code-config",
-      "claude-safety"
+      "claude-safety",
+      "claude-evals"
     ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "problems": [
+    {
+      "id": "q02-01-decide-tool-call",
+      "title": "ツールの呼び出しを順に判定する",
+      "after": "6-2-3",
+      "refs": [
+        "5-5-1",
+        "6-1-1",
+        "6-2-1",
+        "5-5-2",
+        "5-5-3"
+      ]
+    },
+    {
+      "id": "q04-01-check-edit",
+      "title": "承認済みの原本を編集前に守る",
+      "after": "6-4-3",
+      "refs": [
+        "6-2-3",
+        "6-4-2"
+      ]
+    },
     {
       "id": "q01-01-read-resource",
       "title": "URI から分類表を読む",
@@ -32,15 +55,21 @@
       ]
     },
     {
-      "id": "q02-01-decide-tool-call",
-      "title": "ツールの呼び出しを順に判定する",
-      "after": "6-2-3",
+      "id": "q05-01-choose-delivery",
+      "title": "機能の提供先を選び直す",
+      "after": "6-7-3",
       "refs": [
-        "5-5-1",
-        "6-1-1",
-        "6-2-1",
-        "5-5-2",
-        "5-5-3"
+        "4-1-4",
+        "6-7-1",
+        "6-7-2"
+      ]
+    },
+    {
+      "id": "q03-01-resolve-run-config",
+      "title": "評価に使うモデルを固定する",
+      "after": "6-8-2",
+      "refs": [
+        "6-8-1"
       ]
     }
   ],
@@ -57,9 +86,17 @@
     "SRC-claude-code-sdk-permissions-20261031",
     "SRC-claude-code-permission-rules-20261031",
     "SRC-claude-sdk-hook-callbacks-20261126",
-    "SRC-claude-sdk-hook-failure-20261126"
+    "SRC-claude-sdk-hook-failure-20261126",
+    "SRC-claude-code-model-config-20261126",
+    "SRC-claude-docs-model-ids-20261031",
+    "SRC-claude-docs-evals-20261031",
+    "SRC-claude-code-hooks-guide-20261031",
+    "SRC-claude-code-hook-types-20261126",
+    "SRC-claude-docs-tool-use-20261031",
+    "SRC-claude-docs-define-tools-20261031",
+    "SRC-claude-agent-skills-20261118"
   ],
-  "estimatedMinutes": 105,
+  "estimatedMinutes": 210,
   "protected": [
     "package.json",
     "package-lock.json",

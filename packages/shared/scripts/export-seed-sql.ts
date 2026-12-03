@@ -379,8 +379,10 @@ function emitLessonIdRemap(pairs: { from: string; to: string }[]) {
  * リビジョンが最新のまま)。残る極小の交錯パターンでも、次の seed が本文を正本へ
  * 戻すと同時にリビジョンも追い付くので恒久的な食い違いにはならない。
  * 空本文は lessons に null で入るため、照合時だけ空文字列として扱う。
- * 照合した本文はその行から読む。本文を SQL に二度埋め込むと、出典の多い教材で D1 の
- * 1 文 100KB 制限を超える。クイズの履歴には解答を含む別の正本を使用する。
+ * 照合した本文はその行から読む。照合用のリテラルだけでも、長い本文は D1 の 1 文 100KB
+ * 制限を超えうる。クイズの履歴には解答を含む別の正本を使用し、同じ制限に収まるよう
+ * 長い本文を分割する。追記は最新のリビジョンが同じハッシュと追記前の文字数を持つ
+ * 場合に限り、再 seed や途中からのやり直しでも同じ断片を二重に書かない。
  */
 function emitLessonRevision(
   tenantId: Tenant["id"],
@@ -393,22 +395,36 @@ function emitLessonRevision(
   const id = lessonUuid(tenantId, stageId, lessonId);
   const hash = createHash("sha256").update(source).digest("hex");
   const latestHash = `select r.source_hash from lesson_revisions r where r.lesson_id = '${id}' order by r.revision desc limit 1`;
+  const latestRevision = `select max(r.revision) from lesson_revisions r where r.lesson_id = '${id}'`;
   // migration 0031 の番兵行 (SHA-256 を SQL で計算できないための仮基準) は、seed が
   // 正本のレッスンでは実ハッシュ入りの行に入れ替える。先に消すことで下の insert が
   // revision 1 から振り直す。2 回目以降の seed では番兵行は無いので no-op。
   lines.push(
     `delete from lesson_revisions where lesson_id = '${id}' and source_hash = 'pre-versioning';`,
   );
-  const literal = sqStr(source);
+  const [firstPart = "", ...remainingParts] =
+    !guardLessonMarkdown && Buffer.byteLength(source) > LITERAL_PART_BYTES
+      ? splitUtf8(source, LITERAL_PART_BYTES)
+      : [source];
+  const literal = sqStr(firstPart);
   const snapshot = guardLessonMarkdown ? "l.markdown" : literal;
   lines.push(
     [
       "insert into lesson_revisions (lesson_id, revision, source_hash, markdown, source, created_by, created_at)",
-      `select '${id}', coalesce((select max(r.revision) from lesson_revisions r where r.lesson_id = '${id}'), 0) + 1, '${hash}', ${snapshot}, 'seed', null, ${nowExpr()}`,
+      `select '${id}', coalesce((${latestRevision}), 0) + 1, '${hash}', ${snapshot}, 'seed', null, ${nowExpr()}`,
       `from lessons l where l.id = '${id}'${guardLessonMarkdown ? ` and coalesce(l.markdown, '') = ${literal}` : ""}`,
       `and coalesce((${latestHash}), '') <> '${hash}';`,
     ].join(" "),
   );
+  if (remainingParts.length === 0) return;
+
+  let prefixLength = Array.from(firstPart).length;
+  for (const part of remainingParts) {
+    lines.push(
+      `update lesson_revisions set markdown = markdown || ${sqStr(part)} where lesson_id = '${id}' and source_hash = '${hash}' and revision = (${latestRevision}) and length(markdown) = ${prefixLength};`,
+    );
+    prefixLength += Array.from(part).length;
+  }
 }
 
 /**

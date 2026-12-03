@@ -32,6 +32,7 @@ import {
 } from "@/lib/training-view";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ExplanationMarkdown } from "../ExplanationMarkdown";
 import { InlineMarkdown } from "../InlineMarkdown";
 import { LessonMarkdown } from "../MarkdownSlides";
 import { QuizChoices, toggleChoice } from "../QuizChoices";
@@ -160,9 +161,9 @@ export function TrainingSession({
               }
             />
             {feedback?.explanation ? (
-              <p className="text-sm text-ink-2">
-                <InlineMarkdown>{feedback.explanation}</InlineMarkdown>
-              </p>
+              <ExplanationMarkdown className="text-sm text-ink-2">
+                {feedback.explanation}
+              </ExplanationMarkdown>
             ) : null}
           </section>
           {effect === "reset" ? (

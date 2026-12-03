@@ -1,8 +1,15 @@
 {
-  "plannedHours": 0.3,
+  "plannedHours": 0.45,
   "skills": {
     "uses": [],
-    "assesses": ["claude-evals", "claude-structured-output"]
+    "assesses": [
+      "claude-evals",
+      "claude-structured-output",
+      "claude-stop-reason",
+      "claude-context-management",
+      "claude-prompt-design",
+      "claude-tool-use"
+    ]
   },
   "reuses": []
 }

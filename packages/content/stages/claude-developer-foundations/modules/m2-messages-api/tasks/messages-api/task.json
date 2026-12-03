@@ -13,7 +13,8 @@
       "claude-stop-reason",
       "claude-api-errors",
       "claude-streaming",
-      "claude-batches"
+      "claude-batches",
+      "claude-app-boundary"
     ]
   },
   "runner": "node-test",
@@ -62,6 +63,14 @@
       "after": "2-4-2"
     },
     {
+      "id": "q06-01-render-stream",
+      "title": "途中で切れた回答を完了と表示するのを直す",
+      "after": "2-4-5",
+      "refs": [
+        "2-4-4"
+      ]
+    },
+    {
       "id": "q05-01-match-batch-results",
       "title": "バッチのリクエストを組み立てる",
       "after": "2-5-4",
@@ -70,12 +79,9 @@
       ]
     },
     {
-      "id": "q06-01-render-stream",
-      "title": "途中で切れた回答を完了と表示するのを直す",
-      "after": "2-4-5",
-      "refs": [
-        "2-4-4"
-      ]
+      "id": "q07-01-build-request",
+      "title": "別のタブの発言が混ざるのを直す",
+      "after": "2-7-4"
     }
   ],
   "submit": {
@@ -97,9 +103,10 @@
     "SRC-claude-docs-streaming-deltas-20261031",
     "SRC-claude-docs-batch-20261031",
     "SRC-claude-docs-batch-usage-20261031",
-    "SRC-claude-docs-handle-stream-errors-20261126"
+    "SRC-claude-docs-handle-stream-errors-20261126",
+    "SRC-claude-docs-messages-system-20261031"
   ],
-  "estimatedMinutes": 305,
+  "estimatedMinutes": 350,
   "protected": [
     "package.json",
     "package-lock.json",

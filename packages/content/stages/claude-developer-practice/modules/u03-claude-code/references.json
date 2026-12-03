@@ -1,13 +1,16 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u03-claude-code@3",
-  "contentHash": "399071c05e250d19ce9370e4bac7a3cd21636f92edb23bde1d16113a605df228",
+  "unitId": "claude-developer-practice/u03-claude-code@5",
+  "contentHash": "6118283a6153f5cbf7b8af56959bffe8ef228c51149cddba0d92ecbc62cbf502",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-rules-scope/knowledge.md",
-      "sourceRefs": ["SRC-claude-code-memory-20261031"],
-      "usedFor": "「翻訳ファイルだけに表記規則を配る」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-memory-load-20261126"
+      ],
+      "usedFor": "パスを指定したルールの読み込みとプロジェクト共通の指示との違いの判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -15,23 +18,50 @@
     {
       "contentId": "l2-baseline/knowledge.md",
       "sourceRefs": ["SRC-claude-code-settings-20261031"],
-      "usedFor": "「チームの設定を新人に届ける」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "プロジェクトで共有する環境変数と個人の設定の置き場所の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l3-explicit-skill/knowledge.md",
-      "sourceRefs": ["SRC-claude-code-skills-20261118"],
-      "usedFor": "「担当者が指示したときだけ議事録を配る」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-code-skills-20261118",
+        "SRC-claude-code-skill-config-20261126",
+        "SRC-claude-code-memory-load-20261126"
+      ],
+      "usedFor": "Skill の自動呼び出しを止め、コマンドによる呼び出しを残す方法の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l4-local-override/knowledge.md",
-      "sourceRefs": ["SRC-claude-code-settings-20261031"],
-      "usedFor": "「自分だけの設定を足す」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-permission-rules-20261031"
+      ],
+      "usedFor": "プロジェクト内の個人設定と、コマンドを指定した許可ルールの判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-resume/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-code-sessions-20261126",
+        "SRC-claude-code-best-practices-20261126",
+        "SRC-claude-code-cli-reference-20261126"
+      ],
+      "usedFor": "CLI で再開するセッションの選択と、会話の区切り・要約の使い分けの判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-plugin-layout/knowledge.md",
+      "sourceRefs": ["SRC-claude-code-plugins-20261118", "SRC-claude-code-plugin-create-20261126"],
+      "usedFor": "配布するプラグインのマニフェストと Skill・フックの既定の配置の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
