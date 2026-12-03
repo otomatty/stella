@@ -26,7 +26,15 @@
       "claude-code-config",
       "claude-evals"
     ],
-    "assesses": ["claude-cert-exam-plan"]
+    "assesses": [
+      "claude-cert-exam-plan",
+      "claude-agent-sdk",
+      "claude-agentic-choice",
+      "claude-code-config",
+      "claude-stop-reason",
+      "claude-tool-use",
+      "claude-workflows"
+    ]
   },
   "reuses": []
 }

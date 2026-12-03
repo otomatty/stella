@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-mock-exam/m9-mock-exam@7",
-  "contentHash": "0d0a5aea448810b66cde34979512752044d07e872539f958bda4a73df366531b",
+  "contentHash": "c4552840e41bdcc2949ee016e8ef7003c2cdde30d983935b53c031cb8d8c28a8",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -93,7 +93,11 @@
         "SRC-claude-code-headless-20261118",
         "SRC-claude-code-hooks-guide-20261031",
         "SRC-claude-code-memory-20261031",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-permission-modes-20261126",
+        "SRC-claude-code-plugin-dependencies-20261126",
         "SRC-claude-code-plugins-20261118",
+        "SRC-claude-code-sdk-hosting-20261126",
         "SRC-claude-code-sdk-mcp-20261031",
         "SRC-claude-code-sdk-permission-rules-20261031",
         "SRC-claude-code-sdk-permissions-20261031",
@@ -101,6 +105,7 @@
         "SRC-claude-code-sdk-subagents-20261031",
         "SRC-claude-code-sdk-subagents-create-20261031",
         "SRC-claude-code-settings-20261031",
+        "SRC-claude-code-skill-config-20261126",
         "SRC-claude-code-skills-20261118",
         "SRC-claude-developer-guide-v11-20261118",
         "SRC-claude-docs-api-key-20261031",
@@ -134,6 +139,7 @@
         "SRC-claude-docs-prompting-20261031",
         "SRC-claude-docs-rate-limits-20261031",
         "SRC-claude-docs-refusals-20261031",
+        "SRC-claude-docs-server-tools-20261126",
         "SRC-claude-docs-stop-reasons-20261031",
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031",
@@ -145,7 +151,11 @@
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-tool-use-when-20261031",
         "SRC-claude-docs-ts-sdk-20261031",
-        "SRC-claude-docs-vision-20261031"
+        "SRC-claude-docs-vision-20261031",
+        "SRC-claude-managed-agents-20261118",
+        "SRC-claude-sdk-hook-callbacks-20261126",
+        "SRC-claude-sdk-hook-failure-20261126",
+        "SRC-claude-sdk-hooks-20261118"
       ],
       "usedFor": "8領域の公式仕様をもとに、実務場面70問と選択肢・解説を作成。",
       "authorship": "original-exercise",
