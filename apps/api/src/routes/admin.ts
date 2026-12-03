@@ -37,6 +37,7 @@ import {
   profiles,
   submissions,
   supportInquiries,
+  taskProblemStyleAttempts,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import {
@@ -44,7 +45,7 @@ import {
   loadAdminUserOverview,
   loadAdminUserProfiles,
 } from "../lib/admin-users.js";
-import { inIds } from "../lib/sql-in.js";
+import { inIds, inSubquery } from "../lib/sql-in.js";
 import { auditLogInsert, clientIp, recordAudit } from "../lib/audit.js";
 import { googleAvatarUrl, inviteUser } from "../lib/auth-users.js";
 import {
@@ -332,11 +333,23 @@ adminRoute.post("/api/admin/users/delete", async (c) => {
       return c.json({ error: "確認のメールアドレスが一致しません" }, 400);
     }
 
+    // 書き方のレビューの目印の行 (submissions.id = task_problem_style_attempts.id、studentId なし)。
+    // プロフィール削除で attempts が CASCADE する前に消さないと、ai_reviews の抜粋が残る。
+    const styleAnchorIds = db
+      .select({ id: taskProblemStyleAttempts.id })
+      .from(taskProblemStyleAttempts)
+      .where(eq(taskProblemStyleAttempts.userId, userId));
     const submissionCount = (
       await db.select({ value: count() }).from(submissions).where(eq(submissions.studentId, userId))
     )[0];
+    const anchorCount = (
+      await db
+        .select({ value: count() })
+        .from(submissions)
+        .where(inSubquery(submissions.id, styleAnchorIds))
+    )[0];
     const deleted = {
-      submissions: Number(submissionCount?.value ?? 0),
+      submissions: Number(submissionCount?.value ?? 0) + Number(anchorCount?.value ?? 0),
     };
     const authoredComments = db
       .select({ id: lessonComments.id })
@@ -345,6 +358,7 @@ adminRoute.post("/api/admin/users/delete", async (c) => {
     // audit_logs.metadata は NOT NULL (既定 '{}') なので、空オブジェクトにしてメールなどを外す。
     await db.batch([
       db.delete(submissions).where(eq(submissions.studentId, userId)),
+      db.delete(submissions).where(inSubquery(submissions.id, styleAnchorIds)),
       db.delete(authVscodeLinks).where(eq(authVscodeLinks.userId, userId)),
       db.delete(supportInquiries).where(eq(supportInquiries.userId, userId)),
       db.delete(notifications).where(sql`instr(payload, ${userId}) > 0`),

@@ -71,7 +71,7 @@ export function startTaskPreparation(taskRoot: string): Promise<void> | undefine
     .then(async (loaded) => {
       if (!loaded.ok || signal.aborted || !vscode.workspace.isTrusted || !inWorkspace(root)) return;
       const runner = RUNNERS[loaded.manifest.runner];
-      if (!runner.requiresNode && runner.plan !== "dotnet") return;
+      if (!runner.requiresNode) return;
 
       display.active++;
       try {

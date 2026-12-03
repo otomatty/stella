@@ -79,7 +79,6 @@ interface SubmissionRow {
   machine_check?: Submission["machineCheck"];
   explanation?: string;
   debugging_record?: Submission["debuggingRecord"];
-  support_log?: Submission["supportLog"];
   files?: { path: string; content: string }[];
   profiles?: { display_name: string; initials: string | null; avatar_url?: string | null } | null;
   ai_review_status?: Submission["aiReviewStatus"];
@@ -140,7 +139,6 @@ function rowToSubmission(row: SubmissionRow): Submission {
     machineCheck: row.machine_check,
     explanation: row.explanation,
     debuggingRecord: row.debugging_record,
-    supportLog: row.support_log,
     taskFiles: row.files?.map((f) => ({
       path: f.path,
       text: new TextDecoder().decode(Uint8Array.from(atob(f.content), (c) => c.charCodeAt(0))),

@@ -1,3 +1,4 @@
+import type { StyleReviewStatus } from "./problems.js";
 import type {
   ProblemResultSource,
   ProblemStepState,
@@ -36,8 +37,11 @@ export interface TaskProblemItem {
   title: string;
   label: string;
   source?: string;
+  statement?: string;
   resultSource?: ProblemResultSource;
   firstPassedAt?: string | null;
+  styleStatus?: StyleReviewStatus;
+  hasStyle?: true;
   state: ProblemStepState;
   /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
   manual?: boolean;
@@ -79,10 +83,14 @@ export interface TaskBundle {
   files: Record<string, string>;
 }
 
-/** `GET /api/tasks/bundle` の応答。`fixedStart` はこの版に固定した開始点があるか。 */
+/** `GET /api/tasks/bundle` の応答。 */
+/** 保存済みの課題全体の提出には problems の無い定義も残っている。 */
+export type TaskSnapshot = Omit<TaskBundle, "manifest"> & {
+  manifest: Omit<TaskManifest, "problems"> & Partial<Pick<TaskManifest, "problems">>;
+};
+
 export interface TaskBundleResponse {
   bundle: TaskBundle;
-  fixedStart: boolean;
 }
 
 /**
@@ -115,14 +123,8 @@ export function bundleSizeProblem(files: Record<string, string>): string | undef
 }
 
 /**
- * 固定した開始点を置くフォルダー名の接尾辞 (`<課題>-fixed-start/`)。元の課題フォルダーの
- * 隣に別のフォルダーとして置き、学習者のファイルに触れない。課題 ID の末尾には使えない。
- */
-export const FIXED_START_SUFFIX = "-fixed-start";
-
-/**
  * API・配布・教材検査で同じ公開境界を使い、余分な top-level 情報を除く。
- * bundle は教材側で README・starter・tests から組み立て、private は別に保存する。
+ * bundle は教材側で starter・tests から組み立て、private は別に保存する。
  * この検証はその構造の境界を確認するもの。本文の機密性は執筆レビューで確認する。
  */
 export function parsePublicTaskBundle(raw: unknown): TaskBundle {
@@ -138,13 +140,21 @@ export function parsePublicTaskBundle(raw: unknown): TaskBundle {
   if (
     !manifest.ok ||
     typeof raw.contentHash !== "string" ||
-    !/^[a-f0-9]{64}$/.test(raw.contentHash) ||
-    typeof raw.files !== "object" ||
-    raw.files === null ||
-    Array.isArray(raw.files)
+    !/^[a-f0-9]{64}$/.test(raw.contentHash)
   )
     throw new Error("課題の配布データが不正です");
-  const files = raw.files as Record<string, unknown>;
+  return {
+    manifest: manifest.manifest,
+    contentHash: raw.contentHash,
+    files: readPublicTaskFiles(raw.files),
+  };
+}
+
+/** 過去の配布記録の照合でも、公開ファイルの境界は同じ。 */
+export function readPublicTaskFiles(raw: unknown): Record<string, string> {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw))
+    throw new Error("課題の配布データが不正です");
+  const files = raw as Record<string, unknown>;
   for (const [path, value] of Object.entries(files)) {
     if (
       !isSafeRelativePattern(path) ||
@@ -155,9 +165,5 @@ export function parsePublicTaskBundle(raw: unknown): TaskBundle {
     )
       throw new Error(`配布できないファイルです: ${path}`);
   }
-  return {
-    manifest: manifest.manifest,
-    contentHash: raw.contentHash,
-    files: files as Record<string, string>,
-  };
+  return files as Record<string, string>;
 }

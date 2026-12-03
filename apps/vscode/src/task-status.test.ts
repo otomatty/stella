@@ -112,7 +112,6 @@ vi.mock("vscode", () => ({
   commands: { executeCommand: state.executeCommand },
 }));
 
-import { AuthStore } from "./auth.js";
 import { loadTask } from "./runner/run-task.js";
 import { installTask } from "./task-distribution.js";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
@@ -122,18 +121,12 @@ import {
   setTaskBusy,
   startTaskCheck,
 } from "./task-run-events.js";
-import {
-  getTaskState,
-  onDidChangeTaskState,
-  refreshTaskState,
-  registerTaskState,
-} from "./task-state.js";
+import { onDidChangeTaskState } from "./task-state.js";
 import { registerTaskStatus, setCurrentTask } from "./task-status.js";
 
 let workspace = "";
 let root = "";
 let context: ExtensionContext;
-let auth: AuthStore;
 const taskId = "course/unit/q01";
 
 beforeEach(async () => {
@@ -153,7 +146,7 @@ beforeEach(async () => {
       kind: "basic",
       runner: "static-preview",
       submit: { files: ["index.html"] },
-      static: { checks: [{ type: "html-document", path: "index.html" }] },
+      problems: [{ id: "index", title: "最初のページを作る" }],
     }),
   );
   await writeFile(path.join(root, "index.html"), "");
@@ -161,17 +154,6 @@ beforeEach(async () => {
   state.folders = [workspace];
   state.activeFile = undefined;
   context = { subscriptions: [] } as unknown as ExtensionContext;
-  let token: string | undefined = "token";
-  auth = new AuthStore({
-    get: async (key: string) => (key === "stella.accessToken" ? token : undefined),
-    store: async (_key: string, value: string) => {
-      token = value;
-    },
-    delete: async (key: string) => {
-      if (key === "stella.accessToken") token = undefined;
-    },
-  } as never);
-  registerTaskState(context, auth);
 });
 afterEach(async () => {
   setTaskBusy(undefined);
@@ -186,7 +168,13 @@ const inTask = () => state.executeCommand.mock.calls.at(-1);
 describe("ステータスバーの課題のボタン", () => {
   it("処理中は提出ボタンを押せなくする", () => {
     registerTaskStatus(context);
-    setCurrentTask({ root, title: "最初のページを作る", taskId });
+    setCurrentTask({
+      root,
+      title: "最初のページを作る",
+      taskId,
+      problemProgress: { passed: 0, total: 1 },
+      currentProblem: { id: "index", label: "問1" },
+    });
     setTaskBusy("check");
     expect(submitItem()).toMatchObject({
       visible: true,
@@ -203,8 +191,8 @@ describe("ステータスバーの課題のボタン", () => {
     });
     setTaskBusy(undefined);
     expect(submitItem()).toMatchObject({
-      text: "$(cloud-upload) 提出する",
-      command: { command: "stella.submitTask", arguments: [root] },
+      text: "$(play) 確認して提出",
+      command: { command: "stella.submitTask", arguments: [root, "index"] },
     });
   });
 
@@ -217,11 +205,6 @@ describe("ステータスバーの課題のボタン", () => {
     vi.stubGlobal("process", Object.create(process, { platform: { value: platform } }));
     try {
       const task = { root, title: "最初のページを作る" };
-      setCurrentTask(task);
-      expect(submit?.tooltip).toBe(
-        `「最初のページを作る」を確認して提出します。通らなければ何も送りません (${shortcut})`,
-      );
-
       setCurrentTask({
         ...task,
         problemProgress: { passed: 0, total: 1 },
@@ -231,23 +214,6 @@ describe("ステータスバーの課題のボタン", () => {
     } finally {
       vi.unstubAllGlobals();
     }
-  });
-
-  it("課題フォルダーのファイルを開くと「提出する」「課題文」を出し、課題フォルダーを渡す", async () => {
-    state.activeFile = path.join(root, "index.html");
-    registerTaskStatus(context);
-    await state.editorListener?.(editor(state.activeFile));
-    const [run, readme] = state.items;
-    expect(run?.visible).toBe(true);
-    expect(run?.text).toBe("$(cloud-upload) 提出する");
-    expect(run?.tooltip).toContain("最初のページを作る");
-    expect(run?.command).toMatchObject({ command: "stella.submitTask", arguments: [root] });
-    expect(readme?.command).toMatchObject({
-      command: "stella.showTaskReadme",
-      arguments: [root],
-    });
-    expect(inTask()).toEqual(["setContext", "stella.inTask", true]);
-    expect(state.items[2]?.visible).toBe(false);
   });
 
   it("解ける問題が無い (すべてロック中) あいだは提出を隠し、解ける問題があれば『確認して提出』を出す。ウィンドウに戻ると件数を更新する", async () => {
@@ -550,9 +516,14 @@ describe("ステータスバーの課題のボタン", () => {
 
   it("課題文のパネルを開いたときは、知らされた課題を出す", () => {
     registerTaskStatus(context);
-    setCurrentTask({ root, title: "最初のページを作る" });
+    setCurrentTask({
+      root,
+      title: "最初のページを作る",
+      problemProgress: { passed: 0, total: 1 },
+      currentProblem: { id: "index", label: "問1" },
+    });
     expect(state.items[0]?.visible).toBe(true);
-    expect(state.items[0]?.command).toMatchObject({ arguments: [root] });
+    expect(state.items[0]?.command).toMatchObject({ arguments: [root, "index"] });
   });
 });
 
@@ -595,105 +566,44 @@ function result(outcome: RunResult["outcome"], passed?: number): RunResult {
   };
 }
 
-async function saveResult(run: RunResult): Promise<void> {
-  await writeFile(path.join(root, ".stella", "last-run.json"), JSON.stringify(run));
-}
-
-async function distribute(): Promise<void> {
-  await writeFile(
-    path.join(root, ".stella", "distribution.json"),
-    JSON.stringify({
-      taskId,
-      contentHash: "ab".repeat(32),
-    }),
-  );
-}
-
-async function openTaskEditor(): Promise<void> {
-  await state.editorListener?.(editor(path.join(root, "index.html")));
-}
-
 describe("ステータスバーの課題の状態", () => {
-  it.each([true, false])(
-    "処理中でも実行中の手順の表示を優先する (問題つき: %s)",
-    async (hasProblems) => {
-      const loaded = await loadTask(root);
-      if (!loaded.ok) throw new Error("課題を読めません");
-      registerTaskStatus(context);
-      setCurrentTask({
-        root,
-        title: "計算",
-        ...(hasProblems
-          ? {
-              problemProgress: { passed: 0, total: 1 },
-              currentProblem: { id: "q01", label: "問1" },
-            }
-          : {}),
-      });
-      startTaskCheck({ root, taskId });
-      try {
-        progressTaskCheck({ type: "plan", steps: [{ id: "test", label: "テスト" }] });
-        progressTaskCheck({ type: "step-start", index: 0 });
-        setTaskBusy("submit");
-        expect(hasProblems ? submitItem() : stateItem()).toMatchObject({
-          visible: true,
-          text: "$(sync~spin) 確認中 1/1 テスト",
-          command: "stella.showRunLog",
-        });
-        expect(submitItem()?.visible).toBe(hasProblems);
-        expect(
-          state.items.filter((item) => item.visible && item.text.startsWith("$(sync~spin) 確認中")),
-        ).toHaveLength(1);
-      } finally {
-        finishTaskCheck({
-          root,
-          manifest: loaded.manifest,
-          result: result("passed"),
-          saved: false,
-        });
-      }
-      expect(submitItem()).toMatchObject({
-        visible: true,
-        text: "$(sync~spin) 提出中…",
-        command: undefined,
-      });
-    },
-  );
-
-  it("問題つきでない課題は共有状態の running だけでも確認中を1つにし、終了後に提出を戻す", async () => {
-    const taskState = await import("./task-state.js");
-    const getState = vi.spyOn(taskState, "getTaskState").mockReturnValue({ running: true });
+  it("処理中でも実行中の手順の表示を優先する", async () => {
+    const loaded = await loadTask(root);
+    if (!loaded.ok) throw new Error("課題を読めません");
+    registerTaskStatus(context);
+    setCurrentTask({
+      root,
+      title: "計算",
+      problemProgress: { passed: 0, total: 1 },
+      currentProblem: { id: "q01", label: "問1" },
+    });
+    startTaskCheck({ root, taskId });
     try {
-      registerTaskStatus(context);
-      setCurrentTask({ root, title: "最初のページを作る", taskId });
-      for (const busy of [undefined, "check", "submit", "diagnose"] as const) {
-        setTaskBusy(busy);
-        expect(stateItem()).toMatchObject({
-          visible: true,
-          text: "$(sync~spin) 確認中…",
-          command: "stella.showRunLog",
-        });
-        expect(submitItem()?.visible).toBe(false);
-        expect(
-          state.items.filter((item) => item.visible && item.text.startsWith("$(sync~spin) 確認中")),
-        ).toHaveLength(1);
-      }
-      getState.mockReturnValue({ running: false });
+      progressTaskCheck({ type: "plan", steps: [{ id: "test", label: "テスト" }] });
+      progressTaskCheck({ type: "step-start", index: 0 });
       setTaskBusy("submit");
       expect(submitItem()).toMatchObject({
         visible: true,
-        text: "$(sync~spin) 提出中…",
-        command: undefined,
+        text: "$(sync~spin) 確認中 1/1 テスト",
+        command: "stella.showRunLog",
       });
-      setTaskBusy(undefined);
-      expect(submitItem()).toMatchObject({
-        visible: true,
-        text: "$(cloud-upload) 提出する",
-        command: { command: "stella.submitTask", arguments: [root] },
-      });
+      expect(submitItem()?.visible).toBe(true);
+      expect(
+        state.items.filter((item) => item.visible && item.text.startsWith("$(sync~spin) 確認中")),
+      ).toHaveLength(1);
     } finally {
-      getState.mockRestore();
+      finishTaskCheck({
+        root,
+        manifest: loaded.manifest,
+        result: result("passed"),
+        saved: false,
+      });
     }
+    expect(submitItem()).toMatchObject({
+      visible: true,
+      text: "$(sync~spin) 提出中…",
+      command: undefined,
+    });
   });
 
   it.each([false, true])(
@@ -743,181 +653,5 @@ describe("ステータスバーの課題の状態", () => {
         command: { command: "stella.submitTask", arguments: [root, "q02"] },
       });
     }
-  });
-
-  it.each([
-    ["C:\\a\\b", "c:\\a\\b"],
-    ["c:\\a\\b", "C:\\a\\b"],
-  ])(
-    "ドライブ文字の大小が違っても確認イベントで表示を更新する (%s / %s)",
-    async (editorRoot, checkRoot) => {
-      const loaded = await loadTask(root);
-      if (!loaded.ok) throw new Error("課題を読めません");
-      const platform = process.platform;
-      registerTaskStatus(context);
-      setCurrentTask({ root: editorRoot, title: loaded.manifest.title });
-      Object.defineProperty(process, "platform", { value: "win32" });
-      try {
-        startTaskCheck({ root: checkRoot, taskId });
-        expect(stateItem()).toMatchObject({ visible: true, text: "$(sync~spin) 確認中…" });
-        progressTaskCheck({ type: "plan", steps: [{ id: "test", label: "テスト (Vitest)" }] });
-        progressTaskCheck({ type: "step-start", index: 0 });
-        expect(stateItem()).toMatchObject({
-          visible: true,
-          text: "$(sync~spin) 確認中 1/1 テスト",
-        });
-      } finally {
-        try {
-          finishTaskCheck({
-            root: checkRoot,
-            manifest: loaded.manifest,
-            result: result("cancelled"),
-            saved: false,
-          });
-        } finally {
-          Object.defineProperty(process, "platform", { value: platform });
-        }
-      }
-      expect(stateItem()?.visible).toBe(false);
-    },
-  );
-
-  it("未確認なら状態は隠し、状態の項目は「提出する」の左に置く", async () => {
-    registerTaskStatus(context);
-    await openTaskEditor();
-    expect(stateItem()).toMatchObject({ name: "STELLA: 課題の状態", visible: false });
-    const submit = submitItem();
-    expect(submit).toBeDefined();
-    if (submit) expect(stateItem()?.priority).toBeGreaterThan(submit.priority);
-    expect(submitItem()?.visible).toBe(true);
-  });
-
-  it.each([
-    ["failed", 1, "$(error) 直すところ 1/7", "テスト 7 件中 1 件が通りました"],
-    ["failed", undefined, "$(error) 直すところ", "直すところがあります"],
-    ["error", 1, "$(warning) 環境の問題", "環境の問題で確認できませんでした"],
-    ["passed", 7, "$(pass) 確認済み 7/7", "テスト 7 件中 7 件が通りました"],
-    ["passed", undefined, "$(pass) 確認済み", "確認はすべて通りました"],
-  ] as const)(
-    "確認中から %s (%s) の保存済みの結果に変わる",
-    async (outcome, passed, label, summary) => {
-      const loaded = await loadTask(root);
-      if (!loaded.ok) throw new Error("課題を読めません");
-      registerTaskStatus(context);
-      await openTaskEditor();
-      startTaskCheck({ root: path.dirname(root), taskId });
-      expect(stateItem()?.visible).toBe(false);
-      startTaskCheck({ root, taskId });
-      expect(stateItem()).toMatchObject({
-        visible: true,
-        text: "$(sync~spin) 確認中…",
-        command: "stella.showRunLog",
-      });
-      expect(submitItem()?.visible).toBe(false);
-      progressTaskCheck({ type: "plan", steps: [{ id: "test", label: "テスト (Vitest)" }] });
-      progressTaskCheck({ type: "step-start", index: 0 });
-      expect(stateItem()).toMatchObject({
-        text: "$(sync~spin) 確認中 1/1 テスト",
-        tooltip: "「最初のページを作る」を確認しています: 1/1 テスト (Vitest)",
-        command: "stella.showRunLog",
-      });
-      expect(submitItem()?.visible).toBe(false);
-      const run = result(outcome, passed);
-      await saveResult(run);
-      finishTaskCheck({ root, manifest: loaded.manifest, result: run, saved: true });
-      await vi.waitFor(() =>
-        expect(stateItem()).toMatchObject({
-          visible: true,
-          text: label,
-          tooltip: `「最初のページを作る」の前回の確認: ${summary}`,
-          command: { command: "stella.showLastResult", arguments: [root] },
-        }),
-      );
-      expect(submitItem()?.visible).toBe(true);
-    },
-  );
-
-  it.each([
-    ["passed", "failed", "$(pass-filled) 合格", false],
-    ["ai-passed", "failed", "$(pass-filled) 合格", false],
-    ["submitted", "failed", "$(clock) AI が確認中", false],
-    ["instructor-pending", "failed", "$(clock) 管理者の確認待ち", false],
-    ["resubmit", undefined, "$(error) 再提出", true],
-    ["resubmit", "passed", "$(error) 再提出", true],
-    ["resubmit", "failed", "$(error) 直すところ 1/7", true],
-    ["resubmit", "error", "$(warning) 環境の問題", true],
-  ] as const)("%s と手元の %s の優先順位", async (status, outcome, label, submitVisible) => {
-    await distribute();
-    if (outcome) await saveResult(result(outcome, 1));
-    apiRequest.mockResolvedValue({ status });
-    registerTaskStatus(context);
-    await openTaskEditor();
-    const local = status === "resubmit" && (outcome === "failed" || outcome === "error");
-    expect(stateItem()).toMatchObject({
-      visible: true,
-      text: label,
-      tooltip: expect.stringContaining("最初のページを作る"),
-      command: {
-        command: local ? "stella.showLastResult" : "stella.showTaskHelp",
-        arguments: [root],
-      },
-    });
-    expect(submitItem()?.visible).toBe(submitVisible);
-    startTaskCheck({ root, taskId });
-    expect(stateItem()?.text).toBe("$(sync~spin) 確認中…");
-    expect(submitItem()?.visible).toBe(false);
-  });
-
-  it("取得中も共有し、ファイルを変えても 30 秒までは問い合わせない", async () => {
-    await distribute();
-    const now = vi.spyOn(Date, "now").mockReturnValue(100_000);
-    try {
-      apiRequest.mockResolvedValue({ status: "submitted" });
-      registerTaskStatus(context);
-      await Promise.all([openTaskEditor(), refreshTaskState(root, taskId)]);
-      expect(apiRequest).toHaveBeenCalledOnce();
-      apiRequest.mockResolvedValue({ status: "passed" });
-      now.mockReturnValue(129_999);
-      await openTaskEditor();
-      expect(apiRequest).toHaveBeenCalledOnce();
-      expect(stateItem()?.text).toBe("$(clock) AI が確認中");
-      now.mockReturnValue(130_000);
-      await openTaskEditor();
-      expect(apiRequest).toHaveBeenCalledTimes(2);
-      expect(stateItem()?.text).toBe("$(pass-filled) 合格");
-    } finally {
-      now.mockRestore();
-    }
-  });
-
-  it("接続が変わると表示と取得中の結果を捨て、次の接続で取り直す", async () => {
-    await distribute();
-    apiRequest.mockResolvedValue({ status: "submitted" });
-    registerTaskStatus(context);
-    await openTaskEditor();
-    expect(stateItem()?.text).toBe("$(clock) AI が確認中");
-    await auth.clear();
-    expect(stateItem()?.visible).toBe(false);
-    expect(submitItem()?.visible).toBe(true);
-    await auth.setToken("second-token");
-    await openTaskEditor();
-    expect(apiRequest).toHaveBeenCalledTimes(2);
-    expect(stateItem()?.text).toBe("$(clock) AI が確認中");
-    let respond!: (response: { status: string }) => void;
-    apiRequest.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          respond = resolve;
-        }),
-    );
-    const pending = refreshTaskState(root, taskId, { forceLms: true });
-    await vi.waitFor(() => expect(apiRequest).toHaveBeenCalledTimes(3));
-    await auth.clear();
-    expect(stateItem()?.visible).toBe(false);
-    expect(submitItem()?.visible).toBe(true);
-    respond({ status: "passed" });
-    await pending;
-    expect(getTaskState(root, taskId)?.lmsStatus).toBeUndefined();
-    expect(stateItem()?.visible).toBe(false);
   });
 });

@@ -32,6 +32,8 @@ export const RETIRED_STAGES: ReadonlyArray<{ tenantId: string; slug: string }> =
   { tenantId: "ses", slug: "claude-code-skills" },
   { tenantId: "ses", slug: "claude-code-team" },
   { tenantId: "ses", slug: "claude-cowork-basics" },
+  // オーナー決定で C# の基礎と C# の島を退役 (2026-12-03、#428)。
+  { tenantId: "ses", slug: "csharp-foundations" },
   { tenantId: "ses", slug: "web-fundamentals" },
   { tenantId: "ses", slug: "ciso-basic" },
   { tenantId: "ses", slug: "react-intro" },

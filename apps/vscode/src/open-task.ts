@@ -12,10 +12,7 @@
  * ウィンドウが起動したとき・前面に来たときに受け取る。このウィンドウが学習フォルダーだけを
  * 開いていれば、読み込み直さずにそのまま課題文を開く。
  *
- * 課題を開いた画面は 2 列: 左に編集するファイル (`submit.files` に当たるファイル)、右に
- * 課題文のパネル (先頭に「進め方」)。問題つきの課題は、リンクで指定した問題か、次の未提出の
- * 問題のファイルを左に開く。課題文の README.md はテキストとしては開かない
- * (同じ課題文がタブに 2 つ並ぶと、どれを読めばよいか分からなくなるため)。
+ * リンクで指定した問題か、次の未提出の問題のファイルを左に開き、右に課題のパネルを出す。
  */
 
 import { lstat } from "node:fs/promises";
@@ -29,11 +26,11 @@ import * as vscode from "vscode";
 import { apiRequest } from "./api.js";
 import { suggestOxlintExtension } from "./oxlint-extension.js";
 import { savePendingTaskOpen, takePendingTaskOpen } from "./pending-task-open.js";
-import { findTaskRoot, loadTask } from "./runner/run-task.js";
-import { installTask, TaskInstallConflict, type TaskVariant } from "./task-distribution.js";
+import { loadTask } from "./runner/run-task.js";
+import { installTask, TaskInstallConflict } from "./task-distribution.js";
 import { resolveFileInRoot } from "./runner/files.js";
-import { taskBundleUrl, taskFixedStartUrl, taskRevisionFilesUrl } from "./task-bundle-url.js";
-import { OPEN_FILES_LIMIT, opensAsText, resolveEditFiles } from "./task-guide.js";
+import { taskBundleUrl, taskRevisionFilesUrl } from "./task-bundle-url.js";
+import { opensAsText } from "./task-guide.js";
 import { isCompactTaskLayout } from "./task-panel.js";
 import { holdTaskPreparation, startTaskPreparation, stopTaskPreparation } from "./task-prepare.js";
 import { problemFileToOpen, type ProblemState } from "./task-problems.js";
@@ -72,11 +69,6 @@ let output: vscode.OutputChannel | undefined;
 function preparationLog(): vscode.OutputChannel {
   output ??= vscode.window.createOutputChannel("STELLA 課題の準備");
   return output;
-}
-
-function isInside(dir: string, target: string): boolean {
-  const rel = path.relative(dir, target);
-  return rel === "" || (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
 }
 
 /**
@@ -136,24 +128,20 @@ async function filesToOpen(
 ): Promise<string[]> {
   const loaded = await loadTask(taskRoot);
   if (!loaded.ok) return [];
-  if (loaded.manifest.problems?.length) {
-    const { states, releaseError } = await loadTaskProblems(taskRoot, loaded.manifest, {
-      trainingRoot,
-    });
-    const invalid =
-      loaded.manifest.problemSteps &&
-      requestedProblem &&
-      !loaded.manifest.problems.some(({ id }) => id === requestedProblem);
-    if (invalid) void vscode.window.showWarningMessage("この課題の問題ではありません");
-    else if (releaseError) void vscode.window.showWarningMessage(releaseError);
-    const requested = loaded.manifest.problemSteps ? requestedProblem : undefined;
-    const file = loaded.manifest.problemSteps
-      ? await problemSourceOnDisk(taskRoot, states, requested)
-      : problemFileToOpen(states, requested);
-    return file && opensAsText(file) ? [file] : [];
-  }
-  const { files } = await resolveEditFiles(taskRoot, loaded.manifest);
-  return files.filter(opensAsText).slice(0, OPEN_FILES_LIMIT);
+  const { states, releaseError } = await loadTaskProblems(taskRoot, loaded.manifest, {
+    trainingRoot,
+  });
+  const invalid =
+    loaded.manifest.problemSteps &&
+    requestedProblem &&
+    !loaded.manifest.problems.some(({ id }) => id === requestedProblem);
+  if (invalid) void vscode.window.showWarningMessage("この課題の問題ではありません");
+  else if (releaseError) void vscode.window.showWarningMessage(releaseError);
+  const requested = loaded.manifest.problemSteps ? requestedProblem : undefined;
+  const file = loaded.manifest.problemSteps
+    ? await problemSourceOnDisk(taskRoot, states, requested)
+    : problemFileToOpen(states, requested);
+  return file && opensAsText(file) ? [file] : [];
 }
 
 /**
@@ -184,17 +172,8 @@ async function showTaskWorkspace(
   problem?: string,
 ): Promise<void> {
   const loaded = await loadTask(taskRoot);
-  const hasProblems = loaded.ok && (loaded.manifest.problems?.length ?? 0) > 0;
-  if (!hasProblems && !(await isPlainFile(path.join(taskRoot, "README.md")))) {
-    // 課題文が消えた・壊れた課題フォルダー (「今のフォルダーを開く」から来る) は、
-    // 開けない README の代わりに課題フォルダーをエクスプローラーで示す。
-    await vscode.commands.executeCommand("revealInExplorer", vscode.Uri.file(taskRoot)).then(
-      () => undefined,
-      () => undefined,
-    );
-    void vscode.window.showInformationMessage(
-      `課題文 (README.md) が見つからないため、課題フォルダーを表示しました: ${taskRoot}`,
-    );
+  if (!loaded.ok) {
+    void vscode.window.showErrorMessage(loaded.errors.join("\n"));
     return;
   }
   const rels = await filesToOpen(taskRoot, trainingRoot, problem);
@@ -336,7 +315,6 @@ async function showConflict(
 async function prepareAndOpen(
   store: TaskOpenStore,
   raw: TaskBundle,
-  variant: TaskVariant,
   problem?: string,
 ): Promise<void> {
   // 初めてなら尋ねずにホームの web-training を使い、課題文の表示まで止めない。
@@ -348,7 +326,6 @@ async function prepareAndOpen(
   let releasePreparation: (() => void) | undefined;
   try {
     taskRoot = await installTask(trainingRoot, bundle, {
-      variant,
       loadRevisionFiles: async (taskId, contentHash) => {
         return await apiRequest<{ files: unknown; codeHashes?: unknown }>(
           taskRevisionFilesUrl(taskId, contentHash),
@@ -389,63 +366,7 @@ export async function openDistributedTask(
 ): Promise<void> {
   const { bundle } = await apiRequest<TaskBundleResponse>(taskBundleUrl(taskId));
   if (bundle.manifest.id !== taskId) throw new Error("配布する課題の ID が一致しません");
-  await prepareAndOpen(storeOf(context), bundle, "standard", problem);
-}
-
-/** 開いているファイルの課題フォルダーから、LMS の課題 ID を引く (ワークスペースの中だけ)。 */
-async function activeTaskId(): Promise<string | undefined> {
-  const active = vscode.window.activeTextEditor?.document.uri;
-  if (active?.scheme !== "file") return undefined;
-  const owner = workspaceFolders().find((folder) => isInside(folder, active.fsPath));
-  if (!owner) return undefined;
-  const root = await findTaskRoot(active.fsPath, [owner]);
-  if (!root) return undefined;
-  const receipt = await readDistribution(root).catch(() => undefined);
-  if (receipt) return receipt.taskId;
-  const loaded = await loadTask(root);
-  return loaded.ok ? loaded.manifest.id : undefined;
-}
-
-/**
- * 前の課題の実装が壊れていて、この課題を始められないときに、固定した開始点を配る。
- * 今の課題フォルダーは変えず、隣の `<課題>-fixed-start/` に準備する。使ったことは
- * LMS と `.stella/support.json` に記録され、提出は「支援付き」になる。
- */
-async function startFromFixedStart(store: TaskOpenStore): Promise<void> {
-  const taskId = await activeTaskId();
-  if (!taskId) {
-    void vscode.window.showInformationMessage(
-      "固定した開始点を使う課題のファイル (課題文など) を開いてから実行してください",
-    );
-    return;
-  }
-  const { fixedStart } = await apiRequest<TaskBundleResponse>(taskBundleUrl(taskId));
-  if (!fixedStart) {
-    void vscode.window.showInformationMessage(
-      "この課題には固定した開始点がありません。進められないときは「STELLA: 管理者に相談する」を使ってください",
-    );
-    return;
-  }
-  const use = "固定した開始点を使う";
-  const choice = await vscode.window.showWarningMessage(
-    "固定した開始点から始めますか",
-    {
-      modal: true,
-      detail: [
-        "前の課題の実装が壊れていて、この課題を始められないときに使います。",
-        "・前の課題まで動く状態のファイルを、別のフォルダー (<課題>-fixed-start) に準備します。今の課題フォルダーは変えません。",
-        "・使ったことは記録され、この課題の提出は「支援付き」になります。罰ではなく、学習の記録です。",
-      ].join("\n"),
-    },
-    use,
-  );
-  if (choice !== use) return;
-  const { bundle } = await apiRequest<{ bundle: TaskBundle }>(taskFixedStartUrl(), {
-    method: "POST",
-    body: { taskId },
-  });
-  if (bundle.manifest.id !== taskId) throw new Error("配布する課題の ID が一致しません");
-  await prepareAndOpen(store, bundle, "fixed-start");
+  await prepareAndOpen(storeOf(context), bundle, problem);
 }
 
 async function reportErrors(work: () => Promise<void>): Promise<void> {
@@ -477,9 +398,6 @@ export function registerTaskOpening(context: vscode.ExtensionContext): void {
             `学習フォルダーを ${root} にしました。次に開く課題から、この中に準備します`,
           );
       }),
-    ),
-    vscode.commands.registerCommand("stella.startFromFixedStart", () =>
-      reportErrors(() => startFromFixedStart(storeOf(context))),
     ),
     // 学習フォルダーをすでに開いていたウィンドウは読み込み直されず、前面に来るだけ。
     vscode.window.onDidChangeWindowState((windowState) => {

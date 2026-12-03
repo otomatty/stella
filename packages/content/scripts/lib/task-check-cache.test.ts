@@ -29,7 +29,6 @@ const base: TaskCheckCacheInput = {
   files: { "src/a.ts": "YQ==", "README.md": "YQ==", ".stella/task.json": "e30=" },
   solution: { "solution/src/a.ts": "Yg==" },
   mutants: { m1: { "src/a.ts": "Yw==" } },
-  fixedStart: { "src/a.ts": "ZA==" },
   toolFingerprint: "tool",
 };
 
@@ -44,16 +43,12 @@ function seed(): TaskSeed {
       environment: "node",
       pattern: "test",
       skills: { uses: [], assesses: [] },
-      submit: { ...base.manifest.submit, explanation: false, debuggingRecord: false },
-      review: { rubric: [], escalateWhen: [] },
-      support: { hintLevels: 0, solutionUnlock: "passed" },
       sources: [],
       estimatedMinutes: 10,
     },
     bundle: { manifest: base.manifest, files: base.files, contentHash: "ab" },
     privateFiles: base.solution,
     mutants: base.mutants,
-    fixedStart: base.fixedStart,
   };
 }
 
@@ -98,9 +93,6 @@ describe("taskCheckCacheKey", () => {
     ["submit", { submit: { files: ["src/b.ts"] } }],
     ["protected", { protected: ["tests/b.ts"] }],
     ["environment", { environment: { id: "node@1", node: { min: "22.0.0" } } }],
-    ["static", { static: { checks: [{ type: "file-exists", path: "index.html" }] } }],
-    ["git", { git: { checks: [{ type: "commit-count", min: 2 }] } }],
-    ["ci", { ci: { workflow: ".github/workflows/deploy.yml" } }],
     [
       "problems[].id",
       {
@@ -138,7 +130,6 @@ describe("taskCheckCacheKey", () => {
     ["解答例の削除指定", { solutionRemoves: ["src/a.ts"] }],
     ["誤答", { mutants: { m1: { "src/a.ts": "eQ==" } } }],
     ["誤答の削除指定", { mutantRemoves: { m1: ["src/a.ts"] } }],
-    ["固定した開始点", { fixedStart: { "src/a.ts": "Zg==" } }],
     ["環境定義", { environment: "other" }],
     ["道具", { toolFingerprint: "other" }],
   ];
@@ -170,13 +161,11 @@ describe("taskCheckCacheKey", () => {
   it("キーの並びが違っても同じ鍵", () => {
     const a = taskCheckCacheKey({
       ...base,
-      fixedStart: { b: "1", a: "2" },
       solution: { z: "9", a: "8" },
     });
     const b = taskCheckCacheKey({
       ...base,
       solution: { a: "8", z: "9" },
-      fixedStart: { a: "2", b: "1" },
       manifest: { ...base.manifest, checks: { format: false, lint: false } },
     });
     expect(a).toBe(b);

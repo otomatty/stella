@@ -1,0 +1,22 @@
+{
+  "runner": "static-preview",
+  "environment": "static-web-02",
+  "submit": {
+    "files": [
+      "src/q01-heading.html"
+    ]
+  },
+  "protected": [
+    "tests/**"
+  ],
+  "problems": [
+    {
+      "id": "q01-heading",
+      "title": "見出しを変えて保存・表示する"
+    }
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  }
+}

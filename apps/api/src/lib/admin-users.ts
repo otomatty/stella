@@ -17,7 +17,6 @@ import {
   mentorMemos,
   profiles,
   sections,
-  submissions,
   taskLocalRuns,
   taskProgress,
   tasks,
@@ -36,7 +35,6 @@ import { loadSkillProfileCountsByUser } from "./skill-map-data.js";
 import { skillProfileLevel, skillProfileView, STREAK_LOOKBACK_DAYS } from "./skill-profile.js";
 import { loadRecentStumbleConcerns } from "./stumble-alerts.js";
 import { stageTaskState, taskCountsByUserStage } from "./task-completion.js";
-import { recordedSupportCondition } from "./task-support.js";
 import type { ProblemHashCache } from "./task-problem-hashes.js";
 
 type Profile = typeof profiles.$inferSelect;
@@ -190,7 +188,7 @@ async function loadUserStages(
         join submissions p on p.student_id = us.user_id and p.task_id = t.id
         where p.review_source is not 'manual'
         group by us.user_id, us.stage_id
-      ), quiz_discovery_and_hint_activity as (
+      ), quiz_and_discovery_activity as (
         select us.user_id, us.stage_id, max(r.submitted_at) last_at
         from user_stages us join stage_lessons l on l.stage_id = us.stage_id
         join quizzes q on q.lesson_id = l.id
@@ -201,17 +199,12 @@ async function loadUserStages(
         from user_stages us join discovery_materials m on m.stage_id = us.stage_id
         join discovery_attempts r on r.user_id = us.user_id and r.material_id = m.id
         group by us.user_id, us.stage_id
-        union all
-        select us.user_id, us.stage_id, max(o.opened_at)
-        from user_stages us join stage_tasks t on t.stage_id = us.stage_id
-        join task_help_opens o on o.user_id = us.user_id and o.task_id = t.id
-        group by us.user_id, us.stage_id
       ), latest_activity as (
         select user_id, stage_id, max(last_at) last_at
         from (
           select user_id, stage_id, last_at from lesson_and_task_activity
           union all
-          select user_id, stage_id, last_at from quiz_discovery_and_hint_activity
+          select user_id, stage_id, last_at from quiz_and_discovery_activity
         )
         group by user_id, stage_id
       )
@@ -385,32 +378,6 @@ export async function loadAdminUserOverview(db: Db, users: Profile[], now = new 
 }
 
 async function loadCurrentStageTasks(db: Db, userId: string, stageId: string) {
-  // 現在の合格の版にそろえ、その版で最初に合格した提出の時点で判定する。
-  const pass = db
-    .select({
-      assisted: sql<boolean>`case when
-        (case when json_valid(${submissions.supportLog})
-          then json_array_length(${submissions.supportLog}) > 0 end)
-        or ${submissions.submissionMode} = 'consult'
-        or ${recordedSupportCondition(db, {
-          userId,
-          taskId: sql`${submissions.taskId}`,
-          submittedAt: sql`${submissions.submittedAt}`,
-        })}
-        then 1 else 0 end`,
-    })
-    .from(submissions)
-    .where(
-      and(
-        eq(submissions.studentId, userId),
-        eq(submissions.taskId, tasks.id),
-        eq(submissions.taskContentHash, taskProgress.contentHash),
-        eq(submissions.verdict, "pass"),
-      ),
-    )
-    .orderBy(asc(submissions.submittedAt), asc(submissions.id))
-    .limit(1);
-
   const rows = await db
     .select({
       task_id: tasks.id,
@@ -418,7 +385,6 @@ async function loadCurrentStageTasks(db: Db, userId: string, stageId: string) {
       unit_title: sections.title,
       hash: tasks.contentHash,
       progress: { status: taskProgress.status, contentHash: taskProgress.contentHash },
-      assisted: sql<boolean>`coalesce((${pass}), 0)`.mapWith(Boolean),
       local_failure_streak: sql<number>`coalesce(${taskLocalRuns.failureStreak}, 0)`,
     })
     .from(tasks)
@@ -434,9 +400,9 @@ async function loadCurrentStageTasks(db: Db, userId: string, stageId: string) {
     )
     .where(and(eq(sections.stageId, stageId), eq(tasks.active, true), isNull(tasks.variantOf)))
     .orderBy(asc(sections.order), asc(tasks.order));
-  return rows.map(({ hash, progress, assisted, ...task }) => {
+  return rows.map(({ hash, progress, ...task }) => {
     const state = stageTaskState(hash, progress);
-    return { ...task, state, assisted: (state === "passed" || state === "ai-passed") && assisted };
+    return { ...task, state };
   });
 }
 

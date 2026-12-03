@@ -46,6 +46,7 @@ export function presentStageProblems(
 
   const steps: LockStep[] = [];
   const done = new Set<string>();
+  const unlocked = new Set<string>();
   for (const lesson of lessonsInOrder(stage)) {
     const problems = problemsByLesson.get(lesson.id);
     steps.push({
@@ -57,13 +58,21 @@ export function presentStageProblems(
       ? problems.every((problem) => problem.state === "submitted")
       : map[lesson.id]?.completed === true || lesson.status === "done";
     if (finished) done.add(lesson.id);
+    if (
+      finished ||
+      problems?.every(
+        ({ state, styleStatus }) =>
+          state === "submitted" || styleStatus === "pending" || styleStatus === "fix",
+      )
+    )
+      unlocked.add(lesson.id);
   }
   const indexById = new Map(steps.map((step, index) => [step.id, index]));
 
   return tasks.map((task) => {
     if (!task.problems?.length) return task;
     const problems = task.problems.map((problem) =>
-      presentProblem(problem, indexById, steps, done),
+      presentProblem(problem, indexById, steps, done, unlocked),
     );
     const byId = new Map(problems.map((problem) => [problem.id, problem]));
     return {
@@ -100,10 +109,11 @@ function presentProblem(
   indexById: ReadonlyMap<string, number>,
   steps: readonly LockStep[],
   done: ReadonlySet<string>,
+  unlocked: ReadonlySet<string>,
 ): ProblemStepView {
   const index = indexById.get(problem.stepLessonId);
   if (index === undefined) return problem;
-  const presented = presentProblemStep(steps, index, done);
+  const presented = presentProblemStep(steps, index, done, unlocked);
   if (!presented) return problem;
   const blocking = presented.blocking;
   return {
@@ -152,5 +162,5 @@ export function problemLockReason(problem: ProblemStepView | undefined): string 
 }
 
 export function firstOpenProblem(problems: readonly TaskProblemStepSummary[] | undefined) {
-  return problems?.find((problem) => problem.state === "open");
+  return problems?.find((problem) => problem.state === "open" && problem.styleStatus !== "pending");
 }

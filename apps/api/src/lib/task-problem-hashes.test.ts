@@ -9,11 +9,25 @@ import {
   loadProblemRevisionHashes,
   parseHashes,
 } from "./task-problem-hashes.js";
+import { readTaskDefinition } from "./task-problem-submission.js";
 
 const TASK = "stage/unit/calc";
 const CURRENT = "c".repeat(64);
 const OLD = "b".repeat(64);
 const KEPT = "a".repeat(64);
+
+const retiredDefinition = {
+  runner: "dotnet-test",
+  problems: [{ id: "q1", title: "問1" }],
+  skills: { assesses: ["addition"] },
+};
+
+it("退役した runner の定義は問題なしとして読み、評価するスキルは残す", () => {
+  expect(readTaskDefinition(JSON.stringify(retiredDefinition))).toEqual({
+    problems: null,
+    assesses: ["addition"],
+  });
+});
 
 describe("parseHashes", () => {
   it("版 3 は全項目が 64 桁のときだけ使い、1 つでも壊れていたら捨てる", () => {
@@ -40,10 +54,12 @@ describe("loadProblemRevisionHashes", () => {
       oldFiles = {},
       currentFiles = {},
       folder = false,
+      retired,
     }: {
       oldFiles?: Record<string, string>;
       currentFiles?: Record<string, string>;
       folder?: boolean;
+      retired?: "bundle" | "definition-only";
     } = {},
   ) {
     database = sqliteD1();
@@ -108,8 +124,20 @@ describe("loadProblemRevisionHashes", () => {
         {
           taskId: TASK,
           contentHash: OLD,
-          definition,
-          bundle: bundle(OLD, { ...files, ...oldFiles }),
+          definition: retired ? JSON.stringify(retiredDefinition) : definition,
+          bundle:
+            retired === "bundle"
+              ? JSON.stringify({
+                  manifest: { ...manifest, runner: retiredDefinition.runner },
+                  contentHash: OLD,
+                  files: {
+                    "src/q1.cs": btoa("public static int Add(int a, int b) => 0;"),
+                    "tests/q1.test.cs": btoa("// Add test"),
+                  },
+                })
+              : retired
+                ? "{}"
+                : bundle(OLD, { ...files, ...oldFiles }),
           problemHashes: stored,
         },
       ]),
@@ -121,6 +149,33 @@ describe("loadProblemRevisionHashes", () => {
     const rows = await db.select().from(taskRevisions);
     return rows.find((row) => row.contentHash === OLD)?.problemHashes;
   }
+
+  it.each([
+    ["bundle", null],
+    ["bundle", encodeProblemHashes({ q1: KEPT })],
+    ["definition-only", encodeProblemHashes({ q1: KEPT })],
+  ] as const)(
+    "退役した runner の保存版は指紋を照合せず、記録も変更しない (%s, %s)",
+    async (retired, before) => {
+      const { db, currentHashes } = await seed(before, { retired });
+      const rows = [
+        {
+          problemId: "q1",
+          contentHash: OLD,
+          source: "tests" as const,
+          path: "src/q1.cs",
+          code: "public static int Add(int a, int b) => a + b;",
+        },
+      ];
+      const cache = await loadProblemRevisionHashes(db, [
+        { taskId: TASK, currentHash: CURRENT, rows },
+      ]);
+      expect(cache.get(TASK)?.get(CURRENT)?.hashes).toEqual(currentHashes);
+      expect(cache.get(TASK)?.get(OLD)).toBeUndefined();
+      expect(countableProblemResults(rows, CURRENT, false, cache.get(TASK))).toEqual([]);
+      expect(await stored(db)).toBe(before);
+    },
+  );
 
   it("不正な項目だけの版 3 は配布一式から計算し直して書き戻す", async () => {
     const { db, manifest, files } = await seed(

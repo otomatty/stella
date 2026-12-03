@@ -192,6 +192,7 @@ it("全区分の注記と合格を数え、未知の項目と型の違反を区�
     expect(report).toContain(
       "| D2.4 統合のレジリエンス | D2 20% | 8 | 2 | 1 | ⚠ 1 / 3 | 1 / 1 | ⚠ 1 / 4 | 3 / 5 |",
     );
+    expect(report).toContain("| トピック | 問題 | 基礎 |");
     expect(report).toContain("- その他 1 問");
     expect(report).toContain("| D2 アプリケーションと統合 | ⚠ 1 / 14 |");
     expect(report).toContain("| 合計 | ⚠ 2 / 70 |");
@@ -306,6 +307,23 @@ ${untaggedQuestion}`,
         message: entry.replace(" (", "は設問数の目標を満たしていません ("),
       })),
     );
+  });
+
+  it("対応するコード問題が無い項目をエラーにする", () => {
+    const missingProblem = {
+      ...targetBlueprint,
+      domains: targetBlueprint.domains.map((domain) => ({
+        ...domain,
+        items: domain.items.map((item) => (item.id === "D2.4" ? { ...item, problems: [] } : item)),
+      })),
+    };
+    expect(collectExamCoverage(root, missingProblem).diagnostics).toEqual([
+      {
+        file: EXAM_BLUEPRINT_PATH,
+        severity: "error",
+        message: "D2.4 対応するコード問題は問題数の目標を満たしていません (0 / 1)",
+      },
+    ]);
   });
 
   it("基礎に注記つきの設問があっても本番の型を満たさなければ目標のエラーにする", () => {

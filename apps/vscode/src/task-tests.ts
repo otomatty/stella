@@ -5,7 +5,6 @@ import * as vscode from "vscode";
 import { findTestLine } from "./find-test-line.js";
 import { loadTask } from "./runner/run-task.js";
 import { readTestSource, resolveDiagnosticFile } from "./task-diagnostics.js";
-import { readLastResult } from "./task-guide.js";
 import {
   loadTaskProblems,
   problemForPath,
@@ -175,11 +174,11 @@ export function registerTaskTests(context: vscode.ExtensionContext): void {
           for (const item of items) {
             const rel = item.uri && path.relative(root, item.uri.fsPath);
             const sourceProblem = rel ? problemForPath(manifest, rel) : undefined;
-            const problem =
-              rel &&
-              (problemForTestPath(manifest, rel) ??
-                (sourceProblem?.folder ? sourceProblem : undefined));
-            problems.set(problem ? problem.id : undefined, Boolean(problem && problem.folder));
+            const problem = rel
+              ? (problemForTestPath(manifest, rel) ??
+                (sourceProblem?.folder ? sourceProblem : undefined))
+              : undefined;
+            problems.set(problem?.id, Boolean(problem?.folder));
           }
           for (const [id, folder] of problems) {
             if (folder) {
@@ -274,19 +273,13 @@ export function registerTaskTests(context: vscode.ExtensionContext): void {
         if (!loaded.ok || !active()) return;
         const { manifest } = loaded;
         const steps: RunStepResult[] = [];
-        if (manifest.problems) {
-          const visible = manifest.problemSteps
-            ? (await loadTaskProblems(root, manifest, { refresh: false })).states
-            : manifest.problems;
-          for (const { id } of visible) {
-            const result = await readProblemRun(root, manifest.id, id);
-            if (!active()) return;
-            if (result && hasTests(result))
-              steps.push(...result.steps.filter((step) => step.tests));
-          }
-        } else {
-          const result = await readLastResult(root, manifest.id);
-          if (result && hasTests(result)) steps.push(...result.steps);
+        const visible = manifest.problemSteps
+          ? (await loadTaskProblems(root, manifest, { refresh: false })).states
+          : manifest.problems;
+        for (const { id } of visible) {
+          const result = await readProblemRun(root, manifest.id, id);
+          if (!active()) return;
+          if (result && hasTests(result)) steps.push(...result.steps.filter((step) => step.tests));
         }
         if (!active()) return;
         if (steps.length === 0) {

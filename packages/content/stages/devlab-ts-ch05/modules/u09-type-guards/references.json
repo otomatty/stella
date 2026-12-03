@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u09-type-guards@4",
-  "contentHash": "a3b1637c6b0cd656952652f7cb2aa26a537bdecc14a28e8d41eb15d2bee8a37a",
+  "unitId": "devlab-ts-ch05/u09-type-guards@5",
+  "contentHash": "01de74f404e939645a45df448b9918a2e5ff76c080839592468d071c737006db",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

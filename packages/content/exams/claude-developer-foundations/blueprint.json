@@ -43,9 +43,9 @@
             "5-2-5",
             "5-4-2"
           ],
-          "tasks": [
-            "claude-developer-foundations/m5-workflows-and-agents/q01-router",
-            "claude-developer-foundations/m5-workflows-and-agents/q02-chain-with-gate"
+          "problems": [
+            "claude-developer-foundations/m5-workflows-and-agents/workflows-and-agents#q01-01-route-inquiry",
+            "claude-developer-foundations/m5-workflows-and-agents/workflows-and-agents#q02-01-run-chain"
           ]
         },
         {
@@ -55,7 +55,9 @@
           "summaryJa": "Agent SDK の定義と実行ループを組み立て、毎回必要な処理をフックに任せる。",
           "mockTarget": 4,
           "topics": ["5-3-1", "5-3-2", "5-3-3", "5-4-1", "5-5-1", "5-5-2", "5-5-3"],
-          "tasks": ["claude-developer-foundations/m5-workflows-and-agents/q03-stop-conditions"]
+          "problems": [
+            "claude-developer-foundations/m5-workflows-and-agents/workflows-and-agents#q03-01-run-agent"
+          ]
         },
         {
           "id": "D1.3",
@@ -64,7 +66,9 @@
           "summaryJa": "実行記録から、ループが止まらない原因や情報が混ざる箇所を見つけ、終了条件や処理の分け方を直す。",
           "mockTarget": 4,
           "topics": ["5-3-2", "5-4-1", "5-4-3", "5-7-1", "5-7-2"],
-          "tasks": ["claude-developer-foundations/m5-workflows-and-agents/q04-fix-endless-loop"]
+          "problems": [
+            "claude-developer-foundations/m5-workflows-and-agents/workflows-and-agents#q04-01-decide-next"
+          ]
         }
       ]
     },
@@ -100,12 +104,13 @@
             "4-1-1",
             "4-1-2"
           ],
-          "tasks": [
-            "claude-developer-foundations/m2-messages-api/q01-build-messages",
-            "claude-developer-foundations/m2-messages-api/q02-route-stop-reason",
-            "claude-developer-foundations/m2-messages-api/q04-collect-stream",
-            "claude-developer-foundations/m2-messages-api/q05-batch-requests",
-            "claude-developer-foundations/m10-final-review/q01-support-assistant"
+          "problems": [
+            "claude-developer-foundations/m2-messages-api/messages-api#q01-01-build-request",
+            "claude-developer-foundations/m2-messages-api/messages-api#q01-02-text-of",
+            "claude-developer-foundations/m2-messages-api/messages-api#q02-01-read-reply",
+            "claude-developer-foundations/m2-messages-api/messages-api#q04-01-collect-stream",
+            "claude-developer-foundations/m2-messages-api/messages-api#q05-01-match-batch-results",
+            "claude-developer-foundations/m10-final-review/q01-support-assistant#q01-01-answer-inquiry"
           ]
         },
         {
@@ -115,7 +120,9 @@
           "summaryJa": "利用する画面や API ごとに指示とデータの通り道をたどり、セッションの分け方と入出力の形式を決める。",
           "mockTarget": 3,
           "topics": ["2-7-1", "2-7-2", "2-7-3", "2-7-4", "2-7-5"],
-          "tasks": ["claude-developer-foundations/m2-messages-api/q07-fix-mixed-conversations"]
+          "problems": [
+            "claude-developer-foundations/m2-messages-api/messages-api#q07-01-build-request"
+          ]
         },
         {
           "id": "D2.3",
@@ -134,7 +141,9 @@
             "6-8-2",
             "7-2-2"
           ],
-          "tasks": ["claude-developer-foundations/m6-claude-code-and-mcp/q03-fix-unpinned-model"]
+          "problems": [
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q03-01-resolve-run-config"
+          ]
         },
         {
           "id": "D2.4",
@@ -143,9 +152,9 @@
           "summaryJa": "イベントやエラーの記録から、応答の終了判定、再試行、ファイルの取り込みのどこを直すか特定する。",
           "mockTarget": 4,
           "topics": ["2-3-1", "2-3-2", "2-3-3", "2-3-4", "2-3-5", "2-4-4", "2-4-5", "2-6-1"],
-          "tasks": [
-            "claude-developer-foundations/m2-messages-api/q03-retry-transient",
-            "claude-developer-foundations/m2-messages-api/q06-fix-stream-end"
+          "problems": [
+            "claude-developer-foundations/m2-messages-api/messages-api#q03-01-with-retry",
+            "claude-developer-foundations/m2-messages-api/messages-api#q06-01-render-stream"
           ]
         }
       ]
@@ -163,7 +172,9 @@
           "summaryJa": "使う画面と作業内容に合わせて、Claude Code のセッション、指示ファイル、権限、実行モードを使い分ける。",
           "mockTarget": 3,
           "topics": ["6-1-2", "6-1-3", "6-1-4", "6-2-1", "6-2-2", "6-3-1", "6-3-2", "6-3-3"],
-          "tasks": ["claude-developer-foundations/m6-claude-code-and-mcp/q02-decide-tool-call"]
+          "problems": [
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q02-01-decide-tool-call"
+          ]
         },
         {
           "id": "D3.2",
@@ -172,7 +183,9 @@
           "summaryJa": "チームの繰り返し作業に合う拡張手段を選び、ほかの人が導入して使える形にまとめる。",
           "mockTarget": 3,
           "topics": ["6-1-3", "6-2-3", "6-4-1", "6-4-2", "6-4-3"],
-          "tasks": ["claude-developer-foundations/m6-claude-code-and-mcp/q04-fix-edit-guard-hook"]
+          "problems": [
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q04-01-check-edit"
+          ]
         }
       ]
     },
@@ -189,9 +202,9 @@
           "summaryJa": "品質目標を測る指標と比較用の問題を用意し、モデルによる採点が人の判定と合うかを確かめる。",
           "mockTarget": 3,
           "topics": ["7-1-1", "7-1-2", "7-1-3", "7-1-4"],
-          "tasks": [
-            "claude-developer-foundations/m7-evals-and-debugging/q01-eval-compare",
-            "claude-developer-foundations/m7-evals-and-debugging/q02-calibrate-judge"
+          "problems": [
+            "claude-developer-foundations/m7-evals-and-debugging/evals-and-debugging#q01-01-compare-eval-runs",
+            "claude-developer-foundations/m7-evals-and-debugging/evals-and-debugging#q02-01-calibrate-judge"
           ]
         },
         {
@@ -201,7 +214,9 @@
           "summaryJa": "再現手順や実行記録をもとに、アプリの処理とモデルの出力のどちらで失敗したかを突き止め、原因を直す。",
           "mockTarget": 4,
           "topics": ["2-2-3", "7-3-1", "7-3-2", "7-3-3", "7-3-4", "7-3-5"],
-          "tasks": ["claude-developer-foundations/m7-evals-and-debugging/q03-triage-failures"]
+          "problems": [
+            "claude-developer-foundations/m7-evals-and-debugging/evals-and-debugging#q03-01-triage-failure"
+          ]
         }
       ]
     },
@@ -218,7 +233,9 @@
           "summaryJa": "トークンの上限や生成結果のばらつきを踏まえ、推論量などの設定を変えたときの動作を説明する。",
           "mockTarget": 3,
           "topics": ["1-1-2", "1-1-3", "8-1-2", "8-4-1", "8-4-2"],
-          "tasks": ["claude-developer-foundations/m8-cost-speed-and-models/q04-fix-cut-off-answers"]
+          "problems": [
+            "claude-developer-foundations/m8-cost-speed-and-models/cost-speed-and-models#q04-01-read-proofreading"
+          ]
         },
         {
           "id": "D5.2",
@@ -227,8 +244,8 @@
           "summaryJa": "品質・応答時間・費用の条件に合うモデルを選び、版を切り替える前に確かめる振る舞いを決める。",
           "mockTarget": 2,
           "topics": ["1-2-1", "8-1-1", "8-1-3", "8-4-3", "8-6-1", "8-6-2"],
-          "tasks": [
-            "claude-developer-foundations/m8-cost-speed-and-models/q05-fix-model-switch-check"
+          "problems": [
+            "claude-developer-foundations/m8-cost-speed-and-models/cost-speed-and-models#q05-01-check-model-switch"
           ]
         },
         {
@@ -248,10 +265,11 @@
             "8-5-1",
             "8-5-2"
           ],
-          "tasks": [
-            "claude-developer-foundations/m8-cost-speed-and-models/q01-cache-friendly-prompt",
-            "claude-developer-foundations/m8-cost-speed-and-models/q02-estimate-cost",
-            "claude-developer-foundations/m8-cost-speed-and-models/q03-place-breakpoints"
+          "problems": [
+            "claude-developer-foundations/m8-cost-speed-and-models/cost-speed-and-models#q01-01-build-cached-request",
+            "claude-developer-foundations/m8-cost-speed-and-models/cost-speed-and-models#q01-02-read-cache-usage",
+            "claude-developer-foundations/m8-cost-speed-and-models/cost-speed-and-models#q02-01-estimate-cost",
+            "claude-developer-foundations/m8-cost-speed-and-models/cost-speed-and-models#q03-01-find-cache-break"
           ]
         }
       ]
@@ -269,7 +287,9 @@
           "summaryJa": "長い作業で指示や情報が埋もれた原因を見つけ、履歴の圧縮、ツール出力の整理、セッションの分割を使い分ける。",
           "mockTarget": 3,
           "topics": ["5-6-1", "5-6-2", "5-6-3", "5-6-4", "5-6-5", "5-6-6", "6-3-2"],
-          "tasks": ["claude-developer-foundations/m5-workflows-and-agents/q05-fix-bloated-context"]
+          "problems": [
+            "claude-developer-foundations/m5-workflows-and-agents/workflows-and-agents#q05-01-build-next-input"
+          ]
         },
         {
           "id": "D6.2",
@@ -278,7 +298,10 @@
           "summaryJa": "期待と異なる出力を手がかりに指示の置き場所や例を見直し、以前できていたことも引き続きできるか確かめる。",
           "mockTarget": 2,
           "topics": ["2-1-2", "3-1-1", "3-1-2", "3-1-3", "3-1-4", "7-2-2", "3-1-5"],
-          "tasks": ["claude-developer-foundations/m3-prompt-and-output/q01-tagged-prompt"]
+          "problems": [
+            "claude-developer-foundations/m3-prompt-and-output/prompt-and-output#q01-01-build-tagged-prompt",
+            "claude-developer-foundations/m3-prompt-and-output/prompt-and-output#q01-02-read-tag"
+          ]
         },
         {
           "id": "D6.3",
@@ -287,9 +310,9 @@
           "summaryJa": "モデルの応答をスキーマで検証し、形式が崩れた応答や自由文を後続の処理に安全に渡せるか判断する。",
           "mockTarget": 2,
           "topics": ["3-2-1", "3-2-2", "3-2-3", "4-2-3", "4-2-5", "3-2-4", "3-2-5"],
-          "tasks": [
-            "claude-developer-foundations/m3-prompt-and-output/q02-extraction-schema",
-            "claude-developer-foundations/m10-final-review/q01-support-assistant"
+          "problems": [
+            "claude-developer-foundations/m3-prompt-and-output/prompt-and-output#q02-01-extract-inquiry",
+            "claude-developer-foundations/m10-final-review/q01-support-assistant#q01-01-answer-inquiry"
           ]
         },
         {
@@ -299,7 +322,9 @@
           "summaryJa": "資料の量と更新頻度から全文を渡すか必要箇所を検索するかを選び、根拠の引用と資料に答えがない場合の応答を指定する。",
           "mockTarget": 3,
           "topics": ["3-3-1", "3-3-2", "3-3-3", "3-3-4", "3-3-5"],
-          "tasks": ["claude-developer-foundations/m3-prompt-and-output/q03-grounded-answer"]
+          "problems": [
+            "claude-developer-foundations/m3-prompt-and-output/prompt-and-output#q03-01-grounded-answer"
+          ]
         }
       ]
     },
@@ -316,7 +341,7 @@
           "summaryJa": "信頼できない入力が指示として扱われる経路を調べ、情報の流出や意図しない操作を防ぐ対策を組み合わせる。",
           "mockTarget": 2,
           "topics": ["9-1-1", "9-1-2", "9-1-4", "9-1-5"],
-          "tasks": ["claude-developer-foundations/m9-security/q01-wrap-untrusted"]
+          "problems": ["claude-developer-foundations/m9-security/security#q01-01-wrap-untrusted"]
         },
         {
           "id": "D7.2",
@@ -325,9 +350,9 @@
           "summaryJa": "操作に必要な権限を絞り、危険な処理をモデルの判断に頼らず実行前に止める。",
           "mockTarget": 2,
           "topics": ["4-3-3", "5-5-1", "6-2-1", "9-1-3"],
-          "tasks": [
-            "claude-developer-foundations/m9-security/q02-least-privilege",
-            "claude-developer-foundations/m6-claude-code-and-mcp/q02-decide-tool-call"
+          "problems": [
+            "claude-developer-foundations/m9-security/security#q02-01-permissions-for",
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q02-01-decide-tool-call"
           ]
         },
         {
@@ -337,7 +362,7 @@
           "summaryJa": "API キーをサーバー側に保管し、用途と環境で分けて発行・更新し、使われ方を監視する。",
           "mockTarget": 2,
           "topics": ["1-2-4", "9-2-1", "9-2-2", "9-2-3", "9-2-4", "9-2-5"],
-          "tasks": ["claude-developer-foundations/m9-security/q03-fix-key-exposure"]
+          "problems": ["claude-developer-foundations/m9-security/security#q03-01-protect-api-key"]
         }
       ]
     },
@@ -367,10 +392,10 @@
             "4-3-3",
             "4-3-4"
           ],
-          "tasks": [
-            "claude-developer-foundations/m4-tools/q01-tool-loop",
-            "claude-developer-foundations/m4-tools/q02-fix-tool-error",
-            "claude-developer-foundations/m10-final-review/q01-support-assistant"
+          "problems": [
+            "claude-developer-foundations/m4-tools/tools#q01-01-run-tool-loop",
+            "claude-developer-foundations/m4-tools/tools#q02-01-to-tool-results",
+            "claude-developer-foundations/m10-final-review/q01-support-assistant#q01-01-answer-inquiry"
           ]
         },
         {
@@ -380,7 +405,10 @@
           "summaryJa": "提供するツール・資料・プロンプトを MCP サーバーに組み込み、導入先に合う接続方式と認証を選ぶ。",
           "mockTarget": 2,
           "topics": ["6-5-1", "6-5-2", "6-5-3", "6-5-4", "6-6-1", "6-6-2", "6-6-3"],
-          "tasks": ["claude-developer-foundations/m6-claude-code-and-mcp/q01-mcp-catalog"]
+          "problems": [
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q01-01-read-resource",
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q01-02-stock-tool"
+          ]
         },
         {
           "id": "D8.3",
@@ -389,8 +417,8 @@
           "summaryJa": "機能の置き場所、保守担当、呼び出し方を比べ、組み込みツール・独自ツール・スキル・MCP から選ぶ。",
           "mockTarget": 2,
           "topics": ["4-1-4", "6-4-2", "6-7-1", "6-7-2", "6-7-3"],
-          "tasks": [
-            "claude-developer-foundations/m6-claude-code-and-mcp/q05-fix-capability-placement"
+          "problems": [
+            "claude-developer-foundations/m6-claude-code-and-mcp/claude-code-and-mcp#q05-01-choose-delivery"
           ]
         }
       ]

@@ -95,7 +95,7 @@ describe("loadStageContentSummaries", () => {
         id: "inactive",
         lessonId: "inactive-doc",
         active: false,
-        definition: '{"runner":"dotnet-test","problems":[{}]}',
+        definition: '{"runner":"ts-test","problems":[{}]}',
       },
     ]);
     const summaries = await loadStageContentSummaries(db);

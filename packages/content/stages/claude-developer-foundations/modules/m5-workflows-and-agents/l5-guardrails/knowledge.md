@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-code-sdk-permission-rules-20261031, SRC-claude-code-sdk-permissions-20261031, SRC-claude-sdk-hook-failure-20261126]
+sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-code-sdk-permission-rules-20261031, SRC-claude-code-sdk-permissions-20261031, SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-settings-sources-20261126]
 ---
 ## 知識問題
 

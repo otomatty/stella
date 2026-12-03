@@ -33,6 +33,7 @@ export interface SavedProblemResult {
   problemId: string;
   contentHash: string;
   source: "manual" | "tests";
+  styleStatus?: import("@stella/shared/tasks/problems").StyleReviewStatus | null;
   path?: string | null;
   code?: string | null;
   files?: readonly { path: string; content: string }[] | null;
@@ -229,13 +230,16 @@ export function countableProblemResults<T extends SavedProblemResult>(
   revisions?: ProblemRevisionHashes,
   onCodeNeeded?: (row: T) => void,
 ): T[] {
-  if (taskPassed) return [...rows];
+  const passed = rows.filter(
+    ({ styleStatus }) => styleStatus !== "pending" && styleStatus !== "fix",
+  );
+  if (taskPassed) return passed;
   const current = revisions?.get(currentHash);
   const byId = new Map<string, T>();
   const imports = new Map<SavedProblemResult, readonly string[] | null>();
-  for (const row of rows) if (!byId.has(row.problemId)) byId.set(row.problemId, row);
+  for (const row of passed) if (!byId.has(row.problemId)) byId.set(row.problemId, row);
 
-  return rows.filter((row) => {
+  return passed.filter((row) => {
     if (row.contentHash === currentHash) return true;
     const original = revisions?.get(row.contentHash);
     if (!sameProblemHash(row.problemId, current, original)) return false;
@@ -402,7 +406,10 @@ export async function loadProblemRevisionHashes(
     select task_id, content_hash, problem_hashes,
       case when usable then null else definition end definition,
       case when usable then null else bundle end bundle,
-      json_extract(case when json_valid(bundle) then bundle end, '$.manifest.runner') runner,
+      coalesce(
+        json_extract(case when json_valid(bundle) then bundle end, '$.manifest.runner'),
+        json_extract(case when json_valid(definition) then definition end, '$.runner')
+      ) runner,
       (select json_group_array(json_extract(p.value, '$.id'))
        from json_each(case when json_valid(bundle) then bundle end, '$.manifest.problems') p
        where json_extract(p.value, '$.folder') = 1) folder_ids,

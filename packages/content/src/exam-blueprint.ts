@@ -17,7 +17,7 @@ export interface ExamItem {
   summaryJa: string;
   mockTarget: number;
   topics: string[];
-  tasks: string[];
+  problems: string[];
 }
 
 export interface ExamDomain {
@@ -93,7 +93,7 @@ function parseDomain(raw: unknown, index: number, seen: Set<string>, mockMin: nu
       summaryJa: text(item.summaryJa, `${itemId}.summaryJa`),
       mockTarget,
       topics: strings(item.topics, `${itemId}.topics`),
-      tasks: strings(item.tasks, `${itemId}.tasks`),
+      problems: strings(item.problems, `${itemId}.problems`),
     };
   });
   return {
@@ -189,17 +189,25 @@ export function readExamBlueprint(contentRoot: string): ExamBlueprint {
       }
     }
   }
-  if (items.some((item) => item.tasks.length > 0)) {
-    const taskIds = new Set(
-      globSync("**/tasks/*/task.json", {
-        cwd: stagesRoot,
-        exclude: ["**/node_modules", "**/.git"],
-      }).map((file) => object(JSON.parse(readFileSync(join(stagesRoot, file), "utf8")), file).id),
-    );
+  if (items.some((item) => item.problems.length > 0)) {
+    const problemIds = new Set<string>();
+    for (const file of globSync("**/tasks/*/task.json", {
+      cwd: stagesRoot,
+      exclude: ["**/node_modules", "**/.git"],
+    })) {
+      const task = object(JSON.parse(readFileSync(join(stagesRoot, file), "utf8")), file);
+      const taskId = text(task.id, `${file}.id`);
+      for (const entry of array(task.problems ?? [], `${file}.problems`)) {
+        const problem = object(entry, `${file}.problems`);
+        problemIds.add(`${taskId}#${text(problem.id, `${file}.problems にある問題の ID`)}`);
+      }
+    }
     for (const item of items) {
-      for (const task of item.tasks) {
-        if (!taskIds.has(task))
-          throw new Error(`${item.id}.tasks の ${task} が stages の task.json にありません`);
+      for (const problem of item.problems) {
+        if (!problemIds.has(problem))
+          throw new Error(
+            `${item.id}.problems の問題 ${problem} が stages の task.json にありません`,
+          );
       }
     }
   }

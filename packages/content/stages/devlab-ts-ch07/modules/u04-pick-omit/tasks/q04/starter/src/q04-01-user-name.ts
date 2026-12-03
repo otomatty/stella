@@ -1,5 +1,12 @@
 // 問1 型 UserName を、User から name だけを取り出して作る
-// プロパティを手で書き並べず、Pick で型を作ります。
+//
+// 入力: 定義済みの型 User
+// 出力: export する型 UserName。User から name だけを取り出した型（{ name: string }）と同じになる
+// 例:
+//   const u: UserName = { name: "taro" }  // 代入できる
+//   const u: UserName = { name: "taro", id: 1 }  // 代入できない（余分なプロパティ）
+// 条件:
+//   - プロパティを手で書き並べず、Pick を使って作る
 
 export type User = { id: number; name: string; email: string; password: string; age: number };
 

@@ -1,3 +1,8 @@
+import {
+  overrideStyleReview,
+  processProblemStyleReviews,
+  recentStyleReviews,
+} from "../lib/problem-style-review.js";
 /**
  * 課題提出 / 添削 API (旧 submissions テーブル + RLS + notify_review_completed トリガー / Issue #8)。
  *
@@ -30,7 +35,7 @@ import {
   isStaffRole,
   requireReturning,
 } from "../lib/authz.js";
-import { learnerOrUnknown } from "../lib/learner-scope.js";
+import { learnerOrUnknown, notStyleReviewAnchor } from "../lib/learner-scope.js";
 import { googleAvatarUrl } from "../lib/auth-users.js";
 import { clientIp } from "../lib/audit.js";
 import { noteSubmissionStumble } from "../lib/discovery-stumble.js";
@@ -51,16 +56,12 @@ import {
   reviewTaskSubmission,
   syncReviewedLesson,
 } from "../lib/task-submission.js";
-import { latestAiReview, learnerAiFeedback } from "../lib/ai-review.js";
 import {
   brokenRecordsOf,
-  machineCiStatusColumn,
-  machineMatchedColumn,
   staffCommentsOf,
   submissionChecksOf,
   submittedRouteReasons,
 } from "../lib/review-desk.js";
-import { AI_REVIEW_TIMEOUTS, processAiReviewQueue } from "../lib/ai-review-queue.js";
 import { loadSubmissionReference } from "../lib/submission-reference.js";
 
 export const submissionsRoute = new Hono<{ Bindings: Env }>();
@@ -165,7 +166,6 @@ function toRow(
     local_result: s.localResult,
     test_hashes: s.testHashes,
     debugging_record: s.debuggingRecord,
-    support_log: s.supportLog,
     machine_check: s.machineCheck,
     task_snapshot: s.taskSnapshot,
   };
@@ -179,8 +179,6 @@ interface QueueColumns {
   routeReasons: RouteReason[] | null;
   aiConfidence: string | null;
   aiProposedVerdict: string | null;
-  machineMatched: number | null;
-  machineCiStatus: string | null;
   stageId: string | null;
   taskPattern: string | null;
 }
@@ -188,15 +186,7 @@ interface QueueColumns {
 function toQueueFields(s: SubmissionSummary, q: QueueColumns) {
   // AI の記録がまだ無い人に回した提出は、提出の時点で分かる理由で分ける。
   const reasons =
-    q.routeReasons ??
-    (s.aiReviewStatus === "escalated"
-      ? submittedRouteReasons({
-          taskKind: s.taskKind,
-          submissionMode: s.submissionMode,
-          machineMatched: q.machineMatched,
-          machineCiStatus: q.machineCiStatus,
-        })
-      : []);
+    s.submissionMode === "consult" ? submittedRouteReasons(s) : (q.routeReasons ?? []);
   return {
     route_reasons: reasons,
     ai_confidence: q.aiConfidence,
@@ -255,8 +245,6 @@ submissionsRoute.get("/api/submissions", async (c) => {
         routeReasons: latestAi.routeReasons,
         aiConfidence: latestAi.confidence,
         aiProposedVerdict: latestAi.proposedVerdict,
-        machineMatched: machineMatchedColumn,
-        machineCiStatus: machineCiStatusColumn,
         stageId: sections.stageId,
         taskPattern: tasks.pattern,
       })
@@ -265,7 +253,7 @@ submissionsRoute.get("/api/submissions", async (c) => {
       .leftJoin(latestAi, isLatestAi)
       .leftJoin(tasks, eq(tasks.id, submissions.taskId))
       .leftJoin(sections, eq(sections.id, tasks.sectionId))
-      .where(learnerOrUnknown(submissions.studentId))
+      .where(and(learnerOrUnknown(submissions.studentId), notStyleReviewAnchor()))
       .orderBy(desc(submissions.submittedAt));
 
     return c.json({
@@ -432,19 +420,21 @@ submissionsRoute.post("/api/submissions", async (c) => {
     if (raw && typeof raw === "object" && "taskId" in raw) {
       const profile = await profileFor(db, caller.id);
       const created = await createTaskSubmission(db, caller, c.env, raw);
-      // 問題の提出はテストの記録だけを返し、AI の待ち行列には積まない。
-      if (isProblemSubmissionResult(created)) return c.json(created, 201);
-      // 応答を返したあと、この提出の AI 一次レビューを始める。間に合わなければ cron が拾う。
-      try {
-        c.executionCtx.waitUntil(
-          processAiReviewQueue(c.env, db, {
-            submissionId: created.id,
-            maxJobs: 1,
-            timeoutMs: AI_REVIEW_TIMEOUTS.afterSubmit,
-          }).catch((e) => console.error("[ai-review] after submit", e)),
-        );
-      } catch {
-        // ExecutionContext の無い環境 (テスト) では cron の処理に任せる。
+      if (isProblemSubmissionResult(created)) {
+        if (created.styleAttemptId) {
+          let ctx: Pick<ExecutionContext, "waitUntil"> | undefined;
+          try {
+            ctx = c.executionCtx;
+          } catch {
+            /* cron picks up the job */
+          }
+          ctx?.waitUntil(
+            processProblemStyleReviews(db, c.env, created.styleAttemptId).catch((error) =>
+              console.error("[problem-style] queue processing failed", error),
+            ),
+          );
+        }
+        return c.json(created, 201);
       }
       return c.json({ row: toRow(created, profile) }, 201);
     }
@@ -546,6 +536,35 @@ submissionsRoute.get("/api/submissions/mine", async (c) => {
   }
 });
 
+submissionsRoute.get("/api/submissions/problem-style-reviews", async (c) => {
+  try {
+    const { caller, db } = await getCaller(c);
+    requireAdmin(caller);
+    return c.json({ rows: await recentStyleReviews(db) });
+  } catch (error) {
+    return errorResponse(c, error);
+  }
+});
+
+submissionsRoute.patch("/api/submissions/problem-style-reviews/:id", async (c) => {
+  try {
+    const { caller, db } = await getCaller(c);
+    requireAdmin(caller);
+    const body = await c.req.json().catch(() => null);
+    if (
+      (body?.decision !== "accept" && body?.decision !== "fix") ||
+      typeof body.reason !== "string" ||
+      !body.reason.trim() ||
+      body.reason.length > 500
+    )
+      throw new ApiError("判定と理由を入力してください", 400);
+    await overrideStyleReview(db, caller, c.req.param("id"), body.decision, body.reason.trim());
+    return c.json({ ok: true });
+  } catch (error) {
+    return errorResponse(c, error);
+  }
+});
+
 /** 本人または staff: 提出物の詳細を取得。 */
 submissionsRoute.get("/api/submissions/:id", async (c) => {
   try {
@@ -578,20 +597,17 @@ submissionsRoute.get("/api/submissions/:id", async (c) => {
         },
       });
     }
-    const aiReview = row.taskId && isStaff ? await latestAiReview(db, row.id) : null;
-    const detail = toRow(row, await profileFor(db, row.studentId), isStaff, aiReview !== null);
+    const detail = toRow(row, await profileFor(db, row.studentId), isStaff);
     if (row.taskId) {
       const files = await readSubmissionFiles(db, c.env, row.id);
       // staff には事後確認の記録を、受講者には講師が判定を変えずに足したコメントだけを返す (#34)。
       // 壊れて読めない記録 (null で返る) は、staff にだけ列名で知らせる。
       const ai = isStaff
         ? {
-            ai_review: aiReview,
             checks: await submissionChecksOf(db, row.id),
             broken_records: await brokenRecordsOf(db, row.id),
           }
         : {
-            ai_feedback: await learnerAiFeedback(db, row),
             staff_comments: await staffCommentsOf(db, row.id),
           };
       return c.json({

@@ -25,11 +25,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "passed",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-claude-docs-handle-tool-calls-20261031",
     "SRC-claude-docs-tool-errors-20261031",

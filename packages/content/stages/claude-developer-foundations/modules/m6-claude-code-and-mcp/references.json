@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@7",
-  "contentHash": "c341038cdd6e0a4c821dd6fb877939e1cd7b4e1965971e99375e00d48c9782b0",
+  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@8",
+  "contentHash": "89ea780191fde0ce13af4a4d4232282e2f78c70b89f2f241980237f1330ab184",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -45,7 +45,8 @@
         "SRC-claude-code-cli-reference-20261126",
         "SRC-claude-code-sessions-20261126",
         "SRC-claude-code-best-practices-20261126",
-        "SRC-claude-code-sdk-result-message-20261203"
+        "SRC-claude-code-sdk-result-message-20261203",
+        "SRC-claude-code-checkpointing-20261126"
       ],
       "usedFor": "レッスン6-3の知識問題。対話なしの実行、セッションの切り分け、JSON 出力の回答・推定費用と終了理由を確かめる自作問題の正答と解説。",
       "authorship": "original-exercise",
@@ -76,7 +77,8 @@
         "SRC-mcp-server-concepts-20261118",
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-mcp-connector-usage-20261031",
-        "SRC-claude-developer-guide-v11-20261118"
+        "SRC-claude-developer-guide-v11-20261118",
+        "SRC-claude-agent-skills-20261118"
       ],
       "usedFor": "レッスン6-5の知識問題。MCP をつなぐ場所・共通の約束でつなぐ・API から MCP を使う・SDK から MCP を使うを確かめる既存の自作問題の正答と解説。",
       "authorship": "original-exercise",
@@ -143,7 +145,7 @@
       "usedFor": "毎回読み込まれる CLAUDE.md に約束を短く具体的に書くこと、確かめられる書き方と 200 行の目安、自動メモリーとの違い、指示として読まれるだけであること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l1-project-instructions/t2-claude-md-layers/slides.md",
@@ -170,7 +172,7 @@
       "usedFor": "チームの設定をプロジェクトの .claude/settings.json に置くこと、4 つの置き場所と強く効く順、一覧の項目が足し合わされること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l1-project-instructions/t5-where-config-reaches/slides.md",
@@ -243,18 +245,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l3-run-and-sessions/t3-output-for-scripts/slides.md",
-      "sourceRefs": [
-        "SRC-claude-code-headless-20261118",
-        "SRC-claude-code-headless-unattended-20261126",
-        "SRC-claude-code-sdk-result-message-20261203"
-      ],
-      "usedFor": "対話なしの実行の出力形式、回答、推定費用、終了理由、結果イベントの取り出し",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l4-extensions/t1-skills/slides.md",
       "sourceRefs": ["SRC-claude-code-skills-20261118", "SRC-claude-code-skill-config-20261126"],
       "usedFor": "Skill の配置、説明と本文を読む時点、手動呼び出しの指定",
@@ -307,7 +297,7 @@
       "usedFor": "MCP コネクターで Messages API からリモートの MCP サーバーを使うこと、mcp_servers と mcp_toolset、ツールの呼び出しだけ・公開された HTTP だけという制限",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l5-connect-mcp/t3-sdk-mcp/slides.md",
@@ -323,7 +313,7 @@
       "usedFor": "公開された MCP サーバーは MCP コネクター、手元の stdio のサーバーは Agent SDK でつなぐこと、書く場所・つなげるサーバー・ツールの許可の比較、MCP コネクターの制限",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l6-build-mcp-server/t1-three-primitives/slides.md",
@@ -391,19 +381,6 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l7-choose-integration/t3-how-claude-finds-it/slides.md",
-      "sourceRefs": [
-        "SRC-claude-docs-define-tools-20261031",
-        "SRC-claude-docs-tool-search-20261126",
-        "SRC-claude-agent-skills-20261118",
-        "SRC-mcp-tools-spec-20260728"
-      ],
-      "usedFor": "API のツール定義、Skill の説明と本文の読み込み、MCP のツール一覧を使った機能の発見",
-      "authorship": "summary",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
       "contentId": "l8-development-workflow/t1-pin-model/slides.md",
       "sourceRefs": ["SRC-claude-code-model-config-20261126", "SRC-claude-docs-model-ids-20261031"],
       "usedFor": "Claude Code のモデル別名と完全なモデル ID による固定",
@@ -423,61 +400,51 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "tasks/q01-mcp-catalog/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": ["SRC-mcp-tools-spec-20260728", "SRC-mcp-resources-spec-20260728"],
-      "usedFor": "MCP 2026-07-28 の一覧、資料読み取り、ツール結果とエラーの区別に沿って、架空の倉庫で検査するサーバー側の関数の仕様を作成。対応する問題は「URI から分類表を読む、在庫検索を一覧に出して実行する」。",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q02-decide-tool-call/README.md",
+      "contentId": "tasks/claude-code-and-mcp/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": [
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-mcp-resources-spec-20260728",
         "SRC-claude-code-sdk-permissions-20261031",
         "SRC-claude-code-permission-rules-20261031",
         "SRC-claude-sdk-hook-callbacks-20261126",
-        "SRC-claude-sdk-hook-failure-20261126"
-      ],
-      "usedFor": "権限の判定順、ルールの対象、フックの一致と例外時の扱いを簡略化した設定で確かめる自作課題",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q03-fix-unpinned-model/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": [
+        "SRC-claude-sdk-hook-failure-20261126",
         "SRC-claude-code-model-config-20261126",
         "SRC-claude-docs-model-ids-20261031",
-        "SRC-claude-docs-evals-20261031"
-      ],
-      "usedFor": "別名と完全なモデル ID の使い分け、評価時の条件の記録を確かめる自作課題",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q04-fix-edit-guard-hook/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": ["SRC-claude-code-hooks-guide-20261031", "SRC-claude-code-hook-types-20261126"],
-      "usedFor": "コマンド型 PreToolUse フックの入力、終了コード、標準エラーによる編集の停止を確かめる自作課題",
-      "authorship": "original-exercise",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q05-fix-capability-placement/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-hook-types-20261126",
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-define-tools-20261031",
-        "SRC-mcp-tools-spec-20260728",
         "SRC-claude-agent-skills-20261118"
       ],
-      "usedFor": "実行場所、保守担当、機能の見つけ方を比較し、提供手段の判定を直す自作課題",
+      "usedFor": "MCP 2026-07-28 の一覧、資料読み取り、ツール結果とエラーの区別に沿って、架空の倉庫で検査するサーバー側の関数の仕様を作成。対応する問題は「URI から分類表を読む、在庫検索を一覧に出して実行する」。 権限の判定順、ルールの対象、フックの一致と例外時の扱いを簡略化した設定で確かめる自作課題 別名と完全なモデル ID の使い分け、評価時の条件の記録を確かめる自作課題 コマンド型 PreToolUse フックの入力、終了コード、標準エラーによる編集の停止を確かめる自作課題 実行場所、保守担当、機能の見つけ方を比較し、提供手段の判定を直す自作課題",
       "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-run-and-sessions/t3-output-for-scripts/slides.md",
+      "sourceRefs": [
+        "SRC-claude-code-headless-20261118",
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-sdk-result-message-20261203"
+      ],
+      "usedFor": "対話なしの実行の出力形式、回答、推定費用、終了理由、結果イベントの取り出し",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-choose-integration/t3-how-claude-finds-it/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-define-tools-20261031",
+        "SRC-claude-docs-tool-search-20261126",
+        "SRC-claude-agent-skills-20261118",
+        "SRC-mcp-tools-spec-20260728"
+      ],
+      "usedFor": "API のツール定義、Skill の説明と本文の読み込み、MCP のツール一覧を使った機能の発見",
+      "authorship": "summary",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     }

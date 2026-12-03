@@ -648,6 +648,12 @@ export function AppShell() {
                 stages: browseStages.stages,
                 onOpenSubmission: openSubmissionResult,
                 onOpenLessonThread: openLessonThread,
+                onOpenProblemLesson: (stageId, lessonId) => {
+                  void navigate({
+                    to: "/stages/$stageId/lessons/$lessonId",
+                    params: { stageId, lessonId },
+                  });
+                },
               }}
             />
             <div

@@ -1,3 +1,4 @@
+import { lintStyle, matchStyle } from "./style.js";
 /**
  * 課題フォルダーを見つけ、runner の手順を順に実行して結果をまとめる。
  *
@@ -9,6 +10,8 @@ import { stat } from "node:fs/promises";
 import path from "node:path";
 import {
   parseTaskManifest,
+  readProblemChecks,
+  TASK_MANIFEST_MAX_BYTES,
   TASK_MANIFEST_PATH,
   type TaskManifest,
 } from "@stella/shared/tasks/manifest";
@@ -21,7 +24,9 @@ import {
 } from "@stella/shared/tasks/run-result";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import {
+  isCheckProblemRunner,
   isProblemSource,
+  problemCheckPath,
   type ProblemPaths,
   problemFiles,
   relativeImportSpecifiers,
@@ -58,7 +63,7 @@ import {
   type StepDefinition,
   TIMEOUTS,
 } from "./steps.js";
-import { findExecutable, type NpmInvocation, resolveDotnet, resolveNpm } from "./toolchain.js";
+import { findExecutable, type NpmInvocation, resolveNpm } from "./toolchain.js";
 
 export type LoadedTask =
   | { ok: true; root: string; manifest: TaskManifest; manifestSha256: string }
@@ -104,7 +109,7 @@ export async function loadTask(root: string): Promise<LoadedTask> {
   let normalized: Uint8Array;
   try {
     normalized = normalizeForHash(
-      await readFileInRoot(root, TASK_MANIFEST_PATH, LIMITS.manifestBytes),
+      await readFileInRoot(root, TASK_MANIFEST_PATH, TASK_MANIFEST_MAX_BYTES),
     );
   } catch (error) {
     const message =
@@ -145,7 +150,7 @@ export interface RunTaskOptions {
   platform?: NodeJS.Platform;
   env?: NodeJS.ProcessEnv;
   /** 道具の場所を差し替える (テスト用)。 */
-  toolchain?: { node: string | null; npm: NpmInvocation | null; dotnet?: string | null };
+  toolchain?: { node: string | null; npm: NpmInvocation | null };
   sharedTools?: SharedToolsPaths;
   now?: () => Date;
   /** CI と公開の課題で、受講者が入力した実行・公開先の URL (07 §5.5)。 */
@@ -271,7 +276,7 @@ async function collectFiles(
     );
     // 問題つきの課題を問題の指定なしで実行するのは content:check だけ。
     // 受講者は 1 問ずつ出すので、件数の上限はここには当てない。1 件の大きさは今のまま。
-    const countLimited = problem !== undefined || !manifest.problems?.length;
+    const countLimited = problem !== undefined;
     if (sizes.tooMany && countLimited)
       problems.push(`提出するファイルが多すぎます (${LIMITS.submitFiles} 件まで)`);
     if (sizes.totalTooLarge)
@@ -348,9 +353,17 @@ export function unmetNeed(
 function resolveRunProblem(
   manifest: TaskManifest,
   requested: string | undefined,
-): { ok: true; problem?: StepContext["problem"] } | { ok: false; summary: string } {
-  if (requested === undefined) return { ok: true };
+):
+  | { ok: true; problem?: StepContext["problem"]; checkPath?: string }
+  | { ok: false; summary: string } {
+  if (requested === undefined) {
+    return manifest.problems?.some(({ check }) => check)
+      ? { ok: false, summary: "確認する問題を選んでください" }
+      : { ok: true };
+  }
   const found = manifest.problems?.find((item) => item.id === requested);
+  const checkPath = found && problemCheckPath(found);
+  if (checkPath) return { ok: true, checkPath };
   const files = found ? problemFiles(manifest.runner, found.id, found.folder) : null;
   if (!found || !files) {
     return { ok: false, summary: `問題 ${requested} はこの課題にありません` };
@@ -394,17 +407,11 @@ async function createStepContext(
   const env = childEnv(options.env ?? process.env);
   const runner = RUNNERS[manifest.runner];
 
-  const toolchain = options.toolchain
-    ? {
-        node: options.toolchain.node,
-        npm: options.toolchain.npm,
-        dotnet: options.toolchain.dotnet ?? null,
-      }
-    : runner.plan === "dotnet"
-      ? { node: null, npm: null, dotnet: await resolveDotnet(env, platform) }
-      : runner.requiresNode || runner.plan === "diagnose"
-        ? { ...(await resolveToolchain(env, platform)), dotnet: null }
-        : { node: null, npm: null, dotnet: null };
+  const toolchain =
+    options.toolchain ??
+    (runner.requiresNode || runner.plan === "diagnose"
+      ? await resolveToolchain(env, platform)
+      : { node: null, npm: null });
 
   const exec = (
     spec: Omit<ProcessSpec, "env"> & { env?: NodeJS.ProcessEnv },
@@ -432,7 +439,6 @@ async function createStepContext(
     env,
     node: toolchain.node,
     npm: toolchain.npm,
-    dotnet: toolchain.dotnet,
     ...(sharedTools
       ? {
           prepareBun: () =>
@@ -568,18 +574,77 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
       // 表示の例外で課題の確認を止めない。
     }
   };
-  const plan = buildPlan(manifest);
+  const style = manifest.problems.find(({ id }) => id === options.problem)?.style;
+  let styleResults: RunResult["style"];
+  const plan = [...buildPlan(manifest)];
+  if (style) {
+    plan.push({
+      id: "style",
+      label: "書き方の照合",
+      async run(context) {
+        const sources = await Promise.all(
+          context.submitFiles.map(async (file) => ({
+            file,
+            text: (await readFileInRoot(root, file, LIMITS.fileBytes)).toString("utf8"),
+          })),
+        );
+        styleResults = matchStyle(style, sources, await lintStyle(context, style, sources));
+        const unmatched = styleResults.filter(({ matched }) => !matched);
+        return {
+          status: "passed",
+          summary: `${style.length} 件中 ${style.length - unmatched.length} 件が条件に一致`,
+          lint: unmatched.flatMap(({ condition, locations }) =>
+            (locations.length
+              ? locations
+              : sources.slice(0, 1).map(({ file }) => ({ file, line: 1, column: 1 }))
+            ).map((location) => ({
+              ...location,
+              ruleId: style[condition].target,
+              message: `条件に合っていません: ${style[condition].description ?? style[condition].target}`,
+              severity: "warning" as const,
+            })),
+          ),
+        };
+      },
+    });
+  }
   const hasFilesStep = manifest.submit.files.length > 0 || manifest.protected.length > 0;
   const plannedSteps = plan.map(({ id, label }) => ({ id, label }));
   if (hasFilesStep) plannedSteps.push({ ...FILES_STEP });
   report({ type: "plan", steps: plannedSteps });
 
   const before =
-    selected.problem?.folder && hasFilesStep
+    (selected.problem?.folder || selected.checkPath || style) && hasFilesStep
       ? await collectFiles(root, manifest, selected.problem)
       : undefined;
   if (before) ctx.submitFiles = before.files.map(({ path }) => path);
-  const steps = await executePlan(plan, ctx, options, report);
+  const checkPath = selected.checkPath;
+  const runner = manifest.runner;
+  const executionPlan =
+    checkPath && isCheckProblemRunner(runner)
+      ? plan.map(
+          (step): StepDefinition => ({
+            ...step,
+            async run(context) {
+              try {
+                const source = await readFileInRoot(root, checkPath, LIMITS.protectedFileBytes);
+                context.problemChecks = readProblemChecks(
+                  runner,
+                  source.toString("utf8"),
+                  checkPath,
+                );
+              } catch (error) {
+                return {
+                  status: "error",
+                  summary: error instanceof Error ? error.message : String(error),
+                };
+              }
+              return step.run(context);
+            },
+          }),
+        )
+      : plan;
+  const steps = await executePlan(executionPlan, ctx, options, report);
   let files: HashedFile[] = [];
   let protectedFiles: HashedFile[] = [];
   let imported: HashedFile[] = [];
@@ -620,8 +685,9 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
     files,
     protected: protectedFiles,
     manifestSha256: options.manifestSha256,
+    ...(styleResults ? { style: styleResults } : {}),
     ...(ctx.outputs.ci ? { ci: ctx.outputs.ci } : {}),
-    ...(selected.problem ? { problemId: selected.problem.id } : {}),
+    ...(options.problem ? { problemId: options.problem } : {}),
     ...(imported.length > 0 ? { importedFiles: imported } : {}),
   };
 }
@@ -629,11 +695,9 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
 const STATE_GITIGNORE = `# STELLA の拡張が実行のたびに書き換えるファイル (task.json は配布物なので残す)
 last-run.json
 submission-notes.json
-support.json
 deps.json
 browsers.json
 tmp/
-dotnet/
 problem-runs/
 `;
 

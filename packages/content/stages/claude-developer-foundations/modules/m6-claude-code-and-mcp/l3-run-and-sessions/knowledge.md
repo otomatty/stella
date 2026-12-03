@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-headless-20261118, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-cli-reference-20261126, SRC-claude-code-sessions-20261126, SRC-claude-code-best-practices-20261126, SRC-claude-code-sdk-result-message-20261203]
+sourceRefs: [SRC-claude-code-headless-20261118, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-cli-reference-20261126, SRC-claude-code-sessions-20261126, SRC-claude-code-best-practices-20261126, SRC-claude-code-sdk-result-message-20261203, SRC-claude-code-checkpointing-20261126]
 ---
 ## 知識問題
 

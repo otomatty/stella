@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ReviewQuestionRunner } from "./ReviewQuestionRunner";
-import { TodayVariantCard } from "./TodayVariantCard";
 
 interface ReviewSessionProps {
   enabled: boolean;
@@ -69,7 +68,6 @@ export function ReviewSession({ enabled, trainingCount, onAnswered }: ReviewSess
           ) : null
         }
       />
-      <TodayVariantCard enabled={enabled} />
 
       {enabled && loading ? (
         <Skeleton className="h-40 w-full" />

@@ -48,15 +48,6 @@ for (const stage of directories(stagesRoot)) {
       const config = configFor(manifest, stage, unit, task);
       if (!config) continue;
       sync(join(dir, "starter"), config);
-      const variants = join(dir, "private", "variants");
-      for (const variant of directories(variants)) {
-        sync(join(variants, variant, "starter"), config);
-      }
-      // テンプレートから作り直した類題にも、親の設定がそのまま入るようにする。
-      const variantTemplates = join(dir, "private", "variant-templates");
-      for (const template of directories(variantTemplates)) {
-        sync(join(variantTemplates, template, "template", "starter"), config);
-      }
     }
   }
 }

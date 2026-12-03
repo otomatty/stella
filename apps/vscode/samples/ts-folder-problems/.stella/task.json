@@ -8,5 +8,12 @@
   "protected": ["package.json", "package-lock.json", "tsconfig.json", ".oxlintrc.json", "vitest.config.js", "src/shared/**", "tests/**"],
   "toolchain": 2,
   "checks": { "lint": true, "format": false },
-  "problems": [{ "id": "q01-week", "title": "来週の日付を表示し、別の日付をテストする", "folder": true }]
+  "problems": [
+    {
+      "id": "q01-week",
+      "title": "来週の日付を表示し、別の日付をテストする",
+      "folder": true,
+      "statement": "nextWeek が受け取った日の 7 日後を返すようにしてください。問題フォルダーに other-week.test.ts を作り、15 日を渡すと 22 日を返すことをテストしてください。"
+    }
+  ]
 }

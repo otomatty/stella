@@ -3,7 +3,7 @@
   "environment": "storybook-02",
   "submit": {
     "files": [
-      "src/Button.stories.jsx"
+      "src/q01-button/**"
     ]
   },
   "protected": [
@@ -15,12 +15,20 @@
     ".prettierrc.json",
     ".prettierignore",
     ".storybook/**",
-    "src/Button.jsx",
-    "tests/**"
+    "tests/**",
+    "src/shared/**"
   ],
   "toolchain": 2,
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-button",
+      "title": "ボタンの状態見本を足す",
+      "folder": true,
+      "statement": "押せないボタンの状態見本 Disabled を追加し、その play で押しても onClick が呼ばれないことを確かめてください。"
+    }
+  ]
 }

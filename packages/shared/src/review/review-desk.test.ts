@@ -14,25 +14,12 @@ import {
 } from "./review-desk.js";
 
 describe("人に回した提出のキューの分け方", () => {
-  it("理由を 1 つの分類に入れ、重なれば先の分類 (相談 → 照合 → 判定不能 → 規則 → 確信度) を使う", () => {
+  it("問題の相談と課題全体の既存提出を分ける", () => {
     const group = (...routeReasons: (typeof ROUTE_REASONS)[number][]) =>
       reviewQueueGroup({ taskId: "c/u/t", routeReasons });
     expect(group("consult", "machine-check")).toBe("consult");
-    expect(group("machine-check", "low-confidence")).toBe("mismatch");
-    // CI の照合 (07 §5.5) は、食い違いも照合できなかったものも「CI の照合」に入れる。
-    expect(group("ci-mismatch", "low-confidence")).toBe("ci");
-    expect(group("ci-unverified")).toBe("ci");
-    expect(group("machine-check", "ci-mismatch")).toBe("mismatch");
-    expect(group("consult", "ci-unverified")).toBe("consult");
-    expect(group("ai-unavailable")).toBe("ai-failed");
-    expect(group("no-rubric")).toBe("ai-failed");
-    expect(group("rubric-unmet", "low-confidence")).toBe("rule");
-    expect(group("test-fitting")).toBe("rule");
-    expect(group("unallowed-support")).toBe("rule");
-    expect(group("low-confidence", "solution-leak")).toBe("confidence");
-    expect(group("rubric-undetermined")).toBe("confidence");
-    // 理由の記録が無いのに人に回っている提出は、AI の判定が無い側に置く。
-    expect(group()).toBe("ai-failed");
+    expect(group("ci-unverified")).toBe("task-legacy");
+    expect(group()).toBe("task-legacy");
   });
   it("すべての理由がどれかの分類に入り、旧形式の提出は別に置く", () => {
     for (const reason of ROUTE_REASONS)
@@ -46,11 +33,11 @@ describe("人に回した提出のキューの分け方", () => {
 describe("キューの並べ方", () => {
   const item = (over: Partial<QueueSortable> & { id: string }) => ({
     submittedAt: 0,
-    group: "confidence" as const,
+    group: "task-legacy" as const,
     ...over,
   });
   const a = item({ id: "a", submittedAt: 300, group: "consult" });
-  const b = item({ id: "b", submittedAt: 100, group: "rule" });
+  const b = item({ id: "b", submittedAt: 100, group: "task-legacy" });
   const c = item({ id: "c", submittedAt: 200, group: "consult" });
   const order = (sort: Parameters<typeof compareQueueItems>[0]) =>
     [a, b, c].sort(compareQueueItems(sort)).map((x) => x.id);

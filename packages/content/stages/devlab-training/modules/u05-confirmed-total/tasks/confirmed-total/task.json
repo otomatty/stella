@@ -21,11 +21,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [],
   "estimatedMinutes": 480,
   "protected": [
@@ -55,7 +51,8 @@
     {
       "id": "confirmed-total",
       "title": "週報の合計を確定分に変える",
-      "folder": true
+      "folder": true,
+      "statement": "週報の合計を、確定した記録だけの合計に変えます。変えるのは `src/confirmed-total/sum-week.ts` と `src/confirmed-total/App.tsx` です。\n\n- 一覧には、これまでどおり指定週の全記録 (確定も下書きも) を残します。\n- 合計には、状態が確定の記録の時間だけを足します。下書きの時間は足しません。時間が未入力の記録は 0 分として扱います。\n- 画面の表示は「合計：N分」から「確定分の合計：N分」に変えます。\n- 下書きの「確定する」ボタンを押すと、再読み込みなしで、その場で確定分の合計が増えます。\n- 下書きだけの週の確定分の合計は 0 分です。別の週の確定分は、指定週の合計に入れません。\n- 例: 確定 30 分と下書き 20 分の週 → 「確定分の合計：30分」。下書きを確定すると → 「確定分の合計：50分」。\n\n確認では、`sumWeek` の戻り値と、画面の一覧・合計の表示・ボタン操作後の更新を確かめます。"
     }
   ]
 }

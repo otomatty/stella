@@ -115,7 +115,7 @@ export function WeeklyMemoPanel() {
       <CardContent className="space-y-4">
         <p className="text-xs text-ink-3">
           {intro.scope}
-          予定と実績の差・スキル・つまずき・支援・レビューの結果から AI が書きます
+          予定と実績の差・スキル・つまずき・レビューの結果から AI が書きます
           (使えないときは記録からの機械的な要約)。受講者には見せません。
         </p>
         {error ? (
@@ -167,7 +167,7 @@ function MemoItem({
         <div className="text-sm font-medium">{memo.learnerName}</div>
         <p className="text-sm text-ink-3 mt-1">
           {memo.state === "failed"
-            ? "この週のメモを作れませんでした。課題ごとの支援の記録を直接確認してください。"
+            ? "この週のメモを作れませんでした。課題ごとの確認・相談の記録を直接確認してください。"
             : "メモを作成しています。しばらくしてから開いてください。"}
         </p>
       </section>

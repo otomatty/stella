@@ -1,4 +1,9 @@
 // 問9 反対の方角を返す。"north" と "south"、"east" と "west" が反対
-//     例: opposite("east") → "west"
-// 引数や戻り値が決まった値だけを取る場合は、リテラル型を | でつないで型注釈を書いてください。
+// 引数: direction（"north"、"south"、"east"、"west" のどれか）
+// 出力: 反対の方角。"north" と "south"、"east" と "west" がそれぞれ反対
+// 例:
+//   opposite("north") → "south"
+//   opposite("east") → "west"
+//   opposite("west") → "east"
+// 条件: 引数も戻り値も、4 つの方角のリテラル型を | でつないだ型注釈にする。string とは書かない。
 export function opposite() {}

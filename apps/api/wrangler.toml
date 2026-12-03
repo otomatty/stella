@@ -80,7 +80,7 @@ migrations_dir = "drizzle"
 enabled = true
 
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["*/15 * * * *", "* * * * *"]
 
 # 教材アップロード (Cloudflare R2)。
 [[r2_buckets]]

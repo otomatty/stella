@@ -125,7 +125,7 @@ const checks: GitCheck[] = [
   { type: "commit-count", min: 3 },
   { type: "ignored", path: "node_modules/probe" },
   { type: "ignored", path: ".stella/last-run.json" },
-  { type: "ignored", path: ".stella/dotnet/output" },
+  { type: "ignored", path: "tools/node_modules/.vite/probe" },
 ];
 
 /** 教材を読まず、配布物と解答例を持つ課題を組み立てる。 */
@@ -136,21 +136,21 @@ function fixture(runner: TaskManifest["runner"]): TaskSeed {
     title: "記録",
     kind: "basic",
     runner,
-    submit: { files: runner === "env-diagnose" ? [] : ["notes.txt"] },
-    protected: [],
+    problems: [
+      {
+        id: "record",
+        title: "記録",
+        ...(runner === "git-record" || runner === "env-diagnose"
+          ? { check: true as const }
+          : { folder: true as const }),
+      },
+    ],
+    submit: {
+      files: runner === "env-diagnose" || runner === "git-record" ? [] : ["src/record/**"],
+    },
+    protected: ["tests/**"],
     checks: { lint: false, format: false },
     environment: { id: "diagnose-test@1", git: { min: "1.0.0" } },
-    ...(runner === "git-record"
-      ? {
-          git: { checks },
-          static: {
-            checks: [
-              { type: "file-absent" as const, path: ".stella-mutant.json" },
-              { type: "file-contains" as const, path: "notes.txt", text: "solution" },
-            ],
-          },
-        }
-      : {}),
   };
   return {
     stageId: "dev-env-basics",
@@ -162,9 +162,6 @@ function fixture(runner: TaskManifest["runner"]): TaskSeed {
       environment: "diagnose-test",
       pattern: "record",
       skills: { uses: [], assesses: [] },
-      submit: { ...manifest.submit, explanation: false, debuggingRecord: false },
-      review: { rubric: [], escalateWhen: [] },
-      support: { hintLevels: 0, solutionUnlock: "passed" },
       sources: [],
       estimatedMinutes: 10,
     },
@@ -173,6 +170,9 @@ function fixture(runner: TaskManifest["runner"]): TaskSeed {
       contentHash: "",
       files: {
         "notes.txt": base64("starter\n"),
+        "tests/record.checks.json": base64(
+          JSON.stringify(runner === "git-record" ? checks : { git: { min: "1.0.0" } }),
+        ),
         ".stella/task.json": base64(JSON.stringify(manifest)),
         ".stella/distribution.json": base64("{}\n"),
       },
@@ -249,9 +249,11 @@ describe("git-record の教材検査", () => {
     task.mutants = { bad: { ".stella-mutant.json": base64(JSON.stringify({ [key]: true })) } };
     expect(await mutantsFail(task)).toBe(1);
     // 対応する検査を外すと合格するので、別の不備や環境エラーで落ちたのではない。
-    task.bundle.manifest.git = {
-      checks: checks.filter((check) => !(failingTypes as readonly string[]).includes(check.type)),
-    };
+    task.bundle.files["tests/record.checks.json"] = base64(
+      JSON.stringify(
+        checks.filter((check) => !(failingTypes as readonly string[]).includes(check.type)),
+      ),
+    );
     await expect(mutantsFail(task)).rejects.toThrow(/誤答 bad .*落ちません \(passed\)/);
   });
 
@@ -269,21 +271,21 @@ describe("git-record の教材検査", () => {
 });
 
 describe("解答例・誤答のファイル削除", () => {
-  it.each(["static-preview", "git-record"] as const)(
+  it.each(["static-preview"] as const)(
     "%s で上書き後に削除し、file-absent を通す",
     async (runner) => {
       const task = fixture(runner);
-      task.bundle.files["memo.txt"] = base64("starter");
+      task.bundle.files["src/record/memo.txt"] = base64("starter");
       // 解答例にも同じパスがある場合、上書きより削除が後になる。
-      task.privateFiles["solution/memo.txt"] = base64("solution");
-      task.solutionRemoves = ["memo.txt"];
-      task.bundle.manifest.static = {
-        checks: [
-          { type: "file-absent", path: "memo.txt" },
-          { type: "file-absent", path: ".stella-solution.json" },
-          { type: "file-contains", path: "notes.txt", text: "solution" },
-        ],
-      };
+      task.privateFiles["solution/src/record/memo.txt"] = base64("solution");
+      task.solutionRemoves = ["src/record/memo.txt"];
+      task.bundle.files["tests/record.checks.json"] = base64(
+        JSON.stringify([
+          { type: "file-absent", path: "src/record/memo.txt" },
+          { type: "file-contains", path: "src/record/notes.txt", text: "solution" },
+        ]),
+      );
+      task.privateFiles["solution/src/record/notes.txt"] = base64("solution");
       await expect(
         solutionPasses(task, task.bundle.files, "配布ファイル"),
       ).resolves.toBeUndefined();
@@ -291,7 +293,7 @@ describe("解答例・誤答のファイル削除", () => {
       await expect(
         solutionPasses(
           task,
-          { ...task.bundle.files, "memo.txt": base64("fixed") },
+          { ...task.bundle.files, "src/record/memo.txt": base64("fixed") },
           "固定した開始点",
         ),
       ).resolves.toBeUndefined();
@@ -302,20 +304,18 @@ describe("解答例・誤答のファイル削除", () => {
     },
   );
 
-  it.each(["static-preview", "git-record"] as const)(
-    "%s の誤答を重ねた後にも削除する",
-    async (runner) => {
-      const task = fixture(runner);
-      task.bundle.manifest.static = {
-        checks: [{ type: "file-contains", path: "notes.txt", text: "solution" }],
-      };
-      task.mutants = { removed: { "notes.txt": base64("solution") } };
-      task.mutantRemoves = { removed: ["notes.txt"] };
-      expect(await mutantsFail(task)).toBe(1);
-      task.mutantRemoves = {};
-      await expect(mutantsFail(task)).rejects.toThrow(/落ちません \(passed\)/);
-    },
-  );
+  it.each(["static-preview"] as const)("%s の誤答を重ねた後にも削除する", async (runner) => {
+    const task = fixture(runner);
+    task.bundle.files["tests/record.checks.json"] = base64(
+      JSON.stringify([{ type: "file-contains", path: "src/record/notes.txt", text: "solution" }]),
+    );
+    task.privateFiles["solution/src/record/notes.txt"] = base64("solution");
+    task.mutants = { removed: { "src/record/notes.txt": base64("solution") } };
+    task.mutantRemoves = { removed: ["src/record/notes.txt"] };
+    expect(await mutantsFail(task)).toBe(1);
+    task.mutantRemoves = {};
+    await expect(mutantsFail(task)).rejects.toThrow(/落ちません \(passed\)/);
+  });
 });
 
 describe("依存の使い回しを渡す検査", () => {

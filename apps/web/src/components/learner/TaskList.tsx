@@ -50,7 +50,7 @@ export function TaskList({
         setSupport(new Map());
         setError(null);
       }
-      // 支援の記録は補助の表示。取れなくても課題の一覧は出す。
+      // 確認・相談の記録は補助の表示。取れなくても課題の一覧は出す。
       void apiFetch<{ tasks: TaskSupportRecord[] }>(
         `/api/task-support?stageId=${encodeURIComponent(stageId)}`,
         { signal },

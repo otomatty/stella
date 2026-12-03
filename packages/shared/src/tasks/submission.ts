@@ -3,7 +3,13 @@ import type { TaskBundle } from "./catalog.js";
 import { type CiRunCheck, parseCiRunClaim } from "./ci-run.js";
 import { normalizeForHash, sha256Hex } from "./hash.js";
 import { isSafeRelativePattern } from "./manifest.js";
-import { isProblemId, isProblemSource, type ProblemPaths, problemFiles } from "./problems.js";
+import {
+  problemCheckPath,
+  isProblemId,
+  isProblemSource,
+  type ProblemPaths,
+  problemFiles,
+} from "./problems.js";
 import {
   canSubmit,
   decideOutcome,
@@ -12,9 +18,6 @@ import {
   type RunResult,
 } from "./run-result.js";
 import { RUNNERS } from "./runners.js";
-import { SUPPORT_KINDS } from "./submission-support.js";
-
-export { SUPPORT_KINDS, SUPPORT_LABELS } from "./submission-support.js";
 
 export const SUBMISSION_LIMITS = {
   files: 50,
@@ -29,11 +32,6 @@ export const PROBLEM_FOLDER_LIMITS = {
   fileBytes: PROBLEM_FILE_BYTES,
   totalBytes: 256 * 1024,
 };
-export interface SupportEvent {
-  kind: (typeof SUPPORT_KINDS)[number];
-  at: string;
-  detail?: string;
-}
 export interface DebuggingRecord {
   reproduction: string;
   expected: string;
@@ -45,15 +43,11 @@ export interface TaskSubmissionInput {
   taskId: string;
   contentHash: string;
   mode: "submit" | "consult";
-  /** 問題つきの課題で提出する問題。問題の無い課題では省略する。 */
-  problemId?: string;
+  problemId: string;
   files: { path: string; content: string }[];
   localResult: RunResult;
   protected: HashedFile[];
   explanation: string;
-  shareReflection?: boolean;
-  debuggingRecord?: DebuggingRecord;
-  support: SupportEvent[];
 }
 export interface MachineCheck {
   matched: boolean;
@@ -92,6 +86,33 @@ function hashedFiles(v: unknown): v is HashedFile[] {
     )
   );
 }
+function styleFindings(value: unknown): boolean {
+  return (
+    Array.isArray(value) &&
+    value.length <= 20 &&
+    value.every(
+      (row, index) =>
+        object(row) &&
+        row.condition === index &&
+        typeof row.matched === "boolean" &&
+        Array.isArray(row.locations) &&
+        row.locations.length <= 20 &&
+        row.locations.every(
+          (location) =>
+            object(location) &&
+            typeof location.file === "string" &&
+            isSafeRelativePattern(location.file) &&
+            typeof location.line === "number" &&
+            Number.isSafeInteger(location.line) &&
+            location.line >= 0 &&
+            typeof location.column === "number" &&
+            Number.isSafeInteger(location.column) &&
+            location.column >= 0,
+        ),
+    )
+  );
+}
+
 export function isRunResult(v: unknown): v is RunResult {
   return (
     object(v) &&
@@ -112,6 +133,7 @@ export function isRunResult(v: unknown): v is RunResult {
       (typeof v.taskContentHash === "string" && HASH_RE.test(v.taskContentHash))) &&
     (v.ci === undefined || parseCiRunClaim(v.ci) !== null) &&
     (v.problemId === undefined || typeof v.problemId === "string") &&
+    (v.style === undefined || styleFindings(v.style)) &&
     (v.importedFiles === undefined || hashedFiles(v.importedFiles)) &&
     hashedFiles(v.files) &&
     hashedFiles(v.protected) &&
@@ -138,20 +160,6 @@ export function isRunResult(v: unknown): v is RunResult {
     )
   );
 }
-export function isSupportLog(v: unknown): v is SupportEvent[] {
-  return (
-    Array.isArray(v) &&
-    v.length <= 200 &&
-    v.every(
-      (e) =>
-        object(e) &&
-        SUPPORT_KINDS.includes(e.kind as SupportEvent["kind"]) &&
-        typeof e.at === "string" &&
-        Number.isFinite(Date.parse(e.at)) &&
-        (e.detail === undefined || (typeof e.detail === "string" && e.detail.length <= 2000)),
-    )
-  );
-}
 export function parseTaskSubmission(v: unknown): TaskSubmissionInput {
   if (
     !object(v) ||
@@ -160,32 +168,30 @@ export function parseTaskSubmission(v: unknown): TaskSubmissionInput {
     typeof v.contentHash !== "string" ||
     !HASH_RE.test(v.contentHash) ||
     !["submit", "consult"].includes(String(v.mode)) ||
-    (v.problemId !== undefined && (typeof v.problemId !== "string" || !isProblemId(v.problemId))) ||
+    typeof v.problemId !== "string" ||
+    !isProblemId(v.problemId) ||
     !isRunResult(v.localResult) ||
     !hashedFiles(v.protected) ||
-    !isSupportLog(v.support) ||
-    typeof v.explanation !== "string" ||
-    v.explanation.length > 20000 ||
-    (v.shareReflection !== undefined && typeof v.shareReflection !== "boolean") ||
+    (v.explanation !== undefined &&
+      (typeof v.explanation !== "string" || v.explanation.length > 20_000)) ||
     !Array.isArray(v.files) ||
     v.files.length > SUBMISSION_LIMITS.files ||
     v.files.some((f) => !object(f) || !isSubmissionPath(f.path) || typeof f.content !== "string") ||
     new Set(v.files.map((f) => f.path)).size !== v.files.length
   )
     throw new Error("提出データの形式が不正です");
-  if (
-    v.debuggingRecord !== undefined &&
-    (!object(v.debuggingRecord) ||
-      ["reproduction", "expected", "cause", "fix", "regression"].some(
-        (key) =>
-          typeof (v.debuggingRecord as Record<string, unknown>)[key] !== "string" ||
-          String((v.debuggingRecord as Record<string, unknown>)[key]).length > 10000,
-      ))
-  )
-    throw new Error("修正記録の形式が不正です");
-  if (JSON.stringify({ ...v, files: [] }).length > SUBMISSION_LIMITS.metadataBytes)
+  const input: TaskSubmissionInput = {
+    taskId: v.taskId,
+    contentHash: v.contentHash,
+    mode: v.mode === "consult" ? "consult" : "submit",
+    problemId: v.problemId,
+    files: v.files,
+    localResult: v.localResult,
+    protected: v.protected,
+    explanation: v.mode === "consult" && typeof v.explanation === "string" ? v.explanation : "",
+  };
+  if (JSON.stringify({ ...input, files: [] }).length > SUBMISSION_LIMITS.metadataBytes)
     throw new Error("提出の記録が大きすぎます");
-  const input = v as unknown as TaskSubmissionInput;
   // CI の申告は知っている項目だけで組み直して残す (受講者の入力の余分な項目を保存しない)。
   const ci = parseCiRunClaim(input.localResult.ci);
   if (ci) input.localResult = { ...input.localResult, ci };
@@ -257,11 +263,15 @@ function problemFileReasons(
   if (!problemId) return [];
   const listed = manifest.problems?.find((problem) => problem.id === problemId);
   const paths = listed && problemFiles(manifest.runner, problemId, listed.folder);
-  if (!paths) return ["問題の ID が一覧にありません"];
+  if (!paths && !listed?.check) return ["問題の ID が一覧にありません"];
   const reasons: string[] = [];
   if (input.localResult.problemId !== problemId)
     reasons.push("実行結果の問題と提出の問題が一致しません");
-  if (paths.folder) return reasons;
+  if (listed?.check) {
+    if (files.length) reasons.push("確認だけの問題はファイルを提出しません");
+    return reasons;
+  }
+  if (!paths || paths.folder) return reasons;
   if (!files.some((file) => file.path === paths.source))
     reasons.push("提出するファイルが不足しています");
   if (files.length !== 1 || files.some((file) => file.path !== paths.source))
@@ -275,14 +285,10 @@ export async function verifyTaskSubmission(
   bundle: TaskBundle,
 ): Promise<{ check: MachineCheck; files: (HashedFile & { data: Uint8Array })[] }> {
   const manifest = bundle.manifest;
-  const folder = manifest.problems?.find(({ id, folder }) => id === input.problemId && folder);
+  const problem = manifest.problems?.find(({ id }) => id === input.problemId);
+  const folder = problem?.folder ? problem : undefined;
   const folderPaths = folder && problemFiles(manifest.runner, folder.id, folder.folder);
-  if (
-    input.mode === "consult" &&
-    manifest.problems?.some((problem) => problem.folder) &&
-    !manifest.problems.some(({ id }) => id === input.problemId)
-  )
-    throw new Error("相談する問題を指定してください");
+  if (input.mode === "consult" && !problem) throw new Error("相談する問題を指定してください");
   const files: (HashedFile & { data: Uint8Array })[] = [];
   let total = 0;
   for (const f of input.files) {
@@ -312,7 +318,7 @@ export async function verifyTaskSubmission(
   )
     reasons.push("課題と実行結果が一致しません");
   if (
-    !canSubmit(input.localResult, Boolean(folderPaths)) ||
+    !canSubmit(input.localResult, Boolean(folderPaths || problem?.check)) ||
     decideOutcome(input.localResult.steps) !== "passed"
   )
     reasons.push("手元の確認がすべて通っていません");
@@ -321,9 +327,10 @@ export async function verifyTaskSubmission(
     files.some((f) => input.localResult.files.find((g) => g.path === f.path)?.bytes !== f.bytes)
   )
     reasons.push("実行したファイルと提出ファイルが一致しません");
-  if (input.problemId) reasons.push(...problemFileReasons(input, manifest, files));
-  else if (manifest.submit.files.some((p) => !files.some((f) => matchesPattern(f.path, [p]))))
-    reasons.push("提出するファイルが不足しています");
+  reasons.push(...problemFileReasons(input, manifest, files));
+  const checkPath = problem && problemCheckPath(problem);
+  if (checkPath && !Object.hasOwn(bundle.files, checkPath))
+    reasons.push("配布した問題の確認の定義がありません");
   const expectedProtected: HashedFile[] = [];
   for (const [path, encoded] of Object.entries(bundle.files)) {
     if (matchesPattern(path, manifest.protected)) {
@@ -343,6 +350,18 @@ export async function verifyTaskSubmission(
   if (input.localResult.manifestSha256 !== (await contentHash(manifestBytes)))
     reasons.push("実行した課題設定が配布した設定と一致しません");
   const required = requiredSteps(manifest);
+  if (problem?.style) {
+    required.push("style");
+    if (
+      input.localResult.problemId !== problem.id ||
+      !styleFindings(input.localResult.style) ||
+      input.localResult.style?.length !== problem.style.length ||
+      input.localResult.style.some(({ locations }) =>
+        locations.some(({ file }) => !files.some(({ path }) => path === file)),
+      )
+    )
+      reasons.push("書き方の照合の結果が不足しています");
+  }
   const skippable = new Set(["deps", "browsers"]);
   if (!files.some((file) => isLintableFile(file.path))) skippable.add("lint");
   if (folderPaths && files.length === 0) skippable.add("format");
@@ -366,11 +385,10 @@ export async function verifyTaskSubmission(
 /** 提出に必要な手順。deps は準備の再利用 (skipped) を、呼び出し側が今までどおり許す。 */
 function requiredSteps(manifest: TaskBundle["manifest"]): string[] {
   const plan = RUNNERS[manifest.runner].plan;
-  if (plan === "git") return [...(manifest.static?.checks.length ? ["static"] : []), "git"];
+  if (plan === "git") return ["git"];
   if (plan === "static") return ["static"];
   if (plan === "diagnose") return ["diagnose"];
   if (plan === "ci") return ["test"];
-  if (plan === "dotnet") return ["deps", "build", "test"];
   if (plan === "typescript")
     return [
       "deps",

@@ -68,7 +68,6 @@ import {
 import { useStageTasks } from "@/hooks/useStageTasks";
 import { lessonSubmissionTarget } from "@/lib/lesson-submissions";
 import {
-  firstOpenProblem,
   type ProblemLesson,
   presentStageProblems,
   problemLessonsById,
@@ -80,7 +79,7 @@ import { isBackendConfigured } from "@/lib/backend";
 import { cn } from "@/lib/utils";
 import { AssignmentSubmitPanel } from "./AssignmentSubmitPanel";
 import { CodeLessonHandoff } from "./CodeLessonHandoff";
-import { ProblemLessonHandoff, TaskLessonHandoff } from "./TaskLessonHandoff";
+import { ProblemLessonHandoff } from "./TaskLessonHandoff";
 import { TaskProblemsOverview } from "./TaskProblemLessons";
 import { TaskReferences } from "./TaskReferences";
 import {
@@ -89,6 +88,7 @@ import {
   type ProblemTask,
   submittedProblemCount,
 } from "@/lib/task-overview";
+import { ProblemStyleHistory, STYLE_STATUS_LABELS } from "./ProblemStyleHistory";
 import { SubmissionHistory } from "./SubmissionHistory";
 import { LessonMarkdown, MarkdownSlides } from "./MarkdownSlides";
 import { QuizPlayer } from "./QuizPlayer";
@@ -383,6 +383,7 @@ export const LessonPlayer = ({
   const isSlides = lessonObj.type === "slides";
   const displayType = displayLessonType(lessonObj);
   const problemState = problemLesson?.problem.state;
+  const styleStatus = problemLesson?.problem.styleStatus;
   const nextMeta = nextLesson
     ? nextLessonMeta(lessonTypeLabel[displayLessonType(nextLesson)], nextLesson.duration)
     : null;
@@ -602,12 +603,16 @@ export const LessonPlayer = ({
                       <span
                         className={cn(
                           "ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs",
-                          problemState === "submitted"
-                            ? "bg-success-soft text-success"
-                            : "bg-muted text-ink-2",
+                          styleStatus === "pending" || styleStatus === "fix"
+                            ? "text-warning bg-sunken"
+                            : problemState === "submitted"
+                              ? "bg-success-soft text-success"
+                              : "bg-muted text-ink-2",
                         )}
                       >
-                        {problemState === "submitted" ? (
+                        {styleStatus ? (
+                          STYLE_STATUS_LABELS[styleStatus]
+                        ) : problemState === "submitted" ? (
                           <>
                             <Check size={13} aria-hidden="true" />
                             {problemLesson?.problem.resultSource === "legacy-pass"
@@ -638,12 +643,6 @@ export const LessonPlayer = ({
                       </span>
                     ) : null}
                   </div>
-                  {stage.format === 2 && isText && !problemLesson ? (
-                    <TaskLessonHandoff
-                      taskId={taskId}
-                      problemId={firstOpenProblem(task?.problems)?.id}
-                    />
-                  ) : null}
                 </div>
               </div>
 
@@ -771,6 +770,12 @@ export const LessonPlayer = ({
             isQuiz ? "pb-36 sm:pb-24" : "pb-24",
           )}
         >
+          {problemLesson && tasksEnabled && problemLesson.problem.hasStyle ? (
+            <ProblemStyleHistory
+              taskId={problemLesson.taskId}
+              problemId={problemLesson.problem.id}
+            />
+          ) : null}
           {submissionTarget ? (
             <SubmissionHistory target={submissionTarget} onOpenSubmission={onOpenSubmission} />
           ) : null}
@@ -964,11 +969,13 @@ const LessonToc = ({
                   const lockReason = problemLockReason(step);
                   const details = overview
                     ? `課題 ・ 提出 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
-                    : step?.state === "submitted"
-                      ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み"}`
-                      : step
-                        ? "問題"
-                        : l.duration;
+                    : step?.styleStatus
+                      ? STYLE_STATUS_LABELS[step.styleStatus]
+                      : step?.state === "submitted"
+                        ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み"}`
+                        : step
+                          ? "問題"
+                          : l.duration;
                   return (
                     <button
                       type="button"

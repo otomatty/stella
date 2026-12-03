@@ -21,11 +21,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [],
   "estimatedMinutes": 360,
   "protected": [
@@ -56,7 +52,8 @@
     {
       "id": "confirm-record",
       "title": "一覧から下書きを確定する",
-      "folder": true
+      "folder": true,
+      "statement": "`src/confirm-record/RecordList.tsx` の `RecordList` を完成させ、一覧の下書きを確定できるようにします。\n\n- 入力は作業記録 `records` と、確定を知らせる関数 `onConfirm(id)` です。型は `src/shared/types.ts` で読めます。\n- 各行には、これまでの作業名と時間の表示に加えて、状態を「下書き」または「確定」の文字で表示します。\n- 「確定する」ボタンは下書きの行にだけ置きます。確定済みの行にはボタンを置きません。\n- ボタンを押すと、押した行の記録の ID (文字列) を `onConfirm` に 1 回だけ渡します。作業名や時間が同じ行があっても、ID で区別して押した行だけが確定します。\n\n確認では、画面を表示して確定済みの行と下書きの行の見え方を確かめ、同じ作業名の行のどちらを押しても押した行だけが「確定」に変わること、`onConfirm` が押した行の ID を 1 回受け取ることを見ます。"
     }
   ]
 }

@@ -80,7 +80,6 @@ const detail: AdminUserDetailData = {
       title: "ページを作る",
       unit_title: "入門",
       state: "passed",
-      assisted: true,
       local_failure_streak: 0,
     },
   ],
@@ -184,9 +183,9 @@ describe("ユーザーの詳細", () => {
       "修了したステージ",
       "いつ学んでいるか",
       "いまのステージ",
-      "支援付きで合格",
+      "合格",
       "レベルと XP の内訳",
-      "支援の記録",
+      "確認・相談の記録",
       "週次の育成メモ",
       "アカウント",
       "ロールを変える",
@@ -218,7 +217,7 @@ describe("ユーザーの詳細", () => {
       );
       expect(useFirstSteps).toHaveBeenLastCalledWith(profile.id, true);
       expect(html.includes("最初の教材を読む")).toBe(started);
-      expect(html).toContain("課題ごとの支援の記録");
+      expect(html).toContain("課題ごとの確認・相談の記録");
     },
   );
 

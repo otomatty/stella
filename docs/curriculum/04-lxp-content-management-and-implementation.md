@@ -49,7 +49,7 @@ web-fullstack/
           06-確認と復習.md
           07-関連知識.md
           tasks.json
-          hints.json
+          hints.json   # 2026-12 に廃止 (#428)
           assets/
           starter/
           tests-public/

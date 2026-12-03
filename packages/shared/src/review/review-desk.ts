@@ -10,67 +10,20 @@
 
 import type { Confidence, RouteReason } from "./ai-review.js";
 
-/**
- * 人に回した提出のキューの分け方 (07 §6.4 の 2)。並びは分類の優先順でもある。1 件は先に
- * 当たった 1 つの分類に入れる (相談と照合の食い違いが重なれば相談)。
- * 旧形式の提出 (`task_id` が無い、VS Code の旧演習の引き継ぎ) は AI を通らないので別に置く。
- */
-export const REVIEW_QUEUE_GROUPS = [
-  "consult",
-  "mismatch",
-  "ci",
-  "ai-failed",
-  "rule",
-  "confidence",
-  "legacy",
-] as const;
+export const REVIEW_QUEUE_GROUPS = ["consult", "task-legacy", "legacy"] as const;
 export type ReviewQueueGroup = (typeof REVIEW_QUEUE_GROUPS)[number];
 export const REVIEW_QUEUE_GROUP_LABELS: Record<ReviewQueueGroup, string> = {
   consult: "相談",
-  mismatch: "ハッシュの不一致",
-  // CI と公開の課題で、GitHub の実行を照合できなかった・食い違った (07 §5.5)。講師は実行と
-  // 公開先のリンクを開いて確かめる。
-  ci: "CI の照合",
-  "ai-failed": "AI の判定不能",
-  rule: "規則の違反",
-  confidence: "確信度",
-  legacy: "旧形式の提出",
+  "task-legacy": "課題全体の提出",
+  legacy: "旧コード演習",
 };
 
-/** 人に回した理由ごとの分類。 */
-const GROUP_OF_REASON: Record<RouteReason, Exclude<ReviewQueueGroup, "legacy">> = {
-  consult: "consult",
-  "machine-check": "mismatch",
-  "ci-mismatch": "ci",
-  "ci-unverified": "ci",
-  "ai-unavailable": "ai-failed",
-  // 課題に必須の評価項目が無いと、AI は合否を出せない。
-  "no-rubric": "ai-failed",
-  "rubric-unmet": "rule",
-  "ai-resubmit-repeated": "rule",
-  "task-condition": "rule",
-  // 確認A・Bで使ってはいけない支援を使った (課題の決まりの違反)。
-  "unallowed-support": "rule",
-  "rubric-undetermined": "confidence",
-  "test-fitting": "rule",
-  "low-confidence": "confidence",
-  "misplaced-finding": "confidence",
-  // 返信が解答例と重なった = AI の出力をそのまま信用できない。
-  "solution-leak": "confidence",
-};
-
-/** 提出が入るキューの分類。 */
 export function reviewQueueGroup(input: {
   taskId?: string | null;
   routeReasons: readonly RouteReason[];
 }): ReviewQueueGroup {
   if (!input.taskId) return "legacy";
-  const groups = new Set(input.routeReasons.map((r) => GROUP_OF_REASON[r]));
-  // 理由が無いのに人に回っている提出 (記録の前に人に回したもの) は、AI の判定が無い側に置く。
-  return (
-    REVIEW_QUEUE_GROUPS.find((g) => groups.has(g as Exclude<ReviewQueueGroup, "legacy">)) ??
-    "ai-failed"
-  );
+  return input.routeReasons.includes("consult") ? "consult" : "task-legacy";
 }
 
 /** キューの並べ方。待ち時間 (長い順)・理由 (分類の順)。 */

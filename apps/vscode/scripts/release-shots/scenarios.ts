@@ -55,12 +55,11 @@ const catalog: CatalogStage[] = [
 const submission: SubmissionFormInput = {
   key: "first-page-task",
   title: "自己紹介ページを作る",
-  mode: "submit",
 };
 
 export const vscodeShots = {
   "submission-form": {
-    description: "課題を提出する前に振り返りを書くフォーム",
+    description: "旧コード演習の提出前に振り返りを書くフォーム",
     viewport: { width: 900, height: 600 },
     media: { style: "submission-form.css", script: "submission-form.js" },
     html: (assets) => renderSubmissionForm(submission, initialSubmissionDraft(submission), assets),

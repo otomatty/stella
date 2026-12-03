@@ -1,11 +1,8 @@
 import type { StaffTaskDetail } from "@stella/shared/tasks/staff-stage";
 
-export type StaffTaskTab = "overview" | "statement" | "submissions" | "variants" | "revisions";
+export type StaffTaskTab = "overview" | "statement" | "submissions" | "revisions";
 export function parseStaffTaskTab(value: unknown): StaffTaskTab {
-  return value === "statement" ||
-    value === "submissions" ||
-    value === "variants" ||
-    value === "revisions"
+  return value === "statement" || value === "submissions" || value === "revisions"
     ? value
     : "overview";
 }
@@ -77,15 +74,9 @@ export function staffTaskCounts(counts: StaffTaskDetail["counts"]) {
   ];
 }
 
-export function taskGithubUrl(
-  sourcePath: string,
-  target: "source" | "variants" | "history" = "source",
-): string {
+export function taskGithubUrl(sourcePath: string, target: "source" | "history" = "source"): string {
   // GitHub のリンク先は各セグメントを符号化する。教材ファイルは取り込まない。
-  const segments = [
-    ...sourcePath.split("/"),
-    ...(target === "variants" ? ["private", "variants"] : []),
-  ];
+  const segments = [...sourcePath.split("/")];
   const path = segments.map(encodeURIComponent).join("/");
   return `https://github.com/otomatty/stella/${target === "history" ? "commits" : "tree"}/main/${path}`;
 }

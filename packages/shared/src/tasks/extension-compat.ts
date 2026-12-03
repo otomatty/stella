@@ -5,58 +5,41 @@ export const EXTENSION_VERSION_PARAM = "extension";
 
 /** 新しい runner や manifest の項目を足したら、対応する拡張の最低版をここに足す。 */
 const EXTENSION_REQUIREMENTS: {
-  runners: Partial<Record<RunnerId, string>>;
   fields: Partial<Record<keyof TaskManifest, string>>;
   problemRunners: Partial<Record<RunnerId, string>>;
 } = {
-  runners: {
-    "git-record": "0.7.0",
-    "ts-test": "0.6.0",
-    "dotnet-test": "0.6.0",
-  },
   problemRunners: {
     "node-test": "0.17.0",
     "dom-test": "0.17.0",
     "static-preview": "0.17.0",
   },
   fields: {
-    problems: "0.8.0",
-    problemSteps: "0.11.0",
     toolchain: "0.14.0",
   },
 };
 
-/** 配布ファイルの構成に対応するために必要な拡張の版。 */
-export function requiredExtensionVersionForFiles(
-  manifest: TaskManifest,
-  paths: readonly string[],
-): string | null {
-  if (!manifest.problems?.length) return null;
-  if (manifest.problems.some((problem) => problem.folder)) return "0.18.0";
-  return (
-    EXTENSION_REQUIREMENTS.problemRunners[manifest.runner] ??
-    (paths.includes("README.md") ? null : "0.12.0")
-  );
-}
-
-/** 課題に当てはまる要件のうち、最も高い版。ファイル一覧を省略した場合は定義だけを見る。 */
-export function requiredExtensionVersion(
-  manifest: TaskManifest,
-  paths?: readonly string[],
-): string | null {
-  let required = EXTENSION_REQUIREMENTS.runners[manifest.runner] ?? null;
-  for (const [field, version] of Object.entries(EXTENSION_REQUIREMENTS.fields)) {
-    if (manifest[field as keyof TaskManifest] === undefined) continue;
-    if (required === null || extensionSatisfies(version, required)) required = version;
+/** 課題の runner・問題の形式・設定に対応する拡張の最低版。 */
+export function requiredExtensionVersion(manifest: TaskManifest): string {
+  let required = "0.12.0";
+  const versions = [
+    EXTENSION_REQUIREMENTS.problemRunners[manifest.runner],
+    ...Object.entries(EXTENSION_REQUIREMENTS.fields)
+      .filter(([field]) => manifest[field as keyof TaskManifest] !== undefined)
+      .map(([, version]) => version),
+  ];
+  if (manifest.problems.some((problem) => problem.folder)) versions.push("0.18.0");
+  if (
+    manifest.runner === "e2e" ||
+    manifest.runner === "next-app" ||
+    manifest.problems.some(
+      (problem) => problem.check || problem.statement !== undefined || problem.style !== undefined,
+    )
+  )
+    versions.push("0.19.0");
+  for (const version of versions) {
+    if (version && extensionSatisfies(version, required)) required = version;
   }
-  const filesVersion = paths
-    ? requiredExtensionVersionForFiles(manifest, paths)
-    : manifest.problems?.length
-      ? requiredExtensionVersionForFiles(manifest, ["README.md"])
-      : undefined;
-  return filesVersion && (required === null || extensionSatisfies(filesVersion, required))
-    ? filesVersion
-    : required;
+  return required;
 }
 
 function parseVersion(version: string | undefined): bigint[] | null {

@@ -123,6 +123,7 @@ const manifest: TaskManifest = {
   title: "課題",
   kind: "basic",
   runner: "ts-test",
+  problems: [{ id: "task", title: "問題" }],
   submit: { files: ["src/*.ts"] },
   protected: [],
   checks: { lint: false, format: false },
@@ -193,12 +194,16 @@ describe("dependencyPoolKey", () => {
   it("JSON を読めなければ使い回さない", () => {
     expect(dependencyPoolKey(manifest, { ...files, "package.json": "eA==" })).toBeUndefined();
   });
-  it.each(["static-preview", "git-record", "env-diagnose", "ci-deploy", "dotnet-test"] as const)(
+  it.each(["static-preview", "git-record", "env-diagnose", "ci-deploy"] as const)(
     "%s は npm の準備を使わない",
     (runner) => {
       expect(dependencyPoolKey({ ...manifest, runner }, files)).toBeUndefined();
     },
   );
+  it("ts-test の依存は lockfile がなければ使い回さない", () => {
+    const { "package-lock.json": _lock, ...withoutLock } = files;
+    expect(dependencyPoolKey({ ...manifest, runner: "ts-test" }, withoutLock)).toBeUndefined();
+  });
 });
 
 describe("DependencyPool", () => {

@@ -2,46 +2,13 @@
   const vscode = acquireVsCodeApi();
   const form = document.getElementById("submission-form");
   const status = document.getElementById("form-status");
-  const sharing = document.getElementById("reflection-sharing");
-  const shareReflection = document.getElementById("share-reflection");
-  const debug = document.body.dataset.debug === "true";
-  const debugKeys = ["reproduction", "expected", "cause", "fix", "regression"];
+  const explanation = document.getElementById("explanation");
   const previous = vscode.getState();
-  if (shareReflection && typeof previous?.shareReflection === "boolean")
-    shareReflection.checked = previous.shareReflection;
-  if (typeof previous?.explanation === "string") {
-    document.getElementById("explanation").value = previous.explanation;
-    if (debug) {
-      for (const key of debugKeys) {
-        if (typeof previous.debuggingRecord?.[key] === "string") {
-          document.getElementById(key).value = previous.debuggingRecord[key];
-        }
-      }
-    }
-  }
-  function draft() {
-    return {
-      explanation: document.getElementById("explanation").value,
-      ...(debug
-        ? {
-            debuggingRecord: Object.fromEntries(
-              debugKeys.map((key) => [key, document.getElementById(key).value]),
-            ),
-          }
-        : {}),
-    };
-  }
+  if (typeof previous?.explanation === "string") explanation.value = previous.explanation;
   function send(action) {
-    const fields = draft();
-    const current = shareReflection
-      ? { ...fields, shareReflection: shareReflection.checked }
-      : fields;
-    vscode.setState(current);
-    vscode.postMessage({
-      token: document.body.dataset.token,
-      action,
-      draft: sharing?.hidden ? fields : current,
-    });
+    const draft = { explanation: explanation.value };
+    vscode.setState(draft);
+    vscode.postMessage({ token: document.body.dataset.token, action, draft });
   }
   form.addEventListener("input", () => {
     status.textContent = "下書きを保存しています…";
@@ -55,7 +22,6 @@
   document.getElementById("save-draft").addEventListener("click", () => send("save"));
   window.addEventListener("message", (event) => {
     const message = event.data;
-    if (message.kind === "share-reflection" && sharing) sharing.hidden = false;
     if (message.kind === "busy" || message.kind === "idle" || message.kind === "error") {
       for (const control of form.querySelectorAll("button, textarea, input"))
         control.disabled = message.kind === "busy";
@@ -67,5 +33,4 @@
       status.className = "error";
     }
   });
-  if (sharing) vscode.postMessage({ token: document.body.dataset.token, action: "ready" });
 })();

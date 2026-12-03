@@ -6,7 +6,7 @@
   "runner": "node-test",
   "submit": {
     "files": [
-      "src/greet.js"
+      "src/q01-greet.js"
     ]
   },
   "protected": [
@@ -35,5 +35,11 @@
     "npm": {
       "min": "10.0.0"
     }
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-greet",
+      "title": "あいさつの文を返す関数を直す"
+    }
+  ]
 }

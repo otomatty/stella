@@ -113,12 +113,11 @@ export interface Submission {
   gradingSummary?: GradingSummary | null;
   taskId?: string;
   taskContentHash?: string;
-  taskSnapshot?: import("../tasks/catalog.js").TaskBundle;
+  taskSnapshot?: import("../tasks/catalog.js").TaskSnapshot;
   localResult?: import("../tasks/run-result.js").RunResult;
   machineCheck?: import("../tasks/submission.js").MachineCheck;
   explanation?: string;
   debuggingRecord?: import("../tasks/submission.js").DebuggingRecord;
-  supportLog?: import("../tasks/submission.js").SupportEvent[];
   taskFiles?: { path: string; text: string }[];
   /** 新形式の提出の AI 一次レビューの状態。旧形式は null。 */
   aiReviewStatus?: import("./ai-review.js").AiReviewStatus | null;

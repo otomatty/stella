@@ -1,4 +1,4 @@
-import { TASK_STATUS_LABELS, type TaskSummary } from "@stella/shared/tasks/catalog";
+import type { TaskSummary } from "@stella/shared/tasks/catalog";
 
 /** 問題つきの課題か。`problems_total` は問題のある課題だけ API が返す。 */
 export function isProblemTask(task: { problems_total?: number }): boolean {
@@ -22,9 +22,8 @@ export function taskProblemCountLabel(task: {
 export function taskStatusLabel(
   task: Pick<TaskSummary, "status" | "problems_total" | "problems_passed">,
 ): string {
-  if (!isProblemTask(task)) return TASK_STATUS_LABELS[task.status];
   if (task.status === "passed" || task.status === "ai-passed") return "合格";
-  if (task.status === "not-started") return "未着手";
-  if (task.status === "resubmit") return TASK_STATUS_LABELS.resubmit;
-  return "取り組み中";
+  return task.status === "local-passed" || (task.problems_passed ?? 0) > 0
+    ? "取り組み中"
+    : "未着手";
 }

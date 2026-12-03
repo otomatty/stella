@@ -1,5 +1,5 @@
 /**
- * 道具の出力 (Vitest・ESLint・oxlint・Playwright の JSON、.NET の TRX と MSBuild、tsc) を、
+ * 道具の出力 (Vitest・ESLint・oxlint・Playwright の JSON、tsc) を、
  * 実行結果の形に読み替える。依存パッケージは足さず、正規表現で読む。
  * 形は各道具の実際の出力から取ったフィクスチャ (`__fixtures__/`) で確かめている。
  */
@@ -365,49 +365,6 @@ export function parseBunFormatList(stdout: string, root: string): string[] {
     .filter((file) => file !== null);
 }
 
-const XML_ENTITY = /&(#x[0-9a-fA-F]+|#\d+|lt|gt|amp|quot|apos);/g;
-
-/** TRX の文字参照を戻す。`&amp;lt;` は `&lt;` のまま (1 回だけ戻す)。 */
-function decodeXml(text: string): string {
-  return text.replace(XML_ENTITY, (all, body: string) => {
-    if (body === "lt") return "<";
-    if (body === "gt") return ">";
-    if (body === "amp") return "&";
-    if (body === "quot") return '"';
-    if (body === "apos") return "'";
-    const code = body.startsWith("#x")
-      ? Number.parseInt(body.slice(2), 16)
-      : Number.parseInt(body.slice(1), 10);
-    if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) return all;
-    try {
-      return String.fromCodePoint(code);
-    } catch {
-      return all;
-    }
-  });
-}
-
-const UNIT_TEST_RESULT = /<UnitTestResult\b([^>]*?)(?:\/>|>([\s\S]*?)<\/UnitTestResult>)/g;
-const XML_ATTR = /([\w:.-]+)\s*=\s*"([^"]*)"/g;
-const MESSAGE_ELEMENT = /<Message\b[^>]*>([\s\S]*?)<\/Message>/;
-
-function xmlAttrs(raw: string): Record<string, string> {
-  const attrs: Record<string, string> = {};
-  for (const match of raw.matchAll(XML_ATTR)) {
-    const name = match[1];
-    if (name) attrs[name] = match[2] ?? "";
-  }
-  return attrs;
-}
-
-function trxStatus(outcome: string): TestCaseResult["status"] {
-  if (outcome === "Passed") return "passed";
-  if (outcome === "NotExecuted" || outcome === "Inconclusive" || outcome === "Pending") {
-    return "skipped";
-  }
-  return "failed";
-}
-
 const PATH_CONTINUES = /[A-Za-z0-9._~+-]/;
 
 function escapeRegExp(value: string): string {
@@ -465,87 +422,13 @@ export function redactLocalPaths(
   return replaceAbs(replaceAbs(text, root, platform, "root"), home, platform, "home");
 }
 
-/**
- * `dotnet test` の TRX (VSTest の XML)。`<TestRun` が無ければ null。
- * テストが 1 件も無ければ空配列 (0 件は呼び出し側が環境の問題にする)。
- * 失敗メッセージは `<Message>` だけを使い、StackTrace と xUnit の RunInfo は読まない。
- * 第 2 引数があるときは、テスト名と失敗メッセージの絶対パスを外す。
- */
-export function parseTrxReport(
-  xml: string,
-  redact?: { root: string; home: string; platform: NodeJS.Platform },
-): TestCaseResult[] | null {
-  if (!xml.includes("<TestRun")) return null;
-  const clean = (value: string) => (redact ? redactLocalPaths(value, redact) : value);
-  const tests: TestCaseResult[] = [];
-  for (const match of xml.matchAll(UNIT_TEST_RESULT)) {
-    const attrs = xmlAttrs(match[1] ?? "");
-    const testName = attrs.testName;
-    const outcome = attrs.outcome;
-    if (!testName || !outcome) continue;
-    const status = trxStatus(outcome);
-    const body = match[2];
-    let message: string | undefined;
-    if (status === "failed" && body) {
-      const found = MESSAGE_ELEMENT.exec(body);
-      if (found?.[1]) {
-        const text = clean(decodeXml(found[1]).replace(/\r\n/g, "\n").trim()).slice(0, 2000);
-        if (text) message = text;
-      }
-    }
-    tests.push({
-      name: clean(decodeXml(testName)),
-      status,
-      ...(message ? { message } : {}),
-    });
-  }
-  return tests;
-}
-
-const MSBUILD_ERROR =
-  /^\s*(.+?)\((\d+),(\d+)(?:,\d+,\d+)?\)\s*:\s*error\s+([A-Z]{2,}\d+)\s*:\s*(.*?)(?:\s+\[[^\]]*\])?\s*$/;
-
-/**
- * MSBuild の `error` 行 (warning は読まない)。課題フォルダーの中は相対パスにし、
- * 外のファイルはファイル名だけにする。結果は提出で LMS に送られるので、
- * 受講者のユーザー名を含む絶対パスを残さない。
- */
-export function parseMsbuildDiagnostics(
-  output: string,
-  root: string,
-  platform: NodeJS.Platform,
-): LintFinding[] {
-  const findings: LintFinding[] = [];
-  const seen = new Set<string>();
-  for (const line of output.split(/\r?\n/)) {
-    const match = MSBUILD_ERROR.exec(line);
-    if (!match) continue;
-    const file = msbuildFile(match[1] ?? "", root, platform);
-    const finding: LintFinding = {
-      file,
-      line: Number(match[2]),
-      column: Number(match[3]),
-      ruleId: match[4] ?? "",
-      message: (match[5] ?? "").trim(),
-      severity: "error",
-    };
-    const key = [finding.file, finding.line, finding.column, finding.ruleId, finding.message].join(
-      "\0",
-    );
-    if (seen.has(key)) continue;
-    seen.add(key);
-    findings.push(finding);
-  }
-  return findings;
-}
-
 const TSC_DIAGNOSTIC = /^(.+?)\((\d+),(\d+)\): error (TS\d+): (.*)$/;
 const TSC_MESSAGE_MAX = 2000;
 
 /**
  * tsc (`--pretty false`) の `error TS` 行。warning と、位置の無い設定の誤りは読まない。
  * 直後の空白で始まる行は、そのエラーの説明として message につなぐ (2000 文字まで)。
- * パスは MSBuild と同じく、課題フォルダーの中は相対パス、外はファイル名だけにする。
+ * パスは課題フォルダーの中は相対パス、外はファイル名だけにする。
  */
 export function parseTscDiagnostics(
   output: string,
@@ -582,7 +465,7 @@ export function parseTscDiagnostics(
     if (match) {
       finish();
       current = {
-        file: msbuildFile(match[1] ?? "", root, platform),
+        file: diagnosticFile(match[1] ?? "", root, platform),
         line: Number(match[2]),
         column: Number(match[3]),
         ruleId: match[4] ?? "",
@@ -597,7 +480,7 @@ export function parseTscDiagnostics(
   return findings;
 }
 
-function msbuildFile(file: string, root: string, platform: NodeJS.Platform): string {
+function diagnosticFile(file: string, root: string, platform: NodeJS.Platform): string {
   const p = platform === "win32" ? path.win32 : path.posix;
   const normalized = p.normalize(file);
   if (!p.isAbsolute(normalized)) {

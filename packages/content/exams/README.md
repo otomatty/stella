@@ -25,6 +25,8 @@ bun run --filter=@stella/content exam:report exam-report.md
 
 複数の項目を付けた設問は、それぞれの項目に 1 問ずつ数えます。分野ごとの模試の合計は、その分野の各項目の件数を足した値です。
 
+出題範囲の各項目の `problems` には、対応するコード問題を 1 問以上登録します。参照は `<課題 ID>#<問題 ID>` の形で、たとえば `claude-developer-foundations/m5-workflows-and-agents/workflows-and-agents#q01-01-route-inquiry` と書きます。検査は `task.json` にある問題を照合し、集計表の「問題」列に項目ごとの登録数を出します。
+
 ## 本番の型で書く
 
 1. 場面は 3〜5 文にまとめます。誰が何を作っていて、何が起きたかを書きます。

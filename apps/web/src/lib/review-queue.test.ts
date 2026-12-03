@@ -85,7 +85,7 @@ describe("人が見る提出", () => {
 describe("キューの分け方と並べ方", () => {
   const rows = [
     submission({
-      id: "rule",
+      id: "task-legacy",
       taskId: "t",
       submittedAt: 3,
       routeReasons: ["rubric-unmet"],
@@ -94,11 +94,15 @@ describe("キューの分け方と並べ方", () => {
     submission({ id: "consult", taskId: "t", submittedAt: 2, routeReasons: ["consult"] }),
   ];
   it("人に回した理由で分類し、旧形式の提出は別にする", () => {
-    expect(rows.map(queueGroupOf)).toEqual(["rule", "legacy", "consult"]);
+    expect(rows.map(queueGroupOf)).toEqual(["task-legacy", "legacy", "consult"]);
   });
   it("待ち時間・理由で並べる", () => {
-    expect(sortQueue(rows, "wait").map((s) => s.id)).toEqual(["legacy", "consult", "rule"]);
-    expect(sortQueue(rows, "reason").map((s) => s.id)).toEqual(["consult", "rule", "legacy"]);
+    expect(sortQueue(rows, "wait").map((s) => s.id)).toEqual(["legacy", "consult", "task-legacy"]);
+    expect(sortQueue(rows, "reason").map((s) => s.id)).toEqual([
+      "consult",
+      "task-legacy",
+      "legacy",
+    ]);
   });
   it("待ち時間を時間・日で出す", () => {
     expect(formatWaiting(0, 30 * 60_000)).toBe("1時間未満");

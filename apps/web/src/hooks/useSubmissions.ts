@@ -12,7 +12,6 @@ import {
   subscribeSubmissions,
 } from "@/lib/submissions-store";
 import { SUBMISSIONS_POLL_MS } from "@/lib/submissions-refresh";
-import { hasAiDraft } from "@/lib/ai-draft";
 import { isAiChecking, needsHumanReview } from "@/lib/review-queue";
 
 function getServerSnapshot() {
@@ -53,7 +52,9 @@ export function useSubmissions() {
   const getById = useCallback((id: string) => getSubmission(id), []);
 
   const pendingCount = submissions.filter(needsHumanReview).length;
-  const aiReadyCount = submissions.filter((s) => needsHumanReview(s) && hasAiDraft(s)).length;
+  const aiReadyCount = submissions.filter(
+    (s) => needsHumanReview(s) && !s.taskId && s.aiReady,
+  ).length;
 
   return {
     submissions,

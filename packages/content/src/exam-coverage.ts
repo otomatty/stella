@@ -220,16 +220,16 @@ export function collectExamCoverage(stagesRoot: string, blueprint: ExamBlueprint
     }
   }
   const { practicePerItem, drillPerItem, mockTotal } = blueprint.targets;
-  const addTargetError = (label: string, count: number, target: number) => {
+  const addTargetError = (label: string, count: number, target: number, countLabel = "設問数") => {
     diagnostics.push({
       file: EXAM_BLUEPRINT_PATH,
       severity: "error",
-      message: `${label}は設問数の目標を満たしていません (${count} / ${target})`,
+      message: `${label}は${countLabel}の目標を満たしていません (${count} / ${target})`,
     });
   };
 
   let mockCount = 0;
-  for (const { id, mockTarget } of blueprintItems) {
+  for (const { id, mockTarget, problems } of blueprintItems) {
     const counts = items.get(id);
     if (!counts) throw new Error(`集計に ${id} がありません`);
     if (counts.practice.total < practicePerItem)
@@ -240,6 +240,8 @@ export function collectExamCoverage(stagesRoot: string, blueprint: ExamBlueprint
       addTargetError(`${id} 模試`, counts.mock.total, mockTarget);
     if (counts.foundations.examStyle < 1)
       addTargetError(`${id} 基礎（本番の型）`, counts.foundations.examStyle, 1);
+    if (problems.length === 0)
+      addTargetError(`${id} 対応するコード問題`, problems.length, 1, "問題数");
     mockCount += counts.mock.total;
   }
   if (mockCount !== mockTotal) addTargetError("模試の合計", mockCount, mockTotal);
@@ -254,7 +256,7 @@ function againstTarget(total: number, target: number): string {
 export function formatExamReport(blueprint: ExamBlueprint, coverage: ExamCoverage): string {
   const { practicePerItem, drillPerItem, mockTotal } = blueprint.targets;
   const rows = [
-    `| 項目 | 配点 | トピック | 課題 | 基礎 | 一問一答 (目標 ${practicePerItem}) | 予備演習 (目標 ${drillPerItem}) | 模試 (目標) | 本番の型 |`,
+    `| 項目 | 配点 | トピック | 問題 | 基礎 | 一問一答 (目標 ${practicePerItem}) | 予備演習 (目標 ${drillPerItem}) | 模試 (目標) | 本番の型 |`,
     "|---|---|---|---|---|---|---|---|---|",
   ];
   const domainRows = ["| 分野 | 模試 / 目標 |", "|---|---|"];
@@ -272,7 +274,7 @@ export function formatExamReport(blueprint: ExamBlueprint, coverage: ExamCoverag
           `${item.id} ${item.titleJa}`,
           `${domain.id} ${domain.weight}%`,
           item.topics.length,
-          item.tasks.length,
+          item.problems.length,
           counts.foundations.total,
           againstTarget(counts.practice.total, practicePerItem),
           againstTarget(counts.drill.total, drillPerItem),

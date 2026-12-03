@@ -1,4 +1,4 @@
-import { and, asc, count, countDistinct, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
@@ -15,7 +15,6 @@ import {
   codingRules,
   sections,
   stages,
-  taskHelpOpens,
   taskLocalRuns,
   taskPrivate,
   taskProgress,
@@ -29,26 +28,6 @@ import { parsePrerequisites } from "../lib/skill-map-data.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 
 export const staffStagesRoute = new Hono<{ Bindings: Env }>();
-
-function readSupport(definition: string): StaffStageTask["support"] {
-  try {
-    const parsed: unknown = JSON.parse(definition);
-    if (typeof parsed !== "object" || parsed === null || !("support" in parsed)) return null;
-    const support = parsed.support;
-    if (
-      typeof support !== "object" ||
-      support === null ||
-      !("hintLevels" in support) ||
-      typeof support.hintLevels !== "number" ||
-      !("solutionUnlock" in support) ||
-      typeof support.solutionUnlock !== "string"
-    )
-      return null;
-    return { hintLevels: support.hintLevels, solutionUnlock: support.solutionUnlock };
-  } catch {
-    return null;
-  }
-}
 
 /** 一覧と詳細で、受講者だけを同じ状態・開始条件で数える。 */
 async function taskCounts(db: Db, filter: SQL) {
@@ -132,7 +111,6 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
         kind: tasks.kind,
         estimatedMinutes: tasks.estimatedMinutes,
         lessonId: tasks.lessonId,
-        definition: tasks.definition,
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -142,19 +120,10 @@ staffStagesRoute.get("/api/staff/stages/:stageId/tasks", async (c) => {
       return c.json({ tasks: [], prerequisites } satisfies StaffStageTasksResponse);
 
     const countsOf = await taskCounts(db, inSubquery(tasks.id, eligible));
-    const variants = await db
-      .select({ taskId: tasks.variantOf, count: count() })
-      .from(tasks)
-      .where(and(eq(tasks.active, true), inSubquery(tasks.variantOf, eligible)))
-      .groupBy(tasks.variantOf);
-
-    const variantsByTask = new Map(variants.map((row) => [row.taskId, row.count]));
-    const result: StaffStageTask[] = rows.map(({ definition, ...task }) => {
+    const result: StaffStageTask[] = rows.map((task) => {
       return {
         ...task,
         kind: task.kind as TaskKind,
-        support: readSupport(definition),
-        variantCount: variantsByTask.get(task.id) ?? 0,
         counts: countsOf(task.id),
       };
     });
@@ -194,7 +163,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
       .innerJoin(stages, eq(stages.id, sections.stageId))
       .leftJoin(taskPrivate, eq(taskPrivate.taskId, tasks.id))
-      .where(eq(tasks.id, taskId));
+      .where(and(eq(tasks.id, taskId), isNull(tasks.variantOf)));
     if (!row) throw new ApiError("課題が見つかりません", 404);
     let definition: unknown;
     try {
@@ -203,21 +172,25 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
       throw new ApiError("課題の定義が不正です", 500);
     }
     const bundle = parsePublicTaskBundle(JSON.parse(row.task.bundle));
-    const problems = bundle.manifest.problems?.flatMap(({ id, title, folder }, index) => {
-      const paths = problemFiles(bundle.manifest.runner, id, folder);
-      if (!paths) return [];
-      const code = decodeBase64(bundle.files[paths.source]);
-      const statement = code === null ? undefined : problemStatementFromSource(code, paths?.source);
-      return [
-        {
-          id,
-          title,
-          label: problemStepLabel(title, index),
-          source: paths.folder ? `${paths.source}/` : paths.source,
-          statement: statement ? [statement.heading, ...statement.details].join("\n") : null,
-        },
-      ];
-    });
+    const problems = bundle.manifest.problems?.flatMap(
+      ({ id, title, folder, check, statement: markdown }, index) => {
+        const paths = problemFiles(bundle.manifest.runner, id, folder);
+        if (!paths && !check) return [];
+        const code = paths ? decodeBase64(bundle.files[paths.source]) : null;
+        const statement =
+          code === null ? undefined : problemStatementFromSource(code, paths?.source);
+        return [
+          {
+            id,
+            title,
+            label: problemStepLabel(title, index),
+            source: paths?.folder ? `${paths.source}/` : (paths?.source ?? ""),
+            statement:
+              markdown ?? (statement ? [statement.heading, ...statement.details].join("\n") : null),
+          },
+        ];
+      },
+    );
     // 配布用 manifest に含まれないレビュー・提出要件は元の定義から読む。
     const metadata = definitionObject(definition);
     const review = definitionObject(metadata.review);
@@ -240,7 +213,7 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
             : [];
         })
       : [];
-    const [countsOf, ruleRows, opens, revisions, variants, ordered] = await Promise.all([
+    const [countsOf, ruleRows, revisions, ordered] = await Promise.all([
       taskCounts(db, eq(tasks.id, taskId)),
       ruleRefs.length === 0
         ? []
@@ -258,25 +231,10 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
               ),
             ),
       db
-        .select({
-          item: taskHelpOpens.item,
-          level: taskHelpOpens.level,
-          learners: countDistinct(taskHelpOpens.userId),
-        })
-        .from(taskHelpOpens)
-        .where(and(eq(taskHelpOpens.taskId, taskId), learnerOnly(taskHelpOpens.userId)))
-        .groupBy(taskHelpOpens.item, taskHelpOpens.level)
-        .orderBy(asc(taskHelpOpens.level)),
-      db
         .select({ contentHash: taskRevisions.contentHash, createdAt: taskRevisions.createdAt })
         .from(taskRevisions)
         .where(eq(taskRevisions.taskId, taskId))
         .orderBy(desc(taskRevisions.createdAt)),
-      db
-        .select({ id: tasks.id, title: tasks.title, active: tasks.active })
-        .from(tasks)
-        .where(eq(tasks.variantOf, taskId))
-        .orderBy(asc(tasks.order), asc(tasks.id)),
       db
         .select({ id: tasks.id, title: tasks.title })
         .from(tasks)
@@ -298,7 +256,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         estimatedMinutes: row.task.estimatedMinutes,
         lessonId: row.task.lessonId,
         contentHash: row.task.contentHash,
-        parentTaskId: row.task.variantOf,
         manifest: bundle.manifest,
       },
       stage: row.stage,
@@ -312,7 +269,6 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         explanation: submission.explanation === true,
         debuggingRecord: submission.debuggingRecord === true,
       },
-      support: readSupport(row.task.definition),
       codingRules: ruleRefs.map((ref) => ({
         id: ref.id,
         title: ruleRows.find((rule) => rule.id === ref.id)?.title ?? ref.id,
@@ -320,18 +276,10 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
         required: ref.required,
       })),
       counts: countsOf(taskId),
-      helpOpens: {
-        hints: opens
-          .filter((open) => open.item === "hint")
-          .map(({ level, learners }) => ({ level, learners })),
-        solution: opens.find((open) => open.item === "solution")?.learners ?? 0,
-        explanation: opens.find((open) => open.item === "explanation")?.learners ?? 0,
-      },
       revisions: revisions.map((revision) => ({
         ...revision,
         createdAt: revision.createdAt.toISOString(),
       })),
-      variants,
       neighbors: {
         previous: ordered[index - 1] ?? null,
         next: index < 0 ? null : (ordered[index + 1] ?? null),

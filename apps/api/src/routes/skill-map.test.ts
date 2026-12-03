@@ -140,7 +140,7 @@ vi.mock("../lib/authz.js", async (importOriginal) => {
 const app = new Hono<{ Bindings: Env }>().route("/", skillMapRoute);
 const env = {} as Env;
 
-/** 既定は現行 web の `tiers=7` (幽霊ノード + DevOps・Anthropic認定資格・Python・C#・開発ラボG の島)。 */
+/** 既定は現行 web の `tiers=7` (幽霊ノード + DevOps・Anthropic認定資格・Python・開発ラボG の島)。 */
 const get = (path: string, auth = true) =>
   app.request(
     `${path}${path.includes("?") ? "&" : "?"}tiers=7`,
@@ -164,9 +164,13 @@ const getTiers3 = (path: string) =>
 const getTiers4 = (path: string) =>
   app.request(`${path}?tiers=4`, { headers: { Authorization: "Bearer test" } }, env);
 
-/** `tiers=5` までを知る画面 (C# の島を島として描けない)。 */
+/** Python までを島として描ける画面。 */
 const getTiers5 = (path: string) =>
   app.request(`${path}?tiers=5`, { headers: { Authorization: "Bearer test" } }, env);
+
+/** 退役した島の版を申告する旧画面。 */
+const getTiers6 = (path: string) =>
+  app.request(`${path}?tiers=6`, { headers: { Authorization: "Bearer test" } }, env);
 
 /**
  * 一本道 a → b → c → d → e → f。a はクリア済みなので、視界の起点は a (cleared) と
@@ -480,7 +484,7 @@ describe("GET /api/skill-map/mine", () => {
     );
   });
 
-  it("C# の島は島として描ける画面にだけ配る", async () => {
+  it("退役した島の版を申告する画面には Python までを配る", async () => {
     vi.mocked(loadSkillMapSource).mockResolvedValue({
       stages: [
         {
@@ -492,12 +496,20 @@ describe("GET /api/skill-map/mine", () => {
           theme: "開発を始める力",
         },
         {
-          id: "id-csharp-basics",
-          slug: "csharp-basics",
-          title: "csharp-basics",
-          category: "C#",
+          id: "id-python-basics",
+          slug: "python-basics",
+          title: "python-basics",
+          category: "Python",
           prerequisites: ["dev-env-basics"],
-          theme: "C# でプログラムを書く",
+          theme: "Python とテストの力",
+        },
+        {
+          id: "id-devlab-ts-ch00",
+          slug: "devlab-ts-ch00",
+          title: "devlab-ts-ch00",
+          category: "開発ラボG",
+          prerequisites: ["dev-env-basics"],
+          theme: "選考の事前課題",
         },
       ],
       clearedStageIds: new Set(["id-dev-env-basics"]),
@@ -507,11 +519,16 @@ describe("GET /api/skill-map/mine", () => {
       const body = (await res.json()) as { skill_map: { stages: StagePayload[] } };
       return body.skill_map.stages.map((row) => row.id).sort();
     };
-    expect(await idsOf(await getTiers5("/api/skill-map/mine"))).toEqual(["id-dev-env-basics"]);
-    expect(await idsOf(await getLegacy("/api/skill-map/mine"))).toEqual(["id-dev-env-basics"]);
-    expect(await idsOf(await get("/api/skill-map/mine"))).toEqual(
-      ["id-csharp-basics", "id-dev-env-basics"].sort(),
-    );
+    const path = "/api/skill-map/mine";
+    expect(await idsOf(await getLegacy(path))).toEqual(["id-dev-env-basics"]);
+    const pythonStages = ["id-dev-env-basics", "id-python-basics"];
+    expect(await idsOf(await getTiers5(path))).toEqual(pythonStages);
+    expect(await idsOf(await getTiers6(path))).toEqual(pythonStages);
+    expect(await idsOf(await get(path))).toEqual([
+      "id-dev-env-basics",
+      "id-devlab-ts-ch00",
+      "id-python-basics",
+    ]);
   });
 
   it("旧画面の修了数は配った星だけ数える (落とした島のクリアを混ぜない)", async () => {

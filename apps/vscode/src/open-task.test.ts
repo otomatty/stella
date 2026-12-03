@@ -115,11 +115,12 @@ import {
 const taskId = "course/unit/q1";
 const manifest: TaskBundle["manifest"] = {
   schemaVersion: 1,
+  problems: [{ id: "index", title: "問題" }],
   id: taskId,
   title: "課題",
   kind: "basic",
-  runner: "http-mock",
-  submit: { files: ["index.js"] },
+  runner: "node-test",
+  submit: { files: ["src/index.js"] },
   protected: ["tests/**"],
   checks: { lint: false, format: false },
 };
@@ -127,9 +128,8 @@ const bundle: TaskBundle = {
   manifest,
   contentHash: "a".repeat(64),
   files: {
-    "index.js": Buffer.from("starter").toString("base64"),
+    "src/index.js": Buffer.from("starter").toString("base64"),
     "tests/index.test.js": Buffer.from("test").toString("base64"),
-    "README.md": Buffer.from("課題文").toString("base64"),
     ".stella/task.json": Buffer.from(JSON.stringify(manifest)).toString("base64"),
   },
 };
@@ -167,7 +167,7 @@ beforeEach(async () => {
     extensionPath: path.join(state.home, "extension"),
     subscriptions: [],
   } as unknown as ExtensionContext;
-  state.apiRequest.mockResolvedValue({ bundle, fixedStart: false });
+  state.apiRequest.mockResolvedValue({ bundle });
 });
 afterEach(async () => {
   await rm(state.home, { recursive: true, force: true });
@@ -186,7 +186,7 @@ const pendingFiles = async () => {
 /** 課題を開いた画面: 左に編集するファイル、右に課題文のパネル (進め方つき)。 */
 const readmeOpened = (root: string) => {
   expect(state.showTextDocument).toHaveBeenCalledWith(
-    { uri: { scheme: "file", fsPath: path.join(root, "index.js") } },
+    { uri: { scheme: "file", fsPath: path.join(root, "src/index.js") } },
     { viewColumn: 1, preview: false },
   );
   // 課題文は OS のタブ付きのパネルで読む (#30)。README.md はテキストとしては開かない。
@@ -285,7 +285,9 @@ describe("課題を開く", () => {
     await rm(training, { recursive: true });
     await openDistributedTask(context, taskId);
     expect(state.showQuickPick).not.toHaveBeenCalled();
-    expect(await readFile(path.join(taskRoot(), "README.md"), "utf8")).toBe("課題文");
+    await expect(readFile(path.join(taskRoot(), "README.md"))).rejects.toMatchObject({
+      code: "ENOENT",
+    });
     expect(openedFolder()).toEqual([
       "vscode.openFolder",
       { scheme: "file", fsPath: training },
@@ -294,7 +296,9 @@ describe("課題を開く", () => {
   });
   it("空のウィンドウでは学習フォルダーだけを開き、読み込み直したあと課題文を開く", async () => {
     await openDistributedTask(context, taskId);
-    expect(await readFile(path.join(taskRoot(), "README.md"), "utf8")).toBe("課題文");
+    await expect(readFile(path.join(taskRoot(), "README.md"))).rejects.toMatchObject({
+      code: "ENOENT",
+    });
     expect(openedFolder()).toEqual([
       "vscode.openFolder",
       { scheme: "file", fsPath: training },
@@ -318,7 +322,6 @@ describe("課題を開く", () => {
           ".stella/task.json": Buffer.from(JSON.stringify(modernManifest)).toString("base64"),
         },
       },
-      fixedStart: false,
     });
     await openDistributedTask(context, taskId);
     expect(state.showInformationMessage).not.toHaveBeenCalled();
@@ -397,19 +400,19 @@ describe("課題を開く", () => {
     expect(await pendingFiles()).toEqual(["pending-task-open.json"]);
   });
   it("衝突したら上書きせず、準備先と衝突したファイルを示す", async () => {
-    await mkdir(taskRoot(), { recursive: true });
-    await writeFile(path.join(taskRoot(), "index.js"), "learner code");
+    await mkdir(path.join(taskRoot(), "src"), { recursive: true });
+    await writeFile(path.join(taskRoot(), "src/index.js"), "learner code");
     state.showWarningMessage.mockResolvedValueOnce(undefined);
     await openDistributedTask(context, taskId);
-    expect(await readFile(path.join(taskRoot(), "index.js"), "utf8")).toBe("learner code");
+    expect(await readFile(path.join(taskRoot(), "src/index.js"), "utf8")).toBe("learner code");
     const [message, options] = state.showWarningMessage.mock.calls[0] as [
       string,
       { detail: string },
     ];
     expect(message).toContain("上書きしません");
     expect(options.detail).toContain(`準備先: ${taskRoot()}`);
-    expect(options.detail).toContain("・index.js");
-    expect(state.log).toContain("  - index.js");
+    expect(options.detail).toContain("・src/index.js");
+    expect(state.log).toContain("  - src/index.js");
     expect(openedFolder()).toBeUndefined();
   });
   it("期限切れ・学習フォルダーの外を指す・壊れた控えは開かずに捨てる", async () => {
@@ -495,34 +498,37 @@ describe("課題を開く", () => {
     const receipt = path.join(task, ".stella/distribution.json");
     const old = JSON.parse(await readFile(receipt, "utf8"));
     await writeFile(receipt, JSON.stringify({ taskId, contentHash: old.contentHash }));
-    await writeFile(path.join(task, "index.js"), "learner code");
-    await writeFile(path.join(task, "README.md"), "learner notes");
-    const readmeBeforeUpdate: string[] = [];
+    await writeFile(path.join(task, "src/index.js"), "learner code");
+    await writeFile(path.join(task, "tests/index.test.js"), "learner test");
+    const testBeforeUpdate: string[] = [];
     state.stopTaskPreparation.mockImplementationOnce(async (root) => {
-      readmeBeforeUpdate.push(await readFile(path.join(root, "README.md"), "utf8"));
+      testBeforeUpdate.push(await readFile(path.join(root, "tests/index.test.js"), "utf8"));
     });
     state.apiRequest
       .mockResolvedValueOnce({
         bundle: {
           ...bundle,
           contentHash: "b".repeat(64),
-          files: { ...bundle.files, "README.md": Buffer.from("new readme").toString("base64") },
+          files: {
+            ...bundle.files,
+            "tests/index.test.js": Buffer.from("new test").toString("base64"),
+          },
         },
       })
       .mockResolvedValueOnce({ files: old.files });
     await openDistributedTask(context, taskId);
-    expect(readmeBeforeUpdate).toEqual(["learner notes"]);
+    expect(testBeforeUpdate).toEqual(["learner test"]);
     expect(state.stopTaskPreparation).toHaveBeenCalledWith(task);
     expect(state.startTaskPreparation.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
       state.stopTaskPreparation.mock.invocationCallOrder[0],
     );
-    expect(state.apiRequest).toHaveBeenLastCalledWith(
+    expect(state.apiRequest).toHaveBeenCalledWith(
       `/api/tasks/revision-files?${new URLSearchParams({ taskId, contentHash: bundle.contentHash, extension: extensionVersion })}`,
       { signal: expect.any(AbortSignal) },
     );
     const backup = path.join(task, ".stella/previous", bundle.contentHash.slice(0, 12));
-    expect(await readFile(path.join(task, "index.js"), "utf8")).toBe("learner code");
-    expect(await readFile(path.join(backup, "README.md"), "utf8")).toBe("learner notes");
+    expect(await readFile(path.join(task, "src/index.js"), "utf8")).toBe("learner code");
+    expect(await readFile(path.join(backup, "tests/index.test.js"), "utf8")).toBe("learner test");
     expect(state.showInformationMessage).toHaveBeenCalledWith(
       expect.stringContaining(
         `課題を新しいバージョンにしました。あなたのコードはそのまま残しています。 編集した配布ファイルの写しは ${backup} にあります。`,
@@ -532,17 +538,17 @@ describe("課題を開く", () => {
 
   it("別のパスで開いた未保存の文書も、実体が置き換え対象なら止める", async () => {
     const folder = path.join(state.home, "task");
-    await mkdir(folder);
-    await writeFile(path.join(folder, "index.js"), "starter");
+    await mkdir(path.join(folder, "src"), { recursive: true });
+    await writeFile(path.join(folder, "src/index.js"), "starter");
     await writeFile(path.join(folder, "other.js"), "other");
     const alias = path.join(state.home, "alias");
     await symlink(folder, alias, "junction");
-    state.dirtyFiles = [path.join(alias, "index.js")];
+    state.dirtyFiles = [path.join(alias, "src/index.js")];
 
     await expect(requireSavedTaskFile(folder, "other.js")).resolves.toBeUndefined();
-    await expect(requireSavedTaskFile(folder, "index.js")).rejects.toMatchObject({
+    await expect(requireSavedTaskFile(folder, "src/index.js")).rejects.toMatchObject({
       reason: "unsaved",
-      files: ["index.js"],
+      files: ["src/index.js"],
     });
   });
 
@@ -550,13 +556,13 @@ describe("課題を開く", () => {
     state.folders = [training];
     await openDistributedTask(context, taskId);
     const task = taskRoot();
-    const code = path.join(task, "index.js");
-    const readme = path.join(task, "README.md");
-    const outside = path.join(`${task}-other`, "index.js");
+    const code = path.join(task, "src/index.js");
+    const readme = path.join(task, "tests/index.test.js");
+    const outside = path.join(`${task}-other`, "src/index.js");
     const updated = {
       ...bundle,
       contentHash: "b".repeat(64),
-      files: { ...bundle.files, "README.md": Buffer.from("new readme").toString("base64") },
+      files: { ...bundle.files, "tests/index.test.js": Buffer.from("new test").toString("base64") },
     };
     state.apiRequest.mockResolvedValue({ bundle: updated });
     state.dirtyFiles = [code, outside];
@@ -569,7 +575,7 @@ describe("課題を開く", () => {
       "一覧を表示",
       "準備先を表示",
     );
-    expect(await readFile(readme, "utf8")).toBe("課題文");
+    expect(await readFile(readme, "utf8")).toBe("test");
     expect(await readFile(path.join(task, ".stella/distribution.json"), "utf8")).toContain(
       bundle.contentHash,
     );
@@ -579,28 +585,7 @@ describe("課題を開く", () => {
     state.dirtyFiles = [outside];
     await openDistributedTask(context, taskId);
     expect(await readFile(code, "utf8")).toBe("saved learner code");
-    expect(await readFile(readme, "utf8")).toBe("new readme");
-  });
-
-  it("課題文が消えた課題フォルダーを「今のフォルダーを開く」ときは、フォルダーを示す", async () => {
-    state.folders = [training];
-    await openDistributedTask(context, taskId);
-    expect(state.showTextDocument).toHaveBeenCalledTimes(1);
-    await rm(path.join(taskRoot(), "README.md"));
-    state.showWarningMessage.mockResolvedValueOnce("今のフォルダーを開く");
-    await openDistributedTask(context, taskId);
-    expect(state.showWarningMessage.mock.calls[0]?.[1]).toMatchObject({
-      detail: expect.stringContaining("・README.md"),
-    });
-    expect(state.executeCommand).toHaveBeenCalledWith("revealInExplorer", {
-      scheme: "file",
-      fsPath: taskRoot(),
-    });
-    expect(state.showTextDocument).toHaveBeenCalledTimes(1);
-    expect(state.showInformationMessage).toHaveBeenCalledWith(
-      expect.stringContaining("README.md) が見つからない"),
-    );
-    expect(openedFolder()).toBeUndefined();
+    expect(await readFile(readme, "utf8")).toBe("new test");
   });
 });
 
@@ -653,14 +638,13 @@ describe("課題を開いた画面", () => {
       ...manifest,
       problems,
       problemSteps: true as const,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
     };
     const files = {
-      ...bundle.files,
       ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString("base64"),
       ...Object.fromEntries(
         problems.flatMap(({ id }) =>
-          [`src/${id}.ts`, `tests/${id}.test.ts`].map((rel) => [
+          [`src/${id}.js`, `tests/${id}.test.js`].map((rel) => [
             rel,
             Buffer.from(id).toString("base64"),
           ]),
@@ -685,21 +669,20 @@ describe("課題を開いた画面", () => {
     await openDistributedTask(context, taskId, requested);
     expect(openedFolder()).toBeDefined();
     expect((await readdir(path.join(taskRoot(), "src"))).sort()).toEqual([
-      "q01.ts",
-      "q02.ts",
-      "q03.ts",
+      "q01.js",
+      "q02.js",
+      "q03.js",
     ]);
     expect((await readdir(path.join(taskRoot(), "tests"))).sort()).toEqual([
-      "index.test.js",
-      "q01.test.ts",
-      "q02.test.ts",
-      "q03.test.ts",
+      "q01.test.js",
+      "q02.test.js",
+      "q03.test.js",
     ]);
     registerTaskOpening(context);
     state.folders = [training];
     await focusWindow();
     expect(state.showTextDocument).toHaveBeenCalledWith(
-      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src", `${opened}.ts`) } },
+      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src", `${opened}.js`) } },
       expect.anything(),
     );
     expect(state.showWarningMessage).not.toHaveBeenCalled();
@@ -718,14 +701,13 @@ describe("課題を開いた画面", () => {
       ...manifest,
       problems,
       problemSteps: true as const,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
     };
     const files = {
-      ...bundle.files,
       ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString("base64"),
       ...Object.fromEntries(
         problems.flatMap(({ id }) =>
-          [`src/${id}.ts`, `tests/${id}.test.ts`].map((rel) => [
+          [`src/${id}.js`, `tests/${id}.test.js`].map((rel) => [
             rel,
             Buffer.from(id).toString("base64"),
           ]),
@@ -748,11 +730,11 @@ describe("課題を開いた画面", () => {
         : { bundle: { ...bundle, manifest: problemManifest, files } },
     );
     await openDistributedTask(context, taskId);
-    expect((await readdir(path.join(taskRoot(), "src"))).sort()).toEqual(["q01.ts", "q02.ts"]);
+    expect((await readdir(path.join(taskRoot(), "src"))).sort()).toEqual(["q01.js", "q02.js"]);
     const openedFiles = state.showTextDocument.mock.calls.map(
       (call) => (call[0] as { uri: { fsPath: string } }).uri.fsPath,
     );
-    expect(openedFiles).toEqual([path.join(taskRoot(), "src", `${opened}.ts`)]);
+    expect(openedFiles).toEqual([path.join(taskRoot(), "src", `${opened}.js`)]);
     expect(state.executeCommand).toHaveBeenCalledWith("stella.showTaskReadme", taskRoot());
   });
 
@@ -761,7 +743,7 @@ describe("課題を開いた画面", () => {
       ...manifest,
       problems: [{ id: "q01", title: "問1" }],
       problemSteps: true as const,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
     };
     let videoCompleted = false;
     state.apiRequest.mockImplementation(async (url: string) =>
@@ -784,9 +766,8 @@ describe("課題を開いた画面", () => {
               ...bundle,
               manifest: problemManifest,
               files: {
-                ...bundle.files,
-                "src/q01.ts": Buffer.from("starter").toString("base64"),
-                "tests/q01.test.ts": Buffer.from("test").toString("base64"),
+                "src/q01.js": Buffer.from("starter").toString("base64"),
+                "tests/q01.test.js": Buffer.from("test").toString("base64"),
                 ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString(
                   "base64",
                 ),
@@ -795,16 +776,16 @@ describe("課題を開いた画面", () => {
           },
     );
     await openDistributedTask(context, taskId, "q01");
-    expect(await readFile(path.join(taskRoot(), "src/q01.ts"), "utf8")).toBe("starter");
-    expect(await readFile(path.join(taskRoot(), "tests/q01.test.ts"), "utf8")).toBe("test");
+    expect(await readFile(path.join(taskRoot(), "src/q01.js"), "utf8")).toBe("starter");
+    expect(await readFile(path.join(taskRoot(), "tests/q01.test.js"), "utf8")).toBe("test");
     videoCompleted = true;
     registerTaskOpening(context);
     state.folders = [training];
     state.showTextDocument.mockClear();
     await focusWindow();
-    expect(await readFile(path.join(taskRoot(), "src/q01.ts"), "utf8")).toBe("starter");
+    expect(await readFile(path.join(taskRoot(), "src/q01.js"), "utf8")).toBe("starter");
     expect(state.showTextDocument).toHaveBeenCalledWith(
-      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.ts") } },
+      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.js") } },
       expect.anything(),
     );
   });
@@ -814,7 +795,7 @@ describe("課題を開いた画面", () => {
       ...manifest,
       problems: [{ id: "q01", title: "問1" }],
       problemSteps: true as const,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
     };
     state.apiRequest.mockImplementation(async (url: string) =>
       url.includes("problem-results")
@@ -830,9 +811,8 @@ describe("課題を開いた画面", () => {
               ...bundle,
               manifest: problemManifest,
               files: {
-                ...bundle.files,
-                "src/q01.ts": Buffer.from("starter").toString("base64"),
-                "tests/q01.test.ts": Buffer.from("test").toString("base64"),
+                "src/q01.js": Buffer.from("starter").toString("base64"),
+                "tests/q01.test.js": Buffer.from("test").toString("base64"),
                 ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString(
                   "base64",
                 ),
@@ -841,13 +821,13 @@ describe("課題を開いた画面", () => {
           },
     );
     await openDistributedTask(context, taskId, "q01");
-    expect(await readFile(path.join(taskRoot(), "src/q01.ts"), "utf8")).toBe("starter");
-    expect(await readFile(path.join(taskRoot(), "tests/q01.test.ts"), "utf8")).toBe("test");
+    expect(await readFile(path.join(taskRoot(), "src/q01.js"), "utf8")).toBe("starter");
+    expect(await readFile(path.join(taskRoot(), "tests/q01.test.js"), "utf8")).toBe("test");
     registerTaskOpening(context);
     state.folders = [training];
     await focusWindow();
     expect(state.showTextDocument).toHaveBeenCalledWith(
-      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.ts") } },
+      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.js") } },
       expect.anything(),
     );
   });
@@ -857,7 +837,7 @@ describe("課題を開いた画面", () => {
       ...manifest,
       problems: [{ id: "q01", title: "問1" }],
       problemSteps: true as const,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
     };
     state.folders = [training];
     state.apiRequest.mockImplementation(async (url: string) =>
@@ -874,8 +854,7 @@ describe("課題を開いた画面", () => {
               ...bundle,
               manifest: problemManifest,
               files: {
-                ...bundle.files,
-                "src/q01.ts": Buffer.from("starter").toString("base64"),
+                "src/q01.js": Buffer.from("starter").toString("base64"),
                 ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString(
                   "base64",
                 ),
@@ -884,9 +863,9 @@ describe("課題を開いた画面", () => {
           },
     );
     await openDistributedTask(context, taskId, "q01");
-    expect(await readFile(path.join(taskRoot(), "src/q01.ts"), "utf8")).toBe("starter");
+    expect(await readFile(path.join(taskRoot(), "src/q01.js"), "utf8")).toBe("starter");
     expect(state.showTextDocument).toHaveBeenCalledWith(
-      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.ts") } },
+      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.js") } },
       expect.anything(),
     );
     expect(state.showWarningMessage).not.toHaveBeenCalled();
@@ -902,15 +881,14 @@ describe("課題を開いた画面", () => {
       ...manifest,
       problems,
       problemSteps: true as const,
-      submit: { files: ["src/**/*.ts"] },
+      submit: { files: ["src/**/*.js"] },
     };
     const files = {
-      ...bundle.files,
       ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString("base64"),
-      "src/q01.ts": Buffer.from("one").toString("base64"),
-      "tests/q01.test.ts": Buffer.from("t1").toString("base64"),
-      "src/q02.ts": Buffer.from("two").toString("base64"),
-      "tests/q02.test.ts": Buffer.from("t2").toString("base64"),
+      "src/q01.js": Buffer.from("one").toString("base64"),
+      "tests/q01.test.js": Buffer.from("t1").toString("base64"),
+      "src/q02.js": Buffer.from("two").toString("base64"),
+      "tests/q02.test.js": Buffer.from("t2").toString("base64"),
     };
     state.folders = [training];
     state.apiRequest.mockImplementation(async (url: string) =>
@@ -933,14 +911,14 @@ describe("課題を開いた画面", () => {
 
   it("指定した問題のファイルがまだ無ければ、手元にある問題のソースを開く", async () => {
     await installedProblems();
-    await rm(path.join(taskRoot(), "src/q02.ts"));
+    await rm(path.join(taskRoot(), "src/q02.js"));
     const receiptPath = path.join(taskRoot(), ".stella/distribution.json");
     const receipt = JSON.parse(await readFile(receiptPath, "utf8")) as Record<string, unknown>;
     await writeFile(
       receiptPath,
-      JSON.stringify({ ...receipt, deferred: { "src/q02.ts": null, "tests/q02.test.ts": null } }),
+      JSON.stringify({ ...receipt, deferred: { "src/q02.js": null, "tests/q02.test.js": null } }),
     );
-    await rm(path.join(taskRoot(), "tests/q02.test.ts"));
+    await rm(path.join(taskRoot(), "tests/q02.test.js"));
     state.apiRequest.mockImplementation(async (url: string) => {
       if (String(url).includes("problem-results")) {
         return {
@@ -965,10 +943,10 @@ describe("課題を開いた画面", () => {
     registerTaskOpening(context);
     await focusWindow();
     expect(state.showTextDocument).toHaveBeenCalledWith(
-      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.ts") } },
+      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q01.js") } },
       expect.anything(),
     );
-    await expect(readFile(path.join(taskRoot(), "src/q02.ts"))).rejects.toMatchObject({
+    await expect(readFile(path.join(taskRoot(), "src/q02.js"))).rejects.toMatchObject({
       code: "ENOENT",
     });
     expect(state.executeCommand).toHaveBeenCalledWith("stella.showTaskReadme", taskRoot());
@@ -976,12 +954,12 @@ describe("課題を開いた画面", () => {
 
   it("指定したファイルが手元にあれば、サーバーでロック中でも開く", async () => {
     await installedProblems();
-    await rm(path.join(taskRoot(), "tests/q02.test.ts"));
+    await rm(path.join(taskRoot(), "tests/q02.test.js"));
     const receiptPath = path.join(taskRoot(), ".stella/distribution.json");
     const receipt = JSON.parse(await readFile(receiptPath, "utf8")) as Record<string, unknown>;
     await writeFile(
       receiptPath,
-      JSON.stringify({ ...receipt, deferred: { "tests/q02.test.ts": null } }),
+      JSON.stringify({ ...receipt, deferred: { "tests/q02.test.js": null } }),
     );
     state.apiRequest.mockImplementation(async (url: string) => {
       if (String(url).includes("problem-results")) {
@@ -1007,10 +985,10 @@ describe("課題を開いた画面", () => {
     registerTaskOpening(context);
     await focusWindow();
     expect(state.showTextDocument).toHaveBeenCalledWith(
-      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q02.ts") } },
+      { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/q02.js") } },
       expect.anything(),
     );
-    await expect(readFile(path.join(taskRoot(), "tests/q02.test.ts"))).rejects.toMatchObject({
+    await expect(readFile(path.join(taskRoot(), "tests/q02.test.js"))).rejects.toMatchObject({
       code: "ENOENT",
     });
   });
@@ -1025,15 +1003,15 @@ describe("課題を開いた画面", () => {
       const problemManifest = {
         ...manifest,
         problems,
-        submit: { files: ["src/**/*.ts"] },
+        submit: { files: ["src/**/*.js"] },
       };
       const problemBundle: TaskBundle = {
         ...bundle,
         manifest: problemManifest,
         files: {
-          "src/q01-add.ts": Buffer.from("a").toString("base64"),
-          "src/q02-sub.ts": Buffer.from("b").toString("base64"),
-          "tests/q01-add.test.ts": Buffer.from("t").toString("base64"),
+          "src/q01-add.js": Buffer.from("a").toString("base64"),
+          "src/q02-sub.js": Buffer.from("b").toString("base64"),
+          "tests/q01-add.test.js": Buffer.from("t").toString("base64"),
           ".stella/task.json": Buffer.from(JSON.stringify(problemManifest)).toString("base64"),
         },
       };
@@ -1054,14 +1032,14 @@ describe("課題を開いた画面", () => {
             taskPassed: false,
           };
         }
-        return { bundle: problemBundle, fixedStart: false };
+        return { bundle: problemBundle };
       });
       state.folders = [training];
       await openDistributedTask(context, taskId, requested);
       const opened = state.showTextDocument.mock.calls.map(
         (call) => (call[0] as { uri: { fsPath: string } }).uri.fsPath,
       );
-      expect(opened).toEqual([path.join(taskRoot(), "src", "q02-sub.ts")]);
+      expect(opened).toEqual([path.join(taskRoot(), "src", "q02-sub.js")]);
       await expect(readFile(path.join(taskRoot(), "README.md"))).rejects.toMatchObject({
         code: "ENOENT",
       });
@@ -1069,43 +1047,8 @@ describe("課題を開いた画面", () => {
     },
   );
 
-  it("編集するファイルを左に並べ (最初のファイルを前に)、テストと課題文はテキストで開かない", async () => {
-    const many: TaskBundle = {
-      ...bundle,
-      manifest: { ...manifest, submit: { files: ["src/**/*.js"] } },
-      files: {
-        ...Object.fromEntries(
-          ["a", "b", "c", "d"].map((name) => [
-            `src/${name}.js`,
-            Buffer.from(name).toString("base64"),
-          ]),
-        ),
-        "tests/index.test.js": bundle.files["tests/index.test.js"] ?? "",
-        "README.md": bundle.files["README.md"] ?? "",
-        ".stella/task.json": Buffer.from(
-          JSON.stringify({ ...manifest, submit: { files: ["src/**/*.js"] } }),
-        ).toString("base64"),
-      },
-    };
-    state.apiRequest.mockResolvedValue({ bundle: many, fixedStart: false });
-    state.folders = [training];
-    await openDistributedTask(context, taskId);
-    const opened = state.showTextDocument.mock.calls.map(
-      (call) => (call[0] as { uri: { fsPath: string } }).uri.fsPath,
-    );
-    // 最初の 3 件を開き、最後に最初のファイルを前に戻す。
-    expect(opened).toEqual(
-      ["a", "b", "c", "a"].map((name) => path.join(taskRoot(), "src", `${name}.js`)),
-    );
-    expect(state.executeCommand).toHaveBeenCalledWith("stella.showTaskReadme", taskRoot());
-    // 学習ガイドの現在地を更新し、サイドバーを開かずに編集を始める。
-    expect(state.executeCommand.mock.calls[0]).toEqual(["stella.revealTask", taskId]);
-    expect(state.executeCommand).not.toHaveBeenCalledWith("stella.lessons.focus");
-    expect(state.executeCommand).not.toHaveBeenCalledWith("revealInExplorer", expect.anything());
-  });
-
   it("画像は自動では開かず、開けないファイルがあっても課題文は開く", async () => {
-    const files = ["assets/logo.png", "index.js", "notes.js"];
+    const files = ["assets/logo.png", "src/index.js", "notes.js"];
     const withImage: TaskBundle = {
       ...bundle,
       manifest: { ...manifest, submit: { files } },
@@ -1118,14 +1061,17 @@ describe("課題を開いた画面", () => {
         ).toString("base64"),
       },
     };
-    state.apiRequest.mockResolvedValue({ bundle: withImage, fixedStart: false });
+    state.apiRequest.mockResolvedValue({ bundle: withImage });
     state.folders = [training];
-    state.unopenable.add(path.join(taskRoot(), "index.js"));
+    state.unopenable.add(path.join(taskRoot(), "src/index.js"));
     await openDistributedTask(context, taskId);
     const opened = state.showTextDocument.mock.calls.map(
       (call) => (call[0] as { uri: { fsPath: string } }).uri.fsPath,
     );
-    expect(opened).toEqual([path.join(taskRoot(), "notes.js")]);
+    expect(opened).toEqual([]);
+    expect(state.executeCommand.mock.calls[0]).toEqual(["stella.revealTask", taskId]);
+    expect(state.executeCommand).not.toHaveBeenCalledWith("stella.lessons.focus");
+    expect(state.executeCommand).not.toHaveBeenCalledWith("revealInExplorer", expect.anything());
     expect(state.executeCommand).toHaveBeenCalledWith("stella.showTaskReadme", taskRoot());
   });
 
@@ -1153,7 +1099,7 @@ describe("課題を開いた画面", () => {
         expect(editorCallOrder[1]).toBeGreaterThan(readmeCallOrder);
         expect(state.showTextDocument).toHaveBeenNthCalledWith(
           2,
-          { uri: { scheme: "file", fsPath: path.join(taskRoot(), "index.js") } },
+          { uri: { scheme: "file", fsPath: path.join(taskRoot(), "src/index.js") } },
           { viewColumn: 1, preview: false },
         );
       }
@@ -1166,74 +1112,10 @@ describe("課題を開いた画面", () => {
         ...bundle,
         files: { ...bundle.files, ".stella/task.json": Buffer.from("{}").toString("base64") },
       },
-      fixedStart: false,
     });
     state.folders = [training];
     await openDistributedTask(context, taskId);
     expect(state.showTextDocument).not.toHaveBeenCalled();
-    expect(state.executeCommand).toHaveBeenCalledWith("stella.showTaskReadme", taskRoot());
-  });
-});
-
-describe("固定した開始点から始める", () => {
-  const fixedBundle: TaskBundle = {
-    ...bundle,
-    files: { ...bundle.files, "index.js": Buffer.from("works so far").toString("base64") },
-  };
-  async function run() {
-    registerTaskOpening(context);
-    const handler = state.commands.get("stella.startFromFixedStart");
-    if (!handler) throw new Error("command not registered");
-    await handler();
-  }
-  beforeEach(async () => {
-    state.folders = [training];
-    await openDistributedTask(context, taskId);
-    await writeFile(path.join(taskRoot(), "index.js"), "broken learner code");
-    state.activeFile = path.join(taskRoot(), "README.md");
-    state.showTextDocument.mockClear();
-  });
-  it("確認のうえで隣のフォルダーに準備し、元の課題フォルダーは変えない", async () => {
-    state.apiRequest
-      .mockResolvedValueOnce({ bundle, fixedStart: true })
-      .mockResolvedValueOnce({ bundle: fixedBundle });
-    state.showWarningMessage.mockResolvedValueOnce("固定した開始点を使う");
-    await run();
-    expect(state.apiRequest).toHaveBeenNthCalledWith(
-      2,
-      `/api/tasks/bundle?taskId=course%2Funit%2Fq1&extension=${extensionVersion}`,
-    );
-    expect(state.apiRequest).toHaveBeenLastCalledWith(
-      `/api/tasks/fixed-start?extension=${extensionVersion}`,
-      {
-        method: "POST",
-        body: { taskId },
-      },
-    );
-    const fixed = path.join(training, "course/unit/q1-fixed-start");
-    expect(await readFile(path.join(fixed, "index.js"), "utf8")).toBe("works so far");
-    expect(JSON.parse(await readFile(path.join(fixed, ".stella/support.json"), "utf8"))).toEqual([
-      expect.objectContaining({ kind: "fixed-start" }),
-    ]);
-    expect(await readFile(path.join(taskRoot(), "index.js"), "utf8")).toBe("broken learner code");
-    readmeOpened(fixed);
-  });
-  it("取り消したら LMS に記録を求めない", async () => {
-    state.apiRequest.mockResolvedValueOnce({ bundle, fixedStart: true });
-    state.showWarningMessage.mockResolvedValueOnce(undefined);
-    await run();
-    expect(state.apiRequest).toHaveBeenCalledTimes(2);
-    expect(state.apiRequest).not.toHaveBeenCalledWith(
-      expect.stringContaining("/api/tasks/fixed-start"),
-      expect.anything(),
-    );
-  });
-  it("開始点の無い課題では案内だけを出す", async () => {
-    state.apiRequest.mockResolvedValueOnce({ bundle, fixedStart: false });
-    await run();
-    expect(state.showInformationMessage).toHaveBeenCalledWith(
-      expect.stringContaining("固定した開始点がありません"),
-    );
-    expect(state.showWarningMessage).not.toHaveBeenCalled();
+    expect(state.showErrorMessage).toHaveBeenCalled();
   });
 });

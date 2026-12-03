@@ -13,20 +13,18 @@ vi.mock("vscode", () => ({
 import {
   buildTaskGuideHtml,
   guideProblems,
-  GUIDE_COMMANDS,
   problemCellGroups,
   problemNow,
   problemRefText,
   problemTestExamples,
   opensAsText,
-  readLastRun,
   resolveEditFiles,
-  stripLeadingTitle,
   type TaskGuideInput,
 } from "./task-guide.js";
 
 const staticManifest: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "dev-env-basics/u02-first-task/q01-first-page",
   title: "最初のページを作る",
   kind: "basic",
@@ -38,6 +36,7 @@ const staticManifest: TaskManifest = {
 
 const nodeManifest: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "course/unit/q01",
   title: "会話の履歴を組み立てる",
   kind: "basic",
@@ -66,7 +65,7 @@ function guide(overrides: Partial<TaskGuideInput> = {}): TaskGuideInput {
   return {
     root: "/home/me/web-training/dev-env-basics/u02-first-task/q01-first-page",
     manifest: staticManifest,
-    edit: { files: ["index.html"], missing: [] },
+
     os: "windows",
     ...overrides,
   };
@@ -104,384 +103,7 @@ describe("resolveEditFiles", () => {
   });
 });
 
-function runResult(overrides: Partial<RunResult> = {}): RunResult {
-  return {
-    schemaVersion: 1,
-    taskId: staticManifest.id,
-    runner: "static-preview",
-    outcome: "passed",
-    startedAt: "2026-11-01T00:00:00.000Z",
-    durationMs: 10,
-    platform: "win32",
-    toolVersions: {},
-    steps: [],
-    files: [],
-    protected: [],
-    manifestSha256: "a".repeat(64),
-    ...overrides,
-  };
-}
-
-function saveRun(result: unknown): Promise<string> {
-  return makeRoot({ ".stella/last-run.json": JSON.stringify(result) });
-}
-
-describe("readLastRun", () => {
-  it("この課題の前回の結果だけを読み、中断・読めない結果・形の違う結果を無視する", async () => {
-    const root = await saveRun(runResult());
-    expect(await readLastRun(root, staticManifest.id)).toEqual({ outcome: "passed", steps: [] });
-    expect(await readLastRun(root, "other/task/id")).toBeUndefined();
-    expect(await readLastRun(await makeRoot({}), staticManifest.id)).toBeUndefined();
-    const broken = await makeRoot({ ".stella/last-run.json": "{" });
-    expect(await readLastRun(broken, staticManifest.id)).toBeUndefined();
-    const wrongShape = await saveRun({ ...runResult(), steps: [{ label: "lint" }] });
-    expect(await readLastRun(wrongShape, staticManifest.id)).toBeUndefined();
-    const cancelled = await saveRun(runResult({ outcome: "cancelled" }));
-    expect(await readLastRun(cancelled, staticManifest.id)).toBeUndefined();
-  });
-
-  it("最初にエラーになった手順の要約だけを読み、省略したテストは数えない", async () => {
-    const root = await saveRun(
-      runResult({
-        outcome: "error",
-        steps: [
-          {
-            id: "deps",
-            label: "準備 (npm ci)",
-            status: "error",
-            durationMs: 1,
-            summary: "依存の準備に失敗",
-          },
-          {
-            id: "build",
-            label: "ビルド（C#）",
-            status: "error",
-            durationMs: 1,
-            summary: "ビルドに失敗",
-          },
-          {
-            id: "test",
-            label: "テスト (Vitest)",
-            status: "skipped",
-            durationMs: 0,
-            summary: "省略",
-            tests: [{ name: "省略したテスト", status: "skipped" }],
-          },
-        ],
-      }),
-    );
-    expect(await readLastRun(root, staticManifest.id)).toEqual({
-      outcome: "error",
-      steps: [
-        { label: "準備", status: "error" },
-        { label: "ビルド", status: "error" },
-        { label: "テスト", status: "skipped" },
-      ],
-      errorSummary: "依存の準備に失敗",
-    });
-  });
-});
-
 describe("buildTaskGuideHtml", () => {
-  it("「進め方をすべて見る」の最後にウォークスルーへのリンクを出す", () => {
-    const html = buildTaskGuideHtml(guide());
-    const details = html.match(/<details class="all-steps">[\s\S]*?<\/details>/)?.[0];
-    expect(details).toMatch(
-      /<p>はじめての方は「<a href="command:stella\.openWalkthrough">課題の進め方を見る<\/a>」をどうぞ。<\/p><\/details>$/,
-    );
-    expect(GUIDE_COMMANDS).toContain("stella.openWalkthrough");
-  });
-
-  it("4 段の進行バーと畳んだ 3 行の手順を出し、唯一の主ボタンは提出する", () => {
-    const input = guide();
-    const html = buildTaskGuideHtml(input);
-    expect(html).toContain(
-      '<ol class="stepper"><li class="done">課題文を読む</li><li class="now" aria-current="step">編集して保存</li><li>提出</li><li>レビュー</li></ol>',
-    );
-    expect(html).toContain('<details class="all-steps"><summary>進め方をすべて見る</summary><ol>');
-    expect(html.split('<details class="all-steps">')[1]?.match(/<li>/g)).toHaveLength(3);
-    expect(html).toContain("エディターの右上のビーカー");
-    expect(html).toContain("レビューで合格すると、この課題は完了です。");
-    expect(commandArgs(html, "stella.openTaskFile")).toEqual([[input.root, "index.html"]]);
-    expect(commandArgs(html, "stella.runTask")).toEqual([[input.root]]);
-    expect(commandArgs(html, "stella.submitTask")).toEqual([[input.root]]);
-    expect(commandArgs(html, "stella.consultTask")).toEqual([[input.root]]);
-    expect(commandArgs(html, "stella.showTaskHelp")).toEqual([[input.root]]);
-    expect(html).toContain('href="command:stella.showRunLog"');
-    expect(html.match(/class="button"/g)).toHaveLength(1);
-    expect(html).not.toMatch(/<script/i);
-  });
-
-  it.each([
-    [
-      undefined,
-      "none",
-      "編集して保存",
-      "ファイルを書き換えて保存する",
-      "で保存したら提出します。",
-      [],
-    ],
-    [
-      "failed",
-      "failed",
-      "編集して保存",
-      "✗ 直すところがあります",
-      "直して保存し、もう一度提出します。",
-      ["管理者に相談"],
-    ],
-    [
-      "error",
-      "error",
-      "提出",
-      "! 環境の問題で確認できませんでした",
-      "&lt;準備に失敗&gt;",
-      ["実行ログ", "管理者に相談"],
-    ],
-    [
-      "passed",
-      "passed",
-      "提出",
-      "✓ 確認はすべて通りました",
-      "「提出する」を押して、振り返りを書いて送ります。",
-      [],
-    ],
-  ] as const)(
-    "前回が %s のときに対応する段・枠・操作を出す",
-    (outcome, tone, current, title, body, links) => {
-      const input = guide(
-        outcome ? { lastRun: { outcome, steps: [], errorSummary: "<準備に失敗>" } } : {},
-      );
-      const html = buildTaskGuideHtml(input);
-      expect(html).toContain(`<li class="now" aria-current="step">${current}</li>`);
-      expect(html).toContain(`<div class="now-card ${tone}"><p class="now-title">${title}</p>`);
-      expect(html).toContain(body);
-      expect(html).not.toContain("<準備に失敗>");
-      expect(html.includes('class="first"')).toBe(outcome === undefined);
-      const actions = /<p class="actions">(.*?)<\/p>/.exec(html)?.[1] ?? "";
-      expect([...actions.matchAll(/>([^<]+)<\/a>/g)].map((match) => match[1])).toEqual([
-        "提出する",
-        ...links,
-      ]);
-      expect(html.match(/class="button"/g)).toHaveLength(1);
-    },
-  );
-
-  it.each([
-    ["passed", "✓ 合格しました"],
-    ["ai-passed", "✓ 合格しました (AI で合格)"],
-  ] as const)("%s は 4 段とも済みにしてレビューを見るリンクを出す", (taskStatus, title) => {
-    const input = guide({ taskStatus, lastRun: { outcome: "failed", steps: [] } });
-    const html = buildTaskGuideHtml(input);
-    expect(html.match(/<li class="done">/g)).toHaveLength(4);
-    expect(html).not.toContain('aria-current="step"');
-    expect(html).toContain(`<div class="now-card passed"><p class="now-title">${title}</p>`);
-    expect(html).toContain("この課題は完了です。");
-    expect(html).toContain("レビューの結果を見る");
-    expect(commandArgs(html, "stella.showTaskHelp")).toEqual([[input.root], [input.root]]);
-    expect(commandArgs(html, "stella.submitTask")).toEqual([]);
-  });
-
-  it.each([
-    ["submitted", "AI が確認中", "結果は、ふつう数分で届きます。ここと Web の通知に出ます。"],
-    [
-      "instructor-pending",
-      "管理者の確認待ち",
-      "管理者が確認しています。結果は、ここと Web の通知に出ます。",
-    ],
-  ] as const)("%s はレビューの段と結果・更新のリンクを出す", (taskStatus, label, body) => {
-    const input = guide({ taskStatus, lastRun: { outcome: "passed", steps: [] } });
-    const html = buildTaskGuideHtml(input);
-    expect(html).toContain(
-      '<li class="done">提出</li><li class="now" aria-current="step">レビュー</li>',
-    );
-    expect(html).toContain(`<div class="now-card review"><p class="now-title">… ${label}</p>`);
-    expect(html).toContain(body);
-    expect(html).toContain("レビューの結果を見る");
-    expect(html).toContain("表示を更新する");
-    expect(commandArgs(html, "stella.showTaskHelp")).toEqual([[input.root], [input.root]]);
-    expect(commandArgs(html, "stella.showTaskReadme")).toEqual([[input.root]]);
-    expect(commandArgs(html, "stella.submitTask")).toEqual([]);
-  });
-
-  it.each([undefined, "passed"] as const)("再提出で前回が %s のときは修正を案内する", (outcome) => {
-    const input = guide({
-      taskStatus: "resubmit",
-      ...(outcome ? { lastRun: { outcome, steps: [] } } : {}),
-    });
-    const html = buildTaskGuideHtml(input);
-    expect(html).toContain('<li class="now" aria-current="step">編集して保存</li>');
-    expect(html).toContain(
-      '<div class="now-card failed"><p class="now-title">✗ 再提出になりました</p>',
-    );
-    expect(html).toContain("レビューの結果を見て直し、保存してもう一度提出します。");
-    const actions = /<p class="actions">(.*?)<\/p>/.exec(html)?.[1] ?? "";
-    expect(commandArgs(actions, "stella.submitTask")).toEqual([[input.root]]);
-    expect(commandArgs(actions, "stella.showTaskHelp")).toEqual([[input.root]]);
-    expect(commandArgs(actions, "stella.consultTask")).toEqual([[input.root]]);
-  });
-
-  it.each([
-    ["resubmit", "failed"],
-    ["resubmit", "error"],
-    ["not-started", "failed"],
-    ["local-passed", "passed"],
-  ] as const)(
-    "%s で前回が %s のときは手元の結果だけの場合と同じ表示になる",
-    (taskStatus, outcome) => {
-      const lastRun = { outcome, steps: [] };
-      expect(buildTaskGuideHtml(guide({ taskStatus, lastRun }))).toBe(
-        buildTaskGuideHtml(guide({ lastRun })),
-      );
-    },
-  );
-
-  it("失敗した実行のファイルからテストの件数・手順の印・残りを出す", async () => {
-    const root = await saveRun(
-      runResult({
-        outcome: "failed",
-        steps: [
-          { id: "deps", label: "準備", status: "passed", durationMs: 1, summary: "通過" },
-          {
-            id: "format",
-            label: "整形 (Prettier)",
-            status: "failed",
-            durationMs: 1,
-            summary: "失敗",
-          },
-          {
-            id: "test",
-            label: "テスト (Vitest)",
-            status: "failed",
-            durationMs: 1,
-            summary: "失敗",
-            tests: [
-              { name: "通過したテスト", status: "passed" },
-              { name: "<script>失敗したテスト</script>", status: "failed" },
-              { name: "省略したテスト", status: "skipped" },
-            ],
-          },
-          {
-            id: "e2e",
-            label: "操作テスト (Playwright)",
-            status: "failed",
-            durationMs: 1,
-            summary: "失敗",
-            tests: [
-              { name: "失敗した操作テスト 1", status: "failed" },
-              { name: "失敗した操作テスト 2", status: "failed" },
-            ],
-          },
-          { id: "build", label: "<ビルド>", status: "skipped", durationMs: 0, summary: "省略" },
-        ],
-      }),
-    );
-    const lastRun = await readLastRun(root, staticManifest.id);
-    const html = buildTaskGuideHtml(guide(lastRun ? { lastRun } : {}));
-    expect(html).toContain(
-      'role="img" aria-label="テスト 4 件中 1 件が通りました"><i class="p"></i><i></i><i></i><i></i></span><span class="count">1 / 4</span>',
-    );
-    expect(html).toContain('<li class="chip passed"><b aria-label="通過">✓</b>準備</li>');
-    expect(html).toContain('<li class="chip failed"><b aria-label="要修正">✗</b>整形</li>');
-    expect(html).toContain(
-      '<li class="chip skipped"><b aria-label="省略">–</b>&lt;ビルド&gt;</li>',
-    );
-    expect(html).toContain('<p class="rest">残り: 整形 ・ テスト 1 件 ・ 操作テスト 2 件</p>');
-    expect(html).not.toMatch(/<script|失敗したテスト|<ビルド>|Prettier|Vitest/);
-  });
-
-  it("テストが 40 件までは個別に描き、41 件以上は割合のバーにする", () => {
-    const render = (total: number) =>
-      buildTaskGuideHtml(
-        guide({
-          lastRun: { outcome: "passed", steps: [], tests: { passed: total, total } },
-        }),
-      );
-    const segments = render(40);
-    expect(segments.match(/<i class="p"><\/i>/g)).toHaveLength(40);
-    expect(segments).not.toContain('class="rest"');
-    expect(render(41)).toContain(
-      'class="tbar wide" role="img" aria-label="テスト 41 件中 41 件が通りました"><i class="p" style="width:100.0%"></i>',
-    );
-  });
-
-  it("環境エラーには手順の印を出し、テストの件数と残りは出さない", () => {
-    const html = buildTaskGuideHtml(
-      guide({
-        lastRun: {
-          outcome: "error",
-          steps: [{ label: "準備", status: "error" }],
-          tests: { passed: 0, total: 1 },
-        },
-      }),
-    );
-    expect(html).toContain('<li class="chip error"><b aria-label="環境の問題">!</b>準備</li>');
-    expect(html).not.toMatch(/class="(?:tests-line|rest)"/);
-  });
-
-  it("HTML の課題はブラウザーでの確認を、テストの課題は開いたときの準備と信頼を案内する", () => {
-    const html = buildTaskGuideHtml(guide());
-    expect(html).toContain("ブラウザーで開いて表示を確かめます");
-    expect(html).not.toContain("必要なパッケージの準備");
-
-    const node = buildTaskGuideHtml(
-      guide({
-        manifest: nodeManifest,
-        edit: { files: ["src/conversation.js"], missing: ["notes/*.md"] },
-      }),
-    );
-    expect(node).toContain(
-      "提出の前に、テストと lint・整形の確認が自動で走ります。通らなければ何も送りません。",
-    );
-    expect(node).toContain("課題を開くと必要なパッケージの準備が始まります。");
-    expect(node).toContain("終わる前に確認すると、準備が終わるまで待ちます。");
-    expect(node).toContain("信頼");
-    expect(node).toContain("まだ無いファイル: <code>notes/*.md</code>");
-    expect(node).not.toContain("ブラウザーで開いて");
-  });
-
-  it("CI と公開の課題は push と URL の入力を案内する", () => {
-    const html = buildTaskGuideHtml(
-      guide({ manifest: { ...staticManifest, runner: "ci-deploy", ci: { workflow: "x.yml" } } }),
-    );
-    expect(html).toContain("GitHub に push");
-    expect(html).toContain("GitHub Actions の実行の URL と公開先の URL を尋ねます。");
-  });
-
-  it("Git の課題はコミットを、C# の課題は開いたときの準備とフォルダーの信頼を案内する", () => {
-    const git = buildTaskGuideHtml(
-      guide({ manifest: { ...staticManifest, runner: "git-record" } }),
-    );
-    expect(git).toContain("学習フォルダーでコミットします。");
-    expect(git).toContain("学習フォルダーの Git の記録と設定の確認が自動で走ります。");
-
-    const dotnet = buildTaskGuideHtml(
-      guide({ manifest: { ...staticManifest, runner: "dotnet-test" } }),
-    );
-    expect(dotnet).toContain("C# のコードのビルドとテストが自動で走ります。");
-    expect(dotnet).toContain("課題を開くと必要なパッケージの準備が始まります。");
-    expect(dotnet).toContain("VS Code にフォルダーを信頼するか尋ねられたら");
-  });
-
-  it("保存のキーは OS に合わせる", () => {
-    expect(buildTaskGuideHtml(guide({ os: "windows" }))).toContain("<kbd>Ctrl+S</kbd>");
-    expect(buildTaskGuideHtml(guide({ os: "macos" }))).toContain("<kbd>⌘S</kbd>");
-  });
-
-  it("ファイル名はエスケープし、多いときは数だけ出す", () => {
-    const files = Array.from({ length: 12 }, (_, i) => `src/<f${i}>.js`);
-    const html = buildTaskGuideHtml(guide({ edit: { files, missing: [] } }));
-    expect(html).toContain("<code>src/&lt;f0&gt;.js</code>");
-    expect(html).not.toContain("<f0>");
-    expect(html).toContain("ほか 2 件");
-    expect(commandArgs(html, "stella.openTaskFile")).toHaveLength(10);
-  });
-
-  it("問題の無い課題では問題の一覧も件数も出さない", () => {
-    const html = buildTaskGuideHtml(guide());
-    expect(html).not.toMatch(/class="(?:problems|pbar|tests-line)"/);
-    expect(html).toContain("振り返りを書いて送ります");
-  });
-
   it("問題つきの課題は一覧と件数を出し、確認して提出して次へ進む", () => {
     const input = guide({
       manifest: {
@@ -524,7 +146,7 @@ describe("buildTaskGuideHtml", () => {
     const manifest: TaskManifest = {
       ...staticManifest,
       runner: "ts-test",
-      problems: [{ id: "q01-add", title: "<足す>", hint: "**ヒント**\n\n<script>危険</script>" }],
+      problems: [{ id: "q01-add", title: "<足す>" }],
     };
     const item = { id: "q01-add", title: "<足す>", source: "src/<q01-add>.ts" };
     const input = guide({ manifest, problems: [{ ...item, status: "not-submitted" }] });
@@ -535,9 +157,6 @@ describe("buildTaskGuideHtml", () => {
       "<code>src/&lt;q01-add&gt;.ts</code></a> に書いて保存したら、確認して提出します。",
     );
     expect(html).not.toMatch(/<足す>|<q01-add>/);
-    expect(html).toContain('<details class="problem-hint"><summary>この問題のヒント</summary>');
-    expect(html).toContain("<strong>ヒント</strong>");
-    expect(html).toContain("&lt;script&gt;危険&lt;/script&gt;");
     expect(html).not.toContain("<script>");
     expect(commandArgs(html, "stella.openTaskFile")).toEqual([[input.root, item.source]]);
 
@@ -549,37 +168,6 @@ describe("buildTaskGuideHtml", () => {
     expect(completed).not.toMatch(/class="(?:button|current)"|command:stella.submitTask/);
     expect(completed).not.toContain("この問題のヒント");
   });
-
-  it("いまの問題にヒントが無ければほかの問題のヒントは表示しない", () => {
-    const manifest: TaskManifest = {
-      ...staticManifest,
-      runner: "ts-test",
-      problems: [
-        { id: "q01-add", title: "足す", hint: "足し算のヒント" },
-        { id: "q02-sub", title: "引く" },
-      ],
-    };
-    const html = buildTaskGuideHtml(
-      guide({
-        manifest,
-        problems: [
-          { id: "q01-add", title: "足す", source: "src/q01-add.ts", status: "submitted" },
-          { id: "q02-sub", title: "引く", source: "src/q02-sub.ts", status: "not-submitted" },
-        ],
-      }),
-    );
-    expect(html).toContain("問2 引く");
-    expect(html).not.toContain("この問題のヒント");
-    expect(html).not.toContain("足し算のヒント");
-  });
-
-  it("ヒントの無い種別では「レビューの結果」とだけ出す", () => {
-    const html = buildTaskGuideHtml(
-      guide({ manifest: { ...staticManifest, kind: "assessment-b" } }),
-    );
-    expect(html).toContain(">レビューの結果</a>");
-    expect(html).not.toContain("ヒント・解答");
-  });
 });
 
 describe("opensAsText", () => {
@@ -589,20 +177,6 @@ describe("opensAsText", () => {
     );
     expect(["logo.PNG", "photo.jpeg", "font.woff2", "a.zip", "app.wasm"].some(opensAsText)).toBe(
       false,
-    );
-  });
-});
-
-describe("stripLeadingTitle", () => {
-  it("課題名と同じ先頭の見出しだけを外す", () => {
-    expect(stripLeadingTitle("\n# 最初のページを作る\n\n本文", "最初のページを作る")).toBe(
-      "\n本文",
-    );
-    expect(stripLeadingTitle("# 別の見出し\n本文", "最初のページを作る")).toBe(
-      "# 別の見出し\n本文",
-    );
-    expect(stripLeadingTitle("本文\n# 最初のページを作る", "最初のページを作る")).toBe(
-      "本文\n# 最初のページを作る",
     );
   });
 });
@@ -646,7 +220,7 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
     problemSteps: true,
     problems: [
       { id: "q01", title: "最初の問題" },
-      { id: "q02", title: "次の問題", hint: "次の問題のヒント" },
+      { id: "q02", title: "次の問題" },
       { id: "q03", title: "その次の問題" },
       { id: "extra", title: "最後の応用問題" },
       { id: "more", title: "前の問題が必要" },
@@ -1083,4 +657,34 @@ it("全問提出後は課題の合格状態と、ステージが分かるとき�
   expect(buildTaskGuideHtml({ ...input, stageId: undefined })).not.toContain(
     "Web で次の課題を選ぶ",
   );
+});
+
+it("編集ファイルのない問題に問題文の OS タブと確認することを出す", () => {
+  const html = buildTaskGuideHtml(
+    guide({
+      manifest: {
+        ...staticManifest,
+        runner: "env-diagnose",
+        problems: [
+          {
+            id: "q01",
+            title: "Git のバージョンを確認する",
+            check: true,
+            statement: ":::os windows\nPowerShell を開く\n:::\n:::os macos\nターミナルを開く\n:::",
+          },
+        ],
+        submit: { files: [] },
+      },
+      problems: [{ id: "q01", title: "Git のバージョンを確認する", status: "not-submitted" }],
+      problemTestSource: { problemId: "q01", source: '{"git":{"min":"2.40.0"}}' },
+      os: "macos",
+    }),
+  );
+  expect(html).toContain('value="macos" checked');
+  expect(html).toContain("PowerShell を開く");
+  expect(html).toContain("ターミナルを開く");
+  expect(html).toContain("確認すること");
+  expect(html).toContain("<td>Git</td><td>2.40.0 以上</td>");
+  expect(html).toContain("確認して提出");
+  expect(html).not.toContain("stella.openTaskFile");
 });

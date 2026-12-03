@@ -43,18 +43,21 @@ function withContent(
     );
     write(
       "stages/another-stage/modules/m1/tasks/sample/task.json",
-      JSON.stringify({ id: "another-stage/m1/sample" }),
+      JSON.stringify({ id: "another-stage/m1/sample", problems: [{ id: "q01" }] }),
     );
-    write("stages/another-stage/modules/m1/tasks/task.json", '{"id":"outside-task-dir"}');
-    // 一時ディレクトリには、このテストで書いたトピックと課題だけがある。
+    write(
+      "stages/another-stage/modules/m1/tasks/task.json",
+      '{"id":"outside-task-dir","problems":[{"id":"q01"}]}',
+    );
+    // 一時ディレクトリには、このテストで書いたトピックとコード問題だけがある。
     for (const domain of blueprint.domains) {
       for (const item of domain.items) {
         item.topics = [];
-        item.tasks = [];
+        item.problems = [];
       }
     }
     blueprint.domains[0].items[0].topics = ["2-4-5"];
-    blueprint.domains[0].items[0].tasks = ["another-stage/m1/sample"];
+    blueprint.domains[0].items[0].problems = ["another-stage/m1/sample#q01"];
     patch?.(blueprint);
     write(EXAM_BLUEPRINT_PATH, JSON.stringify(blueprint));
     check(root);
@@ -69,6 +72,9 @@ describe("試験の出題範囲の正本", () => {
     expect(blueprint.domains).toHaveLength(8);
     expect(blueprint.domains.flatMap((domain) => domain.items)).toHaveLength(24);
     expect(blueprint.targets.mockTotal).toBe(70);
+    expect(
+      blueprint.domains.every((domain) => domain.items.every((item) => item.problems.length > 0)),
+    ).toBe(true);
   });
 
   const invalid: [string, (value: ExamBlueprint) => void, string][] = [
@@ -150,8 +156,8 @@ describe("試験の出題範囲の正本", () => {
     ],
     [
       "項目の配列の型",
-      (value) => Object.assign(value.domains[0].items[0], { tasks: null }),
-      "tasks",
+      (value) => Object.assign(value.domains[0].items[0], { problems: null }),
+      "problems",
     ],
   ];
   it.each(invalid)("%s が不正なら拒否する", (_, patch, message) => {
@@ -160,11 +166,11 @@ describe("試験の出題範囲の正本", () => {
     expect(() => parseExamBlueprint(value)).toThrow(message);
   });
 
-  it("基礎ステージのトピック ID と別ステージの課題 ID を参照できる", () => {
+  it("基礎ステージのトピック ID と別ステージの問題 を参照できる", () => {
     withContent(undefined, (root) => {
       expect(readExamBlueprint(root).domains[0].items[0]).toMatchObject({
         topics: ["2-4-5"],
-        tasks: ["another-stage/m1/sample"],
+        problems: ["another-stage/m1/sample#q01"],
       });
     });
   });
@@ -198,13 +204,26 @@ describe("試験の出題範囲の正本", () => {
       },
     );
   });
-  it("課題フォルダー外にしか無い課題 ID を拒否する", () => {
+  it("課題に存在しない問題 ID を拒否する", () => {
     withContent(
       (value) => {
-        value.domains[0].items[0].tasks.push("outside-task-dir");
+        value.domains[0].items[0].problems.push("another-stage/m1/sample#missing");
       },
       (root) => {
-        expect(() => readExamBlueprint(root)).toThrow("D1.1.tasks の outside-task-dir");
+        expect(() => readExamBlueprint(root)).toThrow(
+          "D1.1.problems の問題 another-stage/m1/sample#missing",
+        );
+      },
+    );
+  });
+
+  it("課題フォルダー外にしか無い問題を拒否する", () => {
+    withContent(
+      (value) => {
+        value.domains[0].items[0].problems.push("outside-task-dir#q01");
+      },
+      (root) => {
+        expect(() => readExamBlueprint(root)).toThrow("D1.1.problems の問題 outside-task-dir#q01");
       },
     );
   });

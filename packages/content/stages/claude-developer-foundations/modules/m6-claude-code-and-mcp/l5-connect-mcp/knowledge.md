@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-mcp-connector-20261031, SRC-claude-code-sdk-mcp-20261031, SRC-mcp-server-concepts-20261118, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-developer-guide-v11-20261118]
+sourceRefs: [SRC-claude-docs-mcp-connector-20261031, SRC-claude-code-sdk-mcp-20261031, SRC-mcp-server-concepts-20261118, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-developer-guide-v11-20261118, SRC-claude-agent-skills-20261118]
 ---
 ## 知識問題
 

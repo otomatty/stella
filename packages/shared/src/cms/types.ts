@@ -495,6 +495,7 @@ export interface AnnouncementRow {
 export type NotificationType =
   | "announcement"
   | "review_completed"
+  | "problem_style_review"
   | "assignment_due"
   // つまずきの検知 (#38)。staff 宛てで、payload に受講者・種類・課題を持つ。
   | "learner_stumble"

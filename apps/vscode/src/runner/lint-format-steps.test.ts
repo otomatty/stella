@@ -10,6 +10,7 @@ import { bunFormatStep, oxlintStep, requiredPackages, type StepContext } from ".
 
 const legacy: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "typescript-basics/u01/q01",
   title: "型を付ける",
   kind: "basic",
@@ -54,7 +55,6 @@ async function context(outcome: Partial<ProcessOutcome> = {}) {
     env: {},
     node: process.execPath,
     npm: null,
-    dotnet: null,
     submitFiles: ["src/a.ts", "src/b.ts", "README.md"],
     outputs: {},
     toolVersions: {},

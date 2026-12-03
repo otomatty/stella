@@ -1,0 +1,82 @@
+{
+  "id": "claude-developer-foundations/m9-security/security",
+  "title": "セキュリティと信頼境界",
+  "kind": "independent",
+  "pattern": "untrusted-as-data",
+  "skills": {
+    "uses": [
+      "claude-tool-use",
+      "claude-mcp",
+      "claude-agent-sdk"
+    ],
+    "assesses": [
+      "claude-safety"
+    ]
+  },
+  "runner": "node-test",
+  "environment": "node-test-02",
+  "problems": [
+    {
+      "id": "q01-01-wrap-untrusted",
+      "title": "外の文章をデータとして渡す",
+      "after": "9-1-1",
+      "refs": [
+        "4-1-2"
+      ],
+      "style": [
+        {
+          "kind": "use",
+          "target": "JSON.stringify",
+          "description": "item は JSON.stringify で文字列にします"
+        }
+      ]
+    },
+    {
+      "id": "q02-01-permissions-for",
+      "title": "要るツールだけを許可する",
+      "after": "9-1-3"
+    },
+    {
+      "id": "q03-01-protect-api-key",
+      "title": "注文サポートの API キー漏れを直す",
+      "after": "9-2-5",
+      "refs": [
+        "9-2-1",
+        "9-2-3"
+      ]
+    }
+  ],
+  "submit": {
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
+    "debuggingRecord": false
+  },
+  "sources": [
+    "SRC-claude-docs-jailbreaks-20261031",
+    "SRC-claude-docs-handle-tool-calls-20261031",
+    "SRC-claude-code-sdk-permissions-20261031",
+    "SRC-claude-code-sdk-permission-rules-20261031",
+    "SRC-claude-code-permission-rules-20261031",
+    "SRC-claude-code-sdk-mcp-20261031",
+    "SRC-claude-docs-authentication-keys-20261126",
+    "SRC-claude-docs-workspaces-20261126",
+    "SRC-claude-docs-usage-cost-analytics-20261126"
+  ],
+  "estimatedMinutes": 130,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    ".oxlintrc.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    "tests/**"
+  ],
+  "toolchain": 2,
+  "checks": {
+    "lint": true,
+    "format": true
+  }
+}

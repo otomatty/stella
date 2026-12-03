@@ -93,7 +93,14 @@
     },
     {
       "id": "q02-19-user-labels",
-      "title": "型 UserLabels を、User のすべてのプロパティ名をキー、文字列を値にした型として作る"
+      "title": "型 UserLabels を、User のすべてのプロパティ名をキー、文字列を値にした型として作る",
+      "style": [
+        {
+          "kind": "use",
+          "target": "Record",
+          "description": "キーと値の対応を Record で表します"
+        }
+      ]
     },
     {
       "id": "q02-20-total-stock",
@@ -111,11 +118,7 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": {
-    "hintLevels": 0,
-    "solutionUnlock": "never",
-    "aiChat": false
-  },
+  "support": { "aiChat": false },
   "sources": [
     "SRC-typescriptbook-type-reuse-keyof-type-operator"
   ],

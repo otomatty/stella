@@ -1,4 +1,4 @@
-import { storyboardAssets } from "../scripts/lib/storyboard-assets.js";
+import { storyboardAssetFiles, storyboardAssets } from "../scripts/lib/storyboard-assets.js";
 import { globSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -93,14 +93,15 @@ describe("絵コンテ", () => {
     );
   });
   it("全ステージのvideo.jsonにエラーがない", () => {
+    const root = resolve(stages, "..");
+    const files = storyboardAssetFiles(root);
     for (const file of globSync("**/video.json", { cwd: stages })) {
       const json = JSON.parse(readFileSync(resolve(stages, file), "utf8"));
-      const { context } = storyboardAssets(
-        resolve(stages, ".."),
-        dirname(resolve(stages, file)),
-        json,
-        { allowMissingClips: true },
-      );
+      const { context } = storyboardAssets(root, dirname(resolve(stages, file)), json, {
+        allowMissingClips: true,
+        files,
+        hashes: false,
+      });
       expect(
         parseStoryboard(json, context).issues.filter(
           (i) =>

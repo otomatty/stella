@@ -1,4 +1,8 @@
 // 問1 "on" なら "off"、"off" なら "on" を返す
-//     例: toggle("on") → "off"
-// 引数や戻り値が決まった値だけを取る場合は、リテラル型を | でつないで型注釈を書いてください。
+// 引数: state（"on" か "off" のどちらか）
+// 出力: "on" なら "off"、"off" なら "on"
+// 例:
+//   toggle("on") → "off"
+//   toggle("off") → "on"
+// 条件: 引数も戻り値も、リテラル型を | でつないだ型注釈（"on" | "off"）にする。string とは書かない。
 export function toggle() {}

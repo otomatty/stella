@@ -3,7 +3,7 @@
   "environment": "db-02",
   "submit": {
     "files": [
-      "src/todos.js"
+      "src/q01-todos/**"
     ]
   },
   "protected": [
@@ -20,5 +20,13 @@
   "checks": {
     "lint": true,
     "format": true
-  }
+  },
+  "problems": [
+    {
+      "id": "q01-todos",
+      "title": "終わっていない ToDo だけを取り出す",
+      "folder": true,
+      "statement": "登録済みの ToDo から、完了していない項目だけを ID 順に取得してください。"
+    }
+  ]
 }

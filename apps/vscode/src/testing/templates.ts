@@ -3,17 +3,19 @@
  * 拡張の見本 (`apps/vscode/samples/`) を読む。
  */
 
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, symlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { TaskProblem } from "@stella/shared/tasks/problems";
 import type { RunnerId } from "@stella/shared/tasks/runners";
 import { listFiles } from "../runner/files.js";
+import type { RunTaskOptions } from "../runner/run-task.js";
 
 export const CONTENT_DIR = fileURLToPath(new URL("../../../../packages/content/", import.meta.url));
 export const TEMPLATES_DIR = path.join(CONTENT_DIR, "templates", "runners");
 export const SAMPLES_DIR = fileURLToPath(new URL("../../samples/", import.meta.url));
 
-/** テンプレートを用意した runner。static-preview・env-diagnose は Node.js の道具を使わない。 */
+/** Node.js の道具を使うテンプレート。 */
 export const TEMPLATE_RUNNERS = [
   "node-test",
   "ts-test",
@@ -33,17 +35,13 @@ export const TEMPLATE_RUNNERS = [
  */
 export const CI_TEMPLATE_RUNNER = "ci-deploy" as const satisfies RunnerId;
 
-/**
- * C# のテンプレート。Node.js の道具 (npm の lockfile・ESLint・Prettier) を使わないので
- * `TEMPLATE_RUNNERS` には入れず、フォルダーの一覧だけに入れる。検査は別に書く。
- */
-export const DOTNET_TEMPLATE_RUNNER = "dotnet-test" as const satisfies RunnerId;
-
 /** `packages/content/templates/runners/` のフォルダー。 */
 export const TEMPLATE_DIRS = [
   ...TEMPLATE_RUNNERS,
   CI_TEMPLATE_RUNNER,
-  DOTNET_TEMPLATE_RUNNER,
+  "static-preview",
+  "env-diagnose",
+  "git-record",
 ] as const;
 
 /** テンプレートの task-fields.json。課題の task.json に写す runner まわりの項目。 */
@@ -53,8 +51,7 @@ export interface TaskFields {
   submit: { files: string[] };
   protected: string[];
   checks: { lint: boolean; format: boolean };
-  /** CI と公開の課題が指定するワークフロー。 */
-  ci?: { workflow: string };
+  problems: TaskProblem[];
 }
 
 export interface EnvironmentFile {
@@ -75,7 +72,9 @@ export async function readJson<T>(file: string): Promise<T> {
 /** テンプレートを課題フォルダーの形 (starter/ を直下、tests/ を tests/) に並べたファイル一覧。 */
 export async function templateFiles(runner: string): Promise<string[]> {
   const dir = path.join(TEMPLATES_DIR, runner);
-  const starter = await listFiles(path.join(dir, "starter"));
+  const starter = (await readdir(dir)).includes("starter")
+    ? await listFiles(path.join(dir, "starter"))
+    : [];
   const tests = (await listFiles(path.join(dir, "tests"))).map((file) => `tests/${file}`);
   return [...starter, ...tests].sort();
 }
@@ -86,6 +85,10 @@ export function templateFile(runner: string, rel: string): string {
   return first === "tests"
     ? path.join(TEMPLATES_DIR, runner, "tests", ...rest)
     : path.join(TEMPLATES_DIR, runner, "starter", ...rel.split("/"));
+}
+
+export function templateSolution(runner: string): string {
+  return path.join(TEMPLATES_DIR, runner, "solution");
 }
 
 export function readTaskFields(runner: string): Promise<TaskFields> {
@@ -115,4 +118,21 @@ export async function templateManifest(
     environment: { ...env.requirements, id: `${env.id}@${env.version}` },
     ...overrides,
   };
+}
+
+/** テストではネットワークを使わず、リポジトリの tsc と Vitest を使う。 */
+export async function linkTypeScriptTools(root: string): Promise<RunTaskOptions["toolchain"]> {
+  const modules = path.join(root, "node_modules");
+  await mkdir(modules);
+  for (const [name, relative] of [
+    ["vitest", "../../../../node_modules/vitest"],
+    ["typescript", "../../node_modules/typescript"],
+  ]) {
+    await symlink(
+      fileURLToPath(new URL(relative, import.meta.url)),
+      path.join(modules, name),
+      "junction",
+    );
+  }
+  return { node: process.execPath, npm: { file: process.execPath, prefixArgs: ["-e", "", "--"] } };
 }

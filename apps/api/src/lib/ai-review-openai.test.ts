@@ -6,8 +6,6 @@ import { aiReviewConfigured, type AiReviewProviderEnv } from "./ai-review-provid
 const prompt: BuiltReviewPrompt = {
   system: [{ type: "text", text: "レビューの指示", cacheBoundary: true }],
   messages: [{ role: "user", content: [{ type: "text", text: "提出" }] }],
-  lines: new Map(),
-  variableChars: 2,
 };
 const env: AiReviewProviderEnv = {
   AI_REVIEW_PROVIDER: "openai",
@@ -17,12 +15,17 @@ const env: AiReviewProviderEnv = {
   AI_GATEWAY_ID: "gateway",
   CLOUDFLARE_ACCOUNT_ID: "account",
 };
-const output = {
-  rubric: [],
-  confidence: "high",
-  findings: [],
-  learnerReply: { message: "確認しました", goodPoints: [], nextSteps: [] },
+const output = { message: "確認しました" };
+const schema = {
+  type: "object",
+  additionalProperties: false,
+  properties: { message: { type: "string" } },
+  required: ["message"],
 };
+function parse(text: string): typeof output | null {
+  const value = JSON.parse(text);
+  return typeof value?.message === "string" ? { message: value.message } : null;
+}
 function response(overrides: Record<string, unknown> = {}) {
   return {
     id: "resp_test",
@@ -56,7 +59,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("OpenAI による一次レビュー (公式 SDK の HTTP 通信を検査)", () => {
   it("直接 Responses API を呼び、厳密なスキーマ・出力上限・保存の無効化を指定する", async () => {
     const fetch = mockResponse(response());
-    const result = await callAiReview(env, prompt, 1000);
+    const result = await callAiReview(env, prompt, schema, parse, 1000);
     expect(result).toMatchObject({
       ok: true,
       provider: "openai",
@@ -102,7 +105,7 @@ describe("OpenAI による一次レビュー (公式 SDK の HTTP 通信を検�
     },
   ])("正常終了していない応答やスキーマ違反を確定に使わない (%j)", async (overrides) => {
     mockResponse(response(overrides));
-    expect(await callAiReview(env, prompt, 1000)).toMatchObject({
+    expect(await callAiReview(env, prompt, schema, parse, 1000)).toMatchObject({
       ok: false,
       failure: "invalid-format",
       retryable: false,
@@ -121,7 +124,7 @@ describe("OpenAI による一次レビュー (公式 SDK の HTTP 通信を検�
         ],
       }),
     );
-    expect(await callAiReview(env, prompt, 1000)).toMatchObject({
+    expect(await callAiReview(env, prompt, schema, parse, 1000)).toMatchObject({
       ok: false,
       failure: "refusal",
       retryable: false,
@@ -140,7 +143,7 @@ describe("OpenAI による一次レビュー (公式 SDK の HTTP 通信を検�
       { error: { code, message: "秘密の入力を含む可能性がある本文", type: code } },
       status,
     );
-    const result = await callAiReview(env, prompt, 1000);
+    const result = await callAiReview(env, prompt, schema, parse, 1000);
     expect(result).toMatchObject({ ok: false, failure: "error", retryable, provider: "openai" });
     expect(JSON.stringify(result)).not.toContain("秘密の入力");
     expect(fetch).toHaveBeenCalledTimes(1);
@@ -160,7 +163,7 @@ describe("OpenAI による一次レビュー (公式 SDK の HTTP 通信を検�
           }),
       ),
     );
-    expect(await callAiReview(env, prompt, 20)).toMatchObject({
+    expect(await callAiReview(env, prompt, schema, parse, 20)).toMatchObject({
       ok: false,
       failure: "timeout",
       retryable: true,
@@ -172,7 +175,9 @@ describe("OpenAI による一次レビュー (公式 SDK の HTTP 通信を検�
     async (overrides) => {
       const fetch = mockResponse(response());
       expect(aiReviewConfigured({ ...env, ...overrides })).toBe(false);
-      expect(await callAiReview({ ...env, ...overrides }, prompt, 1000)).toMatchObject({
+      expect(
+        await callAiReview({ ...env, ...overrides }, prompt, schema, parse, 1000),
+      ).toMatchObject({
         ok: false,
         failure: "unavailable",
         retryable: false,

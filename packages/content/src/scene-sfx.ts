@@ -130,7 +130,22 @@ function newTag(beat: BeatState | undefined): boolean {
 
 /** mono 16bit。各音のピークをそろえ、立ち上がりと末尾を滑らかにする。 */
 export function synthesizeSceneSfx(kind: SceneSfxKind, sampleRate: number): Int16Array {
+  return cachedSceneSfx(kind, sampleRate).slice();
+}
+
+const sceneSfxCache = new Map<SceneSfxKind, Map<number, Int16Array>>();
+
+/** 種類とサンプルレートごとに一度だけ合成する。返す配列は書き換えない。 */
+function cachedSceneSfx(kind: SceneSfxKind, sampleRate: number): Readonly<Int16Array> {
   if (!Number.isInteger(sampleRate) || sampleRate <= 0) throw new Error("不正なサンプルレート");
+  let byRate = sceneSfxCache.get(kind);
+  if (!byRate) {
+    byRate = new Map();
+    sceneSfxCache.set(kind, byRate);
+  }
+  const cached = byRate.get(sampleRate);
+  if (cached) return cached;
+
   const duration = SCENE_SFX_SECONDS[kind];
   const samples = new Float64Array(Math.round(duration * sampleRate));
   const smooth = (value: number) => {
@@ -205,17 +220,22 @@ export function synthesizeSceneSfx(kind: SceneSfxKind, sampleRate: number): Int1
   const limit = 32768 * 10 ** (SCENE_SFX_PEAK_DBFS / 20);
   const target = kind === "switch" || kind === "title" ? limit : Math.floor(limit);
   const gain = peak ? target / peak : 0;
-  return Int16Array.from(samples, (value) => Math.round(value * gain));
+  const pcm = new Int16Array(samples.length);
+  for (let i = 0; i < pcm.length; i++) pcm[i] = Math.round(samples[i] * gain);
+  byRate.set(sampleRate, pcm);
+  return pcm;
 }
 
 /** 場面の頭の音と最初の文の音が重なっても、両方を効果音トラックに残す。 */
 export function mixSceneSfx(cues: SceneSfxCue[], sampleRate: number, duration: number): Int16Array {
   const mix = new Int32Array(Math.ceil(duration * sampleRate));
   for (const { kind, at } of cues) {
-    const pcm = synthesizeSceneSfx(kind, sampleRate);
+    const pcm = cachedSceneSfx(kind, sampleRate);
     const offset = Math.round(at * sampleRate);
     const length = Math.min(pcm.length, mix.length - offset);
     for (let i = 0; i < length; i++) mix[offset + i] += pcm[i];
   }
-  return Int16Array.from(mix, (sample) => Math.max(-32768, Math.min(32767, sample)));
+  const pcm = new Int16Array(mix.length);
+  for (let i = 0; i < pcm.length; i++) pcm[i] = Math.max(-32768, Math.min(32767, mix[i]));
+  return pcm;
 }

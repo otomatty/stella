@@ -2,13 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  findExecutable,
-  readEnv,
-  resolveDotnet,
-  resolveNpm,
-  resolvePackageBin,
-} from "./toolchain.js";
+import { findExecutable, readEnv, resolveNpm, resolvePackageBin } from "./toolchain.js";
 
 function fakeFs(files: string[]) {
   const set = new Set(files);
@@ -234,36 +228,43 @@ describe("resolveNpm", () => {
   });
 });
 
-describe("resolveDotnet", () => {
-  it("PATH の dotnet を返す", async () => {
-    const found = await resolveDotnet(
-      { PATH: "/usr/bin:/opt/dotnet" },
-      "linux",
-      fakeFs(["/opt/dotnet/dotnet"]),
-    );
-    expect(found).toBe("/opt/dotnet/dotnet");
-  });
-
-  it("PATH に無く DOTNET_ROOT にあれば返す", async () => {
+describe("npm の起動ファイルの選択", () => {
+  it("POSIX で npm-cli.js が見つからなければ PATH の npm を返す", async () => {
+    const node = "/opt/node/bin/node";
     expect(
-      await resolveDotnet(
-        { DOTNET_ROOT: "/usr/share/dotnet" },
+      await resolveNpm(
+        node,
+        { PATH: "/usr/bin:/opt/node/bin" },
         "linux",
-        fakeFs(["/usr/share/dotnet/dotnet"]),
+        fakeFs(["/opt/node/bin/npm"]),
+        async (file) => file,
       ),
-    ).toBe("/usr/share/dotnet/dotnet");
-    expect(
-      await resolveDotnet(
-        { DOTNET_ROOT: "C:\\Program Files\\dotnet" },
-        "win32",
-        fakeFs(["C:\\Program Files\\dotnet\\dotnet.exe"]),
-      ),
-    ).toBe("C:\\Program Files\\dotnet\\dotnet.exe");
+    ).toEqual({
+      file: "/opt/node/bin/npm",
+      prefixArgs: [],
+    });
   });
 
-  it("相対パスの DOTNET_ROOT は使わない", async () => {
+  it("PATH が空でも Node.js の隣の npm-cli.js を使う", async () => {
+    const posix = "/opt/node/lib/node_modules/npm/bin/npm-cli.js";
+    const posixNode = "/opt/node/bin/node";
+    expect(await resolveNpm(posixNode, {}, "linux", fakeFs([posix]), async (file) => file)).toEqual(
+      {
+        file: posixNode,
+        prefixArgs: [posix],
+      },
+    );
+    const win = "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js";
+    const winNode = "C:\\Program Files\\nodejs\\node.exe";
+    expect(await resolveNpm(winNode, {}, "win32", fakeFs([win]), async (file) => file)).toEqual({
+      file: winNode,
+      prefixArgs: [win],
+    });
+  });
+
+  it("PATH も Node.js も無ければ課題フォルダーの npm を拾わない", async () => {
     expect(
-      await resolveDotnet({ DOTNET_ROOT: "sdk" }, "linux", fakeFs(["sdk/dotnet", "/sdk/dotnet"])),
+      await resolveNpm(null, {}, "linux", fakeFs(["npm", "node_modules/npm/bin/npm-cli.js"])),
     ).toBeNull();
   });
 });

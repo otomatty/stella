@@ -1,12 +1,22 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
-import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
+import {
+  problemCheckPath,
+  problemFiles,
+  readStyleConditions,
+  type TaskProblem,
+} from "@stella/shared/tasks/problems";
 import { isRunnerId, type RunnerId } from "@stella/shared/tasks/runners";
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
+import { CI_PROBLEM_LABELS } from "@stella/shared/tasks/ci-run";
+import { readProblemChecks } from "@stella/shared/tasks/manifest";
 import { verifyTaskSubmission, type TaskSubmissionInput } from "@stella/shared/tasks/submission";
 import type { Db } from "../db/client.js";
 import {
+  aiReviewJobs,
   sections,
+  taskProblemStyleAttempts,
+  skillEvidence,
   stages,
   submissions,
   taskPrivate,
@@ -20,8 +30,6 @@ import { ApiError, type Caller } from "./authz.js";
 import { canAccessTask } from "./task-access.js";
 import { loadCodingRuleSet } from "./coding-rule-set.js";
 import { withResourceLock } from "./resource-lock.js";
-import { withRecordedFixedStart } from "./task-fixed-start.js";
-import { withRecordedHelp } from "./task-help.js";
 import {
   loadTaskProblemHashes,
   loadProblemRevisionHashes,
@@ -32,14 +40,17 @@ import {
   type SavedProblemResult,
   type ProblemRevisionHashes,
 } from "./task-problem-hashes.js";
-import { autoCompleteStagesIfMet } from "./stage-auto-complete.js";
+import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
 import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "./task-problem-steps.js";
 import {
   recomputeTaskProgress,
+  resetPassedAt,
   reviewTaskSubmission,
   taskSubmissionLockId,
 } from "./task-submission.js";
 
+import { checkCiRun, type CiRunCheckOptions } from "./ci-run-check.js";
+import { inSubquery } from "./sql-in.js";
 import { legacyTaskPassAt } from "./task-pass-source.js";
 
 /** 問題の提出の応答。課題の提出行とは別。 */
@@ -48,6 +59,8 @@ export interface ProblemSubmissionResult {
   passedProblems: number;
   totalProblems: number;
   taskPassed: boolean;
+  styleStatus?: "pending";
+  styleAttemptId?: string;
 }
 
 export function isProblemSubmissionResult<T extends { id: string }>(
@@ -91,7 +104,13 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
   const assesses = Array.isArray(record.skills?.assesses)
     ? record.skills.assesses.filter((id): id is string => typeof id === "string")
     : [];
-  if (!Array.isArray(record.problems) || record.problems.length === 0)
+  const runner = isRunnerId(record.runner) ? record.runner : undefined;
+  // runner を持たない旧版の定義もある。明示された未知の runner では問題を数えない。
+  if (
+    (record.runner !== undefined && !runner) ||
+    !Array.isArray(record.problems) ||
+    record.problems.length === 0
+  )
     return { problems: null, assesses };
   const problems: TaskProblem[] = [];
   const seen = new Set<string>();
@@ -103,12 +122,24 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
     seen.add(id);
     const after = "after" in item && typeof item.after === "string" ? item.after : "";
     const folder = "folder" in item && item.folder === true ? true : undefined;
-    problems.push({ id, title, ...(folder ? { folder } : {}), ...(after ? { after } : {}) });
+    const check = "check" in item && item.check === true;
+    const statement =
+      "statement" in item && typeof item.statement === "string" ? item.statement : undefined;
+    const style = "style" in item ? readStyleConditions(item.style) : undefined;
+    problems.push({
+      id,
+      title,
+      ...(folder ? { folder } : {}),
+      ...(check ? { check: true } : {}),
+      ...(statement === undefined ? {} : { statement }),
+      ...(after ? { after } : {}),
+      ...(style ? { style } : {}),
+    });
   }
   return {
     problems: problems.length > 0 ? problems : null,
     assesses,
-    ...(isRunnerId(record.runner) ? { runner: record.runner } : {}),
+    ...(runner ? { runner } : {}),
   };
 }
 
@@ -146,30 +177,67 @@ export function pendingProblemCompletion(userId: string, taskId: string) {
   );
 }
 
+/** 合格時に同じ問題の書き方を数えた自動判定だけを取り消す。 */
+function usesStyleResult(problemId: string) {
+  return sql<boolean>`exists (
+    select 1 from json_each(
+      case when json_valid(${submissions.taskSnapshot}) then ${submissions.taskSnapshot} end, '$.manifest.problems'
+    ) p where case when p.type = 'object' then json_extract(p.value, '$.id') = ${problemId} and json_type(p.value, '$.style') = 'array' end
+  )`;
+}
+
+export function revokeStyledProblemTaskPass(
+  db: Db,
+  userId: string,
+  taskId: string,
+  problemId: string,
+  now: Date,
+  reason: string,
+  reviewerId?: string,
+) {
+  const scope = { studentId: userId, taskId };
+  const affected = and(
+    eq(submissions.studentId, userId),
+    eq(submissions.taskId, taskId),
+    eq(submissions.verdict, "pass"),
+    eq(submissions.reviewSource, "tests"),
+    usesStyleResult(problemId),
+  );
+  return [
+    db
+      .delete(skillEvidence)
+      .where(
+        inSubquery(
+          skillEvidence.submissionId,
+          db.select({ id: submissions.id }).from(submissions).where(affected),
+        ),
+      ),
+    db
+      .update(submissions)
+      .set({
+        verdict: "resubmit",
+        status: "resubmit",
+        reviewedAt: now,
+        reviewerId: reviewerId ?? null,
+        reviewNotes: reason,
+      })
+      .where(affected),
+    recomputeTaskProgress(db, scope, now),
+    resetPassedAt(db, scope),
+  ] as const;
+}
+
 function nextAttempt(userId: string, taskId: string) {
   return sql`(select coalesce(max(attempt), 0) + 1 from submissions where student_id = ${userId} and task_id = ${taskId})`;
 }
 
-async function problemCompletionMetadata(
-  db: Db,
-  userId: string,
-  task: ProblemTask,
-  now: Date,
-  support: TaskSubmissionInput["support"] = [],
-) {
-  const scope = { userId, taskId: task.id };
-  const supportLog = await withRecordedHelp(
-    db,
-    scope,
-    await withRecordedFixedStart(db, scope, support, now),
-    now,
-  );
+async function problemCompletionMetadata(db: Db, task: ProblemTask) {
   const ruleSetHash = (await loadCodingRuleSet(db, task.stageSlug)).hash;
   const privateVersion =
     task.privateFiles === null
       ? null
       : { hash: await sha256Hex(task.privateFiles), files: task.privateFiles };
-  return { supportLog, ruleSetHash, privateVersion };
+  return { ruleSetHash, privateVersion };
 }
 
 type SubmissionInsert = typeof submissions.$inferInsert;
@@ -183,11 +251,7 @@ async function appendProblemCompletion(
   assesses: string[],
   writes: BatchItem<"sqlite">[],
   now: Date,
-  {
-    supportLog,
-    ruleSetHash,
-    privateVersion,
-  }: Awaited<ReturnType<typeof problemCompletionMetadata>>,
+  { ruleSetHash, privateVersion }: Awaited<ReturnType<typeof problemCompletionMetadata>>,
   local?: Pick<SubmissionInsert, "localResult" | "testHashes" | "machineCheck">,
 ) {
   const [pending] = await db
@@ -204,8 +268,7 @@ async function appendProblemCompletion(
     machineCheck: local?.machineCheck ?? null,
     explanation: "",
     debuggingRecord: null,
-    supportLog,
-    taskSnapshot: { ...bundle, files: { "README.md": bundle.files["README.md"] ?? "" } },
+    taskSnapshot: { ...bundle, files: {} },
     assessedSkills: assesses,
     stageTitle: task.stageTitle,
     sectionTitle: task.sectionTitle,
@@ -287,6 +350,7 @@ export async function completeCarriedProblemTask(
   taskId: string,
   expectedHash: string,
   hashCache?: ProblemHashCache,
+  afterStyleReview = false,
 ): Promise<boolean | "refresh"> {
   const locked = await withResourceLock(
     db,
@@ -321,12 +385,8 @@ export async function completeCarriedProblemTask(
         .from(taskProgress)
         .where(and(eq(taskProgress.taskId, taskId), eq(taskProgress.userId, caller.id)))
         .limit(1);
-      if (progress?.status === "passed" || progress?.status === "ai-passed")
-        return { passed: true };
-      // 人が差し戻した課題は、一覧を開いただけでは合格し直さない。
-      if (progress?.status === "resubmit") return { passed: false };
-      const [pass] = await db
-        .select({ id: submissions.id })
+      const passes = await db
+        .select({ id: submissions.id, reviewSource: submissions.reviewSource })
         .from(submissions)
         .where(
           and(
@@ -334,9 +394,20 @@ export async function completeCarriedProblemTask(
             eq(submissions.studentId, caller.id),
             eq(submissions.verdict, "pass"),
           ),
-        )
-        .limit(1);
-      if (pass) return { passed: true };
+        );
+      // 書き方の確認が済んだとき、手動の合格だけの課題は本人の結果で置き換える。
+      const canReplaceManualPass =
+        afterStyleReview &&
+        passes.length > 0 &&
+        passes.every((row) => row.reviewSource === "manual");
+      if (
+        !canReplaceManualPass &&
+        (progress?.status === "passed" || progress?.status === "ai-passed")
+      )
+        return { passed: true };
+      // 人が差し戻した課題は、一覧を開いただけでは合格し直さない。
+      if (progress?.status === "resubmit" && !afterStyleReview) return { passed: false };
+      if (!canReplaceManualPass && passes.length > 0) return { passed: true };
       if (!(await canAccessTask(db, caller, task, "write"))) return { passed: false };
       const { problems, assesses } = readTaskDefinition(task.definition);
       if (!problems) return { passed: false };
@@ -354,15 +425,24 @@ export async function completeCarriedProblemTask(
       const counted = countableProblemResults(saved, expectedHash, false, hashes.get(taskId));
       const currentIds = new Set(problems.map((problem) => problem.id));
       const results = counted.filter((row) => currentIds.has(row.problemId));
-      if (
+      if (canReplaceManualPass) {
+        // 数える結果がすべて本人の提出になったときだけ置き換える。
+        const personal = countableProblemResults(
+          saved.filter((row) => row.source === "tests"),
+          expectedHash,
+          false,
+          hashes.get(taskId),
+        ).filter((row) => currentIds.has(row.problemId));
+        if (personal.length !== problems.length) return { passed: true };
+      } else if (
         results.length !== problems.length ||
-        !results.some((row) => row.contentHash !== expectedHash)
+        (!afterStyleReview && !results.some((row) => row.contentHash !== expectedHash))
       )
         return { passed: false };
 
       const bundle = parsePublicTaskBundle(JSON.parse(task.bundle));
       const now = new Date();
-      if (results.every((row) => row.source === "manual")) {
+      if (!canReplaceManualPass && results.every((row) => row.source === "manual")) {
         const last = results.reduce((latest, row) =>
           row.updatedAt > latest.updatedAt ? row : latest,
         );
@@ -385,7 +465,7 @@ export async function completeCarriedProblemTask(
         );
         return { passed: true };
       }
-      const metadata = await problemCompletionMetadata(db, caller.id, task, now);
+      const metadata = await problemCompletionMetadata(db, task);
       const writes: BatchItem<"sqlite">[] = [];
       const completionId = await appendProblemCompletion(
         db,
@@ -403,7 +483,7 @@ export async function completeCarriedProblemTask(
     },
     { ttlMs: 120_000 },
   );
-  if (!locked.ran) return false;
+  if (!locked.ran) return afterStyleReview ? "refresh" : false;
   if (locked.value.completionId) {
     try {
       await reviewTaskSubmission(db, caller, locked.value.completionId, "pass", "", "tests");
@@ -429,6 +509,7 @@ export async function submitTaskProblem(
   input: TaskSubmissionInput,
   task: ProblemTask,
   bundle: TaskBundle,
+  ciOptions?: CiRunCheckOptions,
 ): Promise<ProblemSubmissionResult> {
   if (!input.problemId) throw new ApiError("拡張を更新してください", 400);
   const problemId = input.problemId;
@@ -441,26 +522,66 @@ export async function submitTaskProblem(
   if (!verified.check.matched) throw new ApiError(verified.check.reasons.join("\n"), 400);
   const problem = bundle.manifest.problems?.find(({ id }) => id === problemId);
   const paths = problem && problemFiles(bundle.manifest.runner, problemId, problem.folder);
-  if (!paths) throw new ApiError("問題の ID が一覧にありません", 400);
+  const checkPath = problem && problemCheckPath(problem);
+  const source = paths?.source ?? checkPath;
+  if (!source) throw new ApiError("問題の ID が一覧にありません", 400);
+  if (checkPath && bundle.manifest.runner === "ci-deploy") {
+    const claim = input.localResult.ci;
+    if (!claim) throw new ApiError("CI の実行結果がありません", 400);
+    let workflow: string;
+    try {
+      const text = new TextDecoder().decode(
+        Uint8Array.from(atob(bundle.files[checkPath]), (c) => c.charCodeAt(0)),
+      );
+      const definition = readProblemChecks("ci-deploy", text, checkPath);
+      if (definition.runner !== "ci-deploy") throw new Error("ワークフローの指定が必要です");
+      workflow = definition.workflow;
+    } catch {
+      throw new ApiError("課題のワークフローの指定を読めません", 503);
+    }
+    const result = await checkCiRun({ claim, workflow }, ciOptions);
+    if (result.status !== "verified") {
+      const reasons = result.problems.map((reason) => CI_PROBLEM_LABELS[reason]).join("。");
+      if (result.status === "mismatch")
+        throw new ApiError(
+          `CI の照合に食い違いがあります (ci-mismatch)。${reasons}。実行を確かめて出し直してください。`,
+          409,
+        );
+      throw new ApiError(
+        `CI の実行を照合できません (ci-unverified)。${reasons}。時間をおいて出し直してください。`,
+        503,
+      );
+    }
+  }
   const [file] = verified.files;
-  if (!file && !paths.folder) throw new ApiError("提出するファイルが不足しています", 400);
-  const code = paths.folder ? "" : new TextDecoder().decode(file?.data);
-  const files = paths.folder
+  if (!file && !paths?.folder && !checkPath)
+    throw new ApiError("提出するファイルが不足しています", 400);
+  const code = paths?.folder || checkPath ? "" : new TextDecoder().decode(file?.data);
+  const files = paths?.folder
     ? input.files
         .map(({ path, content }) => ({ path, content }))
         .sort((a, b) => a.path.localeCompare(b.path))
-    : null;
-  const problemDependencies = files
-    ? submittedFolderDependencies(bundle, problemId, files)
-    : submittedProblemDependencies(bundle, paths.source, code);
+    : checkPath
+      ? []
+      : null;
+  const problemDependencies = checkPath
+    ? []
+    : files
+      ? submittedFolderDependencies(bundle, problemId, files)
+      : submittedProblemDependencies(bundle, source, code);
   const snapshot = {
-    path: paths.source,
+    path: source,
     code,
     files,
     sha256: files ? await sha256Hex(JSON.stringify(files)) : (file?.sha256 ?? ""),
   };
   const now = new Date();
-  const metadata = await problemCompletionMetadata(db, caller.id, task, now, input.support);
+  const styleFindings = problem?.style ? input.localResult.style : undefined;
+  const styleStatus: "pending" | null = styleFindings?.some(({ matched }) => !matched)
+    ? "pending"
+    : null;
+  const styleAttemptId = styleFindings ? crypto.randomUUID() : null;
+  const metadata = await problemCompletionMetadata(db, task);
 
   const locked = await withResourceLock(
     db,
@@ -474,6 +595,8 @@ export async function submitTaskProblem(
           path: taskProblemResults.path,
           code: taskProblemResults.code,
           files: taskProblemResults.files,
+          styleStatus: taskProblemResults.styleStatus,
+          styleAttemptId: taskProblemResults.styleAttemptId,
         })
         .from(taskProblemResults)
         .where(
@@ -494,7 +617,11 @@ export async function submitTaskProblem(
         .where(and(eq(taskProgress.userId, caller.id), eq(taskProgress.taskId, task.id)))
         .limit(1);
       const passedSubmissions = await db
-        .select({ id: submissions.id, reviewSource: submissions.reviewSource })
+        .select({
+          id: submissions.id,
+          reviewSource: submissions.reviewSource,
+          usesStyle: (styleStatus ? usesStyleResult(problemId) : sql<boolean>`0`).mapWith(Boolean),
+        })
         .from(submissions)
         .where(
           and(
@@ -503,10 +630,14 @@ export async function submitTaskProblem(
             eq(submissions.verdict, "pass"),
           ),
         );
-      const taskAlreadyPassed =
-        progress?.status === "passed" ||
-        progress?.status === "ai-passed" ||
-        passedSubmissions.length > 0;
+      const revokePass =
+        styleStatus &&
+        passedSubmissions.some((row) => row.reviewSource === "tests" && row.usesStyle);
+      const taskAlreadyPassed = revokePass
+        ? passedSubmissions.some((row) => row.reviewSource !== "tests" || !row.usesStyle)
+        : progress?.status === "passed" ||
+          progress?.status === "ai-passed" ||
+          passedSubmissions.length > 0;
       const canReplaceManualPass =
         passedSubmissions.length > 0 &&
         passedSubmissions.every((row) => row.reviewSource === "manual");
@@ -573,12 +704,10 @@ export async function submitTaskProblem(
         )
       )
         assertCurrentProblemSubmission(input.contentHash, task.contentHash);
-      const completedIds = countedProblemIds(
-        submitted,
-        task.contentHash,
-        taskAlreadyPassed,
-        hashes,
+      const results = submitted.map((row) =>
+        row.problemId === problemId ? { ...row, styleStatus } : row,
       );
+      const completedIds = countedProblemIds(results, task.contentHash, taskAlreadyPassed, hashes);
       const passedProblems = currentProblems.filter((problem) =>
         completedIds.has(problem.id),
       ).length;
@@ -596,7 +725,8 @@ export async function submitTaskProblem(
             ...snapshot,
             problemDependencies,
             attempts: 1,
-            firstPassedAt: now,
+            firstPassedAt: styleStatus ? new Date(0) : now,
+            ...(styleAttemptId ? { styleStatus, styleAttemptId } : {}),
             updatedAt: now,
           })
           .onConflictDoUpdate({
@@ -614,14 +744,86 @@ export async function submitTaskProblem(
               manualReason: null,
               manualBy: null,
               manualAt: null,
-              firstPassedAt: sql`case when ${taskProblemResults.source} = 'manual' then ${now.getTime()} else ${taskProblemResults.firstPassedAt} end`,
+              styleStatus,
+              styleAttemptId,
+              styleReviewId: null,
+              firstPassedAt: styleStatus
+                ? sql`case when ${taskProblemResults.source} = 'manual' then 0 else ${taskProblemResults.firstPassedAt} end`
+                : sql`case when ${taskProblemResults.source} = 'manual' or ${taskProblemResults.firstPassedAt} = 0 then ${now.getTime()} else ${taskProblemResults.firstPassedAt} end`,
               attempts: sql`${taskProblemResults.attempts} + 1`,
             },
           }),
       ];
+      const previousAttempt = saved.find((row) => row.problemId === problemId);
+      if (previousAttempt?.styleStatus === "pending" && previousAttempt.styleAttemptId) {
+        writes.push(
+          db
+            .update(taskProblemStyleAttempts)
+            .set({ status: "superseded" })
+            .where(eq(taskProblemStyleAttempts.id, previousAttempt.styleAttemptId)),
+        );
+      }
+      if (styleAttemptId && styleFindings) {
+        // The existing queue and review tables are keyed by submission id. This
+        // anchor has no task/learner relation in the general submissions feed.
+        writes.unshift(
+          db.insert(submissions).values({
+            id: styleAttemptId,
+            submissionMode: "style-review",
+            stageTitle: task.stageTitle,
+            sectionTitle: task.sectionTitle,
+            assignmentTitle: problem?.title ?? problemId,
+            code: "",
+            submittedAt: now,
+            taskPrivateHash: metadata.privateVersion?.hash,
+          }),
+          db.insert(taskProblemStyleAttempts).values({
+            id: styleAttemptId,
+            userId: caller.id,
+            taskId: task.id,
+            problemId,
+            contentHash: input.contentHash,
+            findings: styleFindings,
+            conditions: problem?.style,
+            status: styleStatus,
+            submittedAt: now,
+          }),
+        );
+        if (styleStatus && metadata.privateVersion)
+          writes.push(
+            db
+              .insert(taskPrivateVersions)
+              .values({
+                taskId: task.id,
+                privateHash: metadata.privateVersion.hash,
+                files: metadata.privateVersion.files,
+                createdAt: now,
+              })
+              .onConflictDoNothing(),
+          );
+        if (styleStatus)
+          writes.push(
+            db.insert(aiReviewJobs).values({
+              submissionId: styleAttemptId,
+              nextAttemptAt: now,
+              enqueuedAt: now,
+            }),
+          );
+      }
+      if (revokePass)
+        writes.push(
+          ...revokeStyledProblemTaskPass(
+            db,
+            caller.id,
+            task.id,
+            problemId,
+            now,
+            "書き方を確認しています",
+          ),
+        );
       const personalIds = canReplaceManualPass
         ? countedProblemIds(
-            submitted.filter((row) => row.source === "tests"),
+            results.filter((row) => row.source === "tests"),
             task.contentHash,
             false,
             hashes,
@@ -652,12 +854,19 @@ export async function submitTaskProblem(
         totalProblems,
         taskPassed: taskAlreadyPassed,
         completionId,
+        revokedPass: revokePass && !taskAlreadyPassed,
       };
     },
     { ttlMs: 120_000 },
   );
   if (!locked.ran) throw new ApiError("別の提出を保存中です。もう一度提出してください", 409);
   let taskPassed = locked.value.taskPassed;
+  if (locked.value.revokedPass)
+    await reclaimAutoCertificatesIfUnmet(db, {
+      actor: caller,
+      userId: caller.id,
+      stageIds: [task.stageId],
+    });
   if (locked.value.completionId) {
     await reviewTaskSubmission(db, caller, locked.value.completionId, "pass", "", "tests");
     taskPassed = true;
@@ -673,5 +882,6 @@ export async function submitTaskProblem(
     passedProblems: locked.value.passedProblems,
     totalProblems: locked.value.totalProblems,
     taskPassed,
+    ...(styleStatus && styleAttemptId ? { styleStatus, styleAttemptId } : {}),
   };
 }

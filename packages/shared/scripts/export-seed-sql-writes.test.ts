@@ -539,7 +539,7 @@ describe("seed の書き込み行数", () => {
       task.definition = {
         ...task.definition,
         title: `${task.definition.title} (改)`,
-        support: { hintLevels: 2, solutionUnlock: "passed" },
+        support: { aiChat: false },
       };
       task.bundle = { ...task.bundle, contentHash: "f".repeat(64) };
     });
@@ -797,10 +797,7 @@ describe("seed の書き込み行数", () => {
         const after = rowOf(db);
         expect(after.title).toBe(`${before.title} (改)`);
         expect(after.content_hash).toBe("f".repeat(64));
-        expect(JSON.parse(after.definition).support).toEqual({
-          hintLevels: 2,
-          solutionUnlock: "passed",
-        });
+        expect(JSON.parse(after.definition).support).toEqual({ aiChat: false });
       } finally {
         db.close();
       }
@@ -913,7 +910,7 @@ describe("seed の書き込み行数", () => {
   );
 
   it(
-    "教材から外れた課題だけを止め、残っている課題は書き直さない",
+    "教材から外れた類題だけを無効化し、行と親の課題 ID を保持する",
     () => {
       const db = migratedDb();
       try {
@@ -923,8 +920,8 @@ describe("seed の書き込み行数", () => {
         expect(before.every((task) => task.active === 1)).toBe(true);
         const taskId = String(before[0]?.id);
         db.prepare(
-          `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, active)
-         select 'retired-task', section_id, title, kind, pattern, skills, estimated_minutes, "order" + 1, content_hash, definition, bundle, 1 from tasks where id = ?`,
+          `insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, active, variant_of)
+         select 'retired-task', section_id, title, kind, pattern, skills, estimated_minutes, "order" + 1, content_hash, definition, bundle, 1, id from tasks where id = ?`,
         ).run(taskId);
         const writes = apply(db, sql);
         expect(total(writes)).toBe(1);
@@ -932,9 +929,9 @@ describe("seed の書き込み行数", () => {
         expect(
           db.prepare("select id, active from tasks where id <> 'retired-task' order by id").all(),
         ).toEqual(before);
-        expect(db.prepare("select active from tasks where id = 'retired-task'").get()).toEqual({
-          active: 0,
-        });
+        expect(
+          db.prepare("select active, variant_of from tasks where id = 'retired-task'").get(),
+        ).toEqual({ active: 0, variant_of: taskId });
         expect(apply(db, sql)).toEqual({});
       } finally {
         db.close();
@@ -1079,14 +1076,14 @@ describe("大きな非公開素材の seed", () => {
   );
 });
 
-describe("問題のない課題の seed", () => {
+describe("問題一覧の seed", () => {
   const taskId = "dev-env-basics/m0-first-page/q01-first-page";
-  const review = "# レビュー観点\n\n見出しの変更を確認する（非公開の見本）。\n";
+  const solution = "<h1>見出しの変更を確認する（非公開の見本）。</h1>\n";
   let sql: string;
 
   beforeAll(async () => {
     const real = await vi.importActual<typeof import("@stella/content")>("@stella/content");
-    const root = mkdtempSync(join(tmpdir(), "stella-legacy-task-seed-"));
+    const root = mkdtempSync(join(tmpdir(), "stella-problem-task-seed-"));
     const content = fileURLToPath(new URL("../../content", import.meta.url));
     try {
       const stages = join(root, "stages");
@@ -1096,7 +1093,7 @@ describe("問題のない課題の seed", () => {
       for (const name of ["skills.json", "patterns.json", "environments", "sources"])
         cpSync(join(content, name), join(root, name), { recursive: true });
       const task = join(stage, "modules/m0-first-page/tasks/q01-first-page");
-      writeFileSync(join(task, "private/review.md"), review);
+      writeFileSync(join(task, "private/solution/src/page.html"), solution);
       const fixtureManifest = real.buildContentManifest(stages);
       sql = await exportSql((target) => Object.assign(target, fixtureManifest), undefined, true);
     } finally {
@@ -1104,18 +1101,18 @@ describe("問題のない課題の seed", () => {
     }
   }, SEED_TIMEOUT);
 
-  it("問題のない課題を課題文レッスンと結ぶ", () => {
+  it("課題を問題一覧のレッスンと結ぶ", () => {
     const lessonId = stableUuid(`lesson:ses:${COURSE}:task-m0-first-page-q01-first-page`);
     expect(sql).toContain(`select '${lessonId}', s.id,`);
     expect(sql).toMatch(
       new RegExp(
-        `insert into tasks \\([^)]*lesson_id, variant_of\\) values \\('${taskId}',.*'${lessonId}', null\\) on conflict`,
+        `insert into tasks \\([^)]*lesson_id\\) values \\('${taskId}',.*'${lessonId}'\\) on conflict`,
       ),
     );
   });
 
-  it("レビュー観点を task_private とその版にだけ入れる", () => {
-    const encoded = Buffer.from(review).toString("base64");
+  it("解答例を task_private とその版にだけ入れる", () => {
+    const encoded = Buffer.from(solution).toString("base64");
     const carrying = sql.split("\n").filter((line) => line.includes(encoded));
     expect(carrying.length).toBeGreaterThan(0);
     expect(
@@ -1125,7 +1122,7 @@ describe("問題のない課題の seed", () => {
           line.startsWith("insert into task_private_versions "),
       ),
     ).toBe(true);
-    const lastLine = review.trim().split("\n").at(-1);
+    const lastLine = solution.trim().split("\n").at(-1);
     expect(lastLine).toBeTruthy();
     expect(sql).not.toContain(lastLine);
   });

@@ -1,3 +1,5 @@
+import * as reviewCompletion from "../lib/ai-review-completion.js";
+import { processProblemStyleReviews } from "../lib/problem-style-review.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import {
@@ -12,6 +14,7 @@ import { submissionFixture } from "@stella/shared/testing/task-submission";
 import { getDb } from "../db/client.js";
 import {
   aiReviewJobs,
+  aiReviews,
   auditLogs,
   certificates,
   lessons,
@@ -58,7 +61,9 @@ import { certificatesRoute } from "./certificates.js";
 import { reviewDeskRoute } from "./review-desk.js";
 import { lessonProgressRoute } from "./lesson-progress.js";
 
-const TASK_ID = "csharp-foundations/u01/calc";
+const STAGE_SLUG = "fixture-calculation";
+const STAGE_TITLE = "計算の練習";
+const TASK_ID = `${STAGE_SLUG}/u01/calc`;
 const CURRENT = "a".repeat(64);
 const PROBLEMS = [
   { id: "q01-add", title: "足す" },
@@ -197,8 +202,8 @@ describe("問題の提出", () => {
       ]),
       db.insert(stages).values({
         id: "stage",
-        slug: "csharp-foundations",
-        title: "C# の基礎",
+        slug: STAGE_SLUG,
+        title: STAGE_TITLE,
         format: 2,
         status: "published",
       }),
@@ -289,6 +294,280 @@ describe("問題の提出", () => {
     }>(response);
   }
 
+  it.each(["accept", "fix", "unavailable", "matched"] as const)(
+    "書き方の提出を問題単位で扱い、合格と管理者の変更を反映する (%s)",
+    async (decision) => {
+      const [first, second] = PROBLEMS;
+      const problems = [{ ...first, style: [{ kind: "use" as const, target: "const" }] }, second];
+      await useOriginalProblems(problems);
+      const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = [{ condition: 0, matched: decision === "matched", locations: [] }];
+      const response = await post(input);
+      expect(response.status, await response.clone().text()).toBe(201);
+      const result = await json<{ styleAttemptId?: string; passedProblems: number }>(response);
+      expect(result.passedProblems).toBe(decision === "matched" ? 1 : 0);
+      const next = await post(await problemInput(CURRENT, problems, second.id));
+      expect(next.status).toBe(201);
+      expect(await next.json()).toMatchObject({ taskPassed: decision === "matched" });
+      if (decision === "matched") {
+        expect(await db.select().from(aiReviewJobs)).toEqual([]);
+        return;
+      }
+      const id = result.styleAttemptId as string;
+      expect(id).toBeTruthy();
+      expect(await (await problemResults()).json()).toMatchObject({
+        passedProblems: 1,
+        problems: [{ styleStatus: "pending", firstPassedAt: null }, { status: "passed" }],
+      });
+      const provider = vi.spyOn(reviewCompletion, "callAiReview");
+      if (decision !== "unavailable") {
+        provider.mockImplementation(async (_env, prompt, _schema, parse) => {
+          expect(prompt.messages[0].content[0].text).toContain("export let value = 1;");
+          const output = parse(
+            JSON.stringify({
+              decision,
+              reason: "書き方の確認結果",
+              examples:
+                decision === "fix"
+                  ? [{ condition: 0, before: "let value = 1", after: "const value = 1" }]
+                  : [],
+            }),
+          );
+          if (!output) throw new Error("判定の形式が違います");
+          return { ok: true, output, model: "fixture", provider: "anthropic", usage: {} };
+        });
+      }
+      try {
+        if (decision === "unavailable") {
+          for (let i = 0; i < 2; i++) {
+            expect(await processProblemStyleReviews(db, env, id)).toEqual(["retry"]);
+            await db
+              .update(aiReviewJobs)
+              .set({ nextAttemptAt: new Date(0) })
+              .where(eq(aiReviewJobs.submissionId, id));
+          }
+        }
+        expect(await processProblemStyleReviews(db, env, id)).toEqual(["applied"]);
+        expect(await (await problemResults()).json()).toMatchObject({
+          taskPassed: decision !== "fix",
+          passedProblems: decision === "fix" ? 1 : 2,
+          problems: [{ styleStatus: decision }, { status: "passed" }],
+        });
+        const history = await request(
+          app(),
+          env,
+          `/api/tasks/problem-style-history?taskId=${TASK_ID}&problemId=${first.id}`,
+          { token },
+        );
+        expect(await history.json()).toMatchObject({
+          rows: [{ status: decision, findings: [{ matched: false }] }],
+        });
+        if (decision !== "unavailable") {
+          const override = await request(
+            app(),
+            env,
+            `/api/submissions/problem-style-reviews/${id}`,
+            {
+              token: instructorToken,
+              method: "PATCH",
+              body: JSON.stringify({
+                decision: decision === "fix" ? "accept" : "fix",
+                reason: "管理者が確認しました",
+              }),
+            },
+          );
+          expect(override.status, await override.clone().text()).toBe(200);
+          expect(await (await problemResults()).json()).toMatchObject({
+            taskPassed: decision === "fix",
+            passedProblems: decision === "fix" ? 2 : 1,
+          });
+        }
+      } finally {
+        provider.mockRestore();
+      }
+    },
+  );
+
+  describe("管理者の書き方の判定の上書き (accept)", () => {
+    const [first, second] = PROBLEMS;
+    const problems = [{ ...first, style: [{ kind: "use" as const, target: "const" }] }, second];
+    async function reachFix() {
+      const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = [{ condition: 0, matched: false, locations: [] }];
+      const response = await post(input);
+      const { styleAttemptId } = await json<{ styleAttemptId: string }>(response);
+      await post(await problemInput(CURRENT, problems, second.id));
+      const provider = vi
+        .spyOn(reviewCompletion, "callAiReview")
+        .mockImplementation(async (_env, _prompt, _schema, parse) => {
+          const output = parse(
+            JSON.stringify({
+              decision: "fix",
+              reason: "書き方の確認結果",
+              examples: [{ condition: 0, before: "let value = 1", after: "const value = 1" }],
+            }),
+          );
+          if (!output) throw new Error("判定の形式が違います");
+          return { ok: true, output, model: "fixture", provider: "anthropic", usage: {} };
+        });
+      try {
+        expect(await processProblemStyleReviews(db, env, styleAttemptId)).toEqual(["applied"]);
+      } finally {
+        provider.mockRestore();
+      }
+      return styleAttemptId;
+    }
+    function accept(id: string) {
+      return request(app(), env, `/api/submissions/problem-style-reviews/${id}`, {
+        token: instructorToken,
+        method: "PATCH",
+        body: JSON.stringify({ decision: "accept", reason: "管理者が確認しました" }),
+      });
+    }
+
+    it("合格の保存が一度混んでいても、やり直して課題を合格にする", async () => {
+      await useOriginalProblems(problems);
+      const id = await reachFix();
+      const real = problemSubmission.completeCarriedProblemTask;
+      const spy = vi
+        .spyOn(problemSubmission, "completeCarriedProblemTask")
+        .mockResolvedValueOnce("refresh")
+        .mockImplementation(real);
+      try {
+        const response = await accept(id);
+        expect(response.status, await response.clone().text()).toBe(200);
+        expect(spy).toHaveBeenCalledTimes(2);
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await (await problemResults()).json()).toMatchObject({ taskPassed: true });
+    });
+
+    it("保存できないときは 503 を返し、同じ判定の再保存で 409 にせず課題を合格にする", async () => {
+      await useOriginalProblems(problems);
+      const id = await reachFix();
+      const spy = vi
+        .spyOn(problemSubmission, "completeCarriedProblemTask")
+        .mockResolvedValue("refresh");
+      try {
+        const failed = await accept(id);
+        expect(failed.status).toBe(503);
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await (await problemResults()).json()).toMatchObject({ taskPassed: false });
+      const again = await accept(id);
+      expect(again.status, await again.clone().text()).toBe(200);
+      expect(await (await problemResults()).json()).toMatchObject({ taskPassed: true });
+    });
+  });
+
+  it("確認だけの CI 問題は GitHub で照合が通ったときだけ空の提出を保存する", async () => {
+    const [problem] = PROBLEMS.map((item) => ({
+      ...item,
+      check: true as const,
+      statement: "公開先を確認する。",
+    }));
+    const checkPath = `tests/${problem.id}.checks.json`;
+    const workflow = ".github/workflows/publish.yml";
+    const original = await problemBundle(CURRENT, PROBLEMS);
+    const manifest: TaskManifest = {
+      ...original.bundle.manifest,
+      runner: "ci-deploy",
+      problems: [problem],
+      submit: { files: [] },
+      protected: [checkPath],
+    };
+    const manifestText = JSON.stringify(manifest);
+    const checkText = JSON.stringify({ workflow });
+    const files = {
+      ".stella/task.json": Buffer.from(manifestText).toString("base64"),
+      [checkPath]: Buffer.from(checkText).toString("base64"),
+    };
+    const bundle = JSON.stringify({ manifest, contentHash: CURRENT, files });
+    const definition = JSON.stringify({
+      ...original.definition,
+      runner: manifest.runner,
+      problems: [problem],
+    });
+    await db.batch([
+      db.update(tasks).set({ definition, bundle }).where(eq(tasks.id, TASK_ID)),
+      db.update(taskRevisions).set({ definition, bundle }).where(eq(taskRevisions.taskId, TASK_ID)),
+    ]);
+
+    const input = await problemInput(CURRENT, PROBLEMS, problem.id);
+    input.files = [];
+    input.protected = [
+      {
+        path: checkPath,
+        bytes: Buffer.byteLength(checkText),
+        sha256: await hashBytes(Buffer.from(checkText)),
+      },
+    ];
+    const commit = "b".repeat(40);
+    input.localResult = {
+      ...input.localResult,
+      runner: "ci-deploy",
+      files: [],
+      protected: input.protected,
+      manifestSha256: await hashBytes(Buffer.from(manifestText)),
+      ci: {
+        runUrl: "https://github.com/yamada/sample/actions/runs/42",
+        deployUrl: "https://yamada.github.io/sample/",
+        commit,
+      },
+    };
+    const run = {
+      id: 42,
+      head_sha: commit,
+      path: workflow,
+      status: "completed",
+      conclusion: "success",
+      repository: { full_name: "yamada/sample", private: false },
+    };
+    const fetchRun = vi.spyOn(globalThis, "fetch");
+    try {
+      fetchRun.mockResolvedValueOnce(
+        Response.json({ ...run, path: ".github/workflows/another.yml" }),
+      );
+      const mismatch = await post(input);
+      expect(mismatch.status).toBe(409);
+      expect(await mismatch.text()).toContain("ci-mismatch");
+      fetchRun.mockResolvedValueOnce(new Response(null, { status: 503 }));
+      const unverified = await post(input);
+      expect(unverified.status).toBe(503);
+      expect(await unverified.text()).toContain("時間をおいて出し直してください");
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      fetchRun.mockResolvedValueOnce(Response.json(run));
+      const verified = await post(input);
+      expect(verified.status, await verified.clone().text()).toBe(201);
+      expect(fetchRun).toHaveBeenLastCalledWith(
+        "https://api.github.com/repos/yamada/sample/actions/runs/42",
+        expect.objectContaining({ redirect: "manual" }),
+      );
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { problemId: problem.id, files: [], code: "", path: checkPath, source: "tests" },
+      ]);
+      expect(objects.size).toBe(0);
+    } finally {
+      fetchRun.mockRestore();
+    }
+  });
+
   it("フォルダー問題の提出を保存し、本人はファイルごとに読み返せる", async () => {
     const [first, second] = PROBLEMS;
     const problems = [{ ...first, folder: true as const }, second];
@@ -363,7 +642,7 @@ describe("問題の提出", () => {
   it("問題つきの課題は全問を提出しても振り返りを共有しない", async () => {
     for (const problemId of ["q01-add", "q02-sub"]) {
       const input = await problemInput(CURRENT, PROBLEMS, problemId);
-      input.shareReflection = true;
+      Object.assign(input, { shareReflection: true });
       input.explanation = "共有する振り返り";
       const response = await post(input);
       expect(response.status, await response.clone().text()).toBe(201);
@@ -443,7 +722,7 @@ describe("問題の提出", () => {
                   stageTitle: "架空のステージ",
                   sectionTitle: "架空の単元",
                   contentHash: CURRENT,
-                  stageSlug: "csharp-foundations",
+                  stageSlug: STAGE_SLUG,
                   privateFiles: null,
                 },
                 (await problemBundle(CURRENT, PROBLEMS)).bundle,
@@ -492,8 +771,68 @@ describe("問題の提出", () => {
     },
   );
 
-  async function setupProblemSteps() {
-    const built = await problemBundle(CURRENT, PROBLEMS, true);
+  it.each([
+    { remaining: "none", replaced: true },
+    { remaining: "manual", replaced: false },
+  ] as const)(
+    "手動で済みの課題は、書き方の確認が済んで本人の結果だけになったときに置き換える (手動の残り=$remaining)",
+    async ({ remaining, replaced }) => {
+      const [first, second] = PROBLEMS;
+      const problems = [{ ...first, style: [{ kind: "use" as const, target: "const" }] }, second];
+      await useOriginalProblems(problems);
+      expect((await manual()).status).toBe(200);
+      const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = [{ condition: 0, matched: false, locations: [] }];
+      const response = await post(input);
+      expect(response.status, await response.clone().text()).toBe(201);
+      const { styleAttemptId } = await json<{ styleAttemptId: string }>(response);
+      if (remaining === "none") {
+        expect((await post(await problemInput(CURRENT, problems, second.id))).status).toBe(201);
+      }
+      const passes = async () =>
+        (await db.select().from(submissions)).filter(
+          (r) => r.taskId === TASK_ID && r.verdict === "pass",
+        );
+      expect(await passes()).toMatchObject([{ reviewSource: "manual" }]);
+      const provider = vi.spyOn(reviewCompletion, "callAiReview");
+      provider.mockImplementation(async (_env, _prompt, _schema, parse) => {
+        const output = parse(
+          JSON.stringify({ decision: "accept", reason: "妥当な別解です", examples: [] }),
+        );
+        if (!output) throw new Error("判定の形式が違います");
+        return { ok: true, output, model: "fixture", provider: "anthropic", usage: {} };
+      });
+      try {
+        expect(await processProblemStyleReviews(db, env, styleAttemptId)).toEqual(["applied"]);
+      } finally {
+        provider.mockRestore();
+      }
+      const after = await passes();
+      if (replaced) {
+        expect(after).toMatchObject([{ reviewSource: "tests" }]);
+        expect(after).toHaveLength(1);
+        expect(await db.select().from(skillEvidence)).toMatchObject([
+          { submissionId: after[0].id, skillId: "calc" },
+        ]);
+      } else {
+        expect(after).toMatchObject([{ reviewSource: "manual" }]);
+        expect(await db.select().from(skillEvidence)).toEqual([]);
+      }
+      expect(
+        (await db.select().from(taskProgress)).find((r) => r.taskId === TASK_ID),
+      ).toMatchObject({ status: "passed" });
+    },
+  );
+
+  async function setupProblemSteps(problems = PROBLEMS) {
+    const built = await problemBundle(CURRENT, problems, true);
     const definition = JSON.stringify(built.definition);
     const bundle = JSON.stringify(built.bundle);
     await db.batch([
@@ -525,6 +864,37 @@ describe("問題の提出", () => {
     return built;
   }
 
+  it("AI が確認中の問題を完了に数えず、次の問題を提出できる", async () => {
+    const [next, first] = PROBLEMS;
+    const problems = [next, { ...first, style: [{ kind: "avoid" as const, target: "let" }] }];
+    const built = await setupProblemSteps(problems);
+    await db
+      .update(lessonProgress)
+      .set({ completed: true })
+      .where(eq(lessonProgress.lessonId, "video"));
+    const input = await problemInput(CURRENT, problems, first.id, "export let value = 1;", built);
+    input.localResult.steps.push({
+      id: "style",
+      label: "書き方",
+      status: "passed",
+      durationMs: 0,
+      summary: "ok",
+    });
+    input.localResult.style = [{ condition: 0, matched: false, locations: [] }];
+    const submitted = await post(input);
+    expect(submitted.status, await submitted.clone().text()).toBe(201);
+    expect(await (await problemResults()).json()).toMatchObject({
+      passedProblems: 0,
+      problems: [
+        { id: first.id, state: "open", styleStatus: "pending", status: "not-submitted" },
+        { id: next.id, state: "open", status: "not-submitted" },
+      ],
+    });
+    const following = await post(await problemInput(CURRENT, problems, next.id, undefined, built));
+    expect(following.status, await following.clone().text()).toBe(201);
+    expect(await following.json()).toMatchObject({ passedProblems: 1, taskPassed: false });
+  });
+
   async function problemResults() {
     return request(app(), env, `/api/tasks/problem-results?taskId=${TASK_ID}`, { token });
   }
@@ -534,10 +904,11 @@ describe("問題の提出", () => {
     status: "passed" | "ai-passed" | "resubmit",
   ) {
     const oldHash = "d".repeat(64);
+    const { problems: _problems, ...legacyManifest } = plain.bundle.manifest;
     const oldBundle = {
       ...plain.bundle,
       contentHash: oldHash,
-      manifest: { ...plain.bundle.manifest, id: TASK_ID },
+      manifest: { ...legacyManifest, id: TASK_ID },
     };
     const passedAt = new Date("2026-12-02T03:00:00Z");
     await db.batch([
@@ -552,7 +923,7 @@ describe("問題の提出", () => {
         taskId: TASK_ID,
         taskContentHash: oldHash,
         taskSnapshot: oldBundle,
-        stageTitle: "C# の基礎",
+        stageTitle: STAGE_TITLE,
         assignmentTitle: "計算",
         code: "旧形式の解答",
         status: "passed",
@@ -657,6 +1028,71 @@ describe("問題の提出", () => {
       expect(await db.select().from(submissions)).toHaveLength(1);
     },
   );
+
+  it.each(["pass", "resubmit"] as const)(
+    "管理者が既存の課題全体の提出を %s にすると問題の一覧に反映する",
+    async (verdict) => {
+      const [legacy] = await db
+        .insert(submissions)
+        .values({
+          studentId: "learner",
+          taskId: TASK_ID,
+          taskContentHash: "d".repeat(64),
+          stageTitle: STAGE_TITLE,
+          assignmentTitle: "計算",
+          code: "",
+          aiReviewStatus: "escalated",
+        })
+        .returning({ id: submissions.id });
+      const response = await request(app(), env, `/api/submissions/${legacy.id}`, {
+        token: instructorToken,
+        method: "PATCH",
+        body: JSON.stringify({ verdict, expectUndecided: true }),
+      });
+      expect(response.status, await response.clone().text()).toBe(200);
+      expect(await (await problemResults()).json()).toMatchObject({
+        taskPassed: verdict === "pass",
+        passedProblems: verdict === "pass" ? PROBLEMS.length : 0,
+        problems: PROBLEMS.map(() => ({ source: verdict === "pass" ? "legacy-pass" : null })),
+      });
+    },
+  );
+
+  it("書き方の記録が無い AI 確認待ちの旧提出は、人のレビューへ回し、それ以外は触らない", async () => {
+    const insert = async (aiReviewStatus: "queued" | "escalated") => {
+      const [row] = await db
+        .insert(submissions)
+        .values({
+          studentId: "learner",
+          taskId: TASK_ID,
+          taskContentHash: "d".repeat(64),
+          stageTitle: STAGE_TITLE,
+          assignmentTitle: "計算",
+          code: "",
+          aiReviewStatus,
+        })
+        .returning({ id: submissions.id });
+      await db.insert(aiReviewJobs).values({ submissionId: row.id, nextAttemptAt: new Date(0) });
+      return row.id;
+    };
+    const queued = await insert("queued");
+    const other = await insert("escalated");
+    await db.update(submissions).set({ verdict: "pass" }).where(eq(submissions.id, other));
+    expect((await processProblemStyleReviews(db, env)).sort()).toEqual(["skipped", "skipped"]);
+    const [moved] = await db.select().from(submissions).where(eq(submissions.id, queued));
+    expect(moved.aiReviewStatus).toBe("escalated");
+    // needsHumanReview は verdict なし・queued/superseded 以外を人のキューに数える。
+    expect(moved.verdict).toBeNull();
+    const [kept] = await db.select().from(submissions).where(eq(submissions.id, other));
+    expect(kept.aiReviewStatus).toBe("escalated");
+    const reviews = await db.select().from(aiReviews);
+    expect(reviews).toHaveLength(1);
+    expect(reviews[0]).toMatchObject({
+      submissionId: queued,
+      outcome: "escalated",
+      routeReasons: ["ai-unavailable"],
+    });
+  });
 
   it("旧形式の合格提出が残っていても、再提出待ちなら引き継がない", async () => {
     await recordLegacyPass("human", "resubmit");
@@ -1501,16 +1937,16 @@ describe("問題の提出", () => {
       token,
     });
     expect(old.status).toBe(426);
-    expect(await old.json()).toMatchObject({ error: expect.stringContaining("0.11.0") });
+    expect(await old.json()).toMatchObject({ error: expect.stringContaining("0.12.0") });
     expect(
-      (await request(app(), env, `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.11.0`, { token }))
+      (await request(app(), env, `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.12.0`, { token }))
         .status,
     ).toBe(200);
   });
 
   it("セクションと課題をまたいで、最初の未完了レッスンが問題を止める", async () => {
     const input = await gatedInput(await setupProblemSteps());
-    const earlierTaskId = "csharp-foundations/u01/earlier";
+    const earlierTaskId = `${STAGE_SLUG}/u01/earlier`;
     const earlierProblems = [PROBLEMS[0]];
     const earlier = await problemBundle(CURRENT, earlierProblems, true, undefined, earlierTaskId);
     const definition = JSON.stringify(earlier.definition);
@@ -1843,57 +2279,62 @@ describe("問題の提出", () => {
     ]);
   });
 
-  it.each(["human", "ai"] as const)(
-    "問題なしのmanual合格を本人の%s合格と合格日に置き換え、育成メモに数える",
-    async (source) => {
-      vi.useFakeTimers({ toFake: ["Date"] });
-      try {
-        const importedAt = new Date("2026-11-02T03:00:00Z");
-        const solvedAt = new Date("2026-11-10T03:00:00Z");
-        vi.setSystemTime(importedAt);
-        await manual(undefined, false, plain.input.taskId);
-        const learner = {
-          id: "learner",
-          role: "student" as const,
-          name: "架空の受講者",
-          email: null,
-        };
-        expect((await collectMemoMaterial(db, learner, "2026-11-02")).passedTaskCount).toBe(0);
-        vi.setSystemTime(solvedAt);
-        const response = await post(plain.input);
-        expect(response.status).toBe(201);
-        const { row } = await json<{ row: { id: string } }>(response);
-        await reviewTaskSubmission(
-          db,
-          { id: "teacher", role: "admin", name: "架空の管理者", email: null },
-          row.id,
-          "pass",
-          "確認済み",
-          source,
-        );
-        expect(
-          (await db.select().from(taskProgress)).find((r) => r.taskId === plain.input.taskId),
-        ).toMatchObject({ status: source === "ai" ? "ai-passed" : "passed", passedAt: solvedAt });
-        expect(
-          (await db.select().from(submissions)).filter((r) => r.taskId === plain.input.taskId),
-        ).toMatchObject([{ id: row.id, reviewSource: source }]);
-        expect(
-          (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
-        ).toEqual([]);
-        expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
-        expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
-          manual_tasks: 0,
-          manual_problems: 0,
-        });
-        const view = await readManualCompletion(db, "learner", "stage");
-        expect(
-          view.units.flatMap((u) => u.tasks).find((t) => t.id === plain.input.taskId),
-        ).toMatchObject({ reviewSource: source, manualReason: null });
-      } finally {
-        vi.useRealTimers();
-      }
-    },
-  );
+  it("課題全体の既存提出を管理者が合格にすると、manual 合格と合格日を置き換える", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const importedAt = new Date("2026-11-02T03:00:00Z");
+      const solvedAt = new Date("2026-11-10T03:00:00Z");
+      vi.setSystemTime(importedAt);
+      await manual(undefined, false, plain.input.taskId);
+      const learner = {
+        id: "learner",
+        role: "student" as const,
+        name: "架空の受講者",
+        email: null,
+      };
+      expect((await collectMemoMaterial(db, learner, "2026-11-02")).passedTaskCount).toBe(0);
+      vi.setSystemTime(solvedAt);
+      const [row] = await db
+        .insert(submissions)
+        .values({
+          studentId: "learner",
+          taskId: plain.input.taskId,
+          taskContentHash: plain.bundle.contentHash,
+          stageTitle: STAGE_TITLE,
+          assignmentTitle: "ページ",
+          code: "",
+          submittedAt: solvedAt,
+        })
+        .returning({ id: submissions.id });
+      await reviewTaskSubmission(
+        db,
+        { id: "teacher", role: "admin", name: "架空の管理者", email: null },
+        row.id,
+        "pass",
+        "確認済み",
+      );
+      expect(
+        (await db.select().from(taskProgress)).find((r) => r.taskId === plain.input.taskId),
+      ).toMatchObject({ status: "passed", passedAt: solvedAt });
+      expect(
+        (await db.select().from(submissions)).filter((r) => r.taskId === plain.input.taskId),
+      ).toMatchObject([{ id: row.id, reviewSource: "human" }]);
+      expect(
+        (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
+      ).toEqual([]);
+      expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
+      expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
+        manual_tasks: 0,
+        manual_problems: 0,
+      });
+      const view = await readManualCompletion(db, "learner", "stage");
+      expect(
+        view.units.flatMap((u) => u.tasks).find((t) => t.id === plain.input.taskId),
+      ).toMatchObject({ reviewSource: "human", manualReason: null });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it.each(["human", "ai", "tests", null] as const)(
     "旧データにmanualと本人の合格(%s)が混在しても、育成メモは本人の合格を数える",
@@ -2886,11 +3327,12 @@ describe("問題の提出", () => {
       const response = await post(input);
       expect(response.status, await response.clone().text()).toBe(400);
     }
-    const missing = await problemInput(CURRENT, PROBLEMS, "q01-add");
-    delete missing.problemId;
+    const { problemId: _problemId, ...missing } = await problemInput(CURRENT, PROBLEMS, "q01-add");
     const rejected = await post(missing);
-    expect(rejected.status).toBe(400);
-    expect(await rejected.json()).toMatchObject({ error: "拡張を更新してください" });
+    expect(rejected.status).toBe(410);
+    expect(await rejected.json()).toMatchObject({
+      error: "課題を開き直し、問題ごとに提出または相談してください",
+    });
     expect(await db.select().from(taskProblemResults)).toEqual([]);
     expect(await db.select().from(submissions)).toEqual([]);
     expect(await db.select().from(taskProgress)).toEqual([]);
@@ -3208,23 +3650,18 @@ describe("問題の提出", () => {
     ).toMatchObject([{ taskId: TASK_ID, taskContentHash: CURRENT, verdict: "pass" }]);
   });
 
-  it("相談と、問題の無い課題は AI の待ち行列に積む", async () => {
+  it("相談は人に届け、課題全体の新しい提出は受け付けない", async () => {
     const consult = await problemInput(CURRENT, PROBLEMS, "q01-add");
     consult.mode = "consult";
-    delete consult.problemId;
     const consulted = await post(consult);
     expect(consulted.status, await consulted.clone().text()).toBe(201);
     expect(await consulted.json()).toHaveProperty("row");
     expect(await db.select().from(taskProblemResults)).toEqual([]);
-    expect((await db.select().from(aiReviewJobs)).length).toBe(1);
-
-    const plainResponse = await post(plain.input);
-    expect(plainResponse.status, await plainResponse.clone().text()).toBe(201);
-    expect((await db.select().from(aiReviewJobs)).length).toBe(2);
-    expect(
-      (await db.select().from(submissions)).find((row) => row.taskId === plain.input.taskId)
-        ?.aiReviewStatus,
-    ).toBe("queued");
+    expect(await db.select().from(aiReviewJobs)).toEqual([]);
+    const { problemId: _problemId, ...wholeTask } = plain.input;
+    const rejected = await post(wholeTask);
+    expect(rejected.status).toBe(410);
+    expect(await db.select().from(submissions)).toMatchObject([{ submissionMode: "consult" }]);
   });
 });
 
@@ -3296,7 +3733,6 @@ async function problemInput(
     problemId,
     files: [{ path, content: Buffer.from(source).toString("base64") }],
     explanation: "",
-    support: [],
     protected: built.protectedFiles,
     localResult: {
       schemaVersion: 1,

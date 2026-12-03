@@ -277,7 +277,7 @@ staff のユーザー管理・成績台帳・割り当て一覧は `groupId` ク
 - `id` は STELLA のプロフィール ID。`externalId` はメンバー追加時の外部 ID (未設定は null)。
 - `lastActiveDate` は既存のつまずき検知と同じ日本時間の日付です。視聴・完了、手元の確認、本人の提出、復習、受講開始のうち最後の日を返し、記録がなければ null。手動合格は本人の活動に含めません。視聴の元記録が日単位なので、正確な時刻を作って返すことはしません。
 - ステージの `status` は受講登録なしなら `assigned`、開始済みなら `started`、修了日時ありなら `cleared`。日時は UTC ISO 形式、未到達は null。
-- `units` は課題を持つ単元、`tasks` は有効な通常課題です。予備の類題・無効な課題は含みません。
+- `units` は課題を持つ単元、`tasks` は有効な課題です。無効な課題は含みません。
 - 課題の `status` は現在の `task_progress.status` (記録なしは `not-started`)。`passed` は `passed` / `ai-passed` の確定合格です。手元のテスト合格 (`local-passed`) だけでは確定合格になりません。
 - `pendingReview` は `instructor-pending` (人の確認待ち) かどうか。
 - `source` は合格した提出の `review_source`: `tests` / `ai` / `human` / `manual`。未合格・出所未記録は null。複数の合格がある場合は最後の試行の出所です。

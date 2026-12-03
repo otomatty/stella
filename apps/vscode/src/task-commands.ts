@@ -4,10 +4,9 @@
  * - STELLA: 課題を確認する   … 開いているファイルの課題フォルダーで runner を実行する
  * - STELLA: 開発環境を診断する … Node.js・npm・Git の版を確かめる
  * - STELLA: 実行ログを表示する … 道具の出力をそのまま見る
- * - STELLA: 課題文を表示する   … README.md を OS のタブ付きで読み、先頭の「進め方」に
- *                               編集するファイルを開くリンクと課題の状態を出す
+ * - STELLA: 課題を表示する   … 課題のパネルに全問の進み具合といま取り組む問題を出す
  *
- * 課題文のパネル・ステータスバー・エディターの右上のボタンからは、課題フォルダー (または
+ * 課題のパネル・ステータスバー・CodeLens からは、課題フォルダー (または
  * そのファイル) を引数で受け取る。受け取った場所は、ワークスペースの中の課題フォルダーか
  * 改めて確かめてから使う (`requestedTaskRoot`)。
  *
@@ -19,18 +18,21 @@ import path from "node:path";
 import { type CiRunClaim, deployUrlProblem, runUrlProblem } from "@stella/shared/tasks/ci-run";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { problemStepLabel } from "@stella/shared/tasks/problem-steps";
-import { isFolderProblem, problemFiles } from "@stella/shared/tasks/problems";
+import {
+  allowsEmptyProblemSubmission,
+  problemCheckPath,
+  problemFiles,
+} from "@stella/shared/tasks/problems";
 import {
   canSubmit,
   type RunOutcome,
   type RunResult,
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
-import { CONSULT_SUPPORT_DETAIL } from "@stella/shared/tasks/support-record";
 import { RUNNERS } from "@stella/shared/tasks/runners";
 import * as vscode from "vscode";
 import { apiSession } from "./api.js";
-import { AuthSessionChanged, type AuthStore, onDidChangeAuthSession } from "./auth.js";
+import { AuthSessionChanged, onDidChangeAuthSession } from "./auth.js";
 import { type CatalogLesson, getCachedCatalog } from "./catalog.js";
 import { stellaUrl } from "./config.js";
 import { findTestLine } from "./find-test-line.js";
@@ -44,20 +46,13 @@ import {
   saveRunResult,
 } from "./runner/run-task.js";
 import type { SharedToolsPaths } from "./runner/shared-tools.js";
-import { isRunResult, type SupportEvent } from "@stella/shared/tasks/submission";
-import { readFileInRoot, resolveFileInRoot, writeStateFile } from "./runner/files.js";
+import { isRunResult } from "@stella/shared/tasks/submission";
+import { readFileInRoot, resolveFileInRoot } from "./runner/files.js";
 import type { CiRunInput } from "./runner/steps.js";
-import {
-  prepareLocalTaskSubmission,
-  readDistribution,
-  readRecordedSupport,
-  readSubmissionNotes,
-  sendTaskSubmission,
-  SUBMIT_AGAIN,
-} from "./task-submission.js";
+import { readDistribution, SUBMIT_AGAIN } from "./task-submission.js";
 import { applyRunProgress, checkProgressLabel, emptyCheckProgress } from "./task-check-progress.js";
 import { readTestSource, resolveDiagnosticFile } from "./task-diagnostics.js";
-import { readLastResult, resolveEditFiles } from "./task-guide.js";
+import { resolveEditFiles } from "./task-guide.js";
 import {
   onTaskReadmeVisible,
   showTaskPanel,
@@ -100,15 +95,8 @@ import {
   startTaskCheck,
   taskBusy,
 } from "./task-run-events.js";
-import {
-  getTaskState,
-  notifyProblemTaskOpened,
-  refreshTaskState,
-  registerTaskState,
-} from "./task-state.js";
+import { notifyProblemTaskOpened } from "./task-state.js";
 import { setCurrentTask } from "./task-status.js";
-import { registerSubmissionForms, showSubmissionForm } from "./submission-form.js";
-import type { SubmissionDraft } from "./submission-form-view.js";
 import { refreshLearningSidebar } from "./tree.js";
 
 let running = false;
@@ -137,7 +125,6 @@ function showBusy(): void {
     if (choice === ABORT_RUN) run.abort();
   });
 }
-export { helpUrl } from "./task-state.js";
 
 function findSubmissionLesson(
   lessons: readonly CatalogLesson[],
@@ -398,8 +385,14 @@ async function previousCiClaim(root: string, taskId: string): Promise<CiRunClaim
  * 形だけを確かめ、GitHub には問い合わせない。前回の確認で控えた URL を初期値にする。
  * 取り消したら undefined (確認しない)。
  */
-async function askCiRun(root: string, manifest: TaskManifest): Promise<CiRunInput | undefined> {
-  const previous = await previousCiClaim(root, manifest.id);
+async function askCiRun(
+  root: string,
+  manifest: TaskManifest,
+  problemId?: string,
+): Promise<CiRunInput | undefined> {
+  const previous = problemId
+    ? (await readProblemRun(root, manifest.id, problemId))?.ci
+    : await previousCiClaim(root, manifest.id);
   const runUrl = await vscode.window.showInputBox({
     title: "CI の実行 (1/2)",
     prompt:
@@ -475,7 +468,6 @@ async function selectTaskProblem(
     !manifest.problems?.some((problem) => problem.id === requestedProblem)
   )
     throw new Error("提出する問題がありません");
-  if (!manifest.problems?.length) return undefined;
   const snapshot = await loadTaskProblems(root, manifest, {
     trainingRoot: trainingRootOf(root),
   });
@@ -530,10 +522,19 @@ async function checkTask(
     if (manifestSha256 !== current.manifestSha256) selection = undefined;
     ({ manifest, manifestSha256 } = current);
   }
+  const selectProblem = () =>
+    selectTaskProblem(
+      root,
+      manifest,
+      options.forSubmission ? options.openPath : requestedProblemPath(root, options.requested),
+      options.requestedProblem,
+      options.forSubmission,
+    );
   // CI と公開の課題は、手元では GitHub の実行の URL と公開先を控え、コミットを確かめるだけ。
   let ci: CiRunInput | undefined;
   if (manifest.runner === "ci-deploy") {
-    ci = await askCiRun(root, manifest);
+    if (manifest.problems?.length) selection ??= await selectProblem();
+    ci = await askCiRun(root, manifest, selection?.id);
     if (!ci) return;
   }
   const action = options.forSubmission ? "提出の前に確認しています" : "課題を確認しています";
@@ -546,21 +547,13 @@ async function checkTask(
       );
       return undefined;
     });
-    selection ??= await selectTaskProblem(
-      root,
-      manifest,
-      options.forSubmission ? options.openPath : requestedProblemPath(root, options.requested),
-      options.requestedProblem,
-      options.forSubmission,
-    );
+    selection ??= await selectProblem();
     const problem = selection?.id;
     const problemIndex = manifest.problems?.findIndex(({ id }) => id === problem) ?? -1;
     const problemTitle = manifest.problems?.[problemIndex]?.title;
     const note = !options.forSubmission
       ? "確認だけを行います。まだ提出しません。"
-      : manifest.problems?.length
-        ? "すべて通ると、そのまま提出します。"
-        : "すべて通ると、振り返りを書いて提出します。";
+      : "すべて通ると、そのまま提出します。";
     const startedAt = Date.now();
     startTaskCheck({
       root,
@@ -623,14 +616,14 @@ async function checkTask(
         finishTaskCheck({ root, manifest, result, saved: false });
         output.appendLine(`結果を保存できませんでした: ${message}`);
         void vscode.window.showWarningMessage(
-          `確認の結果を .stella/last-run.json に保存できませんでした: ${message}`,
+          `確認の結果を .stella/${result.problemId ? `problem-runs/${result.problemId}.json` : "last-run.json"} に保存できませんでした: ${message}`,
         );
         return;
       }
     }
     finishTaskCheck({ root, manifest, result, saved: result.outcome !== "cancelled" });
     const panel = { kind: "result" as const, manifest, result, root };
-    const submitReady = canSubmit(result, isFolderProblem(manifest, result.problemId));
+    const submitReady = canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId));
     const snapshot = selection?.snapshot;
     const showProblemGuide =
       options.forSubmission &&
@@ -644,7 +637,7 @@ async function checkTask(
         !active ||
         (active.scheme === "file" && (await taskRootOf(active.fsPath)) === root);
       if (reveal)
-        await renderTaskReadme(root, {}, {}, snapshot, result).catch(() => showTaskPanel(panel));
+        await renderTaskReadme(root, {}, snapshot, result).catch(() => showTaskPanel(panel));
     } else if (
       !options.forSubmission ||
       result.outcome === "failed" ||
@@ -691,6 +684,7 @@ async function diagnoseCommand(output: vscode.OutputChannel): Promise<void> {
     const loaded = root ? await loadTask(root) : null;
     const environment = loaded?.ok ? loaded.manifest.environment : undefined;
     const manifest: TaskManifest = {
+      problems: [],
       schemaVersion: 1,
       id: "local/environment/diagnose",
       title: "開発環境の診断",
@@ -753,20 +747,18 @@ async function submitTaskCommand(
     const loaded = await loadTask(root);
     if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
     let { manifest } = loaded;
-    let problem: ProblemState | undefined;
-    let resubmitTaskId: string | undefined;
     if (mode === "submit") {
       const openPath = requestedProblemPath(root, requestedRoot);
       let selection = await selectTaskProblem(root, manifest, openPath, requestedProblem, true);
-      if (manifest.problems?.length && !selection) throw new Error("提出する問題がありません");
+      if (!selection) throw new Error("提出する問題がありません");
       const plan = RUNNERS[manifest.runner].plan;
       const previous =
-        plan === "git" || plan === "ci" || dirtyTaskDocuments(root).length > 0
+        plan === "git" ||
+        plan === "ci" ||
+        manifest.problems?.some(({ check }) => check) ||
+        dirtyTaskDocuments(root).length > 0
           ? undefined
-          : await (selection
-              ? prepareProblemSubmission(root, selection.id, [])
-              : prepareLocalTaskSubmission(loaded, "submit")
-            ).catch(() => undefined);
+          : await prepareProblemSubmission(root, selection.id).catch(() => undefined);
       let problemId = previous?.localResult.problemId;
       if (
         !previous?.localResult.taskContentHash ||
@@ -782,142 +774,58 @@ async function submitTaskCommand(
         });
         if (
           !checked ||
-          !canSubmit(checked.result, isFolderProblem(checked.manifest, checked.result.problemId))
+          !canSubmit(
+            checked.result,
+            allowsEmptyProblemSubmission(checked.manifest, checked.result.problemId),
+          )
         )
           return;
         ({ manifest, selection } = checked);
         problemId = checked.result.problemId;
       }
-      if (selection) {
-        if (problemId !== selection.id)
-          throw new Error(`確認した問題が一致しません。${SUBMIT_AGAIN}`);
-        if (dirtyTaskDocuments(root).length > 0)
-          throw new Error(`保存していない変更があります。${SUBMIT_AGAIN}`);
-        await submitProblemTask(root, manifest, problemId, selection.snapshot, session);
-        return;
-      }
-    } else {
-      let result: unknown;
-      if (manifest.problems?.length) {
-        const openPath = requestedProblemPath(root, undefined);
-        if (manifest.problemSteps) {
-          const selection = await selectTaskProblem(root, manifest, openPath, requestedProblem);
-          problem = selection?.snapshot.states.find(({ id }) => id === selection.id);
-        } else {
-          const { states } = await loadTaskProblems(root, manifest, {
-            trainingRoot: trainingRootOf(root),
-          });
-          problem =
-            states.find((state) => state.id === requestedProblem) ??
-            chooseProblem(states, openPath, manifest);
-        }
-        if (!problem) throw new Error("相談する問題がありません");
-        result = await readProblemRun(root, manifest.id, problem.id);
-        if (!result) throw new Error("先にこの問題を確認してください");
-      } else {
-        result = JSON.parse(
-          new TextDecoder().decode(
-            await readFileInRoot(root, ".stella/last-run.json", 1024 * 1024),
-          ),
-        );
-      }
-      if (!isRunResult(result) || result.taskId !== manifest.id)
-        throw new Error("先にこの課題を確認してください");
-      if (canSubmit(result, isFolderProblem(manifest, result.problemId))) {
-        if (!manifest.problems?.length) {
-          await refreshTaskState(root, manifest.id, { forceLms: true });
-          if (session === apiSession() && getTaskState(root, manifest.id)?.lmsStatus === "resubmit")
-            resubmitTaskId = manifest.id;
-        }
-        if (!resubmitTaskId) throw new Error("手元の確認が通っています。「提出」を使ってください");
-      }
+      if (!selection || problemId !== selection.id)
+        throw new Error(`確認した問題が一致しません。${SUBMIT_AGAIN}`);
+      if (dirtyTaskDocuments(root).length > 0)
+        throw new Error(`保存していない変更があります。${SUBMIT_AGAIN}`);
+      await submitProblemTask(root, manifest, problemId, selection.snapshot, session);
+      return;
     }
-    const saved = await readSubmissionNotes(root);
-    const notesFor = async (draft: SubmissionDraft) => {
-      const support: SupportEvent[] = [...(saved?.support ?? [])];
-      for (const event of await readRecordedSupport(root)) {
-        if (
-          !support.some(
-            (item) =>
-              item.kind === event.kind && item.at === event.at && item.detail === event.detail,
-          )
-        )
-          support.push(event);
-      }
-      return { ...draft, support };
-    };
-    const save = async (draft: SubmissionDraft) => {
-      const notes = await notesFor(draft);
-      await writeStateFile(root, "submission-notes.json", `${JSON.stringify(notes, null, 2)}\n`);
-    };
-    showSubmissionForm(
-      {
-        key: root,
-        title: problem ? `${manifest.title} (${problem.title})` : manifest.title,
-        mode,
-        debug: manifest.kind === "debug",
-        initial: saved,
-        reflectionSharing:
-          mode === "submit" && !manifest.problems?.length ? { session } : undefined,
-      },
-      {
-        save,
-        submit: async (draft) => {
-          if (running || submitting || taskBusy() !== undefined) {
-            showBusy();
-            throw new Error("いま処理しています。終わるまで待ってください");
-          }
-          setTaskBusy("submit");
-          try {
-            if (!workspaceRoots().some((owner) => isInside(root, owner)))
-              throw new Error("ワークスペース内の課題フォルダーを開いてください");
-            if (dirtyTaskDocuments(root).length > 0)
-              throw new Error(
-                mode === "consult"
-                  ? "保存していない変更があります。保存してもう一度確認してください"
-                  : `保存していない変更があります。${SUBMIT_AGAIN}`,
-              );
-            const notes = await notesFor(draft);
-            if (mode === "consult")
-              notes.support.push({
-                kind: "instructor",
-                at: new Date().toISOString(),
-                detail: CONSULT_SUPPORT_DETAIL,
-              });
-            try {
-              if (problem) await sendProblemConsultation(root, problem.id, notes, session);
-              else await sendTaskSubmission(root, mode, notes, session, resubmitTaskId);
-            } catch (error) {
-              if (!(error instanceof AuthSessionChanged)) throw error;
-              void vscode.window.showWarningMessage(SUBMISSION_SESSION_CHANGED);
-              return;
-            }
-            if (!manifest.problems) void refreshTaskState(root, manifest.id, { forceLms: true });
-            refreshLearningSidebar();
-            if (taskReadmeRoot() === root) {
-              void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
-            }
-            const webUrl = submissionWebUrl(manifest.id, problem?.id);
-            const result = "結果を見る";
-            void vscode.window
-              .showInformationMessage(
-                mode === "consult"
-                  ? "相談を送りました。管理者の返事は通知と、Web の教材の画面の『提出・レビューを確認する』に届きます。"
-                  : "提出しました。AI が確かめた結果は、ふつう数分で届きます。",
-                ...(mode === "consult" ? [OPEN_SUBMISSION_WEB] : [result, OPEN_SUBMISSION_WEB]),
-              )
-              .then(async (choice) => {
-                if (choice === result)
-                  await vscode.commands.executeCommand("stella.showTaskHelp", root);
-                else if (choice === OPEN_SUBMISSION_WEB)
-                  await vscode.env.openExternal(vscode.Uri.parse(webUrl));
-              });
-          } finally {
-            setTaskBusy(undefined);
-          }
-        },
-      },
+    const selection = await selectTaskProblem(
+      root,
+      manifest,
+      requestedProblemPath(root, undefined),
+      requestedProblem,
     );
+    if (!selection) throw new Error("相談する問題がありません");
+    const result = await readProblemRun(root, manifest.id, selection.id);
+    if (!result) throw new Error("先にこの問題を確認してください");
+    if (canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId)))
+      throw new Error("手元の確認が通っています。「確認して提出」を使ってください");
+    const explanation = await vscode.window.showInputBox({
+      title: "管理者に相談",
+      prompt: "困っていることを入力してください",
+      ignoreFocusOut: true,
+      validateInput: (value) => (value.length > 20_000 ? "相談は 20,000 文字までです" : undefined),
+    });
+    if (!explanation?.trim()) return;
+    if (session !== apiSession()) throw new AuthSessionChanged();
+    if (!workspaceRoots().some((owner) => isInside(root, owner)))
+      throw new Error("ワークスペース内の課題フォルダーを開いてください");
+    if (dirtyTaskDocuments(root).length > 0)
+      throw new Error("保存していない変更があります。保存してもう一度確認してください");
+    await sendProblemConsultation(root, selection.id, explanation.trim(), session);
+    refreshLearningSidebar();
+    if (taskReadmeRoot() === root)
+      void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
+    const webUrl = submissionWebUrl(manifest.id, selection.id);
+    void vscode.window
+      .showInformationMessage(
+        "相談を送りました。管理者の返事は Web の通知と問題のページに届きます。",
+        OPEN_SUBMISSION_WEB,
+      )
+      .then(async (choice) => {
+        if (choice === OPEN_SUBMISSION_WEB) await vscode.env.openExternal(vscode.Uri.parse(webUrl));
+      });
   } catch (e) {
     if (e instanceof AuthSessionChanged)
       void vscode.window.showWarningMessage(SUBMISSION_SESSION_CHANGED);
@@ -944,7 +852,7 @@ function reflectAcceptedProblem(
           id: state.id,
           title: state.title,
           source: state.source,
-          status: "submitted" as const,
+          status: response.styleStatus ? ("pending-style" as const) : ("submitted" as const),
           ...(state.onDisk ? { onDisk: true as const } : {}),
         }
       : state,
@@ -981,7 +889,7 @@ async function openNextProblemAfterSubmission(
   session: number | undefined,
 ): Promise<void> {
   if (
-    !next ||
+    !next?.source ||
     next.id === problemId ||
     previous.states.some(({ id, status }) => id === problemId && status === "submitted") ||
     releasePending ||
@@ -1038,7 +946,7 @@ async function submitProblemTask(
       const response = await sendProblemSubmission(root, problemId, session).catch(
         (error: unknown) => {
           if (session === apiSession() && taskReadmeRoot() === root)
-            void renderTaskReadme(root, { reveal: false }, {}, previous).catch(() => undefined);
+            void renderTaskReadme(root, { reveal: false }, previous).catch(() => undefined);
           throw error;
         },
       );
@@ -1048,9 +956,11 @@ async function submitProblemTask(
         const webUrl = submissionWebUrl(manifest.id, problemId);
         void vscode.window
           .showInformationMessage(
-            response.taskPassed
-              ? "課題に合格しました"
-              : `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
+            response.styleStatus
+              ? "提出しました。AI が書き方を確認中です"
+              : response.taskPassed
+                ? "課題に合格しました"
+                : `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
             OPEN_SUBMISSION_WEB,
           )
           .then(async (choice) => {
@@ -1088,13 +998,18 @@ async function submitProblemTask(
           session,
         );
         if (taskReadmeRoot() === root)
-          void renderTaskReadme(root, { reveal: false }, {}, problems).catch(() => undefined);
+          void renderTaskReadme(root, { reveal: false }, problems).catch(() => undefined);
         if (problems.releaseError) void vscode.window.showWarningMessage(problems.releaseError);
         if (refreshError) throw refreshError;
         return;
       }
       const marked = previous.states.map((state) =>
-        state.id === problemId ? { ...state, status: "submitted" as const } : state,
+        state.id === problemId
+          ? {
+              ...state,
+              status: response.styleStatus ? ("pending-style" as const) : ("submitted" as const),
+            }
+          : state,
       );
       const snapshot: TaskProblems = {
         ...previous,
@@ -1113,7 +1028,9 @@ async function submitProblemTask(
         void vscode.window.showInformationMessage("課題に合格しました");
       } else {
         void vscode.window.showInformationMessage(
-          `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
+          response.styleStatus
+            ? "提出しました。AI が書き方を確認中です"
+            : `提出しました (${problemCountLabel(response.passedProblems, response.totalProblems)})`,
         );
         await openNextProblemAfterSubmission(
           root,
@@ -1126,7 +1043,7 @@ async function submitProblemTask(
         );
       }
       if (taskReadmeRoot() === root) {
-        void renderTaskReadme(root, { reveal: false }, {}, snapshot).catch(() => undefined);
+        void renderTaskReadme(root, { reveal: false }, snapshot).catch(() => undefined);
       }
     },
   );
@@ -1172,49 +1089,30 @@ async function failedTestLines(
   return lines;
 }
 
-/** 課題文は 1 MB まで。課題フォルダーの中の README.md だけを読む。 */
-const README_MAX_BYTES = 1024 * 1024;
-
-/**
- * 課題文 (README.md) のパネルを描く。課題の定義を読めれば、先頭に「進め方」(編集する
- * ファイル・確認・提出のリンクと、前回の確認と課題の状態から決めた「いまやること」) を置く。
- * `reveal: false` は中身を新しくするだけで、ステータスバーの課題は
- * 変えない — 確認の間に受講者が別の課題のファイルへ移っていれば、そちらが今の課題のため。
- */
+/** 問題と確認結果を表示する。背景で更新するときは、現在の課題を切り替えない。 */
 async function renderTaskReadme(
   root: string,
   options: { reveal?: boolean } = {},
-  refresh: { forceLms?: boolean; skipLms?: boolean } = {},
   problemSnapshot?: TaskProblems,
   latestRun?: RunResult,
 ): Promise<void> {
   const loaded = await loadTask(root);
-  const manifest = loaded.ok ? loaded.manifest : undefined;
-  const markdown = manifest?.problems?.length
-    ? ""
-    : new TextDecoder().decode(await readFileInRoot(root, "README.md", README_MAX_BYTES));
-  if (!manifest) {
-    const title = path.basename(root);
-    showTaskReadme({ title, markdown, root }, options);
-    if (options.reveal !== false) setCurrentTask({ root, title });
-    return;
-  }
+  if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
+  const { manifest } = loaded;
   const session = apiSession();
-  const [edit, problems] = await Promise.all([
-    manifest.problems?.length ? { files: [], missing: [] } : resolveEditFiles(root, manifest),
-    manifest.problems?.length
-      ? (problemSnapshot ??
-        loadTaskProblems(root, manifest, { trainingRoot: trainingRootOf(root) }))
-      : undefined,
-    refreshTaskState(root, manifest.id, refresh),
-  ]);
+  const problems =
+    problemSnapshot ??
+    (await loadTaskProblems(root, manifest, { trainingRoot: trainingRootOf(root) }));
   const activePath = requestedProblemPath(root, undefined);
-  const activeProblem = activePath && problemForPath(manifest, activePath);
+  const activeProblem = activePath ? problemForPath(manifest, activePath) : undefined;
   const selected =
-    activeProblem && activeProblem.folder
+    activeProblem && (activeProblem.folder || activeProblem.style)
       ? problems?.states.find(
           ({ id, status, lockReason }) =>
-            id === activeProblem.id && status !== "submitted" && !lockReason,
+            id === activeProblem.id &&
+            status !== "submitted" &&
+            status !== "pending-style" &&
+            !lockReason,
         )
       : undefined;
   const current = selected || (problems && problemToWorkOn(problems.states));
@@ -1226,14 +1124,17 @@ async function renderTaskReadme(
   const problemTestLines = await failedTestLines(root, problemRun);
   let problemTestSource: { problemId: string; source: string } | undefined;
   if (current) {
-    const test = problemFiles(manifest.runner, current.id, current.folder ? true : undefined)?.test;
+    const problem = manifest.problems?.find(({ id }) => id === current.id);
+    const test =
+      problem &&
+      (problemCheckPath(problem) ??
+        problemFiles(manifest.runner, problem.id, problem.folder)?.test);
     if (test && /(?:\.test\.[jt]s|\.checks\.json)$/.test(test)) {
       const source = await readTestSource(root, path.resolve(root, test));
       if (source) problemTestSource = { problemId: current.id, source };
     }
   }
   if (problems && session !== apiSession()) return;
-  const { lastRun, lmsStatus, helpLabel } = getTaskState(root, manifest.id) ?? {};
   const server = problems?.server;
   const stageId =
     problems &&
@@ -1242,13 +1143,10 @@ async function renderTaskReadme(
   showTaskReadme(
     {
       title: manifest.title,
-      markdown,
       root,
       guide: {
         root,
         manifest,
-        edit,
-        ...(lastRun ? { lastRun } : {}),
         ...(problems ? { problems: problems.states } : {}),
         ...(selected ? { selectedProblemId: selected.id } : {}),
         ...(problems?.releaseError ? { releaseError: problems.releaseError } : {}),
@@ -1256,10 +1154,6 @@ async function renderTaskReadme(
         ...(problemRun ? { problemRun, problemTestLines } : {}),
         ...(problemTestSource ? { problemTestSource } : {}),
         ...(stageId ? { stageId } : {}),
-        ...(problems && helpLabel && !refresh.skipLms ? { helpLabel } : {}),
-        ...(!manifest.problems && lmsStatus && !refresh.skipLms && session === apiSession()
-          ? { taskStatus: lmsStatus }
-          : {}),
       },
     },
     options,
@@ -1269,17 +1163,13 @@ async function renderTaskReadme(
     setCurrentTask({
       root,
       title: manifest.title,
-      ...(problems
-        ? {
-            ...problemTaskProgress(manifest, problems),
-            problemActionsAvailable: !problems.releasePending,
-          }
-        : { taskId: manifest.id }),
+      ...problemTaskProgress(manifest, problems),
+      problemActionsAvailable: !problems.releasePending,
     });
   }
 }
 
-/** 課題文 (README.md) を OS のタブ付きで表示する。フォルダーの信頼は問わない。 */
+/** 課題のパネルを表示する。フォルダーの信頼は問わない。 */
 async function showTaskReadmeCommand(requested?: unknown): Promise<void> {
   const root = await requestedTaskRoot(requested);
   if (!root) {
@@ -1289,7 +1179,7 @@ async function showTaskReadmeCommand(requested?: unknown): Promise<void> {
     return;
   }
   try {
-    await renderTaskReadme(root, {}, { forceLms: true });
+    await renderTaskReadme(root);
   } catch (e) {
     void vscode.window.showErrorMessage(
       `課題文を表示できませんでした: ${e instanceof Error ? e.message : String(e)}`,
@@ -1328,16 +1218,14 @@ async function showLastResultCommand(requested?: unknown): Promise<void> {
   const loaded = root ? await loadTask(root) : undefined;
   if (loaded?.ok) {
     const { root, manifest } = loaded;
-    const result = manifest.problems
-      ? await readLastProblemResult(root, manifest, requested)
-      : await readLastResult(root, manifest.id);
+    const result = await readLastProblemResult(root, manifest, requested);
     if (result) {
       showTaskPanel({ kind: "result", root, manifest, result });
       return;
     }
   }
   void vscode.window.showInformationMessage(
-    "まだ確認していません。「提出する」か「課題を確認する」を実行してください",
+    "まだ確認していません。「確認して提出」か「課題を確認する」を実行してください",
   );
 }
 
@@ -1397,9 +1285,7 @@ async function openProblemLocation(
   });
 }
 
-export function registerTaskCommands(context: vscode.ExtensionContext, auth: AuthStore): void {
-  registerTaskState(context, auth);
-  registerSubmissionForms(context);
+export function registerTaskCommands(context: vscode.ExtensionContext): void {
   const output = vscode.window.createOutputChannel("STELLA 実行ログ");
   const sharedTools: SharedToolsPaths = {
     storageDir: context.globalStorageUri.fsPath,
@@ -1427,8 +1313,7 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
     }),
     onDidChangeAuthSession(() => {
       const root = taskReadmeRoot();
-      if (root)
-        void renderTaskReadme(root, { reveal: false }, { skipLms: true }).catch(() => undefined);
+      if (root) void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
     }),
     onTaskReadmeVisible((root) => {
       void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
@@ -1444,7 +1329,8 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
             loaded.ok &&
             taskReadmeRoot() === root &&
             vscode.window.activeTextEditor?.document.uri === uri &&
-            problemForPath(loaded.manifest, rel)?.folder
+            (problemForPath(loaded.manifest, rel)?.folder ||
+              problemForPath(loaded.manifest, rel)?.style)
           )
             return renderTaskReadme(root, { reveal: false });
         })
@@ -1461,7 +1347,12 @@ export function registerTaskCommands(context: vscode.ExtensionContext, auth: Aut
       if (focused && root) {
         void loadTask(root)
           .then((loaded) => {
-            if (loaded.ok && loaded.manifest.problemSteps && taskReadmeRoot() === root)
+            if (
+              loaded.ok &&
+              (loaded.manifest.problemSteps ||
+                loaded.manifest.problems.some(({ style }) => style)) &&
+              taskReadmeRoot() === root
+            )
               return renderTaskReadme(root, { reveal: false });
           })
           .catch(() => undefined);

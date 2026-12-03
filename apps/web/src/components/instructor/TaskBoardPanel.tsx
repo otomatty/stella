@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
-  AI_REVIEW_STATUS_LABELS,
-  type AiReviewStatus,
-  CONFIDENCE_LABELS,
-  RUBRIC_RESULT_LABELS,
-} from "@stella/shared/review/ai-review";
-import {
   REVIEW_QUEUE_GROUP_LABELS,
   reviewQueueGroup,
   type TaskBoard,
@@ -28,7 +22,6 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { createAnnouncement } from "@/lib/notifications-api";
 import { fetchTaskBoard, routeToDiscovery } from "@/lib/review-desk-api";
-import { cn } from "@/lib/utils";
 
 interface TaskBoardPanelBaseProps {
   taskId: string;
@@ -40,13 +33,11 @@ interface TaskBoardPanelBaseProps {
 type TaskBoardPanelProps = TaskBoardPanelBaseProps &
   ({ embedded: true; onClose?: () => void } | { embedded?: false; onClose: () => void });
 
-const RESULT_VARIANT = { met: "success", unmet: "danger", undetermined: "warning" } as const;
 const VERDICT_LABELS = { pass: "合格", resubmit: "再提出", fail: "不合格" } as const;
 
 /**
- * 同じ課題の提出を並べて見る (#34、07 §6.4 の 5)。受講者ごとの最新の提出と、ルーブリックの
- * 項目ごとの「満たさない」の数を出す。共通のつまずきは、ステージの受講者全体への補足 (お知らせ) か、
- * つまずき教材 (発見教材) の待ち行列に回す。
+ * 同じ課題の受講者ごとの最新の提出を並べる。共通のつまずきは受講者全体に補足を送るか、
+ * つまずき教材の待ち行列に回す。
  */
 export function TaskBoardPanel({
   embedded = false,
@@ -96,9 +87,9 @@ export function TaskBoardPanel({
     }
   };
 
-  const toDiscovery = async (rubricId: string | null) => {
+  const toDiscovery = async () => {
     try {
-      const { topic } = await routeToDiscovery(taskId, rubricId);
+      const { topic } = await routeToDiscovery(taskId, null);
       toast.success(`発見教材の待ち行列に回しました: ${topic}`, {
         action: { label: "発見教材を開く", onClick: onOpenDiscovery },
       });
@@ -138,76 +129,8 @@ export function TaskBoardPanel({
           </p>
           <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Card className="overflow-hidden">
-              <CardHeader>
-                <CardTitle>項目ごとの結果 (AI)</CardTitle>
-              </CardHeader>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>項目</TableHead>
-                    <TableHead>満たす</TableHead>
-                    <TableHead>満たさない</TableHead>
-                    <TableHead>判断できない</TableHead>
-                    <TableHead />
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {board.items.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center text-ink-3 py-6">
-                        この課題にはルーブリックの項目がありません
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    board.items.map((item) => (
-                      <TableRow
-                        key={item.id}
-                        // 半数以上が満たさない項目は共通のつまずきとして目立たせる。
-                        className={cn(
-                          item.unmet * 2 >=
-                            Math.max(1, item.met + item.unmet + item.undetermined) &&
-                            item.unmet > 0 &&
-                            "bg-danger-soft/40",
-                        )}
-                      >
-                        <TableCell>
-                          <div className="text-[12.5px]">{item.criterion}</div>
-                          <div className="text-[11px] text-ink-3 font-mono">
-                            {item.id} · {item.required ? "必須" : "任意"}
-                          </div>
-                          {item.current ? null : (
-                            // ルーブリックの改訂で今の版から外れた項目 (題名は判定した時点のもの)。
-                            <Badge className="mt-0.5">前のバージョンの項目</Badge>
-                          )}
-                        </TableCell>
-                        <TableCell>{item.met}</TableCell>
-                        <TableCell>{item.unmet}</TableCell>
-                        <TableCell>{item.undetermined}</TableCell>
-                        <TableCell>
-                          <Button
-                            size="sm"
-                            type="button"
-                            disabled={
-                              !item.current || (item.unmet === 0 && item.undetermined === 0)
-                            }
-                            title={
-                              item.current
-                                ? undefined
-                                : "前のバージョンの項目は発見教材に回せません (今の課題の項目で回してください)"
-                            }
-                            onClick={() => void toDiscovery(item.id)}
-                          >
-                            <Compass size={11} />
-                            つまずき教材へ
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
               <div className="px-4 py-3">
-                <Button size="sm" type="button" onClick={() => void toDiscovery(null)}>
+                <Button size="sm" type="button" onClick={() => void toDiscovery()}>
                   <Compass size={11} />
                   課題全体をつまずき教材へ回す
                 </Button>
@@ -253,69 +176,44 @@ export function TaskBoardPanel({
                 <TableRow>
                   <TableHead>受講者</TableHead>
                   <TableHead>状態</TableHead>
-                  <TableHead>確信度</TableHead>
-                  <TableHead>満たさない項目</TableHead>
                   <TableHead>提出</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {board.submissions.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-ink-3 py-6">
+                    <TableCell colSpan={3} className="text-center text-ink-3 py-6">
                       提出はまだありません
                     </TableCell>
                   </TableRow>
                 ) : (
-                  board.submissions.map((s) => {
-                    const unmet = Object.entries(s.rubric).filter(([, r]) => r !== "met");
-                    return (
-                      <TableRow
-                        key={s.submissionId}
-                        interactive
-                        onClick={() => onOpen(s.submissionId)}
-                      >
-                        <TableCell className="font-medium">{s.studentName}</TableCell>
-                        <TableCell>
-                          {s.verdict ? (
-                            <Badge variant={s.verdict === "pass" ? "success" : "warning"}>
-                              {passByLabel(s) ?? VERDICT_LABELS[s.verdict]}
-                            </Badge>
-                          ) : s.aiReviewStatus === "escalated" ? (
-                            <Badge variant="warning">
-                              {
-                                REVIEW_QUEUE_GROUP_LABELS[
-                                  reviewQueueGroup({ taskId, routeReasons: s.routeReasons })
-                                ]
-                              }
-                            </Badge>
-                          ) : s.aiReviewStatus ? (
-                            <Badge>
-                              {AI_REVIEW_STATUS_LABELS[s.aiReviewStatus as AiReviewStatus]}
-                            </Badge>
-                          ) : (
-                            "-"
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          {s.confidence ? CONFIDENCE_LABELS[s.confidence] : "-"}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex flex-wrap gap-1">
-                            {unmet.length === 0
-                              ? "-"
-                              : unmet.map(([id, result]) => (
-                                  <Badge key={id} variant={RESULT_VARIANT[result]}>
-                                    {id} {RUBRIC_RESULT_LABELS[result]}
-                                  </Badge>
-                                ))}
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-ink-3">
-                          {s.attempt}回目 · {new Date(s.submittedAt).toLocaleDateString("ja-JP")}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })
+                  board.submissions.map((s) => (
+                    <TableRow
+                      key={s.submissionId}
+                      interactive
+                      onClick={() => onOpen(s.submissionId)}
+                    >
+                      <TableCell className="font-medium">{s.studentName}</TableCell>
+                      <TableCell>
+                        {s.verdict ? (
+                          <Badge variant={s.verdict === "pass" ? "success" : "warning"}>
+                            {passByLabel(s) ?? VERDICT_LABELS[s.verdict]}
+                          </Badge>
+                        ) : (
+                          <Badge variant="warning">
+                            {
+                              REVIEW_QUEUE_GROUP_LABELS[
+                                reviewQueueGroup({ taskId, routeReasons: s.routeReasons })
+                              ]
+                            }
+                          </Badge>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-ink-3">
+                        {s.attempt}回目 · {new Date(s.submittedAt).toLocaleDateString("ja-JP")}
+                      </TableCell>
+                    </TableRow>
+                  ))
                 )}
               </TableBody>
             </Table>

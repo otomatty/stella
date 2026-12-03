@@ -4,11 +4,10 @@ import {
   cleanMessage,
   findInlineLintConfig,
   parseEslintReport,
-  parseMsbuildDiagnostics,
   parseOxlintReport,
   parsePlaywrightReport,
   parsePrettierList,
-  parseTrxReport,
+  parseTscDiagnostics,
   parseVitestReport,
   redactLocalPaths,
   relativePath,
@@ -19,7 +18,7 @@ import {
 const ROOT = "/work/task";
 
 function fixture(name: string): unknown {
-  return JSON.parse(readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), "utf8"));
+  return JSON.parse(textFixture(name));
 }
 
 function textFixture(name: string): string {
@@ -353,25 +352,25 @@ describe("relativePath", () => {
 });
 
 describe("redactLocalPaths", () => {
-  const root = "C:\\Users\\山田 太郎\\web-training\\csharp\\u02\\q01";
+  const root = "C:\\Users\\山田 太郎\\web-training\\typescript\\u02\\q01";
   const home = "C:\\Users\\山田 太郎";
 
   it("Windows では大文字小文字と区切りを無視して課題フォルダーとホームを消す", () => {
     const text = [
-      "c:/Users/山田 太郎/web-training/csharp/u02/q01/src/Answers.cs",
+      "c:/Users/山田 太郎/web-training/typescript/u02/q01/src/answers.ts",
       `${root}\\Task.csproj`,
       root,
-      `${home}\\.nuget\\packages\\xunit`,
-      "C:\\Program Files\\dotnet\\sdk\\Task.dll",
+      `${home}\\AppData\\Local\\npm-cache`,
+      "C:\\Program Files\\nodejs\\node.exe",
       "そのまま残す",
     ].join("\n");
     expect(redactLocalPaths(text, { root, home, platform: "win32" })).toBe(
       [
-        "src/Answers.cs",
+        "src/answers.ts",
         "Task.csproj",
         ".",
-        "~\\.nuget\\packages\\xunit",
-        "C:\\Program Files\\dotnet\\sdk\\Task.dll",
+        "~\\AppData\\Local\\npm-cache",
+        "C:\\Program Files\\nodejs\\node.exe",
         "そのまま残す",
       ].join("\n"),
     );
@@ -400,98 +399,114 @@ describe("redactLocalPaths", () => {
   });
 });
 
-describe("parseTrxReport", () => {
-  const symbolMessage = [
-    "Assert.Equal() Failure: Strings differ",
-    "           ↓ (pos 0)",
-    'Expected: "[a&b]"',
-    'Actual:   "<a&b>"',
-    "           ↑ (pos 0)",
-  ].join("\n");
+describe("parseVitestReport の個別結果", () => {
+  const report = (...assertionResults: unknown[]) => ({ testResults: [{ assertionResults }] });
 
-  it("失敗と成功を読み、文字参照と改行を戻す", () => {
-    const tests = parseTrxReport(textFixture("dotnet-test.trx"));
-    expect(tests?.map((test) => [test.name, test.status, test.file])).toEqual([
-      ['記号 <a> & "b" を囲む', "failed", undefined],
-      ["Q11 1 から N の合計(n: 1, expected: 1)", "failed", undefined],
-      ["Q11 1 から N の合計(n: 4, expected: 10)", "failed", undefined],
-      ["Q01 1 から N", "passed", undefined],
+  it("記号と複数行を含む失敗メッセージを成功と区別する", () => {
+    const title = '記号 <a> & "b" を囲む';
+    const message = 'Expected: "[a&b]"\nActual: "<a&b>"';
+    expect(
+      parseVitestReport(
+        report(
+          { title, status: "failed", failureMessages: [message] },
+          { title: "通る", status: "passed", failureMessages: ["不要"] },
+        ),
+        ROOT,
+      )?.tests,
+    ).toEqual([
+      { name: title, status: "failed", message },
+      { name: "通る", status: "passed" },
     ]);
-    expect(tests?.[0]?.message).toBe(symbolMessage);
-    expect(tests?.[1]?.message).toBe(
-      "Assert.Equal() Failure: Values differ\nExpected: 1\nActual:   0",
-    );
-    expect(tests?.[2]?.message).toBe(
-      "Assert.Equal() Failure: Values differ\nExpected: 10\nActual:   6",
-    );
-    expect(tests?.[3]?.message).toBeUndefined();
-    expect(tests?.[0]?.message).not.toContain("\r");
-    expect(tests?.[0]?.message).not.toContain("AnswersTests.cs");
   });
 
-  it("TestRun が無ければ null", () => {
-    expect(parseTrxReport('<UnitTestResult testName="a" outcome="Passed" />')).toBeNull();
+  it("suite の一覧がない出力は読めない", () => {
+    expect(
+      parseVitestReport({ assertionResults: [{ title: "a", status: "passed" }] }, ROOT),
+    ).toBeNull();
   });
 
-  it("UnitTestResult が無ければ空配列", () => {
-    expect(parseTrxReport("<TestRun><Results></Results></TestRun>")).toEqual([]);
+  it("空の suite はテストが見つからない", () => {
+    expect(parseVitestReport(report(), ROOT)).toEqual({
+      status: "error",
+      summary: "テストが見つかりませんでした",
+      tests: [],
+    });
   });
 
-  it("失敗メッセージとテスト名の課題フォルダーを相対パスにする", () => {
-    const root = "C:\\Users\\山田 太郎\\web-training\\csharp\\u02\\q01";
-    const home = "C:\\Users\\山田 太郎";
-    const xml = `<TestRun><Results>
-      <UnitTestResult testName="${root}\\src\\Answers.cs" outcome="Failed">
-        <Output><ErrorInfo><Message>see ${root}\\src\\Answers.cs and ${home}\\.nuget\\x</Message></ErrorInfo></Output>
-      </UnitTestResult>
-    </Results></TestRun>`;
-    expect(parseTrxReport(xml, { root, home, platform: "win32" })).toEqual([
+  it("テストファイルと失敗メッセージを課題からの相対パスにする", () => {
+    const root = "C:\\Users\\山田 太郎\\web-training\\typescript\\u02\\q01";
+    const test = `${root}\\tests\\answer.test.ts`;
+    expect(
+      parseVitestReport(
+        {
+          testResults: [
+            {
+              name: test,
+              assertionResults: [
+                {
+                  title: "値を返す",
+                  status: "failed",
+                  failureMessages: [`at ${test}:5:2`],
+                },
+              ],
+            },
+          ],
+        },
+        root,
+      )?.tests,
+    ).toEqual([
       {
-        name: "src\\Answers.cs",
+        name: "値を返す",
+        file: "tests/answer.test.ts",
         status: "failed",
-        message: "see src\\Answers.cs and ~\\.nuget\\x",
+        message: "at tests\\answer.test.ts:5:2",
       },
     ]);
   });
 
-  it("自己終了の要素と NotExecuted を読む", () => {
-    const xml = `<TestRun><Results>
-      <UnitTestResult testName="done" outcome="Passed" />
-      <UnitTestResult outcome="NotExecuted" testName="later" />
-    </Results></TestRun>`;
-    expect(parseTrxReport(xml)).toEqual([
+  it("保留中と todo のテストは省略として残す", () => {
+    expect(
+      parseVitestReport(
+        report(
+          { title: "done", status: "passed" },
+          { title: "later", status: "pending" },
+          { title: "todo", status: "todo" },
+        ),
+        ROOT,
+      )?.tests,
+    ).toEqual([
       { name: "done", status: "passed" },
       { name: "later", status: "skipped" },
+      { name: "todo", status: "skipped" },
     ]);
   });
 });
 
-describe("parseMsbuildDiagnostics", () => {
-  const root = "C:\\Users\\山田 太郎\\web-training\\csharp\\u02\\t01";
-  const compile = `${root}\\src\\Answers.cs(5,22): error CS1002: ; が必要です [${root}\\Task.csproj]`;
+describe("parseTscDiagnostics", () => {
+  const root = "C:\\Users\\山田 太郎\\web-training\\typescript\\u02\\t01";
+  const compile = `${root}\\src\\answers.ts(5,22): error TS1005: ; が必要です`;
 
-  it("課題フォルダーの中は相対パスにし、外・警告・NU1004・重複は読まない", () => {
+  it("課題フォルダーの中は相対パスにし、外・警告・位置がないエラーは読まない", () => {
     const output = [
       compile,
-      compile,
-      `${root}\\src\\Answers.cs(5,22): warning CS0219: 未使用です [${root}\\Task.csproj]`,
-      `${root}\\Task.csproj : error NU1004: パッケージ参照が lock ファイルと一致しません`,
-      "C:\\Users\\山田 太郎\\other\\Foo.cs(1,1): error CS1002: ; が必要です",
+      `${root}\\src\\answers.ts(5,22): warning TS6133: 未使用です`,
+      `error TS5058: tsconfig.json がありません`,
+      "C:\\Users\\山田 太郎\\other\\foo.ts(1,1): error TS1005: ; が必要です",
     ].join("\n");
-    expect(parseMsbuildDiagnostics(output, root, "win32")).toEqual([
+    expect(parseTscDiagnostics(output, root, "win32")).toEqual([
       {
-        file: "src/Answers.cs",
+        file: "src/answers.ts",
         line: 5,
         column: 22,
-        ruleId: "CS1002",
+        ruleId: "TS1005",
         message: "; が必要です",
         severity: "error",
       },
       {
-        file: "Foo.cs",
+        file: "foo.ts",
         line: 1,
         column: 1,
-        ruleId: "CS1002",
+        ruleId: "TS1005",
         message: "; が必要です",
         severity: "error",
       },
@@ -500,13 +515,13 @@ describe("parseMsbuildDiagnostics", () => {
 
   it("POSIX のパスを相対パスにする", () => {
     const posixRoot = "/work/task";
-    const output = `${posixRoot}/src/Answers.cs(3,1): error CS0103: 名前が存在しません [${posixRoot}/Task.csproj]`;
-    expect(parseMsbuildDiagnostics(output, posixRoot, "linux")).toEqual([
+    const output = `${posixRoot}/src/answers.ts(3,1): error TS2304: 名前が存在しません`;
+    expect(parseTscDiagnostics(output, posixRoot, "linux")).toEqual([
       {
-        file: "src/Answers.cs",
+        file: "src/answers.ts",
         line: 3,
         column: 1,
-        ruleId: "CS0103",
+        ruleId: "TS2304",
         message: "名前が存在しません",
         severity: "error",
       },
