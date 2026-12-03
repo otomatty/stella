@@ -1,0 +1,61 @@
+{
+  "id": "claude-developer-foundations/m8-cost-speed-and-models/q04-fix-cut-off-answers",
+  "title": "校閲結果が途中で切れるのを直す",
+  "kind": "debug",
+  "pattern": "stop-reason-routing",
+  "skills": {
+    "uses": [
+      "claude-messages-request",
+      "claude-model-selection"
+    ],
+    "assesses": [
+      "claude-model-selection",
+      "claude-stop-reason"
+    ]
+  },
+  "runner": "node-test",
+  "environment": "node-test-02",
+  "submit": {
+    "files": [
+      "src/*.js"
+    ],
+    "explanation": false,
+    "debuggingRecord": false
+  },
+  "support": {
+    "hintLevels": 2,
+    "solutionUnlock": "attempts-or-passed"
+  },
+  "sources": [
+    "SRC-claude-docs-messages-20261031",
+    "SRC-claude-docs-thinking-20261031",
+    "SRC-claude-docs-effort-set-20261031",
+    "SRC-claude-docs-stop-reasons-20261031"
+  ],
+  "estimatedMinutes": 45,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    ".oxlintrc.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    "tests/**"
+  ],
+  "toolchain": 2,
+  "checks": {
+    "lint": true,
+    "format": true
+  },
+  "problems": [
+    {
+      "id": "q04-01-read-proofreading",
+      "title": "校閲結果が途中で切れるのを直す",
+      "after": "8-4-3",
+      "refs": [
+        "8-4-1",
+        "8-4-2"
+      ]
+    }
+  ]
+}

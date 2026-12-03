@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@5",
-  "contentHash": "896fe0196067070a7c4797338b5108dedf092106bb6b9a4845b8337ab6cc8a25",
+  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@6",
+  "contentHash": "5813fd78c613ecce560bf6ccfa2429d2b912df38e904f5791b3cb870347c6f68",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -281,6 +281,34 @@
         "SRC-claude-docs-cache-diagnostics-20261126"
       ],
       "usedFor": "更新頻度の違う入力への区切りの配置と、リクエストの前半の差を層ごとに探す課題の仕様",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q04-fix-cut-off-answers/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": [
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-thinking-20261031",
+        "SRC-claude-docs-effort-set-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
+      ],
+      "usedFor": "教材独自の課題。effort に応じた出力上限の設定と、上限で止まった校閲結果を未完了として扱う関数の受入条件。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q05-fix-model-switch-check/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": [
+        "SRC-claude-docs-choosing-model-20261031",
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-docs-eval-reliability-20261126",
+        "SRC-claude-docs-cost-per-task-20261126"
+      ],
+      "usedFor": "教材独自の課題。同じ評価セットでの合格率と応答時間、再処理を含む完了までの費用を使った切り替え判定の受入条件。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
