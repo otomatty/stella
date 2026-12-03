@@ -1,21 +1,24 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u06-context@3",
-  "contentHash": "aaef948a909c9f1084f6a7ef84904c1e8b5433185449badb2a5e31941e6432f8",
+  "unitId": "claude-developer-practice/u06-context@4",
+  "contentHash": "29f90500da0879aee1395121e4f08bd7679862b5da5d109e673f295f6b521f3d",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-few-shot/knowledge.md",
       "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
-      "usedFor": "「休業日と営業時間外を分ける」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "分類の境目を、両側の例で示す方法の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-context-budget/knowledge.md",
-      "sourceRefs": ["SRC-anthropic-context-engineering-20261031"],
-      "usedFor": "「会議の文字起こしを短い枠に収める」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-hallucinations-20261031"
+      ],
+      "usedFor": "最新版の検索結果から根拠の前後を資料枠に収める判断と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -23,19 +26,91 @@
     {
       "contentId": "l3-abstain/knowledge.md",
       "sourceRefs": ["SRC-claude-docs-hallucinations-20261031"],
-      "usedFor": "「写っていない製造番号を扱う」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "提供された資料で値を確認できないときの回答保留の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l4-prune-results/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-context-editing-20261126"],
+      "usedFor": "古いツール結果を外し、直近の結果を残すコンテキストの編集の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-compact/knowledge.md",
       "sourceRefs": [
-        "SRC-claude-docs-context-editing-20261126",
-        "SRC-claude-docs-manage-tool-context-20261126",
-        "SRC-claude-docs-context-windows-20261031"
+        "SRC-claude-docs-compaction-20261031",
+        "SRC-anthropic-context-engineering-20261031"
       ],
-      "usedFor": "「読み終えたログが枠を埋める」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "決定事項と未決事項を要約に残す会話の圧縮の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-delegate/knowledge.md",
+      "sourceRefs": ["SRC-claude-code-sdk-subagents-20261031"],
+      "usedFor": "サブエージェントによる調査中のコンテキストの分離の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-regression/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-docs-prompting-20261031"],
+      "usedFor": "回帰評価で判明した不足を指示に反映し、同じ基準で測る手順の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-system/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-messages-system-20261031"],
+      "usedFor": "リクエスト全体で使う前提を system に置く方法の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l9-json-schema/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-combined-20261031"
+      ],
+      "usedFor": "最終応答の JSON スキーマとツール入力の strict の使い分けの判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l10-validate-count/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-structured-considerations-20261031"
+      ],
+      "usedFor": "構造化出力を受信した後の終了理由の確認と範囲検証の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l11-parse-fallback/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-claude-docs-structured-considerations-20261031"
+      ],
+      "usedFor": "自由文に求める形式の明示と、受け取った値の検証の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l12-citation-links/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-citations-20261126"],
+      "usedFor": "引用の文書番号とページの位置を使った原文への参照の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
