@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-practice/u07-safety@4",
-  "contentHash": "a8baae62a692def62032b720935352cd1c5bbd44e08642198e3dff40b73ada07",
+  "contentHash": "7e5121fcbb9bfaecad12b7d60f89defff2549d8299c3657013233328fb98fad5",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

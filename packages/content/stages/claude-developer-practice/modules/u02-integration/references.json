@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-practice/u02-integration@4",
-  "contentHash": "b604f831eeb62b6ab7218c81ca962cadb7673367ed0c6ca11e08d546254a8c1d",
+  "contentHash": "49fad7eaaed1121f7bcfa1e338fa938f45ba839d77bab62c389155ad05464cea",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
