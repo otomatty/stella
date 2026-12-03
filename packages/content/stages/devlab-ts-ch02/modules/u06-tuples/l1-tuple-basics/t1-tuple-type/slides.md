@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-tuple]
+sourceRefs: [SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-typescriptbook-array-tuple-quick-reference-20261203, SRC-typescriptbook-functions-destructuring-assignment-parameters]
 id: 6-1-1
 title: 並び順と型が決まった配列
 takeaway: "タプルの型は、角かっこの中に、要素の型を並び順のとおりに書きます。"

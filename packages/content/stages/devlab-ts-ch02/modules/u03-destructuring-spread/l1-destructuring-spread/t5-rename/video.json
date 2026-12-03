@@ -1,0 +1,442 @@
+{
+  "schema": 2,
+  "summary": [
+    "コロンの左に、取り出すプロパティ名を書きます。",
+    "コロンの右に、作る変数の名前を書きます。",
+    "元の本では、同じプロパティ名で読めます。"
+  ],
+  "brief": {
+    "goal": "`const { title: label } = book;` で、プロパティとは別の名前の変数に取り出せる。",
+    "stuck": "本の題名を棚の札に使うとき、プロパティの名前を保ったまま別の変数名で受け取る書き方が分からない。",
+    "points": ["分割代入でコロンの後ろに名前を書くと、その名前の変数に取り出せます。"],
+    "leaveOut": ["型注釈の書き方", "入れ子の分割代入", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "shelf-label",
+      "kind": "code",
+      "role": "example",
+      "title": "本の題名を棚の札に使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "const { title } = book;",
+        "console.log(title);"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "棚に貼る札に、海の図鑑の題名を使います。",
+          "part": {
+            "line": 1,
+            "text": "title: \"海の図鑑\""
+          }
+        },
+        {
+          "say": "これまでの書き方では、変数の名前も title です。",
+          "speech": "これまでの書き方では、変数の名前もタイトルです。",
+          "type": [3, 4],
+          "part": {
+            "line": 3,
+            "text": "title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-name",
+      "kind": "code",
+      "role": "syntax",
+      "title": "題名を札の文字として受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { r: red, g: green, b: blue, a: alpha } = color;"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "const { title: label } = book;",
+        "console.log(label);"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "label",
+            "result": "\"海の図鑑\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "札に使う文字なので、変数名を label にします。",
+          "speech": "札に使う文字なので、変数名をラベルにします。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "title: label"
+          }
+        },
+        {
+          "say": "コロンの左に、取り出すプロパティ名を書きます。",
+          "part": {
+            "line": 3,
+            "text": "title",
+            "note": "取り出す名前"
+          }
+        },
+        {
+          "say": "コロンの右に、作る変数の名前を書きます。",
+          "part": {
+            "line": 3,
+            "text": "label",
+            "note": "変数の名前"
+          }
+        },
+        {
+          "say": "label には、文字列の題名が入っています。",
+          "speech": "ラベルには、文字列の題名が入っています。",
+          "type": [4],
+          "row": [0],
+          "part": {
+            "line": 4,
+            "text": "label"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rename-to-label-quiz",
+      "role": "quiz",
+      "title": "題名に札の変数名を付ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { r: red, g: green, b: blue, a: alpha } = color;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const { title } = book;",
+        "// B",
+        "const { title: label } = book;",
+        "// C",
+        "const { label: title } = book;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "本の題名を変数 label に取り出す行はどれでしょうか。",
+          "speech": "本の題名を変数ラベルに取り出す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "rename-to-label-answer",
+      "role": "answer",
+      "title": "題名に札の変数名を付けるの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { r: red, g: green, b: blue, a: alpha } = color;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入は、中カッコ{}に取り出したいプロパティを指定することで、プロパティ名と同じ名前の変数が作れます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "// A",
+        "const { title } = book;",
+        "// B",
+        "const { title: label } = book;",
+        "// C",
+        "const { label: title } = book;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、プロパティと同じ名前の変数 title を作ります。",
+          "speech": "エーは、プロパティと同じ名前の変数タイトルを作ります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、左の title から取り出し、右の label に入れます。",
+          "speech": "ビーは、左のタイトルから取り出し、右のラベルに入れます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、左に label を書いていて、名前の向きが逆です。",
+          "speech": "シーは、左にラベルを書いていて、名前の向きが逆です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-name",
+      "kind": "code",
+      "role": "note",
+      "title": "変数とプロパティを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { r: red, g: green, b: blue, a: alpha } = color;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const price = item.price; // プロパティアクセサー"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "",
+        "const { title: label } = book;",
+        "console.log(book.title);",
+        "console.log(title);",
+        "// title という変数は作られていない"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "book.title",
+            "result": "\"海の図鑑\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "元の本では、同じプロパティ名で読めます。",
+          "type": [4],
+          "row": [0],
+          "part": {
+            "line": 4,
+            "text": "book.title"
+          }
+        },
+        {
+          "say": "変数として作った名前は、コロンの右の label です。",
+          "speech": "変数として作った名前は、コロンの右のラベルです。",
+          "part": {
+            "line": 3,
+            "text": "label"
+          }
+        },
+        {
+          "say": "変数 title は作られていないので、使えません。",
+          "speech": "変数タイトルは作られていないので、使えません。",
+          "type": [5, 6],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 6,
+            "text": "作られていない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-label-variable-quiz",
+      "role": "quiz",
+      "title": "新しく作った変数を使う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { r: red, g: green, b: blue, a: alpha } = color;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const price = item.price; // プロパティアクセサー"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const { title: label } = book;",
+        "",
+        "// A",
+        "console.log(book.title);",
+        "// B",
+        "console.log(title);",
+        "// C",
+        "console.log(label);"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "分割代入で作った変数から、札の文字を表示する行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "read-label-variable-answer",
+      "role": "answer",
+      "title": "新しく作った変数を使うの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const { r: red, g: green, b: blue, a: alpha } = color;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "const price = item.price; // プロパティアクセサー"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; pages: number; shelf: string };",
+        "const book: Book = { title: \"海の図鑑\", pages: 240, shelf: \"A-3\" };",
+        "const { title: label } = book;",
+        "",
+        "// A",
+        "console.log(book.title);",
+        "// B",
+        "console.log(title);",
+        "// C",
+        "console.log(label);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、同じ題名が出ますが、読んでいるのは元の本のプロパティです。",
+          "speech": "エーは、同じ題名が出ますが、読んでいるのは元の本のプロパティです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、title という変数を作っていないので、名前が見つかりません。",
+          "speech": "ビーは、タイトルという変数を作っていないので、名前が見つかりません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、コロンの右の label が、分割代入で作った変数です。",
+          "speech": "シーは、コロンの右のラベルが、分割代入で作った変数です。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "19d573782e0a9ceba0680d2ddc9473e48d07b851a323e5ec947ce6ae28f78e2b"
+  }
+}

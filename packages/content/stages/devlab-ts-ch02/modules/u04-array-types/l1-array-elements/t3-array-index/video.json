@@ -1,0 +1,381 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`titles[0]` で要素を取り出し、要素が無いときは `undefined` になるので `??` で補うことを説明できる。",
+    "stuck": "空の配列でも先頭の題名を文字列として読めると思ってしまう。",
+    "points": ["番号の位置に要素が無いと undefined になるので、?? で補います。"],
+    "leaveOut": ["末尾を長さから求める方法", "非 null アサーション", "課題の解答"]
+  },
+  "summary": [
+    "先頭の要素の番号はゼロです。",
+    "その位置に要素が無いと undefined です。",
+    "疑問符二つの右に代わりの案内を書きます。"
+  ],
+  "scenes": [
+    {
+      "id": "take-by-index",
+      "kind": "code",
+      "role": "syntax",
+      "title": "番号を指定して取る",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "console.log(titles[0]); // 海の図鑑",
+        "console.log(titles[1]); // 山の図鑑",
+        "console.log(titles[2]); // 星の図鑑",
+        "console.log(titles[3]); // undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室の新着から、先頭の題名を取り出します。",
+          "focus": [0]
+        },
+        {
+          "say": "先頭の要素の番号はゼロです。",
+          "part": {
+            "line": 1,
+            "text": "[0]"
+          }
+        },
+        {
+          "say": "番号は一ずつ増えます。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "その位置に要素が無いと undefined です。",
+          "speech": "その位置に要素が無いと アンディファインド です。",
+          "part": {
+            "line": 4,
+            "text": "undefined"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ]
+    },
+    {
+      "id": "read-past-end-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "存在しない番号",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "console.log(titles[2]);",
+        "// B",
+        "console.log(titles[3]);",
+        "// C",
+        "console.log(titles[0]);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "要素が無く、undefined が表示される行はどれでしょうか。",
+          "speech": "要素が無く、アンディファインド が表示される行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "read-past-end-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "存在しない番号の答え",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "console.log(titles[2]);",
+        "// B",
+        "console.log(titles[3]);",
+        "// C",
+        "console.log(titles[0]);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、番号二に三番目の星の図鑑があります。",
+          "speech": "エー は、番号二に三番目の星の図鑑があります。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、番号三に題名がありません。",
+          "speech": "ビー は、番号三に題名がありません。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、番号ゼロに先頭の海の図鑑があります。",
+          "speech": "シー は、番号ゼロに先頭の海の図鑑があります。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        }
+      ]
+    },
+    {
+      "id": "typed-error",
+      "kind": "code",
+      "role": "note",
+      "title": "文字列だけと宣言した場合",
+      "code": [
+        "function arrivalHeadline(titles: readonly string[]): string {",
+        "  return titles[0];",
+        "  // Type 'string | undefined' is not assignable to type 'string'.",
+        "  // Type 'undefined' is not assignable to type 'string'.",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "空の配列から先頭を取ると、undefined です。",
+          "speech": "空の配列から先頭を取ると、アンディファインド です。",
+          "part": {
+            "line": 1,
+            "text": "titles[0]"
+          }
+        },
+        {
+          "say": "undefined のチェックを必須にする設定では、文字列で返すとエラーです。",
+          "part": {
+            "line": 0,
+            "text": "string {"
+          }
+        },
+        {
+          "say": "エラーに、undefined の可能性が出ています。",
+          "speech": "エラーに、アンディファインド の可能性が出ています。",
+          "focus": [2, 3]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "Type 'string | undefined' is not assignable to type 'string'. Type 'undefined' is not assignable to type 'string'."
+        }
+      ]
+    },
+    {
+      "id": "headline-fallback",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭がない日の案内",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "const first = titles[0] ?? \"新着なし\";",
+        "console.log(first); // 海の図鑑",
+        "const noTitles: string[] = [];",
+        "console.log(noTitles[0] ?? \"新着なし\"); // 新着なし"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "疑問符二つの右に代わりの案内を書きます。",
+          "part": {
+            "line": 1,
+            "text": "\"新着なし\""
+          }
+        },
+        {
+          "say": "先頭の題名があれば、左の題名を使います。",
+          "focus": [2]
+        },
+        {
+          "say": "空の配列なら、代わりの案内を表示します。",
+          "focus": [4]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ]
+    },
+    {
+      "id": "choose-headline-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭の題名か代わりの案内",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "const first = titles[0];",
+        "// B",
+        "const first = \"新着なし\" ?? titles[0];",
+        "// C",
+        "const first = titles[0] ?? \"新着なし\";"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "先頭の題名を優先し、無い日にも文字列になる行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-headline-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭の題名か代わりの案内の答え",
+      "code": [
+        "const titles = [\"海の図鑑\", \"山の図鑑\", \"星の図鑑\"];",
+        "// A",
+        "const first = titles[0];",
+        "// B",
+        "const first = \"新着なし\" ?? titles[0];",
+        "// C",
+        "const first = titles[0] ?? \"新着なし\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えは シー です。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名が無い日に、undefined が残ります。",
+          "speech": "エー は、題名が無い日に、アンディファインド が残ります。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、左にある代わりの案内がいつも選ばれます。",
+          "speech": "ビー は、左にある代わりの案内がいつも選ばれます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先頭の題名が無いときだけ、右の案内を使います。",
+          "speech": "シー は、先頭の題名が無いときだけ、右の案内を使います。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "オブジェクトに存在しないプロパティや配列にない要素にアクセスしたときも、自動的にundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "fef0f09d82bb239a42d9e33c455564ad263382c1e9ed91faeeccabede4d3ee18"
+  }
+}

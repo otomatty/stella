@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-mdn-js-addition-assignment-20261203]
 id: 4-1-2
 title: 配列の要素を順に取り出す
 takeaway: "for-of は、配列の要素を先頭から 1 つずつ取り出します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-functions-destructuring-assignment-parameters]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-mdn-js-string-split-20261203, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-tuple, SRC-mdn-js-destructuring-20261203, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess]
 id: 6-2-2
 title: 取り出せないときの値を決める
 takeaway: "分割代入の変数に = で既定値を書くと、要素が無いときにその値が入ります。"

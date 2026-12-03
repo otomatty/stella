@@ -1,0 +1,416 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`[string, number]` と書き、順番や個数が違う値を返すとエラーになることを説明できる。",
+    "stuck": "題名と貸出回数を一緒に返したいが、片方だけの型では組を表せない。",
+    "points": ["タプルの型は、角かっこの中に、要素の型を並び順のとおりに書きます。"],
+    "leaveOut": ["ラベル付きタプル", "省略できる要素", "配列メソッドによる変更"]
+  },
+  "summary": [
+    "タプルの型は角かっこの中に書きます。",
+    "型に書いた順に値を返します。",
+    "要素の型と個数を確かめます。"
+  ],
+  "scenes": [
+    {
+      "id": "make-record",
+      "kind": "code",
+      "role": "syntax",
+      "title": "貸出記録をひと組で返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+        }
+      ],
+      "code": ["function loanRecord(): [string, number] {", "  return [\"風の地図\", 17];", "}"],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の本の題名と貸出回数を、一緒に返します。",
+          "part": {
+            "line": 1,
+            "text": "[\"風の地図\", 17]"
+          }
+        },
+        {
+          "say": "型は、角かっこの中に書きます。",
+          "part": {
+            "line": 0,
+            "text": "[string, number]"
+          }
+        },
+        {
+          "say": "一つ目の型に合わせて、題名を先に置きます。",
+          "part": {
+            "line": 1,
+            "text": "\"風の地図\""
+          }
+        },
+        {
+          "say": "二つ目の型に合わせて、貸出回数を置きます。",
+          "part": {
+            "line": 1,
+            "text": "17"
+          }
+        },
+        {
+          "say": "要素の型と個数が決まった配列をタプルと呼びます。",
+          "term": {
+            "text": "タプル",
+            "note": "位置ごとの型が決まる配列"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-type-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "貸出記録の戻り値の型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "実行する関数のPromise<T>のジェネリクスの部分とタプルの型の順番は一致します。"
+        }
+      ],
+      "code": [
+        "function loanRecord(): LoanRecord {",
+        "  return [\"風の地図\", 17];",
+        "}",
+        "type LoanRecord = string[]; // A",
+        "type LoanRecord = [string, number]; // B",
+        "type LoanRecord = [number, string]; // C"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "この関数の戻り値に合う型はどれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "return-type-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "貸出記録の戻り値の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "実行する関数のPromise<T>のジェネリクスの部分とタプルの型の順番は一致します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。"
+        }
+      ],
+      "code": [
+        "function loanRecord(): LoanRecord {",
+        "  return [\"風の地図\", 17];",
+        "}",
+        "type LoanRecord = string[]; // A",
+        "type LoanRecord = [string, number]; // B",
+        "type LoanRecord = [number, string]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、すべての要素が文字列の配列です。",
+          "speech": "エーは、すべての要素が文字列の配列です。",
+          "part": {
+            "line": 3,
+            "text": "string[]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、一つ目が文字列で、二つ目が数値です。",
+          "speech": "ビーは、一つ目が文字列で、二つ目が数値です。",
+          "part": {
+            "line": 4,
+            "text": "[string, number]"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、最初の位置に数値が必要です。",
+          "speech": "シーは、最初の位置に数値が必要です。",
+          "part": {
+            "line": 5,
+            "text": "number"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-order",
+      "kind": "code",
+      "role": "explain",
+      "title": "返す順番を入れ替えたとき",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "Type 'number' is not assignable to type 'string'.\nType 'string' is not assignable to type 'number'."
+        }
+      ],
+      "code": [
+        "function loanRecord(): [string, number] {",
+        "  return [17, \"風の地図\"];",
+        "}",
+        "// Type 'number' is not assignable to type 'string'.",
+        "// Type 'string' is not assignable to type 'number'."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "型に書いた順に値を返します。",
+          "part": {
+            "line": 0,
+            "text": "[string, number]"
+          }
+        },
+        {
+          "say": "題名の位置に数値を置くと、エラーが出ます。",
+          "part": {
+            "line": 1,
+            "text": "17"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "type": [3]
+        },
+        {
+          "say": "貸出回数の位置に文字列を置いても、エラーです。",
+          "part": {
+            "line": 1,
+            "text": "\"風の地図\""
+          },
+          "type": [4]
+        }
+      ]
+    },
+    {
+      "id": "too-short",
+      "kind": "code",
+      "role": "explain",
+      "title": "返す要素が一つ足りない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "タプル型を使うと、配列の要素数と要素の型が固定される。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "Argument of type '[]' is not assignable to parameter of type '[number]'. Source has 0 element(s) but target requires 1."
+        }
+      ],
+      "code": [
+        "function loanRecord(): [string, number] {",
+        "  return [\"風の地図\"];",
+        "}",
+        "// Source has 1 element(s) but target requires 2."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "題名だけを返しても、エラーが出ます。",
+          "part": {
+            "line": 1,
+            "text": "[\"風の地図\"]"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "要素が一つしかなく、二つ必要だと出ています。",
+          "part": {
+            "line": 3,
+            "text": "requires 2"
+          },
+          "type": [3]
+        }
+      ]
+    },
+    {
+      "id": "return-record-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "型と個数が合う戻り値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "function tuple(): [number, string, boolean] { //... return [1, \"ok\", true]; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "Tuple type '[number, string, boolean]' of length '3' has no element at index '5'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "実行する関数のPromise<T>のジェネリクスの部分とタプルの型の順番は一致します。"
+        }
+      ],
+      "code": [
+        "function loanRecord(): [string, number] {",
+        "  // ここで貸出記録を返す",
+        "}",
+        "return [\"風の地図\"]; // A",
+        "return [17, \"風の地図\"]; // B",
+        "return [\"風の地図\", 17]; // C"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "エラーにならない戻り値はどれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "return-record-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "型と個数が合う戻り値の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "タプル型を使うと、配列の要素数と要素の型が固定される。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "Argument of type '[]' is not assignable to parameter of type '[number]'. Source has 0 element(s) but target requires 1."
+        },
+        {
+          "ref": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+          "quote": "Type 'number' is not assignable to type 'string'.\nType 'string' is not assignable to type 'number'."
+        }
+      ],
+      "code": [
+        "function loanRecord(): [string, number] {",
+        "  // ここで貸出記録を返す",
+        "}",
+        "return [\"風の地図\"]; // A",
+        "return [17, \"風の地図\"]; // B",
+        "return [\"風の地図\", 17]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、貸出回数が足りないのでエラーです。",
+          "speech": "エーは、貸出回数が足りないのでエラーです。",
+          "part": {
+            "line": 3,
+            "text": "[\"風の地図\"]"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名と貸出回数の位置が逆なのでエラーです。",
+          "speech": "ビーは、題名と貸出回数の位置が逆なのでエラーです。",
+          "part": {
+            "line": 4,
+            "text": "[17, \"風の地図\"]"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、型に書いた順に二つの値を返しています。",
+          "speech": "シーは、型に書いた順に二つの値を返しています。",
+          "part": {
+            "line": 5,
+            "text": "[\"風の地図\", 17]"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c05baffc3322600c502b3b012e5e65e4c249a02b74b7e626833ccf75e5ae31de"
+  }
+}

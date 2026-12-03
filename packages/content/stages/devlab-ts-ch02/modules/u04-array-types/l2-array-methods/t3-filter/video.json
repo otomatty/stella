@@ -1,0 +1,260 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`filter` に `true` か `false` を返すアロー関数を渡し、合う要素だけの新しい配列を作れる。",
+    "stuck": "条件の真偽値が結果の配列に並ぶと考え、元の要素が残ることに気づけない。",
+    "points": ["filter は、渡した関数が true を返す要素だけを新しい配列に残します。"],
+    "leaveOut": ["位置での絞り込み", "型ガード", "課題の解答"]
+  },
+  "summary": [
+    "filter を使って、要素ごとに条件を確かめます。",
+    "true になった元の要素だけを残します。",
+    "元の貸出記録はそのままです。"
+  ],
+  "scenes": [
+    {
+      "id": "busy-days",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出が十冊以上の日",
+      "code": ["const counts = [12, 8, 15];", "const minimum = 10;"],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の三日分の貸出冊数です。",
+          "focus": [0]
+        },
+        {
+          "say": "この記録から、十冊以上の日の冊数を集めます。",
+          "part": {
+            "line": 1,
+            "text": "10"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        }
+      ]
+    },
+    {
+      "id": "filter-condition",
+      "kind": "code",
+      "role": "syntax",
+      "title": "残す条件を渡す",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "const busy = counts.filter((count) => count >= 10);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "アロー関数に、十冊以上という条件を書きます。",
+          "part": {
+            "line": 1,
+            "text": "count >= 10"
+          }
+        },
+        {
+          "say": "filter を使って、要素ごとに条件を確かめます。",
+          "speech": "フィルター を使って、要素ごとに条件を確かめます。",
+          "part": {
+            "line": 1,
+            "text": "filter"
+          },
+          "term": {
+            "text": "filter"
+          }
+        },
+        {
+          "say": "true になった元の要素だけを残します。",
+          "speech": "トゥルー になった元の要素だけを残します。",
+          "focus": [1]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn テストに合格しなかった配列要素は、新しい配列には含まれません。"
+        }
+      ]
+    },
+    {
+      "id": "keep-busy-days-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "十冊以上を残す条件",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "const busy = counts.filter((count) => count < 10);",
+        "// B",
+        "const busy = counts.filter((count) => count >= 10);",
+        "// C",
+        "const busy = counts.map((count) => count >= 10);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "十冊以上の冊数だけを残す行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn テストに合格しなかった配列要素は、新しい配列には含まれません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "keep-busy-days-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "十冊以上を残す条件の答え",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "// A",
+        "const busy = counts.filter((count) => count < 10);",
+        "// B",
+        "const busy = counts.filter((count) => count >= 10);",
+        "// C",
+        "const busy = counts.map((count) => count >= 10);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えは ビー です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、十冊より少ない日の冊数だけが残ります。",
+          "speech": "エー は、十冊より少ない日の冊数だけが残ります。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、条件が true になった日の冊数を残します。",
+          "speech": "ビー は、条件が トゥルー になった日の冊数を残します。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、冊数を真偽値に変えて、すべての日の結果を並べます。",
+          "speech": "シー は、冊数を真偽値に変えて、すべての日の結果を並べます。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn テストに合格しなかった配列要素は、新しい配列には含まれません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "map\t与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ]
+    },
+    {
+      "id": "which-counts-remain",
+      "kind": "code",
+      "role": "apply",
+      "title": "条件と結果を照らし合わせる",
+      "code": [
+        "const counts = [12, 8, 15];",
+        "const busy = counts.filter((count) => count >= 10);",
+        "// 12 >= 10: true",
+        "// 8 >= 10: false",
+        "// 15 >= 10: true",
+        "console.log(busy); // [12, 15]",
+        "console.log(counts); // [12, 8, 15]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一日目は十冊以上なので、12 を残します。",
+          "speech": "一日目は十冊以上なので、十二 を残します。",
+          "focus": [2]
+        },
+        {
+          "say": "二日目は十冊に届かないので、8 は入りません。",
+          "speech": "二日目は十冊に届かないので、八 は入りません。",
+          "focus": [3]
+        },
+        {
+          "say": "三日目は条件に合うので、15 も残します。",
+          "speech": "三日目は条件に合うので、十五 も残します。",
+          "focus": [4]
+        },
+        {
+          "say": "新しい配列には、条件に合った二つの冊数が入ります。",
+          "focus": [5]
+        },
+        {
+          "say": "元の貸出記録はそのままです。",
+          "focus": [6]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn テストに合格しなかった配列要素は、新しい配列には含まれません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "非破壊的なメソッドには次のものがあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "91775d3c4d21965a823bb7e18732ad1b410077c75a898622d41714e3bbb329c2"
+  }
+}

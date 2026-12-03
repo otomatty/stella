@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-typescriptbook-values-types-variables-let-and-const, SRC-mdn-js-array-literals-20261203]
 id: 4-3-2
 title: 空の配列に要素を足していく
 takeaway: "型を書いた空の配列を作り、push で要素を足していきます。"

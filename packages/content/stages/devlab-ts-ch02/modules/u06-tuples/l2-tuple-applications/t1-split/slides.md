@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-string-split-20261203]
 id: 6-2-1
 title: 文字列を区切って配列にする
 takeaway: "split は、区切りの文字で分けた文字列の配列を返します。"

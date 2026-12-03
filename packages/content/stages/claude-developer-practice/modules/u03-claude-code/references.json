@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u03-claude-code@2",
-  "contentHash": "b1b1ca7d8abc25221ff44d9a49635f1dda0bffac1298d232417e5aed4625dc35",
+  "unitId": "claude-developer-practice/u03-claude-code@3",
+  "contentHash": "399071c05e250d19ce9370e4bac7a3cd21636f92edb23bde1d16113a605df228",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -24,6 +24,14 @@
       "contentId": "l3-explicit-skill/knowledge.md",
       "sourceRefs": ["SRC-claude-code-skills-20261118"],
       "usedFor": "「担当者が指示したときだけ議事録を配る」の判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-local-override/knowledge.md",
+      "sourceRefs": ["SRC-claude-code-settings-20261031"],
+      "usedFor": "「自分だけの設定を足す」の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

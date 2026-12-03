@@ -71,6 +71,117 @@
       ]
     },
     {
+      "id": "declare-result-quiz",
+      "role": "quiz",
+      "title": "戻り値の型を書く",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number): number {"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を別々に受け取り、本を返す",
+        "// 関数の1行目を選ぶ",
+        "",
+        "// A",
+        "function buildBook(title: string, pages: number): string {",
+        "// B",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "// C",
+        "function buildBook(book: { title: string; pages: number }) {"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "二つの値を受け取り、戻り値に本の型を書いた行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "declare-result-answer",
+      "role": "answer",
+      "title": "戻り値の型を書くの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number): number {"
+        }
+      ],
+      "code": [
+        "// 題名とページ数を別々に受け取り、本を返す",
+        "// 関数の1行目を選ぶ",
+        "",
+        "// A",
+        "function buildBook(title: string, pages: number): string {",
+        "// B",
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "// C",
+        "function buildBook(book: { title: string; pages: number }) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、戻り値の型に、文字列を指定しています。",
+          "speech": "エーは、戻り値の型に、文字列を指定しています。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、引数のかっこの後ろに、本の型を書いています。",
+          "speech": "ビーは、引数のかっこの後ろに、本の型を書いています。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、本の型を、引数の一つに指定しています。",
+          "speech": "シーは、本の型を、引数の一つに指定しています。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "build",
       "kind": "code",
       "role": "syntax",
@@ -173,6 +284,123 @@
             "line": 4,
             "text": "pages: pages"
           }
+        }
+      ]
+    },
+    {
+      "id": "return-book-quiz",
+      "role": "quiz",
+      "title": "引数から本を作る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        }
+      ],
+      "code": [
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "",
+        "// A",
+        "  return { title: \"title\", pages: pages };",
+        "// B",
+        "  return { title: pages, pages: title };",
+        "// C",
+        "  return { title: title, pages: pages };"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "受け取った題名とページ数を入れて返す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "return-book-answer",
+      "role": "answer",
+      "title": "引数から本を作るの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "JavaScriptのオブジェクトは、プロパティの集合体です。プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        }
+      ],
+      "code": [
+        "function buildBook(title: string, pages: number):",
+        "  { title: string; pages: number } {",
+        "",
+        "// A",
+        "  return { title: \"title\", pages: pages };",
+        "// B",
+        "  return { title: pages, pages: title };",
+        "// C",
+        "  return { title: title, pages: pages };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、題名に、文字列の title がそのまま入ります。",
+          "speech": "エーは、題名に、文字列のタイトルがそのまま入ります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、値が逆なので、題名にページ数を入れようとしています。",
+          "speech": "ビーは、値が逆なので、題名にページ数を入れようとしています。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、コロンの右に、それぞれ対応する引数を書いています。",
+          "speech": "シーは、コロンの右に、それぞれ対応する引数を書いています。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
         }
       ]
     },
@@ -295,6 +523,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "cb71e9922ee6546529fc4685f795b7f14d2dc5fffe227c30dcf24c4f648d8dea"
+    "sayHash": "6039a5412ab537de3d465f9d954cb92f1786f6776ccc695a17c78296b2c849ad"
   }
 }

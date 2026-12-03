@@ -1,0 +1,418 @@
+{
+  "schema": 2,
+  "summary": ["比較関数で数の大小を伝えます。", "a - b は小さい順です。", "b - a は大きい順です。"],
+  "brief": {
+    "goal": "sort((a, b) => a - b) の比較関数で、数を小さい順・大きい順に並べられる。",
+    "stuck": "数値に引数なしの sort を使い、十や百が九より前に並ぶ理由が分からない。",
+    "points": ["比較関数で引き算する順を変えると、小さい順と大きい順を選べます。"],
+    "leaveOut": ["文字列の照合順を選ぶ方法", "並べ替えの内部手順"]
+  },
+  "scenes": [
+    {
+      "id": "counts",
+      "kind": "code",
+      "role": "example",
+      "title": "月順の貸出冊数を用意する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        }
+      ],
+      "code": ["const counts: readonly number[] = [10, 9, 100];"],
+      "show": true,
+      "beats": [
+        {
+          "say": "月ごとの貸出冊数は、10 冊、9 冊、100 冊です。",
+          "speech": "つきごとのかしだしさっすうは、じゅっさつ、きゅうさつ、ひゃくさつです。",
+          "part": {
+            "line": 0,
+            "text": "[10, 9, 100]"
+          }
+        },
+        {
+          "say": "この月順を残して、貸出冊数で比べたいです。",
+          "part": {
+            "line": 0,
+            "text": "counts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "default-sort",
+      "kind": "code",
+      "role": "example",
+      "title": "引数なしで並べた結果を調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
+        }
+      ],
+      "code": [
+        "const counts: readonly number[] = [10, 9, 100];",
+        "console.log([...counts].sort());",
+        "// [10, 100, 9]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "引数を渡さないと、数も文字列にして比べます。",
+          "part": {
+            "line": 1,
+            "text": "sort()"
+          }
+        },
+        {
+          "say": "10 と 100 は、9 よりも先に並びます。",
+          "speech": "じゅうとひゃくは、きゅうよりもさきにならびます。",
+          "focus": [2]
+        },
+        {
+          "say": "どちらも先頭の数字が一だからです。",
+          "part": {
+            "line": 2,
+            "text": "10, 100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "default-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "引数なしで出る順を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        }
+      ],
+      "code": [
+        "const counts: readonly number[] = [10, 9, 100];",
+        "console.log([...counts].sort());",
+        "",
+        "// A",
+        "[9, 10, 100];",
+        "// B",
+        "[10, 100, 9];",
+        "// C",
+        "[10, 9, 100];"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "引数を渡さずに並べ替えた結果はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "default-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "引数なしで出る順を読むの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。 const arr = [1, 2, 3]; const backup = [...arr];"
+        }
+      ],
+      "code": [
+        "const counts: readonly number[] = [10, 9, 100];",
+        "console.log([...counts].sort());",
+        "",
+        "// A",
+        "[9, 10, 100];",
+        "// B",
+        "[10, 100, 9];",
+        "// C",
+        "[10, 9, 100];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、数の小さい順に並べた結果です。",
+          "speech": "エーは、かずのちいさいじゅんにならべたけっかです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列として比べるので、一で始まる二つが先です。",
+          "speech": "ビーは、もじれつとしてくらべるので、いちではじまるふたつがさきです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、並べ替える前の月順のままです。",
+          "speech": "シーは、ならべかえるまえのつきじゅんのままです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-counts",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引き算の結果で並ぶ順を決める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A function that determines the order of the elements. The function is called with the following arguments: a The first element for comparison. Will never be undefined. b The second element for comparison. Will never be undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "compareFn(a, b) return value\tsort order\n> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
+        }
+      ],
+      "code": [
+        "const counts: readonly number[] = [10, 9, 100];",
+        "console.log([...counts].sort((a, b) => a - b));",
+        "// [9, 10, 100]",
+        "console.log([...counts].sort((a, b) => b - a));",
+        "// [100, 10, 9]",
+        "console.log(counts);",
+        "// [10, 9, 100]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二つの数を受け取り、並ぶ順を関数で決めます。",
+          "part": {
+            "line": 1,
+            "text": "(a, b)"
+          }
+        },
+        {
+          "say": "比較関数で数の大小を伝えます。",
+          "part": {
+            "line": 1,
+            "text": "sort((a, b) => a - b)"
+          },
+          "term": {
+            "text": "比較関数",
+            "ruby": "ひかくかんすう",
+            "note": "二つの要素の順を決める"
+          }
+        },
+        {
+          "say": "結果が負の数だと、a を前に置きます。",
+          "speech": "けっかがふのかずだと、エーをまえにおきます。",
+          "part": {
+            "line": 1,
+            "text": "a - b"
+          },
+          "row": [0]
+        },
+        {
+          "say": "結果が正の数だと、b を前に置きます。",
+          "speech": "けっかがせいのかずだと、ビーをまえにおきます。",
+          "part": {
+            "line": 1,
+            "text": "a - b"
+          },
+          "row": [1]
+        },
+        {
+          "say": "ゼロなら元の順を保ちます。",
+          "row": [2],
+          "focus": [1]
+        },
+        {
+          "say": "a - b は小さい順です。",
+          "speech": "エーひくビーはちいさいじゅんです。",
+          "focus": [2]
+        },
+        {
+          "say": "b - a は大きい順です。",
+          "speech": "ビーひくエーはおおきいじゅんです。",
+          "focus": [4]
+        },
+        {
+          "say": "元の月順は変わりません。",
+          "focus": [6]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "9 - 10",
+            "result": "-1",
+            "note": "9 を前に"
+          },
+          {
+            "call": "10 - 9",
+            "result": "1",
+            "note": "9 を前に"
+          },
+          {
+            "call": "10 - 10",
+            "result": "0",
+            "note": "元の順のまま"
+          }
+        ]
+      }
+    },
+    {
+      "id": "biggest-first-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "貸出冊数の多い月を先に出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "sort\t配列の要素をソートする"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        }
+      ],
+      "code": [
+        "const counts: readonly number[] = [10, 9, 100];",
+        "",
+        "// A",
+        "[...counts].sort((a, b) => a - b);",
+        "// B",
+        "[...counts].sort();",
+        "// C",
+        "[...counts].sort((a, b) => b - a);"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "貸出冊数が多い順に並ぶ行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "biggest-first-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "貸出冊数の多い月を先に出すの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "compareFn(a, b) return value\tsort order\n> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
+        }
+      ],
+      "code": [
+        "const counts: readonly number[] = [10, 9, 100];",
+        "",
+        "// A",
+        "[...counts].sort((a, b) => a - b);",
+        "// B",
+        "[...counts].sort();",
+        "// C",
+        "[...counts].sort((a, b) => b - a);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、小さい数を前に置く引き算です。",
+          "speech": "エーは、ちいさいかずをまえにおくひきざんです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列で比べるので、冊数の多い順にはなりません。",
+          "speech": "ビーは、もじれつでくらべるので、さっすうのおおいじゅんにはなりません。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、大きい数を前に置く引き算です。",
+          "speech": "シーは、おおきいかずをまえにおくひきざんです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "822a197c2cdbf58f356549a9a168967517f5b1896a920cb32cc39870a5079167"
+  }
+}

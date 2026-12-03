@@ -131,6 +131,115 @@
       ]
     },
     {
+      "id": "write-book-type-quiz",
+      "role": "quiz",
+      "title": "引数の型を書く",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 題名は文字列、ページ数は数値",
+        "// 関数の1行目を選ぶ",
+        "",
+        "// A",
+        "function formatBook(book: string): string {",
+        "// B",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "// C",
+        "function formatBook(book: { title: number; pages: string }): string {"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "この本を受け取る関数の書き出しはどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "write-book-type-answer",
+      "role": "answer",
+      "title": "引数の型を書くの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// 題名は文字列、ページ数は数値",
+        "// 関数の1行目を選ぶ",
+        "",
+        "// A",
+        "function formatBook(book: string): string {",
+        "// B",
+        "function formatBook(book: { title: string; pages: number }): string {",
+        "// C",
+        "function formatBook(book: { title: number; pages: string }): string {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引数に文字列一つを受け取る形です。",
+          "speech": "エーは、引数に文字列一つを受け取る形です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名を文字列、ページ数を数値として指定しています。",
+          "speech": "ビーは、題名を文字列、ページ数を数値として指定しています。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名とページ数の型が逆になっています。",
+          "speech": "シーは、題名とページ数の型が逆になっています。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "call",
       "kind": "code",
       "role": "apply",
@@ -304,10 +413,127 @@
           }
         }
       ]
+    },
+    {
+      "id": "missing-book-key-quiz",
+      "role": "quiz",
+      "title": "足りないプロパティを探す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// formatBook の引数の型: { title: string; pages: number }",
+        "// pages には、この本のページ数が入っている",
+        "",
+        "// A",
+        "formatBook({ pages: pages, title: \"海の図鑑\" });",
+        "// B",
+        "formatBook({ pages: pages });",
+        "// C",
+        "formatBook({ title: \"海の図鑑\", pages: pages });"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "プロパティが足りず、型のエラーになる呼び出しはどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "missing-book-key-answer",
+      "role": "answer",
+      "title": "足りないプロパティを探すの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "// formatBook の引数の型: { title: string; pages: number }",
+        "// pages には、この本のページ数が入っている",
+        "",
+        "// A",
+        "formatBook({ pages: pages, title: \"海の図鑑\" });",
+        "// B",
+        "formatBook({ pages: pages });",
+        "// C",
+        "formatBook({ title: \"海の図鑑\", pages: pages });"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、必要な題名とページ数が、どちらも入っています。",
+          "speech": "エーは、必要な題名とページ数が、どちらも入っています。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、型に必要な title がないので、エラーになります。",
+          "speech": "ビーは、型に必要なタイトルがないので、エラーになります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、題名もページ数も、型の指定に合っています。",
+          "speech": "シーは、題名もページ数も、型の指定に合っています。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "8c382b588c667a214f752806b18e69176b7e57f066382dad8b78ab37b2117723"
+    "sayHash": "3718f210b47c019ef23d223a15054cebfa42e9b46e73587ed629d5c7497b9b3c"
   }
 }

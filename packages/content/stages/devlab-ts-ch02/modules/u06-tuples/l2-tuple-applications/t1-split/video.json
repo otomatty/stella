@@ -1,0 +1,379 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`split(\" \")` で、区切りの文字で分けた文字列の配列を作れる。",
+    "stuck": "棚の名前と段の番号が一つの文字列に入っていて、別々に使いたい。",
+    "points": ["split は、区切りの文字で分けた文字列の配列を返します。"],
+    "leaveOut": ["正規表現による分割", "分割する個数の上限", "数値への変換"]
+  },
+  "summary": [
+    "split は文字列を区切ります。",
+    "段の番号も文字列のままです。",
+    "区切りがなければ要素は一つです。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-label",
+      "kind": "code",
+      "role": "example",
+      "title": "一つの棚ラベルで棚と段を表す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        }
+      ],
+      "code": ["const label = \"北棚 8\";"],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室のラベルは、棚の名前と段の番号を表します。",
+          "part": {
+            "line": 0,
+            "text": "\"北棚 8\""
+          }
+        },
+        {
+          "say": "北棚と段の番号は、空白で区切られています。",
+          "part": {
+            "line": 0,
+            "text": " 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-at-space",
+      "kind": "code",
+      "role": "syntax",
+      "title": "空白で分けて棚と段を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a non-empty string, the target string is split by all matches of the separator without including separator in the results."
+        }
+      ],
+      "code": [
+        "const label = \"北棚 8\";",
+        "const parts = label.split(\" \");",
+        "console.log(parts); // [\"北棚\", \"8\"]"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "空白の前と後ろを、別々の値にします。",
+          "part": {
+            "line": 0,
+            "text": "\"北棚 8\""
+          }
+        },
+        {
+          "say": "文字列を区切るメソッドを、split と呼びます。",
+          "speech": "文字列を区切るメソッドを、スプリットと呼びます。",
+          "term": {
+            "text": "split",
+            "ruby": "スプリット",
+            "note": "文字列を区切るメソッド"
+          }
+        },
+        {
+          "say": "丸かっこの中に、区切りの空白を渡します。",
+          "part": {
+            "line": 1,
+            "text": "\" \""
+          },
+          "type": [1]
+        },
+        {
+          "say": "分けた値は、文字列の配列になります。",
+          "part": {
+            "line": 2,
+            "text": "[\"北棚\", \"8\"]"
+          },
+          "type": [2]
+        },
+        {
+          "say": "段の番号も文字列のままです。",
+          "part": {
+            "line": 2,
+            "text": "\"8\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-shelf-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚と段を空白で分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is an empty string (\"\"), str is converted to an array of each of its UTF-16 \"characters\""
+        }
+      ],
+      "code": [
+        "const label = \"北棚 8\";",
+        "label.split(\"-\"); // A",
+        "label.split(\" \"); // B",
+        "label.split(\"\"); // C"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚と段を二つの文字列に分ける行はどれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "split-shelf-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚と段を空白で分けるの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is an empty string (\"\"), str is converted to an array of each of its UTF-16 \"characters\""
+        }
+      ],
+      "code": [
+        "const label = \"北棚 8\";",
+        "label.split(\"-\"); // A",
+        "label.split(\" \"); // B",
+        "label.split(\"\"); // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、ハイフンがないので、ラベル全体が一つ残ります。",
+          "speech": "エーは、ハイフンがないので、ラベル全体が一つ残ります。",
+          "part": {
+            "line": 1,
+            "text": "\"-\""
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、空白の前と後ろが、それぞれ一つの文字列になります。",
+          "speech": "ビーは、空白の前と後ろが、それぞれ一つの文字列になります。",
+          "part": {
+            "line": 2,
+            "text": "\" \""
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、空の文字列で区切るので、一文字ずつに分かれます。",
+          "speech": "シーは、空の文字列で区切るので、一文字ずつに分かれます。",
+          "part": {
+            "line": 3,
+            "text": "\"\""
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-parts",
+      "kind": "code",
+      "role": "apply",
+      "title": "空白の有無で要素数が変わる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a non-empty string, the target string is split by all matches of the separator without including separator in the results."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        }
+      ],
+      "code": [
+        "console.log(\"北棚 8 上段\".split(\" \"));",
+        "// [\"北棚\", \"8\", \"上段\"]",
+        "console.log(\"北棚\".split(\" \"));",
+        "// [\"北棚\"]"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "空白が二つあると、三つの文字列に分かれます。",
+          "focus": [0, 1],
+          "type": [0, 1]
+        },
+        {
+          "say": "区切りがなければ要素は一つです。",
+          "focus": [2, 3],
+          "type": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": "without-separator-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "段がないラベルを分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        }
+      ],
+      "code": [
+        "const label = \"北棚\";",
+        "const parts = label.split(\" \");",
+        "const expected = []; // A",
+        "const expected = \"北棚\"; // B",
+        "const expected = [\"北棚\"]; // C"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "このとき parts と同じ結果になる値はどれでしょうか。",
+          "speech": "このときパーツと同じ結果になる値はどれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "without-separator-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "段がないラベルを分けるの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator does not occur in str, the returned array contains one element consisting of the entire string."
+        }
+      ],
+      "code": [
+        "const label = \"北棚\";",
+        "const parts = label.split(\" \");",
+        "const expected = []; // A",
+        "const expected = \"北棚\"; // B",
+        "const expected = [\"北棚\"]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、空の配列ですが、棚の名前は結果に残ります。",
+          "speech": "エーは、空の配列ですが、棚の名前は結果に残ります。",
+          "part": {
+            "line": 2,
+            "text": "[]"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、配列で包んでいない文字列です。",
+          "speech": "ビーは、配列で包んでいない文字列です。",
+          "part": {
+            "line": 3,
+            "text": "\"北棚\""
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、元のラベルが一つの要素として入っています。",
+          "speech": "シーは、元のラベルが一つの要素として入っています。",
+          "part": {
+            "line": 4,
+            "text": "[\"北棚\"]"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a838b9da65e052010014517063664cd8568d43fb23816df05743b8d7d17de0b4"
+  }
+}

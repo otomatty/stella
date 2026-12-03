@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-join]
 id: 4-2-5
 title: 要素をつないで文字列にする
 takeaway: "join は、要素の間に区切りを入れて 1 つの文字列にします。"

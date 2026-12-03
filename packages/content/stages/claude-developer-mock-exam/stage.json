@@ -8,7 +8,7 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["claude-developer-practice"],
-  "plannedHours": 3,
+  "plannedHours": 3.25,
   "environment": "node-test-01",
   "canDo": "初見の実務場面で条件を読み、制限時間内に設計を選んで理由を説明できる",
   "theme": "資格で示すAI開発力",

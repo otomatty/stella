@@ -5479,6 +5479,91 @@
       }
     },
     {
+      "id": "SRC-mdn-js-addition-assignment-20261203",
+      "title": "Addition assignment (+=)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment",
+      "section": "Addition assignment (+=)",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "2026-11-23"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-literals-20261203",
+      "title": "Grammar and types",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals",
+      "section": "Array literals",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "2026-09-07"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-every-20261203",
+      "title": "Array.prototype.every()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+      "section": "Return value",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "2026-10-26"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-split-20261203",
+      "title": "String.prototype.split()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+      "section": "Description",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "2026-10-26"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-destructuring-20261203",
+      "title": "Destructuring",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+      "section": "Default value",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "2026-11-17"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-equality-20261119",
       "title": "Equality comparisons and sameness",
       "publisher": "MDN Web Docs contributors",
@@ -7888,6 +7973,278 @@
         "revision": null
       },
       "checkedAt": "2026-12-01",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-slice-20261203",
+      "title": "Array.prototype.slice()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice",
+      "section": "Parameters / Return value",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-sort-20261203",
+      "title": "Array.prototype.sort()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "section": "Parameters / Description / Examples",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-map-20261203",
+      "title": "Array.prototype.map()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "section": "Parameters / Return value",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+      "title": "サバイバルTypeScript: 配列要素へのアクセス",
+      "publisher": "YYTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-access-elements-in-an-array",
+      "section": "JavaScriptでの配列要素アクセス",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptbook-array-tuple-quick-reference-20261203",
+      "title": "サバイバルTypeScript: 配列とタプル型の早見表",
+      "publisher": "YYTypeScript",
+      "url": "https://typescriptbook.jp/#%E9%85%8D%E5%88%97",
+      "section": "配列要素へのアクセス / 読み取り専用配列 / タプル型",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-object-keys-20261203",
+      "title": "Object.keys()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "section": "Parameters / Return value",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-object-values-20261203",
+      "title": "Object.values()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "section": "Return value / Description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-object-entries-20261203",
+      "title": "Object.entries()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "section": "Return value / Description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-object-initializer-20261203",
+      "title": "Object initializer",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
+      "section": "Property definitions / Computed property names / Spread properties",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-nullish-coalescing-20261203",
+      "title": "Nullish coalescing operator (??)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+      "section": "Description / Assigning a default value to a variable",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-negative-infinity-20261203",
+      "title": "Number.NEGATIVE_INFINITY",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/NEGATIVE_INFINITY",
+      "section": "Value / Description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "title": "TypeScript 6.0.2 compiler diagnostics",
+      "publisher": "Microsoft",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "section": "TS2322 / TS2353 / TS2362 / TS2366 / TS2454 / TS2532 / TS2620",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "v6.0.2"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescript-compiler-array-literals-6-0-2-20261203",
+      "title": "TypeScript 6.0.2 checker: array literal inference",
+      "publisher": "Microsoft",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/checker.ts",
+      "section": "checkArrayLiteral / createArrayType",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "v6.0.2"
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescript-handbook-index-signatures-20261203",
+      "title": "TypeScript Handbook: Index Signatures",
+      "publisher": "Microsoft",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md",
+      "section": "Index Signatures",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescript-deep-dive-index-signature-name-20261203",
+      "title": "TypeScript Deep Dive: Declaring an index signature",
+      "publisher": "Basarat Ali Syed",
+      "url": "https://raw.githubusercontent.com/basarat/typescript-book/master/docs/types/index-signatures.md",
+      "section": "Declaring an index signature",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-idempotent-20261203",
+      "title": "Idempotent",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+      "section": "Idempotent",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
       "review": {
         "status": "draft"
       }

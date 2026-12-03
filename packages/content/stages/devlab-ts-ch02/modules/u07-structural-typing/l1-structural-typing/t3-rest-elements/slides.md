@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-destructuring-20261203]
 id: 7-1-3
 title: 先頭と残りに分ける
 takeaway: "分割代入の最後に ...変数 と書くと、残りの要素を配列で受け取れます。"

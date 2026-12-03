@@ -1,29 +1,48 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u08-index-signatures@7",
-  "contentHash": "43565eef2620e231403728dd6c3679ee12b8afc33b8da22e51b57adb041af288",
+  "unitId": "devlab-ts-ch02/u08-index-signatures@9",
+  "contentHash": "c00919dc6cb5060eaf6e124659d7e056666ffa0320b194cdb26cd1e186fba887",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-index-signature/t1-index-signature/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
-      "usedFor": "「キーを決めずに値を持つ型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-typescript-handbook-index-signatures-20261203",
+        "SRC-typescript-deep-dive-index-signature-name-20261203"
+      ],
+      "usedFor": "「キーを決めずに値を持つ型」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-index-signature/t2-read-by-key/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
-      "usedFor": "「変数のキーで値を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-mdn-js-property-accessors",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-nullish-coalescing-20261203"
+      ],
+      "usedFor": "「変数のキーで値を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-index-signature/t3-computed-key/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
-      "usedFor": "「変数をキーにしてプロパティを書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-mdn-js-array-literals-20261203",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-mdn-js-object-initializer-20261203",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
+      ],
+      "usedFor": "「変数をキーにしてプロパティを書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -38,40 +57,76 @@
     },
     {
       "contentId": "l2-keys-values/t1-object-keys/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
-      "usedFor": "「キーの一覧を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-mdn-js-property-accessors",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-object-keys-20261203",
+        "SRC-mdn-js-array-literals-20261203",
+        "SRC-mdn-js-array-join"
+      ],
+      "usedFor": "「キーの一覧を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-keys-values/t2-object-values/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
-      "usedFor": "「値の一覧を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-object-values-20261203",
+        "SRC-mdn-js-object-keys-20261203"
+      ],
+      "usedFor": "「値の一覧を取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-keys-values/t3-write-by-key/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
-      "usedFor": "「空のオブジェクトに書き足す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-nullish-coalescing-20261203"
+      ],
+      "usedFor": "「空のオブジェクトに書き足す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-keys-values/t4-object-entries/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
-      "usedFor": "「キーと値を組で取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-mdn-js-object-entries-20261203",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"
+      ],
+      "usedFor": "「キーと値を組で取り出す」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-keys-values/t5-declare-later/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"],
-      "usedFor": "「あとで入れる変数に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-let-and-const",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-negative-infinity-20261203"
+      ],
+      "usedFor": "「あとで入れる変数に型を書く」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -89,8 +144,15 @@
     },
     {
       "contentId": "l3-group-and-format/t1-array-values/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-values-types-variables-object-index-signature"],
-      "usedFor": "「値に配列を持たせる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescript-handbook-index-signatures-20261203",
+        "SRC-mdn-js-nullish-coalescing-20261203"
+      ],
+      "usedFor": "「値に配列を持たせる」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -99,17 +161,32 @@
       "contentId": "l3-group-and-format/t2-entries-to-text/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
-        "SRC-typescriptbook-functions-arrow-functions"
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-object-entries-20261203",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-array-join"
       ],
-      "usedFor": "「組を文字列にしてつなぐ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "usedFor": "「組を文字列にしてつなぐ」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l3-group-and-format/t3-arrow-block/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-functions-arrow-functions"],
-      "usedFor": "「アロー関数の中で場合を分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-mdn-js-if-else-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
+      ],
+      "usedFor": "「アロー関数の中で場合を分ける」で扱う書き方の背景。説明、例、確認用のコードは教材用に作成。動画の場面ごとに短い引用を根拠として video.json の sources に記録。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

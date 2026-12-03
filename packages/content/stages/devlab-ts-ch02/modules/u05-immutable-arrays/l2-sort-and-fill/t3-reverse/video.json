@@ -1,0 +1,360 @@
+{
+  "schema": 2,
+  "summary": [
+    "reverse は呼び出した配列を逆順にします。",
+    "コピーだけを逆順にします。",
+    "元の返却順はそのままです。"
+  ],
+  "brief": {
+    "goal": "[...titles].reverse() で、元の配列を変えずに逆順の配列を作れる。",
+    "stuck": "reverse の戻り値だけを受け取れば、元の返却順は残ると思ってしまう。",
+    "points": ["reverse は呼び出した配列を逆順にするので、先にコピーを作ります。"],
+    "leaveOut": ["逆順のループ", "新しい配列メソッドとの比較"]
+  },
+  "scenes": [
+    {
+      "id": "oldest-first",
+      "kind": "code",
+      "role": "example",
+      "title": "古い順の返却記録を確認する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "このメソッドは配列の順番も逆にしてしまうので注意が必要です。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最後に返った森の手紙から、一覧を見せたいです。",
+          "part": {
+            "line": 1,
+            "text": "\"森の手紙\""
+          }
+        },
+        {
+          "say": "今の記録は、先に返った本から順に並んでいます。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "reverse-in-place",
+      "kind": "code",
+      "role": "example",
+      "title": "元の配列で呼んだ結果を調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。最初の要素が最後の要素に、最後の要素が最初の要素になります。"
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "titles.reverse();",
+        "console.log(titles);",
+        "// [\"森の手紙\", \"星の地図\", \"海の図鑑\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "書き換えられる配列で、順番がどう変わるか見ます。",
+          "focus": [0]
+        },
+        {
+          "say": "reverse は呼び出した配列を逆順にします。",
+          "speech": "リバースはよびだしたはいれつをぎゃくじゅんにします。",
+          "part": {
+            "line": 3,
+            "text": "reverse"
+          },
+          "term": {
+            "text": "reverse",
+            "note": "配列の並びを逆にする"
+          }
+        },
+        {
+          "say": "元の一覧でも、森の手紙が先頭に来ました。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "reverse-effect-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "逆順になった一覧を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。最初の要素が最後の要素に、最後の要素が最初の要素になります。"
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "titles.reverse();",
+        "console.log(titles);",
+        "",
+        "// A",
+        "[\"森の手紙\", \"星の地図\", \"海の図鑑\"];",
+        "// B",
+        "[\"海の図鑑\", \"星の地図\", \"森の手紙\"];",
+        "// C",
+        "[\"森の手紙\", \"海の図鑑\", \"星の地図\"];"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "呼び出したあとの一覧はどれでしょうか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "reverse-effect-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "逆順になった一覧を選ぶの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-reverse",
+          "quote": "reverse() は Array のメソッドで、配列の要素をその場 (in-place) で反転させ、その配列への参照を返します。最初の要素が最後の要素に、最後の要素が最初の要素になります。"
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "titles.reverse();",
+        "console.log(titles);",
+        "",
+        "// A",
+        "[\"森の手紙\", \"星の地図\", \"海の図鑑\"];",
+        "// B",
+        "[\"海の図鑑\", \"星の地図\", \"森の手紙\"];",
+        "// C",
+        "[\"森の手紙\", \"海の図鑑\", \"星の地図\"];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、全体が逆になり、真ん中の星の地図は同じ位置です。",
+          "speech": "エーは、ぜんたいがぎゃくになり、まんなかのほしのちずはおなじいちです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、並びが変わる前の一覧です。",
+          "speech": "ビーは、ならびがかわるまえのいちらんです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、最後の本だけを先頭に移した並びです。",
+          "speech": "シーは、さいごのほんだけをせんとうにうつしたならびです。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-copy",
+      "kind": "code",
+      "role": "apply",
+      "title": "コピーの上で逆順にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "const reversed = [...original].reverse();"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        }
+      ],
+      "code": [
+        "const titles: readonly string[] = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "const recentFirst = [...titles].reverse();",
+        "console.log(recentFirst);",
+        "// [\"森の手紙\", \"星の地図\", \"海の図鑑\"]",
+        "console.log(titles);",
+        "// [\"海の図鑑\", \"星の地図\", \"森の手紙\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最初の返却順から、今度はコピーを作ります。",
+          "focus": [1]
+        },
+        {
+          "say": "コピーだけを逆順にします。",
+          "part": {
+            "line": 3,
+            "text": "[...titles]"
+          }
+        },
+        {
+          "say": "新しい一覧は、森の手紙から始まります。",
+          "focus": [5]
+        },
+        {
+          "say": "元の返却順はそのままです。",
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "reverse-target-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "元の返却順も残す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "const reversed = [...original].reverse();"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "",
+        "// A",
+        "const recentFirst = titles.reverse();",
+        "// B",
+        "const recentFirst = [...titles].reverse();",
+        "// C",
+        "const recentFirst = [...titles.reverse()];"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "元の一覧を残して逆順を作る行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "reverse-target-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "元の返却順も残すの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "const reversed = [...original].reverse();"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "コピーした配列に対して破壊的操作を行えば、もとの配列が変更される心配が無くなります。"
+        }
+      ],
+      "code": [
+        "const titles = [",
+        "  \"海の図鑑\", \"星の地図\", \"森の手紙\",",
+        "];",
+        "",
+        "// A",
+        "const recentFirst = titles.reverse();",
+        "// B",
+        "const recentFirst = [...titles].reverse();",
+        "// C",
+        "const recentFirst = [...titles.reverse()];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、元の一覧そのものを逆順にします。",
+          "speech": "エーは、もとのいちらんそのものをぎゃくじゅんにします。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、コピーしてから、その並びを逆にします。",
+          "speech": "ビーは、コピーしてから、そのならびをぎゃくにします。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、元の一覧を逆にしてから、その結果を写します。",
+          "speech": "シーは、もとのいちらんをぎゃくにしてから、そのけっかをうつします。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0f2b87f71e3d1d28e136a475cb8fd5b2c3bc848a4f6de891603bec4f5d9effd5"
+  }
+}
