@@ -27,6 +27,8 @@
       "claude-evals"
     ],
     "assesses": [
+      "claude-mcp",
+      "claude-tool-design",
       "claude-cert-exam-plan",
       "claude-agent-sdk",
       "claude-agentic-choice",

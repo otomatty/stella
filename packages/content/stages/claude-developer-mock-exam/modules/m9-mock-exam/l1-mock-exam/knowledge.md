@@ -1,7 +1,7 @@
 ---
 durationMinutes: 120
 title: 模擬試験（70問・120分）
-sourceRefs: [SRC-anthropic-agent-evals-20261118, SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-writing-tools-20261031, SRC-claude-api-messages-create-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-best-practices-20261126, SRC-claude-code-headless-20261118, SRC-claude-code-hooks-guide-20261031, SRC-claude-code-memory-20261031, SRC-claude-code-memory-load-20261126, SRC-claude-code-permission-modes-20261126, SRC-claude-code-permission-order-20261126, SRC-claude-code-plugin-dependencies-20261126, SRC-claude-code-plugins-20261118, SRC-claude-code-sdk-hosting-20261126, SRC-claude-code-sdk-mcp-20261031, SRC-claude-code-sdk-permission-rules-20261031, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-code-sdk-sessions-20261031, SRC-claude-code-sdk-subagents-20261031, SRC-claude-code-sdk-subagents-create-20261031, SRC-claude-code-settings-20261031, SRC-claude-code-skill-config-20261126, SRC-claude-code-skills-20261118, SRC-claude-contextual-retrieval-20261126, SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-api-key-20261031, SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-caching-20261031, SRC-claude-docs-batch-usage-20261031, SRC-claude-docs-caching-structure-20261031, SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-compaction-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-cost-intelligence-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-effort-set-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-eval-grading-20261031, SRC-claude-docs-evals-20261031, SRC-claude-docs-files-20261031, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-docs-handle-stream-errors-20261126, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-latency-20261031, SRC-claude-docs-mcp-connector-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-mid-conversation-system-20261126, SRC-claude-docs-model-ids-20261031, SRC-claude-docs-pdf-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-docs-rate-limits-20261031, SRC-claude-docs-refusals-20261031, SRC-claude-docs-request-size-limits-20261126, SRC-claude-docs-server-tools-20261126, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-streaming-20261031, SRC-claude-docs-streaming-deltas-20261031, SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-thinking-20261031, SRC-claude-docs-token-counting-20261031, SRC-claude-docs-tool-errors-20261031, SRC-claude-docs-tool-runner-20261126, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-tool-use-when-20261031, SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-vision-20261031, SRC-claude-docs-workspaces-20261126, SRC-claude-managed-agents-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-hooks-20261118]
+sourceRefs: [SRC-anthropic-agent-evals-20261118, SRC-anthropic-context-engineering-20261031, SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-writing-tools-20261031, SRC-claude-agent-skills-20261118, SRC-claude-api-messages-create-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-best-practices-20261126, SRC-claude-code-headless-20261118, SRC-claude-code-hooks-guide-20261031, SRC-claude-code-memory-20261031, SRC-claude-code-memory-load-20261126, SRC-claude-code-permission-modes-20261126, SRC-claude-code-permission-order-20261126, SRC-claude-code-plugin-dependencies-20261126, SRC-claude-code-plugins-20261118, SRC-claude-code-sdk-hosting-20261126, SRC-claude-code-sdk-mcp-20261031, SRC-claude-code-sdk-permission-rules-20261031, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-code-sdk-sessions-20261031, SRC-claude-code-sdk-subagents-20261031, SRC-claude-code-sdk-subagents-create-20261031, SRC-claude-code-settings-20261031, SRC-claude-code-skill-config-20261126, SRC-claude-code-skills-20261118, SRC-claude-contextual-retrieval-20261126, SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-api-key-20261031, SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-batch-20261031, SRC-claude-docs-batch-caching-20261031, SRC-claude-docs-batch-usage-20261031, SRC-claude-docs-caching-structure-20261031, SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-compaction-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-cost-intelligence-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-effort-set-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-eval-grading-20261031, SRC-claude-docs-evals-20261031, SRC-claude-docs-files-20261031, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-docs-handle-stream-errors-20261126, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-latency-20261031, SRC-claude-docs-mcp-connector-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-mid-conversation-system-20261126, SRC-claude-docs-model-ids-20261031, SRC-claude-docs-pdf-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-docs-rate-limits-20261031, SRC-claude-docs-refusals-20261031, SRC-claude-docs-request-size-limits-20261126, SRC-claude-docs-server-tools-20261126, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-streaming-20261031, SRC-claude-docs-streaming-deltas-20261031, SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-combined-20261031, SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-thinking-20261031, SRC-claude-docs-token-counting-20261031, SRC-claude-docs-tool-choice-20261031, SRC-claude-docs-tool-errors-20261031, SRC-claude-docs-tool-runner-20261126, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-tool-use-when-20261031, SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-vision-20261031, SRC-claude-docs-workspaces-20261126, SRC-claude-managed-agents-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-hooks-20261118, SRC-mcp-prompts-20261126, SRC-mcp-resources-spec-20260728, SRC-mcp-tools-spec-20260728]
 ---
 ## 知識問題
 
@@ -114,18 +114,30 @@ D6.2 プロンプトの改訂 ／ 復習: 3-1-3「タグで区切る」・3-1-4�
 
 </details>
 
-### Q5. 配送照会で assistant が client tool を 2 回要求しました。id は t1 と t2 です。t2 の結果が先に到着しました。次の Messages API 呼び出しをどう組み立てますか。
-<!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
+### Q5. 字幕編集チームは、編集中の字幕の長さを検査し、直す箇所を Claude に説明させる機能を作っています。試作では、編集者が字幕を直した直後に検査を頼んでも、保存時点の字幕に対する警告が出ました。編集アプリには現在の下書きを検査する関数があり、保存前の字幕はアプリ外の実行先に送れません。Claude が検査を求めたとき、現在の下書きを検査できる提供方法はどれですか。
+<!-- kind: single; skills: claude-tool-use; exam: D8.3 -->
 
-- A. 結果だけを到着順に 2 つの user メッセージとして送る
-- B. 先に届いた結果を t1 として返し、あとから t2 を返す
-- C. assistant 応答の直後の user に、t1・t2 に対応する両結果を置く
-- D. 2 ツールの結果を到着順で 1 つの tool_result に連結し、最初の呼び出しの id を付ける
+```text
+編集中の字幕 S-19: 12文字、保存済みの字幕 S-19: 28文字
+check_caption(S-19): 編集アプリ内の現在の字幕を読み、長さの警告だけを返す
+既存の共有 MCP サーバー: 保存済みの字幕だけを参照できる
+```
+
+- A. 独自ツールを定義し、アプリが呼び出しを受けて既存の検査関数を実行する
+- B. 共有 MCP サーバーに検査を追加し、そこから保存済みの字幕を読み出す
+- C. Anthropic のコード実行ツールを有効にし、編集中の字幕を渡して検査する
+- D. 字幕の長さの規則を Skill にまとめ、検査関数を外して警告を書かせる
 
 <details>
 <summary>解答</summary>
 
-**C** — 到着順は注文との対応を表しません。各 tool_use に割り当てられた id を結果にも付け、両方の呼び出しに応えた履歴を送ります。（範囲 D8 Tools and MCP。復習 4-1-1・4-1-2・Handle tool calls / Tool use with Claude）
+**A** — Claude が独自ツールを呼ぶと、編集アプリが `tool_use` を受けて既存の関数を実行し、警告を結果として返せます。字幕編集チームが保守する関数は 12 文字の下書きにアクセスでき、編集中の字幕そのものをアプリ外に渡す必要はありません。
+
+- 「共有 MCP サーバーに検査を追加し」: 保存済みの字幕を複数のアプリから調べるなら、検査を同じ場所に置けます。共有サーバーが S-19 を読んでも 28 文字の版しか取れず、編集直後の警告は直りません。
+- 「編集中の字幕を渡して検査する」: 長さの計算を Anthropic に任せれば、アプリで検査処理を実行する必要がなくなります。その構成では編集中の本文を Anthropic 側の実行環境に渡すため、下書きをアプリ内に留める条件を破ります。
+- 「長さの規則を Skill にまとめ」: 長さの上限や警告の書き方を手順として再利用できます。手順を読んでもアプリ内の S-19 の現在値は得られず、関数を外すと実際の長さに基づく警告を出せません。
+
+D8.3 機能の提供手段の選択 ／ 復習: 6-7-2「置き場所と持ち主で選ぶ」・4-1-4「Anthropic 側で動くツール」
 
 </details>
 
@@ -327,18 +339,30 @@ D6.4 グラウンディングと出典の引用 ／ 復習: 3-3-2「引用から
 
 </details>
 
-### Q13. 注文照会 t4 は「注文なし」と返り、在庫照会 t5 はサービスに接続できませんでした。どちらも client tool です。利用者に欠品と誤案内しないため、どの結果を返しますか。
+### Q13. 劇場の案内チームは、車いす席と貸出用の補聴機器を同時に確認する窓口を作っています。試行では、実行ログで接続に失敗した補聴機器まで「空きなし」と案内されました。車いす席について確認できた結果は、そのまま利用者に伝える必要があります。確認済みの結果と確認できなかった状態を Claude が区別できる返し方はどれですか。
 <!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
 
-- A. 両方を成功として返し、どちらの件数も 0 にする
-- B. t4 は通常の結果、t5 は is_error 付きの結果を各 id で返す
-- C. 正常だった t4 だけを返し、t5 の結果は省く
-- D. t4 と t5 の結果を連結していずれか一方の id で返し、もう一方はアプリの障害ログでだけ識別する
+```text
+tool_use id="toolu_seats", name="find_accessible_seats" → available=0
+tool_use id="toolu_audio", name="find_audio_devices" → 機器台帳への接続に失敗
+現在の変換: 接続例外も available=0 の tool_result として返す
+```
+
+- A. 両方を空き件数 0 の通常結果にし、機器台帳の接続失敗は運用ログに残す
+- B. 席は 0 件の通常結果、機器は接続失敗を示す is_error 付きの結果として返す
+- C. 機器台帳の接続失敗で処理を打ち切り、照会全体を画面でエラーとして扱う
+- D. 席は通常結果として返し、機器の接続失敗は user メッセージの本文で補足する
 
 <details>
 <summary>解答</summary>
 
-**B** — 0 件という結果と、確かめられなかった状態は異なります。失敗した呼び出しにも結果を返すと、モデルは確認できた範囲で回答できます。（範囲 D8 Tools and MCP。復習 4-1-3・Handle tool calls）
+**B** — 席の `available=0` は照会が成功して得た値なので、`toolu_seats` に対応する通常の結果で返します。機器の照会は `toolu_audio` に対応する `tool_result` に `is_error: true` と接続できなかった理由を入れれば、Claude は空きを確認できなかったと説明できます。
+
+- 「接続失敗は運用ログに残す」: 既存の結果形式を保ったまま、運用担当は障害を追跡できます。Claude に届くのは両方とも 0 件という結果なので、ログにだけある接続失敗を案内に反映できません。
+- 「照会全体を画面でエラーとして扱う」: 機器が空いていないという誤案内は防げます。席はすでに 0 件と確認できており、全体を打ち切るとその結果も利用者に伝えられません。
+- 「user メッセージの本文で補足する」: 失敗の理由を文章で説明でき、通常結果と意味を分けられそうに見えます。本文を添えるだけでは `toolu_audio` に対応する `tool_result` が欠けるため、その呼び出しへの結果として受け取れません。
+
+D8.1 ツールの設計とレスポンスの整形 ／ 復習: 4-1-3「失敗を返す」・4-1-2「結果を返す」
 
 </details>
 
@@ -598,18 +622,31 @@ D6.3 構造化出力と防御的パース ／ 復習: 3-2-1「決まった形の
 
 </details>
 
-### Q23. 同じ問い合わせで、Anthropic 提供のウェブ検索と、自社が定義した在庫照会を使います。応答に自社の在庫照会の tool_use がありました。どこが何を実行しますか。
-<!-- kind: single; skills: claude-tool-use; exam: D8.1 -->
+### Q23. 船便の受付チームは、運休時の案内に、船会社が公開した最新の告知と社内で確定した振替便の残席を使います。窓口と電話のアプリで残席照会の実装が分かれており、台帳の変更時に片方だけ古い結果を返しました。残席の接続と保守は運航チームの既存サービスに集約でき、受付チームは公開検索の実行基盤を持たない方針です。両アプリが使う機能を、その分担に沿って提供する構成はどれですか。
+<!-- kind: single; skills: claude-tool-use, claude-mcp; exam: D8.3 -->
 
-- A. 検索と在庫照会をどちらもアプリで実行し直す
-- B. 検索の結果が応答にあるので、在庫照会も実行済みとして表示する
-- C. 自社の在庫照会だけをアプリで実行して返す
-- D. クライアントツールの実行記録はウェブ検索の結果ブロックで代用し、在庫照会の入力を同じ検索語としてもう一度検索する
+```text
+運休告知: 船会社の一般公開ページ、検索対象は便名「F-28」
+振替便の残席: 非公開の台帳、振替便「R-17」の値は照会時に取得
+運航チームの既存サービス: get_rebooking_seats を MCP ツールとして提供済み
+窓口・電話の両アプリ: 同じ MCP ツールを利用できる
+```
+
+- A. 運休は組み込みのウェブ検索で調べ、残席は各アプリの独自ツールで台帳を読む
+- B. 運休と残席の調べ方を共通の Skill に記し、検索や照会のツールは持たせない
+- C. 運休は組み込みのウェブ検索で調べ、残席は運航チームの MCP ツールで読む
+- D. 運休は受付チームの検索用 MCP サーバーで調べ、残席は運航チームの MCP で読む
 
 <details>
 <summary>解答</summary>
 
-**C** — ツールの種類で実行元が変わります。自社の在庫照会の tool_use は要求を表すので、実行せずに結果を確定することはできません。（範囲 D8 Tools and MCP。復習 4-1-4・Tool use with Claude / Handle tool calls）
+**C** — 公開されている F-28 の告知は、Anthropic が実行するウェブ検索で探せます。非公開の R-17 の残席は、両アプリから運航チームが保守する `get_rebooking_seats` を使えば、台帳に接続する実装が一か所にまとまります。
+
+- 「各アプリの独自ツールで台帳を読む」: アプリごとの画面に合わせて残席の取得処理を調整でき、公開検索も自前で実行せずに済みます。台帳への接続コードが両アプリに残るので、次に台帳が変わったときも片方だけ直し忘れる余地があります。
+- 「調べ方を共通の Skill に記し」: どの便の告知と振替枠を照合するかという手順を共有できます。検索や照会の手段を外すと、手順を参照できても最新の告知や R-17 の残席は取得できません。
+- 「受付チームの検索用 MCP サーバーで調べ」: 検索も残席も共通の接続方法で呼べ、アプリごとに実行処理を持たずに済みます。公開検索のサーバーを受付チームが動かすため、そのチームが検索の実行基盤を持たないという条件に反します。
+
+D8.3 機能の提供手段の選択 ／ 復習: 4-1-4「Anthropic 側で動くツール」・6-7-2「置き場所と持ち主で選ぶ」
 
 </details>
 
@@ -833,18 +870,33 @@ D6.1 長時間実行セッションのコンテキスト管理 ／ 復習: 5-6-1
 
 </details>
 
-### Q32. 社内検索ツールの limit に文字列が入って呼び出しが失敗しました。検索が必要なときにだけツールを使い、呼ぶときは limit を整数にしたいです。どこに制約を書きますか。
+### Q32. 研修事務局は、開催履歴から指定された件数の例を拾うアプリを作っています。案内文の JSON は検査を通りましたが、途中で履歴ツールを使うと、件数に文字列が渡って照会が失敗しました。用語の説明だけを頼まれたときは照会せずに答える現在の動作も必要です。照会する場合の引数だけをスキーマどおりにする変更はどれですか。
 <!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
 
-- A. 最終回答の JSON スキーマに limit が整数と書く
-- B. ツールの input_schema で整数型を指定し、strict を有効にする
-- C. tool_choice で毎回検索を指定し、limit の型は説明文にだけ書く
-- D. 最終回答のスキーマに整数の limit と検索結果を定義し、検索ツールに渡った引数も同じ型だとみなす
+```text
+tool_choice: {type: "auto"}
+list_sessions の input_schema 抜粋: properties.limit.type="integer", required=["limit"], additionalProperties=false
+ツール定義の抜粋: strict=false
+tool_use の input: {limit: "六件"}
+リクエストの output_config.format: 最終回答用の JSON スキーマを指定
+画面側の検査: 最終回答はそのスキーマに適合
+```
+
+- A. 回答の JSON スキーマにも整数の limit を必須にし、現在のツール定義を使う
+- B. ツール定義で strict を true にし、input_schema の整数指定と auto を保つ
+- C. ツールの説明で limit に整数を渡すよう指示し、現在の strict と auto を保つ
+- D. アプリの実行処理で数字の文字列を整数に変え、現在のツール定義を使う
 
 <details>
 <summary>解答</summary>
 
-**B** — 制約をかけたいのは回答文ではなくツールの引数です。ツールを必ず呼ばせるかどうかは別に決められます。（範囲 D8 Tools and MCP。復習 4-2-2・4-2-3・Define tools / Strict tool use / Tool use with Claude）
+**B** — このツールでは整数の指定がすでにあるので、`strict: true` を有効にすると `tool_use` の入力が `input_schema` に従い、「六件」のような文字列は渡りません。`tool_choice` は `auto` のままなので、照会が必要かどうかは Claude が決められます。
+
+- 「回答の JSON スキーマにも整数の limit を必須にし」: 最終回答に記載される件数を整数で受け取るには有効です。問題が起きたのはその回答より前に届く `tool_use` の入力なので、回答の検査を厳しくしても照会は失敗します。
+- 「ツールの説明で limit に整数を渡すよう指示し」: 引数の説明が明確になり、Claude が適切な値を選ぶ助けになります。説明は入力をスキーマに従わせる保証ではなく、文字列が生成された場合に止める仕組みがありません。
+- 「数字の文字列を整数に変え」: 「6」のような文字列なら、実行側で数に変えて照会できる場合があります。記録の「六件」は数字だけの文字列ではなく、その変換では失敗が残り、`tool_use` の入力自体も整数に限定されません。
+
+D8.1 ツールの設計とレスポンスの整形 ／ 復習: 4-2-3「ツールの入力を守らせる」・4-2-5「スキーマをかける場所」・4-2-2「ツールを使う場面を決める」
 
 </details>
 
@@ -1076,18 +1128,32 @@ D5.1 生成の仕組みとモデルのオプション ／ 復習: 1-1-2「枠に
 
 </details>
 
-### Q41. 利用者は注文番号で到着日を調べたいだけですが、ツール一覧には顧客・注文・倉庫の各テーブルの汎用検索が並び、倉庫ばかり検索しています。最初に試す改善はどれですか。
+### Q41. 音楽施設の受付は、指定された時間に練習室を案内できるかを Claude に調べさせています。二つのツールは個別には正しく動きますが、直近の確認では予約表だけを見て、設備点検中の部屋も案内しました。台帳には予約と設備点検の両方が記録され、受付の案内には同じ時間帯で両方を確かめる必要があります。片方の照会だけで利用可否を判断する問題を、最も直接に直すツール設計はどれですか。
 <!-- kind: single; skills: claude-tool-design; exam: D8.1 -->
 
-- A. 汎用検索をさらに小さく分けて、選べる関数を増やす
-- B. 注文番号を受けて到着日を返すツールを用意し、他の検索と使い分ける条件を説明に書く
-- C. 成功率の低いツールも名前を短くして、説明を全部同じにする
-- D. 検索ツールをテーブルごとに残したまま、倉庫の検索を先頭へ移し、例も倉庫の成功例だけにそろえる
+```text
+依頼: 「6月18日の 14:00〜15:00 に、練習室 B は使えますか」
+room_bookings(room="B", date="06-18", from="14:00", to="15:00") → 予約なし
+room_maintenance(room="B", from="14:00", to="15:00") → 呼び出しなし
+同じ時間帯の実データ: maintenance="ピアノ点検"
+案内: 「練習室 B は空いています」
+```
+
+- A. 点検の見落としを減らすため、ツール一覧で点検の照会を予約の照会より先に並べる
+- B. 設備ごとに点検を調べられるよう、ピアノと空調で別々の照会ツールを登録する
+- C. 予約表の空きを案内の基準とし、点検の照会をこの受付のツール一覧から外す
+- D. 部屋と時間帯を受け、一度の呼び出しで予約と点検を照合して利用可否を返す
 
 <details>
 <summary>解答</summary>
 
-**B** — 利用者の仕事とツールの粒度が合っていません。必要な照会をまとめて用途をはっきりさせると、選び間違いが減るかを同じ依頼で再評価できます。（範囲 D8 Tools and MCP。復習 4-2-1・4-2-4・Define tools / Writing effective tools for agents）
+**D** — 受付が決めたいのは部屋を使えるかどうかなので、その仕事を一つのツールにまとめます。ツール内で練習室 B の同じ時間帯を両方の台帳に照会すれば、予約がなくてもピアノ点検中なら利用不可を返せます。
+
+- 「点検の照会を予約の照会より先に並べる」: 点検を見落とした記録を見て、点検ツールを先に目に入る位置へ置くのは手軽です。順番を変えても両方を呼ぶ仕組みはなく、点検だけを見て予約済みの部屋を案内することも防げません。
+- 「ピアノと空調で別々の照会ツールを登録する」: 個別の設備の点検予定を聞かれたときは、用途が明確なツールを選べます。部屋全体を案内できるかという問いでは照会先がさらに増え、必要な確認を一度の呼び出しで済ませられません。
+- 「点検の照会をこの受付のツール一覧から外す」: 呼び出し先が減り、予約の空きだけなら一回で確認できます。点検を判断から除くと、ログと同じく予約がない点検中の時間帯を利用可能と扱ってしまいます。
+
+D8.1 ツールの設計とレスポンスの整形 ／ 復習: 4-2-4「ツールは少数にまとめる」
 
 </details>
 
@@ -1313,18 +1379,31 @@ D6.1 長時間実行セッションのコンテキスト管理 ／ 復習: 5-6-2
 
 </details>
 
-### Q50. 自社の検索用 MCP サーバーは開発者端末の stdio で動きます。別にリモートの HTTPS 接続先も用意しました。使う場所と接続方法の組み合わせで正しいものを 2 つ選んでください。
+### Q50. 放送局の編集チームは、放送素材の検索機能を手元の試作から、Messages API の MCP コネクターを使う共同編集画面に移しています。Agent SDK の試作は、各開発者の端末で stdio の検証用サーバーを動かす構成として残します。共同編集画面には、外から到達できる本番検索の MCP エンドポイントを用意しました。共同編集画面だけをそのサーバーのツールにつなぐため、設定の抜粋から必要な修正を2つ選んでください。
 <!-- kind: multiple; skills: claude-mcp; exam: D8.2 -->
 
-- A. Messages API の MCP コネクターにローカルの起動コマンドを渡す
-- B. ローカルでは Agent SDK の MCP 設定で stdio のプロセスを起動する
-- C. Messages API の MCP コネクターには、到達可能な HTTPS の接続先を設定して利用するツールを指定する
-- D. MCP コネクターに Files API の file_id を渡し、ローカルプロセスを特定する
+```text
+試作: Agent SDK → stdio の media_fixture（検証用素材のみ）
+本番の検索先: https://media.example.com/mcp（コネクターから到達可能）
+共同編集画面のリクエスト抜粋:
+mcp_servers: [{type: "url", name: "media", url: "http://localhost:9090/mcp"}]
+tools: [{type: "mcp_toolset", mcp_server_name: "media_fixture"}]
+```
+
+- A. 試作で成功した stdio の起動設定を転用し、コネクターから検証用サーバーを起動する
+- B. mcp_servers の url に本番の HTTPS エンドポイントを指定し、name は media を保つ
+- C. mcp_toolset の mcp_server_name を media に変更し、登録名と参照を一致させる
+- D. Agent SDK の allowedTools に本番の検索ツールを足し、共同編集画面にも使用を許可する
 
 <details>
 <summary>解答</summary>
 
-**B, C** — stdio は手元でプロセスを起動する接続です。Messages API からは到達できるリモートサーバーを指定します。接続元を先に決めると設定を選べます。（範囲 D8 Tools and MCP。復習 6-5-2・6-5-3・MCP connector / Connect to external tools with MCP）
+**B, C** — MCP コネクターから開発端末の `localhost` や stdio プロセスには直接接続できないため、`mcp_servers` の接続先は到達できる本番の HTTPS URL にします。`tools` の `mcp_toolset` はサーバーの登録名を参照するので、`mcp_server_name` を `media` にそろえてそのツールを使えるようにします。
+
+- 「コネクターから検証用サーバーを起動する」: 動作済みの試作の設定を使い回せれば、環境の差を減らせそうです。コネクターには stdio の起動を任せられず、仮に試作を起動しても入っているのは本番素材ではなく検証用素材です。
+- 「Agent SDK の allowedTools に本番の検索ツールを足し」: SDK で既に接続できているツールの使用許可を見直す場面では有効です。共同編集画面は SDK の試作と別に Messages API のリクエストを送るため、SDK の設定を変えても接続 URL と参照名は修正されません。
+
+D8.2 MCPサーバーの開発と統合 ／ 復習: 6-5-2「API から MCP を使う」・6-5-3「SDK から MCP を使う」
 
 </details>
 
@@ -1812,18 +1891,31 @@ D7.1 プロンプトインジェクションとジェイルブレイクへの防
 
 </details>
 
-### Q68. 検索用の MCP サーバーが、読み取りの search と、記録を更新する update を提供しています。このアプリの仕事は検索だけです。どの接続設定とツール設計が合いますか。
-<!-- kind: single; skills: claude-mcp; exam: D7.2, D8.2 -->
+### Q68. 舞台技術チームは、二つの MCP 対応端末から、設備引き継ぎの草案を作る機能を提供しています。共通サーバーには設備の検索と台帳の更新があり、今の試作では Claude が引き継ぎ用のツールを選ぶまで草案の手順が決まりません。運用では、担当者が舞台と公演回を入力し、メニューで選んだ時点でサーバー側のひな形を使って会話を始めます。共通サーバーからこの開始操作を提供する構成はどれですか。
+<!-- kind: single; skills: claude-mcp; exam: D8.2 -->
 
-- A. 両方とも公開し、更新を避ける指示をシステムプロンプトに書く
-- B. 検索に必要なツールだけを許可し、サービス側の資格情報も読み取り用に限定する
-- C. update を search_extra に改名し、選ばれにくくする
-- D. クライアントの一覧から update を隠し、接続用の資格情報とサーバー側の更新権限は広いまま渡す
+```text
+メニューの選択: "handover_draft"
+入力: stage="小劇場", performance="夜公演"
+期待する戻り値: 入力を反映した草案作成用のメッセージ
+操作の時点: Claude への最初の送信前、台帳の更新なし
+```
+
+- A. 引き継ぎ草案を MCP ツールにし、最初の会話で Claude にツールを選ばせる
+- B. 固定のひな形を MCP リソースにし、端末ごとに舞台と公演回を差し込む
+- C. ひな形を既存の台帳更新ツールから返し、担当者がメニューで選ぶたびに更新する
+- D. 引数付きの MCP プロンプトにし、選択時に端末から prompts/get で取得する
 
 <details>
 <summary>解答</summary>
 
-**B** — 利用目的に合うツールを接続時に絞り、サービス側でも権限を確認します。名前の変更やプロンプトだけでは、許可された操作の範囲は変わりません。（範囲 D8 Tools and MCP。復習 6-5-2・9-1-3・MCP connector）
+**D** — MCP プロンプトは利用者が選べる会話のひな形で、クライアントは `prompts/get` に引数を添えて取得できます。端末が `handover_draft` に小劇場と夜公演を渡せば、共通サーバーがその入力を反映したメッセージを返し、担当者はそのメッセージを使って草案の作成を始められます。
+
+- 「最初の会話で Claude にツールを選ばせる」: 会話の途中で設備情報が必要になったときに、Claude の判断で検索する用途には適しています。今回は最初の送信より前に担当者がひな形を選ぶので、Claude の呼び出しを待つと開始時点でメッセージがそろいません。
+- 「端末ごとに舞台と公演回を差し込む」: 固定のひな形を共通サーバーに置いて、各画面で再利用できます。選択された値を文面へ組み込む責任は各端末に残り、共通サーバーから入力を反映した開始メッセージを受け取る構成になりません。
+- 「担当者がメニューで選ぶたびに更新する」: ひな形を共通サーバーから取り出す経路として既存の実行処理を使えます。草案を始めるだけでも台帳が変わるため、選択時に更新しないという条件に反します。
+
+D8.2 MCPサーバーの開発と統合 ／ 復習: 6-6-1「サーバーが出す 3 つ」
 
 </details>
 

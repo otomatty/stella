@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-mock-exam/m9-mock-exam@7",
-  "contentHash": "874b146af2d92d5b196a90bbb3f1277f865d2ec7540bc5424635bd9d5d4ac933",
+  "contentHash": "4e0908edb9b8d600ebf1b9e64109390b8b68e8a7e7ed29572bb8ab1a69a0576b",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -90,6 +90,7 @@
         "SRC-anthropic-effective-agents-20261031",
         "SRC-anthropic-effective-agents-defs-20261031",
         "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-agent-skills-20261118",
         "SRC-claude-api-messages-create-20261031",
         "SRC-claude-code-agent-loop-control-20261031",
         "SRC-claude-code-best-practices-20261126",
@@ -156,9 +157,11 @@
         "SRC-claude-docs-streaming-20261031",
         "SRC-claude-docs-streaming-deltas-20261031",
         "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-docs-structured-combined-20261031",
         "SRC-claude-docs-structured-outputs-20261031",
         "SRC-claude-docs-thinking-20261031",
         "SRC-claude-docs-token-counting-20261031",
+        "SRC-claude-docs-tool-choice-20261031",
         "SRC-claude-docs-tool-errors-20261031",
         "SRC-claude-docs-tool-runner-20261126",
         "SRC-claude-docs-tool-use-20261031",
@@ -169,7 +172,10 @@
         "SRC-claude-managed-agents-20261118",
         "SRC-claude-sdk-hook-callbacks-20261126",
         "SRC-claude-sdk-hook-failure-20261126",
-        "SRC-claude-sdk-hooks-20261118"
+        "SRC-claude-sdk-hooks-20261118",
+        "SRC-mcp-prompts-20261126",
+        "SRC-mcp-resources-spec-20260728",
+        "SRC-mcp-tools-spec-20260728"
       ],
       "usedFor": "8領域の公式仕様をもとに、実務場面70問と選択肢・解説を作成。",
       "authorship": "original-exercise",
