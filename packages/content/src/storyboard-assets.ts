@@ -52,6 +52,23 @@ export function videoContentHash(file: string, fresh = false): string {
   return value;
 }
 
+/** PNG の署名と IHDR の幅・高さが入る範囲を読む。 */
+function readArtHeader(file: string): Buffer {
+  const header = Buffer.alloc(24);
+  const fd = openSync(file, "r");
+  let length = 0;
+  try {
+    while (length < header.length) {
+      const size = readSync(fd, header, length, header.length - length, null);
+      if (!size) break;
+      length += size;
+    }
+  } finally {
+    closeSync(fd);
+  }
+  return header.subarray(0, length);
+}
+
 function captureBrowser(id: string, meta: Record<string, unknown>) {
   if (!Object.hasOwn(meta, "browser")) return undefined;
   if (id.startsWith("vscode/")) throw new Error(`browser は vscode 以外の組に書けます: ${id}`);
@@ -71,6 +88,45 @@ function captureBrowser(id: string, meta: Record<string, unknown>) {
   return { tab: browser.tab, address: browser.address };
 }
 
+export interface StoryboardAssetFiles {
+  readonly clips: readonly string[];
+  readonly shots: readonly string[];
+  read(file: string): Buffer;
+  exists(file: string): boolean;
+}
+
+/** 同じ content root の絵コンテで共有する。検査の順に、必要になった素材だけを読む。 */
+export function storyboardAssetFiles(root: string): StoryboardAssetFiles {
+  let clips: string[] | undefined;
+  let shots: string[] | undefined;
+  const contents = new Map<string, Buffer>();
+  const existence = new Map<string, boolean>();
+  return {
+    get clips() {
+      clips ??= globSync("**/*.json", { cwd: join(root, "clips") });
+      return clips;
+    },
+    get shots() {
+      shots ??= globSync("**/*.json", { cwd: join(root, "shots") });
+      return shots;
+    },
+    read(file) {
+      const cached = contents.get(file);
+      if (cached !== undefined) return cached;
+      const bytes = readFileSync(file);
+      contents.set(file, bytes);
+      return bytes;
+    },
+    exists(file) {
+      const cached = existence.get(file);
+      if (cached !== undefined) return cached;
+      const found = existsSync(file);
+      existence.set(file, found);
+      return found;
+    },
+  };
+}
+
 /** ファイルの読み込みは検査の純関数から分ける。使う素材だけをキャッシュへ含める。 */
 export function storyboardAssets(
   root: string,
@@ -80,6 +136,8 @@ export function storyboardAssets(
     allowMissingClips?: boolean;
     onlyReferenced?: boolean;
     freshVideoHashes?: boolean;
+    files?: StoryboardAssetFiles;
+    hashes?: boolean;
   } = {},
 ) {
   const context: StoryboardContext = {
@@ -90,6 +148,7 @@ export function storyboardAssets(
   };
   const images: Record<string, ViewImage> = {};
   const hashes: Record<string, string> = {};
+  const hashAssets = options.hashes !== false;
   const sb = json as VideoStoryboard;
   const refs = new Set<string>();
   for (const scene of sb.scenes ?? []) {
@@ -113,8 +172,9 @@ export function storyboardAssets(
     for (const b of bytes) h.update(b);
     return h.digest("hex");
   };
+  const files = options.files ?? storyboardAssetFiles(root);
   const clips: Record<string, ClipInfo> = {};
-  for (const file of globSync("**/*.json", { cwd: join(root, "clips") })) {
+  for (const file of files.clips) {
     const id = file.replace(/\\/g, "/").slice(0, -5);
     if (!SHOT_ID.test(id)) continue;
     if (
@@ -122,7 +182,7 @@ export function storyboardAssets(
       ![...refs].some((ref) => ref.startsWith("clip:") && clipReference(ref.slice(5))?.id === id)
     )
       continue;
-    const bytes = readFileSync(join(root, "clips", file));
+    const bytes = files.read(join(root, "clips", file));
     const meta: unknown = JSON.parse(bytes.toString());
     if (
       !isRecord(meta) ||
@@ -147,7 +207,7 @@ export function storyboardAssets(
     )
       throw new Error(`クリップの定義が不正です: ${id}`);
     const video = clipVideoPath(root, meta.video, id);
-    if (!existsSync(video)) {
+    if (!files.exists(video)) {
       if (options.allowMissingClips) continue;
       throw new Error(`クリップの動画がありません: ${id} (${meta.video})`);
     }
@@ -167,17 +227,18 @@ export function storyboardAssets(
         ...(clip.browser ? { browser: clip.browser } : {}),
       };
       clips[ref] = clip;
-      hashes[ref] = digest(bytes, Buffer.from(videoContentHash(video, options.freshVideoHashes)));
+      if (hashAssets)
+        hashes[ref] = digest(bytes, Buffer.from(videoContentHash(video, options.freshVideoHashes)));
     }
   }
   const shotsRoot = join(root, "shots");
-  for (const file of globSync("**/*.json", { cwd: shotsRoot })) {
+  for (const file of files.shots) {
     const id = file.replace(/\\/g, "/").slice(0, -5);
     if (!SHOT_ID.test(id)) continue;
     if (options.onlyReferenced && !refs.has(`shot:${id}`)) continue;
     const png = join(shotsRoot, `${id}.png`);
-    if (!existsSync(png)) continue;
-    const bytes = readFileSync(join(shotsRoot, file));
+    if (!files.exists(png)) continue;
+    const bytes = files.read(join(shotsRoot, file));
     const meta: unknown = JSON.parse(bytes.toString());
     if (
       !isRecord(meta) ||
@@ -199,7 +260,7 @@ export function storyboardAssets(
     context.shots[id] = shot;
     if (refs.has(`shot:${id}`)) {
       images[`shot:${id}`] = { ...shot, url: pathToFileURL(png).href };
-      hashes[`shot:${id}`] = digest(bytes, readFileSync(png));
+      if (hashAssets) hashes[`shot:${id}`] = digest(bytes, readFileSync(png));
     }
   }
   for (const [name, art] of Object.entries(parseVideoArt(sb.art))) {
@@ -207,7 +268,7 @@ export function storyboardAssets(
     if (!existsSync(png)) continue;
     context.artFiles.add(name);
     if (!refs.has(`art:${name}`)) continue;
-    const bytes = readFileSync(png);
+    const bytes = hashAssets ? readFileSync(png) : readArtHeader(png);
     // PNG IHDR は固定位置。SVG や外部 URL は扱わない。
     if (bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a")
       throw new Error(`PNG ではありません: ${png}`);
@@ -224,7 +285,7 @@ export function storyboardAssets(
         ]),
       ),
     };
-    hashes[`art:${name}`] = digest(bytes);
+    if (hashAssets) hashes[`art:${name}`] = digest(bytes);
   }
   return { context, images, hashes, clips };
 }

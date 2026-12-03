@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, utimesSync } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { storyboardAssets, videoContentHash } from "./storyboard-assets.js";
+import { storyboardAssetFiles, storyboardAssets, videoContentHash } from "./storyboard-assets.js";
 import { sceneCacheHash, type SceneCacheInput } from "./scene-cache.js";
 import { parseStoryboard } from "../../src/video-storyboard.js";
 
@@ -11,6 +11,101 @@ const png = Buffer.from(
   "base64",
 );
 describe("絵コンテのローカル素材", () => {
+  it("共有ファイルの控えを使っても文脈・画像・ハッシュ・クリップが一致する", () => {
+    const root = mkdtempSync(join(tmpdir(), "stella-shared-assets-"));
+    try {
+      mkdirSync(join(root, "clips/web"), { recursive: true });
+      mkdirSync(join(root, "shots/web"), { recursive: true });
+      const shot = { width: 1, height: 1, regions: { button: [0, 0, 1, 1] } };
+      const clip = {
+        ...shot,
+        video: "clips/one.mp4",
+        fps: 30,
+        duration: 2,
+        marks: { open: [0, 1] },
+      };
+      writeFileSync(join(root, "clips/web/one.json"), JSON.stringify(clip));
+      writeFileSync(join(root, "clips/one.mp4"), "video");
+      writeFileSync(join(root, "shots/web/one.json"), JSON.stringify(shot));
+      writeFileSync(join(root, "shots/web/one.png"), png);
+      const sb = {
+        scenes: [{ kind: "view", image: "shot:web/one", beats: [{ clip: "web/one#open" }] }],
+      };
+      writeFileSync(join(root, "clips/web/unrelated.json"), "not json");
+      writeFileSync(join(root, "shots/web/unrelated.json"), "not json");
+      writeFileSync(join(root, "shots/web/unrelated.png"), png);
+      const files = storyboardAssetFiles(root);
+      const options = { onlyReferenced: true };
+      const expected = storyboardAssets(root, root, sb, options);
+      expect(storyboardAssets(root, root, sb, { ...options, files })).toEqual(expected);
+      rmSync(join(root, "clips/web/one.json"));
+      rmSync(join(root, "shots/web/one.json"));
+      expect(storyboardAssets(root, root, sb, { ...options, files })).toEqual(expected);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("ハッシュを省いても挿絵・ショット・クリップの情報は一致する", () => {
+    const root = mkdtempSync(join(tmpdir(), "stella-assets-no-hashes-"));
+    try {
+      mkdirSync(join(root, "clips/web"), { recursive: true });
+      mkdirSync(join(root, "shots/web"), { recursive: true });
+      mkdirSync(join(root, "assets/art"), { recursive: true });
+      const shot = { width: 1, height: 1, regions: { button: [0, 0, 1, 1] } };
+      const clip = {
+        ...shot,
+        video: "clips/one.mp4",
+        fps: 30,
+        duration: 2,
+        marks: { open: [0, 1] },
+      };
+      writeFileSync(join(root, "clips/web/one.json"), JSON.stringify(clip));
+      writeFileSync(join(root, "clips/one.mp4"), "video");
+      writeFileSync(join(root, "shots/web/one.json"), JSON.stringify(shot));
+      writeFileSync(join(root, "shots/web/one.png"), png);
+      writeFileSync(join(root, "assets/art/read.png"), png);
+      const sb = {
+        art: { read: { prompt: "Learner", regions: { face: [0, 0, 0.5, 1] } } },
+        scenes: [
+          {
+            kind: "view",
+            image: "shot:web/one",
+            beats: [{ image: "art:read" }, { clip: "web/one#open" }],
+          },
+        ],
+      };
+      const expected = storyboardAssets(root, root, sb);
+      expect(Object.keys(expected.hashes)).toEqual(
+        expect.arrayContaining(["art:read", "shot:web/one", "clip:web/one#open"]),
+      );
+      expect(storyboardAssets(root, root, sb, { hashes: false })).toEqual({
+        ...expected,
+        hashes: {},
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.each([7, 24])("署名が不正な %i バイトの挿絵はハッシュの有無にかかわらず拒む", (length) => {
+    const root = mkdtempSync(join(tmpdir(), "stella-invalid-art-"));
+    try {
+      mkdirSync(join(root, "assets/art"), { recursive: true });
+      const file = join(root, "assets/art/read.png");
+      writeFileSync(file, Buffer.alloc(length));
+      const sb = {
+        art: { read: { prompt: "Learner" } },
+        scenes: [{ kind: "view", image: "art:read" }],
+      };
+      const error = new Error(`PNG ではありません: ${file}`);
+      expect(() => storyboardAssets(root, root, sb)).toThrow(error);
+      expect(() => storyboardAssets(root, root, sb, { hashes: false })).toThrow(error);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("ショットのピクセル・art の割合を読み、使う画像と JSON の中身をハッシュする", () => {
     const root = mkdtempSync(join(tmpdir(), "stella-assets-"));
     try {
