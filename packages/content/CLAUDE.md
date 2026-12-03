@@ -14,9 +14,9 @@
 
 新カリキュラムは `stage.json` の `format: 2` を使います。**単元＝モジュール**、レッスンの下のトピックは従来どおりです。単元直下に `unit.json`・`references.json`・`tasks/`、レッスン直下に `knowledge.md` を置きます。予定時間・環境・スキル・パターンの台帳と書き方は [ADDING_STAGE.md の format 2](ADDING_STAGE.md#新カリキュラムの-format-2)、見本は `stages/dev-env-basics/` にあります。
 
-WindowsとmacOSで手順が違う説明は、課題文 (`tasks/<課題>/README.md`) に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）で書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。スライドと動画は OS に依存しない説明にします。ショートカットキーの併記は例外です。書き方は [STYLE_GUIDE.md](STYLE_GUIDE.md#os別の手順osのルール) にあります。
+WindowsとmacOSで手順が違う説明は、問題の `statement` か手順のページ (`steps.md`) に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）で書きます。課題文の `README.md` は 2026-12 に廃止しました。スライドと動画は OS に依存しない説明にします。ショートカットキーの併記は例外です。書き方は [STYLE_GUIDE.md](STYLE_GUIDE.md#os別の手順osのルール) にあります。
 
-format 2 では `practice.md` を配信しません。実装課題は課題ディレクトリ、知識問題は `knowledge.md` に分けます。解答例・レビュー用素材は課題の `private/` で管理し、公開API・拡張のbundleに混ぜません。まとめ (`doc.md`) は廃止しました (#278)。課題文の無い単元では、必要に応じて `steps.md` に OS 別の手順や進め方の決まりを書きます。まとめや解説は書きません。参照元は課題文の近くと単元台帳に記録します。単元の参照元は、単元の最後のテキストレッスン (課題文など) の末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
+format 2 では `practice.md` を配信しません。実装課題は課題ディレクトリ、知識問題は `knowledge.md` に分けます。課題はすべて問題形式で、1 単元 = 1 課題です (確認A・B も課題ではなく単元の最後の問題)。ヒント・解答例・解説は受講者に出さず、問題文 (何をするか・入力・出力・例・条件) を厚く書きます。問題文は雛形の先頭の行コメントか `statement` に書きます。解答例は課題の `private/solution/` で管理し、検査と AI の書き方の確認の参照にだけ使い、公開API・拡張のbundleに混ぜません。まとめ (`doc.md`) は廃止しました (#278)。単元に手順が要るときは、`steps.md` に OS 別の手順や進め方の決まりを書きます。まとめや解説は書きません。参照元は単元台帳に記録します。単元の参照元は、単元の最後のテキストレッスンの末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
 
 教材を直したら `bun run content:check` を通します。解答例は拡張と同じランナーで検証します。format を省略したステージは旧形式のまま読み込みます。参照元の対応を整えた単元には、同じ出典表示を加えます。未改訂単元の配信は維持します。
 
@@ -43,7 +43,7 @@ packages/content/stages/<slug>/
     ├── <トピックID>/
     │   ├── slides.md   # 動画1本ぶんのスライド(必須)
     │   └── assets/     # そのトピック専用の図解(正本は.html、.svgはビルドで生成)
-    ├── steps.md        # 手順 (課題文の無い単元で必要な場合)
+    ├── steps.md        # 手順 (単元に手順が要る場合)
     ├── knowledge.md    # 知識問題 (format 2)
     └── practice.md     # 旧形式のハンズオン・演習・クイズ
 packages/content/templates/     # 新規作成用の雛形
@@ -173,7 +173,7 @@ python packages/content/scripts/diagram_export.py packages/content/stages/<slug>
 
 ## 現在の状態
 
-教材は `stages/<slug>/modules/` が正本です。新18ステージ・残す11ステージ・あとから足した14ステージの計43ステージがあります。「STELLAの使い方」(`dev-env-basics`) は2.5時間・3単元（U00〜U02）・8トピック・課題1つの草稿を持ちます。公開の U00 `u00-start` は学習の流れ、U01 `u01-vscode-setup` は VS Code と STELLA 拡張の準備を扱います。U02 `u02-first-task` は編集・保存・表示と確認・提出を扱います。次の `html-css-basics` では U00 `u00-files` でファイル作成・名前変更、U01 `u01-check-a` でファイル操作の確認Aと確認Bを扱います。確認Bは確認A合格の7日後に出ます。相対リンク、ターミナル、Node.js・npm の準備と環境診断、Git のローカルの記録、ローカルサーバーは最初に使う後続ステージの冒頭で扱い、具体的な配置は執筆時（#41）に決めます。参照元と本文は講師の承認待ちで、AI は `approved` を付けません。ほかの新16ステージは M0 の準備中案内だけを持ち、教材本体は #41 で作成します。見本を持つステージも全体は準備中です。残すステージのうち Python・DevOps・ネットワーク運用・Kubernetes・Terraform も準備中です。Anthropic認定資格の島は「Claude の基礎と API 開発」(`claude-developer-foundations`、コード課題26件) →「Claude Developer 実務一問一答」(`claude-developer-practice`、8領域24問) →「Claude Developer 模擬試験」(`claude-developer-mock-exam`、予備演習と120分70問) の3ステージです。前提はこの順です。開発ラボG の島の Extra は、選考の事前課題 第1部を章ごとの `devlab-ts-ch00`〜`devlab-ts-ch09` に分けています。01〜09章の問題は、番号 (q01 など) ごとの単元の `tasks/qMM/` に置きます。01章では同じ単元の動画のあとに解きます。02〜09章には課題だけの単元を置き、今後教材を足します。発展問題は 01〜09章のステージの最後の単元 `u100-extra`（`tasks/extra/`）に置き、章の修了に数えます。準備中は計23ステージです。
+教材は `stages/<slug>/modules/` が正本です。新18ステージ・残す11ステージ・あとから足した14ステージの計43ステージがあります。「STELLAの使い方」(`dev-env-basics`) は2.5時間・3単元（U00〜U02）・8トピック・課題1つの草稿を持ちます。公開の U00 `u00-start` は学習の流れ、U01 `u01-vscode-setup` は VS Code と STELLA 拡張の準備を扱います。U02 `u02-first-task` は編集・保存・表示と確認・提出を扱います。次の `html-css-basics` では U00 `u00-files` でファイル作成・名前変更、U01 `u01-check-a` でファイル操作の確認Aと確認Bを扱います。確認Aと確認Bは、課題ではなく単元の最後の問題として続けて解きます。相対リンク、ターミナル、Node.js・npm の準備と環境診断、Git のローカルの記録、ローカルサーバーは最初に使う後続ステージの冒頭で扱い、具体的な配置は執筆時（#41）に決めます。参照元と本文は講師の承認待ちで、AI は `approved` を付けません。ほかの新16ステージは M0 の準備中案内だけを持ち、教材本体は #41 で作成します。見本を持つステージも全体は準備中です。残すステージのうち Python・DevOps・ネットワーク運用・Kubernetes・Terraform も準備中です。Anthropic認定資格の島は「Claude の基礎と API 開発」(`claude-developer-foundations`、コード課題26件) →「Claude Developer 実務一問一答」(`claude-developer-practice`、8領域24問) →「Claude Developer 模擬試験」(`claude-developer-mock-exam`、予備演習と120分70問) の3ステージです。前提はこの順です。開発ラボG の島の Extra は、選考の事前課題 第1部を章ごとの `devlab-ts-ch00`〜`devlab-ts-ch09` に分けています。01〜09章の問題は、番号 (q01 など) ごとの単元の `tasks/qMM/` に置きます。01章では同じ単元の動画のあとに解きます。02〜09章には課題だけの単元を置き、今後教材を足します。発展問題は 01〜09章のステージの最後の単元 `u100-extra`（`tasks/extra/`）に置き、章の修了に数えます。準備中は計23ステージです。
 
 Basic で唯一の前提なしステージは `dev-env-basics` です。このステージには前提を追加しないでください。Extra は前提が 1 つ以上必要ですが、表示条件の無い島 (`requires: []`) の Extra は前提なしにできます。開発ラボG の 00章の前提は `dev-env-basics` (STELLAの使い方) です。新18ステージの slug・前提・線の親・カテゴリは `docs/curriculum/07-stella-adoption-redesign.md` §3.1・§3.4 が正本です。本土のカテゴリは基礎・フロントエンド・バックエンド・フルスタックです。解放は全前提の AND、線と枝数は `parent` 1 本で決まります。どの星からも枝は最大2本です。
 

@@ -202,7 +202,7 @@ Web と VS Code 拡張のリリースワークフローも、スクリーンシ�
 `ANTHROPIC_API_KEY` は deploy が `stella-api` Worker の Secret に同期する。
 Google のクライアント (`GOOGLE_CLIENT_ID` は `wrangler.toml`、`GOOGLE_CLIENT_SECRET` は `stella-api` の Secret) は GitHub に置かない。
 `ANTHROPIC_API_KEY` は既存のチャット・下書き・育成メモにも使うため、未登録・空白はリモート処理前に失敗する。
-`OPENAI_API_KEY` は任意の Repository secret として同期する。一次レビューに `AI_REVIEW_PROVIDER = "openai"` を選んだ場合は `AI_REVIEW_MODEL` とこのキーもリモート処理前に検査する。設定は `apps/api/wrangler.toml`、比較と切り替えは [AI 一次レビューのプロバイダー](ai-review-providers.md) を参照。
+`OPENAI_API_KEY` は任意の Repository secret として同期する。AI レビューに `AI_REVIEW_PROVIDER = "openai"` を選んだ場合は `AI_REVIEW_MODEL` とこのキーもリモート処理前に検査する。設定は `apps/api/wrangler.toml`、切り替えは [AI レビューのプロバイダー](ai-review-providers.md) を参照。
 `GOOGLE_CHAT_WEBHOOK_URL` はリリース通知用の任意の Repository secret。未設定なら Google Chat への投稿を省略する。
 `release-announce.yml` が読む。`apps/api/deployment.json` は `deploy.yml` が読む設定だけを管理するため、この Secret は掲載対象外。
 GitHub の Repository Secret `GEMINI_API_KEY` と Variable `VIDEO_TTS_DAILY_LIMIT` は使わなくなった。
@@ -262,7 +262,7 @@ GitHub 上で設定が削除されたことまではこの検査で分からな�
 API の D1 は正本の binding 名・DB 名を使い、ID を持つことを検査する。
 
 最後の web デプロイ直後に `bun run deploy:health:check` が受講者用 Web の `/api/healthz` (Web の Worker 経由で API) を取り、
-正本の `health` の真偽値と照合する。ログイン (Better Auth と Google)・AI 一次レビューは有効、
+正本の `health` の真偽値と照合する。ログイン (Better Auth と Google)・AI レビューは有効、
 開発者モードは無効が本番の期待値。欠けた項目や文字列の `"true"` も失敗する。
 設定の反映待ちは最大8回、リクエストは1回5秒、間隔は2秒。最後まで食い違えば Actions を失敗にする。
 ヘルスチェックは設定の有無だけを返し、キー・設定値は返さない。AI も呼び出さない。

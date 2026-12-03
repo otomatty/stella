@@ -35,7 +35,7 @@
 
 [06 §8「Stellaの機能をどこで初めて教えるか」](../../../../docs/curriculum/06-m01-beginner-setup-and-basic-operations.md#8-stellaの機能をどこで初めて教えるか)の機能は説明し直さず、使い方動画と06へリンクする。[引き継ぎの詳細は06 §9](../../../../docs/curriculum/06-m01-beginner-setup-and-basic-operations.md#9-後続のステージへの引き継ぎ)を参照する。
 
-確認Bは `dev-env-basics` の確認A合格の7日後に出る。`html-css-basics` の最初の単元に「確認Bが出たら先に解く」と書く予定である。
+確認Bは確認Aと同じ単元の最後の問題で、確認Aのあとに続けて解く (2026-12、#428。旧形式の「確認A合格の7日後」は廃止)。
 
 最初の課題の前に環境診断 (`env-diagnose`、`diagnose-node-01`) を置き、版は `node-test-01` に合わせる。全員がここで診断を通る。
 

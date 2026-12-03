@@ -38,7 +38,7 @@ packages/content/stages/<slug>/
 | `icon.svg` | スキルツリーの星に出すステージアイコン（任意） |
 | モジュールディレクトリ | セクション |
 | トピックの `slides.md` | レッスン（slides） |
-| `steps.md` | レッスン（text、手順）。課題文の無い単元で必要な場合 |
+| `steps.md` | レッスン（text、手順）。単元に手順が要る場合 |
 | `knowledge.md` の知識問題、または旧形式の `practice.md` の「確認クイズ」 | レッスン（quiz） |
 
 ---
@@ -49,7 +49,7 @@ packages/content/stages/<slug>/
 
 単元は **モジュール** に対応します。`stage.json` に `"format": 2`・`plannedHours`（正の時間数）・`environment`（環境台帳の ID）を書きます。見本は `stages/dev-env-basics/` です。format を省略したステージは従来の読み込みと seed のままです。
 
-まとめ (`doc.md`) は廃止しました (#278)。課題文の無い単元で OS 別の手順や進め方の決まりが要るときは、`steps.md` に書きます。まとめや解説は書きません。スライドを作らない知識問題だけのレッスンは、`knowledge.md` の先頭の front-matter に `title: 表示名` を書きます。題が無いときは単元の題、それも無いときはレッスンのディレクトリ名を使います。スライドがない場合は、単元とレッスンのディレクトリ名からレッスン ID が決まります。
+まとめ (`doc.md`) は廃止しました (#278)。単元に OS 別の手順や進め方の決まりが要るときは、`steps.md` に書きます。まとめや解説は書きません。スライドを作らない知識問題だけのレッスンは、`knowledge.md` の先頭の front-matter に `title: 表示名` を書きます。題が無いときは単元の題、それも無いときはレッスンのディレクトリ名を使います。スライドがない場合は、単元とレッスンのディレクトリ名からレッスン ID が決まります。
 
 知識問題で読ませるコードや表は、設問の見出しの下、選択肢の前に書くと、問題の本文として画面に出ます。選択肢と解答の間や、解答と次の設問の間に文を書くとエラーになります。最後の解答のあとには参考情報を書けます。
 
@@ -66,20 +66,18 @@ modules/<unit>/
     knowledge.md        # アプリで解く知識問題
   tasks/<task>/
     task.json
-    README.md           # 課題文と参照リンク (problems が無い課題に必須)
     starter/            # 内容を作業フォルダー直下へ配布
     tests/              # tests/ として配布
     private/
       solution/         # starter を上書きした状態で手元のランナーに合格する解答例
-      review.md
       mutants/          # 任意。解答例に重ねると検査に落ちる典型的な誤答
 ```
 
 `unit.json` は `{"plannedHours": 3, "skills": {"uses": [], "assesses": ["html-document"]}, "reuses": []}` の形です。スキルとパターンは `packages/content/skills.json`・`patterns.json` に `{ id, title }` で登録します。実行環境は `environments/<id>.json` に `id`・`version`・`requirements` を書きます。requirements は拡張の環境検査と同じ Node.js・npm・Git の版指定 (`min`・`maxMajor`・`majors`) です。Node.js は奇数版 (23 など) に対応しない道具が多いので、`"majors": [22, 24]` のように使える版を並べます。OS・ブラウザー・ライブラリの版もこの台帳に記録します。版を更新する際は ID を新しくし、過去の環境を残してください。
 
-`task.json` の必須項目は `id`（`<ステージ>/<単元>/<課題>`）・`title`・`kind`・`pattern`・`skills`・`runner`・`environment`・`submit`・`review`・`sources`・`estimatedMinutes` です。 確認 A と B を組にするときは同じ単元に置き、同じ `pattern` を指定します。
+`task.json` の必須項目は `id`（`<ステージ>/<単元>/<課題>`）・`title`・`kind`・`pattern`・`skills`・`runner`・`environment`・`submit` (`files` のみ)・`sources`・`estimatedMinutes`・`protected`・`checks`・`problems` です。`review`・`submit.explanation`・`submit.debuggingRecord` は 2026-12 に廃止しました (書いても読みません)。1 単元 = 1 課題で、確認 A・B も課題ではなく単元の最後の問題として置きます (旧形式の「A の 7 日後に B」は廃止)。
 
-問題つきの課題は、同じ課題の中を 1 問 1 ファイルまたは 1 フォルダーで確認・提出します。`problems` に `{ "id", "title" }` を 1 件以上書きます。`id` は英小文字・数字で始め、英小文字・数字・ハイフンだけです。課題の中で重複しません。書けるのは `static-preview` と、手順が Vitest・TypeScript の runner です。ファイルは ID から決まり、`ts-test` などは `src/<id>.ts` と `tests/<id>.test.ts`、`node-test`・`dom-test` は `src/<id>.js` と `tests/<id>.test.js`、`static-preview` は `src/<id>.html` と `tests/<id>.checks.json` を使う。フォルダー単位では `folder: true` を指定し、編集対象を `src/<id>/` に置きます。`review` は書かなくてよく、読み込み後は空のルーブリックになります。`submit.explanation` と `submit.debuggingRecord` は `false` でよいです。書き方の条件から外れた提出だけ AI が確認し、問題が全部そろった提出を `review_source = 'tests'` で合格にします。合否は手元のテストが通ったという申告で、サーバーはコードを実行しません。
+課題はすべて問題形式です (2026-12、#428)。同じ課題の中を 1 問 1 ファイル・1 フォルダー・確認だけで確認・提出します。`problems` に `{ "id", "title" }` を 1 件以上書きます。`id` は英小文字・数字で始め、英小文字・数字・ハイフンだけです。課題の中で重複しません。書けるのは `static-preview` と、手順が Vitest・TypeScript の runner です。ファイルは ID から決まり、`ts-test` などは `src/<id>.ts` と `tests/<id>.test.ts`、`node-test`・`dom-test` は `src/<id>.js` と `tests/<id>.test.js`、`static-preview` は `src/<id>.html` と `tests/<id>.checks.json` を使う。フォルダー単位では `folder: true` を指定し、編集対象を `src/<id>/` に置きます。`review` は書かなくてよく、読み込み後は空のルーブリックになります。`submit.explanation` と `submit.debuggingRecord` は `false` でよいです。書き方の条件から外れた提出だけ AI が確認し、問題が全部そろった提出を `review_source = 'tests'` で合格にします。合否は手元のテストが通ったという申告で、サーバーはコードを実行しません。
 
 想定の書き方を照合する場合は、問題の `style` に条件を 1〜20 件書きます。
 
@@ -101,17 +99,11 @@ modules/<unit>/
 
 手がかりにする動画は、課題全体または各問題の `refs` に順番どおりに書けます（例 `"refs": ["1-2-3"]`）。動画は `slides.md` のトピック ID です。同じステージではその単元か前の単元を参照できます。前提をさかのぼってたどれる別のステージは、`devlab-ts-ch01:1-2-3` のように先頭に `<ステージslug>:` を付けて指定します。空文字、同じ一覧での重複、その問題の `after` と同じ動画は使えません。
 
-問題つきの課題には `README.md` を置きません (置くと検査で止まります)。問題文、例、その問題の条件 (テスト・oxlint・型の確認で検出できないものだけ) は、各問題ファイルの先頭に `// 問N` で始まるコメントの塊として書きます。共通のルール・進め方・教材の URL はコメントに書きません。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます。`references.json` の出典の対応先は従来どおり `tasks/<課題>/README.md` です。
+課題文の `README.md` は 2026-12 に廃止しました (置くと検査で止まります)。ヒント・解答例・解説も受講者には出さないので、問題文を厚く書きます。ファイル単位の問題は、雛形の先頭に `// 問N` (HTML は `<!-- 問N ... -->`) で始まる行コメントの塊として、何をする関数か・入力・出力・例・条件 (テスト・oxlint・型の確認で検出できないものだけ) を書きます。行全体のコメントは指紋と教材の更新の照合に入りません。フォルダー単位と確認だけの問題は `statement` (Markdown、`:::os` 可、8,000 文字まで) に書きます。共通のルール・進め方・教材の URL は書きません。動画が無い単元でも、問題は `after` に書いたスライドのあとに出ます。参照元は `task.json` の `sources` から表示します。手がかりは `refs` に書きます。`references.json` の出典の対応先 (登録用のキー) は `tasks/<課題>/README.md` と書きますが、ファイルは置きません。
 
 
-- `submit`: `files`（相対glob）、`explanation`、`debuggingRecord`。自力・統合・確認は説明必須、修正は修正記録必須です。
-- `review`: `rules` に適用するコーディング規則 `{ id, required }`、`rubric` に課題固有の項目 `{ id, criterion, required }`、`escalateWhen` に人に回す追加条件 (`optional-unmet`・`major-finding`) を書きます。必須の項目は `rules` と `rubric` を合わせて1つ以上要ります。`criterion` は「関数名が戻り値の意味を表している」のようにコードを見て当否を決められる文にし、「1〜5で採点」のような尺度や問いにしません。
-
-  `review.rubric` の各項目には、AI が「満たさない」を付けたときに受講者に見せる `guide` を任意で書けます。`title` は「〜する」の形の短い見出し（40文字以内）、`problem` は提出の問題点をファイル名や行番号を挙げずに述べる1文（200文字以内）、`why` は問題になる理由（400文字以内）です。
-
-  任意の `example` は、課題と別の題材を `context`（60文字以内）に書き、同じ題材で直す前の `ng` と直した後の `ok` を比べます。コードはそれぞれ1〜20行、1行120文字以内です。解答例のコードを写さないでください。`content:check` は `problem`・`why`・`ng`・`ok` を `private/solution/` と照合します。
-- コーディング規則の正本は [coding-rules.md](coding-rules.md) (プログラム共通) と `stages/<slug>/coding-rules.md` (ステージの追加分) です。課題が指せるのは共通の規則と自分のステージの規則だけで、導入より前の課題では必須にできません。後のステージでも使う規則は共通の規則に書きます。書式は coding-rules.md の冒頭を参照してください。
-- `support.aiChat` は任意です。MCP で AI に課題文を渡さない印として、確認A・B などには `false` を指定します。
+- `submit`: `files` (相対glob)。確認だけの問題では空にします。
+- `support.aiChat` は任意です。MCP で AI に課題文を渡さない印として、確認A・B の問題を持つ課題には `false` を指定します。
 
 - `protected`・`toolchain`・`checks`・`static` は拡張用manifestと同じ形です。`.stella/task.json` は生成時に環境要件を解決し、実行に必要な項目だけを取り出します。任意コマンドは定義できません。
 - CI と公開の課題 (`"runner": "ci-deploy"`) は、確かめる GitHub Actions のワークフローを `"ci": { "workflow": ".github/workflows/deploy.yml" }` と書きます (必須。ほかの runner には書けません)。パスは受講者のリポジトリの一番上からで、`.github/workflows/` の下の `.yml`・`.yaml` に限り、`submit.files` か `protected` に当たるようにします (提出してレビューで読むか、配布して改変を照合する)。受講者は自分の公開リポジトリに push し、Actions の実行が成功したら拡張に実行の URL と公開先の URL を入力して提出します。提出を受けた API が GitHub の公開 API で、実行が成功で終わったこと・手元と同じコミットの実行であること・このワークフローの実行であることを確かめ、確かめられない・食い違う提出は講師の確認待ちにします (07 §5.5)。課題文には、公開リポジトリにすること・課題フォルダーをリポジトリの一番上にすること・Pages などの公開の設定を書きます。ひな形は `templates/runners/ci-deploy/` です。`content:check` は CI を動かさず、解答例を重ねた配布ファイルにワークフローがそろうことだけを確かめます。
@@ -130,12 +122,12 @@ oxlint の規則と例外は `packages/content/lint/` で runner → ステー�
 
 開発ラボG 研修の React 課題は `ts-test` を使います。`tsconfig.json` に `.ts` と `.tsx` を含め、`tsc --noEmit` のあとに Vitest と jsdom で画面を確かめます。提出には `src/**/*.ts` と `src/**/*.tsx` を指定し、テストと設定は `protected` に入れます。Hono の課題も `ts-test` を使い、Hono の版は研修の starter と環境台帳に記録します。
 
-課題は D1 の `tasks`、非公開の素材は `task_private` (最新) と素材の内容ハッシュごとの `task_private_versions` (追記だけ)、状態は `task_progress`、コーディング規則は `coding_rules` に投入します。解答例・`private/review.md` (観点とよくある違反)・規則・ルーブリックは AI の一次レビューの入力になり、AI は提出を受け付けた時点の素材の版を読みます。公開APIは一覧の必要項目と許可した bundle だけを返します。`private/review.md` はどの条件でも受講者へ返しません。非公開の素材 (`private/`) は合わせて配布一式と同じ大きさまでです (D1 の 1 行に収めるため)。
+課題は D1 の `tasks`、非公開の素材は `task_private` (最新) と素材の内容ハッシュごとの `task_private_versions` (追記だけ)、状態は `task_progress`、コーディング規則は `coding_rules` に投入します。解答例 (`private/solution/`) は教材の検査と、書き方の条件から外れた提出を AI が確認するときの参照に使います。公開APIは一覧の必要項目と許可した bundle だけを返し、`private/` は受講者へ返しません。非公開の素材 (`private/`) は合わせて配布一式と同じ大きさまでです (D1 の 1 行に収めるため)。
 
-LMS は7状態と「VS Code で開く」を表示します。課題文のレッスンにも同じボタンが出ます (seed が `tasks.lesson_id` で結ぶ)。拡張は学習フォルダー (既定は `~/web-training`。受講者が初回に選ぶ) の `<ステージ>/<単元>/<課題>/` へ準備し、既存のファイルを上書きしません。
+LMS は7状態と「VS Code で開く」を表示します。問題のレッスンにも同じボタンが出ます。拡張は学習フォルダー (既定は `~/web-training`。受講者が初回に選ぶ) の `<ステージ>/<単元>/<課題>/` へ準備し、既存のファイルを上書きしません。
 
 
-WindowsとmacOSで手順が違うところは、課題文の `README.md` に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）を書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。書き方と画像の置き方（`<名前>.windows.png` / `<名前>.macos.png`）は [STYLE_GUIDE.md の OS 別の手順](STYLE_GUIDE.md#os別の手順osのルール) です。Web と VS Code は OS のタブで出し、既定は受講者の OS です。
+WindowsとmacOSで手順が違うところは、問題の `statement` か手順のページ (`steps.md`) に OS 別のブロック（`:::os windows` / `:::os macos` … `:::`）を書きます。課題文の `README.md` は廃止しました。書き方と画像の置き方（`<名前>.windows.png` / `<名前>.macos.png`）は [STYLE_GUIDE.md の OS 別の手順](STYLE_GUIDE.md#os別の手順osのルール) です。Web と VS Code は OS のタブで出し、既定は受講者の OS です。
 
 ### ログインなしで読める単元
 

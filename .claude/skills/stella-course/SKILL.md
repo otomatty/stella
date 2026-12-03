@@ -1,6 +1,6 @@
 ---
 name: stella-course
-description: "STELLA のステージ・課題・知識問題を作るスキル。format 2 のステージを新しく書く、単元や課題を足す・直す、既存の研修教材 (Markdown の問題集、PDF、コード) を STELLA の課題に移す・分割する、課題 (task.json、README、starter、tests、解答例、誤答) を足す・直す、C# の課題を作る、特定の受講者向けの Extra ステージを作る、といった依頼で使う。"
+description: "STELLA のステージ・課題・知識問題を作るスキル。format 2 のステージを新しく書く、単元や課題を足す・直す、既存の研修教材 (Markdown の問題集、PDF、コード) を STELLA の課題に移す・分割する、課題 (task.json、問題文、starter、tests、解答例、誤答) を足す・直す、特定の受講者向けの Extra ステージを作る、といった依頼で使う。"
 ---
 
 # STELLA のステージと課題 (format 2) を作る
@@ -33,7 +33,7 @@ slug、ステージ名、ファイル名に受講者の名前を入れないで�
 
 トピックを割る基準は Takeaway が 1 文で書けることです。書けなければ 2 つに割ります。タイトルに「と」が入ったら、分割を検討します。1 トピックは 4〜6 枚のスライドです。
 
-単元の中の課題は、同じ書き方を繰り返す、前のものとつなぐ、自力、修正、総合、未見の確認、の順に置きます。考え方は `docs/curriculum/03-repeated-practice-and-assessment.md`。課題の切り方は `references/task-design.md`。
+1 単元 = 1 課題で、その中の問題を、同じ書き方を繰り返す、前のものとつなぐ、自力、修正、総合、未見の確認、の順に置きます (確認A・B も課題ではなく単元の最後の問題)。考え方は `docs/curriculum/03-repeated-practice-and-assessment.md`。課題の切り方は `references/task-design.md`。
 
 ## 3. 単元を作る
 
@@ -50,13 +50,13 @@ modules/<unit>/
 
 - まとめ (`doc.md`) は廃止しました (#278)。
 - `unit.json` は `plannedHours`、`skills.uses` / `skills.assesses`、`reuses`。スキル ID は `skills.json` に `{ id, title }` で足してから指します。ログインなしで読める単元 (`public: true`) には課題を置けません。
-- `references.json` は参照元の使用箇所です。新形式は参照元の記録・整合性の検査が初回公開から必須です。承認待ちはマージ・公開を止めず、`content:check` の警告と CI の要約に出ます。AIは `approved` を付けません。台帳の作り方、`unitId` の版、`contentHash` は `SOURCE_GUIDE.md`。課題や本文を足したら、版を上げ、参照元を確かめ直し、`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>` の指紋を `contentHash` に書きます。資料の `review` と使用箇所の `reviewStatus` は `draft` までです。`approved` は講師が資料と本文の対応を確かめてから付けます。単元の参照元は、単元の最後のテキストレッスン (課題文など) の末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
+- `references.json` は参照元の使用箇所です。新形式は参照元の記録・整合性の検査が初回公開から必須です。承認待ちはマージ・公開を止めず、`content:check` の警告と CI の要約に出ます。AIは `approved` を付けません。台帳の作り方、`unitId` の版、`contentHash` は `SOURCE_GUIDE.md`。課題や本文を足したら、版を上げ、参照元を確かめ直し、`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>` の指紋を `contentHash` に書きます。資料の `review` と使用箇所の `reviewStatus` は `draft` までです。`approved` は講師が資料と本文の対応を確かめてから付けます。単元の参照元は、単元の最後のテキストレッスンの末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
 - 参照元の ID 自体は `sources/registry.json`。技術のトップページだけを根拠にしないでください。
 - 語彙台帳 (`slides.md` の `introduces` / `requires`) は学習順に検査されます。未導入の語が要るなら、語を足すよりトピックの順を直します。
 
 ## 4. 課題を作る
 
-種別、既存教材の分割、`task.json` の項目、フォルダー名は `references/task-design.md`。C# は `references/csharp.md`。
+種別、既存教材の分割、問題文の書き方、`task.json` の項目、フォルダー名は `references/task-design.md`。課題はすべて問題形式で、課題文の README・ヒント・解答例の表示・「支援付き」はありません。受講者が手がかりにするのは厚く書いた問題文と `refs` の動画だけです。
 
 runner を選び、scaffold で問題 1 問の雛形を作ります。`$SKILL` はこの SKILL.md があるフォルダーです。
 
@@ -71,14 +71,14 @@ node "$SKILL/scripts/scaffold.mjs" task \
 
 scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆時の検証に使う `solution/` があれば `private/solution/` を用意し、`task-fields.json` から `task.json` の下書きを書きます。`pattern`、`skills`、`sources` は、同じ単元の既存の課題があればその値、無ければ台帳の先頭です。既存の課題フォルダーがあるときは上書きを止めます。oxlint の設定は `bun run --filter=@stella/content lint-configs:generate` で書き出します。
 
-1. 問題文、雛形、テストを課題の入出力に合わせます。ファイル問題の文は先頭の `// 問N` (HTML は `<!-- 問N ... -->`) に、フォルダー問題と確認だけの問題の文は `statement` に書きます。手がかりは `task.json` の `refs` に書きます。
+1. 問題文、雛形、テストを課題の入出力に合わせます。ファイル問題の文は先頭の `// 問N` (HTML は `<!-- 問N ... -->`) の行コメントに、何をする関数か・入力・出力・例・条件の形で書きます。フォルダー問題と確認だけの問題の文は `statement` (`:::os` 可) に書きます。手がかりは `task.json` の `refs` に書きます。
 2. `submit.files` を受講者が編集するファイルに合わせ、`protected` に設定と配布テストを残します。確認だけの問題は `submit.files` を空にし、`tests/<id>.checks.json` で確認内容を定義します。
 3. コードを書く課題は、`private/solution/` を starter に重ねるとテストが通る状態にします。
-4. 単元の `references.json` の出典の対応先には、問題形式でも登録用のパス `tasks/<課題>/README.md` を使います。`sources` とその `sourceRefs` は同じ ID にします。
+4. 単元の `references.json` の出典の対応先には、登録用のパス `tasks/<課題>/README.md` を使います (ファイルは置きません)。`sources` とその `sourceRefs` は同じ ID にします。
 
 `task.json` に任意のコマンドは書けません。拡張が runner ごとの固定手順で実行します。
 
-想定の書き方を照合する問題には `problems[i].style` を書きます。各項目は `{ "kind": "lint" | "use" | "avoid", "target": "...", "description": "..." }` の形です。`lint` は型情報が不要な oxlint の規則名、`use`・`avoid` は名前・呼び出し・構文 (HTML では要素名) を指定します。問題文の「条件」または `statement` とそろえ、`private/solution/` の解答を全条件に通します。確認だけの問題には書けません。AI の判断に回す条件は課題共通の lint のエラーに入れません。書式と例は `packages/content/ADDING_STAGE.md` を参照してください。
+想定の書き方を照合する問題には `problems[i].style` を書きます。各項目は `{ "kind": "lint" | "use" | "avoid", "target": "...", "description": "..." }` の形です。`lint` は型情報が不要な oxlint の規則名、`use`・`avoid` は名前・呼び出し・構文 (HTML では要素名) を指定します。問題文の「条件」または `statement` とそろえ、`private/solution/` の解答を全条件に通します。確認だけの問題には書けません。AI の判断に回す条件は課題共通の lint のエラーに入れません。テストが通れば条件から外れても提出でき、外れたときだけ AI が妥当な別解かを確認します (使えないときは「AI の確認なし」で済み)。`style` は指紋に入るので、本番に提出のある問題に足すと前の版の提出が数えられなくなります。付ける前に本番の提出を確かめてください。書式と例は `packages/content/ADDING_STAGE.md` を参照してください。
 
 ## 5. 知識問題
 
@@ -88,7 +88,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆�
 - 対応する教材を絞るには、設問の注記に任意の `; topic: t1-new-file, t2-rename` を足します。同じレッスンフォルダー内で `slides.md` を持つトピックのディレクトリ名をカンマ区切りで指定します。省略時は同じフォルダーの全トピックのスライドが対応し、スライドが無ければ `steps.md`、手順も無ければ対応する教材はありません。
 - 操作の説明など、時間を空けて思い出す必要のない問題は「今日の復習」と「特訓」の対象外にします。ステージ全体には `stage.json` の `"review": false` (format 1 / 2)、個別の設問には `skills:` のあとに `; review: no` を書きます。`; review: yes` で対象に含めます。`topic:` と `review:` は順不同で1回ずつ書けます。設問の指定を優先し、両方を省略すると復習対象です。
 - format 2 では `practice.md` を配信しません。実装は課題、知識は `knowledge.md` に分けます。
-- Windows と macOS で手順が違う説明は、課題文の `README.md` に `:::os` で書きます。課題文の無い単元で OS 別の手順が要るときは、手順のページ (`steps.md`) に書きます。進め方の決まりもここに置きます。まとめや解説は書きません。スライド、動画、知識問題は OS に依存しない文にします。記法は `STYLE_GUIDE.md` の「OS別の手順」。
+- Windows と macOS で手順が違う説明は、問題の `statement` か手順のページ (`steps.md`) に `:::os` で書きます。進め方の決まりもここに置きます。まとめや解説は書きません。スライド、動画、知識問題は OS に依存しない文にします。記法は `STYLE_GUIDE.md` の「OS別の手順」。
 - 図解は `.claude/skills/diagram-design/` の手順で作ります。人に見せたくない内容は図に入れないでください。図解とサムネイルは公開の R2 に置かれ、slug とファイル名から URL を組み立てられます。
 
 ## 6. 検査する
@@ -97,7 +97,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆�
 
 落ちたら、エラーが指す文書の規則に戻って教材を直します。検査を通すために、テストの期待値を緩める、`protected` からテストや設定を外す、誤答を消す、ということはしないでください。
 
-解答例は、拡張と同じランナーで実行されます。Node 系は `npm ci` をします。C# は .NET SDK 10 の `dotnet test` です。通常課題の `private/mutants/` は、解答例に重ねると不合格になることまで検査します。
+解答例は、拡張と同じランナーで実行されます。Node 系は `npm ci` をします。通常課題の `private/mutants/` は、解答例に重ねると不合格になることまで検査します。
 
 ## 7. 受講者に出す
 
@@ -108,7 +108,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆�
 
 - 解答例、講師用の追加ケースを `private/` の外に置かない。
 - 受講者の提出物や、個人の学習記録を教材に入れない。
-- 人に見せたくない内容を、図解、サムネイル、課題文の画像に入れない。
+- 人に見せたくない内容を、図解、サムネイルに入れない。
 - 検査を通すために tests や protected を弱めない。
 - slug とステージ名に個人名を入れない。
 - 既存のスキル `diagram-design` の手順を、ステージの作業で書き換えない。
@@ -118,6 +118,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆�
 
 - 旧形式の `practice.md` と `exercises` のまま format 2 の課題を書こうとする。format 2 の実装課題は `tasks/<課題>/`。
 - 解答例を starter の中に残す。starter は受講者に配られます。通る実装は `private/solution/`。
-- 隠したテストで合否を付けようとする。サーバーはコードを実行しません。落とす条件は、配布する `tests/` に書くか、`private/review.md` に書いて AI と講師の材料にします。
+- 隠したテストで合否を付けようとする。サーバーはコードを実行しません。落とす条件は、配布する `tests/` に書くか、問題の `style` に書きます。
 - 課題を足したのに `references.json` と `contentHash` を更新しない。
-- C# をトップレベルのステートメントで書かせる。テンプレートはクラスの static メソッドです。詳細は `references/csharp.md`。
+- ヒントや解答例を受講者に出そうとする (`hints.md`・`private/explanation.md` は廃止)。問題文を厚くする。
+- 1 単元に課題を複数置く、確認A・B を別の課題にする。1 単元 = 1 課題です。
