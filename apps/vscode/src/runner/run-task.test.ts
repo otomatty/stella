@@ -131,6 +131,7 @@ fs.writeFileSync("npm-args.json", JSON.stringify(process.argv.slice(2)));
 function manifest(overrides: Partial<TaskManifest> = {}): TaskManifest {
   return {
     schemaVersion: 1,
+    problems: [{ id: "filter", title: "問題" }],
     id: "javascript-data-basics/u03-filter/q01",
     title: "整数から k 以上を選ぶ",
     kind: "basic",
@@ -403,6 +404,7 @@ describe("runTask (Vitest の手順)", () => {
             taskId: task.id,
             contentHash: "a".repeat(64),
             mode: "submit",
+            problemId: "filter",
             files: [{ path: "src/filter.js", content: encodedFiles["src/filter.js"] }],
             localResult: again,
             protected: again.protected,
@@ -612,24 +614,26 @@ fs.writeFileSync(out, JSON.stringify(files.map((f) => ({ filePath: require("node
 describe("runTask (提出の上限)", () => {
   it("上限を超えた提出は要修正にし、ファイルを読み込まない", async () => {
     const root = await makeTask({
-      "index.html": "<h1>x</h1>",
-      "movie.html": "x".repeat(1024 * 1024 + 1),
+      "src/filter.html": "<h1>x</h1>",
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "file-exists", path: "src/filter.html" },
+      ]),
+      "src/movie.html": "x".repeat(1024 * 1024 + 1),
     });
     const result = await runTask({
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["*.html"] },
+        submit: { files: ["src/*.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
       }),
       manifestSha256: "m",
       env: { PATH: "" },
     });
     const files = result.steps.find((s) => s.id === "files");
     expect(files?.status).toBe("failed");
-    expect(files?.summary).toContain("movie.html が大きすぎます");
+    expect(files?.summary).toContain("src/movie.html が大きすぎます");
     expect(result.files).toEqual([]);
     expect(result.outcome).toBe("failed");
   });
@@ -638,22 +642,20 @@ describe("runTask (提出の上限)", () => {
 describe("runTask (HTML の確認)", () => {
   it("Node.js が無くても動く", async () => {
     const root = await makeTask({
-      "index.html":
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "html-document", path: "src/filter.html" },
+        { type: "element-text", path: "src/filter.html", tag: "h1", text: "今日の学習予定" },
+      ]),
+      "src/filter.html":
         '<!doctype html><html lang="ja"><head><meta charset="UTF-8"><title>t</title></head><body><h1>今日の学習予定</h1></body></html>',
     });
     const result = await runTask({
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["index.html"] },
+        submit: { files: ["src/filter.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: {
-          checks: [
-            { type: "html-document", path: "index.html" },
-            { type: "element-text", path: "index.html", tag: "h1", text: "今日の学習予定" },
-          ],
-        },
       }),
       manifestSha256: "m",
       env: { PATH: "" },
@@ -663,15 +665,19 @@ describe("runTask (HTML の確認)", () => {
   });
 
   it("進捗を受け取る処理が投げても実行結果は同じ", async () => {
-    const root = await makeTask({ "index.html": "<h1>x</h1>" });
+    const root = await makeTask({
+      "src/filter.html": "<h1>x</h1>",
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "file-exists", path: "src/filter.html" },
+      ]),
+    });
     const options = {
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["index.html"] },
+        submit: { files: ["src/filter.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
       }),
       manifestSha256: "m",
       now: () => new Date(1_000),
@@ -693,7 +699,12 @@ describe("runTask (HTML の確認)", () => {
 
 describe("runTask (中断)", () => {
   it("始める前に中断されたら、何も確かめていないので合格にしない", async () => {
-    const root = await makeTask({ "index.html": "<h1>x</h1>" });
+    const root = await makeTask({
+      "src/filter.html": "<h1>x</h1>",
+      "tests/filter.checks.json": JSON.stringify([
+        { type: "file-exists", path: "src/filter.html" },
+      ]),
+    });
     const controller = new AbortController();
     controller.abort();
     const events: RunProgress[] = [];
@@ -701,10 +712,9 @@ describe("runTask (中断)", () => {
       root,
       manifest: manifest({
         runner: "static-preview",
-        submit: { files: ["index.html"] },
+        submit: { files: ["src/filter.html"] },
         protected: [],
         checks: { lint: false, format: false },
-        static: { checks: [{ type: "file-exists", path: "index.html" }] },
       }),
       manifestSha256: "m",
       signal: controller.signal,
@@ -796,10 +806,10 @@ describe("runTask (CI と公開の課題)", () => {
   };
   const ciManifest = manifest({
     runner: "ci-deploy",
-    submit: { files: [WORKFLOW, "site/**"] },
-    protected: ["tests/**"],
+    submit: { files: [] },
+    protected: ["tests/**", WORKFLOW, "site/**"],
     checks: { lint: false, format: false },
-    ci: { workflow: WORKFLOW },
+    problems: [{ id: "publish", title: "公開を確認", check: true }],
   });
   // 受講者の設定 (署名・既定のブランチなど) に左右されないよう、設定を読まずに Git を動かす。
   const gitEnv = {
@@ -818,6 +828,7 @@ describe("runTask (CI と公開の課題)", () => {
   const files = {
     [WORKFLOW]: "name: Deploy\non: push\n",
     "site/index.html": "<h1>公開</h1>\n",
+    "tests/publish.checks.json": JSON.stringify({ workflow: WORKFLOW }),
     "tests/a.test.js": "// 配布したテスト\n",
     ".gitignore": "node_modules/\nsecret/\n",
   };
@@ -832,6 +843,7 @@ describe("runTask (CI と公開の課題)", () => {
     return runTask({
       root,
       manifest: ciManifest,
+      problem: "publish",
       manifestSha256: "m",
       ci: input ?? undefined,
       env,
@@ -847,8 +859,8 @@ describe("runTask (CI と公開の課題)", () => {
     ]);
     expect(result.outcome).toBe("passed");
     expect(result.ci).toEqual({ ...ci, commit: await git(root, "rev-parse", "HEAD") });
-    expect(canSubmit(result)).toBe(true);
-    expect(result.files.map((f) => f.path)).toEqual([WORKFLOW, "site/index.html"]);
+    expect(canSubmit(result, true)).toBe(true);
+    expect(result.files).toEqual([]);
   });
 
   it("形の悪い URL は Git を起動する前に要修正にし、控えない", async () => {

@@ -9,13 +9,11 @@
  * (`GUIDE_COMMANDS`) だけで、引数 (課題フォルダー・ファイル) はコマンドの側で改めて検証する。
  */
 
-import { TASK_STATUS_LABELS, type TaskStatus } from "@stella/shared/tasks/catalog";
 import {
   readProblemChecks,
   readProblemStaticChecks,
   type GitCheck,
   type StaticCheck,
-  TASK_KIND_LABELS,
   type TaskManifest,
 } from "@stella/shared/tasks/manifest";
 import {
@@ -35,7 +33,7 @@ import {
   problemFiles,
 } from "@stella/shared/tasks/problems";
 import type { RunOutcome, RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
-import { RUNNERS, type RunnerPlanKind } from "@stella/shared/tasks/runners";
+import { RUNNERS } from "@stella/shared/tasks/runners";
 import { isRunResult } from "@stella/shared/tasks/submission";
 import type { OsName } from "@stella/shared/markdown/os-blocks";
 import { escapeHtml, markdownToHtml } from "./markdown-html.js";
@@ -50,13 +48,11 @@ import {
 } from "./task-problems.js";
 import {
   countTests,
-  remainingSteps,
   renderFailedTest,
   RUN_SUMMARY_CSS,
   shortStepLabel,
   stepChips,
   type StepSummary,
-  testBar,
   type TestCounts,
 } from "./task-run-summary.js";
 
@@ -68,7 +64,6 @@ export const GUIDE_COMMANDS = [
   "stella.runTask",
   "stella.submitTask",
   "stella.consultTask",
-  "stella.showTaskReview",
   "stella.showTaskReadme",
   "stella.showRunLog",
   "stella.openWalkthrough",
@@ -78,7 +73,6 @@ type GuideCommand = (typeof GUIDE_COMMANDS)[number];
 /** 最初に開くファイルの数。多い課題は残りを課題文のリンクから開く。 */
 export const OPEN_FILES_LIMIT = 3;
 /** 課題文に並べる編集するファイルの数。 */
-const LISTED_FILES_LIMIT = 10;
 
 /** 画像・フォント・音声・動画・アーカイブなど、テキストのエディターでは開けないファイル。 */
 const BINARY_EXTENSIONS =
@@ -198,9 +192,6 @@ export async function readLastRun(root: string, taskId: string): Promise<GuideRu
 export interface TaskGuideInput {
   root: string;
   manifest: TaskManifest;
-  edit: EditFiles;
-  lastRun?: GuideRun;
-  taskStatus?: TaskStatus;
   /** 問題つきの課題の、問題ごとの状態。未指定なら一覧を未提出として出す。 */
   problems?: ProblemState[];
   selectedProblemId?: string;
@@ -228,150 +219,12 @@ function link(id: GuideCommand, args: unknown[], label: string, className = ""):
   return `<a${className ? ` class="${className}"` : ""} href="${commandHref(id, args)}">${label}</a>`;
 }
 
-function saveKey(os: OsName): string {
-  return os === "macos" ? "⌘S" : "Ctrl+S";
-}
-
-function fileLinks(input: TaskGuideInput): string {
-  const { root, edit } = input;
-  const listed = edit.files.slice(0, LISTED_FILES_LIMIT);
-  const links = listed.map((file) =>
-    link("stella.openTaskFile", [root, file], `<code>${escapeHtml(file)}</code>`),
-  );
-  if (edit.files.length > listed.length) links.push(`ほか ${edit.files.length - listed.length} 件`);
-  const missing = edit.missing.map((pattern) => `<code>${escapeHtml(pattern)}</code>`);
-  const parts: string[] = [];
-  if (links.length > 0) parts.push(`編集するファイル: ${links.join("、")}`);
-  if (missing.length > 0)
-    parts.push(
-      `まだ無いファイル: ${missing.join("、")} (課題文に沿って、課題フォルダーの中に作ります)`,
-    );
-  return parts.length > 0 ? `<p class="files">${parts.join("<br />")}</p>` : "";
-}
-
-function editInstructions(input: TaskGuideInput): string {
-  const { manifest, os } = input;
-  const plan = RUNNERS[manifest.runner].plan;
-  const where = input.edit.files.length > 0 ? "左のエディターで" : "課題フォルダーの中で";
-  const lines = [`${where}ファイルを書き換え、<kbd>${saveKey(os)}</kbd> で保存したら提出します。`];
-  if (plan === "static")
-    lines.push("保存したら、そのファイルをブラウザーで開いて表示を確かめます。");
-  if (plan === "git") lines.push("保存したら、学習フォルダーでコミットします。");
-  if (plan === "ci")
-    lines.push(
-      "変更をコミットして GitHub に push し、GitHub Actions の実行が成功で終わるまで待ちます。",
-    );
-  return `<p>${lines.join("")}</p>${fileLinks(input)}`;
-}
-
-function firstRunInstructions(manifest: TaskManifest): string {
-  const { plan, requiresNode } = RUNNERS[manifest.runner];
-  const what: Record<RunnerPlanKind, string> = {
-    git: "学習フォルダーの Git の記録と設定の確認",
-    static: "HTML の文書の形と課題文の条件 (見出しなど) の確認",
-    diagnose: "Node.js・npm・Git のバージョンの確認",
-    vitest: "テスト",
-    typescript: "型の確認 (tsc) とテスト",
-    playwright: "ブラウザーでの操作テスト",
-    next: "ビルドとブラウザーでの操作テスト",
-    ci: "手元のコミットと GitHub Actions の実行の照合",
-  };
-  const checks = [manifest.checks.lint ? "lint" : "", manifest.checks.format ? "整形" : ""].filter(
-    Boolean,
-  );
-  const extraChecks =
-    checks.length > 0 && plan !== "static" && plan !== "ci" ? `と ${checks.join("・")}の確認` : "";
-  const lines = [
-    `提出の前に、${what[plan]}${extraChecks}が自動で走ります。通らなければ何も送りません。`,
-  ];
-  if (requiresNode) {
-    lines.push(
-      "課題を開くと必要なパッケージの準備が始まります。終わる前に確認すると、準備が終わるまで待ちます。",
-      "VS Code にフォルダーを信頼するか尋ねられたら、信頼すると実行できます。",
-    );
-  }
-  if (plan === "ci") lines.push("GitHub Actions の実行の URL と公開先の URL を尋ねます。");
-  return `<p class="first">${lines.join("")}</p>`;
-}
-
-function remainingStepsHtml(steps: StepSummary[]): string {
-  const remaining = remainingSteps(steps);
-  return remaining.length > 0 ? `<p class="rest">残り: ${remaining.join(" ・ ")}</p>` : "";
-}
-
-function submitButton(root: string, problemId?: string): string {
-  return link("stella.submitTask", problemId ? [root, problemId] : [root], "提出する", "button");
-}
-
 function consultLink(root: string, problemId?: string): string {
   return link("stella.consultTask", problemId ? [root, problemId] : [root], "管理者に相談");
 }
 
 function logLink(): string {
   return link("stella.showRunLog", [], "実行ログ");
-}
-
-function helpLine({ root }: TaskGuideInput): string {
-  return `<p class="help">${link("stella.showTaskReview", [root], "レビューの結果")} ・ ${consultLink(root)} ・ ${logLink()}</p>`;
-}
-
-function taskNowCard(input: TaskGuideInput): string {
-  const { lastRun, manifest, root } = input;
-  const submit = submitButton(root);
-  switch (lastRun?.outcome) {
-    case undefined:
-      return `<div class="now-card none"><p class="now-title">ファイルを書き換えて保存する</p>${editInstructions(input)}<p class="actions">${submit}</p>${firstRunInstructions(manifest)}</div>`;
-    case "error": {
-      const summary = lastRun.errorSummary ? `<p>${escapeHtml(lastRun.errorSummary)}</p>` : "";
-      return `<div class="now-card error"><p class="now-title">! 環境の問題で確認できませんでした</p>${stepChips(lastRun.steps)}${summary}<p class="actions">${submit} ${logLink()} ${consultLink(root)}</p></div>`;
-    }
-    case "failed":
-    case "passed": {
-      const figure = (lastRun.tests ? testBar(lastRun.tests) : "") + stepChips(lastRun.steps);
-      if (lastRun.outcome === "failed") {
-        return `<div class="now-card failed"><p class="now-title">✗ 直すところがあります</p>${figure}${remainingStepsHtml(lastRun.steps)}<p>直して保存し、もう一度提出します。</p><p class="actions">${submit} ${consultLink(root)}</p></div>`;
-      }
-      return `<div class="now-card passed"><p class="now-title">✓ 確認はすべて通りました</p>${figure}<p>「提出する」を押して、振り返りを書いて送ります。</p><p class="actions">${submit}</p></div>`;
-    }
-  }
-}
-
-const GUIDE_STEPS = ["課題文を読む", "編集して保存", "提出", "レビュー"];
-
-function taskProgress(input: TaskGuideInput): { step: number; card: string } {
-  const { taskStatus, lastRun, root } = input;
-  const review = link("stella.showTaskReview", [root], "レビューの結果を見る");
-  switch (taskStatus) {
-    case "passed":
-    case "ai-passed": {
-      const suffix = taskStatus === "ai-passed" ? " (AI で合格)" : "";
-      return {
-        step: GUIDE_STEPS.length,
-        card: `<div class="now-card passed"><p class="now-title">✓ 合格しました${suffix}</p><p>この課題は完了です。</p><p class="actions">${review}</p></div>`,
-      };
-    }
-    case "submitted":
-    case "instructor-pending": {
-      const body =
-        taskStatus === "submitted"
-          ? "結果は、ふつう数分で届きます。ここと Web の通知に出ます。"
-          : "管理者が確認しています。結果は、ここと Web の通知に出ます。";
-      const refresh = link("stella.showTaskReadme", [root], "表示を更新する");
-      return {
-        step: 3,
-        card: `<div class="now-card review"><p class="now-title">… ${TASK_STATUS_LABELS[taskStatus]}</p><p>${body}</p><p class="actions">${review} ${refresh}</p></div>`,
-      };
-    }
-    case "resubmit":
-      if (!lastRun || lastRun.outcome === "passed") {
-        return {
-          step: 1,
-          card: `<div class="now-card failed"><p class="now-title">✗ 再提出になりました</p><p>レビューの結果を見て直し、保存してもう一度提出します。</p><p class="actions">${submitButton(root)} ${review} ${consultLink(root)}</p></div>`,
-        };
-      }
-  }
-  const outcome = lastRun?.outcome;
-  return { step: outcome === "error" || outcome === "passed" ? 2 : 1, card: taskNowCard(input) };
 }
 
 export function guideProblems(input: TaskGuideInput) {
@@ -911,42 +764,7 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
 
 /** 課題文のパネルの先頭に出す「進め方」。 */
 export function buildTaskGuideHtml(input: TaskGuideInput): string {
-  if (input.manifest.problems?.length) return buildProblemGuideHtml(input);
-  const { step, card } = taskProgress(input);
-  const steps = GUIDE_STEPS.map((label, i) => {
-    if (i < step) return `<li class="done">${label}</li>`;
-    if (i === step) return `<li class="now" aria-current="step">${label}</li>`;
-    return `<li>${label}</li>`;
-  }).join("");
-  return [
-    '<section class="guide" aria-label="この課題の進め方">',
-    `<ol class="stepper">${steps}</ol>`,
-    checkProgressSlot(input.check),
-    card,
-    '<details class="all-steps"><summary>進め方をすべて見る</summary><ol>',
-    "<li><strong>課題文を読む</strong> — 下の課題文で、作るものと、確かめられる条件を読みます。</li>",
-    "<li><strong>ファイルを編集して保存する</strong></li>",
-    "<li><strong>提出する</strong> — 確認が自動で走り、通ったら振り返りを書いて送ります。レビューで合格すると、この課題は完了です。レビューの結果は Web に通知が届き、「レビューの結果」でも読めます。</li>",
-    `</ol><p>確認だけしたいときは、エディターの右上のビーカーか「${link("stella.runTask", [input.root], "STELLA: 課題を確認する")}」を使います。</p>`,
-    `<p>はじめての方は「${link("stella.openWalkthrough", [], "課題の進め方を見る")}」をどうぞ。</p></details>`,
-    helpLine(input),
-    "</section>",
-  ].join("\n");
-}
-
-/** パネルの見出しの下に出す、課題の種別と確かめ方。 */
-export function guideMetaText(manifest: TaskManifest): string {
-  return `${TASK_KIND_LABELS[manifest.kind]} ・ ${RUNNERS[manifest.runner].label}`;
-}
-
-/** 課題文の先頭の見出しが課題名と同じなら外す (パネルの見出しと重ねない)。 */
-export function stripLeadingTitle(markdown: string, title: string): string {
-  const lines = markdown.replaceAll("\r\n", "\n").split("\n");
-  const first = lines.findIndex((line) => line.trim() !== "");
-  if (first === -1) return markdown;
-  const heading = /^# (.+)$/.exec(lines[first]?.trim() ?? "");
-  if (!heading || heading[1]?.trim() !== title.trim()) return markdown;
-  return lines.slice(first + 1).join("\n");
+  return buildProblemGuideHtml(input);
 }
 
 /** 課題文のパネルの「進め方」の見た目。 */

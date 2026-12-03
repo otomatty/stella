@@ -201,10 +201,7 @@ describe("samples", () => {
       const run = (problem?: string) =>
         runTask({
           root,
-          manifest: {
-            ...loaded.manifest,
-            static: { checks: [{ type: "file-exists", path: "src/q01-heading.html" }] },
-          },
+          manifest: loaded.manifest,
           manifestSha256: loaded.manifestSha256,
           problem,
         });

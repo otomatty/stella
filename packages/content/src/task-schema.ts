@@ -5,8 +5,6 @@ import {
 } from "../../shared/src/tasks/manifest.js";
 import type { TaskProblem } from "../../shared/src/tasks/problems.js";
 import type { EnvironmentRequirement } from "../../shared/src/tasks/environment.js";
-import { ESCALATE_WHEN, type RubricGuide } from "../../shared/src/review/ai-review.js";
-import { parseRubricGuide } from "../../shared/src/review/rubric-guide.js";
 
 export interface SkillRefs {
   uses: string[];
@@ -31,30 +29,16 @@ export interface TaskDefinition {
   pattern: string;
   skills: SkillRefs;
   runner: TaskManifest["runner"];
-  /** 課題の中の問題。無い課題は持たない (内容ハッシュを変えないため)。 */
-  problems?: (TaskProblem & { refs?: string[] })[];
+  problems: (TaskProblem & { refs?: string[] })[];
   refs?: string[];
   environment: string;
-  submit: { files: string[]; explanation: boolean; debuggingRecord: boolean };
-  review: {
-    /**
-     * 適用するコーディング規則 (`coding-rules.md` の ID) と必須・任意。書かない課題は持たない
-     * (定義を変えずに課題の内容ハッシュを保つため)。
-     */
-    rules?: { id: string; required: boolean }[];
-    rubric: { id: string; criterion: string; required: boolean; guide?: RubricGuide }[];
-    escalateWhen: string[];
-  };
+  submit: TaskManifest["submit"];
   support?: { aiChat: false };
   sources: string[];
   estimatedMinutes: number;
   protected: string[];
   toolchain?: TaskManifest["toolchain"];
   checks: TaskManifest["checks"];
-  static?: TaskManifest["static"];
-  git?: TaskManifest["git"];
-  /** CI と公開 (`ci-deploy`) の課題が指定する GitHub Actions のワークフロー。ci-deploy の課題に必須。 */
-  ci?: TaskManifest["ci"];
 }
 
 function object(raw: unknown, at: string): Record<string, unknown> {
@@ -138,90 +122,21 @@ export function parseTaskDefinition(
   if (parsed.manifest.id.split("/").length !== 3)
     throw new Error("id: <ステージ>/<単元>/<課題> が必要です");
   const refs = readTaskRefs(value.refs, parsed.manifest.id);
-  const problems = parsed.manifest.problems?.map((problem, index) => {
+  const problems = parsed.manifest.problems.map((problem, index) => {
     const authorProblem = (value.problems as Record<string, unknown>[])[index];
     const refs = readTaskRefs(authorProblem.refs, parsed.manifest.id, problem);
     return refs === undefined ? problem : { ...problem, refs };
   });
-  const submit = object(value.submit, "submit");
-  const problemTask = parsed.manifest.problems !== undefined;
-  let rules: { id: string; required: boolean }[] | undefined;
-  let rubric: TaskDefinition["review"]["rubric"];
-  let escalateWhen: string[];
-  if (value.review === undefined) {
-    if (!problemTask) throw new Error("review: オブジェクトが必要です");
-    rules = undefined;
-    rubric = [];
-    escalateWhen = [];
-  } else {
-    const review = object(value.review, "review");
-    if (!Array.isArray(review.rubric)) throw new Error("review.rubric: 配列が必要です");
-    rubric = review.rubric.map((v) => {
-      const row = object(v, "rubric");
-      const criterion = text(row.criterion, "rubric.criterion");
-      // ルーブリックはコードを見て当否を決められる文で書く。尺度での採点にしない (07 §6.3)。
-      if (/\d\s*[〜~～-]\s*\d|点満点|採点|[?？]$/.test(criterion))
-        throw new Error(
-          `rubric.criterion: 尺度や問いではなく、当否を決められる文で書いてください: ${criterion}`,
-        );
-      const id = text(row.id, "rubric.id");
-      return {
-        id,
-        criterion,
-        required: boolean(row.required, "rubric.required"),
-        ...(row.guide === undefined
-          ? {}
-          : { guide: parseRubricGuide(row.guide, `review.rubric[${id}].guide`) }),
-      };
-    });
-    if (new Set(rubric.map((r) => r.id)).size !== rubric.length)
-      throw new Error("rubric.id: 重複があります");
-    rules =
-      review.rules === undefined
-        ? undefined
-        : (() => {
-            if (!Array.isArray(review.rules)) throw new Error("review.rules: 配列が必要です");
-            return review.rules.map((v) => {
-              const row = object(v, "review.rules");
-              return {
-                id: text(row.id, "review.rules.id"),
-                required: boolean(row.required, "review.rules.required"),
-              };
-            });
-          })();
-    const ruleIds = (rules ?? []).map((r) => r.id);
-    if (new Set(ruleIds).size !== ruleIds.length) throw new Error("review.rules: 重複があります");
-    if (rubric.some((r) => ruleIds.includes(r.id)))
-      throw new Error("rubric.id: 規則の ID と同じ ID は使えません");
-    if (!problemTask && ![...rubric, ...(rules ?? [])].some((r) => r.required))
-      throw new Error("review: 必須の評価項目 (rubric か rules) が 1 つ以上必要です");
-    escalateWhen = stringList(review.escalateWhen, "review.escalateWhen");
-    for (const condition of escalateWhen)
-      if (!(ESCALATE_WHEN as readonly string[]).includes(condition))
-        throw new Error(`review.escalateWhen: ${ESCALATE_WHEN.join(" / ")} のどれかにしてください`);
-  }
   const support = value.support === undefined ? undefined : object(value.support, "support");
   if (support?.aiChat !== undefined && support.aiChat !== false)
     throw new Error("support.aiChat: 無効にする課題にだけ false と書いてください");
-  const explanation = boolean(submit.explanation, "submit.explanation");
-  const debuggingRecord = boolean(submit.debuggingRecord, "submit.debuggingRecord");
-  if (
-    !problemTask &&
-    ["independent", "integration", "assessment-a", "assessment-b"].includes(parsed.manifest.kind) &&
-    !explanation
-  )
-    throw new Error("自力・統合・確認: 説明欄が必要です");
-  if (!problemTask && parsed.manifest.kind === "debug" && !debuggingRecord)
-    throw new Error("修正課題: 修正記録が必要です");
   return {
     ...parsed.manifest,
-    ...(problems ? { problems } : {}),
+    problems,
     ...(refs === undefined ? {} : { refs }),
     environment: text(value.environment, "environment"),
     pattern: text(value.pattern, "pattern"),
     skills: parseSkills(value.skills, "skills"),
-    submit: { files: parsed.manifest.submit.files, explanation, debuggingRecord },
-    review: { ...(rules ? { rules } : {}), rubric, escalateWhen },
     ...(support?.aiChat === false ? { support: { aiChat: false } } : {}),
     sources: stringList(value.sources, "sources"),
     estimatedMinutes: positive(value.estimatedMinutes, "estimatedMinutes"),
@@ -232,9 +147,7 @@ export function parseTaskDefinition(
 export function taskRevisionDefinition({ refs: _refs, ...task }: TaskDefinition): TaskDefinition {
   return {
     ...task,
-    ...(task.problems
-      ? { problems: task.problems.map(({ refs: _refs, ...problem }) => problem) }
-      : {}),
+    problems: task.problems.map(({ refs: _refs, ...problem }) => problem),
   };
 }
 
@@ -253,21 +166,13 @@ export function toRuntimeManifest(
     ...(task.toolchain === undefined ? {} : { toolchain: task.toolchain }),
     checks: task.checks,
     environment,
-    ...(task.git ? { git: task.git } : {}),
-    ...(task.static ? { static: task.static } : {}),
-    // CI と公開の課題が指定するワークフロー。API が提出の実行と照らし合わせる (07 §5.5)。
-    ...(task.ci ? { ci: task.ci } : {}),
-    ...(task.problems?.length
-      ? {
-          problems: task.problems.map(({ id, title, folder, check, statement }) => ({
-            id,
-            title,
-            ...(folder ? { folder } : {}),
-            ...(check ? { check } : {}),
-            ...(statement === undefined ? {} : { statement }),
-          })),
-        }
-      : {}),
-    ...(task.problems?.some((problem) => problem.after) ? { problemSteps: true } : {}),
+    problems: task.problems.map(({ id, title, folder, check, statement }) => ({
+      id,
+      title,
+      ...(folder ? { folder } : {}),
+      ...(check ? { check } : {}),
+      ...(statement === undefined ? {} : { statement }),
+    })),
+    ...(task.problems.some((problem) => problem.after) ? { problemSteps: true } : {}),
   };
 }

@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkSolutionLeak } from "../../shared/src/review/solution-leak.js";
 import {
   validateEnvironmentRequirement,
   type EnvironmentRequirement,
@@ -22,13 +21,7 @@ import {
   problemFiles,
 } from "../../shared/src/tasks/problems.js";
 import { matchesPattern } from "../../shared/src/tasks/submission.js";
-import {
-  publicReferences,
-  readSourceRegistry,
-  readUnitReferences,
-  referenceContentIds,
-  referencedMarkdown,
-} from "./source-references.js";
+import { publicReferences, readSourceRegistry, readUnitReferences } from "./source-references.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
 import { parseOsBlocks } from "../../shared/src/markdown/os-blocks.js";
 import { sortNatural } from "./natural-order.mjs";
@@ -229,13 +222,7 @@ interface UnitContext {
 }
 
 /** 課題に必ず置くファイルとフォルダー。 */
-const TASK_REQUIRED_PATHS = [
-  "README.md",
-  "starter",
-  "tests",
-  "private/solution",
-  "private/review.md",
-] as const;
+const TASK_REQUIRED_PATHS = ["starter", "tests", "private/solution"] as const;
 
 export function readUnit(
   root: string,
@@ -400,16 +387,13 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
     if (!ctx.references.some((r) => r.id === id)) throw new Error(`未知の参照元: ${id}`);
   const readmePath = join(taskDir, "README.md");
   const hasReadme = lstatSync(readmePath, { throwIfNoEntry: false }) !== undefined;
-  if (definition.problems && hasReadme) {
+  if (hasReadme) {
     const comment = definition.runner === "static-preview" ? "<!-- 問N ... -->" : "// 問N";
     throw new Error(
       `問題つきの課題には README.md を置きません。ファイル単位の問題文は ${comment} のコメントに、確認だけの問題やフォルダー単位の問題文は statement に、手がかりは task.json の refs に書きます。課題 ID ${definition.id}`,
     );
   }
   for (const rel of TASK_REQUIRED_PATHS) {
-    // 問題つきの課題は AI の一次レビューを通さないので、観点の review.md は置かない。
-    if (rel === "private/review.md" && definition.problems) continue;
-    if (rel === "README.md" && definition.problems) continue;
     if (
       (rel === "starter" || rel === "private/solution") &&
       definition.problems?.some(({ check }) => check) &&
@@ -421,21 +405,9 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   }
   assertProblemFiles(taskDir, definition);
   const readmeId = `tasks/${taskId}/README.md`;
-  const readme = hasReadme ? readFileSync(readmePath, "utf8") : "";
-  // 課題の配布物 (starter・tests・README・manifest) にも LMS の課題文にも教材内の画像は
-  // 載らないので、README から参照すると受講者には壊れた画像になる。公開前に止める。
-  const contentIds = referenceContentIds(readme, readmeId);
-  if (contentIds.length > 1)
-    throw new Error(
-      `課題の README に教材内の画像は使えません (配布されません): ${contentIds.slice(1).join(", ")} (${definition.id})`,
-    );
-  const taskReferences = publicReferences(referenceMap, registry, contentIds);
+  const taskReferences = publicReferences(referenceMap, registry, [readmeId]);
   const manifest = { ...runtime, references: taskReferences };
   const testFiles = collectFiles(join(taskDir, "tests"), "tests");
-  // 課題の版 (contentHash) を変えないよう、配布する README は従来の表示を使う。
-  const readmeFile = Buffer.from(
-    referencedMarkdown(readme, taskReferences, referenceMap, readmeId, "full"),
-  ).toString("base64");
   const manifestBytes = Buffer.from(JSON.stringify(manifest, null, 2));
   if (
     manifest.problems?.some(({ statement }) => statement !== undefined) &&
@@ -443,7 +415,7 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   )
     throw new Error(`問題文を含む .stella/task.json は 64KiB までです: ${definition.id}`);
   const manifestFile = manifestBytes.toString("base64");
-  /** starter (または固定した開始点) に tests・README・task.json を足した配布一式。 */
+  /** starter に tests と課題の定義を足した配布一式。 */
   const assemble = (starter: Record<string, string>) => {
     const files: Record<string, string> = {};
     // Windows でも衝突する名前と、ファイル・ディレクトリの競合を検出する。
@@ -463,7 +435,6 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
       bundlePaths.add(normalized);
       files[key] = value;
     }
-    if (hasReadme) files["README.md"] = readmeFile;
     files[".stella/task.json"] = manifestFile;
     return files;
   };
@@ -472,15 +443,11 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   const files = assemble(starter);
   const tooLarge = bundleSizeProblem(files);
   if (tooLarge) throw new Error(`${tooLarge}: ${definition.id}`);
-  const reviewFile = join(taskDir, "private/review.md");
   const solutionRemoves: string[] = [];
   const solutionPath = join(taskDir, "private/solution");
   const privateFiles = existsSync(solutionPath)
     ? collectFiles(solutionPath, "solution", false, solutionRemoves)
     : {};
-  assertRubricGuides(definition, starter, testFiles, privateFiles);
-  if (existsSync(reviewFile))
-    privateFiles["review.md"] = readFileSync(reviewFile).toString("base64");
   for (const path of solutionRemoves) assertRemovable(path, definition);
   // 非公開の素材は D1 の 1 行 (task_private) に入り、API が 1 回の要求で読む。配布一式と同じ上限。
   const privateTooLarge = bundleSizeProblem(privateFiles);
@@ -508,45 +475,6 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
     ...(mutants ? { mutants } : {}),
     directory: taskDir,
   };
-}
-
-function assertRubricGuides(
-  definition: TaskDefinition,
-  starter: Record<string, string>,
-  tests: Record<string, string>,
-  privateFiles: Record<string, string>,
-): void {
-  const fields = definition.review.rubric.flatMap(({ id, guide }) => {
-    if (!guide) return [];
-    const at = `review.rubric[${id}].guide`;
-    return [
-      { at: `${at}.problem`, text: guide.problem },
-      { at: `${at}.why`, text: guide.why },
-      ...(guide.example
-        ? [
-            { at: `${at}.example.ng`, text: guide.example.ng },
-            { at: `${at}.example.ok`, text: guide.example.ok },
-          ]
-        : []),
-    ];
-  });
-  if (fields.length === 0) return;
-
-  const decode = (value: string) => Buffer.from(value, "base64").toString("utf8");
-  const { hits } = checkSolutionLeak({
-    texts: fields.map(({ text }) => text),
-    solution: Object.entries(privateFiles)
-      .filter(([path]) => path.startsWith("solution/"))
-      .map(([, value]) => decode(value)),
-    known: [...Object.values(starter), ...Object.values(tests)].map(decode),
-    strict: false,
-  });
-  if (hits.length > 0)
-    throw new Error(
-      hits
-        .map((index) => `${fields[index].at}: 解答例と重なる記述があります (${definition.id})`)
-        .join("\n"),
-    );
 }
 
 /**

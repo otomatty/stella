@@ -111,11 +111,8 @@ export interface TaskManifest {
   title: string;
   kind: TaskKind;
   runner: RunnerId;
-  /**
-   * 課題の中の問題。確認・提出の単位。無い課題はキーを持たない
-   * (今の課題の内容ハッシュを変えないため)。
-   */
-  problems?: TaskProblem[];
+  /** 確認・提出の単位。 */
+  problems: TaskProblem[];
   problemSteps?: true;
   submit: {
     /** 提出するファイルの glob。提出と採点で読むのはここに当たるファイルだけ。 */
@@ -129,15 +126,6 @@ export interface TaskManifest {
   toolchain?: 2;
   references?: PublicSourceReference[];
   environment?: EnvironmentRequirement;
-  static?: { checks: StaticCheck[] };
-  git?: { checks: GitCheck[] };
-  /**
-   * CI と公開 (`ci-deploy`) の課題が指定する GitHub Actions のワークフロー
-   * (リポジトリの一番上からのパス。例 `.github/workflows/deploy.yml`)。提出を受けた API が、
-   * 受講者の申告した実行がこのワークフローのものかを確かめる (07 §5.5)。ci-deploy の課題に必須で、
-   * ほかの runner には書けない。
-   */
-  ci?: { workflow: string };
 }
 
 export type ParseTaskManifestResult =
@@ -463,58 +451,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
-  let staticChecks: StaticCheck[] | undefined;
-  if (raw.static !== undefined) {
-    if (!isObject(raw.static) || !Array.isArray(raw.static.checks)) {
-      errors.push("static.checks は配列で書いてください");
-    } else {
-      raw.static.checks.forEach((check, index) => {
-        validateStaticCheck(check, `static.checks[${index}]`, errors);
-      });
-      staticChecks = raw.static.checks as StaticCheck[];
-    }
-  }
-
-  let gitChecks: GitCheck[] | undefined;
-  if (raw.git !== undefined) {
-    if (!isObject(raw.git) || !Array.isArray(raw.git.checks))
-      errors.push("git.checks は配列で書いてください");
-    else {
-      raw.git.checks.forEach((check, index) => {
-        validateGitCheck(check, `git.checks[${index}]`, errors);
-      });
-      gitChecks = raw.git.checks as GitCheck[];
-    }
-  }
-  if (raw.runner === "git-record" && !checkProblems.length && !gitChecks?.length)
-    errors.push("runner が git-record の課題には git.checks が 1 件以上要ります");
-
-  let ci: TaskManifest["ci"];
-  if (raw.ci !== undefined && !checkProblems.length) {
-    const workflow = isObject(raw.ci) ? raw.ci.workflow : undefined;
-    if (raw.runner !== "ci-deploy") {
-      errors.push("ci は runner が ci-deploy の課題だけに書けます");
-    } else if (!isCiWorkflowPath(workflow)) {
-      errors.push(
-        "ci.workflow は .github/workflows/ の下の .yml・.yaml のパスで書いてください (例 .github/workflows/deploy.yml)",
-      );
-    } else if (
-      ![...submitFiles, ...protectedPatterns].some((pattern) =>
-        picomatch(pattern, { dot: true })(workflow),
-      )
-    ) {
-      // レビューで読む (提出) か、改変を照合する (配布) ファイルにする。どちらでもないと、
-      // 実行したワークフローの中身を誰も確かめない。
-      errors.push("ci.workflow は submit.files か protected に当たるパスにしてください");
-    } else {
-      ci = { workflow };
-    }
-  } else if (raw.runner === "ci-deploy" && !checkProblems.length) {
-    errors.push(
-      "runner が ci-deploy の課題には ci.workflow (確かめる GitHub Actions のワークフロー) が要ります",
-    );
-  }
-
   let references: PublicSourceReference[] | undefined;
   if (raw.references !== undefined) {
     try {
@@ -524,14 +460,11 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     }
   }
 
-  if (raw.runner === "static-preview" && !problems.problems && !staticChecks?.length) {
-    errors.push("runner が static-preview の課題には static.checks が要ります");
-  }
-  if (raw.problemSteps !== undefined && (raw.problemSteps !== true || !problems.problems)) {
-    errors.push("problemSteps は problems のある課題に true を指定できます");
+  if (raw.problemSteps !== undefined && raw.problemSteps !== true) {
+    errors.push("problemSteps は true を指定してください");
   }
 
-  if (errors.length > 0) return { ok: false, errors };
+  if (errors.length > 0 || !problems.problems) return { ok: false, errors };
 
   const manifest: TaskManifest = {
     schemaVersion: 1,
@@ -539,6 +472,7 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
     title: (raw.title as string).trim(),
     kind: raw.kind as TaskKind,
     runner: raw.runner as RunnerId,
+    problems: problems.problems,
     submit: { files: submitFiles },
     protected: protectedPatterns,
     checks,
@@ -546,10 +480,6 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
   if (raw.environment !== undefined)
     manifest.environment = raw.environment as EnvironmentRequirement;
   if (references) manifest.references = references;
-  if (staticChecks) manifest.static = { checks: staticChecks };
-  if (gitChecks) manifest.git = { checks: gitChecks };
-  if (ci) manifest.ci = ci;
-  if (problems.problems) manifest.problems = problems.problems;
   if (raw.problemSteps === true) manifest.problemSteps = true;
   if (raw.toolchain === 2) manifest.toolchain = 2;
   return { ok: true, manifest };

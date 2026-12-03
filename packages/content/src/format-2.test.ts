@@ -1,3 +1,4 @@
+import type { TaskDefinition } from "./task-schema.js";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -8,11 +9,9 @@ import { unitContentHash } from "./check-source-references.js";
 import { SEED_INPUT_PATHS } from "../scripts/lib/content-fingerprint.js";
 import { buildContentManifest } from "./manifest.js";
 import { assertProblemFiles } from "./task-content.js";
-import { parseTaskDefinition, type TaskDefinition, toRuntimeManifest } from "./task-schema.js";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sample = join(content, "src/__fixtures__/format2-sample");
-const taskFile = join(sample, "modules/m0-first-page/tasks/q01-first-page/task.json");
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -67,12 +66,12 @@ describe("format 2 の教材", () => {
     expect(task.bundle.manifest).not.toHaveProperty("review");
     expect(task.bundle.manifest).not.toHaveProperty("pattern");
     expect(Object.keys(task.bundle.files)).toEqual([
-      "index.html",
+      "src/page.html",
       "tests/README.md",
-      "README.md",
+      "tests/page.checks.json",
       ".stella/task.json",
     ]);
-    expect(task.privateFiles["solution/index.html"]).toBeDefined();
+    expect(task.privateFiles["solution/src/page.html"]).toBeDefined();
     const quiz = manifest.quizzes.find((q) => q.lessonId === "quiz-0-1");
     expect(quiz?.source).toBe("knowledge");
     expect(quiz?.questions.map((q) => q.kind)).toEqual(["single", "multiple", "boolean"]);
@@ -311,7 +310,7 @@ describe("format 2 の教材", () => {
     const marker = "PRIVATE_CONTENT_MARKER_28";
     for (const rel of [
       "private/solution/README.md",
-      "private/solution/index.html",
+      "private/solution/src/page.html",
       "private/review.md",
     ])
       writeFileSync(join(taskDir, rel), marker);
@@ -382,56 +381,6 @@ describe("format 2 の教材", () => {
       expect(() => buildContentManifest(join(root, "stages"))).toThrow();
     }
   });
-  it("Git とテキストの検査を検証して配布の定義に写す", () => {
-    const raw = JSON.parse(readFileSync(taskFile, "utf8"));
-    const git = {
-      checks: [{ type: "learning-folder-root" }, { type: "committed", paths: ["notes.txt"] }],
-    };
-    const staticChecks = {
-      checks: [
-        { type: "file-contains", path: "notes.txt", text: "学習" },
-        { type: "file-absent", path: "old.txt" },
-      ],
-    };
-    const definition = { ...raw, runner: "git-record", git, static: staticChecks };
-    expect(toRuntimeManifest(parseTaskDefinition(definition, {}), {})).toMatchObject({
-      git,
-      static: staticChecks,
-    });
-    expect(() => parseTaskDefinition({ ...definition, git: undefined }, {})).toThrow("git.checks");
-    expect(() =>
-      parseTaskDefinition(
-        { ...definition, git: { checks: [{ type: "ignored", path: "../outside" }] } },
-        {},
-      ),
-    ).toThrow("相対パス");
-  });
-  it("CI と公開の課題は、確かめるワークフローを必須にし、配布の定義に写す (07 §5.5)", () => {
-    const raw = JSON.parse(readFileSync(taskFile, "utf8")) as Record<string, unknown>;
-    const workflow = ".github/workflows/deploy.yml";
-    const ci = {
-      ...raw,
-      runner: "ci-deploy",
-      static: undefined,
-      submit: { ...(raw.submit as object), files: [workflow, "site/**"] },
-      ci: { workflow },
-    };
-    const parsed = parseTaskDefinition(ci, {});
-    expect(toRuntimeManifest(parsed, {}).ci).toEqual({ workflow });
-    expect(() => parseTaskDefinition({ ...ci, ci: undefined }, {})).toThrow("ci.workflow");
-    expect(() => parseTaskDefinition({ ...ci, ci: { workflow: "deploy.yml" } }, {})).toThrow(
-      "ci.workflow",
-    );
-    // ほかの runner の課題の定義には写さない (内容ハッシュを変えない)。
-    expect(toRuntimeManifest(parseTaskDefinition(raw, {}), {})).not.toHaveProperty("ci");
-  });
-  it("確認Aの説明欄と修正課題の記録を検査する", () => {
-    const raw = JSON.parse(readFileSync(taskFile, "utf8")) as Record<string, unknown>;
-    expect(() => parseTaskDefinition({ ...raw, kind: "assessment-a" }, {})).toThrow();
-    expect(() => parseTaskDefinition({ ...raw, kind: "debug" }, {})).toThrow();
-    const parsed = parseTaskDefinition(raw, {});
-    expect(toRuntimeManifest(parsed, {})).not.toHaveProperty("support");
-  });
   it("非公開の素材が D1 の 1 行に収まらなければ落とす", () => {
     const root = fixture();
     writeFileSync(
@@ -470,8 +419,7 @@ describe("問題のファイル一覧", () => {
       runner: "ts-test",
       problems: [{ id: "q01", title: "問1" }],
       environment: "ts-test-01",
-      submit: { files: ["src/**/*.ts"], explanation: false, debuggingRecord: false },
-      review: { rubric: [], escalateWhen: [] },
+      submit: { files: ["src/**/*.ts"] },
       sources: [],
       estimatedMinutes: 1,
       protected: patterns,

@@ -2,7 +2,7 @@
   "name": "stella-lms",
   "displayName": "STELLA 研修",
   "publisher": "saedgewell",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -127,10 +127,6 @@
         "icon": "$(book)"
       },
       {
-        "command": "stella.showTaskReview",
-        "title": "STELLA: レビューの結果を表示する"
-      },
-      {
         "command": "stella.openWalkthrough",
         "title": "STELLA: 課題の進め方を見る"
       }
@@ -164,7 +160,7 @@
           {
             "id": "submit",
             "title": "提出する",
-            "description": "「提出する」を押すと、テストなどの確認が自動で走ります。通ったら振り返りを書いて送ります。通らなければ何も送らず、直すところが出ます。\n[提出する](command:stella.submitTask)",
+            "description": "「確認して提出」を押すと、その問題の確認が走ります。通ると提出されます。\n[確認して提出](command:stella.submitTask)",
             "completionEvents": ["onCommand:stella.submitTask"],
             "media": {
               "svg": "media/walkthrough/submit.svg",
@@ -174,8 +170,8 @@
           {
             "id": "review",
             "title": "レビューの結果を見る",
-            "description": "提出すると AI がレビューし、必要なときは管理者が確認します。結果は課題文のパネルと Web の通知に届きます。合格すると、この課題は完了です。\n[レビューの結果を表示する](command:stella.showTaskReview)",
-            "completionEvents": ["onCommand:stella.showTaskReview"],
+            "description": "全問の提出が済むと課題は完了です。課題の画面で提出済みの問題を確かめられます。\n[課題を開く](command:stella.showTaskReadme)",
+            "completionEvents": ["onCommand:stella.showTaskReadme"],
             "media": {
               "svg": "media/walkthrough/review.svg",
               "altText": "右の課題文の進行バーで最後のレビューの段を強調した VS Code の画面"
@@ -198,11 +194,6 @@
           "command": "stella.submitTask",
           "when": "stella.inTask && resourceScheme == file",
           "group": "navigation@1"
-        },
-        {
-          "command": "stella.runTask",
-          "when": "stella.inTask && !stella.problemTask && resourceScheme == file",
-          "group": "navigation@2"
         },
         {
           "command": "stella.showTaskReadme",

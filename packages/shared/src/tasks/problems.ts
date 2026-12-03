@@ -93,14 +93,13 @@ function isObject(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * `problems` が無い課題は何も足さない。あるときは 1 件以上で、書ける手順だけを通す。
+ * `problems` は 1 件以上で、書ける手順だけを通す。
  * `runner` が null なのは、runner 自体がまだ不正なとき。
  */
 export function readProblems(
   raw: unknown,
   runner: RunnerId | null,
 ): { problems?: TaskProblem[]; errors: string[] } {
-  if (raw === undefined) return { errors: [] };
   const errors: string[] = [];
   const checkRunner = isCheckProblemRunner(runner);
   if (runner === null || (!checkRunner && !problemFileExtensions(runner))) {

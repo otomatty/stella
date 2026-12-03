@@ -36,7 +36,6 @@ import {
   type TaskBoardItem,
   type TaskEscalationMetric,
 } from "@stella/shared/review/review-desk";
-import { ciCheckStatusFrom } from "@stella/shared/tasks/ci-run";
 import { addStudyDays, studyDateStartMs } from "@stella/shared/study/activity";
 import { TASK_KIND_LABELS, type TaskKind } from "@stella/shared/tasks/manifest";
 import {
@@ -93,9 +92,6 @@ export const machineMatchedColumn = sql<
  * CI と公開の課題で、API が GitHub で実行を確かめた結果 (`machine_check.ci.status`、07 §5.5)。
  * CI の課題でなければ NULL。壊れた JSON も NULL にする (上と同じ理由)。
  */
-export const machineCiStatusColumn = sql<
-  string | null
->`case when json_valid(${submissions.machineCheck}) then json_extract(${submissions.machineCheck}, '$.ci.status') end`;
 
 /** 課題のステージ (ステージ)。無い id は null。 */
 async function taskStage(db: Db, taskId: string) {
@@ -482,27 +478,8 @@ function reasonsOf(raw: string | null, fallback: RouteReason[]): RouteReason[] {
   return fallback;
 }
 
-/**
- * AI の記録がまだ無い、人に回した提出の理由。提出の時点で人に回す条件 (相談・照合の食い違い・
- * CI の照合) だけを、一覧に載せている列から決める (`forcedHumanReasons` と同じ順)。
- */
-export function submittedRouteReasons(input: {
-  taskKind: string | null;
-  submissionMode: string | null;
-  machineMatched: number | null;
-  /** `machine_check.ci.status`。CI の課題でなければ null。 */
-  machineCiStatus?: string | null;
-}): RouteReason[] {
-  const reasons: RouteReason[] = [];
-  if (input.submissionMode === "consult") reasons.push("consult");
-  else if (input.machineMatched !== 1) reasons.push("machine-check");
-  // CI の照合 (07 §5.5)。食い違いと照合できなかったものを分ける (`forcedHumanReasons` と同じ)。
-  const ci = ciCheckStatusFrom(
-    input.machineCiStatus == null ? null : { status: input.machineCiStatus },
-  );
-  if (ci === "mismatch") reasons.push("ci-mismatch");
-  else if (ci === "unverifiable") reasons.push("ci-unverified");
-  return reasons;
+export function submittedRouteReasons(input: { submissionMode: string | null }): RouteReason[] {
+  return input.submissionMode === "consult" ? ["consult"] : [];
 }
 
 /** レビュー机の人のキューと同じく、旧形式の判定待ちも含める。 */
@@ -581,7 +558,6 @@ export async function reviewMetrics(
       verdict: submissions.verdict,
       submissionMode: submissions.submissionMode,
       machineMatched: machineMatchedColumn,
-      machineCiStatus: machineCiStatusColumn,
       reasons: sql<
         string | null
       >`(select r.route_reasons from ai_reviews r where r.submission_id = "submissions"."id" and r.outcome = 'escalated' order by r.created_at desc limit 1)`,
@@ -756,7 +732,6 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
       taskKind: submissions.taskKind,
       submissionMode: submissions.submissionMode,
       machineMatched: machineMatchedColumn,
-      machineCiStatus: machineCiStatusColumn,
       confidence: aiReviews.confidence,
       routeReasons: aiReviews.routeReasons,
       rubricResults: aiReviews.rubricResults,

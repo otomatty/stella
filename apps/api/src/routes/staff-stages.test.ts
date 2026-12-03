@@ -101,6 +101,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
     title: "課題の詳細",
     kind: "basic",
     runner: "node-test",
+    problems: [{ id: "index", title: "課題の詳細" }],
     submit: { files: ["src/**"] },
   };
   const encode = (text: string) => Buffer.from(text).toString("base64");
@@ -206,7 +207,7 @@ describe("講師・管理者のステージ課題 API (実 SQLite)", () => {
       counts: emptyCounts,
       revisions: [],
     });
-    expect(result).not.toHaveProperty("problems");
+    expect(result.problems).toMatchObject([{ id: "index" }]);
     const serialized = JSON.stringify(result);
     for (const text of ["SECRET_HINT", "SECRET_SOLUTION", "SECRET_EXPLANATION", "SECRET_VARIANT"]) {
       expect(serialized).not.toContain(text);

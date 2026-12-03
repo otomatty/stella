@@ -68,7 +68,6 @@ import {
 import { useStageTasks } from "@/hooks/useStageTasks";
 import { lessonSubmissionTarget } from "@/lib/lesson-submissions";
 import {
-  firstOpenProblem,
   type ProblemLesson,
   presentStageProblems,
   problemLessonsById,
@@ -80,7 +79,7 @@ import { isBackendConfigured } from "@/lib/backend";
 import { cn } from "@/lib/utils";
 import { AssignmentSubmitPanel } from "./AssignmentSubmitPanel";
 import { CodeLessonHandoff } from "./CodeLessonHandoff";
-import { ProblemLessonHandoff, TaskLessonHandoff } from "./TaskLessonHandoff";
+import { ProblemLessonHandoff } from "./TaskLessonHandoff";
 import { TaskProblemsOverview } from "./TaskProblemLessons";
 import { TaskReferences } from "./TaskReferences";
 import {
@@ -638,12 +637,6 @@ export const LessonPlayer = ({
                       </span>
                     ) : null}
                   </div>
-                  {stage.format === 2 && isText && !problemLesson ? (
-                    <TaskLessonHandoff
-                      taskId={taskId}
-                      problemId={firstOpenProblem(task?.problems)?.id}
-                    />
-                  ) : null}
                 </div>
               </div>
 

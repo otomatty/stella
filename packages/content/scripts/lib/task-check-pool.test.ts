@@ -123,6 +123,7 @@ const manifest: TaskManifest = {
   title: "課題",
   kind: "basic",
   runner: "ts-test",
+  problems: [{ id: "task", title: "問題" }],
   submit: { files: ["src/*.ts"] },
   protected: [],
   checks: { lint: false, format: false },

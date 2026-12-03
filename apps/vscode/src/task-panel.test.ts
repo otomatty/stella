@@ -49,6 +49,7 @@ vi.mock("vscode", () => ({
 
 const manifest: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "javascript-data-basics/u03-filter/q01",
   title: "整数から <k> 以上を選ぶ",
   kind: "basic",
@@ -109,7 +110,7 @@ describe("buildTaskPanelHtml", () => {
   it("処理中は提出と相談を押せなくし、課題文に busy を付ける", () => {
     setTaskBusy("submit");
     try {
-      const readme = buildTaskReadmeHtml({ title: "課題", markdown: "# 課題" });
+      const readme = buildTaskReadmeHtml({ title: "課題", guide: { root: "/w/task", manifest } });
       expect(readme).toContain('<body class="busy">');
       const html = buildTaskPanelHtml({ kind: "result", manifest, result: result() });
       expect(html).toContain('<span class="button disabled" aria-disabled="true">提出する</span>');
@@ -226,7 +227,7 @@ describe("buildTaskPanelHtml", () => {
     expect(html).toContain("<pre>expected [ 7 ]</pre>");
     expect(html).toContain("&lt;never&gt;");
     expect(html).toContain(
-      '<p class="links"><a href="command:stella.consultTask">管理者に相談</a> ・ <a href="command:stella.showRunLog">実行ログを表示</a> ・ <a href="command:stella.showTaskReview">レビューの結果</a></p>',
+      '<p class="links"><a href="command:stella.consultTask">管理者に相談</a> ・ <a href="command:stella.showRunLog">実行ログを表示</a></p>',
     );
     expect(html).toContain("src/filter.js:8:5");
     expect(html.indexOf('<div class="test-fail">')).toBeLessThan(html.indexOf("✓ 空配列"));
@@ -538,7 +539,6 @@ describe("buildTaskPanelHtml", () => {
       manifest: {
         ...manifest,
         runner: "ci-deploy",
-        ci: { workflow: ".github/workflows/deploy.yml" },
       },
       result: result({
         runner: "ci-deploy",
@@ -556,7 +556,7 @@ describe("buildTaskPanelHtml", () => {
     expect(html).toContain("https://yamada.github.io/web-deploy/?q=&lt;b&gt;");
     expect(html).not.toContain("<b>");
     expect(html).toContain(commit);
-    expect(html).toContain(".github/workflows/deploy.yml");
+
     expect(html).toContain("command:stella.submitTask");
     // 形の違う URL (last-run.json の書き換えなど) はリンクにしない。
     const bad = buildTaskPanelHtml({
@@ -568,16 +568,6 @@ describe("buildTaskPanelHtml", () => {
     });
     expect(bad).not.toContain('href="javascript:');
     expect(bad).not.toContain('href="http://example.com');
-  });
-
-  it("ヒントの無い種別はレビューの結果だけを案内する", () => {
-    const html = buildTaskPanelHtml({
-      kind: "result",
-      manifest: { ...manifest, kind: "assessment-a" },
-      result: result({ outcome: "passed", files: [], steps: [] }),
-    });
-    expect(html).toContain('href="command:stella.consultTask">管理者に相談</a>');
-    expect(html).toContain('href="command:stella.showTaskReview">レビューの結果</a>');
   });
 
   it("定義の誤りを一覧にする", () => {
@@ -635,18 +625,11 @@ describe("expectedActual", () => {
   });
 });
 
-describe("課題文のパネル", () => {
-  const markdown = [
-    "# 最初のページを作る",
-    "",
-    ":::os windows",
-    "エクスプローラーで `index.html` を開きます。",
-    ":::",
-    ":::os macos",
-    "Finder で `index.html` を開きます。<script>alert(1)</script>",
-    ":::",
-  ].join("\n");
+function panelInput(title: string, root: string) {
+  return { title, root, guide: { root, manifest: { ...manifest, title } } };
+}
 
+describe("課題文のパネル", () => {
   function mockReadmePanel() {
     const disposeMessages = vi.fn();
     return {
@@ -686,15 +669,12 @@ describe("課題文のパネル", () => {
     ).toBe(expected);
   });
 
-  it("OS のタブ付きで描き、指定した OS のタブを開いておく", () => {
-    const html = buildTaskReadmeHtml({ title: "最初のページ", markdown, os: "macos" });
-    expect(html).toMatch(/value="macos" checked/);
-    expect(html).toContain("エクスプローラーで <code>index.html</code> を開きます。");
-    expect(html).toContain("Finder で");
-  });
-
   it("幅を通知するスクリプトだけに nonce を付け、生の HTML は文字のまま出す", () => {
-    const html = buildTaskReadmeHtml({ title: "<課題>", markdown, os: "windows" });
+    const html = buildTaskReadmeHtml({
+      title: "<課題>",
+      guide: { root: "/w/task", manifest: { ...manifest, title: "<script>alert(1)</script>" } },
+      os: "windows",
+    });
     const nonce = html.match(/script-src 'nonce-([A-Za-z0-9+/=]+)';/)?.[1];
     expect(nonce).toBeDefined();
     expect(html.match(/<script\b[^>]*>/gi)).toEqual([`<script nonce="${nonce}">`]);
@@ -706,14 +686,11 @@ describe("課題文のパネル", () => {
     const guide = {
       root: "/w/task",
       manifest: { ...manifest, problems: [{ id: "q01", title: "値を選ぶ" }] },
-      edit: { files: [], missing: [] },
     };
     const withoutNonce = (html: string) =>
       html.replace(/(nonce-|nonce=")[A-Za-z0-9+/=]+/g, "$1NONCE");
-    const html = withoutNonce(buildTaskReadmeHtml({ title: manifest.title, markdown, guide }));
-    expect(html).toBe(
-      withoutNonce(buildTaskReadmeHtml({ title: manifest.title, markdown: "", guide })),
-    );
+    const html = withoutNonce(buildTaskReadmeHtml({ title: manifest.title, guide }));
+    expect(html).toBe(withoutNonce(buildTaskReadmeHtml({ title: manifest.title, guide })));
     expect(html).toContain("<h1>整数から &lt;k&gt; 以上を選ぶ</h1>");
     expect(html).toContain('aria-label="いまやること"');
     expect(html).not.toMatch(/class="(?:meta|readme-title)"|レビューの結果/);
@@ -722,7 +699,6 @@ describe("課題文のパネル", () => {
       withoutNonce(
         buildTaskReadmeHtml({
           title: manifest.title,
-          markdown: "",
           guide: { ...guide, manifest: { ...guide.manifest, references: [] } },
         }),
       ),
@@ -745,7 +721,6 @@ describe("課題文のパネル", () => {
     };
     const html = buildTaskReadmeHtml({
       title: manifest.title,
-      markdown: "",
       guide: {
         root: "/w/task",
         manifest: {
@@ -765,7 +740,6 @@ describe("課題文のパネル", () => {
             { ...reference, id: "SRC-local", title: "ローカルの資料", url: "file:///source.md" },
           ],
         },
-        edit: { files: [], missing: [] },
       },
     });
     const section = '<section class="references"><h2>参照元</h2>';
@@ -786,8 +760,7 @@ describe("課題文のパネル", () => {
   const input = {
     root,
     title: manifest.title,
-    markdown,
-    guide: { root, manifest, edit: { files: [], missing: [] } },
+    guide: { root, manifest },
   };
   const check = {
     progress: { steps: [{ label: "型の確認", status: "running" as const }] },
@@ -930,8 +903,14 @@ describe("課題文のパネル", () => {
       expect(panel.webview.html).toContain("問1 値を選ぶ");
       expect(panel.webview.html).toContain('class="check-label">テスト<');
       progressTaskCheck({ type: "step-start", index: 0 });
-      showTaskReadme({ ...input, markdown: "新しい課題文" }, { reveal: false });
-      expect(panel.webview.html).toContain("新しい課題文");
+      showTaskReadme(
+        {
+          ...input,
+          guide: { ...input.guide, manifest: { ...input.guide.manifest, title: "更新した課題" } },
+        },
+        { reveal: false },
+      );
+      expect(panel.webview.html).toContain("更新した課題");
       expect(panel.webview.html).toContain('<li class="running" aria-current="step">');
       expect(panel.reveal).not.toHaveBeenCalled();
     } finally {
@@ -1027,14 +1006,14 @@ describe("課題文のパネル", () => {
   );
 
   it("確認のあとの描き直しは、閉じたパネルを作り直さない", () => {
-    showTaskReadme({ title: "最初のページ", markdown, root: "/x" }, { reveal: false });
+    showTaskReadme(panelInput("最初のページ", "/x"), { reveal: false });
     expect(vscode.window.createWebviewPanel).not.toHaveBeenCalled();
   });
 
   it("確認のあとの描き直しは、別の課題に切り替えたパネルを上書きしない", () => {
     const panel = mockReadmePanel();
     vi.mocked(vscode.window.createWebviewPanel).mockReturnValueOnce(panel as never);
-    showTaskReadme({ title: "課題B", markdown: "B の本文", root: "/b" });
+    showTaskReadme(panelInput("B の本文", "/b"));
     expect(panel.webview.html).toContain("B の本文");
     expect(vscode.window.createWebviewPanel).toHaveBeenLastCalledWith(
       expect.any(String),
@@ -1043,11 +1022,11 @@ describe("課題文のパネル", () => {
       { enableScripts: true, localResourceRoots: [], enableCommandUris: [...GUIDE_COMMANDS] },
     );
     // 課題 A の確認のあとの描き直しが、読み込みを待つ間に B へ切り替わったパネルに届く。
-    showTaskReadme({ title: "課題A", markdown: "A の本文", root: "/a" }, { reveal: false });
+    showTaskReadme(panelInput("A の本文", "/a"), { reveal: false });
     expect(panel.webview.html).toContain("B の本文");
     expect(panel.webview.html).not.toContain("A の本文");
     // 同じ課題の描き直しは届く。
-    showTaskReadme({ title: "課題B", markdown: "B の新しい本文", root: "/b" }, { reveal: false });
+    showTaskReadme(panelInput("B の新しい本文", "/b"), { reveal: false });
     expect(panel.webview.html).toContain("B の新しい本文");
     expect(panel.reveal).not.toHaveBeenCalled();
     panel.onDidDispose.mock.calls[0]?.[0]();
@@ -1058,7 +1037,7 @@ describe("課題文のパネル", () => {
     const panel = mockReadmePanel();
     const resultPanel = mockReadmePanel();
     const closedPanel = mockReadmePanel();
-    const input = { title: "課題A", markdown, root: "/a" };
+    const input = panelInput("課題A", "/a");
     const resultInput = { kind: "result" as const, manifest, result: result() };
     const editor = { viewColumn: vscode.ViewColumn.One, document: {} } as vscode.TextEditor;
     const editors = vi.spyOn(vscode.window, "visibleTextEditors", "get").mockReturnValue([editor]);
@@ -1142,7 +1121,7 @@ describe("課題文のパネル", () => {
     const now = vi.spyOn(Date, "now").mockReturnValue(0);
     vi.mocked(vscode.window.createWebviewPanel).mockReturnValueOnce(panel as never);
     try {
-      showTaskReadme({ title: "課題A", markdown, root: "/a" });
+      showTaskReadme(panelInput("課題A", "/a"));
       setVisible(true);
       setVisible(false);
       expect(listener).not.toHaveBeenCalled();
@@ -1154,13 +1133,13 @@ describe("課題文のパネル", () => {
       setVisible(true);
       expect(listener).toHaveBeenCalledTimes(1);
 
-      showTaskReadme({ title: "課題B", markdown, root: "/b" });
+      showTaskReadme(panelInput("課題B", "/b"));
       setVisible(false);
       setVisible(true);
       expect(listener.mock.calls).toEqual([["/a"], ["/b"]]);
 
       now.mockReturnValue(30_000);
-      showTaskReadme({ title: "課題A", markdown, root: "/a" });
+      showTaskReadme(panelInput("課題A", "/a"));
       setVisible(false);
       setVisible(true);
       expect(listener.mock.calls).toEqual([["/a"], ["/b"], ["/a"]]);
@@ -1175,75 +1154,5 @@ describe("課題文のパネル", () => {
       subscription.dispose();
       now.mockRestore();
     }
-  });
-
-  describe("進め方つき", () => {
-    const root = "/home/me/web-training/dev-env-basics/u02-first-task/q01-first-page";
-    const staticManifest: TaskManifest = {
-      ...manifest,
-      title: "最初のページを作る",
-      runner: "static-preview",
-      submit: { files: ["index.html"] },
-    };
-    const html = buildTaskReadmeHtml({
-      title: staticManifest.title,
-      markdown: `${markdown}\n\n[実行](command:stella.runTask) [MDN](https://developer.mozilla.org/)`,
-      os: "windows",
-      guide: { root, manifest: staticManifest, edit: { files: ["index.html"], missing: [] } },
-    });
-
-    it("見出しの下に進め方を置き、課題文の同じ見出しは重ねない", () => {
-      expect(html.match(/最初のページを作る<\/h1>/g)).toHaveLength(1);
-      expect(html).toContain('<p class="meta">基礎 ・ HTML の確認</p>');
-      const sections = [
-        '<ol class="stepper">',
-        '<div class="now-card none">',
-        '<details class="all-steps"><summary>進め方をすべて見る</summary>',
-        '<p class="help">',
-        '<h2 class="readme-title">課題文',
-      ].map((section) => html.indexOf(section));
-      expect(sections.every((index) => index >= 0)).toBe(true);
-      expect(sections).toEqual([...sections].sort((a, b) => a - b));
-      expect(html.indexOf('<h2 class="readme-title">課題文')).toBeLessThan(
-        html.indexOf("エクスプローラーで"),
-      );
-      expect(html).toContain("<code>index.html</code>");
-    });
-
-    it("コマンドのリンクは進め方にだけ出し、課題文の中のコマンドはリンクにしない", () => {
-      const readme = html.slice(html.indexOf('<h2 class="readme-title">'));
-      expect(readme).not.toContain("command:");
-      expect(readme).toContain('<a href="https://developer.mozilla.org/">MDN</a>');
-      expect(html.slice(0, html.indexOf('<h2 class="readme-title">'))).toContain(
-        "command:stella.runTask",
-      );
-      expect(html.match(/<script\b/gi)).toHaveLength(1);
-      expect(html).toContain(
-        "default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'nonce-",
-      );
-    });
-
-    it("前回の結果は課題文の上の枠に件数と手順だけを表示する", () => {
-      const failed = buildTaskReadmeHtml({
-        title: staticManifest.title,
-        markdown,
-        guide: {
-          root,
-          manifest: staticManifest,
-          edit: { files: [], missing: [] },
-          lastRun: {
-            outcome: "failed",
-            steps: [{ label: "<テスト>", status: "failed", tests: { total: 2, passed: 1 } }],
-            tests: { total: 2, passed: 1 },
-          },
-        },
-      });
-      const body = failed.slice(failed.indexOf("<body>"));
-      expect(body).toMatch(/class="now-card failed".*テスト 2 件中 1 件が通りました/);
-      expect(body).toContain("残り: &lt;テスト&gt; 1 件");
-      expect(body).not.toContain("<テスト>");
-      expect(body.match(/class="button"/g)).toHaveLength(1);
-      expect(body.indexOf("残り")).toBeLessThan(body.indexOf('<h2 class="readme-title">課題文'));
-    });
   });
 });

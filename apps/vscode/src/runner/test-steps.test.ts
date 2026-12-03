@@ -83,6 +83,7 @@ async function withTool(
       root,
       manifest: {
         schemaVersion: 1,
+        problems: [{ id: "main", title: "問題" }],
         id: "stage/unit/task",
         title: "課題",
         kind: "basic",

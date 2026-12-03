@@ -25,7 +25,7 @@ describe("stageWrapupOf", () => {
     expect(stageWrapupOf([task("a", "passed"), task("b", "ai-passed")])).toBeNull();
   });
 
-  it("未提出の課題を名指しし、受講者の番として課題文のレッスンを返す", () => {
+  it("未提出の課題を名指しし、受講者の番として問題一覧のレッスンを返す", () => {
     const wrapup = stageWrapupOf([task("a", "not-started", { title: "最初のページを作る" })]);
     expect(wrapup).toMatchObject({
       task: { id: "a", status: "not-started", lessonId: "lesson-a" },
@@ -34,38 +34,37 @@ describe("stageWrapupOf", () => {
     });
     expect(wrapup?.detail).toContain("「最初のページを作る」");
     expect(wrapup?.detail).toContain("提出");
-    expect(wrapup?.detail).toContain("レビューで合格すると、このステージが完了します。");
+    expect(wrapup?.detail).toContain("全部の問題を提出すると、このステージが完了します。");
   });
 
   it("手元で合格しただけ・再提出も受講者の番 (手元の合格ではクリアにならない)", () => {
     expect(stageWrapupOf([task("a", "local-passed")])?.learnerTurn).toBe(true);
     expect(stageWrapupOf([task("a", "local-passed")])?.detail).toContain(
-      "まだ提出されていません。VS Code で確認して提出しましょう。",
+      "取り組み中です。",
     );
     expect(stageWrapupOf([task("a", "resubmit")])?.learnerTurn).toBe(true);
   });
 
-  it("レビュー待ちは受講者の番ではない", () => {
-    expect(stageWrapupOf([task("a", "submitted")])).toMatchObject({ learnerTurn: false });
-    expect(stageWrapupOf([task("a", "submitted")])?.detail).toContain("AI が確認中");
-    expect(stageWrapupOf([task("a", "instructor-pending")])?.detail).toContain("管理者の確認待ち");
-  });
+  it.each(["submitted", "instructor-pending", "resubmit"] as const)(
+    "以前の状態 %s でも問題ごとに取り組める",
+    (status) => {
+      const wrapup = stageWrapupOf([task("a", status, { problems_total: 2, problems_passed: 1 })]);
+      expect(wrapup).toMatchObject({ learnerTurn: true });
+      expect(wrapup?.detail).toContain("残り 1 問");
+      expect(wrapup?.detail).not.toMatch(/AI が確認中|管理者の確認待ち|再提出/);
+    },
+  );
 
-  it("受講者の番の課題をレビュー待ちより先に案内し、残りの件数を数える", () => {
+  it("未合格の課題を順に案内し、残りの件数を数える", () => {
     const wrapup = stageWrapupOf([
       task("a", "passed"),
       task("b", "instructor-pending"),
       task("c", "not-started"),
     ]);
-    expect(wrapup).toMatchObject({ task: { id: "c" }, remaining: 2, learnerTurn: true });
+    expect(wrapup).toMatchObject({ task: { id: "b" }, remaining: 2, learnerTurn: true });
     expect(wrapup?.detail).toContain(
       "合格していない課題があと 2 件あります。すべて合格すると、このステージが完了します。",
     );
-  });
-
-  it("受講者の番が無ければ、並び順で最初のレビュー待ちを案内する", () => {
-    const wrapup = stageWrapupOf([task("a", "submitted"), task("b", "instructor-pending")]);
-    expect(wrapup).toMatchObject({ task: { id: "a" }, remaining: 2, learnerTurn: false });
   });
 
   it("問題つきの課題は取り組み中と読み、残りの問題数を添え、AI の確認待ちは出さない", () => {
@@ -85,7 +84,7 @@ describe("stageWrapupOf", () => {
     const waiting = stageWrapupOf([
       task("a", "submitted", { problems_total: 20, problems_passed: 8 }),
     ]);
-    expect(waiting?.learnerTurn).toBe(false);
+    expect(waiting?.learnerTurn).toBe(true);
     expect(waiting?.detail).toContain("取り組み中");
     expect(waiting?.detail).toContain("残り 12 問");
     expect(waiting?.detail).not.toContain("AI が確認中");

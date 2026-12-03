@@ -11,7 +11,6 @@ import { buildContentManifest } from "./manifest.js";
 const content = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sample = join(content, "src/__fixtures__/format2-sample");
 const SAMPLE_TASK = "stages/dev-env-basics/modules/m0-first-page/tasks/q01-first-page";
-const MARKER = "TASK_PRIVATE_MARKER";
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -44,102 +43,53 @@ function addTask(
   const dir = join(root, SAMPLE_TASK, "..", name);
   const html = (text: string) =>
     `<!doctype html>\n<html lang="ja">\n<head><meta charset="utf-8"><title>課題</title></head>\n<body><h1>${text}</h1></body>\n</html>\n`;
+  const git = patch.runner === "git-record";
   const files: Record<string, string> = {
-    "README.md": `# 課題 ${name}\n\n\`index.html\` の見出しを「${heading}」に変えます。\n`,
-    "starter/index.html": html("ここを変更します"),
+    "starter/src/page/index.html": html("ここを変更します"),
     "tests/README.md": "# 手元の確認\n",
-    "private/solution/index.html": html(heading),
-    "private/review.md": `${MARKER} 観点\n`,
+    "private/solution/src/page/index.html": html(heading),
+    "tests/page.checks.json": JSON.stringify(
+      git
+        ? patch.gitChecks
+        : [
+            { type: "html-document", path: "src/page/index.html" },
+            {
+              type: "element-text",
+              path: "src/page/index.html",
+              tag: "h1",
+              text: heading,
+              match: "exact",
+            },
+          ],
+    ),
     // 典型的な誤答 (見出しを変え忘れる)。
-    "private/mutants/m01-unchanged/index.html": html("ここを変更します"),
+    "private/mutants/m01-unchanged/src/page/index.html": html("ここを変更します"),
   };
   for (const [rel, text] of Object.entries(files)) {
+    if (git && !rel.startsWith("tests/")) continue;
     mkdirSync(dirname(join(dir, rel)), { recursive: true });
     writeFileSync(join(dir, rel), text);
   }
   const base = sampleDefinition();
+  const { gitChecks: _gitChecks, ...definitionPatch } = patch;
   writeFileSync(
     join(dir, "task.json"),
     JSON.stringify({
       ...base,
       id: `dev-env-basics/m0-first-page/${name}`,
       title: `課題 ${name}`,
-      static: {
-        checks: [
-          { type: "html-document", path: "index.html" },
-          { type: "element-text", path: "index.html", tag: "h1", text: heading, match: "exact" },
-        ],
-      },
-      ...patch,
+      submit: { files: git ? [] : ["src/page/**"] },
+      problems: [{ id: "page", title: heading, ...(git ? { check: true } : { folder: true }) }],
+      ...definitionPatch,
     }),
   );
   return dir;
 }
 
-describe("評価項目の直し方ガイド", () => {
-  it.each(["見本の課題", "追加の課題"])("解答例の行を写した ok はエラーになる (%s)", (example) => {
-    const root = fixture();
-    const dir =
-      example === "追加の課題"
-        ? addTask(root, "q02-guide", "案内の見出し")
-        : join(root, SAMPLE_TASK);
-    const file = join(dir, "task.json");
-    const raw = JSON.parse(readFileSync(file, "utf8"));
-    const rubric = raw.review.rubric[0];
-    const solutionFile = join(dir, "private/solution/index.html");
-    // 一行で通常の照合に必要な字句数になるよう、見出しに属性を足す。
-    const solution = readFileSync(solutionFile, "utf8").replace("<h1>", '<h1 class="page-title">');
-    writeFileSync(solutionFile, solution);
-    const copied = solution.split("\n").find((line) => line.includes("<h1 "));
-    if (!copied) throw new Error("解答例に見出しの行がありません");
-
-    rubric.guide = {
-      title: "見出しを指定のタグで書く",
-      problem: "見出しが段落になっています。",
-      why: "見出しのタグは文書の構造を表します。",
-      example: { context: "公園の案内ページ", ng: "<p>公園案内</p>", ok: copied },
-    };
-    writeFileSync(file, JSON.stringify(raw));
-    expect(() => buildContentManifest(join(root, "stages"))).toThrow(
-      `review.rubric[${rubric.id}].guide.example.ok: 解答例と重なる記述があります`,
-    );
-
-    writeFileSync(join(dir, "tests/guide-example.md"), copied);
-    expect(() => buildContentManifest(join(root, "stages"))).not.toThrow();
-  });
-
-  it("ガイドだけを足すと定義に入り、課題の内容ハッシュが変わる", () => {
-    const root = fixture();
-    const file = join(root, SAMPLE_TASK, "task.json");
-    const raw = JSON.parse(readFileSync(file, "utf8"));
-    const load = () => {
-      const task = buildContentManifest(join(root, "stages")).tasks.find(
-        (t) => t.definition.id === raw.id,
-      );
-      if (!task) throw new Error("見本の課題がありません");
-      return task;
-    };
-    const before = load();
-    expect(before.definition.review.rubric[0]).not.toHaveProperty("guide");
-    const guide = {
-      title: "見出しを指定のタグで書く",
-      problem: "見出しが段落になっています。",
-      why: "見出しのタグは文書の構造を表します。",
-    };
-    raw.review.rubric[0].guide = guide;
-    writeFileSync(file, JSON.stringify(raw));
-
-    const after = load();
-    expect(after.definition.review.rubric[0].guide).toEqual(guide);
-    expect(after.bundle.files).toEqual(before.bundle.files);
-    expect(after.bundle.contentHash).not.toBe(before.bundle.contentHash);
-  });
-});
-
 describe("通常課題の解答例・誤答・パターン", () => {
   const gitPatch = {
     runner: "git-record",
-    git: { checks: [{ type: "committed", paths: ["index.html"] }] },
+    gitChecks: [{ type: "committed", paths: [".stella/task.json"] }],
   };
   const writeMarker = (dir: string, rel: string, value: string) => {
     mkdirSync(dirname(join(dir, rel)), { recursive: true });
@@ -149,18 +99,18 @@ describe("通常課題の解答例・誤答・パターン", () => {
   it("解答例の削除指定を素材から分け、公開 bundle と解答表示用素材に含めない", async () => {
     const root = fixture();
     const dir = join(root, SAMPLE_TASK);
-    const control = '{ "remove": ["memo.txt"] }\n';
-    writeMarker(dir, "starter/memo.txt", "引き継ぎメモ\n");
+    const control = '{ "remove": ["src/page/memo.txt"] }\n';
+    writeMarker(dir, "starter/src/page/memo.txt", "引き継ぎメモ\n");
     writeMarker(dir, "private/solution/.stella-solution.json", control);
     const taskFile = join(dir, "task.json");
     const definition = JSON.parse(readFileSync(taskFile, "utf8"));
-    definition.static.checks.push({ type: "file-absent", path: "memo.txt" });
+    definition.static.checks.push({ type: "file-absent", path: "src/page/memo.txt" });
     writeFileSync(taskFile, JSON.stringify(definition));
     const task = buildContentManifest(join(root, "stages")).tasks.find(
       (t) => t.definition.id === definition.id,
     );
     if (!task) throw new Error("見本の課題がありません");
-    expect(task.solutionRemoves).toEqual(["memo.txt"]);
+    expect(task.solutionRemoves).toEqual(["src/page/memo.txt"]);
     for (const value of [
       task.bundle.files,
       parsePublicTaskBundle(task.bundle),
@@ -171,7 +121,7 @@ describe("通常課題の解答例・誤答・パターン", () => {
     }
     // ヒント・解答 API と AI レビューは、この privateFiles の solution/ だけを素材にする。
     expect(Object.keys(task.privateFiles).filter((key) => key.startsWith("solution/"))).toEqual([
-      "solution/index.html",
+      "solution/src/page/index.html",
     ]);
     await expect(solutionPasses(task, task.bundle.files, "配布ファイル")).resolves.toBeUndefined();
   });
@@ -182,12 +132,12 @@ describe("通常課題の解答例・誤答・パターン", () => {
     writeMarker(
       dir,
       "private/mutants/m02-remove/.stella-solution.json",
-      '{"remove":["index.html"]}',
+      '{"remove":["src/page/index.html"]}',
     );
     const task = buildContentManifest(join(root, "stages")).tasks.find((t) => t.directory === dir);
     if (!task) throw new Error("課題がありません");
     expect(task.mutants?.["m02-remove"]).toEqual({});
-    expect(task.mutantRemoves).toEqual({ "m02-remove": ["index.html"] });
+    expect(task.mutantRemoves).toEqual({ "m02-remove": ["src/page/index.html"] });
     expect(JSON.stringify(task.bundle)).not.toContain(".stella-solution.json");
     expect(JSON.stringify(task.privateFiles)).not.toContain(".stella-solution.json");
     expect(await mutantsFail(task)).toBe(2);
@@ -203,7 +153,7 @@ describe("通常課題の解答例・誤答・パターン", () => {
   ])("解答例・誤答の直下以外の削除指定を拒む: %s", (rel) => {
     const root = fixture();
     const dir = addTask(root, "q02-remove", "削除");
-    writeMarker(dir, rel, '{"remove":["index.html"]}');
+    writeMarker(dir, rel, '{"remove":["src/page/index.html"]}');
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(/解答例・誤答の直下/);
   });
 
@@ -226,7 +176,7 @@ describe("通常課題の解答例・誤答・パターン", () => {
     '{"remove":["."]}',
     '{"remove":["./index.html"]}',
     '{"remove":["*.html"]}',
-    '{"remove":["index.html"],"unknown":true}',
+    '{"remove":["src/page/index.html"],"unknown":true}',
     JSON.stringify({ remove: ["nested\\index.html"] }),
   ])("解答例・誤答の不正な削除指定を読み込み時に拒む: %s", (value) => {
     for (const rel of ["private/solution", "private/mutants/m02-control"]) {
@@ -367,8 +317,8 @@ describe("通常課題の解答例・誤答・パターン", () => {
     expect(await mutantsFail(task)).toBe(1);
     // 解答例と同じ見出しの「誤答」はテストで落ちない (テストがその誤りを見逃している)。
     cpSync(
-      join(dir, "private/solution/index.html"),
-      join(dir, "private/mutants/m02-same/index.html"),
+      join(dir, "private/solution/src/page/index.html"),
+      join(dir, "private/mutants/m02-same/src/page/index.html"),
       { recursive: true },
     );
     const weak = load();

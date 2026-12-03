@@ -1,34 +1,43 @@
 import type { TaskBundle } from "../tasks/catalog.js";
 import type { TaskManifest } from "../tasks/manifest.js";
+import { problemCheckPath, problemFiles, isCheckProblemRunner } from "../tasks/problems.js";
 import { contentHash, type TaskSubmissionInput } from "../tasks/submission.js";
 
 export async function submissionFixture(manifestOverride: Partial<TaskManifest> = {}) {
+  const runner = manifestOverride.runner ?? "static-preview";
+  const check = isCheckProblemRunner(runner);
+  const problem = { id: "page", title: "ページを作る", ...(check ? { check: true as const } : {}) };
+  const paths = problemFiles(runner, problem.id);
+  const checkPath = problemCheckPath(problem) ?? paths?.test ?? "tests/page.test.js";
+  const sourcePath = paths?.source ?? "src/page.html";
   const manifest: TaskManifest = {
     schemaVersion: 1,
     id: "dev-env-basics/u01/page",
     title: "ページを作る",
     kind: "basic",
-    runner: "static-preview",
-    submit: { files: ["index.html"] },
-    protected: ["tests/config.json"],
+    runner,
+    problems: [problem],
+    submit: { files: check ? [] : [sourcePath] },
+    protected: [checkPath],
     checks: { lint: false, format: false },
-    static: { checks: [{ type: "html-document", path: "index.html" }] },
     ...manifestOverride,
   };
   const manifestText = JSON.stringify(manifest, null, 2);
   const source = "<!doctype html><html><head><title>課題</title></head><body>hello</body></html>\n";
-  const test = '{"ok":true}\n';
+  const test = JSON.stringify([{ type: "html-document", path: sourcePath }]);
   const bytes = new TextEncoder();
-  const files = [
-    {
-      path: "index.html",
-      sha256: await contentHash(bytes.encode(source)),
-      bytes: bytes.encode(source).length,
-    },
-  ];
+  const files = check
+    ? []
+    : [
+        {
+          path: sourcePath,
+          sha256: await contentHash(bytes.encode(source)),
+          bytes: bytes.encode(source).length,
+        },
+      ];
   const protectedFiles = [
     {
-      path: "tests/config.json",
+      path: checkPath,
       sha256: await contentHash(bytes.encode(test)),
       bytes: bytes.encode(test).length,
     },
@@ -37,9 +46,8 @@ export async function submissionFixture(manifestOverride: Partial<TaskManifest> 
     manifest,
     contentHash: "a".repeat(64),
     files: {
-      "index.html": Buffer.from(source).toString("base64"),
-      "tests/config.json": Buffer.from(test).toString("base64"),
-      "README.md": Buffer.from("# 提出時の課題文").toString("base64"),
+      ...(check ? {} : { [sourcePath]: Buffer.from(source).toString("base64") }),
+      [checkPath]: Buffer.from(test).toString("base64"),
       ".stella/task.json": Buffer.from(manifestText).toString("base64"),
     },
   };
@@ -47,12 +55,14 @@ export async function submissionFixture(manifestOverride: Partial<TaskManifest> 
     taskId: manifest.id,
     contentHash: bundle.contentHash,
     mode: "submit",
-    files: [{ path: "index.html", content: bundle.files["index.html"] }],
+    problemId: problem.id,
+    files: files.map(({ path }) => ({ path, content: bundle.files[path] })),
     explanation: "見出しを配置しました",
     protected: protectedFiles,
     localResult: {
       schemaVersion: 1,
       taskId: manifest.id,
+      problemId: problem.id,
       runner: manifest.runner,
       outcome: "passed",
       startedAt: "2026-10-05T00:00:00Z",

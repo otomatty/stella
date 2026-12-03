@@ -73,6 +73,7 @@ import { finishTaskCheck, startTaskCheck } from "./task-run-events.js";
 
 const manifest: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "course/unit/task",
   title: "課題",
   kind: "basic",

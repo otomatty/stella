@@ -33,7 +33,7 @@ import { loadTask } from "./runner/run-task.js";
 import { installTask, TaskInstallConflict } from "./task-distribution.js";
 import { resolveFileInRoot } from "./runner/files.js";
 import { taskBundleUrl, taskRevisionFilesUrl } from "./task-bundle-url.js";
-import { OPEN_FILES_LIMIT, opensAsText, resolveEditFiles } from "./task-guide.js";
+import { opensAsText } from "./task-guide.js";
 import { isCompactTaskLayout } from "./task-panel.js";
 import { holdTaskPreparation, startTaskPreparation, stopTaskPreparation } from "./task-prepare.js";
 import { problemFileToOpen, type ProblemState } from "./task-problems.js";
@@ -131,24 +131,20 @@ async function filesToOpen(
 ): Promise<string[]> {
   const loaded = await loadTask(taskRoot);
   if (!loaded.ok) return [];
-  if (loaded.manifest.problems?.length) {
-    const { states, releaseError } = await loadTaskProblems(taskRoot, loaded.manifest, {
-      trainingRoot,
-    });
-    const invalid =
-      loaded.manifest.problemSteps &&
-      requestedProblem &&
-      !loaded.manifest.problems.some(({ id }) => id === requestedProblem);
-    if (invalid) void vscode.window.showWarningMessage("この課題の問題ではありません");
-    else if (releaseError) void vscode.window.showWarningMessage(releaseError);
-    const requested = loaded.manifest.problemSteps ? requestedProblem : undefined;
-    const file = loaded.manifest.problemSteps
-      ? await problemSourceOnDisk(taskRoot, states, requested)
-      : problemFileToOpen(states, requested);
-    return file && opensAsText(file) ? [file] : [];
-  }
-  const { files } = await resolveEditFiles(taskRoot, loaded.manifest);
-  return files.filter(opensAsText).slice(0, OPEN_FILES_LIMIT);
+  const { states, releaseError } = await loadTaskProblems(taskRoot, loaded.manifest, {
+    trainingRoot,
+  });
+  const invalid =
+    loaded.manifest.problemSteps &&
+    requestedProblem &&
+    !loaded.manifest.problems.some(({ id }) => id === requestedProblem);
+  if (invalid) void vscode.window.showWarningMessage("この課題の問題ではありません");
+  else if (releaseError) void vscode.window.showWarningMessage(releaseError);
+  const requested = loaded.manifest.problemSteps ? requestedProblem : undefined;
+  const file = loaded.manifest.problemSteps
+    ? await problemSourceOnDisk(taskRoot, states, requested)
+    : problemFileToOpen(states, requested);
+  return file && opensAsText(file) ? [file] : [];
 }
 
 /**
@@ -179,17 +175,8 @@ async function showTaskWorkspace(
   problem?: string,
 ): Promise<void> {
   const loaded = await loadTask(taskRoot);
-  const hasProblems = loaded.ok && (loaded.manifest.problems?.length ?? 0) > 0;
-  if (!hasProblems && !(await isPlainFile(path.join(taskRoot, "README.md")))) {
-    // 課題文が消えた・壊れた課題フォルダー (「今のフォルダーを開く」から来る) は、
-    // 開けない README の代わりに課題フォルダーをエクスプローラーで示す。
-    await vscode.commands.executeCommand("revealInExplorer", vscode.Uri.file(taskRoot)).then(
-      () => undefined,
-      () => undefined,
-    );
-    void vscode.window.showInformationMessage(
-      `課題文 (README.md) が見つからないため、課題フォルダーを表示しました: ${taskRoot}`,
-    );
+  if (!loaded.ok) {
+    void vscode.window.showErrorMessage(loaded.errors.join("\n"));
     return;
   }
   const rels = await filesToOpen(taskRoot, trainingRoot, problem);

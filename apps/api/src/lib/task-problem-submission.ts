@@ -204,7 +204,7 @@ async function appendProblemCompletion(
     machineCheck: local?.machineCheck ?? null,
     explanation: "",
     debuggingRecord: null,
-    taskSnapshot: { ...bundle, files: { "README.md": bundle.files["README.md"] ?? "" } },
+    taskSnapshot: { ...bundle, files: {} },
     assessedSkills: assesses,
     stageTitle: task.stageTitle,
     sectionTitle: task.sectionTitle,

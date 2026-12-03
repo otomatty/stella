@@ -13,6 +13,7 @@ function base(overrides: Record<string, unknown> = {}): Record<string, unknown> 
     title: "整数から k 以上を選ぶ",
     kind: "basic",
     runner: "node-test",
+    problems: [{ id: "filter", title: "整数を選ぶ" }],
     submit: { files: ["src/filter.js"] },
     ...overrides,
   };
@@ -29,6 +30,7 @@ describe("parseTaskManifest", () => {
         title: "整数から k 以上を選ぶ",
         kind: "basic",
         runner: "node-test",
+        problems: [{ id: "filter", title: "整数を選ぶ" }],
         submit: { files: ["src/filter.js"] },
         protected: [],
         checks: { lint: false, format: false },
@@ -120,51 +122,12 @@ describe("parseTaskManifest", () => {
     );
   });
 
-  it("static-preview には検査が要る", () => {
-    expect(parseTaskManifest(base({ runner: "static-preview" })).ok).toBe(false);
-    const ok = parseTaskManifest(
-      base({
-        runner: "static-preview",
-        submit: { files: ["index.html"] },
-        static: {
-          checks: [
-            { type: "html-document", path: "index.html" },
-            { type: "element-text", path: "index.html", tag: "h1", text: "今日の学習予定" },
-            { type: "element-count", path: "index.html", tag: "a", min: 1 },
-            { type: "links-resolve", path: "index.html" },
-            { type: "stylesheet-linked", path: "index.html", href: "style.css" },
-            { type: "file-exists", path: "about.html", name: "別ページがある" },
-          ],
-        },
-      }),
-    );
-    expect(ok.ok).toBe(true);
+  it("problems が無ければ受け付けない", () => {
+    expect(parseTaskManifest(base({ problems: undefined }))).toMatchObject({
+      ok: false,
+      errors: ["problems は 1 件以上の配列で書いてください"],
+    });
   });
-
-  it("静的検査の書き間違いを指摘する", () => {
-    const result = parseTaskManifest(
-      base({
-        runner: "static-preview",
-        static: {
-          checks: [
-            { type: "element-text", path: "index.html", tag: "H1", text: "" },
-            { type: "element-count", path: "*.html", tag: "a" },
-            { type: "screenshot", path: "index.html" },
-          ],
-        },
-      }),
-    );
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.errors).toEqual([
-      'static.checks[0].tag は小文字のタグ名で書いてください (例 "h1")',
-      "static.checks[0].text は空でない文字列で書いてください",
-      "static.checks[1].path は課題フォルダーからの相対パスで書いてください (glob は使えません)",
-      "static.checks[1] には min か max のどちらかが要ります",
-      "static.checks[2].type は file-exists / file-absent / file-contains / html-document / element-text / element-count / links-resolve / stylesheet-linked のどれかにしてください",
-    ]);
-  });
-
   it("環境の要件の書き間違いを指摘する", () => {
     const result = parseTaskManifest(
       base({ environment: { node: { min: "latest" }, python: {} } }),
@@ -175,70 +138,6 @@ describe("parseTaskManifest", () => {
       "environment.python は使えません (使えるのは node / npm / git)",
       'environment.node.min は "22.12.0" のようなバージョン番号で書いてください',
     ]);
-  });
-});
-
-describe("parseTaskManifest (CI と公開の課題)", () => {
-  const ci = (overrides: Record<string, unknown> = {}) =>
-    base({
-      runner: "ci-deploy",
-      submit: { files: [".github/workflows/deploy.yml", "site/**"] },
-      protected: ["tests/**"],
-      ci: { workflow: ".github/workflows/deploy.yml" },
-      ...overrides,
-    });
-
-  it("確かめるワークフローを読む", () => {
-    const result = parseTaskManifest(ci());
-    expect(result.ok && result.manifest.ci).toEqual({ workflow: ".github/workflows/deploy.yml" });
-  });
-
-  it("ci-deploy の課題にはワークフローの指定が要る", () => {
-    const result = parseTaskManifest(ci({ ci: undefined }));
-    expect(result.ok ? [] : result.errors).toEqual([
-      "runner が ci-deploy の課題には ci.workflow (確かめる GitHub Actions のワークフロー) が要ります",
-    ]);
-  });
-
-  it("ほかの runner には書けない", () => {
-    const result = parseTaskManifest(base({ ci: { workflow: ".github/workflows/deploy.yml" } }));
-    expect(result.ok ? [] : result.errors).toEqual([
-      "ci は runner が ci-deploy の課題だけに書けます",
-    ]);
-  });
-
-  it(".github/workflows/ の下の YAML だけを受け付ける", () => {
-    for (const workflow of [
-      "deploy.yml",
-      ".github/workflows/../deploy.yml",
-      ".github/workflows/sub/deploy.yml",
-      ".github/workflows/deploy.json",
-      "/.github/workflows/deploy.yml",
-      ".github/workflows/.yml",
-      ".github\\workflows\\deploy.yml",
-      42,
-    ]) {
-      const result = parseTaskManifest(ci({ ci: { workflow } }));
-      expect(result.ok, String(workflow)).toBe(false);
-    }
-    expect(
-      parseTaskManifest(
-        ci({
-          ci: { workflow: ".github/workflows/ci.yaml" },
-          submit: { files: [".github/workflows/*.yaml"] },
-        }),
-      ).ok,
-    ).toBe(true);
-  });
-
-  it("ワークフローは提出か配布のファイルにする (中身を誰かが確かめる)", () => {
-    const result = parseTaskManifest(ci({ submit: { files: ["site/**"] }, protected: [] }));
-    expect(result.ok ? [] : result.errors).toEqual([
-      "ci.workflow は submit.files か protected に当たるパスにしてください",
-    ]);
-    expect(
-      parseTaskManifest(ci({ submit: { files: ["site/**"] }, protected: [".github/**"] })).ok,
-    ).toBe(true);
   });
 });
 

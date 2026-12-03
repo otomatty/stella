@@ -26,7 +26,6 @@ import {
 } from "./task-problems.js";
 import { installTask } from "./task-distribution.js";
 import { loadTaskProblems as loadEditorTaskProblems } from "./task-update-guard.js";
-import type { SubmissionDraft } from "./submission-form-view.js";
 
 const documents = vi.hoisted(
   () => [] as { isDirty: boolean; uri: { scheme: string; fsPath: string } }[],
@@ -235,7 +234,7 @@ describe("問題の提出", () => {
     );
   });
 
-  it("ファイルが変わっていたら提出せず、保存して、もう一度「提出する」を押してください、と言う", async () => {
+  it("ファイルが変わっていたら提出せず、保存して、もう一度「確認して提出」を押してください、と言う", async () => {
     const root = await makeRoot();
     const run = await passedRun(root, "q01-add");
     await mkdir(path.join(root, ".stella", "problem-runs"));
@@ -245,7 +244,7 @@ describe("問題の提出", () => {
     );
     await writeFile(path.join(root, "src", "q01-add.ts"), "export const add = 2;\n");
     await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
-      "保存して、もう一度「提出する」を押してください",
+      "保存して、もう一度「確認して提出」を押してください",
     );
   });
 
@@ -292,7 +291,7 @@ describe("問題の提出", () => {
       JSON.stringify({ taskId: manifest.id, contentHash: "cd".repeat(32) }),
     );
     await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
-      "確認した課題のバージョンが変わっています。もう一度「提出する」を押してください",
+      "確認した課題のバージョンが変わっています。もう一度「確認して提出」を押してください",
     );
   });
 
@@ -325,7 +324,7 @@ describe("問題の提出", () => {
       else await rm(importedPath);
 
       await expect(prepareProblemSubmission(root, "q01-add")).rejects.toThrow(
-        "保存して、もう一度「提出する」を押してください",
+        "保存して、もう一度「確認して提出」を押してください",
       );
     },
   );
@@ -361,16 +360,7 @@ describe("問題の提出", () => {
 });
 
 describe("問題の相談", () => {
-  const notes: SubmissionDraft = {
-    explanation: "足す処理を書き直しましたが、負数のテストが通りません。",
-    debuggingRecord: {
-      reproduction: "負数を渡す",
-      expected: "合計が返る",
-      cause: "まだ分かりません",
-      fix: "戻り値を見直しました",
-      regression: "負数のテストを確認しました",
-    },
-  };
+  const notes = "足す処理を書き直しましたが、負数のテストが通りません。";
 
   it("確認後に変えたファイルと今の保護ファイルのハッシュを、失敗した問題の結果と送る", async () => {
     const root = await makeRoot();
@@ -392,7 +382,7 @@ describe("問題の相談", () => {
       mode: "consult",
       problemId: "q01-add",
       localResult: run,
-      ...notes,
+      explanation: notes,
     });
     expect(body.files).toEqual([
       { path: "src/q01-add.ts", content: Buffer.from(changedSource).toString("base64") },

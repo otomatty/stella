@@ -15,17 +15,10 @@ import {
   type PresentedTask,
   type ProblemStepView,
 } from "./problem-lesson";
-import { isProblemTask } from "./task-row";
+import { taskStatusLabel } from "./task-row";
 
 /** クリアに数える状態 (`task-completion.ts` と同じ)。 */
 const PASSED: ReadonlySet<TaskStatus> = new Set<TaskStatus>(["passed", "ai-passed"]);
-
-/** 受講者が手を動かす番の状態。レビュー待ちより先に案内する。 */
-const LEARNER_TURN: ReadonlySet<TaskStatus> = new Set<TaskStatus>([
-  "not-started",
-  "local-passed",
-  "resubmit",
-]);
 
 export interface StageWrapup {
   /** 次に見る課題 (受講者の番の課題を先に、無ければレビュー待ちの課題)。 */
@@ -47,34 +40,10 @@ function remainingProblems(task: TaskSummary): string {
 
 function statusSentence(task: TaskSummary): string {
   const title = task.title;
-  if (isProblemTask(task)) {
-    const rest = remainingProblems(task);
-    // 全問そろうまで課題は合格にならない。AI の確認待ちは案内しない。
-    if (
-      task.status === "local-passed" ||
-      task.status === "submitted" ||
-      task.status === "instructor-pending" ||
-      (task.status === "not-started" && (task.problems_passed ?? 0) > 0)
-    ) {
-      return `課題「${title}」は取り組み中です。${rest}`;
-    }
-    if (task.status === "resubmit") {
-      return `課題「${title}」は再提出になっています。レビューの返信を読んで直し、もう一度提出しましょう。${rest}`;
-    }
-    return `課題「${title}」がまだ提出されていません。VS Code で取り組んで提出しましょう。${rest}`;
-  }
-  switch (task.status) {
-    case "local-passed":
-      return `課題「${title}」はまだ提出されていません。VS Code で確認して提出しましょう。`;
-    case "resubmit":
-      return `課題「${title}」は再提出になっています。レビューの返信を読んで直し、もう一度提出しましょう。`;
-    case "submitted":
-      return `課題「${title}」は AI が確認中です。`;
-    case "instructor-pending":
-      return `課題「${title}」は管理者の確認待ちです。`;
-    default:
-      return `課題「${title}」がまだ提出されていません。VS Code で取り組んで提出しましょう。`;
-  }
+  const rest = remainingProblems(task);
+  return taskStatusLabel(task) === "取り組み中"
+    ? `課題「${title}」は取り組み中です。${rest}`
+    : `課題「${title}」がまだ提出されていません。VS Code で取り組んで提出しましょう。${rest}`;
 }
 
 function lockedDestination(
@@ -95,7 +64,7 @@ function lockedDestination(
  */
 export function stageWrapupOf(tasks: readonly PresentedTask[]): StageWrapup | null {
   const pending = tasks.filter((task) => !PASSED.has(task.status));
-  const task = pending.find((t) => LEARNER_TURN.has(t.status)) ?? pending[0];
+  const task = pending[0];
   if (!task) return null;
   const open = firstOpenProblem(task.problems);
   const locked = task.problems?.find(
@@ -121,14 +90,12 @@ export function stageWrapupOf(tasks: readonly PresentedTask[]): StageWrapup | nu
     remaining === 1 && allProblemsSubmitted
       ? ""
       : remaining === 1
-        ? isProblemTask(task)
-          ? "全部の問題を提出すると、このステージが完了します。"
-          : "レビューで合格すると、このステージが完了します。"
+        ? "全部の問題を提出すると、このステージが完了します。"
         : `合格していない課題があと ${remaining} 件あります。すべて合格すると、このステージが完了します。`;
   return {
     task: { id: task.id, title: task.title, status: task.status, lessonId: task.lessonId },
     remaining,
-    learnerTurn: task.problems?.length ? Boolean(nextLesson) : LEARNER_TURN.has(task.status),
+    learnerTurn: !allProblemsSubmitted && (!task.problems?.length || Boolean(nextLesson)),
     ...(nextLesson ? { nextLesson } : {}),
     detail: `${nextDetail}${tail}`,
   };

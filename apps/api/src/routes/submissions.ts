@@ -51,16 +51,12 @@ import {
   reviewTaskSubmission,
   syncReviewedLesson,
 } from "../lib/task-submission.js";
-import { latestAiReview, learnerAiFeedback } from "../lib/ai-review.js";
 import {
   brokenRecordsOf,
-  machineCiStatusColumn,
-  machineMatchedColumn,
   staffCommentsOf,
   submissionChecksOf,
   submittedRouteReasons,
 } from "../lib/review-desk.js";
-import { AI_REVIEW_TIMEOUTS, processAiReviewQueue } from "../lib/ai-review-queue.js";
 import { loadSubmissionReference } from "../lib/submission-reference.js";
 
 export const submissionsRoute = new Hono<{ Bindings: Env }>();
@@ -178,8 +174,6 @@ interface QueueColumns {
   routeReasons: RouteReason[] | null;
   aiConfidence: string | null;
   aiProposedVerdict: string | null;
-  machineMatched: number | null;
-  machineCiStatus: string | null;
   stageId: string | null;
   taskPattern: string | null;
 }
@@ -187,15 +181,7 @@ interface QueueColumns {
 function toQueueFields(s: SubmissionSummary, q: QueueColumns) {
   // AI の記録がまだ無い人に回した提出は、提出の時点で分かる理由で分ける。
   const reasons =
-    q.routeReasons ??
-    (s.aiReviewStatus === "escalated"
-      ? submittedRouteReasons({
-          taskKind: s.taskKind,
-          submissionMode: s.submissionMode,
-          machineMatched: q.machineMatched,
-          machineCiStatus: q.machineCiStatus,
-        })
-      : []);
+    s.submissionMode === "consult" ? submittedRouteReasons(s) : (q.routeReasons ?? []);
   return {
     route_reasons: reasons,
     ai_confidence: q.aiConfidence,
@@ -254,8 +240,6 @@ submissionsRoute.get("/api/submissions", async (c) => {
         routeReasons: latestAi.routeReasons,
         aiConfidence: latestAi.confidence,
         aiProposedVerdict: latestAi.proposedVerdict,
-        machineMatched: machineMatchedColumn,
-        machineCiStatus: machineCiStatusColumn,
         stageId: sections.stageId,
         taskPattern: tasks.pattern,
       })
@@ -433,18 +417,6 @@ submissionsRoute.post("/api/submissions", async (c) => {
       const created = await createTaskSubmission(db, caller, c.env, raw);
       // 問題の提出はテストの記録だけを返し、AI の待ち行列には積まない。
       if (isProblemSubmissionResult(created)) return c.json(created, 201);
-      // 応答を返したあと、この提出の AI 一次レビューを始める。間に合わなければ cron が拾う。
-      try {
-        c.executionCtx.waitUntil(
-          processAiReviewQueue(c.env, db, {
-            submissionId: created.id,
-            maxJobs: 1,
-            timeoutMs: AI_REVIEW_TIMEOUTS.afterSubmit,
-          }).catch((e) => console.error("[ai-review] after submit", e)),
-        );
-      } catch {
-        // ExecutionContext の無い環境 (テスト) では cron の処理に任せる。
-      }
       return c.json({ row: toRow(created, profile) }, 201);
     }
     const body = raw as {
@@ -577,20 +549,17 @@ submissionsRoute.get("/api/submissions/:id", async (c) => {
         },
       });
     }
-    const aiReview = row.taskId && isStaff ? await latestAiReview(db, row.id) : null;
-    const detail = toRow(row, await profileFor(db, row.studentId), isStaff, aiReview !== null);
+    const detail = toRow(row, await profileFor(db, row.studentId), isStaff);
     if (row.taskId) {
       const files = await readSubmissionFiles(db, c.env, row.id);
       // staff には事後確認の記録を、受講者には講師が判定を変えずに足したコメントだけを返す (#34)。
       // 壊れて読めない記録 (null で返る) は、staff にだけ列名で知らせる。
       const ai = isStaff
         ? {
-            ai_review: aiReview,
             checks: await submissionChecksOf(db, row.id),
             broken_records: await brokenRecordsOf(db, row.id),
           }
         : {
-            ai_feedback: await learnerAiFeedback(db, row),
             staff_comments: await staffCommentsOf(db, row.id),
           };
       return c.json({

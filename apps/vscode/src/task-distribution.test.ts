@@ -45,6 +45,7 @@ afterEach(async () => {
 const bundle: TaskBundle = {
   manifest: {
     schemaVersion: 1,
+    problems: [{ id: "answer", title: "問題" }],
     id: "course/unit/q1",
     title: "課題",
     kind: "basic",

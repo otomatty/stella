@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
-import { contentHash } from "@stella/shared/tasks/submission";
 import { submissionFixture } from "@stella/shared/testing/task-submission";
 import { getDb } from "../db/client.js";
 import {
@@ -29,7 +28,6 @@ import {
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import { reviewTaskSubmission, syncReviewedLesson } from "../lib/task-submission.js";
-import { taskCompletionCounts } from "../lib/task-completion.js";
 import { reviewedProgressRows } from "../lib/reviewed-progress.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
@@ -122,41 +120,38 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     instructorToken = await signAccessToken("test-secret", "teacher", "teacher@example.com");
   });
   afterEach(() => database.sqlite.close());
-  async function post() {
-    const { app } = mountTestApp(env, submissionsRoute);
-    return request(app, env, "/api/submissions", {
-      method: "POST",
-      token,
-      body: JSON.stringify(fixture.input),
-    });
-  }
   async function submit() {
-    const response = await post();
-    expect(response.status, await response.clone().text()).toBe(201);
-    return (await json<{ row: { id: string; attempt: number } }>(response)).row;
+    const id = crypto.randomUUID();
+    const { problems: _problems, ...manifest } = fixture.bundle.manifest;
+    const [row] = await db
+      .insert(submissions)
+      .values({
+        id,
+        taskId: fixture.input.taskId,
+        studentId: "learner",
+        stageTitle: "開発環境",
+        assignmentTitle: "課題",
+        code: "",
+        taskContentHash: fixture.bundle.contentHash,
+        taskSnapshot: { ...fixture.bundle, manifest },
+        assessedSkills: ["html"],
+        taskKind: "basic",
+        aiReviewStatus: "escalated",
+      })
+      .returning({ id: submissions.id, attempt: submissions.attempt });
+    for (const f of fixture.input.localResult.files) {
+      const key = `submissions/${id}/${f.path}`;
+      objects.set(key, Buffer.from(fixture.bundle.files[f.path], "base64"));
+      await db.insert(submissionFiles).values({
+        submissionId: id,
+        path: f.path,
+        objectKey: key,
+        bytes: f.bytes,
+        sha256: f.sha256,
+      });
+    }
+    return row;
   }
-
-  it.each([
-    ["submit", true, true],
-    ["submit", false, false],
-    ["submit", undefined, false],
-    ["consult", true, false],
-  ] as const)(
-    "振り返りの共有を保存する (mode=%s, shareReflection=%s)",
-    async (mode, value, saved) => {
-      fixture.input.mode = mode;
-      fixture.input.shareReflection = value;
-      const { id } = await submit();
-      const [row] = await db.select().from(submissions).where(eq(submissions.id, id));
-      expect(row?.shareReflection).toBe(saved);
-    },
-  );
-
-  it("shareReflection が真偽値以外の提出は拒否する", async () => {
-    Object.assign(fixture.input, { shareReflection: "true" });
-    expect((await post()).status).toBe(400);
-    expect(await db.select({ id: submissions.id }).from(submissions)).toEqual([]);
-  });
 
   it("受講・成績・修了証レポートの明細と合計は講師・管理者を除き、null の提出は残す", async () => {
     await db.insert(profiles).values({ id: "boss", displayName: "管理者", role: "admin" });
@@ -214,16 +209,6 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     expect(await report("grades", "?limit=1&offset=3")).toMatchObject({ total: 3, rows: [] });
   });
 
-  it("全ファイルを R2 に保存し、再提出を新しい試行として残す", async () => {
-    const first = await submit();
-    const second = await submit();
-    expect(first.id).not.toBe(second.id);
-    expect([first.attempt, second.attempt]).toEqual([1, 2]);
-    expect(objects.size).toBe(2);
-    expect((await db.select().from(submissions)).map((s) => s.code)).toEqual(["", ""]);
-    expect((await db.select().from(taskProgress))[0].status).toBe("submitted");
-    expect((await taskCompletionCounts(db, "stage", ["learner"])).passed.size).toBe(0);
-  });
   it("一覧は提出ごとの記録を返さず、詳細だけが返す", async () => {
     const row = await submit();
     const { app } = mountTestApp(env, submissionsRoute);
@@ -251,41 +236,6 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     for (const key of detailKeys) expect(full).toHaveProperty(key);
     expect(full).not.toHaveProperty("support_log");
     expect(full.task_snapshot).toMatchObject({ contentHash: fixture.bundle.contentHash });
-  });
-  it("上限の50ファイルをD1の100バインド制限内で保存し、51件目は保存しない", async () => {
-    fixture = await submissionFixture({ submit: { files: ["*.html"] } });
-    const first = fixture.input.files[0];
-    const hash = fixture.input.localResult.files[0];
-    fixture.input.files = Array.from({ length: 50 }, (_, i) => ({
-      ...first,
-      path: `page-${i}.html`,
-    }));
-    fixture.input.localResult.files = fixture.input.files.map((f) => ({ ...hash, path: f.path }));
-    await db
-      .update(taskRevisions)
-      .set({ bundle: JSON.stringify(fixture.bundle) })
-      .where(eq(taskRevisions.taskId, fixture.input.taskId));
-    const row = await submit();
-    expect(objects.size).toBe(50);
-    expect((await db.select().from(submissionFiles)).length).toBe(50);
-    const { app } = mountTestApp(env, submissionsRoute);
-    const detail = await json<{ row: { files: { path: string; content: string }[] } }>(
-      await request(app, env, `/api/submissions/${row.id}`, { token: instructorToken }),
-    );
-    expect(detail.row.files.length).toBe(50);
-    expect(detail.row.files.every((f) => f.content === first.content)).toBe(true);
-    fixture.input.files.push({ ...first, path: "extra.html" });
-    expect((await post()).status).toBe(400);
-    expect(objects.size).toBe(50);
-    expect((await db.select().from(submissions)).length).toBe(1);
-  });
-  it("テスト改変を講師の確認待ちにし、AI からの合格を拒否する", async () => {
-    fixture.input.protected[0].sha256 = "b".repeat(64);
-    const row = await submit();
-    expect((await db.select().from(taskProgress))[0].status).toBe("instructor-pending");
-    await expect(reviewTaskSubmission(db, caller, row.id, "pass", "", "ai")).rejects.toMatchObject({
-      status: 409,
-    });
   });
   it("人の合格はスキル証拠を保存しステージをクリアする", async () => {
     const row = await submit();
@@ -404,40 +354,6 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     }
   });
 
-  it("旧拡張が添えた支援を無視し、AI の合格と証拠を保存する", async () => {
-    Object.assign(fixture.input, { support: [{ kind: "hint", at: "2026-10-05T00:00:00Z" }] });
-    const row = await submit();
-    await reviewTaskSubmission(db, caller, row.id, "pass", "", "ai");
-    expect((await db.select().from(skillEvidence))[0]).toMatchObject({
-      level: "independent",
-      assisted: false,
-    });
-    expect((await db.select().from(submissions))[0].supportLog).toBeNull();
-    expect((await db.select().from(taskProgress))[0].status).toBe("ai-passed");
-    expect((await taskCompletionCounts(db, "stage", ["learner"])).passed.get("learner")?.size).toBe(
-      1,
-    );
-  });
-  it("課題更新後も旧版への提出と過去の合格を保持する", async () => {
-    const first = await submit();
-    await reviewTaskSubmission(db, caller, first.id, "pass", "旧版で合格");
-    await db
-      .update(tasks)
-      .set({
-        contentHash: "b".repeat(64),
-        bundle: JSON.stringify({ ...fixture.bundle, contentHash: "b".repeat(64) }),
-      })
-      .where(eq(tasks.id, fixture.input.taskId));
-    const second = await submit();
-    await reviewTaskSubmission(db, caller, second.id, "resubmit", "もう一度");
-    expect((await db.select().from(taskProgress))[0].status).toBe("passed");
-    const { app } = mountTestApp(env, submissionsRoute);
-    const detail = await json<{
-      row: { task_snapshot: { contentHash: string }; files: { path: string; content: string }[] };
-    }>(await request(app, env, `/api/submissions/${first.id}`, { token: instructorToken }));
-    expect(detail.row.task_snapshot.contentHash).toBe("a".repeat(64));
-    expect(Buffer.from(detail.row.files[0].content, "base64").toString()).toBe(fixture.source);
-  });
   it("他人と未受講者は提出コードを取得・提出できない", async () => {
     const row = await submit();
     const { app } = mountTestApp(env, submissionsRoute);
@@ -446,7 +362,15 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
       403,
     );
     token = other;
-    expect((await post()).status).toBe(404);
+    expect(
+      (
+        await request(app, env, "/api/submissions", {
+          token,
+          method: "POST",
+          body: JSON.stringify(fixture.input),
+        })
+      ).status,
+    ).toBe(404);
     expect(
       (
         await request(app, env, `/api/submissions/${row.id}`, {
@@ -456,159 +380,6 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         })
       ).status,
     ).toBe(403);
-  });
-  it("保存失敗・未宣言ファイル・説明不足では提出を作らない", async () => {
-    fixture.input.files.push({ path: ".env", content: "" });
-    expect((await post()).status).toBe(400);
-    fixture.input.files.pop();
-    fixture.input.explanation = "";
-    expect((await post()).status).toBe(400);
-    fixture.input.explanation = "説明";
-    vi.mocked(env.SUBMISSIONS_BUCKET?.put)?.mockRejectedValueOnce(new Error("R2 failure"));
-    expect((await post()).status).toBe(503);
-    expect((await db.select().from(submissions)).length).toBe(0);
-    expect(objects.size).toBe(0);
-  });
-  describe("CI と公開の課題 (07 §5.5)", () => {
-    const COMMIT = "0123456789abcdef0123456789abcdef01234567";
-    const WORKFLOW = ".github/workflows/deploy.yml";
-    const runJson = (overrides: Record<string, unknown> = {}) => ({
-      id: 123456,
-      head_sha: COMMIT,
-      path: WORKFLOW,
-      event: "push",
-      status: "completed",
-      conclusion: "success",
-      repository: { full_name: "yamada/web-deploy", private: false },
-      ...overrides,
-    });
-    let fetchMock: ReturnType<typeof vi.fn>;
-    beforeEach(async () => {
-      fixture = await submissionFixture({
-        runner: "ci-deploy",
-        static: undefined,
-        submit: { files: ["index.html", WORKFLOW] },
-        ci: { workflow: WORKFLOW },
-      });
-      // ワークフローも提出する (課題が指定したワークフローは提出か配布のファイルにする)。
-      const workflow = new TextEncoder().encode("name: Deploy\n");
-      fixture.input.files.push({
-        path: WORKFLOW,
-        content: Buffer.from(workflow).toString("base64"),
-      });
-      fixture.input.localResult.files.push({
-        path: WORKFLOW,
-        sha256: await contentHash(workflow),
-        bytes: workflow.length,
-      });
-      fixture.input.localResult.steps = [
-        {
-          id: "test",
-          label: "CI の実行と公開先",
-          status: "passed",
-          durationMs: 0,
-          summary: "控えた",
-        },
-        { id: "files", label: "ファイル", status: "passed", durationMs: 0, summary: "通過" },
-      ];
-      fixture.input.localResult.ci = {
-        runUrl: "https://github.com/yamada/web-deploy/actions/runs/123456",
-        deployUrl: "https://yamada.github.io/web-deploy/",
-        commit: COMMIT,
-      };
-      await db
-        .update(taskRevisions)
-        .set({ bundle: JSON.stringify(fixture.bundle) })
-        .where(eq(taskRevisions.taskId, fixture.input.taskId));
-    });
-    afterEach(() => vi.unstubAllGlobals());
-    function stubGithub(response: () => Response) {
-      fetchMock = vi.fn(async () => response());
-      vi.stubGlobal("fetch", fetchMock);
-    }
-    async function queue() {
-      const { app } = mountTestApp(env, submissionsRoute);
-      const response = await request(app, env, "/api/submissions", { token: instructorToken });
-      return (await json<{ rows: { id: string; route_reasons: string[] }[] }>(response)).rows;
-    }
-
-    it("成功した実行を GitHub で確かめ、照合の結果を提出と一緒に残して AI の確認へ回す", async () => {
-      stubGithub(() => Response.json(runJson()));
-      const row = await submit();
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      // 受講者の入力から組み立て直した GitHub の API だけに問い合わせる (公開先は取りに行かない)。
-      expect(fetchMock.mock.calls[0]?.[0]).toBe(
-        "https://api.github.com/repos/yamada/web-deploy/actions/runs/123456",
-      );
-      const [saved] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      expect(saved?.machineCheck).toMatchObject({
-        matched: true,
-        ci: { status: "verified", problems: [], workflow: WORKFLOW, claim: { commit: COMMIT } },
-      });
-      expect(saved?.aiReviewStatus).toBe("queued");
-      expect((await db.select().from(taskProgress))[0]?.status).toBe("submitted");
-    });
-
-    it("失敗した実行は食い違いとして講師の確認待ちにし、CI の照合のキューに出す", async () => {
-      stubGithub(() => Response.json(runJson({ conclusion: "failure" })));
-      const row = await submit();
-      const [saved] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      expect(saved?.machineCheck?.ci).toMatchObject({
-        status: "mismatch",
-        problems: ["not-success"],
-      });
-      expect(saved?.aiReviewStatus).toBe("escalated");
-      expect((await db.select().from(taskProgress))[0]?.status).toBe("instructor-pending");
-      expect((await queue()).find((r) => r.id === row.id)?.route_reasons).toEqual(["ci-mismatch"]);
-      await expect(
-        reviewTaskSubmission(db, caller, row.id, "pass", "", "ai"),
-      ).rejects.toMatchObject({ status: 409 });
-    });
-
-    it("回数制限で照合できなければ、照合できなかったとして講師の確認待ちにする", async () => {
-      stubGithub(
-        () =>
-          new Response(JSON.stringify({ message: "API rate limit exceeded" }), {
-            status: 403,
-            headers: { "x-ratelimit-remaining": "0" },
-          }),
-      );
-      const row = await submit();
-      const [saved] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      expect(saved?.machineCheck?.ci).toMatchObject({
-        status: "unverifiable",
-        problems: ["rate-limited"],
-        run: null,
-      });
-      expect((await db.select().from(taskProgress))[0]?.status).toBe("instructor-pending");
-      expect((await queue()).find((r) => r.id === row.id)?.route_reasons).toEqual([
-        "ci-unverified",
-      ]);
-    });
-
-    it("実行の URL とコミットの申告が無い提出は GitHub に問い合わせず、機械の照合で人に回す", async () => {
-      stubGithub(() => Response.json(runJson()));
-      fixture.input.localResult.ci = undefined;
-      const row = await submit();
-      expect(fetchMock).not.toHaveBeenCalled();
-      const [saved] = await db.select().from(submissions).where(eq(submissions.id, row.id));
-      expect(saved?.machineCheck?.reasons).toContain(
-        "CI の実行の URL と手元のコミットの記録がありません",
-      );
-      expect(saved?.machineCheck?.ci).toBeUndefined();
-      expect((await queue()).find((r) => r.id === row.id)?.route_reasons).toEqual([
-        "machine-check",
-      ]);
-    });
-
-    it("形の悪い実行の URL は受け付けない (問い合わせない)", async () => {
-      stubGithub(() => Response.json(runJson()));
-      (fixture.input.localResult.ci as { runUrl: string }).runUrl =
-        "https://github.com/yamada/web-deploy/actions/runs/123456?x=@169.254.169.254";
-      expect((await post()).status).toBe(400);
-      expect(fetchMock).not.toHaveBeenCalled();
-      expect(await db.select().from(submissions)).toEqual([]);
-    });
   });
 
   describe("確認Bの定着", () => {

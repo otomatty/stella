@@ -40,7 +40,7 @@ describe("taskProblemCarryoverStatements", () => {
     const statements = taskProblemCarryoverStatements(moves, [
       first,
       { ...task("other", ["other-stage-problem"]), stageId: "devlab-ts-ch02" },
-      { ...task("without-problems", []), definition: { id: "without-problems" } },
+      task("without-problems", []),
       second,
     ]);
     expect(statements).toHaveLength(6);

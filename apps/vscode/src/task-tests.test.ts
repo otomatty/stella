@@ -115,6 +115,7 @@ function newRun() {
 
 const manifest: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "course/unit/task",
   title: "練習課題",
   kind: "basic",

@@ -10,19 +10,7 @@
   "runner": "static-preview",
   "environment": "static-web-01",
   "submit": {
-    "files": ["index.html"],
-    "explanation": false,
-    "debuggingRecord": false
-  },
-  "review": {
-    "rubric": [
-      {
-        "id": "heading",
-        "criterion": "ページの見出しが指定した内容を表している",
-        "required": true
-      }
-    ],
-    "escalateWhen": []
+    "files": ["src/page.html"]
   },
   "sources": ["SRC-mdn-html-20261005"],
   "estimatedMinutes": 30,
@@ -31,19 +19,10 @@
     "lint": false,
     "format": false
   },
-  "static": {
-    "checks": [
-      {
-        "type": "html-document",
-        "path": "index.html"
-      },
-      {
-        "type": "element-text",
-        "path": "index.html",
-        "tag": "h1",
-        "text": "はじめてのページ",
-        "match": "exact"
-      }
-    ]
-  }
+  "problems": [
+    {
+      "id": "page",
+      "title": "最初のページを作る"
+    }
+  ]
 }

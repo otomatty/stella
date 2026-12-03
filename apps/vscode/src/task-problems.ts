@@ -36,7 +36,6 @@ import {
   sha256Hex,
 } from "./runner/files.js";
 import { loadTask } from "./runner/run-task.js";
-import type { SubmissionDraft } from "./submission-form-view.js";
 import { taskBundleUrl } from "./task-bundle-url.js";
 import {
   hasDeferredDistribution,
@@ -444,23 +443,23 @@ export async function prepareProblemSubmission(
   root: string,
   problemId: string,
 ): Promise<TaskSubmissionInput> {
-  return prepareProblemInput(root, problemId, "submit", { explanation: "" });
+  return prepareProblemInput(root, problemId, "submit", "");
 }
 
 /** 相談は、確認後に書き直したファイルと、その問題の実行結果を送る。 */
 export async function prepareProblemConsultation(
   root: string,
   problemId: string,
-  notes: SubmissionDraft,
+  explanation: string,
 ): Promise<TaskSubmissionInput> {
-  return prepareProblemInput(root, problemId, "consult", notes);
+  return prepareProblemInput(root, problemId, "consult", explanation);
 }
 
 async function prepareProblemInput(
   root: string,
   problemId: string,
   mode: "submit" | "consult",
-  notes: SubmissionDraft,
+  explanation: string,
 ): Promise<TaskSubmissionInput> {
   const loaded = await loadTask(root);
   if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
@@ -559,7 +558,7 @@ async function prepareProblemInput(
     files,
     localResult: result,
     protected: protectedHashes,
-    ...notes,
+    explanation,
   };
 }
 
@@ -579,10 +578,10 @@ export async function sendProblemSubmission(
 export async function sendProblemConsultation(
   root: string,
   problemId: string,
-  notes: SubmissionDraft,
+  explanation: string,
   session?: number,
 ): Promise<{ id: string; attempt: number }> {
-  const body = await prepareProblemConsultation(root, problemId, notes);
+  const body = await prepareProblemConsultation(root, problemId, explanation);
   const response = await apiRequest<{ row: { id: string; attempt: number } }>("/api/submissions", {
     method: "POST",
     body,

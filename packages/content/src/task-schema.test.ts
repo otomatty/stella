@@ -102,16 +102,14 @@ describe("問題つきの課題の定義", () => {
     );
   });
 
-  it("review を省き、実行用の定義に problems だけを足す", () => {
+  it("problems を実行用の定義に移す", () => {
     const parsed = parseTaskDefinition(problemTask(), {});
-    expect(parsed.review).toEqual({ rubric: [], escalateWhen: [] });
+    expect(parsed).not.toHaveProperty("review");
     expect(parsed.problems).toEqual(problemTask().problems);
     const runtime = toRuntimeManifest(parsed, {});
     expect(runtime.problems).toEqual(parsed.problems);
     expect(runtime).not.toHaveProperty("review");
     const plain = parseTaskDefinition(JSON.parse(readFileSync(taskFile, "utf8")), {});
-    expect(toRuntimeManifest(plain, {})).not.toHaveProperty("problems");
-    expect(plain).not.toHaveProperty("problems");
   });
 
   it("全問の after を教材の定義に残し、配布には problemSteps だけを足す", () => {
@@ -132,56 +130,6 @@ describe("問題つきの課題の定義", () => {
     expect(() =>
       parseTaskDefinition(problemTask({ problems: [{ ...problems[0], after: null }] }), {}),
     ).toThrow("after");
-  });
-
-  it("説明欄・修正記録・必須の評価項目を、問題つきの課題には求めない", () => {
-    const submit = { files: ["src/**/*.ts"], explanation: false, debuggingRecord: false };
-    expect(
-      parseTaskDefinition(problemTask({ kind: "independent", submit }), {}).submit.explanation,
-    ).toBe(false);
-    expect(
-      parseTaskDefinition(problemTask({ kind: "debug", submit }), {}).submit.debuggingRecord,
-    ).toBe(false);
-    expect(
-      parseTaskDefinition(
-        problemTask({
-          review: { rubric: [], escalateWhen: [] },
-        }),
-        {},
-      ).review,
-    ).toEqual({ rubric: [], escalateWhen: [] });
-  });
-
-  it("問題の無い課題は review と説明欄を今までどおり求める", () => {
-    const { problems: _problems, ...without } = problemTask();
-    expect(() => parseTaskDefinition(without, {})).toThrow("review");
-    expect(() =>
-      parseTaskDefinition(
-        problemTask({
-          problems: undefined,
-          kind: "independent",
-          review: {
-            rubric: [{ id: "done", criterion: "動く", required: true }],
-            escalateWhen: [],
-          },
-        }),
-        {},
-      ),
-    ).toThrow("説明欄");
-    expect(() =>
-      parseTaskDefinition(
-        problemTask({
-          problems: [{ id: "..", title: "外" }],
-        }),
-        {},
-      ),
-    ).toThrow("id");
-    expect(() =>
-      parseTaskDefinition(
-        problemTask({ runner: "env-diagnose", problems: [{ id: "a", title: "題" }] }),
-        {},
-      ),
-    ).toThrow("vitest");
   });
 });
 
@@ -276,16 +224,12 @@ describe("問題つきの課題のファイル", () => {
     const added = manifest.tasks.find((task) => task.definition.id.endsWith("/q02-problems"));
     const plain = manifest.tasks.find((task) => task.definition.id.endsWith("/q01-first-page"));
     expect(added?.definition.problems).toHaveLength(2);
-    expect(added?.definition.review).toEqual({ rubric: [], escalateWhen: [] });
     expect(added?.bundle.manifest.problems).toHaveLength(2);
     expect(added?.lessonId).toBe("task-m0-first-page-q02-problems");
     expect(manifest.stages[0].sections?.flatMap((section) => section.lessons)).toContainEqual(
       expect.objectContaining({ id: added?.lessonId }),
     );
-    expect(plain?.bundle.contentHash).toBe(
-      "46c399c81a9a63490ae76d71ccc606d71cc8a9c704c351a3775b7ffdc7d8a74c",
-    );
-    expect(plain?.bundle.manifest).not.toHaveProperty("problems");
+    expect(plain?.bundle.manifest.problems).toEqual([{ id: "page", title: "最初のページを作る" }]);
   });
 
   function build(root: string) {
@@ -556,7 +500,6 @@ describe("問題つきの課題のファイル", () => {
       ),
     ).toEqual([]);
 
-    rmSync(join(unitDir, "tasks/q01-first-page/README.md"));
     expect(() => build(root)).toThrow(/README\.md が必要です.*q01-first-page/);
   });
 

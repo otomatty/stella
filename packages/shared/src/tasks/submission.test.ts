@@ -61,17 +61,9 @@ describe("提出の機械照合", () => {
       expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
     },
   );
-  it("Git の課題は Git と指定された static の結果を必須にする", async () => {
-    const { input, bundle } = await submissionFixture({
-      runner: "git-record",
-      git: { checks: [{ type: "learning-folder-root" }] },
-      static: { checks: [{ type: "file-absent", path: "old.txt" }] },
-    });
-    input.localResult.steps = [step("static"), step("git"), step("files")];
-    expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
+  it("Git の問題では Git の結果を必須にする", async () => {
+    const { input, bundle } = await submissionFixture({ runner: "git-record" });
     input.localResult.steps = [step("git"), step("files")];
-    expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
-    bundle.manifest.static = undefined;
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
     input.localResult.steps = [step("files")];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
@@ -80,12 +72,9 @@ describe("提出の機械照合", () => {
     const { input, bundle } = await submissionFixture({
       runner: "env-diagnose",
       submit: { files: [] },
-      protected: [],
     });
     input.files = [];
-    input.protected = [];
     input.localResult.files = [];
-    input.localResult.protected = [];
     input.localResult.steps = [step("diagnose")];
     expect((await verifyTaskSubmission(input, bundle)).check).toEqual({
       matched: true,
@@ -95,11 +84,15 @@ describe("提出の機械照合", () => {
     input.localResult.outcome = "failed";
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(false);
   });
-  it("JavaScriptを提出しない課題はlint対象なしの省略を受け入れる", async () => {
+  it("HTML だけを提出するフォルダーの問題は lint 対象なしの省略を受け入れる", async () => {
     const { input, bundle } = await submissionFixture({
       runner: "node-test",
+      problems: [{ id: "page", title: "ページを作る", folder: true }],
+      submit: { files: ["src/page/**"] },
       checks: { lint: true, format: false },
     });
+    input.files[0].path = "src/page/index.html";
+    input.localResult.files[0].path = "src/page/index.html";
     input.localResult.steps = [step("deps", "skipped"), step("lint", "skipped"), step("test")];
     expect((await verifyTaskSubmission(input, bundle)).check.matched).toBe(true);
   });
@@ -275,8 +268,6 @@ describe("CI と公開の課題の提出 (07 §5.5)", () => {
   async function ciFixture() {
     const fixture = await submissionFixture({
       runner: "ci-deploy",
-      static: undefined,
-      ci: { workflow: ".github/workflows/deploy.yml" },
     });
     fixture.input.localResult.steps = [step("test"), step("files")];
     return fixture;

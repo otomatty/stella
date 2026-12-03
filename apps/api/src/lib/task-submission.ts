@@ -1,8 +1,7 @@
-import { and, asc, desc, eq, gt, inArray, isNull, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { addStudyDays, studyDateStartMs, toStudyDate } from "@stella/shared/study/activity";
-import { forcedHumanReasons, type RouteReason } from "@stella/shared/review/ai-review";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import {
   contentHash,
@@ -13,7 +12,6 @@ import {
 } from "@stella/shared/tasks/submission";
 import type { Db } from "../db/client.js";
 import {
-  aiReviewJobs,
   aiReviewOverrides,
   aiReviews,
   lessonProgress,
@@ -28,7 +26,6 @@ import {
   submissions,
   taskProblemResults,
   taskPrivate,
-  taskPrivateVersions,
   taskProgress,
   taskRevisions,
   tasks,
@@ -36,10 +33,8 @@ import {
 import type { Env } from "../env.js";
 import { lessonCompletionTime, updatedLessonCompletedAt } from "./lesson-progress-write.js";
 import { ApiError, type Caller } from "./authz.js";
-import { checkCiRun } from "./ci-run-check.js";
 import { withResourceLock } from "./resource-lock.js";
 import { reviewNotification } from "./review-notification.js";
-import { loadCodingRuleSet } from "./coding-rule-set.js";
 import { canAccessTask } from "./task-access.js";
 import {
   assertCurrentProblemSubmission,
@@ -48,14 +43,11 @@ import {
   submitTaskProblem,
 } from "./task-problem-submission.js";
 import { loadTaskProblemHashes } from "./task-problem-hashes.js";
-import { inIds, inSubquery } from "./sql-in.js";
-
-async function sha256Hex(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+import { inIds } from "./sql-in.js";
 
 export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw: unknown) {
+  if (typeof raw === "object" && raw !== null && !("problemId" in raw))
+    throw new ApiError("課題を開き直し、問題ごとに提出または相談してください", 410);
   let input: TaskSubmissionInput;
   try {
     input = parseTaskSubmission(raw);
@@ -97,45 +89,19 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
       assertCurrentProblemSubmission(input.contentHash, task.contentHash);
     throw error;
   }
-  const definition = JSON.parse(revision.definition) as {
-    submit: { explanation: boolean; debuggingRecord: boolean };
-    skills: { assesses: string[] };
-    problems?: unknown[];
-  };
-  // 問題つきの課題の提出は、説明欄の検査より先に分ける。相談と、problems の無い課題は今の経路。
-  if (
-    input.mode === "submit" &&
-    Array.isArray(definition.problems) &&
-    definition.problems.length > 0
-  )
+  if (input.mode === "submit")
     return submitTaskProblem(db, caller, input, task, bundle, { token: env.GITHUB_API_TOKEN });
-  if (input.mode === "submit" && definition.submit.explanation && !input.explanation.trim())
-    throw new ApiError("説明を記入してください", 400);
-  if (
-    input.mode === "submit" &&
-    definition.submit.debuggingRecord &&
-    (!input.debuggingRecord || Object.values(input.debuggingRecord).some((v) => !v.trim()))
-  )
-    throw new ApiError("再現・期待と実際・原因・修正・回帰確認を記入してください", 400);
+  if (!bundle.manifest.problems.some(({ id }) => id === input.problemId))
+    throw new ApiError("相談する問題を指定してください", 400);
+  if (input.localResult.problemId !== input.problemId)
+    throw new ApiError("実行結果の問題と相談する問題が一致しません", 400);
+  const definition = readTaskDefinition(revision.definition);
   let verified: Awaited<ReturnType<typeof verifyTaskSubmission>>;
   try {
     verified = await verifyTaskSubmission(input, bundle);
   } catch (e) {
     throw new ApiError(e instanceof Error ? e.message : "提出が不正です", 400);
   }
-  // CI と公開の課題は、申告した GitHub Actions の実行を GitHub の公開 API で確かめ、結果を
-  // 機械の照合と一緒に残す (07 §5.5)。照合できない・食い違うときは人に回る (forcedHumanReasons)。
-  // 提出の時点で 1 回だけ問い合わせ、応答は 5 秒で打ち切る。GitHub が一時的に落ちていても
-  // 待ち行列でやり直さず、講師が実行と公開先のリンクを開いて確かめる (人のキューで必ず受け止める)。
-  if (
-    bundle.manifest.runner === "ci-deploy" &&
-    !bundle.manifest.problems?.length &&
-    input.localResult.ci
-  )
-    verified.check.ci = await checkCiRun(
-      { claim: input.localResult.ci, workflow: bundle.manifest.ci?.workflow },
-      { token: env.GITHUB_API_TOKEN },
-    );
   const bucket = env.SUBMISSIONS_BUCKET;
   if (!bucket) throw new ApiError("提出ファイルの保存先が未設定です", 503);
   const id = crypto.randomUUID();
@@ -160,21 +126,6 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
   let committed = false;
   try {
     const now = new Date();
-    const forced = forcedHumanReasons({
-      mode: input.mode,
-      machineCheck: verified.check,
-    });
-    const progressStatus = forced.length === 0 ? "submitted" : "instructor-pending";
-    // 非公開の素材 (解答例・観点) の版を、課題の版と同じ時点で記録する。課題の版のハッシュは
-    // 非公開の素材を含まないので、素材の内容ハッシュで別に持つ (seed と同じ式)。今の task_private が
-    // この提出の版の素材だと言えるのは、提出の版が今の版と同じときだけ。違えば記録せず、AI は
-    // 判定しない (人に回る)。
-    const privateVersion =
-      task.privateFiles !== null && task.contentHash === input.contentHash
-        ? { hash: await sha256Hex(task.privateFiles), files: task.privateFiles }
-        : null;
-    // コーディング規則の版も受け付けた時点で記録する (規則は seed で上書きされるため)。
-    const ruleSetHash = (await loadCodingRuleSet(db, task.stageSlug)).hash;
     const result = await withResourceLock(
       db,
       taskSubmissionLockId(caller.id, task.id),
@@ -190,38 +141,17 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
           localResult: input.localResult,
           testHashes: input.protected,
           explanation: input.explanation,
-          shareReflection: input.mode === "submit" && input.shareReflection === true,
-          debuggingRecord: input.debuggingRecord ?? null,
           machineCheck: verified.check,
-          taskSnapshot: { ...bundle, files: { "README.md": bundle.files["README.md"] ?? "" } },
-          assessedSkills: definition.skills.assesses,
+          taskSnapshot: { ...bundle, files: {} },
+          assessedSkills: definition.assesses,
           stageTitle: task.stageTitle,
           sectionTitle: task.sectionTitle,
           assignmentTitle: bundle.manifest.title,
           code: "",
           attempt,
           submittedAt: now,
-          aiReviewStatus: forced.length === 0 ? "queued" : "escalated",
-          taskPrivateHash: privateVersion?.hash ?? null,
-          ruleSetHash,
+          aiReviewStatus: "escalated",
         });
-        // 同じ課題を出し直したら、前の試行の AI レビューは新しい提出で置き換える (07 §6.3)。
-        // 置き換えるのは判定前の試行 (AI の確認待ちと、人に回して講師の確認を待つもの) だけで、
-        // AI か人が確定した試行は残す。講師が置き換え済みの試行を開いて確定しても、進捗は
-        // 「合格があれば合格、無ければ最新の試行」で付け直すので、新しい試行の状態は崩れない。
-        // 待ちを取り消すのも判定前の試行だけ。講師が先に確定した試行の AI は、一致率の評価のために
-        // 結果を記録するので取り消さない。
-        const earlier = db
-          .select({ id: submissions.id })
-          .from(submissions)
-          .where(
-            and(
-              eq(submissions.studentId, caller.id),
-              eq(submissions.taskId, task.id),
-              ne(submissions.id, id),
-              isNull(submissions.verdict),
-            ),
-          );
         const supersede = db
           .update(submissions)
           .set({ aiReviewStatus: "superseded" })
@@ -229,60 +159,18 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
             and(
               eq(submissions.studentId, caller.id),
               eq(submissions.taskId, task.id),
-              ne(submissions.id, id),
+              eq(submissions.submissionMode, "consult"),
+              eq(submissions.aiReviewStatus, "escalated"),
               isNull(submissions.verdict),
-              inArray(submissions.aiReviewStatus, ["queued", "escalated"]),
+              sql`json_extract(${submissions.localResult}, '$.problemId') = ${input.problemId}`,
             ),
           );
-        const cancel = db
-          .update(aiReviewJobs)
-          .set({ state: "cancelled", finishedAt: now })
-          .where(
-            and(eq(aiReviewJobs.state, "queued"), inSubquery(aiReviewJobs.submissionId, earlier)),
-          );
-        const enqueue = db.insert(aiReviewJobs).values({
-          submissionId: id,
-          nextAttemptAt: now,
-          enqueuedAt: now,
-        });
-        // 受け付けた時点の非公開の素材を版として残す (seed と同じ版なら既存の行のまま)。
-        const keepPrivate = privateVersion
-          ? [
-              db
-                .insert(taskPrivateVersions)
-                .values({
-                  taskId: task.id,
-                  privateHash: privateVersion.hash,
-                  files: privateVersion.files,
-                  createdAt: now,
-                })
-                .onConflictDoNothing(),
-            ]
-          : [];
-        const progress = db
-          .insert(taskProgress)
-          .values({
-            userId: caller.id,
-            taskId: task.id,
-            contentHash: input.contentHash,
-            status: progressStatus,
-            updatedAt: new Date(),
-          })
-          .onConflictDoUpdate({
-            target: [taskProgress.userId, taskProgress.taskId],
-            set: { contentHash: input.contentHash, status: progressStatus, updatedAt: new Date() },
-            setWhere: sql`${taskProgress.status} not in ('passed', 'ai-passed')`,
-          });
         await db.batch([
+          supersede,
           insert,
           ...files.map(({ path, objectKey, sha256, bytes }) =>
             db.insert(submissionFiles).values({ submissionId: id, path, objectKey, sha256, bytes }),
           ),
-          progress,
-          supersede,
-          cancel,
-          enqueue,
-          ...keepPrivate,
         ]);
         committed = true;
         const [row] = await db.select().from(submissions).where(eq(submissions.id, id)).limit(1);
@@ -389,68 +277,9 @@ export async function readSubmissionFiles(db: Db, env: Env, submissionId: string
   );
 }
 
-/**
- * AI のレビュー結果を、もう当てはめられない提出 (人が先に確定した・新しい提出で置き換えた・
- * 人に回す条件に当たる) に当てようとした。ロック待ちの 409 と区別するために分ける。
- */
-export class AiReviewNotApplicable extends ApiError {
-  constructor(message = "この提出は人のレビューが必要です") {
-    super(message, 409);
-    this.name = "AiReviewNotApplicable";
-  }
-}
-
-/**
- * AI が合格にしようとした提出が、当てる直前に人に回す条件に当たった。結果を捨てずに「人に回す」へ切り替えるために分ける。
- */
-export class AiReviewNeedsHuman extends ApiError {
-  constructor(readonly reasons: RouteReason[]) {
-    super("この提出は人のレビューが必要です", 409);
-    this.name = "AiReviewNeedsHuman";
-  }
-}
-
 /** 課題のロック (提出の保存・確定と共有)。確認A・Bの組のロックより先に取る。 */
 export function taskSubmissionLockId(studentId: string, taskId: string) {
   return `task-submission:${studentId}:${taskId}`;
-}
-
-/**
- * AI のレビュー結果をこの提出に当ててよいか。課題のロックの中で読んだ行で決める。
- * 人が先に確定した提出・同じ課題の新しい提出がある試行には、遅れて届いた AI の結果を当てない
- * (人の判定が勝つ)。人に回す条件に当たる提出は、AI が確定しない。
- */
-async function assertAiApplicable(
-  db: Db,
-  row: typeof submissions.$inferSelect,
-  outcome: "confirmed" | "escalated",
-) {
-  if (row.reviewedAt || row.verdict)
-    throw new AiReviewNotApplicable("この提出はすでに確定しています");
-  const allowed = outcome === "confirmed" ? ["queued"] : ["queued", "escalated"];
-  if (!row.aiReviewStatus || !allowed.includes(row.aiReviewStatus))
-    throw new AiReviewNotApplicable();
-  if (outcome === "confirmed") {
-    // 人に回す条件は、結果を当てる直前に確かめ直す。
-    // 当たれば呼び出し側が「人に回す」に切り替える (確認待ちのまま残さない)。
-    const forced = forcedHumanReasons({
-      mode: row.submissionMode,
-      machineCheck: row.machineCheck ?? null,
-    });
-    if (forced.length > 0) throw new AiReviewNeedsHuman(forced);
-  }
-  const [newer] = await db
-    .select({ id: submissions.id })
-    .from(submissions)
-    .where(
-      and(
-        eq(submissions.studentId, row.studentId ?? ""),
-        eq(submissions.taskId, row.taskId ?? ""),
-        gt(submissions.attempt, row.attempt),
-      ),
-    )
-    .limit(1);
-  if (newer) throw new AiReviewNotApplicable("同じ課題の新しい提出があります");
 }
 
 /**
@@ -471,7 +300,7 @@ export function recomputeTaskProgress(
           taskId: sql<string>`${row.taskId}`.as("task_id"),
           status: sql<
             typeof taskProgress.$inferSelect.status
-          >`case when verdict = 'pass' then case when review_source = 'ai' then 'ai-passed' else 'passed' end when verdict is not null then 'resubmit' when ai_review_status = 'queued' or (ai_review_status is null and case when json_valid(machine_check) then json_extract(machine_check, '$.matched') end = 1) then 'submitted' else 'instructor-pending' end`.as(
+          >`case when verdict = 'pass' then case when review_source = 'ai' then 'ai-passed' else 'passed' end when verdict is not null then 'resubmit' else 'instructor-pending' end`.as(
             "status",
           ),
           contentHash: sql<string>`task_content_hash`.as("content_hash"),
@@ -492,51 +321,6 @@ export function recomputeTaskProgress(
         updatedAt: now,
       },
     });
-}
-
-/**
- * AI の一次レビューが人に回すと決めた提出を「講師の確認待ち」にする。
- * 合格の確定 (`reviewTaskSubmission`) と同じ課題のロックの中で、当ててよいかを確かめてから書く。
- * 当てられないときは結果を置き換え済みとして残し、`AiReviewNotApplicable` を投げる。
- */
-export async function escalateTaskSubmission(
-  db: Db,
-  id: string,
-  aiReviewId: string,
-  waitMs = 5_000,
-) {
-  const [initial] = await db.select().from(submissions).where(eq(submissions.id, id)).limit(1);
-  if (!initial?.taskId || !initial.studentId) throw new ApiError("課題の提出が見つかりません", 404);
-  const { taskId, studentId } = initial;
-  const locked = await withResourceLock(
-    db,
-    taskSubmissionLockId(studentId, taskId),
-    async () => {
-      const [row] = await db.select().from(submissions).where(eq(submissions.id, id)).limit(1);
-      if (!row) throw new ApiError("課題の提出が見つかりません", 404);
-      const now = new Date();
-      try {
-        await assertAiApplicable(db, row, "escalated");
-      } catch (e) {
-        if (e instanceof AiReviewNotApplicable)
-          await db
-            .update(aiReviews)
-            .set({ disposition: "superseded", appliedAt: now })
-            .where(eq(aiReviews.id, aiReviewId));
-        throw e;
-      }
-      await db.batch([
-        db.update(submissions).set({ aiReviewStatus: "escalated" }).where(eq(submissions.id, id)),
-        db
-          .update(aiReviews)
-          .set({ disposition: "applied", appliedAt: now })
-          .where(eq(aiReviews.id, aiReviewId)),
-        recomputeTaskProgress(db, { studentId, taskId }, now),
-      ]);
-    },
-    { ttlMs: 120_000, waitMs },
-  );
-  if (!locked.ran) throw new ApiError("別の提出・レビューを保存中です", 409);
 }
 
 /** AI の判定案と人の判定が、合格か否かで食い違うか。 */
@@ -584,27 +368,15 @@ export function resetPassedAt(db: Db, row: { studentId: string; taskId: string }
     .where(and(eq(taskProgress.userId, row.studentId), eq(taskProgress.taskId, row.taskId)));
 }
 
-/**
- * 人と AI の一次レビューが共有する確定処理。AI は人に回す条件に当たる提出を確定せず、
- * 人が先に確定した提出・新しい提出がある試行には結果を当てない (`aiReviewId` を置き換え済みにする)。
- *
- * 人の判定では、AI の判定と比べた記録も同じ batch で残す (#34)。
- * - AI の判定と人の判定が合格か否かで食い違った = 事後確認で覆した。確認と覆した記録を足す。
- *   AI の合格を覆したらこの提出の合格・スキルの証拠・初回の合格日を取り消す。
- * - 人に回した提出の最初の判定が AI の判定案と食い違えば、覆した記録を足す。
- *
- * `requireUndecided` は「まだ誰も確定していない」ことを、`requireAiVerdict` は「指定した AI の判定のまま」
- * であることを課題のロックの中で確かめる (二重の確定・別の講師の確定との競合を 409 にする)。
- */
+/** 管理者の判定と全問の提出による確定を、同じ課題ロックで直列化する。 */
 export async function reviewTaskSubmission(
   db: Db,
   caller: Caller,
   id: string,
   verdict: "pass" | "resubmit" | "fail",
   notes: string,
-  source: "human" | "ai" | "tests" = "human",
+  source: "human" | "tests" = "human",
   options: {
-    aiReviewId?: string;
     waitMs?: number;
     requireUndecided?: boolean;
     requireAiVerdict?: "pass" | "resubmit";
@@ -718,19 +490,6 @@ export async function reviewTaskSubmission(
         }
       }
     }
-    if (source === "ai") {
-      try {
-        if (verdict === "fail") throw new AiReviewNotApplicable();
-        await assertAiApplicable(db, row, "confirmed");
-      } catch (e) {
-        if (e instanceof AiReviewNotApplicable && options.aiReviewId)
-          await db
-            .update(aiReviews)
-            .set({ disposition: "superseded", appliedAt: now })
-            .where(eq(aiReviews.id, options.aiReviewId));
-        throw e;
-      }
-    }
     if (options.requireUndecided && row.verdict !== null)
       throw new ApiError("別の管理者が先に確定しました。提出を開き直してください", 409);
     const aiVerdict =
@@ -778,13 +537,7 @@ export async function reviewTaskSubmission(
           reviewSource: source,
           reviewedAt: now,
           reviewerId: source === "human" ? caller.id : null,
-          // AI の確認待ちのまま講師が確定したら「講師が先に確定」にする (「AI が確認中」を残さない)。
-          // AI の結果は後から届いても当てず、一致率の評価のために記録だけする。
-          ...(source === "ai"
-            ? { aiReviewStatus: "confirmed" as const }
-            : row.aiReviewStatus === "queued"
-              ? { aiReviewStatus: "human" as const }
-              : {}),
+          ...(row.aiReviewStatus === "queued" ? { aiReviewStatus: "human" as const } : {}),
         })
         .where(eq(submissions.id, id)),
       db.delete(skillEvidence).where(eq(skillEvidence.submissionId, id)),
@@ -806,13 +559,6 @@ export async function reviewTaskSubmission(
         }),
       );
     }
-    if (source === "ai" && options.aiReviewId)
-      statements.push(
-        db
-          .update(aiReviews)
-          .set({ disposition: "applied", appliedAt: now })
-          .where(eq(aiReviews.id, options.aiReviewId)),
-      );
     if (overturned) {
       statements.push(
         db.insert(submissionChecks).values({
@@ -853,9 +599,6 @@ export async function reviewTaskSubmission(
       );
     // 通知は課題のロックの中で読んだ保存前の行から決め、判定と同じ batch で書く。
     const notice = reviewNotification(row, verdict);
-    if (notice && source === "ai" && verdict === "resubmit") {
-      notice.body = "書き方を直すと合格です。直すところを確認してください。";
-    }
     if (notice && overturned && revoked) {
       // 覆したときは理由を知らせる (07 §6.4 の 6)。
       const reason = notes.trim();

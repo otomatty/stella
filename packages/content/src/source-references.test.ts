@@ -223,14 +223,12 @@ describe("参照元の公開ゲートと表示", () => {
       [
         "課題の採点",
         (unit) =>
-          patch(join(unit, `${task}/task.json`), (row) => {
-            (row.static as { checks: Record<string, unknown>[] }).checks[1].text = "別の見出し";
-          }),
+          append(join(unit, `${task}/tests/page.checks.json`), "\n"),
       ],
       ["課題のテスト", (unit) => append(join(unit, `${task}/tests/README.md`), "\n確認を足す。\n")],
       [
         "解答例",
-        (unit) => append(join(unit, `${task}/private/solution/index.html`), "<!-- 別解 -->"),
+        (unit) => append(join(unit, `${task}/private/solution/src/page.html`), "<!-- 別解 -->"),
       ],
       [
         "単元名",
@@ -977,11 +975,10 @@ describe("参照元の公開ゲートと表示", () => {
     for (const markdown of [steps?.markdown, slides?.markdown, unitReferences]) {
       expect(markdown).not.toMatch(/確認日:|環境:|確認すること:|資料:|要約・概念の参照/);
     }
-    const readme = Buffer.from(publicTask.files["README.md"], "base64").toString("utf8");
-    expect(readme).toContain("確認すること: 教材独自の課題。");
-    expect(readme).toContain(
-      "教材独自の課題・概念の参照 / 資料: 更新型 / 確認日: 2026-10-05 / 環境: static-web-01@1",
-    );
+    expect(publicTask.files).not.toHaveProperty("README.md");
+    expect(publicTask.manifest.references).toEqual([
+      expect.objectContaining({ usedFor: expect.stringContaining("教材独自の課題"), environmentRef: "static-web-01@1" }),
+    ]);
   });
   it("テキストレッスンが無い単元は、最後のスライドの末尾に参照元を足す", () => {
     const { root, unit } = fixture();
@@ -1155,9 +1152,9 @@ describe("参照元の公開ゲートと表示", () => {
     const task = join(unit, "tasks/q01-first-page");
     mkdirSync(join(task, "assets"));
     writeFileSync(join(task, "assets/flow.svg"), "<svg/>");
-    append(join(task, "README.md"), "\n![保存と表示の流れ](assets/flow.svg#step)\n");
+    writeFileSync(join(task, "README.md"), "\n![保存と表示の流れ](assets/flow.svg#step)\n");
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(
-      "課題の README に教材内の画像は使えません (配布されません): tasks/q01-first-page/assets/flow.svg",
+      "問題つきの課題には README.md を置きません",
     );
   });
   it("図の出典も解説の近くに出し、帰属表示を省略しない", () => {

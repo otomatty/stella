@@ -32,6 +32,7 @@ function outcome(overrides: Partial<ProcessOutcome> = {}): ProcessOutcome {
 function task(runner: RunnerId, checks: { lint: boolean; format: boolean }): TaskManifest {
   return {
     schemaVersion: 1,
+    problems: [{ id: "main", title: "問題" }],
     id: "typescript-basics/u01/q01",
     title: "挨拶する",
     kind: "basic",

@@ -129,7 +129,7 @@ export default {
     );
     // 提出直後に処理しきれなかった AI 一次レビュー (時間切れ・やり直し・ロック待ち) を拾う。
     ctx.waitUntil(
-      runAiReviewSweep(env, getDb(env)).catch((e) => {
+      runAiReviewSweep(getDb(env)).catch((e) => {
         console.error("[cron] ai review sweep failed", e);
       }),
     );

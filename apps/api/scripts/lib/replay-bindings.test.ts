@@ -5,7 +5,6 @@ import { getDb } from "../../src/db/client.js";
 import { tenants } from "../../src/db/schema.js";
 import type { Env } from "../../src/env.js";
 import { sqliteD1 } from "../../src/testing/sqlite-d1.js";
-import { EVAL_SOURCE_SQL } from "./ai-review-eval.js";
 import {
   isReadOnlySql,
   parseR2BucketName,
@@ -18,7 +17,9 @@ import {
 describe("リプレイは D1 と R2 を読むだけ", () => {
   it("読み取りの文だけを通す", () => {
     expect(isReadOnlySql('select "id" from "submissions" where "id" = ? limit ?')).toBe(true);
-    expect(isReadOnlySql(EVAL_SOURCE_SQL)).toBe(true);
+    expect(isReadOnlySql("with latest as (select id from submissions) select id from latest")).toBe(
+      true,
+    );
     // 識別子や文字列の中の語は見ない。
     expect(isReadOnlySql(`select "updated_at", 'delete' from "replace"`)).toBe(true);
     for (const sql of [

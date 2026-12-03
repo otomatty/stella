@@ -180,41 +180,6 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("問題のない課題は今までどおり課題文を載せる", () => {
-    const root = mkdtempSync(join(tmpdir(), "manifest-plain-task-"));
-    try {
-      const stagesRoot = join(root, "stages");
-      cpSync(
-        new URL("./__fixtures__/format2-sample", import.meta.url),
-        join(stagesRoot, "dev-env-basics"),
-        {
-          recursive: true,
-        },
-      );
-      for (const name of ["skills.json", "patterns.json", "environments", "sources"])
-        cpSync(new URL(`../${name}`, import.meta.url), join(root, name), { recursive: true });
-      const fixture = buildContentManifest(stagesRoot);
-      const task = fixture.tasks.find(
-        ({ definition }) => definition.id === "dev-env-basics/m0-first-page/q01-first-page",
-      );
-      if (!task) throw new Error("課題文のある課題が見つかりません");
-      expect(task.definition.problems).toBeUndefined();
-      expect(task.lessonId).toBe("task-m0-first-page-q01-first-page");
-      const lessons = fixture.stages[0].sections?.find(({ id }) => id === task.unitId)?.lessons;
-      expect(lessons?.slice(-2).map(({ type }) => type)).toEqual(["quiz", "text"]);
-      const lesson = lessons?.find(({ id }) => id === task.lessonId);
-      expect(lesson).toMatchObject({
-        title: `${task.definition.title} 課題文`,
-        duration: "5分",
-        markdown: expect.stringContaining(
-          Buffer.from(task.bundle.files["README.md"], "base64").toString("utf8"),
-        ),
-      });
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
-
   it("最初の課題は手順のあとに問題を出し、そのあとに確認クイズを置く", () => {
     const task = tasks.find(
       ({ definition }) => definition.id === "dev-env-basics/u02-first-task/q01-first-page",

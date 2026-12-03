@@ -43,8 +43,6 @@ function seed(): TaskSeed {
       environment: "node",
       pattern: "test",
       skills: { uses: [], assesses: [] },
-      submit: { ...base.manifest.submit, explanation: false, debuggingRecord: false },
-      review: { rubric: [], escalateWhen: [] },
       sources: [],
       estimatedMinutes: 10,
     },
@@ -95,9 +93,6 @@ describe("taskCheckCacheKey", () => {
     ["submit", { submit: { files: ["src/b.ts"] } }],
     ["protected", { protected: ["tests/b.ts"] }],
     ["environment", { environment: { id: "node@1", node: { min: "22.0.0" } } }],
-    ["static", { static: { checks: [{ type: "file-exists", path: "index.html" }] } }],
-    ["git", { git: { checks: [{ type: "commit-count", min: 2 }] } }],
-    ["ci", { ci: { workflow: ".github/workflows/deploy.yml" } }],
     [
       "problems[].id",
       {

@@ -102,13 +102,13 @@ describe("課題の配布 API (実 SQLite)", () => {
   afterEach(() => database.sqlite.close());
 
   const app = () => mountTestApp(env, tasksRoute, submissionsRoute).app;
-  const bundleOf = (as = token, extension?: string) =>
+  const bundleOf = (as = token, extension: string | null = "0.19.0") =>
     request(
       app(),
       env,
       `/api/tasks/bundle?${new URLSearchParams({
         taskId: fixture.input.taskId,
-        ...(extension === undefined ? {} : { extension }),
+        ...(extension === null ? {} : { extension }),
       })}`,
       {
         token: as,
@@ -117,7 +117,7 @@ describe("課題の配布 API (実 SQLite)", () => {
   const revisionFiles = (
     contentHash = fixture.bundle.contentHash,
     as = token,
-    extension?: string,
+    extension: string | null = "0.19.0",
   ) =>
     request(
       app(),
@@ -125,11 +125,11 @@ describe("課題の配布 API (実 SQLite)", () => {
       `/api/tasks/revision-files?${new URLSearchParams({
         taskId: fixture.input.taskId,
         contentHash,
-        ...(extension === undefined ? {} : { extension }),
+        ...(extension === null ? {} : { extension }),
       })}`,
       { token: as },
     );
-  const useTypeScriptBundle = async (withProblems = false, withReadme = true) => {
+  const useTypeScriptBundle = async () => {
     const { bundle } = await submissionFixture({
       runner: "ts-test",
       submit: { files: ["src/**/*.ts"] },
@@ -142,9 +142,7 @@ describe("課題の配布 API (実 SQLite)", () => {
         "tests/**",
       ],
       checks: { lint: true, format: false },
-      ...(withProblems ? { problems: [{ id: "q01", title: "値を返す" }] } : {}),
     });
-    if (!withReadme) delete bundle.files["README.md"];
     await db
       .update(tasks)
       .set({ bundle: JSON.stringify(bundle) })
@@ -156,7 +154,7 @@ describe("課題の配布 API (実 SQLite)", () => {
     expect(response.status, await response.clone().text()).toBe(200);
     const body = await json<TaskBundleResponse>(response);
     expect(Object.keys(body.bundle.files).sort()).toEqual(
-      [".stella/task.json", "README.md", "index.html", "tests/config.json"].sort(),
+      [".stella/task.json", "src/page.html", "tests/page.checks.json"].sort(),
     );
     expect(JSON.stringify(body)).not.toContain(PRIVATE_MARKER);
     expect(JSON.stringify(body)).not.toContain(encode(PRIVATE_MARKER));
@@ -177,12 +175,12 @@ describe("課題の配布 API (実 SQLite)", () => {
       response,
     );
     expect(Object.keys(body)).toEqual(["files", "codeHashes"]);
-    expect(Object.keys(body.files).sort()).toEqual(Object.keys(fixture.bundle.files).sort());
-    const index = Uint8Array.from(atob(fixture.bundle.files["index.html"]), (ch) =>
+    expect(Object.keys(body.files).sort()).toEqual(Object.keys(legacyFiles).sort());
+    const index = Uint8Array.from(atob(fixture.bundle.files["src/page.html"]), (ch) =>
       ch.charCodeAt(0),
     );
-    expect(body.codeHashes["index.html"]).toBe(await starterCodeHash(index));
-    expect(body.codeHashes).not.toHaveProperty("tests/config.json");
+    expect(body.codeHashes["src/page.html"]).toBe(await starterCodeHash(index, "src/page.html"));
+    expect(body.codeHashes).not.toHaveProperty("tests/page.checks.json");
     expect(body.files["README.md"]).toBe(
       createHash("sha256").update("過去の課題文\n").digest("hex"),
     );
@@ -195,7 +193,7 @@ describe("課題の配布 API (実 SQLite)", () => {
   });
 
   it("ハッシュ一覧は指定された履歴に README がなければ 0.12.0 を要求する", async () => {
-    const current = await useTypeScriptBundle(true);
+    const current = await useTypeScriptBundle();
     const contentHash = "b".repeat(64);
     const { "README.md": _readme, ...files } = current.files;
     await db.insert(taskRevisions).values({
@@ -233,47 +231,26 @@ describe("課題の配布 API (実 SQLite)", () => {
     },
   );
 
-  it("ts-test の課題は版の申告がない拡張に更新を案内する", async () => {
+  it("ts-test の問題は版を申告しない拡張に更新を案内する", async () => {
     await useTypeScriptBundle();
-    const response = await bundleOf();
+    const response = await bundleOf(token, null);
     expect(response.status).toBe(426);
     const body = await json<{ error: string }>(response);
-    expect(body.error).toContain("0.6.0");
+    expect(body.error).toContain("0.12.0");
     expect(body.error).toContain("更新してください");
     expect(body.error).toContain("拡張機能ビュー");
     expect(body.error).toContain("VS Code で開く");
     expect(Object.keys(body)).toEqual(["error"]);
   });
 
-  it("問題つきの課題は 0.7.0 の拡張に 0.8.0 以上への更新を案内する", async () => {
-    await useTypeScriptBundle(true);
-    const response = await bundleOf(token, "0.7.0");
-    expect(response.status).toBe(426);
-    expect(await json<{ error: string }>(response)).toEqual({
-      error: expect.stringContaining("バージョン 0.8.0 以上に更新してください"),
-    });
-  });
-
-  it.each([false, true])(
-    "0.8.2 の拡張には ts-test の課題を配る (問題つき: %s)",
-    async (problems) => {
-      const bundle = await useTypeScriptBundle(problems);
-      const response = await bundleOf(token, "0.8.2");
-      expect(response.status, await response.clone().text()).toBe(200);
-      expect(await json<TaskBundleResponse>(response)).toEqual({ bundle });
-    },
-  );
-
-  it("版の要件がない課題は申告なしの拡張にも配る", async () => {
-    const response = await bundleOf();
-    expect(response.status, await response.clone().text()).toBe(200);
-    expect(await json<TaskBundleResponse>(response)).toEqual({
-      bundle: fixture.bundle,
-    });
+  it("problems のない定義は配布できない", async () => {
+    const { problems: _problems, ...manifest } = fixture.bundle.manifest;
+    await db.update(tasks).set({ bundle: JSON.stringify({ ...fixture.bundle, manifest }) });
+    expect((await bundleOf()).status).toBeGreaterThanOrEqual(400);
   });
 
   it("README のない問題つきの通常配布物には 0.12.0 を要求する", async () => {
-    const bundle = await useTypeScriptBundle(true, false);
+    const bundle = await useTypeScriptBundle();
     const outdated = await bundleOf(token, "0.11.2");
     expect(outdated.status).toBe(426);
     expect(await outdated.json()).toEqual({ error: expect.stringContaining("0.12.0") });

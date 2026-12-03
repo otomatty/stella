@@ -44,13 +44,12 @@ import { initGraderHost } from "./grader-host.js";
 import { registerTaskCodeLens } from "./task-code-lens.js";
 import { registerTaskCommands } from "./task-commands.js";
 import { registerTaskDiagnostics } from "./task-diagnostics.js";
-import { registerTaskReviewPanel } from "./task-review-panel.js";
 import { cancelTaskPreparations } from "./task-prepare.js";
 import { registerTaskStatus } from "./task-status.js";
 import { registerTaskTests } from "./task-tests.js";
 import { setTaskBundleExtensionVersion } from "./task-bundle-url.js";
 import { openDistributedTask, registerTaskOpening } from "./open-task.js";
-import { showSubmissionForm } from "./submission-form.js";
+import { registerSubmissionForms, showSubmissionForm } from "./submission-form.js";
 import type { SubmissionDraft } from "./submission-form-view.js";
 import {
   openLessonNode,
@@ -335,12 +334,12 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(auth.watchExternalChanges());
   const grader = initGraderHost(context.extensionUri);
   registerLearningSidebar(context, auth);
-  registerTaskCommands(context, auth);
+  registerTaskCommands(context);
+  registerSubmissionForms(context);
   registerTaskCodeLens(context);
   registerTaskDiagnostics(context);
   registerTaskTests(context);
   // 課題のレビュー結果を表示するパネル。
-  registerTaskReviewPanel(context);
   // 開いている課題の「課題を確認する」「課題文」をステータスバーとエディターの右上に出す。
   registerTaskStatus(context);
   // 学習フォルダーを開いて読み込み直したウィンドウでは、ここで控えた課題文を開く。

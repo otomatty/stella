@@ -10,6 +10,7 @@ import { bunFormatStep, oxlintStep, requiredPackages, type StepContext } from ".
 
 const legacy: TaskManifest = {
   schemaVersion: 1,
+  problems: [{ id: "main", title: "問題" }],
   id: "typescript-basics/u01/q01",
   title: "型を付ける",
   kind: "basic",

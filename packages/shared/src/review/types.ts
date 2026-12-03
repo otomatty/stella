@@ -113,7 +113,7 @@ export interface Submission {
   gradingSummary?: GradingSummary | null;
   taskId?: string;
   taskContentHash?: string;
-  taskSnapshot?: import("../tasks/catalog.js").TaskBundle;
+  taskSnapshot?: import("../tasks/catalog.js").TaskSnapshot;
   localResult?: import("../tasks/run-result.js").RunResult;
   machineCheck?: import("../tasks/submission.js").MachineCheck;
   explanation?: string;

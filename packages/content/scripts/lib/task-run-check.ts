@@ -101,14 +101,7 @@ async function runFiles(
       await writeFile(join(root, key), Buffer.from(value, "base64"));
     }
     const env = isGit ? gitCheckEnv(options.env ?? process.env) : options.env;
-    if (isGit)
-      await prepareGit(
-        learning,
-        root,
-        env as NodeJS.ProcessEnv,
-        mutant,
-        gitChecks ?? task.bundle.manifest.git?.checks ?? [],
-      );
+    if (isGit) await prepareGit(learning, root, env as NodeJS.ProcessEnv, mutant, gitChecks ?? []);
     const context = {
       manifest: task.bundle.manifest,
       ...(task.bundle.manifest.toolchain === 2 && task.bundle.manifest.checks.format
@@ -230,6 +223,7 @@ export async function solutionPasses(
   label: string,
   options: RunCheckOptions = {},
 ): Promise<void> {
+  if (task.bundle.manifest.runner === "env-diagnose") checkDiagnose(task);
   const files = withSolution(task, distributed);
   const definitions = checkDefinitions(task, files);
   if (definitions.length) {
@@ -248,20 +242,6 @@ export async function solutionPasses(
     }
     return;
   }
-  if (task.bundle.manifest.runner === "env-diagnose") {
-    checkDiagnose(task);
-    return;
-  }
-  // CI と公開の課題は受講者の GitHub Actions で動くので、手元ではワークフローのファイルが
-  // そろうことだけを確かめる (拡張の手順は実行の URL とコミットを控えるだけ。07 §5.5)。
-  if (task.bundle.manifest.runner === "ci-deploy") {
-    const workflow = task.bundle.manifest.ci?.workflow;
-    if (!workflow || !(workflow in files))
-      throw new Error(
-        `${task.definition.id}: ${label}に解答例を重ねても、ワークフロー ${workflow ?? "(指定なし)"} がありません`,
-      );
-    return;
-  }
   const result = await runFiles(task, files, options);
   if (result.outcome !== "passed")
     throw new Error(
@@ -276,7 +256,7 @@ export async function solutionPasses(
  */
 export async function mutantsFail(task: TaskSeed, options: RunCheckOptions = {}): Promise<number> {
   if (task.bundle.manifest.runner === "env-diagnose") {
-    if (!task.bundle.manifest.problems?.length) checkDiagnose(task);
+    checkDiagnose(task);
     return 0;
   }
   const mutants = Object.entries(task.mutants ?? {});

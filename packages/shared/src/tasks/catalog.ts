@@ -81,6 +81,11 @@ export interface TaskBundle {
 }
 
 /** `GET /api/tasks/bundle` の応答。 */
+/** 保存済みの課題全体の提出には problems の無い定義も残っている。 */
+export type TaskSnapshot = Omit<TaskBundle, "manifest"> & {
+  manifest: Omit<TaskManifest, "problems"> & Partial<Pick<TaskManifest, "problems">>;
+};
+
 export interface TaskBundleResponse {
   bundle: TaskBundle;
 }

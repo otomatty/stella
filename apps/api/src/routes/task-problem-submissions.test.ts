@@ -457,7 +457,7 @@ describe("問題の提出", () => {
   it("問題つきの課題は全問を提出しても振り返りを共有しない", async () => {
     for (const problemId of ["q01-add", "q02-sub"]) {
       const input = await problemInput(CURRENT, PROBLEMS, problemId);
-      input.shareReflection = true;
+      Object.assign(input, { shareReflection: true });
       input.explanation = "共有する振り返り";
       const response = await post(input);
       expect(response.status, await response.clone().text()).toBe(201);
@@ -628,10 +628,11 @@ describe("問題の提出", () => {
     status: "passed" | "ai-passed" | "resubmit",
   ) {
     const oldHash = "d".repeat(64);
+    const { problems: _problems, ...legacyManifest } = plain.bundle.manifest;
     const oldBundle = {
       ...plain.bundle,
       contentHash: oldHash,
-      manifest: { ...plain.bundle.manifest, id: TASK_ID },
+      manifest: { ...legacyManifest, id: TASK_ID },
     };
     const passedAt = new Date("2026-12-02T03:00:00Z");
     await db.batch([
@@ -749,6 +750,35 @@ describe("問題の提出", () => {
       ]);
       expect(await db.select().from(taskProblemResults)).toHaveLength(1);
       expect(await db.select().from(submissions)).toHaveLength(1);
+    },
+  );
+
+  it.each(["pass", "resubmit"] as const)(
+    "管理者が既存の課題全体の提出を %s にすると問題の一覧に反映する",
+    async (verdict) => {
+      const [legacy] = await db
+        .insert(submissions)
+        .values({
+          studentId: "learner",
+          taskId: TASK_ID,
+          taskContentHash: "d".repeat(64),
+          stageTitle: STAGE_TITLE,
+          assignmentTitle: "計算",
+          code: "",
+          aiReviewStatus: "escalated",
+        })
+        .returning({ id: submissions.id });
+      const response = await request(app(), env, `/api/submissions/${legacy.id}`, {
+        token: instructorToken,
+        method: "PATCH",
+        body: JSON.stringify({ verdict, expectUndecided: true }),
+      });
+      expect(response.status, await response.clone().text()).toBe(200);
+      expect(await (await problemResults()).json()).toMatchObject({
+        taskPassed: verdict === "pass",
+        passedProblems: verdict === "pass" ? PROBLEMS.length : 0,
+        problems: PROBLEMS.map(() => ({ source: verdict === "pass" ? "legacy-pass" : null })),
+      });
     },
   );
 
@@ -1595,9 +1625,9 @@ describe("問題の提出", () => {
       token,
     });
     expect(old.status).toBe(426);
-    expect(await old.json()).toMatchObject({ error: expect.stringContaining("0.11.0") });
+    expect(await old.json()).toMatchObject({ error: expect.stringContaining("0.12.0") });
     expect(
-      (await request(app(), env, `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.11.0`, { token }))
+      (await request(app(), env, `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.12.0`, { token }))
         .status,
     ).toBe(200);
   });
@@ -1937,57 +1967,62 @@ describe("問題の提出", () => {
     ]);
   });
 
-  it.each(["human", "ai"] as const)(
-    "問題なしのmanual合格を本人の%s合格と合格日に置き換え、育成メモに数える",
-    async (source) => {
-      vi.useFakeTimers({ toFake: ["Date"] });
-      try {
-        const importedAt = new Date("2026-11-02T03:00:00Z");
-        const solvedAt = new Date("2026-11-10T03:00:00Z");
-        vi.setSystemTime(importedAt);
-        await manual(undefined, false, plain.input.taskId);
-        const learner = {
-          id: "learner",
-          role: "student" as const,
-          name: "架空の受講者",
-          email: null,
-        };
-        expect((await collectMemoMaterial(db, learner, "2026-11-02")).passedTaskCount).toBe(0);
-        vi.setSystemTime(solvedAt);
-        const response = await post(plain.input);
-        expect(response.status).toBe(201);
-        const { row } = await json<{ row: { id: string } }>(response);
-        await reviewTaskSubmission(
-          db,
-          { id: "teacher", role: "admin", name: "架空の管理者", email: null },
-          row.id,
-          "pass",
-          "確認済み",
-          source,
-        );
-        expect(
-          (await db.select().from(taskProgress)).find((r) => r.taskId === plain.input.taskId),
-        ).toMatchObject({ status: source === "ai" ? "ai-passed" : "passed", passedAt: solvedAt });
-        expect(
-          (await db.select().from(submissions)).filter((r) => r.taskId === plain.input.taskId),
-        ).toMatchObject([{ id: row.id, reviewSource: source }]);
-        expect(
-          (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
-        ).toEqual([]);
-        expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
-        expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
-          manual_tasks: 0,
-          manual_problems: 0,
-        });
-        const view = await readManualCompletion(db, "learner", "stage");
-        expect(
-          view.units.flatMap((u) => u.tasks).find((t) => t.id === plain.input.taskId),
-        ).toMatchObject({ reviewSource: source, manualReason: null });
-      } finally {
-        vi.useRealTimers();
-      }
-    },
-  );
+  it("課題全体の既存提出を管理者が合格にすると、manual 合格と合格日を置き換える", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const importedAt = new Date("2026-11-02T03:00:00Z");
+      const solvedAt = new Date("2026-11-10T03:00:00Z");
+      vi.setSystemTime(importedAt);
+      await manual(undefined, false, plain.input.taskId);
+      const learner = {
+        id: "learner",
+        role: "student" as const,
+        name: "架空の受講者",
+        email: null,
+      };
+      expect((await collectMemoMaterial(db, learner, "2026-11-02")).passedTaskCount).toBe(0);
+      vi.setSystemTime(solvedAt);
+      const [row] = await db
+        .insert(submissions)
+        .values({
+          studentId: "learner",
+          taskId: plain.input.taskId,
+          taskContentHash: plain.bundle.contentHash,
+          stageTitle: STAGE_TITLE,
+          assignmentTitle: "ページ",
+          code: "",
+          submittedAt: solvedAt,
+        })
+        .returning({ id: submissions.id });
+      await reviewTaskSubmission(
+        db,
+        { id: "teacher", role: "admin", name: "架空の管理者", email: null },
+        row.id,
+        "pass",
+        "確認済み",
+      );
+      expect(
+        (await db.select().from(taskProgress)).find((r) => r.taskId === plain.input.taskId),
+      ).toMatchObject({ status: "passed", passedAt: solvedAt });
+      expect(
+        (await db.select().from(submissions)).filter((r) => r.taskId === plain.input.taskId),
+      ).toMatchObject([{ id: row.id, reviewSource: "human" }]);
+      expect(
+        (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
+      ).toEqual([]);
+      expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
+      expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
+        manual_tasks: 0,
+        manual_problems: 0,
+      });
+      const view = await readManualCompletion(db, "learner", "stage");
+      expect(
+        view.units.flatMap((u) => u.tasks).find((t) => t.id === plain.input.taskId),
+      ).toMatchObject({ reviewSource: "human", manualReason: null });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it.each(["human", "ai", "tests", null] as const)(
     "旧データにmanualと本人の合格(%s)が混在しても、育成メモは本人の合格を数える",
@@ -2980,11 +3015,12 @@ describe("問題の提出", () => {
       const response = await post(input);
       expect(response.status, await response.clone().text()).toBe(400);
     }
-    const missing = await problemInput(CURRENT, PROBLEMS, "q01-add");
-    delete missing.problemId;
+    const { problemId: _problemId, ...missing } = await problemInput(CURRENT, PROBLEMS, "q01-add");
     const rejected = await post(missing);
-    expect(rejected.status).toBe(400);
-    expect(await rejected.json()).toMatchObject({ error: "拡張を更新してください" });
+    expect(rejected.status).toBe(410);
+    expect(await rejected.json()).toMatchObject({
+      error: "課題を開き直し、問題ごとに提出または相談してください",
+    });
     expect(await db.select().from(taskProblemResults)).toEqual([]);
     expect(await db.select().from(submissions)).toEqual([]);
     expect(await db.select().from(taskProgress)).toEqual([]);
@@ -3302,23 +3338,18 @@ describe("問題の提出", () => {
     ).toMatchObject([{ taskId: TASK_ID, taskContentHash: CURRENT, verdict: "pass" }]);
   });
 
-  it("相談と、問題の無い課題は AI の待ち行列に積む", async () => {
+  it("相談は人に届け、課題全体の新しい提出は受け付けない", async () => {
     const consult = await problemInput(CURRENT, PROBLEMS, "q01-add");
     consult.mode = "consult";
-    delete consult.problemId;
     const consulted = await post(consult);
     expect(consulted.status, await consulted.clone().text()).toBe(201);
     expect(await consulted.json()).toHaveProperty("row");
     expect(await db.select().from(taskProblemResults)).toEqual([]);
-    expect((await db.select().from(aiReviewJobs)).length).toBe(1);
-
-    const plainResponse = await post(plain.input);
-    expect(plainResponse.status, await plainResponse.clone().text()).toBe(201);
-    expect((await db.select().from(aiReviewJobs)).length).toBe(2);
-    expect(
-      (await db.select().from(submissions)).find((row) => row.taskId === plain.input.taskId)
-        ?.aiReviewStatus,
-    ).toBe("queued");
+    expect(await db.select().from(aiReviewJobs)).toEqual([]);
+    const { problemId: _problemId, ...wholeTask } = plain.input;
+    const rejected = await post(wholeTask);
+    expect(rejected.status).toBe(410);
+    expect(await db.select().from(submissions)).toMatchObject([{ submissionMode: "consult" }]);
   });
 });
 

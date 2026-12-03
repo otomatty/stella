@@ -1647,7 +1647,7 @@ export const submissions = sqliteTable(
       safeJson<import("@stella/shared/tasks/submission").DebuggingRecord>("debugging_record"),
     supportLog: safeJson<{ kind: string; at: string; detail?: string }[]>("support_log"),
     machineCheck: safeJson<import("@stella/shared/tasks/submission").MachineCheck>("machine_check"),
-    taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskBundle>("task_snapshot"),
+    taskSnapshot: safeJson<import("@stella/shared/tasks/catalog").TaskSnapshot>("task_snapshot"),
     assessedSkills: json<string[]>("assessed_skills", []),
     reviewTaskContentHash: text("review_task_content_hash"),
     /** `tests` は問題のテストが揃った提出。AI の合格 (`ai`) とは別。 */

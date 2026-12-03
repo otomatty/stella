@@ -17,7 +17,6 @@ import {
   extensionSatisfies,
   extensionUpgradeMessage,
   requiredExtensionVersion,
-  requiredExtensionVersionForFiles,
 } from "@stella/shared/tasks/extension-compat";
 import { normalizeForHash, sha256Hex } from "@stella/shared/tasks/hash";
 import { starterCodeHash } from "@stella/shared/tasks/starter-code";
@@ -525,10 +524,7 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
       .limit(1);
     if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
     const bundle = parsePublicTaskBundle(JSON.parse(row.bundle));
-    requireTaskExtensionVersion(
-      c,
-      requiredExtensionVersion(bundle.manifest, Object.keys(bundle.files)),
-    );
+    requireTaskExtensionVersion(c, requiredExtensionVersion(bundle.manifest));
     const response: TaskBundleResponse = {
       bundle,
     };
@@ -562,7 +558,7 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
       .limit(1);
     if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
     const { manifest, files } = parsePublicTaskBundle(JSON.parse(row.bundle));
-    requireTaskExtensionVersion(c, requiredExtensionVersionForFiles(manifest, Object.keys(files)));
+    requireTaskExtensionVersion(c, requiredExtensionVersion(manifest));
     const hashes = await Promise.all(
       Object.entries(files).map(async ([rel, encoded]) => {
         const bytes = Uint8Array.from(atob(encoded), (ch) => ch.charCodeAt(0));

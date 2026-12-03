@@ -1,3 +1,4 @@
+import type { StaticCheck } from "@stella/shared/tasks/manifest";
 /**
  * runner の各手順。どの手順も、起動するコマンドと引数をここで固定する。
  * 課題の定義 (`.stella/task.json`) は runnerId と、lint・整形の有無、道具の組を選ぶ。
@@ -816,7 +817,7 @@ export const staticStep: StepDefinition = {
   id: "static",
   label: "HTML の確認",
   async run(ctx) {
-    const checks = ctx.problem ? [] : [...(ctx.manifest.static?.checks ?? [])];
+    const checks: StaticCheck[] = [];
     if (ctx.manifest.runner === "static-preview") {
       const problems = ctx.problem ? [ctx.problem] : (ctx.manifest.problems ?? []);
       for (const problem of problems) {
@@ -960,9 +961,7 @@ export const ciStep: StepDefinition = {
     );
     if (problems.length > 0) return { status: "failed", summary: problems.join("。") };
     const workflow =
-      ctx.problemChecks?.runner === "ci-deploy"
-        ? ctx.problemChecks.workflow
-        : ctx.manifest.ci?.workflow;
+      ctx.problemChecks?.runner === "ci-deploy" ? ctx.problemChecks.workflow : undefined;
     if (!workflow) {
       return { status: "error", summary: "課題の定義に、確かめるワークフローがありません" };
     }
@@ -1080,11 +1079,9 @@ export const gitRecordStep: StepDefinition = {
   label: "Git の記録の確認",
   async run(ctx) {
     const checks =
-      ctx.problemChecks?.runner === "git-record"
-        ? ctx.problemChecks.checks
-        : ctx.manifest.git?.checks;
+      ctx.problemChecks?.runner === "git-record" ? ctx.problemChecks.checks : undefined;
     if (!checks?.length)
-      return { status: "error", summary: "課題の定義に git.checks がありません" };
+      return { status: "error", summary: "問題の確認の定義に Git の確認項目がありません" };
     const git = await findExecutable("git", ctx.env, ctx.platform);
     if (!git) return { status: "error", summary: GIT_MISSING };
     const env = { ...ctx.env, GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0", LC_ALL: "C" };
