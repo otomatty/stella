@@ -8,7 +8,7 @@ sourceRefs: [SRC-claude-docs-opus-5-5-migration-20261126, SRC-claude-docs-effort
 <!-- kind: single; skills: claude-model-selection -->
 
 - A. budget_tokens の値を小さくし、エラーが消える値を探す
-- B. 予算の指定を外して effort で深さを決め、同じ評価で比べる
+- B. 予算の指定を外し、adaptive と effort で深さを決めて比べる
 - C. 400 は一時的なエラーとみなし、自動の再試行に任せる
 
 <details>

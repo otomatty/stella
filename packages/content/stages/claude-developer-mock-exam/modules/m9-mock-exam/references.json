@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-mock-exam/m9-mock-exam@6",
-  "contentHash": "1d71824cb5ecb5c945c72f3dd37ee0c7154bc023ff7aa5eabe73fbffd097402b",
+  "contentHash": "fc0c27b5c029cbee1075005d61cf5c195b1c2b1f69600736406747d821903079",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
