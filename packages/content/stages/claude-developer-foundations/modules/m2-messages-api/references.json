@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m2-messages-api@8",
-  "contentHash": "3745e19b7624492fa4cff29c21b513a77c11b1bb22fe48f08604b418d1481e62",
+  "unitId": "claude-developer-foundations/m2-messages-api@9",
+  "contentHash": "ca473b27ff06409ac34e6e5e584a7cce176f44d96186c072c4d0a35e655f1b97",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -348,6 +348,26 @@
       "reviewStatus": "draft"
     },
     {
+      "contentId": "l7-app-boundary/t4-one-conversation-per-task/slides.md",
+      "sourceRefs": ["SRC-claude-docs-messages-20261031"],
+      "usedFor": "用途ごとに履歴を保存し、選んだ会話の発言をリクエストに含める方法",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-app-boundary/t5-instructions-by-surface/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-app-system-prompts-20261126",
+        "SRC-claude-docs-messages-system-20261031",
+        "SRC-claude-code-memory-20261031"
+      ],
+      "usedFor": "claude.ai・Messages API・Claude Code の指示の出どころと、API への移植時に渡す指示",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
       "contentId": "tasks/q01-build-messages/README.md",
       "environmentRef": "node-test-02@1",
       "sourceRefs": [
@@ -412,6 +432,18 @@
         "SRC-claude-docs-handle-stream-errors-20261126"
       ],
       "usedFor": "ストリームの差分・イベントの順序・停止理由・受信途中のエラーに基づく修正課題の仕様とイベント記録",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q07-fix-mixed-conversations/README.md",
+      "environmentRef": "node-test-02@1",
+      "sourceRefs": [
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-messages-system-20261031"
+      ],
+      "usedFor": "教材独自の課題。会話ごとの履歴、user の追記、運用者の指示をリクエストに組み立てる関数の受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
