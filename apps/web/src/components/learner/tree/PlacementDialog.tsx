@@ -21,7 +21,13 @@ import {
   type PlacementQuizResult,
   submitPlacementQuiz,
 } from "@/lib/placement-api";
-import { hasAllPlacementAnswers, placementPhase, placementRetryLabel } from "@/lib/placement-view";
+import {
+  canShowPlacementPassed,
+  hasAllPlacementAnswers,
+  placementPhase,
+  placementRetryLabel,
+} from "@/lib/placement-view";
+import { getSkillMap } from "@/lib/skill-map-api";
 
 interface PlacementDialogProps {
   stageId: string;
@@ -59,7 +65,20 @@ export function PlacementDialog({ stageId, title, onClose, onStart }: PlacementD
       } catch (err) {
         if (request.signal.aborted) return;
         if (err instanceof ApiClientError && err.status === 400 && checkingCode) {
-          setUnlocked(true);
+          try {
+            const map = await getSkillMap();
+            if (request.signal.aborted) return;
+            if (canShowPlacementPassed(map.stages, stageId)) {
+              setUnlocked(true);
+            } else {
+              setError(
+                "飛び級テストを受けられなくなりました。スキルツリーを開き直して、ステージの状態を確かめてください。",
+              );
+            }
+          } catch {
+            if (request.signal.aborted) return;
+            setError("飛び級テストの状況を読み込めませんでした。");
+          }
         } else {
           setError(
             err instanceof ApiClientError && err.status === 409

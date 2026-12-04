@@ -32,3 +32,16 @@ export function hasAllPlacementAnswers(
 ): boolean {
   return questions.length > 0 && questions.every(({ id }) => Boolean(answers.get(id)?.length));
 }
+
+/**
+ * コード問題の段階で詳細の取得が 400 になったとき、合格の表示にしてよいか。
+ * 400 は解放済みのほか、割り当て解除・非公開・教材から placement が外れた場合にも返るので、
+ * スキルマップのステージの状態が locked 以外 (始められる・受講中・クリア) のときだけ true。
+ */
+export function canShowPlacementPassed(
+  stages: readonly { id: string; state: string }[],
+  stageId: string,
+): boolean {
+  const stage = stages.find(({ id }) => id === stageId);
+  return stage !== undefined && stage.state !== "locked";
+}

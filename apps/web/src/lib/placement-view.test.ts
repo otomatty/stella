@@ -1,7 +1,12 @@
 import type { LearnerQuizQuestion } from "@stella/shared/cms/types";
 import { describe, expect, it } from "vitest";
 import type { PlacementDetails } from "./placement-api";
-import { hasAllPlacementAnswers, placementPhase, placementRetryLabel } from "./placement-view";
+import {
+  canShowPlacementPassed,
+  hasAllPlacementAnswers,
+  placementPhase,
+  placementRetryLabel,
+} from "./placement-view";
 
 const question: LearnerQuizQuestion = {
   id: "q1",
@@ -70,5 +75,23 @@ describe("hasAllPlacementAnswers", () => {
       ),
     ).toBe(true);
     expect(hasAllPlacementAnswers([], new Map())).toBe(false);
+  });
+});
+
+describe("canShowPlacementPassed", () => {
+  const stages = [
+    { id: "a", state: "locked" },
+    { id: "b", state: "unlocked" },
+    { id: "c", state: "active" },
+    { id: "d", state: "cleared" },
+  ];
+  it("locked 以外の状態だけ合格の表示にしてよい", () => {
+    expect(canShowPlacementPassed(stages, "a")).toBe(false);
+    expect(canShowPlacementPassed(stages, "b")).toBe(true);
+    expect(canShowPlacementPassed(stages, "c")).toBe(true);
+    expect(canShowPlacementPassed(stages, "d")).toBe(true);
+  });
+  it("見えない (配列に無い) ステージは合格にしない", () => {
+    expect(canShowPlacementPassed(stages, "x")).toBe(false);
   });
 });
