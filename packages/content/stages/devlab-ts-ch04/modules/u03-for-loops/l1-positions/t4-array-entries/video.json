@@ -1,0 +1,424 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`for (const [position, bookTitle] of returns.entries())` で返却の順番と書名を一緒に読める。",
+    "stuck": "for-of で書名を読めても、同じ周回でその書名の添字をどう受け取るか迷う。",
+    "points": ["配列の entries が渡す組を、添字と書名の順に分けて受け取ります。"],
+    "leaveOut": ["Object.entries との比較", "疎な配列", "反復子を手で進める方法"]
+  },
+  "summary": [
+    "entries で、添字と書名を組にして受け取ります。",
+    "組の左の名前に添字、右の名前に書名が入ります。"
+  ],
+  "boards": {
+    "books": {
+      "cols": 2,
+      "nodes": [
+        {
+          "id": "slot-0",
+          "label": "先に返却",
+          "at": [1, 1],
+          "icon": "file"
+        },
+        {
+          "id": "slot-1",
+          "label": "あとで返却",
+          "at": [2, 1],
+          "icon": "file"
+        }
+      ],
+      "rows": 1
+    }
+  },
+  "scenes": [
+    {
+      "id": "books-in-return-order",
+      "role": "example",
+      "title": "返却順を書名の前に添える",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": ["const returns = [\"月\", \"森\"];"],
+      "show": [],
+      "panel": {
+        "kind": "figure",
+        "board": "books"
+      },
+      "beats": [
+        {
+          "say": "返却された本が、受付順に並んでいます。",
+          "type": [0],
+          "figure": {
+            "pulse": [],
+            "show": ["slot-0", "slot-1"],
+            "tag": {
+              "slot-0": "月",
+              "slot-1": "森"
+            }
+          }
+        },
+        {
+          "say": "先に受け付けた本の書名は、月です。",
+          "figure": {
+            "pulse": ["slot-0"]
+          }
+        },
+        {
+          "say": "表示するときは、書名の前に受付順を添えます。",
+          "figure": {
+            "pulse": ["slot-1"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-entry-pairs",
+      "role": "syntax",
+      "title": "添字と書名の組を分けて受け取る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) { console.log(index, word); } 0 I 1 love 2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        }
+      ],
+      "code": [
+        "function returnLabels(returns: readonly string[]): string {",
+        "  let labels = \"\";",
+        "  for (const [position, bookTitle] of returns.entries()) {",
+        "    const label = `${position + 1}${bookTitle}`;",
+        "    labels += position === 0 ? label : ` ${label}`;",
+        "  }",
+        "  return labels;",
+        "}"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["受け取る組"]
+      },
+      "beats": [
+        {
+          "say": "entries で、添字と書名を組にして受け取ります。",
+          "speech": "エントリーズで、添字と書名を組にして受け取ります。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "returns.entries()"
+          },
+          "term": {
+            "text": "entries",
+            "ruby": "エントリーズ",
+            "note": "添字と値を組にする"
+          }
+        },
+        {
+          "say": "最初の組には、添字 0 と書名の月が入ります。",
+          "speech": "最初の組には、添字ゼロと書名の月が入ります。",
+          "focus": [2],
+          "set": {
+            "受け取る組": "[0, \"月\"]"
+          }
+        },
+        {
+          "say": "組の左の名前に添字、右の名前に書名が入ります。",
+          "part": {
+            "line": 2,
+            "text": "[position, bookTitle]"
+          }
+        },
+        {
+          "say": "次の組は、同じ二つの名前で受け取ります。",
+          "focus": [2],
+          "set": {
+            "受け取る組": "[1, \"森\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-entry-loop-quiz",
+      "role": "quiz",
+      "title": "添字と書名を受け取る行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) { console.log(index, word); } 0 I 1 love 2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        }
+      ],
+      "code": [
+        "function returnLabels(returns: readonly string[]): string {",
+        "  let labels = \"\";",
+        "// A",
+        "  for (const [position, bookTitle] of returns.entries()) {",
+        "// B",
+        "  for (const [bookTitle, position] of returns.entries()) {",
+        "// C",
+        "  for (const [position] of returns.entries()) {",
+        "    const label = `${position + 1}${bookTitle}`;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "添字と書名をこの順で受け取る行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-entry-loop-answer",
+      "role": "answer",
+      "title": "添字と書名を受け取る行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) { console.log(index, word); } 0 I 1 love 2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const oneToFive = [1, 2, 3, 4, 5]; const [one, two, three] = oneToFive;"
+        },
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        }
+      ],
+      "code": [
+        "function returnLabels(returns: readonly string[]): string {",
+        "  let labels = \"\";",
+        "// A",
+        "  for (const [position, bookTitle] of returns.entries()) {",
+        "// B",
+        "  for (const [bookTitle, position] of returns.entries()) {",
+        "// C",
+        "  for (const [position] of returns.entries()) {",
+        "    const label = `${position + 1}${bookTitle}`;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、左の名前に添字が入ります。",
+          "speech": "エーは、左の名前に添字が入ります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、書名と添字の名前が逆です。",
+          "speech": "ビーは、書名と添字の名前が逆です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、添字だけを受け取ります。",
+          "speech": "シーは、添字だけを受け取ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-return-labels",
+      "role": "apply",
+      "title": "受付順を書名に添える",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function returnLabels(returns: readonly string[]): string {",
+        "  let labels = \"\";",
+        "  for (const [position, bookTitle] of returns.entries()) {",
+        "    const label = `${position + 1}${bookTitle}`;",
+        "    labels += position === 0 ? label : ` ${label}`;",
+        "  }",
+        "  return labels;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["position", "bookTitle", "label", "labels"]
+      },
+      "beats": [
+        {
+          "say": "最初の組では、添字が 0 です。",
+          "speech": "最初の組では、添字がゼロです。",
+          "focus": [2],
+          "set": {
+            "position": "0",
+            "bookTitle": "\"月\"",
+            "labels": "\"\""
+          }
+        },
+        {
+          "say": "添字に 1 を足すと、表示用の受付順になります。",
+          "speech": "添字に一を足すと、表示用の受付順になります。",
+          "part": {
+            "line": 3,
+            "text": "position + 1"
+          },
+          "set": {
+            "label": "\"1月\""
+          }
+        },
+        {
+          "say": "最初の案内は、そのまま文字列に足します。",
+          "part": {
+            "line": 4,
+            "text": "? label"
+          },
+          "set": {
+            "labels": "\"1月\""
+          }
+        },
+        {
+          "say": "次の組の書名は、森です。",
+          "focus": [2],
+          "set": {
+            "position": "1",
+            "bookTitle": "\"森\""
+          }
+        },
+        {
+          "say": "この本の受付順は 2 です。",
+          "speech": "この本の受付順は二です。",
+          "focus": [3],
+          "set": {
+            "label": "\"2森\""
+          }
+        },
+        {
+          "say": "二冊目からは、案内の前に空白を入れます。",
+          "part": {
+            "line": 4,
+            "text": "` ${label}`"
+          },
+          "set": {
+            "labels": "\"1月 2森\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-labels-result",
+      "role": "apply",
+      "title": "書名と受付順を表示する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) { console.log(index, word); } 0 I 1 love 2 TypeScript"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function returnLabels(returns: readonly string[]): string {",
+        "  let labels = \"\";",
+        "  for (const [position, bookTitle] of returns.entries()) {",
+        "    const label = `${position + 1}${bookTitle}`;",
+        "    labels += position === 0 ? label : ` ${label}`;",
+        "  }",
+        "  return labels;",
+        "}",
+        "const returns = [\"月\", \"森\"];",
+        "console.log(returnLabels(returns)); // => \"1月 2森\""
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "returnLabels(returns)",
+            "result": "\"1月 2森\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "返却された本の配列を渡します。",
+          "focus": [8]
+        },
+        {
+          "say": "受付順と書名を並べた一行が返ります。",
+          "type": [9],
+          "focus": [6, 9],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2d41fd0af1390dcb8d3c80850e504d3ef045b8a25ba87a5f30cf24163b3aea34"
+  }
+}

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-push, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-push, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-mdn-js-string-charat-20261130, SRC-mdn-js-logical-and-20261119]
 id: 3-1-5
 title: 文字列から当てはまる位置を集める
 takeaway: "棚番号を添字で読み、半角数字が見つかった位置だけを配列へ追加します。"

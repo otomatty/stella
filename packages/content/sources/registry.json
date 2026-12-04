@@ -8182,6 +8182,40 @@
       }
     },
     {
+      "id": "SRC-mdn-js-for-20261204",
+      "title": "for",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for",
+      "section": "Syntax / Using for",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-length-20261204",
+      "title": "Array: length",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
+      "section": "Array: length",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
       "title": "サバイバルTypeScript: 配列要素へのアクセス",
       "publisher": "YYTypeScript",

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-array-entries-20261204]
+sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-array-entries-20261204, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-comparison-20261119, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-return-20261119]
 id: 3-1-4
 title: 配列から位置と値を一緒に受け取る
 takeaway: "返却順と書名を一緒に使うときは、配列の entries() を for-of で読みます。"

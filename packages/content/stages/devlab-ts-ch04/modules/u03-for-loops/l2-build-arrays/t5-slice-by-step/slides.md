@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-array-slice-20261203, SRC-mdn-js-array-push, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-array-slice-20261203, SRC-mdn-js-array-push, SRC-typescriptbook-statements-exception, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-return-20261119, SRC-mdn-js-for-20261204]
 id: 3-2-5
 title: 次の開始位置まで切り出す
 takeaway: "予約一覧をページに分けるには、次の開始位置を slice の終端に指定します。"

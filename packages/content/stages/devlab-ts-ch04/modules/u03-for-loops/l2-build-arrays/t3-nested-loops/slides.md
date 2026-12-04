@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-array-push, SRC-mdn-js-return-20261119]
 id: 3-2-3
 title: 外側の要素ごとに中を走査する
 takeaway: "部屋を一つ選ぶたびに、その部屋の棚を内側のループで一つずつ一覧へ足します。"

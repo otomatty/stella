@@ -1,0 +1,492 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚番号の文字列を添字で読み、数字の位置だけを新しい配列に集められる。",
+    "stuck": "数字を見つけても、その数字を配列に入れるのか、読んだ添字を入れるのかで迷う。",
+    "points": ["文字で条件を確かめ、半角数字ならその文字の添字を配列に足します。"],
+    "leaveOut": ["半角の棚番号以外の文字", "for-of との反復単位の比較"]
+  },
+  "summary": [
+    "文字で数字かを確かめ、添字を配列に足します。",
+    "すべての位置を集めてから、配列を返します。"
+  ],
+  "boards": {
+    "characters": {
+      "cols": 4,
+      "nodes": [
+        {
+          "id": "slot-0",
+          "label": "添字 0",
+          "at": [1, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-1",
+          "label": "添字 1",
+          "at": [2, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-2",
+          "label": "添字 2",
+          "at": [3, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-3",
+          "label": "添字 3",
+          "at": [4, 1],
+          "icon": "result"
+        }
+      ],
+      "rows": 1
+    }
+  },
+  "scenes": [
+    {
+      "id": "mixed-shelf-code",
+      "role": "example",
+      "title": "英字と数字が混ざる棚番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "TypeScriptのstring型の型注釈はstringを用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-charat-20261130",
+          "quote": "文字列の中の文字は、左から右に向けてインデックス付けされています。最初の文字の添字は 0 であり、最後の文字の添字は str という名前の文字列であれば str.length - 1 です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strings are compared based on standard lexicographical ordering, using Unicode values."
+        }
+      ],
+      "code": ["const code: string = \"B7D4\";"],
+      "show": [],
+      "panel": {
+        "kind": "figure",
+        "board": "characters"
+      },
+      "beats": [
+        {
+          "say": "棚番号には、英字と数字が混ざっています。",
+          "type": [0],
+          "figure": {
+            "pulse": [],
+            "show": ["slot-0", "slot-1", "slot-2", "slot-3"],
+            "tag": {
+              "slot-0": "B",
+              "slot-1": "7",
+              "slot-2": "D",
+              "slot-3": "4"
+            }
+          }
+        },
+        {
+          "say": "数字は、7 と 4 です。",
+          "speech": "数字は、七と四です。",
+          "figure": {
+            "pulse": ["slot-1", "slot-3"]
+          }
+        },
+        {
+          "say": "知りたいのは、数字が書かれた位置です。",
+          "focus": [0],
+          "figure": {
+            "pulse": [],
+            "mark": [
+              {
+                "on": "slot-1",
+                "kind": "question"
+              },
+              {
+                "on": "slot-3",
+                "kind": "question"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-code-position",
+      "role": "explain",
+      "title": "棚番号を添字で読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-charat-20261130",
+          "quote": "charAt() は index が範囲外であったときに空文字列を返しますが、ブラケット記法は undefined を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        }
+      ],
+      "code": [
+        "function digitSlots(code: string): number[] {",
+        "  const slots: number[] = [];",
+        "  for (let i = 0; i < code.length; i++) {",
+        "    const char = code[i];",
+        "    if (char !== undefined && char >= \"0\" && char <= \"9\") {",
+        "      slots.push(i);",
+        "    }",
+        "  }",
+        "  return slots;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "添字は 0 から一つずつ進めます。",
+          "speech": "添字はゼロから一つずつ進めます。",
+          "focus": [2]
+        },
+        {
+          "say": "いまの添字を使って棚番号の文字を読みます。",
+          "focus": [3]
+        },
+        {
+          "say": "文字が取れたときだけ、数字の条件を確かめます。",
+          "part": {
+            "line": 4,
+            "text": "char !== undefined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-character-save-index",
+      "role": "syntax",
+      "title": "数字を見つけた添字を足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function digitSlots(code: string): number[] {",
+        "  const slots: number[] = [];",
+        "  for (let i = 0; i < code.length; i++) {",
+        "    const char = code[i];",
+        "    if (char !== undefined && char >= \"0\" && char <= \"9\") {",
+        "      slots.push(i);",
+        "    }",
+        "  }",
+        "  return slots;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "数字の条件には、半角の 0 以上が必要です。",
+          "speech": "数字の条件には、半角のゼロ以上が必要です。",
+          "part": {
+            "line": 4,
+            "text": "char >= \"0\"",
+            "note": "下の境目"
+          },
+          "set": {
+            "i": "1",
+            "char": "\"7\""
+          }
+        },
+        {
+          "say": "もう一方の条件は、半角の 9 以下です。",
+          "speech": "もう一方の条件は、半角の九以下です。",
+          "part": {
+            "line": 4,
+            "text": "char <= \"9\"",
+            "note": "上の境目"
+          }
+        },
+        {
+          "say": "文字で数字かを確かめ、添字を配列に足します。",
+          "focus": [5]
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["i", "char"]
+      }
+    },
+    {
+      "id": "choose-digit-slot-quiz",
+      "role": "quiz",
+      "title": "配列に足す数字の位置",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function digitSlots(code: string): number[] {",
+        "  const slots: number[] = [];",
+        "  for (let i = 0; i < code.length; i++) {",
+        "    const char = code[i];",
+        "    if (char !== undefined && char >= \"0\" && char <= \"9\") {",
+        "// A",
+        "      slots.push(i + 1);",
+        "// B",
+        "      slots.push(i);",
+        "// C",
+        "      slots.push(i - 1);",
+        "    }"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "数字を見つけた添字を足す行はどれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-digit-slot-answer",
+      "role": "answer",
+      "title": "配列に足す数字の位置の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function digitSlots(code: string): number[] {",
+        "  const slots: number[] = [];",
+        "  for (let i = 0; i < code.length; i++) {",
+        "    const char = code[i];",
+        "    if (char !== undefined && char >= \"0\" && char <= \"9\") {",
+        "// A",
+        "      slots.push(i + 1);",
+        "// B",
+        "      slots.push(i);",
+        "// C",
+        "      slots.push(i - 1);",
+        "    }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、見つけた文字の次の添字を足します。",
+          "speech": "エーは、見つけた文字の次の添字を足します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、いま見ている文字の添字を足します。",
+          "speech": "ビーは、いま見ている文字の添字を足します。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、見つけた文字の一つ前の添字を足します。",
+          "speech": "シーは、見つけた文字の一つ前の添字を足します。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collect-digit-slots",
+      "role": "apply",
+      "title": "条件を満たした添字だけを集める",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strings are compared based on standard lexicographical ordering, using Unicode values."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Thus, when used with Boolean values, && returns true if both operands are true; otherwise, returns false."
+        }
+      ],
+      "code": [
+        "function digitSlots(code: string): number[] {",
+        "  const slots: number[] = [];",
+        "  for (let i = 0; i < code.length; i++) {",
+        "    const char = code[i];",
+        "    if (char !== undefined && char >= \"0\" && char <= \"9\") {",
+        "      slots.push(i);",
+        "    }",
+        "  }",
+        "  return slots;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["i", "char", "slots"]
+      },
+      "beats": [
+        {
+          "say": "位置を集める配列は、空から始めます。",
+          "focus": [1],
+          "set": {
+            "slots": "[]"
+          }
+        },
+        {
+          "say": "最初の B は、数字の条件から外れます。",
+          "speech": "最初のビーは、数字の条件から外れます。",
+          "focus": [4],
+          "set": {
+            "i": "0",
+            "char": "\"B\""
+          }
+        },
+        {
+          "say": "添字 1 で数字の 7 を見つけます。",
+          "speech": "添字一で数字の七を見つけます。",
+          "focus": [3],
+          "set": {
+            "i": "1",
+            "char": "\"7\""
+          }
+        },
+        {
+          "say": "数字を見つけた添字 1 を配列に足します。",
+          "speech": "数字を見つけた添字一を配列に足します。",
+          "focus": [5],
+          "set": {
+            "slots": "[1]"
+          }
+        },
+        {
+          "say": "次の英字も飛ばし、最後の文字まで進みます。",
+          "focus": [3],
+          "set": {
+            "i": "3",
+            "char": "\"4\""
+          }
+        },
+        {
+          "say": "数字の 4 も、半角数字の条件に当てはまります。",
+          "speech": "数字の四も、半角数字の条件に当てはまります。",
+          "focus": [4]
+        },
+        {
+          "say": "見つけた添字 3 も配列に足します。",
+          "speech": "見つけた添字三も配列に足します。",
+          "focus": [5],
+          "set": {
+            "slots": "[1, 3]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "digit-slots-result",
+      "role": "apply",
+      "title": "二つの数字の位置を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function digitSlots(code: string): number[] {",
+        "  const slots: number[] = [];",
+        "  for (let i = 0; i < code.length; i++) {",
+        "    const char = code[i];",
+        "    if (char !== undefined && char >= \"0\" && char <= \"9\") {",
+        "      slots.push(i);",
+        "    }",
+        "  }",
+        "  return slots;",
+        "}",
+        "console.log(digitSlots(\"B7D4\")); // => [1, 3]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "digitSlots(\"B7D4\")",
+            "result": "[1, 3]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "すべての位置を集めてから、配列を返します。",
+          "focus": [8]
+        },
+        {
+          "say": "棚番号の数字の位置は、添字 1 と 3 です。",
+          "speech": "棚番号の数字の位置は、添字一と三です。",
+          "type": [10],
+          "focus": [10],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "51f6f8854a064b6ad1aa7f5fb15e8a2d9c2711bd1113c4955c44a746dbf42f78"
+  }
+}

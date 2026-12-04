@@ -1,0 +1,498 @@
+{
+  "schema": 2,
+  "summary": ["二つの配列を同じ添字で読みます。", "短い方の長さに達したら、ループを終えます。"],
+  "brief": {
+    "goal": "棚札と点検記録の配列を短い方の長さまで走査し、同じ位置の情報を組にできる。",
+    "stuck": "棚札だけを基準に続けると、点検記録がまだ無い位置も読んでしまう。",
+    "points": ["同じ添字で二つの配列を読み、両方の値が取れる位置だけで組を作ります。"],
+    "leaveOut": ["長さが違う配列の埋め合わせ", "配列の穴を作る方法"]
+  },
+  "boards": {
+    "shelf-positions": {
+      "cols": 2,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "tag-zero",
+          "label": "tags[0]",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "mark-zero",
+          "label": "marks[0]",
+          "icon": "write",
+          "at": [2, 1]
+        },
+        {
+          "id": "tag-one",
+          "label": "tags[1]",
+          "icon": "file",
+          "at": [1, 2]
+        },
+        {
+          "id": "mark-one",
+          "label": "marks[1]",
+          "icon": "write",
+          "at": [2, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "missing-inspection",
+      "kind": "code",
+      "role": "example",
+      "title": "棚札と点検記録の同じ位置",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列では、存在しないインデックス番号でもアクセスできます。その場合でも、JavaScriptではエラーになりません。得られる値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are of the same type but not equal, or are of different type."
+        }
+      ],
+      "code": [
+        "const tags = [\"H\", \"J\", \"K\"];",
+        "const marks = [\"○\"];",
+        "console.log(tags[0], marks[0]);",
+        "console.log(tags[1], marks[1]);"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "figure",
+        "board": "shelf-positions"
+      },
+      "reset": true,
+      "beats": [
+        {
+          "say": "点検する棚は、H、J、K の順です。",
+          "speech": "点検する棚は、エイチ、ジェイ、ケイの順です。",
+          "type": [0],
+          "focus": [0]
+        },
+        {
+          "say": "点検記録には、最初の棚の丸だけが入っています。",
+          "type": [1],
+          "focus": [1]
+        },
+        {
+          "say": "位置0では、棚札と点検記録がそろいます。",
+          "speech": "位置ゼロでは、棚札と点検記録がそろいます。",
+          "type": [2],
+          "focus": [2],
+          "figure": {
+            "show": ["tag-zero", "mark-zero"],
+            "pulse": ["tag-zero", "mark-zero"],
+            "tag": {
+              "tag-zero": "\"H\"",
+              "mark-zero": "\"○\""
+            }
+          }
+        },
+        {
+          "say": "位置1にも、棚札 J はあります。",
+          "speech": "位置一にも、棚札ジェイはあります。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "tags[1]"
+          },
+          "figure": {
+            "show": ["tag-one"],
+            "pulse": ["tag-one"],
+            "tag": {
+              "tag-one": "\"J\""
+            }
+          }
+        },
+        {
+          "say": "同じ位置の点検記録は undefined です。",
+          "speech": "同じ位置の点検記録はアンディファインドです。",
+          "part": {
+            "line": 3,
+            "text": "marks[1]"
+          },
+          "figure": {
+            "show": ["mark-one"],
+            "pulse": ["mark-one"],
+            "mark": [
+              {
+                "on": "mark-one",
+                "kind": "cross"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-both-ranges",
+      "kind": "code",
+      "role": "syntax",
+      "title": "同じ添字を両方の範囲に限る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "The following for statement starts by declaring the variable i and initializing it to 0. It checks that i is less than nine, performs the two succeeding statements, and increments i by 1 after each pass through the loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        }
+      ],
+      "code": [
+        "function tagRows(tags: readonly string[], marks: readonly string[]): string[] {",
+        "  const pairs: string[] = [];",
+        "  for (let i = 0; i < tags.length && i < marks.length; i++) {",
+        "    const tag = tags[i];",
+        "    const mark = marks[i];",
+        "    if (tag !== undefined && mark !== undefined) {",
+        "      pairs.push(`${tag}${mark}`);",
+        "    }",
+        "  }",
+        "  return pairs;",
+        "}",
+        "const tags = [\"H\", \"J\", \"K\"];",
+        "const marks = [\"○\"];",
+        "console.log(tagRows(tags, marks));"
+      ],
+      "show": [0, 3, 4, 8, 10, 11, 12],
+      "panel": {
+        "kind": "values",
+        "items": ["i"]
+      },
+      "beats": [
+        {
+          "say": "二つの配列を同じ添字で読みます。",
+          "focus": [3, 4]
+        },
+        {
+          "say": "同じ添字 i を0から始めます。",
+          "speech": "同じ添字アイをゼロから始めます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "let i = 0"
+          },
+          "set": {
+            "i": "0"
+          }
+        },
+        {
+          "say": "左で、棚札の範囲に入るかを調べます。",
+          "part": {
+            "line": 2,
+            "text": "i < tags.length"
+          }
+        },
+        {
+          "say": "右で、点検記録の範囲に入るかを調べます。",
+          "part": {
+            "line": 2,
+            "text": "i < marks.length"
+          }
+        },
+        {
+          "say": "両方の比較が成り立つ間だけ、読み取ります。",
+          "part": {
+            "line": 2,
+            "text": "&&"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-pair-range-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "添字の範囲",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) {\n  console.log(i, arr[i]);\n  // 0 a\n  // 1 b\n  // 2 c の順で出力される\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function tagRows(tags: readonly string[], marks: readonly string[]): string[] {",
+        "  const pairs: string[] = [];",
+        "  // A",
+        "  for (let i = 0; i < tags.length && i < marks.length; i++) {",
+        "  // B",
+        "  for (let i = 0; i < tags.length || i < marks.length; i++) {",
+        "  // C",
+        "  for (let i = 0; i + 1 < tags.length && i + 1 < marks.length; i++) {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "両方に要素のある位置だけを読む行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-pair-range-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "添字の範囲の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) {\n  console.log(i, arr[i]);\n  // 0 a\n  // 1 b\n  // 2 c の順で出力される\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function tagRows(tags: readonly string[], marks: readonly string[]): string[] {",
+        "  const pairs: string[] = [];",
+        "  // A",
+        "  for (let i = 0; i < tags.length && i < marks.length; i++) {",
+        "  // B",
+        "  for (let i = 0; i < tags.length || i < marks.length; i++) {",
+        "  // C",
+        "  for (let i = 0; i + 1 < tags.length && i + 1 < marks.length; i++) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、短い方の点検記録が終わると止まります。",
+          "speech": "エーは、短い方の点検記録が終わると止まります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、点検記録が無い位置1も読みます。",
+          "speech": "ビーは、点検記録が無い位置一も読みます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、位置0でも右の比較が成り立ちません。",
+          "speech": "シーは、位置ゼロでも右の比較が成り立ちません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-first-pair",
+      "kind": "code",
+      "role": "apply",
+      "title": "最初の位置から一組作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "これを有効にすると、たとえば、string[]配列から要素アクセスで得た値の型は、string型もしくはundefined型を意味するstring | undefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "function tagRows(tags: readonly string[], marks: readonly string[]): string[] {",
+        "  const pairs: string[] = [];",
+        "  for (let i = 0; i < tags.length && i < marks.length; i++) {",
+        "    const tag = tags[i];",
+        "    const mark = marks[i];",
+        "    if (tag !== undefined && mark !== undefined) {",
+        "      pairs.push(`${tag}${mark}`);",
+        "    }",
+        "  }",
+        "  return pairs;",
+        "}",
+        "const tags = [\"H\", \"J\", \"K\"];",
+        "const marks = [\"○\"];",
+        "console.log(tagRows(tags, marks));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "panel": {
+        "kind": "values",
+        "items": ["i", "tag", "mark", "pairs"]
+      },
+      "beats": [
+        {
+          "say": "最初は、組を入れる配列が空です。",
+          "focus": [1],
+          "set": {
+            "i": "0",
+            "pairs": "[]"
+          }
+        },
+        {
+          "say": "位置0では、棚札 H と点検記録の丸を読みます。",
+          "speech": "位置ゼロでは、棚札エイチと点検記録の丸を読みます。",
+          "focus": [3, 4],
+          "set": {
+            "tag": "\"H\"",
+            "mark": "\"○\""
+          }
+        },
+        {
+          "say": "この型検査では、添字で読んだ値の型に undefined も残ります。",
+          "speech": "この型検査では、添字で読んだ値の型にアンディファインドも残ります。",
+          "focus": [3, 4],
+          "part": {
+            "line": 3,
+            "text": "tags[i]"
+          }
+        },
+        {
+          "say": "読み取った値がそれぞれ undefined でないか確かめます。",
+          "speech": "読み取った値がそれぞれアンディファインドでないか確かめます。",
+          "part": {
+            "line": 5,
+            "text": "tag !== undefined && mark !== undefined"
+          }
+        },
+        {
+          "say": "二つの値を順につないで、組を末尾に追加します。",
+          "focus": [6],
+          "set": {
+            "pairs": "[\"H○\"]"
+          }
+        },
+        {
+          "say": "組を一つ作ったあと、i を1に進めます。",
+          "speech": "組を一つ作ったあと、アイを一に進めます。",
+          "part": {
+            "line": 2,
+            "text": "i++"
+          },
+          "set": {
+            "i": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "点検記録が終わった位置で止まる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function tagRows(tags: readonly string[], marks: readonly string[]): string[] {",
+        "  const pairs: string[] = [];",
+        "  for (let i = 0; i < tags.length && i < marks.length; i++) {",
+        "    const tag = tags[i];",
+        "    const mark = marks[i];",
+        "    if (tag !== undefined && mark !== undefined) {",
+        "      pairs.push(`${tag}${mark}`);",
+        "    }",
+        "  }",
+        "  return pairs;",
+        "}",
+        "const tags = [\"H\", \"J\", \"K\"];",
+        "const marks = [\"○\"];",
+        "console.log(tagRows(tags, marks));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "tagRows(tags, marks)",
+            "result": "[\"H○\"]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "位置1は、もう点検記録の範囲に入りません。",
+          "speech": "位置一は、もう点検記録の範囲に入りません。",
+          "part": {
+            "line": 2,
+            "text": "i < marks.length"
+          }
+        },
+        {
+          "say": "短い方の長さに達したら、ループを終えます。",
+          "focus": [8]
+        },
+        {
+          "say": "結果には、棚札 H と丸をつないだ一組が残ります。",
+          "speech": "結果には、棚札エイチと丸をつないだ一組が残ります。",
+          "type": [13],
+          "focus": [9, 13],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ac2c76a954f96e5eb86807f6dda979fa46987fd5cf208b7b12adc20a48b771d6"
+  }
+}

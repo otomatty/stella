@@ -1,0 +1,486 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚を前から走査し、空きが最も少ない棚が見つかるたびに位置を記録できる。",
+    "stuck": "一番少ない空きの数は覚えても、その棚の添字を返すには何を残すか迷う。",
+    "points": ["空きが少ない棚を見つけたら、空きの数と棚の添字を一緒に記録します。"],
+    "leaveOut": ["空の配列の扱い", "配列の並べ替え"]
+  },
+  "summary": [
+    "空きの数と棚の添字を別々に記録します。",
+    "同じ空きの数なら、先に見つけた添字が残ります。"
+  ],
+  "boards": {
+    "shelves": {
+      "cols": 4,
+      "nodes": [
+        {
+          "id": "slot-0",
+          "label": "添字 0",
+          "at": [1, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-1",
+          "label": "添字 1",
+          "at": [2, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-2",
+          "label": "添字 2",
+          "at": [3, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-3",
+          "label": "添字 3",
+          "at": [4, 1],
+          "icon": "result"
+        }
+      ],
+      "rows": 1
+    }
+  },
+  "scenes": [
+    {
+      "id": "shelf-record",
+      "role": "example",
+      "title": "空きが最も少ない棚を探す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        }
+      ],
+      "code": ["const shelves = [6, 2, 2, 4];"],
+      "show": [],
+      "panel": {
+        "kind": "figure",
+        "board": "shelves"
+      },
+      "beats": [
+        {
+          "say": "棚ごとの空きの数が、配列に並んでいます。",
+          "type": [0],
+          "figure": {
+            "pulse": [],
+            "show": ["slot-0", "slot-1", "slot-2", "slot-3"],
+            "tag": {
+              "slot-0": "6",
+              "slot-1": "2",
+              "slot-2": "2",
+              "slot-3": "4"
+            }
+          }
+        },
+        {
+          "say": "空きが 2 の棚は二つあります。",
+          "speech": "空きが二の棚は二つあります。",
+          "figure": {
+            "pulse": ["slot-1", "slot-2"]
+          }
+        },
+        {
+          "say": "先に見つかる棚の添字はどれでしょうか。",
+          "focus": [0],
+          "figure": {
+            "pulse": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-shelf-space",
+      "role": "explain",
+      "title": "棚の空きの数を読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にする"
+        }
+      ],
+      "code": [
+        "function fullestShelf(shelves: readonly number[]): number {",
+        "  let bestIndex = -1;",
+        "  let fewest: number | undefined;",
+        "  for (let i = 0; i < shelves.length; i++) {",
+        "    const spaces = shelves[i];",
+        "    if (spaces !== undefined && (fewest === undefined || spaces < fewest)) {",
+        "      fewest = spaces;",
+        "      bestIndex = i; // 棚の添字を記録する",
+        "    }",
+        "  }",
+        "  return bestIndex;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "棚の配列を、添字 0 から順に読みます。",
+          "speech": "棚の配列を、添字ゼロから順に読みます。",
+          "focus": [3]
+        },
+        {
+          "say": "添字の位置から、棚の空きの数を読みます。",
+          "focus": [4]
+        },
+        {
+          "say": "空きの数が取れたかを先に確かめます。",
+          "part": {
+            "line": 5,
+            "text": "spaces !== undefined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-count-and-index",
+      "role": "syntax",
+      "title": "空きの数と添字を分けて記録する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<) Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function fullestShelf(shelves: readonly number[]): number {",
+        "  let bestIndex = -1;",
+        "  let fewest: number | undefined;",
+        "  for (let i = 0; i < shelves.length; i++) {",
+        "    const spaces = shelves[i];",
+        "    if (spaces !== undefined && (fewest === undefined || spaces < fewest)) {",
+        "      fewest = spaces;",
+        "      bestIndex = i; // 棚の添字を記録する",
+        "    }",
+        "  }",
+        "  return bestIndex;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "比較する空きの数は fewest に残します。",
+          "speech": "比較する空きの数はフューエストに残します。",
+          "focus": [2],
+          "set": {
+            "fewest": "undefined",
+            "bestIndex": "-1"
+          }
+        },
+        {
+          "say": "最初の空きの数か、前より少ない数なら記録します。",
+          "part": {
+            "line": 5,
+            "text": "fewest === undefined || spaces < fewest"
+          }
+        },
+        {
+          "say": "空きの数と棚の添字を別々に記録します。",
+          "focus": [6, 7]
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["fewest", "bestIndex"]
+      }
+    },
+    {
+      "id": "choose-saved-index-quiz",
+      "role": "quiz",
+      "title": "更新する棚の添字",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function fullestShelf(shelves: readonly number[]): number {",
+        "  for (let i = 0; i < shelves.length; i++) {",
+        "    const spaces = shelves[i];",
+        "    if (spaces !== undefined && (fewest === undefined || spaces < fewest)) {",
+        "      fewest = spaces;",
+        "// A",
+        "      bestIndex = i;",
+        "// B",
+        "      bestIndex = spaces;",
+        "// C",
+        "      bestIndex = i + 1;",
+        "    }"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "見つけた棚の添字を記録する行はどれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-saved-index-answer",
+      "role": "answer",
+      "title": "更新する棚の添字の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function fullestShelf(shelves: readonly number[]): number {",
+        "  for (let i = 0; i < shelves.length; i++) {",
+        "    const spaces = shelves[i];",
+        "    if (spaces !== undefined && (fewest === undefined || spaces < fewest)) {",
+        "      fewest = spaces;",
+        "// A",
+        "      bestIndex = i;",
+        "// B",
+        "      bestIndex = spaces;",
+        "// C",
+        "      bestIndex = i + 1;",
+        "    }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、いま見ている i を記録します。",
+          "speech": "エーは、いま見ているアイを記録します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、添字の代わりに空きの数を記録します。",
+          "speech": "ビーは、添字の代わりに空きの数を記録します。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、いま見ている棚の次の添字を記録します。",
+          "speech": "シーは、いま見ている棚の次の添字を記録します。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "track-best-shelf",
+      "role": "apply",
+      "title": "空きの数を比べて位置を更新する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<) Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        }
+      ],
+      "code": [
+        "function fullestShelf(shelves: readonly number[]): number {",
+        "  let bestIndex = -1;",
+        "  let fewest: number | undefined;",
+        "  for (let i = 0; i < shelves.length; i++) {",
+        "    const spaces = shelves[i];",
+        "    if (spaces !== undefined && (fewest === undefined || spaces < fewest)) {",
+        "      fewest = spaces;",
+        "      bestIndex = i; // 棚の添字を記録する",
+        "    }",
+        "  }",
+        "  return bestIndex;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["i", "spaces", "fewest", "bestIndex"]
+      },
+      "beats": [
+        {
+          "say": "記録した添字は、最初は -1 です。",
+          "speech": "記録した添字は、最初はマイナス一です。",
+          "focus": [1, 2],
+          "set": {
+            "bestIndex": "-1",
+            "fewest": "undefined"
+          }
+        },
+        {
+          "say": "添字 0 の棚から、空きの数 6 を読みます。",
+          "speech": "添字ゼロの棚から、空きの数六を読みます。",
+          "focus": [4],
+          "set": {
+            "i": "0",
+            "spaces": "6"
+          }
+        },
+        {
+          "say": "最初の棚を、比較の基準として記録します。",
+          "focus": [6, 7],
+          "set": {
+            "fewest": "6",
+            "bestIndex": "0"
+          }
+        },
+        {
+          "say": "添字 1 の棚は、空きが 2 です。",
+          "speech": "添字一の棚は、空きが二です。",
+          "focus": [4],
+          "set": {
+            "i": "1",
+            "spaces": "2"
+          }
+        },
+        {
+          "say": "空きが前より少ないので、記録した添字も更新します。",
+          "focus": [6, 7],
+          "set": {
+            "fewest": "2",
+            "bestIndex": "1"
+          }
+        },
+        {
+          "say": "同じ空きの数なら、先に見つけた添字が残ります。",
+          "focus": [5],
+          "set": {
+            "i": "2",
+            "spaces": "2"
+          }
+        },
+        {
+          "say": "残りの棚でも、記録した添字は変わりません。",
+          "focus": [10]
+        }
+      ]
+    },
+    {
+      "id": "best-shelf-result",
+      "role": "apply",
+      "title": "記録した棚の添字を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<) Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function fullestShelf(shelves: readonly number[]): number {",
+        "  let bestIndex = -1;",
+        "  let fewest: number | undefined;",
+        "  for (let i = 0; i < shelves.length; i++) {",
+        "    const spaces = shelves[i];",
+        "    if (spaces !== undefined && (fewest === undefined || spaces < fewest)) {",
+        "      fewest = spaces;",
+        "      bestIndex = i; // 棚の添字を記録する",
+        "    }",
+        "  }",
+        "  return bestIndex;",
+        "}",
+        "const shelves = [6, 2, 2, 4];",
+        "console.log(fullestShelf(shelves)); // => 1"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "fullestShelf(shelves)",
+            "result": "1"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初と同じ棚の配列を渡します。",
+          "focus": [12]
+        },
+        {
+          "say": "空きが最も少ない棚の添字は 1 です。",
+          "speech": "空きが最も少ない棚の添字は一です。",
+          "type": [13],
+          "row": [0],
+          "focus": [10, 13]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "cf892675b5798d94821c70fe1765fae81179a807cc8f2a2f80735e237280b6f1"
+  }
+}

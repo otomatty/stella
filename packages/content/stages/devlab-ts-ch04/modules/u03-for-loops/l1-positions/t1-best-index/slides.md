@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 3-1-1
 title: 条件に合う位置を覚える
 takeaway: "空きが少ない棚を見つけるたびに、空きの数と棚の添字を覚え直します。"

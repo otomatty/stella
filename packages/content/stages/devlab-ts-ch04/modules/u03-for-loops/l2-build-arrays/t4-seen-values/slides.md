@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-oida-typescript-array-includes, SRC-mdn-js-array-push, SRC-mdn-js-string-repeat-20261130]
+sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-oida-typescript-array-includes, SRC-mdn-js-array-push, SRC-mdn-js-string-repeat-20261130, SRC-mdn-js-array-includes-20261204, SRC-mdn-js-logical-not-20261119, SRC-typescriptbook-statements-if-else, SRC-mdn-js-return-20261119]
 id: 3-2-4
 title: 先に記録した値を見分ける
 takeaway: "結果の配列に会員番号があるかを調べ、初めて見る番号だけを末尾に追加します。"

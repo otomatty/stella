@@ -1,0 +1,438 @@
+{
+  "schema": 2,
+  "summary": [
+    "外側のループで、部屋を一つずつ選びます。",
+    "内側のループで、その部屋の棚札を一つずつ読みます。",
+    "空の部屋からは、棚札を追加しません。"
+  ],
+  "brief": {
+    "goal": "部屋ごとに棚の並びを取り出し、二重ループで全室の棚札を 1 枚の一覧にできる。",
+    "stuck": "部屋を取り出した段階では棚札が部屋ごとに分かれていて、一枚の一覧にならない。",
+    "points": ["外側で部屋を一つ選び、内側でその部屋の棚札を一覧に一つずつ追加します。"],
+    "leaveOut": ["flat による書き換え", "ラベル付き break"]
+  },
+  "scenes": [
+    {
+      "id": "room-groups",
+      "kind": "code",
+      "role": "example",
+      "title": "部屋ごとに分かれた棚札",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "const rooms = [[4, 7], [], [9]];",
+        "for (const room of rooms) {",
+        "  console.log(room);",
+        "}"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "図書室の棚札は、部屋ごとの配列に入っています。",
+          "type": [0],
+          "focus": [0]
+        },
+        {
+          "say": "一部屋目には、4と7の棚札があります。",
+          "speech": "一部屋目には、四と七の棚札があります。",
+          "part": {
+            "line": 0,
+            "text": "[4, 7]"
+          }
+        },
+        {
+          "say": "二部屋目には棚札がありません。",
+          "part": {
+            "line": 0,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "三部屋目には、9の棚札があります。",
+          "speech": "三部屋目には、九の棚札があります。",
+          "part": {
+            "line": 0,
+            "text": "[9]"
+          }
+        },
+        {
+          "say": "部屋を順に表示しただけでは、棚札は部屋ごとのままです。",
+          "type": [1, 2, 3],
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "scan-inside-room",
+      "kind": "code",
+      "role": "syntax",
+      "title": "選んだ部屋で内側のループを回す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (変数 of 配列) {\n  文;\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function listRoomTags(rooms: readonly number[][]): number[] {",
+        "  const tags: number[] = [];",
+        "  for (const room of rooms) {",
+        "    for (const tag of room) {",
+        "      tags.push(tag);",
+        "    }",
+        "  }",
+        "  return tags;",
+        "}"
+      ],
+      "show": [0, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["room", "tag", "tags"]
+      },
+      "beats": [
+        {
+          "say": "全室の棚札を入れる配列を、ループの前に作ります。",
+          "type": [1],
+          "focus": [1],
+          "set": {
+            "tags": "[]"
+          }
+        },
+        {
+          "say": "外側のループで、部屋を一つずつ選びます。",
+          "type": [2, 6],
+          "focus": [2],
+          "set": {
+            "room": "[4, 7]"
+          }
+        },
+        {
+          "say": "内側のループで、その部屋の棚札を一つずつ読みます。",
+          "type": [3, 5],
+          "focus": [3],
+          "set": {
+            "tag": "4"
+          }
+        },
+        {
+          "say": "ループの中に、もう一つのループを書きます。",
+          "focus": [2, 3],
+          "term": {
+            "text": "二重ループ",
+            "ruby": "にじゅうるーぷ",
+            "note": "ループの中にループ"
+          }
+        },
+        {
+          "say": "内側で読んだ棚札を、一覧の末尾に追加します。",
+          "type": [4],
+          "focus": [4],
+          "set": {
+            "tags": "[4]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-loop-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "選んだ部屋の棚札を読む行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (変数 of 配列) {\n  文;\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function listRoomTags(rooms: readonly number[][]): number[] {",
+        "  const tags: number[] = [];",
+        "  for (const room of rooms) {",
+        "    // A",
+        "    for (const tag of rooms) {",
+        "    // B",
+        "    for (const tag of []) {",
+        "    // C",
+        "    for (const tag of room) {",
+        "      tags.push(tag);",
+        "    }",
+        "  }",
+        "  return tags;",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "選んだ部屋の棚札を一つずつ読む行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-loop-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "選んだ部屋の棚札を読む行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (変数 of 配列) {\n  文;\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function listRoomTags(rooms: readonly number[][]): number[] {",
+        "  const tags: number[] = [];",
+        "  for (const room of rooms) {",
+        "    // A",
+        "    for (const tag of rooms) {",
+        "    // B",
+        "    for (const tag of []) {",
+        "    // C",
+        "    for (const tag of room) {",
+        "      tags.push(tag);",
+        "    }",
+        "  }",
+        "  return tags;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚札ではなく、部屋ごとの配列を読みます。",
+          "speech": "エーは、棚札ではなく、部屋ごとの配列を読みます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、空の配列を読むので、棚札を追加しません。",
+          "speech": "ビーは、空の配列を読むので、棚札を追加しません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、今の部屋から、棚札を一つずつ読みます。",
+          "speech": "シーは、今の部屋から、棚札を一つずつ読みます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scan-rooms-in-order",
+      "kind": "code",
+      "role": "apply",
+      "title": "空の部屋を通り、次の部屋へ進む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (変数 of 配列) {\n  文;\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function listRoomTags(rooms: readonly number[][]): number[] {",
+        "  const tags: number[] = [];",
+        "  for (const room of rooms) {",
+        "    for (const tag of room) {",
+        "      tags.push(tag);",
+        "    }",
+        "  }",
+        "  return tags;",
+        "}",
+        "const rooms = [[4, 7], [], [9]];",
+        "console.log(listRoomTags(rooms));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["room", "tag", "tags"]
+      },
+      "beats": [
+        {
+          "say": "一部屋目の最初の棚札は、一覧に入っています。",
+          "focus": [4],
+          "set": {
+            "room": "[4, 7]",
+            "tag": "4",
+            "tags": "[4]"
+          }
+        },
+        {
+          "say": "内側で次の棚札7も追加します。",
+          "speech": "内側で次の棚札七も追加します。",
+          "part": {
+            "line": 4,
+            "text": "tag"
+          },
+          "set": {
+            "tag": "7",
+            "tags": "[4, 7]"
+          }
+        },
+        {
+          "say": "一部屋目を読み終えると、外側で次の部屋を選びます。",
+          "focus": [2],
+          "set": {
+            "room": "[]",
+            "tag": "—"
+          }
+        },
+        {
+          "say": "空の部屋からは、棚札を追加しません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "三部屋目を選ぶと、内側で棚札9を読みます。",
+          "speech": "三部屋目を選ぶと、内側で棚札九を読みます。",
+          "focus": [2, 3],
+          "set": {
+            "room": "[9]",
+            "tag": "9"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "同じ一覧の続きに、最後の棚札を追加します。",
+          "focus": [4],
+          "set": {
+            "tags": "[4, 7, 9]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-tag-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "全室の棚札が一枚の一覧になる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function listRoomTags(rooms: readonly number[][]): number[] {",
+        "  const tags: number[] = [];",
+        "  for (const room of rooms) {",
+        "    for (const tag of room) {",
+        "      tags.push(tag);",
+        "    }",
+        "  }",
+        "  return tags;",
+        "}",
+        "const rooms = [[4, 7], [], [9]];",
+        "console.log(listRoomTags(rooms));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "listRoomTags(rooms)",
+            "result": "[4, 7, 9]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "部屋ごとの配列をまとめて渡します。",
+          "type": [9],
+          "focus": [9]
+        },
+        {
+          "say": "一覧を返すのは、外側のループを終えたあとです。",
+          "focus": [7]
+        },
+        {
+          "say": "結果には、棚札が4、7、9の順で並びます。",
+          "speech": "結果には、棚札が四、七、九の順で並びます。",
+          "type": [10],
+          "focus": [10],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4b80b700bc2b5c7ca10ec3ce91cde36aaad2377d55e6e97df6cf493a0c9be247"
+  }
+}

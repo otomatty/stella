@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-subtraction-assignment-20261204, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-subtraction-assignment-20261204, SRC-mdn-js-array-push, SRC-mdn-js-return-20261119]
 id: 3-2-1
 title: 更新のたびに途中の値を残す
 takeaway: "購入費を反映するたびに、その時点の残り予算を配列に追加します。"

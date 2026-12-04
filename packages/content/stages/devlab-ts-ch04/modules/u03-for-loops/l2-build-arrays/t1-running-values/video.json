@@ -1,0 +1,458 @@
+{
+  "schema": 2,
+  "summary": [
+    "購入費を引いた直後に、残り予算を追加します。",
+    "各注文後の残額が、注文の順に並びます。"
+  ],
+  "brief": {
+    "goal": "購入費を足すたびに残り予算を配列へ追加し、各注文後の残額を残せる。",
+    "stuck": "残り予算を更新しても、最後に一度だけ追加すると途中の残額が抜ける。",
+    "points": ["各反復で購入費を引き、更新した直後の残り予算を同じ配列の末尾に追加します。"],
+    "leaveOut": ["金額の入力検証", "配列メソッドによる書き換え"]
+  },
+  "scenes": [
+    {
+      "id": "last-balance-only",
+      "kind": "code",
+      "role": "example",
+      "title": "最後の残額だけが残る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function budgetTrail(costs: readonly number[]): number[] {",
+        "  const balances: number[] = [];",
+        "  let remaining = 9;",
+        "  for (const cost of costs) {",
+        "    remaining -= cost;",
+        "  }",
+        "  balances.push(remaining);",
+        "  return balances;",
+        "}",
+        "const costs = [2, 4, 1];",
+        "console.log(budgetTrail(costs));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["cost", "remaining", "balances"]
+      },
+      "beats": [
+        {
+          "say": "図書室の購入予算は9千円です。",
+          "speech": "図書室の購入予算は九千円です。",
+          "part": {
+            "line": 2,
+            "text": "9"
+          },
+          "set": {
+            "remaining": "9"
+          }
+        },
+        {
+          "say": "注文は2千円、4千円、1千円の順です。",
+          "speech": "注文は二千円、四千円、千円の順です。",
+          "focus": [8]
+        },
+        {
+          "say": "購入費を順に引くと、残りは2千円です。",
+          "speech": "購入費を順に引くと、残りは二千円です。",
+          "focus": [4],
+          "set": {
+            "remaining": "2"
+          }
+        },
+        {
+          "say": "ループのあとで追加すると、最後の残額だけ残ります。",
+          "focus": [6],
+          "set": {
+            "balances": "[2]"
+          }
+        },
+        {
+          "say": "この一覧では、最初の注文後の残額が分かりません。",
+          "type": [9],
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "store-after-subtraction",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引いた直後の残額を追加する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function budgetTrail(costs: readonly number[]): number[] {",
+        "  const balances: number[] = [];",
+        "  let remaining = 9;",
+        "  for (const cost of costs) {",
+        "    remaining -= cost;",
+        "    balances.push(remaining);",
+        "  }",
+        "  return balances;",
+        "}"
+      ],
+      "show": [0, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["cost", "remaining", "balances"]
+      },
+      "beats": [
+        {
+          "say": "注文後の残額を入れる配列を用意します。",
+          "type": [1],
+          "focus": [1],
+          "set": {
+            "balances": "[]"
+          }
+        },
+        {
+          "say": "残り予算は9千円から始めます。",
+          "speech": "残り予算は九千円から始めます。",
+          "type": [2],
+          "focus": [2],
+          "set": {
+            "remaining": "9"
+          }
+        },
+        {
+          "say": "最初に読む購入費は2千円です。",
+          "speech": "最初に読む購入費は二千円です。",
+          "type": [3, 6],
+          "focus": [3],
+          "set": {
+            "cost": "2"
+          }
+        },
+        {
+          "say": "残り予算から、いまの購入費を引きます。",
+          "type": [4],
+          "focus": [4],
+          "calc": {
+            "on": "remaining",
+            "expr": "9 - 2",
+            "result": "7"
+          }
+        },
+        {
+          "say": "購入費を引いた直後に、残り予算を追加します。",
+          "type": [5],
+          "focus": [5],
+          "set": {
+            "balances": "[7]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-balance-position-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "残り予算を追加する位置",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (変数 of 配列) {\n  文;\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function budgetTrail(costs: readonly number[]): number[] {",
+        "  const balances: number[] = [];",
+        "  let remaining = 9;",
+        "  for (const cost of costs) {",
+        "    // A",
+        "    balances.push(remaining);",
+        "    remaining -= cost;",
+        "    // B",
+        "    balances.push(remaining);",
+        "  }",
+        "  // C",
+        "  balances.push(remaining);",
+        "  return balances;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 6, 9, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "注文ごとの残り予算を追加する位置はどこでしょうか。",
+          "type": [4, 5, 7, 8, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-balance-position-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "残り予算を追加する位置の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (変数 of 配列) {\n  文;\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function budgetTrail(costs: readonly number[]): number[] {",
+        "  const balances: number[] = [];",
+        "  let remaining = 9;",
+        "  for (const cost of costs) {",
+        "    // A",
+        "    balances.push(remaining);",
+        "    remaining -= cost;",
+        "    // B",
+        "    balances.push(remaining);",
+        "  }",
+        "  // C",
+        "  balances.push(remaining);",
+        "  return balances;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、購入費を引く前の9から記録します。",
+          "speech": "エーは、購入費を引く前の九から記録します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、購入費を引いた直後の7から記録します。",
+          "speech": "ビーは、購入費を引いた直後の七から記録します。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、すべて引き終えたあとの2だけを記録します。",
+          "speech": "シーは、すべて引き終えたあとの二だけを記録します。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-budget-trail",
+      "kind": "code",
+      "role": "apply",
+      "title": "更新と追加を繰り返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function budgetTrail(costs: readonly number[]): number[] {",
+        "  const balances: number[] = [];",
+        "  let remaining = 9;",
+        "  for (const cost of costs) {",
+        "    remaining -= cost;",
+        "    balances.push(remaining);",
+        "  }",
+        "  return balances;",
+        "}",
+        "const costs = [2, 4, 1];",
+        "console.log(budgetTrail(costs));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["cost", "remaining", "balances"]
+      },
+      "beats": [
+        {
+          "say": "最初の注文後の残額は7千円でした。",
+          "speech": "最初の注文後の残額は七千円でした。",
+          "focus": [5],
+          "set": {
+            "cost": "2",
+            "remaining": "7",
+            "balances": "[7]"
+          }
+        },
+        {
+          "say": "次の購入費は4千円です。",
+          "speech": "次の購入費は四千円です。",
+          "focus": [3],
+          "set": {
+            "cost": "4"
+          }
+        },
+        {
+          "say": "更新した7から引くので、残りは3千円です。",
+          "speech": "更新した七から引くので、残りは三千円です。",
+          "focus": [4],
+          "calc": {
+            "on": "remaining",
+            "expr": "7 - 4",
+            "result": "3"
+          }
+        },
+        {
+          "say": "その3を、7のあとに追加します。",
+          "speech": "その三を、七のあとに追加します。",
+          "focus": [5],
+          "set": {
+            "balances": "[7, 3]"
+          }
+        },
+        {
+          "say": "最後の注文も同じ流れで、残りは2千円です。",
+          "speech": "最後の注文も同じ流れで、残りは二千円です。",
+          "focus": [4],
+          "set": {
+            "cost": "1",
+            "remaining": "2"
+          }
+        },
+        {
+          "say": "最後の残額を配列の末尾に追加します。",
+          "focus": [5],
+          "set": {
+            "balances": "[7, 3, 2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "budget-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "各注文後の残額を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function budgetTrail(costs: readonly number[]): number[] {",
+        "  const balances: number[] = [];",
+        "  let remaining = 9;",
+        "  for (const cost of costs) {",
+        "    remaining -= cost;",
+        "    balances.push(remaining);",
+        "  }",
+        "  return balances;",
+        "}",
+        "const costs = [2, 4, 1];",
+        "console.log(budgetTrail(costs));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "budgetTrail(costs)",
+            "result": "[7, 3, 2]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "各注文後の残額が、注文の順に並びます。",
+          "focus": [7]
+        },
+        {
+          "say": "購入費の配列を渡して、結果を表示します。",
+          "type": [9, 10],
+          "focus": [9, 10]
+        },
+        {
+          "say": "返るのは、7、3、2の順に並んだ配列です。",
+          "speech": "返るのは、七、三、二の順に並んだ配列です。",
+          "focus": [10],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ac024997e6f18c9b6a6ba4142e7ccea1202701ce74b798be23f820a33d44355e"
+  }
+}

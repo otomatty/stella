@@ -1,0 +1,445 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "返却記録を `length - 1` から 0 まで添字で読み、新しい記録から順に表示できる。",
+    "stuck": "要素数をそのまま最後の添字にしたり、先頭を読む前にくり返しを終えたりする。",
+    "points": ["最後の添字から始め、0 を含めて一つずつ前へ戻ります。"],
+    "leaveOut": ["空の記録の扱い", "配列を逆順にする専用メソッド"]
+  },
+  "summary": [
+    "最後の添字は、件数から 1 を引いた値です。",
+    "添字を一つずつ戻し、0 の記録まで読みます。"
+  ],
+  "boards": {
+    "records": {
+      "cols": 3,
+      "nodes": [
+        {
+          "id": "slot-0",
+          "label": "添字 0",
+          "at": [1, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-1",
+          "label": "添字 1",
+          "at": [2, 1],
+          "icon": "result"
+        },
+        {
+          "id": "slot-2",
+          "label": "添字 2",
+          "at": [3, 1],
+          "icon": "result"
+        }
+      ],
+      "rows": 1
+    }
+  },
+  "scenes": [
+    {
+      "id": "return-records",
+      "role": "example",
+      "title": "古いものから並ぶ返却記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array."
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated before each loop iteration. If this expression evaluates to true, statement is executed. If the expression evaluates to false, execution exits the loop and goes to the first statement after the for construct."
+        }
+      ],
+      "code": ["const records = [2, 5, 8];"],
+      "show": [],
+      "panel": {
+        "kind": "figure",
+        "board": "records"
+      },
+      "beats": [
+        {
+          "say": "返却番号は、古いものから配列に並びます。",
+          "type": [0],
+          "figure": {
+            "pulse": [],
+            "show": ["slot-0", "slot-1", "slot-2"],
+            "tag": {
+              "slot-0": "2",
+              "slot-1": "5",
+              "slot-2": "8"
+            }
+          }
+        },
+        {
+          "say": "新しい返却の記録は、末尾にあります。",
+          "figure": {
+            "pulse": ["slot-2"]
+          }
+        },
+        {
+          "say": "今回は、その末尾の記録から表示します。",
+          "focus": [0],
+          "figure": {
+            "pulse": []
+          },
+          "part": {
+            "line": 0,
+            "text": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "step-back-from-end",
+      "role": "syntax",
+      "title": "最後の添字から 0 まで戻る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression (including assignment expressions) or variable declaration evaluated once before the loop begins. Typically used to initialize a counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated at the end of each loop iteration. This occurs before the next evaluation of condition. Generally used to update or increment the counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Decrement (--) Unary operator. Subtracts one from its operand."
+        }
+      ],
+      "code": [
+        "function recentReturns(records: readonly number[]): number[] {",
+        "  const recent: number[] = [];",
+        "  for (let i = records.length - 1; i >= 0; i--) {",
+        "    const record = records[i];",
+        "    if (record !== undefined) {",
+        "      recent.push(record);",
+        "    }",
+        "  }",
+        "  return recent;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最後の添字は、件数から 1 を引いた値です。",
+          "speech": "最後の添字は、件数から一を引いた値です。",
+          "part": {
+            "line": 2,
+            "text": "records.length - 1"
+          },
+          "calc": {
+            "on": "i",
+            "expr": "3 - 1",
+            "result": "2"
+          }
+        },
+        {
+          "say": "添字が 0 のときも、記録を読みます。",
+          "speech": "添字がゼロのときも、記録を読みます。",
+          "part": {
+            "line": 2,
+            "text": "i >= 0",
+            "note": "続ける条件"
+          }
+        },
+        {
+          "say": "一周するたびに、添字を 1 減らします。",
+          "speech": "一周するたびに、添字を一減らします。",
+          "part": {
+            "line": 2,
+            "text": "i--",
+            "note": "一つ戻る"
+          }
+        },
+        {
+          "say": "いまの添字を使って返却番号を読みます。",
+          "focus": [3]
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["i"]
+      }
+    },
+    {
+      "id": "choose-last-start-quiz",
+      "role": "quiz",
+      "title": "読み始める添字",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function recentReturns(records: readonly number[]): number[] {",
+        "  const recent: number[] = [];",
+        "// A",
+        "  for (let i = 0; i >= 0; i--) {",
+        "// B",
+        "  for (let i = records.length - 1; i >= 0; i--) {",
+        "// C",
+        "  for (let i = records.length - 2; i >= 0; i--) {",
+        "    const record = records[i];"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "最後の記録から読むには、どの行で始めますか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-last-start-answer",
+      "role": "answer",
+      "title": "読み始める添字の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function recentReturns(records: readonly number[]): number[] {",
+        "  const recent: number[] = [];",
+        "// A",
+        "  for (let i = 0; i >= 0; i--) {",
+        "// B",
+        "  for (let i = records.length - 1; i >= 0; i--) {",
+        "// C",
+        "  for (let i = records.length - 2; i >= 0; i--) {",
+        "    const record = records[i];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、添字 0 の古い記録から始めます。",
+          "speech": "エーは、添字ゼロの古い記録から始めます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、最後の添字 2 から始めます。",
+          "speech": "ビーは、最後の添字二から始めます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、末尾の一つ手前の添字 1 から始めます。",
+          "speech": "シーは、末尾の一つ手前の添字一から始めます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collect-newest-first",
+      "role": "apply",
+      "title": "取り出した順に返却番号を足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にする"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function recentReturns(records: readonly number[]): number[] {",
+        "  const recent: number[] = [];",
+        "  for (let i = records.length - 1; i >= 0; i--) {",
+        "    const record = records[i];",
+        "    if (record !== undefined) {",
+        "      recent.push(record);",
+        "    }",
+        "  }",
+        "  return recent;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["i", "record", "recent"]
+      },
+      "beats": [
+        {
+          "say": "表示用の配列は、空から始めます。",
+          "focus": [1],
+          "set": {
+            "recent": "[]"
+          }
+        },
+        {
+          "say": "添字 2 から、最新の返却番号を読みます。",
+          "speech": "添字二から、最新の返却番号を読みます。",
+          "focus": [3],
+          "set": {
+            "i": "2",
+            "record": "8"
+          }
+        },
+        {
+          "say": "返却番号が取れたときだけ、配列に足します。",
+          "focus": [4, 5],
+          "set": {
+            "recent": "[8]"
+          }
+        },
+        {
+          "say": "添字 1 の返却番号は、5 です。",
+          "speech": "添字一の返却番号は、五です。",
+          "focus": [3],
+          "set": {
+            "i": "1",
+            "record": "5"
+          }
+        },
+        {
+          "say": "返却番号の 5 を、配列の末尾に足します。",
+          "speech": "返却番号の五を、配列の末尾に足します。",
+          "focus": [5],
+          "set": {
+            "recent": "[8, 5]"
+          }
+        },
+        {
+          "say": "添字 0 の返却番号は、2 です。",
+          "speech": "添字ゼロの返却番号は、二です。",
+          "focus": [3],
+          "set": {
+            "i": "0",
+            "record": "2"
+          }
+        },
+        {
+          "say": "先頭の記録も、配列の末尾に足します。",
+          "focus": [5],
+          "set": {
+            "recent": "[8, 5, 2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recent-returns-result",
+      "role": "apply",
+      "title": "新しい順の返却番号を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than or equal (>=) Returns true if the left operand is greater than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "function recentReturns(records: readonly number[]): number[] {",
+        "  const recent: number[] = [];",
+        "  for (let i = records.length - 1; i >= 0; i--) {",
+        "    const record = records[i];",
+        "    if (record !== undefined) {",
+        "      recent.push(record);",
+        "    }",
+        "  }",
+        "  return recent;",
+        "}",
+        "const records = [2, 5, 8];",
+        "console.log(recentReturns(records)); // => [8, 5, 2]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "recentReturns(records)",
+            "result": "[8, 5, 2]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "添字を一つずつ戻し、0 の記録まで読みます。",
+          "speech": "添字を一つずつ戻し、ゼロの記録まで読みます。",
+          "focus": [2]
+        },
+        {
+          "say": "返却番号は、新しいものから順に返ります。",
+          "type": [11],
+          "focus": [8, 11],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0e486bfffe73f9e1924bdc4ff2857a927cf2d1713cdce946ed852a9267b5061f"
+  }
+}
