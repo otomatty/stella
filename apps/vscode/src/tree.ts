@@ -1,5 +1,4 @@
 import { randomBytes } from "node:crypto";
-import type { LessonType } from "@stella/shared/cms/types";
 import type { TaskStatus } from "@stella/shared/tasks/catalog";
 import * as vscode from "vscode";
 import { AuthExpiredError } from "./api.js";
@@ -13,37 +12,19 @@ import {
   type LearningSidebarState,
 } from "./learning-sidebar.js";
 
-export type LessonContextValue = "lesson-code" | "lesson-web" | "lesson-task" | "lesson-problem";
+export type LessonContextValue = "lesson-web" | "lesson-task" | "lesson-problem";
 
 export interface LessonNode {
   kind: "lesson";
   id: string;
   stageId: string;
   title: string;
-  lessonType: LessonType;
+  lessonType: CatalogLesson["type"];
   contextValue: LessonContextValue;
   completed: boolean;
-  assignmentId?: string;
   /** 新形式の課題の課題文レッスンなら、その課題。開くと課題フォルダーを準備して並べる。 */
   task?: { id: string; status: TaskStatus };
   problem?: CatalogLesson["problem"];
-}
-
-function contextValueFor(type: LessonType): LessonContextValue {
-  switch (type) {
-    case "code":
-      return "lesson-code";
-    case "text":
-    case "slides":
-    case "video":
-    case "quiz":
-    case "assignment":
-      return "lesson-web";
-    default: {
-      const _exhaustive: never = type;
-      return _exhaustive;
-    }
-  }
 }
 
 export function toLessonNode(lesson: CatalogLesson): LessonNode {
@@ -53,13 +34,8 @@ export function toLessonNode(lesson: CatalogLesson): LessonNode {
     stageId: lesson.stageId,
     title: lesson.title,
     lessonType: lesson.type,
-    contextValue: lesson.problem
-      ? "lesson-problem"
-      : lesson.task
-        ? "lesson-task"
-        : contextValueFor(lesson.type),
+    contextValue: lesson.problem ? "lesson-problem" : lesson.task ? "lesson-task" : "lesson-web",
     completed: lesson.completed,
-    ...(lesson.assignmentId ? { assignmentId: lesson.assignmentId } : {}),
     ...(lesson.task ? { task: lesson.task } : {}),
     ...(lesson.problem ? { problem: lesson.problem } : {}),
   };
@@ -72,12 +48,6 @@ export function lessonCommand(node: LessonNode): vscode.Command {
         command: "stella.openInWeb",
         title: "Web で開く",
         arguments: [node.stageId, node.id],
-      };
-    case "lesson-code":
-      return {
-        command: "stella.openLessonCode",
-        title: "課題を開く",
-        arguments: [node],
       };
     case "lesson-task":
       return {
@@ -200,7 +170,6 @@ export class LearningSidebarProvider implements vscode.WebviewViewProvider, vsco
     const resource = (name: string) =>
       webview.asWebviewUri(vscode.Uri.joinPath(this.extensionUri, "media", name)).toString();
     if (this.state.kind === "catalog") this.state.selection = this.selection;
-    // 進捗の記録は共有カタログを書き換えるため、描画時点の内容と比べる。
     this.renderedCatalog =
       this.state.kind === "catalog" ? JSON.stringify(this.state.catalog) : undefined;
     const html = renderLearningSidebar(this.state, {
@@ -269,12 +238,6 @@ let registeredProvider: LearningSidebarProvider | undefined;
 
 export function refreshLearningSidebar(options?: RefreshOptions): void {
   void registeredProvider?.refresh(options);
-}
-
-export function openLessonNode(node: LessonNode): void {
-  registeredProvider?.reveal({ stageId: node.stageId, lessonId: node.id });
-  const cmd = lessonCommand(node);
-  void vscode.commands.executeCommand(cmd.command, ...(cmd.arguments ?? []));
 }
 
 export function registerLearningSidebar(

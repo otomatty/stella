@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parse as parseHtml, type DefaultTreeAdapterMap } from "parse5";
-import { styleSyntax, withoutStyleLintDirectives } from "@stella/shared/grading/style-syntax";
+import { styleSyntax, withoutStyleLintDirectives } from "@stella/shared/tasks/style-syntax";
 import type { StyleCondition, StyleFinding } from "@stella/shared/tasks/problems";
 import { isLintableFile, type LintFinding } from "@stella/shared/tasks/run-result";
 import { parseOxlintReport } from "./parsers.js";

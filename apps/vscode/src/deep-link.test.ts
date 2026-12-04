@@ -1,134 +1,16 @@
 import { describe, expect, it } from "vitest";
-import {
-  PENDING_LESSON_KEY,
-  consumePendingOnSuccess,
-  isExtensionUriPath,
-  loadLessonForUri,
-  parseLinkCode,
-  parsePendingLesson,
-  readPendingLesson,
-  requireDeepLinkedLesson,
-  shouldResumeAfterLink,
-  type PendingLesson,
-} from "./deep-link.js";
+import { isExtensionUriPath, parseLinkCode } from "./deep-link.js";
 
 describe("deep-link", () => {
-  it("uses pendingLesson as the globalState key", () => {
-    expect(PENDING_LESSON_KEY).toBe("pendingLesson");
+  it.each(["link", "task"] as const)("accepts /%s with or without the leading slash", (name) => {
+    expect(isExtensionUriPath(`/${name}`, name)).toBe(true);
+    expect(isExtensionUriPath(name, name)).toBe(true);
+    expect(isExtensionUriPath("/lesson", name)).toBe(false);
   });
 
-  it("accepts /lesson and lesson paths", () => {
-    expect(isExtensionUriPath("/lesson", "lesson")).toBe(true);
-    expect(isExtensionUriPath("lesson", "lesson")).toBe(true);
-    expect(isExtensionUriPath("/link", "lesson")).toBe(false);
-  });
-
-  it("reads the connect code off a lesson uri", () => {
-    expect(parseLinkCode("stageId=c1&lessonId=l1&code=ABCD2345")).toBe("ABCD2345");
-    expect(parseLinkCode("stageId=c1&lessonId=l1")).toBeUndefined();
+  it("reads the connect code from the link query", () => {
+    expect(parseLinkCode("code=ABCD2345")).toBe("ABCD2345");
+    expect(parseLinkCode("")).toBeUndefined();
     expect(parseLinkCode("code=")).toBeUndefined();
-  });
-
-  it("accepts /link and link paths", () => {
-    expect(isExtensionUriPath("/link", "link")).toBe(true);
-    expect(isExtensionUriPath("link", "link")).toBe(true);
-    expect(isExtensionUriPath("/lesson", "link")).toBe(false);
-  });
-
-  it("parses stageId and lessonId from a lesson query", () => {
-    expect(parsePendingLesson("stageId=stage-1&lessonId=lesson-1")).toEqual({
-      stageId: "stage-1",
-      lessonId: "lesson-1",
-    });
-  });
-
-  it("rejects a lesson query missing either id", () => {
-    expect(parsePendingLesson("stageId=stage-1")).toBeUndefined();
-    expect(parsePendingLesson("lessonId=lesson-1")).toBeUndefined();
-    expect(parsePendingLesson("")).toBeUndefined();
-  });
-
-  it("reads a stored pendingLesson object", () => {
-    expect(readPendingLesson({ stageId: "c1", lessonId: "l1" })).toEqual({
-      stageId: "c1",
-      lessonId: "l1",
-    });
-  });
-
-  it("rejects invalid pendingLesson values", () => {
-    expect(readPendingLesson(undefined)).toBeUndefined();
-    expect(readPendingLesson(null)).toBeUndefined();
-    expect(readPendingLesson({ stageId: "c1" })).toBeUndefined();
-    expect(readPendingLesson({ stageId: "", lessonId: "l1" })).toBeUndefined();
-  });
-
-  it("resumes pending only when this /link succeeded", () => {
-    expect(shouldResumeAfterLink(true)).toBe(true);
-    expect(shouldResumeAfterLink(false)).toBe(false);
-  });
-
-  it("always loads the catalog for a URI open even when a cache hit exists", async () => {
-    let loads = 0;
-    const cached = { id: "l1" };
-    const found = await loadLessonForUri(
-      "c1",
-      "l1",
-      async () => {
-        loads += 1;
-      },
-      () => cached,
-    );
-    expect(loads).toBe(1);
-    expect(found).toBe(cached);
-  });
-
-  it("propagates catalog load failures instead of returning a warm cache", async () => {
-    await expect(
-      loadLessonForUri(
-        "c1",
-        "l1",
-        async () => {
-          throw new Error("401");
-        },
-        () => ({ id: "cached" }),
-      ),
-    ).rejects.toThrow("401");
-  });
-
-  it("clears pending only after a successful open", async () => {
-    const opened: PendingLesson[] = [];
-    const leftover = await consumePendingOnSuccess(
-      { stageId: "c1", lessonId: "l1" },
-      async (pending) => {
-        opened.push(pending);
-      },
-    );
-    expect(opened).toEqual([{ stageId: "c1", lessonId: "l1" }]);
-    expect(leftover).toBeUndefined();
-  });
-
-  it("keeps pending when open throws", async () => {
-    await expect(
-      consumePendingOnSuccess({ stageId: "c1", lessonId: "l1" }, async () => {
-        throw new Error("catalog failed");
-      }),
-    ).rejects.toThrow("catalog failed");
-  });
-
-  it("throws when the deep-linked lesson is missing", () => {
-    expect(() => requireDeepLinkedLesson(undefined)).toThrow("教材が見つかりません");
-  });
-
-  it("returns the lesson when the deep-link target exists", () => {
-    const lesson = { id: "l1" };
-    expect(requireDeepLinkedLesson(lesson)).toBe(lesson);
-  });
-
-  it("keeps pending when the deep-linked lesson is missing", async () => {
-    await expect(
-      consumePendingOnSuccess({ stageId: "c1", lessonId: "l1" }, async () => {
-        requireDeepLinkedLesson(undefined);
-      }),
-    ).rejects.toThrow("教材が見つかりません");
   });
 });

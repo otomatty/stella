@@ -2,7 +2,7 @@
   "name": "stella-lms",
   "displayName": "STELLA 研修",
   "publisher": "saedgewell",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -14,12 +14,7 @@
     "vscode": "^1.96.0"
   },
   "main": "./dist/extension.js",
-  "activationEvents": [
-    "onUri",
-    "onView:stella.lessons",
-    "onStartupFinished",
-    "onLanguage:typescript"
-  ],
+  "activationEvents": ["onUri", "onView:stella.lessons", "onStartupFinished"],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
@@ -61,32 +56,8 @@
         "title": "STELLA: 再読み込み"
       },
       {
-        "command": "stella.grade",
-        "title": "STELLA: 確認を実行"
-      },
-      {
-        "command": "stella.resetExercise",
-        "title": "STELLA: 課題をリセット"
-      },
-      {
         "command": "stella.openInWeb",
         "title": "STELLA: Web で開く"
-      },
-      {
-        "command": "stella.openLessonCode",
-        "title": "STELLA: 課題を開く"
-      },
-      {
-        "command": "stella.openNextLesson",
-        "title": "STELLA: 次の教材へ"
-      },
-      {
-        "command": "stella.submitExercise",
-        "title": "STELLA: 確認を通過した課題を提出する"
-      },
-      {
-        "command": "stella.escalateToInstructor",
-        "title": "STELLA: 管理者に引き継ぐ"
       },
       {
         "command": "stella.runTask",
@@ -202,27 +173,6 @@
         }
       ]
     },
-    "languages": [
-      {
-        "id": "fe-pseudo",
-        "aliases": ["擬似言語 (基本情報 科目B)", "FE Pseudo", "fe-pseudo"],
-        "extensions": [".fe"],
-        "configuration": "./language-configuration/fe-pseudo.json"
-      }
-    ],
-    "grammars": [
-      {
-        "language": "fe-pseudo",
-        "scopeName": "source.fe-pseudo",
-        "path": "./syntaxes/fe-pseudo.tmLanguage.json"
-      }
-    ],
-    "snippets": [
-      {
-        "language": "fe-pseudo",
-        "path": "./snippets/fe-pseudo.json"
-      }
-    ],
     "configuration": {
       "properties": {
         "stella.serverUrl": {
@@ -247,7 +197,6 @@
     "package": "bun run build && bunx @vscode/vsce package --no-dependencies --readme-path MARKETPLACE.md"
   },
   "dependencies": {
-    "@stella/code-runner": "workspace:*",
     "@stella/shared": "workspace:*",
     "parse5": "^8",
     "picomatch": "^4"
