@@ -20,7 +20,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "typeof は非常に便利ですが、汎用性はそれほど高くありません。たとえば、typeof [] は \"object\" になります。typeof new Date() や typeof /abc/ などと同様です。"
         }
       ],
       "code": [
@@ -299,7 +299,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "文字列型\t\"string\""
         }
       ],
       "code": [
@@ -320,8 +320,8 @@
       },
       "beats": [
         {
-          "say": "一覧の外にある文字列 B7 を渡します。",
-          "speech": "一覧の外にある文字列ビーななを渡します。",
+          "say": "一覧ではなく、文字列の B7 を渡します。",
+          "speech": "一覧ではなく、文字列のビーセブンを渡します。",
           "focus": [0],
           "set": {
             "value": "\"B7\""
@@ -368,7 +368,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "文字列型\t\"string\""
         }
       ],
       "code": [

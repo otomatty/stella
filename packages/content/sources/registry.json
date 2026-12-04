@@ -2103,6 +2103,23 @@
       }
     },
     {
+      "id": "SRC-typescriptbook-values-types-variables-array-array-literal",
+      "title": "配列リテラル",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/array-literal",
+      "section": "/reference/values-types-variables/array/array-literal",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
       "title": "サバイバルTypeScript: 配列の型 (how-to-loop-an-array)",
       "publisher": "サバイバルTypeScript",
@@ -8969,6 +8986,23 @@
       "publisher": "MDN Web Docs contributors",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger",
       "section": "Return value",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-number-max-safe-integer-20261204",
+      "title": "Number.MAX_SAFE_INTEGER",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER",
+      "section": "Description",
       "kind": "reference",
       "language": "en",
       "documentVersion": {

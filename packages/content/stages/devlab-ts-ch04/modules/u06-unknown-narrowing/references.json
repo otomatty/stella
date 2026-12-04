@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@6",
-  "contentHash": "42b1421a72c0ba32a7d88cf8b92bf99b2dd5c174b2c4277f1674d64f0f71721f",
+  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@7",
+  "contentHash": "c91b30ff0f05e2ba354f42da4fb3ab9f931eef6349b2e8c12891e300a6e438ca",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -63,9 +63,10 @@
         "SRC-mdn-js-addition-assignment-20261203",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-mdn-js-typeof",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-array-array-literal"
       ],
-      "usedFor": "スライドと絵コンテで参照。返却記録を readonly unknown[] で受け直し、数値の要素だけを足す流れを説明。添字で読む例はスライドに掲載。",
+      "usedFor": "スライドと絵コンテで参照。返却記録を readonly unknown[] で受け直し、数値の要素だけを足す流れを説明。添字で読む例はスライドに掲載。配列を直接使う場合と、配列リテラルで囲む場合の違いを絵コンテの確認問題で比較。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -88,7 +88,7 @@
             }
           ],
           "set": {
-            "型検査": "'entry' is of type 'unknown'."
+            "型検査": "unknown のままでは使えない"
           }
         }
       ]
@@ -240,8 +240,8 @@
           "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-          "quote": "ネストした要素の分割代入の書き方は、ネスト構造と一致するようにブラケット([ ])を重ねます。"
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-literal",
+          "quote": "JavaScriptでは配列を配列リテラル(array literal)で書けます。配列リテラルはブラケット([、])を用いて書きます。"
         },
         {
           "ref": "SRC-typescriptbook-statements-for-of",
@@ -278,8 +278,8 @@
           ]
         },
         {
-          "say": "A は、届いた一覧全体が、一つの要素になります。",
-          "speech": "エーは、届いた一覧全体が、一つの要素になります。",
+          "say": "A は、届いた一覧を一つの要素として角かっこで囲みます。",
+          "speech": "エーは、届いた一覧を一つの要素として角かっこで囲みます。",
           "focus": [2, 3],
           "mark": [
             {
@@ -304,8 +304,8 @@
           }
         },
         {
-          "say": "C は、空の配列を作るので、届いた値を調べません。",
-          "speech": "シーは、空の配列を作るので、届いた値を調べません。",
+          "say": "C は、角かっこの内側が空なので、空の配列になります。",
+          "speech": "シーは、角かっこの内側が空なので、空の配列になります。",
           "focus": [6, 7],
           "mark": [
             {
@@ -328,7 +328,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
         },
         {
           "ref": "SRC-mdn-js-addition-assignment-20261203",
@@ -395,7 +395,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\""
         },
         {
           "ref": "SRC-mdn-js-addition-assignment-20261203",

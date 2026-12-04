@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-return-20261119, SRC-mdn-js-typeof, SRC-mdn-js-object-keys-20261203]
 id: 5-3-4
 title: null を除いてオブジェクトに絞る
 takeaway: "蔵書情報をオブジェクトとして扱う前に、typeof の結果と null でないことを両方確かめます。"

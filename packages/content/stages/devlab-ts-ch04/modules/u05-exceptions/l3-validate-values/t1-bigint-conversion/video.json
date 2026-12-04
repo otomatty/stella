@@ -24,8 +24,12 @@
           "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-number",
-          "quote": "JavaScriptのnumber型で、すべての整数を正確に区別して扱える範囲は、-(2^53 − 1)以上2^53 − 1以下です。この範囲を安全な整数の範囲と呼びます。"
+          "ref": "SRC-mdn-js-number-max-safe-integer-20261204",
+          "quote": "For example, Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2 will evaluate to true, which is mathematically incorrect."
+        },
+        {
+          "ref": "SRC-mdn-js-number-max-safe-integer-20261204",
+          "quote": "Double precision floating point format only has 52 bits to represent the mantissa, so it can only safely represent integers between -(253 – 1) and 253 – 1. \"Safe\" in this context refers to the ability to represent integers exactly and to compare them correctly."
         }
       ],
       "code": [
@@ -78,15 +82,15 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-bigint",
-          "quote": "bigint型はBigInt関数を使って作ることができます。BigInt関数は第1引数に数値もしくは文字列を渡します。"
+          "quote": "JavaScriptのbigint型は、number型よりも大きな整数を扱えるプリミティブ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-bigint",
+          "quote": "JavaScriptのbigint型のリテラルは整数値の末尾にnをつけて書きます。"
         },
         {
           "ref": "SRC-mdn-js-bigint-constructor-20261204",
           "quote": "Strings are parsed as if they are source text for integer literals"
-        },
-        {
-          "ref": "SRC-mdn-js-try-catch-20261204",
-          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
         }
       ],
       "code": [
@@ -120,8 +124,8 @@
           "focus": [1]
         },
         {
-          "say": "資料番号の文字列を BigInt に直接渡します。",
-          "speech": "資料番号の文字列をビッグイントに直接渡します。",
+          "say": "文字列を BigInt に渡し、大きな整数に変えます。",
+          "speech": "文字列をビッグイントに渡し、大きな整数に変えます。",
           "part": {
             "line": 2,
             "text": "BigInt(text)"
@@ -129,7 +133,7 @@
           "term": {
             "text": "BigInt",
             "ruby": "ビッグイント",
-            "note": "長い整数を作る関数"
+            "note": "大きな整数を扱う関数"
           }
         },
         {

@@ -96,8 +96,8 @@
           "focus": [1]
         },
         {
-          "say": "decodeURIComponent で元の文字に戻します。",
-          "speech": "デコード ユーアールアイ コンポーネントで元の文字に戻します。",
+          "say": "decodeURIComponent で元の文字へ復号します。",
+          "speech": "デコード ユーアールアイ コンポーネントで元の文字へ復号します。",
           "type": [2],
           "part": {
             "line": 2,

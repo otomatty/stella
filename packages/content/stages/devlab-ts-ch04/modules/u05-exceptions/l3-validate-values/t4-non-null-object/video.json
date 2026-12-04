@@ -15,8 +15,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-statements-unknown",
-          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。\nunknown型にはどのような値も代入できます。"
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "その他のオブジェクト\t\"object\""
         },
         {
           "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
@@ -131,8 +131,8 @@
           }
         },
         {
-          "say": "オブジェクトかを調べ、null も除きます。",
-          "speech": "オブジェクトかを調べ、ヌルも除きます。",
+          "say": "続けて、null も除きます。",
+          "speech": "続けて、ヌルも除きます。",
           "part": {
             "line": 1,
             "text": "entry !== null"
@@ -276,8 +276,8 @@
           "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
         },
         {
-          "ref": "SRC-typescriptbook-statements-unknown",
-          "quote": "if (isObject(value)) {\n  // ここでは、valueをobject型として扱える\n  console.log(Object.keys(value));\nconst value: object\n}"
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "The Object.keys() static method returns an array of a given object's own enumerable string-keyed property names."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",

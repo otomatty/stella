@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@7",
-  "contentHash": "fddb2d27d5be7902d1804611fb0d4a61e14e075c76cdab8006879fc79e2ffb97",
+  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@8",
+  "contentHash": "1bd00aa17be0ed4e0f1cb1e900eb688fdc2a0d8607e0faa052f814b0764a5378",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -15,9 +15,11 @@
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-mdn-js-error-message-20261204",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-typescriptbook-statements-if-else"
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。必ず例外を投げる関数の戻り値の型と、例外処理および void の検証後に進む行を説明。",
+      "usedFor": "スライドと絵コンテで参照。必ず例外を投げる関数の戻り値の型と、例外処理および void の検証後に進む行を説明。戻り値の型注釈と、catch で受け取った値の型を絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

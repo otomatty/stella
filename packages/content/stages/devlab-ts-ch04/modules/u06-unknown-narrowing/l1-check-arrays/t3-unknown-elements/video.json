@@ -161,7 +161,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -203,7 +203,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -257,8 +257,8 @@
           }
         },
         {
-          "say": "B は、棚の段数である 6 を通します。",
-          "speech": "ビーは、棚の段数であるろくを通します。",
+          "say": "B は、棚の段数の 6 を通します。",
+          "speech": "ビーは、棚の段数のろくを通します。",
           "focus": [4, 5],
           "mark": [
             {
@@ -292,7 +292,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
         },
         {
           "ref": "SRC-typescriptbook-statements-for-of",
@@ -357,7 +357,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "文字列型\t\"string\""
         },
         {
           "ref": "SRC-typescriptbook-statements-for-of",

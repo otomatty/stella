@@ -351,7 +351,7 @@
         },
         {
           "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
-          "quote": "When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left. In those cases, TypeScript will use a never type to represent a state which shouldn’t exist."
+          "quote": "TypeScript also uses switch statements and equality checks like ===, !==, ==, and != to narrow types."
         },
         {
           "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
@@ -390,7 +390,7 @@
           "focus": [2, 3, 4, 5]
         },
         {
-          "say": "default に残る pass の型は \"tour\" です。",
+          "say": "default に残る pass の型は tour です。",
           "speech": "デフォルトに残るパスの型はツアーです。",
           "focus": [6],
           "set": {

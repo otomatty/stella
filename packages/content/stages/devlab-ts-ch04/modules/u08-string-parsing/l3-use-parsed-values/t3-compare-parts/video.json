@@ -59,7 +59,7 @@
           }
         },
         {
-          "say": "文字列の比較では、左が小さいとは判定されません。",
+          "say": "文字列のまま比べると、左が小さいとは判定されません。",
           "focus": [2],
           "set": {
             "left < right": "false"
@@ -136,7 +136,7 @@
           }
         },
         {
-          "say": "右の欄にも同じ変換をかけます。",
+          "say": "右の欄も同じように数値に変えます。",
           "part": {
             "line": 1,
             "text": "map(Number)"
@@ -162,8 +162,8 @@
           "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
         }
       ],
       "code": [
@@ -199,7 +199,7 @@
           }
         },
         {
-          "say": "同じ位置の値を、右から読みます。",
+          "say": "同じ位置の値を、右から取り出します。",
           "part": {
             "line": 2,
             "text": "right[i]"
@@ -266,6 +266,10 @@
         {
           "ref": "SRC-mdn-js-return-20261119",
           "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
         }
       ],
       "code": [
@@ -301,6 +305,10 @@
         {
           "ref": "SRC-mdn-js-return-20261119",
           "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
         }
       ],
       "code": [
@@ -369,8 +377,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-entries-20261204",
-          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",

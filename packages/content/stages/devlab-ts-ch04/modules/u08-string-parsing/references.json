@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u08-string-parsing@9",
-  "contentHash": "ff15fde1e93b35a7788a4127f04fe848827691fb893a410520899c4a75c51c6a",
+  "unitId": "devlab-ts-ch04/u08-string-parsing@10",
+  "contentHash": "54343a99790e8884b460af005cfa50ecd507d3aa3d5ed94ffce148a81d4868ad",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -191,9 +191,10 @@
         "SRC-mdn-js-string-split-20261203",
         "SRC-mdn-js-array-entries-20261204",
         "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-sort-20261203"
       ],
-      "usedFor": "スライドと絵コンテで参照。分類番号の数値を先頭から比較する流れを、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。分類番号の数値を先頭から比較する流れを、コード例・確認問題・呼び出し結果で説明。比較関数の戻り値の負・正・零が表す順序を絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -224,9 +225,12 @@
         "SRC-mdn-js-regexp-reference-20261204",
         "SRC-mdn-js-regexp-input-boundary-20261204",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-rangeerror-20261204",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-message-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。読み取りと受付の例外を同じ形の結果にする流れを、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。読み取りと受付の例外を同じ形の結果にする流れを、コード例・確認問題・呼び出し結果で説明。RangeError、instanceof、message に基づいて失敗時の案内を返す流れを絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

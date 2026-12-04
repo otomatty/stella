@@ -23,16 +23,11 @@
           "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
         }
       ],
-      "code": ["const shelfCode = \"H6\";", "console.log(shelfCode);"],
+      "code": ["const shelfCode = \"H6\";"],
       "show": [0],
       "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "console.log(shelfCode)",
-            "result": "H6"
-          }
-        ]
+        "kind": "values",
+        "items": ["元の棚コード"]
       },
       "beats": [
         {
@@ -44,18 +39,15 @@
           }
         },
         {
-          "say": "まず棚コードをそのまま表示します。",
-          "type": [1]
-        },
-        {
-          "say": "表示には H6 の二文字だけが出ます。",
-          "speech": "表示にはエイチシックスの二文字だけが出ます。",
-          "row": [0]
-        },
-        {
-          "say": "この表示に引用符はありません。",
-          "focus": [1],
-          "pause": 0.5
+          "say": "元の棚コードに入っているのは、H6 の二文字です。",
+          "speech": "元の棚コードに入っているのは、エイチシックスの二文字です。",
+          "part": {
+            "line": 0,
+            "text": "H6"
+          },
+          "set": {
+            "元の棚コード": "H6"
+          }
         }
       ]
     },
@@ -254,56 +246,48 @@
           "quote": "JSON strings must be delimited by double (not single) quotes:"
         }
       ],
-      "code": [
-        "const shelfCode = \"H6\";",
-        "const loggedCode = JSON.stringify(shelfCode);",
-        "console.log(shelfCode);",
-        "console.log(loggedCode);"
-      ],
-      "show": [0, 1],
+      "code": ["const shelfCode = \"H6\";", "const loggedCode = JSON.stringify(shelfCode);"],
+      "show": [],
       "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "console.log(shelfCode)",
-            "result": "H6"
-          },
-          {
-            "call": "console.log(loggedCode)",
-            "result": "\"H6\""
-          }
-        ]
+        "kind": "values",
+        "items": ["元の棚コード", "変換した文字列"]
       },
       "beats": [
         {
-          "say": "画面の上段が元の棚コードです。",
-          "focus": [0]
+          "say": "上の行が元の棚コードです。",
+          "focus": [0],
+          "type": [0]
         },
         {
-          "say": "最初の表示には元の棚コードを渡します。",
-          "type": [2]
+          "say": "元の文字列に入っているのは、H6 の二文字です。",
+          "speech": "元の文字列に入っているのは、エイチシックスの二文字です。",
+          "part": {
+            "line": 0,
+            "text": "H6"
+          },
+          "set": {
+            "元の棚コード": "H6"
+          }
         },
         {
-          "say": "一つ目は H6 の二文字です。",
-          "speech": "一つ目はエイチシックスの二文字です。",
-          "row": [0]
-        },
-        {
-          "say": "変換した文字列は loggedCode にあります。",
-          "speech": "変換した文字列はログドコードにあります。",
+          "say": "変換した文字列は loggedCode に入ります。",
+          "speech": "変換した文字列はログドコードに入ります。",
+          "type": [1],
           "part": {
             "line": 1,
             "text": "loggedCode"
           }
         },
         {
-          "say": "次の表示には変換した文字列を渡します。",
-          "type": [3]
-        },
-        {
-          "say": "二つ目は引用符付きの H6 です。",
-          "speech": "二つ目は引用符付きのエイチシックスです。",
-          "row": [1]
+          "say": "変換した文字列には、H6 の両端の引用符も入ります。",
+          "speech": "変換した文字列には、エイチシックスの両端の引用符も入ります。",
+          "part": {
+            "line": 1,
+            "text": "JSON.stringify"
+          },
+          "set": {
+            "変換した文字列": "\"H6\""
+          }
         }
       ]
     }

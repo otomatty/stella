@@ -126,16 +126,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-statements-exception",
-          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
         },
         {
-          "ref": "SRC-typescriptbook-builtin-api-error",
-          "quote": "Errorオブジェクトを作るにはErrorクラスをnewします。例外を投げるためにはthrowを使います。"
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests to see if the prototype property of a constructor appears anywhere in the prototype chain of an object. The return value is a boolean value. Its behavior can be customized with Symbol.hasInstance."
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "By default, the message property is an empty string, but this behavior can be overridden for an instance by specifying a message as the first argument to the Error constructor."
         }
       ],
       "code": [

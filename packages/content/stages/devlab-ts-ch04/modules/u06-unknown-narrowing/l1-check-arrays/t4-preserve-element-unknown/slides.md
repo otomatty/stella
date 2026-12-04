@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-typescriptbook-statements-unknown, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-addition-assignment-20261203, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-typeof, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-typescriptbook-statements-unknown, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-addition-assignment-20261203, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-typeof, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-array-array-literal]
 id: 6-1-4
 title: 配列の中身の確認を続ける
 takeaway: "Array.isArray で配列だと分かったら、readonly unknown[] で受け直し、要素の型も確かめます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-never, SRC-typescriptbook-functions-void-type, SRC-typescriptbook-statements-exception, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261119, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-error-message-20261204, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-if-else]
+sourceRefs: [SRC-typescriptbook-statements-never, SRC-typescriptbook-functions-void-type, SRC-typescriptbook-statements-exception, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261119, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-error-message-20261204, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-if-else, SRC-typescriptbook-functions-function-declaration, SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204]
 id: 7-1-1
 title: 呼び出し元へ値を返さない関数を書く
 takeaway: "必ず例外を投げて呼び出し元へ戻らない関数には、戻り値の型に never を書けます。"

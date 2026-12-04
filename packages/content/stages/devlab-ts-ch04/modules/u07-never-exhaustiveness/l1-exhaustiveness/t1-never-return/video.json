@@ -79,12 +79,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-statements-exception",
-          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function increment(num: number): number"
         },
         {
           "ref": "SRC-typescriptbook-statements-never",
-          "quote": "たとえば、例外が必ず発生する関数の戻り値です。戻り値は絶対に取れません。そのため、戻り値の型はnever型になります。"
+          "quote": "never型は「値を持たない」を意味するTypeScriptの特別な型です。"
         },
         {
           "ref": "SRC-typescriptbook-statements-never",
@@ -246,8 +246,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-try-catch-20261204",
-          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+          "ref": "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+          "quote": "With the flag useUnknownInCatchVariables enabled, then you do not need the additional syntax (: unknown) nor a linter rule to try enforce this behavior."
         },
         {
           "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
@@ -359,8 +359,8 @@
           "focus": [5]
         },
         {
-          "say": "R8 は空の文字列に等しくありません。",
-          "speech": "アールエイトは空の文字列に等しくありません。",
+          "say": "R8 は空の文字列ではありません。",
+          "speech": "アールエイトは空の文字列ではありません。",
           "part": {
             "line": 1,
             "text": "code === \"\""

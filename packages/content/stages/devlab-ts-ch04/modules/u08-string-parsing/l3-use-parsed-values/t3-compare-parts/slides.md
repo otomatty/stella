@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-map-20261203, SRC-mdn-js-number-20261119, SRC-mdn-js-string-split-20261203, SRC-mdn-js-array-entries-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-map-20261203, SRC-mdn-js-number-20261119, SRC-mdn-js-string-split-20261203, SRC-mdn-js-array-entries-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-return-20261119, SRC-mdn-js-array-sort-20261203]
 id: 8-3-3
 title: 最初に異なる番号で順序を決める
 takeaway: "分類番号を数値に変え、先頭から比べて値が初めて違う欄で順序を決めます。"

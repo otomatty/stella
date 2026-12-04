@@ -17,6 +17,10 @@
         {
           "ref": "SRC-typescriptbook-statements-unknown",
           "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "'value' is of type 'unknown'."
         }
       ],
       "code": [
@@ -175,7 +179,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "文字列型\t\"string\""
         }
       ],
       "code": [
@@ -214,7 +218,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "文字列型\t\"string\""
         }
       ],
       "code": [

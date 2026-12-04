@@ -23,7 +23,7 @@
         },
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
         },
         {
           "ref": "SRC-mdn-js-trim-20261119",
@@ -112,7 +112,7 @@
           }
         },
         {
-          "say": "数値と確かめた側では、その値を使います。",
+          "say": "数値だった場合は、その値を使います。",
           "type": [2, 3],
           "focus": [3],
           "set": {
@@ -142,8 +142,8 @@
           }
         },
         {
-          "say": "文字が残っている側では Number で変換します。",
-          "speech": "文字が残っている側ではナンバーで変換します。",
+          "say": "文字が残っていれば、Number で変換します。",
+          "speech": "文字が残っていれば、ナンバーで変換します。",
           "type": [5],
           "focus": [5],
           "set": {
@@ -170,7 +170,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\""
         },
         {
           "ref": "SRC-mdn-js-number-isfinite-20261204",
@@ -526,7 +526,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-typeof",
-          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+          "quote": "数値型\t\"number\""
         },
         {
           "ref": "SRC-mdn-js-number-isfinite-20261204",

@@ -27,8 +27,8 @@
           "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。\nunknown型にはどのような値も代入できます。"
         },
         {
-          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
-          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
         }
       ],
       "code": [
@@ -63,16 +63,16 @@
           "type": [1]
         },
         {
-          "say": "引用符がない 7 は、数値として読み込まれます。",
-          "speech": "引用符がないななは、数値として読み込まれます。",
+          "say": "この JSON からは、貸出日数が数値の 7 として得られます。",
+          "speech": "このジェイソンからは、貸出日数が数値のななとして得られます。",
           "set": {
             "loanDays の値": "7"
           },
           "type": [2]
         },
         {
-          "say": "引用符が付いた 7 は、文字列として読み込まれます。",
-          "speech": "引用符が付いたななは、文字列として読み込まれます。",
+          "say": "次の JSON では、貸出日数は文字列の 7 です。",
+          "speech": "次のジェイソンでは、貸出日数は文字列のななです。",
           "set": {
             "loanDays の値": "\"7\""
           },
@@ -220,8 +220,8 @@
           "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
-          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
         }
       ],
       "code": [
@@ -559,8 +559,8 @@
           }
         },
         {
-          "say": "JSON の読み取りの行で例外が出ます。",
-          "speech": "ジェイソンの読み取りの行で例外が出ます。",
+          "say": "JSON を読み取る行で例外が出ます。",
+          "speech": "ジェイソンを読み取る行で例外が出ます。",
           "focus": [2],
           "set": {
             "読み取りの例外": "SyntaxError"

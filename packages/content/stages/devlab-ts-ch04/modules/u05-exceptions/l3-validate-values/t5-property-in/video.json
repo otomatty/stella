@@ -77,15 +77,15 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-in-operator-20261204",
-          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
+          "quote": "An expression with precedence 9 (relational operators) or above. Its value is coerced to a property key (a string or symbol)."
         },
         {
           "ref": "SRC-mdn-js-in-operator-20261204",
-          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+          "quote": "An expression with precedence 10 (bitwise shift) or above that evaluates to the object to check."
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "In a plain function, the call to that function evaluates to the return value."
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
         }
       ],
       "code": [
@@ -250,8 +250,8 @@
           ]
         },
         {
-          "say": "C は、継承した toString を調べます。",
-          "speech": "シーは、継承したトゥーストリングを調べます。",
+          "say": "C は、toString というキーを調べます。",
+          "speech": "シーは、トゥーストリングというキーを調べます。",
           "focus": [5, 6],
           "mark": [
             {
@@ -359,13 +359,12 @@
         "  return undefined;",
         "}",
         "const book = { loanDays: \"未定\" };",
-        "console.log(peekDays(book));",
-        "console.log(\"toString\" in book);"
+        "console.log(peekDays(book));"
       ],
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["entry", "キーの有無", "値の型", "戻り値", "toString の有無"]
+        "items": ["entry", "キーの有無", "値の型", "戻り値"]
       },
       "beats": [
         {
@@ -398,14 +397,6 @@
           "focus": [7],
           "set": {
             "戻り値": "\"未定\""
-          }
-        },
-        {
-          "say": "継承した toString も、in なら見つかります。",
-          "speech": "継承したトゥーストリングも、インなら見つかります。",
-          "focus": [8],
-          "set": {
-            "toString の有無": "true"
           }
         }
       ]
