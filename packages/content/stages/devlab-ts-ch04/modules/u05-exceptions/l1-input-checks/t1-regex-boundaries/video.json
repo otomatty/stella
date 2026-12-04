@@ -6,7 +6,7 @@
     "points": ["^ と $ を両端に置いて入力全体を照合する。"],
     "leaveOut": ["複数行フラグや他の文字クラスは扱わない。"]
   },
-  "summary": ["^ は入力の先頭、$ は入力の末尾", "両端を指定すると棚札全体を照合する"],
+  "summary": ["入力の先頭と末尾を指定します", "両端を指定すると棚札全体を照合します"],
   "scenes": [
     {
       "id": "part-of-shelf-tag",
@@ -192,8 +192,8 @@
           "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input. Both are assertions, so they don't consume any characters."
         },
         {
-          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
-          "quote": "Sometimes you want to make sure that your regex matches the entire input, not just a substring of the input. For example, if you are determining if a string is a valid identifier, you can add input boundary assertions to both ends of the pattern:"
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
         },
         {
           "ref": "SRC-typescriptbook-builtin-api-regexp",
@@ -231,8 +231,8 @@
           "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input. Both are assertions, so they don't consume any characters."
         },
         {
-          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
-          "quote": "Sometimes you want to make sure that your regex matches the entire input, not just a substring of the input. For example, if you are determining if a string is a valid identifier, you can add input boundary assertions to both ends of the pattern:"
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
         },
         {
           "ref": "SRC-typescriptbook-builtin-api-regexp",

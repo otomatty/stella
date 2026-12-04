@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-bigint, SRC-mdn-js-bigint-constructor-20261204, SRC-typescriptbook-values-types-variables-number, SRC-typescriptbook-statements-exception, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-typescriptbook-values-types-variables-bigint, SRC-mdn-js-bigint-constructor-20261204, SRC-typescriptbook-values-types-variables-number, SRC-typescriptbook-statements-exception, SRC-mdn-js-comparison-20261119, SRC-mdn-js-number-20261119, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261119]
 id: 5-3-1
 title: 長い整数の文字列を変換する
 takeaway: "資料番号の文字列は BigInt に直接渡し、変換できないときは catch で受けます。"

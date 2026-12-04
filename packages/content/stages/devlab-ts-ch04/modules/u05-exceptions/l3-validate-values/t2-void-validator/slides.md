@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-void-type, SRC-typescriptbook-statements-exception, SRC-typescriptbook-builtin-api-error, SRC-mdn-js-trim-20261119, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-typescriptbook-functions-void-type, SRC-typescriptbook-statements-exception, SRC-typescriptbook-builtin-api-error, SRC-mdn-js-trim-20261119, SRC-mdn-js-comparison-20261119, SRC-mdn-js-try-catch-20261204]
 id: 5-3-2
 title: 値を返さない検証を書く
 takeaway: "通ったときに値を使わない棚札の確認は、戻り値の型を void と書きます。"

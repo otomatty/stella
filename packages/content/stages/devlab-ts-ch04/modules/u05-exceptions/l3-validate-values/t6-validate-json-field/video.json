@@ -8,13 +8,8 @@
   "brief": {
     "goal": "—",
     "stuck": "JSON が読めれば、貸出日数も数値だと思ってしまう。",
-    "points": [
-      "JSON の結果を unknown で受け、貸出日数のキーと数値型を確認してから返す。"
-    ],
-    "leaveOut": [
-      "文字列の数値への変換",
-      "日数の範囲確認"
-    ]
+    "points": ["JSON の結果を unknown で受け、貸出日数のキーと数値型を確認してから返す。"],
+    "leaveOut": ["文字列の数値への変換", "日数の範囲確認"]
   },
   "scenes": [
     {
@@ -42,23 +37,16 @@
         "const entry: unknown = JSON.parse(text);",
         "const other: unknown = JSON.parse(quoted);"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "読み取った値"
-        ]
+        "items": ["入力", "loanDays の値"]
       },
       "beats": [
         {
           "say": "蔵書情報の JSON に、貸出日数の 7 が入っています。",
           "speech": "蔵書情報のジェイソンに、貸出日数のななが入っています。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "set": {
             "入力": "{\"loanDays\":7}"
           }
@@ -72,29 +60,23 @@
           "set": {
             "入力": "{\"loanDays\":\"7\"}"
           },
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "引用符がない 7 は、数値として読み込まれます。",
           "speech": "引用符がないななは、数値として読み込まれます。",
           "set": {
-            "読み取った値": "7"
+            "loanDays の値": "7"
           },
-          "type": [
-            2
-          ]
+          "type": [2]
         },
         {
           "say": "引用符が付いた 7 は、文字列として読み込まれます。",
           "speech": "引用符が付いたななは、文字列として読み込まれます。",
           "set": {
-            "読み取った値": "\"7\""
+            "loanDays の値": "\"7\""
           },
-          "type": [
-            3
-          ]
+          "type": [3]
         }
       ]
     },
@@ -134,11 +116,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "entry の型",
-          "キーの有無",
-          "値の型"
-        ]
+        "items": ["entry の型", "キーの有無", "値の型"]
       },
       "beats": [
         {
@@ -154,10 +132,7 @@
         },
         {
           "say": "オブジェクトとキーの有無を確かめます。",
-          "focus": [
-            3,
-            4
-          ],
+          "focus": [3, 4],
           "set": {
             "entry の型": "object",
             "キーの有無": "true"
@@ -184,9 +159,7 @@
         },
         {
           "say": "値が数値のときだけ貸出日数を返します。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "set": {
             "値の型": "number"
           }
@@ -213,30 +186,21 @@
         }
       ],
       "code": [
-        "const entry: unknown = JSON.parse(text);",
-        "if (typeof entry === \"object\" && entry !== null && \"loanDays\" in entry) {",
+        "function readDays(text: string): number {",
+        "  const entry: unknown = JSON.parse(text);",
+        "  if (typeof entry === \"object\" && entry !== null && \"loanDays\" in entry) {",
         "// A",
-        "  if (typeof entry.loanDays === \"string\") {",
+        "    if (typeof entry.loanDays === \"string\") {",
         "// B",
-        "  if (typeof entry.loanDays !== \"number\") {",
+        "    if (typeof entry.loanDays !== \"number\") {",
         "// C",
-        "  if (typeof entry.loanDays === \"number\") {"
+        "    if (typeof entry.loanDays === \"number\") {"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1, 2],
       "beats": [
         {
           "say": "貸出日数が数値の場合だけ、中へ進む行はどれですか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [3, 4, 5, 6, 7, 8]
         }
       ],
       "think": 5
@@ -261,27 +225,25 @@
         }
       ],
       "code": [
-        "const entry: unknown = JSON.parse(text);",
-        "if (typeof entry === \"object\" && entry !== null && \"loanDays\" in entry) {",
+        "function readDays(text: string): number {",
+        "  const entry: unknown = JSON.parse(text);",
+        "  if (typeof entry === \"object\" && entry !== null && \"loanDays\" in entry) {",
         "// A",
-        "  if (typeof entry.loanDays === \"string\") {",
+        "    if (typeof entry.loanDays === \"string\") {",
         "// B",
-        "  if (typeof entry.loanDays !== \"number\") {",
+        "    if (typeof entry.loanDays !== \"number\") {",
         "// C",
-        "  if (typeof entry.loanDays === \"number\") {"
+        "    if (typeof entry.loanDays === \"number\") {"
       ],
       "show": true,
       "beats": [
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [7, 8],
           "mark": [
             {
-              "line": 7,
+              "line": 8,
               "kind": "check"
             }
           ]
@@ -289,13 +251,10 @@
         {
           "say": "A は、文字列の 7 を通す条件です。",
           "speech": "エーは、文字列のななを通す条件です。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [3, 4],
           "mark": [
             {
-              "line": 3,
+              "line": 4,
               "kind": "cross"
             }
           ]
@@ -303,13 +262,10 @@
         {
           "say": "B は、数値の 7 を外す条件です。",
           "speech": "ビーは、数値のななを外す条件です。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [5, 6],
           "mark": [
             {
-              "line": 5,
+              "line": 6,
               "kind": "cross"
             }
           ]
@@ -317,13 +273,10 @@
         {
           "say": "C は、数値の 7 を通す条件です。",
           "speech": "シーは、数値のななを通す条件です。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [7, 8],
           "mark": [
             {
-              "line": 7,
+              "line": 8,
               "kind": "check"
             }
           ]
@@ -368,29 +321,19 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "text",
-          "entry",
-          "値の型",
-          "戻り値"
-        ]
+        "items": ["text", "entry", "値の型", "戻り値"]
       },
       "beats": [
         {
           "say": "貸出日数が数値になっている記録を渡します。",
-          "focus": [
-            12,
-            13
-          ],
+          "focus": [12, 13],
           "set": {
             "text": "{\"loanDays\":7}"
           }
         },
         {
           "say": "読み取った蔵書情報には貸出日数のキーがあります。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "entry": "{ loanDays: 7 }"
           }
@@ -408,9 +351,7 @@
         {
           "say": "返るのは、数値の 7 です。",
           "speech": "返るのは、数値のななです。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "set": {
             "戻り値": "7"
           }
@@ -455,20 +396,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "text",
-          "entry",
-          "値の型",
-          "例外"
-        ]
+        "items": ["text", "entry", "値の型", "例外"]
       },
       "beats": [
         {
           "say": "次は、貸出日数が文字列の記録を渡します。",
-          "focus": [
-            12,
-            13
-          ],
+          "focus": [12, 13],
           "set": {
             "text": "{\"loanDays\":\"7\"}"
           }
@@ -476,9 +409,7 @@
         {
           "say": "JSON の読み取りは通ります。",
           "speech": "ジェイソンの読み取りは通ります。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "entry": "{ loanDays: \"7\" }"
           }
@@ -495,9 +426,7 @@
         },
         {
           "say": "関数の最後で、日数不明という例外を投げます。",
-          "focus": [
-            10
-          ],
+          "focus": [10],
           "set": {
             "例外": "日数不明"
           }
@@ -541,32 +470,24 @@
       ],
       "show": true,
       "panel": {
-        "kind": "values",
-        "items": [
-          "text",
-          "キーの有無",
-          "例外"
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readDays(text)",
+            "result": "日数不明"
+          }
         ]
       },
       "beats": [
         {
           "say": "次は、貸出日数がない記録です。",
-          "focus": [
-            12,
-            13
-          ],
-          "set": {
-            "text": "{}"
-          }
+          "focus": [12]
         },
         {
           "say": "今回は、キーがあるかの確認で外れます。",
           "part": {
             "line": 4,
             "text": "\"loanDays\" in entry"
-          },
-          "set": {
-            "キーの有無": "false"
           }
         },
         {
@@ -584,12 +505,8 @@
         },
         {
           "say": "この場合も、関数の最後で日数不明を投げます。",
-          "focus": [
-            10
-          ],
-          "set": {
-            "例外": "日数不明"
-          }
+          "focus": [10],
+          "row": [0]
         }
       ]
     },
@@ -631,19 +548,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "text",
-          "読み取りの例外",
-          "呼び出し側への例外"
-        ]
+        "items": ["text", "読み取りの例外", "呼び出し側への例外"]
       },
       "beats": [
         {
           "say": "最後に、開く波かっこだけの文字列を渡します。",
-          "focus": [
-            12,
-            13
-          ],
+          "focus": [12, 13],
           "set": {
             "text": "{"
           }
@@ -651,9 +561,7 @@
         {
           "say": "JSON の読み取りの行で例外が出ます。",
           "speech": "ジェイソンの読み取りの行で例外が出ます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "読み取りの例外": "SyntaxError"
           }
@@ -661,16 +569,12 @@
         {
           "say": "読み取りの行から catch へ移ります。",
           "speech": "読み取りの行からキャッチへ移ります。",
-          "focus": [
-            7
-          ]
+          "focus": [7]
         },
         {
           "say": "今度は catch の中で日数不明を投げます。",
           "speech": "今度はキャッチの中で日数不明を投げます。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "set": {
             "呼び出し側への例外": "日数不明"
           }

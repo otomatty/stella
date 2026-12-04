@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-exception, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-statements-exception, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119, SRC-mdn-js-try-catch-20261204]
 id: 5-4-3
 title: どちらの経路でも後片付けする
 takeaway: "貸出処理が成功しても失敗しても、finally で端末の使用中表示を解除します。"

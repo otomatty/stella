@@ -7,13 +7,8 @@
   "brief": {
     "goal": "RangeError",
     "stuck": "座席番号が範囲外だと分かっても、どの種類の例外で伝えるか迷う。",
-    "points": [
-      "座席番号が許された範囲から外れたら RangeError を投げる。"
-    ],
-    "leaveOut": [
-      "整数以外の検証",
-      "独自の例外クラス"
-    ]
+    "points": ["座席番号が許された範囲から外れたら RangeError を投げる。"],
+    "leaveOut": ["整数以外の検証", "独自の例外クラス"]
   },
   "scenes": [
     {
@@ -35,20 +30,11 @@
           "quote": "If x can be converted to true, returns x; else, returns y."
         }
       ],
-      "code": [
-        "const desk = 7;",
-        "const outside = desk < 1 || desk > 6;",
-        "console.log(outside);"
-      ],
+      "code": ["const desk = 7;", "const outside = desk < 1 || desk > 6;", "console.log(outside);"],
       "show": false,
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "下限より小さい",
-          "上限より大きい",
-          "範囲外"
-        ]
+        "items": ["入力", "下限より小さい", "上限より大きい", "範囲外"]
       },
       "beats": [
         {
@@ -57,9 +43,7 @@
           "set": {
             "入力": "7"
           },
-          "type": [
-            0
-          ]
+          "type": [0]
         },
         {
           "say": "左の比較で、1 より小さいかを調べます。",
@@ -71,9 +55,7 @@
           "set": {
             "下限より小さい": "false"
           },
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "右の比較で、6 より大きいかを調べます。",
@@ -92,9 +74,7 @@
           "set": {
             "範囲外": "true"
           },
-          "type": [
-            2
-          ]
+          "type": [2]
         }
       ]
     },
@@ -128,19 +108,13 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "desk",
-          "条件",
-          "例外"
-        ]
+        "items": ["desk", "条件", "例外"]
       },
       "beats": [
         {
           "say": "座席番号の 7 を checkDesk に渡します。",
           "speech": "座席番号のななをチェックデスクに渡します。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "set": {
             "desk": "7"
           }
@@ -148,9 +122,7 @@
         {
           "say": "上限を超えているので、if の中へ進みます。",
           "speech": "上限を超えているので、イフの中へ進みます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "set": {
             "条件": "true"
           }
@@ -192,7 +164,7 @@
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The expression whose value is to be returned. If omitted, undefined is returned."
+          "quote": "The expression whose value is to be returned. If omitted, undefined is returned.\nDescription\nThe return statement can only be used within function bodies. When a return statement is used in a function body, the execution of the function is stopped."
         },
         {
           "ref": "SRC-mdn-js-rangeerror-20261204",
@@ -209,22 +181,12 @@
         "// C",
         "    throw new RangeError(\"席は1〜6\");"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "beats": [
         {
           "say": "7 番を受け取ったとき、範囲外だと種類で伝える行はどれですか。",
           "speech": "ななばんを受け取ったとき、範囲外だと種類で伝える行はどれですか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ],
       "think": 5
@@ -241,7 +203,7 @@
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The expression whose value is to be returned. If omitted, undefined is returned."
+          "quote": "The expression whose value is to be returned. If omitted, undefined is returned.\nDescription\nThe return statement can only be used within function bodies. When a return statement is used in a function body, the execution of the function is stopped."
         },
         {
           "ref": "SRC-mdn-js-rangeerror-20261204",
@@ -263,10 +225,7 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -277,10 +236,7 @@
         {
           "say": "A は、普通の Error を投げます。",
           "speech": "エーは、普通のエラーを投げます。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "mark": [
             {
               "line": 3,
@@ -291,10 +247,7 @@
         {
           "say": "B は、例外を投げずに関数を終えます。",
           "speech": "ビーは、例外を投げずに関数を終えます。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -305,10 +258,7 @@
         {
           "say": "C は、範囲外を表す RangeError を投げます。",
           "speech": "シーは、範囲外を表すレンジエラーを投げます。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -348,24 +298,18 @@
       ],
       "show": true,
       "panel": {
-        "kind": "values",
-        "items": [
-          "desk",
-          "下限より小さい",
-          "上限より大きい",
-          "表示"
-        ]
+        "kind": "numberLine",
+        "from": 0,
+        "to": 7,
+        "items": ["下限より小さい", "上限より大きい", "表示"]
       },
       "beats": [
         {
           "say": "上限ちょうどの 6 を渡します。",
           "speech": "上限ちょうどのろくを渡します。",
-          "focus": [
-            5
-          ],
-          "set": {
-            "desk": "6"
-          }
+          "focus": [5],
+          "range": [1, 6],
+          "plot": { "at": 6, "label": "6" }
         },
         {
           "say": "6 は下限の 1 より小さくありません。",
@@ -391,9 +335,7 @@
         },
         {
           "say": "確認を終えると、受付へと表示します。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "表示": "受付へ"
           }
@@ -436,28 +378,20 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "desk",
-          "例外",
-          "error の型"
-        ]
+        "items": ["desk", "例外", "error の型"]
       },
       "beats": [
         {
           "say": "try の中で座席番号の 7 を渡します。",
           "speech": "トライの中で座席番号のななを渡します。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "desk": "7"
           }
         },
         {
           "say": "範囲外なので、例外を投げる行に進みます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "例外": "RangeError"
           }
@@ -465,9 +399,7 @@
         {
           "say": "投げた例外を catch で受けます。",
           "speech": "投げた例外をキャッチで受けます。",
-          "focus": [
-            7
-          ]
+          "focus": [7]
         },
         {
           "say": "この設定では、受けた error の型は unknown です。",
@@ -518,19 +450,13 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "error の型",
-          "条件",
-          "message"
-        ]
+        "items": ["error の型", "条件", "message"]
       },
       "beats": [
         {
           "say": "catch で受けた直後の型は unknown です。",
           "speech": "キャッチで受けた直後の型はアンノウンです。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "error の型": "unknown"
           }
@@ -538,9 +464,7 @@
         {
           "say": "instanceof で、例外の種類を確かめます。",
           "speech": "インスタンスオブで、例外の種類を確かめます。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "set": {
             "条件": "true"
           }
@@ -548,9 +472,7 @@
         {
           "say": "条件を通った側では、型が RangeError に絞られます。",
           "speech": "条件を通った側では、型がレンジエラーに絞られます。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "set": {
             "error の型": "RangeError"
           }

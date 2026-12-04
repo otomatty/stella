@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch04/u05-exceptions@6",
-  "contentHash": "689b7b16a5280fd62e413a5a24ea2974cfaaea31562ffb0b8c390e333da92bd8",
+  "contentHash": "be58075570d825e12e66c01634144e0d94ee26e549ae8be1c2913dc6b581f5fe",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -11,7 +11,7 @@
         "SRC-mdn-js-regexp-reference-20261204",
         "SRC-mdn-js-regexp-input-boundary-20261204"
       ],
-      "usedFor": "正規表現のリテラル、数字 1 桁と照合する記号、入力の両端を指定するアンカーと test の説明と例。",
+      "usedFor": "スライドと絵コンテで参照。棚札の両端を指定した照合と、部分一致との違いをコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -24,23 +24,33 @@
         "SRC-mdn-js-regexp-input-boundary-20261204",
         "SRC-typescriptbook-builtin-api-regexp"
       ],
-      "usedFor": "ハイフンが 0 回か 1 回、数字が 1 回以上続く形を照合する説明と例。",
+      "usedFor": "スライドと絵コンテで参照。返却番号のハイフンと数字に対する回数指定をコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-input-checks/t3-catch-failure/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-statements-exception"],
-      "usedFor": "読み込み関数が投げた例外を捕捉し、受け取った値を使わない catch で案内を返す説明と例。",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-try-catch-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。蔵書の読み込みで例外が出たときに窓口への案内を返す経路をコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-input-checks/t4-read-json/slides.md",
-      "sourceRefs": ["SRC-mdn-js-json-parse-20261204", "SRC-typescriptbook-statements-exception"],
-      "usedFor": "保存した棚の情報を JSON.parse で値に戻し、JSON の文法に合わない入力を捕捉する説明と例。",
+      "sourceRefs": [
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。棚の記録を配列へ読み戻す操作と、無効な JSON で例外を受ける経路をコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -173,9 +183,12 @@
         "SRC-mdn-js-bigint-constructor-20261204",
         "SRC-typescriptbook-values-types-variables-number",
         "SRC-typescriptbook-statements-exception",
-        "SRC-mdn-js-comparison-20261119"
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "資料番号の桁を保つ BigInt の変換と、変換できない入力で起きる例外をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。長い資料番号の変換で桁を保つ書き方と、変換に失敗したときの処理をコード例・確認問題・実行結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -187,9 +200,10 @@
         "SRC-typescriptbook-statements-exception",
         "SRC-typescriptbook-builtin-api-error",
         "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-comparison-20261119"
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-try-catch-20261204"
       ],
-      "usedFor": "棚札を確かめる void 関数の正常終了と、確認に失敗したときの例外をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。印刷前に棚札を検証する void 関数と、空白だけの場合の例外をコード例・確認問題・実行結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -201,9 +215,15 @@
         "SRC-typescriptbook-statements-exception",
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-logical-or-20261119"
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-rangeerror-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+        "SRC-mdn-js-error-message-20261204"
       ],
-      "usedFor": "座席番号の範囲外で投げる RangeError と、instanceof による判定をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。閲覧席の範囲外を RangeError で伝え、捕まえた例外から理由を読む流れをコード例・確認問題・実行結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -213,9 +233,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-statements-unknown",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-mdn-js-logical-and-20261119"
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "蔵書情報の typeof の結果と null を除く条件による型の絞り込みをコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。蔵書情報の typeof と null の除外を組み合わせる判定をコード例・確認問題・実行結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -225,9 +246,11 @@
       "sourceRefs": [
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
-        "SRC-typescriptbook-statements-unknown"
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-in-operator-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "貸出日数のキーを in 演算子で確かめ、継承したキーも判定されることと値の型の確認をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。貸出日数のキーの有無を in で調べ、継承したキーと値の型を区別することをコード例・確認問題・実行結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -240,9 +263,13 @@
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
         "SRC-mdn-js-logical-and-20261119",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-in-operator-20261204",
+        "SRC-mdn-js-try-catch-20261204"
       ],
-      "usedFor": "JSON から得た蔵書情報を unknown で受け、貸出日数の存在と型を確かめる順序をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。蔵書情報の JSON を読み、貸出日数を存在と型で確かめ、失敗の経路を追うコード例・確認問題・実行結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -272,9 +299,12 @@
         "SRC-typescriptbook-statements-for-of",
         "SRC-mdn-js-array-entries-20261204",
         "SRC-mdn-js-array-push",
-        "SRC-typescriptbook-builtin-api-error"
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "貸出記録のループの内側で例外を受け、失敗を記録して次の回へ進む処理をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。ループ内で貸出記録の例外を受け、後続も読んで失敗した位置を返す流れをコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -287,17 +317,25 @@
         "SRC-mdn-js-json-parse-20261204",
         "SRC-typescriptbook-statements-unknown",
         "SRC-typescriptbook-builtin-api-error",
-        "SRC-typescriptlang-handbook-narrowing-20261130"
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "棚一覧を読めなかったときに Error.cause へ元の例外を残し、呼び出し元で確かめる処理をコード例で説明。",
+      "usedFor": "スライドと絵コンテで参照。案内用の例外に元の読み取り例外を残し、呼び出し元で種類と案内を確かめる流れをコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l4-recover-and-clean-up/t3-finally/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-statements-exception", "SRC-mdn-js-return-20261119"],
-      "usedFor": "貸出処理の成功と失敗の両経路で、戻る前に finally で表示を解除する処理をコード例で説明。",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-try-catch-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。通信に成功する経路と失敗する経路で、戻る前の使用中表示の解除を追う流れをコード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

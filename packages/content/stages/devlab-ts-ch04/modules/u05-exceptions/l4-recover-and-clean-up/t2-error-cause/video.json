@@ -470,27 +470,27 @@
       ],
       "show": true,
       "panel": {
-        "kind": "values",
-        "items": ["text", "戻り値"]
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "loadShelf(text)",
+            "result": "[\"北1\"]"
+          }
+        ]
       },
       "beats": [
         {
           "say": "末尾までそろった棚一覧も渡します。",
-          "focus": [7],
-          "set": {
-            "text": "'[\"北1\"]'"
-          }
+          "focus": [7]
         },
         {
           "say": "今回は読み取った配列がそのまま返ります。",
-          "focus": [2],
-          "set": {
-            "戻り値": "[\"北1\"]"
-          }
+          "focus": [2]
         },
         {
           "say": "呼び出し元に棚一覧が届きます。",
-          "focus": [8]
+          "focus": [8],
+          "row": [0]
         }
       ]
     }

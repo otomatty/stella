@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-exception, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-for-of, SRC-mdn-js-array-entries-20261204, SRC-mdn-js-array-push, SRC-typescriptbook-builtin-api-error]
+sourceRefs: [SRC-typescriptbook-statements-exception, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-for-of, SRC-mdn-js-array-entries-20261204, SRC-mdn-js-array-push, SRC-typescriptbook-builtin-api-error, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 5-4-1
 title: 1 件失敗しても次の記録を読む
 takeaway: "貸出記録を読む try・catch はループの内側に置き、失敗を控えて次の記録へ進みます。"

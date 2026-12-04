@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-error-cause-20261204, SRC-typescriptbook-statements-exception, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-unknown, SRC-typescriptbook-builtin-api-error, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-mdn-js-error-cause-20261204, SRC-typescriptbook-statements-exception, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-unknown, SRC-typescriptbook-builtin-api-error, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-error-message-20261204, SRC-mdn-js-return-20261119]
 id: 5-4-2
 title: 元の例外を残して伝える
 takeaway: "案内用の Error を作るときに cause を渡すと、読み取りで受け取った元の例外を残せます。"

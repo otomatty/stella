@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-exception, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261119]
 id: 5-1-4
 title: JSON の文字列から値を読み取る
 takeaway: "保存した棚の情報は JSON.parse で値に戻し、JSON の形が崩れていたら catch で扱います。"
