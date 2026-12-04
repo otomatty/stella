@@ -1,0 +1,450 @@
+{
+  "schema": 2,
+  "summary": [
+    "延滞30日は二つの条件に当てはまります。",
+    "範囲が狭い30日以上を先に調べます。",
+    "案内を返すと、関数はそこで終わります。"
+  ],
+  "brief": {
+    "goal": "延滞 30 日以上を先に判定し、次に 7 日以上を判定して、最初に当てはまる案内を返せる。",
+    "stuck": "延滞が30日のとき、7日以上にも当てはまるので、先にどちらを調べるか迷う。",
+    "points": ["延滞日数の条件が重なるときは、範囲が狭い30日以上を先に調べます。"],
+    "leaveOut": ["else if を使った書き換え", "日数の入力検証"]
+  },
+  "scenes": [
+    {
+      "id": "overlapping-days",
+      "kind": "code",
+      "role": "example",
+      "title": "延滞30日で案内が食い違う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "TypeScriptでnumber型の型注釈はnumberを用います。"
+        }
+      ],
+      "code": [
+        "function overdueNotice(overdueDays: number): string {",
+        "  if (overdueDays >= 7) {",
+        "    return \"返却のお願い\";",
+        "  }",
+        "  if (overdueDays >= 30) {",
+        "    return \"窓口へ連絡\";",
+        "  }",
+        "  return \"連絡なし\";",
+        "}",
+        "",
+        "console.log(overdueNotice(30));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "numberLine",
+        "from": 29,
+        "to": 31
+      },
+      "beats": [
+        {
+          "say": "延滞30日には、窓口への連絡を案内したいです。",
+          "speech": "延滞三十日には、窓口への連絡を案内したいです。",
+          "type": [10],
+          "plot": {
+            "at": 30,
+            "label": "30日"
+          },
+          "focus": [10]
+        },
+        {
+          "say": "延滞30日は二つの条件に当てはまります。",
+          "speech": "延滞三十日は二つの条件に当てはまります。",
+          "focus": [1, 4],
+          "tick": [
+            {
+              "at": 30,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "7日以上を先に調べると、返却のお願いが返ります。",
+          "speech": "七日以上を先に調べると、返却のお願いが返ります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "案内を返すと、関数はそこで終わります。",
+          "part": {
+            "line": 2,
+            "text": "return"
+          }
+        },
+        {
+          "say": "窓口の案内を選ぶ行には届きません。",
+          "focus": [4, 5]
+        }
+      ]
+    },
+    {
+      "id": "narrow-first",
+      "kind": "code",
+      "role": "syntax",
+      "title": "範囲が狭い条件を先に置く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "function overdueNotice(overdueDays: number): string {",
+        "  if (overdueDays >= 30) {",
+        "    return \"窓口へ連絡\";",
+        "  }",
+        "  if (overdueDays >= 7) {",
+        "    return \"返却のお願い\";",
+        "  }",
+        "  return \"連絡なし\";",
+        "}"
+      ],
+      "show": [0, 7, 8],
+      "panel": {
+        "kind": "numberLine",
+        "from": 29,
+        "to": 31
+      },
+      "beats": [
+        {
+          "say": "範囲が狭い30日以上を先に調べます。",
+          "speech": "範囲が狭い三十日以上を先に調べます。",
+          "type": [1, 2, 3],
+          "part": {
+            "line": 1,
+            "text": "overdueDays >= 30"
+          },
+          "range": [30, 31]
+        },
+        {
+          "say": "30日ちょうどなら、ここで窓口の案内を返します。",
+          "speech": "三十日ちょうどなら、ここで窓口の案内を返します。",
+          "plot": {
+            "at": 30,
+            "label": "30日"
+          },
+          "focus": [2]
+        },
+        {
+          "say": "29日では、最初の条件が成り立ちません。",
+          "speech": "二十九日では、最初の条件が成り立ちません。",
+          "plot": {
+            "at": 29,
+            "label": "29日"
+          },
+          "tick": [
+            {
+              "at": 29,
+              "kind": "cross"
+            }
+          ],
+          "focus": [1]
+        },
+        {
+          "say": "残った日数について、7日以上か調べます。",
+          "speech": "残った日数について、七日以上か調べます。",
+          "type": [4, 5, 6],
+          "part": {
+            "line": 4,
+            "text": "overdueDays >= 7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-first-condition-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "最初に置く条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "function overdueNotice(overdueDays: number): string {",
+        "// A",
+        "  if (overdueDays >= 7) { return \"窓口へ連絡\"; }",
+        "// B",
+        "  if (overdueDays >= 30) { return \"窓口へ連絡\"; }",
+        "// C",
+        "  if (overdueDays > 30) { return \"窓口へ連絡\"; }"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "30日から窓口の案内を返すには、最初にどの行を書きますか。",
+          "speech": "三十日から窓口の案内を返すには、最初にどの行を書きますか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-first-condition-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "最初に置く条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "function overdueNotice(overdueDays: number): string {",
+        "// A",
+        "  if (overdueDays >= 7) { return \"窓口へ連絡\"; }",
+        "// B",
+        "  if (overdueDays >= 30) { return \"窓口へ連絡\"; }",
+        "// C",
+        "  if (overdueDays > 30) { return \"窓口へ連絡\"; }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、29日にも窓口の案内を返します。",
+          "speech": "エーは、二十九日にも窓口の案内を返します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、30日から窓口の案内を返します。",
+          "speech": "ビーは、三十日から窓口の案内を返します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、30日ちょうどを取りこぼします。",
+          "speech": "シーは、三十日ちょうどを取りこぼします。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reminder-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "7日の前後で案内を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function overdueNotice(overdueDays: number): string {",
+        "  if (overdueDays >= 30) {",
+        "    return \"窓口へ連絡\";",
+        "  }",
+        "  if (overdueDays >= 7) {",
+        "    return \"返却のお願い\";",
+        "  }",
+        "  return \"連絡なし\";",
+        "}",
+        "",
+        "console.log(overdueNotice(6));",
+        "console.log(overdueNotice(7));",
+        "console.log(overdueNotice(8));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "overdueNotice(6)",
+            "result": "\"連絡なし\""
+          },
+          {
+            "call": "overdueNotice(7)",
+            "result": "\"返却のお願い\""
+          },
+          {
+            "call": "overdueNotice(8)",
+            "result": "\"返却のお願い\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "6日を渡すと、連絡なしが返ります。",
+          "speech": "六日を渡すと、連絡なしが返ります。",
+          "type": [10],
+          "row": [0],
+          "focus": [7]
+        },
+        {
+          "say": "7日を渡すと、返却のお願いが返ります。",
+          "speech": "七日を渡すと、返却のお願いが返ります。",
+          "type": [11],
+          "row": [1],
+          "focus": [5]
+        },
+        {
+          "say": "8日も、返却のお願いが返ります。",
+          "speech": "八日も、返却のお願いが返ります。",
+          "row": [2],
+          "part": {
+            "line": 12,
+            "text": "8"
+          },
+          "type": [12]
+        }
+      ]
+    },
+    {
+      "id": "notice-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "30日の前後で案内を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function overdueNotice(overdueDays: number): string {",
+        "  if (overdueDays >= 30) {",
+        "    return \"窓口へ連絡\";",
+        "  }",
+        "  if (overdueDays >= 7) {",
+        "    return \"返却のお願い\";",
+        "  }",
+        "  return \"連絡なし\";",
+        "}",
+        "",
+        "console.log(overdueNotice(29));",
+        "console.log(overdueNotice(30));",
+        "console.log(overdueNotice(31));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "overdueNotice(29)",
+            "result": "\"返却のお願い\""
+          },
+          {
+            "call": "overdueNotice(30)",
+            "result": "\"窓口へ連絡\""
+          },
+          {
+            "call": "overdueNotice(31)",
+            "result": "\"窓口へ連絡\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "29日は、二つ目の条件で返却のお願いが返ります。",
+          "speech": "二十九日は、二つ目の条件で返却のお願いが返ります。",
+          "type": [10],
+          "row": [0],
+          "focus": [4, 5]
+        },
+        {
+          "say": "30日は、最初の条件で窓口の案内に切り替わります。",
+          "speech": "三十日は、最初の条件で窓口の案内に切り替わります。",
+          "type": [11],
+          "row": [1],
+          "focus": [1, 2]
+        },
+        {
+          "say": "31日も、窓口への連絡を案内します。",
+          "speech": "三十一日も、窓口への連絡を案内します。",
+          "row": [2],
+          "part": {
+            "line": 12,
+            "text": "31"
+          },
+          "type": [12]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4418c4cb967a26b80df10b3311e93a47b1e6a0a3486b6e51e56f72058c9a177b"
+  }
+}

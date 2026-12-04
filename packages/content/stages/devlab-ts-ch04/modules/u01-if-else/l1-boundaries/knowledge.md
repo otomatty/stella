@@ -49,7 +49,7 @@ function pickupNotice(isRoomOpen: boolean, hasHold: boolean): string {
     return "閉室中です";
   }
   // 開室中は予約に合う案内を返す
-  return hasHold ? "予約本を受け取れます" : "予約はありません";
+  return hasHold ? "受け取れます" : "予約なし";
 }
 // 閉室中に予約ありで来た場合を確かめる
 console.log(pickupNotice(false, true));

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-if-else, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-statements-if-else, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119]
 id: 1-1-1
 title: 重なる条件を順に調べる
 takeaway: "延滞日数の条件が重なるときは、30 日以上のように範囲が狭い条件を先に調べます。"

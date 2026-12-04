@@ -1,0 +1,443 @@
+{
+  "schema": 2,
+  "summary": [
+    "9時ちょうどは利用時間に含めます。",
+    "17時ちょうどは利用時間から外します。",
+    "両方の比較が成り立つ時刻だけ利用できます。"
+  ],
+  "brief": {
+    "goal": "閲覧席を利用できる時間を `opens <= hour && hour < closes` と書ける。",
+    "stuck": "閲覧席の利用開始と利用終了をどちらも等号つきで比べ、終了時刻も利用可にしてしまう。",
+    "points": ["開始時刻を含め、終了時刻を含めない二つの比較を合わせます。"],
+    "leaveOut": ["日付をまたぐ時間帯", "時刻の入力検証"]
+  },
+  "scenes": [
+    {
+      "id": "closing-time-mistake",
+      "kind": "code",
+      "role": "example",
+      "title": "終了時刻が利用可になってしまう",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "TypeScriptでnumber型の型注釈はnumberを用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "function readingSeatAvailable(hour: number): boolean {",
+        "  const opens = 9;",
+        "  const closes = 17;",
+        "  return opens <= hour && hour <= closes;",
+        "}",
+        "",
+        "console.log(readingSeatAvailable(17));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "numberLine",
+        "from": 16,
+        "to": 18
+      },
+      "beats": [
+        {
+          "say": "閲覧席の利用は17時に終わります。",
+          "speech": "閲覧席の利用は十七時に終わります。",
+          "part": {
+            "line": 2,
+            "text": "17"
+          },
+          "plot": {
+            "at": 17,
+            "label": "17時"
+          }
+        },
+        {
+          "say": "終了時刻と等しい場合も、右の比較が成り立ちます。",
+          "part": {
+            "line": 3,
+            "text": "hour <= closes"
+          }
+        },
+        {
+          "say": "この式では、17時を利用可と判定します。",
+          "speech": "この式では、十七時を利用可と判定します。",
+          "type": [6],
+          "focus": [6],
+          "tick": [
+            {
+              "at": 17,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "17時ちょうどは利用時間から外します。",
+          "speech": "十七時ちょうどは利用時間から外します。",
+          "tick": [
+            {
+              "at": 17,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 3,
+            "text": "<=",
+            "nth": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine-two-ends",
+      "kind": "code",
+      "role": "syntax",
+      "title": "両端の比較を合わせる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        }
+      ],
+      "code": [
+        "function readingSeatAvailable(hour: number): boolean {",
+        "  const opens = 9;",
+        "  const closes = 17;",
+        "  return opens <= hour && hour < closes;",
+        "}"
+      ],
+      "show": [0, 1, 2, 4],
+      "panel": {
+        "kind": "numberLine",
+        "from": 8,
+        "to": 10
+      },
+      "beats": [
+        {
+          "say": "開始時刻と終了時刻を、別々の定数に置きます。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "9時ちょうどは利用時間に含めます。",
+          "speech": "九時ちょうどは利用時間に含めます。",
+          "plot": {
+            "at": 9,
+            "label": "9時"
+          },
+          "part": {
+            "line": 1,
+            "text": "9"
+          }
+        },
+        {
+          "say": "左では、開始時刻と等しい場合も通します。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "opens <= hour"
+          },
+          "range": [9, 10],
+          "tick": [
+            {
+              "at": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "右では、終了時刻より前の時刻に絞ります。",
+          "part": {
+            "line": 3,
+            "text": "hour < closes"
+          }
+        },
+        {
+          "say": "両方の比較が成り立つ時刻だけ利用できます。",
+          "part": {
+            "line": 3,
+            "text": "&&"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-available-hours-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "閲覧席を使える時刻の条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        }
+      ],
+      "code": [
+        "function readingSeatAvailable(hour: number): boolean {",
+        "  const opens = 9;",
+        "  const closes = 17;",
+        "// A",
+        "  return opens <= hour && hour < closes;",
+        "// B",
+        "  return opens < hour && hour < closes;",
+        "// C",
+        "  return opens <= hour && hour <= closes;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "9時から使えて、17時に利用が終わる式はどれでしょうか。",
+          "speech": "九時から使えて、十七時に利用が終わる式はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-available-hours-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閲覧席を使える時刻の条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        }
+      ],
+      "code": [
+        "function readingSeatAvailable(hour: number): boolean {",
+        "  const opens = 9;",
+        "  const closes = 17;",
+        "// A",
+        "  return opens <= hour && hour < closes;",
+        "// B",
+        "  return opens < hour && hour < closes;",
+        "// C",
+        "  return opens <= hour && hour <= closes;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、9時を含めて17時を外します。",
+          "speech": "エーは、九時を含めて十七時を外します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、開始時刻の9時を外してしまいます。",
+          "speech": "ビーは、開始時刻の九時を外してしまいます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、終了時刻の17時も含めてしまいます。",
+          "speech": "シーは、終了時刻の十七時も含めてしまいます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "開始時刻の前後で結果を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "function readingSeatAvailable(hour: number): boolean {",
+        "  const opens = 9;",
+        "  const closes = 17;",
+        "  return opens <= hour && hour < closes;",
+        "}",
+        "",
+        "console.log(readingSeatAvailable(8));",
+        "console.log(readingSeatAvailable(9));",
+        "console.log(readingSeatAvailable(10));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readingSeatAvailable(8)",
+            "result": "false"
+          },
+          {
+            "call": "readingSeatAvailable(9)",
+            "result": "true"
+          },
+          {
+            "call": "readingSeatAvailable(10)",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "8時は開始前なので、左の比較が成り立ちません。",
+          "speech": "八時は開始前なので、左の比較が成り立ちません。",
+          "type": [6],
+          "row": [0],
+          "part": {
+            "line": 3,
+            "text": "opens <= hour"
+          }
+        },
+        {
+          "say": "9時ちょうどは、両方の比較が成り立ちます。",
+          "speech": "九時ちょうどは、両方の比較が成り立ちます。",
+          "type": [7],
+          "row": [1],
+          "focus": [7]
+        },
+        {
+          "say": "開始したあとの10時も利用できます。",
+          "speech": "開始したあとの十時も利用できます。",
+          "type": [8],
+          "row": [2],
+          "focus": [8]
+        }
+      ]
+    },
+    {
+      "id": "closing-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "終了時刻の前後で結果を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        }
+      ],
+      "code": [
+        "function readingSeatAvailable(hour: number): boolean {",
+        "  const opens = 9;",
+        "  const closes = 17;",
+        "  return opens <= hour && hour < closes;",
+        "}",
+        "",
+        "console.log(readingSeatAvailable(16));",
+        "console.log(readingSeatAvailable(17));",
+        "console.log(readingSeatAvailable(18));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readingSeatAvailable(16)",
+            "result": "true"
+          },
+          {
+            "call": "readingSeatAvailable(17)",
+            "result": "false"
+          },
+          {
+            "call": "readingSeatAvailable(18)",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "終了前の16時は、両方の比較が成り立ちます。",
+          "speech": "終了前の十六時は、両方の比較が成り立ちます。",
+          "type": [6],
+          "row": [0],
+          "focus": [6]
+        },
+        {
+          "say": "17時ちょうどは、右の比較が成り立ちません。",
+          "speech": "十七時ちょうどは、右の比較が成り立ちません。",
+          "type": [7],
+          "row": [1],
+          "part": {
+            "line": 3,
+            "text": "hour < closes"
+          }
+        },
+        {
+          "say": "終了したあとの18時も利用できません。",
+          "speech": "終了したあとの十八時も利用できません。",
+          "type": [8],
+          "row": [2],
+          "focus": [8]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d6ec2cc3fb7b7a927acdc7dbf4c5b29c379f005eb4a2fc5c071eb60aa9937ec7"
+  }
+}

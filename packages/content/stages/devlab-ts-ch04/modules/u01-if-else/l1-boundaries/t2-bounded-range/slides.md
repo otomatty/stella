@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-logical-and-20261119]
+sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-comparison-20261119]
 id: 1-1-2
 title: 両端を確かめる
 takeaway: "閲覧席の利用時間は、開始時刻を含み、終了時刻を含まないように両端を比べます。"
