@@ -3,17 +3,10 @@
   "brief": {
     "goal": "文字列の棚コードを `JSON.stringify` に渡し、引用符を含む表示で記録できる。",
     "stuck": "ソースに見える引用符が、表示する文字列にも入っていると思ってしまう。",
-    "points": [
-      "文字列の棚コードを JSON.stringify に渡すと、引用符を含む JSON 文字列になる。"
-    ],
-    "leaveOut": [
-      "変換できない値、整形、オプション引数。"
-    ]
+    "points": ["文字列の棚コードを JSON.stringify に渡すと、引用符を含む JSON 文字列になる。"],
+    "leaveOut": ["変換できない値、整形、オプション引数。"]
   },
-  "summary": [
-    "元の棚コードの表示は H6",
-    "JSON.stringify の結果は引用符付きの H6"
-  ],
+  "summary": ["元の棚コードの表示は H6", "JSON.stringify の結果は引用符付きの H6"],
   "scenes": [
     {
       "id": "raw-shelf-code",
@@ -30,13 +23,8 @@
           "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
         }
       ],
-      "code": [
-        "const shelfCode = \"H6\";",
-        "console.log(shelfCode);"
-      ],
-      "show": [
-        0
-      ],
+      "code": ["const shelfCode = \"H6\";", "console.log(shelfCode);"],
+      "show": [0],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -57,22 +45,16 @@
         },
         {
           "say": "まず棚コードをそのまま表示します。",
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "表示には H6 の二文字だけが出ます。",
           "speech": "表示にはエイチシックスの二文字だけが出ます。",
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "この表示に引用符はありません。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "pause": 0.5
         }
       ]
@@ -92,26 +74,16 @@
           "quote": "JSON strings must be delimited by double (not single) quotes:"
         }
       ],
-      "code": [
-        "const shelfCode = \"H6\";",
-        "const loggedCode = JSON.stringify(shelfCode);"
-      ],
-      "show": [
-        0
-      ],
+      "code": ["const shelfCode = \"H6\";", "const loggedCode = JSON.stringify(shelfCode);"],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "loggedCode",
-          "文字列の内訳"
-        ]
+        "items": ["loggedCode", "文字列の内訳"]
       },
       "beats": [
         {
           "say": "元の棚コードを引数として渡します。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "part": {
             "line": 1,
             "text": "shelfCode"
@@ -181,22 +153,13 @@
         "// C",
         "const loggedCode = JSON.stringify({ shelfCode });"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "think": 5,
       "beats": [
         {
           "say": "棚コードを引用符付きの JSON 文字列にする行はどれですか。",
           "speech": "棚コードを引用符付きのジェイソン文字列にする行はどれですか。",
-          "type": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "type": [1, 2, 3, 4, 5, 6]
         }
       ]
     },
@@ -233,9 +196,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 2,
@@ -246,10 +207,7 @@
         {
           "say": "A は、棚コードの文字列を JSON に変換します。",
           "speech": "エーは、棚コードの文字列をジェイソンに変換します。",
-          "focus": [
-            1,
-            2
-          ],
+          "focus": [1, 2],
           "mark": [
             {
               "line": 2,
@@ -260,10 +218,7 @@
         {
           "say": "B は、元の二文字をそのまま入れます。",
           "speech": "ビーは、元の二文字をそのまま入れます。",
-          "focus": [
-            3,
-            4
-          ],
+          "focus": [3, 4],
           "mark": [
             {
               "line": 4,
@@ -274,10 +229,7 @@
         {
           "say": "C は、棚コードを含むオブジェクトを変換します。",
           "speech": "シーは、棚コードを含むオブジェクトを変換します。",
-          "focus": [
-            5,
-            6
-          ],
+          "focus": [5, 6],
           "mark": [
             {
               "line": 6,
@@ -308,10 +260,7 @@
         "console.log(shelfCode);",
         "console.log(loggedCode);"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -328,22 +277,16 @@
       "beats": [
         {
           "say": "画面の上段が元の棚コードです。",
-          "focus": [
-            0
-          ]
+          "focus": [0]
         },
         {
           "say": "最初の表示には元の棚コードを渡します。",
-          "type": [
-            2
-          ]
+          "type": [2]
         },
         {
           "say": "一つ目は H6 の二文字です。",
           "speech": "一つ目はエイチシックスの二文字です。",
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "変換した文字列は loggedCode にあります。",
@@ -355,16 +298,12 @@
         },
         {
           "say": "次の表示には変換した文字列を渡します。",
-          "type": [
-            3
-          ]
+          "type": [3]
         },
         {
           "say": "二つ目は引用符付きの H6 です。",
           "speech": "二つ目は引用符付きのエイチシックスです。",
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }
