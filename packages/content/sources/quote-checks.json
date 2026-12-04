@@ -722,6 +722,38 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-api-url-constructor-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/URL",
+      "quoteHash": "17eb2bd9d50ba682e9115591c1c3d8f2f5dcd86c9b2ec663d26a697682a5b057",
+      "checkedAt": "2026-12-04T07:38:11.890Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-api-url-constructor-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/URL",
+      "quoteHash": "638e133b041bdf28db7c159d02452cbc8c8df669bce3329dbeec6de2bd1644e6",
+      "checkedAt": "2026-12-04T07:38:11.891Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-api-url-constructor-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/URL",
+      "quoteHash": "c8d2891db64589c0ecdfbfd0c4d8e8b50977ff5fc12acfad0bfc92c23d8a6167",
+      "checkedAt": "2026-12-04T07:38:11.890Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-api-url-hostname-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/hostname",
+      "quoteHash": "e0e76fbfea9f390fbaa370f89d68dd272d15e55fe21e49ea933dfd26b655aa35",
+      "checkedAt": "2026-12-04T07:38:11.952Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-addition-assignment-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment",
       "quoteHash": "1abec3ff75efd13cc8ae6d0b8547d07c692012ab9530a5a0fca00705d6a553ee",
@@ -749,7 +781,7 @@
       "ref": "SRC-mdn-js-array-entries-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/entries",
       "quoteHash": "1e2c4edc739030c19c5348a7a14bee1229dd2fddafa3af75685e5140a8d67e66",
-      "checkedAt": "2026-12-04T07:14:58.893Z",
+      "checkedAt": "2026-12-04T07:38:18.950Z",
       "method": "browser",
       "result": "found"
     },
@@ -965,7 +997,7 @@
       "ref": "SRC-mdn-js-array-push",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
       "quoteHash": "202a837e7755ad7c3629b907d8622a5e436e5dfd59825fa1099740210ab23a03",
-      "checkedAt": "2026-12-04T07:14:57.425Z",
+      "checkedAt": "2026-12-04T07:38:18.768Z",
       "method": "browser",
       "result": "found"
     },
@@ -1229,7 +1261,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "5cf66510c54d1e86fa69e79c2a4064a24ea4c95138cbe5d7f95989627ef048d0",
-      "checkedAt": "2026-12-04T07:33:17.706Z",
+      "checkedAt": "2026-12-04T07:38:19.058Z",
       "method": "browser",
       "result": "found"
     },
@@ -1364,6 +1396,14 @@
     {
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "def80258ea582b7595654aaa0ccfffaa01987c8efa9c06586680a6815167b9b6",
+      "checkedAt": "2026-12-04T07:38:19.059Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "df41c3dad7ad2ab78c0cf035f6a32934d93c07a0845dada467afbe944dd4b438",
       "checkedAt": "2026-12-03T03:45:18.419Z",
       "method": "browser",
@@ -1482,6 +1522,22 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent",
+      "quoteHash": "1316b54b1a90ee1f037a98fe494dc3c1974ba3ebd46438bc5b5405611fcc77e5",
+      "checkedAt": "2026-12-04T07:38:12.377Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent",
+      "quoteHash": "8f2c95230504d410dce18e5194cc339961fd6cafaa4427c149ebca7e0138d913",
+      "checkedAt": "2026-12-04T07:38:12.377Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-destructuring-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
       "quoteHash": "3ac8c7efae75e922613cb40cab9d8dab20f9a7725ff02d63c5e4e40e080498a3",
@@ -1550,6 +1606,46 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
       "quoteHash": "f0f29eb74f7f9fa79411c2d3ad6980b9a30730ea279a61c70936f775183e5518",
       "checkedAt": "2026-11-30T11:03:18.398Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-cause-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+      "quoteHash": "3240542bc87cba99c36b2eabe37339a96cd85c2d969e0abbcacd8afb3e90a96b",
+      "checkedAt": "2026-12-04T07:38:19.805Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-cause-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+      "quoteHash": "ee5fd0822560a481a28879f58701b619580a028d908cfcd5ac0f4f045b3fa46f",
+      "checkedAt": "2026-12-04T07:38:19.805Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-message-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message",
+      "quoteHash": "13ef8af4cd928baa67363673c9c7ee3c3bef06fc5f55cf6eecab70075664c55e",
+      "checkedAt": "2026-12-04T07:38:16.555Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-message-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message",
+      "quoteHash": "fb1d33ba66f0c9b0c2d3d52d8611cacd823e6f0e7a75bd18bdfa5e1a224d1b75",
+      "checkedAt": "2026-12-04T07:38:16.555Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-name-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/name",
+      "quoteHash": "ef10b34db71d87a5ea1222885fc2f708bb5a41c5d6a36252fae34649e78587ee",
+      "checkedAt": "2026-12-04T07:38:16.568Z",
       "method": "browser",
       "result": "found"
     },
@@ -1650,6 +1746,30 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-json-parse-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "quoteHash": "4c32c6983adac523372091a3109353a2e2b608629345665c0c49d769763d0baf",
+      "checkedAt": "2026-12-04T07:38:12.294Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-json-parse-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "quoteHash": "750b48940299cd84a86b6262fecf6989624d4f72aabf438292b481b1132b17bf",
+      "checkedAt": "2026-12-04T07:38:12.291Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-json-parse-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "quoteHash": "9c6f3ef11ea3547a55bd84f164ce8a2ba6b1c49d74b71b1f9549987259c962fc",
+      "checkedAt": "2026-12-04T07:38:12.294Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-logical-and-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND#description",
       "quoteHash": "47a93682752b96dc4e8722872c5f1b3da7c697524bd698dbc0ff4deb983959ac",
@@ -1693,7 +1813,7 @@
       "ref": "SRC-mdn-js-logical-not-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_NOT#description",
       "quoteHash": "b34353e30b6c5fad7c4e241efd622702090133fa9bb2b56008b30d79d44255d6",
-      "checkedAt": "2026-11-30T18:22:57.102Z",
+      "checkedAt": "2026-12-04T07:38:09.731Z",
       "method": "browser",
       "result": "found"
     },
@@ -1946,6 +2066,54 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion",
+      "quoteHash": "a20b573b96b7bdcd0e45ea4a36134fc92cd98f06c5ccf742673b890682cfb103",
+      "checkedAt": "2026-12-04T07:38:07.123Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion",
+      "quoteHash": "ef5692c122571ec3bffc1aa80b99cdabfe575b220074206ab37077a462e9bd45",
+      "checkedAt": "2026-12-04T07:38:07.123Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier",
+      "quoteHash": "22525bf05858835561f70fc737ae28992a66122fab14c450affcc44ea36195d6",
+      "checkedAt": "2026-12-04T07:38:07.461Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier",
+      "quoteHash": "f239eee1aed48591ca00eaf0403151e01f3a797ad6b9137f4e3d62a658bac4aa",
+      "checkedAt": "2026-12-04T07:38:07.461Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-regexp-reference-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions",
+      "quoteHash": "177c6f65356ed41c3546ddd0772975d769b85ded7dc5d1e083a973e2a8450269",
+      "checkedAt": "2026-12-04T07:38:07.193Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-regexp-reference-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions",
+      "quoteHash": "305b207724ab13700c545869fb73194ee3443906db2f07603863f36c265fe423",
+      "checkedAt": "2026-12-04T07:38:07.196Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "22e14339edd116197e0fb84ca9f342ae5c81d62d68880c8a9b582f8c3839e1f7",
@@ -1965,7 +2133,7 @@
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
-      "checkedAt": "2026-12-04T07:33:17.023Z",
+      "checkedAt": "2026-12-04T07:38:09.099Z",
       "method": "browser",
       "result": "found"
     },
@@ -2037,7 +2205,7 @@
       "ref": "SRC-mdn-js-string-function",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/String",
       "quoteHash": "b56af12560b73d2f6e4f9cb83d300d488152b18a83bb0d8c1d819778aa23410f",
-      "checkedAt": "2026-11-30T04:21:06.567Z",
+      "checkedAt": "2026-12-04T07:38:16.694Z",
       "method": "browser",
       "result": "found"
     },
@@ -2314,6 +2482,54 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-trim-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim#return_value",
+      "quoteHash": "66c18c75345a3fa2518ae27d30607553d4d9eec05e27c373402a3fba587b1072",
+      "checkedAt": "2026-12-04T07:38:14.481Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "02c595129c93acc783f81943ad0ec5a2f4430797824909d14df3284060310695",
+      "checkedAt": "2026-12-04T07:38:09.897Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "290ce38f73e7190e685a2ccf94951c8724f7a6fd26c1b93a22ffed859576675d",
+      "checkedAt": "2026-12-04T07:38:09.906Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "5cb0f43542d2880dcbdfd94e9e826c5640499c4f8ac1300c1601d25b9ade5544",
+      "checkedAt": "2026-12-04T07:38:09.902Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "a06e3bed31c9de29b49736a82ff4bce8fa9427c83e9e96bc111e2bd5fb196755",
+      "checkedAt": "2026-12-04T07:38:09.900Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "eb84dfb2506672c14e3dfca5134e45817854779a0eb02ef28cdf07c0c6bbd04e",
+      "checkedAt": "2026-12-04T07:38:09.903Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-typeof",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
       "quoteHash": "08c4dc39a63c71787c2ebc96701f382f31f1e9e889e73f87815967399cfbb42d",
@@ -2534,6 +2750,22 @@
       "url": "https://typescriptbook.jp/reference/builtin-api/date",
       "quoteHash": "6d3a7fa818b3d74aedcd13ad2024fd8554644bb05e18b205178a2f710b2abd21",
       "checkedAt": "2026-11-30T17:21:31.383Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-error",
+      "url": "https://typescriptbook.jp/reference/builtin-api/error",
+      "quoteHash": "9eb8a5743ed6fa4c3ac89878aec713c78af5ab5414a4bacad17a3e11cfea3b26",
+      "checkedAt": "2026-12-04T07:38:16.895Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-regexp",
+      "url": "https://typescriptbook.jp/reference/builtin-api/regexp",
+      "quoteHash": "25f1032d1d4eaa661d2a26eb04aab88df2ccdcfd2a9f20ef360c783db76f2ddb",
+      "checkedAt": "2026-12-04T07:38:07.779Z",
       "method": "browser",
       "result": "found"
     },
@@ -2901,7 +3133,23 @@
       "ref": "SRC-typescriptbook-statements-exception",
       "url": "https://typescriptbook.jp/reference/statements/exception",
       "quoteHash": "2626a38d3e0c1dff26a26f95388ae582d96d1e413cd15493da5a6a6427587750",
-      "checkedAt": "2026-12-04T05:47:37.889Z",
+      "checkedAt": "2026-12-04T07:38:10.105Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-exception",
+      "url": "https://typescriptbook.jp/reference/statements/exception",
+      "quoteHash": "3520fe516c89a6aab35b06a4e601bf36fea0d4b711166815d85f23e08c9eb04e",
+      "checkedAt": "2026-12-04T07:38:10.105Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-exception",
+      "url": "https://typescriptbook.jp/reference/statements/exception",
+      "quoteHash": "3e0e5469ae067bef3c7d1dfc49d92d08fab2f9834de5804e5428a13debde895e",
+      "checkedAt": "2026-12-04T07:38:10.105Z",
       "method": "browser",
       "result": "found"
     },
@@ -2918,6 +3166,14 @@
       "url": "https://typescriptbook.jp/reference/statements/exception",
       "quoteHash": "869fa164df58787664c3886de2a34d6f17f84a49dd79039b78e1ebed15dc2978",
       "checkedAt": "2026-12-04T05:47:37.889Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-exception",
+      "url": "https://typescriptbook.jp/reference/statements/exception",
+      "quoteHash": "92f271637045f373b19815cf4720d4369d451b9e3e1a6c1cc380bce761063c38",
+      "checkedAt": "2026-12-04T07:38:10.105Z",
       "method": "browser",
       "result": "found"
     },
@@ -2949,7 +3205,7 @@
       "ref": "SRC-typescriptbook-statements-for-of",
       "url": "https://typescriptbook.jp/reference/statements/for-of",
       "quoteHash": "86eacf6f1c9dcb024482610599382cd1133753e8d8957b26f821f75a252cefdc",
-      "checkedAt": "2026-12-04T07:33:17.974Z",
+      "checkedAt": "2026-12-04T07:38:19.014Z",
       "method": "browser",
       "result": "found"
     },
@@ -3022,6 +3278,30 @@
       "url": "https://typescriptbook.jp/reference/statements/ternary-operator",
       "quoteHash": "e8974db0b0817cc6da94807800c34fe8237b075bbeab18b7421c81415eabbdf2",
       "checkedAt": "2026-12-04T07:15:03.126Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-unknown",
+      "url": "https://typescriptbook.jp/reference/statements/unknown",
+      "quoteHash": "7a8be54d37509e74dc5044cc631342f172f833d404ff399389e311580017c297",
+      "checkedAt": "2026-12-04T07:38:14.662Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-unknown",
+      "url": "https://typescriptbook.jp/reference/statements/unknown",
+      "quoteHash": "cc599054b2925429d0f09101e4ed2523e213a0c43abe8cc2c92dc10e06a16d05",
+      "checkedAt": "2026-12-04T07:38:14.662Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-unknown",
+      "url": "https://typescriptbook.jp/reference/statements/unknown",
+      "quoteHash": "f9aeb6db3be89a34abfdd797c95e3b2c3f535b505c8d94e25dd61893de931742",
+      "checkedAt": "2026-12-04T07:38:14.662Z",
       "method": "browser",
       "result": "found"
     },
@@ -5052,6 +5332,22 @@
     {
       "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
       "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "quoteHash": "2f95786a56efa4d860b355732fd50278f56d1b9e89caf56e345bbb5c7e694c7b",
+      "checkedAt": "2026-12-04T07:38:14.331Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "quoteHash": "8c02cfafec67caba51ee0a1d9ff9bcb1bc0baea2404499ee7cc2d29783609a80",
+      "checkedAt": "2026-12-04T07:38:14.324Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
       "quoteHash": "f07694bdbf1b3743d4266ed369d6680343a3fea1a9af4768c4beeecc0c2673f6",
       "checkedAt": "2026-11-30T11:03:18.573Z",
       "method": "browser",
@@ -5126,6 +5422,14 @@
       "url": "https://www.typescriptlang.org/tsconfig/#noImplicitReturns",
       "quoteHash": "c42b4d299744c81912e5d495ee6d84deee4d2279ebc925b15519ada75ed25fbd",
       "checkedAt": "2026-11-30T10:47:32.196Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+      "url": "https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html",
+      "quoteHash": "1342f78bafddf919e3749ca5a7f839302005a786d10681d1bc55941c3b36bbb5",
+      "checkedAt": "2026-12-04T07:38:14.921Z",
       "method": "browser",
       "result": "found"
     },
