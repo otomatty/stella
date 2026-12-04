@@ -343,8 +343,8 @@
           "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
-          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+          "ref": "SRC-typescriptlang-release-notes-4-9-20261204",
+          "quote": "TypeScript 4.9 makes the in operator a little bit more powerful when narrowing types that don’t list the property at all. Instead of leaving them as-is, the language will intersect their types with Record<\"property-key-being-checked\", unknown>."
         },
         {
           "ref": "SRC-typescriptbook-statements-unknown",

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-string-split-20261203, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-mdn-js-string-split-20261203, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-mdn-js-destructuring-20261204]
 id: 8-1-3
 title: 欄の数を確かめる
 takeaway: "分割した欄の数と値を確かめ、必要な欄がそろったときに組にします。"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u05-exceptions@6",
-  "contentHash": "be58075570d825e12e66c01634144e0d94ee26e549ae8be1c2913dc6b581f5fe",
+  "unitId": "devlab-ts-ch04/u05-exceptions@7",
+  "contentHash": "e9f7dbdacc4294a62e32ab5be743572fec1cf6d5ef2cf070a5bd0d3a48298a90",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -87,9 +87,12 @@
       "sourceRefs": [
         "SRC-mdn-api-url-hostname-20261204",
         "SRC-mdn-api-url-constructor-20261204",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-url-host-20261204",
+        "SRC-mdn-api-url-pathname-20261204",
+        "SRC-mdn-api-url-port-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。読み取り済みの URL からホスト名を取り出し、ポート番号やパスと区別する操作を、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。URL のホスト名・ホスト・ポート番号・パスの違いをコード例で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -100,9 +103,11 @@
         "SRC-mdn-js-decodeuricomponent-20261204",
         "SRC-typescriptbook-statements-exception",
         "SRC-mdn-js-try-catch-20261204",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-glossary-percent-encoding-20261204",
+        "SRC-mdn-js-urierror-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。検索リンクの書名の一部を復号し、符号化が途中で切れた場合は予備の表示を返す流れを、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。書名に含まれる %20 の復号と、不完全な符号に対する URIErrorをコード例で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -248,9 +253,10 @@
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
         "SRC-typescriptbook-statements-unknown",
         "SRC-mdn-js-in-operator-20261204",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptlang-release-notes-4-9-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。貸出日数のキーの有無を in で調べ、継承したキーと値の型を区別することをコード例・確認問題・実行結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。in によるキーの確認と、その直後のプロパティの型 unknownをコード例で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -267,9 +273,10 @@
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-return-20261119",
         "SRC-mdn-js-in-operator-20261204",
-        "SRC-mdn-js-try-catch-20261204"
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-release-notes-4-9-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。蔵書情報の JSON を読み、貸出日数を存在と型で確かめ、失敗の経路を追うコード例・確認問題・実行結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。JSON の貸出日数のキーを in で確認した直後の型 unknown と、値の型の確認をコード例で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

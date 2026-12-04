@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u08-string-parsing@8",
-  "contentHash": "6adf2e930dabf897f98f582c0dd4db770a95328cc63606bcd120a6244e6c89f0",
+  "unitId": "devlab-ts-ch04/u08-string-parsing@9",
+  "contentHash": "ff15fde1e93b35a7788a4127f04fe848827691fb893a410520899c4a75c51c6a",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -47,9 +47,10 @@
         "SRC-mdn-js-array-length-20261204",
         "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-destructuring-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。書架の場所の欄数と各欄の有無の検証を、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。欄数と値の確認、分割代入の既定値、書架の三つの欄の組をコード例で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -64,11 +65,10 @@
         "SRC-mdn-js-array-length-20261204",
         "SRC-mdn-js-array-every-20261203",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-number-isfinite-20261204",
-        "SRC-mdn-js-math-floor-20261204",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-number-isinteger-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。棚の寸法の数値化と欄数・整数性の検証を、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。棚の寸法の数値化、欄数の確認、every と Number.isInteger による整数性の確認をコード例で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

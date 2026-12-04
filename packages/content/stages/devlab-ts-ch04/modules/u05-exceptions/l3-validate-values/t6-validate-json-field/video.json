@@ -87,8 +87,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-statements-unknown",
-          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。\nunknown型にはどのような値も代入できます。"
+          "ref": "SRC-typescriptlang-release-notes-4-9-20261204",
+          "quote": "TypeScript 4.9 makes the in operator a little bit more powerful when narrowing types that don’t list the property at all. Instead of leaving them as-is, the language will intersect their types with Record<\"property-key-being-checked\", unknown>."
         },
         {
           "ref": "SRC-mdn-js-logical-and-20261119",

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-unknown, SRC-mdn-js-in-operator-20261204, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-statements-unknown, SRC-mdn-js-in-operator-20261204, SRC-mdn-js-return-20261119, SRC-typescriptlang-release-notes-4-9-20261204]
 id: 5-3-5
 title: プロパティの有無を確かめる
 takeaway: "蔵書情報に貸出日数のキーがあるかは、in 演算子で確かめてから値を取り出します。"

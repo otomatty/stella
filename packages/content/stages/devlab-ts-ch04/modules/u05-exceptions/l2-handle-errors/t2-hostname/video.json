@@ -177,8 +177,12 @@
           "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-mdn-api-url-host-20261204",
+          "quote": "The host property of the URL interface is a string containing the host, which is the hostname, and then, if the port of the URL is nonempty, a \":\", followed by the port of the URL."
+        },
+        {
+          "ref": "SRC-mdn-api-url-pathname-20261204",
+          "quote": "The pathname property of the URL interface represents a location in a hierarchical structure. It is a string constructed from a list of path segments, each of which is prefixed by a / character."
         }
       ],
       "code": [
@@ -217,8 +221,8 @@
           ]
         },
         {
-          "say": "B は、ポート番号も含んだ文字列を返します。",
-          "speech": "ビーは、ポート番号も含んだ文字列を返します。",
+          "say": "B は、ホスト名のあとにポート番号が続く文字列です。",
+          "speech": "ビーは、ホスト名のあとにポート番号が続く文字列です。",
           "focus": [4, 5],
           "mark": [
             {
@@ -228,8 +232,8 @@
           ]
         },
         {
-          "say": "C は、開室時間のページのパスを返します。",
-          "speech": "シーは、開室時間のページのパスを返します。",
+          "say": "C は、開室時間のページを示すパスです。",
+          "speech": "シーは、開室時間のページを示すパスです。",
           "focus": [6, 7],
           "mark": [
             {
@@ -247,12 +251,16 @@
       "title": "開室時間のリンクを部分ごとに見る",
       "sources": [
         {
-          "ref": "SRC-mdn-api-url-hostname-20261204",
-          "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
+          "ref": "SRC-mdn-api-url-port-20261204",
+          "quote": "The port property of the URL interface is a string containing the port number of the URL."
         },
         {
-          "ref": "SRC-mdn-api-url-constructor-20261204",
-          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+          "ref": "SRC-mdn-api-url-pathname-20261204",
+          "quote": "The pathname property of the URL interface represents a location in a hierarchical structure. It is a string constructed from a list of path segments, each of which is prefixed by a / character."
+        },
+        {
+          "ref": "SRC-mdn-api-url-host-20261204",
+          "quote": "The host property of the URL interface is a string containing the host, which is the hostname, and then, if the port of the URL is nonempty, a \":\", followed by the port of the URL."
         }
       ],
       "code": [
@@ -285,7 +293,7 @@
           }
         },
         {
-          "say": "ページを示す部分がパスです。",
+          "say": "斜線から始まる部分が、開室時間のページのパスです。",
           "part": {
             "line": 1,
             "text": "/hours"
@@ -295,14 +303,15 @@
           }
         },
         {
-          "say": "ホスト名にポート番号とパスは含まれません。",
+          "say": "ホスト名は、ポート番号の前にある books.test です。",
           "part": {
             "line": 1,
             "text": "books.test"
           },
           "set": {
             "ホスト名": "books.test"
-          }
+          },
+          "speech": "ホスト名は、ポート番号の前にあるブックスドットテストです。"
         }
       ]
     },

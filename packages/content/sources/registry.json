@@ -8573,11 +8573,96 @@
       }
     },
     {
+      "id": "SRC-mdn-api-url-host-20261204",
+      "title": "URL: host property",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/host",
+      "section": "URL: host property",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-api-url-pathname-20261204",
+      "title": "URL: pathname property",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname",
+      "section": "URL: pathname property",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-api-url-port-20261204",
+      "title": "URL: port property",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/port",
+      "section": "URL: port property",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-decodeuricomponent-20261204",
       "title": "decodeURIComponent()",
       "publisher": "MDN Web Docs contributors",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent",
       "section": "decodeURIComponent()",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-glossary-percent-encoding-20261204",
+      "title": "Percent-encoding",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding",
+      "section": "Percent-encoding",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-urierror-20261204",
+      "title": "URIError",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/URIError",
+      "section": "URIError",
       "kind": "reference",
       "language": "en",
       "documentVersion": {
@@ -8794,6 +8879,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-destructuring-20261204",
+      "title": "Destructuring",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+      "section": "Default value",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-try-catch-20261204",
       "title": "try...catch",
       "publisher": "MDN Web Docs contributors",
@@ -8862,6 +8964,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-number-isinteger-20261204",
+      "title": "Number.isInteger()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger",
+      "section": "Return value",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-regexp-disjunction-20261204",
       "title": "Disjunction: |",
       "publisher": "MDN Web Docs contributors",
@@ -8918,6 +9037,23 @@
       "publisher": "Microsoft",
       "url": "https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html",
       "section": "Use Unknown In Catch Variables - useUnknownInCatchVariables",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-release-notes-4-9-20261204",
+      "title": "TypeScript 4.9 Release Notes",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "section": "Unlisted Property Narrowing with the in Operator",
       "kind": "reference",
       "language": "en",
       "documentVersion": {

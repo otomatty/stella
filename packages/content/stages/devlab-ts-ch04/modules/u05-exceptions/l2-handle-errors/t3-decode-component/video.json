@@ -59,8 +59,8 @@
           "quote": "A new string representing the decoded version of the given encoded Uniform Resource Identifier (URI) component."
         },
         {
-          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
-          "quote": "Thrown if encodedURI contains a % not followed by two hexadecimal digits, or if the escape sequence does not encode a valid UTF-8 character."
+          "ref": "SRC-mdn-glossary-percent-encoding-20261204",
+          "quote": "Depending on the context, the character ' ' is translated to a '+' (like in the percent-encoding version used in an application/x-www-form-urlencoded message), or in '%20' like on URLs."
         },
         {
           "ref": "SRC-mdn-js-try-catch-20261204",
@@ -269,8 +269,8 @@
           "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-mdn-js-urierror-20261204",
+          "quote": "The URIError object represents an error when a global URI handling function was used in a wrong way."
         }
       ],
       "code": [

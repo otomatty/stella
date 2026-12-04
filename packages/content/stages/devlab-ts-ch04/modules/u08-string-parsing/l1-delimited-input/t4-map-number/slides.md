@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-map-20261203, SRC-mdn-js-number-20261119, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-string-split-20261203, SRC-mdn-js-array-length-20261204, SRC-mdn-js-array-every-20261203, SRC-mdn-js-comparison-20261119, SRC-mdn-js-number-isfinite-20261204, SRC-mdn-js-math-floor-20261204, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-mdn-js-array-map-20261203, SRC-mdn-js-number-20261119, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-string-split-20261203, SRC-mdn-js-array-length-20261204, SRC-mdn-js-array-every-20261203, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-mdn-js-number-isinteger-20261204]
 id: 8-1-4
 title: 分割した要素を数値に変える
 takeaway: "分割した文字列を map(Number) で数値に変え、個数と整数性を確かめます。"

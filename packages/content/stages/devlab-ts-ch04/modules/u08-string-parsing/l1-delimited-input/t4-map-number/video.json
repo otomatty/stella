@@ -254,8 +254,8 @@
       "title": "変換後の欄数を確認する",
       "sources": [
         {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Thus, when used with Boolean values, && returns true if both operands are true; otherwise, returns false."
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
         },
         {
           "ref": "SRC-mdn-js-array-length-20261204",
@@ -322,26 +322,20 @@
           "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
         },
         {
-          "ref": "SRC-mdn-js-number-isfinite-20261204",
-          "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
-        },
-        {
-          "ref": "SRC-mdn-js-math-floor-20261204",
-          "quote": "The Math.floor() static method always rounds down and returns the largest integer less than or equal to a given number."
+          "ref": "SRC-mdn-js-number-isinteger-20261204",
+          "quote": "The Number.isInteger() static method determines whether the passed value is an integer."
         }
       ],
       "code": [
         "const text = \"8x4x6\";",
         "const sizes = text.split(\"x\").map(Number);",
-        "const integers = sizes.every((size) =>",
-        "  Number.isFinite(size) && Math.floor(size) === size",
-        ");",
+        "const integers = sizes.every(Number.isInteger);",
         "console.log(integers);"
       ],
-      "show": [0, 1, 4],
+      "show": [0, 1],
       "panel": {
         "kind": "values",
-        "items": ["sizes", "幅", "切り捨てた値", "integers"]
+        "items": ["sizes", "幅", "幅の判定", "integers"]
       },
       "beats": [
         {
@@ -357,39 +351,32 @@
           }
         },
         {
-          "say": "まず、値が有限かどうかを確かめます。",
-          "type": [3],
+          "say": "Number.isInteger に、数値が整数かを調べさせます。",
+          "speech": "ナンバードットイズインテジャーに、数値が整数かを調べさせます。",
           "part": {
-            "line": 3,
-            "text": "Number.isFinite(size)"
+            "line": 2,
+            "text": "Number.isInteger"
           },
           "set": {
             "幅": "8"
           }
         },
         {
-          "say": "幅の 8 を切り捨てても、値は 8 のままです。",
-          "speech": "はばのはちを切り捨てても、値ははちのままです。",
+          "say": "幅の 8 は整数なので、この欄の判定は true です。",
+          "speech": "はばのはちは整数なので、この欄の判定はトゥルーです。",
           "part": {
-            "line": 3,
-            "text": "Math.floor(size)"
+            "line": 2,
+            "text": "Number.isInteger"
           },
           "set": {
-            "切り捨てた値": "8"
-          }
-        },
-        {
-          "say": "切り捨てた値が元と等しければ、整数です。",
-          "part": {
-            "line": 3,
-            "text": "=== size"
+            "幅の判定": "true"
           }
         },
         {
           "say": "すべての欄が整数なので、every は true です。",
           "speech": "すべての欄が整数なので、エブリはトゥルーです。",
-          "type": [5],
-          "focus": [5],
+          "type": [3],
+          "focus": [3],
           "set": {
             "integers": "true"
           }
@@ -407,8 +394,8 @@
           "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
         },
         {
-          "ref": "SRC-mdn-js-math-floor-20261204",
-          "quote": "The Math.floor() static method always rounds down and returns the largest integer less than or equal to a given number."
+          "ref": "SRC-mdn-js-number-isinteger-20261204",
+          "quote": "The Number.isInteger() static method determines whether the passed value is an integer."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
@@ -418,18 +405,19 @@
       "code": [
         "function readSize(text: string): number[] | string {",
         "  const sizes = text.split(\"x\").map(Number);",
-        "  if (sizes.length !== 3) { return \"欄数エラー\"; }",
-        "  const integers = sizes.every((size) =>",
-        "    Number.isFinite(size) && Math.floor(size) === size",
-        "  );",
-        "  if (!integers) { return \"整数のみ\"; }",
+        "  if (sizes.length !== 3) {",
+        "    return \"欄数エラー\";",
+        "  }",
+        "  if (!sizes.every(Number.isInteger)) {",
+        "    return \"整数のみ\";",
+        "  }",
         "  return sizes;",
         "}",
         "console.log(readSize(\"8x4x6\"));",
         "console.log(readSize(\"8x4\"));",
         "console.log(readSize(\"8x4x2.5\"));"
       ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -450,15 +438,15 @@
       "beats": [
         {
           "say": "最初の入力では、幅、奥行き、高さの数値が返ります。",
-          "type": [9],
-          "focus": [9],
+          "type": [10],
+          "focus": [10],
           "row": [0]
         },
         {
           "say": "高さの欄が無い記録も渡してみます。",
-          "type": [10],
+          "type": [11],
           "part": {
-            "line": 10,
+            "line": 11,
             "text": "\"8x4\""
           }
         },
@@ -470,22 +458,22 @@
         {
           "say": "最後の欄が 2.5 の入力で、違いを確かめます。",
           "speech": "最後の欄がにてんごの入力で、違いを確かめます。",
-          "type": [11],
+          "type": [12],
           "part": {
-            "line": 11,
+            "line": 12,
             "text": "\"8x4x2.5\""
           }
         },
         {
-          "say": "2.5 は、切り捨てると 2 になります。",
-          "speech": "にてんごは、切り捨てるとにになります。",
+          "say": "2.5 は整数ではないので、every は false です。",
+          "speech": "にてんごは整数ではないので、エブリはフォールスです。",
           "part": {
-            "line": 4,
-            "text": "Math.floor(size)"
+            "line": 5,
+            "text": "sizes.every(Number.isInteger)"
           }
         },
         {
-          "say": "切り捨てた値が元と異なるため、整数のみが返ります。",
+          "say": "この入力には、整数のみが返ります。",
           "focus": [6],
           "row": [2]
         }

@@ -13551,6 +13551,42 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t5-instanceof-message/video.json",
+      "scene": "catch-terminal-error",
+      "contentHash": "7f4d199cb8e1e6457d4e13a8fdaca2e8af45a804101c04003a4ad6bed870f1fa",
+      "checkedAt": "2026-12-04T07:49:18.431Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t5-instanceof-message/video.json",
+      "scene": "check-terminal-texts",
+      "contentHash": "09b2009be6eb946529990867c5cba99ade04c73ede0e15bd827b9f76357e47de",
+      "checkedAt": "2026-12-04T07:50:34.266Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t5-instanceof-message/video.json",
+      "scene": "choose-terminal-reason-answer",
+      "contentHash": "10ed561fe5bcb20920f58bc7c38febe70902a3dface6ab2e30fb7cfe3f31fc8f",
+      "checkedAt": "2026-12-04T07:49:09.475Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t5-instanceof-message/video.json",
+      "scene": "choose-terminal-reason-quiz",
+      "contentHash": "5e2df62f6136481871089477654145bda499f02e55d2150e0a02ea9d5746f76c",
+      "checkedAt": "2026-12-04T07:48:32.666Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t5-instanceof-message/video.json",
       "scene": "narrow-terminal-notice",
       "contentHash": "0941dda0792ca9e1d99b9c843048558b7673c5b15b893ab94c3527ad7cb2c366",
       "checkedAt": "2026-12-04T07:46:51.489Z",
@@ -13563,6 +13599,150 @@
       "scene": "two-terminal-notices",
       "contentHash": "4b86d9ec8f0f36e8abdf951435db1b07b0025f05c488e97bc970dac23f377e9c",
       "checkedAt": "2026-12-04T07:46:40.174Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t6-error-name/video.json",
+      "scene": "check-receipt-logs",
+      "contentHash": "f1026d0a51832c9a95ddfa6b5742903db29142f375d7edefce5a82302424a19c",
+      "checkedAt": "2026-12-04T07:51:23.590Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t6-error-name/video.json",
+      "scene": "choose-receipt-log-value-answer",
+      "contentHash": "b3e5c9a2d5ca5803402439e299ca8cf728e5758037fc2c71bbf9976c048267bc",
+      "checkedAt": "2026-12-04T07:51:07.885Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t6-error-name/video.json",
+      "scene": "choose-receipt-log-value-quiz",
+      "contentHash": "36ff2decc4f06462a4221ad8b3b04b12b7e509e394a7345d1c39889055e39d81",
+      "checkedAt": "2026-12-04T07:51:00.723Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t6-error-name/video.json",
+      "scene": "follow-failed-receipt",
+      "contentHash": "7ad9e82ecd31a6ff286b216033671aa9667782c3ba621e13a05abdeddb3bccdd",
+      "checkedAt": "2026-12-04T07:51:16.360Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t6-error-name/video.json",
+      "scene": "read-receipt-error-name",
+      "contentHash": "266418d5fcfae8e0915c068dd5698b7fef28ab5a88d0b4aa3a6b681f22cbdd58",
+      "checkedAt": "2026-12-04T07:50:51.905Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t6-error-name/video.json",
+      "scene": "receipt-link-inputs",
+      "contentHash": "bd47bf2bfd737752c87da3b998360f94177ceea486cdba31760b5eb03dc45b2e",
+      "checkedAt": "2026-12-04T07:50:42.130Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "choose-missed-loan-position-answer",
+      "contentHash": "df5089eaa123fc7849ec8cbf403187eaa5b720c2d96d538c7fecd06c92545c81",
+      "checkedAt": "2026-12-04T07:51:58.028Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "choose-missed-loan-position-quiz",
+      "contentHash": "1537df843ac28fc3e104fa6d7ae6343b35f9415aba86e7237d93a2399d161ffd",
+      "checkedAt": "2026-12-04T07:51:51.522Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "compare-missed-loan-results",
+      "contentHash": "14761eaa5c0a11148a40216ca9621b3340017c7895e040dc42ee26c7c9367edc",
+      "checkedAt": "2026-12-04T07:52:22.441Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "continue-through-loan-rows",
+      "contentHash": "c38714476590521b83d772998b2401d2be5a7cc3f8d58382166ef874f43b45de",
+      "checkedAt": "2026-12-04T07:52:15.135Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "follow-missed-loan",
+      "contentHash": "a4d64eb7105e63230f33538951936bcbf7d58fa1cc4b300deb463db16c9bdbac",
+      "checkedAt": "2026-12-04T07:52:07.433Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "stop-at-unreadable-loan",
+      "contentHash": "c65de80d4bd9fb74086b297d113df0e4ff75fa89a2798ae94355d84087920d50",
+      "checkedAt": "2026-12-04T07:51:36.790Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
+      "scene": "try-inside-loan-loop",
+      "contentHash": "daf64720d70271d4fa1618022a0b2996230f7ac58ca735d6d70eb6fb35de6b46",
+      "checkedAt": "2026-12-04T07:51:44.608Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t2-error-cause/video.json",
+      "scene": "attach-shelf-error-cause",
+      "contentHash": "2d6dca3cb2f0cdddfe0c261b034562fc56e9c2d0931a58499e2c15c55360156b",
+      "checkedAt": "2026-12-04T07:52:41.881Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t2-error-cause/video.json",
+      "scene": "choose-shelf-cause-quiz",
+      "contentHash": "cfc8a3a88f735335c9aeb498ecbd610cc15563c9103394ff0d7c8dc33365abda",
+      "checkedAt": "2026-12-04T07:52:48.429Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t2-error-cause/video.json",
+      "scene": "shelf-error-without-cause",
+      "contentHash": "2b9a0cd861f6a1b40f50d62c6368c3e091c817e35415e3240124bdc849565f29",
+      "checkedAt": "2026-12-04T07:52:29.626Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
