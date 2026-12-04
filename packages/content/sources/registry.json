@@ -8063,6 +8063,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-array-entries-20261204",
+      "title": "Array.prototype.entries()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/entries",
+      "section": "Array.prototype.entries()",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
       "title": "サバイバルTypeScript: 配列要素へのアクセス",
       "publisher": "YYTypeScript",
