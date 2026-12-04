@@ -81,11 +81,11 @@
         },
         {
           "ref": "SRC-mdn-js-in-operator-20261204",
-          "quote": "An expression with precedence 9 (relational operators) or above. Its value is coerced to a property key (a string or symbol)."
+          "quote": "An expression with precedence 10 (bitwise shift) or above that evaluates to the object to check."
         },
         {
-          "ref": "SRC-mdn-js-in-operator-20261204",
-          "quote": "An expression with precedence 10 (bitwise shift) or above that evaluates to the object to check."
+          "ref": "SRC-typescriptlang-release-notes-4-9-20261204",
+          "quote": "TypeScript 4.9 makes the in operator a little bit more powerful when narrowing types that don’t list the property at all. Instead of leaving them as-is, the language will intersect their types with Record<\"property-key-being-checked\", unknown>."
         }
       ],
       "code": [
@@ -404,6 +404,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "7243f2ab87cbed4d1143563785f9a450eeaef4870a7ddb212b6d4a2e324f7f6b"
+    "sayHash": "d43b2a775896e745ff16163447243c958422f9d4d0cd64322ec77550363b8dae"
   }
 }
