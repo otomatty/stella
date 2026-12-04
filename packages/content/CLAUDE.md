@@ -179,7 +179,7 @@ Basic で唯一の前提なしステージは `dev-env-basics` です。この�
 
 Basic = 新18ステージ、それ以外は Extra (`audience: granted`)。講師・管理者がステージ管理 (`/stages`) の盤面で割り当てた受講者にだけ出ます。Python は独立した島です。AWS資格・Anthropic認定資格・Salesforce案件・Python は `dev-env-basics` クリアで現れる島で、DevOps は `python-basics` クリアで現れ、開発ラボG は条件なしです。いずれも割り当てが必要です。表示条件は `@stella/shared/skill-map/islands` に定義します。Git の独立したステージは退役し、Git の練習は新しいステージへ分散します。複製を扱う機能は維持していますが、現行カタログに複製するステージはありません。
 
-退役した19ステージ、2026-10 に退役した AI駆動開発の島の6ステージ、2026-12-03 に島ごと退役した C# の基礎 (`csharp-foundations`、#428) の教材ディレクトリは削除し、seed の `RETIRED_STAGES` が安定 UUID のステージと関連データを削除します。引き継ぐ6つの slug をこの一覧に追加しないでください。旧 TypeScript 課題66問は `packages/shared/src/problems/` と既存D1に保持し、新タスクへ転用しません。
+退役した19ステージ、2026-10 に退役した AI駆動開発の島の6ステージ、2026-12-03 に島ごと退役した C# の基礎 (`csharp-foundations`、#428)、2026-12-04 に島ごと退役した基本情報技術者試験の2ステージ (`fe-kamoku-a`・`fe-kamoku-b`) の教材ディレクトリは削除し、seed の `RETIRED_STAGES` が安定 UUID のステージと関連データを削除します。引き継ぐ6つの slug をこの一覧に追加しないでください。実装課題の正本は単元の `tasks/` に置きます。
 
 新18ステージのサムネイルと `icon.svg` は `scripts/build_thumbnails.py` の `SPECS` から生成します。24×24 のアイコンは単色シルエットです。外部ロゴは使いません。画像・本文は main への push で R2 と D1 に反映されます。旧 it-basics の動画台本は新教材に流用せず、dev-env-basics の8トピックと html-css-basics の冒頭の4トピックに新しい台本を配置済みです。本番の動画は手元の PC で生成し、R2 にアップロードして D1 に登録します。
 
