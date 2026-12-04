@@ -29,14 +29,6 @@ export async function fetchTaskBoard(taskId: string, signal?: AbortSignal) {
   );
 }
 
-/** 共通のつまずきを発見教材の待ち行列に回す (下書きは発見教材の画面で作る)。 */
-export async function routeToDiscovery(taskId: string, rubricId: string | null) {
-  return apiFetch<{ topic: string; stageId: string }>("/api/review-desk/task-board/discovery", {
-    method: "POST",
-    body: { taskId, rubricId },
-  });
-}
-
 export async function fetchTemplates(scope: { stageId?: string | null; pattern?: string | null }) {
   const { templates } = await apiFetch<{ templates: ReviewCommentTemplate[] }>(
     `/api/review-templates${queryString({

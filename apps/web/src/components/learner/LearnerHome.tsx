@@ -36,11 +36,9 @@ import { useIsHandheld } from "@/hooks/useIsHandheld";
 import { useSrsToday } from "@/hooks/useSrsToday";
 import { useStageWrapup } from "@/hooks/useStageWrapup";
 import { CoursePanel } from "@/components/learner/CoursePanel";
-import { DiscoveryDialog } from "@/components/learner/discovery/DiscoveryDialog";
 import { HomeHud } from "@/components/learner/home/HomeHud";
 import { HomeViewToggle, type HomeView } from "@/components/learner/home/HomeViewToggle";
 import {
-  GuideSection,
   LaterSteps,
   NextStepCard,
   type GuideActiveStage,
@@ -62,7 +60,6 @@ import {
   isGuidedStageStep,
   pickGuidedStage,
 } from "@/lib/home-guide";
-import { Sparkles } from "@/lib/icons";
 import { findNextLesson, loadMap, whenProgressReady } from "@/lib/lesson-progress";
 import { startStage as startGuidedStage } from "@/lib/skill-map-api";
 import { shouldSaveFocus } from "@/lib/skill-map-optimistic";
@@ -532,15 +529,6 @@ export const LearnerHome = ({
         }
       : null;
 
-  /**
-   * 発見教材 (Phase 4)。**サーバが公開条件で絞ったものをそのまま描く**。
-   * 受験ダイアログを閉じたらマップを引き直す — 合格の印と XP はサーバの再取得で更新する。
-   */
-  const discoveries = skillMap.map?.discoveries ?? [];
-  const [openDiscoveryId, setOpenDiscoveryId] = useState<string | null>(null);
-  const openDiscoveryTitle =
-    discoveries.find((d) => d.id === openDiscoveryId)?.title ?? "発見した教材";
-
   /** ツリーで「もう開いている」星 (解放通知の比較対象)。 */
   const openStageIds = useMemo(
     () => nodes.filter((n) => n.state !== "locked" && n.visibility !== "fog").map((n) => n.id),
@@ -776,7 +764,6 @@ export const LearnerHome = ({
               ready={Boolean(skillMap.map)}
               // 自分で切り替えた現在地は「新しく開いた星」ではない。
               activeStageId={serverActiveStageId}
-              discoveries={discoveries}
               // 記憶は利用者ごと (共有端末で前の人の「見た」を引き継がない)。
               userId={currentUserId}
             />
@@ -784,48 +771,9 @@ export const LearnerHome = ({
             <NextStepCard guide={guide} loading={loadingMap} {...stepContext} />
 
             <LaterSteps steps={later} {...stepContext} />
-
-            {discoveries.length > 0 ? (
-              <GuideSection title="発見教材" meta={`${discoveries.length} 件`}>
-                <ul className="flex flex-col gap-1.5">
-                  {discoveries.map((d) => (
-                    <li key={d.id}>
-                      <button
-                        type="button"
-                        onClick={() => setOpenDiscoveryId(d.id)}
-                        title={d.description}
-                        className="flex w-full items-start gap-2 rounded-lg border border-brand/40 bg-brand-soft px-3 py-2 text-left hover:border-brand"
-                      >
-                        <Sparkles size={12} className="mt-0.5 shrink-0 text-brand" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[12.5px] font-medium leading-snug">
-                            {d.title}
-                          </span>
-                          <span className="mt-0.5 block text-[10.5px] text-ink-3">
-                            {nodeById.get(d.stage_id)?.title ?? "ステージ"} の脇で発見 ·{" "}
-                            {d.question_count} 問{d.passed ? " · 合格済み" : ""}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </GuideSection>
-            ) : null}
           </div>
         </aside>
       </div>
-
-      {/* 発見教材の受験。閉じたらマップを引き直して合格の印と XP を更新する。 */}
-      <DiscoveryDialog
-        discoveryId={openDiscoveryId}
-        discoveryTitle={openDiscoveryTitle}
-        onClose={() => {
-          setOpenDiscoveryId(null);
-          void skillMap.refetch();
-        }}
-        onFinished={() => undefined}
-      />
     </div>
   );
 };

@@ -147,18 +147,11 @@ export function requireCanManageStageGrants(caller: Caller): void {
   requireAdmin(caller);
 }
 
-/** 自己開始と発見教材に取り組めるロール。 */
+/** 自己開始できるロール。 */
 export const SELF_STUDY_ROLES: ProfileRole[] = ["student", "admin"];
 
 export function canStudyAsLearner(role: ProfileRole): boolean {
   return SELF_STUDY_ROLES.includes(role);
-}
-
-/** 発見教材 API の入口ガード。 */
-export function requireCanTakeDiscovery(caller: Caller): void {
-  if (!canStudyAsLearner(caller.role)) {
-    throw new ApiError("権限がありません", 403);
-  }
 }
 
 /** ステージの自己開始 (`POST /api/stages/:id/start`) の入口ガード。 */

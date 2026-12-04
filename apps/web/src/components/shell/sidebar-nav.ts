@@ -20,7 +20,6 @@ import {
   GraduationCap,
   Play,
   Shield,
-  Sparkles,
   TrendingUp,
   Users,
 } from "@/lib/icons";
@@ -44,7 +43,6 @@ export type NavId =
   | "enrollments"
   | "report"
   | "audit"
-  | "discovery"
   | "settings"
   | "__logout";
 
@@ -68,7 +66,6 @@ const NAV: Record<Role, NavItem[]> = {
   admin: [
     { id: "dash", label: "ダッシュボード", icon: BarChart },
     { id: "stages", label: "ステージ管理", icon: Book },
-    { id: "discovery", label: "発見教材", icon: Sparkles },
     // 人に回した提出・AI が合格にした提出の確認・見直しの数字 (#34)。
     { id: "review-queue", label: "レビュー", icon: Edit },
     { id: "enrollments", label: "受講状況", icon: ClipboardList },

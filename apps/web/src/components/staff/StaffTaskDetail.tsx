@@ -205,7 +205,6 @@ export function StaffTaskDetail({ stageId, taskId }: { stageId: string; taskId: 
                   onOpen={(submissionId) =>
                     void navigate({ to: "/reviews/$submissionId", params: { submissionId } })
                   }
-                  onOpenDiscovery={() => void navigate({ to: "/discovery" })}
                 />
               </div>
             </TabsContent>

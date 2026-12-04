@@ -33,7 +33,6 @@ import type { LearnerQuizHistory, QuizAnswer } from "@stella/shared/cms/types";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { clientIp } from "../lib/audit.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
-import { noteQuizStumble } from "../lib/discovery-stumble.js";
 import { chunk, rowsPerInsert } from "../lib/enrollment-bulk.js";
 import { isExactSelection } from "../lib/quiz-grading.js";
 import { applyOutcomesToCards } from "../lib/srs-cards.js";
@@ -292,21 +291,6 @@ quizRoute.post("/api/quiz/:quizId/attempt", async (c) => {
       // 上のコメントの通り応答は壊さないが、 無言だと D1 障害等に気づけないので記録は残す。
       // 欠けたカードは backfillCards (routes/srs.ts) が次回 /api/srs/today で埋め直す。
       console.error("[quiz] SRS カード反映に失敗", e);
-    }
-
-    // つまずき検知 (Phase 4)。同じ小テストを 2 回落としたら「発見教材」のリクエストを
-    // 積む。SRS カードと同じく **本編の応答を壊さない付随処理** なので、失敗しても
-    // 採点結果はそのまま返す (講師の待ち行列に 1 行載らないだけ)。
-    if (!passed) {
-      try {
-        await noteQuizStumble(db, {
-          userId: caller.id,
-          quizId,
-          lessonId: quiz.lessonId,
-        });
-      } catch (e) {
-        console.error("[quiz] 発見教材リクエストの記録に失敗", e);
-      }
     }
 
     // 合格でこのステージの修了条件が揃ったら自動でクリアにする (修了証の自動発行)。

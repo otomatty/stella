@@ -4,7 +4,7 @@
  * - AI が判定した提出の事後確認: 一覧 (ステージ・課題・受講者・確信度・日付で絞り込み、既定は
  *   確信度が「中」を先に) と、人ができる 3 つの操作 (確認済み・コメント・覆す)。
  * - しきい値の月次見直しに使う数字。数字を出すだけで、しきい値は自動では変えない。
- * - 同じ課題の提出を並べて見るための集計と、共通のつまずきの発見教材への回送。
+ * - 同じ課題の提出を並べて見るための集計。
  * - コメント集 (パターンごとのよくある違反と定型コメント)。
  *
  * ロールの確認はルート側。
@@ -69,7 +69,6 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller } from "./authz.js";
-import { upsertDiscoveryRequest } from "./discovery-data.js";
 import { learnerOrUnknown, notStyleReviewAnchor } from "./learner-scope.js";
 import { withResourceLock } from "./resource-lock.js";
 import { autoCompleteStagesIfMet, reclaimAutoCertificatesIfUnmet } from "./stage-auto-complete.js";
@@ -807,32 +806,6 @@ export async function taskBoard(db: Db, taskId: string): Promise<TaskBoard> {
     // 今の版の項目 (定義の順) を先に、前の版の項目をあとに並べる。
     items: [...counts.values()].sort((a, b) => Number(b.current) - Number(a.current)),
   };
-}
-
-/**
- * staff: 共通のつまずきを発見教材の待ち行列に回す。題名は D1 の正本 (課題名とルーブリックの
- * 項目) だけで組む (`discovery-stumble.ts` と同じく、受講者が送った文字列を混ぜない)。
- * 下書きは発見教材の画面で作る。
- */
-export async function routeTaskToDiscovery(
-  db: Db,
-  taskId: string,
-  rubricId: string | null,
-): Promise<{ topic: string; stageId: string }> {
-  const task = await taskStage(db, taskId);
-  if (!task) throw new ApiError("課題が見つかりません", 404);
-  let topic = `課題「${task.title}」`;
-  if (rubricId) {
-    const item = (await rubricItemsOf(db, task.definition)).find((i) => i.id === rubricId);
-    if (!item) throw new ApiError("ルーブリックの項目が見つかりません", 400);
-    topic = `${topic}: ${item.criterion}`;
-  }
-  await upsertDiscoveryRequest(db, {
-    stageId: task.stageId,
-    topic,
-    origin: "review_common",
-  });
-  return { topic, stageId: task.stageId };
 }
 
 // ---------------------------------------------------------------

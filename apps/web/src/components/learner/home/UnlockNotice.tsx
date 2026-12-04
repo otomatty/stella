@@ -1,6 +1,5 @@
 /**
- * 解放通知 — 前回の訪問から新しく開いた星と、新しく灯った発見教材を知らせるカード
- * (Phase 2 / Phase 4)。
+ * 解放通知 — 前回の訪問から新しく開いたステージを知らせるカード。
  *
  * ## 比較の記憶は localStorage
  *
@@ -12,13 +11,6 @@
  * **初回訪問では出さない。** 記録が無い状態を「全部が新しい」と読むと、初めて
  * ホームを開いた受講者にいきなり全ステージの解放通知が出る。記録が無いときは
  * 黙って現状を書き込むだけにする。
- *
- * ## 発見教材は別のキーで覚える
- *
- * 星の記録と同じ配列に混ぜると、Phase 4 より前に書かれた記録 (星の id しか無い)
- * を読んだ端末で、既に見ていた発見教材まで「新しい」と判定されてしまう。キーを
- * 分けておけば、発見教材側も **その端末での初回は黙って記録するだけ** という同じ
- * 規則で立ち上がる。
  */
 
 import { useEffect, useMemo, useState } from "react";
@@ -30,13 +22,11 @@ import { readStellaStorage } from "@/lib/brand-storage";
 
 /** 端末 × 利用者ごとの「前回見たときに開いていた星」。 */
 const STORAGE_KEY_PREFIX = "stella_seen_unlocked_stages_v1";
-/** 端末 × 利用者ごとの「前回見たときに灯っていた発見教材」。 */
-const DISCOVERY_STORAGE_KEY_PREFIX = "stella_seen_discoveries_v1";
 
 /**
  * 記憶のキー。**利用者ごとに分ける**。
  *
- * 共有端末で別の受講者がログインすると、前の人が見た星と教材が「見たこと」になり、
+ * 共有端末で別の受講者がログインすると、前の人が見たステージが「見たこと」になり、
  * 本当は初めて見る解放通知が黙って消える。利用者が分からないときだけ共有キーに
  * 落ちる (ログイン前には出さない画面なので、実際にはほぼ通らない)。
  *
@@ -71,8 +61,7 @@ function writeSeen(key: string, ids: string[]): void {
 /**
  * 「前回から増えたもの」を返し、今回ぶんを記録する。
  *
- * 記録が無い (初回) ときは `[]` を返して黙って覚えるだけ — 星でも発見教材でも
- * 規則は同じなのでここに寄せる。
+ * 記録が無い (初回) ときは `[]` を返して黙って覚える。
  */
 function diffAndRemember(key: string, ids: string[], exclude: Set<string>): string[] {
   const seen = readSeen(key);
@@ -98,8 +87,6 @@ interface UnlockNoticeProps {
    * あとで本当に前提を満たして開いたときに二重で出ることはない。
    */
   activeStageId?: string | null;
-  /** いま見えている発見教材 (Phase 4)。増えていれば「新しい教材」として知らせる。 */
-  discoveries?: { id: string; title: string }[];
   /** 記憶を分ける相手 (共有端末で前の利用者の記録を引き継がないため)。 */
   userId?: string | null;
   className?: string;
@@ -110,24 +97,12 @@ export const UnlockNotice = ({
   titleOf,
   ready,
   activeStageId = null,
-  discoveries = [],
   userId = null,
   className,
 }: UnlockNoticeProps) => {
   const [newIds, setNewIds] = useState<string[]>([]);
-  const [newDiscoveries, setNewDiscoveries] = useState<string[]>([]);
   const [dismissed, setDismissed] = useState(false);
   const key = useMemo(() => [...openStageIds].sort().join(","), [openStageIds]);
-  const discoveryKey = useMemo(
-    () =>
-      [...discoveries]
-        .map((d) => d.id)
-        .sort()
-        .join(","),
-    [discoveries],
-  );
-  /** id → 教材名 (通知の文面にだけ使うので、描画のたびに引き直せば足りる)。 */
-  const discoveryTitleOf = (id: string) => discoveries.find((d) => d.id === id)?.title;
 
   useEffect(() => {
     if (!ready) return;
@@ -139,30 +114,14 @@ export const UnlockNotice = ({
       new Set(activeStageId ? [activeStageId] : []),
     );
 
-    const discoveryIds = discoveryKey === "" ? [] : discoveryKey.split(",");
-    const freshDiscoveries = diffAndRemember(
-      seenKey(DISCOVERY_STORAGE_KEY_PREFIX, userId),
-      discoveryIds,
-      new Set(),
-    );
-
-    if (fresh.length > 0 || freshDiscoveries.length > 0) {
+    if (fresh.length > 0) {
       setNewIds(fresh);
-      setNewDiscoveries(freshDiscoveries);
       setDismissed(false);
     }
-  }, [key, discoveryKey, ready, activeStageId, userId]);
+  }, [key, ready, activeStageId, userId]);
 
-  if (dismissed || (newIds.length === 0 && newDiscoveries.length === 0)) return null;
+  if (dismissed || newIds.length === 0) return null;
   const titles = newIds.map(titleOf).filter((t): t is string => Boolean(t));
-  const discoveryNames = newDiscoveries
-    .map(discoveryTitleOf)
-    .filter((t): t is string => Boolean(t));
-
-  // 星と教材のどちらが増えたかで見出しを変える (両方なら星を主にする — 道が伸びる方が
-  // 大きな出来事なので)。
-  const heading = newIds.length > 0 ? "新しいステージが現れました" : "新しい教材が解放されました";
-
   return (
     <div
       className={cn(
@@ -174,21 +133,12 @@ export const UnlockNotice = ({
         <Sparkles size={14} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="text-[13px] font-semibold">{heading}</div>
-        {newIds.length > 0 ? (
-          <div className="text-[11.5px] text-ink-2 mt-0.5">
-            {titles.length > 0
-              ? `${titles.join(" · ")} に進めるようになりました。`
-              : `${newIds.length} つのステージに進めるようになりました。`}
-          </div>
-        ) : null}
-        {newDiscoveries.length > 0 ? (
-          <div className="text-[11.5px] text-ink-2 mt-0.5">
-            {discoveryNames.length > 0
-              ? `✦ ${discoveryNames.join(" · ")} が「発見教材」に出ました。`
-              : `✦ ${newDiscoveries.length} つの教材が「発見教材」に出ました。`}
-          </div>
-        ) : null}
+        <div className="text-[13px] font-semibold">新しいステージが現れました</div>
+        <div className="text-[11.5px] text-ink-2 mt-0.5">
+          {titles.length > 0
+            ? `${titles.join(" · ")} に進めるようになりました。`
+            : `${newIds.length} つのステージに進めるようになりました。`}
+        </div>
       </div>
       <Button
         size="icon-sm"
