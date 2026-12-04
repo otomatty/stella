@@ -76,6 +76,33 @@ function fixture() {
   writeFileSync(join(unit, "references.json"), JSON.stringify(refs));
   return { root, unit };
 }
+const legacyExerciseId = "S0-FePseudo-Ch00-01-max-of-two";
+
+function legacyExerciseFixture(root: string) {
+  const stage = join(root, "stages/legacy-exercises");
+  const exerciseUnit = join(stage, "modules/m1-exercises");
+  const readingUnit = join(stage, "modules/m2-reading");
+  for (const [unit, lesson] of [
+    [exerciseUnit, "1"],
+    [readingUnit, "2"],
+  ]) {
+    const topic = join(unit, "l1-intro/t1-intro");
+    mkdirSync(topic, { recursive: true });
+    writeFileSync(
+      join(topic, "slides.md"),
+      `---\nid: ${lesson}-1-1\ntitle: 練習\ntakeaway: 手順を確かめる\n---\n# 練習\n`,
+    );
+  }
+  writeFileSync(
+    join(stage, "stage.json"),
+    JSON.stringify({
+      title: "旧形式の練習",
+      modules: { "m1-exercises": "演習", "m2-reading": "読み物" },
+      exercises: { "1-1": [{ id: legacyExerciseId, title: "大きい方を返す" }] },
+    }),
+  );
+  return { stage, exerciseUnit, readingUnit };
+}
 function patch(file: string, change: (row: Record<string, unknown>) => void) {
   const row = JSON.parse(readFileSync(file, "utf8"));
   change(row);
@@ -823,8 +850,7 @@ describe("参照元の公開ゲートと表示", () => {
     "旧演習の %s の変更は該当単元だけを公開検査の必須対象にする",
     (field) => {
       const { root } = fixture();
-      const stage = join(root, "stages/fe-kamoku-b");
-      cpSync(join(content, "stages/fe-kamoku-b"), stage, { recursive: true });
+      const { stage } = legacyExerciseFixture(root);
       const baseline = createLegacyBaseline(root, "test-base");
       expect(checkSourceReferences(root, baseline).every((d) => d.severity === "warning")).toBe(
         true,
@@ -834,16 +860,17 @@ describe("参照元の公開ゲートと表示", () => {
         exercises["1-1"][0][field] = `changed-${field}`;
       });
       const errors = checkSourceReferences(root, baseline).filter((d) => d.severity === "error");
-      expect(new Set(errors.map((d) => d.unitId))).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
+      expect(new Set(errors.map((d) => d.unitId))).toEqual(
+        new Set(["legacy-exercises/m1-exercises"]),
+      );
     },
   );
   it("ステージの説明の変更は全単元、単元名の変更は該当単元を改訂済みとして扱う", () => {
     const { root } = fixture();
-    const stage = join(root, "stages/fe-kamoku-b");
-    cpSync(join(content, "stages/fe-kamoku-b"), stage, { recursive: true });
+    const { stage } = legacyExerciseFixture(root);
     const baseline = createLegacyBaseline(root, "test-base");
     patch(join(stage, "stage.json"), (row) => {
-      (row.modules as Record<string, string>)["m1-pseudo"] = "変更した単元名";
+      (row.modules as Record<string, string>)["m1-exercises"] = "変更した単元名";
     });
     const errors = () =>
       new Set(
@@ -851,18 +878,17 @@ describe("参照元の公開ゲートと表示", () => {
           .filter((d) => d.severity === "error")
           .map((d) => d.unitId),
       );
-    expect(errors()).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
+    expect(errors()).toEqual(new Set(["legacy-exercises/m1-exercises"]));
     patch(join(stage, "stage.json"), (row) => {
       row.description = "変更した説明";
     });
     expect(errors()).toEqual(new Set(Object.keys(baseline.units)));
   });
   describe("旧演習の課題定義 (packages/shared/src/problems) を指紋に含める", () => {
-    const edited = "S0-FePseudo-Ch00-01-max-of-two";
     function withEdit(change: (definition: Record<string, unknown>) => void): AssignmentResolver {
       return (id) => {
         const definition = resolveSharedAssignment(id);
-        if (id !== edited) return definition;
+        if (id !== legacyExerciseId) return definition;
         const copy = structuredClone(definition) as Record<string, unknown>;
         change(copy);
         return copy;
@@ -876,9 +902,7 @@ describe("参照元の公開ゲートと表示", () => {
       ["採点設定", (d) => (d.staticAnalysis = { eslint: { rules: { eqeqeq: "off" } }, ast: {} })],
     ])("同じ ID のまま %s を変えると該当単元だけを必須にする", (_label, change) => {
       const { root } = fixture();
-      cpSync(join(content, "stages/fe-kamoku-b"), join(root, "stages/fe-kamoku-b"), {
-        recursive: true,
-      });
+      legacyExerciseFixture(root);
       const baseline = createLegacyBaseline(root, "test-base");
       expect(checkSourceReferences(root, baseline).every((d) => d.severity === "warning")).toBe(
         true,
@@ -886,10 +910,12 @@ describe("参照元の公開ゲートと表示", () => {
       const errors = checkSourceReferences(root, baseline, withEdit(change)).filter(
         (d) => d.severity === "error",
       );
-      expect(new Set(errors.map((d) => d.unitId))).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
+      expect(new Set(errors.map((d) => d.unitId))).toEqual(
+        new Set(["legacy-exercises/m1-exercises"]),
+      );
     });
     it("seed と同じく Lint プリセットを合成した採点設定で比べ、既定値の明示だけでは変えない", () => {
-      const unit = join(content, "stages/fe-kamoku-b/modules/m1-pseudo");
+      const { exerciseUnit: unit } = legacyExerciseFixture(fixture().root);
       const shared = { findAssignment, getEntryFile, getLanguage, getStaticAnalysisSettings };
       const before = unitContentHash(unit, sharedAssignmentResolver(shared));
       expect(before).not.toBe(unitContentHash(unit, () => null));
@@ -921,14 +947,14 @@ describe("参照元の公開ゲートと表示", () => {
       expect(unitContentHash(unit, presetChanged)).not.toBe(before);
     });
     it("課題定義のキー順では指紋を変えず、演習の無い単元は課題定義を読まない", () => {
-      const unit = join(content, "stages/fe-kamoku-b/modules/m1-pseudo");
+      const { exerciseUnit, readingUnit } = legacyExerciseFixture(fixture().root);
       const reversed: AssignmentResolver = (id) => {
         const definition = resolveSharedAssignment(id) as Record<string, unknown>;
         return Object.fromEntries(Object.entries(definition).reverse());
       };
-      expect(unitContentHash(unit, reversed)).toBe(unitContentHash(unit));
+      expect(unitContentHash(exerciseUnit, reversed)).toBe(unitContentHash(exerciseUnit));
       const resolved: string[] = [];
-      unitContentHash(join(content, "stages/fe-kamoku-b/modules/m4-security"), (id) => {
+      unitContentHash(readingUnit, (id) => {
         resolved.push(id);
         return null;
       });

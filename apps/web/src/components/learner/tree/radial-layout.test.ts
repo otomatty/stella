@@ -232,12 +232,12 @@ describe("layoutRadialSkillTree", () => {
       node({ id: "root", title: "ITのきほん", category: "基礎", state: "unlocked" }),
       // it-basics 直下 (本土): フロントエンド 1 (html-css) /
       // バックエンド 2 (sql / cli)。Git は appearances で両ルートへ複製する。
-      // 島: AWS資格 1 / 情報処理資格 1 / Anthropic認定資格 1 / DevOps 1。
+      // 島: AWS資格 1 / Salesforce案件 1 / Anthropic認定資格 1 / DevOps 1。
       ...of("基礎", 1, "base"),
       ...of("フロントエンド", 1, "fe"),
       ...of("バックエンド", 2, "be"),
       ...of("AWS資格", 1, "aws"),
-      ...of("情報処理資格", 1, "cert"),
+      ...of("Salesforce案件", 1, "sf"),
       ...of("Anthropic認定資格", 1, "ai"),
       ...of("DevOps", 1, "ops"),
     ]);
@@ -283,8 +283,6 @@ describe("layoutRadialSkillTree", () => {
         ["フロントエンド", "バックエンド"],
       ],
       ["aws-clf-c02-basics", "AWS資格", ["it-basics"]],
-      ["fe-kamoku-a", "情報処理資格", ["it-basics"]],
-      ["fe-kamoku-b", "情報処理資格", ["fe-kamoku-a"]],
       ["ai-fluency-basics", "Anthropic認定資格", ["it-basics"]],
       ["claude-chat-basics", "Anthropic認定資格", ["ai-fluency-basics"]],
       ["claude-cowork-basics", "Anthropic認定資格", ["claude-chat-basics"]],
@@ -385,13 +383,23 @@ describe("layoutRadialSkillTree", () => {
   });
 
   describe("島 (資格 / AI のカテゴリ)", () => {
-    /** 本土 (root → fe) + AWS資格 1 星 + 情報処理資格 2 星の島。 */
+    /** 本土 (root → fe) + AWS資格 1 星 + Salesforce案件 2 星の島。 */
     const withIslands = (): SkillMapStageNode[] => [
       node({ id: "root", title: "ITのきほん", category: "基礎", state: "cleared" }),
       node({ id: "fe", title: "HTML/CSS", category: "フロントエンド", parent_id: "root" }),
       node({ id: "aws", title: "AWS CLF", category: "AWS資格", parent_id: "root" }),
-      node({ id: "fea", title: "科目A", category: "情報処理資格", parent_id: "root" }),
-      node({ id: "feb", title: "科目B", category: "情報処理資格", parent_id: "fea" }),
+      node({
+        id: "sf-basics",
+        title: "Salesforce 基礎",
+        category: "Salesforce案件",
+        parent_id: "root",
+      }),
+      node({
+        id: "sf-practice",
+        title: "Salesforce 実践",
+        category: "Salesforce案件",
+        parent_id: "sf-basics",
+      }),
     ];
 
     it("島は本土の扇に混ざらず、本土のどの星とも 100px 以上離れる", () => {
@@ -402,7 +410,7 @@ describe("layoutRadialSkillTree", () => {
         if (!p) throw new Error(`missing node: ${id}`);
         return p;
       };
-      for (const islandId of ["aws", "fea", "feb"]) {
+      for (const islandId of ["aws", "sf-basics", "sf-practice"]) {
         for (const mainId of ["root", "fe"]) {
           const island = posOf(islandId);
           const main = posOf(mainId);
@@ -415,14 +423,14 @@ describe("layoutRadialSkillTree", () => {
       const layout = layoutRadialSkillTree(withIslands());
       const pairs = layout.edges.map((e) => `${e.fromId}->${e.toId}`);
       expect(pairs).not.toContain("root->aws");
-      expect(pairs).not.toContain("root->fea");
-      expect(pairs).toContain("fea->feb");
+      expect(pairs).not.toContain("root->sf-basics");
+      expect(pairs).toContain("sf-basics->sf-practice");
       expect(pairs).toContain("root->fe");
     });
 
     it("島のタイトルと軌道半径を返す (キー順で決定的)", () => {
       const layout = layoutRadialSkillTree(withIslands());
-      expect(layout.islands.map((i) => i.key)).toEqual(["AWS資格", "情報処理資格"]);
+      expect(layout.islands.map((i) => i.key)).toEqual(["AWS資格", "Salesforce案件"]);
       for (const island of layout.islands) {
         expect(island.radius).toBeGreaterThan(0);
         const stars = layout.nodes.filter((n) => n.sector === island.key);
@@ -435,7 +443,7 @@ describe("layoutRadialSkillTree", () => {
 
     it("島の中は本土と同じ規則 (根が島の中心、前提が深いほど外)", () => {
       const layout = layoutRadialSkillTree(withIslands());
-      const island = layout.islands.find((i) => i.key === "情報処理資格");
+      const island = layout.islands.find((i) => i.key === "Salesforce案件");
       if (!island) throw new Error("島がない");
       const posOf = (id: string) => {
         const p = layout.nodes.find((n) => n.node.id === id);
@@ -444,16 +452,19 @@ describe("layoutRadialSkillTree", () => {
       };
       const dOf = (id: string) => Math.hypot(posOf(id).x - island.cx, posOf(id).y - island.cy);
       // 島の中心 = クラスタ原点 = 島の根。外接の真ん中へずらさない。
-      expect(dOf("fea")).toBe(0);
-      expect(dOf("feb")).toBeGreaterThan(dOf("fea"));
-      expect(dOf("fea")).toBeLessThan(island.radius);
-      expect(dOf("feb")).toBeLessThan(island.radius);
+      expect(dOf("sf-basics")).toBe(0);
+      expect(dOf("sf-practice")).toBeGreaterThan(dOf("sf-basics"));
+      expect(dOf("sf-basics")).toBeLessThan(island.radius);
+      expect(dOf("sf-practice")).toBeLessThan(island.radius);
       // 島の根 (前提が島の外にしか無い) から 1 歩先に、その前提を要求する星。
-      const hop = Math.hypot(posOf("feb").x - posOf("fea").x, posOf("feb").y - posOf("fea").y);
+      const hop = Math.hypot(
+        posOf("sf-practice").x - posOf("sf-basics").x,
+        posOf("sf-practice").y - posOf("sf-basics").y,
+      );
       expect(hop).toBeGreaterThanOrEqual(MIN_SEPARATION);
       expect(hop).toBeLessThanOrEqual(DEPTH_STEP * 1.6);
       // 島の星は扇キー = 島キーを持つ (ルート色の割り当てに使う)。
-      expect(posOf("fea").sector).toBe("情報処理資格");
+      expect(posOf("sf-basics").sector).toBe("Salesforce案件");
     });
 
     it("深い島でも根が中心、後続は同心円上 (AI 島と同じ形)", () => {
@@ -784,8 +795,6 @@ describe("layoutRadialSkillTree", () => {
         ["code-reading-basics", "フルスタック", "deploy-ops-basics"],
         ["fullstack-capstone", "フルスタック", "code-reading-basics"],
         ["aws-clf-c02-basics", "AWS資格", "dev-env-basics"],
-        ["fe-kamoku-a", "情報処理資格", "dev-env-basics"],
-        ["fe-kamoku-b", "情報処理資格", "fe-kamoku-a"],
         ["claude-developer-foundations", "Anthropic認定資格", "dev-env-basics"],
         ["python-basics", "Python", "node-api-basics"],
         ["python-testing-ci-basics", "Python", "python-basics"],
@@ -1100,7 +1109,7 @@ describe("layoutRadialSkillTree", () => {
           "Anthropic認定資格",
           "Salesforce案件",
           "開発ラボG",
-          "情報処理資格",
+          "Python",
         ];
         const nodes = [
           ...mainland(),

@@ -33,8 +33,6 @@ describe("filterIslandStages", () => {
   const mainland = [stage("dev-env-basics", "基礎"), stage("html-css-basics", "フロントエンド")];
   const islands = [
     stage("aws-clf-c02-basics", "AWS資格"),
-    stage("fe-kamoku-a", "情報処理資格"),
-    stage("fe-kamoku-b", "情報処理資格"),
     stage("claude-developer-foundations", "Anthropic認定資格"),
     stage("salesforce-dev-basics", "Salesforce案件"),
   ];

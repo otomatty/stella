@@ -53,21 +53,6 @@
     "design-quality-basics/m0-orientation": "24de7bb641359e039792536373bcf4472ff715ca31be9f9fac4166364c7e730b",
     "devops-basics/m0-orientation": "b27da4ba3163d246685494ed31d5f0b980fee63b6a90dbefcbb4d76a1bcd95f5",
     "dom-basics/m0-orientation": "4a67471cd836fae87e273d591fa2201f73173a7693fe332cb779f9d566755afe",
-    "fe-kamoku-a/m1-foundations": "05ee36e24491f6d06a90616f8a4f55f42a3af0654c07db5882031bbdd3f071a5",
-    "fe-kamoku-a/m10-mock-exam": "5b81cd1e93dc2f207ba5643a0711a612c8bfb262702ff6860dc645feaf193ee0",
-    "fe-kamoku-a/m2-computer-systems": "819974f15712918ed6e2be62b89cb17178c25880de45c099e54b9e0e58611db1",
-    "fe-kamoku-a/m3-tech-elements": "2dd0fa9d4417c4be5ff78bbc073a6e85a1fe29b4febc2dde309d1dbe2639678a",
-    "fe-kamoku-a/m4-development": "d904c538bff04808028972c279b6d0279a6a7dcc286ec7c0829e8bbb8573be4d",
-    "fe-kamoku-a/m5-project-management": "48186df35607806107d4b80569ff2ee30e8126cf32c54dd8a83cb05bf5fec76d",
-    "fe-kamoku-a/m6-service-management": "6ce9826560c7c5e9bca0eaa50aa1d1f110e2f2e67b53d92419ff7e396973e834",
-    "fe-kamoku-a/m7-system-strategy": "24971e4610dcf61a52f3a36949f4104f4a960aeb856b95e79f6089528bff22f1",
-    "fe-kamoku-a/m8-business-strategy": "9b685827a5d24f0fdec96f2131e26edee91c689def0589cee8e9eaf4cb4261d6",
-    "fe-kamoku-a/m9-corporate-legal": "3f5b1f66dad2d573501ec27ed89d06d1d504e62d99a64f1cfbee7b5e3e418ce6",
-    "fe-kamoku-b/m1-pseudo": "d35e1661494bac39345c39649e4cfd301d3a77d8bc5c8263572ed21d79bf82a4",
-    "fe-kamoku-b/m2-algo-basics": "24af03262458f287a2bd26030136696e58b09056cff09b4a7434242a5ee709e1",
-    "fe-kamoku-b/m3-algo-advanced": "3cc7436613e8dbb64c6a0c89e7d30ccaa9d3fee9fc5be21d88335af23cb9a203",
-    "fe-kamoku-b/m4-security": "1130adecef2f43f5c0e4307713054aff3f5d8882c2ac18de822c0a6f340438af",
-    "fe-kamoku-b/m5-mock": "d98506195abad773f4bda9f40820a46e3e2e77ed1942628253b0e217d6cc929f",
     "fullstack-capstone/m0-orientation": "2b8fdde18ba6792192f69b17fcb3a32aa59a7dc691c140d5935c2555a46570b6",
     "html-css-basics/m0-orientation": "702e8573859961f9b4c691ffacaf4a190fe528fd587bed191ec45555fb0f2fbb",
     "http-async-basics/m0-orientation": "1342d237652dad6e98a87e537ff68a85ec5ca26f9c10783a11b164b0293db1e5",
@@ -228,111 +213,6 @@
     {
       "unitId": "dom-basics/m0-orientation",
       "contentHash": "43cfcba3cdcffb8bc60f7f6432a65519b4836e2669032e174a5b3a155773b7f1",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m1-foundations",
-      "contentHash": "d9eb5ac6e68112ffe9c9607889ad1e70385ac7dbda0da87ac5756fb6a612d44a",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m10-mock-exam",
-      "contentHash": "69b78f3f32c3a255062e9bb365871d2d7606c3c32c189b253418815a27350698",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m2-computer-systems",
-      "contentHash": "cead1920afe65234c8148706c421ece5f55b5ca5c79eff3cdd9703441784a0f4",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m3-tech-elements",
-      "contentHash": "ad9122bfe35f0ce3aed0254ae2d32a33ced311648812c91d214d68451da6656f",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m4-development",
-      "contentHash": "af08d282227de872b49ed107b689aa6da484dd008a33b3edd0a0c3eb8e5fb892",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m5-project-management",
-      "contentHash": "cdfa49a6786af5b8fdb4d2bd09b5d158d17a3ca18a75e6aebe1acf164934d451",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m6-service-management",
-      "contentHash": "00e206a4ea552c858cacc7bba5176f13ec4c3bb40fe9834e575f5b17e495b291",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m7-system-strategy",
-      "contentHash": "dc33c9d433e778fbc9df153e7d87622124c2a1bed97575a52d166d51ecda0fe9",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m8-business-strategy",
-      "contentHash": "4b7c6907fddcaba104fe45b270b6bd6d2027aecdbbe1a3e45ace010050d3bacd",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-a/m9-corporate-legal",
-      "contentHash": "b3a9eef86956103bafd6898ff3dee17a9183d42a69b03bc3400e8b1f94229586",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-b/m1-pseudo",
-      "contentHash": "9eeabc2b34190ddc7ea2adb98cce2fb2f1b08f6dba4eb207bd20f8c8f4004267",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-b/m2-algo-basics",
-      "contentHash": "d09e65a7c1b0e1172eac9e4b94901319c932263da496bba087cbd614bfe83f1b",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-b/m3-algo-advanced",
-      "contentHash": "d1cb9072a9511adde5e53dbe51fc29a6c68956e063a6022e8e5838e051710e95",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-b/m4-security",
-      "contentHash": "ca583b22e0df8d5b279a674134cb673e8b7b5958ec665fdcd85b0fde31609992",
-      "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
-      "reviewer": "otomatty",
-      "reviewedAt": "2026-11-16"
-    },
-    {
-      "unitId": "fe-kamoku-b/m5-mock",
-      "contentHash": "ee0415fea59c395b165064926f7653fce38fcd0b1c1140cc7d6ac9b06fa40226",
       "reason": "教材の「講座」を「ステージ」に直した表記だけの変更 (otomatty/stella#228)",
       "reviewer": "otomatty",
       "reviewedAt": "2026-11-16"

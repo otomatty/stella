@@ -173,7 +173,7 @@ Go になったら、**本文を書く前に**次を埋めます。埋まらな�
 ## STEP 4. カリキュラムに落とす（レビューはここで受ける）
 
 `stages/<slug>/CURRICULUM.md` に、**全トピックの ID・タイトル・takeaway の表**を書きます。
-既存のステージ（[sql-basics](stages/sql-basics/CURRICULUM.md) / [html-css-basics](stages/html-css-basics/CURRICULUM.md) / [fe-kamoku-a](stages/fe-kamoku-a/CURRICULUM.md)）が実例です。
+既存のステージ（[sql-basics](stages/sql-basics/CURRICULUM.md) / [html-css-basics](stages/html-css-basics/CURRICULUM.md) / [aws-clf-c02-basics](stages/aws-clf-c02-basics/CURRICULUM.md)）が実例です。
 
 ```markdown
 # 【ステージ名】 カリキュラム

@@ -524,11 +524,13 @@ describe("buildContentManifest — セクションの並び", () => {
   });
 
   // 実ステージでも見ておく。stage.json への登録漏れや配線ミスは一時ディレクトリでは出ない。
-  it("fe-kamoku-a の模擬試験 (M10) が最後のセクションに来る", () => {
-    const fe = buildContentManifest().stages.find((c) => c.id === "fe-kamoku-a");
-    expect(fe?.sections?.[0].id).toBe("m1-foundations");
-    expect(fe?.sections?.at(-1)?.id).toBe("m10-mock-exam");
-    expect(fe?.sections?.at(-1)?.title).toBe("M10. 模擬試験");
+  it("AWS資格の模擬試験 (M10) と直前対策 (M11) が末尾に並ぶ", () => {
+    const aws = buildContentManifest().stages.find((c) => c.id === "aws-clf-c02-basics");
+    expect(aws?.sections?.[0].id).toBe("m0-exam-map");
+    expect(aws?.sections?.slice(-2).map((section) => [section.id, section.title])).toEqual([
+      ["m10-mock-exam", "M10. 模擬試験"],
+      ["m11-final-review", "M11. 直前対策と受験本番"],
+    ]);
   });
 });
 
@@ -1236,7 +1238,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "claude-cowork-basics",
       "csharp-foundations",
     ];
-    expect(stages).toHaveLength(43);
+    expect(stages).toHaveLength(41);
     for (const slug of placeholders) {
       const stage = stages.find((c) => c.id === slug);
       expect(stage, slug).toBeDefined();
@@ -1537,22 +1539,16 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     }
   });
 
-  it("資格は AWS資格 / 情報処理資格 の島に分かれ、情報処理は 科目A → 科目B と段階進行", () => {
+  it("AWS Cloud Practitioner 入門は AWS資格の島にあり、STELLAの使い方を前提とする", () => {
     expect(stages.find((c) => c.id === "aws-clf-c02-basics")?.category).toBe("AWS資格");
-    expect(stages.find((c) => c.id === "fe-kamoku-a")?.category).toBe("情報処理資格");
-    expect(stages.find((c) => c.id === "fe-kamoku-b")?.category).toBe("情報処理資格");
     expect(stages.find((c) => c.id === "aws-clf-c02-basics")?.prerequisites).toEqual([
       "dev-env-basics",
     ]);
-    expect(stages.find((c) => c.id === "fe-kamoku-a")?.prerequisites).toEqual(["dev-env-basics"]);
-    expect(stages.find((c) => c.id === "fe-kamoku-b")?.prerequisites).toEqual(["fe-kamoku-a"]);
   });
 
   it("Basic 以外は Extra (audience: granted)。Python 3 ステージは Python の島", () => {
     const granted = [
       "aws-clf-c02-basics",
-      "fe-kamoku-a",
-      "fe-kamoku-b",
       "claude-developer-foundations",
       "claude-developer-practice",
       "claude-developer-mock-exam",
