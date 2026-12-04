@@ -81,7 +81,7 @@ bun run dev        # Vite on :5173 — requires apps/web/.env.local with VITE_SE
 
 **DB setup (local):** `bun run db:migrate && bun run db:seed && bun run smoke:d1`
 
-**Admin review (Issue #8 / P3):** With the API running, submissions go through `/api/submissions` (D1). CMS submission lessons use type `assignment`. Migration 0114 dropped the D1 `assignments` table. CMS submission lessons use `submissions.assignment_id` and `lessons.assignment_id`. The API no longer reads `submissions.grading_summary`, and the next migration will drop that column. localStorage `lms_submissions_v1` remains for the demo.
+**Admin review (Issue #8 / P3):** With the API running, submissions go through `/api/submissions` (D1). CMS submission lessons use type `assignment`. Migration 0114 dropped the D1 `assignments` table. CMS submission lessons use `submissions.assignment_id` and `lessons.assignment_id`. Migration 0115 dropped `submissions.grading_summary`. localStorage `lms_submissions_v1` remains for the demo.
 
 **書き方の照合と AI レビュー (Issue #428 段階 14):** 問題の `style` に oxlint の規則、使う名前・呼び出し・構文、使わない名前・呼び出し・構文を書く。拡張はテストのあと、問題の提出ファイルだけを解析し (`packages/shared/src/tasks/style-syntax.ts`)、結果を `RunResult.style` に残す。条件から外れていてもテストが通れば提出できる。教材の検査は解答例を同じ方法で照合する。条件を満たした提出はその場で済み。外れたときだけ `ai_review_jobs` に積み、構造化出力で妥当な別解か確認する。`task_problem_results` の状態と最新の `ai_reviews` への参照を更新し、照合と判定の履歴は `task_problem_style_attempts` に残す。確認中と修正が必要な問題は合格件数に入れず、次の問題へのロックは外す。AI の結果は拡張と Web に出し、Web のベルでも知らせる。AI は `AI_REVIEW_MODEL` を使い、リースと 60 秒 20 回の上限を守る。失敗は最大 3 回試し、判断できなければ「AI の確認なし」で済み。管理者はレビュー画面で別解・修正の判定を覆せる。条件のある課題は拡張 0.19.0 以上を要求する。
 
