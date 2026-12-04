@@ -13875,9 +13875,36 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
+      "scene": "catch-invalid-archive-label",
+      "contentHash": "2345d546af96d04c4ea622945f2897ae70239749469e4c73a78c722fab726b76",
+      "checkedAt": "2026-12-04T08:11:37.722Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
+      "scene": "choose-archive-conversion-answer",
+      "contentHash": "72c47940acb1a7797d8291283f0f87cec18b49e57b8ce595450181e63ec7df78",
+      "checkedAt": "2026-12-04T08:06:17.079Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
       "scene": "choose-archive-conversion-quiz",
       "contentHash": "54530188cfe6fae1742ecbcfeaf9ceb2af4ca30de7c38e2b8d75914799aa7633",
       "checkedAt": "2026-12-04T08:06:12.136Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
+      "scene": "compare-archive-results",
+      "contentHash": "a3f73c8ca80d8c4fc5650d283bacf44e8c64112a4c0bebd2ccfae10b1a4db001",
+      "checkedAt": "2026-12-04T08:11:27.871Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13911,6 +13938,187 @@
         {
           "claim": "Number(\"9007199254740993\") の変換結果が 9007199254740992（末尾が 2）になる",
           "reason": "引用には Number() が数値プリミティブへ変換することと、安全な整数の範囲が -(2^53 − 1) 以上 2^53 − 1 以下であることしか書かれておらず、\"9007199254740993\" を変換した具体的な結果が 9007199254740992（末尾が 2）になる根拠や実行結果の記録が示されていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t2-void-validator/video.json",
+      "scene": "choose-shelf-tag-annotation-answer",
+      "contentHash": "98c35c43a5e68af7bc9812bc021ffe2c21a1c7720b36f566d5ab244b3a0a9456",
+      "checkedAt": "2026-12-04T08:12:07.140Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "A は、文字列を返す型を書いています。",
+          "reason": "sourcesとpreviousSourcesの引用には、TypeScriptのstring型が文字列を表す型であることや、戻り値の型注釈としてのstringに関する記述がない。"
+        },
+        {
+          "claim": "C は、真偽値を返す型を書いています。",
+          "reason": "sourcesとpreviousSourcesの引用には、boolean型や真偽値に関する記述がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t2-void-validator/video.json",
+      "scene": "choose-shelf-tag-annotation-quiz",
+      "contentHash": "e16aa02e50d8ba4b33256783466b6f8730a6ebd46f10ad6ea786f98bdff7de00",
+      "checkedAt": "2026-12-04T08:11:59.894Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t2-void-validator/video.json",
+      "scene": "continue-to-printing",
+      "contentHash": "431868fa0087cf10348f02cb3699da9ffdb15dd3af954d3c6b52c1fd08e8d5ff",
+      "checkedAt": "2026-12-04T08:12:19.250Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t2-void-validator/video.json",
+      "scene": "declare-shelf-tag-validator",
+      "contentHash": "b174fde2093685966aa325b74fe819a417dc6d72ccce83e730172d20a1197e2f",
+      "checkedAt": "2026-12-04T08:11:52.203Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t2-void-validator/video.json",
+      "scene": "inspect-tags-before-printing",
+      "contentHash": "4f6bac19e0b1def0e036f861fc364b9dbcecd60ae60ef1ab4090a5e9e792982c",
+      "checkedAt": "2026-12-04T08:11:44.494Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t2-void-validator/video.json",
+      "scene": "stop-printing-for-blank-tag",
+      "contentHash": "c7f59b8aa4d4671f6411f4f1f550a8a57b2ab736226aab01cdb7e6c92f95ae93",
+      "checkedAt": "2026-12-04T08:12:26.974Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "accept-last-desk",
+      "contentHash": "5a155a54395879354ee655f330dab8a23f2cbc68f70837b2709aae19c249f313",
+      "checkedAt": "2026-12-04T08:14:43.127Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "choose-desk-error-answer",
+      "contentHash": "559e3fc5d8340d14cf61e060eca3dbefec15d62f6a51aaf2c74d9b25035b0ad5",
+      "checkedAt": "2026-12-04T08:14:37.807Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "choose-desk-error-quiz",
+      "contentHash": "f7f846008dd95089979d5e0184be66e51a52dc4669ff463685a59bf23beb1c9d",
+      "checkedAt": "2026-12-04T08:13:06.759Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "identify-desk-limits",
+      "contentHash": "7d3055c2411877a289eb9d8e9b53826cbef6443ec26f11f9db6d9f3c39e07715",
+      "checkedAt": "2026-12-04T08:12:46.779Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "read-desk-error-message",
+      "contentHash": "8cad500415d7846fa4dffa702928dd69bfab6d530b9e1ee473901662d50a81e5",
+      "checkedAt": "2026-12-04T08:14:57.331Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "route-invalid-desk",
+      "contentHash": "95f73031b64818d5448ff685973e25bdc2ef5380bc6e5153847e3140e22ffbf4",
+      "checkedAt": "2026-12-04T08:14:50.046Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t3-range-error/video.json",
+      "scene": "throw-for-invalid-desk",
+      "contentHash": "d9432197bca8c3436bd5f2cf9b0fa9471177b7dd4a075af90403b66805ba0ac7",
+      "checkedAt": "2026-12-04T08:12:54.969Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t4-non-null-object/video.json",
+      "scene": "choose-entry-guard-answer",
+      "contentHash": "9e5fb956da1a79b43b63b3b881844e6c8e51ab9747d3f8fc0c969af042000b6e",
+      "checkedAt": "2026-12-04T08:15:43.384Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t4-non-null-object/video.json",
+      "scene": "choose-entry-guard-quiz",
+      "contentHash": "4df10d5bd07c7b32bfcd2aabe978c040c4e163a483e052034e5b5d50aa2aab96",
+      "checkedAt": "2026-12-04T08:15:32.421Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t4-non-null-object/video.json",
+      "scene": "guard-non-null-entry",
+      "contentHash": "33e0fe3b45a409533d87b41bcf62e1298c4c8446e9b37faf9918574b9a97ef1d",
+      "checkedAt": "2026-12-04T08:15:22.126Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t4-non-null-object/video.json",
+      "scene": "inspect-incoming-entry",
+      "contentHash": "0b265fcfef5e651ad71ef4734651df3a0ad825685160f5282d2abacaf4f8ac9d",
+      "checkedAt": "2026-12-04T08:15:13.375Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "オブジェクトを調べると、object が出ます。（typeof book の結果が \"object\" である）",
+          "reason": "提供された引用には typeof null が \"object\" であることや typeof が型ガードになることは書かれているが、通常のオブジェクトに対して typeof を適用した結果が \"object\" になることの根拠が含まれていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t4-non-null-object/video.json",
+      "scene": "read-entry-keys",
+      "contentHash": "b47ac773c376cc845fbf17e2c30708e0064227cddf0e77ad89d9cf6afbb3771b",
+      "checkedAt": "2026-12-04T08:16:15.354Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "Object.keys(entry) で見つかるキーは shelf であり、[\"shelf\"] が得られる",
+          "reason": "引用には Object.keys(value) を呼び出すコード例はあるが、Object.keys がオブジェクトのキーを配列（[\"shelf\"]）として返すという仕様の説明が含まれていない。"
         }
       ]
     },
