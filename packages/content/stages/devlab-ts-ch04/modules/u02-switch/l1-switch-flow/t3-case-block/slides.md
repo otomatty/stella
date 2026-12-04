@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-switch-20261130]
+sourceRefs: [SRC-mdn-js-switch-20261130, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-exception]
 id: 2-1-3
 title: case の中だけで変数を使う
 takeaway: "case の中だけで使う変数は、波かっこで囲んだブロックの中に宣言します。"

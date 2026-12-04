@@ -1,13 +1,17 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u02-switch@5",
-  "contentHash": "8bd20247d87ec4a423b03d2e691bb9691972a94d2d49bafb82c528e9a3f42f1b",
+  "unitId": "devlab-ts-ch04/u02-switch@6",
+  "contentHash": "eb52b82b0c754b3b96d22857f774d0792dcddadfbd8b3bd9cc7f344df8cc1551",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-switch-flow/t1-default/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-statements-switch"],
-      "usedFor": "閲覧室コードと候補の厳密な比較、および一致しないときの default を示す説明と例。",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。閲覧室コードの照合と、一致しないときに default で案内を返す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -17,17 +21,24 @@
       "sourceRefs": [
         "SRC-typescriptbook-statements-switch",
         "SRC-typescriptbook-statements-switch-fallthrough",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "空の case から同じ案内を返す流れと、未知の申請方法を default から例外で知らせる説明と例。",
+      "usedFor": "スライドと絵コンテで参照。空の case から同じ案内を返す流れと、未登録の申請方法を例外で知らせる処理を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-switch-flow/t3-case-block/slides.md",
-      "sourceRefs": ["SRC-mdn-js-switch-20261130"],
-      "usedFor": "case の中にブロックを作り、予約延長の残り日数を計算する変数の範囲を限る説明と例。",
+      "sourceRefs": [
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "スライドと絵コンテで参照。case の波かっこの内側で残り日数を計算し、変数を読める範囲を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -36,9 +47,11 @@
       "contentId": "l1-switch-flow/t4-switch-break/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-statements-switch-fallthrough",
-        "SRC-mdn-js-switch-20261130"
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "返却先を選んだあとで使う break と return の終了位置を比べる説明と例。",
+      "usedFor": "スライドと絵コンテで参照。返却先を決めたあとに break で共通の行へ進む流れと、return で関数を終える場合との違いを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

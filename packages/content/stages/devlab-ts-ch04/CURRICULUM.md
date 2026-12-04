@@ -107,10 +107,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2-1-1 | `l1-switch-flow/t1-default` | どの候補にも合わない値を扱う | 数値の閲覧室コードを `switch` で調べ、どの `case` にも一致しないときは `default` で案内を返せる。 | switch・default | 問1 | 未作成 |
-| 2-1-2 | `l1-switch-flow/t2-shared-cases` | 複数の case から同じ処理へ進む | 紙の申込書と窓口申請の `case` を続けて書き、同じ案内を 1 か所から返せる。 | case・フォールスルー | 問2〜問20 | 未作成 |
-| 2-1-3 | `l1-switch-flow/t3-case-block` | case の中だけで変数を使う | 予約延長の `case` を波かっこで囲み、その中だけで必要な残り日数を計算できる。 | — | — | 未作成 |
-| 2-1-4 | `l1-switch-flow/t4-switch-break` | switch のあとへ進む | `case` で返却先の表示を決めて `break` し、`switch` の外で共通の案内を表示できる。 | break | 応用問題 | 未作成 |
+| 2-1-1 | `l1-switch-flow/t1-default` | どの候補にも合わない値を扱う | 数値の閲覧室コードを `switch` で調べ、どの `case` にも一致しないときは `default` で案内を返せる。 | switch・default | 問1 | 新方式 |
+| 2-1-2 | `l1-switch-flow/t2-shared-cases` | 複数の case から同じ処理へ進む | 紙の申込書と窓口申請の `case` を続けて書き、同じ案内を 1 か所から返せる。 | case・フォールスルー | 問2〜問20 | 新方式 |
+| 2-1-3 | `l1-switch-flow/t3-case-block` | case の中だけで変数を使う | 予約延長の `case` を波かっこで囲み、その中だけで必要な残り日数を計算できる。 | — | — | 新方式 |
+| 2-1-4 | `l1-switch-flow/t4-switch-break` | switch のあとへ進む | `case` で返却先の表示を決めて `break` し、`switch` の外で共通の案内を表示できる。 | break | 応用問題 | 新方式 |
 
 2-1-2 では同じ処理を共有する空の `case` を追います。未知の値を拒む場合は、既習の `throw new Error` を `default` に置けます。2-1-4 は `return` なら関数を終え、`break` なら `switch` のあとへ進むことを実行で確かめます。応用問題の前には両方の終了位置を区別できるようにします。
 

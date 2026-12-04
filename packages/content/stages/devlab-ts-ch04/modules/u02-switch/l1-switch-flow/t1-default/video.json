@@ -1,0 +1,432 @@
+{
+  "schema": 2,
+  "summary": [
+    "switch で、閲覧室コードに一致する候補を探します。",
+    "どの候補にも一致しなければ default に進みます。"
+  ],
+  "brief": {
+    "goal": "数値の閲覧室コードを `switch` で調べ、どの `case` にも一致しないときは `default` で案内を返せる。",
+    "stuck": "受け取る値が登録済みの閲覧室コードとは限らず、どこに案内を書けばよいか迷う。",
+    "points": ["switch で一致する候補を探し、どの候補にも合わない値は default で扱います。"],
+    "leaveOut": ["閲覧室コードの型を登録済みの値に限る方法", "default を途中に置く書き方"]
+  },
+  "scenes": [
+    {
+      "id": "unregistered-room-code",
+      "kind": "code",
+      "role": "example",
+      "title": "入力された番号の行き先がない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "expression の値がいずれの case 節とも一致しない場合、この節が実行されます。"
+        }
+      ],
+      "code": [
+        "const roomCode: number = 99;",
+        "const registeredRooms = { 21: \"児童室\", 34: \"資料室\" };"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "図書室の案内端末に、閲覧室コードを入力します。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "登録されている21は、児童室の番号です。",
+          "speech": "登録されている二十一は、児童室の番号です。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "21: \"児童室\""
+          }
+        },
+        {
+          "say": "34は、資料室の番号です。",
+          "speech": "三十四は、資料室の番号です。",
+          "part": {
+            "line": 1,
+            "text": "34: \"資料室\""
+          }
+        },
+        {
+          "say": "入力された99は、どの候補にもありません。",
+          "speech": "入力された九十九は、どの候補にもありません。",
+          "part": {
+            "line": 0,
+            "text": "99"
+          },
+          "set": {
+            "roomCode": "99"
+          }
+        }
+      ]
+    },
+    {
+      "id": "add-default-route",
+      "kind": "code",
+      "role": "syntax",
+      "title": "照合と不一致の行き先",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "expression の値がいずれの case 節とも一致しない場合、この節が実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function roomGuide(roomCode: number): string {",
+        "  switch (roomCode) {",
+        "    case 21:",
+        "      return \"児童室\";",
+        "    case 34:",
+        "      return \"資料室\";",
+        "    default:",
+        "      return \"番号を確認\";",
+        "  }",
+        "}"
+      ],
+      "show": [0, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "roomGuide は、閲覧室コードを受け取ります。",
+          "speech": "ルームガイドは、閲覧室コードを受け取ります。",
+          "part": {
+            "line": 0,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "99"
+          }
+        },
+        {
+          "say": "switch で、閲覧室コードに一致する候補を探します。",
+          "speech": "スイッチで、閲覧室コードに一致する候補を探します。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "switch"
+          },
+          "term": {
+            "text": "switch",
+            "ruby": "すいっち",
+            "note": "値で行き先を選ぶ文"
+          }
+        },
+        {
+          "say": "丸かっこの中に、調べる値を書きます。",
+          "part": {
+            "line": 1,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "99は、最初の21と一致しません。",
+          "speech": "九十九は、最初の二十一と一致しません。",
+          "type": [2, 3],
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "次の34とも一致しません。",
+          "speech": "次の三十四とも一致しません。",
+          "type": [4, 5],
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "どの候補にも一致しなければ default に進みます。",
+          "speech": "どの候補にも一致しなければ、デフォルトに進みます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "default"
+          },
+          "term": {
+            "text": "default",
+            "ruby": "でふぉると",
+            "note": "どの候補にも合わないとき"
+          }
+        },
+        {
+          "say": "その次の行で、番号を確認という案内を返します。",
+          "type": [7],
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "choose-unmatched-room-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "未登録の番号への案内",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "expression の値がいずれの case 節とも一致しない場合、この節が実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function roomGuide(roomCode: number): string {",
+        "  switch (roomCode) {",
+        "    case 21:",
+        "      return \"児童室\";",
+        "    case 34:",
+        "      return \"資料室\";",
+        "// A",
+        "    case 99: return \"番号を確認\";",
+        "// B",
+        "    default: return \"番号を確認\";",
+        "// C",
+        "    case 34: return \"番号を確認\";"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "登録にない番号すべてに、確認の案内を返す行はどれでしょうか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-unmatched-room-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "未登録の番号への案内の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "expression の値がいずれの case 節とも一致しない場合、この節が実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function roomGuide(roomCode: number): string {",
+        "  switch (roomCode) {",
+        "    case 21:",
+        "      return \"児童室\";",
+        "    case 34:",
+        "      return \"資料室\";",
+        "// A",
+        "    case 99: return \"番号を確認\";",
+        "// B",
+        "    default: return \"番号を確認\";",
+        "// C",
+        "    case 34: return \"番号を確認\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、99以外の未登録の番号を扱えません。",
+          "speech": "エーは、九十九以外の未登録の番号を扱えません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、どの候補にも一致しないときの案内を返します。",
+          "speech": "ビーは、どの候補にも一致しないときの案内を返します。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、先にある34の候補で、資料室の案内が返ります。",
+          "speech": "シーは、先にある三十四の候補で、資料室の案内が返ります。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-code-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "三つの番号の行き先を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "expression の値がいずれの case 節とも一致しない場合、この節が実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function roomGuide(roomCode: number): string {",
+        "  switch (roomCode) {",
+        "    case 21:",
+        "      return \"児童室\";",
+        "    case 34:",
+        "      return \"資料室\";",
+        "    default:",
+        "      return \"番号を確認\";",
+        "  }",
+        "}",
+        "console.log(roomGuide(21));",
+        "console.log(roomGuide(34));",
+        "console.log(roomGuide(99));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "roomGuide(21)",
+            "result": "\"児童室\""
+          },
+          {
+            "call": "roomGuide(34)",
+            "result": "\"資料室\""
+          },
+          {
+            "call": "roomGuide(99)",
+            "result": "\"番号を確認\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "21を渡すと、最初の候補に一致します。",
+          "speech": "二十一を渡すと、最初の候補に一致します。",
+          "type": [10],
+          "focus": [2, 10],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "その次の行で、児童室の案内が返ります。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "34を渡すと、二つ目の候補に一致します。",
+          "speech": "三十四を渡すと、二つ目の候補に一致します。",
+          "type": [11],
+          "focus": [4, 11],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "clear": [10]
+        },
+        {
+          "say": "その次の行で、資料室の案内が返ります。",
+          "focus": [5],
+          "row": [1]
+        },
+        {
+          "say": "99を渡すと、どの候補にも一致しません。",
+          "speech": "九十九を渡すと、どの候補にも一致しません。",
+          "type": [12],
+          "focus": [2, 4, 12],
+          "clear": [11],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            },
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "default の次の行で、番号を確認という案内が返ります。",
+          "speech": "デフォルトの次の行で、番号を確認という案内が返ります。",
+          "focus": [7],
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7c8caef67278cfb33ffcc6d2e7c5c74eb28717a6948d95f146de060a2049f8b9"
+  }
+}

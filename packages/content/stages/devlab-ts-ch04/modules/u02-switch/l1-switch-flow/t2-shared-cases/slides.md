@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-switch, SRC-typescriptbook-statements-switch-fallthrough, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-typescriptbook-statements-switch, SRC-typescriptbook-statements-switch-fallthrough, SRC-typescriptbook-statements-exception, SRC-mdn-js-switch-20261130, SRC-mdn-js-return-20261119]
 id: 2-1-2
 title: 複数の case から同じ処理へ進む
 takeaway: "同じ案内を返す候補は、空の case を続けて書き、最後の候補に処理をまとめます。"

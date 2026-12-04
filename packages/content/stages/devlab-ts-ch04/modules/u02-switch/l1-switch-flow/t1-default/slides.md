@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-switch]
+sourceRefs: [SRC-typescriptbook-statements-switch, SRC-mdn-js-switch-20261130, SRC-mdn-js-return-20261119]
 id: 2-1-1
 title: どの候補にも合わない値を扱う
 takeaway: "閲覧室コードを switch で調べ、どの候補にも一致しないときは default の案内を返します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-switch-fallthrough, SRC-mdn-js-switch-20261130]
+sourceRefs: [SRC-typescriptbook-statements-switch-fallthrough, SRC-mdn-js-switch-20261130, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119]
 id: 2-1-4
 title: switch のあとへ進む
 takeaway: "case で返却先を決めて break すると、switch のあとで共通の案内を作れます。"

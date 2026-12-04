@@ -1,0 +1,416 @@
+{
+  "schema": 2,
+  "summary": [
+    "波かっこで、変数を使う範囲を囲みます。",
+    "延長の分岐の内側で、残りの日数を計算して返します。"
+  ],
+  "brief": {
+    "goal": "予約延長の `case` を波かっこで囲み、その中だけで必要な残り日数を計算できる。",
+    "stuck": "延長のときだけ必要な変数を宣言する位置と、その変数を使える範囲が分かりにくい。",
+    "points": ["case の中に波かっこを置いて、残り日数を使える範囲を延長の分岐に限ります。"],
+    "leaveOut": ["入力された日数の検証", "case の直下の宣言に対する lint 設定"]
+  },
+  "scenes": [
+    {
+      "id": "hold-action-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "残り日数が必要な申請を見分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function holdDays(action: \"extend\" | \"keep\", usedDays: number): number {",
+        "  switch (action) {",
+        "    case \"extend\": {",
+        "      const remainingDays = 7 - usedDays;",
+        "      return remainingDays;",
+        "    }",
+        "    case \"keep\":",
+        "      return 0;",
+        "  }",
+        "}",
+        "console.log(holdDays(\"extend\", 2));",
+        "console.log(holdDays(\"keep\", 2));"
+      ],
+      "show": [0, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["延長の上限", "usedDays"]
+      },
+      "beats": [
+        {
+          "say": "図書室の予約は、合わせて7日まで延長できます。",
+          "speech": "図書室の予約は、合わせて七日まで延長できます。",
+          "part": {
+            "line": 3,
+            "text": "7"
+          },
+          "set": {
+            "延長の上限": "7"
+          }
+        },
+        {
+          "say": "すでに2日延長した予約を考えます。",
+          "speech": "すでに二日延長した予約を考えます。",
+          "type": [10],
+          "part": {
+            "line": 10,
+            "text": "2"
+          },
+          "set": {
+            "usedDays": "2"
+          }
+        },
+        {
+          "say": "延長する申請では、あと何日延ばせるかを計算します。",
+          "part": {
+            "line": 10,
+            "text": "\"extend\""
+          }
+        },
+        {
+          "say": "現状のままなら、追加する日数は0日です。",
+          "speech": "現状のままなら、追加する日数はゼロ日です。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "\"keep\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "bound-remaining-days",
+      "kind": "code",
+      "role": "syntax",
+      "title": "延長の分岐に変数を置く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "これを修正するには、 case 節の中で let や const 宣言を使用する必要がある場合には、それをブロックで囲みます。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "結局のところ、これは両方の const 宣言が switch 本体で作成された同じブロックスコープ内にあることが原因です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function holdDays(action: \"extend\" | \"keep\", usedDays: number): number {",
+        "  switch (action) {",
+        "    case \"extend\": {",
+        "      const remainingDays = 7 - usedDays;",
+        "      return remainingDays;",
+        "    }",
+        "    case \"keep\":",
+        "      return 0;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["remainingDays"]
+      },
+      "beats": [
+        {
+          "say": "extend に一致したときの処理を書きます。",
+          "speech": "エクステンドに一致したときの処理を書きます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "\"extend\""
+          }
+        },
+        {
+          "say": "コロンのすぐあとに、開く波かっこを書きます。",
+          "part": {
+            "line": 2,
+            "text": "{"
+          }
+        },
+        {
+          "say": "波かっこで、変数を使う範囲を囲みます。",
+          "type": [5],
+          "focus": [2, 5]
+        },
+        {
+          "say": "内側で、延長の上限から使用済みの日数を引きます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "7 - usedDays"
+          },
+          "calc": {
+            "on": "remainingDays",
+            "expr": "7 - 2",
+            "result": "5"
+          }
+        },
+        {
+          "say": "延長の分岐の内側で、remainingDays を返します。",
+          "speech": "延長の分岐の内側で、リメイニングデイズを返します。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "remainingDays"
+          }
+        },
+        {
+          "say": "keep の分岐は、閉じ波かっこの外にあります。",
+          "speech": "キープの分岐は、閉じ波かっこの外にあります。",
+          "type": [6, 7],
+          "focus": [5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-local-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "残り日数の変数を読める位置",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "これを修正するには、 case 節の中で let や const 宣言を使用する必要がある場合には、それをブロックで囲みます。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "結局のところ、これは両方の const 宣言が switch 本体で作成された同じブロックスコープ内にあることが原因です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのtry-catch文内の変数はブロックスコープになります。そのため、try-catch内で宣言された変数は、try-catchの外では参照できません。"
+        }
+      ],
+      "code": [
+        "function holdDays(action: \"extend\" | \"keep\", usedDays: number): number {",
+        "  switch (action) {",
+        "    case \"extend\": {",
+        "      const remainingDays = 7 - usedDays;",
+        "      // A",
+        "      return remainingDays;",
+        "    }",
+        "    case \"keep\":",
+        "      // B",
+        "      return remainingDays;",
+        "  }",
+        "  // C",
+        "  return remainingDays;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 6, 7, 10, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "remainingDays を読んで返せる位置はどこでしょうか。",
+          "speech": "リメイニングデイズを読んで返せる位置はどこでしょうか。",
+          "type": [4, 5, 8, 9, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "choose-local-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "残り日数の変数を読める位置の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "これを修正するには、 case 節の中で let や const 宣言を使用する必要がある場合には、それをブロックで囲みます。"
+        },
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "結局のところ、これは両方の const 宣言が switch 本体で作成された同じブロックスコープ内にあることが原因です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのtry-catch文内の変数はブロックスコープになります。そのため、try-catch内で宣言された変数は、try-catchの外では参照できません。"
+        }
+      ],
+      "code": [
+        "function holdDays(action: \"extend\" | \"keep\", usedDays: number): number {",
+        "  switch (action) {",
+        "    case \"extend\": {",
+        "      const remainingDays = 7 - usedDays;",
+        "      // A",
+        "      return remainingDays;",
+        "    }",
+        "    case \"keep\":",
+        "      // B",
+        "      return remainingDays;",
+        "  }",
+        "  // C",
+        "  return remainingDays;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、宣言と同じ波かっこの内側なので、変数を読めます。",
+          "speech": "エーは、宣言と同じ波かっこの内側なので、変数を読めます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、keep の分岐なので、波かっこの中の変数を読めません。",
+          "speech": "ビーは、キープの分岐なので、波かっこの中の変数を読めません。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、switch のあとなので、この変数を読めません。",
+          "speech": "シーは、スイッチのあとなので、この変数を読めません。",
+          "focus": [11, 12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-day-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "延長と現状維持で日数を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function holdDays(action: \"extend\" | \"keep\", usedDays: number): number {",
+        "  switch (action) {",
+        "    case \"extend\": {",
+        "      const remainingDays = 7 - usedDays;",
+        "      return remainingDays;",
+        "    }",
+        "    case \"keep\":",
+        "      return 0;",
+        "  }",
+        "}",
+        "console.log(holdDays(\"extend\", 2));",
+        "console.log(holdDays(\"extend\", 7));",
+        "console.log(holdDays(\"keep\", 2));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "holdDays(\"extend\", 2)",
+            "result": "5"
+          },
+          {
+            "call": "holdDays(\"extend\", 7)",
+            "result": "0"
+          },
+          {
+            "call": "holdDays(\"keep\", 2)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "すでに2日延長した予約で、延長を選びます。",
+          "speech": "すでに二日延長した予約で、延長を選びます。",
+          "type": [10],
+          "focus": [2, 10],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "上限の7日から2日を引くと、残りは5日です。",
+          "speech": "上限の七日から二日を引くと、残りは五日です。",
+          "part": {
+            "line": 3,
+            "text": "7 - usedDays"
+          }
+        },
+        {
+          "say": "延長の分岐の内側で、残りの5日を返します。",
+          "speech": "延長の分岐の内側で、残りの五日を返します。",
+          "focus": [4],
+          "row": [0]
+        },
+        {
+          "say": "すでに7日延長していると、残りは0日です。",
+          "speech": "すでに七日延長していると、残りはゼロ日です。",
+          "type": [11],
+          "focus": [3, 11],
+          "row": [1]
+        },
+        {
+          "say": "現状を保つ場合は、残りを計算せずに0日を返します。",
+          "speech": "現状を保つ場合は、残りを計算せずにゼロ日を返します。",
+          "type": [12],
+          "focus": [6, 7, 12],
+          "row": [2],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d5c60b869de73d79f0ce67dda56fe00ba091c8dd39c0e5c0a154adb7d6567f49"
+  }
+}
