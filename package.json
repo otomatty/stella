@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@tanstack/oracles": "^0.0.1",
     "@vitest/coverage-v8": "5.1.2",
     "vitest": "5.1.2"
   },
