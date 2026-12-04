@@ -12016,6 +12016,24 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t1-no-progress/video.json",
+      "scene": "check-box-results",
+      "contentHash": "5d17839e171cbc4bf2a8669201b44b73845bc82b5d05e3f2aad5368749af0312",
+      "checkedAt": "2026-12-04T07:10:43.730Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t1-no-progress/video.json",
+      "scene": "choose-empty-check-answer",
+      "contentHash": "4c17b19208e6df5c87e4565218e8ce91fe871e9af46420357b6f1f6260aed243",
+      "checkedAt": "2026-12-04T07:09:48.143Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t1-no-progress/video.json",
       "scene": "choose-empty-check-quiz",
       "contentHash": "f3441e8499082de8930aae8d59eb57b939d3260da2d3094c35ca45dadf667cf2",
       "checkedAt": "2026-12-04T07:09:41.554Z",
@@ -12028,6 +12046,15 @@
       "scene": "empty-box-stalls",
       "contentHash": "dcfa971c189ef8083a74b1f0ec522fa38704dad497c44300f37249d5de729641",
       "checkedAt": "2026-12-04T07:09:12.929Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t1-no-progress/video.json",
+      "scene": "follow-nonempty-bundle",
+      "contentHash": "3bd004130ae0a9297d33f362500d7352c77340a599d6ca701543f83a51189e61",
+      "checkedAt": "2026-12-04T07:10:36.602Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
