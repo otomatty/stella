@@ -1,9 +1,9 @@
 /**
- * 発見教材の下書き生成・サポート問い合わせ・公開教材などのレート制限。
+ * サポート問い合わせ・公開教材などのレート制限。
  *
  * Cloudflare Workers の Rate Limiting バインディング (wrangler.toml の
  * `unsafe.bindings`) を使い、 クライアント IP 単位で呼び出し回数を制限する。
- * AI の呼び出しコストを抑え、公開エンドポイントの濫用を防ぐ。
+ * 公開エンドポイントの濫用を防ぐ。
  *
  * バインディング未設定の環境 (ローカル開発・テスト) では制限せずに通す。
  */
@@ -46,11 +46,6 @@ async function enforce(
     console.error("[rate-limit] limiter check failed; allowing request", e);
   }
   return null;
-}
-
-/** 発見教材の下書き生成 API 用のレート制限。 */
-export function enforceAiRateLimit(c: Context<{ Bindings: Env }>): Promise<Response | null> {
-  return enforce(c, c.env.AI_RATE_LIMITER);
 }
 
 /** サポート問い合わせ (公開・認証前) フォーム用のレート制限。 */

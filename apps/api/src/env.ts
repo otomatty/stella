@@ -89,12 +89,6 @@ export interface Env {
   INVITE_REDIRECT_URL?: string;
 
   /**
-   * 発見教材の下書き生成 API の Rate Limiting バインディング。
-   * wrangler.toml の `unsafe.bindings` で設定する。 未設定なら制限なしで動作する。
-   */
-  AI_RATE_LIMITER?: RateLimit;
-
-  /**
    * サポート問い合わせ (公開フォーム) の Rate Limiting バインディング。
    * wrangler.toml の `unsafe.bindings` で設定する。 未設定なら制限なしで動作する。
    */
