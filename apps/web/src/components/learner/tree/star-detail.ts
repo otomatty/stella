@@ -9,6 +9,7 @@
  * クライアントで解放条件を組み直さない (`SkillTree.tsx` の冒頭を参照)。
  */
 
+import { placementRetryLabel } from "@/lib/placement-view";
 import type { SkillMapStageNode } from "@/lib/skill-map-api";
 
 import { nameObscured } from "./fog-display";
@@ -41,11 +42,26 @@ export interface StarDetailActions {
   openStage: boolean;
   /** 「このスキルは修了済み」の但し書き。 */
   clearedNote: boolean;
+  placement?: { label: string; disabled: boolean };
 }
 
 /** ボタンが 1 つでも出るか (出ないなら器は箱ごと描かない)。 */
 export function hasStarActions(actions: StarDetailActions): boolean {
-  return actions.resume || actions.start || actions.openStage || actions.clearedNote;
+  return (
+    actions.resume ||
+    actions.start ||
+    actions.openStage ||
+    actions.clearedNote ||
+    !!actions.placement
+  );
+}
+
+function placementAction(node: SkillMapStageNode): StarDetailActions["placement"] {
+  const placement = node.placement;
+  if (node.visibility !== "full" || node.state !== "locked" || !placement) return;
+  if (placement.in_progress) return { label: "飛び級テストの続き", disabled: false };
+  if (placement.retry_at) return { label: placementRetryLabel(placement.retry_at), disabled: true };
+  if (placement.available) return { label: "飛び級テストに挑戦", disabled: false };
 }
 
 export interface StarDetail {
@@ -124,5 +140,7 @@ export function describeStar({ node, isActive, revealDev }: StarDetailInput): St
         clearedNote: cleared,
       };
 
+  const placement = placementAction(node);
+  if (placement) actions.placement = placement;
   return { label: labelOf(node), obscured, stateText, body, actions };
 }

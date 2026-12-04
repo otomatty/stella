@@ -1,5 +1,5 @@
 import type { ProblemResultSource } from "./problem-steps.js";
-/** 管理者による過去の学習の移行。コードはこの API に含めない。 */
+/** 管理者による完了状態の変更。コードはこの API に含めない。 */
 export type CompletionReviewSource = "ai" | "human" | "tests" | "manual";
 export interface ManualCompletionItem {
   taskId: string;
@@ -10,7 +10,8 @@ export interface ManualCompletionRequest {
   userId: string;
   stageId: string;
   items: ManualCompletionItem[];
-  reason: string;
+  /** 完了にした理由。省略または空欄でもよい。 */
+  reason?: string;
 }
 export type ManualRevokeRequest = Omit<ManualCompletionRequest, "reason">;
 export interface ManualCompletionResult {

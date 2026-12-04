@@ -1,6 +1,6 @@
 import { currentStyleReviews, styleHistory } from "../lib/problem-style-review.js";
 import { type Context, type Handler, Hono } from "hono";
-import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { loadProblemRevisionHashes, type ProblemHashCache } from "../lib/task-problem-hashes.js";
 import {
   completeCarriedProblemTask,
@@ -18,6 +18,7 @@ import {
   EXTENSION_VERSION_PARAM,
   extensionSatisfies,
   extensionUpgradeMessage,
+  PLACEMENT_EXTENSION_VERSION,
   requiredExtensionVersion,
 } from "@stella/shared/tasks/extension-compat";
 import { normalizeForHash, sha256Hex } from "@stella/shared/tasks/hash";
@@ -39,7 +40,14 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller, errorResponse, getCaller } from "../lib/authz.js";
-import { canAccessTask, canAccessTasks } from "../lib/task-access.js";
+import { loadLivePlacementTaskAttempts } from "../lib/placement-access.js";
+import { problemKey } from "../lib/placement.js";
+import {
+  canAccessTask,
+  canAccessTasks,
+  canReadTaskWithPlacement,
+  taskReadAccess,
+} from "../lib/task-access.js";
 import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "../lib/task-problem-steps.js";
 import { loadTaskRefs } from "../lib/task-refs.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
@@ -145,10 +153,6 @@ async function stageTaskList(
         estimatedMinutes: tasks.estimatedMinutes,
         lessonId: tasks.lessonId,
         contentHash: tasks.contentHash,
-        manual_passed:
-          sql<boolean>`exists (select 1 from submissions where student_id = ${caller.id} and task_id = ${tasks.id} and verdict = 'pass' and review_source = 'manual')`.mapWith(
-            Boolean,
-          ),
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -224,11 +228,6 @@ async function stageTaskList(
           );
           return resultSource ? { resultSource, firstPassedAt } : {};
         };
-        const manualResults = new Set(
-          saved
-            .filter((row) => row.source === "manual" && passed.has(row.problemId))
-            .map((row) => row.problemId),
-        );
         const problemRefs = (problemId: string) => refsByTask?.get(task.id)?.get(problemId) ?? [];
         const problemSteps = ready
           ? steps.map(({ blocking: _blocking, ...step }) => {
@@ -244,9 +243,6 @@ async function stageTaskList(
                 ...styleFields(step.id),
                 ...(locked
                   ? { afterLessonId: step.afterLessonId, afterTitle: step.afterTitle }
-                  : {}),
-                ...(step.state === "submitted" && manualResults.has(step.id)
-                  ? { manual: true }
                   : {}),
               };
             })
@@ -282,7 +278,6 @@ async function stageTaskList(
               ...statement,
               ...(source && completion.resultSource !== "legacy-pass" ? { source } : {}),
               state,
-              ...(state === "submitted" && manualResults.has(problem.id) ? { manual: true } : {}),
               refs: problemRefs(problem.id).filter((ref) => !ref.auto),
             },
           ];
@@ -291,7 +286,6 @@ async function stageTaskList(
           ...base,
           ...(problemSteps ? { problems: problemSteps } : {}),
           problem_items: problemItems,
-          problems_manual: manualResults.size,
           problems_total: problems.length,
           problems_passed: problems.filter((problem) => passed.has(problem.id)).length,
         };
@@ -455,10 +449,40 @@ async function problemResults(
       )
       .where(and(eq(tasks.id, taskId), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row)))
-      throw new ApiError("課題が見つかりません", 404);
+    if (!row) throw new ApiError("課題が見つかりません", 404);
     const authored = readTaskDefinition(row.definition).problems;
     if (!authored) throw new ApiError("課題が見つかりません", 404);
+    if (!(await canAccessTask(db, caller, row))) {
+      const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
+      if (!attempts.length) throw new ApiError("課題が見つかりません", 404);
+      const required = new Set(
+        attempts.flatMap(({ problems }) =>
+          problems.filter(({ task_id }) => task_id === row.id).map(({ problem_id }) => problem_id),
+        ),
+      );
+      const problems = authored
+        .filter(({ id }) => required.has(id))
+        .map(({ id, title }) => {
+          const key = problemKey({ task_id: row.id, problem_id: id });
+          const passed = attempts.some(({ passedProblems }) => passedProblems.includes(key));
+          return {
+            id,
+            title,
+            status: passed ? "passed" : "not-submitted",
+            source: passed ? "tests" : null,
+            firstPassedAt: null,
+          };
+        });
+      const passedProblems = problems.filter(({ status }) => status === "passed").length;
+      return c.json({
+        problems,
+        passedProblems,
+        totalProblems: problems.length,
+        taskPassed: problems.length > 0 && passedProblems === problems.length,
+        // 受験者は、飛び級テストの指定の問題だけを解く。拡張はこれ以外の問題を案内しない。
+        placement: { problemIds: problems.map(({ id }) => id) },
+      });
+    }
     if (!authored.some((problem) => problem.after)) {
       return ungatedProblemResults(c, db, caller, finalize, hashCache, {
         id: row.id,
@@ -507,16 +531,27 @@ async function problemResults(
     }
     if (problemTask.gated && !problemTask.ready) throw new ApiError(PROBLEM_STEPS_NOT_READY, 503);
     const steps = problemTask.ready ? problemTask.steps : undefined;
+    const placementOpen = new Set<string>();
+    if (steps?.some((step) => step.state === "locked-video" || step.state === "locked-previous")) {
+      const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
+      for (const attempt of attempts) {
+        for (const problem of attempt.problems) {
+          if (problem.task_id === row.id) placementOpen.add(problem.problem_id);
+        }
+      }
+    }
     const entries = steps
-      ? steps.map(({ id, title, state, stepLessonId, afterLessonId, afterTitle }) => ({
-          id,
-          title,
-          state,
-          stepLessonId,
-          ...(state === "locked-video" || state === "locked-previous"
-            ? { afterLessonId, afterTitle }
-            : {}),
-        }))
+      ? steps.map(({ id, title, state, stepLessonId, afterLessonId, afterTitle }) => {
+          const locked = state === "locked-video" || state === "locked-previous";
+          const opened = locked && placementOpen.has(id);
+          return {
+            id,
+            title,
+            state: opened ? "open" : state,
+            stepLessonId,
+            ...(locked && !opened ? { afterLessonId, afterTitle } : {}),
+          };
+        })
       : problems.map(({ id, title }) => ({ id, title }));
     const refsByTask = await loadTaskRefs(db, caller, { taskId: row.id });
     const refsByProblem = refsByTask.get(row.id);
@@ -566,7 +601,16 @@ tasksRoute.get("/api/tasks/problem-style-history", async (c) => {
 
 tasksRoute.get("/api/tasks/problem-results", (c) => problemResults(c, true));
 
-function requireTaskExtensionVersion(c: Context<{ Bindings: Env }>, required: string | null) {
+function requireTaskExtensionVersion(
+  c: Context<{ Bindings: Env }>,
+  required: string | null,
+  access?: "enrolled" | "placement",
+) {
+  if (
+    access === "placement" &&
+    !(required && extensionSatisfies(required, PLACEMENT_EXTENSION_VERSION))
+  )
+    required = PLACEMENT_EXTENSION_VERSION;
   if (required && !extensionSatisfies(c.req.query(EXTENSION_VERSION_PARAM), required))
     throw new ApiError(extensionUpgradeMessage(required), 426);
 }
@@ -587,9 +631,10 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
+    const access = row ? await taskReadAccess(db, caller, row) : null;
+    if (!row || !access) throw new ApiError("task not found", 404);
     const bundle = parsePublicTaskBundle(JSON.parse(row.bundle));
-    requireTaskExtensionVersion(c, requiredExtensionVersion(bundle.manifest));
+    requireTaskExtensionVersion(c, requiredExtensionVersion(bundle.manifest), access);
     const response: TaskBundleResponse = {
       bundle,
     };
@@ -650,12 +695,14 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
       )
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
+    const access = row ? await taskReadAccess(db, caller, row) : null;
+    if (!row || !access) throw new ApiError("task not found", 404);
     const raw: unknown = JSON.parse(row.bundle);
+    if (access === "placement") requireTaskExtensionVersion(c, PLACEMENT_EXTENSION_VERSION);
     let revision = readLegacyRevision(raw);
     if (!revision) {
       const { manifest, files } = parsePublicTaskBundle(raw);
-      requireTaskExtensionVersion(c, requiredExtensionVersion(manifest));
+      requireTaskExtensionVersion(c, requiredExtensionVersion(manifest), access);
       revision = {
         files,
         editable: manifest.submit.files,
@@ -720,7 +767,7 @@ tasksRoute.get("/api/tasks/review-status", async (c) => {
       )
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!task || !(await canAccessTask(db, caller, task)))
+    if (!task || !(await canReadTaskWithPlacement(db, caller, task)))
       throw new ApiError("task not found", 404);
     const [latest] = await db
       .select({ id: submissions.id })
@@ -780,8 +827,12 @@ const handleLocalRun =
         .innerJoin(sections, eq(sections.id, tasks.sectionId))
         .where(and(eq(tasks.id, body.taskId), eq(tasks.active, true)))
         .limit(1);
-      if (!row || !(await canAccessTask(db, caller, row, "write")))
-        throw new ApiError("task not found", 404);
+      if (!row) throw new ApiError("task not found", 404);
+      if (!(await canAccessTask(db, caller, row, "write"))) {
+        const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
+        if (!attempts.length) throw new ApiError("task not found", 404);
+        return c.json({ ok: true });
+      }
       if (row.contentHash !== body.contentHash)
         throw new ApiError("教材が更新されています。課題を開き直してください", 409);
       const runs = localRunUpsert(db, { userId: caller.id }, row, body);

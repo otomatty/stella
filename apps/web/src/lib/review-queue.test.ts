@@ -154,7 +154,7 @@ describe("テストで合格した提出", () => {
   });
 });
 
-it("手で済みは専用の文言を出し、テスト合格一覧にもAI合格にも混ぜない", () => {
+it("管理者による完了は通常の合格表示にし、テスト合格やAI合格には数えない", () => {
   const row = submission({
     id: "manual",
     taskId: "fictional-task",
@@ -162,7 +162,7 @@ it("手で済みは専用の文言を出し、テスト合格一覧にもAI合�
     reviewSource: "manual",
     status: "passed",
   });
-  expect(passByLabel(row)).toBe("手で済み");
+  expect(passByLabel(row)).toBeNull();
   expect(testsPassedRows([row])).toEqual([]);
   expect(isAiPassed(row)).toBe(false);
   expect(needsHumanReview(row)).toBe(false);

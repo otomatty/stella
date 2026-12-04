@@ -137,43 +137,50 @@ function logLink(): string {
 export function guideProblems(input: TaskGuideInput) {
   const states = new Map(input.problems?.map((problem) => [problem.id, problem]));
   const server = new Map(input.problemResults?.problems.map((problem) => [problem.id, problem]));
-  return (input.manifest.problems ?? []).map(({ id, title, folder, check, statement }, index) => {
-    const local = states.get(id);
-    const remote = server.get(id);
-    const lock: "locked-video" | "locked-previous" | "waiting" | undefined =
-      remote?.state === "locked-video" || remote?.state === "locked-previous"
-        ? remote.state
-        : local?.lockReason
-          ? "locked-previous"
-          : input.problems && !local
-            ? "waiting"
-            : undefined;
-    return {
-      id,
-      title,
-      check,
-      statement,
-      index,
-      label: problemStepLabel(title, index),
-      source: local?.source ?? problemSource(input.manifest, id),
-      folder: folder ? (local?.folder ?? problemSource(input.manifest, id)) : undefined,
-      hasLocalSource: local?.onDisk === true,
-      lockReason: local?.lockReason,
-      status:
-        local?.status ??
-        (remote?.styleStatus === "pending"
-          ? "pending-style"
-          : remote?.styleStatus === "fix"
-            ? "fix-style"
-            : remote?.status === "passed"
-              ? "submitted"
-              : "not-submitted"),
-      resultSource: remote?.source,
-      styleFeedback: remote?.styleFeedback,
-      failed: local?.failed,
-      lock,
-    };
-  });
+  // 飛び級テストの受験者は、指定の問題だけを解く。
+  const target = input.problemResults?.placement
+    ? new Set(input.problemResults.placement.problemIds)
+    : undefined;
+  const all = (input.manifest.problems ?? []).map((problem, index) => ({ problem, index }));
+  return all
+    .filter(({ problem }) => !target || target.has(problem.id))
+    .map(({ problem: { id, title, folder, check, statement }, index }) => {
+      const local = states.get(id);
+      const remote = server.get(id);
+      const lock: "locked-video" | "locked-previous" | "waiting" | undefined =
+        remote?.state === "locked-video" || remote?.state === "locked-previous"
+          ? remote.state
+          : local?.lockReason
+            ? "locked-previous"
+            : input.problems && !local
+              ? "waiting"
+              : undefined;
+      return {
+        id,
+        title,
+        check,
+        statement,
+        index,
+        label: problemStepLabel(title, index),
+        source: local?.source ?? problemSource(input.manifest, id),
+        folder: folder ? (local?.folder ?? problemSource(input.manifest, id)) : undefined,
+        hasLocalSource: local?.onDisk === true,
+        lockReason: local?.lockReason,
+        status:
+          local?.status ??
+          (remote?.styleStatus === "pending"
+            ? "pending-style"
+            : remote?.styleStatus === "fix"
+              ? "fix-style"
+              : remote?.status === "passed"
+                ? "submitted"
+                : "not-submitted"),
+        resultSource: remote?.source,
+        styleFeedback: remote?.styleFeedback,
+        failed: local?.failed,
+        lock,
+      };
+    });
 }
 
 type GuideProblem = ReturnType<typeof guideProblems>[number];
@@ -727,6 +734,9 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
   return [
     `<header class="problem-header"><h1>${escapeHtml(manifest.title)}</h1>${link("stella.showTaskReadme", [root], "表示を更新する")}</header>`,
     '<div class="guide problem-guide">',
+    problemResults?.placement
+      ? '<p class="placement-note">飛び級テストの問題です。対象の問題を確認して提出すると、Web の飛び級テストの画面に反映されます。</p>'
+      : "",
     problemProgressHtml(items, now),
     checkProgressSlot(input.check),
     reviewingBanner,

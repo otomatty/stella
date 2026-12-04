@@ -5,7 +5,7 @@ import type {
 } from "@stella/shared/tasks/problem-steps";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
 import * as apiClient from "@/lib/api-client";
 import type { ProblemTask } from "@/lib/task-overview";
@@ -72,7 +72,6 @@ describe("課題の問題一覧", () => {
               state: "submitted",
               resultSource,
               source: "src/q1/",
-              ...(resultSource === "manual" ? { manual: true } : {}),
               refs: [],
             },
             { id: "q2", label: "問2", title: "続きの問題", state: "open", refs: [] },
@@ -101,6 +100,41 @@ describe("課題の問題一覧", () => {
 });
 
 describe("問題のレッスンの本文下", () => {
+  // 自分の提出の表示に関わらないテストは、環境変数に依らず未設定で固定する。
+  let configured: ReturnType<typeof vi.spyOn>;
+  beforeEach(() => {
+    configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(false);
+  });
+  afterEach(() => {
+    configured.mockRestore();
+  });
+
+  it("本人の提出は折りたたまずに表示する", () => {
+    const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
+    try {
+      const markup = renderProblem({ ...problemStep("submitted"), resultSource: "tests" });
+      expect(markup).toContain('aria-label="自分の提出"');
+      expect(markup).toContain(">自分の提出</h3>");
+      expect(markup).not.toContain("<details");
+    } finally {
+      configured.mockRestore();
+    }
+  });
+
+  it.each<Partial<TaskProblemStepSummary>>([
+    { resultSource: "manual" },
+    { resultSource: "legacy-pass" },
+    { state: "open" },
+  ])("本人の提出がないときは自分の提出を表示しない (%j)", (overrides) => {
+    const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
+    try {
+      const markup = renderProblem({ ...problemStep("submitted"), ...overrides });
+      expect(markup).not.toContain("自分の提出");
+    } finally {
+      configured.mockRestore();
+    }
+  });
+
   it("解ける問題に VS Code ボタンを出す", () => {
     const markup = render("open");
     expect(markup).toContain("VS Code で解いて提出します");
@@ -110,21 +144,21 @@ describe("問題のレッスンの本文下", () => {
 
   it("提出済みの問題も VS Code で見直せる", () => {
     const markup = render("submitted");
-    expect(markup).toContain("提出しました");
+    expect(markup).toContain(">完了<");
     expect(markup).toContain("VS Code で見直す");
     expect(markup).not.toContain("提出済み");
   });
 
-  it("引き継いだ問題は解き直しを案内し、課題の進み具合にも数える", () => {
-    const inherited = { ...problemStep("submitted"), manual: true };
-    const markup = renderProblem(inherited, [inherited, anotherProblem("open")]);
-    expect(markup).toContain("以前の学習から引き継ぎました");
-    expect(markup).toContain("管理者が済みにした問題です。VS Code で開いて解き直せます");
-    expect(markup).toContain("VS Code で開く");
-    expect(markup).toContain("あと 1 問で課題を提出し終えます");
-    expect(markup).not.toContain("手元のテストが通った");
-    expect(markup).not.toContain("提出しました");
-    expect(markup).not.toContain("VS Code で見直す");
+  it("管理者による完了を本人の合格と同じ表示と進み具合で扱う", () => {
+    const completed = problemStep("submitted");
+    const remaining = anotherProblem("open");
+    const markup = renderProblem({ ...completed, resultSource: "manual" }, [completed, remaining]);
+    expect(markup).toBe(
+      renderProblem({ ...completed, resultSource: "tests" }, [completed, remaining]),
+    );
+    expect(markup).toContain(">完了<");
+    expect(markup).toContain("あと 1 問で課題が完了します");
+    expect(markup).toContain("VS Code で見直す");
   });
 
   it.each([
@@ -135,18 +169,18 @@ describe("問題のレッスンの本文下", () => {
     expect(markup).toContain(reason);
     expect(markup).not.toContain("<button");
     expect(markup).not.toContain("この課題の問題");
-    expect(markup).not.toContain("問提出済み");
+    expect(markup).not.toContain("問完了");
   });
 
   it("解ける問題には教材の順で位置と提出済みの数を出す", () => {
     const markup = render("open", [anotherProblem("submitted"), problemStep("open")]);
     expect(markup).toContain("この課題の問題 2 / 2");
-    expect(markup).toContain("1 問提出済み");
+    expect(markup).toContain("1 問完了");
   });
 
   it.each([
-    ["open", "あと 1 問で課題を提出し終えます"],
-    ["submitted", "全問を提出しました"],
+    ["open", "あと 1 問で課題が完了します"],
+    ["submitted", "全問完了"],
   ] as const)("提出した問題には残りの進み具合を出す (%s)", (state, progress) => {
     const markup = render("submitted", [problemStep("submitted"), anotherProblem(state)]);
     expect(markup).toContain("この課題の問題 1 / 2");

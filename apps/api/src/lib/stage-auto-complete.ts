@@ -46,7 +46,6 @@ import {
   loadCompletedProblemSteps,
   loadPassedOverviewLessons,
 } from "./lesson-progress-write.js";
-import { passCountsForLesson } from "./reviewed-progress.js";
 import { inIds } from "./sql-in.js";
 
 /** 進捗同期などで使う SELECT の 1 クエリあたりの ID 件数。 */
@@ -564,7 +563,7 @@ async function batchComputeCounts(
     .map((row) => row.lessonId);
   const quizIds = quizRows.map((row) => row.quizId);
   const assignmentLessonIds = lessonRows
-    .filter((row) => row.type === "assignment" || row.type === "code")
+    .filter((row) => row.type === "assignment")
     .map((row) => row.lessonId);
 
   const [doneLessons, completedSteps, passedOverviews, passedQuizzes, passedAssignments] =
@@ -613,7 +612,7 @@ async function batchComputeCounts(
               eq(submissions.studentId, userId),
               eq(submissions.verdict, "pass"),
               inIds(submissions.lessonId, slice),
-              passCountsForLesson(),
+              eq(lessons.type, "assignment"),
             ),
           ),
       ),
@@ -636,7 +635,7 @@ async function batchComputeCounts(
     const c = of(row.stageId);
     c.totalLessons += 1;
     if (doneLessonIds.has(row.lessonId)) c.completedLessons += 1;
-    if (row.type === "assignment" || row.type === "code") {
+    if (row.type === "assignment") {
       c.totalAssignments += 1;
       if (passedAssignmentLessonIds.has(row.lessonId)) c.passedAssignments += 1;
     }

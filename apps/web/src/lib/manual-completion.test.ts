@@ -138,10 +138,10 @@ describe("分割送信", () => {
   });
 });
 it("理由と出所の言葉", () => {
-  expect(validCompletionReason(" \n ")).toBe(false);
+  expect(validCompletionReason(" \n ")).toBe(true);
   expect(validCompletionReason("a".repeat(1001))).toBe(false);
   expect(validCompletionReason("a".repeat(1000))).toBe(true);
-  expect(completionSourceLabel("manual")).toBe("手で済み");
+  expect(completionSourceLabel("manual")).toBe("完了");
 });
 
 describe("閉じた単元・課題の済みの集計", () => {
@@ -149,12 +149,11 @@ describe("閉じた単元・課題の済みの集計", () => {
     expect(completionCounts([task("one")])).toEqual({
       total: 4,
       passed: 2,
-      manual: 1,
       complete: false,
     });
     expect(
       completionCounts([task("one"), task("two", [problem("a", "manual"), problem("b", "tests")])]),
-    ).toEqual({ total: 6, passed: 4, manual: 2, complete: false });
+    ).toEqual({ total: 6, passed: 4, complete: false });
   });
   it("問題のない課題は1つと数え、テスト・AI・人・手で済みを合格に数える", () => {
     const plain = task("plain", []);
@@ -163,24 +162,23 @@ describe("閉じた単元・課題の済みの集計", () => {
       id: reviewSource,
       reviewSource,
     }));
-    expect(completionCounts(passed)).toEqual({ total: 4, passed: 4, manual: 1, complete: true });
+    expect(completionCounts(passed)).toEqual({ total: 4, passed: 4, complete: true });
     expect(
       completionCounts([...passed, plain, task("problems", [problem("q", "manual")])]),
-    ).toEqual({ total: 6, passed: 5, manual: 2, complete: false });
+    ).toEqual({ total: 6, passed: 5, complete: false });
     for (const status of ["passed", "ai-passed"]) {
       expect(completionCounts([{ ...plain, status }])).toEqual({
         total: 1,
         passed: 1,
-        manual: 0,
         complete: true,
       });
     }
   });
   it("空の単元をすべて済みにせず、未完了の問題を手で済みに数えない", () => {
-    expect(completionCounts([])).toEqual({ total: 0, passed: 0, manual: 0, complete: false });
+    expect(completionCounts([])).toEqual({ total: 0, passed: 0, complete: false });
     expect(
       completionCounts([task("one", [{ ...problem("a", "manual"), status: "not-submitted" }])]),
-    ).toEqual({ total: 1, passed: 0, manual: 0, complete: false });
+    ).toEqual({ total: 1, passed: 0, complete: false });
   });
 });
 describe("課題にまとめる理由", () => {

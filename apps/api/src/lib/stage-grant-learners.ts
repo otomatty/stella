@@ -9,11 +9,11 @@
 export const STAGE_GRANT_LEARNER_PAGE_SIZE = 50;
 export const STAGE_GRANT_LEARNER_PAGE_MAX = 100;
 
-export type StageGrantLearnerStatus = "all" | "assigned" | "unassigned" | "exempted";
+export type StageGrantLearnerStatus = "all" | "assigned" | "unassigned";
 export type StageGrantPrerequisiteFilter = "all" | "done" | "doing" | "none" | "not_done";
 export type StageGrantPrerequisiteStatus = "done" | "doing" | "none";
 
-const STATUSES = ["all", "assigned", "unassigned", "exempted"] as const;
+const STATUSES = ["all", "assigned", "unassigned"] as const;
 const PREREQS = ["all", "done", "doing", "none", "not_done"] as const;
 
 export interface StageGrantLearnerQuery {
@@ -97,8 +97,6 @@ export interface StageGrantLearnerSource {
   profiles: readonly StageGrantLearnerProfile[];
   /** 手動と所属グループを合わせた実効の割り当て。 */
   assignedIds: ReadonlySet<string>;
-  /** 手動と所属グループを合わせた実効の前提免除。 */
-  staffUnlockIds: ReadonlySet<string>;
   skillCheckUnlockIds: ReadonlySet<string>;
   /** ステージに書いた順。解けない slug も残す (クリア判定は未達)。 */
   prerequisiteSlugs: readonly string[];
@@ -113,7 +111,6 @@ export interface StageGrantLearnerCounts {
   learners: number;
   assigned: number;
   unassigned: number;
-  exempted: number;
 }
 
 export interface StageGrantListedLearner {
@@ -123,7 +120,6 @@ export interface StageGrantListedLearner {
   role: string;
   selectable: boolean;
   assigned: boolean;
-  exempted: boolean;
   unlocked_by_skill_check: boolean;
   prerequisites_cleared: boolean;
   prerequisite_status: StageGrantPrerequisiteStatus;
@@ -150,22 +146,18 @@ export function isStageGrantCandidate(profile: { disabled: boolean }, assigned: 
 export function countStageGrantLearners(
   profiles: readonly { id: string; role: string; disabled: boolean }[],
   assigned: ReadonlySet<string>,
-  exempted: ReadonlySet<string>,
 ): StageGrantLearnerCounts {
   let learners = 0;
   let assignedCount = 0;
-  let exemptedCount = 0;
   for (const profile of profiles) {
     if (!isStageGrantCandidate(profile, assigned.has(profile.id))) continue;
     learners += 1;
     if (assigned.has(profile.id)) assignedCount += 1;
-    if (exempted.has(profile.id)) exemptedCount += 1;
   }
   return {
     learners,
     assigned: assignedCount,
     unassigned: learners - assignedCount,
-    exempted: exemptedCount,
   };
 }
 
@@ -250,7 +242,6 @@ export function listStageGrantLearners(
       role: profile.role,
       selectable: isAssignableStageGrantProfile(profile),
       assigned,
-      exempted: source.staffUnlockIds.has(profile.id),
       unlocked_by_skill_check: source.skillCheckUnlockIds.has(profile.id),
       prerequisites_cleared: progress.cleared,
       prerequisite_status: progress.status,
@@ -261,19 +252,16 @@ export function listStageGrantLearners(
     learners: rows.length,
     assigned: 0,
     unassigned: 0,
-    exempted: 0,
   };
   for (const row of rows) {
     if (row.assigned) counts.assigned += 1;
     else counts.unassigned += 1;
-    if (row.exempted) counts.exempted += 1;
   }
 
   const matched = rows.filter((row) => {
     if (!matchesSearch(row.display_name, row.email, query.q)) return false;
     if (query.status === "assigned" && !row.assigned) return false;
     if (query.status === "unassigned" && row.assigned) return false;
-    if (query.status === "exempted" && !row.exempted) return false;
     if (!matchesPrerequisite(row.prerequisite_status, query.prereq)) return false;
     return true;
   });

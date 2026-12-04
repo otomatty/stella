@@ -8,7 +8,7 @@
  *   - ステージ**詳細** (`/api/cms/stages/:id` と旧拡張互換の `/api/cms/courses/:id`) は
  *     staff、 または **そのステージに enrollment がある受講者**。 published の判定は
  *     受講者側に残す (draft を受講登録しても中身は見えない)。
- *   - sections/lessons/assignments の read は published か staff。
+ *   - sections/lessons の read は published か staff。
  *   - quizzes (CMS 編集) と listAssignments は staff のみ。
  *   - 書き込みはすべて admin。 子要素は親が存在することを確かめる。
  *
@@ -20,7 +20,6 @@ import type { Context } from "hono";
 import { and, asc, desc, eq } from "drizzle-orm";
 
 import {
-  assignments,
   stages,
   enrollments,
   lessons,
@@ -55,7 +54,6 @@ export const cmsRoute = new Hono<{ Bindings: Env }>();
 type StageSel = typeof stages.$inferSelect;
 type SectionSel = typeof sections.$inferSelect;
 type LessonSel = typeof lessons.$inferSelect;
-type AssignmentSel = typeof assignments.$inferSelect;
 type QuizSel = typeof quizzes.$inferSelect;
 type QuestionSel = typeof quizQuestions.$inferSelect;
 type OptionSel = typeof quizOptions.$inferSelect;
@@ -102,27 +100,6 @@ const lessonToRow = (l: LessonSel) => ({
   total_sec: l.totalSec,
   created_at: l.createdAt,
   updated_at: l.updatedAt,
-});
-const assignmentToRow = (a: AssignmentSel) => ({
-  id: a.id,
-  stage: a.stage,
-  chapter_id: a.chapterId,
-  title: a.title,
-  description: a.description,
-  language: a.language,
-  test_kind: a.testKind,
-  starter_files: a.starterFiles,
-  entry_file: a.entryFile,
-  entry_points: a.entryPoints,
-  tests: a.tests,
-  sql_seed: a.sqlSeed,
-  lint_preset: a.lintPreset,
-  static_analysis: a.staticAnalysis,
-  mutation: a.mutation,
-  demo_call: a.demoCall,
-  created_by: a.createdBy,
-  created_at: a.createdAt,
-  updated_at: a.updatedAt,
 });
 const quizToRow = (q: QuizSel) => ({
   id: q.id,
@@ -822,45 +799,6 @@ cmsRoute.delete("/api/cms/quiz-options/:id", async (c) => {
     await requireQuestion(db, rows[0].questionId);
     await db.delete(quizOptions).where(eq(quizOptions.id, c.req.param("id")));
     return c.json({ ok: true });
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-// =================================================================
-// Assignments
-// =================================================================
-
-cmsRoute.get("/api/cms/assignments", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    requireAdmin(caller);
-    const rows = await db.select().from(assignments).orderBy(desc(assignments.updatedAt));
-    return c.json({ rows: rows.map(assignmentToRow) });
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-cmsRoute.get("/api/cms/assignments/:id", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    const id = c.req.param("id");
-    const rows = await db.select().from(assignments).where(eq(assignments.id, id)).limit(1);
-    const a = rows[0];
-    if (!a) return c.json({ row: null });
-    if (!isStaffRole(caller.role)) {
-      // 受講者は published ステージ配下のレッスンに紐付く課題のみ。
-      const linked = await db
-        .select({ id: lessons.id })
-        .from(lessons)
-        .innerJoin(sections, eq(sections.id, lessons.sectionId))
-        .innerJoin(stages, eq(stages.id, sections.stageId))
-        .where(and(eq(lessons.assignmentId, id), eq(stages.status, "published")))
-        .limit(1);
-      if (!linked[0]) return c.json({ row: null });
-    }
-    return c.json({ row: assignmentToRow(a) });
   } catch (err) {
     return errorResponse(c, err);
   }

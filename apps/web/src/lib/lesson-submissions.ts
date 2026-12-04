@@ -14,9 +14,6 @@ export function lessonSubmissionTarget({
   lesson: Pick<Lesson, "id" | "type" | "assignmentId">;
   taskId: string | null;
 }): LessonSubmissionTarget | null {
-  if (lesson.type === "code" && lesson.assignmentId) {
-    return { kind: "legacy", lessonId: lesson.id, assignmentId: lesson.assignmentId };
-  }
   if (format === 2) {
     return lesson.type === "text" && taskId ? { kind: "task", taskId } : null;
   }

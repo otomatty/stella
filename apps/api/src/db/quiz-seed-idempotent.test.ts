@@ -203,7 +203,7 @@ describe("教材 seed の再実行", () => {
 
   // 全マイグレーションと全教材の seed を2回適用する結合テスト。
   // カバレッジ計測中の CI でも完走できるよう、このテストだけ上限を30秒にする。
-  it("format 2 を seed し、公開API・7状態・知識問題とSRS・旧課題を通せる", async () => {
+  it("format 2 の seed を再適用しても、課題の進捗を保ち旧演習を作らない", async () => {
     const db = migratedDb();
     applyScript(db, seedSql);
     const tasksBefore = countOf(db, "tasks");
@@ -389,10 +389,15 @@ describe("教材 seed の再実行", () => {
     );
     expect(today.review.questions).toHaveLength(questionRows.length);
     expect(today.review.questions.every((q) => q.skills.length > 0)).toBe(true);
-    const assignments = countOf(db, "assignments");
-    expect(assignments).toBeGreaterThan(0);
     applyScript(db, seedSql);
-    expect(countOf(db, "assignments")).toBe(assignments);
+    expect(
+      db
+        .prepare("select name from sqlite_schema where type = 'table' and name = 'assignments'")
+        .get(),
+    ).toBeUndefined();
+    expect(db.prepare("select count(*) as n from lessons where type = 'code'").get()).toEqual({
+      n: 0,
+    });
     expect(
       db.prepare("select status from task_progress where task_id = ?").get(taskId)?.status,
     ).toBe("passed");

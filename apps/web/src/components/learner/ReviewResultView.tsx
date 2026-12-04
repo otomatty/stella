@@ -1,6 +1,7 @@
 import { manualCompletionUrl } from "@/lib/manual-completion";
 import { useEffect, useState } from "react";
 import type { Submission } from "@stella/shared/review/types";
+import { CodeBlock } from "@/components/common/CodeBlock";
 import { ChevronLeft } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { SkeletonRows } from "@/components/ui/skeleton";
@@ -102,18 +103,20 @@ export function ReviewResultView({
         <p className="text-sm text-ink-3">
           {submission.stageTitle} · {formatSubmittedAt(submission.submittedAt)}
         </p>
-        <p>{staff ? "管理者が手で済みにしました" : "管理者が済みにしました（引き継ぎ）"}</p>
+        <Badge variant={verdictMeta.pass.variant}>{verdictMeta.pass.label}</Badge>
         {staff ? (
           <>
-            <p className="whitespace-pre-wrap break-words text-sm">
-              理由: {submission.reviewNotes}
-            </p>
+            {submission.reviewNotes ? (
+              <p className="whitespace-pre-wrap break-words text-sm">
+                理由: {submission.reviewNotes}
+              </p>
+            ) : null}
             {submission.stageId && submission.studentId ? (
               <a
                 className="text-brand underline"
                 href={manualCompletionUrl(submission.stageId, submission.studentId)}
               >
-                手で済みを取り消す画面を開く
+                完了状態の変更を開く
               </a>
             ) : null}
           </>
@@ -265,16 +268,11 @@ function StaffComments({ comments }: { comments: Submission["staffComments"] }) 
 
 function SubmittedCode({ lines }: { lines: Submission["codeLines"] }) {
   return (
-    <pre className="overflow-auto p-4 bg-sunken text-[12px] leading-relaxed font-mono">
-      {lines.map((line, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: 行番号が同一性
-        <span key={index} className="block">
-          <span className="inline-block w-8 mr-3 text-right text-ink-4 select-none">
-            {index + 1}
-          </span>
-          {line || " "}
-        </span>
-      ))}
-    </pre>
+    <CodeBlock
+      code={lines.join("\n")}
+      language="javascript"
+      lineNumbers
+      className="p-4 text-[12px]"
+    />
   );
 }

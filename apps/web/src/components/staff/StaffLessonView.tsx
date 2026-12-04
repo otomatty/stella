@@ -135,7 +135,7 @@ export function StaffLessonView({
             back={back}
             eyebrow={<p className="text-sm text-ink-3">{section?.section.title}</p>}
             title={lesson.title}
-            meta={<Badge>{LESSON_TYPE_LABELS[lesson.type]}</Badge>}
+            meta={<Badge>{LESSON_TYPE_LABELS[lesson.type] ?? "レッスン"}</Badge>}
           />
           <div className="grid min-w-0 gap-6 md:grid-cols-[16rem_minmax(0,1fr)]">
             <aside className="hidden md:block">{outline}</aside>
@@ -166,7 +166,7 @@ export function StaffLessonView({
                 </div>
               ) : (
                 <p className="text-sm text-ink-2">
-                  この教材は{LESSON_TYPE_LABELS[lesson.type]}
+                  この教材は{LESSON_TYPE_LABELS[lesson.type] ?? "レッスン"}
                   です。受講者と同じ画面で確かめるときは、ステージ詳細の『受講者の画面で確かめる』を使います
                 </p>
               )}

@@ -63,7 +63,7 @@ const NextLessonInfo = ({ node, isProblem }: { node: LessonNavNode; isProblem: b
       ) : (
         <LessonTypeIcon type={node.lesson.type} size={10} />
       )}
-      <span>{isProblem ? "問題" : lessonTypeLabel[node.lesson.type]}</span>
+      <span>{isProblem ? "問題" : (lessonTypeLabel[node.lesson.type] ?? "レッスン")}</span>
       {node.lesson.duration ? <span>· {node.lesson.duration}</span> : null}
     </span>
   </>

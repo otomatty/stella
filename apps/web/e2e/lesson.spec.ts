@@ -36,7 +36,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   const taskListStageId = "5118426f-4e60-54f9-88a2-51943d3b019c";
   const taskListLessonId = "df4b2086-7ef6-59f9-98e2-033e5537cf8a";
   let firstSubmitted = false;
-  let inherited = false;
+  let completedByAdmin = false;
   await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
     if (route.request().method() !== "GET") return route.fallback();
     const response = await route.fetch();
@@ -49,7 +49,8 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
       for (const problem of task.problem_items ?? []) {
         const first = problem.id === "q01-01-add3";
         problem.state = firstSubmitted && first ? "submitted" : "open";
-        problem.manual = first && inherited ? true : undefined;
+        problem.resultSource =
+          firstSubmitted && first ? (completedByAdmin ? "manual" : "tests") : undefined;
       }
     }
     await route.fulfill({ response, json: { tasks } });
@@ -65,11 +66,11 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
   await expect(nextAction).toContainText("問1 【関数宣言】3つの数を足す");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
-  await expect(lesson.getByRole("list", { name: "21 問中 0 問を提出済み" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "21 問中 0 問完了" })).toBeVisible();
 
   firstSubmitted = true;
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(lesson.getByRole("list", { name: "21 問中 1 問を提出済み" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "21 問中 1 問完了" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
   await expect(nextAction).toContainText("問2 【関数宣言】3乗を返す");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
@@ -77,19 +78,21 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   const firstProblem = problems
     .getByRole("listitem")
     .filter({ hasText: "【関数宣言】3つの数を足す" });
-  await expect(firstProblem).toContainText("提出済み");
+  await expect(firstProblem).toContainText("完了");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
-  inherited = true;
+  completedByAdmin = true;
+  const refreshed = page.waitForResponse(`**/api/tasks/for-stage/${taskListStageId}`);
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(firstProblem).toContainText("引き継ぎ");
-  await expect(firstProblem).not.toContainText("提出済み");
+  await refreshed;
+  await expect(firstProblem).toContainText("完了");
+  await expect(firstProblem).not.toContainText("引き継ぎ");
 
   const tocButton = page.getByRole("button", { name: "教材の目次を開く" });
   const usesTocDrawer = await tocButton.isVisible();
   if (usesTocDrawer) await tocButton.click();
   await expect(
     page.locator(`[data-testid="lesson-toc-text"][data-lesson-id="${taskListLessonId}"]`),
-  ).toContainText("課題 ・ 提出 1/21");
+  ).toContainText("課題 ・ 完了 1/21");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
   }
@@ -194,18 +197,18 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
 
   state = "submitted";
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(lesson.getByText("提出済み", { exact: true })).toBeVisible();
-  await expect(handoff).not.toContainText("提出済み");
+  await expect(lesson.getByText("完了", { exact: true }).first()).toBeVisible();
+  await expect(handoff.getByText("完了", { exact: true })).toBeVisible();
   await expect(
     handoff.getByRole("button", { name: "VS Code で見直す", exact: true }),
   ).toBeVisible();
   await expect(open).toHaveCount(0);
   await expect(handoff).toContainText("この課題の問題 1 / 21");
-  await expect(handoff).toContainText("あと 20 問で課題を提出し終えます");
+  await expect(handoff).toContainText("あと 20 問で課題が完了します");
   await expect(lesson.getByRole("link", { name: "問題の一覧", exact: true })).toHaveCount(0);
 
   if (usesTocDrawer) await tocButton.click();
-  await expect(tocRow).toContainText("問題 ・ 提出済み");
+  await expect(tocRow).toContainText("問題 ・ 完了");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
   }

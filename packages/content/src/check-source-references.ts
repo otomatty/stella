@@ -2,14 +2,7 @@ import { storyboardAssets } from "./storyboard-assets.js";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import {
-  getEntryFile,
-  getLanguage,
-  getStaticAnalysisSettings,
-} from "../../shared/src/assignment-helpers.js";
-import { findAssignment } from "../../shared/src/problems/index.js";
 import { readEnvironment } from "./task-content.js";
-import { parseSlides } from "./parse-slides.js";
 import {
   isCalendarDate,
   object,
@@ -54,48 +47,6 @@ function normalizedJson(value: unknown): unknown {
   }
   return value;
 }
-
-/** stage.json の `exercises` の 1 レッスンぶん (`{ id, title }[]`) から課題 ID を取り出す。 */
-function exerciseIds(refs: unknown): string[] {
-  if (!Array.isArray(refs)) return [];
-  return refs.flatMap((ref) => {
-    const id = typeof ref === "object" && ref !== null ? (ref as { id?: unknown }).id : undefined;
-    return typeof id === "string" ? [id] : [];
-  });
-}
-/** 旧演習の ID から、seed が投入する課題定義を引く。無い ID は null。 */
-export type AssignmentResolver = (assignmentId: string) => unknown;
-/** 課題定義を引く @stella/shared の関数。基準の再計算では導入時点の版を差し込む。 */
-export interface SharedAssignmentModules {
-  findAssignment: typeof findAssignment;
-  getEntryFile: typeof getEntryFile;
-  getLanguage: typeof getLanguage;
-  getStaticAnalysisSettings: typeof getStaticAnalysisSettings;
-}
-/**
- * seed (`export-seed-sql.ts` の `emitAssignment`) と同じく課題定義を引き、言語・入口ファイル・
- * Lint プリセットを合成した静的解析を解決済みの値で上書きする。説明・スターター・テスト・
- * 解答・採点設定のどれを変えても指紋が変わり、既定値を明示しただけでは変わらない。
- */
-export function sharedAssignmentResolver(shared: SharedAssignmentModules): AssignmentResolver {
-  return (assignmentId) => {
-    const assignment = shared.findAssignment(assignmentId);
-    if (!assignment) return null;
-    const settings = shared.getStaticAnalysisSettings(assignment);
-    return {
-      ...assignment,
-      language: shared.getLanguage(assignment),
-      entryFile: shared.getEntryFile(assignment),
-      staticAnalysis: { eslint: { rules: settings.eslintRules }, ast: settings.ast },
-    };
-  };
-}
-export const resolveSharedAssignment: AssignmentResolver = sharedAssignmentResolver({
-  findAssignment,
-  getEntryFile,
-  getLanguage,
-  getStaticAnalysisSettings,
-});
 
 /**
  * 課題定義 (`tasks/<課題>/task.json`)。`sources` は front-matter の sourceRefs と同じ参照元の
@@ -193,20 +144,15 @@ function knowledgeContentForHash(source: string): string {
  * 単元ディレクトリの通常のファイルは拡張子を問わず相対パスの順に含め、参照元の記録を外す
  * 公開教材の Markdown と task.json 以外はバイト列のまま読む (課題のスターター・テスト・解答の
  * .tsx・.sql・拡張子の無いファイルも)。シンボリックリンク (配布でも止める) と通常のファイル以外は
- * 黙って飛ばさずエラーにする。ほかに stage.json の教材に関わる項目、ステージと課題が指す環境定義、
- * 旧演習は stage.json の ID・題名から引いた課題定義 (`resolveAssignment`) を含める。
+ * 黙って飛ばさずエラーにする。ほかに stage.json の教材に関わる項目と、ステージ・課題が指す環境定義を含める。
  */
-export function unitContentHash(
-  directory: string,
-  resolveAssignment: AssignmentResolver = resolveSharedAssignment,
-): string {
+export function unitContentHash(directory: string): string {
   const stageDirectory = dirname(dirname(directory));
   const config = object(
     JSON.parse(readFileSync(join(stageDirectory, "stage.json"), "utf8")),
     "stage.json",
   );
   const hash = createHash("sha256");
-  const lessonKeys = new Set<string>();
   const environments = new Set<string>();
   const videos: string[] = [];
   // sourceRefs を外すのは、公開ゲートが sourceRefs を照合する公開教材だけ。スターターなど
@@ -234,8 +180,6 @@ export function unitContentHash(
         videos.push(path);
       if (sourcedMarkdown.has(rel)) {
         let content = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-        if (entry === "slides.md" && parts.length === 3 && !["tasks", "private"].includes(parts[0]))
-          lessonKeys.add(parseSlides(content).id.split("-").slice(0, 2).join("-"));
         content = content.replace(/^---\n([\s\S]*?)\n---\n/, (_whole, head: string) => {
           const fields = head
             .split("\n")
@@ -259,17 +203,14 @@ export function unitContentHash(
   walk(directory, "");
   const moduleId = basename(directory);
   const modules = config.modules === undefined ? {} : object(config.modules, "stage.modules");
-  const exercises =
-    config.exercises === undefined ? {} : object(config.exercises, "stage.exercises");
-  const unitExercises = Object.entries(exercises).filter(([key]) => lessonKeys.has(key));
   const courseContent: Record<string, unknown> = {
     ...config,
     format: config.format ?? 1,
     modules: { [moduleId]: modules[moduleId] ?? moduleId },
-    exercises: Object.fromEntries(unitExercises),
+    // 空の exercises は保存済みの指紋と一致させるために含める。
+    exercises: {},
   };
   // 学習内容と無関係な経路・予定時間・スキルツリーの掲載・復習対象の指定は除外する。
-  // 演習・単元名は影響する単元だけに含める。
   for (const key of [
     "prerequisites",
     "parent",
@@ -308,17 +249,6 @@ export function unitContentHash(
     const content = environmentContent(root, id);
     hash.update(`environment\0${id}\0${Buffer.byteLength(content)}\0`).update(content);
   }
-  // 課題本体は @stella/shared にあり、同じ ID のまま説明・テスト・採点設定を変えられる。
-  // 演習の無い単元は従来どおりの指紋のまま。
-  const assignmentIds = [...new Set(unitExercises.flatMap(([, refs]) => exerciseIds(refs)))].sort();
-  if (assignmentIds.length > 0)
-    hash.update(
-      `assignments\0${JSON.stringify(
-        normalizedJson(
-          Object.fromEntries(assignmentIds.map((id) => [id, resolveAssignment(id) ?? null])),
-        ),
-      )}`,
-    );
   return hash.digest("hex");
 }
 export function listSourceUnits(
@@ -346,21 +276,17 @@ export function listSourceUnits(
   return units;
 }
 /**
- * 旧単元の基準。`root` と `resolveAssignment` は記録する `baseCommit` 時点の教材と課題定義を
- * 指す (`scripts/rebuild-legacy-baseline.ts`)。いまの教材から作ると改訂済みの単元が未改訂に見える。
+ * 旧単元の基準。`root` は `baseCommit` 時点の教材を指す (`scripts/rebuild-legacy-baseline.ts`)。
+ * いまの教材から作ると改訂済みの単元が未改訂に見える。
  */
-export function createLegacyBaseline(
-  root: string,
-  baseCommit: string,
-  resolveAssignment: AssignmentResolver = resolveSharedAssignment,
-): LegacySourceBaseline {
+export function createLegacyBaseline(root: string, baseCommit: string): LegacySourceBaseline {
   return {
     schemaVersion: 1,
     baseCommit,
     units: Object.fromEntries(
       listSourceUnits(root)
         .filter((u) => u.format !== 2)
-        .map((u) => [u.unitId, unitContentHash(u.directory, resolveAssignment)]),
+        .map((u) => [u.unitId, unitContentHash(u.directory)]),
     ),
     exemptions: [],
   };
@@ -572,7 +498,6 @@ function checkUnit(
 export function checkSourceReferences(
   root: string,
   baseline?: LegacySourceBaseline,
-  resolveAssignment: AssignmentResolver = resolveSharedAssignment,
 ): SourceDiagnostic[] {
   const registry = readSourceRegistry(root);
   const recorded =
@@ -584,7 +509,7 @@ export function checkSourceReferences(
     throw new Error("旧単元の基準記録が不正です");
   const diagnostics: SourceDiagnostic[] = [];
   for (const unit of listSourceUnits(root)) {
-    const hash = unitContentHash(unit.directory, resolveAssignment);
+    const hash = unitContentHash(unit.directory);
     // 例外は導入時点の基準にある旧単元の改訂だけに効く。基準に無い単元 (新規の旧形式) は
     // 例外を書いても必須のまま。
     const legacy = unit.format !== 2 && Object.hasOwn(recorded.units, unit.unitId);

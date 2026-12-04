@@ -170,43 +170,6 @@ def motif_python_testing(c: str) -> str:
     return "".join(out)
 
 
-def motif_fe_kamoku_a(c: str) -> str:
-    """9 分野を 1 つずつ固める。 塗られた 1 マスが今やっているところ。"""
-    out = []
-    for row in range(3):
-        for col in range(3):
-            x = 52 + col * 156
-            y = 52 + row * 156
-            filled = row == 1 and col == 1
-            fill = c if filled else PAPER
-            stroke = c if filled else RULE
-            bar = PAPER if filled else RULE
-            out.append(f"""
-    <rect x="{x}" y="{y}" width="132" height="132" rx="16" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>
-    <rect x="{x + 28}" y="{y + 56}" width="76" height="10" rx="5" fill="{bar}" opacity="{0.9 if filled else 1}"/>
-    <rect x="{x + 28}" y="{y + 78}" width="48" height="10" rx="5" fill="{bar}" opacity="{0.9 if filled else 1}"/>""")
-    return "".join(out)
-
-
-def motif_fe_kamoku_b(c: str) -> str:
-    """擬似言語を追う。 処理と分岐と繰り返し。"""
-    return f"""
-    <rect x="154" y="48" width="240" height="88" rx="12" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
-    <rect x="194" y="80" width="160" height="12" rx="6" fill="{RULE}"/>
-    <rect x="194" y="102" width="104" height="12" rx="6" fill="{RULE}"/>
-    <path d="M 274 174 L 386 274 L 274 374 L 162 274 Z" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>
-    <rect x="222" y="268" width="104" height="12" rx="6" fill="{RULE}"/>
-    <path d="M 274 136 L 274 166" stroke="{INK}" stroke-width="3" fill="none"/>
-    <path d="M 264 158 L 274 172 L 284 158 Z" fill="{INK}"/>
-    <path d="M 274 374 L 274 404" stroke="{INK}" stroke-width="3" fill="none"/>
-    <path d="M 264 396 L 274 410 L 284 396 Z" fill="{INK}"/>
-    <rect x="154" y="412" width="240" height="88" rx="12" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
-    <rect x="194" y="444" width="160" height="12" rx="6" fill="{RULE}"/>
-    <rect x="194" y="466" width="104" height="12" rx="6" fill="{RULE}"/>
-    <path d="M 386 274 L 470 274 L 470 92 L 402 92" stroke="{c}" stroke-width="3" fill="none" stroke-linejoin="round"/>
-    <path d="M 410 82 L 396 92 L 410 102 Z" fill="{c}"/>"""
-
-
 def motif_git(c: str) -> str:
     """枝分かれして合流するコミットグラフ。 main の列から枝が出て、コミットを積んで戻る。"""
     main_y = 372
@@ -745,18 +708,6 @@ SPECS = {
         "title_size": 132,
         "subtitle": "品質保証 入門",
         "motif": motif_test_design,
-    },
-    "fe-kamoku-a": {
-        "title": "科目A",
-        "title_size": 148,
-        "subtitle": "基本情報技術者試験",
-        "motif": motif_fe_kamoku_a,
-    },
-    "fe-kamoku-b": {
-        "title": "科目B",
-        "title_size": 148,
-        "subtitle": "基本情報技術者試験",
-        "motif": motif_fe_kamoku_b,
     },
     "claude-developer-foundations": {
         "title": "Claude",

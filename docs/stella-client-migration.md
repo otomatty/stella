@@ -1,7 +1,7 @@
 # STELLA クライアント識別子の移行
 
-Phase D では Web の保存キーと VS Code 拡張の識別子を STELLA に統一する。
-新拡張の ID は `saedgewell.stella-lms`、バージョンは `0.4.0`。
+Phase D で Web の保存キーと VS Code 拡張の識別子を STELLA に統一した。
+現行の拡張 ID は `saedgewell.stella-lms`。
 コードの正本は [otomatty/stella](https://github.com/otomatty/stella)。
 
 ## Web の保存データ
@@ -22,31 +22,27 @@ Phase C で URL が変わった利用者や、JWT の期限が切れた利用者
 拡張 ID は `falcon.informal` から `saedgewell.stella-lms` へ変わる。
 VS Code は別の拡張として扱うため、旧拡張への自動更新では切り替わらない。
 
-1. 配布された `stella-lms-0.4.0.vsix` を「Extensions: Install from VSIX...」でインストールする。
+1. Visual Studio Marketplace の「STELLA 研修」をインストールする。
 2. 旧拡張を無効にして、VS Code を再読み込みする。
 3. 必要なら `stella.serverUrl` / `stella.webUrl` を設定する。
    旧 `falcon.serverUrl` / `falcon.webUrl` は読み取り互換で引き継ぐ。
    新名の設定を明示した場合はそちらを優先する。
-4. 新 Web のコードレッスンから「VS Code で開く」を押して接続し直す。
+4. Web の問題レッスンや「単元の課題」から「VS Code で開く」を押して接続し直す。
 5. 学習フォルダーをホームの `web-training` 以外にしていた場合は、`STELLA: 学習フォルダーを選ぶ` で同じフォルダーを選び直す。場所は拡張 ID ごとの globalState にあり、新しい拡張からは読めない。既定のままなら、初めて課題を開いたときに同じ `~/web-training` を使う。
 
-新 Web は `vscode://saedgewell.stella-lms/lesson?...&code=...` を発行する。
+Web の「VS Code で開く」は `vscode://saedgewell.stella-lms/task?taskId=...&code=...` を開く。
 旧 URI は旧拡張に届くため、新拡張への転送はできない。新 Web から開き直す。
 
 SecretStorage は拡張 ID ごとに分かれているので、別 ID の旧 JWT は読み出さない。
 新接続の JWT は `stella.accessToken` に保存する。
 同じ拡張スコープに旧キーが残っている場合だけ、新キーへ移す。
 
-演習フォルダーは `~/.stella/exercises/<assignmentId>` を使う。
-新フォルダーがまだ無い課題は、`~/.falcon-informal/exercises/<assignmentId>` にある
-編集済みファイルを保存してからコピーする。旧フォルダーは削除しない。
-新フォルダーがある場合は、その内容を上書きしない。
-旧フォルダーを開いたままの採点も、そのフォルダーのファイルを読む。
+課題ファイルは学習フォルダーの `<ステージslug>/<単元>/<課題>/` に置く。
 
 ## 配布と公開
 
 GitHub Actions の Release VS Code Extension が VSIX を作る。
 Marketplace の一覧は publisher `saedgewell` の `saedgewell.stella-lms`（表示名 `STELLA 研修`）。
-この変更で Marketplace への公開や本番デプロイを実行しない。
+新しい版の公開手順は [VS Code 拡張の README](../apps/vscode/README.md#marketplace-公開) を参照。
 
-切替時には利用者へ、新 VSIX のインストール・旧拡張の無効化・Web からの再接続を案内する。
+切替時には利用者へ、現行の拡張のインストール・旧拡張の無効化・Web からの再接続を案内する。

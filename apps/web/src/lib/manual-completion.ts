@@ -98,7 +98,7 @@ export function completionBatches(items: ManualCompletionItem[]): ManualCompleti
   return batches;
 }
 export function validCompletionReason(reason: string) {
-  return reason.trim().length > 0 && reason.trim().length <= 1000;
+  return reason.trim().length <= 1000;
 }
 
 /** 409 は部分成功。blocked があれば後続を送らず、今回の deleted も結果に含める。 */
@@ -144,7 +144,7 @@ export async function sendCompletionBatches(
 }
 export function completionSourceLabel(source: CompletionTask["reviewSource"]) {
   return source
-    ? { tests: "テスト", ai: "AI", human: "人のレビュー", manual: "手で済み" }[source]
+    ? { tests: "本人が提出済み", ai: "AI で合格", human: "レビューで合格", manual: "完了" }[source]
     : null;
 }
 export function manualCompletionUrl(stageId: string, userId: string) {
@@ -155,24 +155,21 @@ export function manualCompletionUrl(stageId: string, userId: string) {
 export function completionCounts(tasks: readonly CompletionTask[]) {
   let total = 0;
   let passed = 0;
-  let manual = 0;
   for (const task of tasks) {
     if (task.problems.length) {
       total += task.problems.length;
       for (const problem of task.problems) {
         if (problem.status !== "passed") continue;
         passed++;
-        if (problem.source === "manual") manual++;
       }
     } else {
       total++;
       if (task.reviewSource || ["passed", "ai-passed"].includes(task.status)) {
         passed++;
-        if (task.reviewSource === "manual") manual++;
       }
     }
   }
-  return { total, passed, manual, complete: total > 0 && passed === total };
+  return { total, passed, complete: total > 0 && passed === total };
 }
 
 /** 問題ごとの理由が同じなら課題にまとめる。提出全体の理由より問題の記録を優先する。 */
@@ -180,14 +177,14 @@ export function manualReasonSummary(task: CompletionTask) {
   const reasons = new Set(
     task.problems
       .filter((problem) => problem.source === "manual")
-      .map((problem) => problem.manualReason),
+      .map((problem) => problem.manualReason || null),
   );
   const mixed = reasons.size > 1;
   const reason =
     reasons.size === 1
       ? [...reasons][0]
       : task.reviewSource === "manual"
-        ? task.manualReason
+        ? task.manualReason || null
         : null;
   return { mixed, reason: mixed ? null : reason };
 }

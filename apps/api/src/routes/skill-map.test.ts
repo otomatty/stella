@@ -56,6 +56,11 @@ vi.mock("@stella/shared/skill-map/evaluate", async (importOriginal) => {
   return { ...actual, evaluateSkillMap: vi.fn(actual.evaluateSkillMap) };
 });
 
+vi.mock("../lib/placement.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/placement.js")>()),
+  loadPlacementStates: vi.fn().mockResolvedValue([]),
+}));
+
 vi.mock("../lib/stage-content-summary.js", () => ({
   loadStageContentSummaries: vi.fn(),
 }));
@@ -774,7 +779,7 @@ describe("GET /api/skill-map/mine", () => {
           category: "基礎",
         },
       ],
-      // 前提の免除などで開いた星 (= 視界の起点)。扇の親が無くても応答には載る形を作る。
+      // 解放記録で開いた星 (= 視界の起点)。扇の親が無くても応答には載る形を作る。
       clearedStageIds: new Set<string>(),
       unlockedStageIds: new Set(["id-git"]),
       activeStageId: undefined,
@@ -798,7 +803,7 @@ describe("GET /api/skill-map/mine", () => {
     });
     vi.mocked(loadSkillMapSource).mockResolvedValue({
       // 本線 r → s1 → s2 → s3 → p (p は 4 歩で hidden)。
-      // 前提の免除などで d を開くと、その手前が d → c → x と数えられ、x は 2 歩 = edge に
+      // 解放記録で d を開くと、その手前が d → c → x と数えられ、x は 2 歩 = edge に
       // なる。ところが x の **線** は p 側 (3 歩) へ向いているので、x から引ける線が無い。
       stages: [
         s("r", []),
@@ -828,10 +833,10 @@ describe("GET /api/skill-map/mine", () => {
     expect(stages.get("id-p")).toBeUndefined();
   });
 
-  it("受講登録の有無は集約フラグで返す (霧より先の登録も数える)", async () => {
+  it("前提が未完了の受講登録を解放し、受講登録の集約フラグも返す", async () => {
     vi.mocked(loadSkillMapSource).mockResolvedValue({
       ...lineSource(),
-      // 唯一の受講登録が 2 歩先 (edge) にある受講者。星ごとの `enrolled` は付かない。
+      // 受講登録がなければ 2 歩先 (edge) のステージ。
       enrolledStageIds: new Set(["id-d"]),
     });
     const res = await get("/api/skill-map/mine");
@@ -839,7 +844,11 @@ describe("GET /api/skill-map/mine", () => {
       skill_map: { stages: StagePayload[]; has_enrollment: boolean };
     };
     expect(body.skill_map.has_enrollment).toBe(true);
-    expect(body.skill_map.stages.some((stage) => stage.enrolled === true)).toBe(false);
+    expect(body.skill_map.stages.find((stage) => stage.id === "id-d")).toMatchObject({
+      state: "unlocked",
+      visibility: "full",
+      enrolled: true,
+    });
   });
 
   it("扇ごとの親 id は線だけの星にも載せる (複製先で線を張る)", async () => {
@@ -1109,7 +1118,7 @@ describe("GET /api/skill-map/mine", () => {
     expect(revealed.get("id-c")?.has_icon).toBe(true);
   });
 
-  it("前提の免除などで開いた星は unlocked になり、視界の起点にもなる", async () => {
+  it("解放記録で開いた星は unlocked になり、視界の起点にもなる", async () => {
     vi.mocked(loadSkillMapSource).mockResolvedValue({
       ...lineSource(),
       unlockedStageIds: new Set(["id-d"]),

@@ -1,4 +1,4 @@
-import type { IntegrationStageInput } from "@stella/shared/integrations/types";
+import type { GroupStageInput } from "@stella/shared/integrations/types";
 
 export interface GroupStage {
   id: string;
@@ -6,7 +6,6 @@ export interface GroupStage {
   title: string;
   dueAt: string | null;
   message: string | null;
-  exempt: boolean;
 }
 
 export interface GroupStageNode {
@@ -52,11 +51,10 @@ export function toGroupStageDraft(stage: GroupStage): GroupStageDraft {
   return { ...stage, date: groupDueDate(stage.dueAt) };
 }
 
-export function toGroupStageInput(stage: GroupStageDraft): Required<IntegrationStageInput> {
+export function toGroupStageInput(stage: GroupStageDraft): Required<GroupStageInput> {
   return {
     slug: stage.slug,
     due_at: groupDueValue(stage.date, stage.dueAt),
     message: stage.message,
-    exempt: stage.exempt,
   };
 }

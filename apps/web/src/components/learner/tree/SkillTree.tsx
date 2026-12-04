@@ -139,6 +139,7 @@ interface SkillTreeProps {
   onStartStage: (stageId: string) => void;
   /** 「レッスン一覧」(ステージ詳細を開く)。 */
   onOpenStage: (stageId: string) => void;
+  onPlacement?: (stageId: string, instanceId: string) => void;
   /** 開発者モード: 段を素通しし、幽霊ノードも星として描く。 */
   revealDev?: boolean;
   /** 縮小したときに区域のまとめを出す (受講者ホーム用)。 */
@@ -412,6 +413,7 @@ export const SkillTree = ({
   onResumeStage,
   onStartStage,
   onOpenStage,
+  onPlacement,
   revealDev = false,
   overview = false,
   layoutFocus,
@@ -1173,6 +1175,7 @@ export const SkillTree = ({
               onResumeStage={onResumeStage}
               onStartStage={onStartStage}
               onOpenStage={onOpenStage}
+              onPlacement={onPlacement}
               renderDetail={renderDetail}
               activeInfo={activeInfo}
               activeTitle={activeTitle}
@@ -1385,6 +1388,7 @@ export const SkillTree = ({
           onResumeStage={onResumeStage}
           onStartStage={onStartStage}
           onOpenStage={onOpenStage}
+          onPlacement={onPlacement}
           revealDev={revealDev}
           tag={starTag?.(placed.node) ?? null}
           renderDetail={renderDetail}
@@ -1437,6 +1441,7 @@ interface StarNodeProps {
   onResumeStage: (stageId: string) => void;
   onStartStage: (stageId: string) => void;
   onOpenStage: (stageId: string) => void;
+  onPlacement?: (stageId: string, instanceId: string) => void;
   revealDev: boolean;
   /** 名前のそばの札。null なら受講者のホームと同じ名前札だけ。 */
   tag: string | null;
@@ -1469,6 +1474,7 @@ const StarNode = ({
   onResumeStage,
   onStartStage,
   onOpenStage,
+  onPlacement,
   revealDev,
   tag,
   renderDetail,
@@ -1496,7 +1502,11 @@ const StarNode = ({
 
   // 閉じたあとには読めないので、開いている間の「固定か」を控える。
   const pinnedRef = useRef(false);
-  if (cardOpen) pinnedRef.current = cardPinned;
+  const handedOffRef = useRef(false);
+  if (cardOpen) {
+    pinnedRef.current = cardPinned;
+    handedOffRef.current = false;
+  }
 
   // 見た目をぼかしている星は読み上げにも実名を流さない (Issue #272)。ぼかしが演出で
   // あっても、画面で読めない名前がスクリーンリーダーにだけ届くのは情報設計として
@@ -1531,6 +1541,7 @@ const StarNode = ({
   const star = (
     <button
       data-testid={node.slug ? `tree-star-${node.slug}` : undefined}
+      data-instance-id={placed.instanceId}
       data-active={isActive}
       type="button"
       aria-label={`${spokenLabel}（${detail.stateText}${isNextUnlock ? "・次に解放" : ""}${tag ? `・${tag}` : ""}${celebration === "unlocked" ? "・新しく解放" : celebration === "appeared" ? "・新しく登場" : ""}）`}
@@ -1722,7 +1733,7 @@ const StarNode = ({
           if (!cardPinned) event.preventDefault();
         }}
         onCloseAutoFocus={(event) => {
-          if (!pinnedRef.current) event.preventDefault();
+          if (!pinnedRef.current || handedOffRef.current) event.preventDefault();
         }}
       >
         <div className="text-[13px] font-semibold leading-snug">
@@ -1764,6 +1775,13 @@ const StarNode = ({
                   onResumeStage={onResumeStage}
                   onStartStage={onStartStage}
                   onOpenStage={onOpenStage}
+                  onPlacement={
+                    onPlacement &&
+                    ((stageId) => {
+                      handedOffRef.current = true;
+                      act(() => onPlacement(stageId, placed.instanceId));
+                    })
+                  }
                   openTask={activeInfo?.openTask}
                 />
               </div>
@@ -1790,6 +1808,7 @@ interface StarSheetProps {
   onResumeStage: (stageId: string) => void;
   onStartStage: (stageId: string) => void;
   onOpenStage: (stageId: string) => void;
+  onPlacement?: (stageId: string, instanceId: string) => void;
   renderDetail?: (node: SkillMapStageNode, close: () => void) => ReactNode;
   /** 進行中の星の詳細カードに足す情報。 */
   activeInfo?: ActiveStarInfo | null;
@@ -1812,11 +1831,18 @@ const StarSheet = ({
   onResumeStage,
   onStartStage,
   onOpenStage,
+  onPlacement,
   renderDetail,
   activeInfo = null,
 }: StarSheetProps) => {
   const lastRef = useRef<RadialNode | null>(null);
-  if (placed) lastRef.current = placed;
+  const handedOffRef = useRef(false);
+  if (placed) {
+    lastRef.current = placed;
+    handedOffRef.current = false;
+  }
+  // ダイアログへ渡すときは、重なりがタップを遮らないようにドロワーをすぐ取り除く。
+  if (handedOffRef.current) return null;
   const shown = placed ?? lastRef.current;
   if (!shown) return null;
 
@@ -1842,6 +1868,10 @@ const StarSheet = ({
       <DrawerContent
         className="max-h-[80dvh]"
         onCloseAutoFocus={(event) => {
+          if (handedOffRef.current) {
+            event.preventDefault();
+            return;
+          }
           // この器にトリガーは無い (星を押したのは盤面) ので、戻す先は自分で指す。
           // 任せると body に落ちて、次の Tab がヘッダーの先頭から始まってしまう。
           const target = anchorRef.current;
@@ -1908,6 +1938,13 @@ const StarSheet = ({
                   onResumeStage={onResumeStage}
                   onStartStage={onStartStage}
                   onOpenStage={onOpenStage}
+                  onPlacement={
+                    onPlacement &&
+                    ((stageId) => {
+                      handedOffRef.current = true;
+                      act(() => onPlacement(stageId, shown.instanceId));
+                    })
+                  }
                   openTask={isActive ? activeInfo?.openTask : undefined}
                 />
               </DrawerFooter>
@@ -2003,6 +2040,7 @@ interface StarActionsProps {
   onResumeStage: (stageId: string) => void;
   onStartStage: (stageId: string) => void;
   onOpenStage: (stageId: string) => void;
+  onPlacement?: (stageId: string) => void;
   /** 受講者の番の課題が残っているとき、「続きから」の代わりに出す。 */
   openTask?: () => void;
 }
@@ -2020,9 +2058,10 @@ export const StarActions = ({
   onResumeStage,
   onStartStage,
   onOpenStage,
+  onPlacement,
   openTask,
 }: StarActionsProps) => {
-  const { resume, start, openStage, clearedNote } = detail.actions;
+  const { resume, start, openStage, clearedNote, placement } = detail.actions;
   return (
     <>
       {resume ? (
@@ -2057,6 +2096,17 @@ export const StarActions = ({
         >
           <Book size={12} />
           教材の一覧
+        </Button>
+      ) : null}
+
+      {placement && onPlacement ? (
+        <Button
+          size={size}
+          variant="outline"
+          disabled={placement.disabled}
+          onClick={() => onPlacement(stageId)}
+        >
+          {placement.label}
         </Button>
       ) : null}
 

@@ -4,12 +4,12 @@
 
 拡張 ID: `saedgewell.stella-lms`（publisher `saedgewell`、name `stella-lms`）。パッケージは `apps/vscode`。
 
-学習者のコード演習用。Web LMS はログイン・動画・ドキュメント・クイズ・CMS 用で、演習の編集と採点はこの拡張で行う。
+学習者はこの拡張で課題を受け取り、編集・確認して提出する。
 
 ## 学習者の流れ
 
 1. Web にログインする
-2. Web のコードレッスン（新形式は問題のレッスン・「単元の課題」、レッスンを終えた星の「課題に取り組む」）で「VS Code で開く」を押す
+2. Web の問題レッスンや「単元の課題」で「VS Code で開く」を押すか、ステージで「課題に取り組む」を押す
 3. 拡張が入っていなければ、VS Code がディープリンクを受けたときに Marketplace からのインストールを尋ねる（**拡張を Marketplace に公開してから**。下記「Marketplace 公開」）。入れるとそのまま接続 → 課題のパネルの表示まで進む。受講者に VSIX を配らない
 
 **接続先の既定値。** `stella.serverUrl` / `stella.webUrl` は、入れた拡張（`ExtensionMode.Production`）では本番の `https://stella.saedgewell.workers.dev`（Web の Worker が `/api/*` を API へ中継するので API も同じオリジン）、F5 の Extension Development Host とテストでは `http://127.0.0.1:8787` / `http://127.0.0.1:5173`（`src/config.ts` の `setUrlDefaultsForMode`）。ユーザー設定で明示した値はどちらでも優先する。受講者に URL を設定させない。
@@ -18,28 +18,11 @@
 
 Web のボタンは押してから数秒たってもブラウザーから離れなければ（VS Code が無い）、VS Code の入手を案内する（`apps/web/src/lib/vscode-launch.ts`）。
 
-「VS Code で開く」は `POST /api/auth/vscode-link` でワンタイムコードを発行し、`vscode://saedgewell.stella-lms/lesson?stageId=...&lessonId=...&code=...` を開く。拡張はその URI で JWT 交換（未接続時のみ通知）→ レッスン表示までを行うので、接続専用の Web ページは持たない。
-
-未接続・期限切れのまま lesson URI が来た（コードが無い / 使用済み）場合、拡張は `stella.webUrl` のそのレッスンのページ（レッスン不明なら `/stages`）を開いて、同じボタンを押し直してもらう。`STELLA: Web で接続` コマンドも同じ動きをする。
-
 接続後、JWT は VS Code の SecretStorage（キー `stella.accessToken`）に保存される。設定やファイルにトークンを貼らない。
-
-## 旧形式の演習で詰まったとき管理者へ引き継ぐ（Issue #9）
-
-ここは旧形式の演習（QuickJS）だけの説明。新形式の課題は、問題ごとの「管理者に相談」を使う（後述）。
-
-`STELLA: 確認を実行` が未クリアだったとき、演習パネルに **「管理者に引き継ぐ」** が出る。押すと、いま採点したコードと採点失敗サマリ（Lint / AST / 失敗テスト）を `POST /api/submissions` で講師の添削キューに送る。
-
-- 出るのは **採点して未クリアだった直後だけ**。採点が通ったときは「提出」から通常のレビューに送る。
-- 手元の採点や引き継ぎだけでは **レッスン完了にはならない**。レビューの合格で完了する。
-- 同じ課題で何度押しても、未添削の提出が残っていれば同じ 1 件が上書きされ、`attempt` だけ増える。添削が確定した後に押すと新しい提出になる。
-- 添削が確定すると Web に `review_completed` 通知が届き、課題の教材ページにある「提出・レビューを確認する」から結果を読める。
-
-コマンドパレットの `STELLA: 管理者に引き継ぐ` も同じ動きをする（引数なしなら開いている課題）。
 
 ## 新形式の課題を受け取る（学習フォルダー、Issue #31）
 
-新形式の課題は、Web の問題のレッスンかステージの「単元の課題」で「VS Code で開く」を押して受け取る。ボタンはワンタイムの接続コードを載せた `vscode://saedgewell.stella-lms/task?taskId=<ステージ>/<単元>/<課題>&code=...` を開くので、未接続でも 1 クリックで接続 → 課題の準備 → 課題のパネルの表示まで進む。
+新形式の課題は、Web の問題のレッスンかステージの「単元の課題」で「VS Code で開く」を押して受け取る。ボタンはワンタイムの接続コードを載せた `vscode://saedgewell.stella-lms/task?taskId=<ステージ>/<単元>/<課題>&code=...` を開くので、未接続でも 1 クリックで接続 → 課題の準備 → 課題のパネルの表示まで進む。接続コードは `POST /api/auth/vscode-link` で発行する。未接続・期限切れで課題を開けないときと、`STELLA: Web で接続` を実行したときは、Web の `/stages` を開く。
 
 拡張は `GET /api/tasks/bundle` に `extension=<版>` を付ける。API は runner と `problems` から最低版を求め、満たさない拡張には 426 で更新手順を返す。申告のない 0.8.1 以前の拡張も同じ扱いで、最低版の要件がない課題は引き続き開ける。新しい runner や task.json の項目を足すときは、`@stella/shared/tasks/extension-compat` の表にも要件を足す。
 
@@ -97,7 +80,7 @@ Web のボタンは押してから数秒たってもブラウザーから離れ�
 - 控えた URL と手元のコミット（`git rev-parse HEAD`）は `.stella/problem-runs/<id>.json` の `ci` に残り、提出に入る。次に確認するときは前の URL が入力欄の初期値になる。
 - 提出を受けた API が、GitHub の公開 API で実行が成功で終わったこと・同じコミットの実行であること・課題のワークフローの実行であることを確かめる。確かめられない場合や食い違う場合は、理由を表示して提出を止める。リポジトリは公開にする。
 
-試すときは `apps/vscode/samples/` の見本を開く（`samples/README.md`。Windows・macOS の実機での確認項目もここ）。課題を作るときの runner ごとのテンプレート（`package.json`・lockfile・テストと lint・整形の設定）は `packages/content/templates/runners/`。テンプレートと手順の食い違いは `src/runner/templates.test.ts` が見る。定義の型と検証は `@stella/shared/tasks/*`。提出の手順は後述。書き方の確認は次の節。旧形式の演習（`STELLA: 確認を実行`、QuickJS）も成功後に「提出」し、レビューの合格で修了する。
+試すときは `apps/vscode/samples/` の見本を開く（`samples/README.md`。Windows・macOS の実機での確認項目もここ）。課題を作るときの runner ごとのテンプレート（`package.json`・lockfile・テストと lint・整形の設定）は `packages/content/templates/runners/`。テンプレートと手順の食い違いは `src/runner/templates.test.ts` が見る。定義の型と検証は `@stella/shared/tasks/*`。提出の手順は後述。書き方の確認は次の節。
 
 ## 書き方の確認と AI（#428 段階 14）
 
@@ -172,6 +155,6 @@ VSIX は GitHub Releases にも添付する（控え。受講者への配布経�
 
 2026-12 に問題形式へ統一しました。ファイルを保存して「確認して提出」を押すと、確認した問題が通過した時点で提出され、次の問題が開きます。提出ファイル、配布したテストと設定、課題の版が前回の合格時と一致する場合はその結果を使います。問題の内容や実行設定が更新されたときは、Web から課題を開き直して確認します。
 
-確認が通らない場合は、結果の「管理者に相談」から困っていることを送れます。相談はその問題のファイルと実行結果を添えて `POST /api/submissions` に送ります。ファイルは非公開の `SUBMISSIONS_BUCKET` に保存し、本人と管理者が読めます。全問を提出すると課題に合格します。旧コード演習 (QuickJS) は、演習のパネルから提出し、管理者の判定で完了します。
+確認が通らない場合は、結果の「管理者に相談」から困っていることを送れます。相談はその問題のファイルと実行結果を添えて `POST /api/submissions` に送ります。ファイルは非公開の `SUBMISSIONS_BUCKET` に保存し、本人と管理者が読めます。全問を提出すると課題に合格します。
 
 提出・テナント削除や保存失敗でR2に残ったファイルは、既存の15分間隔のcronが1000件ずつ回収します。アップロードから24時間を超え、D1のファイル索引に参照がないものだけが対象です。走査の続きは非公開バケットの `maintenance/submission-orphans.json` に保存します。判定を訂正したときも受講者に通知し、同じ判定の保存や総評だけの編集では通知を増やしません。

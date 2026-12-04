@@ -729,32 +729,6 @@ export const mentorMemos = sqliteTable(
   }),
 );
 
-export const assignments = sqliteTable("assignments", {
-  id: text("id").primaryKey(),
-  tenantId: text("tenant_id")
-    .notNull()
-    .references(() => tenants.id, { onDelete: "cascade" })
-    .$defaultFn(() => LEGACY_TENANT_ID),
-  stage: text("stage").notNull(),
-  chapterId: text("chapter_id").notNull(),
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-  language: text("language").notNull(),
-  testKind: text("test_kind").notNull(),
-  starterFiles: json<unknown[]>("starter_files", []),
-  entryFile: text("entry_file"),
-  entryPoints: text("entry_points", { mode: "json" }).$type<unknown | null>(),
-  tests: json<unknown[]>("tests", []),
-  sqlSeed: text("sql_seed"),
-  lintPreset: text("lint_preset", { mode: "json" }).$type<unknown | null>(),
-  staticAnalysis: text("static_analysis", { mode: "json" }).$type<unknown | null>(),
-  mutation: text("mutation", { mode: "json" }).$type<unknown | null>(),
-  demoCall: text("demo_call"),
-  createdBy: text("created_by"),
-  createdAt: tsNow("created_at"),
-  updatedAt: tsNowUpd("updated_at"),
-});
-
 export const lessons = sqliteTable(
   "lessons",
   {
@@ -1069,7 +1043,7 @@ export const learnerFocus = sqliteTable("learner_focus", {
 });
 
 /**
- * 前提の免除や廃止前の飛び級で開いた星。
+ * 腕試しまたは飛び級テストで開いた星。
  *
  * 評価器に `unlockedStageIds` として渡し、前提を満たしていなくても `unlocked` にする。
  * 修了は受講登録で判定する。この行は後続ステージの前提の充足判定には使わない。
@@ -1088,8 +1062,8 @@ export const stageUnlocks = sqliteTable(
     stageId: text("stage_id")
       .notNull()
       .references(() => stages.id, { onDelete: "cascade" }),
-    /** staff は前提の免除。skill_check は廃止した腕試しで開いた既存の行 (新しくは作らない)。 */
-    via: text("via", { enum: ["skill_check", "staff"] })
+    /** 廃止した腕試しの既存行と、飛び級テストの合格。 */
+    via: text("via", { enum: ["skill_check", "placement"] })
       .notNull()
       .default("skill_check"),
     unlockedAt: tsNow("unlocked_at"),
@@ -1098,6 +1072,81 @@ export const stageUnlocks = sqliteTable(
     // 二重解放を許さない。
     userStageUnique: uniqueIndex("stage_unlocks_user_stage_uq").on(t.userId, t.stageId),
   }),
+);
+
+// ---------------------------------------------------------------
+// 飛び級テスト
+// ---------------------------------------------------------------
+
+export const placementTests = sqliteTable("placement_tests", {
+  stageId: text("stage_id")
+    .primaryKey()
+    .notNull()
+    .references(() => stages.id, { onDelete: "cascade" }),
+  passRate: real("pass_rate").notNull(),
+  problems: text("problems", { mode: "json" })
+    .$type<{ task_id: string; problem_id: string }[]>()
+    .notNull(),
+  contentHash: text("content_hash").notNull(),
+  updatedAt: tsNowUpd("updated_at"),
+});
+
+export const placementQuestions = sqliteTable(
+  "placement_questions",
+  {
+    id: uuid(),
+    stageId: text("stage_id")
+      .notNull()
+      .references(() => placementTests.stageId, { onDelete: "cascade" }),
+    order: integer("order").notNull(),
+    kind: text("kind", { enum: ["single", "multiple", "boolean"] }).notNull(),
+    prompt: text("prompt").notNull(),
+    body: text("body").notNull(),
+    points: integer("points").notNull(),
+  },
+  (t) => [index("placement_questions_stage_idx").on(t.stageId, t.order)],
+);
+
+export const placementOptions = sqliteTable(
+  "placement_options",
+  {
+    id: uuid(),
+    questionId: text("question_id")
+      .notNull()
+      .references(() => placementQuestions.id, { onDelete: "cascade" }),
+    label: text("label").notNull(),
+    isCorrect: integer("is_correct", { mode: "boolean" }).notNull(),
+    order: integer("order").notNull(),
+  },
+  (t) => [index("placement_options_question_idx").on(t.questionId, t.order)],
+);
+
+export const placementAttempts = sqliteTable(
+  "placement_attempts",
+  {
+    id: uuid(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    stageId: text("stage_id")
+      .notNull()
+      .references(() => stages.id, { onDelete: "cascade" }),
+    status: text("status", { enum: ["code", "passed", "failed"] }).notNull(),
+    quizScore: integer("quiz_score").notNull(),
+    quizMax: integer("quiz_max").notNull(),
+    quizAnswers: text("quiz_answers", { mode: "json" })
+      .$type<{ question_id: string; selected_option_ids: string[] }[]>()
+      .notNull(),
+    passedProblems: json<string[]>("passed_problems", []),
+    startedAt: ts("started_at").notNull(),
+    finishedAt: ts("finished_at"),
+  },
+  (t) => [
+    index("placement_attempts_user_stage_idx").on(t.userId, t.stageId, sql`${t.startedAt} desc`),
+    uniqueIndex("placement_attempts_active_uq")
+      .on(t.userId, t.stageId)
+      .where(sql`${t.status} = 'code'`),
+  ],
 );
 
 // ---------------------------------------------------------------
@@ -1469,6 +1518,7 @@ export const notifications = sqliteTable("notifications", {
       "mentor_message",
       // ステージの自動クリア (修了証の自動発行)。text 列なのでマイグレーション不要。
       "stage_cleared",
+      "placement_passed",
       // AI が合格にした提出に、講師が判定を変えずにコメントを足した (#34)。受講者宛て。
       "review_comment",
       "lesson_comment",
@@ -1550,8 +1600,6 @@ export const submissions = sqliteTable(
     aiReady: integer("ai_ready", { mode: "boolean" }).notNull().default(false),
     aiSuggestions: json<unknown[]>("ai_suggestions", []),
     rubric: json<unknown[]>("rubric", []),
-    /** VS Code から引き継がれた提出のみ持つ採点失敗サマリ (Issue #9)。 Web 提出は null。 */
-    gradingSummary: safeJson<unknown>("grading_summary"),
     reviewNotes: text("review_notes").notNull().default(""),
     verdict: text("verdict", { enum: ["pass", "resubmit", "fail"] }),
     submittedAt: tsNow("submitted_at"),
@@ -1577,7 +1625,6 @@ export const SUBMISSION_RECORD_COLUMNS = [
   "debugging_record",
   "support_log",
   "task_snapshot",
-  "grading_summary",
 ] as const;
 
 /** ファイルは非公開 R2 に保存する。DB は索引と検証済みの内容ハッシュだけを持つ。 */
@@ -2028,7 +2075,6 @@ export const APP_TABLES = [
   "sections",
   "lessons",
   "lesson_revisions",
-  "assignments",
   "lesson_progress",
   "study_activity",
   "stage_path_events",
@@ -2127,12 +2173,8 @@ export const groupStages = sqliteTable(
       .references(() => stages.id, { onDelete: "cascade" }),
     dueAt: text("due_at"),
     message: text("message"),
-    exempt: integer("exempt", { mode: "boolean" }).notNull().default(false),
   },
-  (t) => [
-    primaryKey({ columns: [t.groupId, t.stageId] }),
-    check("group_stages_exempt_check", sql`${t.exempt} IN (0, 1)`),
-  ],
+  (t) => [primaryKey({ columns: [t.groupId, t.stageId] })],
 );
 
 export const groupWeeklyGoals = sqliteTable(
@@ -2204,13 +2246,6 @@ export const effectiveStageGrants = sqliteView("effective_stage_grants", {
   dueAt: text("due_at"),
   message: text("message"),
   sourceName: text("source_name"),
-  groupId: text("group_id"),
-}).existing();
-
-export const effectiveStageUnlocks = sqliteView("effective_stage_unlocks", {
-  stageId: text("stage_id").notNull(),
-  userId: text("user_id").notNull(),
-  via: text("via", { enum: ["skill_check", "staff"] }).notNull(),
   groupId: text("group_id"),
 }).existing();
 

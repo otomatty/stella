@@ -5,7 +5,7 @@ import { and, eq, isNull, lt, or, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { aiReviewJobs } from "../db/schema.js";
 
-/** AI を呼ぶ回数の上限 (AI エンドポイントの `AI_RATE_LIMITER` と同じ 60 秒に 20 回)。 */
+/** AI を呼ぶ回数の上限 (60 秒に 20 回)。 */
 export const AI_REVIEW_RATE_LIMIT = { limit: 20, windowMs: 60_000 };
 /**
  * AI の呼び出しをやり直す上限。超えたら呼び出し側で「AI が判定できなかった」として確定する。

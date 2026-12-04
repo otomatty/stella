@@ -12,22 +12,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import {
-  type AssignmentResolver,
   checkSourceReferences,
   createLegacyBaseline,
   isTechnologyLandingPage,
   pendingApprovalSummary,
-  resolveSharedAssignment,
-  sharedAssignmentResolver,
   unitContentHash,
 } from "./check-source-references.js";
 import { buildContentManifest } from "./manifest.js";
-import { findAssignment } from "../../shared/src/problems/index.js";
-import {
-  getEntryFile,
-  getLanguage,
-  getStaticAnalysisSettings,
-} from "../../shared/src/assignment-helpers.js";
 import { parsePublicSourceReferences } from "../../shared/src/tasks/source-reference.js";
 import {
   parseUnitReferences,
@@ -75,6 +66,30 @@ function fixture() {
   for (const use of refs.uses) use.reviewStatus = "approved";
   writeFileSync(join(unit, "references.json"), JSON.stringify(refs));
   return { root, unit };
+}
+function legacyStageFixture(root: string) {
+  const stage = join(root, "stages/legacy-stage");
+  const firstUnit = join(stage, "modules/m1-intro");
+  const secondUnit = join(stage, "modules/m2-reading");
+  for (const [unit, lesson] of [
+    [firstUnit, "1"],
+    [secondUnit, "2"],
+  ]) {
+    const topic = join(unit, "l1-intro/t1-intro");
+    mkdirSync(topic, { recursive: true });
+    writeFileSync(
+      join(topic, "slides.md"),
+      `---\nid: ${lesson}-1-1\ntitle: 練習\ntakeaway: 手順を確かめる\n---\n# 練習\n`,
+    );
+  }
+  writeFileSync(
+    join(stage, "stage.json"),
+    JSON.stringify({
+      title: "旧形式の練習",
+      modules: { "m1-intro": "導入", "m2-reading": "読み物" },
+    }),
+  );
+  return stage;
 }
 function patch(file: string, change: (row: Record<string, unknown>) => void) {
   const row = JSON.parse(readFileSync(file, "utf8"));
@@ -819,31 +834,12 @@ describe("参照元の公開ゲートと表示", () => {
     });
     expect(unitContentHash(unit)).toBe(before);
   });
-  it.each(["id", "title"])(
-    "旧演習の %s の変更は該当単元だけを公開検査の必須対象にする",
-    (field) => {
-      const { root } = fixture();
-      const stage = join(root, "stages/fe-kamoku-b");
-      cpSync(join(content, "stages/fe-kamoku-b"), stage, { recursive: true });
-      const baseline = createLegacyBaseline(root, "test-base");
-      expect(checkSourceReferences(root, baseline).every((d) => d.severity === "warning")).toBe(
-        true,
-      );
-      patch(join(stage, "stage.json"), (row) => {
-        const exercises = row.exercises as Record<string, Record<string, string>[]>;
-        exercises["1-1"][0][field] = `changed-${field}`;
-      });
-      const errors = checkSourceReferences(root, baseline).filter((d) => d.severity === "error");
-      expect(new Set(errors.map((d) => d.unitId))).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
-    },
-  );
   it("ステージの説明の変更は全単元、単元名の変更は該当単元を改訂済みとして扱う", () => {
     const { root } = fixture();
-    const stage = join(root, "stages/fe-kamoku-b");
-    cpSync(join(content, "stages/fe-kamoku-b"), stage, { recursive: true });
+    const stage = legacyStageFixture(root);
     const baseline = createLegacyBaseline(root, "test-base");
     patch(join(stage, "stage.json"), (row) => {
-      (row.modules as Record<string, string>)["m1-pseudo"] = "変更した単元名";
+      (row.modules as Record<string, string>)["m1-intro"] = "変更した単元名";
     });
     const errors = () =>
       new Set(
@@ -851,89 +847,11 @@ describe("参照元の公開ゲートと表示", () => {
           .filter((d) => d.severity === "error")
           .map((d) => d.unitId),
       );
-    expect(errors()).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
+    expect(errors()).toEqual(new Set(["legacy-stage/m1-intro"]));
     patch(join(stage, "stage.json"), (row) => {
       row.description = "変更した説明";
     });
     expect(errors()).toEqual(new Set(Object.keys(baseline.units)));
-  });
-  describe("旧演習の課題定義 (packages/shared/src/problems) を指紋に含める", () => {
-    const edited = "S0-FePseudo-Ch00-01-max-of-two";
-    function withEdit(change: (definition: Record<string, unknown>) => void): AssignmentResolver {
-      return (id) => {
-        const definition = resolveSharedAssignment(id);
-        if (id !== edited) return definition;
-        const copy = structuredClone(definition) as Record<string, unknown>;
-        change(copy);
-        return copy;
-      };
-    }
-    it.each<[string, (definition: Record<string, unknown>) => void]>([
-      ["説明", (d) => (d.description = `${d.description}\n補足を加えた。`)],
-      ["テスト", (d) => (d.tests = [...(d.tests as unknown[]), { name: "追加", code: "true" }])],
-      ["スターター", (d) => (d.starterFiles = [])],
-      ["解答", (d) => (d.solution = "// 別の解答")],
-      ["採点設定", (d) => (d.staticAnalysis = { eslint: { rules: { eqeqeq: "off" } }, ast: {} })],
-    ])("同じ ID のまま %s を変えると該当単元だけを必須にする", (_label, change) => {
-      const { root } = fixture();
-      cpSync(join(content, "stages/fe-kamoku-b"), join(root, "stages/fe-kamoku-b"), {
-        recursive: true,
-      });
-      const baseline = createLegacyBaseline(root, "test-base");
-      expect(checkSourceReferences(root, baseline).every((d) => d.severity === "warning")).toBe(
-        true,
-      );
-      const errors = checkSourceReferences(root, baseline, withEdit(change)).filter(
-        (d) => d.severity === "error",
-      );
-      expect(new Set(errors.map((d) => d.unitId))).toEqual(new Set(["fe-kamoku-b/m1-pseudo"]));
-    });
-    it("seed と同じく Lint プリセットを合成した採点設定で比べ、既定値の明示だけでは変えない", () => {
-      const unit = join(content, "stages/fe-kamoku-b/modules/m1-pseudo");
-      const shared = { findAssignment, getEntryFile, getLanguage, getStaticAnalysisSettings };
-      const before = unitContentHash(unit, sharedAssignmentResolver(shared));
-      expect(before).not.toBe(unitContentHash(unit, () => null));
-      // 擬似言語の課題は entryFile に starterFiles[0] と同じ main.fe を明示している。
-      // 省略しても seed が投入する入口ファイルは変わらない。
-      const implicitEntry = sharedAssignmentResolver({
-        ...shared,
-        findAssignment: (id) => {
-          const assignment = findAssignment(id);
-          return assignment && { ...assignment, entryFile: undefined };
-        },
-      });
-      expect(unitContentHash(unit, implicitEntry)).toBe(before);
-      const otherEntry = sharedAssignmentResolver({
-        ...shared,
-        findAssignment: (id) => {
-          const assignment = findAssignment(id);
-          return assignment && { ...assignment, entryFile: "other.fe" };
-        },
-      });
-      expect(unitContentHash(unit, otherEntry)).not.toBe(before);
-      const presetChanged = sharedAssignmentResolver({
-        ...shared,
-        getStaticAnalysisSettings: (assignment) => {
-          const settings = getStaticAnalysisSettings(assignment);
-          return { ...settings, eslintRules: { ...settings.eslintRules, curly: "off" } };
-        },
-      });
-      expect(unitContentHash(unit, presetChanged)).not.toBe(before);
-    });
-    it("課題定義のキー順では指紋を変えず、演習の無い単元は課題定義を読まない", () => {
-      const unit = join(content, "stages/fe-kamoku-b/modules/m1-pseudo");
-      const reversed: AssignmentResolver = (id) => {
-        const definition = resolveSharedAssignment(id) as Record<string, unknown>;
-        return Object.fromEntries(Object.entries(definition).reverse());
-      };
-      expect(unitContentHash(unit, reversed)).toBe(unitContentHash(unit));
-      const resolved: string[] = [];
-      unitContentHash(join(content, "stages/fe-kamoku-b/modules/m4-security"), (id) => {
-        resolved.push(id);
-        return null;
-      });
-      expect(resolved).toEqual([]);
-    });
   });
   it("stage.json のキー順と空白だけを変えても未改訂の判定は維持する", () => {
     const { root, unit } = fixture();

@@ -220,7 +220,12 @@ describe("export-seed-sql (sqlite)", () => {
       sqlite.exec(
         "ALTER TABLE quiz_questions ADD COLUMN review_eligible integer NOT NULL DEFAULT 1",
       );
-      sqlite.exec(sql);
+      // 当時の seed には飛び級テストのテーブルが無かった。
+      sqlite.exec(
+        statements
+          .filter((stmt) => !/^(insert into|delete from) placement_/.test(stmt))
+          .join(";\n"),
+      );
       // 現在の seed に必要な列を外し、0109・0110 で改めて追加できるようにする。
       sqlite.exec("ALTER TABLE quiz_questions DROP COLUMN material_lesson_ids");
       sqlite.exec("ALTER TABLE quiz_questions DROP COLUMN review_eligible");
@@ -667,7 +672,34 @@ describe("export-seed-sql (sqlite)", () => {
 
   it("既定では検証用 seed ユーザーを含む", () => {
     expect(sql).toContain("seed-admin");
-    expect(sql).toContain("seed-submission-pending-1");
+    expect(sql).toContain("seed-learner");
+    expect(sql).not.toMatch(/insert into (?:public\.)?assignments\b/i);
+  });
+
+  it("レビュー画面の検証用の提出を追加し、再 seed でも assignment_id を null に揃える", () => {
+    const db = new DatabaseSync(":memory:");
+    try {
+      const submissionId = "seed-submission-pending-1";
+      const expected = {
+        assignment_id: null,
+        assignment_title: "console.log で文字を出す",
+        status: "pending",
+      };
+      applyMigrations(db);
+      db.exec(sql);
+      const submission = db.prepare(
+        "select assignment_id, assignment_title, status from submissions where id = ?",
+      );
+      expect(submission.get(submissionId)).toEqual(expected);
+
+      db.prepare(
+        "update submissions set assignment_id = 'S0-Ch00-01-print-hello' where id = ?",
+      ).run(submissionId);
+      db.exec(sql);
+      expect(submission.get(submissionId)).toEqual(expected);
+    } finally {
+      db.close();
+    }
   });
 
   // 面談対策と営業ロールは廃止した。テーブルはマイグレーション 0067 で落としたので、
@@ -861,7 +893,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
   it("検証用 fixture を出さない", () => {
     expect(sql).not.toContain("seed-admin");
     expect(sql).not.toContain("seed-learner");
-    expect(sql).not.toContain("seed-submission-pending-1");
+    expect(sql).not.toMatch(/insert into (?:public\.)?submissions\b/i);
     expect(sql).not.toContain("seed-enrollment-");
   });
 
@@ -1020,6 +1052,20 @@ vi.mock("@stella/content", async () => {
         {
           id: "salesforce-dev-basics",
           title: "教材ステージ（テスト用）",
+          placement: {
+            problems: [{ task_id: "fixture/unit/calc", problem_id: "q01" }],
+            passRate: 0.8,
+            questions: Array.from({ length: 5 }, (_, i) => ({
+              kind: "single",
+              prompt: `問 ${i + 1}`,
+              body: "",
+              explanation: "非公開の解説",
+              options: [
+                { label: "選択肢A", isCorrect: true },
+                { label: "選択肢B", isCorrect: false },
+              ],
+            })),
+          },
           sections: [
             {
               id: "s1",
@@ -1077,6 +1123,58 @@ describe("教材レッスンの seed", () => {
     expect(
       statements.filter((statement) => statement.startsWith("insert into quizzes ")),
     ).toHaveLength(2);
+  });
+
+  it("飛び級テストを配り、再 seed で古い行だけを削除する", () => {
+    const id = stableUuid("course:ses:salesforce-dev-basics");
+    const removedId = stableUuid("course:ses:claude-developer-foundations");
+    const db = new DatabaseSync(":memory:");
+    const placementSql = statements
+      .filter((stmt) => /^(insert into|delete from) placement_/.test(stmt))
+      .join("\n");
+    try {
+      applyMigrations(db);
+      db.exec("INSERT INTO tenants (id, name, created_at, updated_at) VALUES ('ses', 'SES', 1, 1)");
+      db.prepare(
+        "INSERT INTO stages (id, tenant_id, slug, title, created_at, updated_at) VALUES (?, 'ses', 'salesforce-dev-basics', 'S', 1, 1)",
+      ).run(id);
+      db.exec(placementSql);
+      expect(placementSql).not.toContain("非公開の解説");
+      expect(db.prepare("SELECT pass_rate, problems FROM placement_tests").get()).toEqual({
+        pass_rate: 0.8,
+        problems: JSON.stringify([{ task_id: "fixture/unit/calc", problem_id: "q01" }]),
+      });
+      expect(db.prepare("SELECT id FROM placement_questions").all()).toHaveLength(5);
+      expect(db.prepare("SELECT id FROM placement_options").all()).toHaveLength(10);
+      const changes = db.prepare("SELECT total_changes() AS count");
+      const before = changes.get();
+      db.exec(placementSql);
+      expect(changes.get()).toEqual(before);
+      db.prepare(
+        "INSERT INTO placement_questions VALUES ('old-question', ?, 7, 'single', '旧問', '', 1)",
+      ).run(id);
+      db.exec(`INSERT INTO placement_options VALUES ('old-option', 'old-question', '旧選択肢', 1, 0);
+        INSERT INTO placement_options SELECT 'extra-option', id, '余分', 0, 2 FROM placement_questions WHERE "order" = 0`);
+      db.exec(placementSql);
+      expect(db.prepare("SELECT id FROM placement_questions").all()).toHaveLength(5);
+      expect(db.prepare("SELECT id FROM placement_options").all()).toHaveLength(10);
+      // fixture で placement を外したステージの設定と出題だけを削除する。
+      db.prepare(
+        "INSERT INTO stages (id, tenant_id, slug, title, created_at, updated_at) VALUES (?, 'ses', 'claude-developer-foundations', '旧設定', 1, 1)",
+      ).run(removedId);
+      db.prepare("INSERT INTO placement_tests VALUES (?, 0.8, '[]', 'old', 1)").run(removedId);
+      db.prepare(
+        "INSERT INTO placement_questions VALUES ('removed-question', ?, 0, 'single', '旧問', '', 1)",
+      ).run(removedId);
+      db.exec(
+        "INSERT INTO placement_options VALUES ('removed-option', 'removed-question', '旧選択肢', 1, 0)",
+      );
+      db.exec(placementSql);
+      expect(db.prepare("SELECT stage_id FROM placement_tests").all()).toEqual([{ stage_id: id }]);
+      expect(db.prepare("SELECT id FROM placement_options").all()).toHaveLength(10);
+    } finally {
+      db.close();
+    }
   });
 
   it.each([false, true])(

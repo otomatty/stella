@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Code, Loader2 } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
-import { openInVscode } from "@/lib/vscode-launch";
+import { openInVscode, type VscodeTarget } from "@/lib/vscode-launch";
 import { PcHandoffButton } from "./PcHandoffButton";
 
 /**
- * 接続コード付きの URI で、指定されたレッスンまたはタスクを VS Code に開く (`lib/vscode-launch.ts`)。
+ * 接続コード付きの URI で、指定された課題を VS Code に開く (`lib/vscode-launch.ts`)。
  * 拡張機能が入っていなければ VS Code がインストールを尋ね、そのまま課題文まで開く。
  * 提出済みの問題を見直すときは、呼び出し側からラベルとボタンの見た目を指定できる。
  *
@@ -14,7 +14,7 @@ import { PcHandoffButton } from "./PcHandoffButton";
  * ページのリンクをパソコンへ送るボタン (`PcHandoffButton`) に替える。
  */
 export function OpenInVscodeButton(
-  props: ({ stageId: string; lessonId: string } | { taskId: string; problemId?: string }) & {
+  props: VscodeTarget & {
     label?: string;
     variant?: "accent" | "outline";
   },

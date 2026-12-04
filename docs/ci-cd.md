@@ -55,7 +55,7 @@ Playwright がインストールした Chromium を使う場合は `E2E_CHROMIUM
 | 見ている範囲 | 理由 |
 |---|---|
 | `packages/content/stages` と規則・スキル・パターン・環境・参照元の台帳 | 教材の正本。seed SQL と図解の中身 |
-| 生成コードが値として import しているファイル (`SEED_INPUT_PATHS`) | `export-seed-sql.ts`、動画・画像の生成、旧演習の課題定義 (`packages/shared/src/problems`。README とテストは除く)、seed の適用 (`seed-d1.ts`)、`packages/content/package.json` の依存の版 (playwright / remark など)。型だけの import は見ない。`bun.lock` 全体は見ない。値 import を足したのに一覧に無いと `content-fingerprint.test.ts` が落とす |
+| 生成コードが値として import しているファイル (`SEED_INPUT_PATHS`) | `export-seed-sql.ts`、動画・画像の生成、seed の適用 (`seed-d1.ts`)、`packages/content/package.json` の依存の版 (playwright / remark など)。型だけの import は見ない。`bun.lock` 全体は見ない。値 import を足したのに一覧に無いと `content-fingerprint.test.ts` が落とす |
 | `apps/api/drizzle` | migration。新しい列を seed が埋める形の変更があるので、スキーマが動いた push では教材が同じでも seed を流す |
 | 見ないもの | API の実装、レビュー画面、課題ランナーの実行時コード、`apps/api/scripts` の seed 以外、`wrangler.toml` の vars。ここをディレクトリごと広げると、教材が変わっていない push でもパイプラインが走る |
 | seed の宛先 D1（`wrangler.toml` の `database_id`） | 記録は「この内容を**この DB へ**入れ終えた」という意味。DB を作り直す / 差し替える変更で指紋が一致すると、migration と API だけ新 DB に入り、教材の無い DB を指したまま成功扱いになる。`wrangler.toml` を丸ごと対象にはしない（`ALLOWED_ORIGINS` やモデル名など seed と無関係な vars のたびに流し直すことになるため） |
@@ -83,7 +83,7 @@ seed は `packages/content/stages/<slug>/` を正本として各ステージを 
 
 教材の配布 PDF の廃止 (2026-11-26) に伴い、D1 の `lesson_materials` と `lesson_material_versions` は migrate の `0098_drop_lesson_materials` で削除する。その直前の `retire-lesson-pdfs.ts` が公開 R2 `stella-materials-public` の `lesson-pdf/` だけを一覧し、自動生成以外の行か `lesson-pdf/` 以外のパスが 1 件でもあればライフサイクルを書かずに失敗する。問題がなければ既存のルールを残したまま、そのプレフィックスのオブジェクトと未完了のマルチパートアップロードを 1 日で消すルールを足す。バケット自体は消さない。この step に `continue-on-error` は無く、失敗したら migration は走らない。プレフィックスが空になったら step とスクリプトを削除してよい。
 
-2026-11-29 のオーナー決定により、`0105_reset_claude_developer_foundations` は tenant `ses` の講座 `claude-developer-foundations` の単元以下の教材・進捗・提出・関連通知を seed より前に一度だけ削除し、別の内容で再利用するレッスン ID に古い動画参照や進捗が残ることを防ぐ。ブラウザーに残った進捗の再同期を防ぐため、基礎の全レッスンの UUID は名前空間 `claude-developer-foundations@2` で作り直し、模擬試験へ移した9件の UUID は元の名前空間で保持する。ステージ本体・受講登録・割り当て・前提の免除・修了証・監査ログと他講座のデータは保持し、未出題の類題予約は他講座と共有しない pattern のものだけを削除する。R2 の提出ファイルは migration では削除せず、既存の `runSubmissionOrphanCleanup` が `submissions/<利用者>/<UUID>/<数字>` の形式で索引のないオブジェクトを、アップロードから 24 時間経過後に 15 分 cron の巡回で回収する。
+2026-11-29 のオーナー決定により、`0105_reset_claude_developer_foundations` は tenant `ses` の講座 `claude-developer-foundations` の単元以下の教材・進捗・提出・関連通知を seed より前に一度だけ削除し、別の内容で再利用するレッスン ID に古い動画参照や進捗が残ることを防ぐ。ブラウザーに残った進捗の再同期を防ぐため、基礎の全レッスンの UUID は名前空間 `claude-developer-foundations@2` で作り直し、模擬試験へ移した9件の UUID は元の名前空間で保持する。ステージ本体・受講登録・割り当て・当時の前提免除の記録 (0116 で廃止)・修了証・監査ログと他講座のデータは保持し、未出題の類題予約は他講座と共有しない pattern のものだけを削除する。R2 の提出ファイルは migration では削除せず、既存の `runSubmissionOrphanCleanup` が `submissions/<利用者>/<UUID>/<数字>` の形式で索引のないオブジェクトを、アップロードから 24 時間経過後に 15 分 cron の巡回で回収する。
 
 ## 教材動画の公開
 
@@ -201,7 +201,7 @@ Web と VS Code 拡張のリリースワークフローも、スクリーンシ�
 `BETTER_AUTH_SECRET` (ログインの署名鍵。`openssl rand -base64 32` で作る。変えると全員のセッションが切れる) と
 `ANTHROPIC_API_KEY` は deploy が `stella-api` Worker の Secret に同期する。
 Google のクライアント (`GOOGLE_CLIENT_ID` は `wrangler.toml`、`GOOGLE_CLIENT_SECRET` は `stella-api` の Secret) は GitHub に置かない。
-`ANTHROPIC_API_KEY` は既存のチャット・下書き・育成メモにも使うため、未登録・空白はリモート処理前に失敗する。
+`ANTHROPIC_API_KEY` は提出の書き方の AI レビューや育成メモにも使うため、未登録・空白はリモート処理前に失敗する。
 `OPENAI_API_KEY` は任意の Repository secret として同期する。AI レビューに `AI_REVIEW_PROVIDER = "openai"` を選んだ場合は `AI_REVIEW_MODEL` とこのキーもリモート処理前に検査する。設定は `apps/api/wrangler.toml`、切り替えは [AI レビューのプロバイダー](ai-review-providers.md) を参照。
 `GOOGLE_CHAT_WEBHOOK_URL` はリリース通知用の任意の Repository secret。未設定なら Google Chat への投稿を省略する。
 `release-announce.yml` が読む。`apps/api/deployment.json` は `deploy.yml` が読む設定だけを管理するため、この Secret は掲載対象外。

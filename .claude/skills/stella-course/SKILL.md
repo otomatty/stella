@@ -20,7 +20,7 @@ Extra ステージも stella の stages/ に置く。stella は公開リポジ�
 
 本文の前に `THEME_TO_STAGE.md` で要件を埋めます。到達目標は観測できる動詞で書きます (書ける、直せる、選べる、説明できる)。規模はトピック数で見ます。カリキュラム (takeaway の一覧) が固まる前にスライドを書き始めないでください。
 
-評価は format 2 では課題 (`tasks/`) と知識問題 (`knowledge.md`) です。`THEME_TO_STAGE.md` の「コード演習は javascript / typescript / sql だけ」は、旧形式の QuickJS 演習の話です。format 2 の実行は runner ごとに固定の手順で、テンプレートは `templates/runners/` にあります。
+評価は format 2 では課題 (`tasks/`) と知識問題 (`knowledge.md`) です。format 2 の実行は runner ごとに固定の手順で、テンプレートは `templates/runners/` にあります。
 
 - **Basic**。公開リポジトリのカタログに載るステージ。`audience` は書かないか `catalog`。slug、前提、線の親、カテゴリの正本は `docs/curriculum/07-stella-adoption-redesign.md` の §3.1 と §3.4。Basic の前提の無い根は `dev-env-basics` だけです。ここへ前提を足さないでください。
 - **Extra**。`stage.json` の `audience` は `granted`。`category` は `packages/shared/src/skill-map/islands.ts` の島のどれか。`prerequisites` は 1 つ以上、実在する STELLA のステージの slug。退役した slug は使えません。表示条件の無い島 (`requires: []`) の Extra は前提なしにでき、開発ラボG の 00章が該当します。新しい島が要るときは `packages/shared/src/skill-map/islands.ts` に足し、旧画面が本土の扇に混ぜないよう `SKILL_MAP_ISLAND_MIN_TIERS` と Web の `tiers` (`apps/web/src/lib/skill-map-api.ts` の `SKILL_MAP_TIERS`) も上げる。
@@ -116,7 +116,7 @@ scaffold は `templates/runners/<runner>/` の `starter/` と `tests/`、執筆�
 
 ## よくある誤り
 
-- 旧形式の `practice.md` と `exercises` のまま format 2 の課題を書こうとする。format 2 の実装課題は `tasks/<課題>/`。
+- format 2 の実装課題を単元の `tasks/<課題>/` 以外に置く。
 - 解答例を starter の中に残す。starter は受講者に配られます。通る実装は `private/solution/`。
 - 隠したテストで合否を付けようとする。サーバーはコードを実行しません。落とす条件は、配布する `tests/` に書くか、問題の `style` に書きます。
 - 課題を足したのに `references.json` と `contentHash` を更新しない。

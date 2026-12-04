@@ -8,20 +8,12 @@ import type {
 } from "@stella/shared/cms/types";
 import type { TaskStatus, TaskSummary } from "@stella/shared/tasks/catalog";
 import { AuthExpiredError, apiRequest } from "./api.js";
-import {
-  isCatalogLessonComplete,
-  lessonCompletePayload,
-  markCatalogLessonComplete,
-  shouldMarkLessonComplete,
-} from "./catalog-progress.js";
-
 export interface CatalogLesson {
   id: string;
   stageId: string;
   title: string;
-  type: LessonType;
+  type: Exclude<LessonType, "code">;
   completed: boolean;
-  assignmentId?: string;
   /**
    * 新形式の課題の課題文レッスンなら、その課題 (`tasks.lesson_id`)。ツリーから開くと
    * 課題フォルダーを準備し、編集するファイルと課題文 (進め方つき) を並べる。
@@ -66,43 +58,15 @@ export function clearCatalog(): void {
   cachedCatalog = [];
 }
 
-/** Lesson already loaded with the stage tree — do not refetch. */
-export function findCachedLesson(stageId: string, lessonId: string): CatalogLesson | undefined {
-  return findCachedLessonContext(stageId, lessonId)?.lesson;
-}
-
-export interface CatalogLessonContext {
-  lesson: CatalogLesson;
-  stageTitle: string;
-  sectionTitle: string;
-}
-
-/** 提出に載せるステージ名 / セクション名は木構造の親からしか取れないので、 まとめて返す。 */
-export function findCachedLessonContext(
-  stageId: string,
-  lessonId: string,
-): CatalogLessonContext | undefined {
-  for (const stage of cachedCatalog) {
-    if (stage.id !== stageId) continue;
-    for (const section of stage.sections) {
-      const lesson = section.lessons.find((item) => item.id === lessonId);
-      if (lesson) {
-        return { lesson, stageTitle: stage.title, sectionTitle: section.title };
-      }
-    }
-  }
-  return undefined;
-}
-
 function isCompleted(value: boolean | number): boolean {
   return value === true || value === 1;
 }
 
 /**
- * 演習に出すステージは受講登録ベース (ロールによらず同じ)。
+ * 学習ガイドに出すステージは受講登録ベース (ロールによらず同じ)。
  *
  * 以前は staff だけ「同テナントの公開ステージすべて」を出していたが、 Web の受講者シェルが
- * enrollment ベースに一本化されたため、 拡張側も同じにする。 staff が受講者として演習を
+ * enrollment ベースに一本化されたため、 拡張側も同じにする。 staff が受講者として課題を
  * 確認したい場合は、 受講者と同様に対象ステージへ受講登録しておく。
  */
 function enrolledStageIds(enrollments: EnrollmentRow[]): string[] {
@@ -158,19 +122,21 @@ function toCatalogSection(
     lessons: lessons
       .slice()
       .sort((a, b) => a.order - b.order)
-      .map((lesson) => {
+      .flatMap((lesson) => {
+        if (lesson.type === "code") return [];
         const task = tasksByLesson.get(lesson.id);
         const problem = problemsByLesson.get(lesson.id);
-        return {
-          id: lesson.id,
-          stageId,
-          title: lesson.title,
-          type: lesson.type,
-          completed: completedIds.has(lesson.id),
-          ...(lesson.assignment_id ? { assignmentId: lesson.assignment_id } : {}),
-          ...(task ? { task } : {}),
-          ...(problem ? { problem } : {}),
-        };
+        return [
+          {
+            id: lesson.id,
+            stageId,
+            title: lesson.title,
+            type: lesson.type,
+            completed: completedIds.has(lesson.id),
+            ...(task ? { task } : {}),
+            ...(problem ? { problem } : {}),
+          },
+        ];
       }),
   };
 }
@@ -250,16 +216,4 @@ export async function loadCatalog(): Promise<CatalogStage[]> {
   }
   cachedCatalog = catalog;
   return catalog;
-}
-
-export async function markLessonComplete(lessonId: string): Promise<void> {
-  const alreadyComplete = isCatalogLessonComplete(cachedCatalog, lessonId);
-  if (!shouldMarkLessonComplete(true, alreadyComplete)) {
-    return;
-  }
-  await apiRequest("/api/lesson-progress", {
-    method: "POST",
-    body: lessonCompletePayload(lessonId, new Date().toISOString()),
-  });
-  markCatalogLessonComplete(cachedCatalog, lessonId);
 }

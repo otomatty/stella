@@ -7,9 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildAnthropicGatewayBaseUrl,
-  buildUnifiedBillingChatCompletionsUrl,
   resolveAnthropicClientConfig,
-  resolveUnifiedBillingGrokModel,
   MissingGatewayConfigError,
 } from "./ai-gateway.js";
 
@@ -25,26 +23,6 @@ describe("buildAnthropicGatewayBaseUrl", () => {
         AI_GATEWAY_ID: GATEWAY_ID,
       }),
     ).toBe(`https://gateway.ai.cloudflare.com/v1/${ACCOUNT_ID}/${GATEWAY_ID}/anthropic`);
-  });
-});
-
-describe("buildUnifiedBillingChatCompletionsUrl", () => {
-  it("constructs Unified Billing chat completions REST endpoint", () => {
-    expect(
-      buildUnifiedBillingChatCompletionsUrl({
-        CLOUDFLARE_ACCOUNT_ID: ACCOUNT_ID,
-      }),
-    ).toBe(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1/chat/completions`);
-  });
-});
-
-describe("resolveUnifiedBillingGrokModel", () => {
-  it("maps grok shorthand to xai provider prefix", () => {
-    expect(resolveUnifiedBillingGrokModel("grok-4.6")).toBe("xai/grok-4.6");
-  });
-
-  it("passes through already-qualified model ids", () => {
-    expect(resolveUnifiedBillingGrokModel("xai/grok-4.6")).toBe("xai/grok-4.6");
   });
 });
 

@@ -569,7 +569,7 @@ function OutlineTab({
                   id={`lesson-${lesson.id}`}
                   className="flex flex-wrap items-center gap-2 px-4 py-3"
                 >
-                  <Badge>{LESSON_TYPE_LABELS[lesson.type]}</Badge>
+                  <Badge>{LESSON_TYPE_LABELS[lesson.type] ?? "レッスン"}</Badge>
                   <VideoStatusBadge status={lessonVideoStatus(lesson)} />
                   <Link
                     to="/stages/$stageId/lessons/$lessonId"
@@ -675,7 +675,7 @@ function LearnersTab({ stageId }: { stageId: string }) {
                         search={{ stageId, userId: row.user_id }}
                         className="inline-flex min-h-11 items-center text-xs text-brand underline"
                       >
-                        手で済みにする
+                        完了状態の変更
                       </Link>
                     </TableCell>
                     <TableCell>

@@ -1,8 +1,7 @@
 /**
  * ユーザーの割り当て一覧で、サーバーの行に未保存の変更を重ねる。
  *
- * ページを移動しても変更は残す。割り当てを外した人の免除は、差分の unexempt には
- * 入れない（サーバーの remove が staff の免除を消す）。
+ * ページを移動しても変更は残す。
  */
 
 import type { StageGrantLearnerDetail } from "@/lib/stage-grants-api";
@@ -11,7 +10,6 @@ export type StageRosterRow = StageGrantLearnerDetail;
 
 export interface StageRosterChange {
   manual?: boolean;
-  exempted?: boolean;
 }
 
 /** 未保存の変更と、変更した時点のサーバー上の行。 */
@@ -22,39 +20,26 @@ export interface StageRosterPendingEntry {
 
 export type StageRosterPending = Map<string, StageRosterPendingEntry>;
 
-export type RosterMark = "追加" | "外す" | "免除" | "免除を外す";
-
-export type ExemptionControl =
-  | { kind: "text"; label: "前提を完了済み" | "腕試しで解放済み" }
-  | {
-      kind: "switch";
-      checked: boolean;
-      enabled: boolean;
-      note?: "グループで免除しています" | "外すと手動の免除だけが外れます";
-    };
+export type RosterMark = "追加" | "外す";
 
 export interface StageRosterView {
   id: string;
   /** 差分の基準になる、サーバー上の行。 */
   baseline: StageRosterRow;
   assigned: boolean;
-  exempted: boolean;
   assignmentChecked: boolean;
   marks: RosterMark[];
   canAssign: boolean;
-  exemption: ExemptionControl;
 }
 
 export interface StageRosterDiff {
   add: string[];
   remove: string[];
-  exempt: string[];
-  unexempt: string[];
 }
 
 export interface RosterLocalFilter {
   q: string;
-  status: "all" | "assigned" | "unassigned" | "exempted";
+  status: "all" | "assigned" | "unassigned";
   prereq: "all" | "done" | "doing" | "none" | "not_done";
 }
 
@@ -66,18 +51,14 @@ export function prerequisiteStatusLabel(
   return "未着手";
 }
 
-/** サーバーの行に未保存の変更を重ねる。割り当てが無い人の免除は外れた扱い。 */
+/** サーバーの行に未保存の変更を重ねる。 */
 export function effectiveRoster(row: StageRosterRow, change: StageRosterChange | undefined) {
   const manual = change?.manual ?? row.sources.manual;
   const grouped = row.sources.groups.length > 0;
   const assigned = manual || grouped;
-  const manualExempted =
-    assigned && change?.manual !== false && (change?.exempted ?? row.exemption_sources.manual);
   return {
     assigned,
     assignmentChecked: manual || (grouped && !row.sources.manual),
-    manualExempted,
-    exempted: assigned && (manualExempted || row.exemption_sources.groups.length > 0),
   };
 }
 
@@ -85,34 +66,7 @@ export function rosterMarks(change: StageRosterChange | undefined): RosterMark[]
   const marks: RosterMark[] = [];
   if (change?.manual === true) marks.push("追加");
   if (change?.manual === false) marks.push("外す");
-  if (change?.exempted === true) marks.push("免除");
-  if (change?.exempted === false) marks.push("免除を外す");
   return marks;
-}
-
-/** グループ由来の免除があれば出どころを示し、重なっている手動分だけを操作する。 */
-export function exemptionControl(
-  row: Pick<
-    StageRosterRow,
-    "prerequisites_cleared" | "unlocked_by_skill_check" | "exemption_sources"
-  >,
-  assigned: boolean,
-  manualExempted: boolean,
-): ExemptionControl {
-  if (row.exemption_sources.groups.length > 0) {
-    if (!row.exemption_sources.manual) {
-      return { kind: "switch", checked: true, enabled: false, note: "グループで免除しています" };
-    }
-    return {
-      kind: "switch",
-      checked: manualExempted,
-      enabled: assigned,
-      note: "外すと手動の免除だけが外れます",
-    };
-  }
-  if (row.prerequisites_cleared) return { kind: "text", label: "前提を完了済み" };
-  if (row.unlocked_by_skill_check) return { kind: "text", label: "腕試しで解放済み" };
-  return { kind: "switch", checked: manualExempted, enabled: assigned };
 }
 
 /** 無効なユーザーは、いま割り当て済みなら外すことだけできる。 */
@@ -126,16 +80,7 @@ function normalizeChange(row: StageRosterRow, change: StageRosterChange): StageR
   if (change.manual !== undefined && change.manual !== row.sources.manual) {
     next.manual = change.manual;
   }
-  const { assigned } = effectiveRoster(row, next);
-  if (
-    assigned &&
-    next.manual !== false &&
-    change.exempted !== undefined &&
-    change.exempted !== row.exemption_sources.manual
-  ) {
-    next.exempted = change.exempted;
-  }
-  if (next.manual === undefined && next.exempted === undefined) return null;
+  if (next.manual === undefined) return null;
   return next;
 }
 
@@ -165,23 +110,6 @@ export function setRosterAssigned(
     return pending;
   }
   return writePending(pending, stored, normalizeChange(stored, { ...current, manual: assigned }));
-}
-
-export function setRosterExempted(
-  pending: StageRosterPending,
-  baseline: StageRosterRow,
-  exempted: boolean,
-): StageRosterPending {
-  const stored = pending.get(baseline.id)?.row ?? baseline;
-  const current = pending.get(baseline.id)?.change;
-  const effective = effectiveRoster(stored, current);
-  const control = exemptionControl(
-    stored,
-    effective.assigned && current?.manual !== false,
-    effective.manualExempted,
-  );
-  if (control.kind !== "switch" || !control.enabled) return pending;
-  return writePending(pending, stored, normalizeChange(stored, { ...current, exempted }));
 }
 
 export function visibleAssignmentState(
@@ -230,27 +158,18 @@ export function toggleVisibleAssignments(
 export function rosterDiff(pending: StageRosterPending): StageRosterDiff {
   const add: string[] = [];
   const remove: string[] = [];
-  const exempt: string[] = [];
-  const unexempt: string[] = [];
   const entries = [...pending.values()].sort((a, b) => a.row.id.localeCompare(b.row.id));
   for (const entry of entries) {
     const marks = rosterMarks(entry.change);
     if (marks.includes("追加")) add.push(entry.row.id);
     if (marks.includes("外す")) remove.push(entry.row.id);
-    if (marks.includes("免除")) exempt.push(entry.row.id);
-    if (marks.includes("免除を外す")) unexempt.push(entry.row.id);
   }
-  return { add, remove, exempt, unexempt };
+  return { add, remove };
 }
 
-/** 保存で送る差分の件数。追加・外す・前提を免除・免除を外すをそれぞれ数える。 */
+/** 保存で送る追加・削除の件数。 */
 export function rosterChangeCount(diff: StageRosterDiff): number {
-  return diff.add.length + diff.remove.length + diff.exempt.length + diff.unexempt.length;
-}
-
-/** 変更したユーザーの人数。同じ人への複数の操作は 1 人。 */
-export function rosterChangedLearnerCount(diff: StageRosterDiff): number {
-  return new Set([...diff.add, ...diff.remove, ...diff.exempt, ...diff.unexempt]).size;
+  return diff.add.length + diff.remove.length;
 }
 
 /** 0 件の内訳は出さない。変更が無ければ「変更はありません」。 */
@@ -258,8 +177,6 @@ export function formatRosterChangeSummary(diff: StageRosterDiff): string {
   const parts: string[] = [];
   if (diff.add.length > 0) parts.push(`追加 ${diff.add.length} 人`);
   if (diff.remove.length > 0) parts.push(`外す ${diff.remove.length} 人`);
-  if (diff.exempt.length > 0) parts.push(`前提を免除 ${diff.exempt.length} 人`);
-  if (diff.unexempt.length > 0) parts.push(`免除を外す ${diff.unexempt.length} 人`);
   const count = rosterChangeCount(diff);
   if (count === 0) return "変更はありません";
   return `変更 ${count} 件: ${parts.join(" · ")}`;
@@ -329,13 +246,12 @@ function matchesQuery(row: StageRosterRow, rawNeedle: string): boolean {
 
 function matchesLocal(
   row: StageRosterRow,
-  view: { assigned: boolean; exempted: boolean },
+  view: { assigned: boolean },
   filter: RosterLocalFilter,
 ): boolean {
   if (!matchesQuery(row, filter.q)) return false;
   if (filter.status === "assigned" && !view.assigned) return false;
   if (filter.status === "unassigned" && view.assigned) return false;
-  if (filter.status === "exempted" && !view.exempted) return false;
   if (filter.prereq === "not_done") {
     if (row.prerequisite_status === "done") return false;
   } else if (filter.prereq !== "all" && row.prerequisite_status !== filter.prereq) {
@@ -353,14 +269,8 @@ function viewOf(baseline: StageRosterRow, pending: StageRosterPending): StageRos
     baseline: stored,
     assigned: effective.assigned,
     assignmentChecked: effective.assignmentChecked,
-    exempted: effective.exempted,
     marks: rosterMarks(change),
     canAssign: canToggleAssignment(stored, effective.assignmentChecked),
-    exemption: exemptionControl(
-      stored,
-      effective.assigned && change?.manual !== false,
-      effective.manualExempted,
-    ),
   };
 }
 
@@ -373,52 +283,22 @@ function compareViews(a: StageRosterView, b: StageRosterView): number {
 /**
  * 画面に出す行。
  * `changesOnly` は手元の変更だけ（サーバーには聞かない）。
- * `assignedScope` は前提を免除タブで、割り当て済みだけを出し、今回割り当てた人を先頭に足す。
  */
 export function composeRosterRows(args: {
   loaded: readonly StageRosterRow[];
   pending: StageRosterPending;
   changesOnly: boolean;
-  assignedScope: boolean;
   filter: RosterLocalFilter;
 }): StageRosterView[] {
-  const { loaded, pending, changesOnly, assignedScope, filter } = args;
+  const { loaded, pending, changesOnly, filter } = args;
 
   if (changesOnly) {
-    const fresh: StageRosterView[] = [];
-    const rest: StageRosterView[] = [];
+    const views: StageRosterView[] = [];
     for (const entry of pending.values()) {
       const view = viewOf(entry.row, pending);
-      if (assignedScope && !view.assigned) continue;
-      if (!matchesLocal(entry.row, view, filter)) continue;
-      if (assignedScope && !entry.row.assigned) fresh.push(view);
-      else rest.push(view);
+      if (matchesLocal(entry.row, view, filter)) views.push(view);
     }
-    fresh.sort(compareViews);
-    rest.sort(compareViews);
-    if (assignedScope) return [...fresh, ...rest];
-    return rest;
-  }
-
-  if (assignedScope) {
-    const fresh: StageRosterView[] = [];
-    for (const entry of pending.values()) {
-      const view = viewOf(entry.row, pending);
-      if (entry.row.assigned || !view.assigned) continue;
-      if (!matchesLocal(entry.row, view, filter)) continue;
-      fresh.push(view);
-    }
-    fresh.sort(compareViews);
-    const freshIds = new Set(fresh.map((view) => view.id));
-    const rest: StageRosterView[] = [];
-    for (const row of loaded) {
-      if (freshIds.has(row.id)) continue;
-      const view = viewOf(row, pending);
-      if (!view.assigned) continue;
-      if (filter.status === "exempted" && !view.exempted) continue;
-      rest.push(view);
-    }
-    return [...fresh, ...rest];
+    return views.sort(compareViews);
   }
 
   return loaded.map((row) => viewOf(row, pending));

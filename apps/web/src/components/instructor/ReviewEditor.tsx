@@ -1,26 +1,15 @@
 import { manualCompletionUrl } from "@/lib/manual-completion";
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useMemo,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
+import { useEffect, useId, useRef, useState, useMemo, type ComponentProps } from "react";
 import { toast } from "sonner";
+import { CodeLines } from "@/components/common/CodeBlock";
 import {
   ChevronLeft,
-  Sparkles,
   ThumbsUp,
   ThumbsDown,
   Star,
   MessageCircle,
   Check,
-  X,
-  Edit,
   Info,
-  Loader2,
   AlertTriangle,
 } from "@/lib/icons";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -30,9 +19,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { formatGradingSummaryText } from "@stella/shared/review/grading-summary";
 import type {
-  GradingSummary,
   ReviewSuggestion,
   RubricCriterion,
   ReviewVerdict,
@@ -40,19 +27,14 @@ import type {
 } from "@stella/shared/review/types";
 import { useSubmission, useSubmissions } from "@/hooks/useSubmissions";
 import { isBackendConfigured } from "@/lib/backend";
-import { fetchReviewDraft } from "@/lib/review-draft-api";
 import { SubmissionConflictError, formatSubmittedAt } from "@/lib/submissions-store";
 import { passByLabel } from "@/lib/review-queue";
 import { fetchSubmissionById } from "@/lib/submissions-api";
 import { cn } from "@/lib/utils";
-import { type CodeSegment, highlightSubmission } from "@/lib/submission-highlight";
+import { type CodeSegment, highlightCode } from "@/lib/code-highlight";
 import { CiRunPanel } from "./CiRunPanel";
 import { CommentTemplatePicker } from "./CommentTemplatePicker";
 
-/**
- * 提出の「版」。 学習者が同じ提出を引き継ぎ直すと id は据え置きでコードが変わるため、
- * id だけでは古い状態を握り続けてしまう。 `submittedAt` は引き継ぎ直しでのみ動く。
- */
 function submissionVersion(submission: { id: string; submittedAt: number }): string {
   return `${submission.id}:${submission.submittedAt}`;
 }
@@ -64,13 +46,6 @@ const BROKEN_RECORD_LABELS: Record<string, string> = {
   test_hashes: "テストのハッシュ",
   debugging_record: "修正の記録",
   task_snapshot: "提出時の課題文",
-  grading_summary: "自動の確認の記録",
-};
-
-const severityDot: Record<ReviewSuggestion["severity"], string> = {
-  high: "bg-danger",
-  med: "bg-warning",
-  low: "bg-info",
 };
 
 interface ReviewEditorProps {
@@ -106,110 +81,40 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
       current = false;
     };
   }, [submission?.id, submission?.taskId, version]);
-  const { update, finalize } = useSubmissions();
+  const { finalize } = useSubmissions();
 
-  const [tab, setTab] = useState("ai");
+  const [tab, setTab] = useState("comment");
   const [suggestions, setSuggestions] = useState<ReviewSuggestion[]>([]);
   const [rubric, setRubric] = useState<RubricCriterion[]>([]);
   const [verdict, setVerdict] = useState<ReviewVerdict | null>(null);
   const [notes, setNotes] = useState("");
-  const [draftLoading, setDraftLoading] = useState(false);
   const [finalizing, setFinalizing] = useState(false);
-  const draftRequestedRef = useRef<string | null>(null);
   const loadedVersionRef = useRef<string | null>(null);
 
-  // 提出物の切替時のみローカル編集状態を初期化 (AI 下書き到着で上書きしない)。
-  //
-  // id ではなく id + submittedAt で見る。 学習者が同じ提出を引き継ぎ直すと id は
-  // そのままでコードだけ変わるので、 id で見ていると古い下書きを表示し続け、
-  // 下書きの再生成も走らない。 `submittedAt` が動くのは引き継ぎ直しのときだけ
-  // (講師側の PATCH は触らない) なので、 自分の楽観更新では初期化されない。
+  // 提出が切り替わるとローカルの編集状態を初期化する。
   useEffect(() => {
     if (!submission) {
       loadedVersionRef.current = null;
-      setDraftLoading(false);
       return;
     }
     const version = submissionVersion(submission);
     if (loadedVersionRef.current === version) return;
     loadedVersionRef.current = version;
-    draftRequestedRef.current = null;
-    setDraftLoading(false);
-    setTab(submission.taskId ? "comment" : submission.gradingSummary ? "grade" : "ai");
+    setTab("comment");
     setSuggestions(submission.aiSuggestions.map((s) => ({ ...s })));
     setRubric(submission.rubric.map((r) => ({ ...r })));
     setNotes(submission.reviewNotes);
     setVerdict(submission.verdict);
   }, [submission]);
 
-  useEffect(() => {
-    if (!submission || submission.aiReady || submission.taskId) return;
-    const version = submissionVersion(submission);
-    if (draftRequestedRef.current === version) return;
-    draftRequestedRef.current = version;
-    const requestId = submission.id;
-    setDraftLoading(true);
-    (async () => {
-      try {
-        const summary = submission.gradingSummary;
-        const draft = await fetchReviewDraft({
-          assignmentTitle: submission.assignmentTitle,
-          stageTitle: submission.stageTitle,
-          code: submission.codeLines.join("\n"),
-          language: summary?.language ?? "js",
-          ...(summary ? { gradingSummary: formatGradingSummaryText(summary) } : {}),
-        });
-        // 楽観更新の emit で effect が再実行されても、保存と同一提出の UI 反映は続行する。
-        const saved = await update(requestId, {
-          aiReady: true,
-          aiSuggestions: draft.suggestions,
-          rubric: draft.rubric,
-          reviewNotes: draft.notes || submission.reviewNotes,
-        });
-        if (!saved) {
-          if (loadedVersionRef.current === version) {
-            toast.error("AI 下書きの保存に失敗しました");
-          }
-          draftRequestedRef.current = null;
-          return;
-        }
-        if (loadedVersionRef.current !== version) return;
-        setSuggestions(draft.suggestions);
-        setRubric(draft.rubric);
-        if (draft.notes) {
-          setNotes((prev) => (prev.trim() ? prev : draft.notes));
-        }
-      } catch (err) {
-        // 学習者が引き継ぎ直した (409)。 エラーにはせず、 最新化された提出の
-        // 新しい version でこの effect が再実行されるのに任せる。 ここで ref を
-        // 空に戻すと、 最新化に失敗して version が変わらなかったときに同じ
-        // リクエストを撃ち続けてしまう。
-        if (err instanceof SubmissionConflictError) {
-          return;
-        }
-        console.error("[ReviewEditor] draft failed", err);
-        if (loadedVersionRef.current === version) {
-          toast.error("AI 下書きの生成に失敗しました");
-        }
-        draftRequestedRef.current = null;
-      } finally {
-        if (loadedVersionRef.current === version) {
-          setDraftLoading(false);
-        }
-      }
-    })();
-  }, [submission, update]);
-
   const sourceCode = submission?.taskId
     ? (taskDetail?.taskFiles?.find((file) => file.path === selectedFile)?.text ?? "")
     : (submission?.codeLines.join("\n") ?? "");
-  const fallbackLanguage = submission?.taskId
-    ? undefined
-    : (submission?.gradingSummary?.language ?? "javascript");
-  const sourceFilename = submission?.taskId ? selectedFile : "";
+  const language = submission?.taskId ? undefined : "javascript";
+  const filename = submission?.taskId ? selectedFile : undefined;
   const codeLines = useMemo(
-    () => highlightSubmission(sourceCode, sourceFilename, fallbackLanguage),
-    [sourceCode, sourceFilename, fallbackLanguage],
+    () => highlightCode(sourceCode, { filename, language }),
+    [sourceCode, filename, language],
   );
 
   if (!submissionId || !submission) {
@@ -232,10 +137,12 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
         <h1 className="text-lg font-semibold">
           {submission.assignmentTitle} · {submission.studentName}
         </h1>
-        <p>管理者が手で済みにしました</p>
-        <p className="whitespace-pre-wrap break-words text-sm">
-          理由: {taskDetail?.reviewNotes ?? submission.reviewNotes}
-        </p>
+        <p>合格</p>
+        {(taskDetail?.reviewNotes ?? submission.reviewNotes) ? (
+          <p className="whitespace-pre-wrap break-words text-sm">
+            理由: {taskDetail?.reviewNotes ?? submission.reviewNotes}
+          </p>
+        ) : null}
         {(taskDetail?.stageId ?? submission.stageId) && submission.studentId ? (
           <a
             className="text-brand underline"
@@ -244,16 +151,12 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
               submission.studentId,
             )}
           >
-            手で済みを取り消す画面を開く
+            完了状態の変更を開く
           </a>
         ) : null}
       </div>
     );
 
-  const adopt = (id: string) =>
-    setSuggestions((s) => s.map((x) => (x.id === id ? { ...x, adopted: true } : x)));
-  const reject = (id: string) =>
-    setSuggestions((s) => s.map((x) => (x.id === id ? { ...x, adopted: false } : x)));
   const setRubricScore = (id: string, score: number) =>
     setRubric((r) => r.map((x) => (x.id === id ? { ...x, score } : x)));
 
@@ -261,9 +164,7 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
   const maxScore = rubric.reduce((a, r) => a + r.max, 0);
   const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
 
-  const lineMarks: SubmissionLineMarks = {
-    commentedLines: new Set(suggestions.filter((s) => s.adopted === true).map((s) => s.line)),
-  };
+  const commentedLines = new Set(suggestions.filter((s) => s.adopted === true).map((s) => s.line));
 
   // まだ誰も確定していない提出は「確定しなかったときだけ確定」にする (別の講師が先に確定して
   // いれば 409 でキューに戻す)。確定済みの提出の訂正は従来どおり上書きする。
@@ -287,7 +188,6 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
           { expectUndecided: submission.verdict === null },
         );
       } catch (err) {
-        // 開いている間に学習者が引き継ぎ直した。 見えていないコードに確定させない。
         if (err instanceof SubmissionConflictError) {
           toast.error(err.message);
           setPage("review-queue");
@@ -349,23 +249,6 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
           </div>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2 lg:ml-auto lg:w-auto lg:gap-3">
-          {submission.gradingSummary && !submission.gradingSummary.cleared ? (
-            <Badge variant="warning">
-              <AlertTriangle size={10} />
-              自動の確認で不合格
-            </Badge>
-          ) : null}
-          {draftLoading ? (
-            <Badge variant="info">
-              <Loader2 size={10} className="animate-spin" />
-              AI生成中
-            </Badge>
-          ) : submission.aiReady ? (
-            <Badge variant="accent">
-              <Sparkles size={10} />
-              AI下書き準備済
-            </Badge>
-          ) : null}
           {passByLabel(submission) === "テストで確認" ? (
             <Badge variant="success">テストで確認</Badge>
           ) : null}
@@ -488,7 +371,7 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
             <span className="text-[11.5px] text-ink-3">{codeLines.length}行</span>
           </div>
           <div className="flex-1 overflow-auto py-3.5 font-mono text-[12.5px] leading-[1.6] code-viewer-bg max-lg:max-h-[60vh]">
-            {renderCodeLines(codeLines, 1, codeLines.length, lineMarks)}
+            <ReviewCodeLines lines={codeLines} commentedLines={commentedLines} />
           </div>
         </div>
 
@@ -496,156 +379,60 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
           <aside className="border-t border-border bg-card flex flex-col overflow-hidden lg:border-t-0 lg:border-l lg:max-h-[calc(100vh-57px-64px)]">
             <Tabs value={tab} onValueChange={setTab} className="flex flex-col min-h-0 flex-1">
               <TabsList className="border-b border-border flex px-0 gap-0 m-0">
-                {submission.gradingSummary ? (
-                  <TabTrigger value="grade" icon={<AlertTriangle />}>
-                    自動の確認
+                {!submission.taskId && rubric.length > 0 ? (
+                  <TabTrigger value="rubric" icon={<Star />}>
+                    ルーブリック
                   </TabTrigger>
-                ) : null}
-                {!submission.taskId ? (
-                  <>
-                    <TabTrigger value="ai" icon={<Sparkles />} count={suggestions.length}>
-                      AI 下書き
-                    </TabTrigger>
-                    <TabTrigger value="rubric" icon={<Star />}>
-                      ルーブリック
-                    </TabTrigger>
-                  </>
                 ) : null}
                 <TabTrigger value="comment" icon={<MessageCircle />}>
                   総評
                 </TabTrigger>
               </TabsList>
 
-              {submission.gradingSummary ? (
+              {!submission.taskId && rubric.length > 0 ? (
                 <TabsContent
-                  value="grade"
+                  value="rubric"
                   className="mt-0 p-4 sm:p-5 overflow-y-auto flex-1 data-[state=inactive]:hidden"
                 >
-                  <GradeSummaryPanel summary={submission.gradingSummary} />
-                </TabsContent>
-              ) : null}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="text-xl font-semibold">
+                      {totalScore}
+                      <span className="text-xs text-ink-3">/{maxScore}</span>
+                    </div>
+                    <div className="flex-1" />
+                    <div className="text-xl font-semibold text-brand">{pct}%</div>
+                  </div>
+                  <Progress value={pct} tone="brand" className="mb-4" />
 
-              {!submission.taskId ? (
-                <>
-                  <TabsContent
-                    value="ai"
-                    className="mt-0 p-4 sm:p-5 overflow-y-auto flex-1 data-[state=inactive]:hidden"
-                  >
-                    <div className="flex gap-2.5 items-start bg-brand-soft border border-brand/30 rounded-md px-3.5 py-3 mb-3.5 text-[12.5px] text-brand-ink">
-                      <Sparkles size={15} className="shrink-0 mt-0.5" />
+                  {rubric.map((r) => (
+                    <div
+                      key={r.id}
+                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5 border-b border-border last:border-b-0"
+                    >
                       <div>
-                        <strong className="font-semibold">AIは下書きです。</strong>
-                        採用・却下・編集を行い、管理者の判断で最終確定してください。完全自動化はしません。
+                        <div className="text-[13px] font-medium">{r.name}</div>
+                        <div className="text-[11.5px] text-ink-3 mt-0.5">{r.desc}</div>
                       </div>
-                    </div>
-
-                    {draftLoading && suggestions.length === 0 ? (
-                      <div className="text-ink-3 text-[12.5px] flex items-center gap-2">
-                        <Loader2 size={14} className="animate-spin" />
-                        AI 下書きを生成しています…
-                      </div>
-                    ) : null}
-
-                    {suggestions.map((s) => (
-                      <div
-                        key={s.id}
-                        className={cn(
-                          "border rounded-md p-3.5 mb-2.5 bg-card",
-                          s.adopted === true && "border-success bg-success-soft",
-                          s.adopted === false && "opacity-55",
-                          s.adopted === null && "border-border",
-                        )}
-                      >
-                        <div className="flex items-center gap-2 mb-1.5 text-[11.5px] font-semibold uppercase tracking-wider">
-                          <span
+                      <div className="flex gap-1">
+                        {Array.from({ length: r.max }, (_, i) => i + 1).map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => setRubricScore(r.id, n)}
                             className={cn(
-                              "w-2 h-2 rounded-full inline-block",
-                              severityDot[s.severity],
+                              "w-[26px] h-[26px] rounded-[4px] grid place-items-center text-[11px] font-semibold",
+                              r.score === n
+                                ? "bg-brand text-white border border-brand"
+                                : "border border-border-2 text-ink-3 bg-card hover:border-brand hover:text-brand",
                             )}
-                          />
-                          <span>{s.category}</span>
-                          <span className="font-mono bg-muted text-ink-2 px-1.5 py-px rounded-[3px] text-[11px] font-medium normal-case tracking-normal">
-                            Line {s.line}
-                          </span>
-                          <div className="flex-1" />
-                          {s.adopted === true ? <Badge variant="success">採用</Badge> : null}
-                          {s.adopted === false ? <Badge>却下</Badge> : null}
-                        </div>
-                        <div className="text-[12.5px] leading-relaxed text-ink-2 mb-2">
-                          {s.body}
-                        </div>
-                        <div className="flex gap-1.5">
-                          <Button
-                            size="sm"
-                            type="button"
-                            onClick={() => adopt(s.id)}
-                            disabled={s.adopted === true}
                           >
-                            <Check size={11} />
-                            採用
-                          </Button>
-                          <Button
-                            size="sm"
-                            type="button"
-                            onClick={() => reject(s.id)}
-                            disabled={s.adopted === false}
-                          >
-                            <X size={11} />
-                            却下
-                          </Button>
-                          <Button size="sm" type="button" variant="ghost" disabled title="今後対応">
-                            <Edit size={11} />
-                            編集
-                          </Button>
-                        </div>
+                            {n}
+                          </button>
+                        ))}
                       </div>
-                    ))}
-                  </TabsContent>
-
-                  <TabsContent
-                    value="rubric"
-                    className="mt-0 p-4 sm:p-5 overflow-y-auto flex-1 data-[state=inactive]:hidden"
-                  >
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="text-xl font-semibold">
-                        {totalScore}
-                        <span className="text-xs text-ink-3">/{maxScore}</span>
-                      </div>
-                      <div className="flex-1" />
-                      <div className="text-xl font-semibold text-brand">{pct}%</div>
                     </div>
-                    <Progress value={pct} tone="brand" className="mb-4" />
-
-                    {rubric.map((r) => (
-                      <div
-                        key={r.id}
-                        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5 border-b border-border last:border-b-0"
-                      >
-                        <div>
-                          <div className="text-[13px] font-medium">{r.name}</div>
-                          <div className="text-[11.5px] text-ink-3 mt-0.5">{r.desc}</div>
-                        </div>
-                        <div className="flex gap-1">
-                          {Array.from({ length: r.max }, (_, i) => i + 1).map((n) => (
-                            <button
-                              key={n}
-                              type="button"
-                              onClick={() => setRubricScore(r.id, n)}
-                              className={cn(
-                                "w-[26px] h-[26px] rounded-[4px] grid place-items-center text-[11px] font-semibold",
-                                r.score === n
-                                  ? "bg-brand text-white border border-brand"
-                                  : "border border-border-2 text-ink-3 bg-card hover:border-brand hover:text-brand",
-                              )}
-                            >
-                              {n}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </TabsContent>
-                </>
+                  ))}
+                </TabsContent>
               ) : null}
               <TabsContent
                 value="comment"
@@ -728,143 +515,48 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
   );
 };
 
-interface SubmissionLineMarks {
+function ReviewCodeLines({
+  lines,
+  commentedLines,
+}: {
+  lines: CodeSegment[][];
   commentedLines: ReadonlySet<number>;
-}
-
-function renderCodeLines(
-  lines: CodeSegment[][],
-  startLine: number,
-  endLine: number,
-  marks?: SubmissionLineMarks,
-) {
+}) {
   return (
     <div className="min-w-full w-max">
-      {lines.slice(startLine - 1, endLine).map((segments, index) => {
-        const line = startLine + index;
-        const isCommented = marks?.commentedLines.has(line);
-        return (
-          <div
-            key={line}
-            data-submission-line={marks ? line : undefined}
-            className={cn(
-              "relative flex items-baseline gap-4 px-4 sm:px-5",
-              isCommented ? "code-viewer-commented" : "code-viewer-hover",
-            )}
-          >
+      <CodeLines
+        lines={lines}
+        renderLine={(line, tokens) => {
+          const isCommented = commentedLines.has(line);
+          return (
             <div
+              data-submission-line={line}
               className={cn(
-                "w-[30px] text-right shrink-0 select-none",
-                isCommented ? "code-viewer-ln-commented" : "code-viewer-ln",
+                "relative flex items-baseline gap-4 px-4 sm:px-5",
+                isCommented ? "code-viewer-commented" : "code-viewer-hover",
               )}
             >
-              {line}
-            </div>
-            <code className="flex-1 whitespace-pre">
-              {segments.map((segment, tokenIndex) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: トークンの位置が同一性
-                <span key={tokenIndex} className={segment.className || undefined}>
-                  {segment.text}
+              <div
+                className={cn(
+                  "w-[30px] text-right shrink-0 select-none",
+                  isCommented ? "code-viewer-ln-commented" : "code-viewer-ln",
+                )}
+              >
+                {line}
+              </div>
+              <code className="flex-1 whitespace-pre">{tokens}</code>
+              {isCommented ? (
+                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 code-comment-indicator text-[10px] px-1.5 py-[1px] rounded-lg font-semibold">
+                  レビュー
                 </span>
-              ))}
-            </code>
-            {isCommented ? (
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 code-comment-indicator text-[10px] px-1.5 py-[1px] rounded-lg font-semibold">
-                レビュー
-              </span>
-            ) : null}
-          </div>
-        );
-      })}
+              ) : null}
+            </div>
+          );
+        }}
+      />
     </div>
   );
 }
-
-/**
- * VS Code から引き継がれた提出に付く自動採点の記録 (Issue #9)。
- * 講師が「どこで詰まったか」を最初に読めるように、 チェック → 失敗の詳細の順で出す。
- */
-const GradeSummaryPanel = ({ summary }: { summary: GradingSummary }) => (
-  <div className="text-[12.5px] leading-relaxed">
-    <div className="flex gap-2.5 items-start bg-warning-soft border border-border rounded-md px-3.5 py-3 mb-3.5 text-warning">
-      <AlertTriangle size={15} className="shrink-0 mt-0.5" />
-      <div>
-        <strong className="font-semibold">受講者はここで詰まっています。</strong>
-        VS Code の自動の確認が
-        {summary.cleared ? "通った状態で引き継がれました。" : "通らなかった提出です。"}
-      </div>
-    </div>
-
-    <div className="flex gap-1.5 mb-4">
-      <CheckBadge label="Lint" passed={summary.checks.lint} />
-      <CheckBadge label="AST" passed={summary.checks.ast} />
-      <CheckBadge label="テスト" passed={summary.checks.tests} />
-    </div>
-
-    <SummarySection title={`テスト (${summary.passedTestCount}/${summary.totalTestCount} 通過)`}>
-      {summary.failedTests.length === 0 ? (
-        <p className="text-ink-3">失敗したテストはありません。</p>
-      ) : (
-        <ul className="space-y-1.5">
-          {summary.failedTests.map((test) => (
-            <li key={test.name}>
-              <span className="font-medium">{test.name}</span>
-              {test.error ? <span className="text-ink-3"> — {test.error}</span> : null}
-            </li>
-          ))}
-        </ul>
-      )}
-    </SummarySection>
-
-    {summary.lint.length > 0 ? (
-      <SummarySection title="Lint エラー">
-        <ul className="space-y-1.5">
-          {summary.lint.map((violation) => (
-            <li key={`${violation.line}:${violation.ruleId ?? ""}:${violation.message}`}>
-              <span className="font-mono bg-muted text-ink-2 px-1.5 py-px rounded-[3px] text-[11px]">
-                Line {violation.line}
-              </span>{" "}
-              {violation.message}
-              {violation.ruleId ? <span className="text-ink-3"> ({violation.ruleId})</span> : null}
-            </li>
-          ))}
-        </ul>
-      </SummarySection>
-    ) : null}
-
-    {summary.ast.length > 0 ? (
-      <SummarySection title="AST チェック">
-        <ul className="space-y-1.5">
-          {summary.ast.map((message) => (
-            <li key={message}>{message}</li>
-          ))}
-        </ul>
-      </SummarySection>
-    ) : null}
-
-    {summary.errorMessage ? (
-      <SummarySection title="実行エラー">
-        <p className="whitespace-pre-wrap">{summary.errorMessage}</p>
-      </SummarySection>
-    ) : null}
-  </div>
-);
-
-const CheckBadge = ({ label, passed }: { label: string; passed: boolean }) => (
-  <Badge variant={passed ? "success" : "danger"}>
-    {passed ? <Check size={10} /> : <X size={10} />}
-    {label}
-  </Badge>
-);
-
-const SummarySection = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="mb-4 last:mb-0">
-    <h3 className="text-[11.5px] font-semibold uppercase tracking-wider text-ink-3 mb-1.5">
-      {title}
-    </h3>
-    {children}
-  </section>
-);
 
 /** 狭いサイドパネル用に等幅・小さめにするだけのレイアウトラッパー。配色は共通側。 */
 const TabTrigger = (props: ComponentProps<typeof TabsTrigger>) => (

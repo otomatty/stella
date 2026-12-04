@@ -1,5 +1,5 @@
 import { isIslandWithoutRequirements } from "@stella/shared/skill-map/islands";
-import type { IntegrationStageInput } from "@stella/shared/integrations/types";
+import type { GroupStageInput } from "@stella/shared/integrations/types";
 import { useEffect, useId, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
@@ -31,7 +31,7 @@ import { fetchStaffStageTasks } from "@/lib/staff-stage-api";
 import { GroupTime } from "./group-display";
 
 const STAGE_ERRORS: ReadonlyMap<string, string> = new Map([
-  ["invalid_stage", "期限・案内文・前提の免除の入力を確認してください。"],
+  ["invalid_stage", "期限・案内文の入力を確認してください。"],
   ["duplicate_slug", "同じステージが重複しています。"],
   ["not_granted", "このステージは Extra ステージではありません。"],
   ["parent_not_included", "この親ステージを追加してください。"],
@@ -119,12 +119,7 @@ export function GroupStages({
     draft.length !== stages.length ||
     draft.some((row) => {
       const saved = stages.find((stage) => stage.id === row.id);
-      return (
-        !saved ||
-        row.message !== saved.message ||
-        row.exempt !== saved.exempt ||
-        row.date !== toGroupStageDraft(saved).date
-      );
+      return !saved || row.message !== saved.message || row.date !== toGroupStageDraft(saved).date;
     });
 
   function addStage() {
@@ -139,7 +134,6 @@ export function GroupStages({
           title: node.title,
           dueAt: null,
           message: null,
-          exempt: false,
         }),
       ];
     });
@@ -167,10 +161,7 @@ export function GroupStages({
     setDraft(draft.filter((item) => item.id !== row.id));
   }
 
-  function editStage(
-    id: string,
-    changes: Partial<Pick<GroupStageDraft, "date" | "message" | "exempt">>,
-  ) {
+  function editStage(id: string, changes: Partial<Pick<GroupStageDraft, "date" | "message">>) {
     setDraft(draft.map((row) => (row.id === id ? { ...row, ...changes } : row)));
     const slug = draft.find((row) => row.id === id)?.slug;
     if (slug && rowErrors.has(slug)) {
@@ -186,7 +177,7 @@ export function GroupStages({
     setSaveError(null);
     setRowErrors(new Map());
     try {
-      const saved = await request<{ stages: Required<IntegrationStageInput>[] }>("/stages", {
+      const saved = await request<{ stages: Required<GroupStageInput>[] }>("/stages", {
         method: "PUT",
         body: { stages: draft.map(toGroupStageInput) },
       });
@@ -201,7 +192,6 @@ export function GroupStages({
                 title: row.title,
                 dueAt: setting.due_at,
                 message: setting.message,
-                exempt: setting.exempt,
               },
             ]
           : [];
@@ -290,7 +280,7 @@ export function GroupStages({
           <Table aria-label="グループのステージ設定">
             <TableHeader>
               <TableRow>
-                {["ステージ", "期限（日本時間）", "案内文", "前提の免除"].map((label) => (
+                {["ステージ", "期限（日本時間）", "案内文"].map((label) => (
                   <TableHead key={label}>{label}</TableHead>
                 ))}
                 {editable && <TableHead>操作</TableHead>}
@@ -348,27 +338,6 @@ export function GroupStages({
                         (row.message ?? "—")
                       )}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
-                      {editable ? (
-                        <label className="inline-flex min-h-11 items-center gap-2">
-                          <input
-                            type="checkbox"
-                            className="size-5 accent-primary"
-                            aria-label={`${row.title}の前提を免除する`}
-                            checked={row.exempt}
-                            disabled={busy}
-                            onChange={(event) =>
-                              editStage(row.id, { exempt: event.target.checked })
-                            }
-                          />
-                          免除する
-                        </label>
-                      ) : row.exempt ? (
-                        "あり"
-                      ) : (
-                        "なし"
-                      )}
-                    </TableCell>
                     {editable && (
                       <TableCell>
                         <Button
@@ -391,7 +360,7 @@ export function GroupStages({
                   <TableCell className="max-w-56 break-all font-medium">
                     {candidates.find((stage) => stage.slug === slug)?.title ?? slug}
                   </TableCell>
-                  <TableCell colSpan={4}>
+                  <TableCell colSpan={editable ? 3 : 2}>
                     <Notice role="alert">{messages.join(" ")}</Notice>
                   </TableCell>
                 </TableRow>

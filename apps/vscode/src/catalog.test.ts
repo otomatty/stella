@@ -48,12 +48,16 @@ describe("toCatalogStage", () => {
     sections: [
       {
         section: { id: "s1", stage_id: "st", title: "最初のページ", order: 0, created_at: "" },
-        lessons: [lesson("task-lesson", 1), lesson("doc", 0)],
+        lessons: [
+          lesson("task-lesson", 2),
+          { ...lesson("legacy-exercise", 1), type: "code", assignment_id: "asg-1" },
+          lesson("doc", 0),
+        ],
       },
     ],
   } as unknown as StageWithChildren;
 
-  it("課題文レッスンに課題を結び、教材の本文と PDF パスは保持しない", () => {
+  it("課題文レッスンに課題を結び、旧コード演習と教材本文・PDF パスを除外する", () => {
     const stage = toCatalogStage(
       detail,
       new Set(["doc"]),

@@ -5,8 +5,7 @@
 SES未経験エンジニア向け **TypeScript 入門** を配信する LMS。教材の正本は `packages/content`。
 
 - 教材を見る (PDFスライド / 動画) / クイズ — Web
-- コード演習と、問題つきの課題の確認・提出 — VS Code 拡張 `saedgewell.stella-lms`
-- コード演習を採点する — P2
+- 課題の受け取り・編集・確認・提出 — VS Code 拡張 `saedgewell.stella-lms`
 
 ## モノレポ構成
 
@@ -17,11 +16,11 @@ stella/
 │   │   ├── src/              # Learner / Admin UI
 │   │   └── vite-plugins/     # PDF アセット同期・CSP 生成など
 │   ├── api/                  # @stella/api — Hono API → Cloudflare Workers
-│   │   └── src/              # /api/review-draft, /api/healthz
-│   └── vscode/               # stella (`saedgewell.stella-lms`) — 学習者のコード演習用 VS Code 拡張
+│   │   └── src/              # /api/tasks, /api/submissions, /api/healthz
+│   └── vscode/               # stella (`saedgewell.stella-lms`) — 学習者の課題用 VS Code 拡張
 ├── packages/
-│   ├── shared/               # @stella/shared — 課題型・カリキュラム・採点ロジック
-│   └── code-runner/          # @stella/code-runner — JS/SQL ランナー (QuickJS WASM / sql.js)
+│   ├── shared/               # @stella/shared — 課題の型と検証・カリキュラム
+│   └── content/              # @stella/content — 教材の正本
 ├── apps/api/drizzle/         # Drizzle マイグレーション (Cloudflare D1)
 ├── tsconfig.base.json
 └── package.json              # Bun workspaces
@@ -45,9 +44,8 @@ stella/
 - **Tailwind CSS v4 + shadcn/ui** (`apps/web/src/components/ui/`)
 - **Radix UI** プリミティブ
 - **Bun** (パッケージマネージャ / Workspaces)
-- **旧形式の採点エンジン (VS Code 拡張内)**: QuickJS WASM / sql.js
-- **VS Code 拡張** (`saedgewell.stella-lms` / `apps/vscode`) — 学習者のコード演習
-- **AI**: Anthropic Claude（提出の AI 一次レビュー・管理者の AI 下書き・育成メモ）
+- **VS Code 拡張** (`saedgewell.stella-lms` / `apps/vscode`) — 課題の手元での確認と提出
+- **AI**: Anthropic Claude（提出の書き方の AI レビュー・育成メモ）
 
 ## セットアップ（実データ開発・既定）
 
@@ -68,7 +66,7 @@ cp apps/api/.dev.vars.example apps/api/.dev.vars
 | `apps/api/.dev.vars` | `AUTH_JWT_SECRET` | 任意の長いランダム文字列（example のままでも可） |
 | `apps/api/.dev.vars` | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google Cloud Console の OAuth クライアント |
 
-任意: `ANTHROPIC_API_KEY`（提出の AI 一次レビュー・管理者の AI 下書き・育成メモ）、`VITE_MATERIALS_BASE_URL`（R2 教材）。
+任意: `ANTHROPIC_API_KEY`（提出の書き方の AI レビュー・育成メモ）、`VITE_MATERIALS_BASE_URL`（R2 教材）。
 
 ### DB 初期化
 
@@ -117,16 +115,16 @@ bun run --filter=@stella/api dev
 bun run --filter=@stella/shared typecheck
 ```
 
-### コード演習（VS Code 拡張）
+### 課題（VS Code 拡張）
 
-学習者のコード演習はブラウザではなく VS Code 拡張 `saedgewell.stella-lms`（`apps/vscode`）で行う。
+学習者は VS Code 拡張 `saedgewell.stella-lms`（`apps/vscode`）で課題を受け取り、編集・確認して提出する。
 Web はログイン・動画・ドキュメント・クイズ用。教材の正本はリポジトリに置き、Web に課題の編集画面は持たない。
 
 **学習者**
 
 1. Web にログインする
-2. 拡張を入れる（ローカルは `apps/vscode` で `bun run package` した VSIX。Marketplace は下記の手順のみ。このリポジトリからは公開しない）
-3. コードレッスンの「VS Code で開く」を押す。ワンタイム接続コードを載せた `vscode://saedgewell.stella-lms/lesson?...&code=...` が開き、未接続でもその 1 クリックで接続とレッスン表示まで進む（接続専用ページは無い）
+2. 拡張を入れる（Visual Studio Marketplace の「STELLA 研修」）
+3. 問題レッスンや「単元の課題」で「VS Code で開く」を押す。ワンタイム接続コードを載せた `vscode://saedgewell.stella-lms/task?taskId=...&code=...` が開き、接続と課題の準備を行う。
 
 JWT は拡張の SecretStorage（`stella.accessToken`）に入る。設定にトークンを貼らない。
 
@@ -136,9 +134,9 @@ JWT は拡張の SecretStorage（`stella.accessToken`）に入る。設定にト
 設定の既定は `stella.serverUrl` = `http://127.0.0.1:8787`、`stella.webUrl` = `http://127.0.0.1:5173`。
 詳細は [`apps/vscode/README.md`](apps/vscode/README.md)。
 
-**Marketplace（手順のみ・公開しない）**
+**Marketplace 公開**
 
-CI では出さない。publisher は `saedgewell`（`stella` は Marketplace 上の別 publisher が使用中）。手順は [`apps/vscode/README.md`](apps/vscode/README.md) の「Marketplace 公開」。認証は Microsoft Entra ID（`az login` のあと `vsce publish --azure-credential`）。PAT は使わない。
+拡張の新しい版は `.github/workflows/release-vscode.yml` が GitHub Release のあとに OIDC で公開する。手順は [`apps/vscode/README.md`](apps/vscode/README.md) の「Marketplace 公開」を参照。
 
 ### 認証 (Google)
 
@@ -213,16 +211,16 @@ JWT の有効期限は **24 時間**。失効後は再ログインが必要（�
 
 ステージを案内するには、ステージ管理で Extra の星 →「ユーザーを割り当てる」を開き、割り当ての変更を先に保存します。「案内の内容」で案内元・期限・文を任意で入力し、対象人数を確認して「割り当て済みの全員に入れる」を押します。期限はその日の日本時間23:59:59です。「案内を消す」で内容を消せます。全員に同じ案内がある場合は、後から追加した人にも引き継がれます。受講者のホームでは最初の研修の案内と別の枠に並び、その枠から始めても学習フォーカスは変わりません。
 
-### 過去の学習を手で済みにする（管理者）
+### 課題・問題の完了状態を変更する（管理者）
 
-ステージ管理 → ステージ詳細 →「受講者」（Extra は割り当て済みの行からも）→「手で済みにする」で、受講者1人・ステージ1つの課題や問題を選び、理由を入力して確定します。単元・課題のチェックでまとめて選べます。「取り消す」に切り替えると手で済みにした分を戻せますが、本人の提出・レビューで合格した課題では取り消せません。課題の合格や修了証が戻る場合があります。一括操作は課題3つずつ順に送信し、途中で止まった場合は反映件数と理由を確認してください。本人があとから全問を解く・合格すると、課題の合格も本人のものに置き換わる（manual の合格の提出は削除し、合格日は本人が合格した日になる）。受講者には「引き継ぎ」と表示し、理由は見せません。
+ステージ管理 → ステージ詳細 →「受講者」（Extra は割り当て済みの行からも）→「完了状態の変更」で、受講者1人・ステージ1つの課題や問題を選びます。単元・課題単位でまとめて選べます。「完了にする」の理由は任意です（1,000文字まで）。「未完了に戻す」は管理者が完了にした項目に使えます。本人の提出やレビューで合格した課題では、現行版から消えた問題の完了記録だけを取り消せます。課題の合格や修了証が取り消される場合があります。一括操作は課題3つずつ送信するため、途中で止まった場合は反映件数と理由を確認してください。受講者には通常の完了・合格として表示します。本人があとから全問を解くか合格すると、課題の合格日も本人が合格した日になります。
 
 ### 認可・所属（#62）手動確認
 
 - [ ] 未招待 Google ログイン → 招待必要画面（アプリには入れない）
 - [ ] 招待後ログイン → 正しい role
-- [ ] 未認証で `POST /api/review-draft` が 401
-- [ ] student で review-draft が 403
+- [ ] 未認証で `GET /api/submissions` が 401
+- [ ] student で `GET /api/cms/stages` が 403
 
 ### コア学習ループの自動スモーク（#64）
 
@@ -234,22 +232,20 @@ bun run dev:api      # ターミナル 1（migrate / seed 済みであること�
 bun run smoke:core   # ターミナル 2
 ```
 
-検証内容（45 ステップ）: ステージ作成 → 公開（draft は受講者に見えないことも確認）→
+検証内容（43 ステップ）: ステージ作成 → 公開（draft は受講者に見えないことも確認）→
 **受講者による自己開始**（割当が無くても道に星が出て「次の一歩」の候補になること / 開始が冪等で
 期限も必須も付かないこと / 存在しない星は汎用文言の 400 / 管理者も自分で開始できる / 退役した割当 API
 `POST /api/enrollments`・`/bulk`・プリセット適用が 410 を返すこと）→
 割当プリセットの定義（同名の 409 / 退役した名前の再利用 / 教材削除で空になったプリセットの自動退役）→
-レッスン進捗 → 課題提出 → VS Code からの引き継ぎ（同一課題の未添削提出が upsert され、
-採点失敗サマリが講師側に届くこと）→ 添削キュー表示 → 受講者による添削の 403 → 添削確定 → 通知生成 →
-講師が開いている間に学習者が引き継ぎ直したら添削を 409 で弾くこと /
-添削確定後の引き継ぎが確定済みの提出を巻き戻さないこと / 壊れた採点サマリを 400 で弾くこと →
+レッスン進捗とクイズ・復習 → CMS の `assignment` レッスンの提出（同じ課題の 2 件が別々に保存されること）→
+添削キュー表示 → 受講者による添削の 403 → 添削確定 → 通知と本人による結果の確認 →
 修了条件の充足 → 修了証の自動発行（受講者の手動発行は 403 / staff 再発行のべき等性・未認証での検証）→
-監査ログ記録の確認 → 後片付け。
+合格の取り消しと再合格に伴う修了証の更新 → 監査ログ記録の確認 → 後片付け。
 
 認証は OAuth を通さず、`apps/api/.dev.vars` の `AUTH_JWT_SECRET` で seed ユーザーの JWT を
 直接発行する（`SMOKE_BASE_URL` / `SMOKE_LEARNER_ID` などで上書き可）。
 作成したステージと受講登録は最後に削除するが、提出物に削除 API がないため
-`[smoke]` 付きの提出が 1 件残る（添削確定済みなのでキューには出ない）。
+`[smoke]` 付きの提出が 2 件残る（添削確定済みなのでキューには出ない）。
 
 ### コア学習ループ（#61）手動 E2E
 
@@ -262,7 +258,8 @@ UI を含めた確認。API レベルの検証は上記のスモークで代替�
 - [ ] 受講登録が 0 件の学習者のホームに「学びの地図へようこそ」（プレースメント）が出て、
       ツリーの星の「ここから始める」を押すとそのステージが進行中になる（「あとで選ぶ」で閉じられる）
 - [ ] ホームの「ステージの道」／スキルツリーで、解放済みの星から「ここから始める」で開始できる
-      （ロック星・霧より先の星には出ない。前提の免除や廃止前の飛び級で開いた星も始められる）
+      （ロック星・霧より先の星には出ない。旧腕試しで開いたステージも始められる）。
+      管理者による前提の免除は 2026-12 に廃止 (migration 0116)。受講登録済みのステージは前提が未完了でも続けられる。
 - [ ] スキルツリーで、実施できる星は名前がくっきり見え、1 歩先のロック星は名前がぼやけ（アイコンなし・解放条件を表示）、2 歩先は星が無く線だけが薄れて消え、
       3 歩以上先は何も出ない（開発者モードの FAB をオンにすると全部出る）
 - [ ] Admin の「受講状況」画面が読み取り専用で、誰がどのステージをいつ開始したかを一覧・CSV 出力できる
@@ -272,9 +269,8 @@ UI を含めた確認。API レベルの検証は上記のスモークで代替�
       「スキルツリーを見る」で遷移した先に次の星が解放されている
       （修了証ページには自動発行済みの修了証が並び、「発行する」ボタンは無い）
 - [ ] 管理者が ReviewQueue から添削確定でき、失敗時はエラートースト（成功時のみ「LMS通知」文言）
-- [ ] VS Code で採点が未クリアのとき「講師に引き継ぐ」が出て、押すと ReviewQueue に載る
-      （レッスンは完了にならない / 何度押しても同じ 1 件が上書きされ attempt が増える）
-- [ ] ReviewEditor の「自動採点」タブに Lint / AST / 失敗テストが出る
+- [ ] VS Code で問題の「確認して提出」が通ると提出され、次の問題を開ける
+- [ ] 問題の確認が通らないとき「管理者に相談」から送ったファイルと実行結果を、管理者がレビュー画面で読める
 - [ ] 学習者 Dashboard / 通知から ReviewResultView で verdict・rubric・行コメント・要約が見える
 - [ ] 未受講ステージのクイズは受験できない
 - [ ] API 停止時に stages / announcements が fixtures に化けない（#60）
@@ -324,11 +320,10 @@ API の保守エンドポイント（`GET /api/admin/r2/orphans` / `POST /api/ad
 本番に対して実行する場合は `API_BASE_URL` と、admin の JWT を `ADMIN_TOKEN` に渡す
 （未指定ならローカルの `.dev.vars` から `seed-admin` の JWT を発行する）。
 
-### 講師添削 (Issue #8)
+### 管理者レビュー (Issue #8)
 
-受講者が `assignment` 型レッスンからコードを提出すると、 管理者の「添削待ち」キューに表示されます。
-実データ経路では Google ログイン後に `admin` へロール昇格したアカウントでキューを開く。
-AI 下書き (`POST /api/review-draft`) は API キー未設定時はルールベースのヒューリスティックにフォールバックする。
+CMS の `assignment` 型レッスンからのコード提出は、管理者のレビューキューに表示されます。
+課題の問題から「管理者に相談」で送ったファイルと実行結果も、管理者がキューから確認できます。
 
 - DB 永続化 (D1 設定時): `submissions` テーブル (`/api/submissions` 経由、 ログインが必要)
 
@@ -396,7 +391,7 @@ AI 下書き (`POST /api/review-draft`) は API キー未設定時はルール�
 
 ### Anthropic（任意）
 
-提出の AI 一次レビュー・管理者の AI 下書き・育成メモに Anthropic を使う場合は、`apps/api/.dev.vars` に `ANTHROPIC_API_KEY` を設定します。既定モデルは `claude-sonnet-4-6` です。
+提出の書き方の AI レビュー・育成メモに Anthropic を使う場合は、`apps/api/.dev.vars` に `ANTHROPIC_API_KEY` を設定します。提出レビューの接続先とモデルは `AI_REVIEW_PROVIDER` と `AI_REVIEW_MODEL` で選びます。
 本番は Cloudflare Workers の Secret (`wrangler secret put ANTHROPIC_API_KEY`) で管理する。
 
 ## デザイントークン

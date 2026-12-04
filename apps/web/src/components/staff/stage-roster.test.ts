@@ -2,14 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   composeRosterRows,
-  exemptionControl,
   formatRosterChangeSummary,
   formatStageGrantSavedMessage,
   rosterChangeCount,
-  rosterChangedLearnerCount,
   rosterDiff,
   setRosterAssigned,
-  setRosterExempted,
   stageGrantRoleLabel,
   stageGrantDescendantSaveState,
   toggleVisibleAssignments,
@@ -26,8 +23,6 @@ function row(partial: Partial<StageRosterRow> & Pick<StageRosterRow, "id">): Sta
     selectable: true,
     assigned: false,
     sources: { manual: partial.assigned ?? false, groups: [] },
-    exempted: false,
-    exemption_sources: { manual: partial.exempted ?? false, groups: [] },
     unlocked_by_skill_check: false,
     prerequisites_cleared: false,
     prerequisite_status: "none",
@@ -41,102 +36,68 @@ const openFilter: RosterLocalFilter = {
   prereq: "all",
 };
 
-describe("割り当てと免除の差分", () => {
-  it("元の値に戻すと pending から消え、免除だけの変更は unexempt になる", () => {
-    const ada = row({ id: "ada", assigned: true, exempted: true });
-    let pending: StageRosterPending = new Map();
-    pending = setRosterExempted(pending, ada, false);
-    expect(rosterDiff(pending)).toEqual({ add: [], remove: [], exempt: [], unexempt: ["ada"] });
-    pending = setRosterExempted(pending, ada, true);
-    expect(pending.size).toBe(0);
-    expect(formatRosterChangeSummary(rosterDiff(pending))).toBe("変更はありません");
+describe("割り当ての差分", () => {
+  it("追加を取り消すと未保存の変更が消える", () => {
+    const ada = row({ id: "ada" });
+    const added = setRosterAssigned(new Map(), ada, true);
+    const cancelled = setRosterAssigned(added, ada, false);
+    expect(cancelled.size).toBe(0);
+    expect(formatRosterChangeSummary(rosterDiff(cancelled))).toBe("変更はありません");
   });
 
-  it("割り当てを外すと免除も外れた扱いにし、unexempt には入れない", () => {
-    const ada = row({ id: "ada", assigned: true, exempted: true });
+  it("割り当てを外してから元の状態に戻せる", () => {
+    const ada = row({ id: "ada", assigned: true });
     const pending = setRosterAssigned(new Map(), ada, false);
-    expect(rosterDiff(pending)).toEqual({ add: [], remove: ["ada"], exempt: [], unexempt: [] });
+    expect(rosterDiff(pending)).toEqual({ add: [], remove: ["ada"] });
     const again = setRosterAssigned(pending, ada, true);
     expect(again.size).toBe(0);
   });
 
-  it("追加と免除は両方の差分になり、外すとどちらも残らない", () => {
+  it("新しい割り当ては追加の差分になる", () => {
     const ken = row({ id: "ken", display_name: "佐藤" });
-    let pending = setRosterAssigned(new Map(), ken, true);
-    pending = setRosterExempted(pending, ken, true);
+    const pending = setRosterAssigned(new Map(), ken, true);
     expect(rosterDiff(pending)).toEqual({
       add: ["ken"],
       remove: [],
-      exempt: ["ken"],
-      unexempt: [],
     });
     const diff = rosterDiff(pending);
-    expect(rosterChangeCount(diff)).toBe(2);
-    expect(rosterChangedLearnerCount(diff)).toBe(1);
-    expect(formatRosterChangeSummary(diff)).toBe("変更 2 件: 追加 1 人 · 前提を免除 1 人");
+    expect(rosterChangeCount(diff)).toBe(1);
+    expect(formatRosterChangeSummary(diff)).toBe("変更 1 件: 追加 1 人");
     expect(setRosterAssigned(pending, ken, false).size).toBe(0);
   });
 
-  it("2 人の追加と 1 人を外し、追加した 1 人を免除すると 4 件・3 人", () => {
+  it("2 人を追加して 1 人を外すと変更は 3 件", () => {
     const added = row({ id: "added", display_name: "追加" });
     const also = row({ id: "also", display_name: "もう一人" });
     const removed = row({ id: "removed", display_name: "外す", assigned: true });
     let pending = setRosterAssigned(new Map(), added, true);
     pending = setRosterAssigned(pending, also, true);
     pending = setRosterAssigned(pending, removed, false);
-    pending = setRosterExempted(pending, added, true);
     const diff = rosterDiff(pending);
     expect(diff).toEqual({
       add: ["added", "also"],
       remove: ["removed"],
-      exempt: ["added"],
-      unexempt: [],
     });
-    expect(rosterChangeCount(diff)).toBe(4);
-    expect(rosterChangedLearnerCount(diff)).toBe(3);
-    expect(formatRosterChangeSummary(diff)).toBe(
-      "変更 4 件: 追加 2 人 · 外す 1 人 · 前提を免除 1 人",
-    );
+    expect(rosterChangeCount(diff)).toBe(3);
+    expect(formatRosterChangeSummary(diff)).toBe("変更 3 件: 追加 2 人 · 外す 1 人");
   });
 
   it("無効で未割り当ての人は割り当てられず、割り当て済みなら外せる", () => {
     const disabled = row({ id: "old", selectable: false });
     expect(setRosterAssigned(new Map(), disabled, true).size).toBe(0);
-    const assigned = row({ id: "old", selectable: false, assigned: true, exempted: true });
+    const assigned = row({ id: "old", selectable: false, assigned: true });
     expect(rosterDiff(setRosterAssigned(new Map(), assigned, false)).remove).toEqual(["old"]);
   });
 
-  it("前提クリア済みと腕試しは免除を変えられない。未割り当てはスイッチを押せない", () => {
-    const cleared = row({ id: "ada", assigned: true, prerequisites_cleared: true });
-    const skill = row({
-      id: "ken",
-      assigned: true,
-      unlocked_by_skill_check: true,
-      prerequisites_cleared: false,
-    });
-    const open = row({ id: "sato" });
-    expect(exemptionControl(cleared, true, false)).toEqual({
-      kind: "text",
-      label: "前提を完了済み",
-    });
-    expect(exemptionControl(skill, true, false)).toEqual({
-      kind: "text",
-      label: "腕試しで解放済み",
-    });
-    expect(exemptionControl(open, false, false)).toEqual({
-      kind: "switch",
-      checked: false,
-      enabled: false,
-    });
-    expect(exemptionControl(open, true, true)).toEqual({
-      kind: "switch",
-      checked: true,
-      enabled: true,
-    });
-    expect(setRosterExempted(new Map(), cleared, true).size).toBe(0);
-    expect(setRosterExempted(new Map(), skill, true).size).toBe(0);
-    expect(setRosterExempted(new Map(), open, true).size).toBe(0);
-  });
+  it.each([{ prerequisites_cleared: true }, { unlocked_by_skill_check: true }])(
+    "前提と腕試しの状態 %j にかかわらず割り当てを変えられる",
+    (progress) => {
+      const learner = row({ id: "ada", ...progress });
+      const pending = setRosterAssigned(new Map(), learner, true);
+      expect(rosterDiff(pending)).toEqual({ add: ["ada"], remove: [] });
+      expect(pending.get("ada")?.row).toEqual(learner);
+    },
+  );
 });
 
 describe("グループ経由の割り当て", () => {
@@ -144,65 +105,32 @@ describe("グループ経由の割り当て", () => {
   const grouped = row({ id: "grouped", assigned: true, sources: { manual: false, groups } });
   const mixed = row({ id: "mixed", assigned: true, sources: { manual: true, groups } });
 
-  it("グループのみの行は個別にも一括でも外せず、免除は操作できる", () => {
+  it("グループのみの行は個別にも一括でも外せず", () => {
     const pending: StageRosterPending = new Map();
     expect(setRosterAssigned(pending, grouped, false)).toBe(pending);
     expect(visibleAssignmentState([grouped], pending).disabled).toBe(true);
     expect(toggleVisibleAssignments(pending, [grouped])).toBe(pending);
-    expect(rosterDiff(setRosterExempted(pending, grouped, true)).exempt).toEqual(["grouped"]);
   });
 
-  it("グループだけの免除は外せず、手動分の解除後も実効の免除は残る", () => {
-    const groupOnly = row({
-      ...grouped,
-      exempted: true,
-      exemption_sources: { manual: false, groups },
+  it("手動とグループの両方で割り当てられた人は手動分だけ外せる", () => {
+    const removed = setRosterAssigned(new Map(), mixed, false);
+    expect(rosterDiff(removed)).toEqual({ add: [], remove: ["mixed"] });
+    const [view] = composeRosterRows({
+      loaded: [mixed],
+      pending: removed,
+      changesOnly: false,
+      filter: openFilter,
     });
-    const both = row({
-      ...mixed,
-      exempted: true,
-      exemption_sources: { manual: true, groups },
-    });
-    const pending: StageRosterPending = new Map();
-    const views = (state: StageRosterPending) =>
-      composeRosterRows({
-        loaded: [groupOnly, both],
-        pending: state,
-        changesOnly: false,
-        assignedScope: true,
-        filter: { ...openFilter, status: "exempted" },
-      });
-
-    expect(views(pending)[0]?.exemption).toEqual({
-      kind: "switch",
-      checked: true,
-      enabled: false,
-      note: "グループで免除しています",
-    });
-    expect(setRosterExempted(pending, groupOnly, false)).toBe(pending);
-    expect(views(pending)[1]?.exemption).toMatchObject({
-      checked: true,
-      enabled: true,
-      note: "外すと手動の免除だけが外れます",
-    });
-    const changed = setRosterExempted(pending, both, false);
-    expect(rosterDiff(changed)).toEqual({ add: [], remove: [], exempt: [], unexempt: ["mixed"] });
-    expect(views(changed)[1]).toMatchObject({ exempted: true, exemption: { checked: false } });
-    expect(setRosterExempted(changed, both, true).size).toBe(0);
-
-    const removed = setRosterAssigned(pending, both, false);
-    expect(rosterDiff(removed)).toEqual({ add: [], remove: ["mixed"], exempt: [], unexempt: [] });
-    expect(views(removed)[1]).toMatchObject({ exempted: true, exemption: { enabled: false } });
+    expect(view).toMatchObject({ assigned: true, assignmentChecked: false, marks: ["外す"] });
   });
 
   it("一括で手動分だけ外せて、変更は取り消せる", () => {
     const pending = toggleVisibleAssignments(new Map(), [grouped, mixed]);
-    expect(rosterDiff(pending)).toEqual({ add: [], remove: ["mixed"], exempt: [], unexempt: [] });
+    expect(rosterDiff(pending)).toEqual({ add: [], remove: ["mixed"] });
     const views = composeRosterRows({
       loaded: [grouped, mixed],
       pending,
       changesOnly: false,
-      assignedScope: false,
       filter: openFilter,
     });
     expect(views).toMatchObject([
@@ -226,22 +154,18 @@ describe("表示中の全員", () => {
     expect(rosterDiff(assigned)).toEqual({
       add: ["a"],
       remove: [],
-      exempt: [],
-      unexempt: [],
     });
     expect(visibleAssignmentState(rows, assigned).checked).toBe(true);
     const cleared = toggleVisibleAssignments(assigned, rows);
     expect(rosterDiff(cleared)).toEqual({
       add: [],
       remove: ["b", "d"],
-      exempt: [],
-      unexempt: [],
     });
     expect(cleared.has("c")).toBe(false);
   });
 });
 
-describe("変更だけと免除タブ", () => {
+describe("割り当ての変更表示", () => {
   it("別ページの変更を名前順で並べ、検索は全角半角を無視する", () => {
     const ken = row({ id: "ken", display_name: "Ｋｅｎ", email: "ken@example.com" });
     const sato = row({ id: "sato", display_name: "佐藤", prerequisite_status: "doing" });
@@ -252,7 +176,6 @@ describe("変更だけと免除タブ", () => {
       loaded: [],
       pending,
       changesOnly: true,
-      assignedScope: false,
       filter: { ...openFilter, q: "  ｋｅｎ " },
     });
     expect(views.map((view) => view.id)).toEqual(["ken"]);
@@ -261,7 +184,7 @@ describe("変更だけと免除タブ", () => {
     expect(pending.get("sato")?.row.display_name).toBe("佐藤");
   });
 
-  it("免除タブは割り当て済みだけを出し、今回割り当てた人を先頭に置く", () => {
+  it("読み込んだ一覧に未保存の割り当て変更を重ねる", () => {
     const fresh = row({ id: "fresh", display_name: "新規", prerequisite_status: "none" });
     const finished = row({
       id: "finished",
@@ -283,14 +206,14 @@ describe("変更だけと免除タブ", () => {
       loaded: [kept, dropped],
       pending,
       changesOnly: false,
-      assignedScope: true,
       filter: { ...openFilter, status: "assigned", prereq: "not_done" },
     });
-    expect(views.map((view) => view.id)).toEqual(["fresh", "kept"]);
+    expect(views.map((view) => view.id)).toEqual(["kept", "drop"]);
+    expect(views[1]).toMatchObject({ assigned: false, marks: ["外す"] });
     expect(views[0]?.assigned).toBe(true);
   });
 
-  it("免除と前提の絞り込みは、いまの状態で手元の行に当てる", () => {
+  it("割り当てと前提の絞り込みは、いまの状態で手元の行に当てる", () => {
     const mine = row({
       id: "ada",
       display_name: "山田",
@@ -302,18 +225,15 @@ describe("変更だけと免除タブ", () => {
       prerequisite_status: "done",
     });
     let pending = setRosterAssigned(new Map(), mine, true);
-    pending = setRosterExempted(pending, mine, true);
     pending = setRosterAssigned(pending, other, true);
-    pending = setRosterExempted(pending, other, true);
     const views = composeRosterRows({
       loaded: [],
       pending,
       changesOnly: true,
-      assignedScope: true,
-      filter: { ...openFilter, status: "exempted", prereq: "not_done" },
+      filter: { ...openFilter, status: "assigned", prereq: "not_done" },
     });
     expect(views.map((view) => view.id)).toEqual(["ada"]);
-    expect(views[0]?.marks).toEqual(["追加", "免除"]);
+    expect(views[0]?.marks).toEqual(["追加"]);
   });
 });
 

@@ -109,7 +109,7 @@ export function UserAccount({
                 to="/task-manual-completion"
                 search={{ userId: profile.id, stageId: currentStageId }}
               >
-                課題を手で済みにする
+                完了状態の変更
               </Link>
             </Button>
           )}

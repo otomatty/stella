@@ -33,7 +33,6 @@ describe("display brand (Phase A–D)", () => {
       ["apps/api/package.json", "@stella/api"],
       ["packages/shared/package.json", "@stella/shared"],
       ["packages/content/package.json", "@stella/content"],
-      ["packages/code-runner/package.json", "@stella/code-runner"],
     ] as const;
     for (const [relativePath, expectedName] of packages) {
       const pkg = JSON.parse(readRepoFile(relativePath)) as { name: string };

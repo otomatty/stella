@@ -78,7 +78,6 @@ import { useIsNarrowViewport } from "@/hooks/useIsNarrowViewport";
 import { isBackendConfigured } from "@/lib/backend";
 import { cn } from "@/lib/utils";
 import { AssignmentSubmitPanel } from "./AssignmentSubmitPanel";
-import { CodeLessonHandoff } from "./CodeLessonHandoff";
 import { ProblemLessonHandoff } from "./TaskLessonHandoff";
 import { TaskProblemsOverview } from "./TaskProblemLessons";
 import { TaskReferences } from "./TaskReferences";
@@ -376,7 +375,6 @@ export const LessonPlayer = ({
   });
 
   const isQuiz = lessonObj.type === "quiz";
-  const isCode = lessonObj.type === "code";
   const isAssignment = lessonObj.type === "assignment";
   const isText = lessonObj.type === "text";
   const isVideo = lessonObj.type === "video";
@@ -385,7 +383,10 @@ export const LessonPlayer = ({
   const problemState = problemLesson?.problem.state;
   const styleStatus = problemLesson?.problem.styleStatus;
   const nextMeta = nextLesson
-    ? nextLessonMeta(lessonTypeLabel[displayLessonType(nextLesson)], nextLesson.duration)
+    ? nextLessonMeta(
+        lessonTypeLabel[displayLessonType(nextLesson)] ?? "レッスン",
+        nextLesson.duration,
+      )
     : null;
 
   return (
@@ -495,13 +496,7 @@ export const LessonPlayer = ({
         data-lesson-id={lessonObj.id}
         className="min-w-0 flex flex-col"
       >
-        {isCode && lessonObj.assignmentId ? (
-          <CodeLessonHandoff
-            stageId={stage.id}
-            lessonId={lessonObj.id}
-            assignmentTitle={lessonObj.title}
-          />
-        ) : problemOverview ? (
+        {problemOverview ? (
           <div className="mx-auto w-full max-w-[880px] px-4 py-6 sm:px-10">
             <TaskProblemsOverview
               lesson={lessonObj}
@@ -581,7 +576,7 @@ export const LessonPlayer = ({
                       ) : (
                         <>
                           <LessonTypeIcon type={displayType} size={10} />
-                          {lessonTypeLabel[displayType]}
+                          {lessonTypeLabel[displayType] ?? "レッスン"}
                         </>
                       )}
                     </Badge>
@@ -617,9 +612,7 @@ export const LessonPlayer = ({
                             <Check size={13} aria-hidden="true" />
                             {problemLesson?.problem.resultSource === "legacy-pass"
                               ? LEGACY_PROBLEM_PASS_LABEL
-                              : problemLesson?.problem.manual
-                                ? "引き継ぎ"
-                                : "提出済み"}
+                              : "完了"}
                           </>
                         ) : (
                           "未提出"
@@ -968,11 +961,11 @@ const LessonToc = ({
                   const step = problemLessons.get(l.id)?.problem;
                   const lockReason = problemLockReason(step);
                   const details = overview
-                    ? `課題 ・ 提出 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
+                    ? `課題 ・ 完了 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
                     : step?.styleStatus
                       ? STYLE_STATUS_LABELS[step.styleStatus]
                       : step?.state === "submitted"
-                        ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み"}`
+                        ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "完了"}`
                         : step
                           ? "問題"
                           : l.duration;

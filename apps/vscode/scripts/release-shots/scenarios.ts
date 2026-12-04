@@ -1,11 +1,5 @@
 import type { CatalogStage } from "../../src/catalog.js";
 import { type LearningSidebarAssets, renderLearningSidebar } from "../../src/learning-sidebar.js";
-import {
-  initialSubmissionDraft,
-  renderSubmissionForm,
-  type SubmissionFormInput,
-} from "../../src/submission-form-view.js";
-
 interface VSCodeShot {
   description: string;
   viewport: { width: number; height: number };
@@ -52,19 +46,7 @@ const catalog: CatalogStage[] = [
   },
 ];
 
-const submission: SubmissionFormInput = {
-  key: "first-page-task",
-  title: "自己紹介ページを作る",
-};
-
 export const vscodeShots = {
-  "submission-form": {
-    description: "旧コード演習の提出前に振り返りを書くフォーム",
-    viewport: { width: 900, height: 600 },
-    media: { style: "submission-form.css", script: "submission-form.js" },
-    html: (assets) => renderSubmissionForm(submission, initialSubmissionDraft(submission), assets),
-    highlight: ".action-bar",
-  },
   "learning-sidebar": {
     description: "ステージと単元を読み込んだ学習ガイド",
     viewport: { width: 360, height: 800 },

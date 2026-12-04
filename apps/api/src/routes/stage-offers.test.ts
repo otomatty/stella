@@ -303,10 +303,10 @@ it("管理 API は権限と入力を検証し、受講者の取得だけを数�
   ]);
 });
 
-it("前提免除で開始できるステージも購入できる", async () => {
+it("旧腕試しで開始できるステージも購入できる", async () => {
   database.sqlite.exec(`
     INSERT INTO stage_unlocks (id, tenant_id, user_id, stage_id, via, unlocked_at)
-      VALUES ('exemption', 'ses', 'learner', 'paid', 'staff', 1);
+      VALUES ('legacy-unlock', 'ses', 'learner', 'paid', 'skill_check', 1);
   `);
   awardPoints(500);
   expect((await offers()).offers).toEqual([

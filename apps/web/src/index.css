@@ -1346,13 +1346,18 @@
 }
 
 /**
- * 教材本文のコードブロックのシンタックスハイライト (highlight.js / github light)。
+ * コードブロックのシンタックスハイライト (highlight.js / github light)。
  * テーマは `.hljs` に自前の白地を敷いてくるので、 pre のカードに合わせて剥がす。
  * `@layer` の外に置くのは、 レイヤー付きの規則は素の CSS (github.css) に必ず負けるため。
  */
-.prose-lms pre code.hljs {
+.prose-lms pre code.hljs,
+.code-block code.hljs {
   background: none;
   padding: 0;
+}
+
+.code-block code.hljs {
+  overflow-x: visible;
 }
 
 /**
@@ -1360,7 +1365,8 @@
  * `@layer` の外に置いて素の CSS 同士で勝負させる。
  * スライド (.sf-slide) は pptx と同じ白キャンバスのままなので対象にしない。
  */
-.dark :is(.prose-lms, .prose),
+.dark :is(.prose-lms, .prose) pre:not(.code-block-light),
+.dark .code-block:not(.code-block-light),
 .code-viewer-bg {
   & .hljs {
     color: #c9d1d9;

@@ -16,7 +16,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import type { Stage, Lesson, Section } from "../../../apps/web/src/data/types.js";
+import type {
+  Lesson as WebLesson,
+  Section as WebSection,
+  Stage as WebStage,
+} from "../../../apps/web/src/data/types.js";
+import type { LessonType } from "../../shared/src/cms/types.js";
 import {
   firstMarkdownH1,
   publicReferences,
@@ -33,7 +38,10 @@ import {
 } from "../../shared/src/tasks/problem-steps.js";
 import { problemFiles, type TaskProblem } from "../../shared/src/tasks/problems.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
-import { isIslandWithoutRequirements } from "../../shared/src/skill-map/islands.js";
+import {
+  isIslandWithoutRequirements,
+  SKILL_MAP_ISLANDS,
+} from "../../shared/src/skill-map/islands.js";
 import { sortNatural } from "./natural-order.mjs";
 import { parseQuiz } from "./parse-quiz.js";
 import { parseKnowledge, readKnowledgeMetadata } from "./parse-knowledge.js";
@@ -48,7 +56,18 @@ import {
 import { parseSlides } from "./parse-slides.js";
 import { splitSlides } from "./split-slides.js";
 import { type CodingRule, readCodingRules } from "./coding-rules.js";
-import type { StageColor, StageConfig, QuizSeed } from "./types.js";
+import type { StageColor, StageConfig, QuizQuestionSeed, QuizSeed } from "./types.js";
+
+export type ContentLesson = Omit<WebLesson, "type"> & { type: LessonType };
+type ContentSection = Omit<WebSection, "lessons"> & { lessons: ContentLesson[] };
+export type ContentStage = Omit<WebStage, "sections"> & {
+  sections?: ContentSection[];
+  placement?: {
+    problems: { task_id: string; problem_id: string }[];
+    passRate: number;
+    questions: QuizQuestionSeed[];
+  };
+};
 
 /** 既存コード互換。新ステージのテナントは stage.json の tenantId。 */
 export const TENANT_ID = "ses";
@@ -186,6 +205,10 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
     );
   }
   const raw = JSON.parse(readFileSync(file, "utf8")) as StageConfig;
+  if (Object.hasOwn(raw, "exercises"))
+    throw new Error(
+      `stages/${slug}/stage.json の exercises は廃止されました。課題は単元の tasks/ に置いてください。`,
+    );
   if (raw.format !== undefined && raw.format !== 1 && raw.format !== 2)
     throw new Error(`stages/${slug}: format は 1 / 2 にしてください`);
   if (raw.review !== undefined && typeof raw.review !== "boolean")
@@ -200,8 +223,6 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
   }
   if (raw.format === 2) {
     readEnvironment(dirname(dirname(stageDir)), raw.environment);
-    if (Object.keys(raw.exercises ?? {}).length)
-      throw new Error(`stages/${slug}: format 2 は exercises ではなく tasks を使います`);
   }
   if (typeof raw.title !== "string" || raw.title.trim() === "") {
     throw new Error(`stages/${slug}/stage.json の title が空です。`);
@@ -471,7 +492,7 @@ function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string
 
 /** 指定された動画の単元に問題を置き、提出順をレッスンの位置から決めます。 */
 function insertProblemSteps(
-  sections: Section[],
+  sections: ContentSection[],
   tasks: TaskSeed[],
   stepsAfterTopic: ReadonlyMap<string, string>,
 ) {
@@ -482,7 +503,7 @@ function insertProblemSteps(
       ),
     ),
   );
-  const after = new Map<string, Lesson[]>();
+  const after = new Map<string, ContentLesson[]>();
   for (const task of tasks) {
     if (!task.bundle.manifest.problemSteps) continue;
     const unitIndex = sections.findIndex((section) => section.id === task.unitId);
@@ -529,7 +550,7 @@ type TaskRefLessons = Map<string, { lessonId: string; unitIndex: number }>;
 
 function resolveTaskRefs(
   tasks: TaskSeed[],
-  stages: Stage[],
+  stages: ContentStage[],
   refLessonsByStage: Map<string, TaskRefLessons>,
 ): void {
   const bySlug = new Map(stages.map((stage) => [stage.id, stage]));
@@ -576,13 +597,13 @@ function buildOneStage(
   modulesRoot: string,
   config: StageConfig & { tenantId: string },
 ): {
-  stage: Stage;
+  stage: ContentStage;
   quizzes: QuizSeed[];
   tasks: TaskSeed[];
   units: UnitSeed[];
   refLessons: TaskRefLessons;
 } {
-  const sections: Section[] = [];
+  const sections: ContentSection[] = [];
   const quizzes: QuizSeed[] = [];
   const tasks: TaskSeed[] = [];
   const units: UnitSeed[] = [];
@@ -590,14 +611,13 @@ function buildOneStage(
   const skillIds =
     config.format === 2 ? registryIds(contentRoot, "skills.json") : new Set<string>();
   const moduleTitles = config.modules ?? {};
-  const usedExerciseKeys = new Set<string>();
   const refLessons: TaskRefLessons = new Map();
   const stepsAfterTopic = new Map<string, string>();
 
   for (const moduleDir of dirsIn(modulesRoot)) {
     const modulePath = join(modulesRoot, moduleDir);
     const unitIndex = sections.length;
-    const lessons: Lesson[] = [];
+    const lessons: ContentLesson[] = [];
     let referenceMap: ReturnType<typeof readUnitReferences>;
     let sourceRegistry: ReturnType<typeof readSourceRegistry> = new Map();
     try {
@@ -767,22 +787,6 @@ function buildOneStage(
           ...(config.format === 2 ? { source: "knowledge" as const } : {}),
         });
       }
-
-      // コード演習は VS Code 拡張で解く。stage.json の exercises が正本で、
-      // assignment 本体は seed が @stella/shared から引く。
-      // レッスン id は assignment id から作る。配列の並び位置を使うと、演習の
-      // 挿入・入れ替えで既存 id が別課題を指し、lesson_progress が付け替わる。
-      for (const ex of config.exercises?.[key] ?? []) {
-        usedExerciseKeys.add(key);
-        lessons.push({
-          id: `code-${ex.id}`,
-          title: ex.title,
-          type: "code",
-          duration: "10分",
-          status: "todo",
-          assignmentId: ex.id,
-        });
-      }
     }
 
     if (config.format === 2) {
@@ -821,16 +825,6 @@ function buildOneStage(
 
   insertProblemSteps(sections, tasks, stepsAfterTopic);
 
-  // タイポしたキーの演習が黙って消えないように、未使用キーはビルドで落とす。
-  const unusedExerciseKeys = Object.keys(config.exercises ?? {}).filter(
-    (k) => !usedExerciseKeys.has(k),
-  );
-  if (unusedExerciseKeys.length > 0) {
-    throw new Error(
-      `stages/${slug}/stage.json の exercises に、対応するレッスンが無いキーがあります: ${unusedExerciseKeys.join(", ")}`,
-    );
-  }
-
   if (config.completion === "tasks" && tasks.length === 0) {
     throw new Error(`stages/${slug}/stage.json の completion: tasks には課題が必要です。`);
   }
@@ -841,6 +835,7 @@ function buildOneStage(
   // 線を引く親。省略時は前提が 1 つならそれ (下流が「無い」を解釈しなくて済む)。
   // ただし appearances 持ちは補完しない — 扇ごとの親は appearancePrerequisites が持つので、
   // 全扇が同じ前提を指して和集合が 1 件になっても、このステージに parent は付かない。
+  const placement = readPlacement(stageDir, slug, config);
   const prerequisiteSlugs = (config.prerequisites ?? []).map((p) => p.trim());
   const hasAppearances = (config.appearances?.length ?? 0) > 0;
   const parent =
@@ -850,6 +845,7 @@ function buildOneStage(
   return {
     stage: {
       id: slug,
+      ...(placement ? { placement } : {}),
       ...(config.completion ? { completion: config.completion } : {}),
       ...(config.format === 2 ? { format: 2 as const, environment: config.environment } : {}),
       ...(config.plannedHours === undefined ? {} : { duration: config.plannedHours }),
@@ -881,13 +877,90 @@ function buildOneStage(
   };
 }
 
+function readPlacement(
+  stageDir: string,
+  slug: string,
+  config: StageConfig,
+): ContentStage["placement"] {
+  const directory = join(stageDir, "placement");
+  const prefix = `stages/${slug}/placement`;
+  const placement = config.placement;
+  if (placement === undefined) {
+    if (existsSync(directory)) throw new Error(`${prefix}: stage.json に placement が必要です`);
+    return undefined;
+  }
+  if (
+    !placement ||
+    !Array.isArray(placement.problems) ||
+    placement.problems.length < 1 ||
+    placement.problems.length > 2 ||
+    placement.problems.some((ref) => typeof ref !== "string" || !/^[^#\s]+#[^#\s]+$/.test(ref)) ||
+    new Set(placement.problems).size !== placement.problems.length
+  ) {
+    throw new Error(`${prefix}: problems に重複のない課題 ID#問題 ID を 1〜2 件指定してください`);
+  }
+  const passRate = placement.passRate === undefined ? 0.8 : placement.passRate;
+  if (!Number.isFinite(passRate) || passRate < 0 || passRate > 1)
+    throw new Error(`${prefix}: passRate は 0〜1 で指定してください`);
+  if (!config.prerequisites?.length)
+    throw new Error(`${prefix}: 前提のあるステージにだけ設定できます`);
+  if (
+    SKILL_MAP_ISLANDS.some(
+      ({ category, revealOneAtATime }) => category === config.category && revealOneAtATime,
+    )
+  )
+    throw new Error(`${prefix}: ステージを順に公開するコースには設定できません`);
+  const file = join(directory, "quiz.md");
+  if (!existsSync(file)) throw new Error(`${prefix}/quiz.md がありません`);
+  let questions: QuizQuestionSeed[];
+  try {
+    questions = parseKnowledge(readFileSync(file, "utf8"));
+  } catch (error) {
+    throw new Error(`${prefix}/quiz.md: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (questions.length < 5) throw new Error(`${prefix}/quiz.md: 設問は 5 問以上必要です`);
+  return {
+    problems: placement.problems.map((ref) => {
+      const [task_id, problem_id] = ref.split("#");
+      return { task_id, problem_id };
+    }),
+    passRate,
+    questions,
+  };
+}
+
+function assertPlacementProblems(stages: ContentStage[], tasks: TaskSeed[]): void {
+  const bySlug = new Map(stages.map((stage) => [stage.id, stage]));
+  const byTask = new Map(tasks.map((task) => [task.definition.id, task]));
+  for (const stage of stages) {
+    if (!stage.placement) continue;
+    const ancestors = new Set<string>();
+    const pending = [...(stage.prerequisites ?? [])];
+    for (const slug of pending) {
+      if (ancestors.has(slug)) continue;
+      ancestors.add(slug);
+      pending.push(...(bySlug.get(slug)?.prerequisites ?? []));
+    }
+    for (const { task_id, problem_id } of stage.placement.problems) {
+      const prefix = `stages/${stage.id}/placement: ${task_id}#${problem_id}`;
+      const task = byTask.get(task_id);
+      if (!task?.definition.problems?.some(({ id }) => id === problem_id))
+        throw new Error(`${prefix} が存在しません`);
+      if (!ancestors.has(task.stageId))
+        throw new Error(`${prefix} は前提ステージの問題を指定してください`);
+      if (["ci-deploy", "git-record"].includes(task.bundle.manifest.runner))
+        throw new Error(`${prefix} は飛び級テストに使えない runner です`);
+    }
+  }
+}
+
 /**
  * 前提ステージ (`prerequisites`) に書いた slug が実在するか。
  *
  * 前提はスキルツリーの **ハードロック** なので、綴り違いをそのまま D1 へ流すと
  * 「誰も開けないステージ」が黙って生まれる。循環は `assertPrerequisiteCycles`。
  */
-function assertPrerequisiteTargets(stages: Stage[]): void {
+function assertPrerequisiteTargets(stages: ContentStage[]): void {
   const bySlug = new Map(stages.map((c) => [c.id, c]));
   for (const stage of stages) {
     for (const prereq of stage.prerequisites ?? []) {
@@ -901,7 +974,7 @@ function assertPrerequisiteTargets(stages: Stage[]): void {
 }
 
 /** 深さ優先で後退辺 (= 循環) を探す。ステージ数は 2 桁なので素朴な再帰で足りる。 */
-function assertPrerequisiteCycles(stages: Stage[]): void {
+function assertPrerequisiteCycles(stages: ContentStage[]): void {
   const bySlug = new Map(stages.map((c) => [c.id, c]));
   const visiting = new Set<string>();
   const done = new Set<string>();
@@ -923,7 +996,7 @@ function assertPrerequisiteCycles(stages: Stage[]): void {
 }
 
 /** 線の親。明示の `parent`、無ければ `prerequisites` の先頭。 */
-function lineParentSlug(stage: Stage): string | undefined {
+function lineParentSlug(stage: ContentStage): string | undefined {
   const explicit = stage.parent?.trim();
   if (explicit) return explicit;
   const first = stage.prerequisites?.find((p) => p.trim() !== "");
@@ -939,7 +1012,7 @@ function lineParentSlug(stage: Stage): string | undefined {
  * granted の線の親をたどると catalog ステージか、表示条件の無い同じ島の根に着くことを検査する。
  * 循環で止まらないよう訪問済みで打ち切る (循環そのものは `assertPrerequisiteCycles`)。
  */
-function assertGrantedAudienceGraph(stages: Stage[]): void {
+function assertGrantedAudienceGraph(stages: ContentStage[]): void {
   const bySlug = new Map(stages.map((c) => [c.id, c]));
   const grantedSlugs = new Set(stages.filter((c) => c.audience === "granted").map((c) => c.id));
   if (grantedSlugs.size === 0) return;
@@ -1001,13 +1074,13 @@ function assertGrantedAudienceGraph(stages: Stage[]): void {
 }
 
 export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): {
-  stages: Stage[];
+  stages: ContentStage[];
   quizzes: QuizSeed[];
   tasks: TaskSeed[];
   units: UnitSeed[];
   codingRules: CodingRule[];
 } {
-  const stages: Stage[] = [];
+  const stages: ContentStage[] = [];
   const quizzes: QuizSeed[] = [];
   const tasks: TaskSeed[] = [];
   const units: UnitSeed[] = [];
@@ -1030,6 +1103,7 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
   // 閉じた granted 鎖は、循環より先に「有効な根に着かない」として落とす。
   assertGrantedAudienceGraph(stages);
   assertPrerequisiteCycles(stages);
+  assertPlacementProblems(stages, tasks);
   resolveTaskRefs(tasks, stages, refLessonsByStage);
 
   const codingRules = readCodingRules(dirname(stagesRoot));
