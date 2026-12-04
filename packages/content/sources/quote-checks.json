@@ -13660,8 +13660,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
       "scene": "check-title-labels",
-      "contentHash": "f3fcd8c8aff7141f54093ded3e94727897668bd1119da8c563ffe25c7f2f8983",
-      "checkedAt": "2026-12-04T07:45:25.788Z",
+      "contentHash": "dcad6b98e648402fe9cd9a237caf043dd2e47fb6b5601d918964c4657fdb1fd3",
+      "checkedAt": "2026-12-04T08:05:11.344Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13669,8 +13669,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
       "scene": "choose-title-decoder-answer",
-      "contentHash": "ec075e285c0583bef2cdb0338f5685d680cacbcab9cabc9f6608ea6ae3410357",
-      "checkedAt": "2026-12-04T07:44:50.323Z",
+      "contentHash": "94f24b7aa3af91d49e5cab44ac55f6af41daf5017e8c4f317e9299c0a8e2faa1",
+      "checkedAt": "2026-12-04T08:04:34.693Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13678,8 +13678,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
       "scene": "choose-title-decoder-quiz",
-      "contentHash": "fddc2644b86209a56edfa32a34dd8f1b89632c09736e62e220c57209ab1b08f2",
-      "checkedAt": "2026-12-04T07:44:41.287Z",
+      "contentHash": "ddd304a22301b8c6becf542472f8f6ee9ed9dc753755351cece937957e638912",
+      "checkedAt": "2026-12-04T08:04:28.783Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13687,16 +13687,11 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
       "scene": "decode-title-part",
-      "contentHash": "526940b4cc3256a6eda7c4ba058a612a097cc53dfda7884aab6d646494a72fa9",
-      "checkedAt": "2026-12-04T07:44:33.326Z",
+      "contentHash": "d4c4181100ca6567d66610b303914b76cb9ac860fd47d3c175dc6a504f659e48",
+      "checkedAt": "2026-12-04T07:59:19.435Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "%20 は空白一文字に戻ります（Star%20Map を元に戻した文字列が Star Map になる）",
-          "reason": "提供された引用には decodeURIComponent が符号化されたURIコンポーネントを復号することや不正な%表記で例外を投げることは書かれているが、%20 が空白一文字に復号されるという根拠は含まれていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
@@ -13710,16 +13705,11 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
       "scene": "follow-cut-title",
-      "contentHash": "943974d4b7249df30b8b98560768a2894128ee94dc4ce8ed0d055c750a11041c",
-      "checkedAt": "2026-12-04T07:45:16.566Z",
+      "contentHash": "75e0ade9d830c5a123c8c6aa46cd5dc6b0b9b85bab8ee682e1d7f47ade5e75fd",
+      "checkedAt": "2026-12-04T08:04:40.475Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "この並びを元に戻そうとすると URIError が出ます（例外: URIError）",
-          "reason": "引用では % の後に16進数字が2桁続かない場合に例外が投げられること（Thrown if encodedURI contains a % not followed by two hexadecimal digits...）は示されているが、その例外の種類が URIError であることは引用に含まれていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
@@ -13882,6 +13872,47 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
+      "scene": "choose-archive-conversion-quiz",
+      "contentHash": "54530188cfe6fae1742ecbcfeaf9ceb2af4ca30de7c38e2b8d75914799aa7633",
+      "checkedAt": "2026-12-04T08:06:12.136Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
+      "scene": "convert-original-label",
+      "contentHash": "ceee7ec540919fb0bf46329d332ffd18fdf18c4aab492f5baa97a6cc458b21f3",
+      "checkedAt": "2026-12-04T08:05:55.556Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "BigInt は「長い整数を作る関数」である",
+          "reason": "引用には BigInt 関数で bigint 型を作れることや、第1引数に数値または文字列を渡せることしか書かれておらず、長い整数を扱えることの裏付けがありません。"
+        },
+        {
+          "claim": "変換した整数は、末尾が 3 のままです。（戻り値: 9007199254740993n）",
+          "reason": "引用には bigint が number 型の安全な整数の範囲を超える 9007199254740993 を正確に保持できることや、bigint の値が末尾に n を付けて表されることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t1-bigint-conversion/video.json",
+      "scene": "read-archive-label",
+      "contentHash": "4ba0e6c0dd2d88a274c7feaa0639b527aab3f0285c4527edde21d135849d57c4",
+      "checkedAt": "2026-12-04T08:05:37.434Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "Number(\"9007199254740993\") の変換結果が 9007199254740992（末尾が 2）になる",
+          "reason": "引用には Number() が数値プリミティブへ変換することと、安全な整数の範囲が -(2^53 − 1) 以上 2^53 − 1 以下であることしか書かれておらず、\"9007199254740993\" を変換した具体的な結果が 9007199254740992（末尾が 2）になる根拠や実行結果の記録が示されていません。"
+        }
+      ]
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
