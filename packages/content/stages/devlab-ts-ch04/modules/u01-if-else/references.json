@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u01-if-else@6",
-  "contentHash": "686abe4ba7d86feb886635d3d8a542b67c797883cce5e1e118d5086ac8029d39",
+  "unitId": "devlab-ts-ch04/u01-if-else@7",
+  "contentHash": "2801f36f68f125bc7fac1860a9167b058ed5611385db9d324d4e01d11383ea22",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -60,9 +60,11 @@
       "contentId": "l2-follow-up/t1-across-midnight/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-number",
-        "SRC-mdn-js-logical-or-20261119"
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "0 時をまたぐ受付時間を二つに分け、どちらかの区間に入るかを確かめる説明と例。",
+      "usedFor": "スライドと絵コンテで参照。日付をまたぐ二つの区間と受付が切り替わる時刻を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -71,9 +73,11 @@
       "contentId": "l2-follow-up/t2-choose-then-use/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-statements-if-else",
-        "SRC-typescriptbook-values-types-variables-number"
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "会員区分の分岐で決めた上限を、分岐後の数値比較で共通に使う説明と例。",
+      "usedFor": "スライドと絵コンテで参照。会員区分で決めた上限を分岐のあとで使う流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -82,9 +86,10 @@
       "contentId": "l2-follow-up/t3-subtract-assignment/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-subtraction-assignment-20261204",
-        "SRC-typescriptbook-values-types-variables-number"
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "減算代入の構文と数値の変数を返却後の冊数で更新する説明と例。",
+      "usedFor": "スライドと絵コンテで参照。減算代入で引いた結果を同じ変数に記録する流れを、コード例・確認問題・更新結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

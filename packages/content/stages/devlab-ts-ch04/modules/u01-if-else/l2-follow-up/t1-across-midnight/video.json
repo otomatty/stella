@@ -1,0 +1,482 @@
+{
+  "schema": 2,
+  "summary": [
+    "夜の区間は20時以降です。",
+    "翌朝の区間は7時より前です。",
+    "どちらかの比較が成り立てば、true を返します。"
+  ],
+  "brief": {
+    "goal": "夜間の返却受付を `hour >= 20 || hour < 7` と書き、両端の時刻で確かめられる。",
+    "stuck": "20時以降だけを調べると、日付が変わったあとの受付時間を取りこぼす。",
+    "points": ["夜間の受付時間を二つの区間に分け、どちらかの比較が成り立つかを調べます。"],
+    "leaveOut": ["時刻の入力検証", "分を含む時刻"]
+  },
+  "scenes": [
+    {
+      "id": "evening-only",
+      "kind": "code",
+      "role": "example",
+      "title": "夜の条件だけでは翌朝が抜ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "TypeScriptでnumber型の型注釈はnumberを用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function nightDropAvailable(hour: number): boolean {",
+        "  return hour >= 20;",
+        "}",
+        "console.log(nightDropAvailable(0)); // false"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "numberLine",
+        "from": 19,
+        "to": 23
+      },
+      "beats": [
+        {
+          "say": "夜間の返却口は20時に開きます。",
+          "speech": "夜間の返却口は二十時に開きます。",
+          "plot": {
+            "at": 20,
+            "label": "20時"
+          },
+          "part": {
+            "line": 1,
+            "text": "20"
+          }
+        },
+        {
+          "say": "時刻は0から23までの整数で受け取ります。",
+          "speech": "時刻は零から二十三までの整数で受け取ります。",
+          "part": {
+            "line": 0,
+            "text": "hour: number"
+          }
+        },
+        {
+          "say": "20時以降なら、この比較が成り立ちます。",
+          "speech": "二十時以降なら、この比較が成り立ちます。",
+          "range": [20, 23],
+          "tick": [
+            {
+              "at": 20,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 1,
+            "text": "hour >= 20"
+          }
+        },
+        {
+          "say": "日付が変わる前の23時も受付時間です。",
+          "speech": "日付が変わる前の二十三時も受付時間です。",
+          "plot": {
+            "at": 23,
+            "label": "23時"
+          },
+          "tick": [
+            {
+              "at": 23,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "日付が変わると、時刻は0時に戻ります。",
+          "speech": "日付が変わると、時刻は零時に戻ります。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "(0)"
+          }
+        },
+        {
+          "say": "この条件だけでは、翌朝の受付が抜けます。",
+          "part": {
+            "line": 3,
+            "text": "false"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join-night-and-morning",
+      "kind": "code",
+      "role": "syntax",
+      "title": "夜と翌朝の区間をつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function nightDropAvailable(hour: number): boolean {",
+        "  return hour >= 20 || hour < 7;",
+        "}"
+      ],
+      "show": [0, 2],
+      "panel": {
+        "kind": "numberLine",
+        "from": 0,
+        "to": 7
+      },
+      "beats": [
+        {
+          "say": "夜の区間は20時以降です。",
+          "speech": "夜の区間は二十時以降です。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "hour >= 20"
+          }
+        },
+        {
+          "say": "翌朝の区間は7時より前です。",
+          "speech": "翌朝の区間は七時より前です。",
+          "part": {
+            "line": 1,
+            "text": "hour < 7"
+          },
+          "range": [0, 6]
+        },
+        {
+          "say": "0時は翌朝の区間に入ります。",
+          "speech": "零時は翌朝の区間に入ります。",
+          "plot": {
+            "at": 0,
+            "label": "0時"
+          },
+          "tick": [
+            {
+              "at": 0,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "閉まる時刻の7時は区間に入りません。",
+          "speech": "閉まる時刻の七時は区間に入りません。",
+          "plot": {
+            "at": 7,
+            "label": "7時"
+          },
+          "tick": [
+            {
+              "at": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "どちらかの比較が成り立てば、true を返します。",
+          "speech": "どちらかの比較が成り立てば、トゥルーを返します。",
+          "part": {
+            "line": 1,
+            "text": "||"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-night-hours-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "夜間の受付時間を判定する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function nightDropAvailable(hour: number): boolean {",
+        "// A",
+        "  return hour >= 20;",
+        "// B",
+        "  return hour >= 20 || hour < 7;",
+        "// C",
+        "  return hour < 7;"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "20時から翌朝7時の直前までを受付時間にする行はどれでしょうか。",
+          "speech": "二十時から翌朝七時の直前までを受付時間にする行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-night-hours-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "夜間の受付時間を判定する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function nightDropAvailable(hour: number): boolean {",
+        "// A",
+        "  return hour >= 20;",
+        "// B",
+        "  return hour >= 20 || hour < 7;",
+        "// C",
+        "  return hour < 7;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、翌朝の0時を受付時間から外します。",
+          "speech": "エーは、翌朝の零時を受付時間から外します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、夜と翌朝のどちらの区間も受付時間に含めます。",
+          "speech": "ビーは、夜と翌朝のどちらの区間も受付時間に含めます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、日付が変わる前の23時を受付時間から外します。",
+          "speech": "シーは、日付が変わる前の二十三時を受付時間から外します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening-hour-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "20時の前後で結果を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function nightDropAvailable(hour: number): boolean {",
+        "  return hour >= 20 || hour < 7;",
+        "}",
+        "console.log(nightDropAvailable(19));",
+        "console.log(nightDropAvailable(20));",
+        "console.log(nightDropAvailable(21));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "nightDropAvailable(19)",
+            "result": "false"
+          },
+          {
+            "call": "nightDropAvailable(20)",
+            "result": "true"
+          },
+          {
+            "call": "nightDropAvailable(21)",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "19時は開く前なので、受付時間に入りません。",
+          "speech": "十九時は開く前なので、受付時間に入りません。",
+          "type": [3],
+          "row": [0],
+          "part": {
+            "line": 1,
+            "text": "hour >= 20"
+          }
+        },
+        {
+          "say": "20時ちょうどは、夜の区間に入ります。",
+          "speech": "二十時ちょうどは、夜の区間に入ります。",
+          "type": [4],
+          "row": [1],
+          "part": {
+            "line": 1,
+            "text": "hour >= 20"
+          }
+        },
+        {
+          "say": "開いたあとの21時も、夜の区間に入ります。",
+          "speech": "開いたあとの二十一時も、夜の区間に入ります。",
+          "type": [5],
+          "row": [2],
+          "part": {
+            "line": 1,
+            "text": "hour >= 20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "closing-hour-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "7時の前後で結果を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function nightDropAvailable(hour: number): boolean {",
+        "  return hour >= 20 || hour < 7;",
+        "}",
+        "console.log(nightDropAvailable(6));",
+        "console.log(nightDropAvailable(7));",
+        "console.log(nightDropAvailable(8));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "nightDropAvailable(6)",
+            "result": "true"
+          },
+          {
+            "call": "nightDropAvailable(7)",
+            "result": "false"
+          },
+          {
+            "call": "nightDropAvailable(8)",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "閉まる前の6時は、翌朝の区間に入ります。",
+          "speech": "閉まる前の六時は、翌朝の区間に入ります。",
+          "type": [3],
+          "row": [0],
+          "part": {
+            "line": 1,
+            "text": "hour < 7"
+          }
+        },
+        {
+          "say": "7時ちょうどは、受付時間に入りません。",
+          "speech": "七時ちょうどは、受付時間に入りません。",
+          "type": [4],
+          "row": [1],
+          "part": {
+            "line": 1,
+            "text": "hour < 7"
+          }
+        },
+        {
+          "say": "閉まったあとの8時も、受付時間に入りません。",
+          "speech": "閉まったあとの八時も、受付時間に入りません。",
+          "type": [5],
+          "row": [2],
+          "part": {
+            "line": 1,
+            "text": "hour < 7"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "e5bad9f0cec6eedc45a599ac4f58f57592aa36f182902fabbca913bc984e613f"
+  }
+}

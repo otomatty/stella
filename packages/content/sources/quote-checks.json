@@ -1077,7 +1077,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "5be1593e15660cb5d8b011fbf8681640596f17f4a17934d8aadf24a36141e931",
-      "checkedAt": "2026-12-04T05:11:07.855Z",
+      "checkedAt": "2026-12-04T05:27:29.001Z",
       "method": "browser",
       "result": "found"
     },
@@ -1085,7 +1085,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "5cf66510c54d1e86fa69e79c2a4064a24ea4c95138cbe5d7f95989627ef048d0",
-      "checkedAt": "2026-12-03T04:53:28.758Z",
+      "checkedAt": "2026-12-04T05:27:29.003Z",
       "method": "browser",
       "result": "found"
     },
@@ -1093,7 +1093,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "8a5ed840d432caa70235ddb5e33a0d71891e7a5e0a5a8c6cd81947fc3ace9174",
-      "checkedAt": "2026-12-04T05:11:07.848Z",
+      "checkedAt": "2026-12-04T05:27:28.998Z",
       "method": "browser",
       "result": "found"
     },
@@ -1134,6 +1134,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "cc0f121ac0bf96750028f2d2fe7111c743ab4c5db2dfd88d08e72f29947f44af",
       "checkedAt": "2026-11-30T05:44:55.322Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "d60782a15dd58e8de712bcdb3e4df6d783f382194d6adf7dced3b84ce6334d9c",
+      "checkedAt": "2026-12-04T05:27:29.002Z",
       "method": "browser",
       "result": "found"
     },
@@ -1405,7 +1413,7 @@
       "ref": "SRC-mdn-js-logical-or-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR#description",
       "quoteHash": "fb4a62daec6898e8ad3f8c7223a4af5189585e05d28f49f67059e80892762ec2",
-      "checkedAt": "2026-11-30T17:21:18.551Z",
+      "checkedAt": "2026-12-04T05:27:28.933Z",
       "method": "browser",
       "result": "found"
     },
@@ -1613,7 +1621,7 @@
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
-      "checkedAt": "2026-12-04T05:11:07.941Z",
+      "checkedAt": "2026-12-04T05:27:28.586Z",
       "method": "browser",
       "result": "found"
     },
@@ -1862,6 +1870,22 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase",
       "quoteHash": "d3cb3a3b35d5a958b081dd85a76e2e7cd9b3b242ee33ec96e171f74104f78b1a",
       "checkedAt": "2026-12-01T01:22:14.713Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Subtraction_assignment",
+      "quoteHash": "2342aeb15049439f6bb7656f8586ba7d3058f78b5f4342b7be11d5a8961be578",
+      "checkedAt": "2026-12-04T05:27:30.296Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Subtraction_assignment",
+      "quoteHash": "d7b85c3da93f8fc941fe16058d85236aea2e6d73f6891eb4f57de27f55d1d4b9",
+      "checkedAt": "2026-12-04T05:27:30.296Z",
       "method": "browser",
       "result": "found"
     },
@@ -2446,6 +2470,14 @@
       "url": "https://typescriptbook.jp/reference/statements/if-else",
       "quoteHash": "1ff16e38b412cc0102221a967d569328f00d04fc8d955ee5723bd44c61a41ac0",
       "checkedAt": "2026-12-04T05:11:08.152Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-if-else",
+      "url": "https://typescriptbook.jp/reference/statements/if-else",
+      "quoteHash": "c72c2d9acfc2e6b853e958a152506a6f89dc7b13e9e31dbd4e1039348c3efbf7",
+      "checkedAt": "2026-12-04T05:27:30.355Z",
       "method": "browser",
       "result": "found"
     },
@@ -3477,7 +3509,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-number",
       "url": "https://typescriptbook.jp/reference/values-types-variables/number",
       "quoteHash": "5a3abbae89509fa599f247ae5c747306f45b98903534fa312df55aa8fd4c556b",
-      "checkedAt": "2026-12-04T05:11:08.265Z",
+      "checkedAt": "2026-12-04T05:27:29.123Z",
       "method": "browser",
       "result": "found"
     },
@@ -10649,6 +10681,159 @@
       "scene": "return-before-hold",
       "contentHash": "96a217f198d3819feddef01ad455b468b4af565c9919aa1c61881ba438749760",
       "checkedAt": "2026-12-04T05:07:19.421Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t1-across-midnight/video.json",
+      "scene": "choose-night-hours-answer",
+      "contentHash": "70f08249d59427abfa726808e5664153fda75c3b21b178063afbf99e1bf50721",
+      "checkedAt": "2026-12-04T05:22:43.567Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t1-across-midnight/video.json",
+      "scene": "choose-night-hours-quiz",
+      "contentHash": "aff954d90c9f36854d79c157761a8e4ecbc4d6347e632f8be26f770bc8556333",
+      "checkedAt": "2026-12-04T05:22:37.270Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t1-across-midnight/video.json",
+      "scene": "closing-hour-results",
+      "contentHash": "fb45cc57a8fb29b1b8c3ded6e5b27f6afb93d531604a9aa3e88ea07027de1a4f",
+      "checkedAt": "2026-12-04T05:22:57.447Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t1-across-midnight/video.json",
+      "scene": "evening-only",
+      "contentHash": "a5f3ae99338485ca9b09d57146a9e1e34f42032171e79dec7475fb483f16e110",
+      "checkedAt": "2026-12-04T05:22:21.043Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t1-across-midnight/video.json",
+      "scene": "join-night-and-morning",
+      "contentHash": "333175b3d5fcaabfd4fba5711ad1aaa913c68d1608a6000aa2bf983ad23ab30f",
+      "checkedAt": "2026-12-04T05:22:28.930Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t1-across-midnight/video.json",
+      "scene": "opening-hour-results",
+      "contentHash": "549b6007bc92b39bab46d88492a6d556fc640744b9b85ef361c1853f2a86fb5d",
+      "checkedAt": "2026-12-04T05:22:49.775Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t2-choose-then-use/video.json",
+      "scene": "choose-limit-comparison-answer",
+      "contentHash": "30bada3112fc3f7f09a1b2a0babaa0a01878d25b648db45698840f0a43fdd464",
+      "checkedAt": "2026-12-04T05:23:32.449Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t2-choose-then-use/video.json",
+      "scene": "choose-limit-comparison-quiz",
+      "contentHash": "629fa0767785b418848397d568e2814acf54f3c4d14047e2767c4316f34edeb0",
+      "checkedAt": "2026-12-04T05:23:17.276Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t2-choose-then-use/video.json",
+      "scene": "compare-in-each-branch",
+      "contentHash": "fae4389e66b007bcedb3b0492163fa15d2005d5486ec333becbfa64aa8c70a95",
+      "checkedAt": "2026-12-04T05:23:03.728Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t2-choose-then-use/video.json",
+      "scene": "regular-member-results",
+      "contentHash": "118f0350690acde144b3c58ee564b614f42a915624cd4239d3d688c40eb9b5a9",
+      "checkedAt": "2026-12-04T05:23:43.092Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t2-choose-then-use/video.json",
+      "scene": "set-limit-then-compare",
+      "contentHash": "08a61170960fb6860af1dbfdcc70affdcb37d6a72c4fcfb2175f512e7c2485d9",
+      "checkedAt": "2026-12-04T05:23:11.153Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t2-choose-then-use/video.json",
+      "scene": "temporary-member-results",
+      "contentHash": "c429fead58915cff9d211c66226ae83eee75244454161f3a5ce167e31c0f46fc",
+      "checkedAt": "2026-12-04T05:23:51.484Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t3-subtract-assignment/video.json",
+      "scene": "choose-copy-update-answer",
+      "contentHash": "909884cee118f32d70c7c04ab27e30b5b65056b3608fd011f3f1fd3d88b140f4",
+      "checkedAt": "2026-12-04T05:27:52.415Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t3-subtract-assignment/video.json",
+      "scene": "choose-copy-update-quiz",
+      "contentHash": "5c71f1f6ae15a96c20eca1e2cc0b5613eb899ac05568388e6c9d54bd48826047",
+      "checkedAt": "2026-12-04T05:27:45.944Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t3-subtract-assignment/video.json",
+      "scene": "compare-copy-updates",
+      "contentHash": "62dbba08e9ff5481eeefcc9f4164cf2a6d34fa7e4bfd951c33d295dd11479ccd",
+      "checkedAt": "2026-12-04T05:28:01.022Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t3-subtract-assignment/video.json",
+      "scene": "subtract-and-store",
+      "contentHash": "b1f6fed71c58f1fab4abd4bbadcc21f64756b9ab2d3ac18d39f7efdc4e0e8672",
+      "checkedAt": "2026-12-04T05:27:38.671Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u01-if-else/l2-follow-up/t3-subtract-assignment/video.json",
+      "scene": "subtract-without-storing",
+      "contentHash": "4866fbcca21d30fdaaf1c3db39dd30359598285b7a7d9ef571c65a5064a6367c",
+      "checkedAt": "2026-12-04T05:27:30.444Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

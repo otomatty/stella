@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-logical-or-20261119]
+sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-logical-or-20261119, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 1-2-1
 title: 日付をまたぐ時間帯を判定する
 takeaway: "夜間の返却時間は、20 時以降と翌朝 7 時より前に分けて、どちらかに入るかを調べます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-if-else, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-typescriptbook-statements-if-else, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 1-2-2
 title: 決めた値を分岐のあとで使う
 takeaway: "会員区分ごとに貸出上限を変数へ入れると、分岐のあとで貸出中の冊数と比べられます。"

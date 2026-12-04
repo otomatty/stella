@@ -1,0 +1,451 @@
+{
+  "schema": 2,
+  "summary": [
+    "会員区分の分岐で、貸出上限を決めます。",
+    "分岐のあとで、貸出中の冊数を上限と比べます。"
+  ],
+  "brief": {
+    "goal": "会員区分ごとに貸出上限を変数に入れ、分岐のあとで貸出中の冊数と比較できる。",
+    "stuck": "会員区分ごとに同じ比較を書き、どこまでを分岐の中で行えばよいか迷う。",
+    "points": ["会員区分の分岐で貸出上限を決めてから、分岐の外で貸出中の冊数と一度だけ比べます。"],
+    "leaveOut": ["三項演算子で上限を選ぶ方法", "冊数の入力検証"]
+  },
+  "scenes": [
+    {
+      "id": "compare-in-each-branch",
+      "kind": "code",
+      "role": "example",
+      "title": "会員区分ごとに比較を書いている",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "上のコードと同じロジックをif-elseで書く場合は、ifブロックの手前で結果を代入する変数をletで宣言します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function canBorrowAnother(",
+        "  isRegularMember: boolean, borrowedCopies: number,",
+        "): boolean {",
+        "  if (isRegularMember) {",
+        "    return borrowedCopies < 5;",
+        "  } else {",
+        "    return borrowedCopies < 2;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出中の本がある人に、もう1冊貸せるかを調べます。",
+          "speech": "貸出中の本がある人に、もう一冊貸せるかを調べます。",
+          "focus": [0, 1, 2]
+        },
+        {
+          "say": "一般会員の貸出上限は5冊です。",
+          "speech": "一般会員の貸出上限は五冊です。",
+          "part": {
+            "line": 4,
+            "text": "5"
+          }
+        },
+        {
+          "say": "臨時会員の貸出上限は2冊です。",
+          "speech": "臨時会員の貸出上限は二冊です。",
+          "part": {
+            "line": 6,
+            "text": "2"
+          }
+        },
+        {
+          "say": "貸出中の冊数と上限を比べる行が2か所にあります。",
+          "speech": "貸出中の冊数と上限を比べる行が二か所にあります。",
+          "focus": [4, 6]
+        }
+      ]
+    },
+    {
+      "id": "set-limit-then-compare",
+      "kind": "code",
+      "role": "syntax",
+      "title": "上限を決めてから一度だけ比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "上のコードと同じロジックをif-elseで書く場合は、ifブロックの手前で結果を代入する変数をletで宣言します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function canBorrowAnother(",
+        "  isRegularMember: boolean, borrowedCopies: number,",
+        "): boolean {",
+        "  let loanLimit: number;",
+        "  if (isRegularMember) {",
+        "    loanLimit = 5;",
+        "  } else {",
+        "    loanLimit = 2;",
+        "  }",
+        "  return borrowedCopies < loanLimit;",
+        "}"
+      ],
+      "show": [0, 1, 2, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["isRegularMember", "loanLimit"]
+      },
+      "beats": [
+        {
+          "say": "分岐の前に、貸出上限を入れる変数を用意します。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "loanLimit"
+          }
+        },
+        {
+          "say": "会員区分の分岐で、貸出上限を決めます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "isRegularMember"
+          }
+        },
+        {
+          "say": "一般会員の分岐では、貸出上限に5を入れます。",
+          "speech": "一般会員の分岐では、貸出上限に五を入れます。",
+          "type": [5],
+          "focus": [5],
+          "set": {
+            "isRegularMember": "true",
+            "loanLimit": "5"
+          }
+        },
+        {
+          "say": "臨時会員の分岐では、貸出上限に2を入れます。",
+          "speech": "臨時会員の分岐では、貸出上限に二を入れます。",
+          "type": [6, 7, 8],
+          "focus": [7],
+          "set": {
+            "isRegularMember": "false",
+            "loanLimit": "2"
+          }
+        },
+        {
+          "say": "分岐のあとで、貸出中の冊数を上限と比べます。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "borrowedCopies < loanLimit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-limit-comparison-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "分岐のあとに置く比較",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "上のコードと同じロジックをif-elseで書く場合は、ifブロックの手前で結果を代入する変数をletで宣言します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function canBorrowAnother(",
+        "  isRegularMember: boolean, borrowedCopies: number,",
+        "): boolean {",
+        "  let loanLimit: number;",
+        "  if (isRegularMember) { loanLimit = 5; }",
+        "  else { loanLimit = 2; }",
+        "// A",
+        "  return borrowedCopies < 2;",
+        "// B",
+        "  return borrowedCopies < loanLimit;",
+        "// C",
+        "  return borrowedCopies < 5;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "どちらの会員にも、分岐で決めた上限を使う行はどれでしょうか。",
+          "type": [6, 7, 8, 9, 10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "choose-limit-comparison-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "分岐のあとに置く比較の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "上のコードと同じロジックをif-elseで書く場合は、ifブロックの手前で結果を代入する変数をletで宣言します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function canBorrowAnother(",
+        "  isRegularMember: boolean, borrowedCopies: number,",
+        "): boolean {",
+        "  let loanLimit: number;",
+        "  if (isRegularMember) { loanLimit = 5; }",
+        "  else { loanLimit = 2; }",
+        "// A",
+        "  return borrowedCopies < 2;",
+        "// B",
+        "  return borrowedCopies < loanLimit;",
+        "// C",
+        "  return borrowedCopies < 5;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、一般会員にも臨時会員の上限を使います。",
+          "speech": "エーは、一般会員にも臨時会員の上限を使います。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、分岐で決めた上限を、貸出中の冊数と比べます。",
+          "speech": "ビーは、分岐で決めた上限を、貸出中の冊数と比べます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、臨時会員にも一般会員の上限を使います。",
+          "speech": "シーは、臨時会員にも一般会員の上限を使います。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular-member-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "一般会員の上限の前後",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "上のコードと同じロジックをif-elseで書く場合は、ifブロックの手前で結果を代入する変数をletで宣言します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function canBorrowAnother(",
+        "  isRegularMember: boolean, borrowedCopies: number,",
+        "): boolean {",
+        "  let loanLimit: number;",
+        "  if (isRegularMember) {",
+        "    loanLimit = 5;",
+        "  } else {",
+        "    loanLimit = 2;",
+        "  }",
+        "  return borrowedCopies < loanLimit;",
+        "}",
+        "console.log(canBorrowAnother(true, 4));",
+        "console.log(canBorrowAnother(true, 5));",
+        "console.log(canBorrowAnother(true, 6));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "canBorrowAnother(true, 4)",
+            "result": "true"
+          },
+          {
+            "call": "canBorrowAnother(true, 5)",
+            "result": "false"
+          },
+          {
+            "call": "canBorrowAnother(true, 6)",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一般会員の上限は、分岐で決めた5冊です。",
+          "speech": "一般会員の上限は、分岐で決めた五冊です。",
+          "focus": [5]
+        },
+        {
+          "say": "4冊なら、上限まであと1冊借りられます。",
+          "speech": "四冊なら、上限まであと一冊借りられます。",
+          "type": [11],
+          "row": [0],
+          "focus": [11]
+        },
+        {
+          "say": "5冊で上限に達すると、追加では借りられません。",
+          "speech": "五冊で上限に達すると、追加では借りられません。",
+          "type": [12],
+          "row": [1],
+          "focus": [12]
+        },
+        {
+          "say": "上限を超える6冊でも、追加では借りられません。",
+          "speech": "上限を超える六冊でも、追加では借りられません。",
+          "type": [13],
+          "row": [2],
+          "focus": [13]
+        }
+      ]
+    },
+    {
+      "id": "temporary-member-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "臨時会員の上限の前後",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "上のコードと同じロジックをif-elseで書く場合は、ifブロックの手前で結果を代入する変数をletで宣言します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function canBorrowAnother(",
+        "  isRegularMember: boolean, borrowedCopies: number,",
+        "): boolean {",
+        "  let loanLimit: number;",
+        "  if (isRegularMember) {",
+        "    loanLimit = 5;",
+        "  } else {",
+        "    loanLimit = 2;",
+        "  }",
+        "  return borrowedCopies < loanLimit;",
+        "}",
+        "console.log(canBorrowAnother(false, 1));",
+        "console.log(canBorrowAnother(false, 2));",
+        "console.log(canBorrowAnother(false, 3));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["isRegularMember", "loanLimit", "borrowedCopies", "結果"]
+      },
+      "beats": [
+        {
+          "say": "臨時会員の上限は、分岐で決めた2冊です。",
+          "speech": "臨時会員の上限は、分岐で決めた二冊です。",
+          "focus": [7],
+          "set": {
+            "isRegularMember": "false",
+            "loanLimit": "2"
+          }
+        },
+        {
+          "say": "1冊なら、上限まであと1冊借りられます。",
+          "speech": "一冊なら、上限まであと一冊借りられます。",
+          "type": [11],
+          "focus": [11],
+          "set": {
+            "borrowedCopies": "1",
+            "結果": "true"
+          }
+        },
+        {
+          "say": "2冊で上限に達すると、追加では借りられません。",
+          "speech": "二冊で上限に達すると、追加では借りられません。",
+          "type": [12],
+          "focus": [12],
+          "set": {
+            "borrowedCopies": "2",
+            "結果": "false"
+          }
+        },
+        {
+          "say": "上限を超える3冊でも、追加では借りられません。",
+          "speech": "上限を超える三冊でも、追加では借りられません。",
+          "type": [13],
+          "focus": [13],
+          "set": {
+            "borrowedCopies": "3"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "68d5db066d1a9d9c72f6065a6490fac6e366ab11b37bd44c6d2aeef4a377fbe6"
+  }
+}

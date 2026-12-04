@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-subtraction-assignment-20261204, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-subtraction-assignment-20261204, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119]
 id: 1-2-3
 title: 引いた値を同じ変数へ入れる
 takeaway: "返却した冊数を差し引き、残った冊数を同じ変数に入れるときは -= を使います。"
