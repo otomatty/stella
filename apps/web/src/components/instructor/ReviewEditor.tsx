@@ -1,6 +1,7 @@
 import { manualCompletionUrl } from "@/lib/manual-completion";
 import { useEffect, useId, useRef, useState, useMemo, type ComponentProps } from "react";
 import { toast } from "sonner";
+import { CodeLines } from "@/components/common/CodeBlock";
 import {
   ChevronLeft,
   ThumbsUp,
@@ -30,7 +31,7 @@ import { SubmissionConflictError, formatSubmittedAt } from "@/lib/submissions-st
 import { passByLabel } from "@/lib/review-queue";
 import { fetchSubmissionById } from "@/lib/submissions-api";
 import { cn } from "@/lib/utils";
-import { type CodeSegment, highlightSubmission } from "@/lib/submission-highlight";
+import { type CodeSegment, highlightCode } from "@/lib/code-highlight";
 import { CiRunPanel } from "./CiRunPanel";
 import { CommentTemplatePicker } from "./CommentTemplatePicker";
 
@@ -109,11 +110,11 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
   const sourceCode = submission?.taskId
     ? (taskDetail?.taskFiles?.find((file) => file.path === selectedFile)?.text ?? "")
     : (submission?.codeLines.join("\n") ?? "");
-  const fallbackLanguage = submission?.taskId ? undefined : "javascript";
-  const sourceFilename = submission?.taskId ? selectedFile : "";
+  const language = submission?.taskId ? undefined : "javascript";
+  const filename = submission?.taskId ? selectedFile : undefined;
   const codeLines = useMemo(
-    () => highlightSubmission(sourceCode, sourceFilename, fallbackLanguage),
-    [sourceCode, sourceFilename, fallbackLanguage],
+    () => highlightCode(sourceCode, { filename, language }),
+    [sourceCode, filename, language],
   );
 
   if (!submissionId || !submission) {
@@ -161,9 +162,7 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
   const maxScore = rubric.reduce((a, r) => a + r.max, 0);
   const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
 
-  const lineMarks: SubmissionLineMarks = {
-    commentedLines: new Set(suggestions.filter((s) => s.adopted === true).map((s) => s.line)),
-  };
+  const commentedLines = new Set(suggestions.filter((s) => s.adopted === true).map((s) => s.line));
 
   // まだ誰も確定していない提出は「確定しなかったときだけ確定」にする (別の講師が先に確定して
   // いれば 409 でキューに戻す)。確定済みの提出の訂正は従来どおり上書きする。
@@ -370,7 +369,7 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
             <span className="text-[11.5px] text-ink-3">{codeLines.length}行</span>
           </div>
           <div className="flex-1 overflow-auto py-3.5 font-mono text-[12.5px] leading-[1.6] code-viewer-bg max-lg:max-h-[60vh]">
-            {renderCodeLines(codeLines, 1, codeLines.length, lineMarks)}
+            <ReviewCodeLines lines={codeLines} commentedLines={commentedLines} />
           </div>
         </div>
 
@@ -514,54 +513,45 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
   );
 };
 
-interface SubmissionLineMarks {
+function ReviewCodeLines({
+  lines,
+  commentedLines,
+}: {
+  lines: CodeSegment[][];
   commentedLines: ReadonlySet<number>;
-}
-
-function renderCodeLines(
-  lines: CodeSegment[][],
-  startLine: number,
-  endLine: number,
-  marks?: SubmissionLineMarks,
-) {
+}) {
   return (
     <div className="min-w-full w-max">
-      {lines.slice(startLine - 1, endLine).map((segments, index) => {
-        const line = startLine + index;
-        const isCommented = marks?.commentedLines.has(line);
-        return (
-          <div
-            key={line}
-            data-submission-line={marks ? line : undefined}
-            className={cn(
-              "relative flex items-baseline gap-4 px-4 sm:px-5",
-              isCommented ? "code-viewer-commented" : "code-viewer-hover",
-            )}
-          >
+      <CodeLines
+        lines={lines}
+        renderLine={(line, tokens) => {
+          const isCommented = commentedLines.has(line);
+          return (
             <div
+              data-submission-line={line}
               className={cn(
-                "w-[30px] text-right shrink-0 select-none",
-                isCommented ? "code-viewer-ln-commented" : "code-viewer-ln",
+                "relative flex items-baseline gap-4 px-4 sm:px-5",
+                isCommented ? "code-viewer-commented" : "code-viewer-hover",
               )}
             >
-              {line}
-            </div>
-            <code className="flex-1 whitespace-pre">
-              {segments.map((segment, tokenIndex) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: トークンの位置が同一性
-                <span key={tokenIndex} className={segment.className || undefined}>
-                  {segment.text}
+              <div
+                className={cn(
+                  "w-[30px] text-right shrink-0 select-none",
+                  isCommented ? "code-viewer-ln-commented" : "code-viewer-ln",
+                )}
+              >
+                {line}
+              </div>
+              <code className="flex-1 whitespace-pre">{tokens}</code>
+              {isCommented ? (
+                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 code-comment-indicator text-[10px] px-1.5 py-[1px] rounded-lg font-semibold">
+                  レビュー
                 </span>
-              ))}
-            </code>
-            {isCommented ? (
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 code-comment-indicator text-[10px] px-1.5 py-[1px] rounded-lg font-semibold">
-                レビュー
-              </span>
-            ) : null}
-          </div>
-        );
-      })}
+              ) : null}
+            </div>
+          );
+        }}
+      />
     </div>
   );
 }

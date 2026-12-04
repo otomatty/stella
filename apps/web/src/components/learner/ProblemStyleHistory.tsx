@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CodeBlock } from "@/components/common/CodeBlock";
 import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import type {
   StyleCondition,
@@ -24,11 +25,11 @@ export function StyleFeedback({ feedback }: { feedback: StyleReviewFeedback }) {
         <div key={condition} className="grid gap-2 sm:grid-cols-2">
           <div className="min-w-0">
             <p className="text-xs text-ink-2">いまの書き方</p>
-            <pre className="overflow-auto rounded bg-sunken p-2 text-xs">{before}</pre>
+            <CodeBlock code={before} language="typescript" className="p-2" />
           </div>
           <div className="min-w-0">
             <p className="text-xs text-ink-2">直した書き方の例</p>
-            <pre className="overflow-auto rounded bg-sunken p-2 text-xs">{after}</pre>
+            <CodeBlock code={after} language="typescript" className="p-2" />
           </div>
         </div>
       ))}
