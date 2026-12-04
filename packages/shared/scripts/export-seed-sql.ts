@@ -890,6 +890,18 @@ if (!contentOnly) {
       ].join(" "),
     );
   }
+
+  // レビュー画面の E2E (apps/web/e2e/review-queue.spec.ts) と一覧の確認に使う未添削の提出。
+  const SEED_SUBMISSION = "seed-submission-pending-1";
+  const entryStage = content.stages.find((c) => c.id === "dev-env-basics");
+  const firstLesson = entryStage?.sections?.[0]?.lessons?.[0];
+  const entryLessonId =
+    entryStage && firstLesson
+      ? lessonUuid("ses", entryStage.id, firstLesson.id)
+      : lessonUuid("ses", "dev-env-basics", "m0-l1-t1");
+  lines.push(
+    `insert into ${tbl("submissions")} (id, tenant_id, student_id, lesson_id, assignment_id, stage_title, section_title, assignment_title, code, status, priority, attempt, ai_ready, ai_suggestions, rubric, review_notes, verdict, submitted_at, reviewed_at, reviewer_id) values ('${SEED_SUBMISSION}', 'ses', '${SEED_LEARNER}', '${entryLessonId}', null, ${strLit(entryStage?.title ?? "STELLAの使い方")}, ${strLit(entryStage?.sections?.[0]?.title ?? "M0. オリエンテーション")}, ${strLit("console.log で文字を出す")}, ${strLit("console.log('hello');\n")}, 'pending', 'normal', 1, ${isSqlite ? "0" : "false"}, '[]', '[]', '', null, ${nowExpr()}, null, null) on conflict (id) ${doUpdate("submissions", ["code", "status", "student_id", "assignment_id"])};`,
+  );
 }
 
 if (!isSqlite) lines.push("commit;");
