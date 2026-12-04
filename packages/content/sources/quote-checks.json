@@ -13084,6 +13084,51 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t1-regex-boundaries/video.json",
+      "scene": "anchor-both-ends",
+      "contentHash": "83b32dffe30c91ed768765e4849b882262f8f954402967b71d00e09098885766",
+      "checkedAt": "2026-12-04T07:38:28.345Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t1-regex-boundaries/video.json",
+      "scene": "choose-shelf-tag-answer",
+      "contentHash": "e5e5ac5eb210ee6f34013f4b24c1f38316910583d8e796289f026e96ab03b85c",
+      "checkedAt": "2026-12-04T07:38:53.118Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t1-regex-boundaries/video.json",
+      "scene": "choose-shelf-tag-quiz",
+      "contentHash": "fc89437ab81084c33539a754e433fb89a0311d65b097801adb24c52e78b54bee",
+      "checkedAt": "2026-12-04T07:38:35.312Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t1-regex-boundaries/video.json",
+      "scene": "extra-characters",
+      "contentHash": "7e5546cd5953f9be348d330dd8dbb22d6af81871e83c52ade3a91daaa8845131",
+      "checkedAt": "2026-12-04T07:39:01.199Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t1-regex-boundaries/video.json",
+      "scene": "part-of-shelf-tag",
+      "contentHash": "d99fd3e85e06ab7c1cc048f5850857926cca66c64ed54fbffb2a3fbdf31a1782",
+      "checkedAt": "2026-12-04T07:38:19.891Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }

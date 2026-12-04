@@ -1,0 +1,517 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "値が `null` か配列かを先に調べ、残った読取値には `typeof` の結果を使える。",
+    "stuck": "未読取と棚コードの一覧は、typeof の結果がどちらも object になる。",
+    "points": [
+      "null と配列は先に別々に判定し、残りだけを typeof で分類する。"
+    ],
+    "leaveOut": "Date の instanceof による分類は扱わない。"
+  },
+  "summary": [
+    "null と配列を先に別々に確かめる",
+    "残った値は typeof で分類する"
+  ],
+  "scenes": [
+    {
+      "id": "same-typeof-result",
+      "role": "example",
+      "title": "未読取と一覧が同じ結果になる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In the printAll function, we try to check if strs is an object to see if it’s an array type (now might be a good time to reinforce that arrays are object types in JavaScript). But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+        }
+      ],
+      "code": [
+        "function scanKind(value: unknown): string {",
+        "  return typeof value;",
+        "}",
+        "const codes = [\"B7\"];",
+        "console.log(scanKind(null));",
+        "console.log(scanKind(codes));",
+        "console.log(scanKind(\"B7\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "typeof の結果"
+        ]
+      },
+      "beats": [
+        {
+          "say": "読取端末では、未読取を null で記録します。",
+          "speech": "読取端末では、未読取をヌルで記録します。",
+          "focus": [
+            4
+          ],
+          "set": {
+            "入力": "null"
+          }
+        },
+        {
+          "say": "棚コードの一覧も届きます。",
+          "focus": [
+            3,
+            5
+          ],
+          "set": {
+            "入力": "[\"B7\"]"
+          }
+        },
+        {
+          "say": "一覧を typeof だけで調べた結果は object です。",
+          "speech": "一覧をタイプオブだけで調べた結果はオブジェクトです。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "typeof の結果": "\"object\""
+          }
+        },
+        {
+          "say": "未読取に戻しても、結果は object のままです。",
+          "speech": "未読取に戻しても、結果はオブジェクトのままです。",
+          "focus": [
+            4
+          ],
+          "set": {
+            "入力": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "classify-special-inputs",
+      "role": "syntax",
+      "title": "個別に確かめて先に返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "code": [
+        "function scanKind(value: unknown): string {",
+        "  if (value === null) {",
+        "    return \"null\";",
+        "  }",
+        "  if (Array.isArray(value)) {",
+        "    return \"array\";",
+        "  }",
+        "  return typeof value;",
+        "}"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "value の型",
+          "残った入力"
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初に、値が null と等しいかを確かめます。",
+          "speech": "最初に、値がヌルと等しいかを確かめます。",
+          "type": [
+            1
+          ],
+          "focus": [
+            1
+          ],
+          "set": {
+            "value の型": "unknown"
+          }
+        },
+        {
+          "say": "未読取なら、文字列の null を返して終わります。",
+          "speech": "未読取なら、文字列のヌルを返して終わります。",
+          "type": [
+            2,
+            3
+          ],
+          "focus": [
+            2
+          ],
+          "set": {
+            "value の型": "null"
+          }
+        },
+        {
+          "say": "次の行では、残った値が配列かを確かめます。",
+          "type": [
+            4
+          ],
+          "focus": [
+            4
+          ],
+          "set": {
+            "value の型": "unknown",
+            "残った入力": "null 以外"
+          }
+        },
+        {
+          "say": "配列なら、array を返して終わります。",
+          "speech": "配列なら、アレイを返して終わります。",
+          "type": [
+            5,
+            6
+          ],
+          "focus": [
+            5
+          ],
+          "set": {
+            "value の型": "any[]"
+          }
+        },
+        {
+          "say": "残った値は typeof で分類します。",
+          "speech": "残った値はタイプオブで分類します。",
+          "type": [
+            7,
+            8
+          ],
+          "focus": [
+            7
+          ],
+          "set": {
+            "value の型": "unknown",
+            "残った入力": "null と配列以外"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-unread-check-quiz",
+      "role": "quiz",
+      "title": "未読取だけを先に返す行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In the printAll function, we try to check if strs is an object to see if it’s an array type (now might be a good time to reinforce that arrays are object types in JavaScript). But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "function scanKind(value: unknown): string {",
+        "// A",
+        "  if (typeof value === \"object\") { return \"null\"; }",
+        "// B",
+        "  if (Array.isArray(value)) { return \"null\"; }",
+        "// C",
+        "  if (value === null) { return \"null\"; }",
+        "  if (Array.isArray(value)) {",
+        "    return \"array\";",
+        "  }",
+        "  return typeof value;",
+        "}"
+      ],
+      "show": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "未読取のときだけ、最初の行で返すにはどの条件を使いますか。",
+          "type": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-unread-check-answer",
+      "role": "answer",
+      "title": "未読取だけを先に返す行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In the printAll function, we try to check if strs is an object to see if it’s an array type (now might be a good time to reinforce that arrays are object types in JavaScript). But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "function scanKind(value: unknown): string {",
+        "// A",
+        "  if (typeof value === \"object\") { return \"null\"; }",
+        "// B",
+        "  if (Array.isArray(value)) { return \"null\"; }",
+        "// C",
+        "  if (value === null) { return \"null\"; }",
+        "  if (Array.isArray(value)) {",
+        "    return \"array\";",
+        "  }",
+        "  return typeof value;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、一覧でも、文字列の null を返します。",
+          "speech": "エーは、一覧でも、文字列のヌルを返します。",
+          "focus": [
+            1,
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、未読取を拾わず、一覧で文字列の null を返します。",
+          "speech": "ビーは、未読取を拾わず、一覧で文字列のヌルを返します。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、値が null のときだけ、文字列の null を返します。",
+          "speech": "シーは、値がヌルのときだけ、文字列のヌルを返します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-unclassified-code",
+      "role": "explain",
+      "title": "残りの棚コードに進む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+        }
+      ],
+      "code": [
+        "function scanKind(value: unknown): string {",
+        "  if (value === null) {",
+        "    return \"null\";",
+        "  }",
+        "  if (Array.isArray(value)) {",
+        "    return \"array\";",
+        "  }",
+        "  return typeof value;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "value",
+          "判定",
+          "結果"
+        ]
+      },
+      "beats": [
+        {
+          "say": "一覧の外にある文字列 B7 を渡します。",
+          "speech": "一覧の外にある文字列ビーななを渡します。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "value": "\"B7\""
+          }
+        },
+        {
+          "say": "未読取の条件は成り立ちません。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "配列かを調べても false です。",
+          "speech": "配列かを調べてもフォールスです。",
+          "focus": [
+            4
+          ],
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "最後の typeof は、string を返します。",
+          "speech": "最後のタイプオブは、ストリングを返します。",
+          "focus": [
+            7
+          ],
+          "set": {
+            "結果": "\"string\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-scan-kinds",
+      "role": "apply",
+      "title": "三つの分類が返る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "Number\t\"number\"\nBigInt\t\"bigint\"\nString\t\"string\""
+        }
+      ],
+      "code": [
+        "function scanKind(value: unknown): string {",
+        "  if (value === null) {",
+        "    return \"null\";",
+        "  }",
+        "  if (Array.isArray(value)) {",
+        "    return \"array\";",
+        "  }",
+        "  return typeof value;",
+        "}",
+        "const codes = [\"B7\"];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "scanKind(null)",
+            "result": "\"null\""
+          },
+          {
+            "call": "scanKind(codes)",
+            "result": "\"array\""
+          },
+          {
+            "call": "scanKind(\"B7\")",
+            "result": "\"string\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "未読取では、最初の return が選ばれます。",
+          "speech": "未読取では、最初のリターンが選ばれます。",
+          "focus": [
+            2
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "一覧の codes では、二つ目の return が選ばれます。",
+          "speech": "一覧のコーズでは、二つ目のリターンが選ばれます。",
+          "focus": [
+            5,
+            9
+          ],
+          "row": [
+            1
+          ]
+        },
+        {
+          "say": "文字列の B7 では、最後の return が選ばれます。",
+          "speech": "文字列のビーななでは、最後のリターンが選ばれます。",
+          "focus": [
+            7
+          ],
+          "row": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

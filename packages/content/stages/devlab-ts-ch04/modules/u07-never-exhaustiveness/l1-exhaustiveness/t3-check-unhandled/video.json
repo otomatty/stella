@@ -1,0 +1,600 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧券の区分を `switch` で分け、`default` に残る値を `never` 型の引数に渡して分岐の漏れを検出できる。",
+    "stuck": "default があるだけで、追加した区分の案内漏れにも気づけると思ってしまう。",
+    "points": [
+      "default に残る区分を never 型の引数に渡して、分岐の漏れを確かめる。"
+    ],
+    "leaveOut": [
+      "型アサーションで入力を強制する方法、例外を捕まえる書き方。"
+    ]
+  },
+  "summary": [
+    "全候補を扱った default では pass の型が never",
+    "case を足し忘れると default の呼び出しで型エラー"
+  ],
+  "scenes": [
+    {
+      "id": "pass-cases",
+      "role": "example",
+      "title": "閲覧券と二つの案内",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function passGuide(pass: \"day\" | \"hold\"): string {",
+        "  switch (pass) {",
+        "    case \"day\":",
+        "      return \"当日席\";",
+        "    case \"hold\":",
+        "      return \"予約席\";",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "閲覧券の候補"
+        ]
+      },
+      "beats": [
+        {
+          "say": "閲覧券には当日券と予約券があります。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "閲覧券の候補": "\"day\" | \"hold\""
+          }
+        },
+        {
+          "say": "当日券の分岐では当日席を返します。",
+          "focus": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "予約券の分岐では予約席を返します。",
+          "focus": [
+            4,
+            5
+          ]
+        },
+        {
+          "say": "新しい区分の案内を書き忘れたら、どこで気づけるでしょうか。",
+          "part": {
+            "line": 0,
+            "text": "\"day\" | \"hold\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass-rejection-helper",
+      "role": "syntax",
+      "title": "残った候補を受け取る引数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "The never type is assignable to every type; however, no type is assignable to never (except never itself). This means you can use narrowing and rely on never turning up to do exhaustive checking in a switch statement."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        }
+      ],
+      "code": [
+        "function rejectUnlistedPass(value: never): never {",
+        "  throw new Error(`対象外: ${JSON.stringify(value)}`);",
+        "}"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "残りを確かめる関数は引数の型に never を書きます。",
+          "speech": "残りを確かめる関数は引数の型にネバーを書きます。",
+          "type": [
+            0
+          ],
+          "part": {
+            "line": 0,
+            "text": "value: never"
+          }
+        },
+        {
+          "say": "ここには never 型の値だけを渡せます。",
+          "speech": "ここにはネバー型の値だけを渡せます。",
+          "part": {
+            "line": 0,
+            "text": "never"
+          }
+        },
+        {
+          "say": "関数の中では、渡された値を JSON 文字列にします。",
+          "speech": "関数の中では、渡された値をジェイソン文字列にします。",
+          "type": [
+            1,
+            2
+          ],
+          "part": {
+            "line": 1,
+            "text": "JSON.stringify(value)"
+          }
+        },
+        {
+          "say": "その値を添えた例外を投げます。",
+          "part": {
+            "line": 1,
+            "text": "throw new Error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass-no-options-left",
+      "role": "syntax",
+      "title": "候補を使い切った分岐",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left. In those cases, TypeScript will use a never type to represent a state which shouldn’t exist."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "The never type is assignable to every type; however, no type is assignable to never (except never itself). This means you can use narrowing and rely on never turning up to do exhaustive checking in a switch statement."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "網羅性チェックとは、ユニオン型を分岐処理するとき、ロジックがすべてのパターンを網羅しているかをコンパイラにチェックさせることを言います。"
+        }
+      ],
+      "code": [
+        "function passGuide(pass: \"day\" | \"hold\"): string {",
+        "  switch (pass) {",
+        "    case \"day\":",
+        "      return \"当日席\";",
+        "    case \"hold\":",
+        "      return \"予約席\";",
+        "    default:",
+        "      return rejectUnlistedPass(pass);",
+        "  }",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "未処理の候補"
+        ]
+      },
+      "beats": [
+        {
+          "say": "分岐の前は pass に二つの候補があります。",
+          "speech": "分岐の前はパスに二つの候補があります。",
+          "focus": [
+            0,
+            1
+          ],
+          "set": {
+            "未処理の候補": "\"day\" | \"hold\""
+          }
+        },
+        {
+          "say": "当日券を扱うと、残る候補は予約券だけです。",
+          "focus": [
+            2,
+            3
+          ],
+          "set": {
+            "未処理の候補": "\"hold\""
+          }
+        },
+        {
+          "say": "予約券も扱うと、default には候補が残りません。",
+          "speech": "予約券も扱うと、デフォルトには候補が残りません。",
+          "type": [
+            6
+          ],
+          "focus": [
+            4,
+            5,
+            6
+          ],
+          "set": {
+            "未処理の候補": "候補なし"
+          }
+        },
+        {
+          "say": "この位置で pass の型は never です。",
+          "speech": "この位置でパスの型はネバーです。",
+          "type": [
+            7
+          ],
+          "focus": [
+            6,
+            7
+          ],
+          "set": {
+            "未処理の候補": "never"
+          }
+        },
+        {
+          "say": "すべての候補を扱ったか確かめるのが、網羅性のチェックです。",
+          "part": {
+            "line": 7,
+            "text": "rejectUnlistedPass(pass)"
+          },
+          "term": {
+            "text": "網羅性のチェック",
+            "ruby": "もうらせいのちぇっく",
+            "note": "全候補を扱ったか確認"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-pass-default-quiz",
+      "role": "quiz",
+      "title": "残った閲覧券を確かめる行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "The never type is assignable to every type; however, no type is assignable to never (except never itself). This means you can use narrowing and rely on never turning up to do exhaustive checking in a switch statement."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left. In those cases, TypeScript will use a never type to represent a state which shouldn’t exist."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function passGuide(pass: \"day\" | \"hold\"): string {",
+        "  switch (pass) {",
+        "    case \"day\": return \"当日席\";",
+        "    case \"hold\":",
+        "      return \"予約席\";",
+        "    default:",
+        "      // A",
+        "      return rejectUnlistedPass(\"day\");",
+        "      // B",
+        "      return \"当日席\";",
+        "      // C",
+        "      return rejectUnlistedPass(pass);",
+        "  }",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "残った区分を never 型の引数で確かめる行はどれですか。",
+          "speech": "残った区分をネバー型の引数で確かめる行はどれですか。",
+          "type": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-pass-default-answer",
+      "role": "answer",
+      "title": "残った閲覧券を確かめる行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "The never type is assignable to every type; however, no type is assignable to never (except never itself). This means you can use narrowing and rely on never turning up to do exhaustive checking in a switch statement."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left. In those cases, TypeScript will use a never type to represent a state which shouldn’t exist."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function passGuide(pass: \"day\" | \"hold\"): string {",
+        "  switch (pass) {",
+        "    case \"day\": return \"当日席\";",
+        "    case \"hold\":",
+        "      return \"予約席\";",
+        "    default:",
+        "      // A",
+        "      return rejectUnlistedPass(\"day\");",
+        "      // B",
+        "      return \"当日席\";",
+        "      // C",
+        "      return rejectUnlistedPass(pass);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列の day を渡すので型エラーです。",
+          "speech": "エーは、文字列のデイを渡すので型エラーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、当日席を返すだけで、残った型を確かめません。",
+          "speech": "ビーは、当日席を返すだけで、残った型を確かめません。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、残った候補を pass のまま渡します。",
+          "speech": "シーは、残った候補をパスのまま渡します。",
+          "focus": [
+            10,
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-tour-case",
+      "role": "note",
+      "title": "見学券を追加したときの型エラー",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "expression の値がいずれの case 節とも一致しない場合、この節が実行されます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left. In those cases, TypeScript will use a never type to represent a state which shouldn’t exist."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "The never type is assignable to every type; however, no type is assignable to never (except never itself). This means you can use narrowing and rely on never turning up to do exhaustive checking in a switch statement."
+        }
+      ],
+      "code": [
+        "function passGuide(pass: \"day\" | \"hold\" | \"tour\"): string {",
+        "  switch (pass) {",
+        "    case \"day\":",
+        "      return \"当日席\";",
+        "    case \"hold\":",
+        "      return \"予約席\";",
+        "    default:",
+        "      return rejectUnlistedPass(pass);",
+        "  }",
+        "}"
+      ],
+      "show": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "未処理の候補",
+          "型エラー"
+        ]
+      },
+      "beats": [
+        {
+          "say": "引数の型に見学券の tour を追加します。",
+          "speech": "引数の型に見学券のツアーを追加します。",
+          "type": [
+            0
+          ],
+          "part": {
+            "line": 0,
+            "text": "\"tour\""
+          }
+        },
+        {
+          "say": "当日券と予約券の分岐はそのままです。",
+          "focus": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "default に残る pass の型は \"tour\" です。",
+          "speech": "デフォルトに残るパスの型はツアーです。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "未処理の候補": "\"tour\""
+          }
+        },
+        {
+          "say": "never 型の引数に渡す行で型検査が止まります。",
+          "speech": "ネバー型の引数に渡す行で型検査が止まります。",
+          "part": {
+            "line": 7,
+            "text": "(pass)"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "set": {
+            "型エラー": "\"tour\" を never に渡せない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "run-day-pass",
+      "role": "apply",
+      "title": "元の二候補に戻して当日券を試す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-switch-20261130",
+          "quote": "switch 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の case 節を（厳密等価演算子を使用して）探し、その節の後の文をすべて実行します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left. In those cases, TypeScript will use a never type to represent a state which shouldn’t exist."
+        }
+      ],
+      "code": [
+        "function passGuide(pass: \"day\" | \"hold\"): string {",
+        "  switch (pass) {",
+        "    case \"day\":",
+        "      return \"当日席\";",
+        "    case \"hold\":",
+        "      return \"予約席\";",
+        "    default:",
+        "      return rejectUnlistedPass(pass);",
+        "  }",
+        "}",
+        "console.log(passGuide(\"day\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "passGuide(\"day\")",
+            "result": "当日席"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "元の当日券と予約券の二つに戻します。",
+          "part": {
+            "line": 0,
+            "text": "\"day\" | \"hold\""
+          }
+        },
+        {
+          "say": "型検査が通る形で当日券を渡します。",
+          "type": [
+            10
+          ]
+        },
+        {
+          "say": "当日券に一致する分岐に進みます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "当日席を返します。",
+          "focus": [
+            3
+          ],
+          "row": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
