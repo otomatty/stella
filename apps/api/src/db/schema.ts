@@ -1524,7 +1524,6 @@ export const submissions = sqliteTable(
     aiReady: integer("ai_ready", { mode: "boolean" }).notNull().default(false),
     aiSuggestions: json<unknown[]>("ai_suggestions", []),
     rubric: json<unknown[]>("rubric", []),
-    // 物理列 grading_summary は次の migration で削除する。
     reviewNotes: text("review_notes").notNull().default(""),
     verdict: text("verdict", { enum: ["pass", "resubmit", "fail"] }),
     submittedAt: tsNow("submitted_at"),
