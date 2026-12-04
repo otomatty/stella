@@ -3,10 +3,8 @@
   "brief": {
     "goal": "貸出処理の成否にかかわらず `finally` で端末の使用中表示を解除できる。",
     "stuck": "経路ごとに関数が戻るので、端末の使用中表示を解除し忘れる。",
-    "points": [
-      "戻り値を選んだあと、呼び出し元へ戻る前に finally で表示を解除する。"
-    ],
-    "leaveOut": "finally で return して戻り値を上書きする書き方は扱わない。"
+    "points": ["戻り値を選んだあと、呼び出し元へ戻る前に finally で表示を解除する。"],
+    "leaveOut": ["finally で return して戻り値を上書きする書き方は扱わない。"]
   },
   "summary": [
     "return で返す値を先に決める",
@@ -52,45 +50,33 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "online",
-          "terminal.busy",
-          "戻り値"
-        ]
+        "items": ["online", "terminal.busy", "戻り値"]
       },
       "beats": [
         {
           "say": "貸出を始めると、端末を使用中にします。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "terminal.busy": "true"
           }
         },
         {
           "say": "通信に成功する場合を試します。",
-          "focus": [
-            12
-          ],
+          "focus": [12],
           "set": {
             "online": "true"
           }
         },
         {
           "say": "成功時の案内は貸出済です。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "戻り値": "貸出済"
           }
         },
         {
           "say": "端末の表示は、使用中のままです。",
-          "focus": [
-            13
-          ],
+          "focus": [13],
           "mark": [
             {
               "line": 13,
@@ -135,41 +121,22 @@
         "  }",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        13
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13],
       "panel": {
         "kind": "values",
-        "items": [
-          "返す予定の値",
-          "terminal.busy"
-        ]
+        "items": ["返す予定の値", "terminal.busy"]
       },
       "beats": [
         {
           "say": "貸出が成功すると、貸出済を返すと決まります。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "返す予定の値": "貸出済"
           }
         },
         {
           "say": "通信に失敗すると、再試行を返すと決まります。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "set": {
             "返す予定の値": "再試行"
           }
@@ -181,11 +148,7 @@
             "line": 10,
             "text": "finally"
           },
-          "type": [
-            10,
-            11,
-            12
-          ],
+          "type": [10, 11, 12],
           "term": {
             "text": "finally",
             "ruby": "ふぁいなりー",
@@ -205,18 +168,14 @@
         },
         {
           "say": "どちらの経路でも使用中の表示が消えます。",
-          "focus": [
-            7,
-            9,
-            11
-          ]
+          "focus": [7, 9, 11]
         }
       ]
     },
     {
       "id": "choose-terminal-cleanup-quiz",
       "role": "quiz",
-      "title": "どちらの場合も表示を解除する位置",
+      "title": "使用中を解除する位置",
       "kind": "code",
       "sources": [
         {
@@ -241,42 +200,26 @@
         "    terminal.busy = false; // A",
         "    return \"貸出済\";",
         "  } catch {",
-        "    terminal.busy = false; // C",
+        "    terminal.busy = false; // B",
         "    return \"再試行\";",
         "  } finally {",
-        "    terminal.busy = false; // B",
+        "    terminal.busy = false; // C",
         "  }",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        6,
-        7,
-        9,
-        10,
-        12,
-        13
-      ],
+      "show": [0, 1, 2, 3, 4, 6, 7, 9, 10, 12, 13],
       "think": 5,
       "beats": [
         {
           "say": "代入を一か所だけ残すなら、どの位置で使用中の表示を解除しますか？",
-          "type": [
-            5,
-            11,
-            8
-          ]
+          "type": [5, 8, 11]
         }
       ]
     },
     {
       "id": "choose-terminal-cleanup-answer",
       "role": "answer",
-      "title": "どちらの場合も表示を解除する位置の答え",
+      "title": "使用中を解除する位置の答え",
       "kind": "code",
       "sources": [
         {
@@ -301,28 +244,24 @@
         "    terminal.busy = false; // A",
         "    return \"貸出済\";",
         "  } catch {",
-        "    terminal.busy = false; // C",
+        "    terminal.busy = false; // B",
         "    return \"再試行\";",
         "  } finally {",
-        "    terminal.busy = false; // B",
+        "    terminal.busy = false; // C",
         "  }",
         "}"
       ],
       "show": true,
       "beats": [
         {
-          "say": "答えは B です。",
-          "speech": "答えはビーです。",
-          "focus": [
-            11
-          ]
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [11]
         },
         {
           "say": "A は、成功の場合にだけ、この行を通ります。",
           "speech": "エーは、成功の場合にだけ、この行を通ります。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "mark": [
             {
               "line": 5,
@@ -331,28 +270,24 @@
           ]
         },
         {
-          "say": "B は、成功と失敗のどちらの場合にも、この行を通ります。",
-          "speech": "ビーは、成功と失敗のどちらの場合にも、この行を通ります。",
-          "focus": [
-            11
-          ],
-          "mark": [
-            {
-              "line": 11,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "C は、例外が出た場合にだけ、この行を通ります。",
-          "speech": "シーは、例外が出た場合にだけ、この行を通ります。",
-          "focus": [
-            8
-          ],
+          "say": "B は、例外が出た場合にだけ、この行を通ります。",
+          "speech": "ビーは、例外が出た場合にだけ、この行を通ります。",
+          "focus": [8],
           "mark": [
             {
               "line": 8,
               "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、成功と失敗のどちらの場合にも、この行を通ります。",
+          "speech": "シーは、成功と失敗のどちらの場合にも、この行を通ります。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
             }
           ]
         }
@@ -361,7 +296,7 @@
     {
       "id": "borrow-success-order",
       "role": "apply",
-      "title": "成功時は解除してから貸出済を返す",
+      "title": "成功時は解除してから戻る",
       "kind": "code",
       "sources": [
         {
@@ -396,28 +331,19 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "online",
-          "terminal.busy",
-          "返す予定の値",
-          "戻り値"
-        ]
+        "items": ["online", "terminal.busy", "返す予定の値", "戻り値"]
       },
       "beats": [
         {
           "say": "通信できる場合を試します。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "set": {
             "online": "true"
           }
         },
         {
           "say": "最初に、端末の表示が使用中になります。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "terminal.busy": "true"
           }
@@ -425,27 +351,21 @@
         {
           "say": "try の return で、貸出済を返すと決まります。",
           "speech": "トライのリターンで、貸出済を返すと決まります。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "返す予定の値": "貸出済"
           }
         },
         {
           "say": "まだ戻らず、先に使用中の表示を解除します。",
-          "focus": [
-            11
-          ],
+          "focus": [11],
           "set": {
             "terminal.busy": "false"
           }
         },
         {
           "say": "表示を解除したあと、貸出済が返ります。",
-          "focus": [
-            13
-          ],
+          "focus": [13],
           "set": {
             "戻り値": "貸出済"
           }
@@ -490,19 +410,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "online",
-          "terminal.busy",
-          "返す予定の値",
-          "戻り値"
-        ]
+        "items": ["online", "terminal.busy", "返す予定の値", "戻り値"]
       },
       "beats": [
         {
           "say": "通信できない場合も、初めは使用中になります。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "online": "false",
             "terminal.busy": "true"
@@ -510,34 +423,26 @@
         },
         {
           "say": "ここで通信不可の例外が出ます。",
-          "focus": [
-            5
-          ]
+          "focus": [5]
         },
         {
           "say": "catch の return で、再試行を返すと決まります。",
           "speech": "キャッチのリターンで、再試行を返すと決まります。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "set": {
             "返す予定の値": "再試行"
           }
         },
         {
           "say": "今度も、戻る前に使用中の表示を解除します。",
-          "focus": [
-            11
-          ],
+          "focus": [11],
           "set": {
             "terminal.busy": "false"
           }
         },
         {
           "say": "表示を解除したあと、再試行が返ります。",
-          "focus": [
-            13
-          ],
+          "focus": [13],
           "set": {
             "戻り値": "再試行"
           }
@@ -594,28 +499,18 @@
       "beats": [
         {
           "say": "通信できた場合は、貸出済が返ります。",
-          "focus": [
-            7
-          ],
-          "row": [
-            0
-          ]
+          "focus": [7],
+          "row": [0]
         },
         {
           "say": "通信できない場合は、再試行が返ります。",
-          "focus": [
-            9
-          ],
-          "row": [
-            1
-          ]
+          "focus": [9],
+          "row": [1]
         },
         {
           "say": "戻った直後の terminal.busy は、どちらも false です。",
           "speech": "戻った直後のターミナルドットビジーは、どちらもフォールスです。",
-          "focus": [
-            11
-          ],
+          "focus": [11],
           "mark": [
             {
               "line": 11,

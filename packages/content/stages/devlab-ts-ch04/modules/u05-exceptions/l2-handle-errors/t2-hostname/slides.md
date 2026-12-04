@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-api-url-hostname-20261204, SRC-mdn-api-url-constructor-20261204]
+sourceRefs: [SRC-mdn-api-url-hostname-20261204, SRC-mdn-api-url-constructor-20261204, SRC-mdn-js-return-20261119]
 id: 5-2-2
 title: URL からホスト名を読む
 takeaway: "読み取った案内リンクから、hostname でホスト名を取り出します。"

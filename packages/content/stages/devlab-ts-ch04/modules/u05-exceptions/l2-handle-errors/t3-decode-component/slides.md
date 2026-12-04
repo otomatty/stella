@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-decodeuricomponent-20261204, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-mdn-js-decodeuricomponent-20261204, SRC-typescriptbook-statements-exception, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261119]
 id: 5-2-3
 title: URL の一部を元の文字に戻す
 takeaway: "URL に埋めた書名の一部は decodeURIComponent で元に戻し、読めないときは予備の表示にします。"

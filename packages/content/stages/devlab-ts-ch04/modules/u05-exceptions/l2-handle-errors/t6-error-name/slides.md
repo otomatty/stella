@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-mdn-api-url-constructor-20261204, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-mdn-api-url-constructor-20261204, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-error-name-20261204, SRC-mdn-js-try-catch-20261204, SRC-mdn-js-error-message-20261204, SRC-mdn-js-return-20261119]
 id: 5-2-6
 title: エラーの種類の名前を読む
 takeaway: "返却処理で受け取った値が Error なら、name から種類の名前を読んで記録します。"

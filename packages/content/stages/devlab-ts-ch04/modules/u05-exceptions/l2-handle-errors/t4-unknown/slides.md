@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-trim-20261119]
+sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-trim-20261119, SRC-mdn-js-try-catch-20261204, SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204, SRC-mdn-js-return-20261119]
 id: 5-2-4
 title: 型が分からない値を受け取る
 takeaway: "外部の通知は unknown で受け、文字列だと確かめてから文字列の操作を使います。"

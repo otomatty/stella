@@ -3,10 +3,8 @@
   "brief": {
     "goal": "貸出記録の読取りをループの中で 1 件ずつ囲み、その件の失敗を控えて次の記録へ進める。",
     "stuck": "ループ全体を try で囲むと、途中の一件で読めなくなった先が残る。",
-    "points": [
-      "その回の読み取りを try で囲み、失敗だけ控えて次の記録も読む。"
-    ],
-    "leaveOut": "元の例外のメッセージを保存する処理は扱わない。"
+    "points": ["その回の読み取りを try で囲み、失敗だけ控えて次の記録も読む。"],
+    "leaveOut": ["元の例外のメッセージを保存する処理は扱わない。"]
   },
   "summary": [
     "読み取りは一件ずつ try で囲む",
@@ -52,17 +50,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "rows",
-          "読めない記録"
-        ]
+        "items": ["rows", "読めない記録"]
       },
       "beats": [
         {
           "say": "図書室に、貸出記録が三件届きました。",
-          "focus": [
-            13
-          ],
+          "focus": [13],
           "set": {
             "rows": "[\"[]\", \"{\", \"[]\"]"
           }
@@ -70,9 +63,7 @@
         {
           "say": "ループ全体が try の中にあります。",
           "speech": "ループ全体がトライの中にあります。",
-          "focus": [
-            3
-          ]
+          "focus": [3]
         },
         {
           "say": "二件目の文字列は読み取れません。",
@@ -87,15 +78,11 @@
         {
           "say": "例外が出ると、ループの外の catch へ移ります。",
           "speech": "例外が出ると、ループの外のキャッチへ移ります。",
-          "focus": [
-            8
-          ]
+          "focus": [8]
         },
         {
           "say": "三件目の読み取りには進みません。",
-          "focus": [
-            11
-          ],
+          "focus": [11],
           "mark": [
             {
               "line": 13,
@@ -137,13 +124,7 @@
         "  return missed;",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        8,
-        9,
-        10
-      ],
+      "show": [0, 1, 8, 9, 10],
       "beats": [
         {
           "say": "entries で添字と文字列を受け取ります。",
@@ -152,33 +133,19 @@
             "line": 2,
             "text": "rows.entries"
           },
-          "type": [
-            2
-          ]
+          "type": [2]
         },
         {
           "say": "読み取りは一件ずつ try で囲みます。",
           "speech": "読み取りは一件ずつトライで囲みます。",
-          "focus": [
-            3,
-            4
-          ],
-          "type": [
-            3,
-            4
-          ]
+          "focus": [3, 4],
+          "type": [3, 4]
         },
         {
           "say": "読めないと、その回の catch に移ります。",
           "speech": "読めないと、その回のキャッチに移ります。",
-          "focus": [
-            5
-          ],
-          "type": [
-            5,
-            6,
-            7
-          ]
+          "focus": [5],
+          "type": [5, 6, 7]
         },
         {
           "say": "読めなかった記録の番号だけ控えます。",
@@ -189,9 +156,7 @@
         },
         {
           "say": "その回のあとも次の記録に進みます。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         }
       ]
     },
@@ -230,28 +195,12 @@
         "  return missed;",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        5,
-        6,
-        8,
-        10,
-        11,
-        12,
-        13
-      ],
+      "show": [0, 1, 2, 5, 6, 8, 10, 11, 12, 13],
       "think": 5,
       "beats": [
         {
           "say": "読めなかった記録の番号だけを控えるには、どの位置に書きますか？",
-          "type": [
-            3,
-            4,
-            7,
-            9
-          ]
+          "type": [3, 4, 7, 9]
         }
       ]
     },
@@ -295,17 +244,12 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            9
-          ]
+          "focus": [9]
         },
         {
           "say": "A は、読み取りより先なので、全件の番号を控えます。",
           "speech": "エーは、読み取りより先なので、全件の番号を控えます。",
-          "focus": [
-            3,
-            4
-          ],
+          "focus": [3, 4],
           "mark": [
             {
               "line": 4,
@@ -316,9 +260,7 @@
         {
           "say": "B は、例外で飛ばされるので、読めた番号だけを控えます。",
           "speech": "ビーは、例外で飛ばされるので、読めた番号だけを控えます。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "mark": [
             {
               "line": 7,
@@ -329,9 +271,7 @@
         {
           "say": "C は、読み取りで例外が出たときだけ番号を控えます。",
           "speech": "シーは、読み取りで例外が出たときだけ番号を控えます。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "mark": [
             {
               "line": 9,
@@ -348,16 +288,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-entries-20261204",
-          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
-        },
-        {
           "ref": "SRC-mdn-js-json-parse-20261204",
           "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
         },
         {
           "ref": "SRC-mdn-js-try-catch-20261204",
           "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
         }
       ],
       "code": [
@@ -377,18 +317,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "index",
-          "text",
-          "missed"
-        ]
+        "items": ["index", "text", "missed"]
       },
       "beats": [
         {
           "say": "一件目には空の配列が入っています。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "set": {
             "index": "0",
             "text": "\"[]\"",
@@ -398,9 +332,7 @@
         {
           "say": "二件目の添字は 1 です。",
           "speech": "二件目の添字はいちです。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "index": "1",
             "text": "\"{\""
@@ -408,9 +340,7 @@
         },
         {
           "say": "二件目の読み取りで例外が出ます。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 4,
@@ -421,9 +351,7 @@
         {
           "say": "処理は同じ回の catch に移ります。",
           "speech": "処理は同じ回のキャッチに移ります。",
-          "focus": [
-            5
-          ]
+          "focus": [5]
         },
         {
           "say": "添字に 1 を足した 2 を控えます。",
@@ -432,10 +360,8 @@
             "line": 6,
             "text": "index + 1"
           },
-          "calc": {
-            "on": "missed",
-            "expr": "1 + 1",
-            "result": "[2]"
+          "set": {
+            "missed": "[2]"
           }
         }
       ]
@@ -487,16 +413,12 @@
       "beats": [
         {
           "say": "二件目の例外を受けたあとも、ループは続きます。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         },
         {
           "say": "三件目を読めたので、その回の catch は通りません。",
           "speech": "三件目を読めたので、その回のキャッチは通りません。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 4,
@@ -506,18 +428,12 @@
         },
         {
           "say": "ループのあとで、失敗を控えた配列を返します。",
-          "focus": [
-            9
-          ]
+          "focus": [9]
         },
         {
           "say": "今回は二件目だけが残ります。",
-          "focus": [
-            12
-          ],
-          "row": [
-            0
-          ]
+          "focus": [12],
+          "row": [0]
         }
       ]
     },
@@ -558,17 +474,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "rows",
-          "戻り値"
-        ]
+        "items": ["rows", "戻り値"]
       },
       "beats": [
         {
           "say": "一件目と二件目が読めない組を渡します。",
-          "focus": [
-            11
-          ],
+          "focus": [11],
           "set": {
             "rows": "[\"{\", \"[\", \"[]\"]"
           }
@@ -576,27 +487,21 @@
         {
           "say": "読めなかった番号は、1 と 2 です。",
           "speech": "読めなかった番号は、いちとにです。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "戻り値": "[1, 2]"
           }
         },
         {
           "say": "次は一件目と三件目が読めない組です。",
-          "focus": [
-            12
-          ],
+          "focus": [12],
           "set": {
             "rows": "[\"{\", \"[]\", \"[\"]"
           }
         },
         {
           "say": "最初に失敗したあとも、三件目の番号を拾います。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "戻り値": "[1, 3]"
           }

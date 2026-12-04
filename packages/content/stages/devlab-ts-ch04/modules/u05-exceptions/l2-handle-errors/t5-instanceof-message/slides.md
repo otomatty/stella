@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-string-function]
+sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-string-function, SRC-mdn-js-error-message-20261204, SRC-typescriptbook-statements-unknown, SRC-mdn-js-error-name-20261204, SRC-mdn-js-try-catch-20261204, SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204]
 id: 5-2-5
 title: Error と確かめて理由を読む
 takeaway: "貸出端末の通知は instanceof Error で確かめ、Error と分かった側で message を読みます。"

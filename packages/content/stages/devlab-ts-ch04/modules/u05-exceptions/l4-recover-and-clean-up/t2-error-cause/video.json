@@ -3,10 +3,8 @@
   "brief": {
     "goal": "棚一覧を読み込めなかったとき、案内用の `Error` の `cause` に受け取った値を残せる。",
     "stuck": "案内用の例外だけを投げ直すと、元の読み取りの例外が呼び出し元に届かない。",
-    "points": [
-      "案内用の Error に cause を渡して、受け取った元の例外を残す。"
-    ],
-    "leaveOut": "すべての cause が Error だと仮定せず、一覧の中身も検証しない。"
+    "points": ["案内用の Error に cause を渡して、受け取った元の例外を残す。"],
+    "leaveOut": ["すべての cause が Error だと仮定せず、一覧の中身も検証しない。"]
   },
   "summary": [
     "案内用の Error に元の例外を渡す",
@@ -47,28 +45,19 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "text",
-          "読み取りの例外",
-          "呼び出し元",
-          "残した原因"
-        ]
+        "items": ["text", "読み取りの例外", "呼び出し元", "残した原因"]
       },
       "beats": [
         {
           "say": "棚一覧の文字列が、途中で切れています。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "text": "\"[\""
           }
         },
         {
           "say": "読み取れず、ここで例外が出ます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "読み取りの例外": "SyntaxError"
           }
@@ -76,15 +65,11 @@
         {
           "say": "読み取りの例外を catch が受け取ります。",
           "speech": "読み取りの例外をキャッチが受け取ります。",
-          "focus": [
-            3
-          ]
+          "focus": [3]
         },
         {
           "say": "この行は、窓口への案内を持つ例外を投げます。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "set": {
             "呼び出し元": "棚を読めない"
           }
@@ -130,30 +115,16 @@
         "}",
         "const text = \"[\";"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        6,
-        7
-      ],
+      "show": [0, 1, 2, 3, 5, 6, 7],
       "panel": {
         "kind": "values",
-        "items": [
-          "error",
-          "新しい例外",
-          "cause"
-        ]
+        "items": ["error", "新しい例外", "cause"]
       },
       "beats": [
         {
           "say": "読み取りで出た例外を error で受け取ります。",
           "speech": "読み取りで出た例外をエラーで受け取ります。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "set": {
             "error": "SyntaxError"
           }
@@ -165,9 +136,7 @@
             "line": 4,
             "text": "new Error"
           },
-          "type": [
-            4
-          ]
+          "type": [4]
         },
         {
           "say": "元の例外は cause から読めます。",
@@ -187,9 +156,7 @@
         },
         {
           "say": "呼び出し元へ投げるのは、新しい例外です。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "set": {
             "新しい例外": "棚を読めない"
           }
@@ -229,26 +196,12 @@
         "  }",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        10,
-        11
-      ],
+      "show": [0, 1, 2, 3, 10, 11],
       "think": 5,
       "beats": [
         {
           "say": "棚を読めないという案内に、元の例外を残す行はどれでしょうか？",
-          "type": [
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ]
+          "type": [4, 5, 6, 7, 8, 9]
         }
       ]
     },
@@ -290,18 +243,12 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            4,
-            5
-          ]
+          "focus": [4, 5]
         },
         {
           "say": "A は、受け取った元の例外を原因として渡します。",
           "speech": "エーは、受け取った元の例外を原因として渡します。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -312,10 +259,7 @@
         {
           "say": "B は、案内だけを渡すので、元の例外は残りません。",
           "speech": "ビーは、案内だけを渡すので、元の例外は残りません。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -326,10 +270,7 @@
         {
           "say": "C は、原因に残るのは、入力の文字列です。",
           "speech": "シーは、原因に残るのは、入力の文字列です。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -377,19 +318,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "text",
-          "内側の例外",
-          "外側の例外",
-          "cause"
-        ]
+        "items": ["text", "内側の例外", "外側の例外", "cause"]
       },
       "beats": [
         {
           "say": "呼び出し元から、途中で切れた文字列を渡します。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "set": {
             "text": "\"[\""
           }
@@ -397,9 +331,7 @@
         {
           "say": "読み取りの行で SyntaxError が出ます。",
           "speech": "読み取りの行でシンタックスエラーが出ます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "内側の例外": "SyntaxError"
           }
@@ -407,9 +339,7 @@
         {
           "say": "内側の catch から、原因を添えて投げ直します。",
           "speech": "内側のキャッチから、原因を添えて投げ直します。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "set": {
             "cause": "SyntaxError"
           }
@@ -417,9 +347,7 @@
         {
           "say": "外側の catch は、案内用の例外を受け取ります。",
           "speech": "外側のキャッチは、案内用の例外を受け取ります。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "set": {
             "外側の例外": "棚を読めない"
           }
@@ -437,8 +365,8 @@
           "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
-          "quote": "More specifically, in JavaScript x instanceof Foo checks whether the prototype chain of x contains Foo.prototype."
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "TypeScriptのコンパイラーオプションのuseUnknownInCatchVariablesを有効にすると、catchの変数の型がunknown型になります。"
         },
         {
           "ref": "SRC-mdn-js-error-message-20261204",
@@ -464,19 +392,13 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "error の型",
-          "cause の種類",
-          "表示"
-        ]
+        "items": ["error の型", "cause の種類", "表示"]
       },
       "beats": [
         {
           "say": "受け取った直後の error の型は unknown です。",
           "speech": "受け取った直後のエラーの型はアンノウンです。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "set": {
             "error の型": "unknown"
           }
@@ -549,35 +471,26 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "text",
-          "戻り値"
-        ]
+        "items": ["text", "戻り値"]
       },
       "beats": [
         {
           "say": "末尾までそろった棚一覧も渡します。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "text": "'[\"北1\"]'"
           }
         },
         {
           "say": "今回は読み取った配列がそのまま返ります。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "戻り値": "[\"北1\"]"
           }
         },
         {
           "say": "呼び出し元に棚一覧が届きます。",
-          "focus": [
-            8
-          ]
+          "focus": [8]
         }
       ]
     }

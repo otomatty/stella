@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u05-exceptions@5",
+  "unitId": "devlab-ts-ch04/u05-exceptions@6",
   "contentHash": "689b7b16a5280fd62e413a5a24ea2974cfaaea31562ffb0b8c390e333da92bd8",
   "environmentRef": "ts-test-01@1",
   "uses": [
@@ -64,17 +64,22 @@
       "contentId": "l2-handle-errors/t1-url/slides.md",
       "sourceRefs": [
         "SRC-mdn-api-url-constructor-20261204",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204"
       ],
-      "usedFor": "基準 URL を渡さずに絶対 URL を読み、相対参照が例外になる流れの説明と例。",
+      "usedFor": "スライドと絵コンテで参照。案内リンクを基準なしで読み、読めない入力で catch に移る流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-handle-errors/t2-hostname/slides.md",
-      "sourceRefs": ["SRC-mdn-api-url-hostname-20261204", "SRC-mdn-api-url-constructor-20261204"],
-      "usedFor": "読み取った URL オブジェクトの hostname と、パスやポートを含む入力との照合の説明と例。",
+      "sourceRefs": [
+        "SRC-mdn-api-url-hostname-20261204",
+        "SRC-mdn-api-url-constructor-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。読み取り済みの URL からホスト名を取り出し、ポート番号やパスと区別する操作を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -83,9 +88,11 @@
       "contentId": "l2-handle-errors/t3-decode-component/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-decodeuricomponent-20261204",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "URL の一部分のパーセント符号化を元の文字に戻す操作と、不正な符号化の捕捉の説明と例。",
+      "usedFor": "スライドと絵コンテで参照。検索リンクの書名の一部を復号し、符号化が途中で切れた場合は予備の表示を返す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -96,9 +103,12 @@
         "SRC-typescriptbook-statements-unknown",
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-typescriptbook-statements-exception",
-        "SRC-mdn-js-trim-20261119"
+        "SRC-mdn-js-trim-20261119",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "unknown で受け取った通知を typeof で絞り込む操作と、課題設定での catch 変数の型の説明と例。",
+      "usedFor": "スライドと絵コンテで参照。型が分からない通知を受けて文字列に絞る操作と、strict での catch 変数の型を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -109,9 +119,14 @@
         "SRC-typescriptbook-builtin-api-error",
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-typescriptbook-statements-exception",
-        "SRC-mdn-js-string-function"
+        "SRC-mdn-js-string-function",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204"
       ],
-      "usedFor": "unknown の値を instanceof Error で絞り、Error.message を読む操作と例外を受け取るときの型の説明と例。",
+      "usedFor": "スライドと絵コンテで参照。貸出端末の通知を Error に絞って理由を読み、例外として受け取った通知にも同じ確認を使う操作を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -122,9 +137,13 @@
         "SRC-typescriptbook-builtin-api-error",
         "SRC-mdn-api-url-constructor-20261204",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "返却処理の例外を Error に絞り、理由の説明と区別して種類の名前を記録する説明と例。",
+      "usedFor": "スライドと絵コンテで参照。控えのリンクを読み取れなかった例外を Error に絞って種類の名前を読み、成功時の記録と照合する流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

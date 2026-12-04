@@ -361,13 +361,22 @@
         }
       ],
       "code": [
-        "const receipt = \"https://books.test/receipt\";",
-        "const path = \"/receipt\";",
-        "",
+        "function returnLog(text: string): string {",
+        "  try {",
+        "    new URL(text);",
+        "    return \"受付済み\";",
+        "  } catch (problem) {",
+        "    if (problem instanceof Error) {",
+        "      return problem.name;",
+        "    }",
+        "    return \"種類不明\";",
+        "  }",
+        "}",
+        "const receipt = \"https://books.test/receipt\", path = \"/receipt\";",
         "console.log(returnLog(receipt));",
         "console.log(returnLog(path));"
       ],
-      "show": [0, 1, 2],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -384,8 +393,8 @@
       "beats": [
         {
           "say": "控えのリンクを単独で読める場合です。",
-          "focus": [0, 3],
-          "type": [3]
+          "focus": [11, 12],
+          "type": [12]
         },
         {
           "say": "読み取れたときは受付済みが返ります。",
@@ -395,8 +404,8 @@
         {
           "say": "基準が必要なパスでは TypeError が返ります。",
           "speech": "基準が必要なパスではタイプエラーが返ります。",
-          "focus": [1, 4],
-          "type": [4],
+          "focus": [6, 13],
+          "type": [13],
           "row": [1]
         }
       ]

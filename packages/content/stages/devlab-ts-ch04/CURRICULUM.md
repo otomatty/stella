@@ -203,12 +203,12 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5-2-1 | `l2-handle-errors/t1-url` | URL の文字列を読み取る | 図書室の案内リンクを `new URL(text)` で読み、基準 URL なしで読めない入力の例外を捕まえられる。 | URL | 問6 | 未作成 |
-| 5-2-2 | `l2-handle-errors/t2-hostname` | URL からホスト名を読む | 読めた案内リンクの `hostname` を取り出せる。 | hostname | 問7・問8 | 未作成 |
-| 5-2-3 | `l2-handle-errors/t3-decode-component` | URL の一部を元の文字に戻す | URL に埋めた書名の一部分を `decodeURIComponent` で戻し、不正な符号化なら予備の表示にできる。 | decodeURIComponent | 問9 | 未作成 |
-| 5-2-4 | `l2-handle-errors/t4-unknown` | 型が分からない値を受け取る | 外部の通知を `unknown` で受け、文字列だと確認した箇所でだけ文字列の操作を使える。 | unknown | — | 未作成 |
-| 5-2-5 | `l2-handle-errors/t5-instanceof-message` | Error と確かめて理由を読む | 貸出端末の通知を `instanceof Error` で確かめ、絞り込んだ箇所で `message` を表示できる。 | instanceof・Error.message | 問10 | 未作成 |
-| 5-2-6 | `l2-handle-errors/t6-error-name` | エラーの種類の名前を読む | 返却処理で受け取った `Error` の `name` を記録できる。 | Error.name | 問11 | 未作成 |
+| 5-2-1 | `l2-handle-errors/t1-url` | URL の文字列を読み取る | 図書室の案内リンクを `new URL(text)` で読み、基準 URL なしで読めない入力の例外を捕まえられる。 | URL | 問6 | 新方式 |
+| 5-2-2 | `l2-handle-errors/t2-hostname` | URL からホスト名を読む | 読めた案内リンクの `hostname` を取り出せる。 | hostname | 問7・問8 | 新方式 |
+| 5-2-3 | `l2-handle-errors/t3-decode-component` | URL の一部を元の文字に戻す | URL に埋めた書名の一部分を `decodeURIComponent` で戻し、不正な符号化なら予備の表示にできる。 | decodeURIComponent | 問9 | 新方式 |
+| 5-2-4 | `l2-handle-errors/t4-unknown` | 型が分からない値を受け取る | 外部の通知を `unknown` で受け、文字列だと確認した箇所でだけ文字列の操作を使える。 | unknown | — | 新方式 |
+| 5-2-5 | `l2-handle-errors/t5-instanceof-message` | Error と確かめて理由を読む | 貸出端末の通知を `instanceof Error` で確かめ、絞り込んだ箇所で `message` を表示できる。 | instanceof・Error.message | 問10 | 新方式 |
+| 5-2-6 | `l2-handle-errors/t6-error-name` | エラーの種類の名前を読む | 返却処理で受け取った `Error` の `name` を記録できる。 | Error.name | 問11 | 新方式 |
 
 問8 は既習の `repeat` が負の回数で失敗するケースです。5-1-3 の戻り値への切り替えを使います。5-2-4 と 5-2-5 では、`strict` の `catch (error)` も `unknown` になることを確認します。問10 の解答例は `Error` 以外も既習の `String` で表示します。
 

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-api-url-constructor-20261204, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-mdn-api-url-constructor-20261204, SRC-typescriptbook-statements-exception, SRC-mdn-js-try-catch-20261204]
 id: 5-2-1
 title: URL の文字列を読み取る
 takeaway: "案内リンクを new URL(text) で読み、基準 URL が必要な入力の例外は catch で扱います。"
