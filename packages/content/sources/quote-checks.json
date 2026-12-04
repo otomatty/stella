@@ -725,7 +725,7 @@
       "ref": "SRC-mdn-js-addition-assignment-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment",
       "quoteHash": "1abec3ff75efd13cc8ae6d0b8547d07c692012ab9530a5a0fca00705d6a553ee",
-      "checkedAt": "2026-12-03T05:05:16.197Z",
+      "checkedAt": "2026-12-04T07:09:12.610Z",
       "method": "browser",
       "result": "found"
     },
@@ -1116,6 +1116,14 @@
     {
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "08ad151e2f98c7211419ee9ac4282361e81f9a4254c94c347f373a83529a3487",
+      "checkedAt": "2026-12-04T07:09:09.972Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "205c8fcc19cfcc94068d6775be205a45f96b9021035ee0224500d3f84770819c",
       "checkedAt": "2026-12-03T05:05:16.730Z",
       "method": "browser",
@@ -1126,6 +1134,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "20a13a2ccd5354abaf47e299fbb8ab7192f442ad1a48d036d68eee5dada054ee",
       "checkedAt": "2026-12-04T06:46:25.491Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "2d890d7490560ae1d723e87561e727c2c65bc5ba25ac4bf3cb706aee21dff866",
+      "checkedAt": "2026-12-04T07:09:09.961Z",
       "method": "browser",
       "result": "found"
     },
@@ -1164,8 +1180,16 @@
     {
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "56b78c2db2089c6d95805f7f9a2e1551a034fb9dc58bca928d6799bb036714e4",
+      "checkedAt": "2026-12-04T07:09:09.954Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "5be1593e15660cb5d8b011fbf8681640596f17f4a17934d8aadf24a36141e931",
-      "checkedAt": "2026-12-04T06:02:22.548Z",
+      "checkedAt": "2026-12-04T07:09:09.964Z",
       "method": "browser",
       "result": "found"
     },
@@ -1173,7 +1197,15 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "5cf66510c54d1e86fa69e79c2a4064a24ea4c95138cbe5d7f95989627ef048d0",
-      "checkedAt": "2026-12-04T06:46:25.495Z",
+      "checkedAt": "2026-12-04T07:09:09.971Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "7afdb89da1bf22098093d3540c913d877afc6e70bb47e9a4f52114bb48ba05a7",
+      "checkedAt": "2026-12-04T07:09:09.973Z",
       "method": "browser",
       "result": "found"
     },
@@ -1190,6 +1222,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "9802298ef2c96a5000776abdd3ec3d04d3b97a943b766e8dde8e5fbf498cd3a5",
       "checkedAt": "2026-12-03T06:31:21.786Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-comparison-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
+      "quoteHash": "9dfca2c99e2133048c41ebe28cdc992727312aae49a4c4047f02e351097771a1",
+      "checkedAt": "2026-12-04T07:09:09.972Z",
       "method": "browser",
       "result": "found"
     },
@@ -1269,7 +1309,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "d88b1386be1aaf54b45ab7133455f72a119515e85e5498e0037311a9ce78106f",
-      "checkedAt": "2026-12-04T06:46:25.485Z",
+      "checkedAt": "2026-12-04T07:09:09.971Z",
       "method": "browser",
       "result": "found"
     },
@@ -1293,7 +1333,7 @@
       "ref": "SRC-mdn-js-comparison-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators",
       "quoteHash": "f55085c3515c255c176d7b4c6e9d34c9c31779a8e96b3fcc76babc322bcb6283",
-      "checkedAt": "2026-12-04T06:46:25.492Z",
+      "checkedAt": "2026-12-04T07:09:09.965Z",
       "method": "browser",
       "result": "found"
     },
@@ -1390,6 +1430,22 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
       "quoteHash": "fe89f5a78960a8ea809bccc1e401bdb87b76d129eab3eb5df11b4ec41d35db0f",
       "checkedAt": "2026-12-03T03:56:35.038Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-division-assignment-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Division_assignment",
+      "quoteHash": "1dbcb7fe78f2cc4c3b41e7579ab1c222f3c014c31c3a9179e08b7c0567e26eaf",
+      "checkedAt": "2026-12-04T07:09:12.261Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-division-assignment-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Division_assignment",
+      "quoteHash": "92e4fdea88d385987d217614787107fe284403769a42234b8ead74a74df9e8f3",
+      "checkedAt": "2026-12-04T07:09:12.261Z",
       "method": "browser",
       "result": "found"
     },
@@ -1573,7 +1629,7 @@
       "ref": "SRC-mdn-js-logical-or-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR#description",
       "quoteHash": "fb4a62daec6898e8ad3f8c7223a4af5189585e05d28f49f67059e80892762ec2",
-      "checkedAt": "2026-12-04T06:46:31.644Z",
+      "checkedAt": "2026-12-04T07:09:12.856Z",
       "method": "browser",
       "result": "found"
     },
@@ -1774,6 +1830,22 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
       "quoteHash": "d4a5384e5e568eba348b2a384c3f841503aaffc5b8356ad771a9c14205e2a29a",
       "checkedAt": "2026-12-03T04:53:23.423Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-return-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
+      "quoteHash": "22e14339edd116197e0fb84ca9f342ae5c81d62d68880c8a9b582f8c3839e1f7",
+      "checkedAt": "2026-12-04T07:09:10.431Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-return-20261119",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
+      "quoteHash": "b1d17062cb2371efdb70198c5114115500bca6c43f12b0ae3b008c734738d874",
+      "checkedAt": "2026-12-04T07:09:10.431Z",
       "method": "browser",
       "result": "found"
     },
@@ -2174,6 +2246,14 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof",
       "quoteHash": "de3872f1371472a2cf6881db2975409aec1802c64017cc17b4c285d36ed80a34",
       "checkedAt": "2026-11-30T20:10:10.677Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-while-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while",
+      "quoteHash": "b0edc837f0aaccb2efc8a8159ffc576be6cfa371c2b946b6c4979a614bb1b7d7",
+      "checkedAt": "2026-12-04T07:09:09.873Z",
       "method": "browser",
       "result": "found"
     },
@@ -2733,7 +2813,7 @@
       "ref": "SRC-typescriptbook-statements-for-of",
       "url": "https://typescriptbook.jp/reference/statements/for-of",
       "quoteHash": "86eacf6f1c9dcb024482610599382cd1133753e8d8957b26f821f75a252cefdc",
-      "checkedAt": "2026-12-04T06:46:29.429Z",
+      "checkedAt": "2026-12-04T07:09:12.538Z",
       "method": "browser",
       "result": "found"
     },
@@ -2742,6 +2822,14 @@
       "url": "https://typescriptbook.jp/reference/statements/if-else",
       "quoteHash": "1ff16e38b412cc0102221a967d569328f00d04fc8d955ee5723bd44c61a41ac0",
       "checkedAt": "2026-12-04T06:46:33.590Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-if-else",
+      "url": "https://typescriptbook.jp/reference/statements/if-else",
+      "quoteHash": "c2056b3cb82cd2462ec294fee6c84175da61b7f3b1611644faa79a1c3ca56e2a",
+      "checkedAt": "2026-12-04T07:09:10.472Z",
       "method": "browser",
       "result": "found"
     },

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-array-push, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-logical-or-20261119, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119, SRC-mdn-js-for-20261204]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-array-push, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-logical-or-20261119, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119, SRC-mdn-js-array-length-20261204, SRC-mdn-js-for-20261204]
 id: 3-2-2
 title: 同じ位置の要素を組にする
 takeaway: "棚札と点検記録を、短い方の長さまで同じ添字で読みます。"

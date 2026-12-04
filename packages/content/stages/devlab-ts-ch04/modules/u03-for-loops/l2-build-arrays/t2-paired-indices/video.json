@@ -140,12 +140,12 @@
       "title": "同じ添字を両方の範囲に限る",
       "sources": [
         {
-          "ref": "SRC-mdn-js-for-20261204",
-          "quote": "The following for statement starts by declaring the variable i and initializing it to 0. It checks that i is less than nine, performs the two succeeding statements, and increments i by 1 after each pass through the loop."
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+          "quote": "Returns true if the left operand is less than the right operand."
         },
         {
           "ref": "SRC-mdn-js-logical-and-20261119",

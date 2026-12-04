@@ -124,6 +124,7 @@
         "SRC-mdn-js-logical-or-20261119",
         "SRC-typescriptbook-values-types-variables-string",
         "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-length-20261204",
         "SRC-mdn-js-for-20261204"
       ],
       "usedFor": "スライドと絵コンテで参照。二つの配列を同じ添字で読み、短い方の長さまで組を作る流れを、コード例・確認問題・結果で説明。",
