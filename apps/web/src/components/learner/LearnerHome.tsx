@@ -45,11 +45,13 @@ import {
   type GuideHandlers,
 } from "@/components/learner/home/NextStep";
 import { UnlockNotice } from "@/components/learner/home/UnlockNotice";
+import { PlacementDialog } from "@/components/learner/tree/PlacementDialog";
 import {
   SkillTree,
   type ActiveStarInfo,
   type SkillTreeHandle,
 } from "@/components/learner/tree/SkillTree";
+import { labelOf } from "@/components/learner/tree/star-detail";
 import { SkillLanes } from "@/components/learner/tree/SkillLanes";
 import { useStageIconRefresh } from "@/components/common/StageIcon";
 import { startDestination } from "@/components/learner/tree/start-destination";
@@ -126,6 +128,7 @@ export const LearnerHome = ({
   const closeCourse = useCallback(() => setCourseKey(null), []);
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   const [openingStageId, setOpeningStageId] = useState<string | null>(null);
+  const [placementStage, setPlacementStage] = useState<{ id: string; title: string } | null>(null);
   useEffect(() => {
     try {
       localStorage.setItem("stella_home_view_v1", homeView);
@@ -146,6 +149,20 @@ export const LearnerHome = ({
   const revealDev = revealsDevMap(devModeRequested, skillMap.map?.dev_mode);
 
   const nodes = skillMap.map?.stages ?? [];
+  const { refetch: refetchSkillMap } = skillMap;
+  const nextPlacementRetry = nodes.reduce((earliest, node) => {
+    const retryAt = node.placement?.retry_at;
+    return retryAt ? Math.min(earliest, Date.parse(retryAt)) : earliest;
+  }, Number.POSITIVE_INFINITY);
+  useEffect(() => {
+    if (!Number.isFinite(nextPlacementRetry)) return;
+    const timer = window.setTimeout(
+      () => void refetchSkillMap(),
+      Math.max(0, nextPlacementRetry - Date.now() + 1000),
+    );
+    return () => window.clearTimeout(timer);
+  }, [nextPlacementRetry, refetchSkillMap]);
+
   const visibleCourseKey =
     courseKey !== null && nodes.some((node) => node.category === courseKey) ? courseKey : null;
   useEffect(() => {
@@ -369,6 +386,16 @@ export const LearnerHome = ({
   /** ステージ詳細 (レッスン一覧)。受講中の一覧から引くので、登録のある星だけが開ける。 */
   const openStage = (stageId: string) => {
     void navigate({ to: "/stages/$stageId", params: { stageId } });
+  };
+
+  const openPlacement = (stageId: string) => {
+    const node = nodeById.get(stageId);
+    if (node) setPlacementStage({ id: stageId, title: labelOf(node) });
+  };
+
+  const closePlacement = () => {
+    setPlacementStage(null);
+    void refetchSkillMap();
   };
 
   const guidedStartPending = useRef(false);
@@ -636,6 +663,7 @@ export const LearnerHome = ({
             onResumeStage={resumeStage}
             onStartStage={startStage}
             onOpenStage={openStage}
+            onPlacement={openPlacement}
             revealDev={revealDev}
             // ガイドが名指しする星には上の effect で寄せる。
             initialFocusStageId={initialGuideStageId ? null : serverActiveStageId}
@@ -649,6 +677,19 @@ export const LearnerHome = ({
           />
         ) : null}
       </div>
+
+      {placementStage ? (
+        <PlacementDialog
+          key={placementStage.id}
+          stageId={placementStage.id}
+          title={placementStage.title}
+          onClose={closePlacement}
+          onStart={() => {
+            closePlacement();
+            startStage(placementStage.id);
+          }}
+        />
+      ) : null}
 
       <CoursePanel
         courseKey={visibleCourseKey}
