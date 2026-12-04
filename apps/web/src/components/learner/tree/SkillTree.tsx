@@ -1541,6 +1541,7 @@ const StarNode = ({
   const star = (
     <button
       data-testid={node.slug ? `tree-star-${node.slug}` : undefined}
+      data-stage-id={node.id}
       data-active={isActive}
       type="button"
       aria-label={`${spokenLabel}（${detail.stateText}${isNextUnlock ? "・次に解放" : ""}${tag ? `・${tag}` : ""}${celebration === "unlocked" ? "・新しく解放" : celebration === "appeared" ? "・新しく登場" : ""}）`}

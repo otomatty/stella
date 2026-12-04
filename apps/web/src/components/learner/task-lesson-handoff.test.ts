@@ -5,7 +5,7 @@ import type {
 } from "@stella/shared/tasks/problem-steps";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
 import * as apiClient from "@/lib/api-client";
 import type { ProblemTask } from "@/lib/task-overview";
@@ -100,6 +100,15 @@ describe("課題の問題一覧", () => {
 });
 
 describe("問題のレッスンの本文下", () => {
+  // 自分の提出の表示に関わらないテストは、環境変数に依らず未設定で固定する。
+  let configured: ReturnType<typeof vi.spyOn>;
+  beforeEach(() => {
+    configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(false);
+  });
+  afterEach(() => {
+    configured.mockRestore();
+  });
+
   it("本人の提出は折りたたまずに表示する", () => {
     const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
     try {

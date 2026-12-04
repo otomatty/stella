@@ -159,6 +159,11 @@ export function nextUnsubmittedProblem(states: readonly ProblemState[]): Problem
   return states.find((state) => state.status !== "submitted" && state.status !== "pending-style");
 }
 
+/** 暗黙の選択の候補。飛び級テストの対象外の問題は選ばない。 */
+function selectableStates(states: readonly ProblemState[]): ProblemState[] {
+  return states.filter((state) => state.lockReason !== PLACEMENT_LOCK_REASON);
+}
+
 export function problemToWorkOn(states: readonly ProblemState[]): ProblemState | undefined {
   return nextUnsubmittedProblem(states.filter((state) => !state.lockReason));
 }
@@ -220,8 +225,10 @@ export function problemFileToOpen(
 ): string | undefined {
   const selected =
     states.find(({ id }) => id === requested) ??
-    nextUnsubmittedProblem(states) ??
-    (requested === undefined && states.length === totalProblems ? states[0] : undefined);
+    nextUnsubmittedProblem(selectableStates(states)) ??
+    (requested === undefined && states.length === totalProblems
+      ? selectableStates(states)[0]
+      : undefined);
   return selected && (!selected.folder || selected.onDisk) ? selected.source : undefined;
 }
 
@@ -239,7 +246,8 @@ export function chooseProblem(
     const found = fromFile ? states.find((state) => state.id === fromFile.id) : undefined;
     if (found) return found;
   }
-  return problemToWorkOn(states) ?? nextUnsubmittedProblem(states) ?? states[0];
+  const candidates = selectableStates(states);
+  return problemToWorkOn(states) ?? nextUnsubmittedProblem(candidates) ?? candidates[0];
 }
 
 export function readServerProblemResults(value: unknown): ProblemResults | undefined {
@@ -361,7 +369,7 @@ export async function loadProblemStates(
     const local = await readProblemRun(root, manifest.id, problem.id);
     const lockReason =
       placementIds && !placementIds.has(problem.id)
-        ? PLACEMENT_NOT_TARGET_REASON
+        ? PLACEMENT_LOCK_REASON
         : gated
           ? problemLockedReason(remote.get(problem.id))
           : undefined;
@@ -390,7 +398,7 @@ export async function loadProblemStates(
   return states;
 }
 
-export const PLACEMENT_NOT_TARGET_REASON = "飛び級テストの対象ではありません";
+export const PLACEMENT_LOCK_REASON = "飛び級テストの対象ではありません";
 
 function problemLockedReason(problem: ServerProblem | undefined): string | undefined {
   if (problem?.state === "locked-video")
@@ -521,8 +529,7 @@ async function readTaskProblems(
           passed: states.filter(
             ({ status, lockReason }) => status === "submitted" && lockReason === undefined,
           ).length,
-          total: states.filter(({ lockReason }) => lockReason !== PLACEMENT_NOT_TARGET_REASON)
-            .length,
+          total: states.filter(({ lockReason }) => lockReason !== PLACEMENT_LOCK_REASON).length,
         }
       : {
           passed: states.filter(({ status }) => status === "submitted").length,

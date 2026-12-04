@@ -64,16 +64,16 @@ async function recordEnrollmentPlacementProblem(
   if (runner === "ci-deploy" || runner === "git-record") return;
   if (input.contentHash !== task.contentHash) return;
   if (styleStatus === "pending") return;
-  const attempts = await loadLivePlacementTaskAttempts(db, caller, task);
-  if (
-    !attempts.some(({ problems }) =>
-      problems.some(
-        ({ task_id, problem_id }) => task_id === task.id && problem_id === input.problemId,
-      ),
-    )
-  )
-    return;
   try {
+    const attempts = await loadLivePlacementTaskAttempts(db, caller, task);
+    if (
+      !attempts.some(({ problems }) =>
+        problems.some(
+          ({ task_id, problem_id }) => task_id === task.id && problem_id === input.problemId,
+        ),
+      )
+    )
+      return;
     await recordPlacementProblem(
       db,
       caller,
@@ -82,7 +82,8 @@ async function recordEnrollmentPlacementProblem(
       input.contentHash,
     );
   } catch (error) {
-    if (!(error instanceof ApiError)) throw error;
+    if (error instanceof ApiError) return;
+    console.warn("[placement] 受験への記録に失敗", error);
   }
 }
 

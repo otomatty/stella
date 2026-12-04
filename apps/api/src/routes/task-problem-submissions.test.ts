@@ -50,6 +50,7 @@ import { loadPlacementTaskAttempts } from "../lib/placement.js";
 import { countedProblemIds, submitTaskProblem } from "../lib/task-problem-submission.js";
 import { reviewTaskSubmission } from "../lib/task-submission.js";
 import * as taskSubmission from "../lib/task-submission.js";
+import * as placementAccess from "../lib/placement-access.js";
 import * as problemSubmission from "../lib/task-problem-submission.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
@@ -1262,6 +1263,30 @@ describe("問題の提出", () => {
       ]);
       expect(await db.select().from(submissions)).toMatchObject([
         { studentId: "learner", taskId: TASK_ID, verdict: "pass", reviewSource: "tests" },
+      ]);
+    });
+
+    it("受験記録の読み込みが失敗しても、通常の提出は成功する", async () => {
+      expect((await quiz(correct, token)).status).toBe(200);
+      const load = vi
+        .spyOn(placementAccess, "loadLivePlacementTaskAttempts")
+        .mockRejectedValue(new Error("D1 が一時的に使えません"));
+      const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        expect(await submitProblem("q01-add")).toMatchObject({
+          problemId: "q01-add",
+          passedProblems: 1,
+        });
+        expect(warned).toHaveBeenCalledTimes(1);
+      } finally {
+        load.mockRestore();
+        warned.mockRestore();
+      }
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add" },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
       ]);
     });
 

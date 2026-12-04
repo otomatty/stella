@@ -103,6 +103,17 @@ export function PlacementDialog({ stageId, title, onClose, onStart }: PlacementD
     return () => window.removeEventListener("focus", onFocus);
   }, [phase, refresh]);
 
+  const retryAt = phase === "waiting" ? details?.retry_at : undefined;
+  useEffect(() => {
+    if (!retryAt) return;
+    const at = Date.parse(retryAt);
+    if (Number.isNaN(at)) return;
+    // setTimeout の上限 (2^31-1 ms) を超える待ちは上限で丸める。
+    const delay = Math.min(Math.max(0, at - Date.now() + 1000), 2 ** 31 - 1);
+    const timer = setTimeout(() => void refresh(false), delay);
+    return () => clearTimeout(timer);
+  }, [retryAt, refresh]);
+
   const questions = [...(details?.questions ?? [])].sort((a, b) => a.order - b.order);
   const canSubmit = hasAllPlacementAnswers(questions, answers) && !submitting;
 
@@ -148,7 +159,18 @@ export function PlacementDialog({ stageId, title, onClose, onStart }: PlacementD
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[90dvh] w-[min(calc(100vw-2rem),640px)] flex-col gap-0">
+      <DialogContent
+        className="flex max-h-[90dvh] w-[min(calc(100vw-2rem),640px)] flex-col gap-0"
+        onCloseAutoFocus={(event) => {
+          // 開いた盤面の星にフォーカスを戻す。見つからなければ既定のまま。
+          const star = document.querySelector<HTMLElement>(
+            `[data-stage-id="${CSS.escape(stageId)}"]`,
+          );
+          if (!star) return;
+          event.preventDefault();
+          star.focus();
+        }}
+      >
         <DialogHeader className="shrink-0 pr-12">
           <DialogTitle>飛び級テスト</DialogTitle>
           <DialogDescription>

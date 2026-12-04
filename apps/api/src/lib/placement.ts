@@ -127,6 +127,10 @@ export async function loadPlacementTaskAttempts(
 
 export type PlacementTaskAttempt = Awaited<ReturnType<typeof loadPlacementTaskAttempts>>[number];
 
+/**
+ * 受験中に記録した合格は、その時点の現行版（提出の contentHash が現行と一致）で確かめたもの。
+ * あとで課題の版が変わっても取り消さない（通常の課題で合格済みの結果を全版で数えるのと同じ扱い）。
+ */
 export async function recordPlacementProblem(
   db: Db,
   caller: Caller,

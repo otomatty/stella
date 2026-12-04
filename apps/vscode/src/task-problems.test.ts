@@ -185,6 +185,8 @@ describe("問題の状態", () => {
       item.id === "q02-sub" ? { ...item, status: "submitted" as const } : item,
     );
     expect(problemToWorkOn(done)).toBeUndefined();
+    expect(chooseProblem(done, undefined, manifest)?.id).toBe("q02-sub");
+    expect(problemFileToOpen(done)).toBe("src/q02-sub.ts");
     expect(readServerProblemResults(results)?.placement).toEqual({ problemIds: ["q02-sub"] });
     expect(
       readServerProblemResults({ ...results, placement: { problemIds: [1] } }),
