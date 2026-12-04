@@ -13,7 +13,6 @@ export default defineScenario({
     await openFirstSlides(t);
     await t.caption("まずはスライドで、教材の要点をつかみます。", { hold: 5000 });
     await t.expect("[data-testid=lesson-slides]");
-    await t.poster();
     await t.caption("「次へ」を押すと、次のページが見えます。", { hold: 5000 });
     await t.click("[data-testid=lesson-next-slide]");
     await t.expect("[data-testid=lesson-slides][data-page='2']");

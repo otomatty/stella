@@ -47,7 +47,6 @@ export default defineScenario({
     await t.expect("[data-testid=review-option]");
     await t.caption("前にクイズで解いた問題が、もう一度出ます。", { hold: 5500 });
     await show(t, "[data-testid=review-option]");
-    await t.poster();
     await t.caption("ここでは、試しに答えを一つ選んでみます。", { hold: 5500 });
     await t.click("[data-testid=review-option]");
     await t.expect("[data-testid=review-option][aria-pressed=true]");
