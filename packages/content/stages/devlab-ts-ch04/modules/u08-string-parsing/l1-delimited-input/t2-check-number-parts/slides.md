@@ -65,7 +65,7 @@ console.log(readDepths("25; 30")); // => [25,30]
 | `25;不明` | `Number` の結果が `NaN` | 計測値エラー |
 | `25;Infinity` | 有限でない | 計測値エラー |
 
-「済み／未確認」のような語を読む場合も、入力を小文字などにそろえてから、受け付ける表記を `case` で分けられます。同じ結果になる表記は同じ処理に進めます。
+「済み／未確認」のような語を読む場合も、英字を含む入力なら `text.toLowerCase()` で小文字にそろえてから、受け付ける表記を `case` で分けられます。同じ結果になる表記は同じ処理に進めます。
 
 参考資料は[Number() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number#return_value)、[String.prototype.trim()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim#return_value)です。説明とコード例は教材用に作成しています。
 

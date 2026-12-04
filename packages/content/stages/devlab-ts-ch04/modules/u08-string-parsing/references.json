@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch04/u08-string-parsing@5",
-  "contentHash": "d8312b2722bb1a17b1428ac97b0bd68b42bdc6dbadc92cbee96285b64c924ac2",
+  "contentHash": "0266f18e991b7ebba9704c72354cc10478e10beaaccc30b1ec2a9010f8ef3419",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

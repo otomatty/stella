@@ -1,0 +1,572 @@
+{
+  "schema": 2,
+  "summary": [
+    "閲覧席の番号が範囲外なら RangeError を投げます。",
+    "instanceof で確かめた側で message を読みます。"
+  ],
+  "brief": {
+    "goal": "RangeError",
+    "stuck": "座席番号が範囲外だと分かっても、どの種類の例外で伝えるか迷う。",
+    "points": [
+      "座席番号が許された範囲から外れたら RangeError を投げる。"
+    ],
+    "leaveOut": [
+      "整数以外の検証",
+      "独自の例外クラス"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "identify-desk-limits",
+      "role": "example",
+      "title": "座席番号の両端",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than (>)\tReturns true if the left operand is greater than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "If x can be converted to true, returns x; else, returns y."
+        }
+      ],
+      "code": [
+        "const desk = 7;",
+        "const outside = desk < 1 || desk > 6;",
+        "console.log(outside);"
+      ],
+      "show": false,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "下限より小さい",
+          "上限より大きい",
+          "範囲外"
+        ]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の番号は 1 から 6 までです。",
+          "speech": "閲覧席の番号はいちからろくまでです。",
+          "set": {
+            "入力": "7"
+          },
+          "type": [
+            0
+          ]
+        },
+        {
+          "say": "左の比較で、1 より小さいかを調べます。",
+          "speech": "左の比較で、いちより小さいかを調べます。",
+          "part": {
+            "line": 1,
+            "text": "desk < 1"
+          },
+          "set": {
+            "下限より小さい": "false"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "右の比較で、6 より大きいかを調べます。",
+          "speech": "右の比較で、ろくより大きいかを調べます。",
+          "part": {
+            "line": 1,
+            "text": "desk > 6"
+          },
+          "set": {
+            "上限より大きい": "true"
+          }
+        },
+        {
+          "say": "7 は上限を超えているので、範囲外です。",
+          "speech": "ななは上限を超えているので、範囲外です。",
+          "set": {
+            "範囲外": "true"
+          },
+          "type": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "throw-for-invalid-desk",
+      "role": "syntax",
+      "title": "範囲外だと分かる例外",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "If x can be converted to true, returns x; else, returns y."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function checkDesk(desk: number): void {",
+        "  if (desk < 1 || desk > 6) {",
+        "    throw new RangeError(\"席は1〜6\");",
+        "  }",
+        "}",
+        "checkDesk(7);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "desk",
+          "条件",
+          "例外"
+        ]
+      },
+      "beats": [
+        {
+          "say": "座席番号の 7 を checkDesk に渡します。",
+          "speech": "座席番号のななをチェックデスクに渡します。",
+          "focus": [
+            5
+          ],
+          "set": {
+            "desk": "7"
+          }
+        },
+        {
+          "say": "上限を超えているので、if の中へ進みます。",
+          "speech": "上限を超えているので、イフの中へ進みます。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "閲覧席の番号が範囲外なら RangeError を投げます。",
+          "speech": "閲覧席の番号が範囲外ならレンジエラーを投げます。",
+          "part": {
+            "line": 2,
+            "text": "RangeError"
+          },
+          "term": {
+            "text": "RangeError",
+            "ruby": "レンジエラー",
+            "note": "範囲外を示す例外"
+          }
+        },
+        {
+          "say": "例外には、使える座席番号の範囲を添えます。",
+          "part": {
+            "line": 2,
+            "text": "\"席は1〜6\""
+          },
+          "set": {
+            "例外": "RangeError"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-error-quiz",
+      "role": "quiz",
+      "title": "範囲外を表す処理",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The expression whose value is to be returned. If omitted, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        }
+      ],
+      "code": [
+        "function checkDesk(desk: number): void {",
+        "  if (desk < 1 || desk > 6) {",
+        "// A",
+        "    throw new Error(\"席は1〜6\");",
+        "// B",
+        "    return;",
+        "// C",
+        "    throw new RangeError(\"席は1〜6\");"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "beats": [
+        {
+          "say": "7 番を受け取ったとき、範囲外だと種類で伝える行はどれですか。",
+          "speech": "ななばんを受け取ったとき、範囲外だと種類で伝える行はどれですか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-desk-error-answer",
+      "role": "answer",
+      "title": "範囲外を表す処理の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The expression whose value is to be returned. If omitted, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        }
+      ],
+      "code": [
+        "function checkDesk(desk: number): void {",
+        "  if (desk < 1 || desk > 6) {",
+        "// A",
+        "    throw new Error(\"席は1〜6\");",
+        "// B",
+        "    return;",
+        "// C",
+        "    throw new RangeError(\"席は1〜6\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、普通の Error を投げます。",
+          "speech": "エーは、普通のエラーを投げます。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、例外を投げずに関数を終えます。",
+          "speech": "ビーは、例外を投げずに関数を終えます。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、範囲外を表す RangeError を投げます。",
+          "speech": "シーは、範囲外を表すレンジエラーを投げます。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accept-last-desk",
+      "role": "apply",
+      "title": "上限ちょうどの席を受け付ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than (>)\tReturns true if the left operand is greater than the right operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
+        }
+      ],
+      "code": [
+        "function checkDesk(desk: number): void {",
+        "  if (desk < 1 || desk > 6) {",
+        "    throw new RangeError(\"席は1〜6\");",
+        "  }",
+        "}",
+        "checkDesk(6);",
+        "console.log(\"受付へ\");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "desk",
+          "下限より小さい",
+          "上限より大きい",
+          "表示"
+        ]
+      },
+      "beats": [
+        {
+          "say": "上限ちょうどの 6 を渡します。",
+          "speech": "上限ちょうどのろくを渡します。",
+          "focus": [
+            5
+          ],
+          "set": {
+            "desk": "6"
+          }
+        },
+        {
+          "say": "6 は下限の 1 より小さくありません。",
+          "speech": "ろくは下限のいちより小さくありません。",
+          "part": {
+            "line": 1,
+            "text": "desk < 1"
+          },
+          "set": {
+            "下限より小さい": "false"
+          }
+        },
+        {
+          "say": "6 は上限の 6 より大きくもありません。",
+          "speech": "ろくは上限のろくより大きくもありません。",
+          "part": {
+            "line": 1,
+            "text": "desk > 6"
+          },
+          "set": {
+            "上限より大きい": "false"
+          }
+        },
+        {
+          "say": "確認を終えると、受付へと表示します。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "表示": "受付へ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-invalid-desk",
+      "role": "apply",
+      "title": "範囲外の例外を受ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "TypeScriptのコンパイラーオプションのuseUnknownInCatchVariablesを有効にすると、catchの変数の型がunknown型になります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+          "quote": "Default:\n\ntrue if strict; false otherwise."
+        }
+      ],
+      "code": [
+        "function checkDesk(desk: number): void {",
+        "  if (desk < 1 || desk > 6) {",
+        "    throw new RangeError(\"席は1〜6\");",
+        "  }",
+        "}",
+        "try {",
+        "  checkDesk(7);",
+        "} catch (error) {",
+        "  if (error instanceof RangeError) {",
+        "    console.log(error.message);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "desk",
+          "例外",
+          "error の型"
+        ]
+      },
+      "beats": [
+        {
+          "say": "try の中で座席番号の 7 を渡します。",
+          "speech": "トライの中で座席番号のななを渡します。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "desk": "7"
+          }
+        },
+        {
+          "say": "範囲外なので、例外を投げる行に進みます。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "例外": "RangeError"
+          }
+        },
+        {
+          "say": "投げた例外を catch で受けます。",
+          "speech": "投げた例外をキャッチで受けます。",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "say": "この設定では、受けた error の型は unknown です。",
+          "speech": "この設定では、受けたエラーの型はアンノウンです。",
+          "part": {
+            "line": 7,
+            "text": "error"
+          },
+          "set": {
+            "error の型": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-desk-error-message",
+      "role": "apply",
+      "title": "例外の種類を確かめて理由を読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "By default, the message property is an empty string, but this behavior can be overridden for an instance by specifying a message as the first argument to the Error constructor."
+        }
+      ],
+      "code": [
+        "function checkDesk(desk: number): void {",
+        "  if (desk < 1 || desk > 6) {",
+        "    throw new RangeError(\"席は1〜6\");",
+        "  }",
+        "}",
+        "try {",
+        "  checkDesk(7);",
+        "} catch (error) {",
+        "  if (error instanceof RangeError) {",
+        "    console.log(error.message);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "error の型",
+          "条件",
+          "message"
+        ]
+      },
+      "beats": [
+        {
+          "say": "catch で受けた直後の型は unknown です。",
+          "speech": "キャッチで受けた直後の型はアンノウンです。",
+          "focus": [
+            7
+          ],
+          "set": {
+            "error の型": "unknown"
+          }
+        },
+        {
+          "say": "instanceof で、例外の種類を確かめます。",
+          "speech": "インスタンスオブで、例外の種類を確かめます。",
+          "focus": [
+            8
+          ],
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "条件を通った側では、型が RangeError に絞られます。",
+          "speech": "条件を通った側では、型がレンジエラーに絞られます。",
+          "focus": [
+            9
+          ],
+          "set": {
+            "error の型": "RangeError"
+          }
+        },
+        {
+          "say": "席は 1 から 6 という理由が表示されます。",
+          "speech": "席はいちからろくという理由が表示されます。",
+          "part": {
+            "line": 9,
+            "text": "error.message"
+          },
+          "set": {
+            "message": "席は1〜6"
+          }
+        }
+      ]
+    }
+  ]
+}

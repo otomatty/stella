@@ -1,0 +1,498 @@
+{
+  "schema": 2,
+  "summary": [
+    "in 演算子の左にキー、右にオブジェクトを書きます。",
+    "キーがある側で値を取り出します。",
+    "キーがあっても、値の型は unknown です。"
+  ],
+  "brief": {
+    "goal": "in 演算子",
+    "stuck": "キーの有無を調べずに貸出日数を読んだり、キーがあれば数値だと思ったりする。",
+    "points": [
+      "in 演算子でキーがあると分かった側から、そのキーの値を取り出す。"
+    ],
+    "leaveOut": [
+      "自分自身のプロパティだけを調べる方法",
+      "貸出日数の数値判定"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "compare-catalogue-entries",
+      "role": "example",
+      "title": "貸出日数のキーがある蔵書とない蔵書",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        }
+      ],
+      "code": [
+        "const book = { loanDays: 5 };",
+        "const journal = { shelf: \"西4\" };",
+        "peekDays(book);",
+        "peekDays(journal);",
+        "function peekDays(entry: object): unknown {",
+        "  if (\"loanDays\" in entry) {",
+        "    return entry.loanDays;",
+        "  }",
+        "  return undefined;",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "book",
+          "journal"
+        ]
+      },
+      "beats": [
+        {
+          "say": "蔵書情報によって、登録されているキーが違います。",
+          "focus": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "book には、貸出日数のキーがあります。",
+          "speech": "ブックには、貸出日数のキーがあります。",
+          "part": {
+            "line": 0,
+            "text": "loanDays"
+          },
+          "set": {
+            "book": "{ loanDays: 5 }"
+          }
+        },
+        {
+          "say": "journal にあるのは、棚のキーです。",
+          "speech": "ジャーナルにあるのは、棚のキーです。",
+          "part": {
+            "line": 1,
+            "text": "shelf"
+          },
+          "set": {
+            "journal": "{ shelf: \"西4\" }"
+          }
+        },
+        {
+          "say": "貸出日数を読む前に、そのキーがあるか調べます。",
+          "focus": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-loan-days-key",
+      "role": "syntax",
+      "title": "キーを調べる式",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
+        },
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function peekDays(entry: object): unknown {",
+        "  if (\"loanDays\" in entry) {",
+        "    return entry.loanDays;",
+        "  }",
+        "  return undefined;",
+        "}",
+        "const book = { loanDays: 5 };",
+        "const journal = { shelf: \"西4\" };"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "entry の型",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "ここでは、蔵書情報を object として受けます。",
+          "speech": "ここでは、蔵書情報をオブジェクトとして受けます。",
+          "part": {
+            "line": 0,
+            "text": "object"
+          },
+          "set": {
+            "entry の型": "object"
+          }
+        },
+        {
+          "say": "in の左には、調べるキーの名前を書きます。",
+          "speech": "インの左には、調べるキーの名前を書きます。",
+          "part": {
+            "line": 1,
+            "text": "\"loanDays\""
+          },
+          "term": {
+            "text": "in 演算子",
+            "ruby": "インえんざんし",
+            "note": "キーがあるかを調べる"
+          }
+        },
+        {
+          "say": "右には、調べたいオブジェクトを書きます。",
+          "part": {
+            "line": 1,
+            "text": "entry"
+          }
+        },
+        {
+          "say": "キーがある側で値を取り出します。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "キーがなければ、undefined を返します。",
+          "speech": "キーがなければ、アンディファインドを返します。",
+          "focus": [
+            4
+          ],
+          "set": {
+            "戻り値": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-loan-days-key-quiz",
+      "role": "quiz",
+      "title": "貸出日数のキーの有無",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
+        },
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        }
+      ],
+      "code": [
+        "function peekDays(entry: object): unknown {",
+        "// A",
+        "  if (\"shelf\" in entry) {",
+        "// B",
+        "  if (\"loanDays\" in entry) {",
+        "// C",
+        "  if (\"toString\" in entry) {"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "貸出日数のキーがあるときだけ成り立つ行はどれですか。",
+          "type": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-loan-days-key-answer",
+      "role": "answer",
+      "title": "貸出日数のキーの有無の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
+        },
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        }
+      ],
+      "code": [
+        "function peekDays(entry: object): unknown {",
+        "// A",
+        "  if (\"shelf\" in entry) {",
+        "// B",
+        "  if (\"loanDays\" in entry) {",
+        "// C",
+        "  if (\"toString\" in entry) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚のキーを調べます。",
+          "speech": "エーは、棚のキーを調べます。",
+          "focus": [
+            1,
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、貸出日数のキーを調べます。",
+          "speech": "ビーは、貸出日数のキーを調べます。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、継承した toString を調べます。",
+          "speech": "シーは、継承したトゥーストリングを調べます。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-present-and-missing-days",
+      "role": "apply",
+      "title": "貸出日数を読み出す経路と値がない経路",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function peekDays(entry: object): unknown {",
+        "  if (\"loanDays\" in entry) {",
+        "    return entry.loanDays;",
+        "  }",
+        "  return undefined;",
+        "}",
+        "const book = { loanDays: 5 };",
+        "const journal = { shelf: \"西4\" };",
+        "console.log(peekDays(book));",
+        "console.log(peekDays(journal));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "peekDays(book)",
+            "result": "5"
+          },
+          {
+            "call": "peekDays(journal)",
+            "result": "undefined"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "book を渡すと、貸出日数のキーが見つかります。",
+          "speech": "ブックを渡すと、貸出日数のキーが見つかります。",
+          "focus": [
+            1,
+            6
+          ]
+        },
+        {
+          "say": "条件の内側に進み、5 を返します。",
+          "speech": "条件の内側に進み、ごを返します。",
+          "focus": [
+            2
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "journal には、貸出日数のキーがありません。",
+          "speech": "ジャーナルには、貸出日数のキーがありません。",
+          "focus": [
+            1,
+            7
+          ]
+        },
+        {
+          "say": "最後の行で undefined を返します。",
+          "speech": "最後の行でアンディファインドを返します。",
+          "focus": [
+            4
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-key-with-text-value",
+      "role": "apply",
+      "title": "キーの有無と値の型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknownはanyよりも安全な不明型ですが、そのままでは実用できません。unknownの値を使うには、型を絞り込む必要があります。"
+        }
+      ],
+      "code": [
+        "function peekDays(entry: object): unknown {",
+        "  if (\"loanDays\" in entry) {",
+        "    return entry.loanDays;",
+        "  }",
+        "  return undefined;",
+        "}",
+        "const book = { loanDays: \"未定\" };",
+        "console.log(peekDays(book));",
+        "console.log(\"toString\" in book);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "entry",
+          "entry の型",
+          "値の型",
+          "戻り値",
+          "toString の有無"
+        ]
+      },
+      "beats": [
+        {
+          "say": "貸出日数に未定と書かれた蔵書もあります。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "entry": "{ loanDays: \"未定\" }",
+            "entry の型": "object"
+          }
+        },
+        {
+          "say": "中身が文字列でも、貸出日数のキーはあります。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "entry の型": "object & Record<\"loanDays\", unknown>"
+          }
+        },
+        {
+          "say": "キーがあっても、値の型は unknown です。",
+          "speech": "キーがあっても、値の型はアンノウンです。",
+          "part": {
+            "line": 2,
+            "text": "entry.loanDays"
+          },
+          "set": {
+            "値の型": "unknown"
+          }
+        },
+        {
+          "say": "この蔵書からは、文字列の未定が返ります。",
+          "focus": [
+            7
+          ],
+          "set": {
+            "戻り値": "\"未定\""
+          }
+        },
+        {
+          "say": "継承した toString も、in なら見つかります。",
+          "speech": "継承したトゥーストリングも、インなら見つかります。",
+          "focus": [
+            8
+          ],
+          "set": {
+            "toString の有無": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

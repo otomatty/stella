@@ -1,0 +1,405 @@
+{
+  "schema": 2,
+  "summary": ["Error の name は種類の名前です。", "返却の記録には種類の名前を返します。"],
+  "brief": {
+    "goal": "返却処理で受け取った `Error` の `name` を記録できる。",
+    "stuck": "返却の控えのリンクを読み取れなかったとき、説明文とは別に種類を記録したい。",
+    "points": ["受け取った例外が Error なら、name から種類の名前を読みます。"],
+    "leaveOut": ["エラー名の上書き", "エラーの原因の保持"]
+  },
+  "scenes": [
+    {
+      "id": "receipt-link-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "返却の控えを作るときのリンク",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error. For Error.prototype.name, the initial value is \"Error\". Subclasses like TypeError and SyntaxError provide their own name properties."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "When an exception is thrown in the try block, exceptionVar (i.e., the e in catch (e)) holds the exception value."
+        }
+      ],
+      "code": ["const receipt = \"https://books.test/receipt\";", "const path = \"/receipt\";"],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["記録したい項目"]
+      },
+      "beats": [
+        {
+          "say": "返却端末は控えのリンクを読み取ります。",
+          "type": [0]
+        },
+        {
+          "say": "基準を必要とする形で届くこともあります。",
+          "type": [1]
+        },
+        {
+          "say": "読めなかったときは失敗の種類を記録します。",
+          "focus": [1],
+          "set": {
+            "記録したい項目": "種類の名前"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-receipt-error-name",
+      "kind": "code",
+      "role": "syntax",
+      "title": "例外を確かめて種類を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "TypeScriptのコンパイラーオプションのuseUnknownInCatchVariablesを有効にすると、catchの変数の型がunknown型になります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error. For Error.prototype.name, the initial value is \"Error\". Subclasses like TypeError and SyntaxError provide their own name properties."
+        }
+      ],
+      "code": [
+        "function returnLog(text: string): string {",
+        "  try {",
+        "    new URL(text);",
+        "    return \"受付済み\";",
+        "  } catch (problem) {",
+        "    if (problem instanceof Error) {",
+        "      return problem.name;",
+        "    }",
+        "    return \"種類不明\";",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 8, 9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["確認前の problem の型", "確認後の problem の型"]
+      },
+      "beats": [
+        {
+          "say": "リンクを読む行は try の中にあります。",
+          "speech": "リンクを読む行はトライの中にあります。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "投げられた値は problem で受け取ります。",
+          "speech": "投げられた値はプロブレムで受け取ります。",
+          "part": {
+            "line": 4,
+            "text": "problem"
+          },
+          "set": {
+            "確認前の problem の型": "unknown"
+          }
+        },
+        {
+          "say": "Error かどうかを条件で確かめます。",
+          "speech": "エラーかどうかを条件で確かめます。",
+          "type": [5, 7],
+          "part": {
+            "line": 5,
+            "text": "instanceof Error"
+          }
+        },
+        {
+          "say": "条件が成り立つ側では Error として扱います。",
+          "speech": "条件が成り立つ側ではエラーとして扱います。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "problem"
+          },
+          "set": {
+            "確認後の problem の型": "Error"
+          }
+        },
+        {
+          "say": "Error の name は種類の名前です。",
+          "speech": "エラーのネームは種類の名前です。",
+          "part": {
+            "line": 6,
+            "text": "name"
+          },
+          "term": {
+            "text": "name",
+            "ruby": "ネーム",
+            "note": "エラーの種類の名前"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-receipt-log-value-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "失敗の種類を記録する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error. For Error.prototype.name, the initial value is \"Error\". Subclasses like TypeError and SyntaxError provide their own name properties."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function returnLog(text: string): string {",
+        "  try { new URL(text); return \"受付済み\"; }",
+        "  catch (problem) {",
+        "    if (problem instanceof Error) {",
+        "// A",
+        "      return problem.message;",
+        "// B",
+        "      return \"種類不明\";",
+        "// C",
+        "      return problem.name;",
+        "    }",
+        "    return \"種類不明\";",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "Error と確かめた側で種類の名前を返す行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-receipt-log-value-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "失敗の種類を記録する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error. For Error.prototype.name, the initial value is \"Error\". Subclasses like TypeError and SyntaxError provide their own name properties."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function returnLog(text: string): string {",
+        "  try { new URL(text); return \"受付済み\"; }",
+        "  catch (problem) {",
+        "    if (problem instanceof Error) {",
+        "// A",
+        "      return problem.message;",
+        "// B",
+        "      return \"種類不明\";",
+        "// C",
+        "      return problem.name;",
+        "    }",
+        "    return \"種類不明\";",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、エラーの理由を説明する文を返します。",
+          "speech": "エーは、エラーの理由を説明する文を返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、種類を読まずに種類不明を返します。",
+          "speech": "ビーは、種類を読まずに種類不明を返します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、返却の記録には種類の名前を返します。",
+          "speech": "シーは、返却の記録には種類の名前を返します。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-failed-receipt",
+      "kind": "code",
+      "role": "apply",
+      "title": "読めなかった入力で例外を追う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If the given base URL or the resulting URL are not valid absolute URLs, the JavaScript TypeError exception is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-error",
+          "quote": "組み込みAPIとしてErrorには次のサブクラスがあります。\nEvalError\nInternalError\nRangeError\nReferenceError\nSyntaxError\nTypeError\nURIError"
+        }
+      ],
+      "code": [
+        "function returnLog(text: string): string {",
+        "  try {",
+        "    new URL(text);",
+        "    return \"受付済み\";",
+        "  } catch (problem) {",
+        "    if (problem instanceof Error) {",
+        "      return problem.name;",
+        "    }",
+        "    return \"種類不明\";",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "例外", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "今回は控えへのパスだけを渡します。",
+          "focus": [0],
+          "set": {
+            "入力": "/receipt"
+          }
+        },
+        {
+          "say": "ここで TypeError が出ます。",
+          "speech": "ここでタイプエラーが出ます。",
+          "focus": [2],
+          "set": {
+            "例外": "TypeError"
+          }
+        },
+        {
+          "say": "処理は catch の行に移ります。",
+          "speech": "処理はキャッチの行に移ります。",
+          "focus": [4]
+        },
+        {
+          "say": "TypeError なので条件が成り立ちます。",
+          "speech": "タイプエラーなので条件が成り立ちます。",
+          "focus": [5]
+        },
+        {
+          "say": "種類の名前として TypeError が返ります。",
+          "speech": "種類の名前としてタイプエラーが返ります。",
+          "focus": [6],
+          "set": {
+            "戻り値": "TypeError"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-receipt-logs",
+      "kind": "code",
+      "role": "apply",
+      "title": "入力ごとに返す記録を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If the given base URL or the resulting URL are not valid absolute URLs, the JavaScript TypeError exception is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "const receipt = \"https://books.test/receipt\";",
+        "const path = \"/receipt\";",
+        "",
+        "console.log(returnLog(receipt));",
+        "console.log(returnLog(path));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "returnLog(receipt)",
+            "result": "受付済み"
+          },
+          {
+            "call": "returnLog(path)",
+            "result": "TypeError"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "控えのリンクを単独で読める場合です。",
+          "focus": [0, 3],
+          "type": [3]
+        },
+        {
+          "say": "読み取れたときは受付済みが返ります。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "基準が必要なパスでは TypeError が返ります。",
+          "speech": "基準が必要なパスではタイプエラーが返ります。",
+          "focus": [1, 4],
+          "type": [4],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

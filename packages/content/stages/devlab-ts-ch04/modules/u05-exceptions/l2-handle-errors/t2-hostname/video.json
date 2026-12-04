@@ -1,0 +1,381 @@
+{
+  "schema": 2,
+  "summary": ["hostname はホスト名の文字列です。", "ホスト名にポート番号とパスは含まれません。"],
+  "brief": {
+    "goal": "読めた案内リンクの `hostname` を取り出せる。",
+    "stuck": "リンクの横に、長さや末尾の異なるアドレスから同じ案内先のホスト名を表示したい。",
+    "points": ["読み取った URL の hostname には、ホスト名の文字列が入っています。"],
+    "leaveOut": ["ホスト名の変更", "IP アドレスの正規化"]
+  },
+  "scenes": [
+    {
+      "id": "two-guide-pages",
+      "kind": "code",
+      "role": "example",
+      "title": "地図と開室時間のリンク",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        }
+      ],
+      "code": [
+        "const map = new URL(\"https://books.test/map\");",
+        "const hours = new URL(\"https://books.test:8443/hours\");"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "図書室の案内には、地図へのリンクがあります。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "/map"
+          }
+        },
+        {
+          "say": "開室時間へのリンクもあります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "/hours"
+          }
+        },
+        {
+          "say": "開室時間のリンクにはポート番号もあります。",
+          "part": {
+            "line": 1,
+            "text": "8443"
+          }
+        },
+        {
+          "say": "リンクの横に出すホスト名はどこでしょうか。",
+          "focus": [0, 1]
+        }
+      ]
+    },
+    {
+      "id": "read-guide-hostname",
+      "kind": "code",
+      "role": "syntax",
+      "title": "ホスト名の文字列を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-hostname-20261204",
+          "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const map = new URL(\"https://books.test/map\");",
+        "const hours = new URL(\"https://books.test:8443/hours\");",
+        "",
+        "function guideSite(link: URL): string {",
+        "  return link.hostname;",
+        "}"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["ホスト名"]
+      },
+      "beats": [
+        {
+          "say": "読み取った地図のリンクを使います。",
+          "type": [0]
+        },
+        {
+          "say": "関数は読み取り済みの URL を受け取ります。",
+          "speech": "関数は読み取り済みのユーアールエルを受け取ります。",
+          "type": [3, 5],
+          "part": {
+            "line": 3,
+            "text": "link: URL"
+          }
+        },
+        {
+          "say": "hostname はホスト名の文字列です。",
+          "speech": "ホストネームはホスト名の文字列です。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "hostname"
+          },
+          "term": {
+            "text": "hostname",
+            "ruby": "ホストネーム",
+            "note": "ホスト名の文字列"
+          }
+        },
+        {
+          "say": "地図のリンクのホスト名は books.test です。",
+          "speech": "地図のリンクのホスト名はブックス ドット テストです。",
+          "part": {
+            "line": 0,
+            "text": "books.test"
+          },
+          "set": {
+            "ホスト名": "books.test"
+          }
+        },
+        {
+          "say": "取り出した文字列をそのまま返します。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "choose-hostname-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "ホスト名を返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-hostname-20261204",
+          "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "// 開室時間のリンクは https://books.test:8443/hours",
+        "function guideSite(link: URL): string {",
+        "// A",
+        "  return link.hostname;",
+        "// B",
+        "  return \"books.test:8443\";",
+        "// C",
+        "  return \"/hours\";",
+        "}"
+      ],
+      "show": [0, 1, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "開室時間のリンクからホスト名だけを返す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-hostname-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "ホスト名を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-hostname-20261204",
+          "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "// 開室時間のリンクは https://books.test:8443/hours",
+        "function guideSite(link: URL): string {",
+        "// A",
+        "  return link.hostname;",
+        "// B",
+        "  return \"books.test:8443\";",
+        "// C",
+        "  return \"/hours\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、ホスト名の文字列を読みます。",
+          "speech": "エーは、ホスト名の文字列を読みます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、ポート番号も含んだ文字列を返します。",
+          "speech": "ビーは、ポート番号も含んだ文字列を返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、開室時間のページのパスを返します。",
+          "speech": "シーは、開室時間のページのパスを返します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-hours-address",
+      "kind": "code",
+      "role": "explain",
+      "title": "開室時間のリンクを部分ごとに見る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-hostname-20261204",
+          "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        }
+      ],
+      "code": [
+        "const map = new URL(\"https://books.test/map\");",
+        "const hours = new URL(\"https://books.test:8443/hours\");",
+        "",
+        "function guideSite(link: URL): string {",
+        "  return link.hostname;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["ポート番号", "パス", "ホスト名"]
+      },
+      "beats": [
+        {
+          "say": "開室時間のリンクも関数に渡します。",
+          "focus": [1, 3]
+        },
+        {
+          "say": "ポート番号は 8443 です。",
+          "speech": "ポート番号は八四四三です。",
+          "part": {
+            "line": 1,
+            "text": "8443"
+          },
+          "set": {
+            "ポート番号": "8443"
+          }
+        },
+        {
+          "say": "ページを示す部分がパスです。",
+          "part": {
+            "line": 1,
+            "text": "/hours"
+          },
+          "set": {
+            "パス": "/hours"
+          }
+        },
+        {
+          "say": "ホスト名にポート番号とパスは含まれません。",
+          "part": {
+            "line": 1,
+            "text": "books.test"
+          },
+          "set": {
+            "ホスト名": "books.test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-guide-names",
+      "kind": "code",
+      "role": "apply",
+      "title": "地図と開室時間のホスト名を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-hostname-20261204",
+          "quote": "The hostname property of the URL interface is a string containing either the domain name or IP address of the URL."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const map = new URL(\"https://books.test/map\");",
+        "const hours = new URL(\"https://books.test:8443/hours\");",
+        "",
+        "function guideSite(link: URL): string {",
+        "  return link.hostname;",
+        "}",
+        "",
+        "console.log(guideSite(map));",
+        "console.log(guideSite(hours));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "guideSite(map)",
+            "result": "books.test"
+          },
+          {
+            "call": "guideSite(hours)",
+            "result": "books.test"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "地図のリンクを渡します。",
+          "focus": [0, 7],
+          "type": [7]
+        },
+        {
+          "say": "地図のホスト名は books.test です。",
+          "speech": "地図のホスト名はブックス ドット テストです。",
+          "part": {
+            "line": 0,
+            "text": "books.test"
+          },
+          "row": [0]
+        },
+        {
+          "say": "次に開室時間のリンクを渡します。",
+          "focus": [1, 8],
+          "type": [8]
+        },
+        {
+          "say": "開室時間のホスト名も books.test です。",
+          "speech": "開室時間のホスト名もブックス ドット テストです。",
+          "part": {
+            "line": 1,
+            "text": "books.test"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

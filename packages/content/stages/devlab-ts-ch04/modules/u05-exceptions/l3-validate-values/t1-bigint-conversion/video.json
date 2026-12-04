@@ -1,0 +1,471 @@
+{
+  "schema": 2,
+  "summary": [
+    "資料番号の文字列を BigInt に直接渡します。",
+    "整数に変換できないときは catch で null を返します。"
+  ],
+  "brief": {
+    "goal": "BigInt",
+    "stuck": "古い台帳の資料番号を number にしてから変換すると、末尾の桁が変わる。",
+    "points": [
+      "資料番号の文字列は BigInt に直接渡し、整数に変換できないときは catch で null を返す。"
+    ],
+    "leaveOut": [
+      "基数を指定した文字列",
+      "bigint の演算"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "read-archive-label",
+      "role": "example",
+      "title": "長い資料番号の末尾",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型で、すべての整数を正確に区別して扱える範囲は、-(2^53 − 1)以上2^53 − 1以下です。この範囲を安全な整数の範囲と呼びます。"
+        }
+      ],
+      "code": [
+        "const label = \"9007199254740993\";",
+        "const rounded = Number(label);",
+        "console.log(rounded);"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "元の文字列",
+          "変換した数値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "古い台帳の資料番号は、文字列で届きます。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "元の番号は、末尾が 3 です。",
+          "speech": "元の番号は、末尾がさんです。",
+          "part": {
+            "line": 0,
+            "text": "993"
+          },
+          "set": {
+            "元の文字列": "\"9007199254740993\""
+          }
+        },
+        {
+          "say": "まず Number に渡すと、末尾まで保てるでしょうか。",
+          "speech": "まずナンバーに渡すと、末尾まで保てるでしょうか。",
+          "focus": [
+            1
+          ],
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "変換した番号は、末尾が 2 になります。",
+          "speech": "変換した番号は、末尾がにになります。",
+          "set": {
+            "変換した数値": "9007199254740992"
+          },
+          "type": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convert-original-label",
+      "role": "syntax",
+      "title": "文字列から直接変換",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-bigint",
+          "quote": "bigint型はBigInt関数を使って作ることができます。BigInt関数は第1引数に数値もしくは文字列を渡します。"
+        },
+        {
+          "ref": "SRC-mdn-js-bigint-constructor-20261204",
+          "quote": "Strings are parsed as if they are source text for integer literals"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function archiveId(text: string): bigint | null {",
+        "  try {",
+        "    return BigInt(text);",
+        "  } catch {",
+        "    return null;",
+        "  }",
+        "}",
+        "const label = \"9007199254740993\";",
+        "console.log(archiveId(label));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "text",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "archiveId に、元の文字列を渡します。",
+          "speech": "アーカイブアイディーに、元の文字列を渡します。",
+          "focus": [
+            8
+          ],
+          "set": {
+            "text": "\"9007199254740993\""
+          }
+        },
+        {
+          "say": "変換する行を try の中に置きます。",
+          "speech": "変換する行をトライの中に置きます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "資料番号の文字列を BigInt に直接渡します。",
+          "speech": "資料番号の文字列をビッグイントに直接渡します。",
+          "part": {
+            "line": 2,
+            "text": "BigInt(text)"
+          },
+          "term": {
+            "text": "BigInt",
+            "ruby": "ビッグイント",
+            "note": "長い整数を作る関数"
+          }
+        },
+        {
+          "say": "変換した整数は、末尾が 3 のままです。",
+          "speech": "変換した整数は、末尾がさんのままです。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "戻り値": "9007199254740993n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-archive-conversion-quiz",
+      "role": "quiz",
+      "title": "資料番号を変換する行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-bigint-constructor-20261204",
+          "quote": "BigInt() can only be called without new. Attempting to construct it with new throws a TypeError."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型で、すべての整数を正確に区別して扱える範囲は、-(2^53 − 1)以上2^53 − 1以下です。この範囲を安全な整数の範囲と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-bigint",
+          "quote": "bigint型はBigInt関数を使って作ることができます。BigInt関数は第1引数に数値もしくは文字列を渡します。"
+        }
+      ],
+      "code": [
+        "function archiveId(text: string): bigint | null {",
+        "  try {",
+        "// A",
+        "    return BigInt(text);",
+        "// B",
+        "    return BigInt(Number(text));",
+        "// C",
+        "    return new BigInt(text);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "beats": [
+        {
+          "say": "末尾が 3 の資料番号を、そのまま整数にする行はどれですか。",
+          "speech": "末尾がさんの資料番号を、そのまま整数にする行はどれですか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-archive-conversion-answer",
+      "role": "answer",
+      "title": "資料番号を変換する行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-bigint-constructor-20261204",
+          "quote": "BigInt() can only be called without new. Attempting to construct it with new throws a TypeError."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型で、すべての整数を正確に区別して扱える範囲は、-(2^53 − 1)以上2^53 − 1以下です。この範囲を安全な整数の範囲と呼びます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-bigint",
+          "quote": "bigint型はBigInt関数を使って作ることができます。BigInt関数は第1引数に数値もしくは文字列を渡します。"
+        }
+      ],
+      "code": [
+        "function archiveId(text: string): bigint | null {",
+        "  try {",
+        "// A",
+        "    return BigInt(text);",
+        "// B",
+        "    return BigInt(Number(text));",
+        "// C",
+        "    return new BigInt(text);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列を直接変換して末尾を保ちます。",
+          "speech": "エーは、文字列を直接変換して末尾を保ちます。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、先に Number にするので末尾が変わります。",
+          "speech": "ビーは、先にナンバーにするので末尾が変わります。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、BigInt に new を付けるのでエラーです。",
+          "speech": "シーは、ビッグイントにニューを付けるのでエラーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-archive-results",
+      "role": "apply",
+      "title": "長い番号と短い番号の結果",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-bigint",
+          "quote": "JavaScriptのbigint型のリテラルは整数値の末尾にnをつけて書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function archiveId(text: string): bigint | null {",
+        "  try {",
+        "    return BigInt(text);",
+        "  } catch {",
+        "    return null;",
+        "  }",
+        "}",
+        "const label = \"9007199254740993\";",
+        "const id = 9007199254740993n;",
+        "console.log(archiveId(label) === id);",
+        "console.log(archiveId(\"804\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "archiveId(label) === id",
+            "result": "true"
+          },
+          {
+            "call": "archiveId(\"804\")",
+            "result": "804n"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "長い番号を渡して、返った整数を調べます。",
+          "focus": [
+            7,
+            9
+          ]
+        },
+        {
+          "say": "末尾が 3 の bigint リテラルと一致します。",
+          "speech": "末尾がさんのビッグイントリテラルと一致します。",
+          "part": {
+            "line": 8,
+            "text": "9007199254740993n"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "短い資料番号でも、返るのは bigint の値です。",
+          "speech": "短い資料番号でも、返るのはビッグイントの値です。",
+          "focus": [
+            10
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-invalid-archive-label",
+      "role": "apply",
+      "title": "整数に読めない番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-bigint-constructor-20261204",
+          "quote": "SyntaxError\nThrown if the parameter is a string that cannot be parsed as a BigInt."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function archiveId(text: string): bigint | null {",
+        "  try {",
+        "    return BigInt(text);",
+        "  } catch {",
+        "    return null;",
+        "  }",
+        "}",
+        "console.log(archiveId(\"8.5\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "text",
+          "例外",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "今度は 8.5 という文字列を渡します。",
+          "speech": "今度は、はちてんごという文字列を渡します。",
+          "focus": [
+            7
+          ],
+          "set": {
+            "text": "\"8.5\""
+          }
+        },
+        {
+          "say": "この文字列の変換は SyntaxError になります。",
+          "speech": "この文字列の変換はシンタックスエラーになります。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "例外": "SyntaxError"
+          }
+        },
+        {
+          "say": "変換の行から catch へ移ります。",
+          "speech": "変換の行からキャッチへ移ります。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "整数に変換できないときは catch で null を返します。",
+          "speech": "整数に変換できないときはキャッチでヌルを返します。",
+          "focus": [
+            4
+          ],
+          "set": {
+            "戻り値": "null"
+          }
+        },
+        {
+          "say": "呼び出した側には null が表示されます。",
+          "speech": "呼び出した側にはヌルが表示されます。",
+          "focus": [
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

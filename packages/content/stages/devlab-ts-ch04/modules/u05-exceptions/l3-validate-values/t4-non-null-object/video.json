@@ -1,0 +1,483 @@
+{
+  "schema": 2,
+  "summary": [
+    "typeof null の結果は object です。",
+    "オブジェクトかを調べ、null も除きます。"
+  ],
+  "brief": {
+    "goal": "—",
+    "stuck": "typeof の結果が object なら、null もプロパティを調べられると思ってしまう。",
+    "points": [
+      "typeof の比較と null の除外を組み合わせてから、蔵書情報のキーを調べる。"
+    ],
+    "leaveOut": [
+      "配列の判定",
+      "個別のプロパティの型"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "inspect-incoming-entry",
+      "role": "example",
+      "title": "情報がないときの入力",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。\nunknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        }
+      ],
+      "code": [
+        "const book = { shelf: \"東2\" };",
+        "console.log(typeof book);",
+        "console.log(typeof null);",
+        "console.log(typeof \"東2\");"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "蔵書情報",
+          "typeof の結果"
+        ]
+      },
+      "beats": [
+        {
+          "say": "連携先から、棚の情報が届きます。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "蔵書情報": "{ shelf: \"東2\" }"
+          }
+        },
+        {
+          "say": "オブジェクトを調べると、object が出ます。",
+          "speech": "オブジェクトを調べると、オブジェクトが出ます。",
+          "set": {
+            "typeof の結果": "\"object\""
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "情報が空で、null が届くこともあります。",
+          "speech": "情報が空で、ヌルが届くこともあります。",
+          "set": {
+            "蔵書情報": "null"
+          },
+          "type": [
+            2
+          ]
+        },
+        {
+          "say": "typeof null の結果は object です。",
+          "speech": "タイプオブでヌルを調べた結果は、オブジェクトです。",
+          "part": {
+            "line": 2,
+            "text": "typeof null"
+          },
+          "set": {
+            "typeof の結果": "\"object\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "guard-non-null-entry",
+      "role": "syntax",
+      "title": "オブジェクトの条件に null の確認を足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "function isObject(value: unknown): value is object {\n  return typeof value === \"object\" && value !== null;\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "if (isObject(value)) {\n  // ここでは、valueをobject型として扱える\n  console.log(Object.keys(value));\nconst value: object\n}"
+        }
+      ],
+      "code": [
+        "function entryStatus(entry: unknown): string {",
+        "  if (typeof entry === \"object\" && entry !== null) {",
+        "    console.log(Object.keys(entry));",
+        "    return \"確認へ\";",
+        "  }",
+        "  return \"情報なし\";",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "entry の型"
+        ]
+      },
+      "beats": [
+        {
+          "say": "entry は、型が分からないので unknown で受けます。",
+          "speech": "エントリーは、型が分からないのでアンノウンで受けます。",
+          "part": {
+            "line": 0,
+            "text": "unknown"
+          },
+          "set": {
+            "entry の型": "unknown"
+          }
+        },
+        {
+          "say": "先に、typeof の結果が object かを調べます。",
+          "speech": "先に、タイプオブの結果がオブジェクトかを調べます。",
+          "part": {
+            "line": 1,
+            "text": "typeof entry === \"object\""
+          },
+          "set": {
+            "entry の型": "object | null"
+          }
+        },
+        {
+          "say": "オブジェクトかを調べ、null も除きます。",
+          "speech": "オブジェクトかを調べ、ヌルも除きます。",
+          "part": {
+            "line": 1,
+            "text": "entry !== null"
+          },
+          "set": {
+            "entry の型": "object"
+          }
+        },
+        {
+          "say": "二つの確認を通った側で、キーを調べます。",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-entry-guard-quiz",
+      "role": "quiz",
+      "title": "蔵書情報を絞る条件",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "function isObject(value: unknown): value is object {\n  return typeof value === \"object\" && value !== null;\n}"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        }
+      ],
+      "code": [
+        "function entryStatus(entry: unknown): string {",
+        "// A",
+        "  if (typeof entry === \"object\" && entry !== null) {",
+        "// B",
+        "  if (typeof entry === \"object\") {",
+        "// C",
+        "  if (entry !== null) {"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "null と文字列の両方を除ける行はどれですか。",
+          "speech": "ヌルと文字列の両方を除ける行はどれですか。",
+          "type": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-entry-guard-answer",
+      "role": "answer",
+      "title": "蔵書情報を絞る条件の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "function isObject(value: unknown): value is object {\n  return typeof value === \"object\" && value !== null;\n}"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        }
+      ],
+      "code": [
+        "function entryStatus(entry: unknown): string {",
+        "// A",
+        "  if (typeof entry === \"object\" && entry !== null) {",
+        "// B",
+        "  if (typeof entry === \"object\") {",
+        "// C",
+        "  if (entry !== null) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            1,
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、オブジェクトの場合に絞ってから null を除きます。",
+          "speech": "エーは、オブジェクトの場合に絞ってからヌルを除きます。",
+          "focus": [
+            1,
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、typeof の結果が同じ null も通してしまいます。",
+          "speech": "ビーは、タイプオブの結果が同じヌルも通してしまいます。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、null だけを除くので文字列が通ります。",
+          "speech": "シーは、ヌルだけを除くので文字列が通ります。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-entry-keys",
+      "role": "apply",
+      "title": "オブジェクトからキーを読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "if (isObject(value)) {\n  // ここでは、valueをobject型として扱える\n  console.log(Object.keys(value));\nconst value: object\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function entryStatus(entry: unknown): string {",
+        "  if (typeof entry === \"object\" && entry !== null) {",
+        "    console.log(Object.keys(entry));",
+        "    return \"確認へ\";",
+        "  }",
+        "  return \"情報なし\";",
+        "}",
+        "const book = { shelf: \"東2\" };",
+        "console.log(entryStatus(book));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "entry",
+          "entry の型",
+          "キー",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚の情報が入った book を渡します。",
+          "speech": "棚の情報が入ったブックを渡します。",
+          "focus": [
+            8
+          ],
+          "set": {
+            "entry": "{ shelf: \"東2\" }",
+            "entry の型": "unknown"
+          }
+        },
+        {
+          "say": "両方の条件を通り、entry は object に絞られます。",
+          "speech": "両方の条件を通り、エントリーはオブジェクトに絞られます。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "entry の型": "object"
+          }
+        },
+        {
+          "say": "ここで見つかるキーは shelf です。",
+          "speech": "ここで見つかるキーはシェルフです。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "キー": "[\"shelf\"]"
+          }
+        },
+        {
+          "say": "その次の行で、確認へという案内を返します。",
+          "focus": [
+            3
+          ],
+          "set": {
+            "戻り値": "確認へ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject-empty-and-text-entries",
+      "role": "apply",
+      "title": "情報なしになる二つの経路",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function entryStatus(entry: unknown): string {",
+        "  if (typeof entry === \"object\" && entry !== null) {",
+        "    console.log(Object.keys(entry));",
+        "    return \"確認へ\";",
+        "  }",
+        "  return \"情報なし\";",
+        "}",
+        "console.log(entryStatus(null));",
+        "console.log(entryStatus(\"東2\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "entryStatus(null)",
+            "result": "情報なし"
+          },
+          {
+            "call": "entryStatus(\"東2\")",
+            "result": "情報なし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "null は、前の比較を通ります。",
+          "speech": "ヌルは、前の比較を通ります。",
+          "part": {
+            "line": 1,
+            "text": "typeof entry === \"object\""
+          }
+        },
+        {
+          "say": "後ろの比較で、null が外れます。",
+          "speech": "後ろの比較で、ヌルが外れます。",
+          "part": {
+            "line": 1,
+            "text": "entry !== null"
+          }
+        },
+        {
+          "say": "キーを調べる側には入らず、情報なしと返します。",
+          "focus": [
+            5
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "東2 という文字列は、前の比較で外れます。",
+          "speech": "ひがしにという文字列は、前の比較で外れます。",
+          "part": {
+            "line": 1,
+            "text": "typeof entry === \"object\""
+          }
+        },
+        {
+          "say": "文字列でも、最後に情報なしと返します。",
+          "focus": [
+            5,
+            8
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}
