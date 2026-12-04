@@ -1,0 +1,436 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`/^R-?\\d+$/` で R に任意のハイフンと 1 桁以上の数字が続く返却番号を確かめられる。",
+    "stuck": "ハイフンの有無と数字の桁数が変わるので、固定の並びでは受け付けられない。",
+    "points": ["直前のハイフンには ?、直前の数字には + で回数を指定する。"],
+    "leaveOut": ["固定回数の書き方や最短一致は扱わない。"]
+  },
+  "summary": ["疑問符を付けたハイフンは 0 個か 1 個", "プラスを付けた数字は 1 桁以上"],
+  "scenes": [
+    {
+      "id": "return-id-inputs",
+      "role": "example",
+      "title": "同じ返却番号の形で変わる箇所",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "A quantifier repeats an atom a certain number of times. The quantifier is placed after the atom it applies to."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        }
+      ],
+      "code": ["const short = \"R7\";", "const long = \"R-28\";"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["ハイフン", "数字"]
+      },
+      "beats": [
+        {
+          "say": "返却番号は R から始まります。",
+          "speech": "返却番号はアールから始まります。",
+          "part": {
+            "line": 0,
+            "text": "R"
+          }
+        },
+        {
+          "say": "R7 では、R のあとに数字が一桁あります。",
+          "speech": "アールななでは、アールのあとに数字が一桁あります。",
+          "part": {
+            "line": 0,
+            "text": "7"
+          },
+          "set": {
+            "ハイフン": "0 個",
+            "数字": "1 桁"
+          }
+        },
+        {
+          "say": "R-28 には、ハイフンがあります。",
+          "speech": "アールハイフンにじゅうはちには、ハイフンがあります。",
+          "part": {
+            "line": 1,
+            "text": "-"
+          },
+          "set": {
+            "ハイフン": "1 個"
+          }
+        },
+        {
+          "say": "こちらは、数字が二桁あります。",
+          "part": {
+            "line": 1,
+            "text": "28"
+          },
+          "set": {
+            "数字": "2 桁"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-hyphen-and-digits",
+      "role": "syntax",
+      "title": "直前の文字に回数を指定する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "A quantifier repeats an atom a certain number of times. The quantifier is placed after the atom it applies to."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        }
+      ],
+      "code": [
+        "function fitsReturnId(text: string): boolean {",
+        "  return /^R-?\\d+$/.test(text);",
+        "}",
+        "const text = \"R-28\";"
+      ],
+      "show": [0, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["ハイフン", "数字"]
+      },
+      "beats": [
+        {
+          "say": "返却番号の照合に、回数の指定を足します。",
+          "focus": [1],
+          "type": [1]
+        },
+        {
+          "say": "疑問符を付けたハイフンは 0 個か 1 個です。",
+          "speech": "疑問符を付けたハイフンは零個か一個です。",
+          "part": {
+            "line": 1,
+            "text": "-?"
+          },
+          "set": {
+            "ハイフン": "0 個か 1 個"
+          },
+          "term": {
+            "text": "?",
+            "ruby": "ぎもんふ",
+            "note": "直前が零回か一回"
+          }
+        },
+        {
+          "say": "数字一桁を指定する記号の直後に + を置きます。",
+          "speech": "数字一桁を指定する記号の直後にプラスを置きます。",
+          "part": {
+            "line": 1,
+            "text": "\\d+"
+          }
+        },
+        {
+          "say": "数字に付けた + は 1 桁以上を表します。",
+          "speech": "数字に付けたプラスは一桁以上を表します。",
+          "part": {
+            "line": 1,
+            "text": "+"
+          },
+          "set": {
+            "数字": "1 桁以上"
+          },
+          "term": {
+            "text": "+",
+            "ruby": "ぷらす",
+            "note": "直前が一回以上"
+          }
+        },
+        {
+          "say": "二桁の 28 も、1 桁以上の条件に合います。",
+          "speech": "二桁のにじゅうはちも、ひとけた以上の条件に合います。",
+          "part": {
+            "line": 3,
+            "text": "28"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-counts-quiz",
+      "role": "quiz",
+      "title": "ハイフンと数字の回数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "A quantifier repeats an atom a certain number of times. The quantifier is placed after the atom it applies to."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        }
+      ],
+      "code": [
+        "function fitsReturnId(text: string): boolean {",
+        "// A",
+        "  return /^R-?\\d+$/.test(text);",
+        "// B",
+        "  return /^R-+\\d+$/.test(text);",
+        "// C",
+        "  return /^R-?\\d*$/.test(text);",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "ハイフンは任意で、数字が一桁以上になる行はどれでしょうか？",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-counts-answer",
+      "role": "answer",
+      "title": "ハイフンと数字の回数の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "A quantifier repeats an atom a certain number of times. The quantifier is placed after the atom it applies to."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        }
+      ],
+      "code": [
+        "function fitsReturnId(text: string): boolean {",
+        "// A",
+        "  return /^R-?\\d+$/.test(text);",
+        "// B",
+        "  return /^R-+\\d+$/.test(text);",
+        "// C",
+        "  return /^R-?\\d*$/.test(text);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "A は、ハイフンが任意で、数字が一桁以上です。",
+          "speech": "エーは、ハイフンが任意で、数字が一桁以上です。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、ハイフンが必須なので、R7 に一致しません。",
+          "speech": "ビーは、ハイフンが必須なので、アールななに一致しません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、数字が零桁の R- にも一致します。",
+          "speech": "シーは、数字がゼロけたのアールハイフンにも一致します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allowed-return-ids",
+      "role": "apply",
+      "title": "回数が範囲に入る返却番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "function fitsReturnId(text: string): boolean {",
+        "  return /^R-?\\d+$/.test(text);",
+        "}",
+        "console.log(fitsReturnId(\"R7\"));",
+        "console.log(fitsReturnId(\"R-28\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "fitsReturnId(\"R7\")",
+            "result": "true"
+          },
+          {
+            "call": "fitsReturnId(\"R-28\")",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "R7 のハイフンは 0 個です。",
+          "speech": "アールななのハイフンは零個です。",
+          "part": {
+            "line": 3,
+            "text": "R7"
+          }
+        },
+        {
+          "say": "数字が一桁あるので、照合は成功します。",
+          "part": {
+            "line": 3,
+            "text": "7"
+          },
+          "row": [0]
+        },
+        {
+          "say": "R-28 のハイフンは 1 個です。",
+          "speech": "アールハイフンにじゅうはちのハイフンは一個です。",
+          "part": {
+            "line": 4,
+            "text": "-"
+          }
+        },
+        {
+          "say": "数字は二桁あり、こちらも照合は成功します。",
+          "part": {
+            "line": 4,
+            "text": "28"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "rejected-return-ids",
+      "role": "apply",
+      "title": "回数が範囲から外れる返却番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "function fitsReturnId(text: string): boolean {",
+        "  return /^R-?\\d+$/.test(text);",
+        "}",
+        "console.log(fitsReturnId(\"R-\"));",
+        "console.log(fitsReturnId(\"R--8\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "fitsReturnId(\"R-\")",
+            "result": "false"
+          },
+          {
+            "call": "fitsReturnId(\"R--8\")",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "R- は、ハイフンで終わっています。",
+          "speech": "アールハイフンは、ハイフンで終わっています。",
+          "part": {
+            "line": 3,
+            "text": "R-"
+          }
+        },
+        {
+          "say": "数字が零桁なので、一致しません。",
+          "part": {
+            "line": 1,
+            "text": "\\d+"
+          },
+          "row": [0]
+        },
+        {
+          "say": "R--8 には、ハイフンが続けて二つあります。",
+          "speech": "アール、ハイフン二つ、はちには、ハイフンが続けて二つあります。",
+          "part": {
+            "line": 4,
+            "text": "--"
+          }
+        },
+        {
+          "say": "ハイフンは一つまでなので、一致しません。",
+          "part": {
+            "line": 1,
+            "text": "-?"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5e84a87bf035631ecdb667aaa572f94e6461adfec598df2f104b79c367d5b844"
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚一覧を読み込めなかったとき、案内用の `Error` の `cause` に受け取った値を残せる。",
+    "stuck": "案内用の例外だけを投げ直すと、元の読み取りの例外が呼び出し元に届かない。",
+    "points": ["案内用の Error に cause を渡して、受け取った元の例外を残す。"],
+    "leaveOut": ["すべての cause が Error だと仮定せず、一覧の中身も検証しない。"]
+  },
+  "summary": [
+    "案内用の Error に元の例外を渡す",
+    "元の例外は cause から読める",
+    "窓口に伝える案内は message にある"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-error-without-cause",
+      "role": "example",
+      "title": "棚の案内だけを持つ例外",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "It is sometimes useful to catch an error and re-throw it with a new message. In this case you should pass the original error into the constructor for the new Error, as shown."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "    throw new Error(\"棚を読めない\");",
+        "  }",
+        "}",
+        "const text = \"[\";",
+        "loadShelf(text);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["text", "読み取りの例外", "呼び出し元", "残した原因"]
+      },
+      "beats": [
+        {
+          "say": "棚一覧の文字列が、途中で切れています。",
+          "focus": [7],
+          "set": {
+            "text": "\"[\""
+          }
+        },
+        {
+          "say": "読み取れず、ここで例外が出ます。",
+          "focus": [2],
+          "set": {
+            "読み取りの例外": "SyntaxError"
+          }
+        },
+        {
+          "say": "読み取りの例外を catch が受け取ります。",
+          "speech": "読み取りの例外をキャッチが受け取ります。",
+          "focus": [3]
+        },
+        {
+          "say": "この行は、窓口への案内を持つ例外を投げます。",
+          "focus": [4],
+          "set": {
+            "呼び出し元": "棚を読めない"
+          }
+        },
+        {
+          "say": "この書き方では、元の例外が残りません。",
+          "part": {
+            "line": 4,
+            "text": "\"棚を読めない\""
+          },
+          "set": {
+            "残した原因": "なし"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attach-shelf-error-cause",
+      "role": "syntax",
+      "title": "案内用の例外に元の例外を渡す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The value that was passed to the Error() constructor in the options.cause argument. It may not be present."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "It is sometimes useful to catch an error and re-throw it with a new message. In this case you should pass the original error into the constructor for the new Error, as shown."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "    throw new Error(\"棚を読めない\", { cause: error });",
+        "  }",
+        "}",
+        "const text = \"[\";"
+      ],
+      "show": [0, 1, 2, 3, 5, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["error", "新しい例外", "cause"]
+      },
+      "beats": [
+        {
+          "say": "読み取りで出た例外を error で受け取ります。",
+          "speech": "読み取りで出た例外をエラーで受け取ります。",
+          "focus": [3],
+          "set": {
+            "error": "SyntaxError"
+          }
+        },
+        {
+          "say": "案内用の Error に元の例外を渡します。",
+          "speech": "案内用のエラーに元の例外を渡します。",
+          "part": {
+            "line": 4,
+            "text": "new Error"
+          },
+          "type": [4]
+        },
+        {
+          "say": "元の例外は cause から読めます。",
+          "speech": "元の例外はコーズから読めます。",
+          "part": {
+            "line": 4,
+            "text": "cause: error"
+          },
+          "set": {
+            "cause": "SyntaxError"
+          },
+          "term": {
+            "text": "cause",
+            "ruby": "こーず",
+            "note": "元の例外を入れる場所"
+          }
+        },
+        {
+          "say": "呼び出し元へ投げるのは、新しい例外です。",
+          "focus": [4],
+          "set": {
+            "新しい例外": "棚を読めない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-cause-quiz",
+      "role": "quiz",
+      "title": "元の例外を残す行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The value that was passed to the Error() constructor in the options.cause argument. It may not be present."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "It is sometimes useful to catch an error and re-throw it with a new message. In this case you should pass the original error into the constructor for the new Error, as shown."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "// A",
+        "    throw new Error(\"棚を読めない\", { cause: error });",
+        "// B",
+        "    throw new Error(\"棚を読めない\");",
+        "// C",
+        "    throw new Error(\"棚を読めない\", { cause: text });",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10, 11],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚を読めないという案内に、元の例外を残す行はどれでしょうか？",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-cause-answer",
+      "role": "answer",
+      "title": "元の例外を残す行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The value that was passed to the Error() constructor in the options.cause argument. It may not be present."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "It is sometimes useful to catch an error and re-throw it with a new message. In this case you should pass the original error into the constructor for the new Error, as shown."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "// A",
+        "    throw new Error(\"棚を読めない\", { cause: error });",
+        "// B",
+        "    throw new Error(\"棚を読めない\");",
+        "// C",
+        "    throw new Error(\"棚を読めない\", { cause: text });",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [4, 5]
+        },
+        {
+          "say": "A は、受け取った元の例外を原因として渡します。",
+          "speech": "エーは、受け取った元の例外を原因として渡します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、案内だけを渡すので、元の例外は残りません。",
+          "speech": "ビーは、案内だけを渡すので、元の例外は残りません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、入力の文字列を原因として残します。",
+          "speech": "シーは、入力の文字列を原因として残します。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-shelf-error",
+      "role": "explain",
+      "title": "元の例外と案内が届く経路",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The value that was passed to the Error() constructor in the options.cause argument. It may not be present."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "    throw new Error(\"棚を読めない\", { cause: error });",
+        "  }",
+        "}",
+        "try {",
+        "  loadShelf(\"[\");",
+        "} catch (error) {",
+        "  if (error instanceof Error && error.cause instanceof SyntaxError) {",
+        "    console.log(error.message);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["text", "内側の例外", "外側の例外", "cause"]
+      },
+      "beats": [
+        {
+          "say": "呼び出し元から、途中で切れた文字列を渡します。",
+          "focus": [8],
+          "set": {
+            "text": "\"[\""
+          }
+        },
+        {
+          "say": "読み取りの行で SyntaxError が出ます。",
+          "speech": "読み取りの行でシンタックスエラーが出ます。",
+          "focus": [2],
+          "set": {
+            "内側の例外": "SyntaxError"
+          }
+        },
+        {
+          "say": "内側の catch から、原因を添えて投げ直します。",
+          "speech": "内側のキャッチから、原因を添えて投げ直します。",
+          "focus": [4],
+          "set": {
+            "cause": "SyntaxError"
+          }
+        },
+        {
+          "say": "外側の catch は、案内用の例外を受け取ります。",
+          "speech": "外側のキャッチは、案内用の例外を受け取ります。",
+          "focus": [9],
+          "set": {
+            "外側の例外": "棚を読めない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-shelf-error-details",
+      "role": "apply",
+      "title": "例外を確認して案内を表示する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "TypeScriptのコンパイラーオプションのuseUnknownInCatchVariablesを有効にすると、catchの変数の型がunknown型になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "    throw new Error(\"棚を読めない\", { cause: error });",
+        "  }",
+        "}",
+        "try {",
+        "  loadShelf(\"[\");",
+        "} catch (error) {",
+        "  if (error instanceof Error && error.cause instanceof SyntaxError) {",
+        "    console.log(error.message);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["error の型", "cause の種類", "表示"]
+      },
+      "beats": [
+        {
+          "say": "受け取った直後の error の型は unknown です。",
+          "speech": "受け取った直後のエラーの型はアンノウンです。",
+          "focus": [9],
+          "set": {
+            "error の型": "unknown"
+          }
+        },
+        {
+          "say": "最初の比較で、error が Error だと確かめます。",
+          "speech": "最初の比較で、エラーがエラー型だと確かめます。",
+          "part": {
+            "line": 10,
+            "text": "error instanceof Error"
+          },
+          "set": {
+            "error の型": "Error"
+          }
+        },
+        {
+          "say": "次の比較で、cause の種類を確かめます。",
+          "speech": "次の比較で、コーズの種類を確かめます。",
+          "part": {
+            "line": 10,
+            "text": "error.cause instanceof SyntaxError"
+          },
+          "set": {
+            "cause の種類": "SyntaxError"
+          }
+        },
+        {
+          "say": "窓口に伝える案内は message にあります。",
+          "speech": "窓口に伝える案内はメッセージにあります。",
+          "part": {
+            "line": 11,
+            "text": "error.message"
+          },
+          "set": {
+            "表示": "棚を読めない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loaded-shelf-result",
+      "role": "apply",
+      "title": "一覧を読めた場合の戻り値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function loadShelf(text: string): unknown {",
+        "  try {",
+        "    return JSON.parse(text);",
+        "  } catch (error) {",
+        "    throw new Error(\"棚を読めない\", { cause: error });",
+        "  }",
+        "}",
+        "const text = \"[\\\"北1\\\"]\";",
+        "console.log(loadShelf(text));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "loadShelf(text)",
+            "result": "[\"北1\"]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "末尾までそろった棚一覧も渡します。",
+          "focus": [7]
+        },
+        {
+          "say": "今回は読み取った配列がそのまま返ります。",
+          "focus": [2]
+        },
+        {
+          "say": "呼び出し元に棚一覧が届きます。",
+          "focus": [8],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4f2f9ad7b3ad5b6d993d4986b4ea0523eda67a1987ccfe6d20891950f1109d59"
+  }
+}

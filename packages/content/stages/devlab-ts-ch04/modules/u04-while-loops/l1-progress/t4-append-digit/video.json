@@ -1,0 +1,469 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "整理番号の数字を数値として集め、これまでの値を 10 倍して次の 1 桁を足せる。",
+    "stuck": "次の数字をそのまま足すだけでは、0 が届いたときに位が増えない。",
+    "points": ["今の値を 10 倍してから、次の数字を右端へ足す。"],
+    "leaveOut": ["文字列での連結や先頭の 0 を残す方法。"]
+  },
+  "summary": ["今の値を 10 倍すると一の位が空く", "次の数字を一の位に足す"],
+  "scenes": [
+    {
+      "id": "zero-disappears",
+      "kind": "code",
+      "role": "example",
+      "title": "足すだけでは桁が増えない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function readLabel(digits: readonly number[]): number {",
+        "  let label = 0;",
+        "  for (const digit of digits) {",
+        "    label = label + digit;",
+        "  }",
+        "  return label;",
+        "}",
+        "const digits = [4, 0, 7];",
+        "console.log(readLabel(digits));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["digit", "label"]
+      },
+      "beats": [
+        {
+          "say": "整理番号は、4、0、7 の順に届きます。",
+          "speech": "整理番号は、四、ゼロ、七の順に届きます。",
+          "focus": [7],
+          "type": [7, 8]
+        },
+        {
+          "say": "最初に届く数字は 4 です。",
+          "speech": "最初に届く数字は四です。",
+          "focus": [2],
+          "set": {
+            "digit": "4",
+            "label": "0"
+          }
+        },
+        {
+          "say": "最初の足し算で、今の値は 4 になります。",
+          "speech": "最初の足し算で、今の値は四になります。",
+          "focus": [3],
+          "calc": {
+            "on": "label",
+            "expr": "0 + 4",
+            "result": "4"
+          }
+        },
+        {
+          "say": "次に届く数字は 0 です。",
+          "speech": "次に届く数字はゼロです。",
+          "focus": [2],
+          "set": {
+            "digit": "0"
+          }
+        },
+        {
+          "say": "0 を足すだけでは、一の位が 4 のままです。",
+          "speech": "ゼロを足すだけでは、一の位が四のままです。",
+          "focus": [3],
+          "calc": {
+            "on": "label",
+            "expr": "4 + 0",
+            "result": "4"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "make-room-for-digit",
+      "kind": "code",
+      "role": "syntax",
+      "title": "10 倍して次の数字を足す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Despite * and + coming in different orders, both expressions would result in 7 because * has precedence over +, so the *-joined expression will always be evaluated first."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function readLabel(digits: readonly number[]): number {",
+        "  let label = 0;",
+        "  for (const digit of digits) {",
+        "    label = label * 10 + digit;",
+        "  }",
+        "  return label;",
+        "}",
+        "const digits = [4, 0, 7];",
+        "console.log(readLabel(digits));"
+      ],
+      "show": [0, 1, 2, 4, 5, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["digit", "label", "10 倍した値"]
+      },
+      "beats": [
+        {
+          "say": "今の値が 4 で、次に 0 が届いたところです。",
+          "speech": "今の値が四で、次にゼロが届いたところです。",
+          "focus": [2],
+          "set": {
+            "digit": "0",
+            "label": "4"
+          }
+        },
+        {
+          "say": "今の値を 10 倍すると、一の位が空きます。",
+          "speech": "今の値を十倍すると、一の位が空きます。",
+          "part": {
+            "line": 3,
+            "text": "label * 10"
+          },
+          "type": [3],
+          "calc": {
+            "on": "10 倍した値",
+            "expr": "4 * 10",
+            "result": "40"
+          }
+        },
+        {
+          "say": "空いた一の位に、次の数字を足します。",
+          "part": {
+            "line": 3,
+            "text": "+ digit"
+          },
+          "calc": {
+            "on": "label",
+            "expr": "40 + 0",
+            "result": "40"
+          }
+        },
+        {
+          "say": "途中に 0 が届いても、今の値は 40 になります。",
+          "speech": "途中にゼロが届いても、今の値は四十になります。",
+          "part": {
+            "line": 3,
+            "text": "label ="
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-digit-update-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "途中の 0 を残す更新",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Despite * and + coming in different orders, both expressions would result in 7 because * has precedence over +, so the *-joined expression will always be evaluated first."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function readLabel(digits: readonly number[]): number {",
+        "  let label = 0;",
+        "  for (const digit of digits) {",
+        "    // A",
+        "    label = label * 10 + digit;",
+        "    // B",
+        "    label = label + digit;",
+        "    // C",
+        "    label = digit;",
+        "  }",
+        "  return label;",
+        "}",
+        "const digits = [4, 0, 7];",
+        "console.log(readLabel(digits));"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "4 の右端に 0 を足して、40 にする行はどれでしょうか。",
+          "speech": "四の右端にゼロを足して、四十にする行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-digit-update-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "途中の 0 を残す答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Despite * and + coming in different orders, both expressions would result in 7 because * has precedence over +, so the *-joined expression will always be evaluated first."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function readLabel(digits: readonly number[]): number {",
+        "  let label = 0;",
+        "  for (const digit of digits) {",
+        "    // A",
+        "    label = label * 10 + digit;",
+        "    // B",
+        "    label = label + digit;",
+        "    // C",
+        "    label = digit;",
+        "  }",
+        "  return label;",
+        "}",
+        "const digits = [4, 0, 7];",
+        "console.log(readLabel(digits));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、4 を 10 倍してから 0 を足すので、40 になります。",
+          "speech": "エーは、四を十倍してからゼロを足すので、四十になります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、4 に 0 を足すだけなので、4 のままです。",
+          "speech": "ビーは、四にゼロを足すだけなので、四のままです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、今の値を 0 で上書きするので、4 は消えます。",
+          "speech": "シーは、今の値をゼロで上書きするので、四は消えます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-label-in-order",
+      "kind": "code",
+      "role": "apply",
+      "title": "4、0、7 を順に足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Despite * and + coming in different orders, both expressions would result in 7 because * has precedence over +, so the *-joined expression will always be evaluated first."
+        }
+      ],
+      "code": [
+        "function readLabel(digits: readonly number[]): number {",
+        "  let label = 0;",
+        "  for (const digit of digits) {",
+        "    label = label * 10 + digit;",
+        "  }",
+        "  return label;",
+        "}",
+        "const digits = [4, 0, 7];",
+        "console.log(readLabel(digits));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["digit", "label", "10 倍した値"]
+      },
+      "beats": [
+        {
+          "say": "組み立てる値は 0 から始めます。",
+          "speech": "組み立てる値はゼロから始めます。",
+          "focus": [1],
+          "set": {
+            "label": "0"
+          }
+        },
+        {
+          "say": "最初に 4 が届きます。",
+          "speech": "最初に四が届きます。",
+          "focus": [2],
+          "set": {
+            "digit": "4"
+          }
+        },
+        {
+          "say": "最初の更新で、今の値は 4 になります。",
+          "speech": "最初の更新で、今の値は四になります。",
+          "focus": [3],
+          "calc": {
+            "on": "label",
+            "expr": "0 * 10 + 4",
+            "result": "4"
+          }
+        },
+        {
+          "say": "4 を 10 倍して 0 を足すと、今の値は 40 です。",
+          "speech": "四を十倍してゼロを足すと、今の値は四十です。",
+          "focus": [2, 3],
+          "set": {
+            "digit": "0"
+          },
+          "calc": {
+            "on": "label",
+            "expr": "4 * 10 + 0",
+            "result": "40"
+          }
+        },
+        {
+          "say": "最後に届く数字は 7 です。",
+          "speech": "最後に届く数字は七です。",
+          "focus": [2],
+          "set": {
+            "digit": "7"
+          }
+        },
+        {
+          "say": "40 を 10 倍して、400 にします。",
+          "speech": "四十を十倍して、四百にします。",
+          "part": {
+            "line": 3,
+            "text": "label * 10"
+          },
+          "calc": {
+            "on": "10 倍した値",
+            "expr": "40 * 10",
+            "result": "400"
+          }
+        },
+        {
+          "say": "400 に 7 を足すと、整理番号は 407 です。",
+          "speech": "四百に七を足すと、整理番号は四百七です。",
+          "focus": [3],
+          "calc": {
+            "on": "label",
+            "expr": "400 + 7",
+            "result": "407"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-label-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "整理番号を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function readLabel(digits: readonly number[]): number {",
+        "  let label = 0;",
+        "  for (const digit of digits) {",
+        "    label = label * 10 + digit;",
+        "  }",
+        "  return label;",
+        "}",
+        "const digits = [4, 0, 7];",
+        "console.log(readLabel(digits));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readLabel(digits)",
+            "result": "407"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "すべての数字を読んだら、組み立てた値を返します。",
+          "focus": [5]
+        },
+        {
+          "say": "呼び出しの結果は、途中に 0 のある 407 です。",
+          "speech": "呼び出しの結果は、途中にゼロのある四百七です。",
+          "focus": [8],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "72fe444b147c442159816baa2688e97645046801e1deb3df9e30a51efc0cc9fd"
+  }
+}

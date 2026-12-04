@@ -1,9 +1,204 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u04-while-loops@4",
-  "contentHash": "899b30e5b3fa7baa0c68dcf735f6afe95ac431e1e8fe19da5a048dfac77b3226",
+  "unitId": "devlab-ts-ch04/u04-while-loops@7",
+  "contentHash": "f652b52a814bfc46fc587d93598ba1a1601eba764a2a39c71ef0177ad8a80e80",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-progress/t1-no-progress/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-if-else"
+      ],
+      "usedFor": "スライドと絵コンテで参照。返却箱が空のときに冊数を割る前に返す処理を、値の変化・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t2-divide-assignment/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-division-assignment-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。除算代入で割った結果を同じ変数に入れる処理を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t3-next-value-limit/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。次の本を足した重さを棚の上限と比べる処理を、値の変化・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t4-append-digit/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。値を 10 倍して次の数字を足す処理を、値の変化・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t5-predicate-loop/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。更新した候補を補助関数で毎回調べる処理を、値の変化・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-mdn-js-division-assignment-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "0 の事前処理、除算代入、上限を調べるタイミング、桁の追加と候補の判定を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t1-continue/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。貸出記録を読む位置の更新と取消を飛ばす処理を、値の変化・確認問題・集計結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t2-loop-break/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-break-20261204",
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。空席の番号を記録してからループを抜ける流れを、コード例・確認問題・席番号の表示で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t3-nested-while/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。部屋を選ぶたびに棚の点検件数を初期化する手順を、値の変化・確認問題・部屋別の集計結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t4-do-while/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-do-while-20261204",
+        "SRC-mdn-js-while-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。点検を記録する行と継続条件の順番を、コード例・確認問題・予定別の呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-break-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-do-while-20261204"
+      ],
+      "usedFor": "continue 前の位置更新、break の行き先、部屋ごとの集計開始値、do-while の最初の判定を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-prepend/t1-unshift/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-unshift-20261204",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。作業用の配列の先頭に優先予約を追加する手順を、札の順序・確認問題・配列の表示で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-prepend/t2-remainder-digits/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-while-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-number-to-string-20261204",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-math-floor-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。管理番号を基数で割って余りを札の先頭につなぐ手順を、値の変化・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-prepend/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-while-20261204"
+      ],
+      "usedFor": "unshift の変更先、8 進表記の桁の順序、番号 0 の表記を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",

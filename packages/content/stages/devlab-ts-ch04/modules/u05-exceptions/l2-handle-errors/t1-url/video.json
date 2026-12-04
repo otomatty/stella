@@ -1,0 +1,389 @@
+{
+  "schema": 2,
+  "summary": [
+    "new URL は文字列から URL を作ります。",
+    "基準が必要な入力の例外は catch で受けます。"
+  ],
+  "brief": {
+    "goal": "図書室の案内リンクを `new URL(text)` で読み、基準 URL なしで読めない入力の例外を捕まえられる。",
+    "stuck": "地図のリンクが、基準を渡さずに読めるか分からない。",
+    "points": ["new URL に受け取った文字列を渡し、読めない入力の例外は catch で受けます。"],
+    "leaveOut": ["相対参照の解決手順", "ページへの接続確認"]
+  },
+  "scenes": [
+    {
+      "id": "two-map-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ地図を指す二つの入力",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        }
+      ],
+      "code": ["const full = \"https://books.test/map\";", "const path = \"/map\";"],
+      "show": [],
+      "beats": [
+        {
+          "say": "図書室の地図を載せる掲示板です。",
+          "type": [0]
+        },
+        {
+          "say": "地図のリンクには、パスだけのものもあります。",
+          "type": [1]
+        },
+        {
+          "say": "パスだけで行き先は決まるでしょうか。",
+          "part": {
+            "line": 1,
+            "text": "\"/map\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-map-url",
+      "kind": "code",
+      "role": "syntax",
+      "title": "受け取った文字列を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function mapLinkNotice(text: string): string {",
+        "  try {",
+        "    new URL(text);",
+        "    return \"掲示可\";",
+        "  } catch {",
+        "    return \"リンク確認\";",
+        "  }",
+        "}"
+      ],
+      "show": [0, 7],
+      "beats": [
+        {
+          "say": "案内リンクの文字列を text で受け取ります。",
+          "speech": "案内リンクの文字列をテキストで受け取ります。",
+          "focus": [0]
+        },
+        {
+          "say": "読み取りの行を try の中に置きます。",
+          "speech": "読み取りの行をトライの中に置きます。",
+          "focus": [1],
+          "type": [1]
+        },
+        {
+          "say": "new URL は文字列から URL を作ります。",
+          "speech": "ニュー ユーアールエルは文字列からユーアールエルを作ります。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "new URL"
+          },
+          "term": {
+            "text": "URL",
+            "ruby": "ユーアールエル",
+            "note": "ウェブ上のアドレス"
+          }
+        },
+        {
+          "say": "ここでは基準 URL を渡していません。",
+          "speech": "ここでは基準ユーアールエルを渡していません。",
+          "part": {
+            "line": 2,
+            "text": "text"
+          },
+          "type": [3]
+        },
+        {
+          "say": "読めずに例外が出たら catch で受けます。",
+          "speech": "読めずに例外が出たらキャッチで受けます。",
+          "focus": [4, 5],
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-map-input-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "入力をそのまま読む行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        }
+      ],
+      "code": [
+        "const full = \"https://books.test/map\";",
+        "const path = \"/map\";",
+        "function mapLinkNotice(text: string): string {",
+        "  try {",
+        "// A",
+        "    new URL(full);",
+        "// B",
+        "    new URL(text);",
+        "// C",
+        "    new URL(path);",
+        "    return \"掲示可\";",
+        "  } catch { return \"リンク確認\"; }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "関数が受け取った文字列を読む行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-map-input-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "入力をそのまま読む行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        }
+      ],
+      "code": [
+        "const full = \"https://books.test/map\";",
+        "const path = \"/map\";",
+        "function mapLinkNotice(text: string): string {",
+        "  try {",
+        "// A",
+        "    new URL(full);",
+        "// B",
+        "    new URL(text);",
+        "// C",
+        "    new URL(path);",
+        "    return \"掲示可\";",
+        "  } catch { return \"リンク確認\"; }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、入力に関わらず、毎回 full を読みます。",
+          "speech": "エーは、入力に関わらず、毎回フルを読みます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、引数の text を読みます。",
+          "speech": "ビーは、引数のテキストを読みます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、入力に関わらず、毎回 path を読みます。",
+          "speech": "シーは、入力に関わらず、毎回パスを読みます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-unreadable-map",
+      "kind": "code",
+      "role": "apply",
+      "title": "パスだけなら例外を受ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If the given base URL or the resulting URL are not valid absolute URLs, the JavaScript TypeError exception is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function mapLinkNotice(text: string): string {",
+        "  try {",
+        "    new URL(text);",
+        "    return \"掲示可\";",
+        "  } catch {",
+        "    return \"リンク確認\";",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "読み取り", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "先に単独で読めるリンクを渡します。",
+          "focus": [0],
+          "set": {
+            "入力": "https://books.test/map"
+          }
+        },
+        {
+          "say": "読み取れたので URL オブジェクトができます。",
+          "speech": "読み取れたのでユーアールエル オブジェクトができます。",
+          "focus": [2],
+          "set": {
+            "読み取り": "URL オブジェクト"
+          }
+        },
+        {
+          "say": "今度は地図へのパスだけを渡します。",
+          "focus": [0],
+          "set": {
+            "入力": "/map",
+            "読み取り": "未実行"
+          }
+        },
+        {
+          "say": "基準がないので TypeError が出ます。",
+          "speech": "基準がないのでタイプエラーが出ます。",
+          "focus": [2],
+          "set": {
+            "読み取り": "TypeError"
+          }
+        },
+        {
+          "say": "処理は catch の行に移ります。",
+          "speech": "処理はキャッチの行に移ります。",
+          "focus": [4]
+        },
+        {
+          "say": "リンク確認を返します。",
+          "focus": [5],
+          "set": {
+            "戻り値": "リンク確認"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-map-notices",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの案内を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "The URL() constructor returns a newly created URL object representing the URL defined by the parameters."
+        },
+        {
+          "ref": "SRC-mdn-api-url-constructor-20261204",
+          "quote": "If url is a relative reference, base is required, and is used to resolve the final URL."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "const full = \"https://books.test/map\";",
+        "const path = \"/map\";",
+        "",
+        "function mapLinkNotice(text: string): string {",
+        "  try {",
+        "    new URL(text);",
+        "    return \"掲示可\";",
+        "  } catch {",
+        "    return \"リンク確認\";",
+        "  }",
+        "}",
+        "",
+        "console.log(mapLinkNotice(full));",
+        "console.log(mapLinkNotice(path));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "mapLinkNotice(full)",
+            "result": "掲示可"
+          },
+          {
+            "call": "mapLinkNotice(path)",
+            "result": "リンク確認"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "full は単独で読み取れます。",
+          "speech": "フルは単独で読み取れます。",
+          "focus": [0, 5]
+        },
+        {
+          "say": "読み取れたときは掲示可が返ります。",
+          "focus": [6, 12],
+          "type": [12],
+          "row": [0]
+        },
+        {
+          "say": "パスだけを渡すとリンク確認が返ります。",
+          "focus": [8, 13],
+          "type": [13],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f4b166b6ae8c5e0549cdb791ecee5e16702c848d63b1a8650c7b083c4b4ecf40"
+  }
+}

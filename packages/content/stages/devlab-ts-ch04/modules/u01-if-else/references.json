@@ -1,9 +1,112 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u01-if-else@4",
-  "contentHash": "51f6c6ad28ac4c82060824ec78ae21e06346bdc30fa2e66c185e172dae3f7cec",
+  "unitId": "devlab-ts-ch04/u01-if-else@7",
+  "contentHash": "2801f36f68f125bc7fac1860a9167b058ed5611385db9d324d4e01d11383ea22",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-boundaries/t1-first-match/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。延滞日数の条件が重なるときの判定順と早期 return を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-boundaries/t2-bounded-range/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。閲覧席の開始と終了を比較し、両方が成り立つ条件をコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-boundaries/t3-dependent-choice/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-logical-not-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。閉室の早期 return と、開室中に限った予約の案内をコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-boundaries/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-typescriptbook-statements-ternary-operator"
+      ],
+      "usedFor": "重なる条件の判定順、範囲の端、閉室時に返したあとの分岐を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-follow-up/t1-across-midnight/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。日付をまたぐ二つの区間と受付が切り替わる時刻を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-follow-up/t2-choose-then-use/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。会員区分で決めた上限を分岐のあとで使う流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-follow-up/t3-subtract-assignment/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-subtraction-assignment-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。減算代入で引いた結果を同じ変数に記録する流れを、コード例・確認問題・更新結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-follow-up/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-subtraction-assignment-20261204"
+      ],
+      "usedFor": "日付をまたぐ時間の両端、分岐後の上限の使い方、減算代入による更新を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",

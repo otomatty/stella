@@ -1,0 +1,494 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧席の番号とメモを、最初の `:` の位置で分け、メモの中の `:` を残せる。",
+    "stuck": "コロンで全部分けると、メモの中のコロンまで分かれてしまう。",
+    "points": ["最初の区切りの位置を使い、その前後を取り出します。"],
+    "leaveOut": ["席番号の数値化", "メモの内容の検証"]
+  },
+  "summary": [
+    "最初のコロンの位置を indexOf で探します。",
+    "席番号は境目の手前までです。",
+    "メモは境目の次から末尾までです。"
+  ],
+  "scenes": [
+    {
+      "id": "two-colons",
+      "kind": "code",
+      "role": "example",
+      "title": "メモにもコロンがある",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
+        }
+      ],
+      "code": [
+        "const record = \"4:窓:右\";",
+        "const parts = record.split(\":\");",
+        "console.log(parts);"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["分割後"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の記録に、コロンが二つあります。",
+          "part": {
+            "line": 0,
+            "text": ":"
+          }
+        },
+        {
+          "say": "二つ目のコロンも、メモに残したいです。",
+          "part": {
+            "line": 0,
+            "text": ":",
+            "nth": 2
+          }
+        },
+        {
+          "say": "split は、コロンがあるたびに分けます。",
+          "speech": "スプリットは、コロンがあるたびに分けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "split(\":\")"
+          }
+        },
+        {
+          "say": "二つ目のコロンでも、メモが分かれてしまいます。",
+          "type": [2],
+          "focus": [2],
+          "set": {
+            "分割後": "[\"4\",\"窓\",\"右\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "find-seat-divider",
+      "kind": "code",
+      "role": "syntax",
+      "title": "最初のコロンを探す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-indexof-20261130",
+          "quote": "searchString が最初に見つかったインデックス、または見つからなかった場合は -1 です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readSeat(text: string): [string, string] | string {",
+        "  const divider = text.indexOf(\":\");",
+        "  if (divider === -1) {",
+        "    return \"区切りなし\";",
+        "  }",
+        "  return [text.slice(0, divider), text.slice(divider + 1)];",
+        "}",
+        "const record = \"4:窓:右\";"
+      ],
+      "show": [0, 4, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "divider"]
+      },
+      "beats": [
+        {
+          "say": "同じ記録を readSeat に渡します。",
+          "speech": "同じ記録をリードシートに渡します。",
+          "focus": [7],
+          "set": {
+            "入力": "\"4:窓:右\""
+          }
+        },
+        {
+          "say": "indexOf は、最初のコロンの位置を返します。",
+          "speech": "インデックスオブは、最初のコロンの位置を返します。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "indexOf(\":\")"
+          }
+        },
+        {
+          "say": "最初のコロンの位置は 1 です。",
+          "speech": "最初のコロンの位置はいちです。",
+          "focus": [1],
+          "set": {
+            "divider": "1"
+          }
+        },
+        {
+          "say": "コロンが無いと、位置は -1 です。",
+          "speech": "コロンが無いと、位置はマイナスいちです。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "-1"
+          }
+        },
+        {
+          "say": "そのときは、区切りなしを返します。",
+          "type": [3],
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "slice-seat-and-memo",
+      "kind": "code",
+      "role": "syntax",
+      "title": "境目の前後を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列から除外する最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function readSeat(text: string): [string, string] | string {",
+        "  const divider = text.indexOf(\":\");",
+        "  if (divider === -1) {",
+        "    return \"区切りなし\";",
+        "  }",
+        "  return [text.slice(0, divider), text.slice(divider + 1)];",
+        "}",
+        "const record = \"4:窓:右\";",
+        "console.log(readSeat(record));"
+      ],
+      "show": [0, 1, 2, 3, 4, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "divider", "席番号", "メモの開始位置", "メモ"]
+      },
+      "beats": [
+        {
+          "say": "境目の位置 1 を、切り出しに使います。",
+          "speech": "境目の位置いちを、切り出しに使います。",
+          "focus": [1],
+          "set": {
+            "入力": "\"4:窓:右\"",
+            "divider": "1"
+          }
+        },
+        {
+          "say": "席番号は、境目の手前までです。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "slice(0, divider)"
+          },
+          "set": {
+            "席番号": "\"4\""
+          }
+        },
+        {
+          "say": "メモの開始位置は、境目に 1 を足した 2 です。",
+          "speech": "メモの開始位置は、境目にいちを足したにです。",
+          "part": {
+            "line": 5,
+            "text": "divider + 1"
+          },
+          "set": {
+            "メモの開始位置": "2"
+          }
+        },
+        {
+          "say": "位置 2 から末尾までが、メモです。",
+          "speech": "位置にから末尾までが、メモです。",
+          "part": {
+            "line": 5,
+            "text": "slice(divider + 1)"
+          },
+          "set": {
+            "メモ": "\"窓:右\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-memo-start-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "メモを切り出す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列に含める最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列から除外する最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        }
+      ],
+      "code": [
+        "const record = \"4:窓:右\";",
+        "const divider = record.indexOf(\":\");",
+        "// A",
+        "const memo = record.slice(divider);",
+        "// B",
+        "const memo = record.slice(divider + 1);",
+        "// C",
+        "const memo = record.slice(0, divider);"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "境目のコロンを飛ばし、メモだけを取る行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-memo-start-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "メモを切り出す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列に含める最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列から除外する最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        }
+      ],
+      "code": [
+        "const record = \"4:窓:右\";",
+        "const divider = record.indexOf(\":\");",
+        "// A",
+        "const memo = record.slice(divider);",
+        "// B",
+        "const memo = record.slice(divider + 1);",
+        "// C",
+        "const memo = record.slice(0, divider);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、境目から取るので、最初のコロンが残ります。",
+          "speech": "エーは、境目から取るので、最初のコロンが残ります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、境目の次から末尾までを取ります。",
+          "speech": "ビーは、境目の次から末尾までを取ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、境目の手前までなので、席番号を取ります。",
+          "speech": "シーは、境目の手前までなので、席番号を取ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seat-and-memo-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "席番号とメモが返る入力",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列から除外する最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readSeat(text: string): [string, string] | string {",
+        "  const divider = text.indexOf(\":\");",
+        "  if (divider === -1) {",
+        "    return \"区切りなし\";",
+        "  }",
+        "  return [text.slice(0, divider), text.slice(divider + 1)];",
+        "}",
+        "const record = \"4:窓:右\";",
+        "console.log(readSeat(record));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "席番号", "メモ", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初と同じ閲覧席の記録を渡します。",
+          "type": [7],
+          "focus": [7],
+          "set": {
+            "入力": "\"4:窓:右\""
+          }
+        },
+        {
+          "say": "配列の先頭には、席番号の 4 が入ります。",
+          "speech": "配列の先頭には、席番号のよんが入ります。",
+          "part": {
+            "line": 5,
+            "text": "text.slice(0, divider)"
+          },
+          "set": {
+            "席番号": "\"4\""
+          }
+        },
+        {
+          "say": "メモには、二つ目のコロンが残ります。",
+          "part": {
+            "line": 5,
+            "text": "text.slice(divider + 1)"
+          },
+          "set": {
+            "メモ": "\"窓:右\""
+          }
+        },
+        {
+          "say": "戻り値には、席番号とメモが並びます。",
+          "type": [8],
+          "focus": [8],
+          "set": {
+            "戻り値": "[\"4\",\"窓:右\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-colon-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "コロンが無い入力",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-indexof-20261130",
+          "quote": "searchString が最初に見つかったインデックス、または見つからなかった場合は -1 です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readSeat(text: string): [string, string] | string {",
+        "  const divider = text.indexOf(\":\");",
+        "  if (divider === -1) {",
+        "    return \"区切りなし\";",
+        "  }",
+        "  return [text.slice(0, divider), text.slice(divider + 1)];",
+        "}",
+        "console.log(readSeat(\"4\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readSeat(\"4\")",
+            "result": "区切りなし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "席番号の 4 だけを渡してみます。",
+          "speech": "席番号のよんだけを渡してみます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "\"4\""
+          }
+        },
+        {
+          "say": "コロンが無いので、位置は -1 です。",
+          "speech": "コロンが無いので、位置はマイナスいちです。",
+          "part": {
+            "line": 1,
+            "text": "indexOf(\":\")"
+          }
+        },
+        {
+          "say": "位置が -1 のときの条件が成り立ちます。",
+          "speech": "位置がマイナスいちのときの条件が成り立ちます。",
+          "part": {
+            "line": 2,
+            "text": "divider === -1"
+          }
+        },
+        {
+          "say": "この入力には、区切りなしが返ります。",
+          "focus": [3],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "9a236be5c04b620eb69e65f21479b1436dac194a1e3677eadd09cdb9f842fb6c"
+  }
+}

@@ -33,6 +33,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { type Browser, chromium } from "playwright";
+import { chromiumExecutableOptions } from "./lib/chromium-options.js";
 
 import { collectPdfTargets } from "../src/material-pdf.js";
 import {
@@ -837,12 +838,7 @@ export async function buildVideos(
   console.log(`  ${await ffmpegVersion()}`);
 
   let browser: Browser | undefined;
-  const getBrowser = async () =>
-    (browser ??= await chromium.launch(
-      existsSync("/opt/pw-browsers/chromium")
-        ? { executablePath: "/opt/pw-browsers/chromium" }
-        : {},
-    ));
+  const getBrowser = async () => (browser ??= await chromium.launch(chromiumExecutableOptions()));
   let quota: QuotaExhaustedError | undefined;
   // 同じ provider を両方式で使い、日次上限の後は合成要求を送らない。
   const synthesize = provider.synthesize.bind(provider);

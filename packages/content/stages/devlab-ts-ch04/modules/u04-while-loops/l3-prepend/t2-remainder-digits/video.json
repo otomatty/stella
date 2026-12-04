@@ -1,0 +1,544 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚の管理番号を 8 で繰り返し割り、余りを先頭に足して 8 進表記にできる。",
+    "stuck": "右端から得た桁を文字列の末尾に足すと、札の桁が逆に並ぶ。",
+    "points": ["割るたびに取り出した余りを、作りかけの札の先頭につなぎます。"],
+    "leaveOut": ["負の数と小数", "ほかの基数への変換方法"]
+  },
+  "summary": [
+    "8 進の表記では、8 を基数にします。",
+    "8 で割った余りを、作りかけの札の先頭につなぎます。",
+    "割った結果を切り捨てて、次の桁へ進みます。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-tag-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "棚の管理番号を札にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "2進数、8進数、16進数の表記も可能です。それぞれ表現したい数値の前に0b、0o、0xをつけます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function shelfTag(id: number): string {",
+        "  if (id === 0) {",
+        "    return \"0\";",
+        "  }",
+        "  let remaining = id;",
+        "  let label = \"\";",
+        "  while (remaining > 0) {",
+        "    label = `${remaining % 8}${label}`;",
+        "    remaining = Math.floor(remaining / 8);",
+        "  }",
+        "  return label;",
+        "}",
+        "console.log(shelfTag(83));",
+        "console.log(shelfTag(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["id", "label"]
+      },
+      "beats": [
+        {
+          "say": "管理番号 83 を、8 進の札にします。",
+          "speech": "管理番号はちじゅうさんを、はっしんの札にします。",
+          "focus": [12],
+          "set": {
+            "id": "83",
+            "label": "?"
+          }
+        },
+        {
+          "say": "管理番号が 0 の札から確かめます。",
+          "speech": "管理番号がゼロの札から確かめます。",
+          "focus": [13],
+          "set": {
+            "id": "0"
+          }
+        },
+        {
+          "say": "最初に、番号が 0 と等しいか調べます。",
+          "speech": "最初に、番号がゼロと等しいか調べます。",
+          "part": {
+            "line": 1,
+            "text": "id === 0"
+          }
+        },
+        {
+          "say": "番号が 0 なら、文字列の 0 を返します。",
+          "speech": "番号がゼロなら、文字列のゼロを返します。",
+          "focus": [2],
+          "set": {
+            "label": "\"0\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-remainder",
+      "kind": "code",
+      "role": "syntax",
+      "title": "基数で割って余りを先頭に置く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-number-to-string-20261204",
+          "quote": "An integer in the range 2 through 36 specifying the base to use for representing the number value. Defaults to 10."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "function shelfTag(id: number): string {",
+        "  if (id === 0) {",
+        "    return \"0\";",
+        "  }",
+        "  let remaining = id;",
+        "  let label = \"\";",
+        "  while (remaining > 0) {",
+        "    label = `${remaining % 8}${label}`;",
+        "    remaining = Math.floor(remaining / 8);",
+        "  }",
+        "  return label;",
+        "}",
+        "console.log(shelfTag(83));",
+        "console.log(shelfTag(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["remaining", "余り", "label"]
+      },
+      "beats": [
+        {
+          "say": "83 から、札の桁を取り出します。",
+          "speech": "はちじゅうさんから、札の桁を取り出します。",
+          "focus": [4],
+          "set": {
+            "remaining": "83"
+          }
+        },
+        {
+          "say": "札は空の文字列から作ります。",
+          "focus": [5],
+          "set": {
+            "label": "\"\""
+          }
+        },
+        {
+          "say": "8 進の表記では、8 を基数にします。",
+          "speech": "はっしんの表記では、はちをきすうにします。",
+          "part": {
+            "line": 7,
+            "text": "8"
+          },
+          "term": {
+            "text": "基数",
+            "ruby": "きすう",
+            "note": "数の表記に使う数"
+          }
+        },
+        {
+          "say": "83 を 8 で割った余りは 3 です。",
+          "speech": "はちじゅうさんをはちで割った余りはさんです。",
+          "part": {
+            "line": 7,
+            "text": "remaining % 8"
+          },
+          "set": {
+            "余り": "3"
+          }
+        },
+        {
+          "say": "取り出した余りを、今の札の先頭につなぎます。",
+          "part": {
+            "line": 7,
+            "text": "`${remaining % 8}${label}`"
+          },
+          "set": {
+            "label": "\"3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-next-digit-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "二つ目の余りをつなぐ位置",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "let remaining = 10;",
+        "let label = \"3\";",
+        "// A",
+        "label = `${label}${remaining % 8}`;",
+        "// B",
+        "label = `${remaining % 8}`;",
+        "// C",
+        "label = `${remaining % 8}${label}`;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "札が 3 のとき、次の余りを先頭につなぐ行はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-next-digit-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二つ目の余りをつなぐ位置の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "let remaining = 10;",
+        "let label = \"3\";",
+        "// A",
+        "label = `${label}${remaining % 8}`;",
+        "// B",
+        "label = `${remaining % 8}`;",
+        "// C",
+        "label = `${remaining % 8}${label}`;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、余りの 2 を右に置くので、32 になります。",
+          "speech": "エーは、余りのにを右に置くので、さんにになります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、余りだけを入れるので、札には 2 だけ残ります。",
+          "speech": "ビーは、余りだけを入れるので、札にはにだけ残ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、余りの 2 を左に置くので、23 になります。",
+          "speech": "シーは、余りのにを左に置くので、にさんになります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advance-to-next-digit",
+      "kind": "code",
+      "role": "apply",
+      "title": "割った結果を切り捨てて次の桁へ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-math-floor-20261204",
+          "quote": "The Math.floor() static method always rounds down and returns the largest integer less than or equal to a given number."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function shelfTag(id: number): string {",
+        "  if (id === 0) {",
+        "    return \"0\";",
+        "  }",
+        "  let remaining = id;",
+        "  let label = \"\";",
+        "  while (remaining > 0) {",
+        "    label = `${remaining % 8}${label}`;",
+        "    remaining = Math.floor(remaining / 8);",
+        "  }",
+        "  return label;",
+        "}",
+        "console.log(shelfTag(83));",
+        "console.log(shelfTag(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["remaining", "割った値", "label"]
+      },
+      "beats": [
+        {
+          "say": "右端の桁は、さきほど取り出した 3 です。",
+          "speech": "右端の桁は、さきほど取り出したさんです。",
+          "focus": [7],
+          "set": {
+            "remaining": "83",
+            "label": "\"3\""
+          }
+        },
+        {
+          "say": "次の桁へ進むため、もう一度 83 を 8 で割ります。",
+          "speech": "次の桁へ進むため、もう一度はちじゅうさんをはちで割ります。",
+          "part": {
+            "line": 8,
+            "text": "remaining / 8"
+          },
+          "set": {
+            "割った値": "10.375"
+          }
+        },
+        {
+          "say": "Math.floor で、割った結果を切り捨てます。",
+          "speech": "マスドットフロアで、割った結果を切り捨てます。",
+          "part": {
+            "line": 8,
+            "text": "Math.floor"
+          },
+          "set": {
+            "割った値": "10"
+          }
+        },
+        {
+          "say": "切り捨てた 10 を残りの値に入れます。",
+          "speech": "切り捨てたじゅうを残りの値に入れます。",
+          "part": {
+            "line": 8,
+            "text": "remaining ="
+          },
+          "set": {
+            "remaining": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-shelf-tag",
+      "kind": "code",
+      "role": "apply",
+      "title": "余りをつないで札を完成させる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-math-floor-20261204",
+          "quote": "The Math.floor() static method always rounds down and returns the largest integer less than or equal to a given number."
+        }
+      ],
+      "code": [
+        "function shelfTag(id: number): string {",
+        "  if (id === 0) {",
+        "    return \"0\";",
+        "  }",
+        "  let remaining = id;",
+        "  let label = \"\";",
+        "  while (remaining > 0) {",
+        "    label = `${remaining % 8}${label}`;",
+        "    remaining = Math.floor(remaining / 8);",
+        "  }",
+        "  return label;",
+        "}",
+        "console.log(shelfTag(83));",
+        "console.log(shelfTag(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["remaining", "label"]
+      },
+      "beats": [
+        {
+          "say": "残りが 10 のとき、次の余りは 2 です。",
+          "speech": "残りがじゅうのとき、次の余りはにです。",
+          "focus": [7],
+          "set": {
+            "remaining": "10",
+            "label": "\"3\""
+          }
+        },
+        {
+          "say": "2 を先頭につなぎ、札は 23 になります。",
+          "speech": "にを先頭につなぎ、札はにさんになります。",
+          "part": {
+            "line": 7,
+            "text": "${label}"
+          },
+          "set": {
+            "label": "\"23\""
+          }
+        },
+        {
+          "say": "割った結果を切り捨てると、残りは 1 です。",
+          "speech": "割った結果を切り捨てると、残りはいちです。",
+          "focus": [8],
+          "set": {
+            "remaining": "1"
+          }
+        },
+        {
+          "say": "最後の余りの 1 も、先頭につなぎます。",
+          "speech": "最後の余りのいちも、先頭につなぎます。",
+          "focus": [7],
+          "set": {
+            "label": "\"123\""
+          }
+        },
+        {
+          "say": "1 を 8 で割って切り捨てると、残りは 0 です。",
+          "speech": "いちをはちで割って切り捨てると、残りはゼロです。",
+          "focus": [8],
+          "set": {
+            "remaining": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-shelf-tags",
+      "kind": "code",
+      "role": "apply",
+      "title": "番号八十三と零の札を表示する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1"
+        }
+      ],
+      "code": [
+        "function shelfTag(id: number): string {",
+        "  if (id === 0) {",
+        "    return \"0\";",
+        "  }",
+        "  let remaining = id;",
+        "  let label = \"\";",
+        "  while (remaining > 0) {",
+        "    label = `${remaining % 8}${label}`;",
+        "    remaining = Math.floor(remaining / 8);",
+        "  }",
+        "  return label;",
+        "}",
+        "console.log(shelfTag(83));",
+        "console.log(shelfTag(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfTag(83)",
+            "result": "\"123\""
+          },
+          {
+            "call": "shelfTag(0)",
+            "result": "\"0\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "残りが 0 になると、ループを終えます。",
+          "speech": "残りがゼロになると、ループを終えます。",
+          "focus": [6]
+        },
+        {
+          "say": "番号 83 の札には、123 と表示されます。",
+          "speech": "番号はちじゅうさんの札には、いちにさんと表示されます。",
+          "focus": [12],
+          "row": [0]
+        },
+        {
+          "say": "番号 0 の札には、0 と表示されます。",
+          "speech": "番号ゼロの札には、ゼロと表示されます。",
+          "focus": [13],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "af64e82a4b136830879d203595e58553757363c4f27fdd19da799ab689089e0f"
+  }
+}

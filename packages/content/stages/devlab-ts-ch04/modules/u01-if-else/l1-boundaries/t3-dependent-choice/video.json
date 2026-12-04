@@ -1,0 +1,362 @@
+{
+  "schema": 2,
+  "summary": ["閉室中は、先に閉室の案内を返します。", "開室中の場合だけ、予約を調べます。"],
+  "brief": {
+    "goal": "閉室時の案内を先に返し、開室中は予約の有無に応じた案内を返せる。",
+    "stuck": "閉室中でも、予約を先に調べると予約本を受け取れると案内してしまう。",
+    "points": ["閉室の案内で関数を終え、残った開室中の場合だけ予約を調べます。"],
+    "leaveOut": ["三項演算子の入れ子", "開室時刻の判定"]
+  },
+  "scenes": [
+    {
+      "id": "hold-before-opening",
+      "kind": "code",
+      "role": "example",
+      "title": "予約を先に調べると閉室を見落とす",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function pickupNotice(isRoomOpen: boolean, hasHold: boolean): string {",
+        "  if (hasHold) {",
+        "    return \"受け取れます\";",
+        "  }",
+        "  if (!isRoomOpen) {",
+        "    return \"閉室中です\";",
+        "  }",
+        "  return \"予約なし\";",
+        "}",
+        "",
+        "console.log(pickupNotice(false, true));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "pickupNotice(false, true)",
+            "result": "\"受け取れます\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "閉室中に、予約した人が本を受け取りに来ました。",
+          "type": [10],
+          "focus": [10]
+        },
+        {
+          "say": "最初の条件で、予約があるかを調べています。",
+          "part": {
+            "line": 1,
+            "text": "hasHold"
+          }
+        },
+        {
+          "say": "予約があるので、受け取れますと案内してしまいます。",
+          "row": [0],
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この行で関数が終わり、閉室の条件に届きません。",
+          "focus": [4, 5]
+        }
+      ]
+    },
+    {
+      "id": "return-before-hold",
+      "kind": "code",
+      "role": "syntax",
+      "title": "閉室なら先に案内を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        }
+      ],
+      "code": [
+        "function pickupNotice(isRoomOpen: boolean, hasHold: boolean): string {",
+        "  if (!isRoomOpen) {",
+        "    return \"閉室中です\";",
+        "  }",
+        "  return hasHold ? \"受け取れます\" : \"予約なし\";",
+        "}"
+      ],
+      "show": [0, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["isRoomOpen", "hasHold"]
+      },
+      "beats": [
+        {
+          "say": "開室しているかを、最初の条件で調べます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "!isRoomOpen"
+          },
+          "set": {
+            "isRoomOpen": "false"
+          }
+        },
+        {
+          "say": "閉室中は、先に閉室の案内を返します。",
+          "type": [2, 3],
+          "focus": [2]
+        },
+        {
+          "say": "開室中の場合だけ、予約を調べます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "hasHold"
+          },
+          "set": {
+            "isRoomOpen": "true"
+          }
+        },
+        {
+          "say": "予約があれば、受け取れますと案内します。",
+          "part": {
+            "line": 4,
+            "text": "\"受け取れます\""
+          },
+          "set": {
+            "hasHold": "true"
+          }
+        },
+        {
+          "say": "予約がなければ、予約なしと案内します。",
+          "part": {
+            "line": 4,
+            "text": "\"予約なし\""
+          },
+          "set": {
+            "hasHold": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-closed-condition-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "閉室の案内を先に返す条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function pickupNotice(isRoomOpen: boolean, hasHold: boolean): string {",
+        "// A",
+        "  if (isRoomOpen) { return \"閉室中です\"; }",
+        "// B",
+        "  if (!hasHold) { return \"閉室中です\"; }",
+        "// C",
+        "  if (!isRoomOpen) { return \"閉室中です\"; }"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "閉室中だけ閉室の案内を返す行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-closed-condition-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閉室の案内を先に返す条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        }
+      ],
+      "code": [
+        "function pickupNotice(isRoomOpen: boolean, hasHold: boolean): string {",
+        "// A",
+        "  if (isRoomOpen) { return \"閉室中です\"; }",
+        "// B",
+        "  if (!hasHold) { return \"閉室中です\"; }",
+        "// C",
+        "  if (!isRoomOpen) { return \"閉室中です\"; }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、開室中に閉室の案内を返します。",
+          "speech": "エーは、開室中に閉室の案内を返します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、閉室中でも予約があると次の行に進みます。",
+          "speech": "ビーは、閉室中でも予約があると次の行に進みます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、予約がある人にも閉室の案内を返せます。",
+          "speech": "シーは、予約がある人にも閉室の案内を返せます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pickup-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "閉室と開室で案内を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        }
+      ],
+      "code": [
+        "function pickupNotice(isRoomOpen: boolean, hasHold: boolean): string {",
+        "  if (!isRoomOpen) {",
+        "    return \"閉室中です\";",
+        "  }",
+        "  return hasHold ? \"受け取れます\" : \"予約なし\";",
+        "}",
+        "",
+        "console.log(pickupNotice(false, true));",
+        "console.log(pickupNotice(true, true));",
+        "console.log(pickupNotice(true, false));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "pickupNotice(false, true)",
+            "result": "\"閉室中です\""
+          },
+          {
+            "call": "pickupNotice(true, true)",
+            "result": "\"受け取れます\""
+          },
+          {
+            "call": "pickupNotice(true, false)",
+            "result": "\"予約なし\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "どちらも予約ありで、閉室中と開室中を比べます。",
+          "type": [7, 8],
+          "focus": [7, 8]
+        },
+        {
+          "say": "閉室中は、予約があっても閉室中ですと返します。",
+          "row": [0],
+          "focus": [1, 2]
+        },
+        {
+          "say": "開室中は、閉室の案内を飛ばします。",
+          "focus": [4]
+        },
+        {
+          "say": "予約がある人には、受け取れますと案内します。",
+          "row": [1],
+          "part": {
+            "line": 4,
+            "text": "\"受け取れます\""
+          }
+        },
+        {
+          "say": "最後に、開室中で予約がない人を確かめます。",
+          "type": [9],
+          "focus": [9]
+        },
+        {
+          "say": "予約がない人には、予約なしと案内します。",
+          "row": [2],
+          "part": {
+            "line": 4,
+            "text": "\"予約なし\""
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1175679b9c3c65ae03062b630e14bd4ad0274376f0f33ec42f85e4e7b9296028"
+  }
+}

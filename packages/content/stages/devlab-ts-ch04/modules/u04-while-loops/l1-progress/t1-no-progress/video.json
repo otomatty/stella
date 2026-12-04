@@ -1,0 +1,470 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "返却箱の冊数が 0 のときは、冊数を割って仕分けるループに入る前に返せる。",
+    "stuck": "0 冊でも条件が成り立ち、割ったあとも冊数が変わらない。",
+    "points": ["0 冊だけ先に返して、冊数を割るループに入らないようにする。"],
+    "leaveOut": ["負の数や小数の扱い。"]
+  },
+  "summary": ["0 冊は 3 で割っても 0 冊のまま", "0 冊はループに入る前に返す"],
+  "scenes": [
+    {
+      "id": "empty-box-stalls",
+      "kind": "code",
+      "role": "example",
+      "title": "空の箱は仕分けが終わらない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Binary operator. Returns the integer remainder of dividing the two operands."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function boxBundle(copies: number): number {",
+        "  let bundle = copies;",
+        "  while (bundle % 3 === 0) {",
+        "    bundle = bundle / 3;",
+        "  }",
+        "  return bundle;",
+        "}",
+        "console.log(boxBundle(0));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["copies", "bundle", "余り", "判定"]
+      },
+      "beats": [
+        {
+          "say": "返却箱が空の日は、冊数に 0 を渡します。",
+          "speech": "返却箱が空の日は、冊数にゼロを渡します。",
+          "focus": [7],
+          "type": [7],
+          "set": {
+            "copies": "0"
+          }
+        },
+        {
+          "say": "束の冊数は 0 から始まります。",
+          "speech": "束の冊数はゼロから始まります。",
+          "focus": [1],
+          "set": {
+            "bundle": "0"
+          }
+        },
+        {
+          "say": "0 を 3 で割った余りは 0 です。",
+          "speech": "ゼロを三で割った余りはゼロです。",
+          "part": {
+            "line": 2,
+            "text": "bundle % 3"
+          },
+          "calc": {
+            "on": "余り",
+            "expr": "0 % 3",
+            "result": "0"
+          }
+        },
+        {
+          "say": "余りが 0 なので、本体に入ります。",
+          "speech": "余りがゼロなので、本体に入ります。",
+          "focus": [3]
+        },
+        {
+          "say": "0 冊は 3 で割っても 0 冊のままです。",
+          "speech": "ゼロ冊は三で割ってもゼロ冊のままです。",
+          "part": {
+            "line": 3,
+            "text": "bundle / 3"
+          },
+          "calc": {
+            "on": "bundle",
+            "expr": "0 / 3",
+            "result": "0"
+          }
+        },
+        {
+          "say": "次の判定でも条件が成り立つので、終わりません。",
+          "focus": [2],
+          "set": {
+            "判定": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-before-loop",
+      "kind": "code",
+      "role": "syntax",
+      "title": "空の箱だけ先に返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {"
+        }
+      ],
+      "code": [
+        "function boxBundle(copies: number): number {",
+        "  if (copies === 0) {",
+        "    return 0;",
+        "  }",
+        "  let bundle = copies;",
+        "  while (bundle % 3 === 0) {",
+        "    bundle = bundle / 3;",
+        "  }",
+        "  return bundle;",
+        "}",
+        "console.log(boxBundle(0));"
+      ],
+      "show": [0, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["copies", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初に、返却箱が空かを調べます。",
+          "focus": [1],
+          "type": [1, 3],
+          "set": {
+            "copies": "0"
+          }
+        },
+        {
+          "say": "冊数が 0 なら、ここで 0 を返します。",
+          "speech": "冊数がゼロなら、ここでゼロを返します。",
+          "part": {
+            "line": 2,
+            "text": "return 0"
+          },
+          "type": [2],
+          "set": {
+            "戻り値": "0"
+          }
+        },
+        {
+          "say": "ループに入る前に関数が終わります。",
+          "focus": [5]
+        },
+        {
+          "say": "空の箱を渡した結果は 0 です。",
+          "speech": "空の箱を渡した結果はゼロです。",
+          "focus": [10],
+          "type": [10]
+        }
+      ]
+    },
+    {
+      "id": "choose-empty-check-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "空の箱だけを先に返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {"
+        }
+      ],
+      "code": [
+        "function boxBundle(copies: number): number {",
+        "  // A",
+        "  if (copies === 54) { return 0; }",
+        "  // B",
+        "  if (copies === 0) { return 0; }",
+        "  // C",
+        "  if (copies === 0) { return 54; }",
+        "  let bundle = copies;",
+        "  while (bundle % 3 === 0) {",
+        "    bundle = bundle / 3;",
+        "  }",
+        "  return bundle;",
+        "}"
+      ],
+      "show": [0, 7, 8, 9, 10, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "空の箱だけを先に 0 で返す行はどれでしょうか。",
+          "speech": "空の箱だけを先にゼロで返す行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-empty-check-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "空の箱を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {"
+        }
+      ],
+      "code": [
+        "function boxBundle(copies: number): number {",
+        "  // A",
+        "  if (copies === 54) { return 0; }",
+        "  // B",
+        "  if (copies === 0) { return 0; }",
+        "  // C",
+        "  if (copies === 0) { return 54; }",
+        "  let bundle = copies;",
+        "  while (bundle % 3 === 0) {",
+        "    bundle = bundle / 3;",
+        "  }",
+        "  return bundle;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、54 冊を先に返してしまいます。",
+          "speech": "エーは、五十四冊を先に返してしまいます。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、空の箱だけを先に 0 で返します。",
+          "speech": "ビーは、空の箱だけを先にゼロで返します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、空の箱で 54 を返してしまいます。",
+          "speech": "シーは、空の箱で五十四を返してしまいます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-nonempty-bundle",
+      "kind": "code",
+      "role": "apply",
+      "title": "54 冊を仕分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Binary operator. Returns the integer remainder of dividing the two operands."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function boxBundle(copies: number): number {",
+        "  if (copies === 0) {",
+        "    return 0;",
+        "  }",
+        "  let bundle = copies;",
+        "  while (bundle % 3 === 0) {",
+        "    bundle = bundle / 3;",
+        "  }",
+        "  return bundle;",
+        "}",
+        "console.log(boxBundle(54));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["copies", "bundle", "余り"]
+      },
+      "beats": [
+        {
+          "say": "返却箱に 54 冊ある場合を試します。",
+          "speech": "返却箱に五十四冊ある場合を試します。",
+          "focus": [10],
+          "type": [10],
+          "set": {
+            "copies": "54"
+          }
+        },
+        {
+          "say": "空の箱ではないので、仕分けに進みます。",
+          "focus": [1, 4],
+          "set": {
+            "bundle": "54"
+          }
+        },
+        {
+          "say": "54 は 3 で割り切れます。",
+          "speech": "五十四は三で割り切れます。",
+          "focus": [5],
+          "calc": {
+            "on": "余り",
+            "expr": "54 % 3",
+            "result": "0"
+          }
+        },
+        {
+          "say": "最初にできる束は 18 冊です。",
+          "speech": "最初にできる束は十八冊です。",
+          "focus": [6],
+          "calc": {
+            "on": "bundle",
+            "expr": "54 / 3",
+            "result": "18"
+          }
+        },
+        {
+          "say": "途中でできた 6 冊の束も、3 で割り切れます。",
+          "speech": "途中でできた六冊の束も、三で割り切れます。",
+          "focus": [5],
+          "set": {
+            "bundle": "6"
+          }
+        },
+        {
+          "say": "最後にできる束は 2 冊です。",
+          "speech": "最後にできる束は二冊です。",
+          "focus": [6],
+          "calc": {
+            "on": "bundle",
+            "expr": "6 / 3",
+            "result": "2"
+          }
+        },
+        {
+          "say": "2 を 3 で割ると余りが出るので、ここで止まります。",
+          "speech": "二を三で割ると余りが出るので、ここで止まります。",
+          "focus": [5],
+          "calc": {
+            "on": "余り",
+            "expr": "2 % 3",
+            "result": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-box-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "仕分けの結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        }
+      ],
+      "code": [
+        "function boxBundle(copies: number): number {",
+        "  if (copies === 0) {",
+        "    return 0;",
+        "  }",
+        "  let bundle = copies;",
+        "  while (bundle % 3 === 0) {",
+        "    bundle = bundle / 3;",
+        "  }",
+        "  return bundle;",
+        "}",
+        "console.log(boxBundle(54));",
+        "console.log(boxBundle(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "boxBundle(54)",
+            "result": "2"
+          },
+          {
+            "call": "boxBundle(0)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "54 冊の箱は、最後の束の冊数を返します。",
+          "speech": "五十四冊の箱は、最後の束の冊数を返します。",
+          "focus": [8, 10],
+          "row": [0]
+        },
+        {
+          "say": "空の箱は、最初の分岐で 0 を返します。",
+          "speech": "空の箱は、最初の分岐でゼロを返します。",
+          "focus": [2, 11],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "512b2651ebe18082b3d8166aa474138f935321ad7499e78b088e4e05305d6e35"
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`readonly unknown[]` で受け取った棚札候補から、文字列の値だけを表示できる。",
+    "stuck": "棚札候補の一覧には段数や未入力も混ざり、配列から取り出しただけでは文字列と分からない。",
+    "points": ["readonly unknown[] から取り出した各要素を typeof で確かめ、文字列だけ表示する。"],
+    "leaveOut": ["配列の変更や、オブジェクトのプロパティの検査は扱わない。"]
+  },
+  "summary": ["取り出した棚札候補は unknown", "各要素の型を確かめ、文字列だけ表示する"],
+  "scenes": [
+    {
+      "id": "mixed-shelf-tags",
+      "role": "example",
+      "title": "棚札の一覧に別の値が混ざる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
+        }
+      ],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "    console.log(tag);",
+        "  }",
+        "}",
+        "const shelfTags = [\"S4\", 6, \"S8\", null];",
+        "showShelfTags(shelfTags);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["棚札候補", "混ざった値", "画面の出力"]
+      },
+      "beats": [
+        {
+          "say": "棚札の候補は、一つの配列で届きます。",
+          "focus": [5],
+          "set": {
+            "棚札候補": "[\"S4\", 6, \"S8\", null]"
+          }
+        },
+        {
+          "say": "この一覧には、棚の段数も混ざっています。",
+          "part": {
+            "line": 5,
+            "text": "6"
+          },
+          "set": {
+            "混ざった値": "6"
+          }
+        },
+        {
+          "say": "未入力は null で表しています。",
+          "speech": "未入力はヌルで表しています。",
+          "part": {
+            "line": 5,
+            "text": "null"
+          },
+          "set": {
+            "混ざった値": "null"
+          }
+        },
+        {
+          "say": "そのまま表示すると、棚札以外の値も出ます。",
+          "focus": [2, 6],
+          "set": {
+            "画面の出力": "S4、6、S8、null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "narrow-tag-in-loop",
+      "role": "syntax",
+      "title": "取り出した棚札候補の型を調べる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "型の絞り込みにはtypeofやinstanceofなどを条件式に含んだif文を使います。これは型ガードと呼ばれます。型ガードで絞り込むと、それ以降の処理では絞り込まれた型として扱えます。"
+        }
+      ],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "    if (typeof tag === \"string\") {",
+        "      console.log(tag);",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["tags の型", "tag の型"]
+      },
+      "beats": [
+        {
+          "say": "引数は読み取り専用の unknown の配列です。",
+          "speech": "引数はリードオンリーアンノウンの配列で受け取ります。",
+          "part": {
+            "line": 0,
+            "text": "readonly unknown[]"
+          },
+          "set": {
+            "tags の型": "readonly unknown[]"
+          }
+        },
+        {
+          "say": "for-of で、候補を一つずつ取り出します。",
+          "speech": "フォーオブで、候補を一つずつ取り出します。",
+          "type": [1],
+          "focus": [1]
+        },
+        {
+          "say": "取り出した棚札候補は unknown です。",
+          "speech": "取り出した棚札候補はアンノウンです。",
+          "part": {
+            "line": 1,
+            "text": "tag"
+          },
+          "set": {
+            "tag の型": "unknown"
+          }
+        },
+        {
+          "say": "条件で確かめるのは、いま取り出した値の型です。",
+          "type": [2],
+          "focus": [2]
+        },
+        {
+          "say": "条件が成り立つ側では、tag は string です。",
+          "speech": "条件が成り立つ側では、タグはストリングです。",
+          "type": [3, 4, 5, 6],
+          "focus": [3],
+          "set": {
+            "tag の型": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-tag-check-quiz",
+      "role": "quiz",
+      "title": "文字列の棚札だけ通す条件",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
+        }
+      ],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "// A",
+        "    if (typeof tag === \"string\") {",
+        "// B",
+        "    if (typeof tag === \"number\") {",
+        "// C",
+        "    if (tag !== null) {",
+        "      console.log(tag);",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 8, 9, 10, 11],
+      "think": 5,
+      "beats": [
+        {
+          "say": "文字列の棚札だけを表示する条件はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-tag-check-answer",
+      "role": "answer",
+      "title": "文字列の棚札だけ通す条件の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
+        }
+      ],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "// A",
+        "    if (typeof tag === \"string\") {",
+        "// B",
+        "    if (typeof tag === \"number\") {",
+        "// C",
+        "    if (tag !== null) {",
+        "      console.log(tag);",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列の S4 と S8 を通します。",
+          "speech": "エーは、文字列のエスよんとエスはちを通します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 3,
+            "text": "typeof tag === \"string\""
+          }
+        },
+        {
+          "say": "B は、棚の段数の 6 を通します。",
+          "speech": "ビーは、棚の段数のろくを通します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、null は外れますが、段数の 6 も通ります。",
+          "speech": "シーは、ヌルは外れますが、段数のろくも通ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-tag-condition",
+      "role": "explain",
+      "title": "同じ条件を別の候補にも使う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "型の絞り込みにはtypeofやinstanceofなどを条件式に含んだif文を使います。これは型ガードと呼ばれます。型ガードで絞り込むと、それ以降の処理では絞り込まれた型として扱えます。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
+        }
+      ],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "    if (typeof tag === \"string\") {",
+        "      console.log(tag);",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["tag", "tag の型", "いまの出力", "判定"]
+      },
+      "beats": [
+        {
+          "say": "先頭から取り出した候補は S4 です。",
+          "speech": "先頭から取り出した候補はエスよんです。",
+          "focus": [1],
+          "set": {
+            "tag": "\"S4\"",
+            "tag の型": "unknown"
+          }
+        },
+        {
+          "say": "文字列なので、表示の行に進みます。",
+          "focus": [3],
+          "set": {
+            "tag の型": "string",
+            "いまの出力": "S4"
+          }
+        },
+        {
+          "say": "次に取り出す段数は 6 です。",
+          "speech": "次に取り出す段数はろくです。",
+          "focus": [1],
+          "set": {
+            "tag": "6",
+            "tag の型": "unknown"
+          }
+        },
+        {
+          "say": "数値なので、文字列の条件が成り立ちません。",
+          "focus": [2],
+          "set": {
+            "判定": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-tag-output",
+      "role": "apply",
+      "title": "表示された棚札を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
+        }
+      ],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "    if (typeof tag === \"string\") {",
+        "      console.log(tag);",
+        "    }",
+        "  }",
+        "}",
+        "const shelfTags = [\"S4\", 6, \"S8\", null];",
+        "showShelfTags(shelfTags);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["出力の一行目", "出力の二行目"]
+      },
+      "beats": [
+        {
+          "say": "元の一覧を、そのまま関数に渡します。",
+          "focus": [7]
+        },
+        {
+          "say": "初めに表示される棚札は S4 です。",
+          "speech": "初めに表示される棚札はエスよんです。",
+          "focus": [8],
+          "set": {
+            "出力の一行目": "S4"
+          }
+        },
+        {
+          "say": "次の行には S8 が表示されます。",
+          "speech": "次の行にはエスはちが表示されます。",
+          "set": {
+            "出力の二行目": "S8"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c95106df26edefbc11cef03b2fcf1408de25d0fde234de3abd6b4f9c229dc00e"
+  }
+}

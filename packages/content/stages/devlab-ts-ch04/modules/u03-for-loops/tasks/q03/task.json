@@ -18,87 +18,108 @@
   "problems": [
     {
       "id": "q03-01-sum-array",
-      "title": "合計を返す"
+      "title": "合計を返す",
+      "after": "3-1-1"
     },
     {
       "id": "q03-02-count-matches",
-      "title": "target と同じ要素の数を返す"
+      "title": "target と同じ要素の数を返す",
+      "after": "3-1-1"
     },
     {
       "id": "q03-03-longest-word",
-      "title": "いちばん長い単語を返す"
+      "title": "いちばん長い単語を返す",
+      "after": "3-1-1"
     },
     {
       "id": "q03-04-index-of-max",
-      "title": "最大値の番号を返す"
+      "title": "最大値の番号を返す",
+      "after": "3-1-1"
     },
     {
       "id": "q03-05-product-of",
-      "title": "すべての要素を掛けた数を返す"
+      "title": "すべての要素を掛けた数を返す",
+      "after": "3-1-1"
     },
     {
       "id": "q03-06-reverse-array",
-      "title": "逆順にした新しい配列を返す"
+      "title": "逆順にした新しい配列を返す",
+      "after": "3-1-2"
     },
     {
       "id": "q03-07-squares-up-to",
-      "title": "1〜n の2乗を並べた配列を返す"
+      "title": "1〜n の2乗を並べた配列を返す",
+      "after": "3-1-2"
     },
     {
       "id": "q03-08-evens-up-to",
-      "title": "0 以上 n 以下の偶数を並べた配列を返す"
+      "title": "0 以上 n 以下の偶数を並べた配列を返す",
+      "after": "3-1-3"
     },
     {
       "id": "q03-09-join-with-dash",
-      "title": "要素を「-」でつないだ文字列を返す"
+      "title": "要素を「-」でつないだ文字列を返す",
+      "after": "3-1-4"
     },
     {
       "id": "q03-10-count-upper",
-      "title": "英大文字の数を返す"
+      "title": "英大文字の数を返す",
+      "after": "3-1-4"
     },
     {
       "id": "q03-11-positions-of",
-      "title": "char が出てくる位置を並べた配列を返す"
+      "title": "char が出てくる位置を並べた配列を返す",
+      "after": "3-1-5"
     },
     {
       "id": "q03-12-digit-total",
-      "title": "文字列に含まれる数字の合計を返す"
+      "title": "文字列に含まれる数字の合計を返す",
+      "after": "3-1-5"
     },
     {
       "id": "q03-13-first-negative",
-      "title": "最初に出てくる負の数を返す"
+      "title": "最初に出てくる負の数を返す",
+      "after": "3-1-5"
     },
     {
       "id": "q03-14-all-even",
-      "title": "すべて偶数なら true"
+      "title": "すべて偶数なら true",
+      "after": "3-1-5"
     },
     {
       "id": "q03-15-running-total",
-      "title": "先頭からの累計を並べた配列を返す"
+      "title": "先頭からの累計を並べた配列を返す",
+      "after": "3-2-1"
     },
     {
       "id": "q03-16-zip-sum",
-      "title": "2つの配列の同じ番号どうしを足した配列を返す"
+      "title": "2つの配列の同じ番号どうしを足した配列を返す",
+      "after": "3-2-2"
     },
     {
       "id": "q03-17-flatten",
-      "title": "配列の配列を、1つの配列にする"
+      "title": "配列の配列を、1つの配列にする",
+      "after": "3-2-3"
     },
     {
       "id": "q03-18-count-in-range",
-      "title": "min 以上 max 以下の要素の数を返す"
+      "title": "min 以上 max 以下の要素の数を返す",
+      "after": "3-2-3"
     },
     {
       "id": "q03-19-dedupe",
-      "title": "重複を除いた新しい配列を返す"
+      "title": "重複を除いた新しい配列を返す",
+      "after": "3-2-4"
     },
     {
       "id": "q03-20-stairs",
-      "title": "\"*\" を1個、2個…n 個並べた文字列の配列を返す"
+      "title": "\"*\" を1個、2個…n 個並べた文字列の配列を返す",
+      "after": "3-2-4"
     },
     {
       "id": "q03-for-of",
-      "title": "for文と for-of文（応用問題）"
+      "title": "for文と for-of文（応用問題）",
+      "after": "3-2-5"
     }
   ],
   "submit": {

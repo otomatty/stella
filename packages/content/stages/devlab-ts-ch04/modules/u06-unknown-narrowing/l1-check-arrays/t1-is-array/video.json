@@ -1,0 +1,369 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "図書室の受取記録を `Array.isArray` で調べ、配列だと分かった側で件数を読める。",
+    "stuck": "同じ受付番号でも、一覧で届く場合と文字列で届く場合がある。unknown のまま length を読むと型検査で止まる。",
+    "points": ["Array.isArray が true の側でだけ、配列の length を読む。"],
+    "leaveOut": ["配列の要素の型や、疎な配列の length は扱わない。"]
+  },
+  "summary": ["Array.isArray で配列かを確かめる", "配列のときだけ length で件数を読む"],
+  "scenes": [
+    {
+      "id": "unchecked-length",
+      "role": "example",
+      "title": "受取記録の形が二つある",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "'value' is of type 'unknown'."
+        }
+      ],
+      "code": [
+        "function pickupCount(value: unknown): number {",
+        "  return value.length;",
+        "}",
+        "const slips = [\"P4\", \"P8\"];",
+        "console.log(pickupCount(slips));",
+        "console.log(pickupCount(\"P4\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["受取記録", "value の型", "型検査"]
+      },
+      "beats": [
+        {
+          "say": "受付番号が一覧で届くことがあります。",
+          "focus": [3, 4],
+          "set": {
+            "受取記録": "[\"P4\", \"P8\"]"
+          }
+        },
+        {
+          "say": "同じ番号が文字列で届くこともあります。",
+          "focus": [5],
+          "set": {
+            "受取記録": "\"P4\""
+          }
+        },
+        {
+          "say": "受け取る時点では、value の型は unknown です。",
+          "speech": "受け取る時点では、バリューの型はアンノウンです。",
+          "focus": [0],
+          "set": {
+            "value の型": "unknown"
+          }
+        },
+        {
+          "say": "このまま件数を読もうとすると、型検査で止まります。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "set": {
+            "型検査": "'value' is of type 'unknown'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guard-array-length",
+      "role": "syntax",
+      "title": "配列のときだけ件数を読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型を配列型に絞り込みたいときはArray.isArray()を使います。加えて、さらに配列要素までチェックすると、より安全なチェック処理になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "function pickupCount(value: unknown): number {",
+        "  if (Array.isArray(value)) {",
+        "    return value.length;",
+        "  }",
+        "  return 0;",
+        "}"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["value の型", "判定"]
+      },
+      "beats": [
+        {
+          "say": "受取記録は、まだ unknown のままです。",
+          "speech": "受取記録は、まだアンノウンのままです。",
+          "focus": [0],
+          "set": {
+            "value の型": "unknown"
+          }
+        },
+        {
+          "say": "配列かを確かめるのが Array.isArray です。",
+          "speech": "配列かを確かめるのがアレイドットイズアレイです。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "Array.isArray"
+          },
+          "term": {
+            "text": "isArray",
+            "ruby": "いずあれい",
+            "note": "Array.isArray"
+          }
+        },
+        {
+          "say": "判定が true の側では、value が配列に絞られます。",
+          "speech": "判定がトゥルーの側では、バリューが配列に絞られます。",
+          "focus": [1],
+          "set": {
+            "value の型": "配列型",
+            "判定": "true"
+          }
+        },
+        {
+          "say": "配列の length で件数を読みます。",
+          "speech": "配列のレングスで件数を読みます。",
+          "type": [2, 3],
+          "part": {
+            "line": 2,
+            "text": "length"
+          }
+        },
+        {
+          "say": "配列以外では、条件の中に入りません。",
+          "focus": [1],
+          "set": {
+            "value の型": "unknown",
+            "判定": "false"
+          }
+        },
+        {
+          "say": "その場合は、最後の行で 0 を返します。",
+          "speech": "その場合は、最後の行でゼロを返します。",
+          "type": [4, 5],
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "choose-pickup-guard-quiz",
+      "role": "quiz",
+      "title": "配列の件数を読む行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function pickupCount(value: unknown): number {",
+        "// A",
+        "  if (typeof value === \"string\") { return value.length; }",
+        "// B",
+        "  if (Array.isArray(value)) { return value.length; }",
+        "// C",
+        "  if (Array.isArray(value)) { return 0; }",
+        "  return 0;",
+        "}"
+      ],
+      "show": [0, 7, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "配列のときだけ件数を読む行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-pickup-guard-answer",
+      "role": "answer",
+      "title": "配列の件数を読む行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function pickupCount(value: unknown): number {",
+        "// A",
+        "  if (typeof value === \"string\") { return value.length; }",
+        "// B",
+        "  if (Array.isArray(value)) { return value.length; }",
+        "// C",
+        "  if (Array.isArray(value)) { return 0; }",
+        "  return 0;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列の P4 を通します。",
+          "speech": "エーは、文字列のピーよんを通します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、配列と分かった側で件数を読みます。",
+          "speech": "ビーは、配列と分かった側で件数を読みます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "Array.isArray(value)"
+          }
+        },
+        {
+          "say": "C は、配列でも、件数を読まずに 0 を返します。",
+          "speech": "シーは、配列でも、件数を読まずにゼロを返します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-pickup-counts",
+      "role": "apply",
+      "title": "配列と文字列を渡す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "code": [
+        "function pickupCount(value: unknown): number {",
+        "  if (Array.isArray(value)) {",
+        "    return value.length;",
+        "  }",
+        "  return 0;",
+        "}",
+        "const slips = [\"P4\", \"P8\"];",
+        "const empty: unknown[] = [];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "pickupCount(slips)",
+            "result": "2"
+          },
+          {
+            "call": "pickupCount(\"P4\")",
+            "result": "0"
+          },
+          {
+            "call": "pickupCount(empty)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一覧の slips を渡します。",
+          "speech": "一覧のスリップスを渡します。",
+          "focus": [6]
+        },
+        {
+          "say": "配列の判定が通るので、件数の 2 が返ります。",
+          "speech": "配列の判定が通るので、件数のにが返ります。",
+          "focus": [2],
+          "row": [0]
+        },
+        {
+          "say": "文字列の P4 では、最後の行で 0 を返します。",
+          "speech": "文字列のピーよんでは、最後の行でゼロを返します。",
+          "focus": [4],
+          "row": [1]
+        },
+        {
+          "say": "空の配列も、配列として判定を通ります。",
+          "focus": [1, 7]
+        },
+        {
+          "say": "空の配列の 0 は、件数を読んだ結果です。",
+          "speech": "空の配列のゼロは、件数を読んだ結果です。",
+          "focus": [2],
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0019d2f1a2c325d882eb16a2277d16c3851877bab061d6bf62acdc4bfa8bc6c5"
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "貸出記録の位置を先に進め、取消済みの記録は `continue` で集計から外せる。",
+    "stuck": "取消を数えない処理を加えたとき、次の記録へ進む行も飛ばしてしまう。",
+    "points": ["貸出記録を読んだら、集計を飛ばすか決める前に位置を進めます。"],
+    "leaveOut": ["ラベル付き continue", "for-of との比較"]
+  },
+  "summary": [
+    "記録を読んだら、先に位置を進めます。",
+    "continue は集計を飛ばして、条件に戻ります。"
+  ],
+  "boards": {
+    "records": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "item-0",
+          "label": "位置0　貸出",
+          "at": [1, 1],
+          "icon": "file"
+        },
+        {
+          "id": "item-1",
+          "label": "位置1　取消",
+          "at": [1, 2],
+          "icon": "file"
+        },
+        {
+          "id": "item-2",
+          "label": "位置2　貸出",
+          "at": [1, 3],
+          "icon": "file"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "cancelled-record",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出記録の途中に取消がある",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        }
+      ],
+      "code": ["const records = [\"貸出\", \"取消\", \"貸出\"];"],
+      "show": true,
+      "panel": {
+        "kind": "figure",
+        "board": "records"
+      },
+      "reset": true,
+      "beats": [
+        {
+          "say": "受付順に並べると、先頭は貸出です。",
+          "figure": {
+            "show": ["item-0"],
+            "pulse": ["item-0"]
+          }
+        },
+        {
+          "say": "真ん中に、取消の記録があります。",
+          "figure": {
+            "show": ["item-1"],
+            "pulse": ["item-1"]
+          }
+        },
+        {
+          "say": "取消のあとにも、数えたい貸出があります。",
+          "figure": {
+            "show": ["item-2"],
+            "pulse": ["item-2"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "advance-before-continue",
+      "kind": "code",
+      "role": "syntax",
+      "title": "読んだ直後に位置を進める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "continue stops statement execution and re-evaluates condition."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "const records = [\"貸出\", \"取消\", \"貸出\"];",
+        "let position = 0;",
+        "let loans = 0;",
+        "while (position < records.length) {",
+        "  const record = records[position];",
+        "  position++;",
+        "  if (record !== \"貸出\") {",
+        "    continue;",
+        "  }",
+        "  loans++;",
+        "}",
+        "console.log(loans);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11],
+      "panel": {
+        "kind": "values",
+        "items": ["position", "record", "loans"]
+      },
+      "beats": [
+        {
+          "say": "最初は、位置 0 の貸出を読みます。",
+          "speech": "最初は、位置ゼロの貸出を読みます。",
+          "focus": [4],
+          "set": {
+            "position": "0",
+            "record": "\"貸出\"",
+            "loans": "0"
+          }
+        },
+        {
+          "say": "読んだ直後に、位置を 1 に進めます。",
+          "speech": "読んだ直後に、位置をいちに進めます。",
+          "focus": [5],
+          "set": {
+            "position": "1"
+          }
+        },
+        {
+          "say": "最初の貸出を数えると、件数は 1 です。",
+          "speech": "最初の貸出を数えると、件数はいちです。",
+          "focus": [9],
+          "set": {
+            "loans": "1"
+          }
+        },
+        {
+          "say": "取消を読むのは、位置 1 です。",
+          "speech": "取消を読むのは、位置いちです。",
+          "focus": [4],
+          "set": {
+            "record": "\"取消\""
+          }
+        },
+        {
+          "say": "位置を先に 2 に進めます。",
+          "focus": [5],
+          "set": {
+            "position": "2"
+          }
+        },
+        {
+          "say": "取消は、貸出と一致しません。",
+          "part": {
+            "line": 6,
+            "text": "!=="
+          }
+        },
+        {
+          "say": "continue は、その回の残りを飛ばします。",
+          "speech": "コンティニューは、その回の残りを飛ばします。",
+          "part": {
+            "line": 7,
+            "text": "continue"
+          },
+          "term": {
+            "text": "continue",
+            "ruby": "こんてぃにゅー",
+            "note": "その回の残りを飛ばす"
+          },
+          "type": [7]
+        },
+        {
+          "say": "集計を飛ばして、条件に戻ります。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "choose-position-update-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "位置を進める行を置く場所",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "The continue statement terminates execution of the statements in the current iteration of the current or labeled loop, and continues execution of the loop with the next iteration."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "const records = [\"貸出\", \"取消\", \"貸出\"];",
+        "let position = 0;",
+        "let loans = 0;",
+        "while (position < records.length) {",
+        "  // A",
+        "  const record = records[position];",
+        "  // B",
+        "  if (record !== \"貸出\") {",
+        "    continue;",
+        "  }",
+        "  loans++;",
+        "  // C",
+        "}",
+        "console.log(loans);"
+      ],
+      "show": [0, 1, 2, 3, 5, 7, 8, 9, 10, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "記録を読んでから位置を進めるには、どこに更新を書きますか。",
+          "type": [4, 6, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-position-update-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "位置を進める行を置く場所の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "The continue statement terminates execution of the statements in the current iteration of the current or labeled loop, and continues execution of the loop with the next iteration."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "const records = [\"貸出\", \"取消\", \"貸出\"];",
+        "let position = 0;",
+        "let loans = 0;",
+        "while (position < records.length) {",
+        "  // A",
+        "  const record = records[position];",
+        "  // B",
+        "  if (record !== \"貸出\") {",
+        "    continue;",
+        "  }",
+        "  loans++;",
+        "  // C",
+        "}",
+        "console.log(loans);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、先頭を読む前に、位置が進みます。",
+          "speech": "エーは、先頭を読む前に、位置が進みます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、記録を読んだ直後に、位置が進みます。",
+          "speech": "ビーは、記録を読んだ直後に、位置が進みます。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、取消の回では、位置の更新まで届きません。",
+          "speech": "シーは、取消の回では、位置の更新まで届きません。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "position-stays-at-cancel",
+      "kind": "code",
+      "role": "note",
+      "title": "更新が飛ばされる場合",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "In a while or do...while loop, it jumps back to the condition."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        }
+      ],
+      "code": [
+        "const records = [\"貸出\", \"取消\", \"貸出\"];",
+        "let position = 0;",
+        "let loans = 0;",
+        "while (position < records.length) {",
+        "  const record = records[position];",
+        "  if (record !== \"貸出\") {",
+        "    continue;",
+        "  }",
+        "  loans++;",
+        "  position++;",
+        "}",
+        "console.log(loans);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["position", "record", "loans"]
+      },
+      "beats": [
+        {
+          "say": "更新の行を、集計のあとに置いてみます。",
+          "focus": [9],
+          "set": {
+            "position": "1",
+            "loans": "1"
+          }
+        },
+        {
+          "say": "位置 1 では、取消を読みます。",
+          "speech": "位置いちでは、取消を読みます。",
+          "focus": [4],
+          "set": {
+            "record": "\"取消\""
+          }
+        },
+        {
+          "say": "取消の回では、更新の行まで届きません。",
+          "focus": [6]
+        },
+        {
+          "say": "位置は 1 のまま、条件に戻ります。",
+          "speech": "位置はいちのまま、条件に戻ります。",
+          "focus": [3]
+        },
+        {
+          "say": "また同じ位置から、取消を読みます。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "count-final-loan",
+      "kind": "code",
+      "role": "apply",
+      "title": "最後の貸出を数える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
+        }
+      ],
+      "code": [
+        "const records = [\"貸出\", \"取消\", \"貸出\"];",
+        "let position = 0;",
+        "let loans = 0;",
+        "while (position < records.length) {",
+        "  const record = records[position];",
+        "  position++;",
+        "  if (record !== \"貸出\") {",
+        "    continue;",
+        "  }",
+        "  loans++;",
+        "}",
+        "console.log(loans);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["position", "record", "loans"]
+      },
+      "beats": [
+        {
+          "say": "更新を、記録を読む行の直後に戻します。",
+          "focus": [5],
+          "set": {
+            "position": "2",
+            "loans": "1"
+          }
+        },
+        {
+          "say": "今度は位置 2 から、最後の貸出を読みます。",
+          "speech": "今度は位置にから、最後の貸出を読みます。",
+          "focus": [4],
+          "set": {
+            "record": "\"貸出\""
+          }
+        },
+        {
+          "say": "次に読む位置は 3 です。",
+          "speech": "次に読む位置はさんです。",
+          "focus": [5],
+          "set": {
+            "position": "3"
+          }
+        },
+        {
+          "say": "最後の貸出を数えると、件数は 2 です。",
+          "speech": "最後の貸出を数えると、件数はにです。",
+          "focus": [9],
+          "set": {
+            "loans": "2"
+          }
+        },
+        {
+          "say": "位置が配列の長さに達したので、条件が成り立ちません。",
+          "focus": [3]
+        },
+        {
+          "say": "ループを終えると、貸出件数の 2 が表示されます。",
+          "speech": "ループを終えると、貸出件数のにが表示されます。",
+          "focus": [11]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5b51bd9ad6535ab9f839424689cb2efaa0ed1ba10af408f101f657e39600bf2a"
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "資料の整理番号 `A.12` の区切りを `\\.` で指定し、別の記号が入った入力を見分けられる。",
+    "stuck": "正規表現のドットを、区切りのドットそのものだと思ってしまう。",
+    "points": ["区切りのドットそのものを照合するときは、正規表現でドットをエスケープします。"],
+    "leaveOut": ["正規表現のすべての特殊文字", "文字列で正規表現を組み立てる方法", "課題の解答"]
+  },
+  "summary": [
+    "ドットだけを書くとハイフンにも一致します。",
+    "ドットの前にバックスラッシュを付けます。",
+    "区切りがドットの整理番号だけが一致します。"
+  ],
+  "scenes": [
+    {
+      "id": "test-an-unescaped-dot",
+      "role": "example",
+      "title": "ハイフンでも通る式",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "Matches any character except line terminators, unless the s flag is set."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "const pattern = /^A.\\d{2}$/;",
+        "console.log(pattern.test(\"A.12\"));",
+        "console.log(pattern.test(\"A-12\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "pattern.test(\"A.12\")",
+            "result": "true"
+          },
+          {
+            "call": "pattern.test(\"A-12\")",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "資料の整理番号は、ドットで区切ります。",
+          "part": {
+            "line": 1,
+            "text": "A.12"
+          }
+        },
+        {
+          "say": "ドットの整理番号は、この式に一致します。",
+          "focus": [1],
+          "row": [0]
+        },
+        {
+          "say": "ハイフンの整理番号も一致してしまいます。",
+          "focus": [2],
+          "row": [1]
+        },
+        {
+          "say": "ドットだけを書くとハイフンにも一致します。",
+          "part": {
+            "line": 0,
+            "text": "."
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-catalog-pattern",
+      "role": "explain",
+      "title": "式の先頭と数字の部分を読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input. Both are assertions, so they don't consume any characters."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "Since {count} always matches exactly count times, atom{count}? behaves the same as atom{count}."
+        }
+      ],
+      "code": ["const pattern = /^A.\\d{2}$/;", "const text = \"A.12\";"],
+      "show": true,
+      "beats": [
+        {
+          "say": "式の先頭の記号で、入力の先頭に合わせます。",
+          "part": {
+            "line": 0,
+            "text": "^"
+          }
+        },
+        {
+          "say": "A は、整理番号の最初の文字です。",
+          "speech": "エーは、整理番号の最初の文字です。",
+          "part": {
+            "line": 1,
+            "text": "A"
+          }
+        },
+        {
+          "say": "数字を表すのは、バックスラッシュと d です。",
+          "speech": "数字を表すのは、バックスラッシュとディーです。",
+          "part": {
+            "line": 0,
+            "text": "\\d"
+          }
+        },
+        {
+          "say": "波かっこの 2 は、数字がちょうど二つです。",
+          "speech": "波かっこの二は、数字がちょうど二つです。",
+          "part": {
+            "line": 0,
+            "text": "{2}"
+          }
+        },
+        {
+          "say": "最後のドル記号で、入力の末尾に合わせます。",
+          "part": {
+            "line": 0,
+            "text": "$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape-the-dot",
+      "role": "syntax",
+      "title": "ドットそのものを指定する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "Escape sequences in regexes refer to any kind of syntax formed by \\ followed by one or more characters."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "function isCatalogId(text: string): boolean {",
+        "  return /^A\\.\\d{2}$/.test(text);",
+        "}"
+      ],
+      "show": [0, 2],
+      "beats": [
+        {
+          "say": "ドットの前にバックスラッシュを付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "\\"
+          }
+        },
+        {
+          "say": "これで、区切りをドットそのものに指定します。",
+          "part": {
+            "line": 1,
+            "text": "\\."
+          }
+        },
+        {
+          "say": "この書き方をエスケープと呼びます。",
+          "focus": [1],
+          "term": {
+            "text": "エスケープ",
+            "note": "記号そのものを指定"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-catalog-dot-quiz",
+      "role": "quiz",
+      "title": "区切りをドットに固定する行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "Matches any character except line terminators, unless the s flag is set."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "// text は入力した整理番号",
+        "const text: string = \"A.12\";",
+        "",
+        "// A",
+        "/^A\\.\\d{2}$/.test(text);",
+        "// B",
+        "/^A.\\d{2}$/.test(text);",
+        "// C",
+        "/^A\\+\\d{2}$/.test(text);"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "ドットで区切った整理番号だけが一致する行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-catalog-dot-answer",
+      "role": "answer",
+      "title": "区切りをドットに固定する行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "Matches any character except line terminators, unless the s flag is set."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "// text は入力した整理番号",
+        "const text: string = \"A.12\";",
+        "",
+        "// A",
+        "/^A\\.\\d{2}$/.test(text);",
+        "// B",
+        "/^A.\\d{2}$/.test(text);",
+        "// C",
+        "/^A\\+\\d{2}$/.test(text);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、区切りの位置で、ドットそのものに一致します。",
+          "speech": "エーは、区切りの位置で、ドットそのものに一致します。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "\\."
+          }
+        },
+        {
+          "say": "B は、区切りがハイフンでも一致します。",
+          "speech": "ビーは、区切りがハイフンでも一致します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、区切りをプラス記号にしてしまいます。",
+          "speech": "シーは、区切りをプラス記号にしてしまいます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalog-id-results",
+      "role": "apply",
+      "title": "ドットとハイフンを照合する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        }
+      ],
+      "code": [
+        "function isCatalogId(text: string): boolean {",
+        "  return /^A\\.\\d{2}$/.test(text);",
+        "}",
+        "console.log(isCatalogId(\"A.12\"));",
+        "console.log(isCatalogId(\"A-12\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "isCatalogId(\"A.12\")",
+            "result": "true"
+          },
+          {
+            "call": "isCatalogId(\"A-12\")",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "isCatalogId に、入力した整理番号を渡します。",
+          "speech": "イズカタログアイディーに、入力した整理番号を渡します。",
+          "part": {
+            "line": 0,
+            "text": "isCatalogId"
+          }
+        },
+        {
+          "say": "一つ目の入力の区切りはドットです。",
+          "part": {
+            "line": 3,
+            "text": "."
+          }
+        },
+        {
+          "say": "区切りがドットの整理番号だけが一致します。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "二つ目の区切りはハイフンです。",
+          "part": {
+            "line": 4,
+            "text": "-"
+          }
+        },
+        {
+          "say": "ハイフンでは、照合結果は false です。",
+          "speech": "ハイフンでは、照合結果はフォールスです。",
+          "focus": [4],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "98f610bf946d356d1dfe005eed2d0cb177c1227c83e82df5ee8c44ac02d27e49"
+  }
+}

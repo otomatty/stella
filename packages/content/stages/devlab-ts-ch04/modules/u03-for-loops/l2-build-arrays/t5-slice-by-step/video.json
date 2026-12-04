@@ -1,0 +1,496 @@
+{
+  "schema": 2,
+  "summary": [
+    "次の開始位置を、切り出しの終端にします。",
+    "開始位置を3つ進めます。",
+    "最後の短いページも残ります。"
+  ],
+  "brief": {
+    "goal": "予約一覧の開始位置を 3 つずつ進め、`slice` で表示用のページに分けられる。",
+    "stuck": "ページの終端を最後に含める位置や毎回同じ件数と考えてしまい、残りの予約が抜ける。",
+    "points": ["次のページの開始位置を終端にして、予約一覧を重なりなく切り出します。"],
+    "leaveOut": ["歩幅を引数にする方法", "歩幅の入力検証"]
+  },
+  "boards": {
+    "booking-slots": {
+      "cols": 4,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "slot-0",
+          "label": "添字 0",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "slot-1",
+          "label": "添字 1",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "slot-2",
+          "label": "添字 2",
+          "icon": "file",
+          "at": [3, 1]
+        },
+        {
+          "id": "slot-3",
+          "label": "添字 3",
+          "icon": "file",
+          "at": [4, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "bookings-on-two-pages",
+      "kind": "board",
+      "role": "example",
+      "title": "四件の予約を三件ずつ載せる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "board": "booking-slots",
+      "beats": [
+        {
+          "say": "図書室の予約一覧に、予約が4件あります。",
+          "speech": "図書室の予約一覧に、予約が四件あります。",
+          "show": ["slot-0", "slot-1", "slot-2", "slot-3"],
+          "tag": {
+            "slot-0": "4",
+            "slot-1": "7",
+            "slot-2": "9",
+            "slot-3": "6"
+          }
+        },
+        {
+          "say": "一ページ目に、先頭の3件を載せます。",
+          "speech": "一ページ目に、先頭の三件を載せます。",
+          "pulse": ["slot-0", "slot-1", "slot-2"]
+        },
+        {
+          "say": "二ページ目は、添字3の予約から始まります。",
+          "speech": "二ページ目は、添字三の予約から始まります。",
+          "pulse": ["slot-3"]
+        },
+        {
+          "say": "この予約は、二ページ目にだけ載せたいです。",
+          "mark": [
+            {
+              "on": "slot-3",
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slice-at-next-start",
+      "kind": "code",
+      "role": "syntax",
+      "title": "ページの終端を次の開始位置にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "The following for statement starts by declaring the variable i and initializing it to 0. It checks that i is less than nine, performs the two succeeding statements, and increments i by 1 after each pass through the loop."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function bookingPages(bookings: readonly number[]): number[][] {",
+        "  const pages: number[][] = [];",
+        "  const pageSize = 3;",
+        "  for (let start = 0; start < bookings.length; start += pageSize) {",
+        "    pages.push(bookings.slice(start, start + pageSize));",
+        "  }",
+        "  return pages;",
+        "}",
+        "const bookings = [4, 7, 9, 6];",
+        "console.log(bookingPages(bookings));"
+      ],
+      "show": [0, 1, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["start", "終端"]
+      },
+      "beats": [
+        {
+          "say": "一ページに載せる件数は3件です。",
+          "speech": "一ページに載せる件数は三件です。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "3"
+          }
+        },
+        {
+          "say": "最初は、先頭の位置0から切り出します。",
+          "speech": "最初は、先頭の位置ゼロから切り出します。",
+          "type": [3, 5],
+          "part": {
+            "line": 3,
+            "text": "let start = 0"
+          },
+          "set": {
+            "start": "0"
+          }
+        },
+        {
+          "say": "次の開始位置は、今の開始位置に3を足した値です。",
+          "speech": "次の開始位置は、今の開始位置に三を足した値です。",
+          "part": {
+            "line": 3,
+            "text": "start += pageSize"
+          },
+          "calc": {
+            "on": "終端",
+            "expr": "0 + 3",
+            "result": "3"
+          }
+        },
+        {
+          "say": "次の開始位置を、切り出しの終端にします。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "start + pageSize"
+          }
+        },
+        {
+          "say": "切り出す範囲に、終端の位置は含みません。",
+          "part": {
+            "line": 4,
+            "text": "bookings.slice(start, start + pageSize)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-page-end-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "今のページを切り出す終端",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end implies a position before or at the position that start implies, an empty array is returned."
+        }
+      ],
+      "code": [
+        "function bookingPages(bookings: readonly number[]): number[][] {",
+        "  const pages: number[][] = [];",
+        "  const pageSize = 3;",
+        "  for (let start = 0; start < bookings.length; start += pageSize) {",
+        "    // A",
+        "    pages.push(bookings.slice(start, pageSize));",
+        "    // B",
+        "    pages.push(bookings.slice(start, start + pageSize));",
+        "    // C",
+        "    pages.push(bookings.slice(start));",
+        "  }",
+        "  return pages;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "今のページに載せる予約だけを切り出す行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-page-end-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "今のページを切り出す終端の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end implies a position before or at the position that start implies, an empty array is returned."
+        }
+      ],
+      "code": [
+        "function bookingPages(bookings: readonly number[]): number[][] {",
+        "  const pages: number[][] = [];",
+        "  const pageSize = 3;",
+        "  for (let start = 0; start < bookings.length; start += pageSize) {",
+        "    // A",
+        "    pages.push(bookings.slice(start, pageSize));",
+        "    // B",
+        "    pages.push(bookings.slice(start, start + pageSize));",
+        "    // C",
+        "    pages.push(bookings.slice(start));",
+        "  }",
+        "  return pages;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、終端がいつも3なので、二ページ目は空です。",
+          "speech": "エーは、終端がいつも三なので、二ページ目は空です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、次の開始位置の手前までを切り出します。",
+          "speech": "ビーは、次の開始位置の手前までを切り出します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、終端を省くので、一ページ目にも最後の予約が入ります。",
+          "speech": "シーは、終端を省くので、一ページ目にも最後の予約が入ります。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-booking-page",
+      "kind": "code",
+      "role": "apply",
+      "title": "先頭の三件を一ページにする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function bookingPages(bookings: readonly number[]): number[][] {",
+        "  const pages: number[][] = [];",
+        "  const pageSize = 3;",
+        "  for (let start = 0; start < bookings.length; start += pageSize) {",
+        "    pages.push(bookings.slice(start, start + pageSize));",
+        "  }",
+        "  return pages;",
+        "}",
+        "const bookings = [4, 7, 9, 6];",
+        "console.log(bookingPages(bookings));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["start", "終端", "pages"]
+      },
+      "beats": [
+        {
+          "say": "一ページ目の開始位置は0です。",
+          "speech": "一ページ目の開始位置はゼロです。",
+          "part": {
+            "line": 3,
+            "text": "let start = 0"
+          },
+          "set": {
+            "start": "0",
+            "pages": "[]"
+          }
+        },
+        {
+          "say": "最初の終端は、0に3を足した値です。",
+          "speech": "最初の終端は、ゼロに三を足した値です。",
+          "part": {
+            "line": 4,
+            "text": "start + pageSize"
+          },
+          "calc": {
+            "on": "終端",
+            "expr": "0 + 3",
+            "result": "3"
+          }
+        },
+        {
+          "say": "位置0から2までを、一ページとして追加します。",
+          "speech": "位置ゼロから二までを、一ページとして追加します。",
+          "focus": [4],
+          "set": {
+            "pages": "[[4, 7, 9]]"
+          }
+        },
+        {
+          "say": "開始位置を3つ進めます。",
+          "speech": "開始位置を三つ進めます。",
+          "part": {
+            "line": 3,
+            "text": "start += pageSize"
+          },
+          "calc": {
+            "on": "start",
+            "expr": "0 + 3",
+            "result": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "last-booking-page",
+      "kind": "code",
+      "role": "apply",
+      "title": "最後の一件もページにして返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function bookingPages(bookings: readonly number[]): number[][] {",
+        "  const pages: number[][] = [];",
+        "  const pageSize = 3;",
+        "  for (let start = 0; start < bookings.length; start += pageSize) {",
+        "    pages.push(bookings.slice(start, start + pageSize));",
+        "  }",
+        "  return pages;",
+        "}",
+        "const bookings = [4, 7, 9, 6];",
+        "console.log(bookingPages(bookings));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["start", "終端", "pages"]
+      },
+      "beats": [
+        {
+          "say": "二ページ目の開始位置は3です。",
+          "speech": "二ページ目の開始位置は三です。",
+          "focus": [3],
+          "set": {
+            "start": "3",
+            "pages": "[[4, 7, 9]]"
+          }
+        },
+        {
+          "say": "ここから3を足すので、終端は6です。",
+          "speech": "ここから三を足すので、終端は六です。",
+          "part": {
+            "line": 4,
+            "text": "start + pageSize"
+          },
+          "calc": {
+            "on": "終端",
+            "expr": "3 + 3",
+            "result": "6"
+          }
+        },
+        {
+          "say": "終端が一覧の長さを超えると、末尾までを切り出します。",
+          "part": {
+            "line": 4,
+            "text": "bookings.slice(start, start + pageSize)"
+          }
+        },
+        {
+          "say": "残りの予約を、1件のページとして追加します。",
+          "focus": [4],
+          "set": {
+            "pages": "[[4, 7, 9], [6]]"
+          }
+        },
+        {
+          "say": "次の開始位置6は、予約一覧の範囲を外れます。",
+          "speech": "次の開始位置六は、予約一覧の範囲を外れます。",
+          "part": {
+            "line": 3,
+            "text": "start < bookings.length"
+          },
+          "set": {
+            "start": "6"
+          }
+        },
+        {
+          "say": "最後の短いページも残ります。",
+          "type": [9],
+          "focus": [6, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5e4db068823ea0fa22c4b57f89c49f206fe1b45a05b1f37128d14fde957d79df"
+  }
+}

@@ -18,87 +18,108 @@
   "problems": [
     {
       "id": "q06-01-is-text",
-      "title": "文字列なら true"
+      "title": "文字列なら true",
+      "after": "6-1-1"
     },
     {
       "id": "q06-02-length-of",
-      "title": "文字列か配列なら length、それ以外は 0"
+      "title": "文字列か配列なら length、それ以外は 0",
+      "after": "6-1-1"
     },
     {
       "id": "q06-03-number-or-zero",
-      "title": "数値ならそのまま、それ以外は 0"
+      "title": "数値ならそのまま、それ以外は 0",
+      "after": "6-1-1"
     },
     {
       "id": "q06-04-kind-of",
-      "title": "typeof の結果を返す"
+      "title": "typeof の結果を返す",
+      "after": "6-1-2"
     },
     {
       "id": "q06-05-to-text",
-      "title": "文字列はそのまま、数値と真偽値は String で文字列に、null は \"null\"、undefined は \"undefined\"、それ以外は \"[object]\""
+      "title": "文字列はそのまま、数値と真偽値は String で文字列に、null は \"null\"、undefined は \"undefined\"、それ以外は \"[object]\"",
+      "after": "6-1-2"
     },
     {
       "id": "q06-06-add-if-numbers",
-      "title": "2つとも数値なら足した数、そうでなければ null"
+      "title": "2つとも数値なら足した数、そうでなければ null",
+      "after": "6-1-2"
     },
     {
       "id": "q06-07-is-date-value",
-      "title": "Date なら true"
+      "title": "Date なら true",
+      "after": "6-1-2"
     },
     {
       "id": "q06-08-date-text",
-      "title": "Date なら「2026-12-01」、それ以外は \"日付ではありません\""
+      "title": "Date なら「2026-12-01」、それ以外は \"日付ではありません\"",
+      "after": "6-1-2"
     },
     {
       "id": "q06-09-count-strings",
-      "title": "文字列の要素の数を返す"
+      "title": "文字列の要素の数を返す",
+      "after": "6-1-3"
     },
     {
       "id": "q06-10-only-numbers",
-      "title": "数値の要素だけを集めた配列を返す"
+      "title": "数値の要素だけを集めた配列を返す",
+      "after": "6-1-3"
     },
     {
       "id": "q06-11-first-text",
-      "title": "最初の文字列の要素を返す"
+      "title": "最初の文字列の要素を返す",
+      "after": "6-1-3"
     },
     {
       "id": "q06-12-has-name",
-      "title": "null でないオブジェクトで、name プロパティが文字列なら true"
+      "title": "null でないオブジェクトで、name プロパティが文字列なら true",
+      "after": "6-1-3"
     },
     {
       "id": "q06-13-name-or-unknown",
-      "title": "name プロパティが文字列ならそれを、そうでなければ \"不明\" を返す"
+      "title": "name プロパティが文字列ならそれを、そうでなければ \"不明\" を返す",
+      "after": "6-1-3"
     },
     {
       "id": "q06-14-is-number-list",
-      "title": "配列で、すべての要素が数値なら true"
+      "title": "配列で、すべての要素が数値なら true",
+      "after": "6-1-4"
     },
     {
       "id": "q06-15-to-bool",
-      "title": "真偽値ならそのまま、文字列 \"true\" なら true、それ以外は false"
+      "title": "真偽値ならそのまま、文字列 \"true\" なら true、それ以外は false",
+      "after": "6-1-4"
     },
     {
       "id": "q06-16-problem-text",
-      "title": "Error なら message、文字列ならそのまま、それ以外は \"エラー\""
+      "title": "Error なら message、文字列ならそのまま、それ以外は \"エラー\"",
+      "after": "6-1-4"
     },
     {
       "id": "q06-17-first-item-length",
-      "title": "配列で、最初の要素が文字列なら、その文字数を返す"
+      "title": "配列で、最初の要素が文字列なら、その文字数を返す",
+      "after": "6-1-4"
     },
     {
       "id": "q06-18-port-of",
-      "title": "オブジェクトで port プロパティが数値ならそれを、そうでなければ 3000 を返す"
+      "title": "オブジェクトで port プロパティが数値ならそれを、そうでなければ 3000 を返す",
+      "after": "6-1-4"
     },
     {
       "id": "q06-19-is-plain-object",
-      "title": "null でも配列でもないオブジェクトなら true"
+      "title": "null でも配列でもないオブジェクトなら true",
+      "after": "6-2-1"
     },
     {
       "id": "q06-20-json-number",
-      "title": "JSON.parse の結果が数値ならそれを、そうでなければ null を返す"
+      "title": "JSON.parse の結果が数値ならそれを、そうでなければ null を返す",
+      "after": "6-2-1"
     },
     {
       "id": "q06-unknown",
-      "title": "unknown型と型の絞り込み（応用問題）"
+      "title": "unknown型と型の絞り込み（応用問題）",
+      "after": "6-2-2"
     }
   ],
   "submit": {

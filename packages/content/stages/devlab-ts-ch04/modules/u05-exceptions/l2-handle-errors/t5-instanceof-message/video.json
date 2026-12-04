@@ -1,0 +1,403 @@
+{
+  "schema": 2,
+  "summary": [
+    "instanceof Error で通知が Error か確かめます。",
+    "Error と分かった側で message を読みます。"
+  ],
+  "brief": {
+    "goal": "貸出端末の通知を `instanceof Error` で確かめ、絞り込んだ箇所で `message` を表示できる。",
+    "stuck": "貸出端末に理由つきの Error と短い文字列が届き、どちらから理由を読めるか分からない。",
+    "points": ["instanceof Error で確かめた側では、Error の message を読めます。"],
+    "leaveOut": ["独自のエラー型", "種類の名前による分類"]
+  },
+  "scenes": [
+    {
+      "id": "two-terminal-notices",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出端末に届く失敗と作業の通知",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        }
+      ],
+      "code": ["const jam = new Error(\"札詰まり\");", "const inspection = \"点検中\";"],
+      "show": [],
+      "beats": [
+        {
+          "say": "貸出端末から札詰まりの通知が来ます。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "\"札詰まり\""
+          }
+        },
+        {
+          "say": "作業を知らせる点検中の通知も来ます。",
+          "type": [1]
+        },
+        {
+          "say": "どちらの通知から失敗の理由を読めるでしょうか。",
+          "part": {
+            "line": 0,
+            "text": "new Error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "narrow-terminal-notice",
+      "kind": "code",
+      "role": "syntax",
+      "title": "Error と確かめて理由を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "関数として呼び出された場合は、文字列型のプリミティブ値を返します。"
+        }
+      ],
+      "code": [
+        "function terminalText(notice: unknown): string {",
+        "  if (notice instanceof Error) {",
+        "    return notice.message;",
+        "  }",
+        "  return String(notice);",
+        "}"
+      ],
+      "show": [0, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["確認前の notice の型", "確認後の notice の型"]
+      },
+      "beats": [
+        {
+          "say": "通知を受け取った時点の型は unknown です。",
+          "speech": "通知を受け取った時点の型はアンノウンです。",
+          "part": {
+            "line": 0,
+            "text": "unknown"
+          },
+          "set": {
+            "確認前の notice の型": "unknown"
+          }
+        },
+        {
+          "say": "instanceof Error で通知が Error か確かめます。",
+          "speech": "インスタンスオブ エラーで通知がエラーか確かめます。",
+          "type": [1, 3],
+          "part": {
+            "line": 1,
+            "text": "instanceof"
+          },
+          "term": {
+            "text": "instanceof",
+            "ruby": "インスタンスオブ",
+            "note": "型を確かめる演算子"
+          }
+        },
+        {
+          "say": "条件が成り立つ側では notice の型は Error です。",
+          "speech": "条件が成り立つ側ではノーティスの型はエラーです。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "notice"
+          },
+          "set": {
+            "確認後の notice の型": "Error"
+          }
+        },
+        {
+          "say": "Error と分かった側で message を読みます。",
+          "speech": "エラーと分かった側でメッセージを読みます。",
+          "part": {
+            "line": 2,
+            "text": "message"
+          },
+          "term": {
+            "text": "message",
+            "ruby": "メッセージ",
+            "note": "エラーの説明文"
+          }
+        },
+        {
+          "say": "読んだ理由の文字列を返します。",
+          "focus": [2],
+          "type": [4]
+        }
+      ]
+    },
+    {
+      "id": "choose-terminal-reason-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "札詰まりの理由を返す行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error. For Error.prototype.name, the initial value is \"Error\". Subclasses like TypeError and SyntaxError provide their own name properties."
+        }
+      ],
+      "code": [
+        "function terminalText(notice: unknown): string {",
+        "  if (notice instanceof Error) {",
+        "// A",
+        "    return notice.message;",
+        "// B",
+        "    return notice.name;",
+        "// C",
+        "    return \"点検中\";",
+        "  }",
+        "  return String(notice);",
+        "}"
+      ],
+      "show": [0, 1, 8, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "札詰まりの理由を通知から読んで返す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-terminal-reason-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "札詰まりの理由を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error. For Error.prototype.name, the initial value is \"Error\". Subclasses like TypeError and SyntaxError provide their own name properties."
+        }
+      ],
+      "code": [
+        "function terminalText(notice: unknown): string {",
+        "  if (notice instanceof Error) {",
+        "// A",
+        "    return notice.message;",
+        "// B",
+        "    return notice.name;",
+        "// C",
+        "    return \"点検中\";",
+        "  }",
+        "  return String(notice);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、通知に入っていた札詰まりを返します。",
+          "speech": "エーは、通知に入っていた札詰まりを返します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、理由の代わりに Error という名前を返します。",
+          "speech": "ビーは、理由の代わりにエラーという名前を返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、札詰まりでも点検中を返します。",
+          "speech": "シーは、札詰まりでも点検中を返します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-terminal-error",
+      "kind": "code",
+      "role": "note",
+      "title": "受け取った例外にも同じ確認を使う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "When an exception is thrown in the try block, exceptionVar (i.e., the e in catch (e)) holds the exception value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "TypeScriptのコンパイラーオプションのuseUnknownInCatchVariablesを有効にすると、catchの変数の型がunknown型になります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+          "quote": "true if strict; false otherwise."
+        }
+      ],
+      "code": [
+        "const jam = new Error(\"札詰まり\");",
+        "function terminalText(notice: unknown): string {",
+        "  if (notice instanceof Error) {",
+        "    return notice.message;",
+        "  }",
+        "  return String(notice);",
+        "}",
+        "",
+        "try {",
+        "  throw jam;",
+        "} catch (error) {",
+        "  console.log(terminalText(error));",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["error が受け取る値", "error の型"]
+      },
+      "beats": [
+        {
+          "say": "札詰まりを例外として受け取る形を見ます。",
+          "focus": [0, 9]
+        },
+        {
+          "say": "この課題の strict 設定では error は unknown です。",
+          "speech": "この課題のストリクト設定ではエラーはアンノウンです。",
+          "focus": [10],
+          "set": {
+            "error が受け取る値": "jam",
+            "error の型": "unknown"
+          }
+        },
+        {
+          "say": "受け取った例外も通知の関数に渡します。",
+          "focus": [11]
+        },
+        {
+          "say": "関数の中で同じ条件を使って確かめます。",
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "check-terminal-texts",
+      "kind": "code",
+      "role": "apply",
+      "title": "通知に応じた表示を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "As you might have guessed, instanceof is also a type guard, and TypeScript narrows in branches guarded by instanceofs."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        },
+        {
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "関数として呼び出された場合は、文字列型のプリミティブ値を返します。"
+        }
+      ],
+      "code": [
+        "const jam = new Error(\"札詰まり\");",
+        "const inspection = \"点検中\";",
+        "",
+        "function terminalText(notice: unknown): string {",
+        "  if (notice instanceof Error) {",
+        "    return notice.message;",
+        "  }",
+        "  return String(notice);",
+        "}",
+        "",
+        "console.log(terminalText(jam));",
+        "console.log(terminalText(inspection));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "terminalText(jam)",
+            "result": "札詰まり"
+          },
+          {
+            "call": "terminalText(inspection)",
+            "result": "点検中"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "札詰まりの通知では条件が成り立ちます。",
+          "type": [10],
+          "focus": [0, 4, 10]
+        },
+        {
+          "say": "理由の札詰まりが返ります。",
+          "focus": [5],
+          "row": [0]
+        },
+        {
+          "say": "点検中の通知では条件が成り立ちません。",
+          "type": [11],
+          "focus": [1, 4, 11]
+        },
+        {
+          "say": "点検中は String に渡して文字列として返します。",
+          "speech": "点検中はストリングに渡して文字列として返します。",
+          "focus": [7],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "241391b7cb34b02404eb141e47d50060a60127c8acc0327aca115567e1afda65"
+  }
+}

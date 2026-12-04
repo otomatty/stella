@@ -1,0 +1,448 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "予約番号が使用中かを調べる関数を条件に使い、空き番号が見つかるまで候補を進められる。",
+    "stuck": "最初の番号だけを調べても、次の候補が空いているかは分からない。",
+    "points": ["今の候補が使用中かを調べる関数を、while の条件に置く。"],
+    "leaveOut": ["予約の追加や既存の予約を保存する方法。"]
+  },
+  "summary": [
+    "今の候補が使用中かを毎回調べる",
+    "使用中の間だけ候補を 1 つ進める",
+    "空き番号で止まり、その候補を返す"
+  ],
+  "scenes": [
+    {
+      "id": "used-hold-numbers",
+      "kind": "code",
+      "role": "example",
+      "title": "候補を変えて番号を調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function isHoldUsed(id: number): boolean {",
+        "  return id === 41 || id === 42;",
+        "}",
+        "function nextHold(start: number): number {",
+        "  let candidate = start;",
+        "  while (isHoldUsed(candidate)) {",
+        "    candidate++;",
+        "  }",
+        "  return candidate;",
+        "}",
+        "console.log(nextHold(41));"
+      ],
+      "show": [0, 1, 2, 3, 4, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["id", "candidate"]
+      },
+      "beats": [
+        {
+          "say": "予約番号 41 は使用中です。",
+          "speech": "予約番号四十一は使用中です。",
+          "part": {
+            "line": 1,
+            "text": "id === 41"
+          },
+          "set": {
+            "id": "41"
+          }
+        },
+        {
+          "say": "予約番号 42 も使用中です。",
+          "speech": "予約番号四十二も使用中です。",
+          "part": {
+            "line": 1,
+            "text": "id === 42"
+          },
+          "set": {
+            "id": "42"
+          }
+        },
+        {
+          "say": "41 から空き番号を探します。",
+          "speech": "四十一から空き番号を探します。",
+          "focus": [10],
+          "type": [10]
+        },
+        {
+          "say": "最初に調べる候補は 41 です。",
+          "speech": "最初に調べる候補は四十一です。",
+          "focus": [4],
+          "set": {
+            "candidate": "41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-predicate-in-condition",
+      "kind": "code",
+      "role": "syntax",
+      "title": "今の候補を補助関数に渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "function isHoldUsed(id: number): boolean {",
+        "  return id === 41 || id === 42;",
+        "}",
+        "function nextHold(start: number): number {",
+        "  let candidate = start;",
+        "  while (isHoldUsed(candidate)) {",
+        "    candidate++;",
+        "  }",
+        "  return candidate;",
+        "}",
+        "console.log(nextHold(41));"
+      ],
+      "show": [0, 1, 2, 3, 4, 8, 9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["candidate", "判定"]
+      },
+      "beats": [
+        {
+          "say": "候補の番号を、補助関数に渡します。",
+          "focus": [5],
+          "type": [5, 7],
+          "set": {
+            "candidate": "41"
+          }
+        },
+        {
+          "say": "41 は使用中なので、判定は true です。",
+          "speech": "四十一は使用中なので、判定はトゥルーです。",
+          "part": {
+            "line": 5,
+            "text": "isHoldUsed(candidate)"
+          },
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "使用中の間だけ候補を 1 つ進めます。",
+          "speech": "使用中の間だけ候補を一つ進めます。",
+          "focus": [6],
+          "type": [6],
+          "set": {
+            "candidate": "42",
+            "判定": "—"
+          }
+        },
+        {
+          "say": "次に条件を調べるときは、進めた候補を渡します。",
+          "part": {
+            "line": 5,
+            "text": "candidate"
+          },
+          "set": {
+            "判定": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-hold-condition-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "更新した候補を調べる行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function isHoldUsed(id: number): boolean { return id === 41 || id === 42; }",
+        "function nextHold(start: number): number {",
+        "  let candidate = start;",
+        "  // A",
+        "  while (isHoldUsed(41)) {",
+        "  // B",
+        "  while (isHoldUsed(44)) {",
+        "  // C",
+        "  while (isHoldUsed(candidate)) {",
+        "    candidate++;",
+        "  }",
+        "  return candidate;",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "進めた候補を毎回調べる行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-hold-condition-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "候補を調べる行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function isHoldUsed(id: number): boolean { return id === 41 || id === 42; }",
+        "function nextHold(start: number): number {",
+        "  let candidate = start;",
+        "  // A",
+        "  while (isHoldUsed(41)) {",
+        "  // B",
+        "  while (isHoldUsed(44)) {",
+        "  // C",
+        "  while (isHoldUsed(candidate)) {",
+        "    candidate++;",
+        "  }",
+        "  return candidate;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、使用中の 41 を調べ続けるので、止まりません。",
+          "speech": "エーは、使用中の四十一を調べ続けるので、止まりません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、空いている 44 を調べるので、候補は 41 のままです。",
+          "speech": "ビーは、空いている四十四を調べるので、候補は四十一のままです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、候補を進めるたびに、その番号を調べます。",
+          "speech": "シーは、候補を進めるたびに、その番号を調べます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-hold-candidates",
+      "kind": "code",
+      "role": "apply",
+      "title": "最初の空き番号まで追う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "function isHoldUsed(id: number): boolean {",
+        "  return id === 41 || id === 42;",
+        "}",
+        "function nextHold(start: number): number {",
+        "  let candidate = start;",
+        "  while (isHoldUsed(candidate)) {",
+        "    candidate++;",
+        "  }",
+        "  return candidate;",
+        "}",
+        "console.log(nextHold(41));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["candidate", "判定"]
+      },
+      "beats": [
+        {
+          "say": "候補は 41 から始まります。",
+          "speech": "候補は四十一から始まります。",
+          "focus": [4],
+          "set": {
+            "candidate": "41"
+          }
+        },
+        {
+          "say": "41 の判定は true です。",
+          "speech": "四十一の判定はトゥルーです。",
+          "focus": [5],
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "候補を 42 へ進めます。",
+          "speech": "候補を四十二へ進めます。",
+          "focus": [6],
+          "set": {
+            "candidate": "42",
+            "判定": "—"
+          }
+        },
+        {
+          "say": "42 も使用中なので、同じ流れで 43 へ進みます。",
+          "speech": "四十二も使用中なので、同じ流れで四十三へ進みます。",
+          "focus": [5, 6],
+          "set": {
+            "candidate": "43"
+          }
+        },
+        {
+          "say": "43 は空いているので、判定は false です。",
+          "speech": "四十三は空いているので、判定はフォルスです。",
+          "focus": [5],
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "ループを出たときの候補を返します。",
+          "focus": [8]
+        }
+      ]
+    },
+    {
+      "id": "check-hold-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "使用中と空きから探す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        }
+      ],
+      "code": [
+        "function isHoldUsed(id: number): boolean {",
+        "  return id === 41 || id === 42;",
+        "}",
+        "function nextHold(start: number): number {",
+        "  let candidate = start;",
+        "  while (isHoldUsed(candidate)) {",
+        "    candidate++;",
+        "  }",
+        "  return candidate;",
+        "}",
+        "console.log(nextHold(41));",
+        "console.log(nextHold(44));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "nextHold(41)",
+            "result": "43"
+          },
+          {
+            "call": "nextHold(44)",
+            "result": "44"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "41 から探すと、最初の空き番号は 43 です。",
+          "speech": "四十一から探すと、最初の空き番号は四十三です。",
+          "focus": [10],
+          "row": [0]
+        },
+        {
+          "say": "44 は最初の判定で空きと分かります。",
+          "speech": "四十四は最初の判定で空きと分かります。",
+          "focus": [5]
+        },
+        {
+          "say": "本体に入らず、そのまま 44 を返します。",
+          "speech": "本体に入らず、そのまま四十四を返します。",
+          "focus": [8, 11],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f09f6447bb13205824e75424436bbe34842e88223ade21189d8deeaec8861eb6"
+  }
+}

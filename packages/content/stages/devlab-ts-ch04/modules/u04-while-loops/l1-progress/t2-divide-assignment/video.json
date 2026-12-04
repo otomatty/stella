@@ -1,0 +1,417 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`copiesPerCart /= 3` で、1 台あたりの冊数を 3 分の 1 に更新できる。",
+    "stuck": "割り算の結果を、もとの変数に保存する行が必要だと気付きにくい。",
+    "points": ["左の変数の値を割り、結果を同じ変数へ入れる。"],
+    "leaveOut": ["割り切れない冊数や、数値以外の型。"]
+  },
+  "summary": ["割り算だけでは冊数の記録は変わらない", "割った結果を同じ変数へ入れる"],
+  "scenes": [
+    {
+      "id": "cart-record-without-update",
+      "kind": "code",
+      "role": "example",
+      "title": "割るだけでは記録が変わらない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "However, if it's not eventually part of a bigger construct (for example, a variable declaration like const z = 3 + 4), its result will be immediately discarded — this is usually a programmer mistake because the evaluation doesn't produce any effects."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function cartShare(copies: number): number {",
+        "  let copiesPerCart = copies;",
+        "  copiesPerCart / 3;",
+        "  return copiesPerCart;",
+        "}",
+        "console.log(cartShare(24));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["copiesPerCart", "計算結果"]
+      },
+      "beats": [
+        {
+          "say": "1 台の台車に 24 冊の本があります。",
+          "speech": "一台の台車に二十四冊の本があります。",
+          "focus": [5],
+          "type": [5]
+        },
+        {
+          "say": "1 台あたりの冊数に 24 を入れます。",
+          "speech": "一台あたりの冊数に二十四を入れます。",
+          "focus": [1],
+          "set": {
+            "copiesPerCart": "24"
+          }
+        },
+        {
+          "say": "3 台に分けた冊数を計算します。",
+          "speech": "三台に分けた冊数を計算します。",
+          "focus": [2],
+          "calc": {
+            "on": "計算結果",
+            "expr": "24 / 3",
+            "result": "8"
+          }
+        },
+        {
+          "say": "計算しただけなので、記録は 24 冊のままです。",
+          "speech": "計算しただけなので、記録は二十四冊のままです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "store-divided-count",
+      "kind": "code",
+      "role": "explain",
+      "title": "割った結果を入れ直す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function cartShare(copies: number): number {",
+        "  let copiesPerCart = copies;",
+        "  copiesPerCart = copiesPerCart / 3;",
+        "  return copiesPerCart;",
+        "}",
+        "console.log(cartShare(24));"
+      ],
+      "show": [0, 1, 3, 4, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["copiesPerCart", "計算結果"]
+      },
+      "beats": [
+        {
+          "say": "左の変数に、もとの 24 冊を入れます。",
+          "speech": "左の変数に、もとの二十四冊を入れます。",
+          "focus": [1],
+          "set": {
+            "copiesPerCart": "24"
+          }
+        },
+        {
+          "say": "まず 24 を 3 で割って、8 を求めます。",
+          "speech": "まず二十四を三で割って、八を求めます。",
+          "part": {
+            "line": 2,
+            "text": "copiesPerCart / 3"
+          },
+          "type": [2],
+          "calc": {
+            "on": "計算結果",
+            "expr": "24 / 3",
+            "result": "8"
+          }
+        },
+        {
+          "say": "求めた 8 を、同じ変数へ入れます。",
+          "speech": "求めた八を、同じ変数へ入れます。",
+          "part": {
+            "line": 2,
+            "text": "copiesPerCart ="
+          },
+          "set": {
+            "copiesPerCart": "8"
+          }
+        },
+        {
+          "say": "戻り値は、更新したあとの冊数です。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "division-assignment",
+      "kind": "code",
+      "role": "syntax",
+      "title": "除算代入で更新する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-assignment-20261204",
+          "quote": "The division assignment (/=) operator performs division on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-division-assignment-20261204",
+          "quote": "x /= y is equivalent to x = x / y, except that the expression x is only evaluated once."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function cartShare(copies: number): number {",
+        "  let copiesPerCart = copies;",
+        "  copiesPerCart /= 3;",
+        "  return copiesPerCart;",
+        "}",
+        "console.log(cartShare(24));"
+      ],
+      "show": [0, 1, 3, 4, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["copiesPerCart"]
+      },
+      "beats": [
+        {
+          "say": "台車に載っていたのは 24 冊です。",
+          "speech": "台車に載っていたのは二十四冊です。",
+          "focus": [1],
+          "set": {
+            "copiesPerCart": "24"
+          }
+        },
+        {
+          "say": "割り算と代入をまとめた書き方が除算代入です。",
+          "part": {
+            "line": 2,
+            "text": "/="
+          },
+          "type": [2],
+          "term": {
+            "text": "/=",
+            "ruby": "じょざんだいにゅう",
+            "note": "割って同じ変数に入れる"
+          }
+        },
+        {
+          "say": "左の変数を、右に書いた 3 で割ります。",
+          "speech": "左の変数を、右に書いた三で割ります。",
+          "part": {
+            "line": 2,
+            "text": "3"
+          }
+        },
+        {
+          "say": "割った結果の 8 が、左の変数に入ります。",
+          "speech": "割った結果の八が、左の変数に入ります。",
+          "part": {
+            "line": 2,
+            "text": "copiesPerCart"
+          },
+          "calc": {
+            "on": "copiesPerCart",
+            "expr": "24 / 3",
+            "result": "8"
+          }
+        },
+        {
+          "say": "更新した変数の値を返します。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "choose-cart-update-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "冊数を記録する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-assignment-20261204",
+          "quote": "The division assignment (/=) operator performs division on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "However, if it's not eventually part of a bigger construct (for example, a variable declaration like const z = 3 + 4), its result will be immediately discarded — this is usually a programmer mistake because the evaluation doesn't produce any effects."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function cartShare(copies: number): number {",
+        "  let copiesPerCart = copies;",
+        "  // A",
+        "  copiesPerCart / 3;",
+        "  // B",
+        "  copiesPerCart = 3;",
+        "  // C",
+        "  copiesPerCart /= 3;",
+        "  return copiesPerCart;",
+        "}"
+      ],
+      "show": [0, 1, 8, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "24 冊の記録を 8 冊に更新する行はどれでしょうか。",
+          "speech": "二十四冊の記録を八冊に更新する行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-cart-update-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "冊数を記録する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-assignment-20261204",
+          "quote": "The division assignment (/=) operator performs division on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "However, if it's not eventually part of a bigger construct (for example, a variable declaration like const z = 3 + 4), its result will be immediately discarded — this is usually a programmer mistake because the evaluation doesn't produce any effects."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function cartShare(copies: number): number {",
+        "  let copiesPerCart = copies;",
+        "  // A",
+        "  copiesPerCart / 3;",
+        "  // B",
+        "  copiesPerCart = 3;",
+        "  // C",
+        "  copiesPerCart /= 3;",
+        "  return copiesPerCart;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、割り算だけなので、記録は 24 冊のままです。",
+          "speech": "エーは、割り算だけなので、記録は二十四冊のままです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、記録に 3 をそのまま入れます。",
+          "speech": "ビーは、記録に三をそのまま入れます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、割った結果の 8 を同じ変数へ入れます。",
+          "speech": "シーは、割った結果の八を同じ変数へ入れます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-cart-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "台車ごとの冊数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-assignment-20261204",
+          "quote": "The division assignment (/=) operator performs division on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function cartShare(copies: number): number {",
+        "  let copiesPerCart = copies;",
+        "  copiesPerCart /= 3;",
+        "  return copiesPerCart;",
+        "}",
+        "console.log(cartShare(24));",
+        "console.log(cartShare(30));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "cartShare(24)",
+            "result": "8"
+          },
+          {
+            "call": "cartShare(30)",
+            "result": "10"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "24 冊を 3 台に分けた結果は 8 冊です。",
+          "speech": "二十四冊を三台に分けた結果は八冊です。",
+          "focus": [5],
+          "row": [0]
+        },
+        {
+          "say": "30 冊の場合も、もとの冊数を 3 で割ります。",
+          "speech": "三十冊の場合も、もとの冊数を三で割ります。",
+          "focus": [2]
+        },
+        {
+          "say": "30 冊を渡すと、1 台あたり 10 冊を返します。",
+          "speech": "三十冊を渡すと、一台あたり十冊を返します。",
+          "focus": [6],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "09b7df1afec4b125bc2452798acf17eb209c0309f7e56c37682179d045ae793c"
+  }
+}

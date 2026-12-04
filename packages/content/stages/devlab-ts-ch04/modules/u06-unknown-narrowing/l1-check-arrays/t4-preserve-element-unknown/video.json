@@ -1,0 +1,458 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "配列だと分かった返却記録を `readonly unknown[]` として読み、各要素の型を確かめられる。",
+    "stuck": "返却記録が配列だと分かっても、冊数の数値と文字列のメモが同じ一覧に入っている。",
+    "points": ["配列を readonly unknown[] で受け直し、数値と確かめた要素だけ合計に足す。"],
+    "leaveOut": ["添字で取り出す別の例と、数値型の中での有限性の確認は扱わない。"]
+  },
+  "summary": ["配列を readonly unknown[] で受け直す", "要素を調べ、数値だけを合計に足す"],
+  "scenes": [
+    {
+      "id": "read-unchecked-return-entry",
+      "role": "example",
+      "title": "配列を確かめても冊数の型は未確認",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型を配列型に絞り込みたいときはArray.isArray()を使います。加えて、さらに配列要素までチェックすると、より安全なチェック処理になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknownの値を使うには、型を絞り込む必要があります。"
+        }
+      ],
+      "code": [
+        "function tallyReturns(value: unknown): number {",
+        "  if (!Array.isArray(value)) {",
+        "    return 0;",
+        "  }",
+        "  const entries: readonly unknown[] = value;",
+        "  let total = 0;",
+        "  for (const entry of entries) {",
+        "    total += entry;",
+        "  }",
+        "  return total;",
+        "}",
+        "const returns = [2, \"4\", 5];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["返却記録", "entries の型", "entry の型", "型検査"]
+      },
+      "beats": [
+        {
+          "say": "返却記録には、冊数の数値が入っています。",
+          "focus": [11],
+          "set": {
+            "返却記録": "[2, \"4\", 5]"
+          }
+        },
+        {
+          "say": "同じ一覧に、文字列の 4 も混ざっています。",
+          "speech": "同じ一覧に、文字列のよんも混ざっています。",
+          "part": {
+            "line": 11,
+            "text": "\"4\""
+          }
+        },
+        {
+          "say": "配列と分かった値を、entries で受け直します。",
+          "speech": "配列と分かった値を、エントリーズで受け直します。",
+          "focus": [4],
+          "set": {
+            "entries の型": "readonly unknown[]"
+          }
+        },
+        {
+          "say": "取り出した要素の型は unknown です。",
+          "speech": "取り出した要素の型はアンノウンです。",
+          "focus": [6],
+          "set": {
+            "entry の型": "unknown"
+          }
+        },
+        {
+          "say": "そのまま合計に足そうとすると、型検査で止まります。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "set": {
+            "型検査": "unknown のままでは使えない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-return-entry-type",
+      "role": "syntax",
+      "title": "数値のときだけ合計に足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型を配列型に絞り込みたいときはArray.isArray()を使います。加えて、さらに配列要素までチェックすると、より安全なチェック処理になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "型の絞り込みにはtypeofやinstanceofなどを条件式に含んだif文を使います。これは型ガードと呼ばれます。型ガードで絞り込むと、それ以降の処理では絞り込まれた型として扱えます。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function tallyReturns(value: unknown): number {",
+        "  if (!Array.isArray(value)) {",
+        "    return 0;",
+        "  }",
+        "  const entries: readonly unknown[] = value;",
+        "  let total = 0;",
+        "  for (const entry of entries) {",
+        "    if (typeof entry === \"number\") {",
+        "      total += entry;",
+        "    }",
+        "  }",
+        "  return total;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["value の型", "entries の型", "entry の型"]
+      },
+      "beats": [
+        {
+          "say": "受取口では、value の型は unknown です。",
+          "speech": "受取口では、バリューの型はアンノウンです。",
+          "focus": [0],
+          "set": {
+            "value の型": "unknown"
+          }
+        },
+        {
+          "say": "最初の判定で、配列以外を外します。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "残った value の型は配列型です。",
+          "speech": "残ったバリューの型は配列型です。",
+          "focus": [4],
+          "set": {
+            "value の型": "配列型"
+          }
+        },
+        {
+          "say": "読み取り専用の unknown の配列で受け直します。",
+          "speech": "配列をリードオンリーアンノウンの配列で受け直します。",
+          "focus": [4],
+          "set": {
+            "entries の型": "readonly unknown[]"
+          }
+        },
+        {
+          "say": "取り出した要素の型は、まだ unknown です。",
+          "speech": "取り出した要素の型は、まだアンノウンです。",
+          "focus": [6],
+          "set": {
+            "entry の型": "unknown"
+          }
+        },
+        {
+          "say": "要素を使う前に、数値かを確かめます。",
+          "type": [7],
+          "focus": [7]
+        },
+        {
+          "say": "条件の内側では number なので、合計に足します。",
+          "speech": "条件の内側ではナンバーなので、合計に足します。",
+          "type": [8, 9, 10, 11, 12],
+          "focus": [8],
+          "set": {
+            "entry の型": "number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-return-entries-quiz",
+      "role": "quiz",
+      "title": "届いた要素を調べるための行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "ネストした要素の分割代入の書き方は、ネスト構造と一致するようにブラケット([ ])を重ねます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "function tallyReturns(value: unknown): number {",
+        "  if (!Array.isArray(value)) { return 0; }",
+        "// A",
+        "  const entries: readonly unknown[] = [value];",
+        "// B",
+        "  const entries: readonly unknown[] = value;",
+        "// C",
+        "  const entries: readonly unknown[] = [];",
+        "  let total = 0;",
+        "  for (const entry of entries) {",
+        "    if (typeof entry === \"number\") { total += entry; }",
+        "  }",
+        "  return total;",
+        "}"
+      ],
+      "show": [0, 1, 8, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "届いた要素をそのまま調べるには、どの行を書きますか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-entries-answer",
+      "role": "answer",
+      "title": "届いた要素を調べるための行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-literal",
+          "quote": "JavaScriptでは配列を配列リテラル(array literal)で書けます。配列リテラルはブラケット([、])を用いて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "function tallyReturns(value: unknown): number {",
+        "  if (!Array.isArray(value)) { return 0; }",
+        "// A",
+        "  const entries: readonly unknown[] = [value];",
+        "// B",
+        "  const entries: readonly unknown[] = value;",
+        "// C",
+        "  const entries: readonly unknown[] = [];",
+        "  let total = 0;",
+        "  for (const entry of entries) {",
+        "    if (typeof entry === \"number\") { total += entry; }",
+        "  }",
+        "  return total;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、届いた一覧を一つの要素として角かっこで囲みます。",
+          "speech": "エーは、届いた一覧を一つの要素として角かっこで囲みます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、元の配列の各要素を unknown として読めます。",
+          "speech": "ビーは、元の配列の各要素をアンノウンとして読めます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 5,
+            "text": "= value"
+          }
+        },
+        {
+          "say": "C は、角かっこの内側が空なので、空の配列になります。",
+          "speech": "シーは、角かっこの内側が空なので、空の配列になります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skip-text-return-record",
+      "role": "explain",
+      "title": "文字列のメモの回だけ追う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function tallyReturns(value: unknown): number {",
+        "  if (!Array.isArray(value)) {",
+        "    return 0;",
+        "  }",
+        "  const entries: readonly unknown[] = value;",
+        "  let total = 0;",
+        "  for (const entry of entries) {",
+        "    if (typeof entry === \"number\") {",
+        "      total += entry;",
+        "    }",
+        "  }",
+        "  return total;",
+        "}",
+        "const returns = [2, \"4\", 5];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["entry", "判定", "total"]
+      },
+      "beats": [
+        {
+          "say": "最初の数値を足したところで、合計は 2 です。",
+          "speech": "最初の数値を足したところで、合計はにです。",
+          "focus": [8],
+          "set": {
+            "total": "2"
+          }
+        },
+        {
+          "say": "次の要素は文字列の 4 です。",
+          "speech": "次の要素は文字列のよんです。",
+          "focus": [6],
+          "set": {
+            "entry": "\"4\""
+          }
+        },
+        {
+          "say": "数値の条件が成り立ちません。",
+          "focus": [7],
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "この回では、合計は 2 のままです。",
+          "speech": "この回では、合計はにのままです。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "check-return-total",
+      "role": "apply",
+      "title": "返却冊数の合計を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "code": [
+        "function tallyReturns(value: unknown): number {",
+        "  if (!Array.isArray(value)) {",
+        "    return 0;",
+        "  }",
+        "  const entries: readonly unknown[] = value;",
+        "  let total = 0;",
+        "  for (const entry of entries) {",
+        "    if (typeof entry === \"number\") {",
+        "      total += entry;",
+        "    }",
+        "  }",
+        "  return total;",
+        "}",
+        "const returns = [2, \"4\", 5];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "tallyReturns(returns)",
+            "result": "7"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一覧の数値は、2 と 5 です。",
+          "speech": "一覧の数値は、にとごです。",
+          "focus": [13]
+        },
+        {
+          "say": "合計に足すのは、数値と分かった要素だけです。",
+          "focus": [7, 8]
+        },
+        {
+          "say": "返却冊数の合計は、7 です。",
+          "speech": "返却冊数の合計は、ななです。",
+          "focus": [11],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "6ff592cab489297e691374ddd0e445a0b9f667e9089dc00da7ef880bde49087b"
+  }
+}

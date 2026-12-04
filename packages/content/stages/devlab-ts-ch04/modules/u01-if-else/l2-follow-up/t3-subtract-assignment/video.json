@@ -1,0 +1,379 @@
+{
+  "schema": 2,
+  "summary": ["貸出中の冊数から、返却分を引きます。", "-= で、引いた結果を左側の変数に入れます。"],
+  "brief": {
+    "goal": "返却の受付後に `borrowedCopies -= returnedCopies` で貸出冊数を更新できる。",
+    "stuck": "返却分を計算しても、その結果を代入しなければ貸出中の冊数が更新されない。",
+    "points": ["減算代入を使って、返却分を引いた結果を貸出中の冊数と同じ変数に入れます。"],
+    "leaveOut": ["返却冊数の入力検証", "プロパティや配列要素への代入"]
+  },
+  "scenes": [
+    {
+      "id": "subtract-without-storing",
+      "kind": "code",
+      "role": "example",
+      "title": "引くだけでは記録が変わらない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "At a high level, an expression is a valid unit of code that resolves to a value. There are two types of expressions: those that have side effects (such as assigning values) and those that purely evaluate."
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        }
+      ],
+      "code": [
+        "let borrowedCopies = 5;",
+        "const returnedCopies = 2;",
+        "console.log(borrowedCopies - returnedCopies); // 3",
+        "console.log(borrowedCopies); // 5"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["borrowedCopies", "returnedCopies"]
+      },
+      "beats": [
+        {
+          "say": "返却前は、本を5冊借りています。",
+          "speech": "返却前は、本を五冊借りています。",
+          "type": [0],
+          "focus": [0],
+          "set": {
+            "borrowedCopies": "5"
+          }
+        },
+        {
+          "say": "そのうち2冊の返却を受け付けます。",
+          "speech": "そのうち二冊の返却を受け付けます。",
+          "type": [1],
+          "focus": [1],
+          "set": {
+            "returnedCopies": "2"
+          }
+        },
+        {
+          "say": "引き算の結果は、残りの3冊です。",
+          "speech": "引き算の結果は、残りの三冊です。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "// 3"
+          }
+        },
+        {
+          "say": "計算しただけでは、貸出中の記録は5冊のままです。",
+          "speech": "計算しただけでは、貸出中の記録は五冊のままです。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "// 5"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subtract-and-store",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引いた結果を同じ変数に入れる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "x -= y は x = x - y と同等ですが、式 x が一度だけ評価される点が異なります。"
+        }
+      ],
+      "code": [
+        "let borrowedCopies = 5;",
+        "const returnedCopies = 2;",
+        "borrowedCopies -= returnedCopies;",
+        "console.log(borrowedCopies);"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["borrowedCopies", "returnedCopies"]
+      },
+      "beats": [
+        {
+          "say": "返却前の冊数を、左側の変数から読みます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "borrowedCopies"
+          },
+          "set": {
+            "borrowedCopies": "5"
+          }
+        },
+        {
+          "say": "貸出中の冊数から、返却分を引きます。",
+          "part": {
+            "line": 2,
+            "text": "returnedCopies"
+          },
+          "set": {
+            "returnedCopies": "2"
+          }
+        },
+        {
+          "say": "引いた結果を、左側の変数に入れます。",
+          "focus": [2],
+          "calc": {
+            "on": "borrowedCopies",
+            "expr": "5 - 2",
+            "result": "3"
+          }
+        },
+        {
+          "say": "この書き方が -= です。",
+          "speech": "この書き方が、減算代入です。",
+          "part": {
+            "line": 2,
+            "text": "-="
+          },
+          "term": {
+            "text": "-=",
+            "ruby": "げんざんだいにゅう",
+            "note": "引いて同じ変数に入れる"
+          }
+        },
+        {
+          "say": "次に同じ変数を読むと、更新後の3が出ます。",
+          "speech": "次に同じ変数を読むと、更新後の三が出ます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "borrowedCopies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-copy-update-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "返却後の冊数を記録する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "x -= y は x = x - y と同等ですが、式 x が一度だけ評価される点が異なります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "let borrowedCopies = 5;",
+        "const returnedCopies = 2;",
+        "// A",
+        "borrowedCopies - returnedCopies;",
+        "// B",
+        "borrowedCopies = returnedCopies - borrowedCopies;",
+        "// C",
+        "borrowedCopies -= returnedCopies;",
+        "console.log(borrowedCopies);"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "返却後の3冊を、貸出中の冊数として記録する行はどれでしょうか。",
+          "speech": "返却後の三冊を、貸出中の冊数として記録する行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-copy-update-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "返却後の冊数を記録する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "x -= y は x = x - y と同等ですが、式 x が一度だけ評価される点が異なります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "let borrowedCopies = 5;",
+        "const returnedCopies = 2;",
+        "// A",
+        "borrowedCopies - returnedCopies;",
+        "// B",
+        "borrowedCopies = returnedCopies - borrowedCopies;",
+        "// C",
+        "borrowedCopies -= returnedCopies;",
+        "console.log(borrowedCopies);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、差を計算しても、記録は5冊のままです。",
+          "speech": "エーは、差を計算しても、記録は五冊のままです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、引く順番が逆なので、マイナス3が入ります。",
+          "speech": "ビーは、引く順番が逆なので、マイナス三が入ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、返却分を引いた3を、同じ変数に入れます。",
+          "speech": "シーは、返却分を引いた三を、同じ変数に入れます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-copy-updates",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの書き方で更新結果を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "x -= y は x = x - y と同等ですが、式 x が一度だけ評価される点が異なります。"
+        }
+      ],
+      "code": [
+        "let borrowedCopies = 5;",
+        "const returnedCopies = 2;",
+        "borrowedCopies = borrowedCopies - returnedCopies;",
+        "console.log(borrowedCopies); // 3",
+        "borrowedCopies = 5;",
+        "borrowedCopies -= returnedCopies;",
+        "console.log(borrowedCopies); // 3"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["borrowedCopies", "returnedCopies"]
+      },
+      "beats": [
+        {
+          "say": "まず、引き算と代入を分けて書いた式を試します。",
+          "type": [2],
+          "focus": [2],
+          "set": {
+            "borrowedCopies": "5",
+            "returnedCopies": "2"
+          }
+        },
+        {
+          "say": "5冊から2冊を引くと、記録は3冊になります。",
+          "speech": "五冊から二冊を引くと、記録は三冊になります。",
+          "part": {
+            "line": 2,
+            "text": "borrowedCopies - returnedCopies"
+          },
+          "calc": {
+            "on": "borrowedCopies",
+            "expr": "5 - 2",
+            "result": "3"
+          }
+        },
+        {
+          "say": "表示されるのは、代入したあとの3です。",
+          "speech": "表示されるのは、代入したあとの三です。",
+          "type": [3],
+          "focus": [3]
+        },
+        {
+          "say": "同じ冊数から試すため、貸出中の冊数を5に戻します。",
+          "speech": "同じ冊数から試すため、貸出中の冊数を五に戻します。",
+          "type": [4],
+          "focus": [4],
+          "set": {
+            "borrowedCopies": "5"
+          }
+        },
+        {
+          "say": "-= の行でも、引いた結果を同じ変数に入れます。",
+          "speech": "減算代入の行でも、引いた結果を同じ変数に入れます。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "-="
+          },
+          "calc": {
+            "on": "borrowedCopies",
+            "expr": "5 - 2",
+            "result": "3"
+          }
+        },
+        {
+          "say": "この書き方でも、更新後の3が表示されます。",
+          "speech": "この書き方でも、更新後の三が表示されます。",
+          "type": [6],
+          "focus": [6]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d08acda00a392d1b9490f67366bebd9a78c87f0bacc7be648b5ee4c906a6f8ba"
+  }
+}

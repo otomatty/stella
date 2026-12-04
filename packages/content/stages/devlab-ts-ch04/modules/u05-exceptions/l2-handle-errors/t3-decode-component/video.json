@@ -1,0 +1,403 @@
+{
+  "schema": 2,
+  "summary": [
+    "decodeURIComponent で元の文字に戻します。",
+    "途中で切れた並びでは書名不明を返します。"
+  ],
+  "brief": {
+    "goal": "URL に埋めた書名の一部分を `decodeURIComponent` で戻し、不正な符号化なら予備の表示にできる。",
+    "stuck": "検索リンクから取り出した書名の一部に、符号化された空白や途中で切れた並びがある。",
+    "points": [
+      "取り出した部分を decodeURIComponent で元に戻し、読めなければ予備の表示を返します。"
+    ],
+    "leaveOut": ["URL から書名の部分を切り出す手順", "符号化する側の実装"]
+  },
+  "scenes": [
+    {
+      "id": "encoded-title-parts",
+      "kind": "code",
+      "role": "example",
+      "title": "検索リンクに入った書名の一部",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "A new string representing the decoded version of the given encoded Uniform Resource Identifier (URI) component."
+        },
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "Thrown if encodedURI contains a % not followed by two hexadecimal digits, or if the escape sequence does not encode a valid UTF-8 character."
+        }
+      ],
+      "code": ["const titlePart = \"Star%20Map\";", "const cutPart = \"Star%2\";"],
+      "show": [],
+      "beats": [
+        {
+          "say": "図書室の検索リンクから取り出した書名の一部です。",
+          "type": [0]
+        },
+        {
+          "say": "アドレス用の並びが途中で切れていることもあります。",
+          "type": [1]
+        },
+        {
+          "say": "画面に出す文字はどこを戻せばよいでしょうか。",
+          "part": {
+            "line": 0,
+            "text": "%20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "decode-title-part",
+      "kind": "code",
+      "role": "syntax",
+      "title": "元の文字へ戻す行を書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "A new string representing the decoded version of the given encoded Uniform Resource Identifier (URI) component."
+        },
+        {
+          "ref": "SRC-mdn-glossary-percent-encoding-20261204",
+          "quote": "Depending on the context, the character ' ' is translated to a '+' (like in the percent-encoding version used in an application/x-www-form-urlencoded message), or in '%20' like on URLs."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function titleLabel(part: string): string {",
+        "  try {",
+        "    return decodeURIComponent(part);",
+        "  } catch {",
+        "    return \"書名不明\";",
+        "  }",
+        "}",
+        "const titlePart = \"Star%20Map\";",
+        "const cutPart = \"Star%2\";"
+      ],
+      "show": [0, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["元に戻した文字列"]
+      },
+      "beats": [
+        {
+          "say": "関数は書名の一部を part で受け取ります。",
+          "speech": "関数は書名の一部をパートで受け取ります。",
+          "focus": [0]
+        },
+        {
+          "say": "文字を元に戻す処理は try に置きます。",
+          "speech": "文字を元に戻す処理はトライに置きます。",
+          "type": [1],
+          "focus": [1]
+        },
+        {
+          "say": "decodeURIComponent で元の文字へ復号します。",
+          "speech": "デコード ユーアールアイ コンポーネントで元の文字へ復号します。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "decodeURIComponent"
+          },
+          "term": {
+            "text": "復号",
+            "ruby": "ふくごう",
+            "note": "符号化した文字を戻す"
+          }
+        },
+        {
+          "say": "%20 は空白一文字に戻ります。",
+          "speech": "パーセント二ゼロは空白一文字に戻ります。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "%20"
+          },
+          "set": {
+            "元に戻した文字列": "Star Map"
+          }
+        },
+        {
+          "say": "元に戻せない場合に備えて catch を書きます。",
+          "speech": "元に戻せない場合に備えてキャッチを書きます。",
+          "type": [3, 4, 5],
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "choose-title-decoder-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "渡された書名の一部を戻す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "A new string representing the decoded version of the given encoded Uniform Resource Identifier (URI) component."
+        },
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "Thrown if encodedURI contains a % not followed by two hexadecimal digits, or if the escape sequence does not encode a valid UTF-8 character."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const cutPart = \"Star%2\";",
+        "function titleLabel(part: string): string {",
+        "  try {",
+        "// A",
+        "    return part;",
+        "// B",
+        "    return decodeURIComponent(cutPart);",
+        "// C",
+        "    return decodeURIComponent(part);",
+        "  } catch {",
+        "    return \"書名不明\";",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "受け取った書名の一部を元に戻して返す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-title-decoder-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "渡された書名の一部を戻す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "A new string representing the decoded version of the given encoded Uniform Resource Identifier (URI) component."
+        },
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "Thrown if encodedURI contains a % not followed by two hexadecimal digits, or if the escape sequence does not encode a valid UTF-8 character."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const cutPart = \"Star%2\";",
+        "function titleLabel(part: string): string {",
+        "  try {",
+        "// A",
+        "    return part;",
+        "// B",
+        "    return decodeURIComponent(cutPart);",
+        "// C",
+        "    return decodeURIComponent(part);",
+        "  } catch {",
+        "    return \"書名不明\";",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、受け取った並びをそのまま返します。",
+          "speech": "エーは、受け取った並びをそのまま返します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、途中で切れた cutPart で毎回例外になります。",
+          "speech": "ビーは、途中で切れたカットパートで毎回例外になります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、受け取った part を元の文字に戻します。",
+          "speech": "シーは、受け取ったパートを元の文字に戻します。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-cut-title",
+      "kind": "code",
+      "role": "apply",
+      "title": "途中で切れた入力を追う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "Thrown if encodedURI contains a % not followed by two hexadecimal digits, or if the escape sequence does not encode a valid UTF-8 character."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-urierror-20261204",
+          "quote": "The URIError object represents an error when a global URI handling function was used in a wrong way."
+        }
+      ],
+      "code": [
+        "function titleLabel(part: string): string {",
+        "  try {",
+        "    return decodeURIComponent(part);",
+        "  } catch {",
+        "    return \"書名不明\";",
+        "  }",
+        "}",
+        "const titlePart = \"Star%20Map\";",
+        "const cutPart = \"Star%2\";"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "例外", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "今度は末尾が切れた cutPart を渡します。",
+          "speech": "今度は末尾が切れたカットパートを渡します。",
+          "focus": [8],
+          "set": {
+            "入力": "Star%2"
+          }
+        },
+        {
+          "say": "末尾で % に続く数字は一桁だけです。",
+          "speech": "末尾でパーセントに続く数字は一桁だけです。",
+          "part": {
+            "line": 8,
+            "text": "%2"
+          }
+        },
+        {
+          "say": "この並びを元に戻そうとすると URIError が出ます。",
+          "speech": "この並びを元に戻そうとするとユーアールアイ エラーが出ます。",
+          "focus": [2],
+          "set": {
+            "例外": "URIError"
+          }
+        },
+        {
+          "say": "処理は catch の行に移ります。",
+          "speech": "処理はキャッチの行に移ります。",
+          "focus": [3]
+        },
+        {
+          "say": "途中で切れた並びでは書名不明を返します。",
+          "focus": [4],
+          "set": {
+            "戻り値": "書名不明"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-title-labels",
+      "kind": "code",
+      "role": "apply",
+      "title": "書名の表示を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "A new string representing the decoded version of the given encoded Uniform Resource Identifier (URI) component."
+        },
+        {
+          "ref": "SRC-mdn-js-decodeuricomponent-20261204",
+          "quote": "Thrown if encodedURI contains a % not followed by two hexadecimal digits, or if the escape sequence does not encode a valid UTF-8 character."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function titleLabel(part: string): string {",
+        "  try {",
+        "    return decodeURIComponent(part);",
+        "  } catch {",
+        "    return \"書名不明\";",
+        "  }",
+        "}",
+        "const titlePart = \"Star%20Map\";",
+        "const cutPart = \"Star%2\";",
+        "",
+        "console.log(titleLabel(titlePart));",
+        "console.log(titleLabel(cutPart));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "titleLabel(titlePart)",
+            "result": "Star Map"
+          },
+          {
+            "call": "titleLabel(cutPart)",
+            "result": "書名不明"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "空白が戻る方の入力を渡します。",
+          "focus": [7, 10],
+          "type": [10]
+        },
+        {
+          "say": "Star Map が返ります。",
+          "speech": "スター マップが返ります。",
+          "focus": [2],
+          "row": [0]
+        },
+        {
+          "say": "途中で切れた方では書名不明が返ります。",
+          "focus": [4, 11],
+          "type": [11],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "16a20af25a7a628686efd27344a59d0c761a8f83a51e4590b5eda67269b12662"
+  }
+}

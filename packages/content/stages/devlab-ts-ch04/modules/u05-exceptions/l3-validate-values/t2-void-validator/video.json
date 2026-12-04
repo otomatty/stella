@@ -1,0 +1,385 @@
+{
+  "schema": 2,
+  "summary": ["値を返さない棚札の確認には void を書きます。", "空白だけの棚札では例外を投げます。"],
+  "brief": {
+    "goal": "void",
+    "stuck": "確認だけをする関数にも、印刷に渡す値が要ると思ってしまう。",
+    "points": ["棚札の確認に通っても値は使わないので、戻り値の型は void と書く。"],
+    "leaveOut": ["コールバック型の void", "undefined を型注釈に使う場合"]
+  },
+  "scenes": [
+    {
+      "id": "inspect-tags-before-printing",
+      "role": "example",
+      "title": "印刷前に確かめる棚札",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "const ready = \"南3\";",
+        "const blank = \"  \";",
+        "console.log(ready.trim() === \"\");",
+        "console.log(blank.trim() === \"\");"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["元の棚札", "空白を除いた結果"]
+      },
+      "beats": [
+        {
+          "say": "印刷に回す棚札には、南3 と書かれています。",
+          "speech": "印刷に回す棚札には、みなみさんと書かれています。",
+          "focus": [0],
+          "set": {
+            "元の棚札": "\"南3\""
+          }
+        },
+        {
+          "say": "空白だけの棚札も届きます。",
+          "set": {
+            "元の棚札": "\"  \""
+          },
+          "type": [1]
+        },
+        {
+          "say": "trim で、前後の空白を取り除きます。",
+          "speech": "トリムで、前後の空白を取り除きます。",
+          "part": {
+            "line": 3,
+            "text": "blank.trim()"
+          },
+          "type": [2, 3]
+        },
+        {
+          "say": "空白だけの棚札は、空文字列になります。",
+          "focus": [3],
+          "set": {
+            "空白を除いた結果": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "declare-shelf-tag-validator",
+      "role": "syntax",
+      "title": "戻り値の型を書く",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。void型は関数の戻り値を型注釈するためにある特別な型です。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function checkShelfTag(label: string): void {",
+        "  if (label.trim() === \"\") {",
+        "    throw new Error(\"棚札なし\");",
+        "  }",
+        "}",
+        "checkShelfTag(\"南3\");",
+        "console.log(\"印刷へ\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "棚札の文字列を checkShelfTag に渡します。",
+          "speech": "棚札の文字列をチェックシェルフタグに渡します。",
+          "focus": [5]
+        },
+        {
+          "say": "空白を除いた文字列が空かを調べます。",
+          "focus": [1]
+        },
+        {
+          "say": "空白だけの棚札では例外を投げます。",
+          "focus": [2]
+        },
+        {
+          "say": "値を返さない棚札の確認には void を書きます。",
+          "speech": "値を返さない棚札の確認にはボイドを書きます。",
+          "part": {
+            "line": 0,
+            "text": "void"
+          },
+          "term": {
+            "text": "void",
+            "ruby": "ボイド",
+            "note": "値を返さない戻り値の型"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-tag-annotation-quiz",
+      "role": "quiz",
+      "title": "棚札を確認する関数の宣言",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。void型は関数の戻り値を型注釈するためにある特別な型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
+        }
+      ],
+      "code": [
+        "checkShelfTag(\"南3\");",
+        "console.log(\"印刷へ\");",
+        "// A",
+        "function checkShelfTag(label: string): string {",
+        "// B",
+        "function checkShelfTag(label: string): void {",
+        "// C",
+        "function checkShelfTag(label: string): boolean {"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "確認に通ったとき、値を返さずに終える宣言はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-shelf-tag-annotation-answer",
+      "role": "answer",
+      "title": "棚札を確認する関数の宣言の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。void型は関数の戻り値を型注釈するためにある特別な型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
+        }
+      ],
+      "code": [
+        "checkShelfTag(\"南3\");",
+        "console.log(\"印刷へ\");",
+        "// A",
+        "function checkShelfTag(label: string): string {",
+        "// B",
+        "function checkShelfTag(label: string): void {",
+        "// C",
+        "function checkShelfTag(label: string): boolean {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、戻り値の型が void ではありません。",
+          "speech": "エーは、戻り値の型がボイドではありません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、値を返さない関数の宣言です。",
+          "speech": "ビーは、値を返さない関数の宣言です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C も、戻り値の型が void ではありません。",
+          "speech": "シーも、戻り値の型がボイドではありません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continue-to-printing",
+      "role": "apply",
+      "title": "確認に通った棚札",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
+        }
+      ],
+      "code": [
+        "function checkShelfTag(label: string): void {",
+        "  if (label.trim() === \"\") {",
+        "    throw new Error(\"棚札なし\");",
+        "  }",
+        "}",
+        "checkShelfTag(\"南3\");",
+        "console.log(\"印刷へ\");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["label", "空白を除いた結果", "戻り値", "表示"]
+      },
+      "beats": [
+        {
+          "say": "南3 の棚札を渡して確かめます。",
+          "speech": "みなみさんの棚札を渡して確かめます。",
+          "focus": [5],
+          "set": {
+            "label": "\"南3\""
+          }
+        },
+        {
+          "say": "前後の空白を除いても、南3 は残ります。",
+          "speech": "前後の空白を除いても、みなみさんは残ります。",
+          "part": {
+            "line": 1,
+            "text": "label.trim()"
+          },
+          "set": {
+            "空白を除いた結果": "\"南3\""
+          }
+        },
+        {
+          "say": "条件が成り立たないので、関数の末尾へ進みます。",
+          "focus": [4],
+          "set": {
+            "戻り値": "undefined"
+          }
+        },
+        {
+          "say": "呼び出した行の次で、印刷へと表示します。",
+          "focus": [6],
+          "set": {
+            "表示": "印刷へ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop-printing-for-blank-tag",
+      "role": "apply",
+      "title": "空白だけの棚札で止まる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function checkShelfTag(label: string): void {",
+        "  if (label.trim() === \"\") {",
+        "    throw new Error(\"棚札なし\");",
+        "  }",
+        "}",
+        "try {",
+        "  checkShelfTag(\"  \");",
+        "  console.log(\"印刷へ\");",
+        "} catch {",
+        "  console.log(\"要確認\");",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["label", "空白を除いた結果", "例外", "表示"]
+      },
+      "beats": [
+        {
+          "say": "空白だけの棚札を、try の中で渡します。",
+          "speech": "空白だけの棚札を、トライの中で渡します。",
+          "focus": [6],
+          "set": {
+            "label": "\"  \""
+          }
+        },
+        {
+          "say": "trim の結果は空文字列です。",
+          "speech": "トリムの結果は空文字列です。",
+          "focus": [1],
+          "set": {
+            "空白を除いた結果": "\"\""
+          }
+        },
+        {
+          "say": "棚札なしというメッセージの例外を投げます。",
+          "focus": [2],
+          "set": {
+            "例外": "棚札なし"
+          }
+        },
+        {
+          "say": "印刷へと表示する行を通らず、catch に移ります。",
+          "speech": "印刷へと表示する行を通らず、キャッチに移ります。",
+          "focus": [8]
+        },
+        {
+          "say": "今度は、要確認と表示します。",
+          "focus": [9],
+          "set": {
+            "表示": "要確認"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "da4de6dcfac5744a128d735ddcdfcf81b20f33f0eb78894498be4342bbde6f11"
+  }
+}

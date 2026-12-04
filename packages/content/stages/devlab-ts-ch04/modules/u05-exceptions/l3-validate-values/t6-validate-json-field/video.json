@@ -1,0 +1,589 @@
+{
+  "schema": 2,
+  "summary": [
+    "JSON の結果を unknown で受けます。",
+    "オブジェクトとキーの有無を確かめます。",
+    "値が数値のときだけ貸出日数を返します。"
+  ],
+  "brief": {
+    "goal": "—",
+    "stuck": "JSON が読めれば、貸出日数も数値だと思ってしまう。",
+    "points": ["JSON の結果を unknown で受け、貸出日数のキーと数値型を確認してから返す。"],
+    "leaveOut": ["文字列の数値への変換", "日数の範囲確認"]
+  },
+  "scenes": [
+    {
+      "id": "compare-json-day-fields",
+      "role": "example",
+      "title": "数値と文字列で届く貸出日数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON.parse() parses a JSON string according to the JSON grammar, then evaluates the string as if it's a JavaScript expression."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。\nunknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        }
+      ],
+      "code": [
+        "const text = \"{\\\"loanDays\\\":7}\";",
+        "const quoted = \"{\\\"loanDays\\\":\\\"7\\\"}\";",
+        "const entry: unknown = JSON.parse(text);",
+        "const other: unknown = JSON.parse(quoted);"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "loanDays の値"]
+      },
+      "beats": [
+        {
+          "say": "蔵書情報の JSON に、貸出日数の 7 が入っています。",
+          "speech": "蔵書情報のジェイソンに、貸出日数のななが入っています。",
+          "focus": [0],
+          "set": {
+            "入力": "{\"loanDays\":7}"
+          }
+        },
+        {
+          "say": "同じ日数を、引用符で囲んだ記録もあります。",
+          "part": {
+            "line": 1,
+            "text": "\\\"7\\\""
+          },
+          "set": {
+            "入力": "{\"loanDays\":\"7\"}"
+          },
+          "type": [1]
+        },
+        {
+          "say": "この JSON からは、貸出日数が数値の 7 として得られます。",
+          "speech": "このジェイソンからは、貸出日数が数値のななとして得られます。",
+          "set": {
+            "loanDays の値": "7"
+          },
+          "type": [2]
+        },
+        {
+          "say": "次の JSON では、貸出日数は文字列の 7 です。",
+          "speech": "次のジェイソンでは、貸出日数は文字列のななです。",
+          "set": {
+            "loanDays の値": "\"7\""
+          },
+          "type": [3]
+        }
+      ]
+    },
+    {
+      "id": "guard-json-day-field",
+      "role": "syntax",
+      "title": "貸出日数の存在から型の確認へ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-release-notes-4-9-20261204",
+          "quote": "TypeScript 4.9 makes the in operator a little bit more powerful when narrowing types that don’t list the property at all. Instead of leaving them as-is, the language will intersect their types with Record<\"property-key-being-checked\", unknown>."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  try {",
+        "    const entry: unknown = JSON.parse(text);",
+        "    if (typeof entry === \"object\" && entry !== null &&",
+        "        \"loanDays\" in entry && typeof entry.loanDays === \"number\") {",
+        "      return entry.loanDays;",
+        "    }",
+        "  } catch {",
+        "    throw new Error(\"日数不明\");",
+        "  }",
+        "  throw new Error(\"日数不明\");",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["entry の型", "キーの有無", "値の型"]
+      },
+      "beats": [
+        {
+          "say": "JSON の結果を unknown で受けます。",
+          "speech": "ジェイソンの結果をアンノウンで受けます。",
+          "part": {
+            "line": 2,
+            "text": "unknown"
+          },
+          "set": {
+            "entry の型": "unknown"
+          }
+        },
+        {
+          "say": "オブジェクトとキーの有無を確かめます。",
+          "focus": [3, 4],
+          "set": {
+            "entry の型": "object",
+            "キーの有無": "true"
+          }
+        },
+        {
+          "say": "キーが見つかった直後の値の型は unknown です。",
+          "speech": "キーが見つかった直後の値の型はアンノウンです。",
+          "part": {
+            "line": 4,
+            "text": "\"loanDays\" in entry"
+          },
+          "set": {
+            "値の型": "unknown"
+          }
+        },
+        {
+          "say": "取り出す値の型が number かを調べます。",
+          "speech": "取り出す値の型がナンバーかを調べます。",
+          "part": {
+            "line": 4,
+            "text": "typeof entry.loanDays === \"number\""
+          }
+        },
+        {
+          "say": "値が数値のときだけ貸出日数を返します。",
+          "focus": [5],
+          "set": {
+            "値の型": "number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-numeric-day-guard-quiz",
+      "role": "quiz",
+      "title": "貸出日数の型を調べる比較",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  const entry: unknown = JSON.parse(text);",
+        "  if (typeof entry === \"object\" && entry !== null && \"loanDays\" in entry) {",
+        "// A",
+        "    if (typeof entry.loanDays === \"string\") {",
+        "// B",
+        "    if (typeof entry.loanDays !== \"number\") {",
+        "// C",
+        "    if (typeof entry.loanDays === \"number\") {"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "貸出日数が数値の場合だけ、中へ進む行はどれですか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-numeric-day-guard-answer",
+      "role": "answer",
+      "title": "貸出日数の型を調べる比較の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  const entry: unknown = JSON.parse(text);",
+        "  if (typeof entry === \"object\" && entry !== null && \"loanDays\" in entry) {",
+        "// A",
+        "    if (typeof entry.loanDays === \"string\") {",
+        "// B",
+        "    if (typeof entry.loanDays !== \"number\") {",
+        "// C",
+        "    if (typeof entry.loanDays === \"number\") {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列の 7 を通す条件です。",
+          "speech": "エーは、文字列のななを通す条件です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、数値の 7 を外す条件です。",
+          "speech": "ビーは、数値のななを外す条件です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、数値の 7 を通す条件です。",
+          "speech": "シーは、数値のななを通す条件です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return-numeric-day-count",
+      "role": "apply",
+      "title": "数値の日数を返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON.parse() parses a JSON string according to the JSON grammar, then evaluates the string as if it's a JavaScript expression."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  try {",
+        "    const entry: unknown = JSON.parse(text);",
+        "    if (typeof entry === \"object\" && entry !== null &&",
+        "        \"loanDays\" in entry && typeof entry.loanDays === \"number\") {",
+        "      return entry.loanDays;",
+        "    }",
+        "  } catch {",
+        "    throw new Error(\"日数不明\");",
+        "  }",
+        "  throw new Error(\"日数不明\");",
+        "}",
+        "const text = \"{\\\"loanDays\\\":7}\";",
+        "console.log(readDays(text));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["text", "entry", "値の型", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "貸出日数が数値になっている記録を渡します。",
+          "focus": [12, 13],
+          "set": {
+            "text": "{\"loanDays\":7}"
+          }
+        },
+        {
+          "say": "読み取った蔵書情報には貸出日数のキーがあります。",
+          "focus": [2],
+          "set": {
+            "entry": "{ loanDays: 7 }"
+          }
+        },
+        {
+          "say": "値の型の確認も通ります。",
+          "part": {
+            "line": 4,
+            "text": "typeof entry.loanDays === \"number\""
+          },
+          "set": {
+            "値の型": "number"
+          }
+        },
+        {
+          "say": "返るのは、数値の 7 です。",
+          "speech": "返るのは、数値のななです。",
+          "focus": [5],
+          "set": {
+            "戻り値": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject-string-day-count",
+      "role": "apply",
+      "title": "文字列で記録された日数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON.parse() parses a JSON string according to the JSON grammar, then evaluates the string as if it's a JavaScript expression."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  try {",
+        "    const entry: unknown = JSON.parse(text);",
+        "    if (typeof entry === \"object\" && entry !== null &&",
+        "        \"loanDays\" in entry && typeof entry.loanDays === \"number\") {",
+        "      return entry.loanDays;",
+        "    }",
+        "  } catch {",
+        "    throw new Error(\"日数不明\");",
+        "  }",
+        "  throw new Error(\"日数不明\");",
+        "}",
+        "const text = \"{\\\"loanDays\\\":\\\"7\\\"}\";",
+        "readDays(text);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["text", "entry", "値の型", "例外"]
+      },
+      "beats": [
+        {
+          "say": "次は、貸出日数が文字列の記録を渡します。",
+          "focus": [12, 13],
+          "set": {
+            "text": "{\"loanDays\":\"7\"}"
+          }
+        },
+        {
+          "say": "JSON の読み取りは通ります。",
+          "speech": "ジェイソンの読み取りは通ります。",
+          "focus": [2],
+          "set": {
+            "entry": "{ loanDays: \"7\" }"
+          }
+        },
+        {
+          "say": "貸出日数が文字列なので、最後の条件で外れます。",
+          "part": {
+            "line": 4,
+            "text": "typeof entry.loanDays === \"number\""
+          },
+          "set": {
+            "値の型": "string"
+          }
+        },
+        {
+          "say": "関数の最後で、日数不明という例外を投げます。",
+          "focus": [10],
+          "set": {
+            "例外": "日数不明"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject-missing-day-count",
+      "role": "apply",
+      "title": "貸出日数がない記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-in-operator-20261204",
+          "quote": "A boolean indicating whether object has the specified property, either directly or through its prototype chain."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "Logical AND (&&) evaluates operands from left to right, returning immediately with the value of the first falsy operand it encounters; if all values are truthy, the value of the last operand is returned."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  try {",
+        "    const entry: unknown = JSON.parse(text);",
+        "    if (typeof entry === \"object\" && entry !== null &&",
+        "        \"loanDays\" in entry && typeof entry.loanDays === \"number\") {",
+        "      return entry.loanDays;",
+        "    }",
+        "  } catch {",
+        "    throw new Error(\"日数不明\");",
+        "  }",
+        "  throw new Error(\"日数不明\");",
+        "}",
+        "const text = \"{}\";",
+        "readDays(text);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readDays(text)",
+            "result": "日数不明"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "次は、貸出日数がない記録です。",
+          "focus": [12]
+        },
+        {
+          "say": "今回は、キーがあるかの確認で外れます。",
+          "part": {
+            "line": 4,
+            "text": "\"loanDays\" in entry"
+          }
+        },
+        {
+          "say": "その右にある値の型は調べません。",
+          "part": {
+            "line": 4,
+            "text": "typeof entry.loanDays === \"number\""
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "この場合も、関数の最後で日数不明を投げます。",
+          "focus": [10],
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "catch-broken-day-record",
+      "role": "apply",
+      "title": "JSON の形が崩れた記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function readDays(text: string): number {",
+        "  try {",
+        "    const entry: unknown = JSON.parse(text);",
+        "    if (typeof entry === \"object\" && entry !== null &&",
+        "        \"loanDays\" in entry && typeof entry.loanDays === \"number\") {",
+        "      return entry.loanDays;",
+        "    }",
+        "  } catch {",
+        "    throw new Error(\"日数不明\");",
+        "  }",
+        "  throw new Error(\"日数不明\");",
+        "}",
+        "const text = \"{\";",
+        "readDays(text);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["text", "読み取りの例外", "呼び出し側への例外"]
+      },
+      "beats": [
+        {
+          "say": "最後に、開く波かっこだけの文字列を渡します。",
+          "focus": [12, 13],
+          "set": {
+            "text": "{"
+          }
+        },
+        {
+          "say": "JSON を読み取る行で例外が出ます。",
+          "speech": "ジェイソンを読み取る行で例外が出ます。",
+          "focus": [2],
+          "set": {
+            "読み取りの例外": "SyntaxError"
+          }
+        },
+        {
+          "say": "読み取りの行から catch へ移ります。",
+          "speech": "読み取りの行からキャッチへ移ります。",
+          "focus": [7]
+        },
+        {
+          "say": "今度は catch の中で日数不明を投げます。",
+          "speech": "今度はキャッチの中で日数不明を投げます。",
+          "focus": [8],
+          "set": {
+            "呼び出し側への例外": "日数不明"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3015eb543eb1f19e93eb7341a7ae29b975f94af56e3c9f30b256d413af697f2a"
+  }
+}

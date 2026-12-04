@@ -51,6 +51,7 @@ import {
   toPosterJpeg,
   writeNarrationWav,
 } from "./lib/ffmpeg.js";
+import { chromiumExecutableOptions } from "./lib/chromium-options.js";
 import {
   collectNarrationTopics,
   contentRoot,
@@ -891,9 +892,7 @@ export async function buildSceneVideos(args: string[]) {
       ...(options.ttsModel ? { model: options.ttsModel } : {}),
     });
   }
-  const browser = await chromium.launch(
-    existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {},
-  );
+  const browser = await chromium.launch(chromiumExecutableOptions());
   const previews: SceneVideoPreviewItem[] = [];
   try {
     for (const topic of topics)

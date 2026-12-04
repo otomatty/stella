@@ -1,0 +1,471 @@
+{
+  "schema": 2,
+  "summary": [
+    "結果の配列で、会員番号がすでにあるかを調べます。",
+    "初めて見る番号だけを末尾に追加します。"
+  ],
+  "brief": {
+    "goal": "貸出記録の会員番号を前から調べ、結果の配列にまだ無い番号だけを追加できる。",
+    "stuck": "貸出記録をそのまま一覧に足すと、同じ人が借りるたびに会員番号が増える。",
+    "points": ["作りかけの結果を調べ、まだ入っていない会員番号だけを追加します。"],
+    "leaveOut": ["Set による書き換え", "並べ替えによる重複の除去"]
+  },
+  "scenes": [
+    {
+      "id": "repeated-loan-number",
+      "kind": "code",
+      "role": "example",
+      "title": "すべて追加すると同じ番号が並ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function visitingMembers(loans: readonly number[]): number[] {",
+        "  const members: number[] = [];",
+        "  for (const member of loans) {",
+        "    members.push(member);",
+        "  }",
+        "  return members;",
+        "}",
+        "const loans = [12, 8, 12, 6];",
+        "console.log(visitingMembers(loans));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["member", "members"]
+      },
+      "beats": [
+        {
+          "say": "本を貸し出すたびに、会員番号を記録します。",
+          "type": [7],
+          "focus": [7]
+        },
+        {
+          "say": "最初の貸出に、会員番号12があります。",
+          "speech": "最初の貸出に、会員番号十二があります。",
+          "part": {
+            "line": 7,
+            "text": "12",
+            "note": "最初の貸出"
+          },
+          "set": {
+            "member": "12"
+          }
+        },
+        {
+          "say": "同じ12が、三件目にも現れます。",
+          "speech": "同じ十二が、三件目にも現れます。",
+          "part": {
+            "line": 7,
+            "text": "12",
+            "nth": 2
+          }
+        },
+        {
+          "say": "毎回追加すると、結果にも12が二つ入ります。",
+          "speech": "毎回追加すると、結果にも十二が二つ入ります。",
+          "focus": [3],
+          "set": {
+            "members": "[12, 8, 12, 6]"
+          }
+        },
+        {
+          "say": "利用した会員の一覧では、一人につき一つだけ残します。",
+          "type": [8],
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-built-members",
+      "kind": "code",
+      "role": "syntax",
+      "title": "結果の配列にあるかを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        }
+      ],
+      "code": [
+        "function visitingMembers(loans: readonly number[]): number[] {",
+        "  const members: number[] = [];",
+        "  for (const member of loans) {",
+        "    if (!members.includes(member)) {",
+        "      members.push(member);",
+        "    }",
+        "  }",
+        "  return members;",
+        "}"
+      ],
+      "show": [0, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["member", "members", "includes", "条件"]
+      },
+      "beats": [
+        {
+          "say": "最初は、利用した会員の一覧を空にします。",
+          "type": [1],
+          "focus": [1],
+          "set": {
+            "members": "[]"
+          }
+        },
+        {
+          "say": "貸出記録を先頭から読みます。",
+          "type": [2, 6],
+          "focus": [2],
+          "set": {
+            "member": "12"
+          }
+        },
+        {
+          "say": "結果の配列で、会員番号がすでにあるかを調べます。",
+          "type": [3, 5],
+          "part": {
+            "line": 3,
+            "text": "members.includes(member)"
+          }
+        },
+        {
+          "say": "最初の12はまだ無いので、includes は false です。",
+          "speech": "最初の十二はまだ無いので、インクルーズはフォルスです。",
+          "part": {
+            "line": 3,
+            "text": "includes"
+          },
+          "set": {
+            "includes": "false"
+          }
+        },
+        {
+          "say": "先頭の ! で、条件の真偽を反対にします。",
+          "speech": "先頭の感嘆符で、条件の真偽を反対にします。",
+          "part": {
+            "line": 3,
+            "text": "!"
+          },
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "初めて見る番号だけを末尾に追加します。",
+          "type": [4],
+          "focus": [4],
+          "set": {
+            "members": "[12]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-member-check-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "新しい番号の追加条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        }
+      ],
+      "code": [
+        "function visitingMembers(loans: readonly number[]): number[] {",
+        "  const members: number[] = [];",
+        "  for (const member of loans) {",
+        "    // A",
+        "    if (!members.includes(member)) { members.push(member); }",
+        "    // B",
+        "    if (members.includes(member)) { members.push(member); }",
+        "    // C",
+        "    if (!loans.includes(member)) { members.push(member); }",
+        "  }",
+        "  return members;",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10, 11],
+      "think": 5,
+      "beats": [
+        {
+          "say": "初めて見る会員番号だけを追加する行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-member-check-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "新しい番号の追加条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        }
+      ],
+      "code": [
+        "function visitingMembers(loans: readonly number[]): number[] {",
+        "  const members: number[] = [];",
+        "  for (const member of loans) {",
+        "    // A",
+        "    if (!members.includes(member)) { members.push(member); }",
+        "    // B",
+        "    if (members.includes(member)) { members.push(member); }",
+        "    // C",
+        "    if (!loans.includes(member)) { members.push(member); }",
+        "  }",
+        "  return members;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、一覧にまだ無い番号を追加します。",
+          "speech": "エーは、一覧にまだ無い番号を追加します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、最初の番号が一覧に無いので、追加しません。",
+          "speech": "ビーは、最初の番号が一覧に無いので、追加しません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、元の貸出記録を調べるので、毎回すでに見つかります。",
+          "speech": "シーは、元の貸出記録を調べるので、毎回すでに見つかります。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skip-repeated-member",
+      "kind": "code",
+      "role": "apply",
+      "title": "二度目の会員番号では追加しない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function visitingMembers(loans: readonly number[]): number[] {",
+        "  const members: number[] = [];",
+        "  for (const member of loans) {",
+        "    if (!members.includes(member)) {",
+        "      members.push(member);",
+        "    }",
+        "  }",
+        "  return members;",
+        "}",
+        "const loans = [12, 8, 12, 6];",
+        "console.log(visitingMembers(loans));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["member", "members", "条件"]
+      },
+      "beats": [
+        {
+          "say": "最初の12と次の8を、現れた順に追加します。",
+          "speech": "最初の十二と次の八を、現れた順に追加します。",
+          "focus": [4],
+          "set": {
+            "member": "8",
+            "members": "[12, 8]",
+            "条件": "true"
+          }
+        },
+        {
+          "say": "三件目で、また12を読みます。",
+          "speech": "三件目で、また十二を読みます。",
+          "focus": [2],
+          "set": {
+            "member": "12"
+          }
+        },
+        {
+          "say": "一覧に12があるので、if の条件は false です。",
+          "speech": "一覧に十二があるので、イフの条件はフォルスです。",
+          "focus": [3],
+          "set": {
+            "条件": "false"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "次の会員番号は6です。",
+          "speech": "次の会員番号は六です。",
+          "focus": [2],
+          "set": {
+            "member": "6"
+          }
+        },
+        {
+          "say": "6はまだ無いので、条件が成り立ちます。",
+          "speech": "六はまだ無いので、条件が成り立ちます。",
+          "focus": [3],
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "その6を一覧の末尾に追加します。",
+          "speech": "その六を一覧の末尾に追加します。",
+          "focus": [4],
+          "set": {
+            "members": "[12, 8, 6]"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visiting-member-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "初めて現れた順の一覧を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function visitingMembers(loans: readonly number[]): number[] {",
+        "  const members: number[] = [];",
+        "  for (const member of loans) {",
+        "    if (!members.includes(member)) {",
+        "      members.push(member);",
+        "    }",
+        "  }",
+        "  return members;",
+        "}",
+        "const loans = [12, 8, 12, 6];",
+        "console.log(visitingMembers(loans));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "visitingMembers(loans)",
+            "result": "[12, 8, 6]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "繰り返しが終わると、できた会員番号の一覧を返します。",
+          "focus": [7]
+        },
+        {
+          "say": "同じ人の貸出がある記録で、結果を表示します。",
+          "type": [9, 10],
+          "focus": [9, 10]
+        },
+        {
+          "say": "一覧は、最初の貸出の順に12、8、6です。",
+          "speech": "一覧は、最初の貸出の順に十二、八、六です。",
+          "focus": [10],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "e07d58ab3d25880e4d8271a7f2005e5c414b30e4468e6777d6449e42751dba0d"
+  }
+}

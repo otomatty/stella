@@ -1,0 +1,430 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`shelfIndex += 3` を更新式にして、棚を 3 つおきに点検できる。",
+    "stuck": "いつものように添字を 1 ずつ進めると、点検しない棚にも立ち寄ってしまう。",
+    "points": ["更新式で添字に 3 を足すと、次の点検位置へ移れます。"],
+    "leaveOut": ["先頭以外から始める点検", "入力で間隔を変える書き方"]
+  },
+  "summary": ["更新式で添字に 3 を足します。", "次の添字が棚の数以上なら終わります。"],
+  "scenes": [
+    {
+      "id": "shelves-to-check",
+      "role": "example",
+      "title": "棚から等間隔に点検先を選ぶ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array."
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated before each loop iteration. If this expression evaluates to true, statement is executed. If the expression evaluates to false, execution exits the loop and goes to the first statement after the for construct."
+        }
+      ],
+      "code": ["const shelves = [5, 1, 7, 4, 2, 8, 6];"],
+      "show": [],
+      "panel": {
+        "kind": "numberLine",
+        "from": 0,
+        "to": 6
+      },
+      "beats": [
+        {
+          "say": "棚は七つです。",
+          "type": [0],
+          "focus": [0]
+        },
+        {
+          "say": "先頭の棚を点検します。",
+          "part": {
+            "line": 0,
+            "text": "5"
+          },
+          "plot": {
+            "at": 0,
+            "label": "点検"
+          }
+        },
+        {
+          "say": "棚を二つ飛ばして、次の点検先へ進みます。",
+          "part": {
+            "line": 0,
+            "text": "4"
+          },
+          "plot": {
+            "at": 3,
+            "label": "次の点検"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advance-three",
+      "role": "syntax",
+      "title": "更新式で添字を三つ進める",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated at the end of each loop iteration. This occurs before the next evaluation of condition. Generally used to update or increment the counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<) Returns true if the left operand is less than the right operand."
+        }
+      ],
+      "code": [
+        "function sampleShelves(shelves: readonly number[]): number[] {",
+        "  const checked: number[] = [];",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 3) {",
+        "    const free = shelves[shelfIndex];",
+        "    if (free !== undefined) {",
+        "      checked.push(free);",
+        "    }",
+        "  }",
+        "  return checked;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfIndex"]
+      },
+      "beats": [
+        {
+          "say": "添字は先頭の 0 から始めます。",
+          "speech": "添字は先頭のゼロから始めます。",
+          "part": {
+            "line": 2,
+            "text": "shelfIndex = 0"
+          },
+          "set": {
+            "shelfIndex": "0"
+          }
+        },
+        {
+          "say": "棚の数より小さい添字だけを使います。",
+          "part": {
+            "line": 2,
+            "text": "shelfIndex < shelves.length",
+            "note": "続ける条件"
+          }
+        },
+        {
+          "say": "更新式で添字に 3 を足します。",
+          "speech": "更新式で添字に三を足します。",
+          "part": {
+            "line": 2,
+            "text": "shelfIndex += 3",
+            "note": "三つ進む"
+          }
+        },
+        {
+          "say": "足した結果が、次に使う添字になります。",
+          "part": {
+            "line": 2,
+            "text": "shelfIndex += 3"
+          },
+          "calc": {
+            "on": "shelfIndex",
+            "expr": "0 + 3",
+            "result": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-step-size-quiz",
+      "role": "quiz",
+      "title": "三つ先へ進む更新式",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Increment (++) Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function sampleShelves(shelves: readonly number[]): number[] {",
+        "  const checked: number[] = [];",
+        "// A",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 2) {",
+        "// B",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex++) {",
+        "// C",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 3) {",
+        "    const free = shelves[shelfIndex];"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "先頭から三つずつ先の棚へ進む行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-step-size-answer",
+      "role": "answer",
+      "title": "三つ先へ進む更新式の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) { console.log(i, arr[i]); // 0 a // 1 b // 2 c の順で出力される }"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Increment (++) Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function sampleShelves(shelves: readonly number[]): number[] {",
+        "  const checked: number[] = [];",
+        "// A",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 2) {",
+        "// B",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex++) {",
+        "// C",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 3) {",
+        "    const free = shelves[shelfIndex];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、二つ先の棚へ進みます。",
+          "speech": "エーは、二つ先の棚へ進みます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、となりの棚へ一つずつ進みます。",
+          "speech": "ビーは、となりの棚へ一つずつ進みます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、三つ先の棚へ進みます。",
+          "speech": "シーは、三つ先の棚へ進みます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-sampled-shelves",
+      "role": "apply",
+      "title": "点検する棚を順に読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "インデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にする"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function sampleShelves(shelves: readonly number[]): number[] {",
+        "  const checked: number[] = [];",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 3) {",
+        "    const free = shelves[shelfIndex];",
+        "    if (free !== undefined) {",
+        "      checked.push(free);",
+        "    }",
+        "  }",
+        "  return checked;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfIndex", "free", "checked"]
+      },
+      "beats": [
+        {
+          "say": "点検結果を入れる配列は、空から始めます。",
+          "focus": [1],
+          "set": {
+            "checked": "[]"
+          }
+        },
+        {
+          "say": "添字 0 の棚から、空きの数 5 を読みます。",
+          "speech": "添字ゼロの棚から、空きの数五を読みます。",
+          "focus": [3],
+          "set": {
+            "shelfIndex": "0",
+            "free": "5"
+          }
+        },
+        {
+          "say": "空きの数が取れたら、点検結果に足します。",
+          "focus": [4, 5],
+          "set": {
+            "checked": "[5]"
+          }
+        },
+        {
+          "say": "次の添字 3 では、空きの数 4 を読みます。",
+          "speech": "次の添字三では、空きの数四を読みます。",
+          "focus": [3],
+          "set": {
+            "shelfIndex": "3",
+            "free": "4"
+          }
+        },
+        {
+          "say": "二つ目の点検結果を、配列の末尾に足します。",
+          "focus": [5],
+          "set": {
+            "checked": "[5, 4]"
+          }
+        },
+        {
+          "say": "残る点検先は添字 6 の棚です。",
+          "speech": "残る点検先は添字六の棚です。",
+          "focus": [3],
+          "set": {
+            "shelfIndex": "6",
+            "free": "6"
+          }
+        },
+        {
+          "say": "最後の棚の空きの数も、配列に足します。",
+          "focus": [5],
+          "set": {
+            "checked": "[5, 4, 6]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample-shelves-result",
+      "role": "apply",
+      "title": "七つの棚から選んだ結果",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<) Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function sampleShelves(shelves: readonly number[]): number[] {",
+        "  const checked: number[] = [];",
+        "  for (let shelfIndex = 0; shelfIndex < shelves.length; shelfIndex += 3) {",
+        "    const free = shelves[shelfIndex];",
+        "    if (free !== undefined) {",
+        "      checked.push(free);",
+        "    }",
+        "  }",
+        "  return checked;",
+        "}",
+        "const shelves = [5, 1, 7, 4, 2, 8, 6];",
+        "console.log(sampleShelves(shelves)); // => [5, 4, 6]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "sampleShelves(shelves)",
+            "result": "[5, 4, 6]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "次の添字は 9 です。",
+          "speech": "次の添字は九です。",
+          "part": {
+            "line": 2,
+            "text": "shelfIndex += 3",
+            "note": "次は 9"
+          }
+        },
+        {
+          "say": "次の添字が棚の数以上なら終わります。",
+          "part": {
+            "line": 2,
+            "text": "shelfIndex < shelves.length",
+            "note": "9 は範囲外"
+          }
+        },
+        {
+          "say": "点検した三つの棚から、空きの数が返ります。",
+          "type": [11],
+          "focus": [8, 11],
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a1049794824c900b2a191da1a6612b86629c0769d2bcf91ab2f1976872efdbe5"
+  }
+}

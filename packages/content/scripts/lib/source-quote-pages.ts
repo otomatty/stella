@@ -2,6 +2,7 @@ import { chromium, type Browser } from "playwright";
 import { isPublicSourceUrl } from "../../../shared/src/tasks/source-reference.js";
 import { fetchSourceHtml, SOURCE_TIMEOUT_MS } from "../../src/source-links.js";
 import { containsQuote } from "../../src/video-sources.js";
+import { chromiumExecutableOptions } from "./chromium-options.js";
 
 export interface QuotePage {
   text: string;
@@ -16,7 +17,8 @@ export interface QuotePageReader {
 /** HTML はスクリプトを無効にした DOM で読む。CSS・script が表示を変えるページは実際に開く。 */
 export function createQuotePageReader(): QuotePageReader {
   let browser: Promise<Browser> | undefined;
-  const getBrowser = () => (browser ??= chromium.launch({ headless: true }));
+  const getBrowser = () =>
+    (browser ??= chromium.launch({ headless: true, ...chromiumExecutableOptions() }));
   return {
     async read(url, quotes) {
       if (!isPublicSourceUrl(url))

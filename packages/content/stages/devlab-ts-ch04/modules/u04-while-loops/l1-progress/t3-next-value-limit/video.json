@@ -1,0 +1,480 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "新しい本を載せたあとの重さを条件にして、棚の耐荷重に収まる間だけ冊数を増やせる。",
+    "stuck": "棚に余裕があっても、もう 1 冊載せると上限を超えることがある。",
+    "points": ["次の 1 冊を足したあとの重さを、載せる前に上限と比べる。"],
+    "leaveOut": ["重さの異なる本を組み合わせる場合。"]
+  },
+  "summary": ["次の 1 冊を足した重さを上限と比べる", "上限ちょうどまで本を載せる"],
+  "scenes": [
+    {
+      "id": "current-weight-is-not-enough",
+      "kind": "code",
+      "role": "example",
+      "title": "今の重さで比べると上限を超す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
+        }
+      ],
+      "code": [
+        "function shelfCapacity(limitKg: number): number {",
+        "  let totalKg = 0;",
+        "  let books = 0;",
+        "  while (totalKg < limitKg) {",
+        "    totalKg += 2;",
+        "    books++;",
+        "  }",
+        "  return books;",
+        "}",
+        "console.log(shelfCapacity(7));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["limitKg", "totalKg", "判定"]
+      },
+      "beats": [
+        {
+          "say": "この棚の上限は 7 キロです。",
+          "speech": "この棚の上限は七キロです。",
+          "focus": [9],
+          "type": [9],
+          "set": {
+            "limitKg": "7"
+          }
+        },
+        {
+          "say": "すでに 6 キロ載っているとします。",
+          "speech": "すでに六キロ載っているとします。",
+          "part": {
+            "line": 3,
+            "text": "totalKg"
+          },
+          "set": {
+            "totalKg": "6"
+          }
+        },
+        {
+          "say": "今の重さは 7 キロ未満なので、本体に入ります。",
+          "speech": "今の重さは七キロ未満なので、本体に入ります。",
+          "focus": [3],
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "次の 1 冊を載せると 8 キロに増えます。",
+          "speech": "次の一冊を載せると八キロに増えます。",
+          "focus": [4],
+          "calc": {
+            "on": "totalKg",
+            "expr": "6 + 2",
+            "result": "8"
+          }
+        },
+        {
+          "say": "載せてからでは、すでに上限を超えています。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-next-weight",
+      "kind": "code",
+      "role": "syntax",
+      "title": "次の重さを上限と比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        }
+      ],
+      "code": [
+        "function shelfCapacity(limitKg: number): number {",
+        "  let totalKg = 0;",
+        "  let books = 0;",
+        "  while (totalKg + 2 <= limitKg) {",
+        "    totalKg += 2;",
+        "    books++;",
+        "  }",
+        "  return books;",
+        "}",
+        "console.log(shelfCapacity(7));"
+      ],
+      "show": [0, 1, 2, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["limitKg", "totalKg", "次の重さ", "判定"]
+      },
+      "beats": [
+        {
+          "say": "上限は同じ 7 キロです。",
+          "speech": "上限は同じ七キロです。",
+          "focus": [9],
+          "set": {
+            "limitKg": "7",
+            "totalKg": "6"
+          }
+        },
+        {
+          "say": "条件で、次の 1 冊を足した重さを求めます。",
+          "speech": "条件で、次の一冊を足した重さを求めます。",
+          "part": {
+            "line": 3,
+            "text": "totalKg + 2"
+          },
+          "type": [3],
+          "calc": {
+            "on": "次の重さ",
+            "expr": "6 + 2",
+            "result": "8"
+          }
+        },
+        {
+          "say": "8 キロは上限以下ではありません。",
+          "speech": "八キロは上限以下ではありません。",
+          "part": {
+            "line": 3,
+            "text": "<= limitKg"
+          },
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "条件が成り立たないので、重さは 6 キロのままです。",
+          "speech": "条件が成り立たないので、重さは六キロのままです。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-condition-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "上限ちょうどまで載せる条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        }
+      ],
+      "code": [
+        "function shelfCapacity(limitKg: number): number {",
+        "  let totalKg = 0;",
+        "  let books = 0;",
+        "  // A",
+        "  while (totalKg < limitKg) {",
+        "  // B",
+        "  while (totalKg + 2 <= limitKg) {",
+        "  // C",
+        "  while (totalKg + 2 < limitKg) {",
+        "    totalKg += 2;",
+        "    books++;",
+        "  }",
+        "  return books;",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "上限を超えず、上限ちょうどまで載せる行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-condition-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚の条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        }
+      ],
+      "code": [
+        "function shelfCapacity(limitKg: number): number {",
+        "  let totalKg = 0;",
+        "  let books = 0;",
+        "  // A",
+        "  while (totalKg < limitKg) {",
+        "  // B",
+        "  while (totalKg + 2 <= limitKg) {",
+        "  // C",
+        "  while (totalKg + 2 < limitKg) {",
+        "    totalKg += 2;",
+        "    books++;",
+        "  }",
+        "  return books;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、今の重さだけを見るので、上限を超えてしまいます。",
+          "speech": "エーは、今の重さだけを見るので、上限を超えてしまいます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、次の重さが上限と同じでも、本体に入ります。",
+          "speech": "ビーは、次の重さが上限と同じでも、本体に入ります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、次の重さが上限と同じなら、本体に入りません。",
+          "speech": "シーは、次の重さが上限と同じなら、本体に入りません。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-seven-kilos",
+      "kind": "code",
+      "role": "apply",
+      "title": "7 キロの棚で試す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "function shelfCapacity(limitKg: number): number {",
+        "  let totalKg = 0;",
+        "  let books = 0;",
+        "  while (totalKg + 2 <= limitKg) {",
+        "    totalKg += 2;",
+        "    books++;",
+        "  }",
+        "  return books;",
+        "}",
+        "console.log(shelfCapacity(7));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["limitKg", "totalKg", "次の重さ", "books"]
+      },
+      "beats": [
+        {
+          "say": "重さも冊数も 0 から始めます。",
+          "speech": "重さも冊数もゼロから始めます。",
+          "focus": [1, 2],
+          "set": {
+            "limitKg": "7",
+            "totalKg": "0",
+            "books": "0"
+          }
+        },
+        {
+          "say": "最初の 1 冊を足しても上限内です。",
+          "speech": "最初の一冊を足しても上限内です。",
+          "focus": [3],
+          "calc": {
+            "on": "次の重さ",
+            "expr": "0 + 2",
+            "result": "2"
+          }
+        },
+        {
+          "say": "本体で、棚の重さを 2 キロに更新します。",
+          "speech": "本体で、棚の重さを二キロに更新します。",
+          "focus": [4],
+          "set": {
+            "totalKg": "2"
+          }
+        },
+        {
+          "say": "載せた冊数を 1 冊増やします。",
+          "speech": "載せた冊数を一冊増やします。",
+          "focus": [5],
+          "set": {
+            "books": "1"
+          }
+        },
+        {
+          "say": "同じ流れで、3 冊を載せた重さは 6 キロです。",
+          "speech": "同じ流れで、三冊を載せた重さは六キロです。",
+          "focus": [3, 4, 5],
+          "set": {
+            "totalKg": "6",
+            "次の重さ": "6",
+            "books": "3"
+          }
+        },
+        {
+          "say": "次の重さの 8 キロは上限を超えるので、ここで止まります。",
+          "speech": "次の重さの八キロは上限を超えるので、ここで止まります。",
+          "focus": [3],
+          "calc": {
+            "on": "次の重さ",
+            "expr": "6 + 2",
+            "result": "8"
+          }
+        },
+        {
+          "say": "棚に載った 3 冊を返します。",
+          "speech": "棚に載った三冊を返します。",
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "上限ごとの冊数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfCapacity(limitKg: number): number {",
+        "  let totalKg = 0;",
+        "  let books = 0;",
+        "  while (totalKg + 2 <= limitKg) {",
+        "    totalKg += 2;",
+        "    books++;",
+        "  }",
+        "  return books;",
+        "}",
+        "console.log(shelfCapacity(7));",
+        "console.log(shelfCapacity(8));",
+        "console.log(shelfCapacity(1));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfCapacity(7)",
+            "result": "3"
+          },
+          {
+            "call": "shelfCapacity(8)",
+            "result": "4"
+          },
+          {
+            "call": "shelfCapacity(1)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "上限が 7 キロなら 3 冊です。",
+          "speech": "上限が七キロなら三冊です。",
+          "focus": [9],
+          "row": [0]
+        },
+        {
+          "say": "上限が 8 キロなら、ちょうど 4 冊です。",
+          "speech": "上限が八キロなら、ちょうど四冊です。",
+          "focus": [10],
+          "row": [1]
+        },
+        {
+          "say": "上限が 1 キロなら、最初の 1 冊も載せられません。",
+          "speech": "上限が一キロなら、最初の一冊も載せられません。",
+          "focus": [11],
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "da5cd705751a008f3795d68d3a850c1ef3ad1f0b4f8a2f0604a726bedfecb461"
+  }
+}

@@ -1,9 +1,73 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u02-switch@4",
-  "contentHash": "31a927f924249fdefbe7e1ef1c187c7f9ed930bd19c5a3ead96d918b4d8a579d",
+  "unitId": "devlab-ts-ch04/u02-switch@6",
+  "contentHash": "eb52b82b0c754b3b96d22857f774d0792dcddadfbd8b3bd9cc7f344df8cc1551",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-switch-flow/t1-default/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。閲覧室コードの照合と、一致しないときに default で案内を返す流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/t2-shared-cases/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。空の case から同じ案内を返す流れと、未登録の申請方法を例外で知らせる処理を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/t3-case-block/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "スライドと絵コンテで参照。case の波かっこの内側で残り日数を計算し、変数を読める範囲を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/t4-switch-break/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。返却先を決めたあとに break で共通の行へ進む流れと、return で関数を終える場合との違いを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-mdn-js-switch-20261130"
+      ],
+      "usedFor": "default の開始位置、空の case の処理、case の中の変数の範囲、break の直後に進む位置を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",

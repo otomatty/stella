@@ -1,0 +1,407 @@
+{
+  "schema": 2,
+  "summary": [
+    "型が分からない通知は unknown で受けます。",
+    "文字列と確かめた側で trim を使います。"
+  ],
+  "brief": {
+    "goal": "外部の通知を `unknown` で受け、文字列だと確認した箇所でだけ文字列の操作を使える。",
+    "stuck": "通知に文章や番号が届くので、値を受け取っただけでは文字列の操作を使えるか分からない。",
+    "points": ["unknown で受け取った値には、文字列と確かめた範囲でだけ文字列の操作を使います。"],
+    "leaveOut": ["型アサーション", "オブジェクトのプロパティの検査"]
+  },
+  "scenes": [
+    {
+      "id": "two-bulletin-values",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ端末に届く文章と番号",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": ["const announcement = \" 開室中 \";", "const code = 17;"],
+      "show": [],
+      "beats": [
+        {
+          "say": "掲示用の通知には、開室中という文章が届きます。",
+          "type": [0]
+        },
+        {
+          "say": "文章の前後には空白があります。",
+          "part": {
+            "line": 0,
+            "text": "\" 開室中 \""
+          }
+        },
+        {
+          "say": "管理用の番号が届くこともあります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "17"
+          }
+        },
+        {
+          "say": "空白を取り除く操作はどちらに使うのでしょうか。",
+          "focus": [0, 1]
+        }
+      ]
+    },
+    {
+      "id": "narrow-bulletin-to-text",
+      "kind": "code",
+      "role": "syntax",
+      "title": "型を確かめてから空白を除く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "この例ではunknown型の変数valueがtypeofによりifの中ではstring型であることが確定したため、string型のメソッドであるtoUpperCase()を使えるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "function bulletin(value: unknown): string {",
+        "  if (typeof value === \"string\") {",
+        "    return value.trim();",
+        "  }",
+        "  return \"掲示なし\";",
+        "}"
+      ],
+      "show": [5],
+      "panel": {
+        "kind": "values",
+        "items": ["確認前の value の型", "確認後の value の型"]
+      },
+      "beats": [
+        {
+          "say": "型が分からない通知は unknown で受けます。",
+          "speech": "型が分からない通知はアンノウンで受けます。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "unknown"
+          },
+          "set": {
+            "確認前の value の型": "unknown"
+          },
+          "term": {
+            "text": "unknown",
+            "ruby": "アンノウン",
+            "note": "型が分からない値"
+          }
+        },
+        {
+          "say": "確認前は文字列の操作を使えません。",
+          "part": {
+            "line": 0,
+            "text": "value: unknown"
+          }
+        },
+        {
+          "say": "typeof で文字列かどうかを確かめます。",
+          "speech": "タイプオブで文字列かどうかを確かめます。",
+          "type": [1, 3],
+          "part": {
+            "line": 1,
+            "text": "typeof value"
+          }
+        },
+        {
+          "say": "条件が成り立つ側では value の型は string です。",
+          "speech": "条件が成り立つ側ではバリューの型はストリングです。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "value"
+          },
+          "set": {
+            "確認後の value の型": "string"
+          }
+        },
+        {
+          "say": "文字列と確かめた側で trim を使います。",
+          "speech": "文字列と確かめた側でトリムを使います。",
+          "part": {
+            "line": 2,
+            "text": "trim"
+          },
+          "type": [4]
+        }
+      ]
+    },
+    {
+      "id": "choose-text-guard-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "空白を除く前の確認",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "function bulletin(value: unknown): string {",
+        "// A",
+        "  if (typeof value === \"number\") { return value.trim(); }",
+        "// B",
+        "  if (typeof value === \"string\") { return value.trim(); }",
+        "// C",
+        "  return value.trim();",
+        "  return \"掲示なし\";",
+        "}"
+      ],
+      "show": [0, 7, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "文字列と確かめてから空白を除く行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-text-guard-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "空白を除く前の確認の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In TypeScript, checking against the value returned by typeof is a type guard."
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "function bulletin(value: unknown): string {",
+        "// A",
+        "  if (typeof value === \"number\") { return value.trim(); }",
+        "// B",
+        "  if (typeof value === \"string\") { return value.trim(); }",
+        "// C",
+        "  return value.trim();",
+        "  return \"掲示なし\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、数値に絞るので trim を使えません。",
+          "speech": "エーは、数値に絞るのでトリムを使えません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列に絞った側で trim を使います。",
+          "speech": "ビーは、文字列に絞った側でトリムを使います。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、型を確かめていないので trim を使えません。",
+          "speech": "シーは、型を確かめていないのでトリムを使えません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-bulletin-value",
+      "kind": "code",
+      "role": "note",
+      "title": "例外を受け取る型も確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "When an exception is thrown in the try block, exceptionVar (i.e., the e in catch (e)) holds the exception value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "TypeScriptのコンパイラーオプションのuseUnknownInCatchVariablesを有効にすると、catchの変数の型がunknown型になります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+          "quote": "true if strict; false otherwise."
+        }
+      ],
+      "code": [
+        "function bulletin(value: unknown): string {",
+        "  if (typeof value === \"string\") {",
+        "    return value.trim();",
+        "  }",
+        "  return \"掲示なし\";",
+        "}",
+        "",
+        "try {",
+        "  throw \" 開室中 \";",
+        "} catch (error) {",
+        "  console.log(bulletin(error));",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["error が受け取る値", "error の型"]
+      },
+      "beats": [
+        {
+          "say": "同じ通知を例外として受け取る形を見ます。",
+          "focus": [7, 8]
+        },
+        {
+          "say": "投げられた通知を error で受け取ります。",
+          "speech": "投げられた通知をエラーで受け取ります。",
+          "part": {
+            "line": 9,
+            "text": "error"
+          },
+          "set": {
+            "error が受け取る値": "\" 開室中 \""
+          }
+        },
+        {
+          "say": "この課題の strict 設定では型は unknown です。",
+          "speech": "この課題のストリクト設定では型はアンノウンです。",
+          "focus": [9],
+          "set": {
+            "error の型": "unknown"
+          }
+        },
+        {
+          "say": "この値もそのまま掲示の関数に渡せます。",
+          "focus": [0, 10]
+        }
+      ]
+    },
+    {
+      "id": "check-bulletin-texts",
+      "kind": "code",
+      "role": "apply",
+      "title": "文章と番号で戻り値を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "この例ではunknown型の変数valueがtypeofによりifの中ではstring型であることが確定したため、string型のメソッドであるtoUpperCase()を使えるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const announcement = \" 開室中 \";",
+        "const code = 17;",
+        "",
+        "function bulletin(value: unknown): string {",
+        "  if (typeof value === \"string\") {",
+        "    return value.trim();",
+        "  }",
+        "  return \"掲示なし\";",
+        "}",
+        "",
+        "console.log(bulletin(announcement));",
+        "console.log(bulletin(code));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "bulletin(announcement)",
+            "result": "開室中"
+          },
+          {
+            "call": "bulletin(code)",
+            "result": "掲示なし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "開室中の文章を渡すと条件が成り立ちます。",
+          "focus": [0, 4, 10],
+          "type": [10]
+        },
+        {
+          "say": "前後の空白が取れた開室中が返ります。",
+          "focus": [5],
+          "row": [0]
+        },
+        {
+          "say": "番号の 17 では条件が成り立ちません。",
+          "speech": "番号の十七では条件が成り立ちません。",
+          "focus": [1, 4, 11],
+          "type": [11]
+        },
+        {
+          "say": "番号を渡したときは掲示なしが返ります。",
+          "focus": [7],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "54ca2c1769150918f2304e11ffd064f19eb65fe59567c1418f2e9a15b5b2c383"
+  }
+}

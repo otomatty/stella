@@ -1,0 +1,528 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "貸出処理の成否にかかわらず `finally` で端末の使用中表示を解除できる。",
+    "stuck": "経路ごとに関数が戻るので、端末の使用中表示を解除し忘れる。",
+    "points": ["戻り値を選んだあと、呼び出し元へ戻る前に finally で表示を解除する。"],
+    "leaveOut": ["finally で return して戻り値を上書きする書き方は扱わない。"]
+  },
+  "summary": [
+    "return で返す値を先に決める",
+    "呼び出し元へ戻る前に finally が動く",
+    "terminal.busy を false に戻す"
+  ],
+  "scenes": [
+    {
+      "id": "terminal-stays-busy",
+      "role": "example",
+      "title": "貸出が済んでも使用中のまま",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) {",
+        "      throw new Error(\"通信不可\");",
+        "    }",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    return \"再試行\";",
+        "  }",
+        "}",
+        "console.log(borrow(true));",
+        "console.log(terminal.busy);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["online", "terminal.busy", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "貸出を始めると、端末を使用中にします。",
+          "focus": [2],
+          "set": {
+            "terminal.busy": "true"
+          }
+        },
+        {
+          "say": "通信に成功する場合を試します。",
+          "focus": [12],
+          "set": {
+            "online": "true"
+          }
+        },
+        {
+          "say": "成功時の案内は貸出済です。",
+          "focus": [7],
+          "set": {
+            "戻り値": "貸出済"
+          }
+        },
+        {
+          "say": "端末の表示は、使用中のままです。",
+          "focus": [13],
+          "mark": [
+            {
+              "line": 13,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-terminal-cleanup",
+      "role": "syntax",
+      "title": "どちらの経路からも通る解除の行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "finallyはtry-catchの後に書きます。finally内の処理はtryとcatchの処理が実行された後に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "The finally block will always execute before control flow exits the try...catch...finally construct. It always executes, regardless of whether an exception was thrown or caught."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If the finally block is entered after a control flow statement (return, throw, break, continue) in the try or catch block, the effect of this statement is deferred until after the last statement executed in the finally block."
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) {",
+        "      throw new Error(\"通信不可\");",
+        "    }",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    return \"再試行\";",
+        "  } finally {",
+        "    terminal.busy = false;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13],
+      "panel": {
+        "kind": "values",
+        "items": ["返す予定の値", "terminal.busy"]
+      },
+      "beats": [
+        {
+          "say": "貸出が成功すると、貸出済を返すと決まります。",
+          "focus": [7],
+          "set": {
+            "返す予定の値": "貸出済"
+          }
+        },
+        {
+          "say": "通信に失敗すると、再試行を返すと決まります。",
+          "focus": [9],
+          "set": {
+            "返す予定の値": "再試行"
+          }
+        },
+        {
+          "say": "呼び出し元へ戻る前に finally が動きます。",
+          "speech": "呼び出し元へ戻る前にファイナリーが動きます。",
+          "part": {
+            "line": 10,
+            "text": "finally"
+          },
+          "type": [10, 11, 12],
+          "term": {
+            "text": "finally",
+            "ruby": "ふぁいなりー",
+            "note": "戻る前に通る処理"
+          }
+        },
+        {
+          "say": "terminal.busy を false に戻します。",
+          "speech": "ターミナルドットビジーをフォールスに戻します。",
+          "part": {
+            "line": 11,
+            "text": "terminal.busy"
+          },
+          "set": {
+            "terminal.busy": "false"
+          }
+        },
+        {
+          "say": "どちらの経路でも使用中の表示が消えます。",
+          "focus": [7, 9, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-terminal-cleanup-quiz",
+      "role": "quiz",
+      "title": "使用中を解除する位置",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "The finally block will always execute before control flow exits the try...catch...finally construct. It always executes, regardless of whether an exception was thrown or caught."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If the finally block is entered after a control flow statement (return, throw, break, continue) in the try or catch block, the effect of this statement is deferred until after the last statement executed in the finally block."
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) { throw new Error(\"通信不可\"); }",
+        "    terminal.busy = false; // A",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    terminal.busy = false; // B",
+        "    return \"再試行\";",
+        "  } finally {",
+        "    terminal.busy = false; // C",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 6, 7, 9, 10, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "代入を一か所だけ残すなら、どの位置で使用中の表示を解除しますか？",
+          "type": [5, 8, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-terminal-cleanup-answer",
+      "role": "answer",
+      "title": "使用中を解除する位置の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "The finally block will always execute before control flow exits the try...catch...finally construct. It always executes, regardless of whether an exception was thrown or caught."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If the finally block is entered after a control flow statement (return, throw, break, continue) in the try or catch block, the effect of this statement is deferred until after the last statement executed in the finally block."
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) { throw new Error(\"通信不可\"); }",
+        "    terminal.busy = false; // A",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    terminal.busy = false; // B",
+        "    return \"再試行\";",
+        "  } finally {",
+        "    terminal.busy = false; // C",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [11]
+        },
+        {
+          "say": "A は、成功の場合にだけ、この行を通ります。",
+          "speech": "エーは、成功の場合にだけ、この行を通ります。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、例外が出た場合にだけ、この行を通ります。",
+          "speech": "ビーは、例外が出た場合にだけ、この行を通ります。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、成功と失敗のどちらの場合にも、この行を通ります。",
+          "speech": "シーは、成功と失敗のどちらの場合にも、この行を通ります。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borrow-success-order",
+      "role": "apply",
+      "title": "成功時は解除してから戻る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If the finally block is entered after a control flow statement (return, throw, break, continue) in the try or catch block, the effect of this statement is deferred until after the last statement executed in the finally block."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) {",
+        "      throw new Error(\"通信不可\");",
+        "    }",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    return \"再試行\";",
+        "  } finally {",
+        "    terminal.busy = false;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["online", "terminal.busy", "返す予定の値", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "通信できる場合を試します。",
+          "focus": [1],
+          "set": {
+            "online": "true"
+          }
+        },
+        {
+          "say": "最初に、端末の表示が使用中になります。",
+          "focus": [2],
+          "set": {
+            "terminal.busy": "true"
+          }
+        },
+        {
+          "say": "try の return で、貸出済を返すと決まります。",
+          "speech": "トライのリターンで、貸出済を返すと決まります。",
+          "focus": [7],
+          "set": {
+            "返す予定の値": "貸出済"
+          }
+        },
+        {
+          "say": "まだ戻らず、先に使用中の表示を解除します。",
+          "focus": [11],
+          "set": {
+            "terminal.busy": "false"
+          }
+        },
+        {
+          "say": "表示を解除したあと、貸出済が返ります。",
+          "focus": [13],
+          "set": {
+            "戻り値": "貸出済"
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrow-failure-order",
+      "role": "apply",
+      "title": "失敗時は解除してから再試行を返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If the finally block is entered after a control flow statement (return, throw, break, continue) in the try or catch block, the effect of this statement is deferred until after the last statement executed in the finally block."
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) {",
+        "      throw new Error(\"通信不可\");",
+        "    }",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    return \"再試行\";",
+        "  } finally {",
+        "    terminal.busy = false;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["online", "terminal.busy", "返す予定の値", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "通信できない場合も、初めは使用中になります。",
+          "focus": [2],
+          "set": {
+            "online": "false",
+            "terminal.busy": "true"
+          }
+        },
+        {
+          "say": "ここで通信不可の例外が出ます。",
+          "focus": [5]
+        },
+        {
+          "say": "catch の return で、再試行を返すと決まります。",
+          "speech": "キャッチのリターンで、再試行を返すと決まります。",
+          "focus": [9],
+          "set": {
+            "返す予定の値": "再試行"
+          }
+        },
+        {
+          "say": "今度も、戻る前に使用中の表示を解除します。",
+          "focus": [11],
+          "set": {
+            "terminal.busy": "false"
+          }
+        },
+        {
+          "say": "表示を解除したあと、再試行が返ります。",
+          "focus": [13],
+          "set": {
+            "戻り値": "再試行"
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrow-terminal-results",
+      "role": "apply",
+      "title": "戻った直後の端末の値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If the finally block is entered after a control flow statement (return, throw, break, continue) in the try or catch block, the effect of this statement is deferred until after the last statement executed in the finally block."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const terminal = { busy: false };",
+        "function borrow(online: boolean): string {",
+        "  terminal.busy = true;",
+        "  try {",
+        "    if (!online) {",
+        "      throw new Error(\"通信不可\");",
+        "    }",
+        "    return \"貸出済\";",
+        "  } catch {",
+        "    return \"再試行\";",
+        "  } finally {",
+        "    terminal.busy = false;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "borrow(true)",
+            "result": "貸出済",
+            "note": "戻った直後は false"
+          },
+          {
+            "call": "borrow(false)",
+            "result": "再試行",
+            "note": "戻った直後は false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "通信できた場合は、貸出済が返ります。",
+          "focus": [7],
+          "row": [0]
+        },
+        {
+          "say": "通信できない場合は、再試行が返ります。",
+          "focus": [9],
+          "row": [1]
+        },
+        {
+          "say": "戻った直後の terminal.busy は、どちらも false です。",
+          "speech": "戻った直後のターミナルドットビジーは、どちらもフォールスです。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2fbd593f2bc5925afc4045e8f0095517e1f2715f3930422ccc1d3053929526a2"
+  }
+}

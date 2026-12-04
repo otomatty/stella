@@ -1,0 +1,363 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "読み込んだ蔵書情報が `object` に当たり、かつ `null` と配列のどちらでもないことを確かめられる。",
+    "stuck": "typeof の結果が object でも、保存先からは未記録を表す null や蔵書の一覧が届く。",
+    "points": [
+      "object という判定に null と配列を外す条件を足し、三つの条件が成り立つ値だけを候補にする。"
+    ],
+    "leaveOut": ["プロパティの検査と JSON.parse のエラー処理は扱わない。"]
+  },
+  "summary": [
+    "typeof が object になる値から null と配列を外す",
+    "三つの条件を通った値を蔵書情報の候補にする"
+  ],
+  "scenes": [
+    {
+      "id": "object-check-alone",
+      "role": "example",
+      "title": "蔵書の一覧も判定を通る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In the printAll function, we try to check if strs is an object to see if it’s an array type (now might be a good time to reinforce that arrays are object types in JavaScript). But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "function isCatalogEntry(value: unknown): boolean {",
+        "  return typeof value === \"object\";",
+        "}",
+        "const entry = { shelf: \"M3\" };",
+        "const list = [entry];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "typeof の結果"]
+      },
+      "beats": [
+        {
+          "say": "一冊分の記録には、棚コードが入っています。",
+          "focus": [3],
+          "set": {
+            "入力": "{ shelf: \"M3\" }"
+          }
+        },
+        {
+          "say": "保存先からは、蔵書の一覧も届きます。",
+          "focus": [4],
+          "set": {
+            "入力": "[entry]"
+          }
+        },
+        {
+          "say": "一覧でも、typeof の結果は object です。",
+          "speech": "一覧でも、タイプオブの結果はオブジェクトです。",
+          "part": {
+            "line": 1,
+            "text": "typeof value"
+          },
+          "set": {
+            "typeof の結果": "\"object\""
+          }
+        },
+        {
+          "say": "未記録の null も、同じ条件を通ります。",
+          "speech": "未記録のヌルも、同じ条件を通ります。",
+          "focus": [1],
+          "set": {
+            "入力": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "require-three-checks",
+      "role": "syntax",
+      "title": "三つの条件を合わせて候補を選ぶ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "return typeof value === \"object\" && value !== null;"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        }
+      ],
+      "code": [
+        "function isCatalogEntry(value: unknown): boolean {",
+        "  return (",
+        "    typeof value === \"object\" &&",
+        "    value !== null &&",
+        "    !Array.isArray(value)",
+        "  );",
+        "}"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["value の型", "残った候補"]
+      },
+      "beats": [
+        {
+          "say": "受け取った時点では、value の型は unknown です。",
+          "speech": "受け取った時点では、バリューの型はアンノウンです。",
+          "focus": [0],
+          "set": {
+            "value の型": "unknown"
+          }
+        },
+        {
+          "say": "最初は typeof の結果を確かめます。",
+          "speech": "最初はタイプオブの結果を確かめます。",
+          "type": [1, 2],
+          "focus": [2],
+          "set": {
+            "value の型": "object | null"
+          }
+        },
+        {
+          "say": "次の比較で null を外します。",
+          "speech": "次の比較でヌルを外します。",
+          "type": [3],
+          "focus": [3],
+          "set": {
+            "value の型": "object",
+            "残った候補": "null 以外のオブジェクト"
+          }
+        },
+        {
+          "say": "最後に、配列を候補から外します。",
+          "type": [4],
+          "focus": [4],
+          "set": {
+            "残った候補": "配列以外のオブジェクト"
+          }
+        },
+        {
+          "say": "三つとも成り立ったときに true を返します。",
+          "speech": "三つとも成り立ったときにトゥルーを返します。",
+          "type": [5, 6],
+          "focus": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "choose-catalog-check-quiz",
+      "role": "quiz",
+      "title": "一冊分の候補だけを通す条件",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In the printAll function, we try to check if strs is an object to see if it’s an array type (now might be a good time to reinforce that arrays are object types in JavaScript). But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        }
+      ],
+      "code": [
+        "function isCatalogEntry(value: unknown): boolean {",
+        "// A",
+        "  return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+        "// B",
+        "  return typeof value === \"object\" && !Array.isArray(value);",
+        "// C",
+        "  return typeof value === \"object\" && value !== null;",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "null と配列を両方外す行はどれでしょうか。",
+          "speech": "ヌルと配列を両方外す行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-catalog-check-answer",
+      "role": "answer",
+      "title": "一冊分の候補だけを通す条件の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "In the printAll function, we try to check if strs is an object to see if it’s an array type (now might be a good time to reinforce that arrays are object types in JavaScript). But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        }
+      ],
+      "code": [
+        "function isCatalogEntry(value: unknown): boolean {",
+        "// A",
+        "  return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+        "// B",
+        "  return typeof value === \"object\" && !Array.isArray(value);",
+        "// C",
+        "  return typeof value === \"object\" && value !== null;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、null と配列の両方を外します。",
+          "speech": "エーは、ヌルと配列の両方を外します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 2,
+            "text": "!Array.isArray(value)"
+          }
+        },
+        {
+          "say": "B は、null が候補に残ります。",
+          "speech": "ビーは、ヌルが候補に残ります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、配列が候補に残ります。",
+          "speech": "シーは、配列が候補に残ります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-catalog-shapes",
+      "role": "apply",
+      "title": "保存先からの三つの値で試す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "return typeof value === \"object\" && value !== null;"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true. Otherwise it will be false."
+        }
+      ],
+      "code": [
+        "function isCatalogEntry(value: unknown): boolean {",
+        "  return (",
+        "    typeof value === \"object\" &&",
+        "    value !== null &&",
+        "    !Array.isArray(value)",
+        "  );",
+        "}",
+        "const entry = { shelf: \"M3\" };",
+        "const list = [entry];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "isCatalogEntry(entry)",
+            "result": "true"
+          },
+          {
+            "call": "isCatalogEntry(list)",
+            "result": "false"
+          },
+          {
+            "call": "isCatalogEntry(null)",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一冊分の記録で、三つの条件を確かめます。",
+          "focus": [7]
+        },
+        {
+          "say": "この記録は三つの条件を通ります。",
+          "focus": [2, 3, 4],
+          "row": [0]
+        },
+        {
+          "say": "一覧は、最後の条件で候補から外れます。",
+          "focus": [4, 8],
+          "row": [1]
+        },
+        {
+          "say": "未記録の null は、二つ目の条件で外れます。",
+          "speech": "未記録のヌルは、二つ目の条件で外れます。",
+          "focus": [3],
+          "row": [2]
+        },
+        {
+          "say": "ここまでで選んだのは、蔵書情報の候補です。",
+          "focus": [0]
+        },
+        {
+          "say": "棚コードの中身は、ここでは調べていません。",
+          "part": {
+            "line": 7,
+            "text": "shelf: \"M3\""
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "13cd8694cc1e5a76e8b32dc889f51f50ed7de76cd7ba065858f60532d628bbd3"
+  }
+}

@@ -1,9 +1,198 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u03-for-loops@4",
-  "contentHash": "55dd63d1cbdd4c01f84969b1b19227915bfedfa01b74c28c985918efb249c660",
+  "unitId": "devlab-ts-ch04/u03-for-loops@7",
+  "contentHash": "7b0f0bda3a81c8037a3cec95c0f1ea88170dce481f54e3ed1bedcc631cd4b4a5",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-positions/t1-best-index/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。棚の空きの数と添字を記録し、同じ空きの数なら先に見つけた添字を返す流れをコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-positions/t2-descending-index/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-for-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。末尾から 0 まで添字を戻し、新しい返却番号から結果に追加する流れをコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-positions/t3-step/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-for-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。添字を 3 ずつ更新し、等間隔に選んだ棚の空きの数を集める流れをコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-positions/t4-array-entries/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。配列の entries() の組から添字と書名を受け取り、受付順の案内を組み立てる流れをコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-positions/t5-text-positions/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-mdn-js-string-charat-20261130",
+        "SRC-mdn-js-logical-and-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。半角の棚番号を添字で読み、数字が見つかった位置を集めて返す流れをコード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-positions/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-subtraction-assignment-20261204",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "最少の位置、末尾からの歩幅、entries() の組、棚番号の数字の位置を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-arrays/t1-running-values/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-subtraction-assignment-20261204",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。注文の購入費を引いた直後に残額を追加する位置を、コード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-arrays/t2-paired-indices/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-for-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。二つの配列を同じ添字で読み、短い方の長さまで組を作る流れを、コード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-arrays/t3-nested-loops/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。外側で部屋を選び、内側で棚札を集める流れを、コード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-arrays/t4-seen-values/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-oida-typescript-array-includes",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-string-repeat-20261130",
+        "SRC-mdn-js-array-includes-20261204",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。結果の配列で会員番号が既出かを調べる流れを、コード例・確認問題・結果で説明。スライドでは repeat も復習。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-arrays/t5-slice-by-step/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-array-slice-20261203",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-for-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。次の開始位置まで予約を切り出し、短い最終ページも残す流れを、コード例・確認問題・結果で説明。スライドでは歩幅の入力条件も確認。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-arrays/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-subtraction-assignment-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-array-push",
+        "SRC-oida-typescript-array-includes",
+        "SRC-mdn-js-array-slice-20261203"
+      ],
+      "usedFor": "購入後の残額、部屋ごとの棚札と点検記録の対応、既出の会員番号、ページの終端を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",

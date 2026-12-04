@@ -1,9 +1,372 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u05-exceptions@4",
-  "contentHash": "35fcdf87191b8ba9a97e3862c63ab597b8727cc1394ac814edef480f585b93cc",
+  "unitId": "devlab-ts-ch04/u05-exceptions@9",
+  "contentHash": "4e4455feb2ef56135aa318e0ed17a4db0fd562bdf6f7763fece6e40ef49ef6f2",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-input-checks/t1-regex-boundaries/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。棚札の両端を指定した照合と、部分一致との違いをコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-input-checks/t2-regex-quantity/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-typescriptbook-builtin-api-regexp"
+      ],
+      "usedFor": "スライドと絵コンテで参照。返却番号のハイフンと数字に対する回数指定をコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-input-checks/t3-catch-failure/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-try-catch-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。蔵書の読み込みで例外が出たときに窓口への案内を返す経路をコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-input-checks/t4-read-json/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。棚の記録を配列へ読み戻す操作と、無効な JSON で例外を受ける経路をコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-input-checks/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-json-parse-20261204"
+      ],
+      "usedFor": "棚札の両端、返却番号の出現回数、例外時の案内、JSON の形を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/t1-url/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-url-constructor-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。案内リンクを基準なしで読み、読めない入力で catch に移る流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/t2-hostname/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-url-hostname-20261204",
+        "SRC-mdn-api-url-constructor-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-url-host-20261204",
+        "SRC-mdn-api-url-pathname-20261204",
+        "SRC-mdn-api-url-port-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。URL のホスト名・ホスト・ポート番号・パスの違いをコード例で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/t3-decode-component/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-decodeuricomponent-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-glossary-percent-encoding-20261204",
+        "SRC-mdn-js-urierror-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。書名に含まれる %20 の復号と、不完全な符号に対する URIErrorをコード例で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/t4-unknown/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型が分からない通知を受けて文字列に絞る操作と、strict での catch 変数の型を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/t5-instanceof-message/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-string-function",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。貸出端末の通知を Error に絞って理由を読み、例外として受け取った通知にも同じ確認を使う操作を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/t6-error-name/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-mdn-api-url-constructor-20261204",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。控えのリンクを読み取れなかった例外を Error に絞って種類の名前を読み、成功時の記録と照合する流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-handle-errors/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-api-url-constructor-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-api-url-hostname-20261204",
+        "SRC-mdn-js-decodeuricomponent-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-mdn-js-string-function"
+      ],
+      "usedFor": "基準 URL とホスト名、URL の一部の復号、unknown の絞り込み、Error の説明と種類の名前を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/t1-bigint-conversion/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-bigint",
+        "SRC-mdn-js-bigint-constructor-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-number-max-safe-integer-20261204",
+        "SRC-mdn-js-number-issafeinteger-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。長い資料番号の変換で桁を保つ書き方と、変換に失敗したときの処理をコード例・確認問題・実行結果で説明。安全な整数の範囲と、元の文字列から BigInt に変換した結果を絵コンテで確認。安全な整数の範囲を超える変換で丸めが起こる例も参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/t2-void-validator/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-try-catch-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。印刷前に棚札を検証する void 関数と、空白だけの場合の例外をコード例・確認問題・実行結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/t3-range-error/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-rangeerror-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-rangeerror-constructor-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。閲覧席の範囲外を RangeError で伝え、捕まえた例外から理由を読む流れをコード例・確認問題・実行結果で説明。RangeError の生成時に渡すメッセージの仕様を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/t4-non-null-object/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-object-keys-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。蔵書情報の typeof と null の除外を組み合わせる判定をコード例・確認問題・実行結果で説明。typeof の結果と Object.keys が返すキーを絵コンテで確認。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/t5-property-in/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-in-operator-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptlang-release-notes-4-9-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。in によるキーの確認と、その直後のプロパティの型 unknownをコード例で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/t6-validate-json-field/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-in-operator-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptlang-release-notes-4-9-20261204",
+        "SRC-mdn-js-typeof"
+      ],
+      "usedFor": "スライドと絵コンテで参照。JSON の貸出日数のキーを in で確認した直後の型 unknown と、値の型の確認をコード例で説明。JSON の数値と文字列、および typeof の判定を絵コンテで比較。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-validate-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-bigint",
+        "SRC-mdn-js-bigint-constructor-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-json-parse-20261204"
+      ],
+      "usedFor": "BigInt の変換失敗、void 関数の正常終了、RangeError の見分け方、JSON から得た値の条件を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-recover-and-clean-up/t1-catch-each/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。ループ内で貸出記録の例外を受け、後続も読んで失敗した位置を返す流れをコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-recover-and-clean-up/t2-error-cause/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-error-cause-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。案内用の例外に元の読み取り例外を残し、呼び出し元で種類と案内を確かめる流れをコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-recover-and-clean-up/t3-finally/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-try-catch-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。通信に成功する経路と失敗する経路で、戻る前の使用中表示の解除を追う流れをコード例・確認問題・結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-recover-and-clean-up/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-mdn-js-error-cause-20261204",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "記録ごとの例外の捕捉、Error.cause による原因の引き継ぎ、finally の実行順を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",

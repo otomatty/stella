@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "文字列の棚コードを `JSON.stringify` に渡し、引用符を含む表示で記録できる。",
+    "stuck": "ソースに見える引用符が、表示する文字列にも入っていると思ってしまう。",
+    "points": ["文字列の棚コードを JSON.stringify に渡すと、引用符を含む JSON 文字列になる。"],
+    "leaveOut": ["変換できない値、整形、オプション引数。"]
+  },
+  "summary": ["元の棚コードは H6 の二文字", "JSON.stringify の結果は引用符付きの H6"],
+  "scenes": [
+    {
+      "id": "raw-shelf-code",
+      "role": "example",
+      "title": "棚コードをそのまま表示",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON strings must be delimited by double (not single) quotes:"
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        }
+      ],
+      "code": ["const shelfCode = \"H6\";"],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["元の棚コード"]
+      },
+      "beats": [
+        {
+          "say": "記録に添える棚コードは H6 です。",
+          "speech": "記録に添える棚コードはエイチシックスです。",
+          "part": {
+            "line": 0,
+            "text": "\"H6\""
+          }
+        },
+        {
+          "say": "元の棚コードに入っているのは、H6 の二文字です。",
+          "speech": "元の棚コードに入っているのは、エイチシックスの二文字です。",
+          "part": {
+            "line": 0,
+            "text": "H6"
+          },
+          "set": {
+            "元の棚コード": "H6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stringify-shelf-code",
+      "role": "syntax",
+      "title": "棚コードの変換",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON strings must be delimited by double (not single) quotes:"
+        }
+      ],
+      "code": ["const shelfCode = \"H6\";", "const loggedCode = JSON.stringify(shelfCode);"],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["loggedCode", "文字列の内訳"]
+      },
+      "beats": [
+        {
+          "say": "元の棚コードを引数として渡します。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "shelfCode"
+          }
+        },
+        {
+          "say": "JSON.stringify が棚コードを JSON 文字列にします。",
+          "speech": "ジェイソン ドット ストリンギファイが棚コードをジェイソン文字列にします。",
+          "term": {
+            "text": "stringify",
+            "ruby": "すとりんぎふぁい",
+            "note": "JSON.stringify"
+          },
+          "part": {
+            "line": 1,
+            "text": "JSON.stringify"
+          }
+        },
+        {
+          "say": "変換した文字列を loggedCode に入れます。",
+          "speech": "変換した文字列をログドコードに入れます。",
+          "part": {
+            "line": 1,
+            "text": "loggedCode"
+          }
+        },
+        {
+          "say": "変換後は H6 の両端に引用符が入ります。",
+          "speech": "変換後はエイチシックスの両端に引用符が入ります。",
+          "set": {
+            "loggedCode": "\"H6\""
+          }
+        },
+        {
+          "say": "引用符も変換した文字列の一部です。",
+          "set": {
+            "文字列の内訳": "引用符、H6、引用符"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-json-shelf-code-quiz",
+      "role": "quiz",
+      "title": "引用符を含む棚コードの記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON strings must be delimited by double (not single) quotes:"
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "If replacer is anything other than a function or an array (e.g., null or not provided), all string-keyed properties of the object are included in the resulting JSON string."
+        }
+      ],
+      "code": [
+        "const shelfCode = \"H6\";",
+        "// A",
+        "const loggedCode = JSON.stringify(shelfCode);",
+        "// B",
+        "const loggedCode = shelfCode;",
+        "// C",
+        "const loggedCode = JSON.stringify({ shelfCode });"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚コードを引用符付きの JSON 文字列にする行はどれですか。",
+          "speech": "棚コードを引用符付きのジェイソン文字列にする行はどれですか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-json-shelf-code-answer",
+      "role": "answer",
+      "title": "引用符を含む棚コードの記録の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON strings must be delimited by double (not single) quotes:"
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "If replacer is anything other than a function or an array (e.g., null or not provided), all string-keyed properties of the object are included in the resulting JSON string."
+        }
+      ],
+      "code": [
+        "const shelfCode = \"H6\";",
+        "// A",
+        "const loggedCode = JSON.stringify(shelfCode);",
+        "// B",
+        "const loggedCode = shelfCode;",
+        "// C",
+        "const loggedCode = JSON.stringify({ shelfCode });"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚コードの文字列を JSON に変換します。",
+          "speech": "エーは、棚コードの文字列をジェイソンに変換します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、元の二文字をそのまま入れます。",
+          "speech": "ビーは、元の二文字をそのまま入れます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、棚コードを含むオブジェクトを変換します。",
+          "speech": "シーは、棚コードを含むオブジェクトを変換します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-shelf-outputs",
+      "role": "apply",
+      "title": "変換前と変換後の表示",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "JSON strings must be delimited by double (not single) quotes:"
+        }
+      ],
+      "code": ["const shelfCode = \"H6\";", "const loggedCode = JSON.stringify(shelfCode);"],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["元の棚コード", "変換した文字列"]
+      },
+      "beats": [
+        {
+          "say": "上の行が元の棚コードです。",
+          "focus": [0],
+          "type": [0]
+        },
+        {
+          "say": "元の文字列に入っているのは、H6 の二文字です。",
+          "speech": "元の文字列に入っているのは、エイチシックスの二文字です。",
+          "part": {
+            "line": 0,
+            "text": "H6"
+          },
+          "set": {
+            "元の棚コード": "H6"
+          }
+        },
+        {
+          "say": "変換した文字列は loggedCode に入ります。",
+          "speech": "変換した文字列はログドコードに入ります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "loggedCode"
+          }
+        },
+        {
+          "say": "変換した文字列には、H6 の両端の引用符も入ります。",
+          "speech": "変換した文字列には、エイチシックスの両端の引用符も入ります。",
+          "part": {
+            "line": 1,
+            "text": "JSON.stringify"
+          },
+          "set": {
+            "変換した文字列": "\"H6\""
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "19f88e019a911d2a922c025c28b8ad1f32d32b5e09fdba5d35ddb147542b1663"
+  }
+}
