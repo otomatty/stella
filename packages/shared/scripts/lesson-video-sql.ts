@@ -1,11 +1,11 @@
-import type { Lesson, Stage } from "../../../apps/web/src/data/types.js";
+import type { ContentLesson, ContentStage } from "../../content/src/manifest.js";
 import { videoManifestKey, type VideoManifest } from "../../content/src/material-video.js";
 import { lessonUuid } from "./seed-ids.js";
 
 export function lessonVideoColumns(
   tenantId: string,
   stageId: string,
-  lesson: Lesson,
+  lesson: ContentLesson,
   videoManifest: VideoManifest | null,
 ) {
   // 台本を削除したら解除。manifest が無い／対象外なら既存値を保持する。
@@ -36,7 +36,7 @@ function sqlValue(value: string | null | undefined): string {
 
 /** 配布済みの動画があるレッスンだけを更新する。失敗の項目では既存の動画を保つ。 */
 export function lessonVideoStatements(
-  stages: readonly Stage[],
+  stages: readonly ContentStage[],
   manifest: VideoManifest,
   tenantId = "ses",
 ): string[] {

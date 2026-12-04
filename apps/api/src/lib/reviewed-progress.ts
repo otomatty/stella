@@ -1,7 +1,7 @@
-import { and, eq, or, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { NormalizedProgressRow } from "@stella/shared/study/progress-sync";
 import type { Db } from "../db/client.js";
-import { lessonProgress, lessons, submissions } from "../db/schema.js";
+import { lessonProgress, lessons } from "../db/schema.js";
 import {
   isProblemStepLesson,
   isProblemTaskOverviewLesson,
@@ -10,66 +10,16 @@ import {
 import { chunk } from "./enrollment-bulk.js";
 import { inIds } from "./sql-in.js";
 
-/**
- * 合格提出をそのレッスンの課題の合格として数える条件。`submissions.lesson_id` で `lessons` を
- * JOIN したクエリに足す。旧形式の提出の lesson_id / assignment_id は受講者が送る値なので、
- * コードレッスンは提出の課題がレッスンの課題 (`lessons.assignment_id`) と一致するものだけ。
- * assignment レッスンは従来どおり。
- */
-export function passCountsForLesson() {
-  return or(
-    eq(lessons.type, "assignment"),
-    and(eq(lessons.type, "code"), eq(lessons.assignmentId, submissions.assignmentId)),
-  );
-}
-
 /** SELECT 1 件に渡す ID リストの件数。 */
 const IDS_PER_QUERY = 90;
 
-/**
- * 受講者のレビュー合格があるコードレッスン。
- *
- * 旧形式の提出の lesson_id / assignment_id は受講者が送る値なので、指したレッスンの課題
- * (`lessons.assignment_id`) への提出である合格だけを数える。別の課題を名乗る提出の合格で
- * そのレッスンの完了を作らせない。`codeLessonIds` は呼び出し側で
- * `type = 'code'` を確かめたものを渡す。
- */
-export async function reviewedPassLessonIds(
-  db: Db,
-  userId: string,
-  codeLessonIds: readonly string[],
-): Promise<Set<string>> {
-  const passed = new Set<string>();
-  for (const ids of chunk([...codeLessonIds], IDS_PER_QUERY)) {
-    const rows = await db
-      .selectDistinct({ lessonId: submissions.lessonId })
-      .from(submissions)
-      .innerJoin(
-        lessons,
-        and(
-          eq(lessons.id, submissions.lessonId),
-          eq(lessons.assignmentId, submissions.assignmentId),
-        ),
-      )
-      .where(
-        and(
-          eq(submissions.studentId, userId),
-          eq(submissions.verdict, "pass"),
-          inIds(submissions.lessonId, ids),
-        ),
-      );
-    for (const r of rows) if (r.lessonId) passed.add(r.lessonId);
-  }
-  return passed;
-}
-
 export interface ReviewedProgress {
   rows: NormalizedProgressRow[];
-  /** 完了をレビューの合格、または課題の一覧の合格から決めたレッスン。問題のレッスンは含めない。 */
+  /** 完了を課題の合格から決める課題一覧レッスン。 */
   reviewedLessonIds: Set<string>;
 }
 
-/** 現存するレッスンの進捗を返す。コードはレビュー、一覧は課題の合格で完了を決め、問題のレッスンは捨てる。 */
+/** 現存するレッスンの進捗を返す。課題一覧は課題の合格で完了を決め、個々の問題の進捗は除く。 */
 export async function reviewedProgressRows(
   db: Db,
   userId: string,
@@ -78,7 +28,6 @@ export async function reviewedProgressRows(
   const existing = new Set<string>();
   const problemSteps = new Set<string>();
   const reviewed = new Set<string>();
-  const problemOverviewLessonIds = new Set<string>();
   const passed = new Set<string>();
   for (const ids of chunk(
     rows.map((r) => r.lessonId),
@@ -87,32 +36,18 @@ export async function reviewedProgressRows(
     const existingLessons = await db
       .select({
         id: lessons.id,
-        type: lessons.type,
         problemStep: isProblemStepLesson(sql`lessons.id`),
         problemOverview: isProblemTaskOverviewLesson(sql`lessons.id`),
       })
       .from(lessons)
       .where(inIds(lessons.id, ids));
-    const codeLessonIds: string[] = [];
     for (const row of existingLessons) {
       existing.add(row.id);
-      if (row.problemStep) {
-        problemSteps.add(row.id);
-        continue;
-      }
-      if (row.problemOverview) {
-        reviewed.add(row.id);
-        problemOverviewLessonIds.add(row.id);
-        continue;
-      }
-      if (row.type !== "code") continue;
-      reviewed.add(row.id);
-      codeLessonIds.push(row.id);
+      if (row.problemStep) problemSteps.add(row.id);
+      else if (row.problemOverview) reviewed.add(row.id);
     }
-    const ok = await reviewedPassLessonIds(db, userId, codeLessonIds);
-    for (const id of ok) passed.add(id);
   }
-  for (const row of await loadPassedOverviewLessons(db, [userId], [...problemOverviewLessonIds])) {
+  for (const row of await loadPassedOverviewLessons(db, [userId], [...reviewed])) {
     passed.add(row.lessonId);
   }
   return {
@@ -123,8 +58,7 @@ export async function reviewedProgressRows(
           ? {
               ...r,
               completed: passed.has(r.lessonId),
-              countsTowardActivity:
-                !problemOverviewLessonIds.has(r.lessonId) && r.countsTowardActivity,
+              countsTowardActivity: false,
             }
           : r,
       ),

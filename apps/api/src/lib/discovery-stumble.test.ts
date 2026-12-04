@@ -2,9 +2,8 @@
  * つまずき検知 (Phase 4) — **記録する短文に受講者の入力を混ぜない**ことを固定する。
  *
  * `discovery_requests.topic` は講師の待ち行列に並び、そのまま生成プロンプトの
- * `<discovery_context>` へ入る。提出ボディの `assignmentTitle` は VS Code 拡張が
- * 自由に詰められる値なので、ここを通してしまうと受講者が講師の画面と AI の入力に
- * 任意の文を書けることになる。レッスンが引けなければ行は積まない。
+ * `<discovery_context>` へ入る。短文は保存済みのレッスン名から組み、レッスンを
+ * 特定できない場合はリクエストを積まない。
  */
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,7 +11,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Db } from "../db/client.js";
 import {
   countFailedQuizAttempts,
-  resolveAssignmentTitle,
   resolveLessonStage,
   upsertDiscoveryRequest,
 } from "./discovery-data.js";
@@ -24,7 +22,6 @@ vi.mock("./discovery-data.js", async (importOriginal) => {
     ...actual,
     countFailedQuizAttempts: vi.fn(),
     resolveLessonStage: vi.fn(),
-    resolveAssignmentTitle: vi.fn(),
     upsertDiscoveryRequest: vi.fn(async () => undefined),
   };
 });
@@ -44,34 +41,12 @@ beforeEach(() => {
     stageId: "id-b",
     lessonTitle: "配列の操作",
   });
-  vi.mocked(resolveAssignmentTitle).mockResolvedValue("配列を並べ替える");
 });
 
 describe("noteSubmissionStumble — 受講者の入力を混ぜない", () => {
-  it("題名は D1 の正本 (assignments.title) から引く", async () => {
-    await noteSubmissionStumble(db, {
-      lessonId: "lesson-1",
-      assignmentId: "a1",
-    });
-    expect(resolveAssignmentTitle).toHaveBeenCalledWith(db, "a1");
-    expect(lastTopic()).toBe("課題「配列を並べ替える」");
-  });
-
-  it("正本に無い課題は汎用文言 + レッスン名に落とす", async () => {
-    vi.mocked(resolveAssignmentTitle).mockResolvedValue(null);
-    await noteSubmissionStumble(db, {
-      lessonId: "lesson-1",
-      assignmentId: "a1",
-    });
-    expect(lastTopic()).toBe("課題のつまずき（配列の操作）");
-  });
-
-  it("課題 id が無ければ引き当てずに汎用文言 (提出の題名は使わない)", async () => {
-    await noteSubmissionStumble(db, {
-      lessonId: "lesson-1",
-      assignmentId: null,
-    });
-    expect(resolveAssignmentTitle).not.toHaveBeenCalled();
+  it("つまずきの文言は D1 のレッスン名から組む", async () => {
+    await noteSubmissionStumble(db, { lessonId: "lesson-1" });
+    expect(resolveLessonStage).toHaveBeenCalledWith(db, "lesson-1");
     expect(lastTopic()).toBe("課題のつまずき（配列の操作）");
   });
 
@@ -79,14 +54,13 @@ describe("noteSubmissionStumble — 受講者の入力を混ぜない", () => {
     vi.mocked(resolveLessonStage).mockResolvedValue(null);
     await noteSubmissionStumble(db, {
       lessonId: "missing-lesson",
-      assignmentId: "a1",
     });
     expect(resolveLessonStage).toHaveBeenCalledWith(db, "missing-lesson");
     expect(upsertDiscoveryRequest).not.toHaveBeenCalled();
   });
 
   it("レッスンに紐づかない提出は見送る", async () => {
-    await noteSubmissionStumble(db, { lessonId: null, assignmentId: "a1" });
+    await noteSubmissionStumble(db, { lessonId: null });
     expect(upsertDiscoveryRequest).not.toHaveBeenCalled();
   });
 });

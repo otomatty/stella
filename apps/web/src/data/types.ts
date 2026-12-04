@@ -9,7 +9,7 @@ export type AvatarTone = "c1" | "c2" | "c3" | "c4" | "c5" | "c6";
 
 export type StageColor = "indigo" | "green" | "amber" | "slate";
 
-export type LessonType = "video" | "slides" | "text" | "quiz" | "assignment" | "code";
+export type LessonType = "video" | "slides" | "text" | "quiz" | "assignment";
 
 export type LessonStatus = "done" | "active" | "todo" | "locked";
 
@@ -48,7 +48,7 @@ export interface Lesson {
   pdfPath?: string;
   /** `text` レッスンの本文 (将来 CMS 化までは fixtures 直書き) */
   markdown?: string;
-  /** `code` / `assignment` で参照する `@stella/shared` の Assignment.id (P2 で使用) */
+  /** CMS の提出レッスンで使う任意の課題 ID。 */
   assignmentId?: string;
   /** 想定総ページ数 (slides) — 進捗バー初期表示用、 実際の numPages は PDF 読み込み後に確定 */
   totalPages?: number;

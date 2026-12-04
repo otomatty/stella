@@ -3,11 +3,16 @@ import type { Lesson, Stage } from "@/data/types";
 import { lessonSubmissionTarget, submissionMatchesTarget } from "./lesson-submissions";
 
 const targetOf = (
-  type: Lesson["type"],
+  type: Lesson["type"] | "code",
   format: Stage["format"] = 2,
   taskId: string | null = null,
   assignmentId?: string,
-) => lessonSubmissionTarget({ format, lesson: { id: "lesson-1", type, assignmentId }, taskId });
+) =>
+  lessonSubmissionTarget({
+    format,
+    lesson: { id: "lesson-1", type: type as Lesson["type"], assignmentId },
+    taskId,
+  });
 
 describe("lessonSubmissionTarget", () => {
   it("新形式の課題文レッスンは課題を対象にする", () => {
@@ -40,28 +45,13 @@ describe("lessonSubmissionTarget", () => {
     ).toEqual({ kind: "legacy", lessonId: "lesson-1" });
   });
 
-  it("旧形式の code は assignmentId があるときだけ対象にする", () => {
-    expect(targetOf("code", 1, null, "assignment-1")).toEqual({
-      kind: "legacy",
-      lessonId: "lesson-1",
-      assignmentId: "assignment-1",
-    });
-    expect(targetOf("code", 1)).toBeNull();
-  });
-
   it("format 2 の assignment は旧形式として扱わない", () => {
     expect(targetOf("assignment", 2, "task-1", "assignment-1")).toBeNull();
   });
 
-  it("format 2 の code レッスン (assignmentId あり) は legacy を対象にする", () => {
-    expect(targetOf("code", 2, null, "assignment-1")).toEqual({
-      kind: "legacy",
-      lessonId: "lesson-1",
-      assignmentId: "assignment-1",
-    });
-  });
-
-  it("format 2 の code レッスン (assignmentId なし) は対象がない", () => {
+  it("古い API が返す code レッスンは提出の対象に含めない", () => {
+    expect(targetOf("code", 1, null, "assignment-1")).toBeNull();
+    expect(targetOf("code", 2, null, "assignment-1")).toBeNull();
     expect(targetOf("code", 2)).toBeNull();
     expect(targetOf("code", 2, "task-1")).toBeNull();
   });

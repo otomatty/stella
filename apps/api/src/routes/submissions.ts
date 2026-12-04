@@ -18,9 +18,6 @@ import {
 
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import type { RouteReason } from "@stella/shared/review/ai-review";
-import { nextSubmissionAttempt } from "@stella/shared/review/escalation";
-import { isGradingSummary, parseGradingSummary } from "@stella/shared/review/grading-summary";
-import type { GradingSummary } from "@stella/shared/review/types";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { and, desc, eq, getTableColumns, isNull, sql } from "drizzle-orm";
@@ -54,7 +51,6 @@ import {
   createTaskSubmission,
   readSubmissionFiles,
   reviewTaskSubmission,
-  syncReviewedLesson,
 } from "../lib/task-submission.js";
 import {
   brokenRecordsOf,
@@ -83,6 +79,7 @@ type AuthorProfile = Awaited<ReturnType<typeof profileFor>>;
  * だけが返す。
  */
 const {
+  gradingSummary: _gradingSummary,
   taskSnapshot: _taskSnapshot,
   localResult: _localResult,
   testHashes: _testHashes,
@@ -94,7 +91,13 @@ const {
 
 type SubmissionSummary = Omit<
   SubmissionSelect,
-  "taskSnapshot" | "localResult" | "testHashes" | "debuggingRecord" | "supportLog" | "machineCheck"
+  | "gradingSummary"
+  | "taskSnapshot"
+  | "localResult"
+  | "testHashes"
+  | "debuggingRecord"
+  | "supportLog"
+  | "machineCheck"
 >;
 
 /**
@@ -137,7 +140,6 @@ function toSummaryRow(
           )
         : [],
     rubric: revealDrafts || decided ? s.rubric : [],
-    grading_summary: parseGradingSummary(s.gradingSummary),
     review_notes:
       !revealDrafts && s.reviewSource === "manual"
         ? ""
@@ -267,147 +269,7 @@ submissionsRoute.get("/api/submissions", async (c) => {
   }
 });
 
-/** 同一課題の直近提出を 1 件引く (新しい行の attempt を決めるため)。 */
-async function latestForAssignment(
-  db: Db,
-  studentId: string,
-  assignmentId: string,
-): Promise<{ attempt: number } | null> {
-  const rows = await db
-    .select({ attempt: submissions.attempt })
-    .from(submissions)
-    .where(and(eq(submissions.studentId, studentId), eq(submissions.assignmentId, assignmentId)))
-    .orderBy(desc(submissions.submittedAt))
-    .limit(1);
-  return rows[0] ?? null;
-}
-
-interface SubmissionInput {
-  lessonId: string | null;
-  assignmentId: string | null;
-  stageTitle: string;
-  sectionTitle: string | null;
-  assignmentTitle: string;
-  code: string;
-  priority: "high" | "normal" | "low";
-  gradingSummary: GradingSummary | null;
-  explanation: string | null;
-}
-
-/** 同一課題の未添削提出のうち最新の 1 件の id。 */
-async function pendingIdForAssignment(
-  db: Db,
-  studentId: string,
-  assignmentId: string,
-): Promise<string | undefined> {
-  const rows = await db
-    .select({ id: submissions.id })
-    .from(submissions)
-    .where(
-      and(
-        eq(submissions.studentId, studentId),
-        eq(submissions.assignmentId, assignmentId),
-        eq(submissions.status, "pending"),
-      ),
-    )
-    .orderBy(desc(submissions.submittedAt))
-    .limit(1);
-  return rows[0]?.id;
-}
-
-/**
- * 同一課題の未添削提出を上書きする (Issue #9)。
- *
- * 対象は **最新の 1 件だけ**。 本 PR 以前の API は同一課題の pending を複数作れたので、
- * 条件一致した行をまとめて更新すると、 既存 DB では同じ内容の行がキューに並んでしまう。
- * WHERE に `status = 'pending'` を残すのは、 id を引いてから UPDATE するまでの間に
- * 講師が添削を確定していた場合に、 確定済みの添削を巻き戻さないため (0 行 → 新規作成)。
- */
-async function overwritePending(
-  db: Db,
-  studentId: string,
-  assignmentId: string,
-  input: SubmissionInput,
-): Promise<SubmissionSelect | undefined> {
-  const id = await pendingIdForAssignment(db, studentId, assignmentId);
-  if (!id) return undefined;
-  const updated = await db
-    .update(submissions)
-    .set({
-      lessonId: input.lessonId,
-      stageTitle: input.stageTitle,
-      sectionTitle: input.sectionTitle,
-      assignmentTitle: input.assignmentTitle,
-      code: input.code,
-      priority: input.priority,
-      gradingSummary: input.gradingSummary,
-      explanation: input.explanation,
-      attempt: sql`${submissions.attempt} + 1`,
-      submittedAt: new Date(),
-      // コードが変わっているので前回の AI 下書き / 総評は捨てる。
-      aiReady: false,
-      aiSuggestions: [],
-      rubric: [],
-      reviewNotes: "",
-      verdict: null,
-      reviewedAt: null,
-      reviewerId: null,
-    })
-    .where(and(eq(submissions.id, id), eq(submissions.status, "pending")))
-    .returning();
-  return updated[0];
-}
-
-/**
- * 新しい提出を作る。 `assignmentId` があるときは「同一課題の未添削が無い」ことを
- * 同じ 1 文に閉じ込める (NOT EXISTS)。 D1 は 1 文を原子的に実行するので、
- * 同時 POST の両方が「無い」と判断して pending が 2 行できることがない。
- *
- * 省略した列は DDL の既定値 (`ai_ready` / `ai_suggestions` / `rubric` / `review_notes`)。
- */
-async function insertUnlessPending(
-  db: Db,
-  id: string,
-  studentId: string,
-  input: SubmissionInput,
-  attempt: number,
-): Promise<void> {
-  const summary = input.gradingSummary ? JSON.stringify(input.gradingSummary) : null;
-  const values = sql`${id}, ${LEGACY_TENANT_ID}, ${studentId}, ${input.lessonId}, ${input.assignmentId},
-      ${input.stageTitle}, ${input.sectionTitle}, ${input.assignmentTitle}, ${input.code},
-      'pending', ${input.priority}, ${attempt}, ${summary}, ${input.explanation}, ${Date.now()}`;
-  const guard = input.assignmentId
-    ? sql`WHERE NOT EXISTS (
-        SELECT 1 FROM submissions
-        WHERE student_id = ${studentId}
-          AND assignment_id = ${input.assignmentId} AND status = 'pending'
-      )`
-    : sql``;
-  await db.run(sql`
-    INSERT INTO submissions (
-      id, tenant_id, student_id, lesson_id, assignment_id,
-      stage_title, section_title, assignment_title, code,
-      status, priority, attempt, grading_summary, explanation, submitted_at
-    )
-    SELECT ${values}
-    ${guard}
-  `);
-}
-
-/** 競合でのやり直し上限。 1 文ずつの操作なので、 現実には 1〜2 周で収束する。 */
-const MAX_SUBMISSION_ROUNDS = 3;
-
-async function findById(db: Db, id: string): Promise<SubmissionSelect | undefined> {
-  const rows = await db.select().from(submissions).where(eq(submissions.id, id)).limit(1);
-  return rows[0];
-}
-
-/**
- * 受講者: 自分の提出を作成する。
- *
- * 同一課題に未添削 (pending) が残っている場合はその行を上書きして `attempt` を進める
- * (Issue #9)。 VS Code から詰まるたびにエスカレーションしてもキューが増殖しない。
- */
+/** 受講者: 自分の提出を作成する。 */
 submissionsRoute.post("/api/submissions", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
@@ -442,24 +304,14 @@ submissionsRoute.post("/api/submissions", async (c) => {
       lessonId?: string | null;
       assignmentId?: string | null;
       stageTitle?: string;
-      /**
-       * TODO(stage-rename-compat): 旧拡張(<=0.1.0)互換。 拡張更新の浸透後に削除
-       * 旧拡張は `courseTitle` で送る (パスは `/api/submissions` のまま変わっていない)。
-       */
-      courseTitle?: string;
       sectionTitle?: string | null;
       assignmentTitle: string;
       code: string;
       priority: "high" | "normal" | "low";
-      attempt: number;
-      gradingSummary?: unknown;
+      attempt?: number;
       explanation?: unknown;
     };
 
-    // 受講者が送る値なので、 形が違えば黙って捨てずに 400 で返す。
-    if (body.gradingSummary != null && !isGradingSummary(body.gradingSummary)) {
-      throw new ApiError("gradingSummary の形式が不正です", 400);
-    }
     if (
       body.explanation != null &&
       (typeof body.explanation !== "string" || body.explanation.length > 20_000)
@@ -467,51 +319,41 @@ submissionsRoute.post("/api/submissions", async (c) => {
       throw new ApiError("説明の形式が不正です", 400);
     }
 
-    const input: SubmissionInput = {
-      lessonId: body.lessonId ?? null,
-      assignmentId: body.assignmentId ?? null,
-      // TODO(stage-rename-compat): 旧拡張(<=0.1.0)互換。 拡張更新の浸透後に削除
-      stageTitle: body.stageTitle ?? body.courseTitle ?? "",
-      sectionTitle: body.sectionTitle ?? null,
-      assignmentTitle: body.assignmentTitle,
-      code: body.code,
-      priority: body.priority,
-      gradingSummary: parseGradingSummary(body.gradingSummary),
-      explanation: typeof body.explanation === "string" ? body.explanation.trim() : null,
-    };
     const profile = await profileFor(db, caller.id);
-
-    // 「上書き → 無ければ新規作成」を、 競合で 1 行も確保できなかったときだけやり直す。
-    //
-    // 未添削があるので INSERT を見送った直後に講師がその行を確定すると、 上書き先も
-    // 消えて 1 行も取れない。 どちらの経路も単一 SQL 文なので、 やり直せば
-    // 「未添削を上書き」か「新規作成」のどちらかに必ず収束する。
-    for (let round = 0; round < MAX_SUBMISSION_ROUNDS; round++) {
-      if (input.assignmentId) {
-        const overwritten = await overwritePending(db, caller.id, input.assignmentId, input);
-        if (overwritten) {
-          return c.json({ row: toRow(overwritten, profile) });
-        }
-      }
-
-      const previous = input.assignmentId
-        ? await latestForAssignment(db, caller.id, input.assignmentId)
-        : null;
-      const id = crypto.randomUUID();
-      await insertUnlessPending(
-        db,
-        id,
-        caller.id,
-        input,
-        nextSubmissionAttempt(previous, body.attempt),
-      );
-      const created = await findById(db, id);
-      if (created) {
-        return c.json({ row: toRow(created, profile) });
-      }
-      // 同時 POST に競り負けた。 勝った方の pending を上書きしに戻る。
-    }
-    throw new ApiError("提出の保存に失敗しました", 500);
+    const requestedAttempt =
+      typeof body.attempt === "number" && Number.isFinite(body.attempt)
+        ? Math.max(1, Math.floor(body.attempt))
+        : 1;
+    // 同じ課題の連番は、新規行の挿入と同じ SQL 文で決める。
+    const attempt = body.assignmentId
+      ? sql`coalesce(
+          (select max(1, attempt) + 1 from submissions
+           where student_id = ${caller.id} and assignment_id = ${body.assignmentId}
+           order by submitted_at desc, attempt desc limit 1),
+          ${requestedAttempt}
+        )`
+      : requestedAttempt;
+    const created = requireReturning(
+      await db
+        .insert(submissions)
+        .values({
+          id: crypto.randomUUID(),
+          tenantId: LEGACY_TENANT_ID,
+          studentId: caller.id,
+          lessonId: body.lessonId ?? null,
+          assignmentId: body.assignmentId ?? null,
+          stageTitle: body.stageTitle ?? "",
+          sectionTitle: body.sectionTitle ?? null,
+          assignmentTitle: body.assignmentTitle,
+          code: body.code,
+          priority: body.priority,
+          attempt,
+          explanation: typeof body.explanation === "string" ? body.explanation.trim() : null,
+        })
+        .returning(),
+      "submission insert",
+    );
+    return c.json({ row: toRow(created, profile) });
   } catch (err) {
     return errorResponse(c, err);
   }
@@ -639,26 +481,6 @@ submissionsRoute.get("/api/submissions/:id/reference", async (c) => {
   }
 });
 
-function submissionChanged(): ApiError {
-  return new ApiError(
-    "この提出は受講者が更新しました。レビューの待ち行列から開き直してください",
-    409,
-  );
-}
-
-/**
- * 講師が読み込んだ時点の `submitted_at` (ISO)。 解釈できない値は 400。
- * (Invalid Date のまま比較すると、 壊れた入力が 409 に化けて原因が分からなくなる)
- */
-function parseExpectedSubmittedAt(value: string | undefined): Date | undefined {
-  if (value === undefined) return undefined;
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    throw new ApiError("expectedSubmittedAt の形式が不正です", 400);
-  }
-  return parsed;
-}
-
 /** staff: 提出物を更新 (添削)。 添削確定で受講者へ通知する。 */
 submissionsRoute.patch("/api/submissions/:id", async (c) => {
   try {
@@ -671,11 +493,6 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
     if (!before) throw new ApiError("対象の提出が見つかりません", 404);
 
     const patch = (await c.req.json()) as {
-      /**
-       * 講師が読み込んだ時点の `submitted_at` (ISO)。 その後に学習者が引き継ぎ直して
-       * いれば 409 で弾く — 見えていないコードに添削を確定させないため (Issue #9)。
-       */
-      expectedSubmittedAt?: string;
       /**
        * 「まだ誰も確定していない」ときだけ確定する (#34 の 1 回の操作での確定)。別の講師が
        * 先に確定していれば 409 にする (確定し直しにしない)。
@@ -705,10 +522,6 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
     )
       throw new ApiError("レビューの形式が不正です", 400);
     const expectUndecided = patch.expectUndecided === true;
-    const expected = parseExpectedSubmittedAt(patch.expectedSubmittedAt);
-    if (expected && expected.getTime() !== before.submittedAt.getTime()) {
-      throw submissionChanged();
-    }
     // テストで確定した合格を再提出に戻すと、受講者は全問提出済みで先へ進めない。
     if (
       (before.reviewSource === "tests" || before.reviewSource === "manual") &&
@@ -779,26 +592,17 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
         const [current] = notifyVerdict
           ? await db.select().from(submissions).where(eq(submissions.id, id)).limit(1)
           : [];
-        // 版チェックを UPDATE の述語に含める。 上の比較と この書き込みの間に学習者が
-        // 引き継ぎ直しても、 講師が見ていないコードに添削を確定させない。
-        // 「まだ確定していない」ときだけの確定 (#34) も同じ述語で確かめる。
+        // 別の管理者が先に判定を確定した場合は上書きしない (#34)。
         const undecidedOnly = expectUndecided && notifyVerdict !== null;
         const updated = await db
           .update(submissions)
           .set(set)
           .where(
-            and(
-              eq(submissions.id, id),
-              expected ? eq(submissions.submittedAt, expected) : undefined,
-              undecidedOnly ? isNull(submissions.verdict) : undefined,
-            ),
+            and(eq(submissions.id, id), undecidedOnly ? isNull(submissions.verdict) : undefined),
           )
           .returning();
         if (!updated[0] && undecidedOnly && current?.verdict) {
           throw new ApiError("別の管理者が先に確定しました。提出を開き直してください", 409);
-        }
-        if (expected && !updated[0]) {
-          throw submissionChanged();
         }
         // 初回の確定と判定の訂正を通知する。同じ判定や総評だけの保存では増やさない。
         const notice = current && notifyVerdict ? reviewNotification(current, notifyVerdict) : null;
@@ -823,7 +627,6 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
     // 条件が崩れたときだけ巻き戻すので、保存し直しがそのまま復旧手段にもなる。
     // 判定対象は提出した受講者、監査ログの actor は確定した講師。
     // best-effort — 失敗しても添削の確定は返す。
-    if (verdict !== undefined || patch.verdict === null) await syncReviewedLesson(db, after);
     if (
       (verdict !== undefined || patch.verdict === null) &&
       after.studentId &&
@@ -857,13 +660,8 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
       before.verdict !== after.verdict;
     if (becameMiss) {
       try {
-        // 題名は渡さない。 `assignment_title` は受講者 (VS Code 拡張) が送った文字列
-        // そのもので、 講師の待ち行列と生成プロンプトに混ぜてはいけない。 id だけ渡し、
-        // 正本 (`assignments.title`) はサーバが引き直す。
-        await noteSubmissionStumble(db, {
-          lessonId: after.lessonId,
-          assignmentId: after.assignmentId,
-        });
+        // リクエストの題名は教材に登録されたレッスン名から組み立てる。
+        await noteSubmissionStumble(db, { lessonId: after.lessonId });
       } catch (e) {
         console.error("[submissions] 発見教材リクエストの記録に失敗", e);
       }

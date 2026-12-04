@@ -14,8 +14,6 @@ import type { Db } from "../db/client.js";
 import {
   aiReviewOverrides,
   aiReviews,
-  lessonProgress,
-  lessons,
   notifications,
   sections,
   skillEvidence,
@@ -31,7 +29,6 @@ import {
   tasks,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
-import { lessonCompletionTime, updatedLessonCompletedAt } from "./lesson-progress-write.js";
 import { ApiError, type Caller } from "./authz.js";
 import { withResourceLock } from "./resource-lock.js";
 import { reviewNotification } from "./review-notification.js";
@@ -802,63 +799,4 @@ async function recomputeRetained(db: Db, studentId: string, scope: AssessmentSco
       : [db.update(skillEvidence).set({ level }).where(eq(skillEvidence.id, r.id))];
   });
   if (first) await db.batch([first, ...rest]);
-}
-
-/**
- * 旧形式のコードレッスンもレビューの合格で完了する。
- *
- * lesson_id / assignment_id は受講者が送る値なので、コードレッスンと
- * その課題の組を指す提出だけを進捗に結び付ける。文章・動画レッスンや別の課題を名乗る
- * 提出は、合格しても進捗に触らない (提出と添削そのものは従来どおり残る)。
- */
-export async function syncReviewedLesson(db: Db, row: typeof submissions.$inferSelect) {
-  if (!row.lessonId || !row.studentId || !row.assignmentId) return;
-  const [lesson] = await db
-    .select({ id: lessons.id })
-    .from(lessons)
-    .innerJoin(sections, eq(sections.id, lessons.sectionId))
-    .innerJoin(stages, eq(stages.id, sections.stageId))
-    .where(
-      and(
-        eq(lessons.id, row.lessonId),
-        eq(lessons.type, "code"),
-        eq(lessons.assignmentId, row.assignmentId),
-      ),
-    )
-    .limit(1);
-  if (!lesson) return;
-  // 合格の有無は書き込みと同じ文の中で読む。判定の保存とこの同期は別の文なので、
-  // 先に読んでから書くと、同じ提出への判定の訂正が重なったときに遅れた側が古い
-  // 「合格あり」で上書きしてしまう。最後の判定の保存のあとに走る同期は必ず最終の判定を読む。
-  const passed = db
-    .select({ one: sql`1` })
-    .from(submissions)
-    .innerJoin(
-      lessons,
-      and(eq(lessons.id, submissions.lessonId), eq(lessons.assignmentId, submissions.assignmentId)),
-    )
-    .where(
-      and(
-        eq(submissions.studentId, row.studentId),
-        eq(submissions.lessonId, lesson.id),
-        eq(submissions.verdict, "pass"),
-      ),
-    );
-  await db
-    .insert(lessonProgress)
-    .values({
-      userId: row.studentId,
-      lessonId: lesson.id,
-      completed: sql<boolean>`exists ${passed}`,
-      completedAt: sql`case when exists ${passed} then ${lessonCompletionTime} end`,
-      updatedAt: new Date(),
-    })
-    .onConflictDoUpdate({
-      target: [lessonProgress.userId, lessonProgress.lessonId],
-      set: {
-        completed: sql`excluded.completed`,
-        completedAt: updatedLessonCompletedAt(sql`excluded.completed`),
-        updatedAt: sql`excluded.updated_at`,
-      },
-    });
 }

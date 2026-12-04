@@ -16,7 +16,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import type { Stage, Lesson, Section } from "../../../apps/web/src/data/types.js";
+import type {
+  Lesson as WebLesson,
+  Section as WebSection,
+  Stage as WebStage,
+} from "../../../apps/web/src/data/types.js";
+import type { LessonType } from "../../shared/src/cms/types.js";
 import {
   firstMarkdownH1,
   publicReferences,
@@ -49,6 +54,11 @@ import { parseSlides } from "./parse-slides.js";
 import { splitSlides } from "./split-slides.js";
 import { type CodingRule, readCodingRules } from "./coding-rules.js";
 import type { StageColor, StageConfig, QuizSeed } from "./types.js";
+
+// 教材と seed は旧 exercises のレッスン型も読み取る。
+export type ContentLesson = Omit<WebLesson, "type"> & { type: LessonType };
+type ContentSection = Omit<WebSection, "lessons"> & { lessons: ContentLesson[] };
+export type ContentStage = Omit<WebStage, "sections"> & { sections?: ContentSection[] };
 
 /** 既存コード互換。新ステージのテナントは stage.json の tenantId。 */
 export const TENANT_ID = "ses";
@@ -471,7 +481,7 @@ function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string
 
 /** 指定された動画の単元に問題を置き、提出順をレッスンの位置から決めます。 */
 function insertProblemSteps(
-  sections: Section[],
+  sections: ContentSection[],
   tasks: TaskSeed[],
   stepsAfterTopic: ReadonlyMap<string, string>,
 ) {
@@ -482,7 +492,7 @@ function insertProblemSteps(
       ),
     ),
   );
-  const after = new Map<string, Lesson[]>();
+  const after = new Map<string, ContentLesson[]>();
   for (const task of tasks) {
     if (!task.bundle.manifest.problemSteps) continue;
     const unitIndex = sections.findIndex((section) => section.id === task.unitId);
@@ -529,7 +539,7 @@ type TaskRefLessons = Map<string, { lessonId: string; unitIndex: number }>;
 
 function resolveTaskRefs(
   tasks: TaskSeed[],
-  stages: Stage[],
+  stages: ContentStage[],
   refLessonsByStage: Map<string, TaskRefLessons>,
 ): void {
   const bySlug = new Map(stages.map((stage) => [stage.id, stage]));
@@ -576,13 +586,13 @@ function buildOneStage(
   modulesRoot: string,
   config: StageConfig & { tenantId: string },
 ): {
-  stage: Stage;
+  stage: ContentStage;
   quizzes: QuizSeed[];
   tasks: TaskSeed[];
   units: UnitSeed[];
   refLessons: TaskRefLessons;
 } {
-  const sections: Section[] = [];
+  const sections: ContentSection[] = [];
   const quizzes: QuizSeed[] = [];
   const tasks: TaskSeed[] = [];
   const units: UnitSeed[] = [];
@@ -597,7 +607,7 @@ function buildOneStage(
   for (const moduleDir of dirsIn(modulesRoot)) {
     const modulePath = join(modulesRoot, moduleDir);
     const unitIndex = sections.length;
-    const lessons: Lesson[] = [];
+    const lessons: ContentLesson[] = [];
     let referenceMap: ReturnType<typeof readUnitReferences>;
     let sourceRegistry: ReturnType<typeof readSourceRegistry> = new Map();
     try {
@@ -887,7 +897,7 @@ function buildOneStage(
  * 前提はスキルツリーの **ハードロック** なので、綴り違いをそのまま D1 へ流すと
  * 「誰も開けないステージ」が黙って生まれる。循環は `assertPrerequisiteCycles`。
  */
-function assertPrerequisiteTargets(stages: Stage[]): void {
+function assertPrerequisiteTargets(stages: ContentStage[]): void {
   const bySlug = new Map(stages.map((c) => [c.id, c]));
   for (const stage of stages) {
     for (const prereq of stage.prerequisites ?? []) {
@@ -901,7 +911,7 @@ function assertPrerequisiteTargets(stages: Stage[]): void {
 }
 
 /** 深さ優先で後退辺 (= 循環) を探す。ステージ数は 2 桁なので素朴な再帰で足りる。 */
-function assertPrerequisiteCycles(stages: Stage[]): void {
+function assertPrerequisiteCycles(stages: ContentStage[]): void {
   const bySlug = new Map(stages.map((c) => [c.id, c]));
   const visiting = new Set<string>();
   const done = new Set<string>();
@@ -923,7 +933,7 @@ function assertPrerequisiteCycles(stages: Stage[]): void {
 }
 
 /** 線の親。明示の `parent`、無ければ `prerequisites` の先頭。 */
-function lineParentSlug(stage: Stage): string | undefined {
+function lineParentSlug(stage: ContentStage): string | undefined {
   const explicit = stage.parent?.trim();
   if (explicit) return explicit;
   const first = stage.prerequisites?.find((p) => p.trim() !== "");
@@ -939,7 +949,7 @@ function lineParentSlug(stage: Stage): string | undefined {
  * granted の線の親をたどると catalog ステージか、表示条件の無い同じ島の根に着くことを検査する。
  * 循環で止まらないよう訪問済みで打ち切る (循環そのものは `assertPrerequisiteCycles`)。
  */
-function assertGrantedAudienceGraph(stages: Stage[]): void {
+function assertGrantedAudienceGraph(stages: ContentStage[]): void {
   const bySlug = new Map(stages.map((c) => [c.id, c]));
   const grantedSlugs = new Set(stages.filter((c) => c.audience === "granted").map((c) => c.id));
   if (grantedSlugs.size === 0) return;
@@ -1001,13 +1011,13 @@ function assertGrantedAudienceGraph(stages: Stage[]): void {
 }
 
 export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): {
-  stages: Stage[];
+  stages: ContentStage[];
   quizzes: QuizSeed[];
   tasks: TaskSeed[];
   units: UnitSeed[];
   codingRules: CodingRule[];
 } {
-  const stages: Stage[] = [];
+  const stages: ContentStage[] = [];
   const quizzes: QuizSeed[] = [];
   const tasks: TaskSeed[] = [];
   const units: UnitSeed[] = [];

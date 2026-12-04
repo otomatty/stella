@@ -72,8 +72,8 @@ export function AssignmentSubmitPanel({
     <div className="prose-lms">
       <h2>課題提出</h2>
       <p>
-        完成したコード（またはレポート）を提出してください。 管理者が AI 下書きを参考にレビューし、
-        合格 / 再提出 / 不合格のいずれかで返却します。
+        完成したコード（またはレポート）を提出してください。 管理者がレビューし、 合格 / 再提出 /
+        不合格のいずれかで返却します。
       </p>
       <Label className="mt-4 block">提出コード</Label>
       <Textarea

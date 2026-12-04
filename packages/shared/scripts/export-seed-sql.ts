@@ -20,11 +20,12 @@ import { readFileSync } from "node:fs";
 
 import { buildContentManifest, listCodingRuleScopes } from "@stella/content";
 import type { QuizSeed } from "@stella/content";
+import type { ContentLesson, ContentStage } from "../../content/src/manifest.js";
 import type { VideoManifest } from "../../content/src/material-video.js";
 import { taskRevisionDefinition } from "../../content/src/task-schema.js";
 
 import { TENANTS } from "../../../apps/web/src/data/seed-catalog.js";
-import type { Stage, Lesson, Tenant } from "../../../apps/web/src/data/types.js";
+import type { Tenant } from "../../../apps/web/src/data/types.js";
 
 import { RETIRED_STAGES } from "../src/curriculum/retired-stages.js";
 import { encodeProblemHashes, problemFingerprints } from "../src/tasks/problems.js";
@@ -207,7 +208,7 @@ for (const t of TENANTS) {
   );
 }
 
-function emitStage(tenantId: Tenant["id"], stage: Stage) {
+function emitStage(tenantId: Tenant["id"], stage: ContentStage) {
   const slug = esc(stage.id);
   // 名前空間キーは `course:` のまま (既存 D1 の UUID を維持するため — 冒頭の注記)。
   const stageUuid = stableUuid(`course:${tenantId}:${stage.id}`);
@@ -423,7 +424,7 @@ function emitLesson(
   stageId: string,
   sectionUuid: string,
   lessonOrder: number,
-  lesson: Lesson,
+  lesson: ContentLesson,
 ) {
   const id = lessonUuid(tenantId, stageId, lesson.id);
   const { preserveVideo, preserveVideoIssue, videoIssue, videoPath, scenes } = lessonVideoColumns(

@@ -22,7 +22,6 @@ import {
 
 import type { Db } from "../db/client.js";
 import {
-  assignments,
   discoveryAttempts,
   discoveryMaterials,
   discoveryRequests,
@@ -108,22 +107,6 @@ export async function resolveLessonStage(
     .where(eq(lessons.id, lessonId))
     .limit(1);
   return row ? { stageId: row.stageId, lessonTitle: row.lessonTitle } : null;
-}
-
-/**
- * 課題 id から **正本の** 課題名を引く (つまずきの記録に使う)。
- *
- * 提出行の `assignment_title` は受講者 (VS Code 拡張) が送った文字列がそのまま入って
- * いるので、つまずきの短文には使わない。`assignments` に無い id なら `null` を返し、
- * 呼び出し側がレッスン名で組み立てる。
- */
-export async function resolveAssignmentTitle(db: Db, assignmentId: string): Promise<string | null> {
-  const [row] = await db
-    .select({ title: assignments.title })
-    .from(assignments)
-    .where(eq(assignments.id, assignmentId))
-    .limit(1);
-  return row?.title ?? null;
 }
 
 /** 本人 × この小テストの **不合格** 受験回数 (2 回目でつまずきと見なす)。 */

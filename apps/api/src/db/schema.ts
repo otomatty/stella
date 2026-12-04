@@ -1672,7 +1672,7 @@ export const submissions = sqliteTable(
     aiReady: integer("ai_ready", { mode: "boolean" }).notNull().default(false),
     aiSuggestions: json<unknown[]>("ai_suggestions", []),
     rubric: json<unknown[]>("rubric", []),
-    /** VS Code から引き継がれた提出のみ持つ採点失敗サマリ (Issue #9)。 Web 提出は null。 */
+    /** 旧演習の採点サマリーを保存していた列。 */
     gradingSummary: safeJson<unknown>("grading_summary"),
     reviewNotes: text("review_notes").notNull().default(""),
     verdict: text("verdict", { enum: ["pass", "resubmit", "fail"] }),
@@ -1699,7 +1699,6 @@ export const SUBMISSION_RECORD_COLUMNS = [
   "debugging_record",
   "support_log",
   "task_snapshot",
-  "grading_summary",
 ] as const;
 
 /** ファイルは非公開 R2 に保存する。DB は索引と検証済みの内容ハッシュだけを持つ。 */

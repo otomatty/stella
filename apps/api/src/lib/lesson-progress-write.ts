@@ -310,25 +310,8 @@ function toValues(userId: string, rows: readonly NormalizedProgressRow[]): Progr
   }));
 }
 
-/**
- * コードレッスンの完了は、書き込むその文の中でレビューの合格から決め直す
- * (`reviewedProgressRows` と同じ条件: 提出の課題がレッスンの課題と一致する合格)。
- * 合格を先に読んでから書くと、その間に講師が合格を訂正したとき、端末の時刻が LWW で
- * 勝てば古い「合格あり」で訂正を上書きしてしまう。新規行は端末の値を入れるが、
- * 訂正側の同期 (`syncReviewedLesson`) が判定の保存のあとに必ず決め直す。
- * 定数は SQL に直に書き、1 行あたりのバインド数を増やさない。
- */
-const reviewedCompleted = sql`case when exists (
-  select 1 from lessons l
-  where l.id = excluded.lesson_id and l.type = 'code'
-) then exists (
-  select 1 from submissions s
-  inner join lessons l on l.id = s.lesson_id and l.assignment_id = s.assignment_id
-  where s.student_id = excluded.user_id
-    and s.lesson_id = excluded.lesson_id and s.verdict = 'pass'
-) else excluded.completed end`;
-
 function buildProgressUpsert(db: Db, values: ProgressValue[]) {
+  const completed = sql`excluded.completed`;
   const newer = sql`excluded.updated_at > ${lessonProgress.updatedAt}`;
   return db
     .insert(lessonProgress)
@@ -336,8 +319,8 @@ function buildProgressUpsert(db: Db, values: ProgressValue[]) {
     .onConflictDoUpdate({
       target: [lessonProgress.userId, lessonProgress.lessonId],
       set: {
-        completed: reviewedCompleted,
-        completedAt: updatedLessonCompletedAt(reviewedCompleted),
+        completed,
+        completedAt: updatedLessonCompletedAt(completed),
         lastPage: sql`case when ${newer} then excluded.last_page else ${lessonProgress.lastPage} end`,
         viewedPages: sql`case when ${newer} then excluded.viewed_pages else ${lessonProgress.viewedPages} end`,
         watchedSec: sql`case when ${newer} then excluded.watched_sec else ${lessonProgress.watchedSec} end`,

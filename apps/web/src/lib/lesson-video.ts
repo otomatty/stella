@@ -1,9 +1,7 @@
+import type { LessonType as CmsLessonType } from "@stella/shared/cms/types";
 import type { Lesson } from "@/data/types";
 
-export function isVideoLesson(lesson: {
-  type: Lesson["type"];
-  videoPath?: string | null;
-}): boolean {
+export function isVideoLesson(lesson: { type: CmsLessonType; videoPath?: string | null }): boolean {
   return (lesson.type === "video" || lesson.type === "slides") && Boolean(lesson.videoPath);
 }
 

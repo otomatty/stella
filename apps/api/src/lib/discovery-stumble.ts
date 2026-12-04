@@ -14,13 +14,8 @@
  * ## 短文 (topic) は **サーバが持つ値だけ** で組む
  *
  * `discovery_requests.topic` は講師の待ち行列に並び、そのまま生成プロンプトの
- * `<discovery_context>` へ入る。受講者が送った文字列 (提出ボディの `assignmentTitle`
- * は VS Code 拡張が自由に詰められる) をここに通すと、**受講者が講師の画面と AI の
- * 入力に任意の文を書ける**ことになる。だから題名は必ず D1 の正本 (lessons /
- * assignments) から引き直し、引けなければ汎用の文言に落とす。
- *
- * レッスン id / 課題 id も外から来る値なので、引き当ては正本の行があるときだけ
- * (`resolveLessonStage` / `resolveAssignmentTitle`)。無い id では行を作らない。
+ * `<discovery_context>` へ入る。レッスン名は D1 の正本 (`lessons.title`) から引き、
+ * レッスンを特定できるときだけリクエストを積む。
  *
  * ## なぜ「2 回目」なのか
  *
@@ -33,7 +28,6 @@
 import type { Db } from "../db/client.js";
 import {
   countFailedQuizAttempts,
-  resolveAssignmentTitle,
   resolveLessonStage,
   upsertDiscoveryRequest,
 } from "./discovery-data.js";
@@ -70,24 +64,17 @@ export async function noteQuizStumble(
  * **レッスンに紐づかない提出は見送る** (`lesson_id` が null の行がある)。ステージを
  * 決められないと公開条件も決められないので、無理に題名から推測しない。
  *
- * 題名は `assignments.title` (正本) → 引けなければレッスン名を添えた汎用文言の順。
- * 提出行の `assignment_title` は使わない (受講者が送った文字列そのもの)。
  */
 export async function noteSubmissionStumble(
   db: Db,
-  input: { lessonId: string | null; assignmentId: string | null },
+  input: { lessonId: string | null },
 ): Promise<void> {
   if (!input.lessonId) return;
   const stage = await resolveLessonStage(db, input.lessonId);
   if (!stage) return;
-  const assignmentTitle = input.assignmentId
-    ? await resolveAssignmentTitle(db, input.assignmentId)
-    : null;
   await upsertDiscoveryRequest(db, {
     stageId: stage.stageId,
-    topic: assignmentTitle
-      ? `課題「${assignmentTitle}」`
-      : `課題のつまずき（${stage.lessonTitle}）`,
+    topic: `課題のつまずき（${stage.lessonTitle}）`,
     origin: "submission_resubmit",
   });
 }
