@@ -1,9 +1,166 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u04-while-loops@4",
-  "contentHash": "899b30e5b3fa7baa0c68dcf735f6afe95ac431e1e8fe19da5a048dfac77b3226",
+  "unitId": "devlab-ts-ch04/u04-while-loops@5",
+  "contentHash": "cc87838de26af370754d13623abff2d33d9c7b06c97cf504607b8df6077c6cff",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-progress/t1-no-progress/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドで参照。while の条件を確認する位置と、更新が進まない 0 冊を先に扱う方法を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t2-divide-assignment/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-division-assignment-20261204",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドで参照。数値の変数に対する除算代入と、割った結果を同じ変数へ保存する動きを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t3-next-value-limit/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドで参照。while の条件で次の合計を上限と比較し、上限ちょうどまで更新する方法を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t4-append-digit/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "スライドで参照。10 進の位を移す掛け算と、届いた数字を右端へ足す処理を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/t5-predicate-loop/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドで参照。boolean を返す補助関数で、候補を進めるたびに while の継続を判定する方法を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-progress/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-mdn-js-division-assignment-20261204",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "0 の事前処理、除算代入、上限を調べるタイミング、桁の追加と候補の判定を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t1-continue/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
+      ],
+      "usedFor": "スライドで参照。while で continue を実行する前の添字更新と、for-of で次の要素へ進む動きを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t2-loop-break/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-break-20261204",
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
+      ],
+      "usedFor": "スライドで参照。break の直後にループ外で結果を使う流れと、添字が範囲外なら文字との比較が成り立たないことを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t3-nested-while/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
+      ],
+      "usedFor": "スライドで参照。入れ子の while で、外側の反復ごとに内側の集計を初期化する手順を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/t4-do-while/slides.md",
+      "sourceRefs": ["SRC-mdn-js-do-while-20261204", "SRC-mdn-js-while-20261204"],
+      "usedFor": "スライドで参照。do-while の本体と継続条件の順番、予定が 0 回でも最初の 1 回を処理する動きを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-loop-control/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-while-20261204",
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-break-20261204",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-do-while-20261204"
+      ],
+      "usedFor": "continue 前の位置更新、break の行き先、部屋ごとの集計開始値、do-while の最初の判定を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-prepend/t1-unshift/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-values-types-variables-array-array-operations"],
+      "usedFor": "スライドで参照。unshift が配列自体を変更することと、台帳から作った作業用の配列だけを更新する方法を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-prepend/t2-remainder-digits/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-while-20261204"
+      ],
+      "usedFor": "スライドで参照。8 進表記を参照し、非負整数を繰り返し割って得た余りを先頭へつなぐ教材独自の手順を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-prepend/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-while-20261204"
+      ],
+      "usedFor": "unshift の変更先、8 進表記の桁の順序、番号 0 の表記を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",
