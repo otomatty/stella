@@ -13433,6 +13433,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
+      "scene": "check-title-labels",
+      "contentHash": "f3fcd8c8aff7141f54093ded3e94727897668bd1119da8c563ffe25c7f2f8983",
+      "checkedAt": "2026-12-04T07:45:25.788Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
       "scene": "choose-title-decoder-answer",
       "contentHash": "ec075e285c0583bef2cdb0338f5685d680cacbcab9cabc9f6608ea6ae3410357",
       "checkedAt": "2026-12-04T07:44:50.323Z",
@@ -13468,6 +13477,56 @@
       "scene": "encoded-title-parts",
       "contentHash": "2111a256cf3b56c5b797cf3419390dda6c1cae791ce89a7dfa5e285c67d7ade0",
       "checkedAt": "2026-12-04T07:44:27.208Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
+      "scene": "follow-cut-title",
+      "contentHash": "943974d4b7249df30b8b98560768a2894128ee94dc4ce8ed0d055c750a11041c",
+      "checkedAt": "2026-12-04T07:45:16.566Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "この並びを元に戻そうとすると URIError が出ます（例外: URIError）",
+          "reason": "引用では % の後に16進数字が2桁続かない場合に例外が投げられること（Thrown if encodedURI contains a % not followed by two hexadecimal digits...）は示されているが、その例外の種類が URIError であることは引用に含まれていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
+      "scene": "choose-text-guard-answer",
+      "contentHash": "4763876b072c62e471ccdd1f10a92b35af7c26b1b35ee2eddd21d821e5b80f40",
+      "checkedAt": "2026-12-04T07:46:06.722Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
+      "scene": "choose-text-guard-quiz",
+      "contentHash": "0b038358abe42b5346975ba462e65902477e40029b8d7f1a297d300edef598f1",
+      "checkedAt": "2026-12-04T07:45:56.292Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
+      "scene": "narrow-bulletin-to-text",
+      "contentHash": "39a93f884f25bcd8718fa2ecefb59008c3aca829393185513debaaf2ad84a018",
+      "checkedAt": "2026-12-04T07:45:50.534Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
+      "scene": "two-bulletin-values",
+      "contentHash": "4e52b8f1bd9e0aa450a62bd6c91ce7139dd14f025cb884decb5228b30c332905",
+      "checkedAt": "2026-12-04T07:45:44.483Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
