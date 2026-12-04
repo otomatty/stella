@@ -1,9 +1,60 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u02-switch@4",
-  "contentHash": "31a927f924249fdefbe7e1ef1c187c7f9ed930bd19c5a3ead96d918b4d8a579d",
+  "unitId": "devlab-ts-ch04/u02-switch@5",
+  "contentHash": "8bd20247d87ec4a423b03d2e691bb9691972a94d2d49bafb82c528e9a3f42f1b",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-switch-flow/t1-default/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-statements-switch"],
+      "usedFor": "閲覧室コードと候補の厳密な比較、および一致しないときの default を示す説明と例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/t2-shared-cases/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "空の case から同じ案内を返す流れと、未知の申請方法を default から例外で知らせる説明と例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/t3-case-block/slides.md",
+      "sourceRefs": ["SRC-mdn-js-switch-20261130"],
+      "usedFor": "case の中にブロックを作り、予約延長の残り日数を計算する変数の範囲を限る説明と例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/t4-switch-break/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-mdn-js-switch-20261130"
+      ],
+      "usedFor": "返却先を選んだあとで使う break と return の終了位置を比べる説明と例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-switch-flow/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-mdn-js-switch-20261130"
+      ],
+      "usedFor": "default の開始位置、空の case の処理、case の中の変数の範囲、break の直後に進む位置を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",
