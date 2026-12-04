@@ -55,7 +55,7 @@ Playwright がインストールした Chromium を使う場合は `E2E_CHROMIUM
 | 見ている範囲 | 理由 |
 |---|---|
 | `packages/content/stages` と規則・スキル・パターン・環境・参照元の台帳 | 教材の正本。seed SQL と図解の中身 |
-| 生成コードが値として import しているファイル (`SEED_INPUT_PATHS`) | `export-seed-sql.ts`、動画・画像の生成、旧演習の課題定義 (`packages/shared/src/problems`。README とテストは除く)、seed の適用 (`seed-d1.ts`)、`packages/content/package.json` の依存の版 (playwright / remark など)。型だけの import は見ない。`bun.lock` 全体は見ない。値 import を足したのに一覧に無いと `content-fingerprint.test.ts` が落とす |
+| 生成コードが値として import しているファイル (`SEED_INPUT_PATHS`) | `export-seed-sql.ts`、動画・画像の生成、seed の適用 (`seed-d1.ts`)、`packages/content/package.json` の依存の版 (playwright / remark など)。型だけの import は見ない。`bun.lock` 全体は見ない。値 import を足したのに一覧に無いと `content-fingerprint.test.ts` が落とす |
 | `apps/api/drizzle` | migration。新しい列を seed が埋める形の変更があるので、スキーマが動いた push では教材が同じでも seed を流す |
 | 見ないもの | API の実装、レビュー画面、課題ランナーの実行時コード、`apps/api/scripts` の seed 以外、`wrangler.toml` の vars。ここをディレクトリごと広げると、教材が変わっていない push でもパイプラインが走る |
 | seed の宛先 D1（`wrangler.toml` の `database_id`） | 記録は「この内容を**この DB へ**入れ終えた」という意味。DB を作り直す / 差し替える変更で指紋が一致すると、migration と API だけ新 DB に入り、教材の無い DB を指したまま成功扱いになる。`wrangler.toml` を丸ごと対象にはしない（`ALLOWED_ORIGINS` やモデル名など seed と無関係な vars のたびに流し直すことになるため） |
@@ -201,7 +201,7 @@ Web と VS Code 拡張のリリースワークフローも、スクリーンシ�
 `BETTER_AUTH_SECRET` (ログインの署名鍵。`openssl rand -base64 32` で作る。変えると全員のセッションが切れる) と
 `ANTHROPIC_API_KEY` は deploy が `stella-api` Worker の Secret に同期する。
 Google のクライアント (`GOOGLE_CLIENT_ID` は `wrangler.toml`、`GOOGLE_CLIENT_SECRET` は `stella-api` の Secret) は GitHub に置かない。
-`ANTHROPIC_API_KEY` は既存のチャット・下書き・育成メモにも使うため、未登録・空白はリモート処理前に失敗する。
+`ANTHROPIC_API_KEY` は提出の書き方の AI レビューや育成メモにも使うため、未登録・空白はリモート処理前に失敗する。
 `OPENAI_API_KEY` は任意の Repository secret として同期する。AI レビューに `AI_REVIEW_PROVIDER = "openai"` を選んだ場合は `AI_REVIEW_MODEL` とこのキーもリモート処理前に検査する。設定は `apps/api/wrangler.toml`、切り替えは [AI レビューのプロバイダー](ai-review-providers.md) を参照。
 `GOOGLE_CHAT_WEBHOOK_URL` はリリース通知用の任意の Repository secret。未設定なら Google Chat への投稿を省略する。
 `release-announce.yml` が読む。`apps/api/deployment.json` は `deploy.yml` が読む設定だけを管理するため、この Secret は掲載対象外。

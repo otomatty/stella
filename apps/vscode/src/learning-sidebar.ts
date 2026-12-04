@@ -79,7 +79,6 @@ const lessonKinds = {
     label: "スライド",
     icon: '<rect x="1.5" y="2.5" width="13" height="8" rx="1"/><path d="M8 10.5v2.5m-3 0h6"/>',
   },
-  code: { label: "課題", icon: codeIcon },
   quiz: {
     label: "確認クイズ",
     icon: '<circle cx="8" cy="8" r="6.5"/><path d="M6.2 5.8a1.8 1.8 0 1 1 3 1.35C8.5 7.8 8 8 8 9m0 2h.01"/>',
@@ -103,7 +102,7 @@ function itemKind(lesson: CatalogLesson): string {
 const webIndicator = `${icon("web-icon", '<path d="M7 3H3v10h10V9M9 3h4v4m0-4L7 9"/>')}<span class="sr-only">Web で受講</span>`;
 
 function opensInWeb(lesson: CatalogLesson): boolean {
-  return !lesson.task && !lesson.problem && lesson.type !== "code";
+  return !lesson.task && !lesson.problem;
 }
 
 const taskStatusTones = {
@@ -154,9 +153,7 @@ function nextStep(
       ? "提出した課題の確認が終わると、Web に結果が届きます。"
       : next.task || next.problem
         ? "編集するファイルと課題文を並べて開きます。"
-        : opensInWeb(next)
-          ? "ブラウザーの STELLA で進めます。終わったら、この画面に戻れます。"
-          : "VS Code で課題を開いて進めます。";
+        : "ブラウザーの STELLA で進めます。終わったら、この画面に戻れます。";
     const label = waiting
       ? "Web で状況を見る"
       : next.problem
@@ -165,9 +162,7 @@ function nextStep(
           ? next.task.status === "local-passed"
             ? "課題を開いて提出する"
             : "課題に取り組む"
-          : opensInWeb(next)
-            ? "Web で進める"
-            : "課題を開く";
+          : "Web で進める";
     return `<section class="next-step" aria-labelledby="next-title"><p class="eyebrow">${title}</p><h2 id="next-title">${escapeHtml(next.title)}</h2>${next.task ? taskStatusPill(next.task.status) : ""}<p class="hint">${description}</p>${lessonButton(next, label, true)}</section>`;
   }
   const index = stage.sections.indexOf(section);

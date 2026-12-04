@@ -1,5 +1,6 @@
 import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { apiFetch, isApiConfigured } from "@/lib/api-client";
 import { type ProblemLesson, problemLockReason } from "@/lib/problem-lesson";
 import { cn } from "@/lib/utils";
@@ -64,6 +65,7 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
               key={JSON.stringify([taskId, problem.id])}
               taskId={taskId}
               problemId={problem.id}
+              variant="inline"
             />
           ) : null}
           {problems && index >= 0 ? (
@@ -107,35 +109,49 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
 
 type SubmittedProblemFile = { path: string; text: string | null };
 
-export function OwnProblemFiles({ taskId, problemId }: { taskId: string; problemId: string }) {
+export function OwnProblemFiles({
+  taskId,
+  problemId,
+  variant = "collapsible",
+}: {
+  taskId: string;
+  problemId: string;
+  variant?: "collapsible" | "inline";
+}) {
+  const inline = variant === "inline";
   const [open, setOpen] = useState(false);
   const [files, setFiles] = useState<SubmittedProblemFile[] | null>(null);
   const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    if (!open) return;
+  const pending = useRef<AbortController | null>(null);
+  const shouldLoad = inline || open;
+  const load = useCallback(async () => {
+    pending.current?.abort();
     const controller = new AbortController();
+    pending.current = controller;
     const query = new URLSearchParams({ taskId, problemId });
-    void apiFetch<{ files: SubmittedProblemFile[] | null }>(`/api/tasks/problem-results?${query}`, {
-      signal: controller.signal,
-    })
-      .then((result) => {
-        if (!controller.signal.aborted) setFiles(result.files ?? []);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setFailed(true);
-      });
-    return () => controller.abort();
-  }, [taskId, problemId, open]);
-  return (
-    <details
-      className="mt-4"
-      onToggle={(event) => {
-        setFailed(false);
-        setOpen(event.currentTarget.open);
-      }}
-    >
-      <summary className="cursor-pointer text-sm font-semibold">自分の提出</summary>
-      {failed ? (
+    try {
+      const result = await apiFetch<{ files: SubmittedProblemFile[] | null }>(
+        `/api/tasks/problem-results?${query}`,
+        { signal: controller.signal },
+      );
+      if (controller.signal.aborted) return;
+      setFiles(result.files ?? []);
+      setFailed(false);
+    } catch {
+      if (!controller.signal.aborted) setFailed(true);
+    }
+  }, [taskId, problemId]);
+  useEffect(() => {
+    if (!shouldLoad) return;
+    void load();
+    return () => pending.current?.abort();
+  }, [load, shouldLoad]);
+  useRefreshOnReturn(() => void load(), { enabled: inline });
+
+  const FileHeading = inline ? "h4" : "h3";
+  const content = (
+    <>
+      {failed && (!inline || files === null) ? (
         <p className="mt-2 text-sm text-ink-2">提出ファイルを読み込めませんでした。</p>
       ) : files === null ? (
         <p className="mt-2 text-sm text-ink-2">読み込み中…</p>
@@ -144,18 +160,41 @@ export function OwnProblemFiles({ taskId, problemId }: { taskId: string; problem
       ) : null}
       {files?.map(({ path, text }) => (
         <div key={path} className="mt-3">
-          <h3 className="text-xs font-medium wrap-anywhere">
+          <FileHeading className="text-xs font-medium wrap-anywhere">
             <code>{path}</code>
-          </h3>
+          </FileHeading>
           {text === null ? (
             <p className="mt-1 text-xs text-ink-2">テキストとして表示できないファイルです。</p>
           ) : (
-            <pre className="mt-1 overflow-auto rounded bg-sunken p-3 text-xs">
+            <pre
+              className={cn(
+                "mt-1 overflow-auto rounded bg-sunken p-3 text-xs",
+                inline && "max-h-[28rem]",
+              )}
+            >
               <code>{text}</code>
             </pre>
           )}
         </div>
       ))}
+    </>
+  );
+
+  return inline ? (
+    <section aria-label="自分の提出" className="mt-4">
+      <h3 className="text-sm font-semibold">自分の提出</h3>
+      {content}
+    </section>
+  ) : (
+    <details
+      className="mt-4"
+      onToggle={(event) => {
+        setFailed(false);
+        setOpen(event.currentTarget.open);
+      }}
+    >
+      <summary className="cursor-pointer text-sm font-semibold">自分の提出</summary>
+      {content}
     </details>
   );
 }

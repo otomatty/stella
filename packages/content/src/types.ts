@@ -31,12 +31,6 @@ export type StageColor = "indigo" | "green" | "amber" | "slate";
 /** スキルツリーのカタログ掲載範囲。省略 = catalog (全受講者)。 */
 export type StageAudience = "catalog" | "granted";
 
-/** レッスンに紐づくコード演習。id は `@stella/shared` の Assignment.id。 */
-export interface ExerciseRef {
-  id: string;
-  title: string;
-}
-
 /** stages/<slug>/stage.json。slug はディレクトリ名。 */
 export interface StageConfig {
   format?: 1 | 2;
@@ -57,8 +51,6 @@ export interface StageConfig {
   header?: string;
   tenantId?: string;
   modules?: Record<string, string>;
-  /** レッスンキー ("1-1" 形式) → VS Code 拡張で解くコード演習 */
-  exercises?: Record<string, ExerciseRef[]>;
   /**
    * 前提ステージの slug 配列。ここに挙げたステージを **すべてクリアするまで開けない**
    * (スキルツリーのハードロック)。書けるのは `CURRICULUM.md` に「前提ステージ」として

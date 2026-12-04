@@ -100,11 +100,7 @@ export const SEED_INPUT_PATHS = [
   "packages/shared/scripts/seed-ids.ts",
   "packages/shared/scripts/lesson-id-remap.ts",
   "packages/shared/scripts/task-problem-carryover.ts",
-  "packages/shared/src/problems",
-  "packages/shared/src/assignment-helpers.ts",
-  "packages/shared/src/curriculum/chapters.ts",
   "packages/shared/src/curriculum/retired-stages.ts",
-  "packages/shared/src/lint-presets.ts",
   "packages/shared/src/markdown/os-blocks.ts",
   "packages/shared/src/markdown/tutorial-blocks.ts",
   "packages/shared/src/review/ai-review.ts",
@@ -158,23 +154,13 @@ export function fingerprintFrom(
   const lines = lsFilesOutput
     .split("\n")
     .map((l) => l.trim())
-    .filter((l) => l.length > 0 && countsTowardFingerprint(l))
+    .filter((l) => l.length > 0)
     .sort();
   const h = createHash("sha256");
   h.update(`paths:${[...paths].sort().join(",")}\n`);
   for (const [key, value] of Object.entries(extra).sort()) h.update(`${key}=${value}\n`);
   for (const line of lines) h.update(`${line}\n`);
   return h.digest("hex");
-}
-
-/**
- * 旧演習ディレクトリは課題定義の置き場なのでまとめて見る。説明の README と
- * テストは seed が読まないので、そこだけの変更ではパイプラインを流さない。
- */
-function countsTowardFingerprint(lsFilesLine: string): boolean {
-  const path = lsFilesLine.split("\t").at(-1) ?? "";
-  if (!path.startsWith("packages/shared/src/problems/")) return true;
-  return !path.endsWith("/README.md") && !path.endsWith(".test.ts");
 }
 
 export function parseContentState(text: string): ContentState | null {

@@ -6,7 +6,7 @@
  * 戻り値は DB 行 (snake_case) のままで、 マッパー (@stella/shared/cms/types) は呼び出し側で適用する。
  */
 
-import type { AssignmentRow, StageRow, StageWithChildren } from "@stella/shared/cms/types";
+import type { StageRow, StageWithChildren } from "@stella/shared/cms/types";
 import { apiFetch } from "./api-client";
 
 // ---------------------------------------------------------------
@@ -27,15 +27,4 @@ export async function getStageWithChildren(
     { signal },
   );
   return stage ?? null;
-}
-
-// ---------------------------------------------------------------
-// Assignments
-// ---------------------------------------------------------------
-
-export async function getAssignmentRow(id: string): Promise<AssignmentRow | null> {
-  const { row } = await apiFetch<{ row: AssignmentRow | null }>(
-    `/api/cms/assignments/${encodeURIComponent(id)}`,
-  );
-  return row ?? null;
 }

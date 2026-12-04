@@ -569,7 +569,7 @@ function OutlineTab({
                   id={`lesson-${lesson.id}`}
                   className="flex flex-wrap items-center gap-2 px-4 py-3"
                 >
-                  <Badge>{LESSON_TYPE_LABELS[lesson.type]}</Badge>
+                  <Badge>{LESSON_TYPE_LABELS[lesson.type] ?? "レッスン"}</Badge>
                   <VideoStatusBadge status={lessonVideoStatus(lesson)} />
                   <Link
                     to="/stages/$stageId/lessons/$lessonId"

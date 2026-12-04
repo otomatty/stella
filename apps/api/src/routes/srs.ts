@@ -1,8 +1,8 @@
 /**
  * デイリー復習 (SRS) API。 特訓の一覧と出題は routes/srs-training.ts。
  *
- * ルート名が `review` でないのは講師の課題添削 (review-draft / review-queue) と
- * 衝突するため。 受講者は自分のカードのみ参照でき、 出題は is_correct / explanation を
+ * ルート名は `srs` で、管理者の課題レビュー (`/review-queue`) と区別する。
+ * 受講者は自分のカードのみ参照でき、出題は is_correct / explanation を
  * 含めない (quiz.ts と同じサニタイズ)。 復習は quiz_attempts に書かず、 quizzes.max_attempts
  * も消費しない。
  */

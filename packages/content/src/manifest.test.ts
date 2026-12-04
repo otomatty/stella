@@ -524,62 +524,26 @@ describe("buildContentManifest — セクションの並び", () => {
   });
 
   // 実ステージでも見ておく。stage.json への登録漏れや配線ミスは一時ディレクトリでは出ない。
-  it("fe-kamoku-a の模擬試験 (M10) が最後のセクションに来る", () => {
-    const fe = buildContentManifest().stages.find((c) => c.id === "fe-kamoku-a");
-    expect(fe?.sections?.[0].id).toBe("m1-foundations");
-    expect(fe?.sections?.at(-1)?.id).toBe("m10-mock-exam");
-    expect(fe?.sections?.at(-1)?.title).toBe("M10. 模擬試験");
+  it("AWS資格の模擬試験 (M10) と直前対策 (M11) が末尾に並ぶ", () => {
+    const aws = buildContentManifest().stages.find((c) => c.id === "aws-clf-c02-basics");
+    expect(aws?.sections?.[0].id).toBe("m0-exam-map");
+    expect(aws?.sections?.slice(-2).map((section) => [section.id, section.title])).toEqual([
+      ["m10-mock-exam", "M10. 模擬試験"],
+      ["m11-final-review", "M11. 直前対策と受験本番"],
+    ]);
   });
 });
 
-describe("buildContentManifest — コード演習の配線", () => {
-  function writeStage(root: string, exercises: unknown) {
-    const topic = join(root, "demo-stage", "modules", "m0-x", "l1-y", "t1-z");
-    mkdirSync(topic, { recursive: true });
-    writeFileSync(
-      join(root, "demo-stage", "stage.json"),
-      JSON.stringify({ title: "デモステージ", exercises }),
-    );
-    writeFileSync(
-      join(topic, "slides.md"),
-      '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n',
-    );
-    writeFileSync(
-      join(root, "demo-stage", "modules", "m0-x", "l1-y", "steps.md"),
-      "# ドキュメント\n",
-    );
-    writeFileSync(join(root, "demo-stage", "modules", "m0-x", "l1-y", "practice.md"), "# 演習\n");
+it.each([{}, null])("stage.json の廃止された exercises (%j) を拒否する", (exercises) => {
+  const root = mkdtempSync(join(tmpdir(), "manifest-exercises-"));
+  try {
+    const stage = join(root, "demo-stage");
+    mkdirSync(join(stage, "modules"), { recursive: true });
+    writeFileSync(join(stage, "stage.json"), JSON.stringify({ title: "デモステージ", exercises }));
+    expect(() => buildContentManifest(root)).toThrow(/demo-stage\/stage\.json の exercises は廃止/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
-
-  it("exercises のレッスンキーから type:code のレッスンが生える", () => {
-    const root = mkdtempSync(join(tmpdir(), "manifest-code-"));
-    try {
-      writeStage(root, {
-        "0-1": [{ id: "S0-Sql-Ch00-01-select-hello", title: "SQL: 数値を SELECT する" }],
-      });
-      const { stages } = buildContentManifest(root);
-      const lessons = stages[0].sections?.[0].lessons ?? [];
-      const code = lessons.find((l) => l.type === "code");
-      // 並び位置ではなく assignment id 由来。演習の挿入・入れ替えで進捗がずれない。
-      expect(code?.id).toBe("code-S0-Sql-Ch00-01-select-hello");
-      expect(code?.title).toBe("SQL: 数値を SELECT する");
-      expect(code?.assignmentId).toBe("S0-Sql-Ch00-01-select-hello");
-      // 並びは スライド → 手順 → (クイズ) → コード演習
-      expect(lessons[lessons.length - 1]).toBe(code);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
-
-  it("対応するレッスンが無いキーはビルドで落ちる", () => {
-    const root = mkdtempSync(join(tmpdir(), "manifest-code-bad-"));
-    try {
-      writeStage(root, { "9-9": [{ id: "X", title: "宙に浮いた演習" }] });
-      expect(() => buildContentManifest(root)).toThrow(/9-9/);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
 });
 
 // CRLF でチェックアウトされたツリー（core.autocrlf=true・.gitattributes 無し）でも
@@ -1236,7 +1200,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "claude-cowork-basics",
       "csharp-foundations",
     ];
-    expect(stages).toHaveLength(43);
+    expect(stages).toHaveLength(41);
     for (const slug of placeholders) {
       const stage = stages.find((c) => c.id === slug);
       expect(stage, slug).toBeDefined();
@@ -1537,22 +1501,16 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     }
   });
 
-  it("資格は AWS資格 / 情報処理資格 の島に分かれ、情報処理は 科目A → 科目B と段階進行", () => {
+  it("AWS Cloud Practitioner 入門は AWS資格の島にあり、STELLAの使い方を前提とする", () => {
     expect(stages.find((c) => c.id === "aws-clf-c02-basics")?.category).toBe("AWS資格");
-    expect(stages.find((c) => c.id === "fe-kamoku-a")?.category).toBe("情報処理資格");
-    expect(stages.find((c) => c.id === "fe-kamoku-b")?.category).toBe("情報処理資格");
     expect(stages.find((c) => c.id === "aws-clf-c02-basics")?.prerequisites).toEqual([
       "dev-env-basics",
     ]);
-    expect(stages.find((c) => c.id === "fe-kamoku-a")?.prerequisites).toEqual(["dev-env-basics"]);
-    expect(stages.find((c) => c.id === "fe-kamoku-b")?.prerequisites).toEqual(["fe-kamoku-a"]);
   });
 
   it("Basic 以外は Extra (audience: granted)。Python 3 ステージは Python の島", () => {
     const granted = [
       "aws-clf-c02-basics",
-      "fe-kamoku-a",
-      "fe-kamoku-b",
       "claude-developer-foundations",
       "claude-developer-practice",
       "claude-developer-mock-exam",

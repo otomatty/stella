@@ -32,15 +32,11 @@ vi.mock("vscode", () => ({
   commands: { registerCommand: () => ({ dispose: vi.fn() }) },
 }));
 
-// UI と採点は起動せず、拡張の URI 入口・認証ストア・API クライアントを通す。
+// UI は起動せず、拡張の URI 入口・認証ストア・API クライアントを通す。
 vi.mock("./tree.js", () => ({ registerLearningSidebar: vi.fn() }));
-vi.mock("./grader-host.js", () => ({ initGraderHost: () => ({ dispose: vi.fn() }) }));
 vi.mock("./task-code-lens.js", () => ({ registerTaskCodeLens: vi.fn() }));
 vi.mock("./task-commands.js", () => ({ registerTaskCommands: vi.fn() }));
 vi.mock("./task-status.js", () => ({ registerTaskStatus: vi.fn() }));
-vi.mock("./exercise-panel.js", () => ({}));
-vi.mock("./grader.js", () => ({}));
-vi.mock("./workspace.js", () => ({}));
 vi.mock("./open-task.js", () => ({
   openDistributedTask: state.openTask,
   registerTaskOpening: vi.fn(),
@@ -113,6 +109,16 @@ async function expectConnectionFlow(): Promise<void> {
     expect.stringContaining("Web の課題一覧か、コード課題がある教材で「VS Code で開く」"),
   );
 }
+
+it("/link は接続コードを交換し、課題を開かない", async () => {
+  state.fetch.mockResolvedValueOnce(Response.json({ access_token: "link-token" }));
+  if (!state.handler) throw new Error("URI handler not registered");
+  state.handler.handleUri({ path: "/link", query: "code=valid-code" });
+  await vi.waitFor(() => expect(state.secrets.get("stella.accessToken")).toBe("link-token"));
+  expect(state.fetch).toHaveBeenCalledTimes(1);
+  expect(state.openTask).not.toHaveBeenCalled();
+  expect(state.showErrorMessage).not.toHaveBeenCalled();
+});
 
 describe("task URI の接続導線", () => {
   it("未接続なら課題 API を呼ばず Web の接続導線へ戻す", async () => {

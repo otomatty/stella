@@ -20,16 +20,15 @@ import { readFileSync } from "node:fs";
 
 import { buildContentManifest, listCodingRuleScopes } from "@stella/content";
 import type { QuizSeed } from "@stella/content";
+import type { ContentLesson, ContentStage } from "../../content/src/manifest.js";
 import type { VideoManifest } from "../../content/src/material-video.js";
 import { taskRevisionDefinition } from "../../content/src/task-schema.js";
 
 import { TENANTS } from "../../../apps/web/src/data/seed-catalog.js";
-import type { Stage, Lesson, Tenant } from "../../../apps/web/src/data/types.js";
+import type { Tenant } from "../../../apps/web/src/data/types.js";
 
 import { RETIRED_STAGES } from "../src/curriculum/retired-stages.js";
 import { encodeProblemHashes, problemFingerprints } from "../src/tasks/problems.js";
-import { findAssignment } from "../src/problems/index.js";
-import { getEntryFile, getLanguage, getStaticAnalysisSettings } from "../src/assignment-helpers.js";
 import { lessonNamespace, lessonUuid as revisedLessonUuid, stableUuid } from "./seed-ids.js";
 import { lessonVideoColumns } from "./lesson-video-sql.js";
 import { lessonIdRemapStatements } from "./lesson-id-remap.js";
@@ -162,7 +161,6 @@ function legacyLessonUuid(
 
 const stageIdMap = new Map<string, string>();
 const sectionIdMap = new Map<string, string>();
-const emittedAssignments = new Set<string>();
 const emittedLessonUuids = new Set<string>();
 const stagesToPrune: {
   stageId: string;
@@ -207,7 +205,7 @@ for (const t of TENANTS) {
   );
 }
 
-function emitStage(tenantId: Tenant["id"], stage: Stage) {
+function emitStage(tenantId: Tenant["id"], stage: ContentStage) {
   const slug = esc(stage.id);
   // 名前空間キーは `course:` のまま (既存 D1 の UUID を維持するため — 冒頭の注記)。
   const stageUuid = stableUuid(`course:${tenantId}:${stage.id}`);
@@ -284,10 +282,6 @@ function emitStage(tenantId: Tenant["id"], stage: Stage) {
           revisionSource,
           revisionSource === lesson.markdown,
         );
-      }
-      if (lesson.assignmentId && !emittedAssignments.has(lesson.assignmentId)) {
-        emittedAssignments.add(lesson.assignmentId);
-        emitAssignment(tenantId, lesson.assignmentId);
       }
     }
   }
@@ -439,7 +433,7 @@ function emitLesson(
   stageId: string,
   sectionUuid: string,
   lessonOrder: number,
-  lesson: Lesson,
+  lesson: ContentLesson,
 ) {
   const id = lessonUuid(tenantId, stageId, lesson.id);
   const { preserveVideo, preserveVideoIssue, videoIssue, videoPath, scenes } = lessonVideoColumns(
@@ -456,7 +450,7 @@ function emitLesson(
   lines.push(
     [
       `insert into ${tbl("lessons")} (id, section_id, title, type, "order", duration_label, video_path, pdf_path, markdown, assignment_id, total_pages, total_sec${isSqlite ? ", public, video_issue, video_scenes, problem_task_id, problem_id, created_at, updated_at" : ""})`,
-      `select '${id}', s.id, '${esc(lesson.title)}', '${lesson.type}', ${lessonOrder}, ${lesson.duration ? `'${esc(lesson.duration)}'` : "null"}, ${videoPath ? `'${esc(videoPath)}'` : "null"}, ${lesson.pdfPath ? `'${esc(lesson.pdfPath)}'` : "null"}, ${lesson.markdown ? `'${esc(lesson.markdown)}'` : "null"}, ${lesson.assignmentId ? `'${esc(lesson.assignmentId)}'` : "null"}, ${lesson.totalPages ?? "null"}, ${lesson.totalSec ?? "null"}${isSqlite ? `, ${lesson.public ? 1 : 0}, ${videoIssue === null ? "null" : strLit(videoIssue)}, ${videoScenes}${problemSql}, ${nowExpr()}, ${nowExpr()}` : ""}`,
+      `select '${id}', s.id, '${esc(lesson.title)}', '${lesson.type}', ${lessonOrder}, ${lesson.duration ? `'${esc(lesson.duration)}'` : "null"}, ${videoPath ? `'${esc(videoPath)}'` : "null"}, ${lesson.pdfPath ? `'${esc(lesson.pdfPath)}'` : "null"}, ${lesson.markdown ? `'${esc(lesson.markdown)}'` : "null"}, null, ${lesson.totalPages ?? "null"}, ${lesson.totalSec ?? "null"}${isSqlite ? `, ${lesson.public ? 1 : 0}, ${videoIssue === null ? "null" : strLit(videoIssue)}, ${videoScenes}${problemSql}, ${nowExpr()}, ${nowExpr()}` : ""}`,
       `from ${tbl("sections")} s`,
       `where s.id = '${sectionUuid}'`,
       `on conflict (id) ${doUpdate(
@@ -485,19 +479,6 @@ function emitLesson(
         isSqlite ? { touch: "updated_at" } : {},
       )};`,
     ].join(" "),
-  );
-}
-
-function emitAssignment(tenantId: Tenant["id"], assignmentId: string) {
-  const a = findAssignment(assignmentId);
-  if (!a) {
-    lines.push(`-- assignment ${assignmentId} not in shared — skipped`);
-    return;
-  }
-  const settings = getStaticAnalysisSettings(a);
-  const jsonCast = isSqlite ? "" : "::jsonb";
-  lines.push(
-    `insert into ${isSqlite ? "" : "public."}assignments (id, tenant_id, stage, chapter_id, title, description, language, test_kind, starter_files, entry_file, entry_points, tests, sql_seed, lint_preset, static_analysis, mutation, demo_call${isSqlite ? ", created_at, updated_at" : ""}) values ('${esc(a.id)}', '${esc(tenantId)}', '${esc(a.stage)}', '${esc(a.chapterId)}', '${esc(a.title)}', ${strLit(a.description)}, '${getLanguage(a)}', '${a.testKind}', '${json(a.starterFiles)}'${jsonCast}, '${esc(getEntryFile(a))}', ${a.entryPoints ? `'${json(a.entryPoints)}'${jsonCast}` : "null"}, '${json(a.tests)}'${jsonCast}, ${a.sqlSeed ? strLit(a.sqlSeed) : "null"}, ${a.lintPreset ? `'${esc(a.lintPreset)}'` : "null"}, '${json({ eslint: { rules: settings.eslintRules }, ast: settings.ast })}'${jsonCast}, ${a.mutation ? `'${json(a.mutation)}'${jsonCast}` : "null"}, ${a.demoCall ? `'${esc(a.demoCall)}'` : "null"}${isSqlite ? `, ${nowExpr()}, ${nowExpr()}` : ""}) on conflict (id) ${doUpdate("assignments", ["tenant_id", "stage", "chapter_id", "title", "description", "language", "test_kind", "starter_files", "entry_file", "entry_points", "tests", "sql_seed", "lint_preset", "static_analysis", "mutation", "demo_call"])};`,
   );
 }
 
@@ -649,7 +630,7 @@ for (const skill of skillRegistry)
     `insert into skills (id, title) values (${strLit(skill.id)}, ${strLit(skill.title)}) on conflict (id) ${doUpdate("skills", ["title"])};`,
   );
 
-// 新形式の単元・課題は assignments と別に持つ。private は公開 bundle に入れない。
+// 課題の private ファイルは公開 bundle に入れない。
 for (const unit of content.units) {
   const id = sectionIdMap.get(`ses:${unit.stageId}:${unit.unitId}`);
   if (!id) throw new Error(`unit section missing: ${unit.unitId}`);
@@ -841,7 +822,7 @@ lines.push(
 );
 
 if (!contentOnly) {
-  // Minimal verification scenario (stable IDs for queue / list smoke checks)
+  // 検証用のユーザーと受講登録。
   const SEED_ADMIN = "seed-admin";
   const SEED_LEARNER = "seed-learner";
   /**
@@ -854,15 +835,6 @@ if (!contentOnly) {
    * 書き戻し、 検証のたびに手順が増える。 専用の profile を 1 人置く方が安い。
    */
   const SEED_LEARNER2 = "seed-learner2";
-  const SEED_SUBMISSION = "seed-submission-pending-1";
-  const entryStage = content.stages.find((c) => c.id === "dev-env-basics");
-  const firstLesson = entryStage?.sections?.[0]?.lessons?.[0];
-  const entryLessonId =
-    entryStage && firstLesson
-      ? lessonUuid("ses", entryStage.id, firstLesson.id)
-      : lessonUuid("ses", "dev-env-basics", "m0-l1-t1");
-  emitAssignment("ses", "S0-Ch00-01-print-hello");
-
   for (const p of [
     {
       id: SEED_ADMIN,
@@ -919,8 +891,16 @@ if (!contentOnly) {
     );
   }
 
+  // レビュー画面の E2E (apps/web/e2e/review-queue.spec.ts) と一覧の確認に使う未添削の提出。
+  const SEED_SUBMISSION = "seed-submission-pending-1";
+  const entryStage = content.stages.find((c) => c.id === "dev-env-basics");
+  const firstLesson = entryStage?.sections?.[0]?.lessons?.[0];
+  const entryLessonId =
+    entryStage && firstLesson
+      ? lessonUuid("ses", entryStage.id, firstLesson.id)
+      : lessonUuid("ses", "dev-env-basics", "m0-l1-t1");
   lines.push(
-    `insert into ${tbl("submissions")} (id, tenant_id, student_id, lesson_id, assignment_id, stage_title, section_title, assignment_title, code, status, priority, attempt, ai_ready, ai_suggestions, rubric, review_notes, verdict, submitted_at, reviewed_at, reviewer_id) values ('${SEED_SUBMISSION}', 'ses', '${SEED_LEARNER}', '${entryLessonId}', 'S0-Ch00-01-print-hello', ${strLit(entryStage?.title ?? "STELLAの使い方")}, ${strLit(entryStage?.sections?.[0]?.title ?? "M0. オリエンテーション")}, ${strLit("console.log で文字を出す")}, ${strLit("console.log('hello');\n")}, 'pending', 'normal', 1, ${isSqlite ? "0" : "false"}, '[]', '[]', '', null, ${nowExpr()}, null, null) on conflict (id) ${doUpdate("submissions", ["code", "status", "student_id"])};`,
+    `insert into ${tbl("submissions")} (id, tenant_id, student_id, lesson_id, assignment_id, stage_title, section_title, assignment_title, code, status, priority, attempt, ai_ready, ai_suggestions, rubric, review_notes, verdict, submitted_at, reviewed_at, reviewer_id) values ('${SEED_SUBMISSION}', 'ses', '${SEED_LEARNER}', '${entryLessonId}', null, ${strLit(entryStage?.title ?? "STELLAの使い方")}, ${strLit(entryStage?.sections?.[0]?.title ?? "M0. オリエンテーション")}, ${strLit("console.log で文字を出す")}, ${strLit("console.log('hello');\n")}, 'pending', 'normal', 1, ${isSqlite ? "0" : "false"}, '[]', '[]', '', null, ${nowExpr()}, null, null) on conflict (id) ${doUpdate("submissions", ["code", "status", "student_id", "assignment_id"])};`,
   );
 }
 

@@ -196,19 +196,9 @@ describe("学習サイドバー", () => {
     );
   });
 
-  it("旧形式の演習は VS Code へ案内する", () => {
-    const html = renderUnit([lesson("exercise", { type: "code" })]);
-    expect(html).not.toContain('<span class="sr-only">Web で受講</span>');
-    expect(html).toContain("VS Code で課題を開いて進めます。");
-    expect(html).toContain(
-      'id="next-step-action" class="primary" data-action="open" data-lesson="exercise">課題を開く</button>',
-    );
-  });
-
   it.each([
     ["slides", "スライド", "<rect"],
     ["text", "読み物", '<path d="M3.5'],
-    ["code", "課題", '<path d="M6 4.5'],
     ["quiz", "確認クイズ", "<circle"],
     ["video", "動画", '<path d="m6.5'],
     ["assignment", "課題", '<path d="M6 4.5'],

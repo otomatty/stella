@@ -1,5 +1,5 @@
 /**
- * VS Code で課題・レッスンを開く (接続コード付きのディープリンク)。
+ * VS Code で課題を開く (接続コード付きのディープリンク)。
  *
  * 接続専用ページは持たない。押した時にワンタイム接続コードを発行し、ディープリンクに載せて
  * 渡すので、拡張が未接続でも 1 クリックで VS Code が起動して接続 → 課題の準備 → 課題文の
@@ -12,7 +12,7 @@
  * 離れなければ、VS Code の入手を案内する。
  */
 
-import { buildVscodeLessonUri, buildVscodeTaskUri } from "@stella/shared/vscode/uris";
+import { buildVscodeTaskUri } from "@stella/shared/vscode/uris";
 import { createElement } from "react";
 import { toast } from "sonner";
 
@@ -61,9 +61,7 @@ function showHandoffHint(): void {
   }
 }
 
-export type VscodeTarget =
-  | { taskId: string; problemId?: string }
-  | { stageId: string; lessonId: string };
+export type VscodeTarget = { taskId: string; problemId?: string };
 
 async function issueLinkCode(): Promise<string | undefined> {
   try {
@@ -126,10 +124,6 @@ function watchLaunch(): void {
 /** 接続コードを発行して VS Code で開く。 */
 export async function openInVscode(target: VscodeTarget): Promise<void> {
   const code = await issueLinkCode();
-  const uri =
-    "taskId" in target
-      ? buildVscodeTaskUri(target.taskId, code, target.problemId)
-      : buildVscodeLessonUri(target.stageId, target.lessonId, code);
   watchLaunch();
-  location.assign(uri);
+  location.assign(buildVscodeTaskUri(target.taskId, code, target.problemId));
 }

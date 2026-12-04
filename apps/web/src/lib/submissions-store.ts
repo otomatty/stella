@@ -20,10 +20,7 @@ import {
 import { needsHumanReview } from "@/lib/review-queue";
 import { isFetchFresh, mergeFetchedRows } from "@/lib/submissions-refresh";
 
-/**
- * 添削を保存しようとしたら、 学習者がその提出を引き継ぎ直していた (Issue #9)。
- * 講師が見ていないコードに添削を確定させないため、 呼び出し側で開き直させる。
- */
+/** レビューの保存が 409 で拒否され、提出を開き直す必要がある。 */
 export class SubmissionConflictError extends Error {
   constructor(message: string) {
     super(message);
@@ -315,7 +312,7 @@ export async function refreshSubmission(id: string): Promise<Submission | undefi
   }
 }
 
-/** 409 のときは講師のキャッシュを最新化してから知らせる (古いコードを表示し続けない)。 */
+/** 409 のときは講師のキャッシュを最新化してから知らせる。 */
 async function refreshAfterConflict(id: string): Promise<void> {
   try {
     replaceRemote(id, await fetchSubmissionById(id));
@@ -336,8 +333,6 @@ async function persistRemotePatch(
   markLocalWrite(id);
   const apiPatch: SubmissionPatch = {
     ...toSubmissionPatch(patch),
-    // 講師が読み込んだ版。 学習者が引き継ぎ直していればサーバが 409 を返す。
-    expectedSubmittedAt: rollback.submittedAt,
     ...(options.expectUndecided ? { expectUndecided: true } : {}),
   };
   try {
@@ -451,8 +446,7 @@ export async function createSubmissionAsync(input: NewSubmissionInput): Promise<
   try {
     const created = await insertSubmission(toInsertPayload(base));
     markLocalWrite(created.id);
-    // 同一課題の未添削がある場合、 サーバは既存行を upsert して返す (Issue #9)。
-    // 素直に先頭へ足すと同じ id が 2 つ並ぶので、 id で置き換える。
+    // 並行して取得した一覧に提出済みの行が含まれる場合も、同じ ID は 1 件にする。
     setRemoteList([created, ...remoteItems.filter((s) => s.id !== created.id)]);
     return created;
   } catch (err) {

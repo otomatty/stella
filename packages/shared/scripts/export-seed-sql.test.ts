@@ -667,7 +667,34 @@ describe("export-seed-sql (sqlite)", () => {
 
   it("既定では検証用 seed ユーザーを含む", () => {
     expect(sql).toContain("seed-admin");
-    expect(sql).toContain("seed-submission-pending-1");
+    expect(sql).toContain("seed-learner");
+    expect(sql).not.toMatch(/insert into (?:public\.)?assignments\b/i);
+  });
+
+  it("レビュー画面の検証用の提出を追加し、再 seed でも assignment_id を null に揃える", () => {
+    const db = new DatabaseSync(":memory:");
+    try {
+      const submissionId = "seed-submission-pending-1";
+      const expected = {
+        assignment_id: null,
+        assignment_title: "console.log で文字を出す",
+        status: "pending",
+      };
+      applyMigrations(db);
+      db.exec(sql);
+      const submission = db.prepare(
+        "select assignment_id, assignment_title, status from submissions where id = ?",
+      );
+      expect(submission.get(submissionId)).toEqual(expected);
+
+      db.prepare(
+        "update submissions set assignment_id = 'S0-Ch00-01-print-hello' where id = ?",
+      ).run(submissionId);
+      db.exec(sql);
+      expect(submission.get(submissionId)).toEqual(expected);
+    } finally {
+      db.close();
+    }
   });
 
   // 面談対策と営業ロールは廃止した。テーブルはマイグレーション 0067 で落としたので、
@@ -861,7 +888,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
   it("検証用 fixture を出さない", () => {
     expect(sql).not.toContain("seed-admin");
     expect(sql).not.toContain("seed-learner");
-    expect(sql).not.toContain("seed-submission-pending-1");
+    expect(sql).not.toMatch(/insert into (?:public\.)?submissions\b/i);
     expect(sql).not.toContain("seed-enrollment-");
   });
 

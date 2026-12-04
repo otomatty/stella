@@ -53,7 +53,6 @@ export interface SkillMapIsland {
 /** 島の一覧 (表示順ではなく定義。並びはレイアウト側がキー順に固定する)。 */
 export const SKILL_MAP_ISLANDS: readonly SkillMapIsland[] = [
   { category: "AWS資格", requires: ["dev-env-basics"] },
-  { category: "情報処理資格", requires: ["dev-env-basics"] },
   { category: "Anthropic認定資格", requires: ["dev-env-basics"] },
   { category: "Python", requires: ["dev-env-basics"] },
   { category: "DevOps", requires: ["python-basics"] },
@@ -76,7 +75,7 @@ export function isIslandWithoutRequirements(category: string | null | undefined)
 /**
  * 島カテゴリ → それを**島として描ける**画面の `tiers` 下限。
  *
- * 載っていない島 (AWS資格・情報処理資格・Salesforce案件) は最初からあるので常に配る。
+ * 載っていない島 (AWS資格・Salesforce案件) は最初からあるので常に配る。
  * 載っている島は、申告が下限未満の画面には**存在ごと落とす**。旧 bundle の
  * `SKILL_MAP_ISLAND_CATEGORIES` に無いカテゴリは本土の扇に混ざり、親が本土だと橋線が
  * 引かれてしまう (DevOps の親は `python-basics`、Anthropic認定資格の親は `dev-env-basics`、

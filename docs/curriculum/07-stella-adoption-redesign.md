@@ -243,9 +243,9 @@ packages/content/
 
 > 2026-12 に問題形式へ統一 (#428)。`fixed-start` は廃止した。配布は starter・tests・`.stella/task.json` で、ヒント・解答例は返さない。
 
-今の拡張は、課題ごとに`~/.stella/exercises/<課題ID>/`を作り、ワークスペースフォルダーとして追加している。その結果、ウィンドウが無題のマルチルートになる。新設計では、前のステージで作ったもの(`javascript-data-basics`の検証関数など)を後のステージで使い直すため、課題ごとにばらばらのフォルダーは合わない。
+今の拡張は、課題ごとに`~/.stella/exercises/<課題ID>/`を作り、ワークスペースフォルダーとして追加している。その結果、ウィンドウが無題のマルチルートになる。新設計では、前のステージで作ったもの(`javascript-data-basics`の検証関数など)を後のステージで使い直すため、課題ごとにばらばらのフォルダーは合わない。 (旧形式は 2026-12-04 に fe-kamoku-a/b とともに退役)
 
-新形式の課題は、プログラム全体で1つの学習フォルダー(06 §3 の`web-training`)を使う(#31 で実装)。拡張はその中の`<ステージslug>/<unit>/<task>/`へ配布ファイルを置く。旧形式の演習(QuickJS)は今の`~/.stella/exercises/`のまま。
+新形式の課題は、プログラム全体で1つの学習フォルダー(06 §3 の`web-training`)を使う(#31 で実装)。拡張はその中の`<ステージslug>/<unit>/<task>/`へ配布ファイルを置く。旧形式の演習(QuickJS)は今の`~/.stella/exercises/`のまま。 (旧形式は 2026-12-04 に fe-kamoku-a/b とともに退役)
 
 - 学習フォルダーは、初回にホームへ`web-training`を作るか、既存のフォルダーを選ぶ。場所は拡張のglobalStateに覚える。ワークスペース設定には置かない(`stella.serverUrl`と同じ理由)。
 - 学習フォルダーをウィンドウの唯一のフォルダーとして開く。開くと、ウィンドウが読み込み直されるか、学習フォルダーをすでに開いている別のウィンドウへ切り替わる。開く課題を全ウィンドウで共有する場所に控えておき、学習フォルダーだけを開いたウィンドウが起動したとき・前面に来たときに課題文を開く。受け取るのは1つのウィンドウだけ。このウィンドウが学習フォルダーだけを開いていれば、そのまま課題文を開く(上位のフォルダーやステージのフォルダー、マルチルートでは開き直す)。
@@ -301,7 +301,7 @@ packages/content/
 | `db` | sql-basics, auth-basics | PostgreSQL(PGlite。決定、下記) |
 | `next-app` | nextjs-basics | `next build`と、`next start`で開いた画面のPlaywright |
 | `ci-deploy` | deploy-ops-basics, fullstack-capstone | GitHub Actions・公開先。CIの結果を提出に添える(§5.5、実装済み) |
-| `quickjs`(旧) | fe-kamoku-b | 今のまま |
+| `quickjs`(旧) | fe-kamoku-b | 今のまま (2026-12-04 に fe-kamoku-a/b とともに退役) |
 
 2026-11-16のオーナー決定(#220のrunnerの案A)により、`design-quality-basics`・`code-reading-basics`・`fullstack-capstone` に新しいrunnerは作らない。前2つは題材の言語の既存runner(`node-test`・`react-test`・`e2e`など)とテストで確かめ、レビュー・説明・ADRはAIの一次レビューと人で判定する。`fullstack-capstone` は `ci-deploy` を主にし、PRとCIの記録を証拠にする。
 

@@ -45,7 +45,6 @@ import {
   loadCompletedProblemSteps,
   loadPassedOverviewLessons,
 } from "../lib/lesson-progress-write.js";
-import { passCountsForLesson } from "../lib/reviewed-progress.js";
 import { isCatalogAudience, learnerCanSeeGrantedStage } from "../lib/stage-audience.js";
 import {
   autoCompleteEligibleStages,
@@ -163,9 +162,7 @@ async function batchComputeCompletions(
     .from(lessons)
     .innerJoin(sections, eq(sections.id, lessons.sectionId))
     .where(eq(sections.stageId, stageId));
-  const assignmentLessonIds = lessonRows
-    .filter((l) => l.type === "assignment" || l.type === "code")
-    .map((l) => l.id);
+  const assignmentLessonIds = lessonRows.filter((l) => l.type === "assignment").map((l) => l.id);
   const totalLessons = lessonRows.length;
 
   const quizRows = await db
@@ -226,7 +223,7 @@ async function batchComputeCompletions(
             eq(submissions.verdict, "pass"),
             inIds(submissions.studentId, userIdChunk),
             eq(sections.stageId, stageId),
-            passCountsForLesson(),
+            eq(lessons.type, "assignment"),
           ),
         )),
     );

@@ -5,22 +5,8 @@ import type { CertificateAchievement } from "./certificate-achievement.js";
  *
  * - DB 列は snake_case。 UI (apps/web/src/data/types.ts の Stage / Section / Lesson) は camelCase。
  *   - 受講者 UI が既存型を消費し続けられるよう、 マッパーで camelCase 形に正規化する。
- * - assignment は @stella/shared の Assignment 型を直接 import して、 grading パイプラインを変更せずに済む形で読み戻す。
  */
 
-import type {
-  Assignment,
-  AssignmentFile,
-  ASTRequirement,
-  ChapterId,
-  ESLintRuleConfig,
-  Language,
-  LintPreset,
-  MutationConfig,
-  Stage,
-  TestCase,
-  TestKind,
-} from "../types.js";
 import type { OsName } from "../markdown/os-blocks.js";
 
 // ---------------------------------------------------------------
@@ -529,31 +515,6 @@ export interface NotificationRow {
   created_at: string;
 }
 
-export interface AssignmentRow {
-  id: string;
-  stage: Stage;
-  chapter_id: ChapterId;
-  title: string;
-  description: string;
-  language: Language;
-  test_kind: TestKind;
-  starter_files: AssignmentFile[];
-  entry_file: string | null;
-  entry_points: string[] | null;
-  tests: TestCase[];
-  sql_seed: string | null;
-  lint_preset: LintPreset | null;
-  static_analysis: {
-    eslint?: { rules: Record<string, ESLintRuleConfig> };
-    ast?: ASTRequirement;
-  } | null;
-  mutation: MutationConfig | null;
-  demo_call: string | null;
-  created_by: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
 // ---------------------------------------------------------------
 // UI ドメイン型 (apps/web/src/data/types.ts と shape を一致)
 // 受講者 UI は変更せずにこの型を受け取れるよう、 同じプロパティ名を使う。
@@ -610,7 +571,7 @@ export interface UiStage {
 }
 
 // ---------------------------------------------------------------
-// マッパー (DB row → UI / Assignment)
+// マッパー (DB row → UI)
 // ---------------------------------------------------------------
 
 export function mapLessonRowToUi(row: LessonRow): UiLesson {
@@ -673,35 +634,4 @@ export function mapStageToUi(input: StageWithChildren): UiStage {
       requireAssignmentPass: input.stage.require_assignment_pass ?? true,
     },
   };
-}
-
-export function mapAssignmentRowToAssignment(row: AssignmentRow): Assignment {
-  const base = {
-    id: row.id,
-    stage: row.stage,
-    chapterId: row.chapter_id,
-    sequence: 0,
-    title: row.title,
-    newConcept: "",
-    estimatedMinutes: 5,
-    difficulty: 1 as const,
-    description: row.description,
-    language: row.language,
-    starterFiles: row.starter_files,
-    ...(row.entry_file ? { entryFile: row.entry_file } : {}),
-    ...(row.sql_seed ? { sqlSeed: row.sql_seed } : {}),
-    ...(row.entry_points ? { entryPoints: row.entry_points } : {}),
-    ...(row.demo_call ? { demoCall: row.demo_call } : {}),
-    tests: row.tests,
-    ...(row.lint_preset ? { lintPreset: row.lint_preset } : {}),
-    ...(row.static_analysis ? { staticAnalysis: row.static_analysis } : {}),
-  };
-
-  if (row.test_kind === "mutation" || row.test_kind === "eslint-config") {
-    if (!row.mutation) {
-      throw new Error(`Assignment ${row.id} has test_kind=${row.test_kind} but no mutation config`);
-    }
-    return { ...base, testKind: row.test_kind, mutation: row.mutation };
-  }
-  return { ...base, testKind: row.test_kind };
 }

@@ -251,19 +251,9 @@ header: "【ステージ名】"
 
 図解は `.claude/skills/diagram-design/` に従い、正本は `assets/<名前>.html`、コミットするのは `.svg`。
 
-### 3.5 コード演習を配線する（任意）
+### 3.5 VS Code で解く課題を作る（任意）
 
-VS Code 拡張で解くコード演習は、`stage.json` の `exercises` にレッスンキー（トピック id の先頭 2 節。`1-1-1` → `1-1`）で書く。id は `@stella/shared` の `Assignment.id`。
-
-```json
-{
-  "exercises": {
-    "1-1": [{ "id": "S0-Sql-Ch00-04-select-columns", "title": "演習: 列を選んで取り出す" }]
-  }
-}
-```
-
-manifest がクイズの後ろに `type: "code"` のレッスン（`code-<AssignmentId>` 形式の安定 id）を生やし、seed が assignment 本体を D1 へ upsert する。対応するレッスンが無いキーはビルドで落ちる。SQL 入門（`stages/sql-basics/`）が実例。
+課題を持つステージは format 2 で作り、課題を単元の `tasks/<課題>/` に置く。手順は [新カリキュラムの format 2](#新カリキュラムの-format-2) を参照。`stage.json` の旧プロパティ `exercises` は廃止済みで、値にかかわらず manifest の検査でエラーになる。
 
 ### 4. 検査する
 

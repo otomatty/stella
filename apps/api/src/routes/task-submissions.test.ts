@@ -27,8 +27,7 @@ import {
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
-import { reviewTaskSubmission, syncReviewedLesson } from "../lib/task-submission.js";
-import { reviewedProgressRows } from "../lib/reviewed-progress.js";
+import { reviewTaskSubmission } from "../lib/task-submission.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { certificatesRoute } from "./certificates.js";
@@ -295,9 +294,9 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
   );
   it("同じ提出への確定が重なっても、初回の確定と訂正を 1 回ずつ通知する", async () => {
     await db.insert(lessons).values({
-      id: "code",
+      id: "assignment",
       sectionId: "unit",
-      type: "code",
+      type: "assignment",
       title: "演習",
       assignmentId: "exercise",
     });
@@ -306,7 +305,7 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
       method: "POST",
       token,
       body: JSON.stringify({
-        lessonId: "code",
+        lessonId: "assignment",
         assignmentId: "exercise",
         stageTitle: "開発環境",
         assignmentTitle: "演習",
@@ -552,30 +551,17 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     });
   });
 
-  it("旧コードレッスンは自己申告で完了せず、講師の合格で完了する", async () => {
+  it("CMS の提出レッスンは未添削でも別の行に提出を保存する", async () => {
     await db.insert(lessons).values({
-      id: "code",
+      id: "assignment",
       sectionId: "unit",
-      type: "code",
+      type: "assignment",
       title: "演習",
       assignmentId: "exercise",
     });
-    const rows = [
-      {
-        lessonId: "code",
-        completed: true,
-        lastPage: null,
-        viewedPages: [],
-        watchedSec: null,
-        updatedAtMs: Date.now(),
-        countsTowardActivity: true,
-        activityDate: "2026-10-05",
-      },
-    ];
-    expect((await reviewedProgressRows(db, "learner", rows)).rows[0].completed).toBe(false);
     const { app } = mountTestApp(env, submissionsRoute);
     const body = {
-      lessonId: "code",
+      lessonId: "assignment",
       assignmentId: "exercise",
       stageTitle: "開発環境",
       assignmentTitle: "演習",
@@ -596,9 +582,16 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
       token,
       body: JSON.stringify({ ...body, explanation: "再確認の説明" }),
     });
-    expect((await json<{ row: { explanation: string } }>(retry)).row.explanation).toBe(
-      "再確認の説明",
-    );
+    expect(retry.status, await retry.clone().text()).toBe(200);
+    const { row: second } = await json<{
+      row: { id: string; assignment_id: string; explanation: string; attempt: number };
+    }>(retry);
+    expect(second).toMatchObject({
+      assignment_id: "exercise",
+      explanation: "再確認の説明",
+      attempt: 2,
+    });
+    expect(second.id).not.toBe(row.id);
     expect(
       (
         await request(app, env, `/api/submissions/${row.id}`, {
@@ -608,38 +601,23 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         })
       ).status,
     ).toBe(200);
-    expect(
-      (await db.select().from(lessonProgress).where(eq(lessonProgress.lessonId, "code")))[0]
-        .completed,
-    ).toBe(true);
-    expect((await reviewedProgressRows(db, "learner", rows)).rows[0].completed).toBe(true);
+    const mine = await json<{
+      rows: { id: string; verdict: string | null; status: string; explanation: string }[];
+    }>(await request(app, env, "/api/submissions/mine", { token }));
+    expect(mine.rows).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: row.id, verdict: "pass", explanation: body.explanation }),
+        expect.objectContaining({ id: second.id, verdict: null, status: "pending" }),
+      ]),
+    );
   });
-
-  /** lesson_progress を書く文の直前に、別の講師がその提出を不合格に訂正する D1 を作る。 */
-  function correctedBeforeProgressWrite(submissionId: string) {
-    const prepare = database.binding.prepare.bind(database.binding);
-    let corrected = false;
-    const binding = {
-      ...database.binding,
-      prepare: (query: string) => {
-        if (!corrected && /^insert into "lesson_progress"/i.test(query)) {
-          corrected = true;
-          database.sqlite
-            .prepare("update submissions set verdict = 'fail', status = 'failed' where id = ?")
-            .run(submissionId);
-        }
-        return prepare(query);
-      },
-    } as unknown as D1Database;
-    return { env: { ...env, DB: binding } as Env, corrected: () => corrected };
-  }
 
   const progressOf = async (lessonId: string) =>
     (await db.select().from(lessonProgress).where(eq(lessonProgress.lessonId, lessonId)))[0]
       ?.completed;
 
   /** 旧形式の提出 (受講者が lesson_id / assignment_id を送る) を作り、講師が判定する。 */
-  async function legacyReview(
+  async function reviewAssignment(
     lessonId: string,
     assignmentId: string,
     verdict: "pass" | "resubmit",
@@ -665,100 +643,11 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
       body: JSON.stringify({ verdict }),
     });
     expect(reviewed.status, await reviewed.clone().text()).toBe(200);
+    return row.id;
   }
 
-  it("コードレッスンとその課題の組を指さない旧形式の提出は、判定しても進捗に触らない", async () => {
-    await db.batch([
-      db.insert(lessons).values({ id: "intro", sectionId: "unit", type: "text", title: "読む2" }),
-      db.insert(lessons).values({
-        id: "code",
-        sectionId: "unit",
-        type: "code",
-        title: "演習",
-        assignmentId: "exercise",
-      }),
-    ]);
-    // 文章レッスンを名乗る提出の合格で完了を作らない。
-    await legacyReview("intro", "exercise", "pass");
-    expect(await progressOf("intro")).toBeUndefined();
-    // 自分で完了した文章レッスンを、名乗っただけの提出の再提出判定で未完了に戻さない。
-    await legacyReview("reading", "reading-exercise", "resubmit");
-    expect(await progressOf("reading")).toBe(true);
-    // 別の課題を名乗る提出の合格では、コードレッスンを完了にしない (同期でも同じ)。
-    await legacyReview("code", "other-exercise", "pass");
-    expect(await progressOf("code")).toBeUndefined();
-    const sync = {
-      lessonId: "code",
-      completed: true,
-      lastPage: null,
-      viewedPages: [],
-      watchedSec: null,
-      updatedAtMs: Date.now(),
-      countsTowardActivity: true,
-      activityDate: "2026-10-05",
-    };
-    expect((await reviewedProgressRows(db, "learner", [sync])).rows[0].completed).toBe(false);
-    // そのレッスンの課題への提出の合格なら完了する。
-    await legacyReview("code", "exercise", "pass");
-    expect(await progressOf("code")).toBe(true);
-    expect((await reviewedProgressRows(db, "learner", [sync])).rows[0].completed).toBe(true);
-  });
-
-  it("判定の訂正が同期と重なっても、進捗は最後に保存された判定に揃う", async () => {
-    await db.insert(lessons).values({
-      id: "code",
-      sectionId: "unit",
-      type: "code",
-      title: "演習",
-      assignmentId: "exercise",
-    });
-    await legacyReview("code", "exercise", "pass");
-    expect(await progressOf("code")).toBe(true);
-    const [stale] = await db.select().from(submissions).where(eq(submissions.lessonId, "code"));
-    // 遅れた合格側の同期が進捗を書く直前に、別の講師の不合格が保存される。
-    const racing = correctedBeforeProgressWrite(stale.id);
-    await syncReviewedLesson(getDb(racing.env), stale);
-    expect(racing.corrected()).toBe(true);
-    expect(await progressOf("code")).toBe(false);
-  });
-
-  it("端末の同期が合格を読んだあとに合格が訂正されても、進捗は訂正を上書きしない", async () => {
-    await db.insert(lessons).values({
-      id: "code",
-      sectionId: "unit",
-      type: "code",
-      title: "演習",
-      assignmentId: "exercise",
-    });
-    await legacyReview("code", "exercise", "pass");
-    expect(await progressOf("code")).toBe(true);
-    const [passed] = await db.select().from(submissions).where(eq(submissions.lessonId, "code"));
-    const racing = correctedBeforeProgressWrite(passed.id);
-    const { app } = mountTestApp(racing.env, lessonProgressRoute);
-    const response = await request(app, racing.env, "/api/lesson-progress", {
-      method: "POST",
-      token,
-      body: JSON.stringify({
-        rows: [
-          {
-            lesson_id: "code",
-            completed: true,
-            last_page: null,
-            viewed_pages: [],
-            watched_sec: null,
-            // 時計が進んだ端末: LWW では端末の書き込みが勝つ。
-            updated_at: new Date(Date.now() + 60_000).toISOString(),
-          },
-        ],
-      }),
-    });
-    expect(response.status, await response.clone().text()).toBe(200);
-    expect(racing.corrected()).toBe(true);
-    expect(await progressOf("code")).toBe(false);
-  });
-
-  describe("レビュー必須の前に自己申告で完了したコードレッスン", () => {
-    /** 旧ステージ: コードレッスン 1 つだけ。自己申告の完了で修了証が自動発行済み。 */
+  describe("CMS の提出レッスンの修了条件", () => {
+    /** レッスンの完了とレビュー合格を済ませたステージ。 */
     async function selfCompletedStage(issuedBy: string | null = null) {
       await db.batch([
         db.insert(stages).values({
@@ -766,12 +655,13 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
           slug: "legacy-ts",
           title: "旧ステージ",
           status: "published",
+          requireAssignmentPass: true,
         }),
         db.insert(sections).values({ id: "legacy-unit", stageId: "legacy", title: "演習" }),
         db.insert(lessons).values({
-          id: "legacy-code",
+          id: "cms-assignment",
           sectionId: "legacy-unit",
-          type: "code",
+          type: "assignment",
           title: "演習",
           assignmentId: "exercise",
         }),
@@ -783,7 +673,7 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         }),
         db.insert(lessonProgress).values({
           userId: "learner",
-          lessonId: "legacy-code",
+          lessonId: "cms-assignment",
           completed: true,
           updatedAt: new Date("2026-01-01T00:00:00Z"),
         }),
@@ -797,6 +687,7 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
           issuerName: "テスト",
         }),
       ]);
+      return reviewAssignment("cms-assignment", "exercise", "pass");
     }
     async function syncCompleted(updatedAt: string) {
       const { app } = mountTestApp(env, lessonProgressRoute);
@@ -806,7 +697,7 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         body: JSON.stringify({
           rows: [
             {
-              lesson_id: "legacy-code",
+              lesson_id: "cms-assignment",
               completed: true,
               last_page: null,
               viewed_pages: [],
@@ -823,10 +714,19 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
     const legacyEnrollment = async () =>
       (await db.select().from(enrollments).where(eq(enrollments.stageId, "legacy")))[0]?.status;
 
-    it("同期で完了が外れたら、自動発行の修了証と受講登録の修了を巻き戻す", async () => {
-      await selfCompletedStage();
-      await syncCompleted("2026-10-05T00:00:00.000Z");
-      expect(await progressOf("legacy-code")).toBe(false);
+    async function removePass(id: string) {
+      const { app } = mountTestApp(env, submissionsRoute);
+      const response = await request(app, env, `/api/submissions/${id}`, {
+        method: "PATCH",
+        token: instructorToken,
+        body: JSON.stringify({ verdict: "resubmit" }),
+      });
+      expect(response.status, await response.clone().text()).toBe(200);
+    }
+
+    it("合格の取り消しで自動発行の修了証と受講登録の修了を巻き戻す", async () => {
+      await removePass(await selfCompletedStage());
+      expect(await progressOf("cms-assignment")).toBe(true);
       expect(await legacyCertificates()).toHaveLength(0);
       expect(await legacyEnrollment()).toBe("active");
       const audits = await db
@@ -837,51 +737,37 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
       expect(audits[0].metadata).toMatchObject({ stage_id: "legacy", user_id: "learner" });
     });
 
-    it("完了が外れない同期 (LWW で負けた・合格がある) では巻き戻さない", async () => {
-      await selfCompletedStage();
-      // 端末の行が保存済みより古い。完了は保存済みのまま残る。
+    it("古い進捗の同期や別の合格が残る判定訂正では巻き戻さない", async () => {
+      const first = await selfCompletedStage();
       await syncCompleted("2025-12-31T00:00:00.000Z");
-      expect(await progressOf("legacy-code")).toBe(true);
-      expect(await legacyCertificates()).toHaveLength(1);
-      // そのレッスンの課題へのレビュー合格があれば、同期しても完了のまま。
-      await db.insert(submissions).values({
-        studentId: "learner",
-        lessonId: "legacy-code",
-        assignmentId: "exercise",
-        stageTitle: "旧ステージ",
-        assignmentTitle: "演習",
-        code: "x",
-        status: "passed",
-        verdict: "pass",
-      });
-      await syncCompleted("2026-10-05T00:00:00.000Z");
-      expect(await progressOf("legacy-code")).toBe(true);
+      await reviewAssignment("cms-assignment", "exercise", "pass");
+      await removePass(first);
+      expect(await progressOf("cms-assignment")).toBe(true);
       expect(await legacyCertificates()).toHaveLength(1);
       expect(await legacyEnrollment()).toBe("completed");
     });
 
-    it("staff が発行した修了証は完了が外れても残す", async () => {
-      await selfCompletedStage("teacher");
-      await syncCompleted("2026-10-05T00:00:00.000Z");
-      expect(await progressOf("legacy-code")).toBe(false);
+    it("管理者が発行した修了証は合格を取り消しても残す", async () => {
+      await removePass(await selfCompletedStage("teacher"));
       expect(await legacyCertificates()).toHaveLength(1);
       expect(await legacyEnrollment()).toBe("completed");
     });
 
-    it("別の課題を名乗る提出の合格は課題の合格に数えず、残った自己申告の完了と合わせても修了させない", async () => {
-      // まだ同期し直していない移行受講者: 自己申告の完了が残り、修了証はまだ無い。
+    it("レッスンが完了していても、レビューに合格するまで修了しない", async () => {
+      // 学習の進捗は完了済みで、レビューの合格はまだ無い。
       await db.batch([
         db.insert(stages).values({
           id: "legacy",
           slug: "legacy-ts",
           title: "旧ステージ",
           status: "published",
+          requireAssignmentPass: true,
         }),
         db.insert(sections).values({ id: "legacy-unit", stageId: "legacy", title: "演習" }),
         db.insert(lessons).values({
-          id: "legacy-code",
+          id: "cms-assignment",
           sectionId: "legacy-unit",
-          type: "code",
+          type: "assignment",
           title: "演習",
           assignmentId: "exercise",
         }),
@@ -892,7 +778,7 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         }),
         db.insert(lessonProgress).values({
           userId: "learner",
-          lessonId: "legacy-code",
+          lessonId: "cms-assignment",
           completed: true,
           updatedAt: new Date("2026-01-01T00:00:00Z"),
         }),
@@ -917,13 +803,11 @@ describe("課題の提出から人の合格まで (実 SQLite / R2)", () => {
         ];
       };
 
-      await legacyReview("legacy-code", "other-exercise", "pass");
       expect(await passedAssignments()).toEqual([0, 0]);
       expect(await legacyCertificates()).toHaveLength(0);
       expect(await legacyEnrollment()).toBe("active");
 
-      // そのレッスンの課題への提出の合格なら数え、修了する。
-      await legacyReview("legacy-code", "exercise", "pass");
+      await reviewAssignment("cms-assignment", "exercise", "pass");
       expect(await passedAssignments()).toEqual([1, 1]);
       expect(await legacyCertificates()).toHaveLength(1);
       expect(await legacyEnrollment()).toBe("completed");

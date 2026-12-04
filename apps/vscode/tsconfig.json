@@ -6,5 +6,5 @@
     "noEmit": true,
     "rootDir": ".."
   },
-  "include": ["src/**/*.ts", "grader-webview/**/*.ts", "scripts/**/*.ts"]
+  "include": ["src/**/*.ts", "scripts/**/*.ts"]
 }

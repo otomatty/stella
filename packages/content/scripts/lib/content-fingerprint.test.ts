@@ -168,22 +168,6 @@ describe("fingerprintFrom", () => {
     );
   });
 
-  it("旧演習の README とテストだけでは指紋が変わらない", () => {
-    const problem = "100644 aaa 0\tpackages/shared/src/problems/01-variables/s1/01-const.ts\n";
-    const readme = `${problem}100644 bbb 0\tpackages/shared/src/problems/01-variables/README.md\n`;
-    const testFile = `${problem}100644 ccc 0\tpackages/shared/src/problems/problems.test.ts\n`;
-    const changed = problem.replace("aaa", "ddd");
-    expect(fingerprintFrom(readme, SEED_INPUT_PATHS)).toBe(
-      fingerprintFrom(problem, SEED_INPUT_PATHS),
-    );
-    expect(fingerprintFrom(testFile, SEED_INPUT_PATHS)).toBe(
-      fingerprintFrom(problem, SEED_INPUT_PATHS),
-    );
-    expect(fingerprintFrom(changed, SEED_INPUT_PATHS)).not.toBe(
-      fingerprintFrom(problem, SEED_INPUT_PATHS),
-    );
-  });
-
   it("blob が 1 つ変われば指紋が変わる", () => {
     const changed = lines.replace("bbb", "ccc");
     expect(fingerprintFrom(changed, SEED_INPUT_PATHS)).not.toBe(

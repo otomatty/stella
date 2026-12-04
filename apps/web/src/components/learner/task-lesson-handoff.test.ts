@@ -101,6 +101,32 @@ describe("課題の問題一覧", () => {
 });
 
 describe("問題のレッスンの本文下", () => {
+  it("本人の提出は折りたたまずに表示する", () => {
+    const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
+    try {
+      const markup = renderProblem({ ...problemStep("submitted"), resultSource: "tests" });
+      expect(markup).toContain('aria-label="自分の提出"');
+      expect(markup).toContain(">自分の提出</h3>");
+      expect(markup).not.toContain("<details");
+    } finally {
+      configured.mockRestore();
+    }
+  });
+
+  it.each<Partial<TaskProblemStepSummary>>([
+    { manual: true },
+    { resultSource: "legacy-pass" },
+    { state: "open" },
+  ])("本人の提出がないときは自分の提出を表示しない (%j)", (overrides) => {
+    const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
+    try {
+      const markup = renderProblem({ ...problemStep("submitted"), ...overrides });
+      expect(markup).not.toContain("自分の提出");
+    } finally {
+      configured.mockRestore();
+    }
+  });
+
   it("解ける問題に VS Code ボタンを出す", () => {
     const markup = render("open");
     expect(markup).toContain("VS Code で解いて提出します");

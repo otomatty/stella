@@ -14,7 +14,6 @@ import {
   FileText,
   HelpCircle,
   Upload,
-  Terminal,
   Book,
   Presentation,
   Code,
@@ -23,7 +22,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentType } from "react";
 import type { LucideProps } from "lucide-react";
-import type { StageCompletion } from "@stella/shared/cms/types";
+import type { LessonType as CmsLessonType, StageCompletion } from "@stella/shared/cms/types";
 import type { TaskSummary } from "@stella/shared/tasks/catalog";
 import { StageIconBadge } from "@/components/common/StageIcon";
 import { StageThumb } from "@/components/common/StageThumb";
@@ -47,13 +46,12 @@ import { openInVscode } from "@/lib/vscode-launch";
 
 type LucideIcon = ComponentType<LucideProps>;
 
-const lessonTypeIcon: Record<LessonType, LucideIcon> = {
+const lessonTypeIcon: Partial<Record<CmsLessonType, LucideIcon>> = {
   video: Video,
   slides: Presentation,
   text: FileText,
   quiz: HelpCircle,
   assignment: Upload,
-  code: Terminal,
 };
 
 /** レッスン種別の表示名。 バッジ・前後ナビなど受講者向けの表示で共有する。 */
@@ -63,11 +61,10 @@ export const lessonTypeLabel: Record<LessonType, string> = {
   text: "テキスト",
   quiz: "クイズ",
   assignment: "課題",
-  code: "コーディング課題",
 };
 
-export const LessonTypeIcon = ({ type, size = 14 }: { type: LessonType; size?: number }) => {
-  const Icon = lessonTypeIcon[type];
+export const LessonTypeIcon = ({ type, size = 14 }: { type: CmsLessonType; size?: number }) => {
+  const Icon = lessonTypeIcon[type] ?? FileText;
   return <Icon size={size} />;
 };
 
