@@ -13497,6 +13497,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
+      "scene": "catch-bulletin-value",
+      "contentHash": "299960ed05545e4ed3adb0f0606404486419e5fe11eba9eba3b1d941c3a6fb35",
+      "checkedAt": "2026-12-04T07:46:15.650Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t4-unknown/video.json",
       "scene": "choose-text-guard-answer",
       "contentHash": "4763876b072c62e471ccdd1f10a92b35af7c26b1b35ee2eddd21d821e5b80f40",
       "checkedAt": "2026-12-04T07:46:06.722Z",
