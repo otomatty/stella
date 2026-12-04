@@ -4,7 +4,7 @@ id: 5-2-6
 title: エラーの種類の名前を読む
 takeaway: "返却処理で受け取った値が Error なら、name から種類の名前を読んで記録します。"
 introduces: [Error.name]
-requires: [try, catch, instanceof, Error.message, URL]
+requires: [try・catch, instanceof・Error.message, URL]
 header: "開発ラボG 事前課題 第1部"
 ---
 

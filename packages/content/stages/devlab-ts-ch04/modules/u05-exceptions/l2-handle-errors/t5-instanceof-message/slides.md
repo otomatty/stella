@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-string-function]
 id: 5-2-5
 title: Error と確かめて理由を読む
 takeaway: "貸出端末の通知は instanceof Error で確かめ、Error と分かった側で message を読みます。"
-introduces: [instanceof, Error.message]
-requires: [unknown, catch]
+introduces: [instanceof・Error.message]
+requires: [unknown, try・catch]
 header: "開発ラボG 事前課題 第1部"
 ---
 
@@ -62,7 +62,7 @@ console.log(terminalText("点検中")); // => 点検中
 | `instanceof Error` が `true` | `message` を読む |
 | `instanceof Error` が `false` | この例では `String` で表示用の文字列にする |
 
-参考資料は[サバイバルTypeScript: Error (error)](https://typescriptbook.jp/reference/builtin-api/error)、[TypeScript Handbook: Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)、[サバイバルTypeScript: 例外処理 (exception)](https://typescriptbook.jp/reference/statements/exception)です。説明とコード例は教材用に作成しています。
+参考資料は[サバイバルTypeScript: Error (error)](https://typescriptbook.jp/reference/builtin-api/error)、[TypeScript Handbook: Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)、[サバイバルTypeScript: 例外処理 (exception)](https://typescriptbook.jp/reference/statements/exception)、[String() コンストラクター](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/String)です。説明とコード例は教材用に作成しています。
 
 <!-- ノート: catch で受け取る場合も、どんな値が来るか型では分かりません。Error のプロパティを読む前に同じ条件で確かめられます。 -->
 

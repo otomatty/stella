@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-exception, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-for-of, SRC-mdn-js-array-push, SRC-typescriptbook-builtin-api-error]
+sourceRefs: [SRC-typescriptbook-statements-exception, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-for-of, SRC-mdn-js-array-entries-20261204, SRC-mdn-js-array-push, SRC-typescriptbook-builtin-api-error]
 id: 5-4-1
 title: 1 件失敗しても次の記録を読む
 takeaway: "貸出記録を読む try・catch はループの内側に置き、失敗を控えて次の記録へ進みます。"
 introduces: []
-requires: [try・catch, JSON.parse, instanceof・Error.message]
+requires: [try・catch, JSON.parse, entries, instanceof・Error.message]
 header: "開発ラボG 事前課題 第1部"
 ---
 
@@ -37,13 +37,11 @@ header: "開発ラボG 事前課題 第1部"
 ```ts
 function missedLoans(rows: readonly string[]): number[] {
   const missed: number[] = [];
-  let row = 0;
-  for (const text of rows) {
-    row++;
+  for (const [index, text] of rows.entries()) {
     try {
       JSON.parse(text);
     } catch {
-      missed.push(row); // この回の失敗を控える
+      missed.push(index + 1); // 先頭の記録を 1 件目と数える
     }
   }
   return missed;
@@ -52,7 +50,7 @@ const rows = ["[]", "{", "[]"];
 console.log(missedLoans(rows)); // => [2]
 ```
 
-<!-- ノート: 記録番号は読む前に進めます。失敗した回だけ番号を配列へ足し、全件を調べてから配列を返します。配列の長さを読めば、失敗した件数も分かります。 -->
+<!-- ノート: entries で添字と文字列を受け取ります。失敗した回だけ、添字に 1 を足した番号を配列に残します。配列の長さを読めば、失敗した件数も分かります。 -->
 
 ---
 

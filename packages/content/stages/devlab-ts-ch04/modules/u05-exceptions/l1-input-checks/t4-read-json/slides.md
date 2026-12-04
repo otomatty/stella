@@ -4,7 +4,7 @@ id: 5-1-4
 title: JSON の文字列から値を読み取る
 takeaway: "保存した棚の情報は JSON.parse で値に戻し、JSON の形が崩れていたら catch で扱います。"
 introduces: [JSON.parse]
-requires: [try, catch]
+requires: [try・catch]
 header: "開発ラボG 事前課題 第1部"
 ---
 
@@ -38,16 +38,17 @@ JSON は、数値や配列、オブジェクトなどの値を文字列で表す
 # 棚の記号と冊数を読む
 
 ```ts
-function readShelf(text: string): unknown {
+function readShelf(text: string): string {
   try {
-    return JSON.parse(text); // JSON が表す値を返す
+    JSON.parse(text); // 棚の情報を読み込む
+    return "読取済み";
   } catch {
     return "読取不可";
   }
 }
 const saved = '["B",3]';
 const broken = '["B",3';
-console.log(readShelf(saved)); // => ["B", 3]
+console.log(readShelf(saved)); // => 読取済み
 console.log(readShelf(broken)); // => 読取不可
 ```
 
@@ -57,16 +58,17 @@ console.log(readShelf(broken)); // => 読取不可
 
 # 読めることと中身の確認は別の段階
 
-| 呼び出し | 入力 | 戻り値 |
-| --- | --- | --- |
-| `readShelf(saved)` | `'["B",3]'` | `["B", 3]` |
-| `readShelf(broken)` | `'["B",3'` | 読取不可 |
+```ts
+const saved = '["B",3]';
+// 読み取れる文字列を渡し、配列になったことを表示する
+console.log(JSON.parse(saved)); // => ["B", 3]
+```
 
-ここでは読み取った値を表示し、棚の記号や冊数は個別に取り出しません。
+`JSON.parse` は配列を返します。`readShelf` は読み取れたかを表す案内を返します。
 
 参考資料は[JSON.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)、[サバイバルTypeScript: 例外処理 (exception)](https://typescriptbook.jp/reference/statements/exception)です。説明とコード例は教材用に作成しています。
 
-<!-- ノート: JSON として読めるだけでは、欲しい項目がそろっているかは分かりません。この例の戻り値の型に書いた unknown は、中身の型を決めずに受け渡すための指定です。 -->
+<!-- ノート: JSON として読めるだけでは、欲しい項目がそろっているかは分かりません。ここでは配列になったことを表示し、棚の記号や冊数を個別に取り出す処理は書きません。 -->
 
 ---
 

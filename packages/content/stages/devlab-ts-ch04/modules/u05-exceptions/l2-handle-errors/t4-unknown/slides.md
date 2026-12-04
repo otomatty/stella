@@ -1,10 +1,10 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception]
+sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-exception, SRC-mdn-js-trim-20261119]
 id: 5-2-4
 title: 型が分からない値を受け取る
 takeaway: "外部の通知は unknown で受け、文字列だと確かめてから文字列の操作を使います。"
 introduces: [unknown]
-requires: [catch]
+requires: [try・catch]
 header: "開発ラボG 事前課題 第1部"
 ---
 
@@ -61,7 +61,7 @@ console.log(bulletin(17)); // => 掲示なし
 
 どちらも、使いたい操作に合う型かを先に確かめます。
 
-参考資料は[サバイバルTypeScript: unknown型と型の絞り込み (unknown)](https://typescriptbook.jp/reference/statements/unknown)、[TypeScript Handbook: Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)、[サバイバルTypeScript: 例外処理 (exception)](https://typescriptbook.jp/reference/statements/exception)です。説明とコード例は教材用に作成しています。
+参考資料は[サバイバルTypeScript: unknown型と型の絞り込み (unknown)](https://typescriptbook.jp/reference/statements/unknown)、[TypeScript Handbook: Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)、[サバイバルTypeScript: 例外処理 (exception)](https://typescriptbook.jp/reference/statements/exception)、[String.prototype.trim()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim#return_value)です。説明とコード例は教材用に作成しています。
 
 <!-- ノート: catch のかっこに変数を書くと、投げられた値を受け取れます。この課題環境の TypeScript は strict が有効なので、その変数も unknown 型になります。 -->
 

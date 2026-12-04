@@ -22,19 +22,19 @@ sourceRefs: [SRC-typescriptbook-statements-exception, SRC-typescriptbook-stateme
 
 </details>
 
-### Q2. 新しい案内を付け、元の例外を残すにはどうしますか？
+### Q2. 元の例外を残すには、Error の第 2 引数に何を渡しますか？
 <!-- kind: single; skills: devlab-ts-ch04; topic: t2-error-cause -->
 
-棚一覧を読む処理が失敗し、`catch (error)` に入りました。呼び出し元に「棚を読めない」と伝え、原因の値も調べられるようにします。
+棚一覧を読む処理が失敗し、`catch (error)` に入りました。`new Error` の第 1 引数には `"棚を読めない"` を渡します。
 
-- A. `new Error("棚を読めない", { cause: error })` を投げる
-- B. `new Error("棚を読めない")` を投げる
-- C. 受け取った値 `error` をそのまま投げる
+- A. `{ cause: error }`
+- B. `{ cause: "棚を読めない" }`
+- C. `{ cause: undefined }`
 
 <details>
 <summary>解答</summary>
 
-**A** — 新しい `Error` の `message` に案内、`cause` に元の値が入ります。メッセージだけを渡すと、元の値は `cause` に入りません。元の値をそのまま投げると、新しい案内は付きません。
+**A** — `{ cause: error }` は受け取った値をそのまま残します。案内の文字列を渡すと、`cause` にも案内の文字列が入ります。`undefined` を渡すと、`cause` の値は `undefined` です。
 
 </details>
 
