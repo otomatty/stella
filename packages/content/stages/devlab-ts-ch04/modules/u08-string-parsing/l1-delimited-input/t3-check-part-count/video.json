@@ -3,13 +3,8 @@
   "brief": {
     "goal": "書架の「室／列／段」を区切り、3 欄がそろうときだけ組にできる。",
     "stuck": "最初の三つの欄だけを取り出すと、余分な欄を見落とす。",
-    "points": [
-      "分割後の欄数と値を確かめ、そろった三つの欄を組にします。"
-    ],
-    "leaveOut": [
-      "段の数値化",
-      "部屋や列の名前が実在するかの検証"
-    ]
+    "points": ["分割後の欄数と値を確かめ、そろった三つの欄を組にします。"],
+    "leaveOut": ["段の数値化", "部屋や列の名前が実在するかの検証"]
   },
   "summary": [
     "分割した配列の length で欄数を調べます。",
@@ -27,29 +22,16 @@
           "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
         }
       ],
-      "code": [
-        "const address = \"東/A/2\";",
-        "const parts = address.split(\"/\");",
-        "console.log(parts);"
-      ],
-      "show": [
-        0
-      ],
+      "code": ["const address = \"東/A/2\";", "const parts = address.split(\"/\");"],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "室",
-          "列",
-          "段"
-        ]
+        "items": ["入力", "室", "列", "段"]
       },
       "beats": [
         {
           "say": "書架の場所を、一つの文字列で受け取ります。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "set": {
             "入力": "\"東/A/2\""
           }
@@ -84,7 +66,8 @@
           },
           "set": {
             "段": "\"2\""
-          }
+          },
+          "type": [1]
         }
       ]
     },
@@ -122,25 +105,15 @@
         "const address = \"東/A/2\";",
         "console.log(readRack(address));"
       ],
-      "show": [
-        0,
-        4,
-        10
-      ],
+      "show": [0, 4, 10],
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "parts",
-          "欄数"
-        ]
+        "items": ["入力", "parts", "欄数"]
       },
       "beats": [
         {
           "say": "斜線を区切りにして、欄を分けます。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "part": {
             "line": 1,
             "text": "\"/\""
@@ -151,9 +124,7 @@
         },
         {
           "say": "分割した文字列は、元の順で配列に入ります。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "set": {
             "parts": "[\"東\",\"A\",\"2\"]"
           }
@@ -161,9 +132,7 @@
         {
           "say": "length を読むと、欄数は 3 です。",
           "speech": "レングスを読むと、欄数はさんです。",
-          "type": [
-            2
-          ],
+          "type": [2],
           "part": {
             "line": 2,
             "text": "parts.length"
@@ -175,9 +144,7 @@
         {
           "say": "欄数が 3 と違うときに、欄数エラーを返します。",
           "speech": "欄数がさんと違うときに、欄数エラーを返します。",
-          "type": [
-            3
-          ],
+          "type": [3],
           "part": {
             "line": 2,
             "text": "!== 3"
@@ -214,22 +181,12 @@
         "// C",
         "const badCount = parts.length !== 3;"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "think": 5,
       "beats": [
         {
           "say": "欄が三つでないときだけ成り立つ条件はどれでしょうか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ]
     },
@@ -267,10 +224,7 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -281,10 +235,7 @@
         {
           "say": "A は、三つより少ない場合だけで、余分な欄を見逃します。",
           "speech": "エーは、三つより少ない場合だけで、余分な欄を見逃します。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "mark": [
             {
               "line": 3,
@@ -295,10 +246,7 @@
         {
           "say": "B は、ちょうど三つのときに、欄数エラーになります。",
           "speech": "ビーは、ちょうど三つのときに、欄数エラーになります。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -309,10 +257,7 @@
         {
           "say": "C は、不足でも、余分でも、条件が成り立ちます。",
           "speech": "シーは、不足でも、余分でも、条件が成り立ちます。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -330,11 +275,11 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-          "quote": "このオプション有効状態で、配列T[]から分割代入するとT型もしくはundefined型を示すT | undefined型になります。たとえば、number[]型の[1, 2, 3, 4, 5]から分割代入したのなら、型はnumber | undefinedになります。"
+          "quote": "このオプション有効状態で、配列T[]から分割代入するとT型もしくはundefined型を示すT | undefined型になります。"
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Logical NOT (!)\t!expr\tReturns false if its single operand can be converted to true; otherwise, returns true."
+          "quote": "Logical NOT (!)\t!expr\tReturns false if its single operand can be converted to true; otherwise, returns true.\nExamples of expressions that can be converted to false are those that evaluate to null, 0, 0n, NaN, the empty string (\"\"), or undefined."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -355,68 +300,38 @@
         "}",
         "const address = \"東/A/2\";"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        10,
-        11
-      ],
+      "show": [0, 1, 2, 3, 4, 10, 11],
       "panel": {
         "kind": "values",
-        "items": [
-          "室",
-          "列",
-          "段"
-        ]
+        "items": ["室", "列", "段"]
       },
       "beats": [
         {
           "say": "欄数を確認してから、室、列、段の値を取り出します。",
-          "type": [
-            5
-          ],
-          "focus": [
-            5
-          ],
+          "type": [5],
+          "focus": [5],
           "set": {
-            "室": "\"東\""
+            "室": "\"東\"",
+            "列": "\"A\"",
+            "段": "\"2\""
           }
         },
         {
           "say": "型の上では、分割代入した値が無い可能性も残ります。",
           "part": {
             "line": 5,
-            "text": "row"
-          },
-          "set": {
-            "列": "\"A\""
+            "text": "[room, row, tier]"
           }
         },
         {
           "say": "値が無い欄や空文字列があれば、条件が成り立ちます。",
-          "type": [
-            6,
-            7,
-            8
-          ],
-          "focus": [
-            6
-          ]
+          "type": [6, 7, 8],
+          "focus": [6]
         },
         {
           "say": "値がそろったので、三つを組にして返します。",
-          "type": [
-            9
-          ],
-          "focus": [
-            9
-          ],
-          "set": {
-            "段": "\"2\""
-          }
+          "type": [9],
+          "focus": [9]
         }
       ]
     },
@@ -445,16 +360,10 @@
         "const [, , , ...rest] = parts;",
         "console.log(rest);"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "parts",
-          "rest"
-        ]
+        "items": ["入力", "parts", "rest"]
       },
       "beats": [
         {
@@ -469,12 +378,8 @@
         },
         {
           "say": "同じ区切りで分けると、欄は四つです。",
-          "type": [
-            1
-          ],
-          "focus": [
-            1
-          ],
+          "type": [1],
+          "focus": [1],
           "set": {
             "parts": "[\"東\",\"A\",\"2\",\"予備\"]"
           }
@@ -482,9 +387,7 @@
         {
           "say": "残りを rest に受けると、余分な欄だけが入ります。",
           "speech": "残りをレストに受けると、余分な欄だけが入ります。",
-          "type": [
-            2
-          ],
+          "type": [2],
           "part": {
             "line": 2,
             "text": "...rest"
@@ -495,12 +398,8 @@
         },
         {
           "say": "残りの配列が空でないので、欄が余っています。",
-          "type": [
-            3
-          ],
-          "focus": [
-            3
-          ]
+          "type": [3],
+          "focus": [3]
         }
       ]
     },
@@ -539,37 +438,16 @@
         "console.log(readRack(address));",
         "console.log(readRack(\"東/A/2/予備\"));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "panel": {
         "kind": "values",
-        "items": [
-          "三欄の結果",
-          "余分な欄がある場合の欄数",
-          "余分な欄がある場合の結果"
-        ]
+        "items": ["三欄の結果", "余分があるときの欄数", "余分があるときの結果"]
       },
       "beats": [
         {
           "say": "最初の記録では、室、列、段の組が返ります。",
-          "type": [
-            11,
-            12
-          ],
-          "focus": [
-            12
-          ],
+          "type": [11, 12],
+          "focus": [12],
           "set": {
             "三欄の結果": "[\"東\",\"A\",\"2\"]"
           }
@@ -577,25 +455,21 @@
         {
           "say": "余分な欄がある記録では、欄数が 4 です。",
           "speech": "余分な欄がある記録では、欄数がよんです。",
-          "type": [
-            13
-          ],
+          "type": [13],
           "part": {
             "line": 2,
             "text": "parts.length"
           },
           "set": {
-            "余分な欄がある場合の欄数": "4"
+            "余分があるときの欄数": "4"
           }
         },
         {
           "say": "欄数が 3 と異なるので、欄数エラーが返ります。",
           "speech": "欄数がさんと異なるので、欄数エラーが返ります。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "set": {
-            "余分な欄がある場合の結果": "欄数エラー"
+            "余分があるときの結果": "欄数エラー"
           }
         }
       ]

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-string-slice, SRC-mdn-js-number-20261119, SRC-mdn-js-trim-20261119, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-string-slice, SRC-mdn-js-number-20261119, SRC-mdn-js-trim-20261119, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 8-2-3
 title: 末尾 1 文字を分ける
 takeaway: "末尾の区分符号を slice(-1) で取り、手前の文字列を slice(0, -1) で取り出します。"

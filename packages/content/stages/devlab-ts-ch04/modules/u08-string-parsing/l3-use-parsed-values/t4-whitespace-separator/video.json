@@ -3,14 +3,8 @@
   "brief": {
     "goal": "返却受付の入力を `trim().split(/\\s+/)` で分け、続く空白を 1 か所の区切りとして扱える。",
     "stuck": "スペースだけを区切りにすると、タブが欄の中に残ってしまう。",
-    "points": [
-      "前後の空白を trim で除き、続く空白をまとめて一つの区切りにします。"
-    ],
-    "leaveOut": [
-      "改行で分ける記録の読み方",
-      "資料番号そのものの検証",
-      "課題の解答"
-    ]
+    "points": ["前後の空白を trim で除き、続く空白をまとめて一つの区切りにします。"],
+    "leaveOut": ["改行で分ける記録の読み方", "資料番号そのものの検証", "課題の解答"]
   },
   "summary": [
     "trim で入力の前後の空白を除きます。",
@@ -41,11 +35,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "trim の結果",
-          "分けた欄"
-        ]
+        "items": ["入力", "trim の結果", "分けた欄"]
       },
       "beats": [
         {
@@ -100,25 +90,18 @@
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
-          "quote": "+\t1\tInfinity"
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
         },
         {
           "ref": "SRC-mdn-js-string-split-20261203",
           "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
         }
       ],
-      "code": [
-        "const entry = \" B \\t17 \".trim();",
-        "const fields = entry.split(/\\s+/);"
-      ],
+      "code": ["const entry = \" B \\t17 \".trim();", "const fields = entry.split(/\\s+/);"],
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "entry",
-          "区切り",
-          "fields"
-        ]
+        "items": ["entry", "区切り", "fields"]
       },
       "beats": [
         {
@@ -184,7 +167,7 @@
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
-          "quote": "+\t1\tInfinity"
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
         }
       ],
       "code": [
@@ -197,21 +180,11 @@
         "// C",
         "entry.split(/\\s/);"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "beats": [
         {
           "say": "スペースとタブをまとめて一つの区切りにする行はどれでしょうか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ],
       "think": 5
@@ -232,7 +205,7 @@
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
-          "quote": "+\t1\tInfinity"
+          "quote": "Quantifier\tMinimum\tMaximum\n?\t0\t1\n*\t0\tInfinity\n+\t1\tInfinity"
         }
       ],
       "code": [
@@ -250,10 +223,7 @@
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -264,10 +234,7 @@
         {
           "say": "A は、スペースで分けるので、タブが欄に残ります。",
           "speech": "エーは、スペースで分けるので、タブが欄に残ります。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "mark": [
             {
               "line": 3,
@@ -278,10 +245,7 @@
         {
           "say": "B は、続く空白文字を一つの区切りとして使います。",
           "speech": "ビーは、続く空白文字を一つの区切りとして使います。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -292,10 +256,7 @@
         {
           "say": "C は、空白を一文字ずつ区切るので、間に空欄ができます。",
           "speech": "シーは、空白を一文字ずつ区切るので、間に空欄ができます。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -337,9 +298,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "entry"
-        ]
+        "items": ["entry"]
       },
       "beats": [
         {
@@ -436,21 +395,13 @@
         },
         {
           "say": "結果には、窓口と資料番号の二つの欄が残ります。",
-          "focus": [
-            1
-          ],
-          "row": [
-            0
-          ]
+          "focus": [1],
+          "row": [0]
         },
         {
           "say": "空白しか無ければ、入力なしと返ります。",
-          "focus": [
-            2
-          ],
-          "row": [
-            1
-          ]
+          "focus": [2],
+          "row": [1]
         },
         {
           "say": "この入力を分けると、欄が三つあります。",
@@ -461,12 +412,8 @@
         },
         {
           "say": "欄が三つあるので、欄数エラーが返ります。",
-          "focus": [
-            3
-          ],
-          "row": [
-            2
-          ]
+          "focus": [3],
+          "row": [2]
         }
       ]
     }

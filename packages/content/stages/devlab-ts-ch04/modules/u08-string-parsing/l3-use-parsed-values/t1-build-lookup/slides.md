@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-mdn-js-string-split-20261203, SRC-mdn-js-trim-20261119, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-mdn-js-string-split-20261203, SRC-mdn-js-trim-20261119, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 8-3-1
 title: 分割した組から辞書を作る
 takeaway: "分割した組の棚番号をキーにして、案内の表示名を辞書に書き足します。"

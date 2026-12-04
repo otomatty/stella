@@ -35,33 +35,23 @@
         "const paperDays: unknown = \" 9 \";",
         "const blankDays: unknown = \" \";"
       ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["入力", "入力の型"]
-      },
+      "show": [],
       "beats": [
         {
           "say": "貸出端末から届いた延滞日数は、数値の 3 です。",
           "speech": "貸出端末から届いた延滞日数は、数値のさんです。",
           "focus": [0],
-          "set": {
-            "入力": "3"
-          }
+          "type": [0]
         },
         {
           "say": "紙から入力した日数は、空白付きの文字列です。",
           "focus": [1],
-          "set": {
-            "入力": "\" 9 \""
-          }
+          "type": [1]
         },
         {
           "say": "空欄も文字列で届きます。",
           "focus": [2],
-          "set": {
-            "入力": "\" \""
-          }
+          "type": [2]
         },
         {
           "say": "最初の型は unknown です。",
@@ -69,9 +59,6 @@
           "part": {
             "line": 2,
             "text": "unknown"
-          },
-          "set": {
-            "入力の型": "unknown"
           }
         }
       ]

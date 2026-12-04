@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-regexp-exec-20261204, SRC-mdn-js-regexp-capturing-group-20261204, SRC-typescriptbook-builtin-api-regexp, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess]
+sourceRefs: [SRC-mdn-js-regexp-exec-20261204, SRC-mdn-js-regexp-capturing-group-20261204, SRC-typescriptbook-builtin-api-regexp, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 8-2-2
 title: 一致した文字列の一部を取り出す
 takeaway: "exec で照合し、キャプチャグループに一致した部分を添字で取り出します。"

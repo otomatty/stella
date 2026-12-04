@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-number-20261119, SRC-mdn-js-trim-20261119, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-string-split-20261203, SRC-typescriptbook-statements-for-of, SRC-mdn-js-string-tolowercase, SRC-typescriptbook-statements-switch, SRC-typescriptbook-statements-switch-fallthrough]
+sourceRefs: [SRC-mdn-js-number-20261119, SRC-mdn-js-trim-20261119, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-string-split-20261203, SRC-typescriptbook-statements-for-of, SRC-mdn-js-string-tolowercase, SRC-typescriptbook-statements-switch, SRC-typescriptbook-statements-switch-fallthrough, SRC-mdn-js-comparison-20261119, SRC-mdn-js-number-isfinite-20261204, SRC-mdn-js-array-push, SRC-mdn-js-return-20261119]
 id: 8-1-2
 title: 数値候補を 1 つずつ確かめる
 takeaway: "区切った欄ごとに空欄と有限性を確かめ、使える数値を集めます。"

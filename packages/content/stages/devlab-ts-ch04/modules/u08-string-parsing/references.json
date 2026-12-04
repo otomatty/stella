@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u08-string-parsing@5",
-  "contentHash": "0266f18e991b7ebba9704c72354cc10478e10beaaccc30b1ec2a9010f8ef3419",
+  "unitId": "devlab-ts-ch04/u08-string-parsing@8",
+  "contentHash": "475e063dd0c753d30eda0d5713c35659bcc03bad8864661533c38c13fd166d8f",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,9 +9,11 @@
       "sourceRefs": [
         "SRC-mdn-js-string-indexof-20261130",
         "SRC-mdn-js-string-slice",
-        "SRC-mdn-js-string-split-20261203"
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。最初の区切りの位置を indexOf で探し、その前後を slice で取り出します。",
+      "usedFor": "スライドと絵コンテで参照。最初のコロンの検索と席番号・メモの切り出しを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -26,9 +28,13 @@
         "SRC-typescriptbook-statements-for-of",
         "SRC-mdn-js-string-tolowercase",
         "SRC-typescriptbook-statements-switch",
-        "SRC-typescriptbook-statements-switch-fallthrough"
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-number-isfinite-20261204",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。区切った欄ごとに空欄と有限性を確かめ、使える数値を集めます。",
+      "usedFor": "スライドと絵コンテで参照。分割後の空欄と有限性の検証を、棚の計測値のコード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -39,9 +45,11 @@
         "SRC-mdn-js-string-split-20261203",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-mdn-js-array-length-20261204",
-        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。分割した欄の数と値を確かめ、必要な欄がそろったときに組にします。",
+      "usedFor": "スライドと絵コンテで参照。書架の場所の欄数と各欄の有無の検証を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -54,9 +62,13 @@
         "SRC-typescriptbook-values-types-variables-number",
         "SRC-mdn-js-string-split-20261203",
         "SRC-mdn-js-array-length-20261204",
-        "SRC-mdn-js-array-every-20261203"
+        "SRC-mdn-js-array-every-20261203",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-number-isfinite-20261204",
+        "SRC-mdn-js-math-floor-20261204",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。分割した文字列を map(Number) で数値に変え、個数と整数性を確かめます。",
+      "usedFor": "スライドと絵コンテで参照。棚の寸法の数値化と欄数・整数性の検証を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -69,7 +81,7 @@
         "SRC-mdn-js-regexp-reference-20261204",
         "SRC-mdn-js-regexp-input-boundary-20261204"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。正規表現の括弧の中で候補を | で並べ、どれかに合う表記を受け付けます。",
+      "usedFor": "スライドと絵コンテで参照。閲覧券の候補のまとめ方と入力全体の照合を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -83,9 +95,11 @@
         "SRC-mdn-js-regexp-reference-20261204",
         "SRC-mdn-js-regexp-input-boundary-20261204",
         "SRC-mdn-js-regexp-quantifier-20261204",
-        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。exec で照合し、キャプチャグループに一致した部分を添字で取り出します。",
+      "usedFor": "スライドと絵コンテで参照。棚札の照合結果と添字で取り出す数字、値が無いときの案内を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -96,9 +110,11 @@
         "SRC-mdn-js-string-slice",
         "SRC-mdn-js-number-20261119",
         "SRC-mdn-js-trim-20261119",
-        "SRC-typescriptbook-values-types-variables-number"
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。末尾の区分符号を slice(-1) で取り、手前の文字列を slice(0, -1) で取り出します。",
+      "usedFor": "スライドと絵コンテで参照。返却通知を末尾の区分符号と手前の番号に分け、番号が空のときの案内をコード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -111,7 +127,7 @@
         "SRC-mdn-js-regexp-input-boundary-20261204",
         "SRC-typescriptbook-builtin-api-regexp"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。数字の直後に {n} を付け、決めた桁数に一致するかを調べます。",
+      "usedFor": "スライドと絵コンテで参照。固定回数と両端の指定を組み合わせた桁数の照合を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -124,9 +140,13 @@
         "SRC-mdn-js-regexp-quantifier-20261204",
         "SRC-mdn-js-regexp-input-boundary-20261204",
         "SRC-mdn-js-string-slice",
-        "SRC-typescriptbook-values-types-variables-number"
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-number-to-string-20261204",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。16 進表記の桁を確かめてから、基数 16 を指定して整数に変換します。",
+      "usedFor": "スライドと絵コンテで参照。棚バーコードの桁の照合と基数 16 の変換を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -139,9 +159,11 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。分割した組の棚番号をキーにして、案内の表示名を辞書に書き足します。",
+      "usedFor": "スライドと絵コンテで参照。棚番号をキーに表示名を書き足す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -155,7 +177,7 @@
         "SRC-mdn-js-regexp-quantifier-20261204",
         "SRC-typescriptbook-builtin-api-regexp"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。正規表現でドットそのものを照合するときは、バックスラッシュを付けて書きます。",
+      "usedFor": "スライドと絵コンテで参照。ドットそのものに照合するエスケープを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -168,9 +190,10 @@
         "SRC-mdn-js-number-20261119",
         "SRC-mdn-js-string-split-20261203",
         "SRC-mdn-js-array-entries-20261204",
-        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。分類番号を数値に変え、先頭から比べて値が初めて違う欄で順序を決めます。",
+      "usedFor": "スライドと絵コンテで参照。分類番号の数値を先頭から比較する流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -183,9 +206,10 @@
         "SRC-mdn-js-regexp-reference-20261204",
         "SRC-mdn-js-regexp-quantifier-20261204",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-mdn-js-array-length-20261204"
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。前後の空白を trim で除き、split(/\\s+/) で空白のまとまりを一つの区切りとして扱います。",
+      "usedFor": "スライドと絵コンテで参照。連続する空白を一つの区切りにする分割を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -198,9 +222,11 @@
         "SRC-typescriptbook-builtin-api-error",
         "SRC-mdn-js-number-20261119",
         "SRC-mdn-js-regexp-reference-20261204",
-        "SRC-mdn-js-regexp-input-boundary-20261204"
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドの題材とコードは教材独自。読み取りと処理を一つの try に入れ、どちらの例外も catch で同じ形の結果にします。",
+      "usedFor": "スライドと絵コンテで参照。読み取りと受付の例外を同じ形の結果にする流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

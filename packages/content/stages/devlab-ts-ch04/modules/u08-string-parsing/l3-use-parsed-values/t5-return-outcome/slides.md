@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-exception, SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-builtin-api-error, SRC-mdn-js-number-20261119, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-input-boundary-20261204]
+sourceRefs: [SRC-typescriptbook-statements-exception, SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptbook-builtin-api-error, SRC-mdn-js-number-20261119, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 8-3-5
 title: 解析と処理の失敗を同じ形で返す
 takeaway: "読み取りと処理を一つの try に入れ、どちらの例外も catch で同じ形の結果にします。"

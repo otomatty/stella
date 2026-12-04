@@ -13354,6 +13354,123 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t2-hostname/video.json",
+      "scene": "check-guide-names",
+      "contentHash": "f2b24b10a80cd9fe8b679bf12ee413e7a1c3a0f28adb0122eace421a1c258fa6",
+      "checkedAt": "2026-12-04T07:44:18.577Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t2-hostname/video.json",
+      "scene": "choose-hostname-return-answer",
+      "contentHash": "8b0e45e691cb015536ceec40ef82860fe36fb642fd123324c0e2b7331e157da9",
+      "checkedAt": "2026-12-04T07:43:53.334Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "B は、ポート番号も含んだ文字列を返します。",
+          "reason": "sources および previousSources の引用には、URL におけるポート番号（:8443 の部分）に関する記述がない。"
+        },
+        {
+          "claim": "C は、開室時間のページのパスを返します。",
+          "reason": "sources および previousSources の引用には、URL におけるパス（/hours の部分）に関する記述がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t2-hostname/video.json",
+      "scene": "choose-hostname-return-quiz",
+      "contentHash": "d0f5b1c09820e5ced0817626059683e96e8a9110cb563ee2580a4e42ba0a69f7",
+      "checkedAt": "2026-12-04T07:43:33.871Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t2-hostname/video.json",
+      "scene": "read-guide-hostname",
+      "contentHash": "caa17bb249db0cee58c0464d6bc9fe00e68f44a3628aa77d3ee8e179482f5d9c",
+      "checkedAt": "2026-12-04T07:43:26.345Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t2-hostname/video.json",
+      "scene": "separate-hours-address",
+      "contentHash": "228d90808c7d4fee4ab7473bd8e1929e84c766ae94b798f085c6472771cb1c92",
+      "checkedAt": "2026-12-04T07:44:06.853Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "ポート番号は 8443 です。",
+          "reason": "引用にはURLのポート番号に関する記述がなく、8443がポート番号であることの裏付けがない。"
+        },
+        {
+          "claim": "ページを示す部分がパスです。",
+          "reason": "引用にはURLのパスやそれがページを示す部分であることに関する記述がなく、/hoursがパスであることの裏付けがない。"
+        },
+        {
+          "claim": "ホスト名にポート番号とパスは含まれません。",
+          "reason": "引用にはhostnameがドメイン名またはIPアドレスを含む文字列であることしか記載されておらず、ポート番号とパスが含まれないことの裏付けがない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t2-hostname/video.json",
+      "scene": "two-guide-pages",
+      "contentHash": "b90504b84372969b51440305b7124ee70e597ffec3aa77287a03f9e9b69bc264",
+      "checkedAt": "2026-12-04T07:43:16.870Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
+      "scene": "choose-title-decoder-answer",
+      "contentHash": "ec075e285c0583bef2cdb0338f5685d680cacbcab9cabc9f6608ea6ae3410357",
+      "checkedAt": "2026-12-04T07:44:50.323Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
+      "scene": "choose-title-decoder-quiz",
+      "contentHash": "fddc2644b86209a56edfa32a34dd8f1b89632c09736e62e220c57209ab1b08f2",
+      "checkedAt": "2026-12-04T07:44:41.287Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
+      "scene": "decode-title-part",
+      "contentHash": "526940b4cc3256a6eda7c4ba058a612a097cc53dfda7884aab6d646494a72fa9",
+      "checkedAt": "2026-12-04T07:44:33.326Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "%20 は空白一文字に戻ります（Star%20Map を元に戻した文字列が Star Map になる）",
+          "reason": "提供された引用には decodeURIComponent が符号化されたURIコンポーネントを復号することや不正な%表記で例外を投げることは書かれているが、%20 が空白一文字に復号されるという根拠は含まれていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t3-decode-component/video.json",
+      "scene": "encoded-title-parts",
+      "contentHash": "2111a256cf3b56c5b797cf3419390dda6c1cae791ce89a7dfa5e285c67d7ade0",
+      "checkedAt": "2026-12-04T07:44:27.208Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }

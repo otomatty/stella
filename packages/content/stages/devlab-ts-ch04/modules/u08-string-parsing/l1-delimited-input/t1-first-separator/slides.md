@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-string-indexof-20261130, SRC-mdn-js-string-slice, SRC-mdn-js-string-split-20261203]
+sourceRefs: [SRC-mdn-js-string-indexof-20261130, SRC-mdn-js-string-slice, SRC-mdn-js-string-split-20261203, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 8-1-1
 title: 最初の区切りだけで分ける
 takeaway: "最初の区切りの位置を indexOf で探し、その前後を slice で取り出します。"

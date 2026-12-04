@@ -3,14 +3,8 @@
   "brief": {
     "goal": "資料の整理番号 `A.12` の区切りを `\\.` で指定し、別の記号が入った入力を見分けられる。",
     "stuck": "正規表現のドットを、区切りのドットそのものだと思ってしまう。",
-    "points": [
-      "区切りのドットそのものを照合するときは、正規表現でドットをエスケープします。"
-    ],
-    "leaveOut": [
-      "正規表現のすべての特殊文字",
-      "文字列で正規表現を組み立てる方法",
-      "課題の解答"
-    ]
+    "points": ["区切りのドットそのものを照合するときは、正規表現でドットをエスケープします。"],
+    "leaveOut": ["正規表現のすべての特殊文字", "文字列で正規表現を組み立てる方法", "課題の解答"]
   },
   "summary": [
     "ドットだけを書くとハイフンにも一致します。",
@@ -62,21 +56,13 @@
         },
         {
           "say": "ドットの整理番号は、この式に一致します。",
-          "focus": [
-            1
-          ],
-          "row": [
-            0
-          ]
+          "focus": [1],
+          "row": [0]
         },
         {
           "say": "ハイフンの整理番号も一致してしまいます。",
-          "focus": [
-            2
-          ],
-          "row": [
-            1
-          ]
+          "focus": [2],
+          "row": [1]
         },
         {
           "say": "ドットだけを書くとハイフンにも一致します。",
@@ -106,10 +92,7 @@
           "quote": "Since {count} always matches exactly count times, atom{count}? behaves the same as atom{count}."
         }
       ],
-      "code": [
-        "const pattern = /^A.\\d{2}$/;",
-        "const text = \"A.12\";"
-      ],
+      "code": ["const pattern = /^A.\\d{2}$/;", "const text = \"A.12\";"],
       "show": true,
       "beats": [
         {
@@ -164,7 +147,7 @@
         },
         {
           "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:"
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
         },
         {
           "ref": "SRC-typescriptbook-builtin-api-regexp",
@@ -176,16 +159,11 @@
         "  return /^A\\.\\d{2}$/.test(text);",
         "}"
       ],
-      "show": [
-        0,
-        2
-      ],
+      "show": [0, 2],
       "beats": [
         {
           "say": "ドットの前にバックスラッシュを付けます。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "part": {
             "line": 1,
             "text": "\\"
@@ -200,9 +178,7 @@
         },
         {
           "say": "この書き方をエスケープと呼びます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "term": {
             "text": "エスケープ",
             "note": "記号そのものを指定"
@@ -218,7 +194,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:"
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
         },
         {
           "ref": "SRC-mdn-js-regexp-reference-20261204",
@@ -240,22 +216,11 @@
         "// C",
         "/^A\\+\\d{2}$/.test(text);"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "beats": [
         {
           "say": "ドットで区切った整理番号だけが一致する行はどれでしょうか。",
-          "type": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8
-          ]
+          "type": [3, 4, 5, 6, 7, 8]
         }
       ],
       "think": 5
@@ -268,7 +233,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:"
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
         },
         {
           "ref": "SRC-mdn-js-regexp-reference-20261204",
@@ -295,10 +260,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            3,
-            4
-          ],
+          "focus": [3, 4],
           "mark": [
             {
               "line": 4,
@@ -309,24 +271,21 @@
         {
           "say": "A は、区切りの位置で、ドットそのものに一致します。",
           "speech": "エーは、区切りの位置で、ドットそのものに一致します。",
-          "focus": [
-            3,
-            4
-          ],
           "mark": [
             {
               "line": 4,
               "kind": "check"
             }
-          ]
+          ],
+          "part": {
+            "line": 4,
+            "text": "\\."
+          }
         },
         {
           "say": "B は、区切りがハイフンでも一致します。",
           "speech": "ビーは、区切りがハイフンでも一致します。",
-          "focus": [
-            5,
-            6
-          ],
+          "focus": [5, 6],
           "mark": [
             {
               "line": 6,
@@ -337,10 +296,7 @@
         {
           "say": "C は、区切りをプラス記号にしてしまいます。",
           "speech": "シーは、区切りをプラス記号にしてしまいます。",
-          "focus": [
-            7,
-            8
-          ],
+          "focus": [7, 8],
           "mark": [
             {
               "line": 8,
@@ -358,7 +314,7 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:"
+          "quote": "In addition, \\ can be followed by some non-letter-or-digit characters, in which case the escape sequence is always a character escape representing the escaped character itself:\n\\$, \\(, \\), \\*, \\+, \\., \\/, \\?, \\[, \\\\, \\], \\^, \\{, \\|, \\}: valid everywhere"
         },
         {
           "ref": "SRC-typescriptbook-builtin-api-regexp",
@@ -404,12 +360,8 @@
         },
         {
           "say": "区切りがドットの整理番号だけが一致します。",
-          "focus": [
-            3
-          ],
-          "row": [
-            0
-          ]
+          "focus": [3],
+          "row": [0]
         },
         {
           "say": "二つ目の区切りはハイフンです。",
@@ -421,12 +373,8 @@
         {
           "say": "ハイフンでは、照合結果は false です。",
           "speech": "ハイフンでは、照合結果はフォールスです。",
-          "focus": [
-            4
-          ],
-          "row": [
-            1
-          ]
+          "focus": [4],
+          "row": [1]
         }
       ]
     }

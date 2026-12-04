@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-number-parseint-20261204, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-string-slice, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-number-parseint-20261204, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-string-slice, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-number-to-string-20261204, SRC-typescriptbook-builtin-api-regexp, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 8-2-5
 title: 16 進表記を数値として読む
 takeaway: "16 進表記の桁を確かめてから、基数 16 を指定して整数に変換します。"
