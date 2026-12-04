@@ -42,7 +42,7 @@ function loadShelf(text: string): unknown {
     throw new Error("棚を読めない", { cause: error });
   }
 }
-const text = "["北1"]";
+const text = "[\"北1\"]";
 console.log(loadShelf(text)); // => ["北1"]
 ```
 

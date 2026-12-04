@@ -47,11 +47,11 @@ function readDays(text: string): number {
   }
   throw new Error("日数不明"); // 読めても条件を満たさない
 }
-const text = "{"loanDays":7}";
+const text = "{\"loanDays\":7}";
 console.log(readDays(text)); // => 7
 ```
 
-<!-- ノート: 課題と同じように JSON.parse の結果を unknown に受け止めます。前の確認が false なら、&& の右側の確認には進みません。 -->
+<!-- ノート: JSON.parse の結果を unknown で受けます。前の確認が false なら、&& の右側の確認には進みません。 -->
 
 ---
 

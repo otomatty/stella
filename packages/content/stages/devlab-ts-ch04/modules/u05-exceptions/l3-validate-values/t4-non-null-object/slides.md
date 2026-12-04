@@ -37,13 +37,13 @@ header: "開発ラボG 事前課題 第1部"
 ```ts
 function entryStatus(entry: unknown): string {
   if (typeof entry === "object" && entry !== null) {
-    console.log(Object.keys(entry)); // この側でキーを列挙
+    console.log(Object.keys(entry)); // => ["shelf"]
     return "確認へ";
   }
   return "情報なし";
 }
 const book = { shelf: "東2" };
-console.log(entryStatus(book)); // キーに続けて「確認へ」
+console.log(entryStatus(book)); // => 確認へ
 ```
 
 <!-- ノート: この蔵書情報には shelf というキーが一つあります。条件が成り立った側では、TypeScript が entry を object として扱います。 -->

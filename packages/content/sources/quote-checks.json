@@ -11992,8 +11992,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t2-paired-indices/video.json",
       "scene": "pair-results",
-      "contentHash": "ce5cf0985636639c15b990f65efa448df580379e210589d5d777f5c1695a7a83",
-      "checkedAt": "2026-12-04T07:00:46.781Z",
+      "contentHash": "eb2dd56af730c5103a7b786f6b0293324e11041b20b6c8504a7de9b7f92421a1",
+      "checkedAt": "2026-12-04T07:16:13.380Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -12154,8 +12154,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t5-slice-by-step/video.json",
       "scene": "last-booking-page",
-      "contentHash": "7f16284eefe2f5d37cb600578e9d094a369ced287be6426ecaa757f77b1d8a85",
-      "checkedAt": "2026-12-04T07:02:24.235Z",
+      "contentHash": "cffa535074ae072430462015f3ee2c52584c49783692ea96b84821d9ef9442e0",
+      "checkedAt": "2026-12-04T07:16:22.399Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -12435,6 +12435,24 @@
       "scene": "used-hold-numbers",
       "contentHash": "1bf6c82f3e7d03d9e01a7176e288255eac49022176d91994ecba28b05b12ab52",
       "checkedAt": "2026-12-04T07:13:56.902Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t1-continue/video.json",
+      "scene": "advance-before-continue",
+      "contentHash": "f52e56fe16c78ceba216d7aae450c68cd3e1abc7c740a77507e43ac7cd74ec0d",
+      "checkedAt": "2026-12-04T07:16:38.097Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t1-continue/video.json",
+      "scene": "cancelled-record",
+      "contentHash": "d7e92b08ec2b8c18785781705603e2ae922048632b15f4bdfec78e8fc9e9443b",
+      "checkedAt": "2026-12-04T07:16:30.617Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
