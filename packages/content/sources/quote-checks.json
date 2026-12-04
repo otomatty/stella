@@ -12666,9 +12666,45 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
+      "scene": "choose-priority-insert-answer",
+      "contentHash": "342883309ffe33b46bf482732e6eefb6a948427e0fbba34732fa47e690ff1da0",
+      "checkedAt": "2026-12-04T07:26:20.157Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
+      "scene": "choose-priority-insert-quiz",
+      "contentHash": "5c6d9ea20a3c8cd43e51afe92f6938a9bd53e5766c0e477f58374b83ae21c5da",
+      "checkedAt": "2026-12-04T07:26:13.199Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
+      "scene": "copy-then-prepend",
+      "contentHash": "8b2b6d165f058a2d37fe11c458345aee32b1e78b77fd17a92de03b11b0e639ce",
+      "checkedAt": "2026-12-04T07:26:05.394Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
       "scene": "hold-cards-in-order",
       "contentHash": "ab0a834f8970661a6b468c5918b98fe8c3fdb0c22893f71f9dbb8952cfdbf84c",
       "checkedAt": "2026-12-04T07:25:59.303Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
+      "scene": "move-existing-cards",
+      "contentHash": "5027cd57209bdbf3419deadf01de7c226f5e81256e7ecf02420142c743779e23",
+      "checkedAt": "2026-12-04T07:26:28.550Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
