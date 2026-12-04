@@ -35,7 +35,7 @@ bun run dev        # Vite on :5173 — requires apps/web/.env.local with VITE_SE
 
 課題のパネルに全問のマス、いまやること 1 つ、その問題のテストが確かめる例 (1 行の `expect`・`expectTypeOf` を表にし、取り出せない確認は件数とテストファイルへのリンク。手元のテストを読むだけでサーバーには送らない。`.test.ts` の課題だけ)、手がかり (`task.json` の `refs` と `after` の動画) を出す。問題の一覧はパネルに出さず、左のサイドバーに任せる。手がかりの `refs` は seed が D1 の `task_refs` (migration 0095) に入れ、API が Web と拡張に返す。Web では `problemSteps` の課題は問題ごとにレッスンを置き、それ以外の課題は「〈課題名〉の問題」の一覧ページを持つ。問題レッスンにも提出と相談の履歴を出す。ステータスバーには「q01 問5 ・ 提出 4/21」「確認して提出」「課題」を出し、問題ファイルには CodeLens「▷ 確認して提出」を出す。
 
-**飛び級テスト (2026-12):** 任意の `stage.json` の `placement` と `placement/quiz.md` を seed が D1 の `placement_tests`・`placement_questions`・`placement_options` に入れる。見えているロック中のステージで `GET /api/placement/:stageId` と `POST /api/placement/:stageId/quiz` を使う。クイズ不合格の再受験は 24 時間後。受験記録は `placement_attempts` に残し、既存の問題を VS Code から提出して全問合格すると `stage_unlocks.via = 'placement'` で対象ステージを解放する。前提の受講登録・クリア・課題進捗は作らない。開発ラボG では使えない。
+**飛び級テスト (2026-12):** 任意の `stage.json` の `placement` と `placement/quiz.md` を seed が D1 の `placement_tests`・`placement_questions`・`placement_options` に入れる。見えているロック中のステージで `GET /api/placement/:stageId` と `POST /api/placement/:stageId/quiz` を使う。クイズ不合格の再受験は 24 時間後。受験記録は `placement_attempts` に残し、既存の問題を VS Code から提出して全問合格すると `stage_unlocks.via = 'placement'` で対象ステージを解放する。前提ステージを受講登録済みの受講者は、通常の提出も受験に数えられる。前提の受講登録・クリア・課題進捗は作らない。開発ラボG では使えない。
 
 **新形式の課題のヒント・解答 (#36):** 2026-12 に廃止。
 

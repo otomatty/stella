@@ -114,9 +114,6 @@ export async function loadPlacementTaskAttempts(
         select 1 from json_each(${placementTests.problems}) problem
         where json_extract(problem.value, '$.task_id') = ${task.id}
       )`,
-        sql`not exists (
-        select 1 from enrollments e where e.user_id = ${userId} and e.stage_id = ${task.stageId}
-      )`,
         sql`exists (
         select 1 from stages s
         where s.id = ${task.stageId} and s.status = 'published' and s.format = 2

@@ -32,7 +32,11 @@ import type { Env } from "../env.js";
 import { ApiError, type Caller } from "./authz.js";
 import { withResourceLock } from "./resource-lock.js";
 import { reviewNotification } from "./review-notification.js";
-import { loadPlacementTaskAttempts, type PlacementTaskAttempt } from "./placement.js";
+import {
+  loadPlacementTaskAttempts,
+  recordPlacementProblem,
+  type PlacementTaskAttempt,
+} from "./placement.js";
 import { canAccessTask } from "./task-access.js";
 import {
   assertCurrentProblemSubmission,
@@ -42,6 +46,41 @@ import {
 } from "./task-problem-submission.js";
 import { loadTaskProblemHashes } from "./task-problem-hashes.js";
 import { inIds } from "./sql-in.js";
+
+/**
+ * 書き込める課題の通常提出を、進行中の飛び級テストにも残す。
+ * 受験への記録が失敗しても、通常の提出は成功のまま返す。
+ */
+async function recordEnrollmentPlacementProblem(
+  db: Db,
+  caller: Caller,
+  input: TaskSubmissionInput,
+  task: { id: string; stageId: string; variantOf: string | null; contentHash: string },
+  runner: string,
+) {
+  if (runner === "ci-deploy" || runner === "git-record") return;
+  if (input.contentHash !== task.contentHash) return;
+  const attempts = await loadPlacementTaskAttempts(db, caller.id, task);
+  if (
+    !attempts.some(({ problems }) =>
+      problems.some(
+        ({ task_id, problem_id }) => task_id === task.id && problem_id === input.problemId,
+      ),
+    )
+  )
+    return;
+  try {
+    await recordPlacementProblem(
+      db,
+      caller,
+      attempts,
+      { task_id: task.id, problem_id: input.problemId },
+      input.contentHash,
+    );
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+  }
+}
 
 export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw: unknown) {
   if (typeof raw === "object" && raw !== null && !("problemId" in raw))
@@ -99,8 +138,8 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
       assertCurrentProblemSubmission(input.contentHash, task.contentHash);
     throw error;
   }
-  if (input.mode === "submit")
-    return submitTaskProblem(
+  if (input.mode === "submit") {
+    const result = await submitTaskProblem(
       db,
       caller,
       input,
@@ -109,6 +148,10 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
       { token: env.GITHUB_API_TOKEN },
       placement,
     );
+    if (placement === undefined)
+      await recordEnrollmentPlacementProblem(db, caller, input, task, bundle.manifest.runner);
+    return result;
+  }
   if (!bundle.manifest.problems.some(({ id }) => id === input.problemId))
     throw new ApiError("相談する問題を指定してください", 400);
   if (input.localResult.problemId !== input.problemId)
