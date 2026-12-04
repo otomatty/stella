@@ -32,6 +32,7 @@ import type { Env } from "../env.js";
 import { ApiError, type Caller } from "./authz.js";
 import { withResourceLock } from "./resource-lock.js";
 import { reviewNotification } from "./review-notification.js";
+import { loadPlacementTaskAttempts, type PlacementTaskAttempt } from "./placement.js";
 import { canAccessTask } from "./task-access.js";
 import {
   assertCurrentProblemSubmission,
@@ -68,8 +69,20 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
     .leftJoin(taskPrivate, eq(taskPrivate.taskId, tasks.id))
     .where(and(eq(tasks.id, input.taskId), eq(tasks.active, true)))
     .limit(1);
-  if (!task || !(await canAccessTask(db, caller, task, "write")))
-    throw new ApiError("課題が見つかりません", 404);
+  if (!task) throw new ApiError("課題が見つかりません", 404);
+  let placement: PlacementTaskAttempt[] | undefined;
+  if (!(await canAccessTask(db, caller, task, "write"))) {
+    if (input.mode !== "submit") throw new ApiError("課題が見つかりません", 404);
+    placement = await loadPlacementTaskAttempts(db, caller.id, task);
+    if (
+      !placement.some(({ problems }) =>
+        problems.some(
+          ({ task_id, problem_id }) => task_id === task.id && problem_id === input.problemId,
+        ),
+      )
+    )
+      throw new ApiError("課題が見つかりません", 404);
+  }
   const [revision] = await db
     .select({ definition: taskRevisions.definition, bundle: taskRevisions.bundle })
     .from(taskRevisions)
@@ -87,7 +100,15 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
     throw error;
   }
   if (input.mode === "submit")
-    return submitTaskProblem(db, caller, input, task, bundle, { token: env.GITHUB_API_TOKEN });
+    return submitTaskProblem(
+      db,
+      caller,
+      input,
+      task,
+      bundle,
+      { token: env.GITHUB_API_TOKEN },
+      placement,
+    );
   if (!bundle.manifest.problems.some(({ id }) => id === input.problemId))
     throw new ApiError("相談する問題を指定してください", 400);
   if (input.localResult.problemId !== input.problemId)

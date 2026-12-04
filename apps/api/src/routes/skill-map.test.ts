@@ -56,6 +56,11 @@ vi.mock("@stella/shared/skill-map/evaluate", async (importOriginal) => {
   return { ...actual, evaluateSkillMap: vi.fn(actual.evaluateSkillMap) };
 });
 
+vi.mock("../lib/placement.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/placement.js")>()),
+  loadPlacementStates: vi.fn().mockResolvedValue([]),
+}));
+
 vi.mock("../lib/stage-content-summary.js", () => ({
   loadStageContentSummaries: vi.fn(),
 }));

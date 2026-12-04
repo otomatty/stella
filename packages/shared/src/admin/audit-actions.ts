@@ -45,6 +45,7 @@ const LABELS = {
   // Phase 3b で **割当を廃止** した。 登録を作る入口は受講者の自己開始だけで、
   // 退役した割当の action は `DEPRECATED_LABELS` にある (記録側の型から外して、
   // 「もう記録できない」 を型で担保する)。 更新 / 解除は staff の運用操作として残る。
+  placement_pass: "飛び級テスト合格",
   stage_self_start: "ステージの自己開始",
   stage_grants_replace: "Extra ステージの割当",
   stage_grants_guidance_update: "ステージの案内を更新",

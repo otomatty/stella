@@ -492,6 +492,58 @@ function emitLesson(
  * 入れ替わった設問のカードだけ先に落とす（同じ内容の再 seed では残す）。
  * 旧 UUID (`quiz:${tenant}:${lessonId}`) の受験履歴は新 UUID へ付け替えてから消す。
  */
+/** 飛び級テストはレッスンとは別に配る。課題 ID は tasks.id と同じ教材の ID。 */
+function emitPlacement(stage: ContentStage) {
+  const stageId = stageIdMap.get(`ses:${stage.id}`);
+  if (!stageId) throw new Error(`placement stage missing: ${stage.id}`);
+  const placement = stage.placement;
+  if (!placement) {
+    lines.push(`delete from placement_tests where stage_id = '${stageId}';`);
+    return;
+  }
+
+  // 解説や復習用の注記は飛び級テストの配信には使わない。
+  const questions = placement.questions.map(({ kind, prompt, body, options }) => ({
+    kind: kind ?? "single",
+    prompt,
+    body,
+    options,
+  }));
+  const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+  const contentHash = hash({
+    passRate: placement.passRate,
+    problems: placement.problems,
+    questions,
+  });
+  lines.push(
+    `insert into placement_tests (stage_id, pass_rate, problems, content_hash, updated_at) select id, ${placement.passRate}, ${strLit(JSON.stringify(placement.problems))}, '${contentHash}', ${nowExpr()} from stages where id = '${stageId}' on conflict (stage_id) ${doUpdate("placement_tests", ["pass_rate", "problems", "content_hash"], { touch: "updated_at" })};`,
+  );
+  const questionIds: string[] = [];
+  for (const [order, question] of questions.entries()) {
+    // 公開 ID の生成に正解を使うと、候補を総当たりして正解を求められる。
+    const publicQuestion = { ...question, options: question.options.map(({ label }) => label) };
+    const id = stableUuid(`placement-question:${stageId}:${order}:${hash(publicQuestion)}`);
+    questionIds.push(id);
+    lines.push(
+      `insert into placement_questions (id, stage_id, "order", kind, prompt, body, points) select '${id}', stage_id, ${order}, '${question.kind}', ${strLit(question.prompt)}, ${strLit(question.body)}, 1 from placement_tests where stage_id = '${stageId}' on conflict (id) ${doUpdate("placement_questions", ['"order"', "kind", "prompt", "body", "points"])};`,
+    );
+    const optionIds: string[] = [];
+    for (const [position, option] of question.options.entries()) {
+      const optionId = stableUuid(`placement-option:${id}:${position}`);
+      optionIds.push(optionId);
+      lines.push(
+        `insert into placement_options (id, question_id, label, is_correct, "order") select '${optionId}', id, ${strLit(option.label)}, ${option.isCorrect ? 1 : 0}, ${position} from placement_questions where id = '${id}' on conflict (id) ${doUpdate("placement_options", ["label", "is_correct", '"order"'])};`,
+      );
+    }
+    lines.push(
+      `delete from placement_options where question_id = '${id}' and id not in (${sqlIn(optionIds)});`,
+    );
+  }
+  lines.push(
+    `delete from placement_questions where stage_id = '${stageId}' and id not in (${sqlIn(questionIds)});`,
+  );
+}
+
 function emitQuiz(
   tenantId: Tenant["id"],
   stageId: string,
@@ -618,6 +670,10 @@ if (isSqlite) {
   );
 }
 for (const c of content.stages) emitStage("ses", c);
+if (isSqlite) {
+  for (const stage of content.stages) emitPlacement(stage);
+}
+
 // 移したレッスンを先に新しい section へ結ぶ。元のステージを先に prune すると
 // ステージの走査順によって受験記録や進捗まで消してしまう。
 for (const stage of stagesToPrune) emitPrune(stage);

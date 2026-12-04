@@ -60,6 +60,7 @@ const TYPE_META: Record<NotificationType, { icon: typeof Bell; tone: string; lab
   lesson_comment: { icon: MessageCircle, tone: "text-brand", label: "動画へのコメント" },
   lesson_comment_reply: { icon: MessageCircle, tone: "text-brand", label: "コメントへの返信" },
   lesson_comment_mention: { icon: MessageCircle, tone: "text-brand", label: "メンション" },
+  placement_passed: { icon: Sparkles, tone: "text-success", label: "飛び級テスト合格" },
   stage_cleared: { icon: Sparkles, tone: "text-success", label: "ステージ完了" },
   group_reactions: { icon: Sticker, tone: "text-brand", label: "スタンプ" },
   group_goal_achieved: { icon: Sparkles, tone: "text-success", label: "グループの目標" },

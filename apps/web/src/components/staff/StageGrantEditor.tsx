@@ -924,7 +924,7 @@ function PcRoster({
                     <TableCell>
                       <PrerequisiteMark status={view.baseline.prerequisite_status} />
                       {view.baseline.unlocked_by_skill_check ? (
-                        <p className="text-[12px] text-ink-3">腕試しで解放済み</p>
+                        <p className="text-[12px] text-ink-3">テストで解放済み</p>
                       ) : null}
                     </TableCell>
                   </TableRow>
@@ -1157,7 +1157,7 @@ function MobileRoster({
                     </span>
                     <span className="block truncate text-[12px] text-ink-3">
                       {learnerSubtitle(view)}
-                      {view.baseline.unlocked_by_skill_check ? " · 腕試しで解放済み" : ""}
+                      {view.baseline.unlocked_by_skill_check ? " · テストで解放済み" : ""}
                     </span>
                   </span>
                 </label>

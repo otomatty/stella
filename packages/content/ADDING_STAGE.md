@@ -364,3 +364,20 @@ packages/content/stages/<slug>/icon.svg
 - 同じステージ内で同じトピック DIR 名 + 同じ SVG ファイル名を使う（R2 キーが衝突する）
 - 生成物の `slides.pptx` / `*.diagram.png` / `dist/` をコミットする（`.svg` はコミットする）
 - スライドや `steps.md` に原典名を書く
+
+## 飛び級テストを設定する
+
+前提のあるステージに、必要な場合だけ `stage.json` の `placement` を追加します。
+
+```json
+"placement": {
+  "problems": ["前提ステージ/単元/課題#q01"],
+  "passRate": 0.8
+}
+```
+
+- `problems` には前提を再帰的にたどった先の問題を 1〜2 問指定します。課題の `task.json` の `id` と `problems[].id` を `#` でつなぎます。受験者に見える前提から選びます。 `ci-deploy` と `git-record` は指定できません。
+- `passRate` は 0〜1 です。省略すると 0.8 になります。
+- `placement/quiz.md` に `knowledge.md` と同じ書式で設問を 5 問以上書きます。出題範囲は前提の教材です。クイズ不合格の再受験は 24 時間後です。
+
+クイズとコード問題の両方に合格すると、そのステージを始められます。飛ばした前提のクリアや進捗は付きません。開発ラボG のようにステージを順に公開するコースには設定できません。飛び級テストを廃止するときは `placement` と `placement/` を両方削除します。

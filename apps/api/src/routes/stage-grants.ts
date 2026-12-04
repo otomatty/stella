@@ -21,7 +21,7 @@ import { inIds, notInIds } from "../lib/sql-in.js";
 
 import { Hono } from "hono";
 import { RETIRED_STAGES } from "@stella/shared/curriculum/retired-stages";
-import { and, eq, isNotNull } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 
 import type { Db } from "../db/client.js";
 import {
@@ -638,7 +638,12 @@ stageGrantsRoute.get("/api/stage-grants/:stageId/learners", async (c) => {
       db
         .select({ profileId: stageUnlocks.userId })
         .from(stageUnlocks)
-        .where(and(eq(stageUnlocks.stageId, stage.id), eq(stageUnlocks.via, "skill_check"))),
+        .where(
+          and(
+            eq(stageUnlocks.stageId, stage.id),
+            inArray(stageUnlocks.via, ["skill_check", "placement"]),
+          ),
+        ),
       loadStagesBySlug(db, slugs),
     ]);
     const prereqIds = [

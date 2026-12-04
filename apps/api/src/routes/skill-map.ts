@@ -63,6 +63,12 @@ import {
 
 import { ApiError, errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
 import { clientIp } from "../lib/audit.js";
+import {
+  loadPlacementStates,
+  placementAllowed,
+  placementAvailability,
+  type PlacementAvailability,
+} from "../lib/placement.js";
 import { isRetiredStage } from "../lib/stage-audience.js";
 import { acquireAutoStageOffers } from "../lib/stage-offers.js";
 import { autoCompleteEligibleStages } from "../lib/stage-auto-complete.js";
@@ -91,7 +97,7 @@ export const skillMapRoute = new Hono<{ Bindings: Env }>();
 /**
  * 読み出した材料をそのまま評価器へ渡す。
  *
- * 廃止前の腕試しによる解放を、どの経路でも同じように評価する。
+ * 腕試しと飛び級テストによる解放を、どの経路でも同じように評価する。
  */
 export function evaluateSkillMapFor(source: SkillMapSource) {
   return evaluateSkillMap({
@@ -284,6 +290,7 @@ export interface SkillMapStagePayload {
    * 名前の見えている前提はタイトル、それ以外はテーマ名 / 伏せ字、未知 slug は「非公開の教材」。
    */
   lock_reasons?: string[];
+  placement?: PlacementAvailability;
   /**
    * 受講登録があるか (道の上で「今すぐ始められる星」を描き分けるのに使う)。
    *
@@ -418,12 +425,30 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
       return acceptsParent(stage.id, id, delivered) ? { parent_id: id } : {};
     };
 
+    const placementStages = source.stages.filter(
+      (stage) =>
+        result.states.get(stage.id) === "locked" &&
+        visibilityOf(stage.id) === "full" &&
+        placementAllowed(stage.category),
+    );
+    const placementRows = await loadPlacementStates(
+      db,
+      caller.id,
+      placementStages.map(({ id }) => id),
+      loaded.stages.map(({ id }) => id),
+    );
+    const now = Date.now();
+    const placements = new Map(
+      placementRows.map(({ test, attempt }) => [test.stageId, placementAvailability(attempt, now)]),
+    );
     const payload: SkillMapStagePayload[] = source.stages.flatMap((stage) => {
       const state = result.states.get(stage.id) ?? "locked";
       const visibility = visibilityOf(stage.id);
       // 配信対象外の星は存在ごと出さない (上の `delivered` を参照)。
       if (!delivered.has(stage.id)) return [];
+      const placement = placements.get(stage.id);
       const base: SkillMapStagePayload = {
+        ...(placement ? { placement } : {}),
         id: stage.id,
         state,
         visibility,

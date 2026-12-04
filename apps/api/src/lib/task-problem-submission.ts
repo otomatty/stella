@@ -27,6 +27,7 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller } from "./authz.js";
+import { recordPlacementProblem, type PlacementTaskAttempt } from "./placement.js";
 import { canAccessTask } from "./task-access.js";
 import { loadCodingRuleSet } from "./coding-rule-set.js";
 import { withResourceLock } from "./resource-lock.js";
@@ -510,6 +511,7 @@ export async function submitTaskProblem(
   task: ProblemTask,
   bundle: TaskBundle,
   ciOptions?: CiRunCheckOptions,
+  placement?: PlacementTaskAttempt[],
 ): Promise<ProblemSubmissionResult> {
   if (!input.problemId) throw new ApiError("拡張を更新してください", 400);
   const problemId = input.problemId;
@@ -525,6 +527,18 @@ export async function submitTaskProblem(
   const checkPath = problem && problemCheckPath(problem);
   const source = paths?.source ?? checkPath;
   if (!source) throw new ApiError("問題の ID が一覧にありません", 400);
+  if (placement) {
+    assertCurrentProblemSubmission(input.contentHash, task.contentHash);
+    if (bundle.manifest.runner === "ci-deploy" || bundle.manifest.runner === "git-record")
+      throw new ApiError("課題が見つかりません", 404);
+    return recordPlacementProblem(
+      db,
+      caller,
+      placement,
+      { task_id: task.id, problem_id: problemId },
+      input.contentHash,
+    );
+  }
   if (checkPath && bundle.manifest.runner === "ci-deploy") {
     const claim = input.localResult.ci;
     if (!claim) throw new ApiError("CI の実行結果がありません", 400);

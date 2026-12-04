@@ -21,11 +21,16 @@ import {
   lessonProgress,
   enrollments,
   notifications,
+  placementAttempts,
+  placementOptions,
+  placementQuestions,
+  placementTests,
   profiles,
   resourceLocks,
   sections,
   skillEvidence,
   skills,
+  stageUnlocks,
   stages,
   studyActivity,
   submissionReviews,
@@ -47,6 +52,9 @@ import * as taskSubmission from "../lib/task-submission.js";
 import * as problemSubmission from "../lib/task-problem-submission.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
+import { placementRoute } from "./placement.js";
+import { skillMapRoute } from "./skill-map.js";
+import { stageStartRoute } from "./stage-start.js";
 import { submissionsRoute } from "./submissions.js";
 import { taskManualCompletionRoute } from "./task-manual-completion.js";
 import { collectMemoMaterial } from "../lib/mentor-memo.js";
@@ -274,6 +282,9 @@ describe("問題の提出", () => {
       certificatesRoute,
       reviewDeskRoute,
       lessonProgressRoute,
+      placementRoute,
+      skillMapRoute,
+      stageStartRoute,
     ).app;
   }
   async function post(body: unknown, as = token) {
@@ -866,6 +877,291 @@ describe("問題の提出", () => {
     ]);
     return built;
   }
+
+  describe("飛び級テスト", () => {
+    const stagePath = "/api/placement/jump";
+    const correct = Array.from({ length: 5 }, (_, order) => ({
+      question_id: `question-${order}`,
+      selected_option_ids: [`right-${order}`],
+    }));
+
+    beforeEach(async () => {
+      await db.batch([
+        db.insert(stages).values({
+          id: "jump",
+          slug: "jump",
+          title: "飛び級先",
+          format: 2,
+          status: "published",
+          prerequisites: JSON.stringify([STAGE_SLUG]),
+        }),
+        db.insert(placementTests).values({
+          stageId: "jump",
+          passRate: 0.8,
+          contentHash: "test-hash",
+          problems: PROBLEMS.map(({ id }) => ({ task_id: TASK_ID, problem_id: id })),
+        }),
+        db.insert(placementQuestions).values(
+          correct.map(({ question_id: id }, order) => ({
+            id,
+            stageId: "jump",
+            order,
+            prompt: `問題 ${order}`,
+            body: "本文",
+            points: 1,
+            kind: "single" as const,
+          })),
+        ),
+        db.insert(placementOptions).values(
+          correct.flatMap(({ question_id }, order) => [
+            {
+              id: `right-${order}`,
+              questionId: question_id,
+              label: "選択肢 A",
+              isCorrect: true,
+              order: 0,
+            },
+            {
+              id: `wrong-${order}`,
+              questionId: question_id,
+              label: "選択肢 B",
+              isCorrect: false,
+              order: 1,
+            },
+          ]),
+        ),
+      ]);
+    });
+
+    function get(path = stagePath, as = otherToken) {
+      return request(app(), env, path, { token: as });
+    }
+
+    function quiz(answers = correct, as = otherToken) {
+      return request(app(), env, `${stagePath}/quiz`, {
+        method: "POST",
+        token: as,
+        body: JSON.stringify({ answers }),
+      });
+    }
+
+    it("飛び級テストのないステージ・始められるステージ・見えないステージを断る", async () => {
+      expect((await get("/api/placement/stage")).status).toBe(400);
+      // 入口は前提なしで開いている。飛び級テストを登録してあっても受け付けない。
+      await db.update(stages).set({ prerequisites: null }).where(eq(stages.id, "jump"));
+      expect((await get()).status).toBe(400);
+      await db
+        .update(stages)
+        .set({
+          category: "開発ラボG",
+          prerequisites: JSON.stringify([STAGE_SLUG]),
+        })
+        .where(eq(stages.id, "jump"));
+      expect((await get()).status).toBe(400);
+      await db.update(stages).set({ status: "draft", category: null }).where(eq(stages.id, "jump"));
+      expect((await get()).status).toBe(400);
+      expect((await quiz()).status).toBe(400);
+    });
+
+    it("正解を返さず、失敗から24時間は再受験できない", async () => {
+      const response = await get();
+      expect(response.status, await response.clone().text()).toBe(200);
+      const access = await json<{ questions: { options: unknown[] }[] }>(response);
+      expect(access.questions).toHaveLength(5);
+      expect(access.questions[0]).toEqual({
+        id: "question-0",
+        kind: "single",
+        prompt: "問題 0",
+        body: "本文",
+        points: 1,
+        order: 0,
+        options: [
+          { id: "right-0", label: "選択肢 A", order: 0 },
+          { id: "wrong-0", label: "選択肢 B", order: 1 },
+        ],
+      });
+      expect((await quiz(correct.slice(1))).status).toBe(400);
+      const wrong = correct.map((row, order) => ({
+        ...row,
+        selected_option_ids: [`wrong-${order}`],
+      }));
+      const failed = await quiz(wrong);
+      expect(failed.status, await failed.clone().text()).toBe(200);
+      const outcome = await json<{ retry_at: string }>(failed);
+      expect(outcome).toEqual({
+        passed: false,
+        status: "failed",
+        quiz_score: 0,
+        quiz_max: 5,
+        retry_at: expect.any(String),
+      });
+      expect(await (await get()).json()).toEqual({
+        available: false,
+        retry_at: outcome.retry_at,
+        pass_rate: 0.8,
+      });
+      expect((await quiz()).status).toBe(409);
+      expect(
+        (await json<{ skill_map: unknown }>(await get("/api/skill-map/mine"))).skill_map,
+      ).toMatchObject({
+        stages: expect.arrayContaining([
+          expect.objectContaining({
+            id: "jump",
+            state: "locked",
+            placement: { available: false, retry_at: outcome.retry_at },
+          }),
+        ]),
+      });
+      await db.update(placementAttempts).set({ finishedAt: new Date(Date.now() - 86_400_000) });
+      const results = await Promise.all([quiz(), quiz()]);
+      expect(results.map(({ status }) => status).sort()).toEqual([200, 409]);
+      expect(await db.select().from(placementAttempts)).toHaveLength(2);
+    });
+
+    it("対象問題だけを受講登録なしで提出でき、全問の合格で対象ステージを解放する", async () => {
+      const problems = [...PROBLEMS, { id: "q03-other", title: "対象外" }];
+      const built = await setupProblemSteps(problems);
+      await db.insert(lessons).values({
+        id: "step-other",
+        sectionId: "unit",
+        title: "問3 対象外",
+        type: "text",
+        order: 3,
+        problemTaskId: TASK_ID,
+        problemId: "q03-other",
+      });
+      for (const [path, outcome] of [
+        ["local-result", "passed"],
+        ["local-runs", "failed"],
+      ]) {
+        const res = await request(app(), env, `/api/tasks/${path}`, {
+          method: "POST",
+          token: otherToken,
+          body: JSON.stringify({ taskId: TASK_ID, contentHash: CURRENT, outcome }),
+        });
+        expect(res.status).toBe(404);
+      }
+      const bundlePath = (taskId: string) => `/api/tasks/bundle?taskId=${taskId}&extension=0.20.0`;
+      const problemPath = `/api/tasks/problem-results?taskId=${TASK_ID}`;
+      expect((await get(bundlePath(TASK_ID))).status).toBe(404);
+      const passed = await quiz();
+      expect(passed.status, await passed.clone().text()).toBe(200);
+      expect(await passed.json()).toEqual({
+        status: "code",
+        passed: true,
+        quiz_score: 5,
+        quiz_max: 5,
+        problems: PROBLEMS.map(({ id, title }) => ({
+          task_id: TASK_ID,
+          problem_id: id,
+          title,
+          passed: false,
+        })),
+      });
+      expect((await quiz()).status).toBe(409);
+      for (const [path, outcome] of [
+        ["local-result", "passed"],
+        ["local-runs", "failed"],
+      ]) {
+        const res = await request(app(), env, `/api/tasks/${path}`, {
+          method: "POST",
+          token: otherToken,
+          body: JSON.stringify({ taskId: TASK_ID, contentHash: CURRENT, outcome }),
+        });
+        expect(res.status).toBe(200);
+      }
+      expect(await db.select().from(taskLocalRuns)).toEqual([]);
+      expect((await get(bundlePath(TASK_ID))).status).toBe(200);
+      expect((await get(bundlePath(plain.input.taskId))).status).toBe(404);
+      expect((await get(bundlePath(TASK_ID), instructorToken)).status).toBe(404);
+      expect(
+        (
+          await get(
+            `/api/tasks/revision-files?taskId=${TASK_ID}&contentHash=${CURRENT}&extension=0.20.0`,
+          )
+        ).status,
+      ).toBe(200);
+      expect((await get(`/api/tasks/review-status?taskId=${TASK_ID}`)).status).toBe(200);
+      const input = (problemId: string) =>
+        problemInput(CURRENT, problems, problemId, undefined, built);
+      expect((await post(await input("q03-other"), otherToken)).status).toBe(404);
+      const first = await input("q02-sub");
+      expect(
+        (await post({ ...first, mode: "consult", explanation: "相談します" }, otherToken)).status,
+      ).toBe(404);
+      expect((await post(first)).status).toBe(409);
+      const accepted = await post(first, otherToken);
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      expect(await accepted.json()).toMatchObject({
+        passedProblems: 1,
+        totalProblems: 2,
+        taskPassed: false,
+      });
+      expect(await (await get(problemPath)).json()).toMatchObject({
+        problems: [
+          { id: "q01-add", status: "not-submitted" },
+          { id: "q02-sub", status: "passed" },
+        ],
+      });
+      expect(await (await get()).json()).toMatchObject({
+        status: "code",
+        problems: [{ passed: false }, { passed: true }],
+      });
+      expect(await db.select().from(stageUnlocks)).toEqual([]);
+      const final = await post(await input("q01-add"), otherToken);
+      expect(final.status, await final.clone().text()).toBe(201);
+      expect(await final.json()).toMatchObject({
+        passedProblems: 2,
+        totalProblems: 2,
+        taskPassed: true,
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "passed", passedProblems: [`${TASK_ID}#q02-sub`, `${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(stageUnlocks)).toMatchObject([
+        { stageId: "jump", via: "placement", userId: "other" },
+      ]);
+      expect(await db.select().from(notifications)).toMatchObject([
+        { type: "placement_passed", userId: "other" },
+      ]);
+      expect(await db.select().from(auditLogs)).toMatchObject([
+        { action: "placement_pass", targetId: "jump" },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(submissions)).toEqual([]);
+      expect(await db.select().from(enrollments)).toMatchObject([
+        { userId: "learner", stageId: "stage" },
+      ]);
+      expect((await get(bundlePath(TASK_ID))).status).toBe(404);
+      expect(
+        (await json<{ skill_map: unknown }>(await get("/api/skill-map/mine"))).skill_map,
+      ).toMatchObject({
+        stages: expect.arrayContaining([
+          expect.objectContaining({ id: "stage", state: "unlocked" }),
+          expect.objectContaining({ id: "jump", state: "unlocked" }),
+        ]),
+      });
+      expect(
+        (
+          await request(app(), env, "/api/stages/jump/start", {
+            method: "POST",
+            token: otherToken,
+          })
+        ).status,
+      ).toBe(200);
+    });
+
+    it("受講登録のある人は通常の課題に提出する", async () => {
+      expect((await quiz(correct, token)).status).toBe(200);
+      await submitProblem("q01-add");
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add" },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+    });
+  });
 
   it("AI が確認中の問題を完了に数えず、次の問題を提出できる", async () => {
     const [next, first] = PROBLEMS;

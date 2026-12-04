@@ -2,6 +2,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
 import type { Db } from "../db/client.js";
 import { enrollments, stages } from "../db/schema.js";
+import { loadPlacementTaskAttempts } from "./placement.js";
 import type { Caller } from "./authz.js";
 
 /** 修了後も教材は読める。手元の結果を書き込めるのは受講中だけ。 */
@@ -38,4 +39,16 @@ export async function canAccessTask(
 ): Promise<boolean> {
   // 退役前の類題は履歴のため D1 に残っている。
   return task.variantOf === null && canAccessTasks(db, caller, task.stageId, access);
+}
+
+/** 配布と配布履歴・レビュー状態を、飛び級テストの受験者にも返す。 */
+export async function canReadTaskWithPlacement(
+  db: Db,
+  caller: Caller,
+  task: { id: string; stageId: string; variantOf: string | null },
+): Promise<boolean> {
+  return (
+    (await canAccessTask(db, caller, task)) ||
+    (await loadPlacementTaskAttempts(db, caller.id, task)).length > 0
+  );
 }

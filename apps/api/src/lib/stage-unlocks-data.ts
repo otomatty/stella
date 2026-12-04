@@ -4,7 +4,7 @@ import type { Db } from "../db/client.js";
 import { stageUnlocks } from "../db/schema.js";
 import type { Caller } from "./authz.js";
 
-/** 廃止前の腕試しで開いた星の id 集合 (本人の行だけ)。 */
+/** 腕試しまたは飛び級テストで開いた星の id 集合 (本人の行だけ)。 */
 export async function loadUnlockedStageIds(db: Db, caller: Caller): Promise<Set<string>> {
   const rows = await db
     .select({ stageId: stageUnlocks.stageId })

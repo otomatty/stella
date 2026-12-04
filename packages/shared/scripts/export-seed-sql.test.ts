@@ -220,7 +220,12 @@ describe("export-seed-sql (sqlite)", () => {
       sqlite.exec(
         "ALTER TABLE quiz_questions ADD COLUMN review_eligible integer NOT NULL DEFAULT 1",
       );
-      sqlite.exec(sql);
+      // 当時の seed には飛び級テストのテーブルが無かった。
+      sqlite.exec(
+        statements
+          .filter((stmt) => !/^(insert into|delete from) placement_/.test(stmt))
+          .join(";\n"),
+      );
       // 現在の seed に必要な列を外し、0109・0110 で改めて追加できるようにする。
       sqlite.exec("ALTER TABLE quiz_questions DROP COLUMN material_lesson_ids");
       sqlite.exec("ALTER TABLE quiz_questions DROP COLUMN review_eligible");
@@ -1047,6 +1052,20 @@ vi.mock("@stella/content", async () => {
         {
           id: "salesforce-dev-basics",
           title: "教材ステージ（テスト用）",
+          placement: {
+            problems: [{ task_id: "fixture/unit/calc", problem_id: "q01" }],
+            passRate: 0.8,
+            questions: Array.from({ length: 5 }, (_, i) => ({
+              kind: "single",
+              prompt: `問 ${i + 1}`,
+              body: "",
+              explanation: "非公開の解説",
+              options: [
+                { label: "選択肢A", isCorrect: true },
+                { label: "選択肢B", isCorrect: false },
+              ],
+            })),
+          },
           sections: [
             {
               id: "s1",
@@ -1104,6 +1123,58 @@ describe("教材レッスンの seed", () => {
     expect(
       statements.filter((statement) => statement.startsWith("insert into quizzes ")),
     ).toHaveLength(2);
+  });
+
+  it("飛び級テストを配り、再 seed で古い行だけを削除する", () => {
+    const id = stableUuid("course:ses:salesforce-dev-basics");
+    const removedId = stableUuid("course:ses:claude-developer-foundations");
+    const db = new DatabaseSync(":memory:");
+    const placementSql = statements
+      .filter((stmt) => /^(insert into|delete from) placement_/.test(stmt))
+      .join("\n");
+    try {
+      applyMigrations(db);
+      db.exec("INSERT INTO tenants (id, name, created_at, updated_at) VALUES ('ses', 'SES', 1, 1)");
+      db.prepare(
+        "INSERT INTO stages (id, tenant_id, slug, title, created_at, updated_at) VALUES (?, 'ses', 'salesforce-dev-basics', 'S', 1, 1)",
+      ).run(id);
+      db.exec(placementSql);
+      expect(placementSql).not.toContain("非公開の解説");
+      expect(db.prepare("SELECT pass_rate, problems FROM placement_tests").get()).toEqual({
+        pass_rate: 0.8,
+        problems: JSON.stringify([{ task_id: "fixture/unit/calc", problem_id: "q01" }]),
+      });
+      expect(db.prepare("SELECT id FROM placement_questions").all()).toHaveLength(5);
+      expect(db.prepare("SELECT id FROM placement_options").all()).toHaveLength(10);
+      const changes = db.prepare("SELECT total_changes() AS count");
+      const before = changes.get();
+      db.exec(placementSql);
+      expect(changes.get()).toEqual(before);
+      db.prepare(
+        "INSERT INTO placement_questions VALUES ('old-question', ?, 7, 'single', '旧問', '', 1)",
+      ).run(id);
+      db.exec(`INSERT INTO placement_options VALUES ('old-option', 'old-question', '旧選択肢', 1, 0);
+        INSERT INTO placement_options SELECT 'extra-option', id, '余分', 0, 2 FROM placement_questions WHERE "order" = 0`);
+      db.exec(placementSql);
+      expect(db.prepare("SELECT id FROM placement_questions").all()).toHaveLength(5);
+      expect(db.prepare("SELECT id FROM placement_options").all()).toHaveLength(10);
+      // fixture で placement を外したステージの設定と出題だけを削除する。
+      db.prepare(
+        "INSERT INTO stages (id, tenant_id, slug, title, created_at, updated_at) VALUES (?, 'ses', 'claude-developer-foundations', '旧設定', 1, 1)",
+      ).run(removedId);
+      db.prepare("INSERT INTO placement_tests VALUES (?, 0.8, '[]', 'old', 1)").run(removedId);
+      db.prepare(
+        "INSERT INTO placement_questions VALUES ('removed-question', ?, 0, 'single', '旧問', '', 1)",
+      ).run(removedId);
+      db.exec(
+        "INSERT INTO placement_options VALUES ('removed-option', 'removed-question', '旧選択肢', 1, 0)",
+      );
+      db.exec(placementSql);
+      expect(db.prepare("SELECT stage_id FROM placement_tests").all()).toEqual([{ stage_id: id }]);
+      expect(db.prepare("SELECT id FROM placement_options").all()).toHaveLength(10);
+    } finally {
+      db.close();
+    }
   });
 
   it.each([false, true])(

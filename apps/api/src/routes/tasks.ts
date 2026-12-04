@@ -39,7 +39,8 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller, errorResponse, getCaller } from "../lib/authz.js";
-import { canAccessTask, canAccessTasks } from "../lib/task-access.js";
+import { loadPlacementTaskAttempts, problemKey } from "../lib/placement.js";
+import { canAccessTask, canAccessTasks, canReadTaskWithPlacement } from "../lib/task-access.js";
 import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "../lib/task-problem-steps.js";
 import { loadTaskRefs } from "../lib/task-refs.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
@@ -441,10 +442,38 @@ async function problemResults(
       )
       .where(and(eq(tasks.id, taskId), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row)))
-      throw new ApiError("課題が見つかりません", 404);
+    if (!row) throw new ApiError("課題が見つかりません", 404);
     const authored = readTaskDefinition(row.definition).problems;
     if (!authored) throw new ApiError("課題が見つかりません", 404);
+    if (!(await canAccessTask(db, caller, row))) {
+      const attempts = await loadPlacementTaskAttempts(db, caller.id, row);
+      if (!attempts.length) throw new ApiError("課題が見つかりません", 404);
+      const required = new Set(
+        attempts.flatMap(({ problems }) =>
+          problems.filter(({ task_id }) => task_id === row.id).map(({ problem_id }) => problem_id),
+        ),
+      );
+      const problems = authored
+        .filter(({ id }) => required.has(id))
+        .map(({ id, title }) => {
+          const key = problemKey({ task_id: row.id, problem_id: id });
+          const passed = attempts.some(({ passedProblems }) => passedProblems.includes(key));
+          return {
+            id,
+            title,
+            status: passed ? "passed" : "not-submitted",
+            source: passed ? "tests" : null,
+            firstPassedAt: null,
+          };
+        });
+      const passedProblems = problems.filter(({ status }) => status === "passed").length;
+      return c.json({
+        problems,
+        passedProblems,
+        totalProblems: problems.length,
+        taskPassed: problems.length > 0 && passedProblems === problems.length,
+      });
+    }
     if (!authored.some((problem) => problem.after)) {
       return ungatedProblemResults(c, db, caller, finalize, hashCache, {
         id: row.id,
@@ -573,7 +602,8 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
+    if (!row || !(await canReadTaskWithPlacement(db, caller, row)))
+      throw new ApiError("task not found", 404);
     const bundle = parsePublicTaskBundle(JSON.parse(row.bundle));
     requireTaskExtensionVersion(c, requiredExtensionVersion(bundle.manifest));
     const response: TaskBundleResponse = {
@@ -636,7 +666,8 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
       )
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canAccessTask(db, caller, row))) throw new ApiError("task not found", 404);
+    if (!row || !(await canReadTaskWithPlacement(db, caller, row)))
+      throw new ApiError("task not found", 404);
     const raw: unknown = JSON.parse(row.bundle);
     let revision = readLegacyRevision(raw);
     if (!revision) {
@@ -706,7 +737,7 @@ tasksRoute.get("/api/tasks/review-status", async (c) => {
       )
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!task || !(await canAccessTask(db, caller, task)))
+    if (!task || !(await canReadTaskWithPlacement(db, caller, task)))
       throw new ApiError("task not found", 404);
     const [latest] = await db
       .select({ id: submissions.id })
@@ -766,8 +797,12 @@ const handleLocalRun =
         .innerJoin(sections, eq(sections.id, tasks.sectionId))
         .where(and(eq(tasks.id, body.taskId), eq(tasks.active, true)))
         .limit(1);
-      if (!row || !(await canAccessTask(db, caller, row, "write")))
-        throw new ApiError("task not found", 404);
+      if (!row) throw new ApiError("task not found", 404);
+      if (!(await canAccessTask(db, caller, row, "write"))) {
+        const attempts = await loadPlacementTaskAttempts(db, caller.id, row);
+        if (!attempts.length) throw new ApiError("task not found", 404);
+        return c.json({ ok: true });
+      }
       if (row.contentHash !== body.contentHash)
         throw new ApiError("教材が更新されています。課題を開き直してください", 409);
       const runs = localRunUpsert(db, { userId: caller.id }, row, body);
