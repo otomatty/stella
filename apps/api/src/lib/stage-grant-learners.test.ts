@@ -24,7 +24,6 @@ function source(overrides: Partial<StageGrantLearnerSource> = {}): StageGrantLea
   return {
     profiles: [],
     assignedIds: new Set(),
-    staffUnlockIds: new Set(),
     skillCheckUnlockIds: new Set(),
     prerequisiteSlugs: [],
     stagesBySlug: new Map(),
@@ -103,7 +102,7 @@ describe("listStageGrantLearners", () => {
     expect(listed({}, query({ q: "ＫＥＮ" })).learners.map((row) => row.id)).toEqual(["ken"]);
   });
 
-  it("割り当て・免除・前提で絞り、件数は絞り込み前のまま", () => {
+  it("割り当て・前提で絞り、件数は絞り込み前のまま", () => {
     const result = listed(
       {
         profiles: [
@@ -114,13 +113,12 @@ describe("listStageGrantLearners", () => {
           profile("staff", "講師", "teacher@example.com", "admin", false),
         ],
         assignedIds: new Set(["ada", "ken", "old"]),
-        staffUnlockIds: new Set(["ada"]),
         clearedByUser: new Map([["ada", new Set(["stage-pre-a", "stage-pre-b"])]]),
         enrolledByUser: new Map([["ken", new Set(["stage-pre-a"])]]),
       },
       query({ status: "unassigned" }),
     );
-    expect(result.counts).toEqual({ learners: 5, assigned: 3, unassigned: 2, exempted: 1 });
+    expect(result.counts).toEqual({ learners: 5, assigned: 3, unassigned: 2 });
     expect(result.learners.map((row) => row.id)).toEqual(["sato", "staff"]);
     expect(result.total).toBe(2);
     expect(
@@ -128,9 +126,8 @@ describe("listStageGrantLearners", () => {
         {
           profiles: [profile("ada", "あ"), profile("ken", "い"), profile("sato", "う")],
           assignedIds: new Set(["ada", "ken"]),
-          staffUnlockIds: new Set(["ada"]),
         },
-        query({ status: "exempted" }),
+        query({ status: "assigned", q: "あ" }),
       ).learners.map((row) => row.id),
     ).toEqual(["ada"]);
   });
@@ -147,7 +144,6 @@ describe("listStageGrantLearners", () => {
       prerequisites_cleared: true,
       prerequisite_status: "done",
       unlocked_by_skill_check: true,
-      exempted: false,
     });
     expect(byId.get("ken")).toMatchObject({
       prerequisites_cleared: false,
@@ -238,6 +234,7 @@ describe("listStageGrantLearners", () => {
 
   it("ロールの並びで出し、無効でも割り当てが残る人は選べない", () => {
     const result = listed({
+      assignedIds: new Set(["old"]),
       profiles: [
         profile("old", "無効", null, "student", true),
         profile("ada", "山田"),
@@ -247,7 +244,6 @@ describe("listStageGrantLearners", () => {
         profile("other-admin", "運営", null, "admin"),
         profile("disabled-staff", "無効講師", null, "admin", true),
       ],
-      assignedIds: new Set(["old"]),
     });
     expect(result.learners.map((row) => [row.id, row.selectable, row.role])).toEqual([
       ["other-admin", true, "admin"],
@@ -261,7 +257,7 @@ describe("listStageGrantLearners", () => {
 });
 
 describe("countStageGrantLearners", () => {
-  it("絞り込み前の人数を、割り当てと免除に分ける", () => {
+  it("絞り込み前の人数を、割り当て済みと未割り当てに分ける", () => {
     expect(
       countStageGrantLearners(
         [
@@ -274,8 +270,7 @@ describe("countStageGrantLearners", () => {
           profile("disabled", "無効", null, "admin", true),
         ],
         new Set(["ada", "old"]),
-        new Set(["old"]),
       ),
-    ).toEqual({ learners: 6, assigned: 2, unassigned: 4, exempted: 1 });
+    ).toEqual({ learners: 6, assigned: 2, unassigned: 4 });
   });
 });

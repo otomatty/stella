@@ -19,7 +19,7 @@ const page = {
     category: null,
     prerequisites: [],
   },
-  counts: { learners: 1, assigned: 1, unassigned: 0, exempted: 0 },
+  counts: { learners: 1, assigned: 1, unassigned: 0 },
   total: 1,
   next_offset: 50,
   learners: [],
@@ -69,11 +69,11 @@ describe("updateStageGrants", () => {
   it("差分を PATCH し、祖先の割当が無い応答は空配列にする", async () => {
     apiFetch.mockResolvedValueOnce({
       stage_id: "stage id",
-      counts: { learners: 2, assigned: 1, unassigned: 1, exempted: 0 },
+      counts: { learners: 2, assigned: 1, unassigned: 1 },
     });
     await expect(updateStageGrants("stage id", { add: ["a"], remove: ["b"] })).resolves.toEqual({
       stage_id: "stage id",
-      counts: { learners: 2, assigned: 1, unassigned: 1, exempted: 0 },
+      counts: { learners: 2, assigned: 1, unassigned: 1 },
       ancestor_grants: [],
       descendant_grants: [],
       descendant_removals: [],

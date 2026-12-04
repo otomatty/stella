@@ -3,22 +3,13 @@ import { inIds, notInIds } from "../lib/sql-in.js";
 /**
  * 専用ステージ (`audience = granted`) のユーザー割当 API。
  *
- *   GET /api/stage-grants … granted ステージ一覧 + 割当先 + 前提を免除したユーザー
- *     + 前提をクリア済みのユーザー + ユーザーピッカー用一覧
+ *   GET /api/stage-grants … Extra ステージ・割当先・前提の進み具合・ユーザー一覧。
  *   GET /api/stage-grants/:stageId/learners … 1 ステージのユーザーを検索・絞り込み・50 人ずつ返す。
- *   PUT /api/stage-grants/:stageId … `{ profile_ids, unlocked_profile_ids? }` で grant を置換。
+ *   PUT /api/stage-grants/:stageId … `{ profile_ids }` で割り当てを置換。
  *   GET /api/stage-grants/:stageId/descendants … 公開中の続きの Extra を前提の深さ順に返す。
- *   PATCH /api/stage-grants/:stageId … `{ add, remove, exempt, unexempt, descendants? }` の差分を 1 回の batch で書く。
- *     応答は `{ stage_id, profile_ids, unlocked_profile_ids, ancestor_grants }`。ancestor_grants は
- *     今回自動で足した祖先の割当 (無ければ空配列。監査ログの ancestor_grants と同じ内容)。
+ *   PATCH /api/stage-grants/:stageId … `{ add, remove, descendants? }` の差分を 1 回の batch で書く。
  *     descendants: true では続きにも追加・削除し、descendant_grants / descendant_removals を返す。
- *     免除・免除の解除は起点だけ。
  *
- * `unlocked_profile_ids` は、割り当てたユーザーのうち前提を免除する人 (`stage_unlocks.via = staff`)。
- * 指定すると、そのステージの staff の行のうち指定に無い人だけを消し、指定された人を足す
- * (残した行の日時はそのまま)。省くと、割当から外した人の前提の免除だけを外す。
- * 廃止した腕試し (`skill_check`) で開いた既存の行は消さず、上書きもしない。
- * 割り当ても前提の免除も、受講開始は自己開始のまま (`POST /api/stages/:id/start`)。
  * 新たに割り当てたユーザーには、線の親と前提をたどった Extra (granted) のステージにも同じ割当を足す
  * (外したとき、および既にある割当は触らない)。catalog に着いたらそこから先はたどらない。
  * 自動で足す側の insert だけ、同時保存で祖先が重複しても一意制約で失敗しない。
@@ -36,10 +27,8 @@ import type { Db } from "../db/client.js";
 import {
   certificates,
   enrollments,
-  groups,
   profiles,
   effectiveStageGrants,
-  effectiveStageUnlocks,
   stageGrants,
   stageUnlocks,
   stages,
@@ -78,7 +67,6 @@ import {
 import type { Env } from "../env.js";
 
 import {
-  collectStageGrantSources,
   effectiveGuidanceColumns,
   firstGuidanceBy,
   guidancePriority,
@@ -137,14 +125,6 @@ function prerequisitesClearedProfileIds(
       return stageId !== undefined && (clearedByUser.get(userId)?.has(stageId) ?? false);
     }),
   );
-}
-
-/** trim・空文字除去・重複除去。文字列の配列でなければ 400。 */
-function cleanIdList(value: unknown, label: string): string[] {
-  if (!Array.isArray(value) || !value.every((id) => typeof id === "string")) {
-    throw new ApiError(`${label} は文字列の配列で指定してください`, 400);
-  }
-  return [...new Set(value.map((id) => id.trim()).filter((id) => id !== ""))];
 }
 
 /** 線の親を先に、続けて prerequisites の slug。重複は除く。 */
@@ -254,39 +234,20 @@ stageGrantsRoute.get("/api/stage-grants", async (c) => {
       grantedStages.map((stage) => stage.id),
       90,
     );
-    const [grantBatches, unlockBatches] = await Promise.all([
-      Promise.all(
-        ids.map((stageIds) =>
-          db
-            .select({
-              stageId: effectiveStageGrants.stageId,
-              profileId: effectiveStageGrants.profileId,
-              groupId: effectiveStageGrants.groupId,
-              ...effectiveGuidanceColumns,
-            })
-            .from(effectiveStageGrants)
-            .where(inIds(effectiveStageGrants.stageId, stageIds))
-            .orderBy(...guidancePriority),
-        ),
+    const grantBatches = await Promise.all(
+      ids.map((stageIds) =>
+        db
+          .select({
+            stageId: effectiveStageGrants.stageId,
+            profileId: effectiveStageGrants.profileId,
+            groupId: effectiveStageGrants.groupId,
+            ...effectiveGuidanceColumns,
+          })
+          .from(effectiveStageGrants)
+          .where(inIds(effectiveStageGrants.stageId, stageIds))
+          .orderBy(...guidancePriority),
       ),
-      Promise.all(
-        ids.map((stageIds) =>
-          db
-            .selectDistinct({
-              stageId: effectiveStageUnlocks.stageId,
-              userId: effectiveStageUnlocks.userId,
-            })
-            .from(effectiveStageUnlocks)
-            .where(
-              and(
-                eq(effectiveStageUnlocks.via, "staff"),
-                inIds(effectiveStageUnlocks.stageId, stageIds),
-              ),
-            ),
-        ),
-      ),
-    ]);
-    const unlockRows = unlockBatches.flat();
+    );
     const grantRows = [
       ...firstGuidanceBy(grantBatches.flat(), (row) => `${row.stageId}\0${row.profileId}`).values(),
     ];
@@ -299,13 +260,6 @@ stageGrantsRoute.get("/api/stage-grants", async (c) => {
       grantsByStage.set(row.stageId, list);
       grantedProfileIds.add(row.profileId);
     }
-    const unlockedByStage = new Map<string, string[]>();
-    for (const row of unlockRows) {
-      const list = unlockedByStage.get(row.stageId) ?? [];
-      list.push(row.userId);
-      unlockedByStage.set(row.stageId, list);
-    }
-
     const profileRows = await db
       .select({
         id: profiles.id,
@@ -364,7 +318,6 @@ stageGrantsRoute.get("/api/stage-grants", async (c) => {
         guidance_by_profile: grantRows
           .filter((row) => row.stageId === stage.id)
           .map((row) => ({ profile_id: row.profileId, ...guidanceOf(row) })),
-        unlocked_profile_ids: unlockedByStage.get(stage.id) ?? [],
         prerequisites_cleared_profile_ids: prerequisitesClearedProfileIds(
           prerequisitesByStageId.get(stage.id),
           idBySlug,
@@ -398,16 +351,11 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
     const profileIds = [
       ...new Set(body.profile_ids.map((id) => id.trim()).filter((id) => id !== "")),
     ];
-    // 省いたとき (undefined) は古い画面。空配列は「前提の免除を全員外す」で、省略とは別。
-    const requestedUnlocks =
-      body.unlocked_profile_ids === undefined
-        ? undefined
-        : cleanIdList(body.unlocked_profile_ids, "unlocked_profile_ids");
-    if (requestedUnlocks !== undefined) {
-      const assigned = new Set(profileIds);
-      if (requestedUnlocks.some((id) => !assigned.has(id))) {
-        throw new ApiError("前提を免除できるのは、割り当てるユーザーだけです", 400);
-      }
+    if (
+      body.unlocked_profile_ids !== undefined &&
+      (!Array.isArray(body.unlocked_profile_ids) || body.unlocked_profile_ids.length > 0)
+    ) {
+      throw new ApiError("前提の免除は廃止しました", 400);
     }
 
     const stageRows = await db
@@ -431,7 +379,6 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
     }
 
     const existingGrantIds = new Set<string>();
-    const manualGrantIds = new Set<string>();
     if (profileIds.length > 0) {
       const existingGrantRows = await db
         .selectDistinct({
@@ -442,7 +389,6 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
         .where(eq(effectiveStageGrants.stageId, stageId));
       for (const row of existingGrantRows) {
         existingGrantIds.add(row.profileId);
-        if (row.groupId === null) manualGrantIds.add(row.profileId);
       }
 
       const profileRows = await db
@@ -516,68 +462,7 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
       db.insert(stageGrants).values(valuesFor(row)).onConflictDoNothing(),
     );
 
-    const [existingUnlocks, groupUnlocks] = await Promise.all([
-      db
-        .select({ userId: stageUnlocks.userId, via: stageUnlocks.via })
-        .from(stageUnlocks)
-        .where(eq(stageUnlocks.stageId, stageId)),
-      db
-        .selectDistinct({ userId: effectiveStageUnlocks.userId })
-        .from(effectiveStageUnlocks)
-        .where(
-          and(eq(effectiveStageUnlocks.stageId, stageId), isNotNull(effectiveStageUnlocks.groupId)),
-        ),
-    ]);
-    const groupExemptIds = new Set(groupUnlocks.map((row) => row.userId));
-    const assigned = new Set(profileIds);
-    // 一意制約は user × stage。旧飛び級の行がある人へ staff は入らない (上書きしない)。
-    const blockedByOtherVia = new Set(
-      existingUnlocks.filter((row) => row.via !== "staff").map((row) => row.userId),
-    );
-    const existingStaffIds = new Set(
-      existingUnlocks.filter((row) => row.via === "staff").map((row) => row.userId),
-    );
-    // GET に含まれるグループ由来の免除から手動の行を新設しない。
-    const manualUnlockRequests = requestedUnlocks?.filter(
-      (id) =>
-        existingStaffIds.has(id) ||
-        (!groupExemptIds.has(id) && (!existingGrantIds.has(id) || manualGrantIds.has(id))),
-    );
-    const savedUnlocks =
-      manualUnlockRequests === undefined
-        ? existingUnlocks
-            .filter((row) => row.via === "staff" && assigned.has(row.userId))
-            .map((row) => row.userId)
-        : manualUnlockRequests.filter((id) => !blockedByOtherVia.has(id));
-    // 指定があるときは requestedUnlocks に無い人だけ消す (空なら staff をすべて)。
-    // 省いたとき (古い画面) は、割当 (profileIds) から外した人だけ消す。
-    const retainedStaffIds = requestedUnlocks ?? profileIds;
-    const deleteAllStaff = retainedStaffIds.length === 0;
-    const deleteUnlocks = deleteAllStaff
-      ? db
-          .delete(stageUnlocks)
-          .where(and(eq(stageUnlocks.stageId, stageId), eq(stageUnlocks.via, "staff")))
-      : db
-          .delete(stageUnlocks)
-          .where(
-            and(
-              eq(stageUnlocks.stageId, stageId),
-              eq(stageUnlocks.via, "staff"),
-              notInIds(stageUnlocks.userId, retainedStaffIds),
-            ),
-          );
-    const unlockInserts = (manualUnlockRequests ?? []).map((userId) =>
-      db
-        .insert(stageUnlocks)
-        .values({
-          userId,
-          stageId,
-          via: "staff",
-          unlockedAt: new Date(),
-        })
-        .onConflictDoNothing({ target: [stageUnlocks.userId, stageUnlocks.stageId] }),
-    );
-    await db.batch([deleteOp, ...stageInserts, ...ancestorOps, deleteUnlocks, ...unlockInserts]);
+    await db.batch([deleteOp, ...stageInserts, ...ancestorOps]);
 
     const ancestorGrants = new Map<string, string[]>();
     for (const row of ancestorInserts) {
@@ -595,7 +480,6 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
       targetId: stageId,
       metadata: {
         profile_ids: profileIds,
-        unlocked_profile_ids: savedUnlocks,
         ...(ancestorGrantList.length > 0 ? { ancestor_grants: ancestorGrantList } : {}),
       },
       ip: clientIp(c),
@@ -604,7 +488,6 @@ stageGrantsRoute.put("/api/stage-grants/:stageId", async (c) => {
     return c.json({
       stage_id: stageId,
       profile_ids: profileIds,
-      unlocked_profile_ids: savedUnlocks,
       ancestor_grants: ancestorGrantList,
     });
   } catch (err) {
@@ -753,15 +636,9 @@ stageGrantsRoute.get("/api/stage-grants/:stageId/learners", async (c) => {
         .where(integrationGroupFilter(profiles.id, c.req.query("groupId"))),
       loadStageGuidance(db, stage.id),
       db
-        .select({
-          profileId: effectiveStageUnlocks.userId,
-          via: effectiveStageUnlocks.via,
-          groupId: effectiveStageUnlocks.groupId,
-          groupName: groups.name,
-        })
-        .from(effectiveStageUnlocks)
-        .leftJoin(groups, eq(groups.id, effectiveStageUnlocks.groupId))
-        .where(eq(effectiveStageUnlocks.stageId, stage.id)),
+        .select({ profileId: stageUnlocks.userId })
+        .from(stageUnlocks)
+        .where(and(eq(stageUnlocks.stageId, stage.id), eq(stageUnlocks.via, "skill_check"))),
       loadStagesBySlug(db, slugs),
     ]);
     const prereqIds = [
@@ -773,17 +650,11 @@ stageGrantsRoute.get("/api/stage-grants/:stageId/learners", async (c) => {
       ),
     ];
     const progress = await loadPrerequisiteProgress(db, prereqIds);
-    const exemptionsByProfile = collectStageGrantSources(
-      unlockRows.filter((row) => row.via === "staff"),
-    );
     const listed = listStageGrantLearners(
       {
         profiles: profileRows,
         assignedIds: new Set(guidanceByProfile.keys()),
-        staffUnlockIds: new Set(exemptionsByProfile.keys()),
-        skillCheckUnlockIds: new Set(
-          unlockRows.filter((row) => row.via === "skill_check").map((row) => row.profileId),
-        ),
+        skillCheckUnlockIds: new Set(unlockRows.map((row) => row.profileId)),
         prerequisiteSlugs: slugs,
         stagesBySlug,
         clearedByUser: progress.cleared,
@@ -809,7 +680,6 @@ stageGrantsRoute.get("/api/stage-grants/:stageId/learners", async (c) => {
         return {
           ...row,
           sources,
-          exemption_sources: exemptionsByProfile.get(row.id) ?? { manual: false, groups: [] },
           source_group: sources.groups[0]?.name ?? null,
           guidance: row.assigned ? guidanceOf(guidanceByProfile.get(row.id)) : null,
         };
@@ -846,43 +716,26 @@ stageGrantsRoute.patch("/api/stage-grants/:stageId", async (c) => {
       throw new ApiError("descendants は真偽値で指定してください", 400);
     }
     const stage = await loadGrantStage(db, stageId);
-    const [profileRows, grantRows, unlockRows, groupGrantRows, groupUnlockRows] = await Promise.all(
-      [
-        db
-          .select({ id: profiles.id, role: profiles.role, disabled: profiles.disabled })
-          .from(profiles),
-        db
-          .select({ profileId: stageGrants.profileId, ...guidanceColumns })
-          .from(stageGrants)
-          .where(eq(stageGrants.stageId, stageId)),
-        db
-          .select({ userId: stageUnlocks.userId, via: stageUnlocks.via })
-          .from(stageUnlocks)
-          .where(eq(stageUnlocks.stageId, stageId)),
-        db
-          .selectDistinct({ profileId: effectiveStageGrants.profileId })
-          .from(effectiveStageGrants)
-          .where(
-            and(eq(effectiveStageGrants.stageId, stageId), isNotNull(effectiveStageGrants.groupId)),
-          ),
-        db
-          .selectDistinct({ userId: effectiveStageUnlocks.userId })
-          .from(effectiveStageUnlocks)
-          .where(
-            and(
-              eq(effectiveStageUnlocks.stageId, stageId),
-              isNotNull(effectiveStageUnlocks.groupId),
-            ),
-          ),
-      ],
-    );
+    const [profileRows, grantRows, groupGrantRows] = await Promise.all([
+      db
+        .select({ id: profiles.id, role: profiles.role, disabled: profiles.disabled })
+        .from(profiles),
+      db
+        .select({ profileId: stageGrants.profileId, ...guidanceColumns })
+        .from(stageGrants)
+        .where(eq(stageGrants.stageId, stageId)),
+      db
+        .selectDistinct({ profileId: effectiveStageGrants.profileId })
+        .from(effectiveStageGrants)
+        .where(
+          and(eq(effectiveStageGrants.stageId, stageId), isNotNull(effectiveStageGrants.groupId)),
+        ),
+    ]);
     const groupAssigned = new Set(groupGrantRows.map((row) => row.profileId));
     const prepared = prepareStageGrantDiff(
       parsed.value,
       new Map(profileRows.map((row) => [row.id, row])),
       new Set(grantRows.map((row) => row.profileId)),
-      new Set(unlockRows.filter((row) => row.via !== "staff").map((row) => row.userId)),
-      groupAssigned,
     );
     if (!prepared.ok) throw new ApiError(prepared.error, 400);
     const plan = prepared.value;
@@ -920,8 +773,6 @@ stageGrantsRoute.patch("/api/stage-grants/:stageId", async (c) => {
         ...descendantRows,
       ]),
       removeProfileIds: plan.removed,
-      deleteStaffUserIds: plan.deleteStaffIds,
-      exemptUserIds: plan.exempted,
     });
     for (const descendant of descendants) {
       statements.push(
@@ -930,8 +781,6 @@ stageGrantsRoute.patch("/api/stage-grants/:stageId", async (c) => {
           grantedBy: caller.id,
           grantRows: [],
           removeProfileIds: plan.removed,
-          deleteStaffUserIds: plan.removed,
-          exemptUserIds: [],
         }),
       );
     }
@@ -939,14 +788,10 @@ stageGrantsRoute.patch("/api/stage-grants/:stageId", async (c) => {
     if (first) await db.batch([first, ...rest]);
 
     const assigned = new Set(grantRows.map((row) => row.profileId));
-    const staffUnlocks = new Set(
-      unlockRows.filter((row) => row.via === "staff").map((row) => row.userId),
-    );
-    const next = assignmentAfterDiff(assigned, staffUnlocks, plan);
+    const nextAssigned = assignmentAfterDiff(assigned, plan);
     const counts = countStageGrantLearners(
       profileRows,
-      new Set([...next.assigned, ...groupAssigned]),
-      new Set([...next.staffUnlocks, ...groupUnlockRows.map((row) => row.userId)]),
+      new Set([...nextAssigned, ...groupAssigned]),
     );
     const ancestorGrants = groupAncestorGrants(ancestorRows);
     const descendantGrants = groupAncestorGrants(descendantRows);
@@ -958,8 +803,6 @@ stageGrantsRoute.patch("/api/stage-grants/:stageId", async (c) => {
       metadata: {
         added: plan.added,
         removed: plan.removed,
-        exempted: plan.exempted,
-        unexempted: plan.unexempted,
         ...(ancestorGrants.length > 0 ? { ancestor_grants: ancestorGrants } : {}),
         ...(descendantsRequested === true
           ? {

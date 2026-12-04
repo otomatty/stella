@@ -1043,7 +1043,7 @@ export const learnerFocus = sqliteTable("learner_focus", {
 });
 
 /**
- * 前提の免除や廃止前の飛び級で開いた星。
+ * 廃止前の腕試しで開いた星。
  *
  * 評価器に `unlockedStageIds` として渡し、前提を満たしていなくても `unlocked` にする。
  * 修了は受講登録で判定する。この行は後続ステージの前提の充足判定には使わない。
@@ -1062,8 +1062,8 @@ export const stageUnlocks = sqliteTable(
     stageId: text("stage_id")
       .notNull()
       .references(() => stages.id, { onDelete: "cascade" }),
-    /** staff は前提の免除。skill_check は廃止した腕試しで開いた既存の行 (新しくは作らない)。 */
-    via: text("via", { enum: ["skill_check", "staff"] })
+    /** 廃止した腕試しで開いた既存の行 (新しくは作らない)。 */
+    via: text("via", { enum: ["skill_check"] })
       .notNull()
       .default("skill_check"),
     unlockedAt: tsNow("unlocked_at"),
@@ -2097,12 +2097,8 @@ export const groupStages = sqliteTable(
       .references(() => stages.id, { onDelete: "cascade" }),
     dueAt: text("due_at"),
     message: text("message"),
-    exempt: integer("exempt", { mode: "boolean" }).notNull().default(false),
   },
-  (t) => [
-    primaryKey({ columns: [t.groupId, t.stageId] }),
-    check("group_stages_exempt_check", sql`${t.exempt} IN (0, 1)`),
-  ],
+  (t) => [primaryKey({ columns: [t.groupId, t.stageId] })],
 );
 
 export const groupWeeklyGoals = sqliteTable(
@@ -2174,13 +2170,6 @@ export const effectiveStageGrants = sqliteView("effective_stage_grants", {
   dueAt: text("due_at"),
   message: text("message"),
   sourceName: text("source_name"),
-  groupId: text("group_id"),
-}).existing();
-
-export const effectiveStageUnlocks = sqliteView("effective_stage_unlocks", {
-  stageId: text("stage_id").notNull(),
-  userId: text("user_id").notNull(),
-  via: text("via", { enum: ["skill_check", "staff"] }).notNull(),
   groupId: text("group_id"),
 }).existing();
 

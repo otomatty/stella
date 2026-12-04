@@ -9,7 +9,7 @@ import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 import type { Db } from "../db/client.js";
-import { stageGrants, stageUnlocks } from "../db/schema.js";
+import { stageGrants } from "../db/schema.js";
 import { chunk, D1_MAX_BOUND_PARAMS, rowsPerInsert } from "./enrollment-bulk.js";
 import { isAssignableStageGrantProfile, type StageGrantParse } from "./stage-grant-learners.js";
 import { inIds } from "./sql-in.js";
@@ -17,8 +17,6 @@ import { inIds } from "./sql-in.js";
 export interface StageGrantDiff {
   add: string[];
   remove: string[];
-  exempt: string[];
-  unexempt: string[];
 }
 
 export interface PreparedStageGrantDiff {
@@ -26,16 +24,9 @@ export interface PreparedStageGrantDiff {
   added: string[];
   /** 外す依頼。割り当てが無くても delete は空振りする。 */
   removed: string[];
-  /** staff の免除を足す。廃止した腕試しで開いた行がある人は含まない (上書きしない)。 */
-  exempted: string[];
-  /** staff の免除を外す依頼。 */
-  unexempted: string[];
-  /** remove と unexempt の和。via = staff の行だけを消す。 */
-  deleteStaffIds: string[];
 }
 
 const UNASSIGNABLE = "割当できないユーザーが含まれています";
-const EXEMPT_REQUIRES_GRANT = "前提を免除できるのは、割り当てるユーザーだけです";
 
 function readIdList(value: unknown, label: string): StageGrantParse<string[]> {
   if (value === undefined) return { ok: true, value: [] };
@@ -53,20 +44,12 @@ function sharesId(left: readonly string[], right: readonly string[]): boolean {
   return right.some((id) => ids.has(id));
 }
 
-/** 4 つとも空、または追加と削除 (免除とその解除) が重なれば、その説明。 */
+/** 両方とも空、または追加と削除 が重なれば、その説明。 */
 export function stageGrantDiffShapeError(diff: StageGrantDiff): string | null {
   if (sharesId(diff.add, diff.remove)) {
     return "同じユーザーを追加と削除の両方に指定できません";
   }
-  if (sharesId(diff.exempt, diff.unexempt)) {
-    return "同じユーザーを免除と免除の解除の両方に指定できません";
-  }
-  if (
-    diff.add.length === 0 &&
-    diff.remove.length === 0 &&
-    diff.exempt.length === 0 &&
-    diff.unexempt.length === 0
-  ) {
+  if (diff.add.length === 0 && diff.remove.length === 0) {
     return "変更するユーザーを指定してください";
   }
   return null;
@@ -77,20 +60,16 @@ export function parseStageGrantDiff(body: unknown): StageGrantParse<StageGrantDi
     return { ok: false, error: "変更内容はオブジェクトで指定してください" };
   }
   const record = body as Record<string, unknown>;
+  for (const value of [record.exempt, record.unexempt]) {
+    if (value !== undefined && (!Array.isArray(value) || value.length > 0)) {
+      return { ok: false, error: "前提の免除は廃止しました" };
+    }
+  }
   const add = readIdList(record.add, "add");
   if (!add.ok) return add;
   const remove = readIdList(record.remove, "remove");
   if (!remove.ok) return remove;
-  const exempt = readIdList(record.exempt, "exempt");
-  if (!exempt.ok) return exempt;
-  const unexempt = readIdList(record.unexempt, "unexempt");
-  if (!unexempt.ok) return unexempt;
-  const diff = {
-    add: add.value,
-    remove: remove.value,
-    exempt: exempt.value,
-    unexempt: unexempt.value,
-  };
+  const diff = { add: add.value, remove: remove.value };
   const shape = stageGrantDiffShapeError(diff);
   if (shape) return { ok: false, error: shape };
   return { ok: true, value: diff };
@@ -100,8 +79,6 @@ export function prepareStageGrantDiff(
   diff: StageGrantDiff,
   profiles: ReadonlyMap<string, { role: string; disabled: boolean }>,
   assigned: ReadonlySet<string>,
-  otherViaUnlocks: ReadonlySet<string>,
-  groupAssigned?: ReadonlySet<string>,
 ): StageGrantParse<PreparedStageGrantDiff> {
   for (const id of diff.add) {
     const profile = profiles.get(id);
@@ -109,42 +86,23 @@ export function prepareStageGrantDiff(
       return { ok: false, error: UNASSIGNABLE };
     }
   }
-  for (const id of diff.exempt) {
-    const profile = profiles.get(id);
-    if (!profile) {
-      return { ok: false, error: UNASSIGNABLE };
-    }
-  }
-  const finalAssigned = new Set(assigned);
-  for (const id of diff.remove) finalAssigned.delete(id);
-  for (const id of diff.add) finalAssigned.add(id);
-  if (diff.exempt.some((id) => !finalAssigned.has(id) && !groupAssigned?.has(id))) {
-    return { ok: false, error: EXEMPT_REQUIRES_GRANT };
-  }
   return {
     ok: true,
     value: {
       added: diff.add.filter((id) => !assigned.has(id)),
       removed: [...diff.remove],
-      exempted: diff.exempt.filter((id) => !otherViaUnlocks.has(id)),
-      unexempted: [...diff.unexempt],
-      deleteStaffIds: [...new Set([...diff.remove, ...diff.unexempt])],
     },
   };
 }
 
 export function assignmentAfterDiff(
   assigned: ReadonlySet<string>,
-  staffUnlocks: ReadonlySet<string>,
   plan: PreparedStageGrantDiff,
-): { assigned: Set<string>; staffUnlocks: Set<string> } {
+): Set<string> {
   const nextAssigned = new Set(assigned);
   for (const id of plan.removed) nextAssigned.delete(id);
   for (const id of plan.added) nextAssigned.add(id);
-  const nextStaff = new Set(staffUnlocks);
-  for (const id of plan.deleteStaffIds) nextStaff.delete(id);
-  for (const id of plan.exempted) nextStaff.add(id);
-  return { assigned: nextAssigned, staffUnlocks: nextStaff };
+  return nextAssigned;
 }
 
 /** 祖先ステージへ足す行。既にある組は触らない。 */
@@ -199,7 +157,6 @@ export function stageIdListChunkSize(
 }
 
 type GrantInsert = typeof stageGrants.$inferInsert;
-type UnlockInsert = { userId: string; stageId: string; via: "staff"; unlockedAt: Date };
 
 function insertGrants(db: Db, rows: GrantInsert[]) {
   return db.insert(stageGrants).values(rows).onConflictDoNothing();
@@ -209,25 +166,6 @@ function deleteGrants(db: Db, stageId: string, profileIds: readonly string[]) {
   return db
     .delete(stageGrants)
     .where(and(eq(stageGrants.stageId, stageId), inIds(stageGrants.profileId, profileIds)));
-}
-
-function deleteStaffUnlocks(db: Db, stageId: string, userIds: readonly string[]) {
-  return db
-    .delete(stageUnlocks)
-    .where(
-      and(
-        eq(stageUnlocks.stageId, stageId),
-        eq(stageUnlocks.via, "staff"),
-        inIds(stageUnlocks.userId, userIds),
-      ),
-    );
-}
-
-function insertStaffUnlocks(db: Db, rows: UnlockInsert[]) {
-  return db
-    .insert(stageUnlocks)
-    .values(rows)
-    .onConflictDoNothing({ target: [stageUnlocks.userId, stageUnlocks.stageId] });
 }
 
 export interface StageGrantWriteInput {
@@ -241,9 +179,6 @@ export interface StageGrantWriteInput {
     message?: string | null;
   }[];
   removeProfileIds: readonly string[];
-  deleteStaffUserIds: readonly string[];
-  exemptUserIds: readonly string[];
-  unlockedAt?: Date;
 }
 
 export function grantRowsByStageStatements(db: Db, stageIds: readonly string[]) {
@@ -257,7 +192,6 @@ export function grantRowsByStageStatements(db: Db, stageIds: readonly string[]) 
 
 /** 差分の insert / delete を、どの文も 100 バインド以下になるよう分ける。 */
 export function planStageGrantWriteStatements(db: Db, input: StageGrantWriteInput) {
-  const unlockedAt = input.unlockedAt ?? new Date();
   const statements = [];
   if (input.removeProfileIds.length > 0) {
     statements.push(deleteGrants(db, input.stageId, input.removeProfileIds));
@@ -278,29 +212,6 @@ export function planStageGrantWriteStatements(db: Db, input: StageGrantWriteInpu
     );
     const rows = input.grantRows.map((row) => ({ ...row, grantedBy: input.grantedBy }));
     for (const part of chunk(rows, size)) statements.push(insertGrants(db, part));
-  }
-  if (input.deleteStaffUserIds.length > 0) {
-    statements.push(deleteStaffUnlocks(db, input.stageId, input.deleteStaffUserIds));
-  }
-  if (input.exemptUserIds.length > 0) {
-    const size = rowsPerInsert((count) =>
-      insertStaffUnlocks(
-        measured,
-        Array.from({ length: count }, (_, index) => ({
-          userId: `measure-${index}`,
-          stageId: input.stageId,
-          via: "staff" as const,
-          unlockedAt,
-        })),
-      ),
-    );
-    const rows = input.exemptUserIds.map((userId) => ({
-      userId,
-      stageId: input.stageId,
-      via: "staff" as const,
-      unlockedAt,
-    }));
-    for (const part of chunk(rows, size)) statements.push(insertStaffUnlocks(db, part));
   }
   return statements;
 }

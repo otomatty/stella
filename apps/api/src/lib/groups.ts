@@ -1,5 +1,5 @@
 import { READABLE_ENROLLMENT_STATUSES } from "@stella/shared/enrollment/access";
-import type { IntegrationStageInput } from "@stella/shared/integrations/types";
+import type { GroupStageInput } from "@stella/shared/integrations/types";
 import { and, eq, inArray, isNull, type SQL, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { monitorD1Binds } from "../db/monitor-d1-binds.js";
@@ -200,16 +200,12 @@ export async function removeGroupMember(db: Db, groupId: string, profileId: stri
   ]);
 }
 
-function parseGroupStage(value: unknown): Required<IntegrationStageInput> {
+function parseGroupStage(value: unknown): Required<GroupStageInput> {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new ApiError("Invalid stage", 400);
   const row = value as Record<string, unknown>;
-  if (
-    typeof row.slug !== "string" ||
-    !/^[a-z0-9][a-z0-9-]{0,199}$/.test(row.slug) ||
-    (row.exempt !== undefined && typeof row.exempt !== "boolean")
-  )
-    throw new ApiError("Invalid slug or exempt", 400);
+  if (typeof row.slug !== "string" || !/^[a-z0-9][a-z0-9-]{0,199}$/.test(row.slug))
+    throw new ApiError("Invalid slug", 400);
   let due = row.due_at ?? null;
   // 日付だけの場合は、管理画面と同じ日本時間のその日の終わりとして扱う。
   if (typeof due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(due)) due = `${due}T23:59:59+09:00`;
@@ -223,7 +219,6 @@ function parseGroupStage(value: unknown): Required<IntegrationStageInput> {
     slug: row.slug,
     due_at: guidance.due_at,
     message: guidance.message,
-    exempt: row.exempt === true,
   };
 }
 
@@ -235,11 +230,11 @@ export async function replaceGroupStages(
 ) {
   const allowedStagePrefixes = group.clientId === null ? undefined : (prefixes ?? []);
   const errors: { slug: unknown; code: string }[] = [];
-  const settings: (Required<IntegrationStageInput> & { stageId: string })[] = [];
+  const settings: (Required<GroupStageInput> & { stageId: string })[] = [];
   const seen = new Set<string>();
   const stageRows = new Map<string, typeof stages.$inferSelect>();
   for (const raw of inputs) {
-    let input: Required<IntegrationStageInput>;
+    let input: Required<GroupStageInput>;
     try {
       input = parseGroupStage(raw);
     } catch {
@@ -304,10 +299,11 @@ export async function replaceGroupStages(
     ),
     remove,
     ...settings.map((setting) =>
-      db.insert(groupStages).select(
-        sql`select ${group.id}, ${setting.stageId}, ${setting.due_at}, ${setting.message},
-          ${setting.exempt ? 1 : 0} where exists (${groupExists.getSQL()})`,
-      ),
+      db
+        .insert(groupStages)
+        .select(
+          sql`select ${group.id}, ${setting.stageId}, ${setting.due_at}, ${setting.message} where exists (${groupExists.getSQL()})`,
+        ),
     ),
   ]);
   if (!savedGroup) throw new ApiError("Not found", 404);

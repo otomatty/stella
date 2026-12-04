@@ -466,9 +466,7 @@ describe("外部連携の境界 (実 SQLite)", () => {
     expect(db.sqlite.prepare("select stage_id from effective_stage_grants").all()).toEqual([
       { stage_id: "extra" },
     ]);
-    expect(db.sqlite.prepare("select stage_id from effective_stage_unlocks").all()).toEqual([
-      { stage_id: "extra" },
-    ]);
+    expect(db.sqlite.prepare("select stage_id from stage_unlocks").all()).toEqual([]);
   });
   it("明示した親から祖先をたどり、catalog を挟んだ granted の祖先も要求する", async () => {
     const a = await setupWrite();
@@ -505,7 +503,7 @@ describe("外部連携の境界 (実 SQLite)", () => {
     });
     expect(db.sqlite.prepare("select count(*) n from effective_stage_grants").get()?.n).toBe(0);
   });
-  it("granted の親子を順序にかかわらず設定でき、両方がツリーに出て免除した子を始められる", async () => {
+  it("granted の親子を順序にかかわらず設定でき、両方がツリーに出て前提未完了の子は始められない", async () => {
     const a = await setupWrite();
     await getDb(env)
       .update(stages)
@@ -533,13 +531,10 @@ describe("外部連携の境界 (実 SQLite)", () => {
       token: studentToken,
       method: "POST",
     });
-    expect(start.status).toBe(200);
-    expect(await start.json()).toMatchObject({
-      created: true,
-      enrollment: { stage_id: "extra2", user_id: "inside" },
-    });
+    expect(start.status).toBe(400);
+    expect(await getDb(env).select().from(enrollments)).toEqual([]);
   });
-  it("配置用の親がある研修は単独で割り当て、免除なしで始められる", async () => {
+  it("配置用の親がある研修は単独で割り当て、開始できる", async () => {
     const a = await setupWrite();
     const orm = getDb(env);
     await orm
@@ -550,8 +545,8 @@ describe("外部連携の境界 (実 SQLite)", () => {
 
     const configure = await write(a.token, "stages", { stages: [{ slug: "sample-extra" }] });
     expect(configure.status).toBe(200);
-    expect(db.sqlite.prepare("select stage_id, exempt from group_stages").all()).toEqual([
-      { stage_id: "extra", exempt: 0 },
+    expect(db.sqlite.prepare("select stage_id from group_stages").all()).toEqual([
+      { stage_id: "extra" },
     ]);
 
     const readMap = async () => {
@@ -581,7 +576,7 @@ describe("外部連携の境界 (実 SQLite)", () => {
     const a = await setupWrite();
     expect((await write(a.token, "stages", { stages: [setting] })).status).toBe(200);
   });
-  it("連携の exempt: true でSTELLAの使い方のクリア前でも00章を始められる", async () => {
+  it("連携の exempt: true は受け付け、応答は false で00章の前提にも影響しない", async () => {
     const a = await setupWrite();
     const orm = getDb(env);
     await orm.update(stages).set({ slug: "dev-env-basics" }).where(eq(stages.id, "basic"));
@@ -597,16 +592,19 @@ describe("外部連携の境界 (実 SQLite)", () => {
     expect(
       (await write(a.token, "members", { members: [{ email: "inside@example.test" }] })).status,
     ).toBe(200);
-    expect(
-      (await write(a.token, "stages", { stages: [{ slug: "devlab-ts-ch00", exempt: true }] }))
-        .status,
-    ).toBe(200);
+    const configured = await write(a.token, "stages", {
+      stages: [{ slug: "devlab-ts-ch00", exempt: true }],
+    });
+    expect(configured.status).toBe(200);
+    expect(await configured.json()).toMatchObject({
+      stages: [{ slug: "devlab-ts-ch00", exempt: false }],
+    });
     const started = await request(app, env, "/api/stages/extra/start", {
       token: studentToken,
       method: "POST",
     });
-    expect(started.status).toBe(200);
-    expect(await started.json()).toMatchObject({ created: true, state: "unlocked" });
+    expect(started.status).toBe(400);
+    expect(await orm.select().from(enrollments)).toEqual([]);
   });
   it("招待・既存・再送・行ごとの失敗。既存の名前を保ち、手動とグループの割り当てが両方効く", async () => {
     const a = await setupWrite();
@@ -660,10 +658,8 @@ describe("外部連携の境界 (実 SQLite)", () => {
         .get(),
     ).toMatchObject({ group_id: null, message: "手動の案内" });
     expect(
-      db.sqlite
-        .prepare("select count(*) n from effective_stage_unlocks where user_id='inside'")
-        .get()?.n,
-    ).toBe(1);
+      db.sqlite.prepare("select count(*) n from stage_unlocks where user_id='inside'").get()?.n,
+    ).toBe(0);
     expect(
       db.sqlite.prepare("select count(*) n from auth_users where email='new@example.test'").get()
         ?.n,
@@ -695,21 +691,18 @@ describe("外部連携の境界 (実 SQLite)", () => {
     expect((await send({ peerName: null })).status).toBe(200);
     expect(saved()).toEqual({ peer_name: null, external_id: "app-1" });
   });
-  it("ステージの設定・更新・後からの参加・読み取り・前提免除", async () => {
+  it("ステージの設定・更新・後からの参加・互換項目の読み取り", async () => {
     const a = await setupWrite();
     await write(a.token, "members", { members: [{ email: "inside@example.test" }] });
     expect((await write(a.token, "stages", { stages: [setting] })).status).toBe(200);
     expect((await write(a.token, "stages", { stages: [setting] })).status).toBe(200);
     const read = await write(a.token, "stages", undefined, "GET");
     expect(await read.json()).toEqual({
-      stages: [{ ...setting, due_at: "2026-12-10T14:59:59.000Z" }],
+      stages: [{ ...setting, due_at: "2026-12-10T14:59:59.000Z", exempt: false }],
     });
     await write(a.token, "members", { members: [{ email: "outside@example.test" }] });
     expect(db.sqlite.prepare("select count(*) n from effective_stage_grants").get()?.n).toBe(2);
-    expect(
-      db.sqlite.prepare("select count(*) n from effective_stage_unlocks where via='staff'").get()
-        ?.n,
-    ).toBe(2);
+    expect(db.sqlite.prepare("select count(*) n from stage_unlocks").get()?.n).toBe(0);
     expect(db.sqlite.prepare("select count(*) n from enrollments").get()?.n).toBe(0);
     const source = await loadSkillMapSource(getDb(env), {
       id: "inside",
@@ -718,14 +711,14 @@ describe("外部連携の境界 (実 SQLite)", () => {
       email: "inside@example.test",
     });
     expect(source.stages.map((stage) => stage.id)).toContain("extra");
-    expect(source.unlockedStageIds?.has("extra")).toBe(true);
+    expect(source.unlockedStageIds?.has("extra")).toBe(false);
     const mine = await request(app, env, "/api/stage-grants/mine", { token: studentToken });
     expect(mine.status).toBe(200);
     expect(await mine.text()).toContain("架空の案内");
     const roster = await request(
       app,
       env,
-      "/api/stage-grants/extra/learners?status=exempted&prereq=not_done",
+      "/api/stage-grants/extra/learners?status=assigned&prereq=not_done",
       {
         token: adminToken,
       },
@@ -735,13 +728,12 @@ describe("外部連携の境界 (実 SQLite)", () => {
         expect.objectContaining({
           id: "inside",
           assigned: true,
-          exempted: true,
           source_group: "テストグループ",
         }),
       ]),
     });
     await write(a.token, "stages", { stages: [{ ...setting, message: "変更", exempt: false }] });
-    expect(db.sqlite.prepare("select count(*) n from effective_stage_unlocks").get()?.n).toBe(0);
+    expect(db.sqlite.prepare("select count(*) n from stage_unlocks").get()?.n).toBe(0);
     expect(
       db.sqlite
         .prepare("select message from effective_stage_grants where profile_id='inside'")
@@ -772,7 +764,7 @@ describe("外部連携の境界 (実 SQLite)", () => {
       stages: [{ stage_id: "extra", due_at: expected }],
     });
   });
-  it("設定を外すと開始済みの割り当てを手動で残し、グループ由来の免除は消える", async () => {
+  it("設定を外すと開始済みの割り当てと腕試しの記録は残る", async () => {
     const a = await setupWrite();
     await write(a.token, "members", {
       members: [{ email: "inside@example.test" }, { email: "outside@example.test" }],
@@ -783,7 +775,7 @@ describe("外部連携の境界 (実 SQLite)", () => {
       .values({ userId: "inside", stageId: "extra", status: "completed" });
     await getDb(env)
       .insert(stageUnlocks)
-      .values({ userId: "inside", stageId: "extra", via: "staff" });
+      .values({ userId: "inside", stageId: "extra", via: "skill_check" });
     expect((await write(a.token, "stages", { stages: [setting] })).status).toBe(200);
     expect(db.sqlite.prepare("select * from stage_grants").all()).toEqual([]);
     expect((await write(a.token, "stages", { stages: [] })).status).toBe(200);
@@ -797,9 +789,9 @@ describe("外部連携の境界 (実 SQLite)", () => {
         message: null,
       },
     ]);
-    expect(
-      db.sqlite.prepare("select user_id, group_id from effective_stage_unlocks").all(),
-    ).toEqual([{ user_id: "inside", group_id: null }]);
+    expect(db.sqlite.prepare("select user_id, via from stage_unlocks").all()).toEqual([
+      { user_id: "inside", via: "skill_check" },
+    ]);
     expect(db.sqlite.prepare("select count(*) n from enrollments").get()?.n).toBe(1);
     await write(a.token, "stages", { stages: [setting] });
     expect(db.sqlite.prepare("select count(*) n from effective_stage_grants").get()?.n).toBe(3);
@@ -955,7 +947,7 @@ describe("外部連携の境界 (実 SQLite)", () => {
       { ...setting, due_at: "2026-02-30" },
       { ...setting, due_at: "2026-12-10T00:00:00" },
       { ...setting, message: "x".repeat(501) },
-      { ...setting, exempt: "true" },
+      { ...setting, slug: "INVALID SLUG" },
     ]) {
       const res = await write(a.token, "stages", { stages: [{ slug: "sample-other" }, invalid] });
       expect(res.status).toBe(400);

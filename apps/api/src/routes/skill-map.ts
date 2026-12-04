@@ -91,7 +91,7 @@ export const skillMapRoute = new Hono<{ Bindings: Env }>();
 /**
  * 読み出した材料をそのまま評価器へ渡す。
  *
- * 前提の免除や廃止前の飛び級による解放を、どの経路でも同じように評価する。
+ * 廃止前の腕試しによる解放を、どの経路でも同じように評価する。
  */
 export function evaluateSkillMapFor(source: SkillMapSource) {
   return evaluateSkillMap({
@@ -523,7 +523,7 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
       ),
     ]);
     const focusBonus = computeFocusBonus(completions, source.activeStageId, today);
-    // 前提の免除があっても、通常表示で伏せた章は候補の ID にも載せない。
+    // 通常表示で伏せた章は候補の ID にも載せない。
     const nextStageIds = result.nextStageIds.filter((id) => delivered.has(id));
     const { continuationStageId } = source;
 

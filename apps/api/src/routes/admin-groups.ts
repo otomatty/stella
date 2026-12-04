@@ -177,7 +177,6 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
         title: stages.title,
         dueAt: groupStages.dueAt,
         message: groupStages.message,
-        exempt: groupStages.exempt,
       })
       .from(groupStages)
       .innerJoin(stages, eq(stages.id, groupStages.stageId))

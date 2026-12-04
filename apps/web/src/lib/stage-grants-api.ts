@@ -16,12 +16,10 @@ export interface StageGrantLearnerCounts {
   learners: number;
   assigned: number;
   unassigned: number;
-  exempted: number;
 }
 
 export interface StageGrantLearnerDetail {
   sources: StageGrantSources;
-  exemption_sources: StageGrantSources;
   guidance?: StageGrantGuidance | null;
   id: string;
   display_name: string;
@@ -29,7 +27,6 @@ export interface StageGrantLearnerDetail {
   role?: string;
   selectable: boolean;
   assigned: boolean;
-  exempted: boolean;
   unlocked_by_skill_check: boolean;
   prerequisites_cleared: boolean;
   prerequisite_status: "done" | "doing" | "none";
@@ -54,7 +51,7 @@ export interface StageGrantLearnerPage {
 export interface StageGrantLearnerQuery {
   groupId?: string;
   q?: string;
-  status?: "all" | "assigned" | "unassigned" | "exempted";
+  status?: "all" | "assigned" | "unassigned";
   prereq?: "all" | "done" | "doing" | "none" | "not_done";
   offset?: number;
   limit?: number;
@@ -64,8 +61,6 @@ export interface StageGrantDiff {
   descendants?: boolean;
   add?: string[];
   remove?: string[];
-  exempt?: string[];
-  unexempt?: string[];
 }
 
 export interface UpdatedStageGrants {
@@ -113,7 +108,7 @@ export function listStageGrantDescendants(stageId: string, signal?: AbortSignal)
   );
 }
 
-/** 割り当ての差分 (追加・削除・前提の免除) を保存する。 */
+/** 割り当ての差分 (追加・削除) を保存する。 */
 export async function updateStageGrants(
   stageId: string,
   diff: StageGrantDiff,
@@ -124,7 +119,7 @@ export async function updateStageGrants(
   );
   return {
     stage_id: body.stage_id ?? stageId,
-    counts: body.counts ?? { learners: 0, assigned: 0, unassigned: 0, exempted: 0 },
+    counts: body.counts ?? { learners: 0, assigned: 0, unassigned: 0 },
     ancestor_grants: Array.isArray(body.ancestor_grants) ? body.ancestor_grants : [],
     descendant_grants: Array.isArray(body.descendant_grants) ? body.descendant_grants : [],
     descendant_removals: Array.isArray(body.descendant_removals) ? body.descendant_removals : [],

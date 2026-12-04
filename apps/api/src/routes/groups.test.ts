@@ -1969,7 +1969,6 @@ describe("グループ API (実 SQLite)", () => {
       title: "Intro",
       dueAt: null,
       message: null,
-      exempt: false,
     });
     expect(
       (
@@ -2101,7 +2100,7 @@ describe("グループ API (実 SQLite)", () => {
     await seedStages();
     const path = `${ADMIN}/another/stages`;
     const settings = [
-      { slug: "extra-parent", due_at: "2026-11-25", message: "Evidence text", exempt: true },
+      { slug: "extra-parent", due_at: "2026-11-25", message: "Evidence text" },
       { slug: "extra-child" },
       { slug: "no-prefix" },
     ];

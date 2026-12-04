@@ -18,7 +18,7 @@
  * - `cleared` … クリア済み (修了)
  * - `active`  … いま進めている星。前提が未充足でも locked には落とさない。着手済みの
  *               受講者を後から締め出す方が害が大きいため (割当の順序ミスなどで起こる)
- * - `unlocked` … 前提を全部クリア済み、または解放記録 (`unlockedStageIds`) がある星
+ * - `unlocked` … 前提を全部クリア済み、受講登録済み、または解放記録 (`unlockedStageIds`) がある星
  *                 段階表示の島では、受講登録がある星はあとから前提が足されても unlocked のままにする
  * - `locked`  … それ以外
  *
@@ -33,7 +33,7 @@
  * 通常の評価では `fog` を返さないが、型と画面の互換対応は残す。
  * 距離が測れない星 (親の鎖が未知 slug や循環で切れている) も `hidden` に落ちる。
  *
- * 辺の向きを見ない (無向) のは、前提の免除などで先の星が開いたときに、手前の星が
+ * 辺の向きを見ない (無向) のは、既存の解放記録で先の星が開いたときに、手前の星が
  * 霧に沈まないようにするため。起点に unlocked を含めるのは、1 つもクリアしていない
  * 受講者の視界が真っ白にならないようにするため (入口の星は常に unlocked)。
  * 辺は **親** (`parent`、複製は扇ごとの前提) だけで、線の無い前提は視界に数えない —
@@ -129,7 +129,7 @@ export interface SkillMapInput {
   activeStageId?: string;
   /** 受講中の星。段階表示の島では、代表の星以外も表示する。 */
   enrolledStageIds?: Set<string>;
-  /** 前提の免除 (staff) や廃止前の飛び級で開いた星 (`stage_unlocks`)。前提を満たしていなくても `unlocked` にする。 */
+  /** 廃止前の腕試しで開いた星 (`stage_unlocks`)。前提を満たしていなくても `unlocked` にする。 */
   unlockedStageIds?: Set<string>;
 }
 
@@ -339,11 +339,7 @@ export function evaluateSkillMap(input: SkillMapInput): SkillMapResult {
       states.set(stage.id, "active");
       continue;
     }
-    if (anyGroupMet || unlockedStageIds?.has(stage.id)) {
-      states.set(stage.id, "unlocked");
-      continue;
-    }
-    if (enrolledStageIds?.has(stage.id) && isRevealOneAtATimeIsland(stage.category)) {
+    if (anyGroupMet || unlockedStageIds?.has(stage.id) || enrolledStageIds?.has(stage.id)) {
       states.set(stage.id, "unlocked");
       continue;
     }

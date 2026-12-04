@@ -203,7 +203,7 @@ export interface SkillMapSource {
   /** 受講登録があるステージ (道の上で「始められる星」を描き分けるのに使う)。 */
   enrolledStageIds?: Set<string>;
   /**
-   * 前提の免除や廃止前の飛び級で開いた星。前提が未充足でも `unlocked` になり、
+   * 廃止前の腕試しで開いた星。前提が未充足でも `unlocked` になり、
    * 視界の起点にもなる (評価器の `unlockedStageIds`)。
    *
    * **クリアではない** — この星を前提に持つ次の星は開かない。

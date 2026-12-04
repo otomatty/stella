@@ -63,10 +63,14 @@ export interface IntegrationMemberResult {
     | "not_invitable"
     | "invite_failed";
 }
-export interface IntegrationStageInput {
+export interface GroupStageInput {
   slug: string;
   due_at?: string | null;
   message?: string | null;
+}
+
+export interface IntegrationStageInput extends GroupStageInput {
+  /** @deprecated 互換性のために受け付ける。応答では常に false。 */
   exempt?: boolean;
 }
 

@@ -224,7 +224,7 @@ describe("evaluateSkillMap — 視界", () => {
     expect(r.visibility.get(id("island"))).toBe("full");
   });
 
-  it("前提の免除などで先が開くと、手前の星は霧に戻らない (無向で数える)", () => {
+  it("解放記録で先が開くと、手前の星は霧に戻らない (無向で数える)", () => {
     const r = evaluateSkillMap({
       stages: line,
       clearedStageIds: new Set(),
@@ -273,7 +273,7 @@ describe("evaluateSkillMap — 開発ラボG の段階表示", () => {
     }
   });
 
-  it("前提を免除した 00 章は始められ、続きは伏せる", () => {
+  it("旧腕試しで開いた 00 章は始められ、続きは伏せる", () => {
     const r = evaluateSkillMap({
       stages,
       clearedStageIds: new Set(),
@@ -484,7 +484,7 @@ describe("evaluateSkillMap — 2 つの連結成分をまたぐ距離", () => {
 });
 
 describe("evaluateSkillMap — 解放記録と推奨順の細部", () => {
-  it("前提の免除などで開いた星は視界の起点になり、次の一歩にも並ぶ", () => {
+  it("解放記録で開いた星は視界の起点になり、次の一歩にも並ぶ", () => {
     const r = evaluateSkillMap({
       stages: line,
       clearedStageIds: new Set(),
@@ -495,6 +495,19 @@ describe("evaluateSkillMap — 解放記録と推奨順の細部", () => {
     // 起点なので自分は full、隣 (c / e) も 1 歩で見える。
     expect(r.visibility.get(id("d"))).toBe("full");
     expect(r.visibility.get(id("e"))).toBe("full");
+  });
+
+  it("本土でも前提が未完了の受講登録を解放し、後続の前提は未完了のままにする", () => {
+    const r = evaluateSkillMap({
+      stages: line,
+      clearedStageIds: new Set(),
+      enrolledStageIds: new Set([id("d")]),
+    });
+    expect(r.states.get(id("d"))).toBe("unlocked");
+    expect(r.visibility.get(id("d"))).toBe("full");
+    expect(r.lockReasons.has(id("d"))).toBe(false);
+    expect(r.states.get(id("e"))).toBe("locked");
+    expect(r.lockReasons.get(id("e"))).toEqual([expect.objectContaining({ stageId: id("d") })]);
   });
 
   it("同カテゴリ優先の判定に unlocked は寄与しない (cleared / active だけ)", () => {

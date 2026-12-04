@@ -51,10 +51,8 @@ import {
   formatStageGrantSavedMessage,
   prerequisiteStatusLabel,
   rosterChangeCount,
-  rosterChangedLearnerCount,
   rosterDiff,
   setRosterAssigned,
-  setRosterExempted,
   stageGrantRoleLabel,
   stageGrantDescendantSaveState,
   toggleVisibleAssignments,
@@ -83,7 +81,6 @@ interface StageGrantEditorProps {
 
 type PcStatus = RosterLocalFilter["status"];
 type PcPrereq = RosterLocalFilter["prereq"];
-type MobileTab = "assign" | "exempt";
 type AssignStatus = "all" | "assigned" | "unassigned";
 
 export function StageGrantEditor({
@@ -102,11 +99,8 @@ export function StageGrantEditor({
   const [status, setStatus] = useState<PcStatus>("all");
   const [prereq, setPrereq] = useState<PcPrereq>("all");
   const [changesOnly, setChangesOnly] = useState(false);
-  const [mobileTab, setMobileTab] = useState<MobileTab>("assign");
   const [assignStatus, setAssignStatus] = useState<AssignStatus>("all");
-  const [prereqDone, setPrereqDone] = useState(false);
-  const [exemptedOnly, setExemptedOnly] = useState(false);
-  const [notDone, setNotDone] = useState(false);
+  const [mobilePrereq, setMobilePrereq] = useState<"all" | "done" | "not_done">("all");
   const [learners, setLearners] = useState<StageGrantLearnerDetail[]>([]);
   const [page, setPage] = useState<StageGrantLearnerPage | null>(null);
   const [loading, setLoading] = useState(false);
@@ -147,11 +141,8 @@ export function StageGrantEditor({
       setStatus("all");
       setPrereq("all");
       setChangesOnly(false);
-      setMobileTab("assign");
       setAssignStatus("all");
-      setPrereqDone(false);
-      setExemptedOnly(false);
-      setNotDone(false);
+      setMobilePrereq("all");
       setDescendants(null);
       setIncludeDescendants(true);
       setDescendantsError(false);
@@ -189,32 +180,15 @@ export function StageGrantEditor({
   }, [queryText]);
 
   const activeFilter = useMemo<RosterLocalFilter>(() => {
-    if (isMobile && mobileTab === "exempt") {
-      return {
-        q: debouncedQ,
-        status: exemptedOnly ? "exempted" : "assigned",
-        prereq: notDone ? "not_done" : "all",
-      };
-    }
     if (isMobile) {
       return {
         q: debouncedQ,
         status: assignStatus,
-        prereq: prereqDone ? "done" : "all",
+        prereq: mobilePrereq,
       };
     }
     return { q: debouncedQ, status, prereq };
-  }, [
-    assignStatus,
-    debouncedQ,
-    exemptedOnly,
-    isMobile,
-    mobileTab,
-    notDone,
-    prereq,
-    prereqDone,
-    status,
-  ]);
+  }, [assignStatus, debouncedQ, isMobile, prereq, mobilePrereq, status]);
 
   useEffect(() => {
     moreRef.current?.abort();
@@ -252,17 +226,15 @@ export function StageGrantEditor({
     return () => ac.abort();
   }, [activeFilter, changesOnly, epoch, open, reloadTick, stageId, groupId]);
 
-  const assignedScope = isMobile && mobileTab === "exempt";
   const views = useMemo(
     () =>
       composeRosterRows({
         loaded: learners,
         pending,
         changesOnly,
-        assignedScope,
         filter: activeFilter,
       }),
-    [activeFilter, assignedScope, changesOnly, learners, pending],
+    [activeFilter, changesOnly, learners, pending],
   );
   const baselines = useMemo(() => views.map((view) => view.baseline), [views]);
   const assignment = useMemo(
@@ -271,7 +243,6 @@ export function StageGrantEditor({
   );
   const diff = useMemo(() => rosterDiff(pending), [pending]);
   const changeCount = rosterChangeCount(diff);
-  const changedLearnerCount = rosterChangedLearnerCount(diff);
   const summary = formatRosterChangeSummary(diff);
   const stageLabel = page ? `${page.stage.title} · ${page.stage.slug}` : stageTitle;
   const counts: StageGrantLearnerCounts | null = page?.counts ?? null;
@@ -350,8 +321,6 @@ export function StageGrantEditor({
       descendants: descendantSaveState.descendants,
       ...(diff.add.length > 0 ? { add: diff.add } : {}),
       ...(diff.remove.length > 0 ? { remove: diff.remove } : {}),
-      ...(diff.exempt.length > 0 ? { exempt: diff.exempt } : {}),
-      ...(diff.unexempt.length > 0 ? { unexempt: diff.unexempt } : {}),
     };
     savingRef.current = true;
     setSaving(true);
@@ -385,10 +354,6 @@ export function StageGrantEditor({
   const onAssigned = (baseline: StageRosterRow, assigned: boolean) => {
     if (saving || guidanceBusy) return;
     setPending((current) => setRosterAssigned(current, baseline, assigned));
-  };
-  const onExempted = (baseline: StageRosterRow, exempted: boolean) => {
-    if (saving || guidanceBusy) return;
-    setPending((current) => setRosterExempted(current, baseline, exempted));
   };
   const onToggleVisible = () => {
     if (saving || guidanceBusy) return;
@@ -438,7 +403,6 @@ export function StageGrantEditor({
     groupFilter,
     onRetry: () => setReloadTick((n) => n + 1),
     onAssigned,
-    onExempted,
     onSave: save,
     saveDisabled: descendantSaveState.saveDisabled,
     descendantControl: descendantsError ? (
@@ -513,16 +477,10 @@ export function StageGrantEditor({
         <DrawerContent key={sheetNonce} className="h-[92dvh] max-h-[92dvh]">
           <MobileRoster
             {...shellProps}
-            tab={mobileTab}
-            onTab={setMobileTab}
             assignStatus={assignStatus}
             onAssignStatus={(next) => setAssignStatus((value) => (value === next ? "all" : next))}
-            prereqDone={prereqDone}
-            onPrereqDone={() => setPrereqDone((value) => !value)}
-            exemptedOnly={exemptedOnly}
-            onExemptedOnly={() => setExemptedOnly((value) => !value)}
-            notDone={notDone}
-            onNotDone={() => setNotDone((value) => !value)}
+            mobilePrereq={mobilePrereq}
+            onMobilePrereq={(next) => setMobilePrereq((value) => (value === next ? "all" : next))}
             changesOnly={changesOnly}
             onChangesOnly={() => setChangesOnly((value) => !value)}
             showPrereq={prerequisiteTitles.length > 0}
@@ -545,7 +503,7 @@ export function StageGrantEditor({
       <DialogContent className="flex h-[calc(100dvh-2rem)] max-h-[calc(100dvh-2rem)] w-[min(calc(100vw-2rem),960px)] flex-col gap-0">
         <PcRoster
           {...shellProps}
-          changedLearnerCount={changedLearnerCount}
+          changeCount={changeCount}
           prerequisiteTitles={prerequisiteTitles}
           status={status}
           onStatus={setStatus}
@@ -631,59 +589,8 @@ function ChangeMarks({ marks }: { marks: readonly RosterMark[] }) {
   );
 }
 
-function markVariant(mark: RosterMark): "success" | "danger" | "accent" | "warning" {
-  if (mark === "追加") return "success";
-  if (mark === "外す") return "danger";
-  if (mark === "免除") return "accent";
-  return "warning";
-}
-
-function ExemptionField({
-  view,
-  saving,
-  tall,
-  onExempted,
-}: {
-  view: StageRosterView;
-  saving: boolean;
-  tall?: boolean;
-  onExempted: (baseline: StageRosterRow, exempted: boolean) => void;
-}) {
-  const control = view.exemption;
-  if (control.kind === "text") {
-    return <span className="text-[12px] text-ink-3">{control.label}</span>;
-  }
-  const name = view.baseline.display_name;
-  return (
-    <div className="flex flex-col items-start gap-1">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={control.checked}
-        aria-label={`${name}の前提を免除`}
-        disabled={!control.enabled || saving}
-        onClick={() => onExempted(view.baseline, !control.checked)}
-        className={cn(
-          "relative inline-flex shrink-0 items-center rounded-full border transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          "disabled:cursor-not-allowed disabled:opacity-40",
-          tall ? "h-11 w-14" : "h-7 w-12",
-          control.checked && control.enabled
-            ? "border-primary bg-primary"
-            : "border-border bg-muted",
-        )}
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "inline-block size-5 rounded-full bg-card shadow transition-transform",
-            control.checked ? (tall ? "translate-x-7" : "translate-x-5") : "translate-x-1",
-          )}
-        />
-      </button>
-      {control.note ? <span className="text-[12px] text-ink-3">{control.note}</span> : null}
-    </div>
-  );
+function markVariant(mark: RosterMark): "success" | "danger" {
+  return mark === "追加" ? "success" : "danger";
 }
 
 function ListRegion({
@@ -817,7 +724,6 @@ function PcRoster({
   changesOnly,
   summary,
   changeCount,
-  changedLearnerCount,
   saving,
   queryText,
   groupFilter,
@@ -830,7 +736,6 @@ function PcRoster({
   onChangesOnly,
   onRetry,
   onAssigned,
-  onExempted,
   onToggleVisible,
   onClear,
   onSave,
@@ -851,7 +756,6 @@ function PcRoster({
   changesOnly: boolean;
   summary: string;
   changeCount: number;
-  changedLearnerCount: number;
   saving: boolean;
   queryText: string;
   groupFilter: React.ReactNode;
@@ -864,7 +768,6 @@ function PcRoster({
   onChangesOnly: (value: boolean) => void;
   onRetry: () => void;
   onAssigned: (baseline: StageRosterRow, assigned: boolean) => void;
-  onExempted: (baseline: StageRosterRow, exempted: boolean) => void;
   onToggleVisible: () => void;
   onClear: () => void;
   onSave: () => void;
@@ -878,7 +781,6 @@ function PcRoster({
     { id: "all", label: "すべて", count: counts?.learners ?? 0 },
     { id: "assigned", label: "割り当て済み", count: counts?.assigned ?? 0 },
     { id: "unassigned", label: "未割り当て", count: counts?.unassigned ?? 0 },
-    { id: "exempted", label: "前提を免除", count: counts?.exempted ?? 0 },
   ];
   return (
     <>
@@ -890,8 +792,7 @@ function PcRoster({
         <DialogDescription>{stageLabel}</DialogDescription>
         {counts ? (
           <p className="text-[12px] text-ink-3">
-            割り当て済み {counts.assigned} 人 · 前提を免除した {counts.exempted} 人 · 有効なユーザー{" "}
-            {counts.learners} 人
+            割り当て済み {counts.assigned} 人 · 有効なユーザー {counts.learners} 人
           </p>
         ) : null}
       </DialogHeader>
@@ -944,7 +845,7 @@ function PcRoster({
               checked={changesOnly}
               onChange={(event) => onChangesOnly(event.target.checked)}
             />
-            変更だけを表示（{changedLearnerCount} 人）
+            変更だけを表示（{changeCount} 人）
           </label>
         </div>
       </div>
@@ -973,7 +874,6 @@ function PcRoster({
                 </TableHead>
                 <TableHead className={HEAD_CELL}>ユーザー</TableHead>
                 <TableHead className={HEAD_CELL}>前提</TableHead>
-                <TableHead className={HEAD_CELL}>前提の免除</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -1023,9 +923,9 @@ function PcRoster({
                     </TableCell>
                     <TableCell>
                       <PrerequisiteMark status={view.baseline.prerequisite_status} />
-                    </TableCell>
-                    <TableCell>
-                      <ExemptionField view={view} saving={saving} onExempted={onExempted} />
+                      {view.baseline.unlocked_by_skill_check ? (
+                        <p className="text-[12px] text-ink-3">腕試しで解放済み</p>
+                      ) : null}
                     </TableCell>
                   </TableRow>
                 );
@@ -1040,8 +940,7 @@ function PcRoster({
           <div className="min-w-0">
             <p className="text-[13px] text-ink-2">{summary}</p>
             <p className="mt-1 text-[11px] text-ink-4">
-              前のステージが Extra
-              のときは、それも一緒に割り当てます。外したユーザーは前提の免除も外れます。
+              前のステージが Extra のときは、それも一緒に割り当てます。
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap justify-end gap-2">
@@ -1098,7 +997,6 @@ function FilterChip({
 function MobileRoster({
   completionStageId,
   stageLabel,
-  counts,
   views,
   showSkeleton,
   showError,
@@ -1109,24 +1007,17 @@ function MobileRoster({
   saving,
   queryText,
   groupFilter,
-  tab,
   assignStatus,
-  prereqDone,
-  exemptedOnly,
-  notDone,
+  mobilePrereq,
   showPrereq,
   assignmentDisabled,
   allAssigned,
   onQueryText,
-  onTab,
   onAssignStatus,
-  onPrereqDone,
-  onExemptedOnly,
-  onNotDone,
+  onMobilePrereq,
   onChangesOnly,
   onRetry,
   onAssigned,
-  onExempted,
   onToggleVisible,
   onSave,
   onClose,
@@ -1137,7 +1028,6 @@ function MobileRoster({
 }: {
   completionStageId: string | null;
   stageLabel: string;
-  counts: StageGrantLearnerCounts | null;
   views: StageRosterView[];
   showSkeleton: boolean;
   showError: boolean;
@@ -1148,24 +1038,17 @@ function MobileRoster({
   saving: boolean;
   queryText: string;
   groupFilter: React.ReactNode;
-  tab: MobileTab;
   assignStatus: AssignStatus;
-  prereqDone: boolean;
-  exemptedOnly: boolean;
-  notDone: boolean;
+  mobilePrereq: "all" | "done" | "not_done";
   showPrereq: boolean;
   assignmentDisabled: boolean;
   allAssigned: boolean;
   onQueryText: (value: string) => void;
-  onTab: (tab: MobileTab) => void;
   onAssignStatus: (status: "assigned" | "unassigned") => void;
-  onPrereqDone: () => void;
-  onExemptedOnly: () => void;
-  onNotDone: () => void;
+  onMobilePrereq: (next: "done" | "not_done") => void;
   onChangesOnly: () => void;
   onRetry: () => void;
   onAssigned: (baseline: StageRosterRow, assigned: boolean) => void;
-  onExempted: (baseline: StageRosterRow, exempted: boolean) => void;
   onToggleVisible: () => void;
   onSave: () => void;
   onClose: () => void;
@@ -1190,74 +1073,41 @@ function MobileRoster({
           <X size={20} aria-hidden="true" />
         </button>
       </div>
-      <div role="tablist" aria-label="割り当て" className="flex shrink-0 border-b px-2">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "assign"}
-          className={cn(
-            "h-11 flex-1 text-[13px]",
-            tab === "assign" ? "border-b-2 border-primary font-bold" : "text-ink-3",
-          )}
-          onClick={() => onTab("assign")}
-        >
-          割り当て（{counts?.assigned ?? 0}）
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "exempt"}
-          className={cn(
-            "h-11 flex-1 text-[13px]",
-            tab === "exempt" ? "border-b-2 border-primary font-bold" : "text-ink-3",
-          )}
-          onClick={() => onTab("exempt")}
-        >
-          前提を免除（{counts?.exempted ?? 0}）
-        </button>
-      </div>
       <div className="flex shrink-0 flex-col gap-2 px-4 py-2">
         <SearchField value={queryText} onChange={onQueryText} tall />
         {groupFilter}
         <div className="flex gap-2 overflow-x-auto pb-1">
-          {tab === "assign" ? (
-            <>
-              <FilterChip
-                pressed={assignStatus === "unassigned"}
-                onClick={() => onAssignStatus("unassigned")}
-              >
-                未割り当て
-              </FilterChip>
-              <FilterChip
-                pressed={assignStatus === "assigned"}
-                onClick={() => onAssignStatus("assigned")}
-              >
-                割り当て済み
-              </FilterChip>
-              {showPrereq ? (
-                <FilterChip pressed={prereqDone} onClick={onPrereqDone}>
-                  前提を完了
-                </FilterChip>
-              ) : null}
-            </>
-          ) : (
-            <>
-              <FilterChip pressed={exemptedOnly} onClick={onExemptedOnly}>
-                前提を免除した
-              </FilterChip>
-              {showPrereq ? (
-                <FilterChip pressed={notDone} onClick={onNotDone}>
-                  前提が未完了
-                </FilterChip>
-              ) : null}
-            </>
-          )}
+          <FilterChip
+            pressed={assignStatus === "unassigned"}
+            onClick={() => onAssignStatus("unassigned")}
+          >
+            未割り当て
+          </FilterChip>
+          <FilterChip
+            pressed={assignStatus === "assigned"}
+            onClick={() => onAssignStatus("assigned")}
+          >
+            割り当て済み
+          </FilterChip>
+          {showPrereq ? (
+            <FilterChip pressed={mobilePrereq === "done"} onClick={() => onMobilePrereq("done")}>
+              前提を完了
+            </FilterChip>
+          ) : null}
+          {showPrereq ? (
+            <FilterChip
+              pressed={mobilePrereq === "not_done"}
+              onClick={() => onMobilePrereq("not_done")}
+            >
+              前提が未完了
+            </FilterChip>
+          ) : null}
           <FilterChip pressed={changesOnly} onClick={onChangesOnly}>
             変更だけ
           </FilterChip>
         </div>
       </div>
-      {tab === "assign" && !showSkeleton && !showError ? (
+      {!showSkeleton && !showError ? (
         <label className="flex h-11 shrink-0 items-center gap-2 border-b px-4 text-[13px]">
           <input
             type="checkbox"
@@ -1288,44 +1138,29 @@ function MobileRoster({
                   view.marks.length > 0 && "bg-brand-soft/40",
                 )}
               >
-                {tab === "assign" ? (
-                  <label className="flex min-h-[60px] items-center gap-3 px-4 py-2">
-                    <input
-                      type="checkbox"
-                      className="size-5 shrink-0"
-                      checked={view.assignmentChecked}
-                      disabled={!view.canAssign || saving}
-                      onChange={() => onAssigned(view.baseline, !view.assignmentChecked)}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-1">
-                        <span className="font-medium">{view.baseline.display_name}</span>
-                        {view.baseline.selectable ? null : <Badge>無効</Badge>}
-                        {stageGrantRoleLabel(view.baseline.role) ? (
-                          <Badge>{stageGrantRoleLabel(view.baseline.role)}</Badge>
-                        ) : null}
-                        <ChangeMarks marks={view.marks} />
-                      </span>
-                      <span className="block truncate text-[12px] text-ink-3">
-                        {learnerSubtitle(view)}
-                      </span>
+                <label className="flex min-h-[60px] items-center gap-3 px-4 py-2">
+                  <input
+                    type="checkbox"
+                    className="size-5 shrink-0"
+                    checked={view.assignmentChecked}
+                    disabled={!view.canAssign || saving}
+                    onChange={() => onAssigned(view.baseline, !view.assignmentChecked)}
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-1">
+                      <span className="font-medium">{view.baseline.display_name}</span>
+                      {view.baseline.selectable ? null : <Badge>無効</Badge>}
+                      {stageGrantRoleLabel(view.baseline.role) ? (
+                        <Badge>{stageGrantRoleLabel(view.baseline.role)}</Badge>
+                      ) : null}
+                      <ChangeMarks marks={view.marks} />
                     </span>
-                  </label>
-                ) : (
-                  <div className="flex min-h-[60px] items-center gap-3 px-4 py-2">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1">
-                        <span className="font-medium">{view.baseline.display_name}</span>
-                        {stageGrantRoleLabel(view.baseline.role) ? (
-                          <Badge>{stageGrantRoleLabel(view.baseline.role)}</Badge>
-                        ) : null}
-                        <ChangeMarks marks={view.marks} />
-                      </div>
-                      <p className="truncate text-[12px] text-ink-3">{learnerSubtitle(view)}</p>
-                    </div>
-                    <ExemptionField view={view} saving={saving} tall onExempted={onExempted} />
-                  </div>
-                )}
+                    <span className="block truncate text-[12px] text-ink-3">
+                      {learnerSubtitle(view)}
+                      {view.baseline.unlocked_by_skill_check ? " · 腕試しで解放済み" : ""}
+                    </span>
+                  </span>
+                </label>
                 <div className="px-4">
                   <AssignmentSources view={view} hasChanges={changeCount > 0} />
                 </div>
