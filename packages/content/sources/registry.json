@@ -5351,6 +5351,23 @@
       }
     },
     {
+      "id": "SRC-claude-code-sdk-result-message-20261203",
+      "title": "Agent SDK reference - TypeScript",
+      "publisher": "Anthropic",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript#sdkresultmessage",
+      "section": "SDKResultMessage",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-claude-code-extensions-20261118",
       "title": "Extend Claude Code",
       "publisher": "Anthropic",
@@ -8221,6 +8238,23 @@
       "publisher": "Basarat Ali Syed",
       "url": "https://raw.githubusercontent.com/basarat/typescript-book/master/docs/types/index-signatures.md",
       "section": "Declaring an index signature",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-03",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-docs-web-fetch-security-20261203",
+      "title": "Web fetch tool",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "section": "URL validation",
       "kind": "reference",
       "language": "en",
       "documentVersion": {

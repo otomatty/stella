@@ -35,13 +35,9 @@
  *     `lock_reasons` にタイトルで出ると、ぼかしたはずの名前が手前の星から読めてしまう。
  *     そこも同じ規則 (テーマ名 → `？？？`) に伏せる (線の無い前提 = AND の 2 本目は
  *     視界の外にあり得るので、解放条件を 1 歩先に絞ってもこの伏せ字は要る)
- *   - 発見教材 (`discoveries` / Phase 4) も同じ規則の下にある。載せるのは **承認済み
- *     かつ源流ステージが `active` / `cleared`** のものだけで、それ以外は存在ごと
- *     出さない — 教材名と説明はその星で何を学ぶかを直接語るため
  */
 
 import { Hono } from "hono";
-import { isDiscoveryVisible } from "@stella/shared/discovery/types";
 import { appearancePrerequisitesOf, appearancesOf } from "@stella/shared/skill-map/appearances";
 import { dropIslandsUnknownToClient } from "@stella/shared/skill-map/islands";
 import {
@@ -67,11 +63,6 @@ import {
 
 import { ApiError, errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
 import { clientIp } from "../lib/audit.js";
-import {
-  loadApprovedDiscoverySummaries,
-  loadPassedDiscoveryCount,
-  loadPassedDiscoveryIds,
-} from "../lib/discovery-data.js";
 import { isRetiredStage } from "../lib/stage-audience.js";
 import { acquireAutoStageOffers } from "../lib/stage-offers.js";
 import { autoCompleteEligibleStages } from "../lib/stage-auto-complete.js";
@@ -208,13 +199,13 @@ export function maskedLockReasons(
 }
 
 /**
- * 選べない星や開けない発見教材に返す汎用文言。
+ * 選べない星に返す汎用文言。
  *
  * 「存在しない」「割り当てられていない」「霧より先」を **区別しない**。理由を書き分けると、
  * 応答の違いから他人の割当や未公開ステージ、霧の向こうの星の有無を探れてしまう。
  *
  * 自己開始とフォーカス切り替えは `full` (0〜1 歩) の星だけを受け付ける
- * (`isSelectableVisibility`)。発見教材も公開条件を満たさないときは同じ文言を返す。
+ * (`isSelectableVisibility`)。
  */
 export const UNSELECTABLE_STAGE_MESSAGE = "受講登録のないステージは選べません";
 
@@ -507,7 +498,7 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
       (stage) => stage.visibility === "full" && stage.state !== "locked",
     );
     const today = toStudyDate(new Date());
-    const [, completions, { visible, passedIds }] = await Promise.all([
+    const [, completions] = await Promise.all([
       (async () => {
         try {
           const summaries = await loadStageContentSummaries(
@@ -530,29 +521,6 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
         caller,
         studyDateStartMs(addStudyDays(today, -(FOCUS_LOOKBACK_DAYS - 1))),
       ),
-
-      /**
-       * 発見教材 (Phase 4)。**承認済み × 源流ステージが `active` / `cleared`** のものだけ。
-       *
-       * 秘匿の要点は「locked / 霧の星の教材は存在ごと出さない」こと — 教材名と説明文は
-       * その星で何を学ぶかを直接語るので、道の先の星の中身が読めてしまう。判定は
-       * 一覧も受験 (`routes/discovery.ts`) も同じ `isDiscoveryVisible` を通す。
-       *
-       * 読むのは見出しだけ (`loadApprovedDiscoverySummaries`)。ホームを開くたびに走る
-       * 経路なので、受験でしか要らない設問の JSON 全文をここで運ばない。
-       */
-      (async () => {
-        const approved = await loadApprovedDiscoverySummaries(db);
-        const visible = approved.filter((row) =>
-          isDiscoveryVisible(result.states.get(row.stageId)),
-        );
-        const passedIds = await loadPassedDiscoveryIds(
-          db,
-          caller,
-          visible.map((row) => row.id),
-        );
-        return { visible, passedIds };
-      })(),
     ]);
     const focusBonus = computeFocusBonus(completions, source.activeStageId, today);
     // 前提の免除があっても、通常表示で伏せた章は候補の ID にも載せない。
@@ -565,17 +533,6 @@ skillMapRoute.get("/api/skill-map/mine", async (c) => {
       cleared_stages: clearedStages,
       skill_map: {
         stages: payload,
-        discoveries: visible.map((row) => ({
-          id: row.id,
-          stage_id: row.stageId,
-          title: row.title,
-          description: row.description,
-          // 設問そのものは受験票 (`GET /api/discovery/:id`) でだけ返す。
-          // 一覧では全文を読まず、D1 に数えさせた件数だけを載せる。
-          question_count: row.questionCount,
-          /** 本人が既に合格したか (道の上に「合格済み」の印を出すため)。 */
-          passed: passedIds.has(row.id),
-        })),
         next_stage_ids: nextStageIds,
         // #201: 通常の道の案内には、割り当てられた Extra を含めない。
         unguided_next_stage_ids: nextStageIds.filter((id) => !source.guidedStageIds?.has(id)),
@@ -948,14 +905,11 @@ skillMapRoute.get("/api/skill-profile/mine", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
     const today = toStudyDate(new Date());
-    const [counts, passedDiscoveries, days] = await Promise.all([
+    const [counts, days] = await Promise.all([
       loadSkillProfileCounts(db, caller),
-      // 合格した発見教材も XP に入る (Phase 4)。集計は教材 id で重ねを落とすので、
-      // 同じ教材を何度合格しても 1 回ぶん。
-      loadPassedDiscoveryCount(db, caller),
       loadStudyDays(db, caller, addStudyDays(today, -(STREAK_LOOKBACK_DAYS - 1))),
     ]);
-    const xp = computeXp({ ...counts, passedDiscoveries });
+    const xp = computeXp(counts);
     const streaks = computeStreaks(days, today);
 
     return c.json({

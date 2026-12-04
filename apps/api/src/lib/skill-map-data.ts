@@ -283,7 +283,7 @@ export async function loadSkillMapInputs(db: Db, caller: Caller) {
       : accessibleStageIds;
     const audienceRows = filterStagesByAudience(stageRows, stageIds);
     // 島 (資格 / Python / DevOps / 案件 / 開発ラボG) は表示条件を満たすまで存在ごと返さない。ここ (評価器入力の
-    // 組み立て口) で落とすので、スキルマップ・開始・発見教材のどの API も
+    // 組み立て口) で落とすので、スキルマップと開始の両 API は
     // 同じ星を同じ条件で伏せる — 経路ごとに緩みが生まれない。
     // 開発モード (`showAllIslands`) だけは素通しにして、島の中身を作りながら確かめられるようにする。
     const islandRows = opts?.showAllIslands
@@ -437,7 +437,7 @@ export async function loadEnrolledStageIds(db: Db, caller: Caller): Promise<Set<
 /**
  * 保存済みフォーカスの「読める登録があり、まだクリアしていない」判定。
  *
- * 登録が期限切れになると、教材 API では読めず、`active` にすると発見教材まで公開されてしまう。
+ * 登録が期限切れになると、教材 API では読めなくなる。
  * **視界の判定はここには無い** — 星の集合が要るので `selectableActiveStages` が担い、
  * `resolveActiveStage` が両方を AND で使う。
  */
@@ -463,8 +463,7 @@ export function isUsableFocus(
  *
  * **いま読める受講登録が無いフォーカスは採らない。** 保存したあとに staff が登録を
  * 期限切れ / 削除にすると `learner_focus` の行だけが残る。それを `active` として
- * 返すと、教材 API は拒否するのにスキルマップだけが「進行中」と言い、そのステージの
- * 発見教材まで公開条件 (`active` または `cleared`) を満たしてしまう。
+ * 返すと、教材 API では読めないステージがスキルマップで「進行中」と表示される。
  *
  * 選んでいたフォーカスをクリアしたら、同じコースで線のつながる続きが 1 つに決まる
  * ときはそれを優先する。受講済みなら現在地にし、未受講なら `continuationStageId`

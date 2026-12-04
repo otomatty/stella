@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseKnowledge, readKnowledgeMetadata } from "./parse-knowledge.js";
+import {
+  parseKnowledge,
+  parseKnowledgeQuestions,
+  readKnowledgeMetadata,
+} from "./parse-knowledge.js";
 
 const question = (kind: string, answer: string, options = "- A. 正しい\n- B. 誤り") =>
   `## 知識問題\n\n### Q1. 保存しますか？\n<!-- kind: ${kind}; skills: preview-changes -->\n${options}\n<details>\n<summary>解答</summary>\n\n**${answer}** — 保存してから表示を確認します。\n\n</details>`;
@@ -29,6 +33,29 @@ describe("knowledge.md", () => {
     expect(parsed).toMatchObject({ review, body: "" });
     expect(parsed.topics).toEqual(topics);
   });
+  it.each([
+    ["D2.4", ["D2.4"]],
+    ["D2.4, D5.3", ["D2.4", "D5.3"]],
+  ])("exam: %s を配信用の設問と分けて読む", (annotation, exam) => {
+    const source = question("single", "A")
+      .replace(" -->", "; topic: t2-rename; review: no -->")
+      .replace("Q1.", "Q7.");
+    const tagged = source.replace("; review", `; exam: ${annotation}; review`);
+    expect(parseKnowledgeQuestions(tagged)[0]).toMatchObject({
+      question: "Q7",
+      letters: ["A", "B"],
+      exam,
+    });
+    expect(parseKnowledgeQuestions(source)[0].exam).toBeUndefined();
+    expect(parseKnowledge(tagged)).toEqual(parseKnowledge(source));
+  });
+  it.each(["", "D2.4,", "D2.4, D2.4", "D0.1", "D9.1", "D2.0", "D2.10", "d2.4", "D2.4; exam: D5.3"])(
+    "不正な exam: %j を拒否する",
+    (annotation) => {
+      const source = question("single", "A").replace(" -->", `; exam: ${annotation} -->`);
+      expect(() => parseKnowledge(source)).toThrow("Q1 の exam");
+    },
+  );
   it.each([
     ["review: true", "review は yes / no"],
     ["review:", "review は yes / no"],

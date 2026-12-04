@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m1-model-basics@5",
-  "contentHash": "4669ae15aaab201658d0e3c0ed7cda54490223fa996be476b7a49e70ffb21c41",
+  "unitId": "claude-developer-foundations/m1-model-basics@6",
+  "contentHash": "f964576f2009e21824972b3fd061d7767b793024ee7da33fb2afa3dfebbba32a",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -9,10 +9,10 @@
       "sourceRefs": [
         "SRC-claude-docs-context-windows-20261031",
         "SRC-claude-docs-context-overflow-20261031",
-        "SRC-claude-docs-sampling-removal-20261126",
+        "SRC-claude-academy-temperature-20261129",
         "SRC-claude-docs-eval-reliability-20261126"
       ],
-      "usedFor": "トークン・コンテキスト・出力の揺れを確かめる教材独自の知識問題4問の正答と解説",
+      "usedFor": "トークン・コンテキスト・出力の揺れを確かめる教材独自の知識問題4問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -50,9 +50,10 @@
       "sourceRefs": [
         "SRC-claude-docs-ts-sdk-20261031",
         "SRC-claude-docs-api-key-20261031",
-        "SRC-claude-docs-model-ids-20261031"
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-docs-eval-reliability-20261126"
       ],
-      "usedFor": "モデルを選んで SDK から呼ぶを確かめる教材独自の知識問題4問の正答と解説",
+      "usedFor": "モデルを選んで SDK から呼ぶを確かめる教材独自の知識問題4問（うち試験形式2問）の正答と解説",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

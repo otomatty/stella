@@ -92,27 +92,8 @@ export interface FocusBonusPayload {
   next_multiplier: number | null;
 }
 
-/**
- * スキルマップの脇に灯る発見教材 (Phase 4)。
- *
- * **サーバが公開条件で絞ったあとの配列** — 源流ステージが進行中 / クリア済みの、
- * 講師が承認した教材だけが入る。ロック中や霧の星の教材はそもそも配列に現れないので、
- * 画面側で「見せてよいか」を判断し直さない。
- */
-export interface DiscoveryNode {
-  id: string;
-  stage_id: string;
-  title: string;
-  description: string;
-  question_count: number;
-  /** 本人が既に合格したか。 */
-  passed: boolean;
-}
-
 export interface SkillMapMine extends Partial<UnguidedHomeFields> {
   stages: SkillMapStageNode[];
-  /** 発見教材。バックエンドが古い場合に備えて省略可 (無ければ描かない)。 */
-  discoveries?: DiscoveryNode[];
   next_stage_ids: string[];
   active_stage_id: string | null;
   /** `chosen` = 受講者が選んだ / `derived` = 選んだステージの続きや直近の進捗から導出。 */
@@ -152,11 +133,9 @@ export interface SkillProfileMine {
     completed_lessons: number;
     passed_quizzes: number;
     cleared_stages: number;
-    passed_discoveries?: number;
     from_lessons: number;
     from_quizzes: number;
     from_stages: number;
-    from_discoveries?: number;
   };
   level: {
     level: number;

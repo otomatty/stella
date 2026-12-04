@@ -22,7 +22,6 @@ import {
 } from "drizzle-orm/sqlite-core";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 import type { VideoScene } from "@stella/shared/lessons/comments";
-import type { DiscoveryQuestion } from "@stella/shared/discovery/types";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { POINT_LEDGER_KINDS } from "@stella/shared/points";
 
@@ -1102,127 +1101,6 @@ export const stageUnlocks = sqliteTable(
 );
 
 // ---------------------------------------------------------------
-// 発見教材 (Discovery / Phase 4)
-// ---------------------------------------------------------------
-
-/**
- * つまずきの記録 = 教材生成のリクエスト (Phase 4)。
- *
- * 小テストを同じ設問セットで 2 回落とす / 課題が再提出・不合格になる、といった
- * 「詰まった文脈」をここへ 1 行ずつ積む。講師はこの待ち行列から下書きを生成する。
- *
- * **`user_id` を持たない。** 誰がつまずいたかは教材に紐づけない — 共有ライブラリに
- * 個人の失敗履歴を残すと、講師の一覧が「誰が何を落としたか」の名簿になる。同じ
- * 文脈のつまずきは何人ぶんでも 1 行に畳む (一意索引が upsert の衝突先)。
- */
-export const discoveryRequests = sqliteTable(
-  "discovery_requests",
-  {
-    id: uuid(),
-    tenantId: text("tenant_id")
-      .notNull()
-      .references(() => tenants.id, { onDelete: "cascade" })
-      .$defaultFn(() => LEGACY_TENANT_ID),
-    /** つまずいた文脈のあるステージ (= 教材の源流。公開条件もここで判定する)。 */
-    stageId: text("stage_id")
-      .notNull()
-      .references(() => stages.id, { onDelete: "cascade" }),
-    /** つまずきの短文 (小テスト / 課題のタイトルから作る)。生成プロンプトの材料。 */
-    topic: text("topic").notNull(),
-    // review_common は講師が並べて見た共通のつまずき (#34)。text 列なのでマイグレーション不要。
-    origin: text("origin", { enum: ["quiz_fail", "submission_resubmit", "review_common"] })
-      .notNull()
-      .default("quiz_fail"),
-    createdAt: tsNow("created_at"),
-  },
-  (t) => ({
-    topicUnique: uniqueIndex("discovery_requests_topic_uq").on(t.tenantId, t.stageId, t.topic),
-  }),
-);
-
-/**
- * AI が生成した補強演習 (全ユーザー共有のライブラリ / Phase 4)。
- *
- * 受講者ごとの複製は作らない。誰に見せるかは **読み出し時に** 源流ステージの状態で
- * 決める (`unlock_condition`)。
- *
- * **公開されるのは `review_status = 'approved'` だけ**。生成直後は必ず `draft` で、
- * 講師が中身を読んで承認するまで受講者の応答には一切現れない (存在ごと出さない)。
- */
-export const discoveryMaterials = sqliteTable(
-  "discovery_materials",
-  {
-    id: uuid(),
-    tenantId: text("tenant_id")
-      .notNull()
-      .references(() => tenants.id, { onDelete: "cascade" })
-      .$defaultFn(() => LEGACY_TENANT_ID),
-    stageId: text("stage_id")
-      .notNull()
-      .references(() => stages.id, { onDelete: "cascade" }),
-    title: text("title").notNull(),
-    description: text("description").notNull().default(""),
-    /** 選択式設問の配列 (正答フラグ入り)。**受講者向けの応答では必ず落とす。** */
-    questions: json<DiscoveryQuestion[]>("questions", []),
-    source: text("source", { enum: ["ai"] })
-      .notNull()
-      .default("ai"),
-    /** 下書きを作った実体。`heuristic` は AI を呼べなかったときのフォールバック。 */
-    generator: text("generator", { enum: ["anthropic", "heuristic"] })
-      .notNull()
-      .default("anthropic"),
-    reviewStatus: text("review_status", { enum: ["draft", "approved", "rejected"] })
-      .notNull()
-      .default("draft"),
-    /** 公開条件。いまは 1 種類だが、将来の拡張用に自由文字列で持つ。 */
-    unlockCondition: text("unlock_condition").notNull().default("stage_active_or_cleared"),
-    /** 元になったリクエスト (リクエストを消しても教材は残す)。 */
-    requestId: text("request_id").references(() => discoveryRequests.id, { onDelete: "set null" }),
-    createdAt: tsNow("created_at"),
-    reviewedBy: text("reviewed_by"),
-    reviewedAt: ts("reviewed_at"),
-  },
-  (t) => ({
-    stageIdx: index("discovery_materials_stage_idx").on(t.tenantId, t.stageId, t.reviewStatus),
-  }),
-);
-
-/**
- * 発見教材の受験記録 (Phase 4)。
- *
- * `quiz_attempts` を流用しないのは、あちらが `quiz_id` 必須で 1 つの小テストに
- * 紐づくため (混ぜると XP の「合格した小テスト数」と小テストの受験回数上限に入る)。
- */
-export const discoveryAttempts = sqliteTable(
-  "discovery_attempts",
-  {
-    id: uuid(),
-    tenantId: text("tenant_id")
-      .notNull()
-      .references(() => tenants.id, { onDelete: "cascade" })
-      .$defaultFn(() => LEGACY_TENANT_ID),
-    userId: text("user_id")
-      .notNull()
-      .references(() => profiles.id, { onDelete: "cascade" }),
-    materialId: text("material_id")
-      .notNull()
-      .references(() => discoveryMaterials.id, { onDelete: "cascade" }),
-    score: integer("score").notNull(),
-    maxScore: integer("max_score").notNull(),
-    percent: integer("percent").notNull(),
-    passed: integer("passed", { mode: "boolean" }).notNull(),
-    submittedAt: tsNow("submitted_at"),
-  },
-  (t) => ({
-    userMaterialIdx: index("discovery_attempts_user_material_idx").on(
-      t.userId,
-      t.materialId,
-      t.submittedAt,
-    ),
-  }),
-);
-
-// ---------------------------------------------------------------
 // 小テスト
 // ---------------------------------------------------------------
 
@@ -2156,9 +2034,6 @@ export const APP_TABLES = [
   "learner_focus",
   "stage_unlocks",
   "stage_grants",
-  "discovery_requests",
-  "discovery_materials",
-  "discovery_attempts",
   "quizzes",
   "quiz_questions",
   "quiz_options",

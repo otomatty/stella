@@ -22,7 +22,6 @@ export default defineScenario({
     await t.expect("[data-testid=submissions-history][open]");
     // 読み込み完了を待ってから、提出の有無で分ける。
     await t.expect("[data-testid=submissions-list], [data-testid=submissions-empty]");
-    await t.poster();
     await t.caption("右上のベルを押すと、通知が開きます。", { hold: 5500 });
     await t.click("[data-testid=notifications-toggle]");
     await t.expect("[data-testid=notifications-panel]");

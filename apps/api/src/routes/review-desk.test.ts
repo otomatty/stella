@@ -15,7 +15,6 @@ import {
   aiReviews,
   certificates,
   codingRules,
-  discoveryRequests,
   enrollments,
   lessonProgress,
   lessons,
@@ -877,7 +876,7 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
       ]);
     });
 
-    it("受講者ごとの最新の提出と、項目ごとの「満たさない」を数え、発見教材に回せる", async () => {
+    it("受講者ごとの最新の提出と、項目ごとの「満たさない」を数える", async () => {
       const unmet = aiOutput({ confidence: "high" });
       unmet.rubric[1] = { ...unmet.rubric[1], result: "unmet" } as AiReviewOutput["rubric"][number];
       historicalOutput = unmet;
@@ -913,21 +912,6 @@ describe("講師のレビュー画面 (#34、実 SQLite)", () => {
         }),
         expect.objectContaining({ id: "heading", unmet: 2 }),
       ]);
-      const route = (rubricId: string, as = "teacher") =>
-        post("/api/review-desk/task-board/discovery", as, {
-          taskId: fixture.input.taskId,
-          rubricId,
-        });
-      const routed = await route("heading");
-      expect(routed.status).toBe(200);
-      expect(await db.select().from(discoveryRequests)).toEqual([
-        expect.objectContaining({
-          stageId: "stage",
-          origin: "review_common",
-          topic: "課題「ページを作る」: 見出しが内容を表している",
-        }),
-      ]);
-      expect((await route("missing")).status).toBe(400);
     });
   });
 

@@ -1,5 +1,5 @@
 {
-  "plannedHours": 11,
+  "plannedHours": 12.5,
   "skills": {
     "uses": ["claude-messages-request", "claude-model-selection", "claude-tool-use"],
     "assesses": [

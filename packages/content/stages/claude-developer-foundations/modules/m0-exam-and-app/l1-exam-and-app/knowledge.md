@@ -106,7 +106,7 @@ sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-developer-guide-v11-ja-2
 <!-- kind: single; skills: claude-cert-exam-plan; topic: t6-self-assess -->
 
 - A. 組み込みの配点が最大なので、追加練習はすべて組み込みに充てる
-- B. 組み込みの復習は予定に残し、M7「評価とデバッグ」で回答 ID ごとに人と採点器の不一致を探す時間を加える
+- B. 組み込みの復習は残し、M7 で回答 ID ごとに人と採点器の判定を照合する
 - C. 領域ごとの配点と今回の誤答はいったん外し、8領域を同じ時間ずつ読み直す
 
 <details>

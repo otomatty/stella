@@ -1,29 +1,39 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u05-optimization@2",
-  "contentHash": "603e19483f3f5343a91522f3a3b819b10fcb7ff08fe86731957de581898e6522",
+  "unitId": "claude-developer-practice/u05-optimization@4",
+  "contentHash": "eb28e670c52b653168dbfe199cfd0544268dfa53528b1598a50a38affe11e377",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-two-sentences/knowledge.md",
-      "sourceRefs": ["SRC-claude-docs-latency-20261031"],
-      "usedFor": "「最初の文字と読み終わりを測る」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-docs-context-windows-20261031",
+        "SRC-claude-docs-context-overflow-20261031",
+        "SRC-claude-docs-token-counting-20261031"
+      ],
+      "usedFor": "出力を含むコンテキストウィンドウと、入力を数え直して必要な出力枠を確保する判断と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-precision/knowledge.md",
-      "sourceRefs": ["SRC-claude-docs-cost-intelligence-20261031"],
-      "usedFor": "「部品照合に二段階の処理を使う」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-docs-choosing-model-20261031",
+        "SRC-claude-docs-cost-intelligence-20261031"
+      ],
+      "usedFor": "候補数に基づくモデルの振り分けと費用の試算の判断基準と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l3-token-cost/knowledge.md",
-      "sourceRefs": ["SRC-claude-docs-choosing-model-20261031"],
-      "usedFor": "「席予約の案内で費用を見積もる」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-claude-docs-pricing-tokens-20261126",
+        "SRC-claude-docs-cost-per-task-20261126"
+      ],
+      "usedFor": "入出力の単価と実測使用量による出力費の診断と削減額の解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -32,9 +42,62 @@
       "contentId": "l4-thinking-budget/knowledge.md",
       "sourceRefs": [
         "SRC-claude-docs-opus-5-5-migration-20261126",
-        "SRC-claude-docs-effort-20261031"
+        "SRC-claude-docs-effort-set-20261031",
+        "SRC-claude-docs-thinking-20261031"
       ],
-      "usedFor": "「思考の予算を移す」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "固定思考予算を adaptive thinking と effort に移す判断基準と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-sampling/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-academy-next-token-prediction-20261129",
+        "SRC-claude-docs-eval-reliability-20261126"
+      ],
+      "usedFor": "サンプリングによる出力のばらつきと必須事項の充足率を反復試行で測る方法の解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-tier/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-choosing-model-20261031"],
+      "usedFor": "正答数・応答時間・費用の上限と下限でモデルティアを選ぶ判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-release/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-model-deprecations-20261126",
+        "SRC-claude-docs-choosing-start-20261031",
+        "SRC-claude-docs-eval-reliability-20261126"
+      ],
+      "usedFor": "モデル廃止前に同じ評価セットで重要な判定を再評価して移行する判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-checkpoints/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-prompt-caching-20261031",
+        "SRC-claude-docs-caching-structure-20261031",
+        "SRC-claude-docs-cache-prefix-checking-20261126",
+        "SRC-claude-docs-cache-automatic-20261126"
+      ],
+      "usedFor": "追記した履歴のキャッシュに区切りを追加する位置と読み書き費用の解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l9-batch/knowledge.md",
+      "sourceRefs": ["SRC-claude-docs-batch-20261031", "SRC-claude-docs-batch-caching-20261031"],
+      "usedFor": "応答を待たない処理のバッチ化と入出力両方の割引を反映した費用の解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -1,19 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { RoleGuard } from "@/components/shell/RoleGuard";
-import { AdminDiscoveryPage } from "@/components/admin/discovery/AdminDiscoveryPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/**
- * 発見教材のレビュー画面 (`/discovery`)。
- * 成績台帳 (`/gradebook`) と同じ場所に残す。開けるのは管理者。
- */
+// 保存済みのリンクはホームへ戻す。発見教材の画面は廃止。
 export const Route = createFileRoute("/_app/discovery")({
-  component: DiscoveryPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/", replace: true });
+  },
 });
-
-function DiscoveryPage() {
-  return (
-    <RoleGuard allow={["admin"]}>
-      <AdminDiscoveryPage />
-    </RoleGuard>
-  );
-}

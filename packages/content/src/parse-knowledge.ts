@@ -42,6 +42,18 @@ export function maskFencedCode(source: string): string {
 
 /** knowledge.md: 各設問に種別とスキルを明示する。旧 practice.md の parser は変えない。 */
 export function parseKnowledge(source: string): QuizQuestionSeed[] {
+  return parseKnowledgeQuestions(source).map(({ seed }) => seed);
+}
+
+export interface KnowledgeQuestion {
+  question: string;
+  exam: string[] | undefined;
+  letters: string[];
+  seed: QuizQuestionSeed;
+}
+
+/** 執筆時の検査で使う注記と選択肢の記号を、配信用のデータと分けて返す。 */
+export function parseKnowledgeQuestions(source: string): KnowledgeQuestion[] {
   const blocks = source.replace(/\r\n/g, "\n").split(/^### /m).slice(1);
   if (blocks.length === 0) throw new Error("knowledge.md: 設問が必要です");
   const seen = new Set<string>();
@@ -93,8 +105,9 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
       throw new Error("knowledge.md: スキルが不正です");
     let topics: string[] | undefined;
     let review: boolean | undefined;
+    let exam: string[] | undefined;
     for (const annotation of meta[3].split(";").slice(1)) {
-      const [, key, value] = /^\s*(topic|review):\s*(.*?)\s*$/.exec(annotation) ?? [];
+      const [, key, value] = /^\s*(topic|review|exam):\s*(.*?)\s*$/.exec(annotation) ?? [];
       if (key === "topic") {
         if (topics !== undefined) throw new Error(`${question} の topic が重複しています`);
         topics = value.split(",").map((v) => v.trim());
@@ -103,6 +116,13 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
         if (value !== "yes" && value !== "no")
           throw new Error(`${question} の review は yes / no にしてください`);
         review = value === "yes";
+      } else if (key === "exam") {
+        if (exam !== undefined) throw new Error(`${question} の exam が重複しています`);
+        exam = value.split(",").map((v) => v.trim());
+        if (exam.some((v) => !/^D[1-8]\.[1-9]$/.test(v)))
+          throw new Error(`${question} の exam に D2.4 のような項目 ID を指定してください`);
+        if (new Set(exam).size !== exam.length)
+          throw new Error(`${question} の exam の項目 ID が重複しています`);
       } else {
         throw new Error(`${question} の注記を確認してください`);
       }
@@ -127,14 +147,19 @@ export function parseKnowledge(source: string): QuizQuestionSeed[] {
     )
       throw new Error("正誤の選択肢は A. 正しい / B. 誤り にしてください");
     return {
-      kind,
-      skills,
-      ...(topics ? { topics } : {}),
-      ...(review !== undefined ? { review } : {}),
-      prompt: prompt[2].trim(),
-      body: bodySource.replace(meta[0], "").trim(),
-      explanation: answer[2].trim(),
-      options: rows.map((r) => ({ label: r[2].trim(), isCorrect: correct.includes(r[1]) })),
+      question: `Q${prompt[1]}`,
+      exam,
+      letters: labels,
+      seed: {
+        kind,
+        skills,
+        ...(topics ? { topics } : {}),
+        ...(review !== undefined ? { review } : {}),
+        prompt: prompt[2].trim(),
+        body: bodySource.replace(meta[0], "").trim(),
+        explanation: answer[2].trim(),
+        options: rows.map((r) => ({ label: r[2].trim(), isCorrect: correct.includes(r[1]) })),
+      },
     };
   });
 }

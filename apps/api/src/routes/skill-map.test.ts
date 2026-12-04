@@ -81,14 +81,6 @@ const CONTENT_PAYLOAD = {
   planned_hours: 2.5,
 };
 
-// 発見教材 (Phase 4) の読み出し。このファイルは視界の秘匿だけを見るので、既定は
-// 「教材なし」。discovery の公開条件そのものは `routes/discovery.test.ts` が持つ。
-vi.mock("../lib/discovery-data.js", () => ({
-  loadApprovedDiscoverySummaries: vi.fn(async () => []),
-  loadPassedDiscoveryIds: vi.fn(async () => new Set<string>()),
-  loadPassedDiscoveryCount: vi.fn(async () => 0),
-}));
-
 // 修了条件の自動判定 (/mine の入口で走るバックフィル)。このファイルの関心は視界の
 // 秘匿なので、常に「新しくクリアなし」。判定そのものは lib 側のテストが持つ。
 vi.mock("../lib/stage-auto-complete.js", () => ({

@@ -5,7 +5,6 @@
  *   POST   /api/submissions/:id/checks           確認済み・コメント・覆す
  *   GET    /api/review-desk/metrics?days=30      しきい値の月次見直しに使う数字
  *   GET    /api/review-desk/task-board?taskId=   同じ課題の提出を並べて見る
- *   POST   /api/review-desk/task-board/discovery 共通のつまずきを発見教材に回す
  *
  * 課題 ID は `<ステージ>/<単元>/<課題>` とスラッシュを含むので、パスではなくクエリ・本文で受ける。
  *   GET/POST/PATCH/DELETE /api/review-templates  コメント集
@@ -28,7 +27,6 @@ import {
   parseAiPassedFilters,
   parseTemplateInput,
   reviewMetrics,
-  routeTaskToDiscovery,
   taskBoard,
   updateTemplate,
 } from "../lib/review-desk.js";
@@ -102,29 +100,6 @@ reviewDeskRoute.get("/api/review-desk/task-board", async (c) => {
     const taskId = c.req.query("taskId");
     if (!taskId) throw new ApiError("taskId を指定してください", 400);
     return c.json(await taskBoard(db, taskId));
-  } catch (err) {
-    return errorResponse(c, err);
-  }
-});
-
-reviewDeskRoute.post("/api/review-desk/task-board/discovery", async (c) => {
-  try {
-    const { caller, db } = await getCaller(c);
-    requireStaff(caller);
-    const body = (await readJson(c)) as { taskId?: unknown; rubricId?: unknown } | null;
-    if (
-      typeof body?.taskId !== "string" ||
-      !body.taskId ||
-      (body.rubricId !== undefined && body.rubricId !== null && typeof body.rubricId !== "string")
-    )
-      throw new ApiError("taskId・rubricId の形式が不正です", 400);
-    return c.json(
-      await routeTaskToDiscovery(
-        db,
-        body.taskId,
-        (body.rubricId as string | null | undefined) ?? null,
-      ),
-    );
   } catch (err) {
     return errorResponse(c, err);
   }

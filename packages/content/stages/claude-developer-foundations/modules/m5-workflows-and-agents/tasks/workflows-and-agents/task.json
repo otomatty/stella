@@ -11,25 +11,45 @@
     ],
     "assesses": [
       "claude-workflows",
-      "claude-agent-sdk"
+      "claude-agent-sdk",
+      "claude-stop-reason",
+      "claude-context-management"
     ]
   },
   "runner": "node-test",
   "environment": "node-test-02",
   "problems": [
     {
-      "id": "q01-01-route-inquiry",
-      "title": "入力で振り分ける",
-      "after": "5-2-2"
-    },
-    {
       "id": "q02-01-run-chain",
       "title": "段に分けてつなぐ",
       "after": "5-2-1"
     },
     {
+      "id": "q01-01-route-inquiry",
+      "title": "入力で振り分ける",
+      "after": "5-2-2"
+    },
+    {
+      "id": "q05-01-build-next-input",
+      "title": "長い注文調査で条件が消えるのを直す",
+      "after": "5-6-6",
+      "refs": [
+        "5-6-1",
+        "5-6-2"
+      ]
+    },
+    {
       "id": "q03-01-run-agent",
       "title": "止まる条件のあるループを書く",
+      "after": "5-7-2",
+      "refs": [
+        "5-4-1",
+        "5-7-1"
+      ]
+    },
+    {
+      "id": "q04-01-decide-next",
+      "title": "終わらない注文照会を直す",
       "after": "5-7-2",
       "refs": [
         "5-4-1",
@@ -48,9 +68,13 @@
     "SRC-anthropic-effective-agents-20261031",
     "SRC-claude-docs-stop-reasons-20261031",
     "SRC-claude-docs-handle-tool-calls-20261031",
-    "SRC-claude-code-agent-loop-control-20261031"
+    "SRC-claude-code-agent-loop-control-20261031",
+    "SRC-claude-docs-tool-errors-20261031",
+    "SRC-anthropic-context-engineering-20261031",
+    "SRC-claude-docs-manage-tool-context-20261126",
+    "SRC-claude-docs-memory-tool-20261126"
   ],
-  "estimatedMinutes": 180,
+  "estimatedMinutes": 270,
   "protected": [
     "package.json",
     "package-lock.json",

@@ -35,7 +35,6 @@ import {
 import { learnerOrUnknown, notStyleReviewAnchor } from "../lib/learner-scope.js";
 import { googleAvatarUrl } from "../lib/auth-users.js";
 import { clientIp } from "../lib/audit.js";
-import { noteSubmissionStumble } from "../lib/discovery-stumble.js";
 import { withResourceLock } from "../lib/resource-lock.js";
 import { reviewNotification } from "../lib/review-notification.js";
 import {
@@ -650,21 +649,6 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
       };
       if (after.verdict === "pass") await autoCompleteStagesIfMet(db, input);
       else await reclaimAutoCertificatesIfUnmet(db, input);
-    }
-
-    // つまずき検知 (Phase 4)。**判定が再提出 / 不合格に変わった初回だけ** 積む
-    // (添削を開き直して同じ判定を保存し直すたびに走らせない)。付随処理なので
-    // 失敗しても添削の応答は壊さない。
-    const becameMiss =
-      (after.verdict === "resubmit" || after.verdict === "fail") &&
-      before.verdict !== after.verdict;
-    if (becameMiss) {
-      try {
-        // リクエストの題名は教材に登録されたレッスン名から組み立てる。
-        await noteSubmissionStumble(db, { lessonId: after.lessonId });
-      } catch (e) {
-        console.error("[submissions] 発見教材リクエストの記録に失敗", e);
-      }
     }
 
     return c.json({

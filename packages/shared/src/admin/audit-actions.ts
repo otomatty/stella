@@ -66,15 +66,6 @@ const LABELS = {
   certificate_reclaim: "修了証の自動取り消し",
   // ストレージ保守 (#64)
   r2_orphan_cleanup: "教材ストレージの孤児削除",
-  // 発見教材 (Phase 4)
-  //
-  // 生成・編集・レビューを分けて残す。 「AI が作ったものを誰が公開したか」 は後から
-  // 必ず問われるので、 承認 (公開) の記録は生成の記録と別に読めた方がよい。
-  // 内容の編集も別に残す — 承認済みの教材を直すと承認が外れる (再承認が要る) ため、
-  // 「いつ中身が変わったか」 が読めないと承認の記録だけでは経緯を追えない。
-  discovery_generate: "発見教材の下書き生成",
-  discovery_material_edit: "発見教材の内容編集",
-  discovery_review: "発見教材のレビュー",
 } as const;
 
 /**
@@ -83,7 +74,7 @@ const LABELS = {
  * course → stage のリネーム (Phase 0) 以前に記録された行は action コードが `course_*`
  * のままで、 書き換えはしない。 ラベルだけ残しておかないと監査画面で生の
  * `course_publish` が並ぶ。 Phase 3b で退役した **割当** の action と、 廃止した
- * 面談対策・スキルシート・殿堂・組織マスタ・テストモードの action も同じ扱い。
+ * 面談対策・スキルシート・殿堂・組織マスタ・テストモード・発見教材の action も同じ扱い。
  * `LABELS` と分けてあるのは、 記録側 (`recordAudit()`) が `AuditAction` で縛られている
  * 以上、 旧 action を再び記録できるようにしないため — 絞り込みの選択肢は
  * `AUDIT_ACTION_FILTER_LABELS` が両方を混ぜて作るので、 定義が 2 か所に割れることもない。
@@ -118,6 +109,9 @@ const DEPRECATED_LABELS: Record<string, string> = {
   org_update: "組織更新 (旧)",
   test_mode_enable: "テストモード有効化 (旧)",
   test_mode_disable: "テストモード無効化 (旧)",
+  discovery_generate: "発見教材の下書き生成",
+  discovery_material_edit: "発見教材の内容編集",
+  discovery_review: "発見教材のレビュー",
 };
 
 /** 記録しうる監査アクション。 記録側・表示側の双方がこの型を共有する。 */

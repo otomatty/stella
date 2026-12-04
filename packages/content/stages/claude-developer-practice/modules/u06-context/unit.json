@@ -1,8 +1,17 @@
 {
-  "plannedHours": 0.3,
+  "plannedHours": 0.9,
   "skills": {
     "uses": [],
-    "assesses": ["claude-prompt-design", "claude-context-management", "claude-grounding"]
+    "assesses": [
+      "claude-prompt-design",
+      "claude-context-management",
+      "claude-grounding",
+      "claude-agent-sdk",
+      "claude-evals",
+      "claude-messages-request",
+      "claude-structured-output",
+      "claude-stop-reason"
+    ]
   },
   "reuses": []
 }

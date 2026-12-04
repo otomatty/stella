@@ -49,8 +49,8 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 <!-- kind: single; skills: claude-prompt-caching; topic: t2-stable-first -->
 
 - A. tools・system・messages のすべて
-- B. tools だけ
-- C. messages だけ
+- B. tools のキャッシュだけ
+- C. messages のキャッシュだけ
 
 <details>
 <summary>解答</summary>
@@ -59,30 +59,44 @@ sourceRefs: [SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-caching-st
 
 </details>
 
-### Q5. 応答の usage が cache_read_input_tokens: 0、cache_creation_input_tokens: 0 でした。考えられる理由はどれですか？
-<!-- kind: single; skills: claude-prompt-caching; topic: t3-check-usage -->
+### Q5. 児童書の相談窓口は、固定の案内を `cache_control` の区切りまでに置き、質問を後ろに付けています。Claude Sonnet 5.5 で、同じ案内と同じ区切りのまま長さの異なる質問を10秒おきに送りました。記録は `固定の前半: 480トークン／1回目の usage: input_tokens=730／2回目: input_tokens=790／両方とも cache_creation_input_tokens=0、cache_read_input_tokens=0／両方の stop_reason: end_turn` です。最初の送信でも書き込みがない理由として、記録に最も合うものはどれですか。
+<!-- kind: single; skills: claude-prompt-caching; topic: t3-check-usage; exam: D5.3 -->
 
-- A. キャッシュしようとした前半が、モデルの最低の長さに届いていない
-- B. キャッシュから全部を読み込めた
-- C. 出力が max_tokens で切れた
+- A. 2回目の質問が60トークン長くなり、前半の一致が崩れた
+- B. 最初の送信で480トークンを書き込み、2回目までに期限が切れた
+- C. 区切りまでが480トークンで、モデルのキャッシュの最低の長さに届いていない
+- D. キャッシュされた480トークンを読み、残った質問の分だけが input_tokens に出た
 
 <details>
 <summary>解答</summary>
 
-**A** — 短い前半は、エラーにならずにキャッシュされないまま処理されます。読み込みがあれば cache_read_input_tokens は正の値になります。
+**C** — 最低の長さは区切りまでの前半で判定します。Claude Sonnet 5.5 では512トークン必要なので、全体が730トークンあっても前半が480トークンなら書き込まれません。
+
+- 「2回目の質問が60トークン長くなり」: 区切りより前に変化があれば再利用できません。増えたのは区切りより後ろの質問で、初回に書き込まれない理由にもなりません。
+- 「2回目までに期限が切れた」: 時間が空くと同じ前半でも再利用できません。今回は初回から書き込みが0で、期限切れになる書き込みがありません。
+- 「残った質問の分だけが input_tokens に出た」: 読み込みがあれば、区切りより後ろの量は別に数えられます。記録では読み込みが0なので、480トークンは再利用されていません。
+
+D5.3 コストの診断と最適化 ／ 復習: 8-2-3「キャッシュの効きを確かめる」
 
 </details>
 
-### Q6. usage が cache_read_input_tokens: 30000、cache_creation_input_tokens: 0、input_tokens: 50 のとき、入力の合計は何トークンですか？
-<!-- kind: single; skills: claude-prompt-caching; topic: t3-check-usage -->
+### Q6. 書店の運用担当は、定型の注文案内を作った1回の入力がチームの目安である12,000トークンを超えたか調べています。同じ固定の規則を再利用する一方、改訂した手引きはその回でキャッシュに書き込みました。応答の `usage` は `cache_read_input_tokens: 9,000、cache_creation_input_tokens: 3,200、input_tokens: 200、output_tokens: 80` です。入力の合計を目安と比較した正しい報告はどれですか。
+<!-- kind: single; skills: claude-prompt-caching; topic: t3-check-usage; exam: D5.3 -->
 
-- A. 30050
-- B. 50
-- C. 30000
+- A. 読み込みと通常入力を足した9,200で、目安の範囲内
+- B. 読み込み・書き込み・通常入力を足した12,400で、目安を超過
+- C. 書き込みと通常入力を足した3,400で、目安の範囲内
+- D. 入出力のすべてを足した12,480で、目安を超過
 
 <details>
 <summary>解答</summary>
 
-**A** — input_tokens は最後の区切りより後ろの量だけです。入力の合計は 3 つの和です。
+**B** — キャッシュから読んだ部分も、新たに書いた部分も、その回の入力に含まれます。入力の各欄を足すと9,000＋3,200＋200で12,400トークンになり、目安を400超えています。
+
+- 「読み込みと通常入力を足した」: 再利用した規則も入力に含める考え方は合っています。改訂した手引きの書き込み3,200が計算から抜けています。
+- 「書き込みと通常入力を足した」: キャッシュから読み込まなかった量を調べるときに使える足し算です。モデルが使った入力全体を数えるには、読み込んだ9,000も含めます。
+- 「入出力のすべてを足した」: 全体の使用量を扱う集計なら出力も数えます。今回は入力だけの基準なので、出力80の加算は不要です。
+
+D5.3 コストの診断と最適化 ／ 復習: 8-2-3「キャッシュの効きを確かめる」
 
 </details>

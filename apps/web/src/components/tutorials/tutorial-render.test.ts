@@ -33,15 +33,15 @@ afterEach(() => {
   state.list = [];
 });
 describe("tutorial rendering", () => {
-  it("includes native controls, Japanese captions, speeds and chapters", () => {
+  it("renders the shared video player without a caption track (captions are burned in) and a speed selector", () => {
     const html = renderToStaticMarkup(createElement(TutorialPlayer, { tutorial }));
-    expect(html).toContain('preload="metadata"');
-    expect(html).toContain('controls=""');
-    expect(html).toContain('src="/tutorials/overview.vtt"');
-    expect(html).toContain('srcLang="ja"');
+    expect(html).toContain(`aria-label="${tutorial.title}"`);
+    expect(html).toMatch(/<video[^>]+src="\/tutorials\/overview\.mp4"/);
+    expect(html).toMatch(/<video[^>]+poster="\/tutorials\/overview\.jpg"/);
+    expect(html).not.toContain("overview.vtt");
+    expect(html).toMatch(/<select[^>]+aria-label="再生速度"/);
     expect(html).toContain("音声なし (字幕で説明します)");
-    for (const label of ["0.75×", "1×", "1.25×", "1.5×", "次のステップ"])
-      expect(html).toContain(label);
+    expect(html).not.toContain("次のステップ");
   });
   it("renders card and first-guide entry only when overview is available", () => {
     expect(renderToStaticMarkup(createElement(OverviewTutorialButton))).toBe("");

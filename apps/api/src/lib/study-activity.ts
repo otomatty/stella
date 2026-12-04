@@ -124,9 +124,6 @@ export async function loadStudyActivityHours(db: Db, userId: string, weeks: numb
       select submitted_at as at_ms from quiz_attempts
       where user_id = ${userId} and submitted_at >= ${startMs} and submitted_at < ${endMs}
       union all
-      select submitted_at from discovery_attempts
-      where user_id = ${userId} and submitted_at >= ${startMs} and submitted_at < ${endMs}
-      union all
       select submitted_at from submissions
       where student_id = ${userId} and submitted_at >= ${startMs} and submitted_at < ${endMs}
         and review_source is not 'manual'

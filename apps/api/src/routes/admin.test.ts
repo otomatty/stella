@@ -353,12 +353,6 @@ describe("ユーザー管理", () => {
         insert into quiz_attempts (id, tenant_id, quiz_id, user_id, score, max_score, passed, submitted_at)
           values ('q1', 'ses', 'quiz', 'taken', 1, 1, 1, 100),
                  ('q2', 'ses', 'quiz', 'taken', 1, 1, 1, 150);
-        insert into discovery_materials (id, tenant_id, stage_id, title, created_at)
-          values ('material', 'ses', 'recent', '発見教材', 1);
-        insert into discovery_attempts
-          (id, tenant_id, user_id, material_id, score, max_score, percent, passed, submitted_at)
-          values ('d1', 'ses', 'taken', 'material', 1, 1, 100, 1, 100),
-                 ('d2', 'ses', 'taken', 'material', 1, 1, 100, 1, 150);
         insert into tasks
           (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle, variant_of)
           values ('task', 'unit', '課題', 'basic', 'p', '[]', 10, 0, 'new', '{}', '{}', null),
@@ -413,7 +407,7 @@ describe("ユーザー管理", () => {
           { user_id: "admin", pending_reviews: 0, stumble_signals: [] },
           {
             user_id: "taken",
-            level: { level: 3, xp_total: 270, xp_into_level: 20, xp_to_next_level: 200 },
+            level: { level: 2, xp_total: 240, xp_into_level: 140, xp_to_next_level: 150 },
             current_stage: { stage_id: "focus", title: "フォーカス", progress_percent: 33 },
             days: [
               { date: "2026-11-01", watched_sec: 10, completed_lessons: 0, events: 0 },
@@ -443,13 +437,12 @@ describe("ユーザー管理", () => {
         },
         level: {
           xp: {
-            total: 270,
+            total: 240,
             from_lessons: 10,
             from_stages: 200,
             from_quizzes: 30,
-            from_discoveries: 30,
           },
-          level: { level: 3 },
+          level: { level: 2 },
         },
         streak: { current: 2, longest: 2 },
         active_days_28: 3,
@@ -591,8 +584,6 @@ describe("ユーザー管理", () => {
         insert into lessons (id, section_id, title, type, created_at, updated_at)
           values ('lesson', 'unit', 'レッスン', 'quiz', 1, 1);
         insert into quizzes (id, lesson_id, created_at, updated_at) values ('quiz', 'lesson', 1, 1);
-        insert into discovery_materials (id, tenant_id, stage_id, title, created_at)
-          values ('material', 'ses', 'stage', '教材', 1);
         insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle)
           values ('task', 'unit', '課題', 'basic', 'p', '{}', 10, 0, 'hash', '{}', '{}');
         insert into study_activity_hours
@@ -608,9 +599,6 @@ describe("ユーザー管理", () => {
           ('first', 'ses', 'quiz', 'taken', 1, 1, 1, ${firstDay}),
           ('before', 'ses', 'quiz', 'taken', 1, 1, 1, ${firstDay - 1}),
           ('other', 'ses', 'quiz', 'admin', 1, 1, 1, ${monday});
-        insert into discovery_attempts
-          (id, tenant_id, user_id, material_id, score, max_score, percent, passed, submitted_at)
-          values ('discovery', 'ses', 'taken', 'material', 1, 1, 100, 1, ${monday + 3 * 3_600_000});
         insert into submissions
           (id, tenant_id, student_id, stage_title, assignment_title, code, submitted_at, review_source)
         values
@@ -638,13 +626,12 @@ describe("ユーザー管理", () => {
         to: "2026-11-28",
         cells: [
           { weekday: 0, hour: 0, watched_sec: 250, completed_lessons: 2, events: 1, score: 6 },
-          { weekday: 0, hour: 3, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 1, hour: 1, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 5, hour: 4, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
           { weekday: 6, hour: 0, watched_sec: 0, completed_lessons: 0, events: 1, score: 1 },
         ],
-        weekday_totals: [7, 1, 0, 0, 0, 1, 1],
-        hour_totals: [7, 1, 0, 1, 1, ...Array(19).fill(0)],
+        weekday_totals: [6, 1, 0, 0, 0, 1, 1],
+        hour_totals: [7, 1, 0, 0, 1, ...Array(19).fill(0)],
         active_days: 5,
         midnight_days: 4,
         hours_recorded_since: "2026-08-01",

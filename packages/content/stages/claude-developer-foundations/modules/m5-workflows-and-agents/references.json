@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m5-workflows-and-agents@7",
-  "contentHash": "97c0373a2260e7135c0e6b1445da34e5e05504907c38c83398188ceedc7f9c77",
+  "unitId": "claude-developer-foundations/m5-workflows-and-agents@8",
+  "contentHash": "6e63062de423f7ce4f80d65f4dfe14c70dca21824f0eb89699d5f49bfa7a96bc",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -122,7 +122,7 @@
       "usedFor": "手順をコードで決めるワークフローと、手順を Claude が決めるエージェントの違い、エージェントがツールの結果を見ながらループで進むこと",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l1-who-decides/t2-start-simple/slides.md",
@@ -183,7 +183,7 @@
       "usedFor": "並列化の分割と投票、見る点ごとに呼び出しを分けると注意を向けられること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l2-workflows/t4-orchestrator/slides.md",
@@ -202,7 +202,7 @@
       "usedFor": "生成役が作り評価役が指摘して直す繰り返し、向くかどうかの 2 つの目安",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l3-agent-sdk/t1-agent-loop/slides.md",
@@ -214,7 +214,7 @@
       "usedFor": "Agent SDK がツールの実行と結果の受け渡しのループを持つこと、query と ResultMessage、maxTurns・maxBudgetUsd と止まったときの subtype",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l3-agent-sdk/t2-subagents/slides.md",
@@ -225,7 +225,7 @@
       "usedFor": "サブエージェントが自分の会話で動き親から渡るのは呼び出すときのプロンプトだけであること、agents の定義と Agent のツール、任せる利点",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l3-agent-sdk/t3-sessions/slides.md",
@@ -236,7 +236,7 @@
       "usedFor": "セッションの ID を ResultMessage から控え resume で再開すること、continue・resume・fork の違い、セッションのファイルがマシンに保存されること",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l4-runtime-and-limits/t1-stop-conditions/slides.md",
@@ -325,7 +325,7 @@
       "usedFor": "圧縮で古いやり取りをサーバー側の要約に置き換えること、自分で頼む方法としきい値で始める方法、コンテキストの編集",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "approved"
+      "reviewStatus": "draft"
     },
     {
       "contentId": "l6-long-running-context/t3-prune-tool-results/slides.md",
@@ -408,9 +408,13 @@
         "SRC-anthropic-effective-agents-20261031",
         "SRC-claude-docs-stop-reasons-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-code-agent-loop-control-20261031"
+        "SRC-claude-code-agent-loop-control-20261031",
+        "SRC-claude-docs-tool-errors-20261031",
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-manage-tool-context-20261126",
+        "SRC-claude-docs-memory-tool-20261126"
       ],
-      "usedFor": "教材独自の課題。分類の結果をそろえて種類ごとのモデル・指示で答えさせ、当てはまらない分類を決めた行き先へ回すルーティングの受入条件 教材独自の課題。段の出力をゲートで確かめ、条件を満たさなければ次の段へ進まず、回数を決めてやり直すプロンプトの連鎖の受入条件 応答の停止理由、ツール結果と呼び出し ID の対応、ターン・予算の上限と結果の種別を扱う自作課題",
+      "usedFor": "教材独自の課題。分類の結果をそろえて種類ごとのモデル・指示で答えさせ、当てはまらない分類を決めた行き先へ回すルーティングの受入条件 教材独自の課題。段の出力をゲートで確かめ、条件を満たさなければ次の段へ進まず、回数を決めてやり直すプロンプトの連鎖の受入条件 応答の停止理由、ツール結果と呼び出し ID の対応、ターン・予算の上限と結果の種別を扱う自作課題 教材独自の課題。応答の停止理由と実行記録から、同じツールの失敗の連続とターン数の上限を判定する受入条件 教材独自の課題。判断に要るツール結果の列と作業メモを残し、入力の見積もりに合わせて古い発言を外す受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

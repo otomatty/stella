@@ -26,7 +26,32 @@
       "claude-code-config",
       "claude-evals"
     ],
-    "assesses": ["claude-cert-exam-plan"]
+    "assesses": [
+      "claude-mcp",
+      "claude-tool-design",
+      "claude-cert-exam-plan",
+      "claude-agent-sdk",
+      "claude-agentic-choice",
+      "claude-code-config",
+      "claude-stop-reason",
+      "claude-tool-use",
+      "claude-workflows",
+      "claude-api-errors",
+      "claude-app-boundary",
+      "claude-batches",
+      "claude-context-management",
+      "claude-evals",
+      "claude-files-and-media",
+      "claude-messages-request",
+      "claude-model-selection",
+      "claude-prompt-design",
+      "claude-streaming",
+      "claude-structured-output",
+      "claude-grounding",
+      "claude-prompt-caching",
+      "claude-token-cost",
+      "claude-safety"
+    ]
   },
   "reuses": []
 }

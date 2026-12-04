@@ -21,7 +21,6 @@ import {
   taskProgress,
   tasks,
 } from "../db/schema.js";
-import { loadPassedDiscoveryCountsByUser } from "./discovery-data.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "./enrollment-bulk.js";
 import { integrationGroupFilter } from "./integrations.js";
 import {
@@ -169,7 +168,7 @@ async function loadUserStages(
         select t.id, s.stage_id from sections s join tasks t on t.section_id = s.id
         where s.stage_id in (select stage_id from user_stages)
       ), lesson_and_task_activity as (
-        -- D1 の複合 SELECT は 5 項まで。小テスト・発見教材・ヒントは別の CTE にまとめる。
+        -- D1 の複合 SELECT は 5 項まで。小テストは別の CTE にまとめる。
         select user_id, stage_id, last_at from lesson_progress_by_stage
         union all
         select us.user_id, us.stage_id, max(r.last_run_at)
@@ -188,23 +187,18 @@ async function loadUserStages(
         join submissions p on p.student_id = us.user_id and p.task_id = t.id
         where p.review_source is not 'manual'
         group by us.user_id, us.stage_id
-      ), quiz_and_discovery_activity as (
+      ), quiz_activity as (
         select us.user_id, us.stage_id, max(r.submitted_at) last_at
         from user_stages us join stage_lessons l on l.stage_id = us.stage_id
         join quizzes q on q.lesson_id = l.id
         join quiz_attempts r on r.user_id = us.user_id and r.quiz_id = q.id
-        group by us.user_id, us.stage_id
-        union all
-        select us.user_id, us.stage_id, max(r.submitted_at)
-        from user_stages us join discovery_materials m on m.stage_id = us.stage_id
-        join discovery_attempts r on r.user_id = us.user_id and r.material_id = m.id
         group by us.user_id, us.stage_id
       ), latest_activity as (
         select user_id, stage_id, max(last_at) last_at
         from (
           select user_id, stage_id, last_at from lesson_and_task_activity
           union all
-          select user_id, stage_id, last_at from quiz_and_discovery_activity
+          select user_id, stage_id, last_at from quiz_activity
         )
         group by user_id, stage_id
       )
@@ -287,18 +281,15 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
     }
     return rows;
   })();
-  const [counts, discoveries, stages, study, lastStudyDates, reviews, concerns] = await Promise.all(
-    [
-      // ステージ進捗と XP で、同じ問題結果を 1 回だけ読み出す。
-      steps.then((rows) => loadSkillProfileCountsByUser(db, userIds, rows)),
-      loadPassedDiscoveryCountsByUser(db, userIds),
-      steps.then((rows) => loadUserStages(db, userIds, rows)),
-      loadUserStudyDays(db, userIds, streakFrom, from84, today),
-      loadLastStudyDates(db, userIds, today),
-      loadPendingHumanReviewsByUser(db, userIds),
-      loadRecentStumbleConcerns(db, userIds, now),
-    ],
-  );
+  const [counts, stages, study, lastStudyDates, reviews, concerns] = await Promise.all([
+    // ステージ進捗と XP で、同じ問題結果を 1 回だけ読み出す。
+    steps.then((rows) => loadSkillProfileCountsByUser(db, userIds, rows)),
+    steps.then((rows) => loadUserStages(db, userIds, rows)),
+    loadUserStudyDays(db, userIds, streakFrom, from84, today),
+    loadLastStudyDates(db, userIds, today),
+    loadPendingHumanReviewsByUser(db, userIds),
+    loadRecentStumbleConcerns(db, userIds, now),
+  ]);
   const stagesByUser = groupByUser(stages);
   const studyByUser = groupByUser(study);
   const concernsByUser = groupByUser(concerns);
@@ -308,7 +299,6 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
       clearedStages: 0,
       passedQuizzes: 0,
       ...counts.get(user.id),
-      passedDiscoveries: discoveries.get(user.id) ?? 0,
     });
     const { next_level_at: _nextLevelAt, ...level } = skillProfileLevel(xp);
     const userStages = stagesByUser.get(user.id) ?? [];

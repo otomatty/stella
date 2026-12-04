@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-mcp-connector-20261031, SRC-claude-code-sdk-mcp-20261031, SRC-mcp-server-concepts-20261118, SRC-claude-agent-skills-20261118, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-developer-guide-v11-20261118]
+sourceRefs: [SRC-claude-docs-mcp-connector-20261031, SRC-claude-code-sdk-mcp-20261031, SRC-mcp-server-concepts-20261118, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-mcp-connector-usage-20261031, SRC-claude-developer-guide-v11-20261118, SRC-claude-agent-skills-20261118]
 ---
 ## 知識問題
 
@@ -35,7 +35,7 @@ sourceRefs: [SRC-claude-docs-mcp-connector-20261031, SRC-claude-code-sdk-mcp-202
 ### Q3. MCP の説明として正しいものはどれですか？
 <!-- kind: single; skills: claude-mcp; topic: t1-what-is-mcp -->
 
-- A. ツールやデータを AI のアプリにつなぐための、公開された共通の規格
+- A. AI アプリにツールやデータをつなぐ規格
 - B. Claude の新しいモデルの名前
 - C. プロンプトキャッシュの設定
 
@@ -116,30 +116,56 @@ sourceRefs: [SRC-claude-docs-mcp-connector-20261031, SRC-claude-code-sdk-mcp-202
 
 </details>
 
-### Q9. 出張申請を取得した応答に、同じ呼び出しを示す `mcp_tool_use` と `mcp_tool_result`、最後に説明文が含まれています。既存のクライアントツール用ループに組み込むとき、どの扱いが適切ですか？
-<!-- kind: single; skills: claude-mcp; topic: t2-mcp-connector -->
+### Q9. 書店のチームは、取り置き期限を答える機能に MCP コネクターを追加しました。アプリの既存処理は、クライアントツールの要求を受け取ると自分で照会を実行します。新しい応答を使った試験で同じ照会が二重に記録されたため、Messages API が返したブロックを調べました。この応答について、照会を一度に保つ処理はどれですか？
+<!-- kind: single; skills: claude-mcp; topic: t2-mcp-connector; exam: D8.2 -->
 
-- A. 同じ引数で取得を実行し、結果が一致したら説明文を表示する
-- B. `mcp_tool_result` を user の `tool_result` に変換して必ず送り返す
-- C. 実行済みの組として記録し、返った結果と説明文を利用する
+```text
+content[0]: type=mcp_tool_use, id=mcptoolu_pickup_17, name=get_pickup_deadline
+content[1]: type=mcp_tool_result, tool_use_id=mcptoolu_pickup_17, is_error=false
+content[2]: type=text, text="取り置き期限は金曜日です。"
+```
+
+- A. 同じ期限をアプリから照会し、値が一致した場合だけ回答を表示する
+- B. 結果のブロックを user の `tool_result` に変換し、API に送り返す
+- C. 照会の二重記録を集計時に一つにまとめ、既存の実行処理はそのまま使う
+- D. 実行済みの呼び出しとして結果を記録し、追加の照会をせずに回答を表示する
 
 <details>
 <summary>解答</summary>
 
-**C** — リモートの実行と結果の受け渡しはコネクターが済ませています。同じ引数で呼び直すと、2 回目の取得が起きます。user の tool_result を作るのは、アプリがクライアントツールを実行したときの手順です。
+**D** — `tool_use_id` が使用ブロックの `id` と一致しており、コネクターはその照会の結果をすでに受け取っています。アプリは結果と回答を利用でき、クライアントツール向けの実行や `tool_result` の返送は必要ありません。
+
+- 「値が一致した場合だけ回答を表示する」: 別の照会で回答を照合する手順は、検証環境では役立つことがあります。利用者への回答のたびに行うと、同じ照会が二度実行されます。
+- 「user の `tool_result` に変換し」: アプリが実行したクライアントツールの結果ならこの形式で返します。この応答ではコネクターが結果を受け渡し済みで、返送を待っていません。
+- 「二重記録を集計時に一つにまとめ」: 集計画面には照会を一件と表示できます。実際に行った二度目の照会は取り消せません。
+
+D8.2 MCPサーバーの開発と統合 ／ 復習: 6-5-2「API から MCP を使う」
 
 </details>
 
-### Q10. 複数のアプリから参照する台帳サーバーは、URI で読む品目表と、品番を渡すと最新在庫を検索する操作を提供します。さらに、同じ社内手順と見本で報告書を作らせます。要件に合う組み合わせはどれですか？
-<!-- kind: single; skills: claude-mcp, claude-tool-design; topic: t1-what-is-mcp -->
+### Q10. 書店の開発チームは、棚の冊数を照会する Agent SDK のアプリを作っています。本店と支店は同じ名前の照会ツールを提供していますが、このアプリで承認されたのは支店の冊数の照会だけです。両サーバーの接続を確認した試行では、以前の本店向けの設定が残っていました。接続を保ち、支店の冊数照会だけを許可する変更はどれですか？
+<!-- kind: single; skills: claude-mcp; topic: t3-sdk-mcp; exam: D8.2 -->
 
-- A. 品目表を MCP resource、検索を MCP tool、繰り返し使う手順と見本を Skill にする
-- B. 品目表を MCP prompt、検索を Skill の指示文にし、見本を最新在庫として渡す
-- C. 品目表を MCP resource にし、品番の照会では MCP prompt に書いた見本の在庫数を返す
+```text
+mcpServers のキー: main_stock, branch_stock
+両サーバーのツール: get_count, update_count
+現在の allowedTools: ["mcp__main_stock__get_count"]
+```
+
+- A. `allowedTools` を `["mcp__branch_stock__get_count"]` に差し替える
+- B. `allowedTools` を `["mcp__branch_stock__*"]` に差し替える
+- C. `allowedTools` に `"mcp__branch_stock__get_count"` を追加する
+- D. `allowedTools` を保ち、作業指示に「支店の冊数を照会する」と明記する
 
 <details>
 <summary>解答</summary>
 
-**A** — URI で参照する資料と引数を伴う操作を分けられます。Skill には業務の進め方をまとめられます。指示文だけでは現在の在庫を取りに行けず、ひな形に書いた見本の値も最新の在庫を表しません。
+**A** — MCP ツールの許可名は `mcp__サーバー名__ツール名` なので、接続のキーが `branch_stock` である支店の `get_count` を指定します。今の許可を差し替えれば、二つの接続を残したまま、支店の照会だけを許可できます。
+
+- 「`["mcp__branch_stock__*"]` に差し替える」: 支店のツールにまとめて切り替えられます。ワイルドカードは支店の `update_count` にも一致するため、照会だけという条件を超えます。
+- 「`"mcp__branch_stock__get_count"` を追加する」: 支店の照会を使えるようにできます。本店の `get_count` の許可も残ります。
+- 「`allowedTools` を保ち」: 対象の支店を指示で伝えられます。許可の設定は本店向けのままで、支店の照会を使えるようになりません。
+
+D8.2 MCPサーバーの開発と統合 ／ 復習: 6-5-3「SDK から MCP を使う」
 
 </details>

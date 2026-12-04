@@ -20,9 +20,6 @@
 | `enrollment_delete` | `DELETE /api/enrollments/:id` | `enrollment/<id>` | `user_id`, `stage_id` |
 | `certificate_issue` | `POST /api/certificates/issue` | `certificate/<id>` | `cert_code`, `course_id`, `user_id`, `self_issued` |
 | `r2_orphan_cleanup` | `POST /api/admin/r2/orphans/cleanup` | `storage` | `prefix`, `deleted`, `skipped` |
-| `discovery_generate` | `POST /api/cms/discovery/requests/:id/generate` | `discovery_material/<id>` | `request_id`, `stage_id`, `generator`, `question_count` |
-| `discovery_material_edit` | `PATCH /api/cms/discovery/materials/:id` | `discovery_material/<id>` | `stage_id`, `fields`, `question_count`, `approval_revoked` |
-| `discovery_review` | `PATCH /api/cms/discovery/materials/:id` | `discovery_material/<id>` | `stage_id`, `from`, `to`, `generator`, (本文編集で外れたときのみ) `reason: content_edited` |
 
 - 記録は共通ヘルパ `apps/api/src/lib/audit.ts` の `recordAudit()` が D1 へ INSERT する。
 - 実行者 (actor) は Bearer JWT から `getCaller()` で確定する。 ログインのみ、 JWT 発行前のため
@@ -44,12 +41,6 @@
   過去の行は `DEPRECATED_LABELS` のラベルのまま読める。
 - `certificate_issue` は新規発行時のみ記録する (既発行のべき等な再取得は操作ではない)。
   受講者本人の自己発行もあるため `self_issued` で区別する。
-- 発見教材 (Phase 4) は **生成・編集・レビューを別の action で残す**。 「AI が書いたものを
-  誰が公開したか」 と 「公開したものを誰がいつ書き換えたか」 は別の問いなので、 承認
-  (`discovery_review`) の記録だけでは経緯を追えない。 承認済み教材の本文 (題名 / 説明 /
-  設問) を変えるとサーバが承認を外して `draft` に落とすため、 その場合は
-  `discovery_material_edit` (`approval_revoked: true`) と `discovery_review`
-  (`to: draft`, `reason: content_edited`) の 2 行が並ぶ。
 - 招待前 (プロフィール未作成) の Google ログインは記録しない。 プロフィールが無いので
   アプリへ入れないため。
 

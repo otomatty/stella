@@ -1,21 +1,25 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-practice/u08-tools@2",
-  "contentHash": "1982da1c31997b5d4c399ae638efc35ba9c23e014f5313283830a1d71de0734b",
+  "unitId": "claude-developer-practice/u08-tools@4",
+  "contentHash": "a953514730ca1b233b0e7c26e427ee75a23267cda7ad2670e70f4fa2c247df54",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-resource/knowledge.md",
-      "sourceRefs": ["SRC-mcp-resources-spec-20260728"],
-      "usedFor": "「利用者が選んだ座席図を読む」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": [
+        "SRC-mcp-resources-spec-20260728",
+        "SRC-mcp-prompts-20261126",
+        "SRC-mcp-tools-spec-20260728"
+      ],
+      "usedFor": "画面で選んだ URI を MCP リソースとして読み取る判断と、ツール・プロンプトとの比較。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-ambiguous-id/knowledge.md",
-      "sourceRefs": ["SRC-claude-docs-define-tools-20261031"],
-      "usedFor": "「同姓の貸出先を確定する」の判断基準と解説。状況と選択肢は教材用に作成",
+      "sourceRefs": ["SRC-claude-docs-define-tools-20261031", "SRC-claude-docs-tool-use-20261031"],
+      "usedFor": "貸出 ID をツールの入力にし、画面で確定した行と照合する判断と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -23,7 +27,7 @@
     {
       "contentId": "l3-tool-pages/knowledge.md",
       "sourceRefs": ["SRC-mcp-tools-spec-20260728"],
-      "usedFor": "「新しい MCP ツールが一覧に見当たらない」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "tools/list の応答から続きのカーソルを取得し、全ページを集める判断と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -33,9 +37,66 @@
       "sourceRefs": [
         "SRC-mcp-tools-spec-20260728",
         "SRC-claude-agent-skills-20261118",
-        "SRC-claude-docs-tool-use-20261031"
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-mcp-connector-20261031"
       ],
-      "usedFor": "「機能の出し方を選ぶ」の判断基準と解説。状況と選択肢は教材用に作成",
+      "usedFor": "複数アプリが使う SaaS への接続と認証を MCP サーバーに集約する判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l5-result/knowledge.md",
+      "sourceRefs": ["SRC-anthropic-writing-tools-20261031"],
+      "usedFor": "ツール結果に案内と次の呼び出しで使う項目を残す判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l6-approval/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-runner-20261126",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
+      "usedFor": "副作用のあるツールの実行直前に入力を承認済みの内容と照合する判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l7-transport/knowledge.md",
+      "sourceRefs": [
+        "SRC-mcp-stdio-20261126",
+        "SRC-mcp-streamable-http-20261126",
+        "SRC-mcp-authorization-20261126"
+      ],
+      "usedFor": "stdio と Streamable HTTP の配備条件およびアクセス先に対するトークンの検証の判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l8-search/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-agent-skills-20261118"
+      ],
+      "usedFor": "公開検索の実行と保守を Anthropic のサーバーツールに任せる判断と解説。状況と選択肢は教材用に作成",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l9-skill/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-agent-skills-20261118",
+        "SRC-claude-code-skills-20261118",
+        "SRC-claude-code-extensions-20261118",
+        "SRC-mcp-tools-spec-20260728"
+      ],
+      "usedFor": "リポジトリで保守する手順を必要時に読み込むための Skill の選択と解説。状況と選択肢は教材用に作成",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -34,9 +34,9 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-errors-long-req
 ### Q3. 本文の続きの文字が入っているのはどれですか？
 <!-- kind: single; skills: claude-streaming; topic: t2-delta-events -->
 
-- A. content_block_delta の delta が text_delta のときの text
-- B. content_block_stop の text
-- C. ping の data
+- A. content_block_delta の text_delta にある text
+- B. content_block_stop の最後にある text
+- C. 受信した ping イベントにある data
 
 <details>
 <summary>解答</summary>
@@ -72,31 +72,54 @@ sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-errors-long-req
 
 </details>
 
-### Q6. 設備点検の画面が、最初の content_block_stop で受信を止め、「完了」と表示します。長い回答が出力上限で切れた場合もそうなります。どう直しますか？
-<!-- kind: single; skills: claude-streaming; topic: t4-terminal-event -->
+### Q6. ネット書店は、発送案内の下書きを受信しながら店員に見せています。画面は今、`content_block_stop` が来た時点で「保存可」にします。次の2件は本文の見た目が似ていますが、運用では最後まで生成できた案内だけを保存します。記録を基に、保存の可否をどこで決めますか。
+<!-- kind: single; skills: claude-streaming; topic: t4-terminal-event; exam: D2.4 -->
 
-- A. max_tokens を増やし、最初の content_block_stop で確定する
-- B. ストリーミングをやめ、受け取った回答を毎回「完了」として保存する
-- C. message_delta の stop_reason を控え、message_stop まで読んで、上限に届いた場合は「上限で中断」と表示する
-- D. 本文が短ければ同じ依頼を送り直し、最初の content_block_stop で確定する
+```text
+注文 R17: content_block_stop → message_delta(delta.stop_reason=end_turn) → message_stop
+注文 R24: content_block_stop → message_delta(delta.stop_reason=max_tokens) → message_stop
+```
+
+- A. 最初の content_block_stop で末尾を見て、文が終わって見える記録を保存する
+- B. 出力上限を広げ、message_stop が届いた記録を理由に関係なく保存する
+- C. message_stop を待ち、控えた delta.stop_reason が end_turn の記録を保存する
+- D. ストリーミングをやめ、本文が入った応答はすべて下書きとして保存する
 
 <details>
 <summary>解答</summary>
 
-**C** — ブロックの終わりでは受信を続けます。応答を受信し終えたら、控えた停止理由で回答を確定できるかを判定します。
+**C** — `content_block_stop` は個々のブロックの終わりなので、そこでは受信を続けます。`message_delta` で停止理由を控え、`message_stop` 到着後に判定すると、自然に終わった R17 だけを保存できます。
+
+- 「最初の content_block_stop で末尾を見て」: 途中表示中に、読みやすい切れ目を見つける用途には使えます。文が終わって見えても上限で切れることがあり、停止理由より先に保存を許可してしまいます。
+- 「出力上限を広げ」: 上限で切れる件数を減らせる場合があります。R24 のように `message_stop` まで届いた上限打ち切りを保存する判定は残ります。
+- 「ストリーミングをやめ」: 受信しながら本文を扱う処理は簡素になります。本文は上限で切れた場合にも届くため、すべて保存すると中断した下書きが残ります。
+
+D2.4 統合のレジリエンス ／ 復習: 2-4-4「応答の終わりを見分ける」
 
 </details>
 
-### Q7. 会議メモの受信中に、HTTP 200 のあとで type が error のイベントが来ました。混雑による中断か、どこで判断しますか？
-<!-- kind: single; skills: claude-streaming; topic: t5-stream-error -->
+### Q7. ネット書店のチームは、返品案内を作る途中で「混雑」と表示された原因を調べています。画面は、受信した本文に「混雑」があれば混雑中断と判定していました。売場の混雑を案内する正常な返信もあるため、次の2件を照合しました。API が混み合ったと通知した記録だけを選ぶ判定はどれですか。
+<!-- kind: single; skills: claude-streaming; topic: t5-stream-error; exam: D2.4 -->
 
-- A. イベントの error.type が overloaded_error かを確かめる
-- B. HTTP ステータスが 529 になったかを確かめる
-- C. 最後に届いた本文の文字数で判断する
+```text
+注文 R17: HTTP 200 → content_block_delta(delta.type=text_delta, delta.text="売場は混雑しています") → message_stop
+注文 R24: HTTP 200 → error(error.type="overloaded_error")
+```
+
+- A. 本文に混雑という語があれば、受信完了後でも混雑中断にする
+- B. HTTP が 529 の場合だけ、同じ記録の本文に関係なく混雑中断にする
+- C. message_stop が届かなければ、エラーの種類を問わず混雑中断にする
+- D. error イベントの error.type が overloaded_error の記録を混雑中断にする
 
 <details>
 <summary>解答</summary>
 
-**A** — HTTP のステータスは受信を始めたときの結果です。途中で届いた error の中にある type が原因を表します。
+**D** — ストリーミングは HTTP 200 で始まった後でも、途中の `error` イベントで失敗を伝えます。R24 の `error.type` は `overloaded_error` なので API の混雑を示し、R17 の本文中の「混雑」は受信した案内の内容です。
+
+- 「本文に混雑という語があれば」: 画面に既に届いている文字だけで判定できる方法です。R17 のように売場の状況を案内した正常な返信まで、API の混雑と判定してしまいます。
+- 「HTTP が 529 の場合だけ」: ストリームが始まる前の HTTP 529 を見分けるのに使えます。途中で混雑した R24 は既に HTTP 200 で始まっているため、検出できません。
+- 「message_stop が届かなければ」: 受信が終わらなかった記録を拾う目安にはなります。停止前の接続切断でも成立するため、API が混雑を通知した記録だけには絞れません。
+
+D2.4 統合のレジリエンス ／ 復習: 2-4-5「途中で届くエラー」・2-4-4「応答の終わりを見分ける」
 
 </details>
