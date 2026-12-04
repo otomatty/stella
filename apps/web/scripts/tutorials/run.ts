@@ -13,8 +13,7 @@
  *       ヘッドレス Chromium で各シナリオを AI（スクリプト）が操作 → CDP で録画 → ffmpeg で MP4 化 →
  *       public/tutorials/ に動画・サムネイル・manifest.json を書き出す
  */
-import { spawnSync } from "node:child_process";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -39,6 +38,8 @@ const OUT_DIR = path.join(ROOT, "public", "tutorials");
 const VIEWPORT = { width: 1280, height: 800 };
 const SCALE = 1.5;
 const VIDEO_WIDTH = 1600;
+// タイトルカードのフェードイン (0.45 秒) が終わった直後を切り出す。
+const POSTER_AT_SEC = 0.5;
 const ACCENT = "#6470e8";
 
 const args = process.argv.slice(2);
@@ -217,7 +218,6 @@ async function main() {
       const recorder = new ScreenRecorder(page, path.join(WORK_DIR, s.id));
       const t = new Director(page, recorder, { speed, narrator });
       t.setMouse(PARK.x, PARK.y);
-      t.posterFile = path.join(OUT_DIR, `${s.id}.jpg`);
       await recorder.start();
       try {
         await t.title(`使い方 ${s.order}`, s.title, s.summary);
@@ -237,16 +237,11 @@ async function main() {
       }
       const video = `${s.id}.mp4`;
       const poster = `${s.id}.jpg`;
-      // サムネイルはシナリオが t.poster() で撮ったもの（字幕なし）。撮っていなければ動画から切り出す
       const videoPath = path.join(OUT_DIR, video);
-      const duration = await recorder.encode(
-        videoPath,
-        t.posterTaken ? null : path.join(OUT_DIR, poster),
-        {
-          width: VIDEO_WIDTH,
-          posterAt: Math.min(5.5, t.chapters[0]?.t ? t.chapters[0].t + 2 : 4),
-        },
-      );
+      const duration = await recorder.encode(videoPath, path.join(OUT_DIR, poster), {
+        width: VIDEO_WIDTH,
+        posterAt: POSTER_AT_SEC,
+      });
       if (t.narrationCues.length) {
         await muxNarration({
           video: videoPath,
@@ -254,22 +249,6 @@ async function main() {
           duration,
           workDir: recorder.workDirPath,
         });
-      }
-      if (t.posterTaken) {
-        const full = `${path.join(OUT_DIR, poster)}.full.jpg`;
-        spawnSync("ffmpeg", [
-          "-y",
-          "-loglevel",
-          "error",
-          "-i",
-          full,
-          "-vf",
-          "scale=960:-2",
-          "-q:v",
-          "4",
-          path.join(OUT_DIR, poster),
-        ]);
-        await rm(full, { force: true });
       }
       if (!keepFrames) await recorder.cleanup();
       if (errors.length) log(`  ⚠ ページでエラー: ${errors.slice(0, 3).join(" / ")}`);

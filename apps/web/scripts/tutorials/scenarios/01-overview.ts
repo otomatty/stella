@@ -23,7 +23,6 @@ export default defineScenario({
     await t.expect("[data-testid=lesson-slides]");
     await t.expectUrl(/\/stages\/[^/]+\/lessons\/[^/]+$/);
     await t.caption("最初の教材が開きました。");
-    await t.poster();
     await t.caption("「次へ」を押すと、スライドが進みます。");
     await t.click("[data-testid=lesson-next-slide]");
     await t.expect("[data-testid=lesson-slides][data-page='2']");
