@@ -5,16 +5,11 @@
  *
  * ```
  * xp = 10 × 完了レッスン数 + 30 × 合格クイズ数 + 200 × クリアしたステージ数
- *    + 30 × 合格した発見教材数
  * ```
  *
  * 単位を「レッスン 10」に取り、クイズはその 3 倍、ステージ 1 本のクリアは 20 レッスンぶんの
  * 重みにしてある。数字はチューニング前提の初期値で、内訳 (`XpBreakdown`) を返すので
  * 係数を変えても画面側は壊れない。
- *
- * 発見教材 (Phase 4) は小テストと同じ 30。設問数も採点規則も小テスト相当なので、
- * 「AI 生成だから安い / 高い」とは扱わない。**同じ教材に何度合格しても 1 回ぶん**
- * (集計側が教材 id で重複を落とす)。
  *
  * ## レベル曲線
  *
@@ -39,56 +34,41 @@ export interface XpBreakdown {
   completedLessons: number;
   passedQuizzes: number;
   clearedStages: number;
-  /** 合格した発見教材の数 (Phase 4)。 */
-  passedDiscoveries: number;
   fromLessons: number;
   fromQuizzes: number;
   fromStages: number;
-  fromDiscoveries: number;
   total: number;
 }
 
 export const XP_PER_LESSON = 10;
 export const XP_PER_QUIZ = 30;
 export const XP_PER_STAGE = 200;
-/** 発見教材 1 つの合格 (小テストと同じ重み)。 */
-export const XP_PER_DISCOVERY = 30;
 
 function nonNegativeInt(value: number): number {
   if (!Number.isFinite(value) || value <= 0) return 0;
   return Math.floor(value);
 }
 
-/**
- * 完了レッスン / 合格クイズ / クリアステージ / 合格した発見教材の数から XP を出す。
- *
- * `passedDiscoveries` は **省略可**。Phase 4 より前に書かれた呼び出し
- * (テストや将来の別集計) を壊さないため、未指定は 0 とみなす。
- */
+/** 完了レッスン / 合格クイズ / クリアしたステージの数から XP を出す。 */
 export function computeXp(input: {
   completedLessons: number;
   passedQuizzes: number;
   clearedStages: number;
-  passedDiscoveries?: number;
 }): XpBreakdown {
   const completedLessons = nonNegativeInt(input.completedLessons);
   const passedQuizzes = nonNegativeInt(input.passedQuizzes);
   const clearedStages = nonNegativeInt(input.clearedStages);
-  const passedDiscoveries = nonNegativeInt(input.passedDiscoveries ?? 0);
   const fromLessons = completedLessons * XP_PER_LESSON;
   const fromQuizzes = passedQuizzes * XP_PER_QUIZ;
   const fromStages = clearedStages * XP_PER_STAGE;
-  const fromDiscoveries = passedDiscoveries * XP_PER_DISCOVERY;
   return {
     completedLessons,
     passedQuizzes,
     clearedStages,
-    passedDiscoveries,
     fromLessons,
     fromQuizzes,
     fromStages,
-    fromDiscoveries,
-    total: fromLessons + fromQuizzes + fromStages + fromDiscoveries,
+    total: fromLessons + fromQuizzes + fromStages,
   };
 }
 

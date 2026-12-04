@@ -357,8 +357,6 @@ describe("保存済みフォーカスを採ってよいか (isUsableFocus)", () 
   });
 
   it("読める登録が無くなった星は採らない (期限切れ / 解除のあと)", () => {
-    // ここを通すと、教材 API は拒否するのにスキルマップだけ「進行中」と言い、
-    // そのステージの発見教材まで公開条件 (active か cleared) を満たしてしまう。
     expect(isUsableFocus("stage-active", cleared, new Set())).toBe(false);
   });
 });

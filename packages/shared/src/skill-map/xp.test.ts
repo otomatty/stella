@@ -22,25 +22,6 @@ describe("computeXp", () => {
     expect(xp.clearedStages).toBe(0);
     expect(xp.total).toBe(30);
   });
-
-  it("合格した発見教材は 1 つ 30 XP (Phase 4)", () => {
-    const xp = computeXp({
-      completedLessons: 0,
-      passedQuizzes: 0,
-      clearedStages: 0,
-      passedDiscoveries: 2,
-    });
-    expect(xp.passedDiscoveries).toBe(2);
-    expect(xp.fromDiscoveries).toBe(60);
-    expect(xp.total).toBe(60);
-  });
-
-  it("発見教材を省略しても 0 として扱う (既存の呼び出しを壊さない)", () => {
-    const xp = computeXp({ completedLessons: 1, passedQuizzes: 0, clearedStages: 0 });
-    expect(xp.passedDiscoveries).toBe(0);
-    expect(xp.fromDiscoveries).toBe(0);
-    expect(xp.total).toBe(10);
-  });
 });
 
 describe("xpForLevel / levelFromXp", () => {

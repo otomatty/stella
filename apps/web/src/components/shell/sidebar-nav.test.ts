@@ -18,18 +18,8 @@ describe("navForRole", () => {
     expect(navForRole("admin")[0]).toMatchObject({ id: "dash", label: "ダッシュボード" });
   });
 
-  it("発見教材は管理者に出す", () => {
-    // 管理者はダッシュボード → ステージ管理 → 発見教材の順。
-    const admin = ids("admin");
-    expect(admin.slice(0, 3)).toEqual(["dash", "stages", "discovery"]);
-    // 受講者には出さない (レビュー前の下書きを開ける導線を作らない)。
-    expect(ids("learner")).not.toContain("discovery");
-  });
-
   it("レビュー (人に回した提出・AI の合格の確認) は管理者に出す (#34)", () => {
-    // 管理者は発見教材の直後。
-    const admin = ids("admin");
-    expect(admin.indexOf("review-queue")).toBe(admin.indexOf("discovery") + 1);
+    expect(ids("admin").slice(0, 3)).toEqual(["dash", "stages", "review-queue"]);
     expect(ids("learner")).not.toContain("review-queue");
   });
 
@@ -66,6 +56,7 @@ describe("navForRole", () => {
         "assignments",
         "records",
         "library",
+        "discovery",
         "interview-prep",
         "hall-of-fame",
         "hall-of-fame-admin",

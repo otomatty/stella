@@ -5,7 +5,7 @@ import {
   reviewQueueGroup,
   type TaskBoard,
 } from "@stella/shared/review/review-desk";
-import { ChevronLeft, Compass, Megaphone } from "@/lib/icons";
+import { ChevronLeft, Megaphone } from "@/lib/icons";
 import { passByLabel } from "@/lib/review-queue";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,13 +21,11 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { createAnnouncement } from "@/lib/notifications-api";
-import { fetchTaskBoard, routeToDiscovery } from "@/lib/review-desk-api";
+import { fetchTaskBoard } from "@/lib/review-desk-api";
 
 interface TaskBoardPanelBaseProps {
   taskId: string;
   onOpen: (submissionId: string) => void;
-  /** 発見教材の画面へ (下書きはそこで作る)。 */
-  onOpenDiscovery: () => void;
 }
 
 type TaskBoardPanelProps = TaskBoardPanelBaseProps &
@@ -36,16 +34,9 @@ type TaskBoardPanelProps = TaskBoardPanelBaseProps &
 const VERDICT_LABELS = { pass: "合格", resubmit: "再提出", fail: "不合格" } as const;
 
 /**
- * 同じ課題の受講者ごとの最新の提出を並べる。共通のつまずきは受講者全体に補足を送るか、
- * つまずき教材の待ち行列に回す。
+ * 同じ課題の受講者ごとの最新の提出を並べる。共通のつまずきは受講者全体に補足を送る。
  */
-export function TaskBoardPanel({
-  embedded = false,
-  taskId,
-  onOpen,
-  onClose,
-  onOpenDiscovery,
-}: TaskBoardPanelProps) {
+export function TaskBoardPanel({ embedded = false, taskId, onOpen, onClose }: TaskBoardPanelProps) {
   const [board, setBoard] = useState<TaskBoard | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -87,17 +78,6 @@ export function TaskBoardPanel({
     }
   };
 
-  const toDiscovery = async () => {
-    try {
-      const { topic } = await routeToDiscovery(taskId, null);
-      toast.success(`発見教材の待ち行列に回しました: ${topic}`, {
-        action: { label: "発見教材を開く", onClick: onOpenDiscovery },
-      });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "発見教材に回せませんでした");
-    }
-  };
-
   return (
     <div>
       {!embedded ? (
@@ -127,49 +107,39 @@ export function TaskBoardPanel({
             受講者 {board.submissions.length}
             名の最新の提出
           </p>
-          <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <Card className="overflow-hidden">
-              <div className="px-4 py-3">
-                <Button size="sm" type="button" onClick={() => void toDiscovery()}>
-                  <Compass size={11} />
-                  課題全体をつまずき教材へ回す
-                </Button>
-              </div>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>全体への補足</CardTitle>
-              </CardHeader>
-              <div className="px-4 pb-4 text-[12.5px]">
-                <p className="text-ink-3 mb-2">
-                  ステージ「{board.task.stageTitle}
-                  」の受講者全員にお知らせとして送ります。特定の受講者の名前や提出には触れないでください。
-                </p>
-                <Input
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  aria-label="補足の題名"
-                  className="mb-2"
-                />
-                <Textarea
-                  value={body}
-                  onChange={(e) => setBody(e.target.value)}
-                  aria-label="補足の本文"
-                  placeholder="共通のつまずきと、直し方の手がかり"
-                  className="min-h-[120px] mb-2"
-                />
-                <Button
-                  type="button"
-                  variant="primary"
-                  disabled={posting || !title.trim() || !body.trim()}
-                  onClick={() => void postSupplement()}
-                >
-                  <Megaphone size={13} />
-                  補足を送る
-                </Button>
-              </div>
-            </Card>
-          </div>
+          <Card className="mb-4">
+            <CardHeader>
+              <CardTitle>全体への補足</CardTitle>
+            </CardHeader>
+            <div className="px-4 pb-4 text-[12.5px]">
+              <p className="text-ink-3 mb-2">
+                ステージ「{board.task.stageTitle}
+                」の受講者全員にお知らせとして送ります。特定の受講者の名前や提出には触れないでください。
+              </p>
+              <Input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                aria-label="補足の題名"
+                className="mb-2"
+              />
+              <Textarea
+                value={body}
+                onChange={(e) => setBody(e.target.value)}
+                aria-label="補足の本文"
+                placeholder="共通のつまずきと、直し方の手がかり"
+                className="min-h-[120px] mb-2"
+              />
+              <Button
+                type="button"
+                variant="primary"
+                disabled={posting || !title.trim() || !body.trim()}
+                onClick={() => void postSupplement()}
+              >
+                <Megaphone size={13} />
+                補足を送る
+              </Button>
+            </div>
+          </Card>
           <Card className="overflow-hidden">
             <Table>
               <TableHeader>

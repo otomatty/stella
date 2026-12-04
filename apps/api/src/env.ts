@@ -98,7 +98,7 @@ export interface Env {
   INVITE_REDIRECT_URL?: string;
 
   /**
-   * AI エンドポイント (review-draft・発見教材の生成) の Rate Limiting バインディング。
+   * AI エンドポイント (review-draft) の Rate Limiting バインディング。
    * wrangler.toml の `unsafe.bindings` で設定する。 未設定なら制限なしで動作する。
    */
   AI_RATE_LIMITER?: RateLimit;
