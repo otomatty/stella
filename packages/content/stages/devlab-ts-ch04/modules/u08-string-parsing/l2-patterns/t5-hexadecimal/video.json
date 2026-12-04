@@ -7,13 +7,8 @@
   "brief": {
     "goal": "桁を確認した棚バーコードの一部を `Number.parseInt(code, 16)` で数値に直せる。",
     "stuck": "棚バーコードの区画番号は A を含むため、桁を確かめてから基数を指定して整数にしたい。",
-    "points": [
-      "棚バーコードの区画部分を、基数 16 を指定して整数に変換します。"
-    ],
-    "leaveOut": [
-      "数値から表記に戻す方法",
-      "さまざまな基数の変換"
-    ]
+    "points": ["棚バーコードの区画部分を、基数 16 を指定して整数に変換します。"],
+    "leaveOut": ["数値から表記に戻す方法", "さまざまな基数の変換"]
   },
   "scenes": [
     {
@@ -35,17 +30,11 @@
           "quote": "For radixes above 10, the letters of the alphabet indicate digits greater than 9. For example, for hexadecimal numbers (base 16) a through f are used."
         }
       ],
-      "code": [
-        "const text = \"S2A\";",
-        "const code = text.slice(1);"
-      ],
+      "code": ["const text = \"S2A\";", "const code = text.slice(1);"],
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "バーコード",
-          "code"
-        ]
+        "items": ["バーコード", "code"]
       },
       "beats": [
         {
@@ -55,9 +44,7 @@
             "line": 0,
             "text": "S"
           },
-          "type": [
-            0
-          ],
+          "type": [0],
           "set": {
             "バーコード": "\"S2A\""
           }
@@ -77,9 +64,7 @@
             "line": 1,
             "text": "slice(1)"
           },
-          "type": [
-            1
-          ],
+          "type": [1],
           "set": {
             "code": "\"2A\""
           }
@@ -110,22 +95,15 @@
         "const zone = Number.parseInt(code, 16);",
         "console.log(zone);"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "code",
-          "左の桁の値",
-          "右の桁の値",
-          "zone"
-        ]
+        "items": ["code", "左の桁の値", "右の桁の値", "zone"]
       },
       "beats": [
         {
-          "say": "右の桁には、数字の代わりに A が入っています。",
-          "speech": "右の桁には、数字の代わりにエーが入っています。",
+          "say": "右の桁には、アルファベットの A が入っています。",
+          "speech": "右の桁には、アルファベットのエーが入っています。",
           "part": {
             "line": 0,
             "text": "A"
@@ -150,9 +128,7 @@
             "line": 1,
             "text": "code"
           },
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "二つ目の引数で、基数を 16 にします。",
@@ -163,8 +139,8 @@
           }
         },
         {
-          "say": "左の 2 は、16 が二つ分です。",
-          "speech": "左の二は、十六が二つ分です。",
+          "say": "左の 2 は、16 の二つ分です。",
+          "speech": "左の二は、十六の二つ分です。",
           "part": {
             "line": 0,
             "text": "2"
@@ -180,9 +156,7 @@
             "line": 0,
             "text": "A"
           },
-          "type": [
-            2
-          ],
+          "type": [2],
           "set": {
             "右の桁の値": "10",
             "zone": "42"
@@ -219,23 +193,13 @@
         "// C",
         "const zone = Number.parseInt(code, 1);"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "think": 5,
       "beats": [
         {
           "say": "区画番号の表記を整数の 42 にする行はどれですか。",
           "speech": "区画番号の表記を整数の四十二にする行はどれですか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ]
     },
@@ -273,9 +237,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 3,
@@ -286,10 +248,7 @@
         {
           "say": "A は、基数が 16 なので、42 になります。",
           "speech": "エーは、基数が十六なので、四十二になります。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "mark": [
             {
               "line": 3,
@@ -300,10 +259,7 @@
         {
           "say": "B は、基数が 36 なので、82 になります。",
           "speech": "ビーは、基数が三十六なので、八十二になります。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -314,10 +270,7 @@
         {
           "say": "C は、基数が小さすぎるので、NaN になります。",
           "speech": "シーは、基数が小さすぎるので、ナンになります。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -355,12 +308,7 @@
         "  return Number.parseInt(code, 16);",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        3,
-        6
-      ],
+      "show": [0, 1, 3, 6],
       "beats": [
         {
           "say": "左のアンカーで、入力の先頭を指定します。",
@@ -432,15 +380,7 @@
         "console.log(readZone(\"S2A\"));",
         "console.log(readZone(\"S2G\"));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -477,12 +417,8 @@
             "line": 5,
             "text": "Number.parseInt"
           },
-          "type": [
-            7
-          ],
-          "row": [
-            0
-          ]
+          "type": [7],
+          "row": [0]
         },
         {
           "say": "S2G は、G が指定した範囲にないので一致しません。",
@@ -498,12 +434,8 @@
             "line": 2,
             "text": "\"桁を確認\""
           },
-          "type": [
-            8
-          ],
-          "row": [
-            1
-          ]
+          "type": [8],
+          "row": [1]
         }
       ]
     }

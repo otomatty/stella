@@ -1,0 +1,583 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚の寸法の文字列配列から `.map(Number)` で数値の配列を作り、変換結果を確認できる。",
+    "stuck": "記録を区切っただけでは文字列の配列のままで、寸法を数値として扱えない。",
+    "points": [
+      "分割した文字列を map で数値に変え、欄数と整数性を確かめます。"
+    ],
+    "leaveOut": [
+      "変換前の空欄の検証",
+      "実在する寸法かの検証"
+    ]
+  },
+  "summary": [
+    "map に Number を渡して各欄を数値に変えます。",
+    "変換後の配列で欄数を調べます。",
+    "every ですべての欄が整数か確かめます。"
+  ],
+  "scenes": [
+    {
+      "id": "split-shelf-size",
+      "kind": "code",
+      "role": "example",
+      "title": "棚の寸法を区切る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
+        }
+      ],
+      "code": [
+        "const text = \"8x4x6\";",
+        "const parts = text.split(\"x\");",
+        "console.log(parts);"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "parts"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚の寸法は、一つの文字列で届きます。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "入力": "\"8x4x6\""
+          }
+        },
+        {
+          "say": "x を区切りに、幅、奥行き、高さの欄を分けます。",
+          "speech": "エックスを区切りに、はば、奥行き、高さの欄を分けます。",
+          "type": [
+            1
+          ],
+          "part": {
+            "line": 1,
+            "text": "\"x\""
+          }
+        },
+        {
+          "say": "分けた直後は、どの欄もまだ文字列です。",
+          "type": [
+            2
+          ],
+          "focus": [
+            2
+          ],
+          "set": {
+            "parts": "[\"8\",\"4\",\"6\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "convert-each-size",
+      "kind": "code",
+      "role": "syntax",
+      "title": "各欄を数値に変える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive. Specially, BigInts values are converted to numbers instead of throwing. If value is absent, it becomes 0."
+        }
+      ],
+      "code": [
+        "const text = \"8x4x6\";",
+        "const parts = text.split(\"x\");",
+        "const sizes = parts.map(Number);",
+        "console.log(sizes);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "parts",
+          "幅",
+          "sizes"
+        ]
+      },
+      "beats": [
+        {
+          "say": "分割した配列を、map に渡す処理につなぎます。",
+          "speech": "分割した配列を、マップの処理につなぎます。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "parts": "[\"8\",\"4\",\"6\"]"
+          }
+        },
+        {
+          "say": "map の引数に、変換する関数を指定します。",
+          "speech": "マップの引数に、変換する関数を指定します。",
+          "type": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "map"
+          }
+        },
+        {
+          "say": "Number が、幅の文字列を数値の 8 に変えます。",
+          "speech": "ナンバーが、はばの文字列を数値のはちに変えます。",
+          "part": {
+            "line": 2,
+            "text": "Number"
+          },
+          "set": {
+            "幅": "8"
+          }
+        },
+        {
+          "say": "新しい配列には、変換した数値が元の順に並びます。",
+          "type": [
+            3
+          ],
+          "focus": [
+            3
+          ],
+          "set": {
+            "sizes": "[8,4,6]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-size-conversion-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "幅と奥行きと高さを数値にする行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive. Specially, BigInts values are converted to numbers instead of throwing. If value is absent, it becomes 0."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const text = \"8x4x6\";",
+        "const parts = text.split(\"x\");",
+        "// A",
+        "const sizes = parts.map(Number);",
+        "// B",
+        "const sizes = parts.map((part) => Number(part) + 1);",
+        "// C",
+        "const sizes = parts.map((part) => part);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "それぞれを、元の寸法どおりの数値に変える行はどれですか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-size-conversion-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "幅と奥行きと高さを数値にする行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive. Specially, BigInts values are converted to numbers instead of throwing. If value is absent, it becomes 0."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const text = \"8x4x6\";",
+        "const parts = text.split(\"x\");",
+        "// A",
+        "const sizes = parts.map(Number);",
+        "// B",
+        "const sizes = parts.map((part) => Number(part) + 1);",
+        "// C",
+        "const sizes = parts.map((part) => part);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、各欄を数値に変え、その値を新しい配列に並べます。",
+          "speech": "エーは、各欄を数値に変え、その値を新しい配列に並べます。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、変換した値に 1 を足すので、幅は 9 になります。",
+          "speech": "ビーは、変換した値にいちを足すので、はばはきゅうになります。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、同じ値を返すので、配列の中身は文字列のままです。",
+          "speech": "シーは、同じ値を返すので、配列の中身は文字列のままです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-size-count",
+      "kind": "code",
+      "role": "apply",
+      "title": "変換後の欄数を確認する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        }
+      ],
+      "code": [
+        "const text = \"8x4x6\";",
+        "const sizes = text.split(\"x\").map(Number);",
+        "if (sizes.length !== 3) {",
+        "  console.log(\"欄数エラー\");",
+        "}"
+      ],
+      "show": [
+        0,
+        4
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "sizes",
+          "欄数",
+          "条件"
+        ]
+      },
+      "beats": [
+        {
+          "say": "分割と変換を、一行につなげます。",
+          "type": [
+            1
+          ],
+          "focus": [
+            1
+          ],
+          "set": {
+            "sizes": "[8,4,6]"
+          }
+        },
+        {
+          "say": "変換後の配列で、欄数を調べます。",
+          "type": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "sizes.length"
+          },
+          "set": {
+            "欄数": "3"
+          }
+        },
+        {
+          "say": "今回は三つなので、この条件は成り立ちません。",
+          "type": [
+            3
+          ],
+          "part": {
+            "line": 2,
+            "text": "!== 3"
+          },
+          "set": {
+            "条件": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-size-integers",
+      "kind": "code",
+      "role": "explain",
+      "title": "変換した値がすべて整数か調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
+        },
+        {
+          "ref": "SRC-mdn-js-math-floor-20261204",
+          "quote": "The Math.floor() static method always rounds down and returns the largest integer less than or equal to a given number."
+        }
+      ],
+      "code": [
+        "const text = \"8x4x6\";",
+        "const sizes = text.split(\"x\").map(Number);",
+        "const integers = sizes.every((size) =>",
+        "  Number.isFinite(size) && Math.floor(size) === size",
+        ");",
+        "console.log(integers);"
+      ],
+      "show": [
+        0,
+        1,
+        4
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "sizes",
+          "幅",
+          "切り捨てた値",
+          "integers"
+        ]
+      },
+      "beats": [
+        {
+          "say": "every では、配列の値を一つずつ確かめます。",
+          "speech": "エブリでは、配列の値を一つずつ確かめます。",
+          "type": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "every"
+          },
+          "set": {
+            "sizes": "[8,4,6]"
+          }
+        },
+        {
+          "say": "まず、値が有限かどうかを確かめます。",
+          "type": [
+            3
+          ],
+          "part": {
+            "line": 3,
+            "text": "Number.isFinite(size)"
+          },
+          "set": {
+            "幅": "8"
+          }
+        },
+        {
+          "say": "幅の 8 を切り捨てても、値は 8 のままです。",
+          "speech": "はばのはちを切り捨てても、値ははちのままです。",
+          "part": {
+            "line": 3,
+            "text": "Math.floor(size)"
+          },
+          "set": {
+            "切り捨てた値": "8"
+          }
+        },
+        {
+          "say": "切り捨てた値が元と等しければ、整数です。",
+          "part": {
+            "line": 3,
+            "text": "=== size"
+          }
+        },
+        {
+          "say": "すべての欄が整数なので、every は true です。",
+          "speech": "すべての欄が整数なので、エブリはトゥルーです。",
+          "type": [
+            5
+          ],
+          "focus": [
+            5
+          ],
+          "set": {
+            "integers": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚の寸法の読み取り結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-math-floor-20261204",
+          "quote": "The Math.floor() static method always rounds down and returns the largest integer less than or equal to a given number."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readSize(text: string): number[] | string {",
+        "  const sizes = text.split(\"x\").map(Number);",
+        "  if (sizes.length !== 3) { return \"欄数エラー\"; }",
+        "  const integers = sizes.every((size) =>",
+        "    Number.isFinite(size) && Math.floor(size) === size",
+        "  );",
+        "  if (!integers) { return \"整数のみ\"; }",
+        "  return sizes;",
+        "}",
+        "console.log(readSize(\"8x4x6\"));",
+        "console.log(readSize(\"8x4x2.5\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readSize(\"8x4x6\")",
+            "result": "[8,4,6]"
+          },
+          {
+            "call": "readSize(\"8x4x2.5\")",
+            "result": "整数のみ"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の入力では、幅、奥行き、高さの数値が返ります。",
+          "type": [
+            9
+          ],
+          "focus": [
+            9
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "最後の欄が 2.5 の入力で、違いを確かめます。",
+          "speech": "最後の欄がにてんごの入力で、違いを確かめます。",
+          "type": [
+            10
+          ],
+          "part": {
+            "line": 10,
+            "text": "\"8x4x2.5\""
+          }
+        },
+        {
+          "say": "2.5 は、切り捨てると 2 になります。",
+          "speech": "にてんごは、切り捨てるとにになります。",
+          "part": {
+            "line": 4,
+            "text": "Math.floor(size)"
+          }
+        },
+        {
+          "say": "切り捨てた値が元と異なるため、整数のみが返ります。",
+          "focus": [
+            6
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

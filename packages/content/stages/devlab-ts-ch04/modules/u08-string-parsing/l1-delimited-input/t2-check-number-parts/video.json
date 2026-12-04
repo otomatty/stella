@@ -1,0 +1,635 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "区切った棚の計測値を、空の欄と有限な数にできない欄を断りながら数値にできる。",
+    "stuck": "空白だけの欄や無限大を、計測済みの数値と一緒に集めてしまう。",
+    "points": [
+      "欄ごとに空欄と有限性を確かめ、通った数値を集めます。"
+    ],
+    "leaveOut": [
+      "語の表記をそろえる処理",
+      "計測値の範囲の検証"
+    ]
+  },
+  "summary": [
+    "trim で欄の前後の空白を除きます。",
+    "空欄と有限性を別々に確かめます。",
+    "確認を通った数値を配列の末尾に足します。"
+  ],
+  "scenes": [
+    {
+      "id": "depth-fields",
+      "kind": "code",
+      "role": "example",
+      "title": "棚の奥行きの入力",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
+        }
+      ],
+      "code": [
+        "const text = \"25; 30\";",
+        "const parts = text.split(\";\");",
+        "console.log(parts);"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "先頭の欄",
+          "次の欄"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚の奥行きは、センチメートルで記録します。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "入力": "\"25; 30\""
+          }
+        },
+        {
+          "say": "セミコロンで、棚ごとの欄を分けます。",
+          "type": [
+            1
+          ],
+          "part": {
+            "line": 1,
+            "text": "\";\""
+          },
+          "set": {
+            "先頭の欄": "\"25\""
+          }
+        },
+        {
+          "say": "次の欄には、数字の前に空白があります。",
+          "type": [
+            2
+          ],
+          "focus": [
+            2
+          ],
+          "set": {
+            "次の欄": "\" 30\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare-depth",
+      "kind": "code",
+      "role": "syntax",
+      "title": "欄を順に数値へ変える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive. Specially, BigInts values are converted to numbers instead of throwing. If value is absent, it becomes 0."
+        }
+      ],
+      "code": [
+        "const parts = [\"25\", \" 30\"];",
+        "for (const part of parts) {",
+        "  const field = part.trim();",
+        "  const depth = Number(field);",
+        "  console.log(depth);",
+        "}"
+      ],
+      "show": [
+        0,
+        5
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "part",
+          "field",
+          "depth"
+        ]
+      },
+      "beats": [
+        {
+          "say": "分けた欄を先頭から一つずつ読みます。",
+          "type": [
+            1
+          ],
+          "focus": [
+            1
+          ],
+          "set": {
+            "part": "\"25\""
+          }
+        },
+        {
+          "say": "trim で、欄の前後の空白を除きます。",
+          "speech": "トリムで、欄の前後の空白を除きます。",
+          "type": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "trim"
+          },
+          "set": {
+            "field": "\"25\""
+          }
+        },
+        {
+          "say": "Number に渡すと、数値の 25 になります。",
+          "speech": "ナンバーに渡すと、数値のにじゅうごになります。",
+          "type": [
+            3
+          ],
+          "part": {
+            "line": 3,
+            "text": "Number(field)"
+          },
+          "set": {
+            "depth": "25"
+          }
+        },
+        {
+          "say": "数値にした値が、その棚の奥行きです。",
+          "type": [
+            4
+          ],
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reject-depth-field",
+      "kind": "code",
+      "role": "syntax",
+      "title": "空欄と有限性を別々に確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical OR (||)\texpr1 || expr2\tReturns expr1 if it can be converted to true; otherwise, returns expr2. Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        }
+      ],
+      "code": [
+        "const text = \"25; 30\";",
+        "for (const part of text.split(\";\")) {",
+        "  const field = part.trim();",
+        "  const depth = Number(field);",
+        "  const empty = field === \"\";",
+        "  const nonFinite = !Number.isFinite(depth);",
+        "  const invalid = empty || nonFinite;",
+        "  console.log(invalid);",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        8
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "empty",
+          "nonFinite",
+          "invalid"
+        ]
+      },
+      "beats": [
+        {
+          "say": "空欄かどうかは、空文字列と比べます。",
+          "type": [
+            4
+          ],
+          "part": {
+            "line": 4,
+            "text": "field === \"\""
+          },
+          "set": {
+            "empty": "false"
+          }
+        },
+        {
+          "say": "数値の方は、Number.isFinite で確かめます。",
+          "speech": "数値の方は、ナンバードットイズファイナイトで確かめます。",
+          "type": [
+            5
+          ],
+          "part": {
+            "line": 5,
+            "text": "Number.isFinite(depth)"
+          },
+          "set": {
+            "nonFinite": "false"
+          }
+        },
+        {
+          "say": "どちらかの条件が成り立つ欄を断ります。",
+          "type": [
+            6
+          ],
+          "part": {
+            "line": 6,
+            "text": "empty || nonFinite"
+          }
+        },
+        {
+          "say": "先頭の 25 は、どちらの条件にも当てはまりません。",
+          "speech": "先頭のにじゅうごは、どちらの条件にも当てはまりません。",
+          "type": [
+            7
+          ],
+          "focus": [
+            7
+          ],
+          "set": {
+            "invalid": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-depth-condition-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "欄を断る条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical OR (||)\texpr1 || expr2\tReturns expr1 if it can be converted to true; otherwise, returns expr2. Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
+        }
+      ],
+      "code": [
+        "// empty は空欄のとき true",
+        "// nonFinite は有限でないとき true",
+        "// A",
+        "const invalid = empty;",
+        "// B",
+        "const invalid = nonFinite;",
+        "// C",
+        "const invalid = empty || nonFinite;"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "空欄も有限でない値も断る条件はどれでしょうか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-depth-condition-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "欄を断る条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical OR (||)\texpr1 || expr2\tReturns expr1 if it can be converted to true; otherwise, returns expr2. Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
+        }
+      ],
+      "code": [
+        "// empty は空欄のとき true",
+        "// nonFinite は有限でないとき true",
+        "// A",
+        "const invalid = empty;",
+        "// B",
+        "const invalid = nonFinite;",
+        "// C",
+        "const invalid = empty || nonFinite;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、空欄だけを断る条件です。",
+          "speech": "エーは、空欄だけを断る条件です。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、有限でない値だけを断る条件です。",
+          "speech": "ビーは、有限でない値だけを断る条件です。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、片方だけ成り立つときも断ります。",
+          "speech": "シーは、片方だけ成り立つときも断ります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collect-depths",
+      "kind": "code",
+      "role": "apply",
+      "title": "確認を通った計測値を集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "function readDepths(text: string): number[] | string {",
+        "  const depths: number[] = [];",
+        "  for (const part of text.split(\";\")) {",
+        "    const field = part.trim();",
+        "    const depth = Number(field);",
+        "    if (field === \"\" || !Number.isFinite(depth)) {",
+        "      return \"計測値エラー\";",
+        "    }",
+        "    depths.push(depth);",
+        "  }",
+        "  return depths;",
+        "}",
+        "console.log(readDepths(\"25; 30\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "field",
+          "depths",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "数値を集める配列は、空から始めます。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "depths": "[]"
+          }
+        },
+        {
+          "say": "確認を通った 25 を、配列の末尾に足します。",
+          "speech": "確認を通ったにじゅうごを、配列の末尾に足します。",
+          "part": {
+            "line": 8,
+            "text": "push(depth)"
+          },
+          "set": {
+            "depths": "[25]"
+          }
+        },
+        {
+          "say": "次の欄も、前の空白を除いてから調べます。",
+          "part": {
+            "line": 3,
+            "text": "trim()"
+          },
+          "set": {
+            "field": "\"30\""
+          }
+        },
+        {
+          "say": "次の数値も、同じ配列の末尾に足します。",
+          "part": {
+            "line": 8,
+            "text": "push(depth)"
+          },
+          "set": {
+            "depths": "[25,30]"
+          }
+        },
+        {
+          "say": "すべての欄を読んだあとで、配列を返します。",
+          "focus": [
+            10
+          ]
+        },
+        {
+          "say": "この入力では、25 と 30 の配列が返ります。",
+          "speech": "この入力では、にじゅうごとさんじゅうの配列が返ります。",
+          "type": [
+            12
+          ],
+          "focus": [
+            12
+          ],
+          "set": {
+            "戻り値": "[25,30]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-depth-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "空欄と無限大の結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readDepths(text: string): number[] | string {",
+        "  const depths: number[] = [];",
+        "  for (const part of text.split(\";\")) {",
+        "    const field = part.trim();",
+        "    const depth = Number(field);",
+        "    if (field === \"\" || !Number.isFinite(depth)) {",
+        "      return \"計測値エラー\";",
+        "    }",
+        "    depths.push(depth);",
+        "  }",
+        "  return depths;",
+        "}",
+        "console.log(readDepths(\"25; \"));",
+        "console.log(readDepths(\"25;Infinity\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readDepths(\"25; \")",
+            "result": "計測値エラー"
+          },
+          {
+            "call": "readDepths(\"25;Infinity\")",
+            "result": "計測値エラー"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "空白だけの欄は、trim のあとで空文字列です。",
+          "speech": "空白だけの欄は、トリムのあとで空文字列です。",
+          "type": [
+            12
+          ],
+          "part": {
+            "line": 3,
+            "text": "part.trim()"
+          }
+        },
+        {
+          "say": "空欄の条件が成り立ち、計測値エラーが返ります。",
+          "part": {
+            "line": 5,
+            "text": "field === \"\""
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "Infinity は有限な数値ではありません。",
+          "speech": "インフィニティは有限な数値ではありません。",
+          "type": [
+            13
+          ],
+          "part": {
+            "line": 5,
+            "text": "Number.isFinite(depth)"
+          }
+        },
+        {
+          "say": "この欄でも、計測値エラーが返ります。",
+          "focus": [
+            6
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}
