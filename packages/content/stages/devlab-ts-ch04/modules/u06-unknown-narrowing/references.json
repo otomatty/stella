@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@7",
-  "contentHash": "c91b30ff0f05e2ba354f42da4fb3ab9f931eef6349b2e8c12891e300a6e438ca",
+  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@8",
+  "contentHash": "7666ce35ff35489f3bfc7f93a5b3ed73eb508c71b6d19f3da0b85c2fedef4f95",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -95,9 +95,10 @@
         "SRC-mdn-js-trim-20261119",
         "SRC-mdn-js-number-isfinite-20261204",
         "SRC-mdn-js-typeof",
-        "SRC-typescriptbook-statements-ternary-operator"
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-values-types-variables-number"
       ],
-      "usedFor": "スライドと絵コンテで参照。数値と文字列の分岐、空欄の除外と有限性の確認を、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。数値と文字列の分岐、空欄の除外と有限性の確認を、コード例・確認問題・呼び出し結果で説明。数値にならない変換結果と有限性の判定を絵コンテで説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

@@ -25,6 +25,10 @@
         {
           "ref": "SRC-mdn-js-trim-20261119",
           "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-lexical-grammar-20261204",
+          "quote": "\\t\ttab (U+0009 CHARACTER TABULATION)"
         }
       ],
       "code": [
@@ -85,8 +89,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "\\s\tNone\tCharacter class escape representing whitespace characters"
+          "ref": "SRC-mdn-js-regexp-character-class-escape-20261204",
+          "quote": "\\s\n\nMatches any whitespace or line terminator character."
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
@@ -162,8 +166,8 @@
           "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
         },
         {
-          "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "\\s\tNone\tCharacter class escape representing whitespace characters"
+          "ref": "SRC-mdn-js-regexp-character-class-escape-20261204",
+          "quote": "\\s\n\nMatches any whitespace or line terminator character."
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
@@ -200,8 +204,8 @@
           "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
         },
         {
-          "ref": "SRC-mdn-js-regexp-reference-20261204",
-          "quote": "\\s\tNone\tCharacter class escape representing whitespace characters"
+          "ref": "SRC-mdn-js-regexp-character-class-escape-20261204",
+          "quote": "\\s\n\nMatches any whitespace or line terminator character."
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
@@ -349,16 +353,16 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-trim-20261119",
-          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+          "ref": "SRC-mdn-js-lexical-grammar-20261204",
+          "quote": "U+0009\tCharacter tabulation\t<TAB>\tHorizontal tabulation\t\\t"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-character-class-escape-20261204",
+          "quote": "\\s\n\nMatches any whitespace or line terminator character."
         },
         {
           "ref": "SRC-mdn-js-string-split-20261203",
           "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
-        },
-        {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
       "code": [

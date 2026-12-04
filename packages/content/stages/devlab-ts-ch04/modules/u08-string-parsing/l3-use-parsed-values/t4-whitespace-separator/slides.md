@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-string-split-20261203, SRC-mdn-js-trim-20261119, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-array-length-20261204, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-mdn-js-string-split-20261203, SRC-mdn-js-trim-20261119, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-array-length-20261204, SRC-mdn-js-comparison-20261119, SRC-mdn-js-lexical-grammar-20261204, SRC-mdn-js-regexp-character-class-escape-20261204]
 id: 8-3-4
 title: 空白のまとまりを区切りにする
 takeaway: "前後の空白を trim で除き、split(/\\s+/) で空白のまとまりを一つの区切りとして扱います。"

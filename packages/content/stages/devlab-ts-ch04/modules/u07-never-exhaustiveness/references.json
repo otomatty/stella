@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@8",
-  "contentHash": "1bd00aa17be0ed4e0f1cb1e900eb688fdc2a0d8607e0faa052f814b0764a5378",
+  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@9",
+  "contentHash": "ad579c057b481e17836b6d799d3833d2bba9f65ab4c481789d5f5d7637c09ed5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

@@ -126,16 +126,16 @@
       "kind": "code",
       "sources": [
         {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
           "ref": "SRC-mdn-js-rangeerror-20261204",
           "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
         },
         {
-          "ref": "SRC-mdn-js-instanceof-20261204",
-          "quote": "The instanceof operator tests to see if the prototype property of a constructor appears anywhere in the prototype chain of an object. The return value is a boolean value. Its behavior can be customized with Symbol.hasInstance."
-        },
-        {
-          "ref": "SRC-mdn-js-error-message-20261204",
-          "quote": "By default, the message property is an empty string, but this behavior can be overridden for an instance by specifying a message as the first argument to the Error constructor."
+          "ref": "SRC-mdn-js-rangeerror-constructor-20261204",
+          "quote": "Note: RangeError() can be called with or without new. Both create a new RangeError instance.\n\nParameters\nmessage Optional\n\nHuman-readable description of the error."
         }
       ],
       "code": [
@@ -147,11 +147,7 @@
         "      throw new RangeError(\"上限です\");",
         "    }",
         "    return { done: true, notice: `延長${days}日` };",
-        "  } catch (error) {",
-        "    const notice = error instanceof Error ? error.message : \"受付失敗\";",
-        "    return { done: false, notice };",
-        "  }",
-        "}"
+        "  } catch (error) {"
       ],
       "show": true,
       "beats": [
@@ -184,6 +180,69 @@
             "line": 8,
             "text": "catch"
           }
+        }
+      ]
+    },
+    {
+      "id": "pick-renewal-notice",
+      "role": "explain",
+      "title": "捉えた例外から案内を取る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests to see if the prototype property of a constructor appears anywhere in the prototype chain of an object. The return value is a boolean value."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "By default, the message property is an empty string, but this behavior can be overridden for an instance by specifying a message as the first argument to the Error constructor."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function renew(text: string): Renewal {",
+        "  try {",
+        "    if (!/^[1-9]$/.test(text)) { throw new Error(\"日数を確認\"); }",
+        "    const days = Number(text);",
+        "    if (days > 3) {",
+        "      throw new RangeError(\"上限です\");",
+        "    }",
+        "    return { done: true, notice: `延長${days}日` };",
+        "  } catch (error) {",
+        "    const notice = error instanceof Error ? error.message : \"受付失敗\";",
+        "    return { done: false, notice };",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "beats": [
+        {
+          "say": "catch で受け取った値を調べます。",
+          "speech": "キャッチで受け取った値を調べます。",
+          "part": {
+            "line": 8,
+            "text": "error"
+          }
+        },
+        {
+          "say": "instanceof で Error かを確かめます。",
+          "speech": "インスタンスオブでエラーかを確かめます。",
+          "part": {
+            "line": 9,
+            "text": "error instanceof Error"
+          },
+          "type": [9]
+        },
+        {
+          "say": "Error なら、message に入っている理由を使います。",
+          "speech": "エラーなら、メッセージに入っている理由を使います。",
+          "part": {
+            "line": 9,
+            "text": "error.message"
+          }
         },
         {
           "say": "失敗の案内を notice に入れて返します。",
@@ -191,7 +250,8 @@
           "part": {
             "line": 10,
             "text": "return { done: false, notice }"
-          }
+          },
+          "type": [10, 11, 12]
         }
       ]
     },
@@ -312,68 +372,6 @@
               "kind": "cross"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "pick-renewal-notice",
-      "role": "explain",
-      "title": "捉えた例外から案内を取る",
-      "kind": "code",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-builtin-api-error",
-          "quote": "もし捕捉した値があるクラスのインスタンスまたはある型であるかを判定したい場合はinstanceof, keyofあるいは型ガードを使います。"
-        },
-        {
-          "ref": "SRC-typescriptbook-builtin-api-error",
-          "quote": "const err: CustomeError = new CustomeError(\"FAILED!\");\nconsole.log(err.name);\n\"Error\"\nconsole.log(err.message);\n\"FAILED!\""
-        },
-        {
-          "ref": "SRC-typescriptbook-statements-exception",
-          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
-        }
-      ],
-      "code": [
-        "function renew(text: string): Renewal {",
-        "  try {",
-        "    if (!/^[1-9]$/.test(text)) { throw new Error(\"日数を確認\"); }",
-        "    const days = Number(text);",
-        "    if (days > 3) {",
-        "      throw new RangeError(\"上限です\");",
-        "    }",
-        "    return { done: true, notice: `延長${days}日` };",
-        "  } catch (error) {",
-        "    const notice = error instanceof Error ? error.message : \"受付失敗\";",
-        "    return { done: false, notice };",
-        "  }",
-        "}"
-      ],
-      "show": true,
-      "beats": [
-        {
-          "say": "catch で受け取った値を調べます。",
-          "speech": "キャッチで受け取った値を調べます。",
-          "part": {
-            "line": 8,
-            "text": "error"
-          }
-        },
-        {
-          "say": "instanceof で Error かを確かめます。",
-          "speech": "インスタンスオブでエラーかを確かめます。",
-          "part": {
-            "line": 9,
-            "text": "error instanceof Error"
-          }
-        },
-        {
-          "say": "Error なら、message に入っている理由を使います。",
-          "speech": "エラーなら、メッセージに入っている理由を使います。",
-          "part": {
-            "line": 9,
-            "text": "error.message"
-          }
         }
       ]
     },

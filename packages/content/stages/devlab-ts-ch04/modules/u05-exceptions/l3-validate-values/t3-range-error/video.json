@@ -85,8 +85,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-mdn-js-logical-or-20261119",
-          "quote": "If x can be converted to true, returns x; else, returns y."
+          "ref": "SRC-mdn-js-rangeerror-constructor-20261204",
+          "quote": "Note: RangeError() can be called with or without new. Both create a new RangeError instance.\n\nParameters\nmessage Optional\n\nHuman-readable description of the error."
         },
         {
           "ref": "SRC-mdn-js-rangeerror-20261204",

@@ -342,8 +342,8 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
-          "quote": "typeof null is actually \"object\"!"
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
         },
         {
           "ref": "SRC-mdn-js-logical-and-20261119",

@@ -76,16 +76,16 @@
       "kind": "code",
       "sources": [
         {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "For example, with the code: \"value\" in x where \"value\" is a string literal and x is a union type."
+        },
+        {
           "ref": "SRC-mdn-js-in-operator-20261204",
           "quote": "An expression with precedence 9 (relational operators) or above. Its value is coerced to a property key (a string or symbol)."
         },
         {
           "ref": "SRC-mdn-js-in-operator-20261204",
           "quote": "An expression with precedence 10 (bitwise shift) or above that evaluates to the object to check."
-        },
-        {
-          "ref": "SRC-mdn-js-in-operator-20261204",
-          "quote": "The in operator returns true if the specified property is in the specified object or its prototype chain."
         }
       ],
       "code": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u08-string-parsing@10",
-  "contentHash": "54343a99790e8884b460af005cfa50ecd507d3aa3d5ed94ffce148a81d4868ad",
+  "unitId": "devlab-ts-ch04/u08-string-parsing@11",
+  "contentHash": "27925d39d06e386bfaef35da33e55dc47ba5254390b31d0867137e9f7c1da805",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -208,9 +208,11 @@
         "SRC-mdn-js-regexp-quantifier-20261204",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-mdn-js-array-length-20261204",
-        "SRC-mdn-js-comparison-20261119"
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-lexical-grammar-20261204",
+        "SRC-mdn-js-regexp-character-class-escape-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。連続する空白を一つの区切りにする分割を、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。連続する空白を一つの区切りにする分割を、コード例・確認問題・呼び出し結果で説明。タブの表記と、空白として分割できる根拠を絵コンテで参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -228,9 +230,11 @@
         "SRC-mdn-js-return-20261119",
         "SRC-mdn-js-rangeerror-20261204",
         "SRC-mdn-js-instanceof-20261204",
-        "SRC-mdn-js-error-message-20261204"
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-rangeerror-constructor-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。読み取りと受付の例外を同じ形の結果にする流れを、コード例・確認問題・呼び出し結果で説明。RangeError、instanceof、message に基づいて失敗時の案内を返す流れを絵コンテで確認。",
+      "usedFor": "スライドと絵コンテで参照。読み取りと受付の例外を同じ形の結果にする流れを、コード例・確認問題・呼び出し結果で説明。RangeError、instanceof、message に基づいて失敗時の案内を返す流れを絵コンテで確認。例外を受け取る場面と、案内を組み立てる場面の根拠を更新。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

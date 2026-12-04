@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-number-20261119, SRC-mdn-js-trim-20261119, SRC-mdn-js-number-isfinite-20261204, SRC-mdn-js-typeof, SRC-typescriptbook-statements-ternary-operator]
+sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-number-20261119, SRC-mdn-js-trim-20261119, SRC-mdn-js-number-isfinite-20261204, SRC-mdn-js-typeof, SRC-typescriptbook-statements-ternary-operator, SRC-typescriptbook-values-types-variables-number]
 id: 6-2-2
 title: 違う型の値から有限な数値を得る
 takeaway: "延滞日数は、数値か空でない文字列から数値を用意し、有限な場合だけ採用します。"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u05-exceptions@8",
-  "contentHash": "038e6c6ad6401ccb112409fd311f85e4f9bc429f270502e68d7a4ad1eed5f9f1",
+  "unitId": "devlab-ts-ch04/u05-exceptions@9",
+  "contentHash": "de640d3c2cd49b2cc6552dc28b31c7d336379717830fc23827a3889cd8221f7f",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -192,9 +192,10 @@
         "SRC-mdn-js-number-20261119",
         "SRC-mdn-js-try-catch-20261204",
         "SRC-mdn-js-return-20261119",
-        "SRC-mdn-js-number-max-safe-integer-20261204"
+        "SRC-mdn-js-number-max-safe-integer-20261204",
+        "SRC-mdn-js-number-issafeinteger-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。長い資料番号の変換で桁を保つ書き方と、変換に失敗したときの処理をコード例・確認問題・実行結果で説明。安全な整数の範囲と、元の文字列から BigInt に変換した結果を絵コンテで確認。",
+      "usedFor": "スライドと絵コンテで参照。長い資料番号の変換で桁を保つ書き方と、変換に失敗したときの処理をコード例・確認問題・実行結果で説明。安全な整数の範囲と、元の文字列から BigInt に変換した結果を絵コンテで確認。安全な整数の範囲を超える変換で丸めが起こる例も参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -227,9 +228,10 @@
         "SRC-typescriptbook-functions-void-type",
         "SRC-mdn-js-try-catch-20261204",
         "SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204",
-        "SRC-mdn-js-error-message-20261204"
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-rangeerror-constructor-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。閲覧席の範囲外を RangeError で伝え、捕まえた例外から理由を読む流れをコード例・確認問題・実行結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。閲覧席の範囲外を RangeError で伝え、捕まえた例外から理由を読む流れをコード例・確認問題・実行結果で説明。RangeError の生成時に渡すメッセージの仕様を参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

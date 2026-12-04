@@ -460,8 +460,8 @@
           "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
         },
         {
-          "ref": "SRC-mdn-js-number-20261119",
-          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "NaNは非数(not-a-number)を表す変数です。JavaScriptでは、処理の結果、数値にならない場合にNaNを返すことがあります。"
         },
         {
           "ref": "SRC-mdn-js-number-isfinite-20261204",
@@ -512,9 +512,10 @@
           "row": [1]
         },
         {
-          "say": "休を変換した結果は、有限な数値ではありません。",
+          "say": "休を渡した結果は、集計から外す null です。",
           "focus": [5, 9],
-          "row": [2]
+          "row": [2],
+          "speech": "きゅうを渡した結果は、集計から外すヌルです。"
         }
       ]
     },

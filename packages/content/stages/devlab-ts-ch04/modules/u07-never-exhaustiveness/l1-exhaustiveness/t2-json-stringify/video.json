@@ -6,7 +6,7 @@
     "points": ["文字列の棚コードを JSON.stringify に渡すと、引用符を含む JSON 文字列になる。"],
     "leaveOut": ["変換できない値、整形、オプション引数。"]
   },
-  "summary": ["元の棚コードの表示は H6", "JSON.stringify の結果は引用符付きの H6"],
+  "summary": ["元の棚コードは H6 の二文字", "JSON.stringify の結果は引用符付きの H6"],
   "scenes": [
     {
       "id": "raw-shelf-code",

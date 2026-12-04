@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-typescriptbook-statements-exception, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-or-20261119, SRC-mdn-js-rangeerror-20261204, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-void-type, SRC-mdn-js-try-catch-20261204, SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204, SRC-mdn-js-error-message-20261204]
+sourceRefs: [SRC-typescriptbook-builtin-api-error, SRC-typescriptbook-statements-exception, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-or-20261119, SRC-mdn-js-rangeerror-20261204, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-void-type, SRC-mdn-js-try-catch-20261204, SRC-typescriptlang-tsconfig-use-unknown-in-catch-variables-20261204, SRC-mdn-js-error-message-20261204, SRC-mdn-js-rangeerror-constructor-20261204]
 id: 5-3-3
 title: 範囲外を例外の種類で伝える
 takeaway: "閲覧席の番号が許された範囲から外れたら RangeError を投げます。"
