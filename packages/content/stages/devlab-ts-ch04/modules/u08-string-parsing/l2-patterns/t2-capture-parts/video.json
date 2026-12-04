@@ -1,0 +1,530 @@
+{
+  "schema": 2,
+  "summary": [
+    "exec は、一致の結果を配列で返します。",
+    "添字 0 は一致全体、添字 1 は最初の丸かっこの部分です。",
+    "一致しないときは null が返ります。"
+  ],
+  "brief": {
+    "goal": "`/^棚(\\d+)$/.exec(text)` で棚番号の数字部分を取り出し、一致が無ければ別の案内を出せる。",
+    "stuck": "棚札全体の照合結果から、案内に使う数字の文字列だけを選びたい。",
+    "points": [
+      "数字の部分を丸かっこで囲み、exec の結果から添字 1 で読みます。"
+    ],
+    "leaveOut": [
+      "名前付きのグループ",
+      "フラグと検索の再開位置"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf-label-input",
+      "kind": "code",
+      "role": "example",
+      "title": "案内に使う棚番号",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        }
+      ],
+      "code": [
+        "const text = \"棚27\";",
+        "const pattern = /^棚\\d+$/;"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "棚札",
+          "案内に使う部分"
+        ]
+      },
+      "beats": [
+        {
+          "say": "書架の札には、数字の前に棚の字が付きます。",
+          "part": {
+            "line": 0,
+            "text": "\"棚27\""
+          },
+          "type": [
+            0
+          ],
+          "set": {
+            "棚札": "\"棚27\""
+          }
+        },
+        {
+          "say": "案内に使うのは、数字の 27 です。",
+          "speech": "案内に使うのは、数字の二十七です。",
+          "part": {
+            "line": 0,
+            "text": "27"
+          },
+          "set": {
+            "案内に使う部分": "\"27\""
+          }
+        },
+        {
+          "say": "数字が一つ以上続く部分を照合します。",
+          "part": {
+            "line": 1,
+            "text": "\\d+"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "この式は、棚の字を含めて末尾まで照合します。",
+          "part": {
+            "line": 1,
+            "text": "$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capture-shelf-digits",
+      "kind": "code",
+      "role": "syntax",
+      "title": "一致全体と数字部分を配列で見る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "Capturing group: (...)\nMatches a subpattern and remembers information about the match."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "The returned array has the matched text as the first item, and then one item for each capturing group of the matched text."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-capturing-group-20261204",
+          "quote": "Even in exec()'s result array, capturing groups are accessed by numbers 1, 2, etc., because the 0 element is the entire match."
+        }
+      ],
+      "code": [
+        "const text = \"棚27\";",
+        "const match = /^棚(\\d+)$/.exec(text);",
+        "if (match !== null) {",
+        "  console.log(match[0]);",
+        "  console.log(match[1]);",
+        "}"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "添字 0",
+          "添字 1"
+        ]
+      },
+      "beats": [
+        {
+          "say": "取り出したい数字の部分を丸かっこで囲みます。",
+          "part": {
+            "line": 1,
+            "text": "(\\d+)"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "丸かっこが、数字に一致した部分を記録します。",
+          "term": {
+            "text": "キャプチャグループ",
+            "note": "一致した部分を記録"
+          }
+        },
+        {
+          "say": "exec で、棚札を照合します。",
+          "speech": "エグゼックで、棚札を照合します。",
+          "term": {
+            "text": "exec",
+            "ruby": "えぐぜっく",
+            "note": "照合の結果を返す"
+          }
+        },
+        {
+          "say": "一致すると、match に結果の配列が入ります。",
+          "speech": "一致すると、マッチに結果の配列が入ります。",
+          "part": {
+            "line": 1,
+            "text": "match"
+          }
+        },
+        {
+          "say": "添字 0 には、一致全体の棚27が入ります。",
+          "speech": "添字ゼロには、一致全体の棚二十七が入ります。",
+          "part": {
+            "line": 3,
+            "text": "match[0]"
+          },
+          "type": [
+            2,
+            3,
+            5
+          ],
+          "set": {
+            "添字 0": "\"棚27\""
+          }
+        },
+        {
+          "say": "添字 1 には、丸かっこに対応する 27 が入ります。",
+          "speech": "添字一には、丸かっこに対応する二十七が入ります。",
+          "part": {
+            "line": 4,
+            "text": "match[1]"
+          },
+          "type": [
+            4
+          ],
+          "set": {
+            "添字 1": "\"27\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-index-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "案内に使う棚番号の添字",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "The returned array has the matched text as the first item, and then one item for each capturing group of the matched text."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-capturing-group-20261204",
+          "quote": "Even in exec()'s result array, capturing groups are accessed by numbers 1, 2, etc., because the 0 element is the entire match."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "index\nThe 0-based index of the match in the string."
+        }
+      ],
+      "code": [
+        "const text = \"棚27\";",
+        "const match = /^棚(\\d+)$/.exec(text);",
+        "if (match !== null) {",
+        "",
+        "// A",
+        "  console.log(match[1]);",
+        "// B",
+        "  console.log(match[0]);",
+        "// C",
+        "  console.log(match.index);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "数字の 27 だけを表示する行はどれでしょうか。",
+          "speech": "数字の二十七だけを表示する行はどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-index-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "案内に使う棚番号の添字の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "The returned array has the matched text as the first item, and then one item for each capturing group of the matched text."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-capturing-group-20261204",
+          "quote": "Even in exec()'s result array, capturing groups are accessed by numbers 1, 2, etc., because the 0 element is the entire match."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "index\nThe 0-based index of the match in the string."
+        }
+      ],
+      "code": [
+        "const text = \"棚27\";",
+        "const match = /^棚(\\d+)$/.exec(text);",
+        "if (match !== null) {",
+        "",
+        "// A",
+        "  console.log(match[1]);",
+        "// B",
+        "  console.log(match[0]);",
+        "// C",
+        "  console.log(match.index);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、最初の丸かっこに一致した 27 を表示します。",
+          "speech": "エーは、最初の丸かっこに一致した二十七を表示します。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、一致全体の棚27を表示します。",
+          "speech": "ビーは、一致全体の棚二十七を表示します。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、照合が始まった位置の 0 を表示します。",
+          "speech": "シーは、照合が始まった位置のゼロを表示します。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handle-missing-shelf-match",
+      "kind": "code",
+      "role": "apply",
+      "title": "一致しない棚札の案内を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "If the match fails, the exec() method returns null, and sets the regex's lastIndex to 0."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function shelfDigits(text: string): string {",
+        "  const match = /^棚(\\d+)$/.exec(text);",
+        "  if (match === null) {",
+        "    return \"棚を確認\";",
+        "  }",
+        "  const digits = match[1];",
+        "  return digits ?? \"棚を確認\";",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "棚札",
+          "match",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "shelfDigits で、箱27を調べます。",
+          "speech": "シェルフディジッツで、箱二十七を調べます。",
+          "part": {
+            "line": 0,
+            "text": "shelfDigits"
+          },
+          "set": {
+            "棚札": "\"箱27\""
+          }
+        },
+        {
+          "say": "棚で始まらないので、exec は null を返します。",
+          "speech": "棚で始まらないので、エグゼックはヌルを返します。",
+          "part": {
+            "line": 1,
+            "text": "exec"
+          },
+          "set": {
+            "match": "null"
+          }
+        },
+        {
+          "say": "match を null と比べます。",
+          "speech": "マッチをヌルと比べます。",
+          "part": {
+            "line": 2,
+            "text": "match === null"
+          }
+        },
+        {
+          "say": "一致が無い棚札には、棚を確認という案内を返します。",
+          "part": {
+            "line": 3,
+            "text": "\"棚を確認\""
+          },
+          "set": {
+            "戻り値": "\"棚を確認\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚札から数字を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-exec-20261204",
+          "quote": "The returned array has the matched text as the first item, and then one item for each capturing group of the matched text."
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "code": [
+        "function shelfDigits(text: string): string {",
+        "  const match = /^棚(\\d+)$/.exec(text);",
+        "  if (match === null) {",
+        "    return \"棚を確認\";",
+        "  }",
+        "  const digits = match[1];",
+        "  return digits ?? \"棚を確認\";",
+        "}",
+        "",
+        "console.log(shelfDigits(\"棚27\"));",
+        "console.log(shelfDigits(\"箱27\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfDigits(\"棚27\")",
+            "result": "\"27\""
+          },
+          {
+            "call": "shelfDigits(\"箱27\")",
+            "result": "\"棚を確認\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚27が一致したら、添字 1 から数字を読みます。",
+          "speech": "棚二十七が一致したら、添字一から数字を読みます。",
+          "part": {
+            "line": 5,
+            "text": "match[1]"
+          }
+        },
+        {
+          "say": "この型設定では、添字で読んだ値に未定義が残ります。",
+          "part": {
+            "line": 5,
+            "text": "digits"
+          }
+        },
+        {
+          "say": "疑問符二つの右に、値が無い場合の案内を書きます。",
+          "part": {
+            "line": 6,
+            "text": "??"
+          }
+        },
+        {
+          "say": "棚27では、数字の文字列が返ります。",
+          "speech": "棚二十七では、数字の文字列が返ります。",
+          "type": [
+            9
+          ],
+          "focus": [
+            9
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "箱27では、棚を確認という案内が返ります。",
+          "speech": "箱二十七では、棚を確認という案内が返ります。",
+          "type": [
+            10
+          ],
+          "focus": [
+            10
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

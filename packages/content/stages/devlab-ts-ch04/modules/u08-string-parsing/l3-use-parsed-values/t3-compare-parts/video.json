@@ -1,0 +1,481 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "区切って数値にした分類番号を先頭から比べ、最初に違う値で棚順を決められる。",
+    "stuck": "分類番号を文字列のまま比べると、数字の大小と棚順が食い違う。",
+    "points": [
+      "区切って数値にした分類番号は、先頭から比べて最初に値が違う欄で棚順を決めます。"
+    ],
+    "leaveOut": [
+      "入力の形と値を検証する方法",
+      "並べ替えメソッドへの渡し方",
+      "課題の解答"
+    ]
+  },
+  "summary": [
+    "区切った欄を数値に変えます。",
+    "同じ位置の値を先頭から比べます。",
+    "最初に値が違う欄で順序を決めます。"
+  ],
+  "scenes": [
+    {
+      "id": "read-classification-labels",
+      "role": "example",
+      "title": "文字列の順序を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strings are compared based on standard lexicographical ordering, using Unicode values."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
+        }
+      ],
+      "code": [
+        "const left = \"2/9\";",
+        "const right = \"2/10\";",
+        "console.log(left < right);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "先頭の欄",
+          "次の欄",
+          "left < right"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚に並べる二つの資料には、分類番号が付いています。",
+          "focus": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "先頭の欄の数字は、どちらも 2 です。",
+          "part": {
+            "line": 0,
+            "text": "2"
+          },
+          "set": {
+            "先頭の欄": "2 と 2"
+          }
+        },
+        {
+          "say": "次の欄では、9 の資料を先に置きたいです。",
+          "part": {
+            "line": 0,
+            "text": "9"
+          },
+          "set": {
+            "次の欄": "9 と 10"
+          }
+        },
+        {
+          "say": "文字列の比較では、左が小さいとは判定されません。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "left < right": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "convert-classification-parts",
+      "role": "syntax",
+      "title": "分類番号の欄を数値にする",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "The split() method of String values takes a pattern and divides this string into an ordered list of substrings by searching for the pattern, puts these substrings into an array, and returns the array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+        }
+      ],
+      "code": [
+        "const a = \"2/9\".split(\"/\").map(Number);",
+        "const b = \"2/10\".split(\"/\").map(Number);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "分けた欄",
+          "a",
+          "b"
+        ]
+      },
+      "beats": [
+        {
+          "say": "左の分類番号を、斜線の位置で分けます。",
+          "part": {
+            "line": 0,
+            "text": "split(\"/\")"
+          },
+          "set": {
+            "分けた欄": "[\"2\", \"9\"]"
+          }
+        },
+        {
+          "say": "Number は、渡された値を数値に変えます。",
+          "speech": "ナンバーは、渡された値を数値に変えます。",
+          "part": {
+            "line": 0,
+            "text": "Number"
+          }
+        },
+        {
+          "say": "map で、区切った欄を一つずつ数値に変えます。",
+          "speech": "マップで、区切った欄を一つずつ数値に変えます。",
+          "part": {
+            "line": 0,
+            "text": "map(Number)"
+          },
+          "set": {
+            "a": "[2, 9]"
+          }
+        },
+        {
+          "say": "右の分類番号も、斜線の位置で分けます。",
+          "part": {
+            "line": 1,
+            "text": "split(\"/\")"
+          },
+          "set": {
+            "分けた欄": "[\"2\", \"10\"]"
+          }
+        },
+        {
+          "say": "右の欄にも同じ変換をかけます。",
+          "part": {
+            "line": 1,
+            "text": "map(Number)"
+          },
+          "set": {
+            "b": "[2, 10]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-matching-positions",
+      "role": "syntax",
+      "title": "最初に違う位置で順序を決める",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function shelfOrder(left: number[], right: number[]): number {",
+        "  for (const [i, x] of left.entries()) {",
+        "    const y = right[i];",
+        "    if (y === undefined || x > y) {",
+        "      return 1;",
+        "    }",
+        "    if (x < y) {",
+        "      return -1;",
+        "    }",
+        "  }",
+        "  return left.length < right.length ? -1 : 0;",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "i",
+          "x",
+          "y",
+          "結果"
+        ]
+      },
+      "beats": [
+        {
+          "say": "entries から、左の位置と値を受け取ります。",
+          "speech": "エントリーズから、左の位置と値を受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "left.entries()"
+          },
+          "set": {
+            "i": "0",
+            "x": "2"
+          }
+        },
+        {
+          "say": "同じ位置の値を、右から読みます。",
+          "part": {
+            "line": 2,
+            "text": "right[i]"
+          },
+          "set": {
+            "y": "2"
+          }
+        },
+        {
+          "say": "同じ値なので、どちらも小さくありません。",
+          "focus": [
+            3,
+            6
+          ]
+        },
+        {
+          "say": "次の位置で、左の値は 9 です。",
+          "part": {
+            "line": 1,
+            "text": "[i, x]"
+          },
+          "set": {
+            "i": "1",
+            "x": "9"
+          }
+        },
+        {
+          "say": "その位置の右の値は 10 です。",
+          "part": {
+            "line": 2,
+            "text": "right[i]"
+          },
+          "set": {
+            "y": "10"
+          }
+        },
+        {
+          "say": "最初に値が違う欄で順序を決めます。",
+          "part": {
+            "line": 6,
+            "text": "x < y"
+          }
+        },
+        {
+          "say": "左が小さいので、マイナス 1 を返します。",
+          "speech": "左が小さいので、マイナスいちを返します。",
+          "part": {
+            "line": 7,
+            "text": "return -1"
+          },
+          "set": {
+            "結果": "-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-left-first-quiz",
+      "role": "quiz",
+      "title": "左の値が小さいときの返し方",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const x = 9;",
+        "const y = 10;",
+        "",
+        "// A",
+        "if (x < y) { return 0; }",
+        "// B",
+        "if (x < y) { return 1; }",
+        "// C",
+        "if (x < y) { return -1; }"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "beats": [
+        {
+          "say": "左が小さい欄で、左を先に置く合図を返す行はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-left-first-answer",
+      "role": "answer",
+      "title": "左の値が小さいときの返し方の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const x = 9;",
+        "const y = 10;",
+        "",
+        "// A",
+        "if (x < y) { return 0; }",
+        "// B",
+        "if (x < y) { return 1; }",
+        "// C",
+        "if (x < y) { return -1; }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、同じ順序を表す 0 を返します。",
+          "speech": "エーは、同じ順序を表す 0 を返します。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、右を先に置く合図の 1 を返します。",
+          "speech": "ビーは、右を先に置く合図の 1 を返します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、左を先に置く合図のマイナス 1 を返します。",
+          "speech": "シーは、左を先に置く合図のマイナスいちを返します。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-order",
+      "role": "apply",
+      "title": "分類番号を渡した結果",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const a = \"2/9\".split(\"/\").map(Number);",
+        "const b = \"2/10\".split(\"/\").map(Number);",
+        "console.log(shelfOrder(a, b));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfOrder(a, b)",
+            "result": "-1"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "左の分類番号の先頭は 2 です。",
+          "part": {
+            "line": 0,
+            "text": "2"
+          }
+        },
+        {
+          "say": "右の分類番号も 2 から始まります。",
+          "part": {
+            "line": 1,
+            "text": "2"
+          }
+        },
+        {
+          "say": "二つ目の欄で左が小さいので、結果はマイナス 1 です。",
+          "speech": "二つ目の欄で左が小さいので、結果はマイナスいちです。",
+          "focus": [
+            2
+          ],
+          "row": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

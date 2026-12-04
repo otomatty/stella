@@ -1,0 +1,567 @@
+{
+  "schema": 2,
+  "summary": [
+    "末尾の区分符号は、末尾から一つ戻った位置から取ります。",
+    "返却番号は、先頭から区分符号の手前までです。"
+  ],
+  "brief": {
+    "goal": "返却通知の末尾の区分符号を `slice(-1)` で読み、残りの文字列を `slice(0, -1)` で取り出せる。",
+    "stuck": "番号の桁数が決まっていない返却通知から、最後の区分符号とその手前の番号を分けたい。",
+    "points": [
+      "末尾から一つ戻った位置を境に、区分符号と返却番号を分けます。"
+    ],
+    "leaveOut": [
+      "番号の数値化",
+      "複数の区分符号"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "return-notice-input",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ通知に番号と区分符号がある",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列に含める最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列から除外する最初の文字の位置です。"
+        }
+      ],
+      "code": [
+        "const text = \"7R\";"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "通知",
+          "切り分ける位置"
+        ]
+      },
+      "beats": [
+        {
+          "say": "返却通知は、一つの文字列で届きます。",
+          "part": {
+            "line": 0,
+            "text": "\"7R\""
+          },
+          "type": [
+            0
+          ],
+          "set": {
+            "通知": "\"7R\""
+          }
+        },
+        {
+          "say": "左の 7 が、返却番号です。",
+          "speech": "左の七が、返却番号です。",
+          "part": {
+            "line": 0,
+            "text": "7"
+          }
+        },
+        {
+          "say": "末尾の R が、区分符号です。",
+          "speech": "末尾のアールが、区分符号です。",
+          "part": {
+            "line": 0,
+            "text": "R"
+          }
+        },
+        {
+          "say": "返却番号の桁数に頼らず、末尾を基準にします。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "切り分ける位置": "R の直前"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slice-from-return-end",
+      "kind": "code",
+      "role": "syntax",
+      "title": "末尾を起点に区分符号を取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexStart < 0 の場合、位置は文字列の末尾から数えられます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        }
+      ],
+      "code": [
+        "const text = \"7R\";",
+        "const mark = text.slice(-1);"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "通知",
+          "切り分ける位置",
+          "mark"
+        ]
+      },
+      "beats": [
+        {
+          "say": "末尾から一つ戻る位置を、-1 で指定します。",
+          "speech": "末尾から一つ戻る位置を、マイナス一で指定します。",
+          "part": {
+            "line": 1,
+            "text": "-1"
+          },
+          "type": [
+            1
+          ],
+          "set": {
+            "通知": "\"7R\""
+          }
+        },
+        {
+          "say": "この通知では、-1 は R の位置です。",
+          "speech": "この通知では、マイナス一はアールの位置です。",
+          "part": {
+            "line": 0,
+            "text": "R"
+          },
+          "set": {
+            "切り分ける位置": "-1"
+          }
+        },
+        {
+          "say": "終端を省くと、そこから末尾までを取ります。",
+          "part": {
+            "line": 1,
+            "text": "slice(-1)"
+          },
+          "set": {
+            "mark": "\"R\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "slice-before-return-mark",
+      "kind": "code",
+      "role": "syntax",
+      "title": "区分符号の手前までを取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列に含める最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd < 0 であった場合、その位置は文字列の末尾から数えられます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列から除外する最初の文字の位置です。"
+        }
+      ],
+      "code": [
+        "const text = \"7R\";",
+        "const mark = text.slice(-1);",
+        "const serial = text.slice(0, -1);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "通知",
+          "切り分ける位置",
+          "mark",
+          "serial"
+        ]
+      },
+      "beats": [
+        {
+          "say": "番号の切り出しは、先頭の 0 から始めます。",
+          "speech": "番号の切り出しは、先頭のゼロから始めます。",
+          "part": {
+            "line": 2,
+            "text": "0"
+          },
+          "type": [
+            2
+          ],
+          "set": {
+            "通知": "\"7R\"",
+            "mark": "\"R\""
+          }
+        },
+        {
+          "say": "終端には、同じ -1 を指定します。",
+          "speech": "終端には、同じマイナス一を指定します。",
+          "part": {
+            "line": 2,
+            "text": "-1"
+          },
+          "set": {
+            "切り分ける位置": "-1"
+          }
+        },
+        {
+          "say": "終端の R の手前までが、番号の文字列です。",
+          "speech": "終端のアールの手前までが、番号の文字列です。",
+          "part": {
+            "line": 0,
+            "text": "7"
+          },
+          "set": {
+            "serial": "\"7\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-return-serial-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "通知から番号だけを切り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexStart < 0 の場合、位置は文字列の末尾から数えられます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd < 0 であった場合、その位置は文字列の末尾から数えられます。"
+        }
+      ],
+      "code": [
+        "const text = \"7R\";",
+        "",
+        "// A",
+        "const serial = text.slice(-1);",
+        "// B",
+        "const serial = text.slice(0);",
+        "// C",
+        "const serial = text.slice(0, -1);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "区分符号の手前までを番号にする行はどれでしょうか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-serial-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "通知から番号だけを切り出すの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexStart < 0 の場合、位置は文字列の末尾から数えられます。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd < 0 であった場合、その位置は文字列の末尾から数えられます。"
+        }
+      ],
+      "code": [
+        "const text = \"7R\";",
+        "",
+        "// A",
+        "const serial = text.slice(-1);",
+        "// B",
+        "const serial = text.slice(0);",
+        "// C",
+        "const serial = text.slice(0, -1);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、末尾の区分符号だけを取ります。",
+          "speech": "エーは、末尾の区分符号だけを取ります。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、先頭から末尾までの通知全体を取ります。",
+          "speech": "ビーは、先頭から末尾までの通知全体を取ります。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先頭から区分符号の手前までを取ります。",
+          "speech": "シーは、先頭から区分符号の手前までを取ります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-empty-return-serial",
+      "kind": "code",
+      "role": "apply",
+      "title": "番号が空の通知を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "負の値を正規化した後、indexEnd <= indexStart である場合（つまり、indexEnd が indexStart の前の文字を表す場合）、空文字列が返されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "If neither the beginning nor the end of str has any whitespace, a new string is still returned (essentially a copy of str)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "function readReturn(text: string): [string, string] | string {",
+        "  const mark = text.slice(-1);",
+        "  const serial = text.slice(0, -1);",
+        "  if (mark !== \"R\" || serial.trim() === \"\") {",
+        "    return \"通知を確認\";",
+        "  }",
+        "  return [serial, mark];",
+        "}",
+        "console.log(readReturn(\"R\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "通知",
+          "mark",
+          "serial",
+          "空文字列との比較",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "通知が R だけの場合も、末尾から区分符号を取ります。",
+          "speech": "通知がアールだけの場合も、末尾から区分符号を取ります。",
+          "part": {
+            "line": 1,
+            "text": "slice(-1)"
+          },
+          "set": {
+            "通知": "\"R\"",
+            "mark": "\"R\""
+          }
+        },
+        {
+          "say": "この場合、番号を切り出す範囲は空です。",
+          "part": {
+            "line": 2,
+            "text": "slice(0, -1)"
+          },
+          "set": {
+            "serial": "\"\""
+          }
+        },
+        {
+          "say": "trim の結果も、空文字列です。",
+          "speech": "トリムの結果も、空文字列です。",
+          "part": {
+            "line": 3,
+            "text": "serial.trim()"
+          },
+          "set": {
+            "空文字列との比較": "true"
+          }
+        },
+        {
+          "say": "番号が空なので、通知を確認という案内が返ります。",
+          "part": {
+            "line": 4,
+            "text": "\"通知を確認\""
+          },
+          "type": [
+            8
+          ],
+          "set": {
+            "戻り値": "\"通知を確認\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-return-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "番号と区分符号を組で返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readReturn(text: string): [string, string] | string {",
+        "  const mark = text.slice(-1);",
+        "  const serial = text.slice(0, -1);",
+        "  if (mark !== \"R\" || serial.trim() === \"\") {",
+        "    return \"通知を確認\";",
+        "  }",
+        "  return [serial, mark];",
+        "}",
+        "console.log(readReturn(\"7R\"));",
+        "console.log(readReturn(\"R\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readReturn(\"7R\")",
+            "result": "[\"7\",\"R\"]"
+          },
+          {
+            "call": "readReturn(\"R\")",
+            "result": "\"通知を確認\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "7R は区分符号が R なので、左の比較は成り立ちません。",
+          "speech": "七アールは区分符号がアールなので、左の比較は成り立ちません。",
+          "part": {
+            "line": 3,
+            "text": "mark !== \"R\""
+          }
+        },
+        {
+          "say": "番号も空ではないので、案内を返す条件を通りません。",
+          "part": {
+            "line": 3,
+            "text": "serial.trim() === \"\""
+          }
+        },
+        {
+          "say": "7R では、返却番号と区分符号が組で返ります。",
+          "speech": "七アールでは、返却番号と区分符号が組で返ります。",
+          "part": {
+            "line": 6,
+            "text": "[serial, mark]"
+          },
+          "type": [
+            8
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "R だけの場合は、通知を確認という案内が返ります。",
+          "speech": "アールだけの場合は、通知を確認という案内が返ります。",
+          "part": {
+            "line": 4,
+            "text": "\"通知を確認\""
+          },
+          "type": [
+            9
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -13291,6 +13291,24 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t4-read-json/video.json",
+      "scene": "shelf-read-results",
+      "contentHash": "c03313b40157b64fd41f3c95102630b29d88bab9c43344545c235d656936d1ca",
+      "checkedAt": "2026-12-04T07:42:21.172Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l2-handle-errors/t1-url/video.json",
+      "scene": "two-map-inputs",
+      "contentHash": "4e2d074574c6af3e015a6830a8642b227aa5f7c0fe31d1d5f0c9dc671b1eb180",
+      "checkedAt": "2026-12-04T07:42:30.662Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }

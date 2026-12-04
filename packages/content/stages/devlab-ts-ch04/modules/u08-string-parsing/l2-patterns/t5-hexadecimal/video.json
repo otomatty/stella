@@ -1,0 +1,511 @@
+{
+  "schema": 2,
+  "summary": [
+    "桁の形を確かめ、先頭の S を外します。",
+    "基数に 16 を指定して、区画番号を整数にします。"
+  ],
+  "brief": {
+    "goal": "桁を確認した棚バーコードの一部を `Number.parseInt(code, 16)` で数値に直せる。",
+    "stuck": "棚バーコードの区画番号は A を含むため、桁を確かめてから基数を指定して整数にしたい。",
+    "points": [
+      "棚バーコードの区画部分を、基数 16 を指定して整数に変換します。"
+    ],
+    "leaveOut": [
+      "数値から表記に戻す方法",
+      "さまざまな基数の変換"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "zone-barcode-input",
+      "kind": "code",
+      "role": "example",
+      "title": "検索に使う区画番号",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "返却する部分文字列に含める最初の文字の位置です。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-number-to-string-20261204",
+          "quote": "For radixes above 10, the letters of the alphabet indicate digits greater than 9. For example, for hexadecimal numbers (base 16) a through f are used."
+        }
+      ],
+      "code": [
+        "const text = \"S2A\";",
+        "const code = text.slice(1);"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "バーコード",
+          "code"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚のバーコードは S で始まります。",
+          "speech": "棚のバーコードはエスで始まります。",
+          "part": {
+            "line": 0,
+            "text": "S"
+          },
+          "type": [
+            0
+          ],
+          "set": {
+            "バーコード": "\"S2A\""
+          }
+        },
+        {
+          "say": "検索に使う区画番号は、S のあとの 2 桁です。",
+          "speech": "検索に使う区画番号は、エスのあとの二桁です。",
+          "part": {
+            "line": 0,
+            "text": "2A"
+          }
+        },
+        {
+          "say": "先頭の S を外した文字列は、2A です。",
+          "speech": "先頭のエスを外した文字列は、にエーです。",
+          "part": {
+            "line": 1,
+            "text": "slice(1)"
+          },
+          "type": [
+            1
+          ],
+          "set": {
+            "code": "\"2A\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-zone-in-base-sixteen",
+      "kind": "code",
+      "role": "syntax",
+      "title": "区画番号の基数を指定する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-number-to-string-20261204",
+          "quote": "For radixes above 10, the letters of the alphabet indicate digits greater than 9. For example, for hexadecimal numbers (base 16) a through f are used."
+        },
+        {
+          "ref": "SRC-mdn-js-number-parseint-20261204",
+          "quote": "The Number.parseInt() static method parses a string argument and returns an integer of the specified radix or base."
+        },
+        {
+          "ref": "SRC-mdn-js-number-parseint-20261204",
+          "quote": "An integer between 2 and 36 that represents the radix (the base in mathematical numeral systems) of the string."
+        }
+      ],
+      "code": [
+        "const code = \"2A\";",
+        "const zone = Number.parseInt(code, 16);",
+        "console.log(zone);"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "code",
+          "左の桁の値",
+          "右の桁の値",
+          "zone"
+        ]
+      },
+      "beats": [
+        {
+          "say": "右の桁には、数字の代わりに A が入っています。",
+          "speech": "右の桁には、数字の代わりにエーが入っています。",
+          "part": {
+            "line": 0,
+            "text": "A"
+          },
+          "set": {
+            "code": "\"2A\""
+          }
+        },
+        {
+          "say": "16 進数では、A は一桁で 10 を表します。",
+          "speech": "十六進数では、エーは一桁で十を表します。",
+          "term": {
+            "text": "16 進数",
+            "ruby": "じゅうろくしんすう",
+            "note": "基数が十六の表記"
+          }
+        },
+        {
+          "say": "取り出した文字列を Number.parseInt に渡します。",
+          "speech": "取り出した文字列をナンバー・パースイントに渡します。",
+          "part": {
+            "line": 1,
+            "text": "code"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "二つ目の引数で、基数を 16 にします。",
+          "speech": "二つ目の引数で、基数を十六にします。",
+          "part": {
+            "line": 1,
+            "text": "16"
+          }
+        },
+        {
+          "say": "左の 2 は、16 が二つ分です。",
+          "speech": "左の二は、十六が二つ分です。",
+          "part": {
+            "line": 0,
+            "text": "2"
+          },
+          "set": {
+            "左の桁の値": "32"
+          }
+        },
+        {
+          "say": "右の A の 10 を足すと、整数の 42 です。",
+          "speech": "右のエーの十を足すと、整数の四十二です。",
+          "part": {
+            "line": 0,
+            "text": "A"
+          },
+          "type": [
+            2
+          ],
+          "set": {
+            "右の桁の値": "10",
+            "zone": "42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-zone-radix-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "区画番号を整数にする基数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-number-to-string-20261204",
+          "quote": "For radixes above 10, the letters of the alphabet indicate digits greater than 9. For example, for hexadecimal numbers (base 16) a through f are used."
+        },
+        {
+          "ref": "SRC-mdn-js-number-parseint-20261204",
+          "quote": "The Number.parseInt() static method parses a string argument and returns an integer of the specified radix or base."
+        },
+        {
+          "ref": "SRC-mdn-js-number-parseint-20261204",
+          "quote": "If the radix is smaller than 2 or bigger than 36, or the first non-whitespace character cannot be converted to a number, NaN is returned."
+        }
+      ],
+      "code": [
+        "const code = \"2A\";",
+        "",
+        "// A",
+        "const zone = Number.parseInt(code, 16);",
+        "// B",
+        "const zone = Number.parseInt(code, 36);",
+        "// C",
+        "const zone = Number.parseInt(code, 1);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "区画番号の表記を整数の 42 にする行はどれですか。",
+          "speech": "区画番号の表記を整数の四十二にする行はどれですか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-zone-radix-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "区画番号を整数にする基数の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-number-to-string-20261204",
+          "quote": "For radixes above 10, the letters of the alphabet indicate digits greater than 9. For example, for hexadecimal numbers (base 16) a through f are used."
+        },
+        {
+          "ref": "SRC-mdn-js-number-parseint-20261204",
+          "quote": "The Number.parseInt() static method parses a string argument and returns an integer of the specified radix or base."
+        },
+        {
+          "ref": "SRC-mdn-js-number-parseint-20261204",
+          "quote": "If the radix is smaller than 2 or bigger than 36, or the first non-whitespace character cannot be converted to a number, NaN is returned."
+        }
+      ],
+      "code": [
+        "const code = \"2A\";",
+        "",
+        "// A",
+        "const zone = Number.parseInt(code, 16);",
+        "// B",
+        "const zone = Number.parseInt(code, 36);",
+        "// C",
+        "const zone = Number.parseInt(code, 1);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、基数が 16 なので、42 になります。",
+          "speech": "エーは、基数が十六なので、四十二になります。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、基数が 36 なので、82 になります。",
+          "speech": "ビーは、基数が三十六なので、八十二になります。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、基数が小さすぎるので、NaN になります。",
+          "speech": "シーは、基数が小さすぎるので、ナンになります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validate-zone-shape",
+      "kind": "code",
+      "role": "apply",
+      "title": "バーコードの形を照合する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "Matches any character in or not in a set of characters."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        }
+      ],
+      "code": [
+        "function readZone(text: string): number | string {",
+        "  if (!/^S[0-9a-fA-F]{2}$/.test(text)) {",
+        "    return \"桁を確認\";",
+        "  }",
+        "  const code = text.slice(1);",
+        "  return Number.parseInt(code, 16);",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "beats": [
+        {
+          "say": "左のアンカーで、入力の先頭を指定します。",
+          "part": {
+            "line": 1,
+            "text": "^"
+          }
+        },
+        {
+          "say": "照合する最初の文字は S です。",
+          "speech": "照合する最初の文字はエスです。",
+          "part": {
+            "line": 1,
+            "text": "S"
+          }
+        },
+        {
+          "say": "続く一桁は、この文字の範囲から選びます。",
+          "part": {
+            "line": 1,
+            "text": "[0-9a-fA-F]"
+          }
+        },
+        {
+          "say": "この範囲の文字が、ちょうど 2 桁続きます。",
+          "speech": "この範囲の文字が、ちょうど二桁続きます。",
+          "part": {
+            "line": 1,
+            "text": "{2}"
+          }
+        },
+        {
+          "say": "右のアンカーで、2 桁のすぐあとを末尾にします。",
+          "speech": "右のアンカーで、二桁のすぐあとを末尾にします。",
+          "part": {
+            "line": 1,
+            "text": "$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-zone-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "区画番号の変換と案内を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readZone(text: string): number | string {",
+        "  if (!/^S[0-9a-fA-F]{2}$/.test(text)) {",
+        "    return \"桁を確認\";",
+        "  }",
+        "  const code = text.slice(1);",
+        "  return Number.parseInt(code, 16);",
+        "}",
+        "console.log(readZone(\"S2A\"));",
+        "console.log(readZone(\"S2G\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readZone(\"S2A\")",
+            "result": "42"
+          },
+          {
+            "call": "readZone(\"S2G\")",
+            "result": "\"桁を確認\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "S2A は、指定した桁の形に一致します。",
+          "speech": "エス、に、エーは、指定した桁の形に一致します。",
+          "part": {
+            "line": 1,
+            "text": "[0-9a-fA-F]"
+          }
+        },
+        {
+          "say": "形が合うバーコードから、区画部分を取ります。",
+          "part": {
+            "line": 4,
+            "text": "text.slice(1)"
+          }
+        },
+        {
+          "say": "区画部分を変換すると、42 が返ります。",
+          "speech": "区画部分を変換すると、四十二が返ります。",
+          "part": {
+            "line": 5,
+            "text": "Number.parseInt"
+          },
+          "type": [
+            7
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "S2G は、G が指定した範囲にないので一致しません。",
+          "speech": "エス、に、ジーは、ジーが指定した範囲にないので一致しません。",
+          "part": {
+            "line": 1,
+            "text": ".test(text)"
+          }
+        },
+        {
+          "say": "この入力では、桁を確認という案内が返ります。",
+          "part": {
+            "line": 2,
+            "text": "\"桁を確認\""
+          },
+          "type": [
+            8
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

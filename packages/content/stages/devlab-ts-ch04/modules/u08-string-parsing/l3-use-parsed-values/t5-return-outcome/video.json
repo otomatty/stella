@@ -1,0 +1,508 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "貸出延長の申込みを読み取って処理し、どちらで例外が出ても `{ done: false, notice }` の形で返せる。",
+    "stuck": "読み取りと受付で別々に失敗すると、呼び出した側が案内を取り出す場所を決めづらい。",
+    "points": [
+      "読み取りと受付を同じ try に入れ、どちらで失敗しても同じ形で案内を返します。"
+    ],
+    "leaveOut": [
+      "例外の種類ごとに処理を分ける方法",
+      "別々の関数へ処理を分ける方法",
+      "課題の解答"
+    ]
+  },
+  "summary": [
+    "読み取りと処理は同じ try の中に置きます。",
+    "どちらの例外も同じ catch で受け取ります。",
+    "失敗の案内を notice に入れて返します。"
+  ],
+  "scenes": [
+    {
+      "id": "renewal-inputs",
+      "role": "example",
+      "title": "貸出延長の三つの申込み",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-error",
+          "quote": "Errorオブジェクトを作るにはErrorクラスをnewします。例外を投げるためにはthrowを使います。"
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than (>)\tReturns true if the left operand is greater than the right operand.\tvar2 > var1"
+        }
+      ],
+      "code": [
+        "const accepted = \"2\";",
+        "const unreadable = \"x\";",
+        "const overLimit = \"5\";"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "受付できる申込み",
+          "読み取りで断る申込み",
+          "受付で断る申込み"
+        ]
+      },
+      "beats": [
+        {
+          "say": "貸出延長の入力欄には、日数の数字が届きます。",
+          "part": {
+            "line": 0,
+            "text": "\"2\""
+          },
+          "set": {
+            "受付できる申込み": "\"2\""
+          }
+        },
+        {
+          "say": "数字の指定に合わない申込みも届きます。",
+          "part": {
+            "line": 1,
+            "text": "\"x\""
+          },
+          "set": {
+            "読み取りで断る申込み": "\"x\""
+          }
+        },
+        {
+          "say": "日数として読めても、三日を超える申込みがあります。",
+          "part": {
+            "line": 2,
+            "text": "\"5\""
+          },
+          "set": {
+            "受付で断る申込み": "\"5\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "renewal-result-shape",
+      "role": "explain",
+      "title": "成功と失敗の型を並べる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        }
+      ],
+      "code": [
+        "type Renewal =",
+        "  | { done: true; notice: string }",
+        "  | { done: false; notice: string };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "Renewal は、延長の結果の型です。",
+          "speech": "リニューアルは、延長の結果の型です。",
+          "part": {
+            "line": 0,
+            "text": "Renewal"
+          }
+        },
+        {
+          "say": "延長を受け付けたときの done は true です。",
+          "speech": "延長を受け付けたときのダンはトゥルーです。",
+          "part": {
+            "line": 1,
+            "text": "done: true"
+          }
+        },
+        {
+          "say": "失敗したときの done は false です。",
+          "speech": "失敗したときのダンはフォールスです。",
+          "part": {
+            "line": 2,
+            "text": "done: false"
+          }
+        },
+        {
+          "say": "どちらの形にも、案内を入れる notice があります。",
+          "speech": "どちらの形にも、案内を入れるノーティスがあります。",
+          "focus": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-both-renewal-failures",
+      "role": "syntax",
+      "title": "二つの段階を同じ try に入れる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-error",
+          "quote": "Errorオブジェクトを作るにはErrorクラスをnewします。例外を投げるためにはthrowを使います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function renew(text: string): Renewal {",
+        "  try {",
+        "    if (!/^[1-9]$/.test(text)) { throw new Error(\"日数を確認\"); }",
+        "    const days = Number(text);",
+        "    if (days > 3) {",
+        "      throw new RangeError(\"上限です\");",
+        "    }",
+        "    return { done: true, notice: `延長${days}日` };",
+        "  } catch (error) {",
+        "    const notice = error instanceof Error ? error.message : \"受付失敗\";",
+        "    return { done: false, notice };",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "読み取りと処理は同じ try の中に置きます。",
+          "speech": "読み取りと処理は同じトライの中に置きます。",
+          "part": {
+            "line": 1,
+            "text": "try"
+          }
+        },
+        {
+          "say": "日数として読めないときは、確認を求める例外を投げます。",
+          "part": {
+            "line": 2,
+            "text": "throw new Error(\"日数を確認\")"
+          }
+        },
+        {
+          "say": "受付の上限を超えたときも、ここで例外を投げます。",
+          "part": {
+            "line": 5,
+            "text": "throw new RangeError(\"上限です\")"
+          }
+        },
+        {
+          "say": "どちらの例外も同じ catch で受け取ります。",
+          "speech": "どちらの例外も同じキャッチで受け取ります。",
+          "part": {
+            "line": 8,
+            "text": "catch"
+          }
+        },
+        {
+          "say": "失敗の案内を notice に入れて返します。",
+          "speech": "失敗の案内をノーティスに入れて返します。",
+          "part": {
+            "line": 10,
+            "text": "return { done: false, notice }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-renewal-failure-quiz",
+      "role": "quiz",
+      "title": "失敗と理由を返す行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "// catch で用意した案内",
+        "const notice: string = \"日数を確認\";",
+        "",
+        "// A",
+        "return { done: false, notice };",
+        "// B",
+        "return { done: false, notice: \"受付失敗\" };",
+        "// C",
+        "return { done: true, notice };"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "beats": [
+        {
+          "say": "失敗を示し、用意した案内をそのまま返す行はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-renewal-failure-answer",
+      "role": "answer",
+      "title": "失敗と理由を返す行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "// catch で用意した案内",
+        "const notice: string = \"日数を確認\";",
+        "",
+        "// A",
+        "return { done: false, notice };",
+        "// B",
+        "return { done: false, notice: \"受付失敗\" };",
+        "// C",
+        "return { done: true, notice };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、失敗を示す値と、用意した案内を返します。",
+          "speech": "エーは、失敗を示す値と、用意した案内を返します。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、用意した案内が、受付失敗の文字列に置き換わります。",
+          "speech": "ビーは、用意した案内が、受付失敗の文字列に置き換わります。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、案内は残りますが、成功を示す値を返します。",
+          "speech": "シーは、案内は残りますが、成功を示す値を返します。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pick-renewal-notice",
+      "role": "explain",
+      "title": "捉えた例外から案内を取る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-error",
+          "quote": "もし捕捉した値があるクラスのインスタンスまたはある型であるかを判定したい場合はinstanceof, keyofあるいは型ガードを使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-error",
+          "quote": "const err: CustomeError = new CustomeError(\"FAILED!\");\nconsole.log(err.name);\n\"Error\"\nconsole.log(err.message);\n\"FAILED!\""
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+        }
+      ],
+      "code": [
+        "function renew(text: string): Renewal {",
+        "  try {",
+        "    if (!/^[1-9]$/.test(text)) { throw new Error(\"日数を確認\"); }",
+        "    const days = Number(text);",
+        "    if (days > 3) {",
+        "      throw new RangeError(\"上限です\");",
+        "    }",
+        "    return { done: true, notice: `延長${days}日` };",
+        "  } catch (error) {",
+        "    const notice = error instanceof Error ? error.message : \"受付失敗\";",
+        "    return { done: false, notice };",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "catch で受け取った値を調べます。",
+          "speech": "キャッチで受け取った値を調べます。",
+          "part": {
+            "line": 8,
+            "text": "error"
+          }
+        },
+        {
+          "say": "instanceof で Error かを確かめます。",
+          "speech": "インスタンスオブでエラーかを確かめます。",
+          "part": {
+            "line": 9,
+            "text": "error instanceof Error"
+          }
+        },
+        {
+          "say": "Error なら、message に入っている理由を使います。",
+          "speech": "エラーなら、メッセージに入っている理由を使います。",
+          "part": {
+            "line": 9,
+            "text": "error.message"
+          }
+        }
+      ]
+    },
+    {
+      "id": "renewal-notices",
+      "role": "apply",
+      "title": "延長の結果と案内を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptで例外を捉えるにはtry-catch構文を使います。例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-discriminated-union",
+          "quote": "各オブジェクトの型を判別するためのプロパティ(しるし)を持つ"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "console.log(renew(\"2\").notice);",
+        "console.log(renew(\"x\").notice);",
+        "console.log(renew(\"5\").notice);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "renew(\"2\").notice",
+            "result": "延長2日",
+            "note": "done: true"
+          },
+          {
+            "call": "renew(\"x\").notice",
+            "result": "日数を確認",
+            "note": "done: false"
+          },
+          {
+            "call": "renew(\"5\").notice",
+            "result": "上限です",
+            "note": "done: false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "二日の申込みは成功です。",
+          "part": {
+            "line": 0,
+            "text": "\"2\""
+          }
+        },
+        {
+          "say": "案内には、延長二日と表示されます。",
+          "focus": [
+            0
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "読み取りの失敗では、日数を確認と返ります。",
+          "focus": [
+            1
+          ],
+          "row": [
+            1
+          ]
+        },
+        {
+          "say": "受付の失敗では、上限ですと返ります。",
+          "focus": [
+            2
+          ],
+          "row": [
+            2
+          ]
+        },
+        {
+          "say": "どちらの失敗でも done は false です。",
+          "speech": "どちらの失敗でもダンはフォールスです。",
+          "focus": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚の案内を 1 組ずつ読み、棚番号をキーにして表示名を書き足せる。",
+    "stuck": "組を分けても、棚番号から表示名を引ける形にならない。",
+    "points": [
+      "分割した組の棚番号をキーにして、案内の表示名を辞書に書き足します。"
+    ],
+    "leaveOut": [
+      "棚番号の重複に対処する方法",
+      "汎用の解析規則",
+      "課題の解答"
+    ]
+  },
+  "summary": [
+    "セミコロンで棚の案内を一組ずつに分けます。",
+    "棚番号をキーにして表示名を書き足します。",
+    "棚番号で辞書から表示名を読みます。"
+  ],
+  "scenes": [
+    {
+      "id": "read-shelf-signs",
+      "role": "example",
+      "title": "棚番号から案内を探す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        }
+      ],
+      "code": [
+        "const signs = \"A>絵本;B> 地図\";",
+        "const pairs = signs.split(\";\");"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "案内の組",
+          "読む組"
+        ]
+      },
+      "beats": [
+        {
+          "say": "館内の案内データには、二つの棚の案内が入っています。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "入力": "\"A>絵本;B> 地図\""
+          }
+        },
+        {
+          "say": "セミコロンで棚の案内を一組ずつに分けます。",
+          "type": [
+            1
+          ],
+          "part": {
+            "line": 1,
+            "text": "\";\""
+          },
+          "set": {
+            "案内の組": "[\"A>絵本\", \"B> 地図\"]"
+          }
+        },
+        {
+          "say": "一つ目の組は、絵本の棚の案内です。",
+          "part": {
+            "line": 0,
+            "text": "A>絵本"
+          },
+          "set": {
+            "読む組": "\"A>絵本\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-shelf-pair",
+      "role": "syntax",
+      "title": "組から二つの値を取り出す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-split-20261203",
+          "quote": "If separator is a string, an Array of strings is returned, split at each point where the separator occurs in the given string."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "分割代入(destructuring assignment)という方法を使っても、配列要素にアクセスできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。JavaScriptではこれはエラーになりません。"
+        }
+      ],
+      "code": [
+        "const pair = \"A>絵本\";",
+        "const parts = pair.split(\">\");",
+        "const [shelf, label] = parts;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "読む組",
+          "分けた欄",
+          "shelf",
+          "label"
+        ]
+      },
+      "beats": [
+        {
+          "say": "絵本の組には、山形の記号が一つあります。",
+          "part": {
+            "line": 0,
+            "text": ">"
+          },
+          "set": {
+            "読む組": "\"A>絵本\""
+          }
+        },
+        {
+          "say": "山形の記号で分けると、二つの欄になります。",
+          "part": {
+            "line": 1,
+            "text": "\">\""
+          },
+          "set": {
+            "分けた欄": "[\"A\", \"絵本\"]"
+          }
+        },
+        {
+          "say": "先頭の欄は、棚番号です。",
+          "part": {
+            "line": 2,
+            "text": "shelf"
+          },
+          "set": {
+            "shelf": "\"A\""
+          }
+        },
+        {
+          "say": "次の欄は、棚の表示名です。",
+          "part": {
+            "line": 2,
+            "text": "label"
+          },
+          "set": {
+            "label": "\"絵本\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-label-by-shelf",
+      "role": "syntax",
+      "title": "棚番号で辞書に書き足す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The x[f()] property access on this assignment's left-hand starts to evaluate."
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "const shelf = \"A\";",
+        "const label = \"絵本\";",
+        "const labels: { [shelf: string]: string } = {};",
+        "labels[shelf] = label.trim();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "labels"
+        ]
+      },
+      "beats": [
+        {
+          "say": "まず、表示名を入れる空の辞書を用意します。",
+          "part": {
+            "line": 2,
+            "text": "{}"
+          },
+          "set": {
+            "labels": "{}"
+          }
+        },
+        {
+          "say": "辞書のキーには、文字列の棚番号を使います。",
+          "part": {
+            "line": 2,
+            "text": "[shelf: string]"
+          }
+        },
+        {
+          "say": "この組で角かっこの中に入る棚番号は A です。",
+          "speech": "この組で角かっこの中に入る棚番号はエーです。",
+          "part": {
+            "line": 3,
+            "text": "[shelf]"
+          }
+        },
+        {
+          "say": "trim で表示名の両端の空白を除きます。",
+          "speech": "トリムで表示名の両端の空白を除きます。",
+          "part": {
+            "line": 3,
+            "text": "label.trim()"
+          }
+        },
+        {
+          "say": "棚番号をキーにして表示名を書き足します。",
+          "focus": [
+            3
+          ],
+          "set": {
+            "labels": "{A: \"絵本\"}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-key-quiz",
+      "role": "quiz",
+      "title": "棚番号で表示名を記録する行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The x[f()] property access on this assignment's left-hand starts to evaluate."
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "const shelf = \"A\";",
+        "const label = \"絵本\";",
+        "const labels: { [shelf: string]: string } = {};",
+        "",
+        "// A",
+        "labels[shelf] = shelf;",
+        "// B",
+        "labels[shelf] = label.trim();",
+        "// C",
+        "labels[label.trim()] = label.trim();"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "棚番号から表示名を引けるように書き足す行はどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-shelf-key-answer",
+      "role": "answer",
+      "title": "棚番号で表示名を記録する行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The x[f()] property access on this assignment's left-hand starts to evaluate."
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        }
+      ],
+      "code": [
+        "const shelf = \"A\";",
+        "const label = \"絵本\";",
+        "const labels: { [shelf: string]: string } = {};",
+        "",
+        "// A",
+        "labels[shelf] = shelf;",
+        "// B",
+        "labels[shelf] = label.trim();",
+        "// C",
+        "labels[label.trim()] = label.trim();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、値にも棚番号を入れてしまいます。",
+          "speech": "エーは、値にも棚番号を入れてしまいます。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、棚番号に対応する値に表示名を入れます。",
+          "speech": "ビーは、棚番号に対応する値に表示名を入れます。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、表示名をキーにしてしまいます。",
+          "speech": "シーは、表示名をキーにしてしまいます。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-up-shelf-labels",
+      "role": "apply",
+      "title": "同じ辞書から表示名を読む",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-trim-20261119",
+          "quote": "The trim() method of String values removes whitespace from both ends of this string and returns a new string, without modifying the original string."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function shelfLabels(text: string): { [shelf: string]: string } {",
+        "  const labels: { [shelf: string]: string } = {};",
+        "  for (const pair of text.split(\";\")) {",
+        "    const [shelf, label] = pair.split(\">\");",
+        "    if (shelf !== undefined && shelf !== \"\" && label !== undefined) {",
+        "      labels[shelf] = label.trim();",
+        "    }",
+        "  }",
+        "  return labels;",
+        "}",
+        "const signs = \"A>絵本;B> 地図\";",
+        "const labels = shelfLabels(signs);",
+        "console.log(labels.A);",
+        "console.log(labels.B);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "labels.A",
+            "result": "絵本"
+          },
+          {
+            "call": "labels.B",
+            "result": "地図"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "絵本の表示名は A に記録します。",
+          "speech": "絵本の表示名はエーに記録します。",
+          "part": {
+            "line": 5,
+            "text": "[shelf]"
+          }
+        },
+        {
+          "say": "次の組の地図には、表示名の先頭に空白があります。",
+          "part": {
+            "line": 10,
+            "text": "B> 地図"
+          }
+        },
+        {
+          "say": "地図は先頭の空白を取って B に記録します。",
+          "speech": "地図は先頭の空白を取ってビーに記録します。",
+          "part": {
+            "line": 5,
+            "text": "label.trim()"
+          }
+        },
+        {
+          "say": "組を読み終えたら、できた辞書を返します。",
+          "part": {
+            "line": 8,
+            "text": "return"
+          }
+        },
+        {
+          "say": "棚番号で辞書から表示名を読みます。",
+          "focus": [
+            12
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "B を読むと、地図が表示されます。",
+          "speech": "ビーを読むと、地図が表示されます。",
+          "focus": [
+            13
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

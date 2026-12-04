@@ -1,0 +1,463 @@
+{
+  "schema": 2,
+  "summary": [
+    "数字は、半角数字 1 桁に一致する記号で指定します。",
+    "数字の直後で、繰り返す回数をちょうど 4 回にします。",
+    "両端のアンカーで、資料番号全体を確かめます。"
+  ],
+  "brief": {
+    "goal": "`/^T\\d{4}$/` で臨時の資料番号が T と半角数字 4 桁かを確かめられる。",
+    "stuck": "臨時の資料番号では、先頭の T のあとに半角数字がちょうど 4 桁必要。",
+    "points": [
+      "半角数字の直後に回数を指定すると、必要な桁数を固定できます。"
+    ],
+    "leaveOut": [
+      "回数の範囲指定",
+      "数字の数値化"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "temporary-id-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "台帳で使う臨時の資料番号",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "A quantifier repeats an atom a certain number of times. The quantifier is placed after the atom it applies to."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        }
+      ],
+      "code": [
+        "const registered = \"T0042\";",
+        "const shortId = \"T042\";",
+        "const longId = \"T00421\";"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "資料番号",
+          "短い入力",
+          "長い入力"
+        ]
+      },
+      "beats": [
+        {
+          "say": "台帳の臨時の資料番号は、T で始まります。",
+          "speech": "台帳の臨時の資料番号は、ティーで始まります。",
+          "part": {
+            "line": 0,
+            "text": "T"
+          },
+          "type": [
+            0
+          ],
+          "set": {
+            "資料番号": "\"T0042\""
+          }
+        },
+        {
+          "say": "先頭がゼロでも、番号の数字は 4 桁です。",
+          "speech": "先頭がゼロでも、番号の数字は四桁です。",
+          "part": {
+            "line": 0,
+            "text": "0042"
+          }
+        },
+        {
+          "say": "T042 は数字が 3 桁です。",
+          "speech": "ティー、ゼロ、よん、には数字が三桁です。",
+          "part": {
+            "line": 1,
+            "text": "042"
+          },
+          "type": [
+            1
+          ],
+          "set": {
+            "短い入力": "\"T042\""
+          }
+        },
+        {
+          "say": "T00421 は数字が 5 桁です。",
+          "speech": "ティー、ゼロ、ゼロ、よん、に、いちは数字が五桁です。",
+          "part": {
+            "line": 2,
+            "text": "00421"
+          },
+          "type": [
+            2
+          ],
+          "set": {
+            "長い入力": "\"T00421\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "require-four-digits",
+      "kind": "code",
+      "role": "syntax",
+      "title": "数字の回数をちょうど四回にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "A quantifier repeats an atom a certain number of times. The quantifier is placed after the atom it applies to."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        }
+      ],
+      "code": [
+        "function isTempId(text: string): boolean {",
+        "  return /^T\\d{4}$/.test(text);",
+        "}"
+      ],
+      "show": [
+        0,
+        2
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "数字の回数"
+        ]
+      },
+      "beats": [
+        {
+          "say": "まず、資料番号の先頭に付く T を書きます。",
+          "speech": "まず、資料番号の先頭に付くティーを書きます。",
+          "part": {
+            "line": 1,
+            "text": "T"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "そのあとに、半角数字 1 桁に合う記号を書きます。",
+          "speech": "そのあとに、半角数字一桁に合う記号を書きます。",
+          "part": {
+            "line": 1,
+            "text": "\\d"
+          }
+        },
+        {
+          "say": "数字のすぐあとに、回数を書きます。",
+          "part": {
+            "line": 1,
+            "text": "{4}"
+          }
+        },
+        {
+          "say": "波かっこに 4 と書くと、ちょうど 4 回です。",
+          "speech": "波かっこによんと書くと、ちょうどよん回です。",
+          "part": {
+            "line": 1,
+            "text": "4"
+          },
+          "set": {
+            "数字の回数": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-temp-id-width-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "ちょうど四桁に照合する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        }
+      ],
+      "code": [
+        "function isTempId(text: string): boolean {",
+        "",
+        "// A",
+        "  return /^T\\d+$/.test(text);",
+        "// B",
+        "  return /^T\\d{4}$/.test(text);",
+        "// C",
+        "  return /^T\\d{3}$/.test(text);"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "T のあとに半角数字が 4 桁続く表記を通す行はどれですか。",
+          "speech": "ティーのあとに半角数字が四桁続く表記を通す行はどれですか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-temp-id-width-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "ちょうど四桁に照合する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "\\d\tNone\tCharacter class escape representing digit characters (0 to 9)"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        }
+      ],
+      "code": [
+        "function isTempId(text: string): boolean {",
+        "",
+        "// A",
+        "  return /^T\\d+$/.test(text);",
+        "// B",
+        "  return /^T\\d{4}$/.test(text);",
+        "// C",
+        "  return /^T\\d{3}$/.test(text);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、数字が 1 桁以上なら一致します。",
+          "speech": "エーは、数字が一桁以上なら一致します。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、数字がちょうど 4 桁のときに一致します。",
+          "speech": "ビーは、数字がちょうど四桁のときに一致します。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、数字が 3 桁の表記に一致します。",
+          "speech": "シーは、数字が三桁の表記に一致します。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bound-temp-id",
+      "kind": "code",
+      "role": "explain",
+      "title": "入力の先頭と末尾を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        }
+      ],
+      "code": [
+        "function isTempId(text: string): boolean {",
+        "  return /^T\\d{4}$/.test(text);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "左のアンカーで、入力の先頭から照合します。",
+          "part": {
+            "line": 1,
+            "text": "^"
+          }
+        },
+        {
+          "say": "右のアンカーで、数字の直後が末尾か確かめます。",
+          "part": {
+            "line": 1,
+            "text": "$"
+          }
+        },
+        {
+          "say": "test が返す値で、一致したか分かります。",
+          "speech": "テストが返す値で、一致したか分かります。",
+          "part": {
+            "line": 1,
+            "text": ".test(text)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-temp-id-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "桁数の違う入力を照合する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがある場合はtrue、そうでない場合はfalseを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity\n{count}\tcount\tcount"
+        }
+      ],
+      "code": [
+        "function isTempId(text: string): boolean {",
+        "  return /^T\\d{4}$/.test(text);",
+        "}",
+        "",
+        "console.log(isTempId(\"T0042\"));",
+        "console.log(isTempId(\"T042\"));",
+        "console.log(isTempId(\"T00421\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "isTempId(\"T0042\")",
+            "result": "true"
+          },
+          {
+            "call": "isTempId(\"T042\")",
+            "result": "false"
+          },
+          {
+            "call": "isTempId(\"T00421\")",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "T0042 は、数字がそろっているので一致します。",
+          "speech": "ティー、ゼロ、ゼロ、よん、には、数字がそろっているので一致します。",
+          "part": {
+            "line": 1,
+            "text": "{4}"
+          },
+          "type": [
+            4
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "T042 は、数字が 1 桁足りません。",
+          "speech": "ティー、ゼロ、よん、には、数字が一桁足りません。",
+          "part": {
+            "line": 1,
+            "text": "\\d"
+          },
+          "type": [
+            5
+          ],
+          "row": [
+            1
+          ]
+        },
+        {
+          "say": "T00421 は、数字が 4 桁続いた位置が末尾ではありません。",
+          "speech": "ティー、ゼロ、ゼロ、よん、に、いちは、数字が四桁続いた位置が末尾ではありません。",
+          "part": {
+            "line": 1,
+            "text": "$"
+          },
+          "type": [
+            6
+          ],
+          "row": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
