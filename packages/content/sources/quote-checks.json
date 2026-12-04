@@ -14123,6 +14123,24 @@
       ]
     },
     {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t4-non-null-object/video.json",
+      "scene": "reject-empty-and-text-entries",
+      "contentHash": "66ce68f6da1aaf78472bc231086f8cbbec50c177f2bdd4233fdcedbe92206195",
+      "checkedAt": "2026-12-04T08:16:27.456Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l3-validate-values/t5-property-in/video.json",
+      "scene": "compare-catalogue-entries",
+      "contentHash": "7274a249886130a244dcde8ca60e52b7f12a56f575062211765a6c30a5c5f778",
+      "checkedAt": "2026-12-04T08:16:37.555Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l4-recover-and-clean-up/t1-catch-each/video.json",
       "scene": "choose-missed-loan-position-answer",
       "contentHash": "df5089eaa123fc7849ec8cbf403187eaa5b720c2d96d538c7fecd06c92545c81",
