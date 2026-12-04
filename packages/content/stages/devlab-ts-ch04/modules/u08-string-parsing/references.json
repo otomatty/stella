@@ -1,9 +1,284 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u08-string-parsing@4",
-  "contentHash": "4c39871ad1f52e5b104d35e8e4ca8aaa6bc835825aceb662a9c64d84a4270fab",
+  "unitId": "devlab-ts-ch04/u08-string-parsing@5",
+  "contentHash": "d8312b2722bb1a17b1428ac97b0bd68b42bdc6dbadc92cbee96285b64c924ac2",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-delimited-input/t1-first-separator/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-string-indexof-20261130",
+        "SRC-mdn-js-string-slice",
+        "SRC-mdn-js-string-split-20261203"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。最初の区切りの位置を indexOf で探し、その前後を slice で取り出します。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delimited-input/t2-check-number-parts/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-string-tolowercase",
+        "SRC-typescriptbook-statements-switch",
+        "SRC-typescriptbook-statements-switch-fallthrough"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。区切った欄ごとに空欄と有限性を確かめ、使える数値を集めます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delimited-input/t3-check-part-count/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。分割した欄の数と値を確かめ、必要な欄がそろったときに組にします。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delimited-input/t4-map-number/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-number-20261119",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-array-every-20261203"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。分割した文字列を map(Number) で数値に変え、個数と整数性を確かめます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-patterns/t1-regex-alternatives/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-disjunction-20261204",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。正規表現の括弧の中で候補を | で並べ、どれかに合う表記を受け付けます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-patterns/t2-capture-parts/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-exec-20261204",
+        "SRC-mdn-js-regexp-capturing-group-20261204",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。exec で照合し、キャプチャグループに一致した部分を添字で取り出します。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-patterns/t3-trailing-unit/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-string-slice",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。末尾の区分符号を slice(-1) で取り、手前の文字列を slice(0, -1) で取り出します。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-patterns/t4-fixed-width/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-typescriptbook-builtin-api-regexp"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。数字の直後に {n} を付け、決めた桁数に一致するかを調べます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-patterns/t5-hexadecimal/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-number-parseint-20261204",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-string-slice",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。16 進表記の桁を確かめてから、基数 16 を指定して整数に変換します。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-use-parsed-values/t1-build-lookup/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。分割した組の棚番号をキーにして、案内の表示名を辞書に書き足します。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-use-parsed-values/t2-escape-dot/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-character-escape-20261204",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-typescriptbook-builtin-api-regexp"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。正規表現でドットそのものを照合するときは、バックスラッシュを付けて書きます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-use-parsed-values/t3-compare-parts/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。分類番号を数値に変え、先頭から比べて値が初めて違う欄で順序を決めます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-use-parsed-values/t4-whitespace-separator/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。前後の空白を trim で除き、split(/\\s+/) で空白のまとまりを一つの区切りとして扱います。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-use-parsed-values/t5-return-outcome/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-builtin-api-error",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204"
+      ],
+      "usedFor": "スライドの題材とコードは教材独自。読み取りと処理を一つの try に入れ、どちらの例外も catch で同じ形の結果にします。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delimited-input/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-string-indexof-20261130",
+        "SRC-mdn-js-string-slice",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-string-tolowercase",
+        "SRC-typescriptbook-statements-switch",
+        "SRC-typescriptbook-statements-switch-fallthrough",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-array-every-20261203"
+      ],
+      "usedFor": "最初の区切り、空欄と有限性、欄数の確認、数値変換の結果を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-patterns/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-disjunction-20261204",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-exec-20261204",
+        "SRC-mdn-js-regexp-capturing-group-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-string-slice",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-mdn-js-number-parseint-20261204"
+      ],
+      "usedFor": "候補とキャプチャ、末尾からの切り出し、固定桁、基数を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-use-parsed-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-mdn-js-string-split-20261203",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-regexp-character-escape-20261204",
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-builtin-api-error"
+      ],
+      "usedFor": "棚番号からの登録と棚順、ドットの照合、空白区切り、失敗の結果を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q08/README.md",
       "environmentRef": "ts-test-02@1",

@@ -1,0 +1,525 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "蔵書の読み込み関数を `try` で呼び、例外が出たときだけ `catch` で予備の案内を返せる。",
+    "stuck": "読み込みが例外で止まると、そのままでは端末に案内が返らない。",
+    "points": [
+      "失敗しうる読み込みを try に置き、例外のときだけ catch の案内を返す。"
+    ],
+    "leaveOut": "投げられた値を変数で受け取る方法は扱わない。"
+  },
+  "summary": [
+    "蔵書の読み込みは try で囲む",
+    "例外が出たら catch に移る",
+    "窓口への案内は catch で返す"
+  ],
+  "scenes": [
+    {
+      "id": "catalog-unavailable",
+      "role": "example",
+      "title": "蔵書が読めない端末",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readCatalog(ready: boolean): string {",
+        "  if (!ready) {",
+        "    throw new Error(\"蔵書なし\");",
+        "  }",
+        "  return \"蔵書一覧\";",
+        "}",
+        "console.log(readCatalog(false));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "ready",
+          "例外"
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室の端末は、蔵書一覧を読み込みます。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "読み込めると、蔵書一覧が返ります。",
+          "part": {
+            "line": 4,
+            "text": "\"蔵書一覧\""
+          }
+        },
+        {
+          "say": "今度は false を渡します。",
+          "speech": "今度はフォールスを渡します。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "ready": "false"
+          }
+        },
+        {
+          "say": "蔵書なしの例外が出ます。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "例外": "蔵書なし"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-catalog-failure",
+      "role": "syntax",
+      "title": "例外が出たときの行き先",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "例外が投げられる可能性がある部分をtryブロックで囲み、catchブロックで捉えた例外に対する処理を行います。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If you don't need the exception value, you can omit it along with the enclosing parentheses."
+        }
+      ],
+      "code": [
+        "function readCatalog(ready: boolean): string {",
+        "  if (!ready) {",
+        "    throw new Error(\"蔵書なし\");",
+        "  }",
+        "  return \"蔵書一覧\";",
+        "}",
+        "function catalogGuide(ready: boolean): string {",
+        "  try {",
+        "    return readCatalog(ready);",
+        "  } catch {",
+        "    return \"窓口へ\";",
+        "  }",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        12
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "ready",
+          "例外",
+          "案内"
+        ]
+      },
+      "beats": [
+        {
+          "say": "蔵書の読み込みは try で囲みます。",
+          "speech": "蔵書の読み込みはトライで囲みます。",
+          "part": {
+            "line": 7,
+            "text": "try"
+          },
+          "type": [
+            7,
+            8
+          ],
+          "term": {
+            "text": "try",
+            "ruby": "とらい",
+            "note": "失敗しうる処理を書く"
+          }
+        },
+        {
+          "say": "読み込みには false を渡します。",
+          "speech": "読み込みにはフォールスを渡します。",
+          "focus": [
+            8
+          ],
+          "set": {
+            "ready": "false"
+          }
+        },
+        {
+          "say": "呼び出した関数で例外が出ます。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "例外": "蔵書なし"
+          }
+        },
+        {
+          "say": "例外が出たら catch に移ります。",
+          "speech": "例外が出たらキャッチに移ります。",
+          "part": {
+            "line": 9,
+            "text": "catch"
+          },
+          "type": [
+            9,
+            10,
+            11
+          ],
+          "term": {
+            "text": "catch",
+            "ruby": "きゃっち",
+            "note": "例外を受けて処理する"
+          }
+        },
+        {
+          "say": "窓口への案内は catch で返します。",
+          "speech": "窓口への案内はキャッチで返します。",
+          "focus": [
+            10
+          ],
+          "set": {
+            "案内": "窓口へ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-catalog-return-quiz",
+      "role": "quiz",
+      "title": "失敗時に案内を返す行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function readCatalog(ready: boolean): string {",
+        "  if (!ready) {",
+        "    throw new Error(\"蔵書なし\");",
+        "  }",
+        "  return \"蔵書一覧\"; // A",
+        "}",
+        "function catalogGuide(ready: boolean): string {",
+        "  try {",
+        "    return readCatalog(ready); // B",
+        "  } catch {",
+        "    return \"窓口へ\"; // C",
+        "  }",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "蔵書なしの例外が出たあと、どの行が案内を返すでしょうか？",
+          "type": [
+            4,
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-catalog-return-answer",
+      "role": "answer",
+      "title": "失敗時に案内を返す行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function readCatalog(ready: boolean): string {",
+        "  if (!ready) {",
+        "    throw new Error(\"蔵書なし\");",
+        "  }",
+        "  return \"蔵書一覧\"; // A",
+        "}",
+        "function catalogGuide(ready: boolean): string {",
+        "  try {",
+        "    return readCatalog(ready); // B",
+        "  } catch {",
+        "    return \"窓口へ\"; // C",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            10
+          ]
+        },
+        {
+          "say": "A は、読み込めたときに蔵書一覧を返します。",
+          "speech": "エーは、読み込めたときに蔵書一覧を返します。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、読み込み中に例外が出るので、値を返しません。",
+          "speech": "ビーは、読み込み中に例外が出るので、値を返しません。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、例外を受けたあと、窓口への案内を返します。",
+          "speech": "シーは、例外を受けたあと、窓口への案内を返します。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-catalog-failure",
+      "role": "apply",
+      "title": "失敗したときの戻り値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readCatalog(ready: boolean): string {",
+        "  if (!ready) {",
+        "    throw new Error(\"蔵書なし\");",
+        "  }",
+        "  return \"蔵書一覧\";",
+        "}",
+        "function catalogGuide(ready: boolean): string {",
+        "  try {",
+        "    return readCatalog(ready);",
+        "  } catch {",
+        "    return \"窓口へ\";",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "ready",
+          "例外",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "端末から catalogGuide に false を渡します。",
+          "speech": "端末からカタログガイドにフォールスを渡します。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "ready": "false"
+          }
+        },
+        {
+          "say": "try から読み込み関数に入ります。",
+          "speech": "トライから読み込み関数に入ります。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "蔵書なしの例外が出ます。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "例外": "蔵書なし"
+          }
+        },
+        {
+          "say": "読み込みを呼んだ行から catch に移ります。",
+          "speech": "読み込みを呼んだ行からキャッチに移ります。",
+          "focus": [
+            9
+          ]
+        },
+        {
+          "say": "端末には窓口への案内が返ります。",
+          "focus": [
+            10
+          ],
+          "set": {
+            "戻り値": "窓口へ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "catalog-guide-results",
+      "role": "apply",
+      "title": "蔵書を読めたときの案内",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readCatalog(ready: boolean): string {",
+        "  if (!ready) {",
+        "    throw new Error(\"蔵書なし\");",
+        "  }",
+        "  return \"蔵書一覧\";",
+        "}",
+        "function catalogGuide(ready: boolean): string {",
+        "  try {",
+        "    return readCatalog(ready);",
+        "  } catch {",
+        "    return \"窓口へ\";",
+        "  }",
+        "}",
+        "console.log(catalogGuide(true));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "catalogGuide(true)",
+            "result": "蔵書一覧"
+          },
+          {
+            "call": "catalogGuide(false)",
+            "result": "窓口へ"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "今度は true を渡します。",
+          "speech": "今度はトゥルーを渡します。",
+          "focus": [
+            13
+          ]
+        },
+        {
+          "say": "読み込みの結果は蔵書一覧です。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "例外が出ないので、try の行で値を返します。",
+          "speech": "例外が出ないので、トライの行で値を返します。",
+          "focus": [
+            8
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "false を渡したときの案内と比べます。",
+          "speech": "フォールスを渡したときの案内と比べます。",
+          "focus": [
+            10
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,120 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@4",
-  "contentHash": "db8af1ed7f10b94f6bd454d30ae521b14c5c6d80002c19afcb2f37b0cb3db798",
+  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@5",
+  "contentHash": "a8d572cb34a7ceacaff3243139ece61e5ceba8a89be0e6abd922b67843e4dbec",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-check-arrays/t1-is-array/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-isarray-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "配列の判定、配列と分かった分岐での件数の読み取りを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-check-arrays/t2-classify-values/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-isarray-20261204",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-date"
+      ],
+      "usedFor": "null と配列の個別判定、残りの typeof と instanceof による Date の確認を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-check-arrays/t3-unknown-elements/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "読み取り専用の配列の要素を for-of と typeof で確かめ、プロパティ確認との共通点を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-check-arrays/t4-preserve-element-unknown/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-isarray-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
+      ],
+      "usedFor": "配列の外形と中身の判定を分け、添字で読む場合も要素を unknown として確認する例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-select-values/t1-object-without-array/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-array-isarray-20261204",
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "null と配列を除いたオブジェクトの判定と、JSON.parse の構文エラーとの区別を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-select-values/t2-normalize-number/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-mdn-js-number-isfinite-20261204"
+      ],
+      "usedFor": "入力の型、空白を除いた文字列、数値への変換と有限性を順に確認する例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-check-arrays/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-isarray-20261204",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptlang-handbook-narrowing-20261130"
+      ],
+      "usedFor": "空配列の判定、個別の種類を調べる順番、要素の絞り込みと空配列の先頭を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-select-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-array-isarray-20261204",
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-mdn-js-number-20261119",
+        "SRC-mdn-js-trim-20261119",
+        "SRC-mdn-js-number-isfinite-20261204"
+      ],
+      "usedFor": "蔵書情報の候補を選ぶ条件、空白だけの入力と有限でない数値を除く判定を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q06/README.md",
       "environmentRef": "ts-test-02@1",

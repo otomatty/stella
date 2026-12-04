@@ -1,9 +1,86 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@5",
-  "contentHash": "4fa842ca6a242558c7b98fa3978d9005221bd8ba201aa830c852391e5c263b4a",
+  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@6",
+  "contentHash": "5fb8256e58adad70294b7361ad12a5de739bcabe231fdf929caf9d57559511a0",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-exhaustiveness/t1-never-return/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "必ず Error を投げる関数の戻り値と、void から呼び出し元へ戻る経路を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-exhaustiveness/t2-json-stringify/slides.md",
+      "sourceRefs": ["SRC-mdn-js-json-stringify-20261204"],
+      "usedFor": "棚コードを JSON 文字列に変換し、元の表示と引用符つきの表示を比較。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-exhaustiveness/t3-check-unhandled/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-switch",
+        "SRC-mdn-js-json-stringify-20261204"
+      ],
+      "usedFor": "never の引数による網羅性のチェックと、候補追加時の診断、未対応の値を添える例外を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-exhaustiveness/t4-check-tagged-record/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptbook-statements-switch",
+        "SRC-mdn-js-json-stringify-20261204"
+      ],
+      "usedFor": "channel によるオブジェクト全体の絞り込みと、default からの網羅性のチェックを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-exhaustiveness/t5-count-with-switch/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-switch",
+        "SRC-mdn-js-break-20261204",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-json-stringify-20261204"
+      ],
+      "usedFor": "for-of 内の switch と break の行き先、集計後の表示と未処理経路の型検査を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-exhaustiveness/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-json-stringify-20261204",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-values-types-variables-discriminated-union",
+        "SRC-typescriptbook-statements-switch"
+      ],
+      "usedFor": "Error を投げたときの行き先、棚コードの JSON 表示、候補追加時の診断、残ったオブジェクト全体を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q07/README.md",
       "environmentRef": "ts-test-02@1",

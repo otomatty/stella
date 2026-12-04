@@ -1,0 +1,475 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "保存した棚の情報を `JSON.parse` で読み、JSON の形が崩れた場合は `catch` に進むことを説明できる。",
+    "stuck": "保存した文字列と読み取った値を混同し、文法が崩れたときの流れを見落とす。",
+    "points": [
+      "JSON.parse で文字列を値に戻し、構文の例外は catch で受ける。"
+    ],
+    "leaveOut": "配列の項目を検証したり、個別に取り出したりする処理は扱わない。"
+  },
+  "summary": [
+    "JSON.parse は文字列から値を取り出す",
+    "文法が崩れていると例外が出る",
+    "読めないときは catch へ進む"
+  ],
+  "scenes": [
+    {
+      "id": "saved-shelf-text",
+      "role": "example",
+      "title": "端末に保存された文字列",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The JSON.parse() static method parses a JSON string, constructing the JavaScript value or object described by the string."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        }
+      ],
+      "code": [
+        "const saved = '[\"B\",3]';",
+        "const broken = '[\"B\",3';"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "保存した文字列"
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室では、棚の情報を文字列で保存します。",
+          "part": {
+            "line": 0,
+            "text": "saved"
+          },
+          "set": {
+            "保存した文字列": "[\"B\",3]"
+          }
+        },
+        {
+          "say": "この棚の記号は B です。",
+          "speech": "この棚の記号はビーです。",
+          "part": {
+            "line": 0,
+            "text": "\"B\""
+          }
+        },
+        {
+          "say": "冊数は 3 です。",
+          "speech": "冊数は三です。",
+          "part": {
+            "line": 0,
+            "text": "3"
+          }
+        },
+        {
+          "say": "読み直すときは、末尾が欠けた入力も届きます。",
+          "part": {
+            "line": 1,
+            "text": "broken"
+          },
+          "set": {
+            "保存した文字列": "[\"B\",3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parse-shelf-text",
+      "role": "syntax",
+      "title": "保存した文字列を配列に戻す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The JSON.parse() static method parses a JSON string, constructing the JavaScript value or object described by the string."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        }
+      ],
+      "code": [
+        "const saved = '[\"B\",3]';",
+        "const broken = '[\"B\",3';",
+        "const shelf = JSON.parse(saved);",
+        "console.log(shelf);"
+      ],
+      "show": [
+        0
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "読み取った値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "まず、末尾までそろった saved を渡します。",
+          "speech": "まず、末尾までそろったセーブドを渡します。",
+          "focus": [
+            0
+          ],
+          "set": {
+            "入力": "'[\"B\",3]'"
+          }
+        },
+        {
+          "say": "JSON.parse は文字列から値を取り出します。",
+          "speech": "ジェイソンドットパースは文字列から値を取り出します。",
+          "part": {
+            "line": 2,
+            "text": "JSON.parse"
+          },
+          "type": [
+            2
+          ],
+          "term": {
+            "text": "JSON.parse",
+            "ruby": "じぇいそんどっとぱーす",
+            "note": "文字列を値に戻す"
+          }
+        },
+        {
+          "say": "取り出した値は、棚の記号と冊数の配列です。",
+          "focus": [
+            3
+          ],
+          "type": [
+            3
+          ],
+          "set": {
+            "読み取った値": "[\"B\", 3]"
+          }
+        },
+        {
+          "say": "文法が崩れていると例外が出ます。",
+          "focus": [
+            1
+          ],
+          "type": [
+            1
+          ],
+          "set": {
+            "入力": "'[\"B\",3'"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-parse-quiz",
+      "role": "quiz",
+      "title": "棚の配列を読み取る行",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The JSON.parse() static method parses a JSON string, constructing the JavaScript value or object described by the string."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        }
+      ],
+      "code": [
+        "const saved = '[\"B\",3]';",
+        "const broken = '[\"B\",3';",
+        "// A",
+        "const shelf = JSON.parse(broken);",
+        "// B",
+        "const shelf = JSON.parse(saved);",
+        "// C",
+        "const shelf = saved;"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚の記号と冊数が入った配列を取り出す行はどれでしょうか？",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-parse-answer",
+      "role": "answer",
+      "title": "棚の配列を読み取る行の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The JSON.parse() static method parses a JSON string, constructing the JavaScript value or object described by the string."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        }
+      ],
+      "code": [
+        "const saved = '[\"B\",3]';",
+        "const broken = '[\"B\",3';",
+        "// A",
+        "const shelf = JSON.parse(broken);",
+        "// B",
+        "const shelf = JSON.parse(saved);",
+        "// C",
+        "const shelf = saved;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            4,
+            5
+          ]
+        },
+        {
+          "say": "A は、末尾が欠けているので、例外が出ます。",
+          "speech": "エーは、末尾が欠けているので、例外が出ます。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、正しく保存した文字列から配列を取り出します。",
+          "speech": "ビーは、正しく保存した文字列から配列を取り出します。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、保存した文字列がそのまま入ります。",
+          "speech": "シーは、保存した文字列がそのまま入ります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-broken-shelf-text",
+      "role": "explain",
+      "title": "読めない文字列から例外が出る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readShelf(text: string): string {",
+        "  try {",
+        "    JSON.parse(text);",
+        "    return \"読取済み\";",
+        "  } catch {",
+        "    return \"読取不可\";",
+        "  }",
+        "}",
+        "const broken = '[\"B\",3';",
+        "console.log(readShelf(broken));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "text",
+          "例外",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "端末から、末尾が欠けた文字列を渡します。",
+          "focus": [
+            9
+          ],
+          "set": {
+            "text": "'[\"B\",3'"
+          }
+        },
+        {
+          "say": "この形は読めないので、ここで例外が出ます。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "例外": "SyntaxError"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "読めないときは catch へ進みます。",
+          "speech": "読めないときはキャッチへ進みます。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "端末には読取不可が返ります。",
+          "focus": [
+            5
+          ],
+          "set": {
+            "戻り値": "読取不可"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-read-results",
+      "role": "apply",
+      "title": "読み取りの成否で案内が変わる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The Object, Array, string, number, boolean, or null value corresponding to the given JSON text."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function readShelf(text: string): string {",
+        "  try {",
+        "    JSON.parse(text);",
+        "    return \"読取済み\";",
+        "  } catch {",
+        "    return \"読取不可\";",
+        "  }",
+        "}",
+        "const saved = '[\"B\",3]';",
+        "const broken = '[\"B\",3';",
+        "console.log(readShelf(saved));",
+        "console.log(readShelf(broken));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readShelf(saved)",
+            "result": "読取済み"
+          },
+          {
+            "call": "readShelf(broken)",
+            "result": "読取不可"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "今度は末尾までそろった文字列を渡します。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "ここで棚の情報を配列として読み取ります。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "関数からは、読み取りが済んだ印を返します。",
+          "focus": [
+            3
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "末尾が欠けた文字列では、読取不可が返ります。",
+          "focus": [
+            5
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

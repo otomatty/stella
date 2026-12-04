@@ -12708,6 +12708,78 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
+      "scene": "show-both-card-lists",
+      "contentHash": "f8dd458bb79438ad9b0ae566d813d790c2a27db4f9a0c64d14814799ab30455d",
+      "checkedAt": "2026-12-04T07:26:34.906Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "advance-to-next-digit",
+      "contentHash": "2e2e80397a30dc9a124fc031a170daf3be66c60a64b293c9d433adb8bffd29bb",
+      "checkedAt": "2026-12-04T07:30:51.769Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "build-shelf-tag",
+      "contentHash": "8de713d7520c494b5633ae56997a704b911d5f63f5e96ece93bc3f1c4593b03b",
+      "checkedAt": "2026-12-04T07:31:00.242Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "choose-next-digit-order-answer",
+      "contentHash": "226466c8e764c005c1fa4e9546e65fded188fca8f2b4e3593e2f95ed27216118",
+      "checkedAt": "2026-12-04T07:30:44.363Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "choose-next-digit-order-quiz",
+      "contentHash": "e14f8ce1ea2e6078f909a0e6f12b9a228d75be068e0c90c7496afa587feb9cc9",
+      "checkedAt": "2026-12-04T07:30:27.629Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "first-remainder",
+      "contentHash": "2f3351673069d870fa76b819a4d92b86b703e0164d289d51bac2ea1ccddf5a5c",
+      "checkedAt": "2026-12-04T07:30:14.628Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "shelf-tag-inputs",
+      "contentHash": "960dddbaca59e298c14e7e4df438fdf92ba8f6137b13ef02059c930d693f7173",
+      "checkedAt": "2026-12-04T07:30:04.840Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t2-remainder-digits/video.json",
+      "scene": "show-shelf-tags",
+      "contentHash": "3157302766dae1c6d4f911a5f43f68267c6537e51fc37885d6b6fc2e633eac62",
+      "checkedAt": "2026-12-04T07:31:06.549Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }

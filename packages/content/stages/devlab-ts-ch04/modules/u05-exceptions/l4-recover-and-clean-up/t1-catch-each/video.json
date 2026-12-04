@@ -1,0 +1,607 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "貸出記録の読取りをループの中で 1 件ずつ囲み、その件の失敗を控えて次の記録へ進める。",
+    "stuck": "ループ全体を try で囲むと、途中の一件で読めなくなった先が残る。",
+    "points": [
+      "その回の読み取りを try で囲み、失敗だけ控えて次の記録も読む。"
+    ],
+    "leaveOut": "元の例外のメッセージを保存する処理は扱わない。"
+  },
+  "summary": [
+    "読み取りは一件ずつ try で囲む",
+    "読めなかった記録の番号だけ控える",
+    "その回のあとも次の記録に進む"
+  ],
+  "scenes": [
+    {
+      "id": "stop-at-unreadable-loan",
+      "role": "example",
+      "title": "ループ全体を囲むと止まる位置",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  let index = 0;",
+        "  try {",
+        "    for (const text of rows) {",
+        "      JSON.parse(text);",
+        "      index += 1;",
+        "    }",
+        "  } catch {",
+        "    missed.push(index + 1);",
+        "  }",
+        "  return missed;",
+        "}",
+        "const rows = [\"[]\", \"{\", \"[]\"];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "rows",
+          "読めない記録"
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室に、貸出記録が三件届きました。",
+          "focus": [
+            13
+          ],
+          "set": {
+            "rows": "[\"[]\", \"{\", \"[]\"]"
+          }
+        },
+        {
+          "say": "ループ全体が try の中にあります。",
+          "speech": "ループ全体がトライの中にあります。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "二件目の文字列は読み取れません。",
+          "part": {
+            "line": 13,
+            "text": "{"
+          },
+          "set": {
+            "読めない記録": "2 件目"
+          }
+        },
+        {
+          "say": "例外が出ると、ループの外の catch へ移ります。",
+          "speech": "例外が出ると、ループの外のキャッチへ移ります。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "三件目の読み取りには進みません。",
+          "focus": [
+            11
+          ],
+          "mark": [
+            {
+              "line": 13,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-inside-loan-loop",
+      "role": "syntax",
+      "title": "その回だけ例外を受ける",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  for (const [index, text] of rows.entries()) {",
+        "    try {",
+        "      JSON.parse(text);",
+        "    } catch {",
+        "      missed.push(index + 1);",
+        "    }",
+        "  }",
+        "  return missed;",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        8,
+        9,
+        10
+      ],
+      "beats": [
+        {
+          "say": "entries で添字と文字列を受け取ります。",
+          "speech": "エントリーズで添字と文字列を受け取ります。",
+          "part": {
+            "line": 2,
+            "text": "rows.entries"
+          },
+          "type": [
+            2
+          ]
+        },
+        {
+          "say": "読み取りは一件ずつ try で囲みます。",
+          "speech": "読み取りは一件ずつトライで囲みます。",
+          "focus": [
+            3,
+            4
+          ],
+          "type": [
+            3,
+            4
+          ]
+        },
+        {
+          "say": "読めないと、その回の catch に移ります。",
+          "speech": "読めないと、その回のキャッチに移ります。",
+          "focus": [
+            5
+          ],
+          "type": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "say": "読めなかった記録の番号だけ控えます。",
+          "part": {
+            "line": 6,
+            "text": "missed.push"
+          }
+        },
+        {
+          "say": "その回のあとも次の記録に進みます。",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-missed-loan-position-quiz",
+      "role": "quiz",
+      "title": "失敗を記録する位置",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  for (const [index, text] of rows.entries()) {",
+        "    // A",
+        "    missed.push(index + 1);",
+        "    try {",
+        "      JSON.parse(text);",
+        "      missed.push(index + 1); // B",
+        "    } catch {",
+        "      missed.push(index + 1); // C",
+        "    }",
+        "  }",
+        "  return missed;",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "読めなかった記録の番号だけを控えるには、どの位置に書きますか？",
+          "type": [
+            3,
+            4,
+            7,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-missed-loan-position-answer",
+      "role": "answer",
+      "title": "失敗を記録する位置の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  for (const [index, text] of rows.entries()) {",
+        "    // A",
+        "    missed.push(index + 1);",
+        "    try {",
+        "      JSON.parse(text);",
+        "      missed.push(index + 1); // B",
+        "    } catch {",
+        "      missed.push(index + 1); // C",
+        "    }",
+        "  }",
+        "  return missed;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            9
+          ]
+        },
+        {
+          "say": "A は、読み取りより先なので、全件の番号を控えます。",
+          "speech": "エーは、読み取りより先なので、全件の番号を控えます。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、例外で飛ばされるので、読めた番号だけを控えます。",
+          "speech": "ビーは、例外で飛ばされるので、読めた番号だけを控えます。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、読み取りで例外が出たときだけ番号を控えます。",
+          "speech": "シーは、読み取りで例外が出たときだけ番号を控えます。",
+          "focus": [
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-missed-loan",
+      "role": "apply",
+      "title": "読めなかった二件目を記録する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  for (const [index, text] of rows.entries()) {",
+        "    try {",
+        "      JSON.parse(text);",
+        "    } catch {",
+        "      missed.push(index + 1);",
+        "    }",
+        "  }",
+        "  return missed;",
+        "}",
+        "const rows = [\"[]\", \"{\", \"[]\"];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "index",
+          "text",
+          "missed"
+        ]
+      },
+      "beats": [
+        {
+          "say": "一件目には空の配列が入っています。",
+          "focus": [
+            4
+          ],
+          "set": {
+            "index": "0",
+            "text": "\"[]\"",
+            "missed": "[]"
+          }
+        },
+        {
+          "say": "二件目の添字は 1 です。",
+          "speech": "二件目の添字はいちです。",
+          "focus": [
+            2
+          ],
+          "set": {
+            "index": "1",
+            "text": "\"{\""
+          }
+        },
+        {
+          "say": "二件目の読み取りで例外が出ます。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "処理は同じ回の catch に移ります。",
+          "speech": "処理は同じ回のキャッチに移ります。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "添字に 1 を足した 2 を控えます。",
+          "speech": "添字にいちを足した、にを控えます。",
+          "part": {
+            "line": 6,
+            "text": "index + 1"
+          },
+          "calc": {
+            "on": "missed",
+            "expr": "1 + 1",
+            "result": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "continue-through-loan-rows",
+      "role": "apply",
+      "title": "三件目を読んでから結果を返す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  for (const [index, text] of rows.entries()) {",
+        "    try {",
+        "      JSON.parse(text);",
+        "    } catch {",
+        "      missed.push(index + 1);",
+        "    }",
+        "  }",
+        "  return missed;",
+        "}",
+        "const rows = [\"[]\", \"{\", \"[]\"];",
+        "console.log(missedLoans(rows));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "missedLoans(rows)",
+            "result": "[2]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "二件目の例外を受けたあとも、ループは続きます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "三件目を読めたので、その回の catch は通りません。",
+          "speech": "三件目を読めたので、その回のキャッチは通りません。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "ループのあとで、失敗を控えた配列を返します。",
+          "focus": [
+            9
+          ]
+        },
+        {
+          "say": "今回は二件目だけが残ります。",
+          "focus": [
+            12
+          ],
+          "row": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-missed-loan-results",
+      "role": "apply",
+      "title": "失敗が続いても後の失敗も拾う",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "When JSON.parse receives a string that does not conform to the JSON grammar, it throws a SyntaxError."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function missedLoans(rows: readonly string[]): number[] {",
+        "  const missed: number[] = [];",
+        "  for (const [index, text] of rows.entries()) {",
+        "    try {",
+        "      JSON.parse(text);",
+        "    } catch {",
+        "      missed.push(index + 1);",
+        "    }",
+        "  }",
+        "  return missed;",
+        "}",
+        "const rows = [\"{\", \"[\", \"[]\"];",
+        "const later = [\"{\", \"[]\", \"[\"];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "rows",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "一件目と二件目が読めない組を渡します。",
+          "focus": [
+            11
+          ],
+          "set": {
+            "rows": "[\"{\", \"[\", \"[]\"]"
+          }
+        },
+        {
+          "say": "読めなかった番号は、1 と 2 です。",
+          "speech": "読めなかった番号は、いちとにです。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "戻り値": "[1, 2]"
+          }
+        },
+        {
+          "say": "次は一件目と三件目が読めない組です。",
+          "focus": [
+            12
+          ],
+          "set": {
+            "rows": "[\"{\", \"[]\", \"[\"]"
+          }
+        },
+        {
+          "say": "最初に失敗したあとも、三件目の番号を拾います。",
+          "focus": [
+            6
+          ],
+          "set": {
+            "戻り値": "[1, 3]"
+          }
+        }
+      ]
+    }
+  ]
+}
