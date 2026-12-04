@@ -43,8 +43,6 @@ export interface TaskProblemItem {
   styleStatus?: StyleReviewStatus;
   hasStyle?: true;
   state: ProblemStepState;
-  /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
-  manual?: boolean;
   afterLessonId?: string;
   afterTitle?: string;
   stepLessonId?: string;
@@ -60,8 +58,6 @@ export interface TaskSummary {
   skills: { uses: string[]; assesses: string[] };
   estimatedMinutes: number;
   status: TaskStatus;
-  /** 管理者が手で合格にした課題なら true。 */
-  manual_passed?: boolean;
   /** 課題文のレッスン (`lessons.id`)。そのレッスンにも「VS Code で開く」を出す。 */
   lessonId: string | null;
   refs?: TaskRefSummary[];
@@ -73,8 +69,6 @@ export interface TaskSummary {
   problem_items?: TaskProblemItem[];
   /** 問題つきの課題だけ。提出済みの問題数。 */
   problems_passed?: number;
-  /** 済みに数える問題のうち、管理者が手で済みにした数。 */
-  problems_manual?: number;
 }
 /** 公開用の明示的なファイル一覧。private とレビュー用の素材はここに載せない。 */
 export interface TaskBundle {

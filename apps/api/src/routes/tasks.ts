@@ -1,6 +1,6 @@
 import { currentStyleReviews, styleHistory } from "../lib/problem-style-review.js";
 import { type Context, type Handler, Hono } from "hono";
-import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { loadProblemRevisionHashes, type ProblemHashCache } from "../lib/task-problem-hashes.js";
 import {
   completeCarriedProblemTask,
@@ -145,10 +145,6 @@ async function stageTaskList(
         estimatedMinutes: tasks.estimatedMinutes,
         lessonId: tasks.lessonId,
         contentHash: tasks.contentHash,
-        manual_passed:
-          sql<boolean>`exists (select 1 from submissions where student_id = ${caller.id} and task_id = ${tasks.id} and verdict = 'pass' and review_source = 'manual')`.mapWith(
-            Boolean,
-          ),
       })
       .from(tasks)
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
@@ -224,11 +220,6 @@ async function stageTaskList(
           );
           return resultSource ? { resultSource, firstPassedAt } : {};
         };
-        const manualResults = new Set(
-          saved
-            .filter((row) => row.source === "manual" && passed.has(row.problemId))
-            .map((row) => row.problemId),
-        );
         const problemRefs = (problemId: string) => refsByTask?.get(task.id)?.get(problemId) ?? [];
         const problemSteps = ready
           ? steps.map(({ blocking: _blocking, ...step }) => {
@@ -244,9 +235,6 @@ async function stageTaskList(
                 ...styleFields(step.id),
                 ...(locked
                   ? { afterLessonId: step.afterLessonId, afterTitle: step.afterTitle }
-                  : {}),
-                ...(step.state === "submitted" && manualResults.has(step.id)
-                  ? { manual: true }
                   : {}),
               };
             })
@@ -282,7 +270,6 @@ async function stageTaskList(
               ...statement,
               ...(source && completion.resultSource !== "legacy-pass" ? { source } : {}),
               state,
-              ...(state === "submitted" && manualResults.has(problem.id) ? { manual: true } : {}),
               refs: problemRefs(problem.id).filter((ref) => !ref.auto),
             },
           ];
@@ -291,7 +278,6 @@ async function stageTaskList(
           ...base,
           ...(problemSteps ? { problems: problemSteps } : {}),
           problem_items: problemItems,
-          problems_manual: manualResults.size,
           problems_total: problems.length,
           problems_passed: problems.filter((problem) => passed.has(problem.id)).length,
         };

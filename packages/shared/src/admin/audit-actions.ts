@@ -58,8 +58,8 @@ const LABELS = {
   // 課題・提出
   reflection_hide: "共有された振り返りを隠す",
   reflection_unhide: "共有された振り返りを表示に戻す",
-  task_manual_complete: "課題・問題を手で済みにする",
-  task_manual_revoke: "課題・問題の手で済みを取り消す",
+  task_manual_complete: "課題・問題を完了に変更",
+  task_manual_revoke: "課題・問題を未完了に変更",
   // 修了証 (#26)
   certificate_issue: "修了証発行",
   // 合格の取り消しで修了条件が崩れたとき、自動発行の修了証を巻き戻した記録 (PR #288)。

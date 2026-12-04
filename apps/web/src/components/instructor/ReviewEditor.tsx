@@ -136,10 +136,12 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
         <h1 className="text-lg font-semibold">
           {submission.assignmentTitle} · {submission.studentName}
         </h1>
-        <p>管理者が手で済みにしました</p>
-        <p className="whitespace-pre-wrap break-words text-sm">
-          理由: {taskDetail?.reviewNotes ?? submission.reviewNotes}
-        </p>
+        <p>合格</p>
+        {(taskDetail?.reviewNotes ?? submission.reviewNotes) ? (
+          <p className="whitespace-pre-wrap break-words text-sm">
+            理由: {taskDetail?.reviewNotes ?? submission.reviewNotes}
+          </p>
+        ) : null}
         {(taskDetail?.stageId ?? submission.stageId) && submission.studentId ? (
           <a
             className="text-brand underline"
@@ -148,7 +150,7 @@ export const ReviewEditor = ({ submissionId, setPage }: ReviewEditorProps) => {
               submission.studentId,
             )}
           >
-            手で済みを取り消す画面を開く
+            完了状態の変更を開く
           </a>
         ) : null}
       </div>

@@ -27,7 +27,7 @@ const lessonRoute = "/stages/$stageId/lessons/$lessonId";
 const heading = "text-[22px] font-black leading-tight";
 
 const cellStyles = {
-  submitted: { label: "提出済み", className: "border-success bg-success-soft text-success" },
+  submitted: { label: "完了", className: "border-success bg-success-soft text-success" },
   current: { label: "いまの問題", className: "border-brand bg-brand-soft text-brand-ink" },
   remaining: { label: "まだ", className: "border-border bg-muted" },
   locked: { label: "未解放", className: "border-dashed border-ink-3 bg-sunken" },
@@ -46,7 +46,7 @@ function TaskProblemProgress({
     <section aria-label="進み具合" className="space-y-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
         <span>
-          提出{" "}
+          完了{" "}
           <strong className="tabular-nums">
             {submitted} / {problems.length}
           </strong>{" "}
@@ -54,7 +54,7 @@ function TaskProblemProgress({
         </span>
       </div>
       <ul
-        aria-label={`${problems.length} 問中 ${submitted} 問を提出済み`}
+        aria-label={`${problems.length} 問中 ${submitted} 問完了`}
         className="flex gap-1 overflow-x-auto pb-1"
       >
         {[...drills, ...applied].map((problem, index) => {
@@ -99,12 +99,7 @@ function ProblemRow({
   const status = problem.styleStatus
     ? STYLE_STATUS_LABELS[problem.styleStatus]
     : {
-        submitted:
-          problem.resultSource === "legacy-pass"
-            ? LEGACY_PROBLEM_PASS_LABEL
-            : problem.manual
-              ? "引き継ぎ"
-              : "提出済み",
+        submitted: problem.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "完了",
         open: "解ける",
         "locked-video": problem.afterTitle ? `「${problem.afterTitle}」のあと` : "動画のあと",
         "locked-previous": "前の問題のあと",
@@ -235,7 +230,7 @@ export function TaskProblemsOverview({
             </>
           ) : action.kind === "completed" ? (
             <>
-              <p className="text-base font-bold">この課題の問題をすべて提出しました</p>
+              <p className="text-base font-bold">この課題の全問が完了しました</p>
               <Button asChild variant="accent" className="min-h-11 sm:min-h-9">
                 {action.nextLessonId ? (
                   <Link to={lessonRoute} params={{ stageId, lessonId: action.nextLessonId }}>

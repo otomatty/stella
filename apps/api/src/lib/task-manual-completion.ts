@@ -40,7 +40,10 @@ function id(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0 && value.length <= 500;
 }
 /** 重複した指定は拒否し、件数と監査の意味を一意にする。 */
-export function parseManualCompletion(raw: unknown, revoke = false): ManualCompletionRequest {
+export function parseManualCompletion(
+  raw: unknown,
+  revoke = false,
+): ManualCompletionRequest & { reason: string } {
   if (
     !object(raw) ||
     !id(raw.userId) ||
@@ -51,8 +54,11 @@ export function parseManualCompletion(raw: unknown, revoke = false): ManualCompl
   )
     throw new ApiError("利用者・ステージ・課題を指定してください", 400);
   const reason = typeof raw.reason === "string" ? raw.reason.trim() : "";
-  if (!revoke && (!reason || reason.length > 1000))
-    throw new ApiError("理由を1〜1000文字で入力してください", 400);
+  if (
+    !revoke &&
+    ((raw.reason !== undefined && typeof raw.reason !== "string") || reason.length > 1000)
+  )
+    throw new ApiError("理由は1000文字以内で入力してください", 400);
   const seen = new Set<string>();
   const items = raw.items.map((item) => {
     if (!object(item) || !id(item.taskId) || seen.has(item.taskId))
@@ -255,7 +261,7 @@ export function planManualCompletion(
 export async function writeManualCompletion(
   db: Db,
   caller: Caller,
-  input: ManualCompletionRequest,
+  input: ManualCompletionRequest & { reason: string },
   revoke = false,
   ip: string | null = null,
 ) {
@@ -324,7 +330,7 @@ export async function writeManualCompletion(
                 (!personalPass || (wholeTask && !currentIds.has(r.problemId))),
             );
             if (personalPass && (!wholeTask || removable.length === 0)) {
-              const reason = "本人の提出またはレビューで合格した課題の手で済みは取り消せません";
+              const reason = "本人の提出またはレビューで合格した課題は未完了に戻せません";
               blocked.push({ taskId: task.id, reason });
               return;
             }
@@ -350,7 +356,7 @@ export async function writeManualCompletion(
               blocked.push({
                 taskId: task.id,
                 problemId: pid,
-                reason: "手で済みにした問題ではありません",
+                reason: "管理者が完了にした問題ではありません",
               });
             if (
               personalPass &&
@@ -358,7 +364,7 @@ export async function writeManualCompletion(
             ) {
               blocked.push({
                 taskId: task.id,
-                reason: "本人の提出またはレビューで合格した課題の手で済みは取り消せません",
+                reason: "本人の提出またはレビューで合格した課題は未完了に戻せません",
               });
             }
             const removedIds = new Set(removable.map((row) => row.problemId));
@@ -422,7 +428,7 @@ export async function writeManualCompletion(
               }
               writes.push(resetPassedAt(db, { studentId: input.userId, taskId: task.id }));
             } else if (!problems && !passes.length && removable.length === 0)
-              blocked.push({ taskId: task.id, reason: "手で済みにした課題ではありません" });
+              blocked.push({ taskId: task.id, reason: "管理者が完了にした課題ではありません" });
           } else {
             addLegacyPassedProblems(counted, problems ?? [], progress?.legacyPassedAt);
             const additions = selected.filter((pid) => !counted.has(pid));

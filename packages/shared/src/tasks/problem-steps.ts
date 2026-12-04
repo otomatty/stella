@@ -33,8 +33,6 @@ export interface TaskProblemStepSummary {
   afterTitle?: string;
   state: ProblemStepState;
   refs: TaskRefSummary[];
-  /** 管理者が過去の学習から引き継いだ問題にだけ付ける。 */
-  manual?: boolean;
   resultSource?: ProblemResultSource;
   firstPassedAt?: string | null;
   styleStatus?: StyleReviewStatus;

@@ -79,7 +79,7 @@ export function GroupWeeklyGoalAdmin({ request }: { request: GroupRequest }) {
         週次目標
       </h3>
       <p className="text-sm text-ink-2">
-        グループ全体で、今週に課題に何件合格するかの目標です。設定した目標は翌週以降も引き継がれます。数えるのはグループのステージの課題だけです。
+        グループ全体で、今週に課題に何件合格するかの目標です。設定した目標は翌週以降も適用されます。数えるのはグループのステージの課題だけです。
       </p>
       {goal === undefined && (
         <div role="status" aria-busy="true">

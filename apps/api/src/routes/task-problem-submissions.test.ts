@@ -53,7 +53,7 @@ import { collectMemoMaterial } from "../lib/mentor-memo.js";
 import { readSubmissionFiles } from "../lib/task-submission.js";
 import { loadPointsMine } from "../lib/points.js";
 import { loadFocusCompletions, loadSkillProfileCountsByUser } from "../lib/skill-map-data.js";
-import { taskCompletionCounts, manualCompletionCounts } from "../lib/task-completion.js";
+import { taskCompletionCounts } from "../lib/task-completion.js";
 import { readManualCompletion } from "../lib/task-manual-completion.js";
 import { taskSubmissionLockId } from "../lib/task-submission.js";
 import { tasksRoute } from "./tasks.js";
@@ -762,8 +762,11 @@ describe("問題の提出", () => {
           manualReason: null,
         });
         expect(
-          (await manualCompletionCounts(db, "stage", ["learner"])).get("learner"),
-        ).toMatchObject({ manual_tasks: withCertificate ? 1 : 0, manual_problems: 0 });
+          (await db.select().from(submissions)).filter((row) => row.reviewSource === "manual"),
+        ).toHaveLength(withCertificate ? 1 : 0);
+        expect(
+          (await db.select().from(taskProblemResults)).every((row) => row.source === "tests"),
+        ).toBe(true);
         expect((await manual(undefined, true)).status).toBe(409);
       } finally {
         vi.useRealTimers();
@@ -1795,7 +1798,7 @@ describe("問題の提出", () => {
     },
   );
 
-  it("前の動画と問題の完了で解放し、管理者の引き継ぎも数える", async () => {
+  it("前の動画と問題の完了で解放し、管理者による完了も数える", async () => {
     const input = await gatedInput(await setupProblemSteps());
     async function results() {
       const response = await problemResults();
@@ -1877,9 +1880,13 @@ describe("問題の提出", () => {
           problems_passed: 1,
           problem_items: [
             expect.objectContaining({ id: "q01-add", state: "open" }),
-            expect.objectContaining({ id: "q02-sub", state: "submitted", manual: true, refs }),
+            expect.objectContaining({
+              id: "q02-sub",
+              state: "submitted",
+              resultSource: "manual",
+              refs,
+            }),
           ],
-          problems_manual: 1,
           problems: [
             {
               id: "q02-sub",
@@ -1888,7 +1895,6 @@ describe("問題の提出", () => {
               stepLessonId: "step-sub",
               state: "submitted",
               refs,
-              manual: true,
               resultSource: "manual",
               firstPassedAt: expect.any(String),
             },
@@ -1921,14 +1927,14 @@ describe("問題の提出", () => {
     const { tasks: summaries } = await json<{ tasks: TaskSummary[] }>(mixed);
     const summary = summaries.find((task) => task.id === TASK_ID);
     expect(summary).toMatchObject({
-      problems_manual: 1,
+      problems_passed: 2,
       problems: [
-        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
+        { id: "q02-sub", state: "submitted", resultSource: "manual" },
         { id: "q01-add", state: "submitted", resultSource: "tests" },
       ],
       problem_items: [
         { id: "q01-add", state: "submitted", resultSource: "tests" },
-        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
+        { id: "q02-sub", state: "submitted", resultSource: "manual" },
       ],
     });
     expect(summary?.problems?.[1]).not.toHaveProperty("manual");
@@ -2323,10 +2329,6 @@ describe("問題の提出", () => {
         (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
       ).toEqual([]);
       expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
-      expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
-        manual_tasks: 0,
-        manual_problems: 0,
-      });
       const view = await readManualCompletion(db, "learner", "stage");
       expect(
         view.units.flatMap((u) => u.tasks).find((t) => t.id === plain.input.taskId),
@@ -2565,8 +2567,29 @@ describe("問題の提出", () => {
     expect((await manual(undefined, true, TASK_ID, token)).status).toBe(403);
   });
 
+  it.each([undefined, "", "  "])("理由が空でも完了に変更できる (%j)", async (reason) => {
+    const response = await request(app(), env, "/api/task-manual-completion", {
+      method: "POST",
+      token: instructorToken,
+      body: JSON.stringify({
+        userId: "learner",
+        stageId: "stage",
+        items: [{ taskId: TASK_ID }],
+        reason,
+      }),
+    });
+    expect(response.status, await response.clone().text()).toBe(200);
+    expect(await response.json()).toMatchObject({ inserted: 2, passedTaskIds: [TASK_ID] });
+    expect(await db.select().from(taskProblemResults)).toMatchObject([
+      { source: "manual", manualReason: "", manualBy: "teacher" },
+      { source: "manual", manualReason: "", manualBy: "teacher" },
+    ]);
+    expect(await db.select().from(submissions)).toMatchObject([
+      { reviewSource: "manual", verdict: "pass", reviewNotes: "" },
+    ]);
+  });
+
   it("理由と対象を検証し、不正な指定では書き込まない", async () => {
-    expect((await manual(undefined, false, TASK_ID, instructorToken, "  ")).status).toBe(400);
     expect(
       (await manual(undefined, false, TASK_ID, instructorToken, "a".repeat(1001))).status,
     ).toBe(400);
@@ -2766,21 +2789,16 @@ describe("問題の提出", () => {
     expect((await taskCompletionCounts(db, "stage", ["learner"])).passed.get("learner")).toEqual(
       new Set([TASK_ID]),
     );
-    expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
-      manual_tasks: 1,
-      manual_problems: 2,
-    });
     expect(await readSubmissionFiles(db, env, row.id)).toEqual([]);
     const listed = await json<{ tasks: Record<string, unknown>[] }>(
       await request(app(), env, "/api/tasks/for-stage/stage", { token }),
     );
     expect(listed.tasks.find((task) => task.id === TASK_ID)).toMatchObject({
-      problems_manual: 2,
+      problems_passed: 2,
       problem_items: [
-        { id: "q01-add", state: "submitted", manual: true },
-        { id: "q02-sub", state: "submitted", manual: true },
+        { id: "q01-add", state: "submitted", resultSource: "manual" },
+        { id: "q02-sub", state: "submitted", resultSource: "manual" },
       ],
-      manual_passed: true,
       status: "passed",
     });
     const board = await request(app(), env, `/api/review-desk/task-board?taskId=${TASK_ID}`, {
@@ -2799,14 +2817,15 @@ describe("問題の提出", () => {
       gradebook: {
         rows: [
           {
-            manual_tasks: 1,
-            manual_problems: 2,
             completion: { passed_assignments: 1 },
           },
         ],
       },
     });
-    const completion = gradebookBody.gradebook.rows[0].completion;
+    const gradebookRow = gradebookBody.gradebook.rows[0];
+    expect(gradebookRow).not.toHaveProperty("manual_tasks");
+    expect(gradebookRow).not.toHaveProperty("manual_problems");
+    const completion = gradebookRow.completion;
     expect(completion).not.toHaveProperty("manual_tasks");
     expect(completion).not.toHaveProperty("manual_problems");
     for (const url of ["/api/certificates/completion/stage", "/api/certificates/completions"]) {
@@ -2908,7 +2927,7 @@ describe("問題の提出", () => {
     });
   });
 
-  it("手で済みの集計は課題ごとに一度だけ定義を読み、問題の問い合わせには全文を載せない", async () => {
+  it("成績台帳は問題の完了記録を追加で読まず、課題の合格を数える", async () => {
     const problems = Array.from({ length: 168 }, (_, index) => ({
       id: `q${index}`,
       title: `架空の問題${index}`,
@@ -2919,37 +2938,19 @@ describe("問題の提出", () => {
       .set({ definition: JSON.stringify(built.definition), bundle: JSON.stringify(built.bundle) })
       .where(eq(tasks.id, TASK_ID));
     expect((await manual()).status).toBe(200);
-    // 合格済みの課題では旧版の現行IDも数える。未合格なら旧版・廃止したIDは数えない。
-    await db
-      .update(taskProblemResults)
-      .set({ contentHash: "old" })
-      .where(eq(taskProblemResults.problemId, "q0"));
-    const [template] = await db.select().from(taskProblemResults);
-    await db.insert(taskProblemResults).values([
-      { ...template, userId: "other", problemId: "q0", contentHash: CURRENT },
-      { ...template, userId: "other", problemId: "q1", contentHash: "old" },
-      { ...template, userId: "other", problemId: "removed", contentHash: CURRENT },
-      { ...template, userId: "learner", problemId: "removed", contentHash: CURRENT },
-    ]);
-    const parse = vi.spyOn(problemSubmission, "readTaskDefinition");
     const prepare = vi.spyOn(database.binding, "prepare");
     try {
-      // 利用者を分割しても同じ定義を解析し直さない。
-      const counts = await manualCompletionCounts(db, "stage", [
-        "learner",
-        "other",
-        ...Array.from({ length: 50 }, (_, i) => `sample-${i}`),
-      ]);
-      expect(counts.get("learner")).toEqual({ manual_tasks: 1, manual_problems: 168 });
-      expect(counts.get("other")).toEqual({ manual_tasks: 0, manual_problems: 1 });
-      expect(parse).toHaveBeenCalledTimes(2); // 問題つき1課題と、問題なし1課題。
-      const problemQueries = prepare.mock.calls
-        .map(([query]) => query)
-        .filter((query) => query.includes('from "task_problem_results"'));
-      expect(problemQueries.length).toBeGreaterThan(0);
-      expect(problemQueries.every((query) => !query.includes('"definition"'))).toBe(true);
+      const response = await request(app(), env, "/api/certificates/gradebook/stage", {
+        token: instructorToken,
+      });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({
+        gradebook: { rows: [{ completion: { passed_assignments: 1 } }] },
+      });
+      expect(
+        prepare.mock.calls.some(([query]) => query.includes('from "task_problem_results"')),
+      ).toBe(false);
     } finally {
-      parse.mockRestore();
       prepare.mockRestore();
     }
   });

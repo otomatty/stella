@@ -1,18 +1,11 @@
 import type { GradebookEntry, StageGradebook } from "@stella/shared/cms/types";
 import { toCsv } from "./csv";
 
-export function gradebookTaskLabel(
-  row: Pick<GradebookEntry, "completion" | "manual_tasks" | "manual_problems">,
-): string {
+export function gradebookTaskLabel(row: Pick<GradebookEntry, "completion">): string {
   const c = row.completion;
-  const counts = [
-    row.manual_tasks ? `${row.manual_tasks} 課題` : "",
-    row.manual_problems ? `${row.manual_problems} 問` : "",
-  ]
-    .filter(Boolean)
-    .join("・");
-  return `${c ? `${c.passed_assignments}/${c.total_assignments}` : "—"}${counts ? `（手で済み ${counts}）` : ""}`;
+  return c ? `${c.passed_assignments}/${c.total_assignments}` : "—";
 }
+
 const ENROLLMENT_STATUS_LABEL: Record<string, string> = {
   active: "受講中",
   completed: "完了",
@@ -32,8 +25,6 @@ export function gradebookCsv(data: StageGradebook): string {
     "クイズ総数",
     "課題合格",
     "課題総数",
-    "手で済みの課題数",
-    "手で済みの問題数",
     "達成",
     "修了証",
     "認定番号",
@@ -52,8 +43,6 @@ export function gradebookCsv(data: StageGradebook): string {
       c?.total_quizzes ?? "",
       c?.passed_assignments ?? "",
       c?.total_assignments ?? "",
-      r.manual_tasks ?? 0,
-      r.manual_problems ?? 0,
       c?.met ? "達成" : "未達成",
       c?.has_certificate ? "発行済み" : "",
       c?.cert_code ?? "",

@@ -917,7 +917,7 @@ function PcRoster({
                           to="/task-manual-completion"
                           search={{ stageId: completionStageId, userId: view.id }}
                         >
-                          手で済みにする
+                          完了状態の変更
                         </Link>
                       ) : null}
                     </TableCell>
@@ -1170,7 +1170,7 @@ function MobileRoster({
                     to="/task-manual-completion"
                     search={{ stageId: completionStageId, userId: view.id }}
                   >
-                    手で済みにする
+                    完了状態の変更
                   </Link>
                 ) : null}
               </li>
