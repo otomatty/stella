@@ -12522,9 +12522,153 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t2-loop-break/video.json",
+      "scene": "search-until-free",
+      "contentHash": "a82de3b4fd17bd9f655e07592f3daf160e4ae18d1dffb9f19566980e450a10e4",
+      "checkedAt": "2026-12-04T07:23:00.667Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t2-loop-break/video.json",
+      "scene": "show-seat-number",
+      "contentHash": "0e0795b2fd933d3e9429e2ecc2be74ed6ffe0a311d43ed5c0ea4785c6e33aa9f",
+      "checkedAt": "2026-12-04T07:23:08.327Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t2-loop-break/video.json",
       "scene": "two-open-seats",
       "contentHash": "f42607f7765909476c52ae71651bfc869d17ca82c3cc909a4b1b51c0be8c3dbd",
       "checkedAt": "2026-12-04T07:22:26.436Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "choose-room-start-answer",
+      "contentHash": "697e829d3acb6f8bb07fffd8dd1da951cad97dbd9884b09a5270b354bc447f46",
+      "checkedAt": "2026-12-04T07:24:04.408Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "choose-room-start-quiz",
+      "contentHash": "67908bf3d2d2f1fc8901a1eaea29970605190513e0bea4283f4914dc533c2070",
+      "checkedAt": "2026-12-04T07:23:58.233Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "count-first-room",
+      "contentHash": "6448f562c7139ec842a9e5c59e6bb421c4b14cd824ecca7054b5cbce50c5c93c",
+      "checkedAt": "2026-12-04T07:24:12.912Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "restart-in-second-room",
+      "contentHash": "3df48ddc2b7f2041eaa2f3d676d38f7cdefe2959f3dfb9cfb50cadcf3891f968",
+      "checkedAt": "2026-12-04T07:24:22.234Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "shelves-per-room",
+      "contentHash": "5332aede31341f666676e23183554be60941275ec6739f551ce7270ab313b1b1",
+      "checkedAt": "2026-12-04T07:23:22.812Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "show-room-counts",
+      "contentHash": "8ae6c190f517b95d37eda3272e8225f6df4ae4fb4221728eee50532a2ea4abe8",
+      "checkedAt": "2026-12-04T07:24:29.723Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t3-nested-while/video.json",
+      "scene": "start-count-in-room",
+      "contentHash": "4850c100ec7b13865d10085ee0805dd82e4bfb7fe165f7adeed2e29a35c2fa79",
+      "checkedAt": "2026-12-04T07:23:50.579Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t4-do-while/video.json",
+      "scene": "choose-check-order-answer",
+      "contentHash": "890a4461fbda9eb69aceab0a21187b05c663a4545fdeeb4d60324a524d2865b5",
+      "checkedAt": "2026-12-04T07:25:35.745Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t4-do-while/video.json",
+      "scene": "choose-check-order-quiz",
+      "contentHash": "7a31a20b0441b7a80fc7dc29f895f2c9e563704e479a03c51f6a7b1f3ffc7f3d",
+      "checkedAt": "2026-12-04T07:25:29.884Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t4-do-while/video.json",
+      "scene": "record-before-test",
+      "contentHash": "120966c988e176f30f402b843af958437a300222edd2b451698afbeff03baf24",
+      "checkedAt": "2026-12-04T07:24:49.805Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t4-do-while/video.json",
+      "scene": "repeat-three-checks",
+      "contentHash": "82e2de7d465dd7d1d24c9940a03bfebbfa216eb4647bd49534463a12fc6a6360",
+      "checkedAt": "2026-12-04T07:25:45.020Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t4-do-while/video.json",
+      "scene": "show-check-results",
+      "contentHash": "cfd1bbd9fa6753d41f3d9bf5c5e6ca6b6cbe2208c789203a0f2ced7d448ff8e8",
+      "checkedAt": "2026-12-04T07:25:51.695Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l2-loop-control/t4-do-while/video.json",
+      "scene": "test-before-first-check",
+      "contentHash": "19ac72f1ccd1dbc5f493d6c01cf701d910627c7832bda3f041a1cde665a4a850",
+      "checkedAt": "2026-12-04T07:24:42.542Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l3-prepend/t1-unshift/video.json",
+      "scene": "hold-cards-in-order",
+      "contentHash": "ab0a834f8970661a6b468c5918b98fe8c3fdb0c22893f71f9dbb8952cfdbf84c",
+      "checkedAt": "2026-12-04T07:25:59.303Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
