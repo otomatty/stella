@@ -1,0 +1,431 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "空きの閲覧席を見つけた時点で `break` し、ループの外で席番号を表示できる。",
+    "stuck": "最初の空席を記録しても、同じ検索を続けると手前の席の番号を保てない。",
+    "points": ["最初の空席の番号を記録したら break で抜け、ループの外でその番号を使います。"],
+    "leaveOut": ["文字列の添字が範囲外の場合", "ラベル付き break"]
+  },
+  "summary": [
+    "空席の番号を記録してから、break でループを抜けます。",
+    "ループの外で、記録した席番号を表示します。"
+  ],
+  "boards": {
+    "seats": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "item-0",
+          "label": "席1　使用中",
+          "at": [1, 1],
+          "icon": "file"
+        },
+        {
+          "id": "item-1",
+          "label": "席2　空き",
+          "at": [1, 2],
+          "icon": "file"
+        },
+        {
+          "id": "item-2",
+          "label": "席3　空き",
+          "at": [1, 3],
+          "icon": "file"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "two-open-seats",
+      "kind": "code",
+      "role": "example",
+      "title": "入口に近い空席を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        }
+      ],
+      "code": ["const seats = [\"使用中\", \"空き\", \"空き\"];"],
+      "show": true,
+      "panel": {
+        "kind": "figure",
+        "board": "seats"
+      },
+      "reset": true,
+      "beats": [
+        {
+          "say": "入口に近い席から順に、空き状況を並べます。",
+          "figure": {
+            "show": ["item-0"],
+            "pulse": ["item-0"]
+          }
+        },
+        {
+          "say": "二番目の席が空いています。",
+          "figure": {
+            "show": ["item-1"],
+            "pulse": ["item-1"]
+          }
+        },
+        {
+          "say": "三番目も空いています。",
+          "figure": {
+            "show": ["item-2"],
+            "pulse": ["item-2"]
+          }
+        },
+        {
+          "say": "案内したいのは、入口から見て最初の空席です。",
+          "figure": {
+            "pulse": ["item-1"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "save-seat-and-break",
+      "kind": "code",
+      "role": "syntax",
+      "title": "席番号を記録して抜ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-break-20261204",
+          "quote": "The break statement terminates the current loop or switch statement and transfers program control to the statement following the terminated statement. It can also be used to jump past a labeled statement when used within that labeled statement."
+        }
+      ],
+      "code": [
+        "const seats = [\"使用中\", \"空き\", \"空き\"];",
+        "let position = 0;",
+        "let seatNumber = 0;",
+        "while (position < seats.length) {",
+        "  if (seats[position] === \"空き\") {",
+        "    seatNumber = position + 1;",
+        "    break;",
+        "  }",
+        "  position++;",
+        "}",
+        "console.log(seatNumber === 0 ? \"空きなし\" : `席${seatNumber}`);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["position", "seatNumber"]
+      },
+      "beats": [
+        {
+          "say": "位置 1 に、最初の空席があります。",
+          "speech": "位置いちに、最初の空席があります。",
+          "focus": [4],
+          "set": {
+            "position": "1",
+            "seatNumber": "0"
+          }
+        },
+        {
+          "say": "位置に 1 を足して、席番号の 2 を記録します。",
+          "speech": "位置にいちを足して、席番号のにを記録します。",
+          "focus": [5],
+          "set": {
+            "seatNumber": "2"
+          }
+        },
+        {
+          "say": "break で、ループを抜けます。",
+          "speech": "ブレイクで、ループを抜けます。",
+          "part": {
+            "line": 6,
+            "text": "break"
+          }
+        },
+        {
+          "say": "次に実行するのは、ループの直後の行です。",
+          "focus": [10]
+        }
+      ]
+    },
+    {
+      "id": "choose-next-seat-line-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "空席を記録した直後の行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-break-20261204",
+          "quote": "The break statement terminates the current loop or switch statement and transfers program control to the statement following the terminated statement. It can also be used to jump past a labeled statement when used within that labeled statement."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "const seats = [\"使用中\", \"空き\", \"空き\"];",
+        "let position = 0;",
+        "let seatNumber = 0;",
+        "while (position < seats.length) { // C",
+        "  if (seats[position] === \"空き\") {",
+        "    seatNumber = position + 1;",
+        "    break;",
+        "  }",
+        "  position++; // B",
+        "}",
+        "console.log(seatNumber === 0 ? \"空きなし\" : `席${seatNumber}`); // A"
+      ],
+      "show": [0, 1, 2, 4, 5, 6, 7, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "席番号を記録してループを抜けた直後は、どの行へ進みますか。",
+          "type": [3, 8, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-next-seat-line-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "空席を記録した直後の行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-break-20261204",
+          "quote": "The break statement terminates the current loop or switch statement and transfers program control to the statement following the terminated statement. It can also be used to jump past a labeled statement when used within that labeled statement."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "const seats = [\"使用中\", \"空き\", \"空き\"];",
+        "let position = 0;",
+        "let seatNumber = 0;",
+        "while (position < seats.length) { // C",
+        "  if (seats[position] === \"空き\") {",
+        "    seatNumber = position + 1;",
+        "    break;",
+        "  }",
+        "  position++; // B",
+        "}",
+        "console.log(seatNumber === 0 ? \"空きなし\" : `席${seatNumber}`); // A"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、ループの直後にある表示の行です。",
+          "speech": "エーは、ループの直後にある表示の行です。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 10,
+            "text": "console.log"
+          }
+        },
+        {
+          "say": "B の更新の行は、ループを抜けると飛ばされます。",
+          "speech": "ビーの更新の行は、ループを抜けると飛ばされます。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C の条件には、ループを抜けたあとに戻りません。",
+          "speech": "シーの条件には、ループを抜けたあとに戻りません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search-until-free",
+      "kind": "code",
+      "role": "apply",
+      "title": "使用中の席から最初の空席へ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-break-20261204",
+          "quote": "The break statement terminates the current loop or switch statement and transfers program control to the statement following the terminated statement. It can also be used to jump past a labeled statement when used within that labeled statement."
+        }
+      ],
+      "code": [
+        "const seats = [\"使用中\", \"空き\", \"空き\"];",
+        "let position = 0;",
+        "let seatNumber = 0;",
+        "while (position < seats.length) {",
+        "  if (seats[position] === \"空き\") {",
+        "    seatNumber = position + 1;",
+        "    break;",
+        "  }",
+        "  position++;",
+        "}",
+        "console.log(seatNumber === 0 ? \"空きなし\" : `席${seatNumber}`);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["position", "seats[position]", "seatNumber"]
+      },
+      "beats": [
+        {
+          "say": "最初は、位置 0 の席を見ます。",
+          "speech": "最初は、位置ゼロの席を見ます。",
+          "focus": [3],
+          "set": {
+            "position": "0",
+            "seatNumber": "0"
+          }
+        },
+        {
+          "say": "最初の席は使用中なので、条件が成り立ちません。",
+          "focus": [4],
+          "set": {
+            "seats[position]": "\"使用中\""
+          }
+        },
+        {
+          "say": "位置を 1 つ進めます。",
+          "speech": "位置をひとつ進めます。",
+          "focus": [8],
+          "set": {
+            "position": "1"
+          }
+        },
+        {
+          "say": "二番目の席では、空きの条件が成り立ちます。",
+          "focus": [4],
+          "set": {
+            "seats[position]": "\"空き\""
+          }
+        },
+        {
+          "say": "先に、二番目の席の番号を記録します。",
+          "focus": [5],
+          "set": {
+            "seatNumber": "2"
+          }
+        },
+        {
+          "say": "ここで抜けるので、三番目の席は調べません。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "show-seat-number",
+      "kind": "code",
+      "role": "apply",
+      "title": "受付に席番号を表示する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "JavaScriptの三項演算子(ternary operator)は、条件分岐ができる演算子です。条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "const seats = [\"使用中\", \"空き\", \"空き\"];",
+        "let position = 0;",
+        "let seatNumber = 0;",
+        "while (position < seats.length) {",
+        "  if (seats[position] === \"空き\") {",
+        "    seatNumber = position + 1;",
+        "    break;",
+        "  }",
+        "  position++;",
+        "}",
+        "console.log(seatNumber === 0 ? \"空きなし\" : `席${seatNumber}`);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["seatNumber", "表示"]
+      },
+      "beats": [
+        {
+          "say": "ループの外で、記録した席番号を使います。",
+          "focus": [10],
+          "set": {
+            "seatNumber": "2"
+          }
+        },
+        {
+          "say": "席番号は 0 と等しくないので、後ろの式を使います。",
+          "speech": "席番号はゼロと等しくないので、後ろの式を使います。",
+          "part": {
+            "line": 10,
+            "text": "seatNumber === 0"
+          }
+        },
+        {
+          "say": "表示は、席という文字に番号をつないだ席 2 です。",
+          "speech": "表示は、せきという文字に番号をつないだ、せきにです。",
+          "part": {
+            "line": 10,
+            "text": "`席${seatNumber}`"
+          },
+          "set": {
+            "表示": "席2"
+          }
+        }
+      ]
+    }
+  ]
+}

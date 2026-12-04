@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-typescriptbook-statements-for-of]
+sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-typescriptbook-statements-for-of, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 4-1-4
 title: 数の末尾に桁を足す
 takeaway: "整理番号の末尾に数字を足すには、これまでの値を 10 倍して次の 1 桁を足します。"

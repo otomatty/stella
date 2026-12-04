@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-continue-20261204, SRC-mdn-js-while-20261204, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
+sourceRefs: [SRC-mdn-js-continue-20261204, SRC-mdn-js-while-20261204, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-length-20261204]
 id: 4-2-1
 title: その回の残りを飛ばす
 takeaway: "貸出記録の位置を先に進め、取消済みの記録は continue で集計から外します。"

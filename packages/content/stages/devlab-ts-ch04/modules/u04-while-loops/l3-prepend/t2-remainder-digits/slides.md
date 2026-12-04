@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-while-20261204]
+sourceRefs: [SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-while-20261204, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-mdn-js-number-to-string-20261204, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-math-floor-20261204]
 id: 4-3-2
 title: 余りから別の基数の表記を作る
 takeaway: "棚の管理番号を 8 で繰り返し割り、余りを先頭につなぐと 8 進の表記になります。"

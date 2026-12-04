@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-division-assignment-20261204, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-division-assignment-20261204, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 4-1-2
 title: 割った結果を同じ変数へ入れる
 takeaway: "1 台あたりの冊数を 3 分の 1 に更新するときは copiesPerCart /= 3 と書けます。"

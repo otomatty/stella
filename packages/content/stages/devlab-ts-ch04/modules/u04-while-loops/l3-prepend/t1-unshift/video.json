@@ -1,0 +1,425 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "優先予約の札を `unshift` で作業用の配列の先頭に追加できる。",
+    "stuck": "台帳の札を並べ替えず、作業順の先頭に優先予約を入れる方法で迷う。",
+    "points": ["作業用にコピーした配列へ、優先予約の札を unshift で先頭に追加します。"],
+    "leaveOut": ["unshift の戻り値", "複数の札を一度に追加する方法"]
+  },
+  "summary": [
+    "台帳の並びから、作業用の配列を作ります。",
+    "unshift は、作業用の配列の先頭に札を追加します。"
+  ],
+  "boards": {
+    "cards": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "item-0",
+          "label": "台帳の先頭　3番",
+          "at": [1, 1],
+          "icon": "file"
+        },
+        {
+          "id": "item-1",
+          "label": "台帳の次　5番",
+          "at": [1, 2],
+          "icon": "file"
+        },
+        {
+          "id": "item-2",
+          "label": "優先予約　8番",
+          "at": [1, 3],
+          "icon": "file"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hold-cards-in-order",
+      "kind": "code",
+      "role": "example",
+      "title": "台帳の順と優先予約",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "unshift\t配列の最初に要素を追加する"
+        }
+      ],
+      "code": ["const cards = [3, 5];"],
+      "show": true,
+      "panel": {
+        "kind": "figure",
+        "board": "cards"
+      },
+      "reset": true,
+      "beats": [
+        {
+          "say": "予約台帳の先頭は、3 番の札です。",
+          "speech": "予約台帳の先頭は、さんばんの札です。",
+          "figure": {
+            "show": ["item-0"],
+            "pulse": ["item-0"]
+          }
+        },
+        {
+          "say": "その次は、5 番の札です。",
+          "speech": "その次は、ごばんの札です。",
+          "figure": {
+            "show": ["item-1"],
+            "pulse": ["item-1"]
+          }
+        },
+        {
+          "say": "作業するときは、優先予約の 8 番を先頭に置きます。",
+          "speech": "作業するときは、優先予約のはちばんを先頭に置きます。",
+          "figure": {
+            "show": ["item-2"],
+            "pulse": ["item-2"]
+          }
+        },
+        {
+          "say": "台帳の 3 番と 5 番は、元の順で残しておきます。",
+          "speech": "台帳のさんばんとごばんは、元の順で残しておきます。",
+          "figure": {
+            "pulse": ["item-0", "item-1"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-then-prepend",
+      "kind": "code",
+      "role": "syntax",
+      "title": "作業用の配列の先頭に札を入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドを非破壊的に使うには、破壊的操作を行う前に、配列を別の配列にコピーします。配列のコピーはスプレッド構文...を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "unshift\t配列の最初に要素を追加する"
+        },
+        {
+          "ref": "SRC-mdn-js-array-unshift-20261204",
+          "quote": "It shifts all indices in the range 0 to length - 1 right by the number of arguments (incrementing their values by this number)."
+        }
+      ],
+      "code": [
+        "function holdQueue(cards: readonly number[]): number[] {",
+        "  const queue = [...cards];",
+        "  queue.unshift(8);",
+        "  return queue;",
+        "}",
+        "const cards = [3, 5];",
+        "console.log(holdQueue(cards));",
+        "console.log(cards);"
+      ],
+      "show": [0, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["cards", "queue"]
+      },
+      "beats": [
+        {
+          "say": "台帳の札を関数に渡します。",
+          "focus": [6],
+          "set": {
+            "cards": "[3, 5]"
+          }
+        },
+        {
+          "say": "三つの点で、作業用の配列に札を写します。",
+          "part": {
+            "line": 1,
+            "text": "...cards"
+          },
+          "set": {
+            "queue": "[3, 5]"
+          },
+          "type": [1]
+        },
+        {
+          "say": "作業用の配列の先頭に、8 番の札を置きます。",
+          "speech": "作業用の配列の先頭に、はちばんの札を置きます。",
+          "focus": [2],
+          "set": {
+            "queue": "[8, 3, 5]"
+          },
+          "type": [2]
+        },
+        {
+          "say": "先頭に追加するメソッドは unshift です。",
+          "speech": "先頭に追加するメソッドはアンシフトです。",
+          "part": {
+            "line": 2,
+            "text": "unshift"
+          },
+          "term": {
+            "text": "unshift",
+            "ruby": "あんしふと",
+            "note": "配列の先頭に追加"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-priority-insert-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "優先予約の札を先頭に入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "unshift\t配列の最初に要素を追加する"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function holdQueue(cards: readonly number[]): number[] {",
+        "  const queue = [...cards];",
+        "// A",
+        "  queue.unshift(8);",
+        "// B",
+        "  queue.push(8);",
+        "// C",
+        "  queue[0] = 8;",
+        "  return queue;",
+        "}"
+      ],
+      "show": [0, 1, 8, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "作業順の先頭に優先予約の札を追加する行はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-priority-insert-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "優先予約の札を先頭に入れるの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "unshift\t配列の最初に要素を追加する"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "function holdQueue(cards: readonly number[]): number[] {",
+        "  const queue = [...cards];",
+        "// A",
+        "  queue.unshift(8);",
+        "// B",
+        "  queue.push(8);",
+        "// C",
+        "  queue[0] = 8;",
+        "  return queue;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、先頭に 8 番を追加します。",
+          "speech": "エーは、先頭にはちばんを追加します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 3,
+            "text": "unshift"
+          }
+        },
+        {
+          "say": "B は、末尾に 8 番を追加します。",
+          "speech": "ビーは、末尾にはちばんを追加します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先頭の 3 番を 8 番で置き換えます。",
+          "speech": "シーは、先頭のさんばんをはちばんで置き換えます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move-existing-cards",
+      "kind": "code",
+      "role": "apply",
+      "title": "絵で作業順を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "unshift\t配列の最初に要素を追加する"
+        },
+        {
+          "ref": "SRC-mdn-js-array-unshift-20261204",
+          "quote": "It shifts all indices in the range 0 to length - 1 right by the number of arguments (incrementing their values by this number)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function holdQueue(cards: readonly number[]): number[] {",
+        "  const queue = [...cards];",
+        "  queue.unshift(8);",
+        "  return queue;",
+        "}",
+        "const cards = [3, 5];",
+        "console.log(holdQueue(cards));",
+        "console.log(cards);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["cards", "queue"]
+      },
+      "beats": [
+        {
+          "say": "コピーした時点では、作業順の先頭は 3 番です。",
+          "speech": "コピーした時点では、作業順の先頭はさんばんです。",
+          "focus": [1],
+          "set": {
+            "cards": "[3, 5]",
+            "queue": "[3, 5]"
+          }
+        },
+        {
+          "say": "8 番の札を入れると、3 番の札は次の位置に移ります。",
+          "speech": "はちばんの札を入れると、さんばんの札は次の位置に移ります。",
+          "focus": [2],
+          "set": {
+            "queue": "[8, 3, 5]"
+          }
+        },
+        {
+          "say": "5 番の札は、引き続き 3 番のあとです。",
+          "speech": "ごばんの札は、引き続きさんばんのあとです。",
+          "part": {
+            "line": 2,
+            "text": "unshift"
+          }
+        },
+        {
+          "say": "優先予約を入れた作業用の配列を返します。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "show-both-card-lists",
+      "kind": "code",
+      "role": "apply",
+      "title": "作業順と台帳の出力",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドを非破壊的に使うには、破壊的操作を行う前に、配列を別の配列にコピーします。配列のコピーはスプレッド構文...を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "unshift\t配列の最初に要素を追加する"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function holdQueue(cards: readonly number[]): number[] {",
+        "  const queue = [...cards];",
+        "  queue.unshift(8);",
+        "  return queue;",
+        "}",
+        "const cards = [3, 5];",
+        "console.log(holdQueue(cards));",
+        "console.log(cards);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "holdQueue(cards)",
+            "result": "[8, 3, 5]"
+          },
+          {
+            "call": "console.log(cards)",
+            "result": "[3, 5]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "作業順は、8 番、3 番、5 番と表示されます。",
+          "speech": "作業順は、はちばん、さんばん、ごばんと表示されます。",
+          "focus": [6],
+          "row": [0]
+        },
+        {
+          "say": "もう一方の表示では、元の台帳を読みます。",
+          "focus": [5]
+        },
+        {
+          "say": "台帳は、元の 3 番と 5 番の順で表示されます。",
+          "speech": "台帳は、元のさんばんとごばんの順で表示されます。",
+          "focus": [7],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

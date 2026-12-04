@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-if-else]
 id: 4-1-1
 title: 更新が止まる初期値を先に扱う
 takeaway: "返却箱が空なら、冊数を割って仕分けるループに入る前に 0 を返します。"

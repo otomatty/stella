@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-return-20261119]
 id: 4-1-3
 title: 次の更新が上限内かを調べる
 takeaway: "本を 1 冊載せたあとの重さが棚の耐荷重以下の間だけ、冊数を増やします。"

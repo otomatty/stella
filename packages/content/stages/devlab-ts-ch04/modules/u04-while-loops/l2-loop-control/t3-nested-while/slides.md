@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
+sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-array-push, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-length-20261204]
 id: 4-2-3
 title: 外側の反復ごとに集計し直す
 takeaway: "部屋が変わるたびに、内側の while で調べた棚の数を 0 から数え直します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-do-while-20261204, SRC-mdn-js-while-20261204]
+sourceRefs: [SRC-mdn-js-do-while-20261204, SRC-mdn-js-while-20261204, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119]
 id: 4-2-4
 title: 最初の 1 回を実行する
 takeaway: "最初の点検記録を付けてから続けるかを調べるときは do-while を使います。"

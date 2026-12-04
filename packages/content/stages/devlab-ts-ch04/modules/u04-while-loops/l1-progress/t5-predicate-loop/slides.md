@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-or-20261119, SRC-mdn-js-return-20261119]
 id: 4-1-5
 title: 補助関数の判定で繰り返す
 takeaway: "予約番号が使用中かを調べる関数を while の条件に使い、空き番号まで候補を進めます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-break-20261204, SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
+sourceRefs: [SRC-mdn-js-break-20261204, SRC-mdn-js-while-20261204, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-ternary-operator, SRC-typescriptbook-values-types-variables-string]
 id: 4-2-2
 title: 見つけたらループのあとへ進む
 takeaway: "空きの閲覧席を見つけたら break でループを抜け、ループの外で席番号を表示します。"

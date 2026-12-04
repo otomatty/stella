@@ -1,0 +1,416 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "最初の点検記録を付けてから継続条件を調べる処理を `do-while` で書ける。",
+    "stuck": "条件を先に調べると、予定が 0 回の日に必ず行う最初の点検も飛ばしてしまう。",
+    "points": ["最初に点検を記録してから、追加の点検が必要か調べます。"],
+    "leaveOut": ["セミコロンの省略規則", "条件を省いて繰り返す方法"]
+  },
+  "summary": [
+    "while は、記録を付ける前に条件を調べます。",
+    "do-while は、最初の記録を付けてから条件を調べます。"
+  ],
+  "scenes": [
+    {
+      "id": "test-before-first-check",
+      "kind": "code",
+      "role": "example",
+      "title": "予定がない日の最初の点検",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "The while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated before executing the statement."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2"
+        }
+      ],
+      "code": [
+        "function recordChecks(planned: number): number {",
+        "  let recorded = 0;",
+        "  while (recorded < planned) {",
+        "    recorded++;",
+        "  }",
+        "  return recorded;",
+        "}",
+        "console.log(recordChecks(0));",
+        "console.log(recordChecks(3));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["planned", "recorded", "結果"]
+      },
+      "beats": [
+        {
+          "say": "予定が 0 回の日にも、最初の点検は必要です。",
+          "speech": "予定がゼロ回の日にも、最初の点検は必要です。",
+          "focus": [7],
+          "set": {
+            "planned": "0"
+          }
+        },
+        {
+          "say": "点検を記録する前は、件数が 0 です。",
+          "speech": "点検を記録する前は、件数がゼロです。",
+          "focus": [1],
+          "set": {
+            "recorded": "0"
+          }
+        },
+        {
+          "say": "while は、記録を付ける前に条件を調べます。",
+          "speech": "ホワイルは、記録を付ける前に条件を調べます。",
+          "part": {
+            "line": 2,
+            "text": "while"
+          }
+        },
+        {
+          "say": "最初の比較は、0 が 0 より小さいかです。",
+          "speech": "最初の比較は、ゼロがゼロより小さいかです。",
+          "part": {
+            "line": 2,
+            "text": "recorded < planned"
+          }
+        },
+        {
+          "say": "条件が成り立たず、最初の点検も記録されません。",
+          "focus": [5],
+          "set": {
+            "結果": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "record-before-test",
+      "kind": "code",
+      "role": "syntax",
+      "title": "点検を記録してから続けるか調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-do-while-20261204",
+          "quote": "The do...while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated after executing the statement, resulting in the specified statement executing at least once."
+        },
+        {
+          "ref": "SRC-mdn-js-do-while-20261204",
+          "quote": "An expression evaluated after each pass through the loop. If this condition evaluates to true, statement is re-executed. When condition evaluates to false, execution continues with the statement after the do...while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "function recordChecks(planned: number): number {",
+        "  let recorded = 0;",
+        "  do {",
+        "    recorded++;",
+        "  } while (recorded < planned);",
+        "  return recorded;",
+        "}",
+        "console.log(recordChecks(0));",
+        "console.log(recordChecks(3));"
+      ],
+      "show": [0, 1, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["planned", "recorded"]
+      },
+      "beats": [
+        {
+          "say": "点検件数は、同じく 0 から始まります。",
+          "speech": "点検件数は、同じくゼロから始まります。",
+          "focus": [1],
+          "set": {
+            "planned": "0",
+            "recorded": "0"
+          }
+        },
+        {
+          "say": "先に波かっこの中で、最初の点検を記録します。",
+          "focus": [3],
+          "set": {
+            "recorded": "1"
+          },
+          "type": [2, 3]
+        },
+        {
+          "say": "初めて条件を調べるとき、記録はすでに 1 回です。",
+          "speech": "初めて条件を調べるとき、記録はすでにいっかいです。",
+          "part": {
+            "line": 4,
+            "text": "recorded < planned"
+          },
+          "type": [4]
+        },
+        {
+          "say": "do-while は、最初の記録を付けてから条件を調べます。",
+          "speech": "ドゥーホワイルは、最初の記録を付けてから条件を調べます。",
+          "focus": [2, 4],
+          "term": {
+            "text": "do-while",
+            "ruby": "どぅーほわいる",
+            "note": "本体のあとに条件を調べる"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-check-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "最初の点検の書き方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "The while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated before executing the statement."
+        },
+        {
+          "ref": "SRC-mdn-js-do-while-20261204",
+          "quote": "The do...while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated after executing the statement, resulting in the specified statement executing at least once."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "function recordChecks(planned: number): number {",
+        "  let recorded = 0;",
+        "// A",
+        "  while (recorded < planned) { recorded++; }",
+        "// B",
+        "  do { recorded++; } while (recorded < planned);",
+        "// C",
+        "  do { recorded++; recorded++; } while (recorded < planned);",
+        "  return recorded;",
+        "}",
+        "console.log(recordChecks(0));"
+      ],
+      "show": [0, 1, 8, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "予定が 0 回の日に、最初の点検を一度だけ記録する行はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-check-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "最初の点検の書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "The while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated before executing the statement."
+        },
+        {
+          "ref": "SRC-mdn-js-do-while-20261204",
+          "quote": "The do...while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated after executing the statement, resulting in the specified statement executing at least once."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        }
+      ],
+      "code": [
+        "function recordChecks(planned: number): number {",
+        "  let recorded = 0;",
+        "// A",
+        "  while (recorded < planned) { recorded++; }",
+        "// B",
+        "  do { recorded++; } while (recorded < planned);",
+        "// C",
+        "  do { recorded++; recorded++; } while (recorded < planned);",
+        "  return recorded;",
+        "}",
+        "console.log(recordChecks(0));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、条件を先に調べるので、記録は 0 回です。",
+          "speech": "エーは、条件を先に調べるので、記録はゼロ回です。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、一度記録してから、条件を調べます。",
+          "speech": "ビーは、一度記録してから、条件を調べます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、条件を調べる前に、二度記録します。",
+          "speech": "シーは、条件を調べる前に、二度記録します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeat-three-checks",
+      "kind": "code",
+      "role": "apply",
+      "title": "追加の点検がある日を追う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-do-while-20261204",
+          "quote": "An expression evaluated after each pass through the loop. If this condition evaluates to true, statement is re-executed. When condition evaluates to false, execution continues with the statement after the do...while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function recordChecks(planned: number): number {",
+        "  let recorded = 0;",
+        "  do {",
+        "    recorded++;",
+        "  } while (recorded < planned);",
+        "  return recorded;",
+        "}",
+        "console.log(recordChecks(0));",
+        "console.log(recordChecks(3));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["planned", "recorded"]
+      },
+      "beats": [
+        {
+          "say": "予定が 3 回の日も、最初の記録を先に付けます。",
+          "speech": "予定がさんかいの日も、最初の記録を先に付けます。",
+          "focus": [3],
+          "set": {
+            "planned": "3",
+            "recorded": "1"
+          }
+        },
+        {
+          "say": "記録が予定より少ないので、もう一度本体に戻ります。",
+          "focus": [4]
+        },
+        {
+          "say": "次の点検も、同じ行で記録します。",
+          "focus": [3],
+          "set": {
+            "recorded": "2"
+          }
+        },
+        {
+          "say": "まだ予定の回数に達していません。",
+          "focus": [4]
+        },
+        {
+          "say": "同じ動きで、記録が 3 回に達します。",
+          "speech": "同じ動きで、記録がさんかいに達します。",
+          "focus": [3],
+          "set": {
+            "recorded": "3"
+          }
+        },
+        {
+          "say": "条件が成り立たないので、記録した回数を返します。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "show-check-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "予定が零回の日と三回の日の結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-do-while-20261204",
+          "quote": "The do...while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated after executing the statement, resulting in the specified statement executing at least once."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function recordChecks(planned: number): number {",
+        "  let recorded = 0;",
+        "  do {",
+        "    recorded++;",
+        "  } while (recorded < planned);",
+        "  return recorded;",
+        "}",
+        "console.log(recordChecks(0));",
+        "console.log(recordChecks(3));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "recordChecks(0)",
+            "result": "1"
+          },
+          {
+            "call": "recordChecks(3)",
+            "result": "3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "予定が 0 回の日は、最初の 1 回が返ります。",
+          "speech": "予定がゼロ回の日は、最初のいっかいが返ります。",
+          "focus": [7],
+          "row": [0]
+        },
+        {
+          "say": "予定が 3 回の日は、点検した 3 回が返ります。",
+          "speech": "予定がさんかいの日は、点検したさんかいが返ります。",
+          "focus": [8],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

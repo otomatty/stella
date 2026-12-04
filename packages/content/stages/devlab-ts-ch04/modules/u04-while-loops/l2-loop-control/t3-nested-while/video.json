@@ -1,0 +1,492 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "未整理の部屋を 1 室ずつ選び、部屋が変わるたびに内側の棚の集計を 0 から始められる。",
+    "stuck": "前の部屋で点検した本数を引き継ぐと、次の部屋の棚を数え始められない。",
+    "points": ["外側で部屋を選ぶたびに、内側で数える点検件数を 0 に戻します。"],
+    "leaveOut": ["配列の範囲外を読む例", "ラベル付きの制御"]
+  },
+  "summary": [
+    "外側の while で、点検する部屋を選びます。",
+    "部屋を移るたびに、点検件数を 0 から数えます。",
+    "部屋ごとの件数を、同じ配列に追加します。"
+  ],
+  "scenes": [
+    {
+      "id": "shelves-per-room",
+      "kind": "code",
+      "role": "example",
+      "title": "資料室と児童室の棚",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        }
+      ],
+      "code": ["const shelvesByRoom = [3, 2];", "const checkedByRoom: number[] = [];"],
+      "show": true,
+      "beats": [
+        {
+          "say": "一つ目の部屋は、棚が 3 本ある資料室です。",
+          "speech": "ひとつめの部屋は、棚がさんぼんある資料室です。",
+          "part": {
+            "line": 0,
+            "text": "3"
+          }
+        },
+        {
+          "say": "次は、棚が 2 本ある児童室です。",
+          "speech": "次は、棚がにほんある児童室です。",
+          "part": {
+            "line": 0,
+            "text": "2"
+          }
+        },
+        {
+          "say": "点検件数は、部屋ごとに配列へ残します。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "start-count-in-room",
+      "kind": "code",
+      "role": "syntax",
+      "title": "部屋を選ぶたびに数え始める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "A statement that is executed as long as the condition evaluates to true. You can use a block statement to execute multiple statements."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Nullish coalescing operator (??)\texpr1 ?? expr2\tReturns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "code": [
+        "const shelvesByRoom = [3, 2];",
+        "const checkedByRoom: number[] = [];",
+        "let room = 0;",
+        "while (room < shelvesByRoom.length) {",
+        "  const shelves = shelvesByRoom[room] ?? 0;",
+        "  let checked = 0;",
+        "  while (checked < shelves) {",
+        "    checked++;",
+        "  }",
+        "  checkedByRoom.push(checked);",
+        "  room++;",
+        "}",
+        "console.log(checkedByRoom);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["room", "shelves", "checked"]
+      },
+      "beats": [
+        {
+          "say": "外側の while で、点検する部屋を選びます。",
+          "speech": "外側のホワイルで、点検する部屋を選びます。",
+          "focus": [3],
+          "set": {
+            "room": "0"
+          }
+        },
+        {
+          "say": "資料室の棚は 3 本です。",
+          "speech": "資料室の棚はさんぼんです。",
+          "focus": [4],
+          "set": {
+            "shelves": "3"
+          }
+        },
+        {
+          "say": "この部屋の点検件数を 0 にします。",
+          "speech": "この部屋の点検件数をゼロにします。",
+          "focus": [5],
+          "set": {
+            "checked": "0"
+          }
+        },
+        {
+          "say": "内側の while では、この部屋の棚を数えます。",
+          "speech": "内側のホワイルでは、この部屋の棚を数えます。",
+          "focus": [6]
+        },
+        {
+          "say": "点検件数が棚の本数に達したら、内側のループを終えます。",
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-start-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "児童室で数え始める値",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "The while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated before executing the statement."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "A statement that is executed as long as the condition evaluates to true. You can use a block statement to execute multiple statements."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "const shelvesByRoom = [3, 2];",
+        "const checkedByRoom: number[] = [];",
+        "let room = 0;",
+        "while (room < shelvesByRoom.length) {",
+        "  const shelves = shelvesByRoom[room] ?? 0;",
+        "// A",
+        "  let checked = 3;",
+        "// B",
+        "  let checked = shelves;",
+        "// C",
+        "  let checked = 0;",
+        "  while (checked < shelves) {",
+        "    checked++;",
+        "  }"
+      ],
+      "show": [0, 1, 2, 3, 4, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "児童室を選んだ直後に、点検件数をどう用意しますか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-start-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "児童室で数え始める値の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "The while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated before executing the statement."
+        },
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "A statement that is executed as long as the condition evaluates to true. You can use a block statement to execute multiple statements."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "const shelvesByRoom = [3, 2];",
+        "const checkedByRoom: number[] = [];",
+        "let room = 0;",
+        "while (room < shelvesByRoom.length) {",
+        "  const shelves = shelvesByRoom[room] ?? 0;",
+        "// A",
+        "  let checked = 3;",
+        "// B",
+        "  let checked = shelves;",
+        "// C",
+        "  let checked = 0;",
+        "  while (checked < shelves) {",
+        "    checked++;",
+        "  }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、資料室の件数 3 から始めてしまいます。",
+          "speech": "エーは、資料室の件数さんから始めてしまいます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、児童室の棚の本数から始めてしまいます。",
+          "speech": "ビーは、児童室の棚の本数から始めてしまいます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、児童室の点検件数を 0 から数えます。",
+          "speech": "シーは、児童室の点検件数をゼロから数えます。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-first-room",
+      "kind": "code",
+      "role": "apply",
+      "title": "資料室の点検件数を残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "The while statement creates a loop that executes a specified statement as long as the test condition evaluates to true. The condition is evaluated before executing the statement."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        }
+      ],
+      "code": [
+        "const shelvesByRoom = [3, 2];",
+        "const checkedByRoom: number[] = [];",
+        "let room = 0;",
+        "while (room < shelvesByRoom.length) {",
+        "  const shelves = shelvesByRoom[room] ?? 0;",
+        "  let checked = 0;",
+        "  while (checked < shelves) {",
+        "    checked++;",
+        "  }",
+        "  checkedByRoom.push(checked);",
+        "  room++;",
+        "}",
+        "console.log(checkedByRoom);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["room", "shelves", "checked", "checkedByRoom"]
+      },
+      "beats": [
+        {
+          "say": "資料室の点検件数は、最初は 0 です。",
+          "speech": "資料室の点検件数は、最初はゼロです。",
+          "focus": [5],
+          "set": {
+            "room": "0",
+            "shelves": "3",
+            "checked": "0",
+            "checkedByRoom": "[]"
+          }
+        },
+        {
+          "say": "棚を 1 本点検すると、件数は 1 です。",
+          "speech": "棚をいっぽん点検すると、件数はいちです。",
+          "focus": [7],
+          "set": {
+            "checked": "1"
+          }
+        },
+        {
+          "say": "残りの棚も同じように点検します。",
+          "focus": [6]
+        },
+        {
+          "say": "この部屋では、点検件数が 3 に達します。",
+          "speech": "この部屋では、点検件数がさんに達します。",
+          "focus": [7],
+          "set": {
+            "checked": "3"
+          }
+        },
+        {
+          "say": "資料室の件数を配列の末尾に追加します。",
+          "focus": [9],
+          "set": {
+            "checkedByRoom": "[3]"
+          }
+        },
+        {
+          "say": "部屋の位置を進めます。",
+          "focus": [10],
+          "set": {
+            "room": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "restart-in-second-room",
+      "kind": "code",
+      "role": "apply",
+      "title": "児童室では点検件数を数え直す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Unary operator. Adds one to its operand."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        }
+      ],
+      "code": [
+        "const shelvesByRoom = [3, 2];",
+        "const checkedByRoom: number[] = [];",
+        "let room = 0;",
+        "while (room < shelvesByRoom.length) {",
+        "  const shelves = shelvesByRoom[room] ?? 0;",
+        "  let checked = 0;",
+        "  while (checked < shelves) {",
+        "    checked++;",
+        "  }",
+        "  checkedByRoom.push(checked);",
+        "  room++;",
+        "}",
+        "console.log(checkedByRoom);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["room", "shelves", "checked", "checkedByRoom"]
+      },
+      "beats": [
+        {
+          "say": "児童室の棚は 2 本です。",
+          "speech": "児童室の棚はにほんです。",
+          "focus": [4],
+          "set": {
+            "room": "1",
+            "shelves": "2",
+            "checkedByRoom": "[3]"
+          }
+        },
+        {
+          "say": "児童室の点検件数は 0 から数えます。",
+          "speech": "児童室の点検件数はゼロから数えます。",
+          "focus": [5],
+          "set": {
+            "checked": "0"
+          }
+        },
+        {
+          "say": "児童室でも、棚を 1 本ずつ点検します。",
+          "speech": "児童室でも、棚をいっぽんずつ点検します。",
+          "focus": [7],
+          "set": {
+            "checked": "1"
+          }
+        },
+        {
+          "say": "残りも点検すると、件数は 2 になります。",
+          "speech": "残りも点検すると、件数はにになります。",
+          "focus": [6],
+          "set": {
+            "checked": "2"
+          }
+        },
+        {
+          "say": "児童室の件数も、同じ配列に追加します。",
+          "focus": [9],
+          "set": {
+            "checkedByRoom": "[3, 2]"
+          }
+        },
+        {
+          "say": "次の部屋の位置まで進めます。",
+          "focus": [10],
+          "set": {
+            "room": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-room-counts",
+      "kind": "code",
+      "role": "apply",
+      "title": "部屋ごとの結果を表示する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-while-20261204",
+          "quote": "An expression evaluated before each pass through the loop. If this condition evaluates to true, statement is executed. When condition evaluates to false, execution continues with the statement after the while loop."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        }
+      ],
+      "code": [
+        "const shelvesByRoom = [3, 2];",
+        "const checkedByRoom: number[] = [];",
+        "let room = 0;",
+        "while (room < shelvesByRoom.length) {",
+        "  const shelves = shelvesByRoom[room] ?? 0;",
+        "  let checked = 0;",
+        "  while (checked < shelves) {",
+        "    checked++;",
+        "  }",
+        "  checkedByRoom.push(checked);",
+        "  room++;",
+        "}",
+        "console.log(checkedByRoom);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["room", "checkedByRoom"]
+      },
+      "beats": [
+        {
+          "say": "部屋の位置が配列の長さに達したので、外側のループを終えます。",
+          "focus": [3],
+          "set": {
+            "room": "2"
+          }
+        },
+        {
+          "say": "配列には、資料室の 3 と児童室の 2 が並びます。",
+          "speech": "配列には、資料室のさんと児童室のにが並びます。",
+          "focus": [12],
+          "set": {
+            "checkedByRoom": "[3, 2]"
+          }
+        }
+      ]
+    }
+  ]
+}
