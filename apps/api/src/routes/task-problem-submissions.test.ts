@@ -735,6 +735,7 @@ describe("問題の提出", () => {
                   sectionTitle: "架空の単元",
                   contentHash: CURRENT,
                   stageSlug: STAGE_SLUG,
+                  variantOf: null,
                   privateFiles: null,
                 },
                 (await problemBundle(CURRENT, PROBLEMS)).bundle,
@@ -1242,6 +1243,202 @@ describe("問題の提出", () => {
         { status: "code", passedProblems: [] },
       ]);
       expect(await db.select().from(stageUnlocks)).toEqual([]);
+    });
+
+    const style = [
+      { kind: "avoid" as const, target: "let", description: "let を使わない" },
+      { kind: "use" as const, target: "const", description: "const を使う" },
+    ];
+    const styledProblems = [{ ...PROBLEMS[0], style }, PROBLEMS[1]];
+
+    async function styledSubmission(matched: boolean[]) {
+      const input = await problemInput(CURRENT, styledProblems, "q01-add", "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = matched.map((ok, condition) => ({
+        condition,
+        matched: ok,
+        locations: [],
+      }));
+      return input;
+    }
+
+    it("書き方を満たさない受験者の提出は記録せず、満たす提出は記録する", async () => {
+      await useOriginalProblems(styledProblems);
+      expect((await quiz()).status).toBe(200);
+      const rejected = await post(await styledSubmission([false, true]), otherToken);
+      expect(rejected.status, await rejected.clone().text()).toBe(400);
+      expect(await rejected.json()).toEqual({
+        error:
+          "飛び級テストでは、書き方の条件もすべて満たしてください。\n条件に合っていません: let を使わない",
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+      expect(await db.select().from(aiReviewJobs)).toEqual([]);
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(submissions)).toEqual([]);
+
+      const accepted = await post(await styledSubmission([true, true]), otherToken);
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      expect(await accepted.json()).toMatchObject({
+        problemId: "q01-add",
+        passedProblems: 1,
+        totalProblems: 2,
+        taskPassed: false,
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(aiReviewJobs)).toEqual([]);
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(submissions)).toEqual([]);
+    });
+
+    it("受講登録済みで書き方を満たさない提出は確認待ちになり、受験には残さない", async () => {
+      await useOriginalProblems(styledProblems);
+      expect((await quiz(correct, token)).status).toBe(200);
+      const pending = await post(await styledSubmission([false, true]));
+      expect(pending.status, await pending.clone().text()).toBe(201);
+      expect(await pending.json()).toMatchObject({
+        problemId: "q01-add",
+        styleStatus: "pending",
+        passedProblems: 0,
+        taskPassed: false,
+      });
+      expect(await db.select().from(aiReviewJobs)).toHaveLength(1);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", styleStatus: "pending" },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+
+      const accepted = await post(await styledSubmission([true, true]));
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      const body = await accepted.json();
+      expect(body).toMatchObject({ problemId: "q01-add", passedProblems: 1, taskPassed: false });
+      expect(body).not.toHaveProperty("styleStatus");
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", styleStatus: null },
+      ]);
+    });
+
+    it("受験中の指定の問題だけレッスンの順番のロックを外す", async () => {
+      await db
+        .update(placementTests)
+        .set({ problems: [{ task_id: TASK_ID, problem_id: "q01-add" }] })
+        .where(eq(placementTests.stageId, "jump"));
+      await setupProblemSteps();
+      const locked = await json<{ problems: Record<string, unknown>[] }>(await problemResults());
+      expect(locked.problems).toMatchObject([
+        { id: "q02-sub", state: "locked-video", afterLessonId: "video", afterTitle: "計算の基礎" },
+        { id: "q01-add", state: "locked-video", afterLessonId: "video" },
+      ]);
+
+      expect((await quiz(correct, token)).status).toBe(200);
+      const opened = await json<{ problems: Record<string, unknown>[] }>(await problemResults());
+      expect(opened.problems[0]).toMatchObject({
+        id: "q02-sub",
+        state: "locked-video",
+        afterLessonId: "video",
+        afterTitle: "計算の基礎",
+      });
+      expect(opened.problems[1]).toMatchObject({
+        id: "q01-add",
+        state: "open",
+        stepLessonId: "step-add",
+      });
+      expect(opened.problems[1]).not.toHaveProperty("afterLessonId");
+      expect(opened.problems[1]).not.toHaveProperty("afterTitle");
+
+      const stageList = async () => {
+        const response = await request(app(), env, "/api/tasks/for-stage/stage", { token });
+        const body = await json<{ tasks: { id: string; problems?: Record<string, unknown>[] }[] }>(
+          response,
+        );
+        return body.tasks.find((task) => task.id === TASK_ID)?.problems;
+      };
+      expect(await stageList()).toMatchObject([
+        { id: "q02-sub", state: "locked-video", afterLessonId: "video" },
+        { id: "q01-add", state: "locked-video", afterLessonId: "video" },
+      ]);
+
+      await db
+        .update(lessonProgress)
+        .set({ completed: true })
+        .where(eq(lessonProgress.lessonId, "video"));
+      const previous = await json<{ problems: Record<string, unknown>[] }>(await problemResults());
+      expect(previous.problems[0]).toMatchObject({ id: "q02-sub", state: "open" });
+      expect(previous.problems[0]).not.toHaveProperty("afterLessonId");
+      expect(previous.problems[1]).toMatchObject({ id: "q01-add", state: "open" });
+      expect(previous.problems[1]).not.toHaveProperty("afterLessonId");
+      expect(previous.problems[1]).not.toHaveProperty("afterTitle");
+      expect(await stageList()).toMatchObject([
+        { id: "q02-sub", state: "open" },
+        {
+          id: "q01-add",
+          state: "locked-previous",
+          afterLessonId: "step-sub",
+          afterTitle: "問2 引く",
+        },
+      ]);
+    });
+
+    it("受講登録済みで前の動画を終えていなくても、受験中の問題は提出できる", async () => {
+      await db
+        .update(placementTests)
+        .set({ problems: [{ task_id: TASK_ID, problem_id: "q01-add" }] })
+        .where(eq(placementTests.stageId, "jump"));
+      const built = await setupProblemSteps();
+      expect((await quiz(correct, token)).status).toBe(200);
+
+      const oldHash = "d".repeat(64);
+      await db.insert(taskRevisions).values({
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        definition: JSON.stringify(built.definition),
+        bundle: JSON.stringify({ ...built.bundle, contentHash: oldHash }),
+      });
+      const stale = await post(await problemInput(oldHash, PROBLEMS, "q01-add", undefined, built));
+      expect(stale.status, await stale.clone().text()).toBe(409);
+      expect(await stale.json()).toMatchObject({
+        error: "この問題はまだ解けません。先に「計算の基礎」を終えてください。",
+      });
+
+      const blocked = await post(
+        await problemInput(CURRENT, PROBLEMS, "q02-sub", undefined, built),
+      );
+      expect(blocked.status, await blocked.clone().text()).toBe(409);
+      expect(await blocked.json()).toMatchObject({
+        error: "この問題はまだ解けません。先に「計算の基礎」を終えてください。",
+      });
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+
+      const accepted = await post(
+        await problemInput(CURRENT, PROBLEMS, "q01-add", undefined, built),
+      );
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", contentHash: CURRENT },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "passed", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(lessonProgress)).toMatchObject([
+        { userId: "learner", lessonId: "video", completed: false },
+      ]);
     });
   });
 

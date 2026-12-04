@@ -522,16 +522,27 @@ async function problemResults(
     }
     if (problemTask.gated && !problemTask.ready) throw new ApiError(PROBLEM_STEPS_NOT_READY, 503);
     const steps = problemTask.ready ? problemTask.steps : undefined;
+    const placementOpen = new Set<string>();
+    if (steps?.some((step) => step.state === "locked-video" || step.state === "locked-previous")) {
+      const attempts = await loadPlacementTaskAttempts(db, caller.id, row);
+      for (const attempt of attempts) {
+        for (const problem of attempt.problems) {
+          if (problem.task_id === row.id) placementOpen.add(problem.problem_id);
+        }
+      }
+    }
     const entries = steps
-      ? steps.map(({ id, title, state, stepLessonId, afterLessonId, afterTitle }) => ({
-          id,
-          title,
-          state,
-          stepLessonId,
-          ...(state === "locked-video" || state === "locked-previous"
-            ? { afterLessonId, afterTitle }
-            : {}),
-        }))
+      ? steps.map(({ id, title, state, stepLessonId, afterLessonId, afterTitle }) => {
+          const locked = state === "locked-video" || state === "locked-previous";
+          const opened = locked && placementOpen.has(id);
+          return {
+            id,
+            title,
+            state: opened ? "open" : state,
+            stepLessonId,
+            ...(locked && !opened ? { afterLessonId, afterTitle } : {}),
+          };
+        })
       : problems.map(({ id, title }) => ({ id, title }));
     const refsByTask = await loadTaskRefs(db, caller, { taskId: row.id });
     const refsByProblem = refsByTask.get(row.id);

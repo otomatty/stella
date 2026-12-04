@@ -27,7 +27,11 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller } from "./authz.js";
-import { recordPlacementProblem, type PlacementTaskAttempt } from "./placement.js";
+import {
+  loadPlacementTaskAttempts,
+  recordPlacementProblem,
+  type PlacementTaskAttempt,
+} from "./placement.js";
 import { canAccessTask } from "./task-access.js";
 import { loadCodingRuleSet } from "./coding-rule-set.js";
 import { withResourceLock } from "./resource-lock.js";
@@ -156,6 +160,7 @@ type ProblemTask = {
   sectionTitle: string | null;
   contentHash: string;
   stageSlug: string;
+  variantOf: string | null;
   privateFiles: string | null;
 };
 
@@ -499,6 +504,24 @@ export async function completeCarriedProblemTask(
 }
 
 /**
+ * 飛び級の受験は、書き方の条件をすべて満たした提出だけを数える。
+ * 満たさない条件は、手元の照合と同じ「条件に合っていません」で返す。
+ */
+function placementStyleMessage(
+  style: TaskProblem["style"],
+  findings: { condition: number; matched: boolean }[] | undefined,
+): string | null {
+  if (!style?.length) return null;
+  const lines = style.flatMap((condition, index) => {
+    const finding = findings?.find((row) => row.condition === index);
+    if (finding?.matched) return [];
+    return [`条件に合っていません: ${condition.description ?? condition.target}`];
+  });
+  if (!lines.length) return null;
+  return ["飛び級テストでは、書き方の条件もすべて満たしてください。", ...lines].join("\n");
+}
+
+/**
  * 問題つきの課題の提出。照合に落ちたら何も書かない。AI の待ち行列には積まない。
  * 数える問題が全部そろって、まだ合格していなければ、課題の提出を 1 行作って
  * ロックの外で `tests` として確定する (同じロックを取り直す)。
@@ -531,6 +554,8 @@ export async function submitTaskProblem(
     assertCurrentProblemSubmission(input.contentHash, task.contentHash);
     if (bundle.manifest.runner === "ci-deploy" || bundle.manifest.runner === "git-record")
       throw new ApiError("課題が見つかりません", 404);
+    const styleMessage = placementStyleMessage(problem?.style, input.localResult.style);
+    if (styleMessage) throw new ApiError(styleMessage, 400);
     return recordPlacementProblem(
       db,
       caller,
@@ -669,11 +694,25 @@ export async function submitTaskProblem(
           : undefined;
         if (!step) throw new ApiError(PROBLEM_STEPS_NOT_READY, 503);
         if (step.blocking) {
-          const ending = step.blocking.kind === "problem" ? "提出してください" : "終えてください";
-          throw new ApiError(
-            `この問題はまだ解けません。先に「${step.blocking.title}」を${ending}。`,
-            409,
-          );
+          // 進行中の受験に含まれる問題は、今の版ならレッスンの順番を待たずに提出できる。
+          const inPlacement =
+            input.contentHash === task.contentHash &&
+            (
+              await loadPlacementTaskAttempts(db, caller.id, {
+                id: task.id,
+                stageId: task.stageId,
+                variantOf: task.variantOf,
+              })
+            ).some(({ problems }) =>
+              problems.some((item) => item.task_id === task.id && item.problem_id === problemId),
+            );
+          if (!inPlacement) {
+            const ending = step.blocking.kind === "problem" ? "提出してください" : "終えてください";
+            throw new ApiError(
+              `この問題はまだ解けません。先に「${step.blocking.title}」を${ending}。`,
+              409,
+            );
+          }
         }
         hashes = locks.hashes.get(task.id);
         if (input.contentHash !== task.contentHash && !hashes?.has(input.contentHash)) {

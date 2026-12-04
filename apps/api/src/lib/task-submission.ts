@@ -49,6 +49,7 @@ import { inIds } from "./sql-in.js";
 
 /**
  * 書き込める課題の通常提出を、進行中の飛び級テストにも残す。
+ * 書き方の条件を満たさない提出（AI の確認待ち）は残さない。確認の結果で後から数えない。
  * 受験への記録が失敗しても、通常の提出は成功のまま返す。
  */
 async function recordEnrollmentPlacementProblem(
@@ -57,9 +58,11 @@ async function recordEnrollmentPlacementProblem(
   input: TaskSubmissionInput,
   task: { id: string; stageId: string; variantOf: string | null; contentHash: string },
   runner: string,
+  styleStatus: "pending" | undefined,
 ) {
   if (runner === "ci-deploy" || runner === "git-record") return;
   if (input.contentHash !== task.contentHash) return;
+  if (styleStatus === "pending") return;
   const attempts = await loadPlacementTaskAttempts(db, caller.id, task);
   if (
     !attempts.some(({ problems }) =>
@@ -149,7 +152,14 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
       placement,
     );
     if (placement === undefined)
-      await recordEnrollmentPlacementProblem(db, caller, input, task, bundle.manifest.runner);
+      await recordEnrollmentPlacementProblem(
+        db,
+        caller,
+        input,
+        task,
+        bundle.manifest.runner,
+        result.styleStatus,
+      );
     return result;
   }
   if (!bundle.manifest.problems.some(({ id }) => id === input.problemId))

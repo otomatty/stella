@@ -376,7 +376,7 @@ packages/content/stages/<slug>/icon.svg
 }
 ```
 
-- `problems` には前提を再帰的にたどった先の問題を 1〜2 問指定します。課題の `task.json` の `id` と `problems[].id` を `#` でつなぎます。受験者に見える前提から選びます。 `ci-deploy` と `git-record` は指定できません。
+- `problems` には前提を再帰的にたどった先の問題を 1〜2 問指定します。課題の `task.json` の `id` と `problems[].id` を `#` でつなぎます。受験者に見える前提から選びます。 `ci-deploy` と `git-record` は指定できません。書き方の条件（`style`）がある問題は、条件をすべて満たした提出だけが受験に数えられます。
 - `passRate` は 0〜1 です。省略すると 0.8 になります。
 - `placement/quiz.md` に `knowledge.md` と同じ書式で設問を 5 問以上書きます。出題範囲は前提の教材です。クイズ不合格の再受験は 24 時間後です。
 
