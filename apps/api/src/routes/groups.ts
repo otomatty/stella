@@ -128,7 +128,6 @@ function orderVisibleStages(stages: SkillMapStage[]): { id: string; title: strin
 async function addCompletedProblemLessons(
   db: Db,
   rows: PeerProgressRow[],
-  visibleIds: ReadonlySet<string>,
   dayAgo: number,
   now: number,
 ): Promise<void> {
@@ -159,7 +158,6 @@ async function addCompletedProblemLessons(
       lessons.add(step.lessonId);
       done.set(key, lessons);
       if (
-        visibleIds.has(stageId) &&
         sharingPeerIds.has(step.userId) &&
         step.source === "tests" &&
         step.firstPassedAt >= dayAgo &&
@@ -214,10 +212,12 @@ function buildPeerProgress(
     const cleared = row.completedAt !== null;
     const percent = stageProgressPercent({ ...row, completed: cleared });
     let percentDayAgo = percent;
-    if (member.recent && !hiddenIds.has(row.stageId)) {
+    if (member.recent) {
       member.recent.lessons += row.recentLessons;
       member.recent.problems += row.recentProblems;
       member.recent.tasks += row.recentTasks;
+    }
+    if (member.recent && !hiddenIds.has(row.stageId)) {
       percentDayAgo = stageProgressPercent({
         ...row,
         completed: row.completedAt !== null && row.completedAt < dayAgo,
@@ -289,8 +289,6 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       join group_stages gs on gs.group_id = g.id
       join stages s on s.id = gs.stage_id
       where s.status = 'published'
-    ), recent_stages as (
-      select value id from json_each(${JSON.stringify(visibleCandidates.map((stage) => stage.id))})
     ), recent_window as (
       select ${dayAgo} start, ${now} end
     ), stage_lessons as (
@@ -323,22 +321,20 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       group by p.id, l.stage_id, l.id
     ), lesson_counts as (
       select l.profile_id, l.stage_id, count(*) done,
-        sum(case when p.shares_recent and rs.id is not null
+        sum(case when p.shares_recent
           and l.completed_at between rw.start and rw.end then 1 else 0 end) recent
       from completed_lessons l
       join peers p on p.id = l.profile_id
-      left join recent_stages rs on rs.id = l.stage_id
       cross join recent_window rw
       group by l.profile_id, l.stage_id
     ), task_counts as (
       select p.id profile_id, t.stage_id, count(*) passed,
-        sum(case when p.shares_recent and rs.id is not null
+        sum(case when p.shares_recent
           and tp.passed_at between rw.start and rw.end
           and ${countsAsTaskActivity} then 1 else 0 end) recent
       from peers p
       join task_progress tp on tp.user_id = p.id and tp.status in ('passed', 'ai-passed')
       join stage_tasks t on t.id = tp.task_id
-      left join recent_stages rs on rs.id = t.stage_id
       cross join recent_window rw
       group by p.id, t.stage_id
     )
@@ -366,7 +362,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
   );
   const visibleIds = new Set(visible.map((stage) => stage.id));
   const hiddenIds = new Set([...publishedIds].filter((id) => !visibleIds.has(id)));
-  await addCompletedProblemLessons(db, rows, visibleIds, dayAgo, now);
+  await addCompletedProblemLessons(db, rows, dayAgo, now);
   return c.json(buildPeerProgress(rows, caller.id, visible, hiddenIds, dayAgo));
 });
 

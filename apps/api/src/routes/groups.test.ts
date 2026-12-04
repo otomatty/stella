@@ -575,7 +575,9 @@ describe("グループ API (実 SQLite)", () => {
   it("見えないステージの題名と割合は返さず、先に進んだ人だけ ahead にする", async () => {
     await seedProgress();
     const db = getDb(env);
-    const recent = new Date(Date.now() - 60_000);
+    const now = Date.now();
+    const recent = new Date(now - 60_000);
+    const old = new Date(now - 25 * 60 * 60 * 1000);
     await db.insert(stages).values({
       id: "stage-locked",
       slug: "extra-locked",
@@ -631,6 +633,30 @@ describe("グループ API (実 SQLite)", () => {
       passedAt: recent,
       contentHash: "current",
     });
+    await db.insert(lessons).values(
+      ["q01", "q02", "q03"].map((id) => ({
+        id: `locked-${id}`,
+        sectionId: "unit-locked",
+        title: id,
+        type: "text" as const,
+        problemTaskId: "task-locked",
+        problemId: id,
+      })),
+    );
+    await db.insert(taskProblemResults).values(
+      ["q01", "q02", "q03"].map((id) => ({
+        userId: "profile-task",
+        taskId: "task-locked",
+        problemId: id,
+        contentHash: "current",
+        path: `src/${id}.ts`,
+        code: "code",
+        sha256: "sha",
+        source: id === "q02" ? ("manual" as const) : ("tests" as const),
+        firstPassedAt: id === "q03" ? old : recent,
+        updatedAt: recent,
+      })),
+    );
     await db.insert(enrollments).values({ userId: "profile-peer-a", stageId: "stage-locked" });
 
     const res = await call(learner, `${LEARNER}/shared/peers`);
@@ -645,7 +671,11 @@ describe("グループ API (実 SQLite)", () => {
     expect(body.hasHiddenStages).toBe(true);
     expect(body.stages.map((stage) => stage.id)).toEqual(["stage-a", "stage-b"]);
     for (const member of body.members) {
-      expect(member.recent).toEqual({ lessons: 0, problems: 0, tasks: 0 });
+      expect(member.recent).toEqual({
+        lessons: member.name === "Lesson" ? 1 : 0,
+        problems: member.name === "Task" ? 1 : 0,
+        tasks: member.name === "Task" ? 1 : 0,
+      });
       expect(member.stages.map((stage) => stage.id)).toEqual(["stage-a", "stage-b"]);
     }
     const enrolled = body.members.find(
@@ -659,6 +689,29 @@ describe("グループ API (実 SQLite)", () => {
     expect(body.members.find((member) => member.name === "Lesson")?.ahead).toBe(true);
     expect(body.members.find((member) => member.name === "Task")?.ahead).toBe(true);
     expect(body.members.find((member) => member.isMe)?.ahead).toBe(false);
+
+    fixture.sqlite.exec(`
+      update profiles set hide_group_activity = 1 where id in ('profile-lesson', 'profile-task');
+    `);
+    const privateRes = await call(learner, `${LEARNER}/shared/peers`);
+    expect(privateRes.status).toBe(200);
+    const privateBody = await json<GroupPeerProgress>(privateRes);
+    expect(privateBody.showsRecent).toBe(true);
+    for (const name of ["Lesson", "Task"]) {
+      expect(privateBody.members.find((member) => member.name === name)?.recent).toBeNull();
+    }
+
+    fixture.sqlite.exec(`
+      update profiles set hide_group_activity = 0 where id in ('profile-lesson', 'profile-task');
+      update groups set share_activity = 0 where id = 'shared';
+    `);
+    const pausedRes = await call(learner, `${LEARNER}/shared/peers`);
+    expect(pausedRes.status).toBe(200);
+    const pausedBody = await json<GroupPeerProgress>(pausedRes);
+    expect(pausedBody.showsRecent).toBe(false);
+    for (const member of pausedBody.members) {
+      expect(member.recent).toBeNull();
+    }
   });
 
   it("一度に 1 つずつ見せるコースでは、前の章を終えると次の章が見える", async () => {
