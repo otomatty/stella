@@ -12067,6 +12067,24 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
+      "scene": "cart-record-without-update",
+      "contentHash": "92d70719373b276464e1187573db4c855e199337bff0fa549cbb222849fabf55",
+      "checkedAt": "2026-12-04T07:10:58.334Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
+      "scene": "store-divided-count",
+      "contentHash": "ff420f37c3504175482db4927be238ef708b81476e01fe76aa6bb63604cbcbaf",
+      "checkedAt": "2026-12-04T07:11:06.798Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }
