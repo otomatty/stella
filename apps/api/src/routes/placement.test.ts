@@ -262,7 +262,7 @@ describe("飛び級テスト API", () => {
 
   it("コード問題を重複なく数え、全問で飛び級先だけを解放する", async () => {
     const [first, second, unrelated] = fixtures;
-    const bundlePath = (id: string) => `/api/tasks/bundle?taskId=${id}&extension=0.20.0`;
+    const bundlePath = (id: string) => `/api/tasks/bundle?taskId=${id}&extension=0.21.0`;
     expect((await get(bundlePath(first.input.taskId))).status).toBe(404);
     expect((await quiz()).status).toBe(200);
     for (const { input } of [first, second]) {

@@ -93,6 +93,8 @@ export interface ServerProblem {
 
 export interface ProblemResults {
   gated?: true;
+  /** 飛び級テストの受験者 (受講登録なし) に返る。解くのはこの問題だけ。 */
+  placement?: { problemIds: string[] };
   refs?: TaskRefSummary[];
   problems: ServerProblem[];
   passedProblems: number;
@@ -237,13 +239,21 @@ export function chooseProblem(
     const found = fromFile ? states.find((state) => state.id === fromFile.id) : undefined;
     if (found) return found;
   }
-  return nextUnsubmittedProblem(states) ?? states[0];
+  return problemToWorkOn(states) ?? nextUnsubmittedProblem(states) ?? states[0];
 }
 
 export function readServerProblemResults(value: unknown): ProblemResults | undefined {
   if (!value || typeof value !== "object") return undefined;
   const row = value as Partial<ProblemResults>;
   if (!Array.isArray(row.problems)) return undefined;
+  if (
+    row.placement !== undefined &&
+    (typeof row.placement !== "object" ||
+      row.placement === null ||
+      !Array.isArray(row.placement.problemIds) ||
+      !row.placement.problemIds.every((id) => typeof id === "string"))
+  )
+    return undefined;
   if (typeof row.passedProblems !== "number" || typeof row.totalProblems !== "number")
     return undefined;
   if (typeof row.taskPassed !== "boolean") return undefined;
@@ -337,6 +347,7 @@ export async function loadProblemStates(
   server: ProblemResults | undefined,
 ): Promise<ProblemState[]> {
   const gated = manifest.problemSteps && server?.gated;
+  const placementIds = server?.placement ? new Set(server.placement.problemIds) : undefined;
   const remote = new Map((server?.problems ?? []).map((problem) => [problem.id, problem]));
   const passed = new Set(
     (server?.problems ?? [])
@@ -348,7 +359,12 @@ export async function loadProblemStates(
     const paths = problemFiles(manifest.runner, problem.id, problem.folder);
     if (!paths && !problem.check) continue;
     const local = await readProblemRun(root, manifest.id, problem.id);
-    const lockReason = gated ? problemLockedReason(remote.get(problem.id)) : undefined;
+    const lockReason =
+      placementIds && !placementIds.has(problem.id)
+        ? PLACEMENT_NOT_TARGET_REASON
+        : gated
+          ? problemLockedReason(remote.get(problem.id))
+          : undefined;
     const folderFiles = paths?.folder
       ? await listFiles(root, LIMITS.walkedFiles, paths).catch(() => [])
       : [];
@@ -373,6 +389,8 @@ export async function loadProblemStates(
   }
   return states;
 }
+
+export const PLACEMENT_NOT_TARGET_REASON = "飛び級テストの対象ではありません";
 
 function problemLockedReason(problem: ServerProblem | undefined): string | undefined {
   if (problem?.state === "locked-video")
@@ -498,10 +516,18 @@ async function readTaskProblems(
     blocked,
     ...(releasePending ? { releasePending } : {}),
     ...(releaseError ? { releaseError } : {}),
-    progress: {
-      passed: states.filter(({ status }) => status === "submitted").length,
-      total: manifest.problemSteps ? (manifest.problems?.length ?? 0) : states.length,
-    },
+    progress: server?.placement
+      ? {
+          passed: states.filter(
+            ({ status, lockReason }) => status === "submitted" && lockReason === undefined,
+          ).length,
+          total: states.filter(({ lockReason }) => lockReason !== PLACEMENT_NOT_TARGET_REASON)
+            .length,
+        }
+      : {
+          passed: states.filter(({ status }) => status === "submitted").length,
+          total: manifest.problemSteps ? (manifest.problems?.length ?? 0) : states.length,
+        },
   };
 }
 

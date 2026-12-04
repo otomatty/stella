@@ -27,11 +27,8 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller } from "./authz.js";
-import {
-  loadPlacementTaskAttempts,
-  recordPlacementProblem,
-  type PlacementTaskAttempt,
-} from "./placement.js";
+import { loadLivePlacementTaskAttempts } from "./placement-access.js";
+import { recordPlacementProblem, type PlacementTaskAttempt } from "./placement.js";
 import { canAccessTask } from "./task-access.js";
 import { loadCodingRuleSet } from "./coding-rule-set.js";
 import { withResourceLock } from "./resource-lock.js";
@@ -698,7 +695,7 @@ export async function submitTaskProblem(
           const inPlacement =
             input.contentHash === task.contentHash &&
             (
-              await loadPlacementTaskAttempts(db, caller.id, {
+              await loadLivePlacementTaskAttempts(db, caller, {
                 id: task.id,
                 stageId: task.stageId,
                 variantOf: task.variantOf,

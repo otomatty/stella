@@ -13,6 +13,8 @@ import { ApiError, type Caller } from "./authz.js";
 import { inIds } from "./sql-in.js";
 import type { ProblemSubmissionResult } from "./task-problem-submission.js";
 
+export const PLACEMENT_PROBLEM_NOT_TARGET =
+  "この問題は飛び級テストの対象ではありません。飛び級テストの画面に出ている問題を提出してください。";
 export const PLACEMENT_RETRY_MS = 24 * 60 * 60 * 1000;
 export type PlacementProblem = (typeof placementTests.$inferSelect)["problems"][number];
 type PlacementAttempt = typeof placementAttempts.$inferSelect;
@@ -101,6 +103,7 @@ export async function loadPlacementTaskAttempts(
   return db
     .select({
       id: placementAttempts.id,
+      stageId: placementAttempts.stageId,
       passedProblems: placementAttempts.passedProblems,
       problems: placementTests.problems,
     })

@@ -18,6 +18,9 @@ const EXTENSION_REQUIREMENTS: {
   },
 };
 
+/** 飛び級テストの受験者 (受講登録なし) に配布を返すときの最低版。指定の問題だけに案内できる拡張。 */
+export const PLACEMENT_EXTENSION_VERSION = "0.21.0";
+
 /** 課題の runner・問題の形式・設定に対応する拡張の最低版。 */
 export function requiredExtensionVersion(manifest: TaskManifest): string {
   let required = "0.12.0";

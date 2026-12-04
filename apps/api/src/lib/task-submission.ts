@@ -32,8 +32,9 @@ import type { Env } from "../env.js";
 import { ApiError, type Caller } from "./authz.js";
 import { withResourceLock } from "./resource-lock.js";
 import { reviewNotification } from "./review-notification.js";
+import { loadLivePlacementTaskAttempts } from "./placement-access.js";
 import {
-  loadPlacementTaskAttempts,
+  PLACEMENT_PROBLEM_NOT_TARGET,
   recordPlacementProblem,
   type PlacementTaskAttempt,
 } from "./placement.js";
@@ -63,7 +64,7 @@ async function recordEnrollmentPlacementProblem(
   if (runner === "ci-deploy" || runner === "git-record") return;
   if (input.contentHash !== task.contentHash) return;
   if (styleStatus === "pending") return;
-  const attempts = await loadPlacementTaskAttempts(db, caller.id, task);
+  const attempts = await loadLivePlacementTaskAttempts(db, caller, task);
   if (
     !attempts.some(({ problems }) =>
       problems.some(
@@ -115,7 +116,8 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
   let placement: PlacementTaskAttempt[] | undefined;
   if (!(await canAccessTask(db, caller, task, "write"))) {
     if (input.mode !== "submit") throw new ApiError("課題が見つかりません", 404);
-    placement = await loadPlacementTaskAttempts(db, caller.id, task);
+    placement = await loadLivePlacementTaskAttempts(db, caller, task);
+    if (!placement.length) throw new ApiError("課題が見つかりません", 404);
     if (
       !placement.some(({ problems }) =>
         problems.some(
@@ -123,7 +125,7 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
         ),
       )
     )
-      throw new ApiError("課題が見つかりません", 404);
+      throw new ApiError(PLACEMENT_PROBLEM_NOT_TARGET, 400);
   }
   const [revision] = await db
     .select({ definition: taskRevisions.definition, bundle: taskRevisions.bundle })

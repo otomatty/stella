@@ -18,6 +18,7 @@ import {
   EXTENSION_VERSION_PARAM,
   extensionSatisfies,
   extensionUpgradeMessage,
+  PLACEMENT_EXTENSION_VERSION,
   requiredExtensionVersion,
 } from "@stella/shared/tasks/extension-compat";
 import { normalizeForHash, sha256Hex } from "@stella/shared/tasks/hash";
@@ -39,8 +40,14 @@ import {
   tasks,
 } from "../db/schema.js";
 import { ApiError, type Caller, errorResponse, getCaller } from "../lib/authz.js";
-import { loadPlacementTaskAttempts, problemKey } from "../lib/placement.js";
-import { canAccessTask, canAccessTasks, canReadTaskWithPlacement } from "../lib/task-access.js";
+import { loadLivePlacementTaskAttempts } from "../lib/placement-access.js";
+import { problemKey } from "../lib/placement.js";
+import {
+  canAccessTask,
+  canAccessTasks,
+  canReadTaskWithPlacement,
+  taskReadAccess,
+} from "../lib/task-access.js";
 import { loadStageStepLocks, PROBLEM_STEPS_NOT_READY } from "../lib/task-problem-steps.js";
 import { loadTaskRefs } from "../lib/task-refs.js";
 import { autoCompleteStagesIfMet } from "../lib/stage-auto-complete.js";
@@ -446,7 +453,7 @@ async function problemResults(
     const authored = readTaskDefinition(row.definition).problems;
     if (!authored) throw new ApiError("課題が見つかりません", 404);
     if (!(await canAccessTask(db, caller, row))) {
-      const attempts = await loadPlacementTaskAttempts(db, caller.id, row);
+      const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
       if (!attempts.length) throw new ApiError("課題が見つかりません", 404);
       const required = new Set(
         attempts.flatMap(({ problems }) =>
@@ -472,6 +479,8 @@ async function problemResults(
         passedProblems,
         totalProblems: problems.length,
         taskPassed: problems.length > 0 && passedProblems === problems.length,
+        // 受験者は、飛び級テストの指定の問題だけを解く。拡張はこれ以外の問題を案内しない。
+        placement: { problemIds: problems.map(({ id }) => id) },
       });
     }
     if (!authored.some((problem) => problem.after)) {
@@ -524,7 +533,7 @@ async function problemResults(
     const steps = problemTask.ready ? problemTask.steps : undefined;
     const placementOpen = new Set<string>();
     if (steps?.some((step) => step.state === "locked-video" || step.state === "locked-previous")) {
-      const attempts = await loadPlacementTaskAttempts(db, caller.id, row);
+      const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
       for (const attempt of attempts) {
         for (const problem of attempt.problems) {
           if (problem.task_id === row.id) placementOpen.add(problem.problem_id);
@@ -592,7 +601,16 @@ tasksRoute.get("/api/tasks/problem-style-history", async (c) => {
 
 tasksRoute.get("/api/tasks/problem-results", (c) => problemResults(c, true));
 
-function requireTaskExtensionVersion(c: Context<{ Bindings: Env }>, required: string | null) {
+function requireTaskExtensionVersion(
+  c: Context<{ Bindings: Env }>,
+  required: string | null,
+  access?: "enrolled" | "placement",
+) {
+  if (
+    access === "placement" &&
+    !(required && extensionSatisfies(required, PLACEMENT_EXTENSION_VERSION))
+  )
+    required = PLACEMENT_EXTENSION_VERSION;
   if (required && !extensionSatisfies(c.req.query(EXTENSION_VERSION_PARAM), required))
     throw new ApiError(extensionUpgradeMessage(required), 426);
 }
@@ -613,10 +631,10 @@ tasksRoute.get("/api/tasks/bundle", async (c) => {
       .innerJoin(sections, eq(sections.id, tasks.sectionId))
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canReadTaskWithPlacement(db, caller, row)))
-      throw new ApiError("task not found", 404);
+    const access = row ? await taskReadAccess(db, caller, row) : null;
+    if (!row || !access) throw new ApiError("task not found", 404);
     const bundle = parsePublicTaskBundle(JSON.parse(row.bundle));
-    requireTaskExtensionVersion(c, requiredExtensionVersion(bundle.manifest));
+    requireTaskExtensionVersion(c, requiredExtensionVersion(bundle.manifest), access);
     const response: TaskBundleResponse = {
       bundle,
     };
@@ -677,13 +695,14 @@ tasksRoute.get("/api/tasks/revision-files", async (c) => {
       )
       .where(and(eq(tasks.id, c.req.query("taskId") ?? ""), eq(tasks.active, true)))
       .limit(1);
-    if (!row || !(await canReadTaskWithPlacement(db, caller, row)))
-      throw new ApiError("task not found", 404);
+    const access = row ? await taskReadAccess(db, caller, row) : null;
+    if (!row || !access) throw new ApiError("task not found", 404);
     const raw: unknown = JSON.parse(row.bundle);
+    if (access === "placement") requireTaskExtensionVersion(c, PLACEMENT_EXTENSION_VERSION);
     let revision = readLegacyRevision(raw);
     if (!revision) {
       const { manifest, files } = parsePublicTaskBundle(raw);
-      requireTaskExtensionVersion(c, requiredExtensionVersion(manifest));
+      requireTaskExtensionVersion(c, requiredExtensionVersion(manifest), access);
       revision = {
         files,
         editable: manifest.submit.files,
@@ -810,7 +829,7 @@ const handleLocalRun =
         .limit(1);
       if (!row) throw new ApiError("task not found", 404);
       if (!(await canAccessTask(db, caller, row, "write"))) {
-        const attempts = await loadPlacementTaskAttempts(db, caller.id, row);
+        const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
         if (!attempts.length) throw new ApiError("task not found", 404);
         return c.json({ ok: true });
       }

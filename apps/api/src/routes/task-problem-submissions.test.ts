@@ -1043,7 +1043,7 @@ describe("問題の提出", () => {
         });
         expect(res.status).toBe(404);
       }
-      const bundlePath = (taskId: string) => `/api/tasks/bundle?taskId=${taskId}&extension=0.20.0`;
+      const bundlePath = (taskId: string) => `/api/tasks/bundle?taskId=${taskId}&extension=0.21.0`;
       const problemPath = `/api/tasks/problem-results?taskId=${TASK_ID}`;
       expect((await get(bundlePath(TASK_ID))).status).toBe(404);
       const passed = await quiz();
@@ -1079,14 +1079,31 @@ describe("問題の提出", () => {
       expect(
         (
           await get(
-            `/api/tasks/revision-files?taskId=${TASK_ID}&contentHash=${CURRENT}&extension=0.20.0`,
+            `/api/tasks/revision-files?taskId=${TASK_ID}&contentHash=${CURRENT}&extension=0.21.0`,
           )
         ).status,
       ).toBe(200);
       expect((await get(`/api/tasks/review-status?taskId=${TASK_ID}`)).status).toBe(200);
       const input = (problemId: string) =>
         problemInput(CURRENT, problems, problemId, undefined, built);
-      expect((await post(await input("q03-other"), otherToken)).status).toBe(404);
+      const outside = await post(await input("q03-other"), otherToken);
+      expect(outside.status).toBe(400);
+      expect(await json<{ error: string }>(outside)).toEqual({
+        error:
+          "この問題は飛び級テストの対象ではありません。飛び級テストの画面に出ている問題を提出してください。",
+      });
+      expect(await get(bundlePath(TASK_ID)).then((r) => r.status)).toBe(200);
+      expect((await get(`/api/tasks/bundle?taskId=${TASK_ID}&extension=0.20.0`)).status).toBe(426);
+      expect(
+        (
+          await get(
+            `/api/tasks/revision-files?taskId=${TASK_ID}&contentHash=${CURRENT}&extension=0.20.0`,
+          )
+        ).status,
+      ).toBe(426);
+      expect(await (await get(problemPath)).json()).toMatchObject({
+        placement: { problemIds: ["q01-add", "q02-sub"] },
+      });
       const first = await input("q02-sub");
       expect(
         (await post({ ...first, mode: "consult", explanation: "相談します" }, otherToken)).status,
@@ -1151,6 +1168,52 @@ describe("問題の提出", () => {
           })
         ).status,
       ).toBe(200);
+    });
+
+    it("受験の記録があっても、対象のステージが見えなくなったりロックでなくなったら配布と提出を断る", async () => {
+      const problems = [...PROBLEMS];
+      const built = await setupProblemSteps(problems);
+      expect((await quiz()).status).toBe(200);
+      const bundle = `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.21.0`;
+      const problemPath = `/api/tasks/problem-results?taskId=${TASK_ID}`;
+      const input = () => problemInput(CURRENT, problems, "q01-add", undefined, built);
+      const blocked = async () => {
+        expect((await get(bundle)).status).toBe(404);
+        expect((await get(problemPath)).status).toBe(404);
+        expect((await post(await input(), otherToken)).status).toBe(404);
+        expect(await db.select().from(placementAttempts)).toMatchObject([
+          { status: "code", passedProblems: [] },
+        ]);
+      };
+      expect((await get(bundle)).status).toBe(200);
+      // 前提を終えて、対象のステージがロックでなくなった。
+      await db.update(stages).set({ prerequisites: null }).where(eq(stages.id, "jump"));
+      await blocked();
+      // 退役・非公開になった。
+      await db
+        .update(stages)
+        .set({ prerequisites: JSON.stringify([STAGE_SLUG]), status: "draft" })
+        .where(eq(stages.id, "jump"));
+      await blocked();
+      // 対象外の島になった。
+      await db
+        .update(stages)
+        .set({ status: "published", category: "開発ラボG" })
+        .where(eq(stages.id, "jump"));
+      await blocked();
+      // 戻せば、また配布も提出もできる。
+      await db.update(stages).set({ category: null }).where(eq(stages.id, "jump"));
+      expect((await get(bundle)).status).toBe(200);
+      expect((await post(await input(), otherToken)).status).toBe(201);
+    });
+
+    it("課題のステージが受講者のスキルマップから外れたら、配布を断る", async () => {
+      await setupProblemSteps([...PROBLEMS]);
+      expect((await quiz()).status).toBe(200);
+      const bundle = `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.21.0`;
+      expect((await get(bundle)).status).toBe(200);
+      await db.update(stages).set({ status: "draft" }).where(eq(stages.id, "stage"));
+      expect((await get(bundle)).status).toBe(404);
     });
 
     it("受講登録のある人は通常の課題に提出し、受験にも数える", async () => {

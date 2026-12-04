@@ -12,7 +12,7 @@ STELLA is a Learning Management System (LMS) monorepo using **Bun workspaces**. 
 |---------|------|---------|
 | `@stella/web` | `apps/web` | Vite + React frontend → Cloudflare Workers (Static Assets, `stella`; port 5173 dev). Login / video / docs / quiz / staff stage & task details |
 | `@stella/api` | `apps/api` | Hono API on Cloudflare Workers (port 8787) |
-| `stella` (`saedgewell.stella-lms`) | `apps/vscode` | VS Code extension (0.20.0) for receiving, running, and submitting `.stella/task.json` tasks. F5 Extension Development Host; settings `stella.serverUrl` / `stella.webUrl` (user settings only; unset = production `https://stella.saedgewell.workers.dev` for an installed extension, localhost under F5/tests) |
+| `stella` (`saedgewell.stella-lms`) | `apps/vscode` | VS Code extension (0.21.0) for receiving, running, and submitting `.stella/task.json` tasks. F5 Extension Development Host; settings `stella.serverUrl` / `stella.webUrl` (user settings only; unset = production `https://stella.saedgewell.workers.dev` for an installed extension, localhost under F5/tests) |
 | `@stella/shared` | `packages/shared` | Types, curriculum, task validation |
 | `@stella/content` | `packages/content` | 教材の正本。ステージは `stages/<slug>/stage.json`。執筆ルールは `packages/content/CLAUDE.md`。導入手順（新しいステージが既定）は `packages/content/ADDING_STAGE.md` |
 
@@ -35,7 +35,7 @@ bun run dev        # Vite on :5173 — requires apps/web/.env.local with VITE_SE
 
 課題のパネルに全問のマス、いまやること 1 つ、その問題のテストが確かめる例 (1 行の `expect`・`expectTypeOf` を表にし、取り出せない確認は件数とテストファイルへのリンク。手元のテストを読むだけでサーバーには送らない。`.test.ts` の課題だけ)、手がかり (`task.json` の `refs` と `after` の動画) を出す。問題の一覧はパネルに出さず、左のサイドバーに任せる。手がかりの `refs` は seed が D1 の `task_refs` (migration 0095) に入れ、API が Web と拡張に返す。Web では `problemSteps` の課題は問題ごとにレッスンを置き、それ以外の課題は「〈課題名〉の問題」の一覧ページを持つ。問題レッスンにも提出と相談の履歴を出す。ステータスバーには「q01 問5 ・ 提出 4/21」「確認して提出」「課題」を出し、問題ファイルには CodeLens「▷ 確認して提出」を出す。
 
-**飛び級テスト (2026-12):** 任意の `stage.json` の `placement` と `placement/quiz.md` を seed が D1 の `placement_tests`・`placement_questions`・`placement_options` に入れる。見えているロック中のステージで `GET /api/placement/:stageId` と `POST /api/placement/:stageId/quiz` を使う。クイズ不合格の再受験は 24 時間後。受験記録は `placement_attempts` に残し、既存の問題を VS Code から提出して全問合格すると `stage_unlocks.via = 'placement'` で対象ステージを解放する。前提ステージを受講登録済みの受講者は、通常の提出も受験に数えられる。数えるのはテストが通り、書き方の条件をすべて満たした提出だけ（AI の確認は待たない。条件を満たさない受験者の提出は記録せず 400）。進行中の受験に含まれる問題は、レッスンの順番のロックを外して提出できる。前の動画・問題のレッスンは完了にしない。前提の受講登録・クリア・課題進捗は作らない。開発ラボG では使えない。
+**飛び級テスト (2026-12):** 任意の `stage.json` の `placement` と `placement/quiz.md` を seed が D1 の `placement_tests`・`placement_questions`・`placement_options` に入れる。見えているロック中のステージで `GET /api/placement/:stageId` と `POST /api/placement/:stageId/quiz` を使う。クイズ不合格の再受験は 24 時間後。受験記録は `placement_attempts` に残し、既存の問題を VS Code から提出して全問合格すると `stage_unlocks.via = 'placement'` で対象ステージを解放する。前提ステージを受講登録済みの受講者は、通常の提出も受験に数えられる。数えるのはテストが通り、書き方の条件をすべて満たした提出だけ（AI の確認は待たない。条件を満たさない受験者の提出は記録せず 400）。進行中の受験に含まれる問題は、レッスンの順番のロックを外して提出できる。前の動画・問題のレッスンは完了にしない。前提の受講登録・クリア・課題進捗は作らない。受験記録で配布・提出を許すのは、対象のステージがいまも見えていてロック中で、課題のステージも見えている間だけ (`apps/api/src/lib/placement-access.ts` が `GET /api/placement/:stageId` と同じ条件で毎回確かめる)。受験に含まれない問題の提出は 400。受験者の `GET /api/tasks/problem-results` は `placement.problemIds` を返し、拡張 0.21.0 以上はそれ以外の問題を案内・提出しない。受験者への配布 (`bundle`・`revision-files`) は拡張 0.21.0 以上を要求する (426)。開発ラボG では使えない。
 
 **新形式の課題のヒント・解答 (#36):** 2026-12 に廃止。
 

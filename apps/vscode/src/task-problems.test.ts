@@ -20,6 +20,8 @@ import {
   problemCountLabel,
   problemFileToOpen,
   problemForPath,
+  problemToWorkOn,
+  readServerProblemResults,
   problemWorkStatus,
   type ProblemResults,
   type ProblemState,
@@ -161,6 +163,34 @@ describe("問題の状態", () => {
       ["q01-add", "submitted", "src/q01-add.ts"],
       ["q02-sub", "local-passed", "src/q02-sub.ts"],
     ]);
+  });
+
+  it("飛び級テストの指定があれば、それ以外の問題にロックを付け、指定の問題を選ぶ", async () => {
+    const root = await makeRoot();
+    const results: ProblemResults = {
+      problems: [{ id: "q02-sub", title: "引く", status: "not-submitted", firstPassedAt: null }],
+      passedProblems: 0,
+      totalProblems: 1,
+      taskPassed: false,
+      placement: { problemIds: ["q02-sub"] },
+    };
+    const states = await loadProblemStates(root, manifest, results);
+    expect(states.map(({ id, lockReason }) => [id, lockReason])).toEqual([
+      ["q01-add", "飛び級テストの対象ではありません"],
+      ["q02-sub", undefined],
+    ]);
+    expect(problemToWorkOn(states)?.id).toBe("q02-sub");
+    expect(chooseProblem(states, undefined, manifest)?.id).toBe("q02-sub");
+    const done = states.map((item) =>
+      item.id === "q02-sub" ? { ...item, status: "submitted" as const } : item,
+    );
+    expect(problemToWorkOn(done)).toBeUndefined();
+    expect(readServerProblemResults(results)?.placement).toEqual({ problemIds: ["q02-sub"] });
+    expect(
+      readServerProblemResults({ ...results, placement: { problemIds: [1] } }),
+    ).toBeUndefined();
+    vi.mocked(apiRequest).mockResolvedValueOnce(results);
+    expect((await loadTaskProblems(root, manifest)).progress).toEqual({ passed: 0, total: 1 });
   });
 
   it("次の未提出は提出済みを飛ばし、全部提出済みなら無い", () => {
