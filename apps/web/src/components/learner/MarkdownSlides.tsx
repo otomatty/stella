@@ -1,4 +1,5 @@
 import { parseTutorialBlocks } from "@stella/shared/markdown/tutorial-blocks";
+import { CodeBlock } from "@/components/common/CodeBlock";
 import { TutorialEmbed } from "@/components/tutorials/TutorialPlayer";
 /**
  * `type: "slides"` のレッスン。教材の slides.md 本文を `---` 区切りで 1 枚ずつ表示する。
@@ -13,6 +14,7 @@ import { TutorialEmbed } from "@/components/tutorials/TutorialPlayer";
  */
 
 import {
+  type ComponentProps,
   type Dispatch,
   type ReactNode,
   type SetStateAction,
@@ -23,23 +25,14 @@ import {
   useRef,
   useState,
 } from "react";
-import ReactMarkdown from "react-markdown";
-import type { Components } from "react-markdown";
+import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import type { Options as RehypeHighlightOptions } from "rehype-highlight";
-import bash from "highlight.js/lib/languages/bash";
-import javascript from "highlight.js/lib/languages/javascript";
-import json from "highlight.js/lib/languages/json";
-import typescript from "highlight.js/lib/languages/typescript";
-// build_pptx.py の CODE_COLORS は GitHub Light をそのまま使っているので、
-// 同じテーマを当てれば pptx とコードの配色が一致する。
-import "highlight.js/styles/github.css";
 import "./slides-skin.css";
 import { Check, ChevronLeft, ChevronRight } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { getMaterialUrl } from "@/lib/storage";
+import { markdownCode } from "@/lib/markdown-code";
 import { useLessonProgress, useProgressReady } from "@/hooks/useLessonProgress";
 import { hasOsBlocks, parseOsBlocks } from "@stella/shared/markdown/os-blocks";
 import { OsTabs } from "./OsTabs";
@@ -71,7 +64,17 @@ function altWidth(alt: string | undefined): number {
   return m ? Number(m[1]) : 950;
 }
 
+function MarkdownPre({
+  node,
+  tone,
+  ...props
+}: ComponentProps<"pre"> & ExtraProps & { tone?: "light" }) {
+  const block = markdownCode(node);
+  return block ? <CodeBlock {...block} variant="bare" tone={tone} /> : <pre {...props} />;
+}
+
 const markdownComponents: Components = {
+  pre: MarkdownPre,
   img: ({ src, alt, title }) => (
     <img
       src={typeof src === "string" ? resolveImageSrc(src) : undefined}
@@ -83,19 +86,9 @@ const markdownComponents: Components = {
   ),
 };
 
-/** slides.md で実際に使われている言語だけ登録する (common バンドル全部は要らない)。 */
-const highlightOptions = {
-  aliases: { typescript: ["ts"], javascript: ["js"], bash: ["sh"] },
-  languages: { typescript, javascript, bash, json },
-} satisfies RehypeHighlightOptions;
-
 function MarkdownBody({ children }: { children: string }) {
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      rehypePlugins={[[rehypeHighlight, highlightOptions]]}
-      components={markdownComponents}
-    >
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
       {children}
     </ReactMarkdown>
   );
@@ -188,6 +181,7 @@ function SlideCanvas({
   const components = useMemo<Components>(
     () => ({
       ...markdownComponents,
+      pre: (props) => <MarkdownPre {...props} tone="light" />,
       img: ({ src, alt, title }) => (
         <img
           src={typeof src === "string" ? resolveImageSrc(src) : undefined}
@@ -257,11 +251,7 @@ function SlideCanvas({
       >
         {header ? <div className="sf-header">{header}</div> : null}
         <div ref={bodyRef} className="sf-body">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            rehypePlugins={[[rehypeHighlight, highlightOptions]]}
-            components={components}
-          >
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
             {body}
           </ReactMarkdown>
         </div>

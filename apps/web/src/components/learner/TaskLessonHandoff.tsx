@@ -1,5 +1,6 @@
 import { LEGACY_PROBLEM_PASS_LABEL } from "@stella/shared/tasks/problem-steps";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CodeBlock } from "@/components/common/CodeBlock";
 import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { apiFetch, isApiConfigured } from "@/lib/api-client";
 import { type ProblemLesson, problemLockReason } from "@/lib/problem-lesson";
@@ -166,14 +167,12 @@ export function OwnProblemFiles({
           {text === null ? (
             <p className="mt-1 text-xs text-ink-2">テキストとして表示できないファイルです。</p>
           ) : (
-            <pre
-              className={cn(
-                "mt-1 overflow-auto rounded bg-sunken p-3 text-xs",
-                inline && "max-h-[28rem]",
-              )}
-            >
-              <code>{text}</code>
-            </pre>
+            <CodeBlock
+              code={text}
+              filename={path}
+              lineNumbers
+              className={cn("mt-1", inline && "max-h-[28rem]")}
+            />
           )}
         </div>
       ))}

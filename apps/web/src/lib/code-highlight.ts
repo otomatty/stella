@@ -1,9 +1,11 @@
 import { createLowlight } from "lowlight";
 import bash from "highlight.js/lib/languages/bash";
 import css from "highlight.js/lib/languages/css";
+import java from "highlight.js/lib/languages/java";
 import javascript from "highlight.js/lib/languages/javascript";
 import json from "highlight.js/lib/languages/json";
 import markdown from "highlight.js/lib/languages/markdown";
+import powershell from "highlight.js/lib/languages/powershell";
 import python from "highlight.js/lib/languages/python";
 import sql from "highlight.js/lib/languages/sql";
 import typescript from "highlight.js/lib/languages/typescript";
@@ -13,9 +15,11 @@ import yaml from "highlight.js/lib/languages/yaml";
 const lowlight = createLowlight({
   bash,
   css,
+  java,
   javascript,
   json,
   markdown,
+  powershell,
   python,
   sql,
   typescript,
@@ -28,19 +32,29 @@ const LANGUAGES: Record<string, string> = {
   svg: "xml",
   xml: "xml",
   js: "javascript",
+  javascript: "javascript",
   jsx: "javascript",
   mjs: "javascript",
   cjs: "javascript",
   ts: "typescript",
+  typescript: "typescript",
   tsx: "typescript",
   mts: "typescript",
   cts: "typescript",
   css: "css",
   json: "json",
   py: "python",
+  python: "python",
   sql: "sql",
   sh: "bash",
   bash: "bash",
+  shell: "bash",
+  zsh: "bash",
+  console: "bash",
+  ps1: "powershell",
+  powershell: "powershell",
+  apex: "java",
+  java: "java",
   yml: "yaml",
   yaml: "yaml",
   md: "markdown",
@@ -53,26 +67,19 @@ export interface CodeSegment {
 }
 type HighlightNode = ReturnType<typeof lowlight.highlight>["children"][number];
 
-export function submissionLanguage(filename: string, fallback?: string): string | undefined {
-  const extension = filename.split(".").at(-1)?.toLowerCase() ?? "";
-  return (
-    LANGUAGES[extension] ??
-    (fallback
-      ? (LANGUAGES[fallback.toLowerCase()] ??
-        (lowlight.registered(fallback) ? fallback : undefined))
-      : undefined)
-  );
+export function codeLanguage(filename?: string, language?: string): string | undefined {
+  const name = (language ?? /\.([^./\\]+)$/.exec(filename ?? "")?.[1])?.toLowerCase();
+  return name && Object.hasOwn(LANGUAGES, name) ? LANGUAGES[name] : undefined;
 }
 
 /** ファイル全体を解析してから行に分け、複数行コメントやタグの色を保つ。HTML は挿入しない。 */
-export function highlightSubmission(
+export function highlightCode(
   code: string,
-  filename: string,
-  fallback?: string,
+  { filename, language }: { filename?: string; language?: string } = {},
 ): CodeSegment[][] {
-  const language = submissionLanguage(filename, fallback);
+  const grammar = codeLanguage(filename, language);
   const plain = () => code.split("\n").map((text) => [{ text, className: "" }]);
-  if (!language || code.length > MAX_HIGHLIGHT_CHARS) return plain();
+  if (!grammar || code.length > MAX_HIGHLIGHT_CHARS) return plain();
   try {
     const lines: CodeSegment[][] = [[]];
     const visit = (node: HighlightNode, inherited: string): void => {
@@ -90,7 +97,7 @@ export function highlightSubmission(
         for (const child of node.children) visit(child, scope);
       }
     };
-    for (const child of lowlight.highlight(language, code).children) visit(child, "");
+    for (const child of lowlight.highlight(grammar, code).children) visit(child, "");
     return lines;
   } catch {
     return plain();
