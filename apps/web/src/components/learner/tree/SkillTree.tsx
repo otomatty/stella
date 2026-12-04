@@ -139,7 +139,7 @@ interface SkillTreeProps {
   onStartStage: (stageId: string) => void;
   /** 「レッスン一覧」(ステージ詳細を開く)。 */
   onOpenStage: (stageId: string) => void;
-  onPlacement?: (stageId: string) => void;
+  onPlacement?: (stageId: string, instanceId: string) => void;
   /** 開発者モード: 段を素通しし、幽霊ノードも星として描く。 */
   revealDev?: boolean;
   /** 縮小したときに区域のまとめを出す (受講者ホーム用)。 */
@@ -1441,7 +1441,7 @@ interface StarNodeProps {
   onResumeStage: (stageId: string) => void;
   onStartStage: (stageId: string) => void;
   onOpenStage: (stageId: string) => void;
-  onPlacement?: (stageId: string) => void;
+  onPlacement?: (stageId: string, instanceId: string) => void;
   revealDev: boolean;
   /** 名前のそばの札。null なら受講者のホームと同じ名前札だけ。 */
   tag: string | null;
@@ -1541,7 +1541,7 @@ const StarNode = ({
   const star = (
     <button
       data-testid={node.slug ? `tree-star-${node.slug}` : undefined}
-      data-stage-id={node.id}
+      data-instance-id={placed.instanceId}
       data-active={isActive}
       type="button"
       aria-label={`${spokenLabel}（${detail.stateText}${isNextUnlock ? "・次に解放" : ""}${tag ? `・${tag}` : ""}${celebration === "unlocked" ? "・新しく解放" : celebration === "appeared" ? "・新しく登場" : ""}）`}
@@ -1779,7 +1779,7 @@ const StarNode = ({
                     onPlacement &&
                     ((stageId) => {
                       handedOffRef.current = true;
-                      act(() => onPlacement(stageId));
+                      act(() => onPlacement(stageId, placed.instanceId));
                     })
                   }
                   openTask={activeInfo?.openTask}
@@ -1808,7 +1808,7 @@ interface StarSheetProps {
   onResumeStage: (stageId: string) => void;
   onStartStage: (stageId: string) => void;
   onOpenStage: (stageId: string) => void;
-  onPlacement?: (stageId: string) => void;
+  onPlacement?: (stageId: string, instanceId: string) => void;
   renderDetail?: (node: SkillMapStageNode, close: () => void) => ReactNode;
   /** 進行中の星の詳細カードに足す情報。 */
   activeInfo?: ActiveStarInfo | null;
@@ -1942,7 +1942,7 @@ const StarSheet = ({
                     onPlacement &&
                     ((stageId) => {
                       handedOffRef.current = true;
-                      act(() => onPlacement(stageId));
+                      act(() => onPlacement(stageId, shown.instanceId));
                     })
                   }
                   openTask={isActive ? activeInfo?.openTask : undefined}

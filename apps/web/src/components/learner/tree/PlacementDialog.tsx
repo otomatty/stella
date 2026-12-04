@@ -32,6 +32,8 @@ import { getSkillMap } from "@/lib/skill-map-api";
 interface PlacementDialogProps {
   stageId: string;
   title: string;
+  /** 閉じたときにフォーカスを戻す星の instanceId。 */
+  returnFocusId?: string;
   onClose: () => void;
   onStart: () => void;
 }
@@ -41,7 +43,13 @@ const passRateFormat = new Intl.NumberFormat("ja-JP", {
   maximumFractionDigits: 2,
 });
 
-export function PlacementDialog({ stageId, title, onClose, onStart }: PlacementDialogProps) {
+export function PlacementDialog({
+  stageId,
+  title,
+  returnFocusId,
+  onClose,
+  onStart,
+}: PlacementDialogProps) {
   const handheld = useIsHandheld();
   const [details, setDetails] = useState<PlacementDetails | null>(null);
   const [answers, setAnswers] = useState(new Map<string, string[]>());
@@ -163,8 +171,9 @@ export function PlacementDialog({ stageId, title, onClose, onStart }: PlacementD
         className="flex max-h-[90dvh] w-[min(calc(100vw-2rem),640px)] flex-col gap-0"
         onCloseAutoFocus={(event) => {
           // 開いた盤面の星にフォーカスを戻す。見つからなければ既定のまま。
+          if (!returnFocusId) return;
           const star = document.querySelector<HTMLElement>(
-            `[data-stage-id="${CSS.escape(stageId)}"]`,
+            `[data-instance-id="${CSS.escape(returnFocusId)}"]`,
           );
           if (!star) return;
           event.preventDefault();

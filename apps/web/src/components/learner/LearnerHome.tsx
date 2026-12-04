@@ -128,7 +128,11 @@ export const LearnerHome = ({
   const closeCourse = useCallback(() => setCourseKey(null), []);
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   const [openingStageId, setOpeningStageId] = useState<string | null>(null);
-  const [placementStage, setPlacementStage] = useState<{ id: string; title: string } | null>(null);
+  const [placementStage, setPlacementStage] = useState<{
+    id: string;
+    instanceId: string;
+    title: string;
+  } | null>(null);
   useEffect(() => {
     try {
       localStorage.setItem("stella_home_view_v1", homeView);
@@ -388,9 +392,9 @@ export const LearnerHome = ({
     void navigate({ to: "/stages/$stageId", params: { stageId } });
   };
 
-  const openPlacement = (stageId: string) => {
+  const openPlacement = (stageId: string, instanceId: string) => {
     const node = nodeById.get(stageId);
-    if (node) setPlacementStage({ id: stageId, title: labelOf(node) });
+    if (node) setPlacementStage({ id: stageId, instanceId, title: labelOf(node) });
   };
 
   const closePlacement = () => {
@@ -683,6 +687,7 @@ export const LearnerHome = ({
           key={placementStage.id}
           stageId={placementStage.id}
           title={placementStage.title}
+          returnFocusId={placementStage.instanceId}
           onClose={closePlacement}
           onStart={() => {
             closePlacement();
