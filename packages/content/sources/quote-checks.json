@@ -11740,8 +11740,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l1-positions/t3-step/video.json",
       "scene": "choose-step-size-answer",
-      "contentHash": "1ad7a7d530bf4befd89ca3a06b7f28e22734385cbcb8d108ecf5259be7c18f8e",
-      "checkedAt": "2026-12-04T06:55:10.772Z",
+      "contentHash": "e2eb6740bfacb3ea612808a0fa10b30a86206c9d29e9d2a12026e3fe171af5dd",
+      "checkedAt": "2026-12-04T07:15:15.186Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -11767,8 +11767,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l1-positions/t3-step/video.json",
       "scene": "shelves-to-check",
-      "contentHash": "979299ae88c2649447c73c57a3efa96157ff6af3bd5f2eb36e09d9713ab207e3",
-      "checkedAt": "2026-12-04T06:54:35.473Z",
+      "contentHash": "dd26db96f151e92b7ce0b5815b47203781cdab16c3f24862583265a7b5b050f9",
+      "checkedAt": "2026-12-04T07:15:05.707Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -11794,8 +11794,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l1-positions/t4-array-entries/video.json",
       "scene": "build-return-labels",
-      "contentHash": "a36b47ff1beb6d703837bb768ff9790126c21d854a705b4ab5eba13312f08a78",
-      "checkedAt": "2026-12-04T06:05:14.472Z",
+      "contentHash": "3e1e3a4ba37eb0de854e93075faf20f0c2366bbea6c3122e833df4828d1c69fb",
+      "checkedAt": "2026-12-04T07:15:22.162Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -11956,8 +11956,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t2-paired-indices/video.json",
       "scene": "choose-pair-range-answer",
-      "contentHash": "b0a72d10f638ed0daffdfd995d4d7819785595f656beb65b886c7c2dca85a91e",
-      "checkedAt": "2026-12-04T07:00:27.436Z",
+      "contentHash": "c6248049fa3dc2cc0c04dd410a29b303f15bd02c283aafcf7f0ba60428d57d39",
+      "checkedAt": "2026-12-04T07:15:43.312Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -11965,8 +11965,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t2-paired-indices/video.json",
       "scene": "choose-pair-range-quiz",
-      "contentHash": "d3865cd590db6e04cf3251c6c26086c430c383545a467e1f64ef299c7c1a23a2",
-      "checkedAt": "2026-12-04T07:00:03.842Z",
+      "contentHash": "b7a6ecd8e39cafc1175aa2f3bea21a640ca4c995225799503d5f4dcde9a49afa",
+      "checkedAt": "2026-12-04T07:15:38.140Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -11974,16 +11974,11 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t2-paired-indices/video.json",
       "scene": "match-both-ranges",
-      "contentHash": "13c427f1a5339dab43cc16a773d3ec08851723e7906def985ef7c50f78451126",
-      "checkedAt": "2026-12-04T06:59:48.697Z",
+      "contentHash": "6168e11fc3a9d970cdce9b29666aad5825785979747550e6c5980ca6cfd5ec99",
+      "checkedAt": "2026-12-04T07:15:30.313Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "i < tags.length と i < marks.length で、それぞれの配列の範囲に入るかを調べる",
-          "reason": "配列の length プロパティが配列の範囲（要素数）を表すことの根拠が引用に含まれておらず、比較演算子 < の仕様についても該当する引用がありません（比較演算子の出典として挙げられている引用は算術演算子 +, -, *, / の説明になっています）。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t2-paired-indices/video.json",
@@ -12006,8 +12001,8 @@
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u03-for-loops/l2-build-arrays/t2-paired-indices/video.json",
       "scene": "read-first-pair",
-      "contentHash": "30a23e72cebe9a6b2552a6f3148ceb5e357cf6dbed11af3f691d2696541eba5a",
-      "checkedAt": "2026-12-04T07:00:39.144Z",
+      "contentHash": "b5dc936464d81f59bfb0c9f58629cbace1a0fa79667146966fe39f43edfc6d67",
+      "checkedAt": "2026-12-04T07:16:03.066Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
