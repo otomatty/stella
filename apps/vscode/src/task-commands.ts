@@ -68,8 +68,8 @@ import {
   waitForTaskPreparation,
 } from "./task-prepare.js";
 import {
+  PLACEMENT_LOCK_REASON,
   chooseProblem,
-  nextUnsubmittedProblem,
   prepareProblemSubmission,
   problemCountLabel,
   problemForPath,
@@ -482,7 +482,8 @@ async function selectTaskProblem(
       ? chooseProblem(states, openPath, manifest)
       : states.find((state) => state.id === requestedProblem);
   if (requestedProblem !== undefined && !chosen) throw new Error("提出する問題がありません");
-  if (forSubmission && manifest.problemSteps && chosen) {
+  if (chosen?.lockReason === PLACEMENT_LOCK_REASON) throw new Error(chosen.lockReason);
+  if (forSubmission && chosen) {
     const reason = blocked.get(chosen.id);
     if (reason) throw new Error(reason);
   }
@@ -1037,7 +1038,7 @@ async function submitProblemTask(
           manifest,
           problemId,
           previous,
-          nextUnsubmittedProblem(marked),
+          problemToWorkOn(marked),
           snapshot.releasePending,
           session,
         );

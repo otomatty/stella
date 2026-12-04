@@ -521,7 +521,7 @@ submissionsRoute.patch("/api/submissions/:id", async (c) => {
     ) {
       throw new ApiError(
         before.reviewSource === "manual"
-          ? "手で済みにした課題は専用の取消し操作で戻してください"
+          ? "管理者が完了にした課題は「完了状態の変更」から未完了に戻してください"
           : "テストで確認した提出の判定は変えられません",
         409,
       );

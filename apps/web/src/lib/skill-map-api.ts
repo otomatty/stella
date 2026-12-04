@@ -51,6 +51,7 @@ export interface SkillMapStageNode {
   /** 受講者には解放済み (full かつ locked 以外) の星にだけ入る。古い API には無い。 */
   content?: StageContentPayload;
   lock_reasons?: string[];
+  placement?: { available: boolean; retry_at?: string; in_progress?: boolean };
   enrolled?: boolean;
   /**
    * 線を引く親ステージの id (スキルツリーが星と星を線で結び、深さ = リングを決めるのに使う)。

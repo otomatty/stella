@@ -253,7 +253,7 @@ describe("開発ラボGの応募者と研修受講者のホーム", () => {
     ).toEqual([{ kind: "wrapup" }, choose]);
   });
 
-  it("前提免除で00章を始められるときも、そのあとにSTELLAの使い方を残す", () => {
+  it("案内されたステージを始められるときも、そのあとに通常の最初のステージを残す", () => {
     const stage = chapter("00", "available");
     expect(
       buildHomeGuide({

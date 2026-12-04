@@ -15,7 +15,7 @@ describe("pickStageIconUrl", () => {
   });
 
   it("has_icon の無くなった星には、取得済みのアイコンがあっても出さない", () => {
-    // 開発者表示を切ったあとのロック中の星・前提の免除を外されて再びロックされた星。
+    // 開発者表示を切ったあとのロック中の星。
     expect(pickStageIconUrl(urls, mapNodeIconSource({ id: "a", visibility: "full" }))).toBeNull();
     expect(
       pickStageIconUrl(urls, mapNodeIconSource({ id: "a", visibility: "full", has_icon: true })),

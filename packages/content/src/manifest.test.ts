@@ -114,7 +114,9 @@ describe("buildContentManifest", () => {
     ]);
   });
 
-  it("動画で解放しない問題つきの課題にも一覧用のレッスンを作る", () => {
+  function withProblemTaskFixture(
+    run: (root: string, stagesRoot: string, taskDir: string) => void,
+  ) {
     const root = mkdtempSync(join(tmpdir(), "manifest-problem-task-"));
     const stagesRoot = join(root, "stages");
     const stage = "stages/fixture-calculation";
@@ -170,6 +172,14 @@ describe("buildContentManifest", () => {
         new URL(`../environments/${environment}.json`, import.meta.url),
         join(root, "environments", `${environment}.json`),
       );
+      run(root, stagesRoot, join(root, taskDir));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  it("動画で解放しない問題つきの課題にも一覧用のレッスンを作る", () => {
+    withProblemTaskFixture((_root, stagesRoot) => {
       const fixture = buildContentManifest(stagesRoot);
       const task = fixture.tasks.find(
         ({ definition }) => definition.id === "fixture-calculation/u01/q01-add",
@@ -185,9 +195,123 @@ describe("buildContentManifest", () => {
         duration: "1 問",
         markdown: "",
       });
-    } finally {
-      rmSync(root, { recursive: true, force: true });
+    });
+  });
+
+  describe("飛び級テストの教材", () => {
+    const sourceStage = "fixture-calculation";
+    const ref = `${sourceStage}/u01/q01-add#q01`;
+    function writeStage(stagesRoot: string, slug: string, fields: Record<string, unknown>) {
+      const dir = join(stagesRoot, slug);
+      mkdirSync(join(dir, "modules"), { recursive: true });
+      writeFileSync(join(dir, "stage.json"), JSON.stringify({ title: slug, ...fields }));
+      return dir;
     }
+    function writeQuiz(dir: string, count = 5) {
+      mkdirSync(join(dir, "placement"), { recursive: true });
+      const quiz = Array.from(
+        { length: count },
+        (_, i) =>
+          `### Q${i + 1}. 足し算の問題
+<!-- kind: single; skills: addition -->
+- A. 2
+- B. 3
+<details>
+**A** — 解説です。
+</details>
+`,
+      ).join("\n");
+      writeFileSync(join(dir, "placement/quiz.md"), quiz);
+    }
+
+    it("祖先の問題を参照し、レッスンや通常のクイズを作らない", () => {
+      withProblemTaskFixture((_root, stagesRoot) => {
+        writeStage(stagesRoot, "middle", { prerequisites: [sourceStage] });
+        writeQuiz(
+          writeStage(stagesRoot, "jump", {
+            prerequisites: ["middle"],
+            placement: { problems: [ref] },
+          }),
+        );
+        const manifest = buildContentManifest(stagesRoot);
+        const stage = manifest.stages.find(({ id }) => id === "jump");
+        expect(stage).toMatchObject({
+          placement: {
+            passRate: 0.8,
+            problems: [{ task_id: `${sourceStage}/u01/q01-add`, problem_id: "q01" }],
+          },
+          lessonsCount: 0,
+        });
+        expect(stage?.placement?.questions).toHaveLength(5);
+        expect(manifest.quizzes).toEqual([]);
+      });
+    });
+
+    it.each([
+      { fields: { placement: { problems: [ref] } }, count: 0, error: "quiz.md がありません" },
+      { fields: { placement: { problems: [ref] } }, count: 4, error: "設問は 5 問以上" },
+      { fields: {}, error: "stage.json に placement が必要" },
+      {
+        fields: { prerequisites: [], placement: { problems: [ref] } },
+        error: "前提のあるステージ",
+      },
+      {
+        fields: { category: "開発ラボG", placement: { problems: [ref] } },
+        error: "順に公開するコース",
+      },
+      { fields: { placement: { problems: [] } }, error: "1〜2 件" },
+      { fields: { placement: { problems: [ref, ref] } }, error: "重複のない" },
+      { fields: { placement: { problems: ["bad-ref"] } }, error: "課題 ID#問題 ID" },
+      { fields: { placement: { problems: [ref], passRate: 1.1 } }, error: "passRate は 0〜1" },
+      { fields: { placement: { problems: [ref], passRate: null } }, error: "passRate は 0〜1" },
+      {
+        fields: { placement: { problems: [`${sourceStage}/u01/missing#q01`] } },
+        error: "が存在しません",
+      },
+      {
+        fields: { placement: { problems: [`${sourceStage}/u01/q01-add#missing`] } },
+        error: "が存在しません",
+      },
+      {
+        fields: { prerequisites: ["unrelated"], placement: { problems: [ref] } },
+        error: "前提ステージの問題",
+      },
+    ])("飛び級テストの誤設定を拒否する ($error)", ({ fields, count = 5, error }) => {
+      withProblemTaskFixture((_root, stagesRoot) => {
+        writeStage(stagesRoot, "unrelated", {});
+        const dir = writeStage(stagesRoot, "jump", { prerequisites: [sourceStage], ...fields });
+        if (count) writeQuiz(dir, count);
+        expect(() => buildContentManifest(stagesRoot)).toThrow(error);
+      });
+    });
+
+    it.each([
+      { runner: "ci-deploy", environment: "ci-deploy-01", problem: "q01-publish" },
+      { runner: "git-record", environment: "static-web-02", problem: "q03-record" },
+    ])("$runner の問題を拒否する", ({ runner, environment, problem }) => {
+      withProblemTaskFixture((root, stagesRoot, taskDir) => {
+        const template = new URL(`../templates/runners/${runner}/`, import.meta.url);
+        cpSync(
+          new URL(`../environments/${environment}.json`, import.meta.url),
+          join(root, "environments", `${environment}.json`),
+        );
+        const taskFile = join(taskDir, "task.json");
+        const task = JSON.parse(readFileSync(taskFile, "utf8"));
+        const fields = JSON.parse(readFileSync(new URL("task-fields.json", template), "utf8"));
+        writeFileSync(taskFile, JSON.stringify({ ...task, ...fields }));
+        for (const dir of ["starter", "private/solution", "tests"])
+          rmSync(join(taskDir, dir), { recursive: true, force: true });
+        cpSync(new URL("starter", template), join(taskDir, "starter"), { recursive: true });
+        cpSync(new URL("tests", template), join(taskDir, "tests"), { recursive: true });
+        writeQuiz(
+          writeStage(stagesRoot, "jump", {
+            prerequisites: [sourceStage],
+            placement: { problems: [`${sourceStage}/u01/q01-add#${problem}`] },
+          }),
+        );
+        expect(() => buildContentManifest(stagesRoot)).toThrow("飛び級テストに使えない runner");
+      });
+    });
   });
 
   it("最初の課題は手順のあとに問題を出し、そのあとに確認クイズを置く", () => {

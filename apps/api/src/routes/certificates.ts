@@ -1,7 +1,7 @@
 import { integrationGroupFilter } from "../lib/integrations.js";
 import { inIds } from "../lib/sql-in.js";
 import type { ProblemHashCache } from "../lib/task-problem-hashes.js";
-import { manualCompletionCounts, taskCompletionCounts } from "../lib/task-completion.js";
+import { taskCompletionCounts } from "../lib/task-completion.js";
 /**
  * 修了判定 / 成績台帳 / 修了証 API
  * (旧 compute_course_completion / get_my_course_completion / get_course_gradebook /
@@ -410,7 +410,6 @@ certificatesRoute.get("/api/certificates/gradebook/:stageId", async (c) => {
     const cache: ProblemHashCache = new Map();
     const userIds = enrolled.map((e) => e.userId);
     const completions = await batchComputeCompletions(db, stage, userIds, cache);
-    const manualCounts = await manualCompletionCounts(db, stageId, userIds, cache);
     const rows: GradebookEntry[] = enrolled.map((e) => ({
       user_id: e.userId,
       display_name: e.displayName,
@@ -419,8 +418,6 @@ certificatesRoute.get("/api/certificates/gradebook/:stageId", async (c) => {
       enrollment_status: e.status,
       due_at: e.dueAt ? e.dueAt.toISOString() : null,
       enrolled_at: e.enrolledAt.toISOString(),
-      manual_tasks: manualCounts.get(e.userId)?.manual_tasks ?? 0,
-      manual_problems: manualCounts.get(e.userId)?.manual_problems ?? 0,
       completion: completions.get(e.userId) ?? null,
     }));
 

@@ -88,35 +88,16 @@ const stageCatalog: {
 }[] = [];
 const enrollmentRows: { userId: string; stageId: string; status: string }[] = [];
 const certificateRows: { userId: string; stageId: string; revoked: boolean }[] = [];
-const unlockInserted: {
-  stageId: string;
-  userId: string;
-  via: string;
-  conflictTarget: unknown;
-}[] = [];
 type InsertRow = {
   stageId: string;
-  profileId?: string;
+  profileId: string;
   grantedBy?: string;
-  userId?: string;
-  via?: string;
-  unlockedAt?: Date;
 };
 
 const insertGrant = vi.fn((row: InsertRow) => ({
   kind: "insert" as const,
-  onConflictDoNothing(config?: { target?: unknown }) {
-    if (typeof row.profileId === "string") {
-      conflictIgnored.push({ stageId: row.stageId, profileId: row.profileId });
-    }
-    if (typeof row.userId === "string" && typeof row.via === "string") {
-      unlockInserted.push({
-        stageId: row.stageId,
-        userId: row.userId,
-        via: row.via,
-        conflictTarget: config?.target,
-      });
-    }
+  onConflictDoNothing() {
+    conflictIgnored.push({ stageId: row.stageId, profileId: row.profileId });
     return { kind: "insert" as const };
   },
 }));
@@ -238,13 +219,13 @@ function readCertificateRows(where?: unknown): { userId: string; stageId: string
     .map((row) => ({ userId: row.userId, stageId: row.stageId }));
 }
 
-/** GET は via = staff の行だけ、PUT はステージの全行を、ルートが組んだ where に合わせて返す。 */
+/** 旧腕試しの行を、ルートが組んだ where に合わせて返す。 */
 function readUnlockRows(where?: unknown): { stageId: string; userId: string; via: string }[] {
   const sketch = sqlSketch(where);
-  const staffOnly = sketch.includes('via = "staff"');
+  const skillCheckOnly = sketch.includes('via = "skill_check"');
   const stageIds = stageIdsInSketch(sketch);
   return unlockRows.filter((row) => {
-    if (staffOnly && row.via !== "staff") return false;
+    if (skillCheckOnly && row.via !== "skill_check") return false;
     if (stageIds && !stageIds.has(row.stageId)) return false;
     return true;
   });
@@ -313,18 +294,10 @@ const mockDb = {
     if (table === "certificates") {
       return selectWhereOnly(async (where) => readCertificateRows(where));
     }
-    if (table === "effective_stage_unlocks" && keys.includes("groupName")) {
+    if (table === "stage_unlocks") {
       return selectWhereOnly(async (where) =>
-        (await unlockSelect(where)).map(({ userId, via }) => ({
-          profileId: userId,
-          via,
-          groupId: null,
-          groupName: null,
-        })),
+        (await unlockSelect(where)).map(({ userId }) => ({ profileId: userId })),
       );
-    }
-    if (keys.includes("userId")) {
-      return selectWhereOnly(unlockSelect);
     }
     if (table === "stage_grants" || keys.includes("profileId")) {
       return selectWhereOnly(grantSelect);
@@ -337,7 +310,6 @@ const mockDb = {
   selectDistinct: (fields: Record<string, unknown>) =>
     selectWhereOnly(async (where) => {
       if (sqlSketch(where).includes("group_id is not null")) return [];
-      if ("userId" in fields) return unlockSelect(where);
       const rows = await grantSelect();
       return "groupId" in fields ? rows.map((row) => ({ ...row, groupId: null })) : rows;
     }),
@@ -350,15 +322,6 @@ const mockDb = {
   insert: () => ({ values: insertGrant }),
   batch: batchGrants,
 };
-
-function columnNames(target: unknown): string[] {
-  if (!Array.isArray(target)) return [];
-  const names: string[] = [];
-  for (const column of target) {
-    if (isRecord(column) && typeof column.name === "string") names.push(column.name);
-  }
-  return names;
-}
 
 vi.mock("../lib/authz.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../lib/authz.js")>();
@@ -457,21 +420,13 @@ describe("GET /api/stage-grants", () => {
     );
   });
 
-  it("staff が前提を免除した受講者だけを unlocked_profile_ids に返す", async () => {
-    unlockRows.push(
-      { stageId: "stage-granted-1", userId: "seed-learner", via: "staff" },
-      { stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" },
-      { stageId: "other-stage", userId: "seed-learner", via: "staff" },
-    );
+  it("割り当て一覧に旧免除の項目を返さない", async () => {
     const res = await request(app, env, "/api/stage-grants", { token: "t" });
     expect(res.status).toBe(200);
-    expect(sqlSketch(unlockSelect.mock.calls[0]?.[0])).toBe(
-      sqlSketch(
-        and(eq(stageUnlocks.via, "staff"), inIds(stageUnlocks.stageId, ["stage-granted-1"])),
-      ),
-    );
-    const body = await json<{ stages: { unlocked_profile_ids: string[] }[] }>(res);
-    expect(body.stages[0]?.unlocked_profile_ids).toEqual(["seed-learner"]);
+    const { stages } = await json<{ stages: unknown[] }>(res);
+    expect(stages).toHaveLength(1);
+    expect(stages[0]).not.toHaveProperty("unlocked_profile_ids");
+    expect(unlockSelect).not.toHaveBeenCalled();
   });
 
   function learner(id: string, name: string) {
@@ -597,7 +552,6 @@ describe("PUT /api/stage-grants/:stageId", () => {
     batchGrants.mockClear();
     conflictIgnored.length = 0;
     deleted.length = 0;
-    unlockInserted.length = 0;
     unlockRows.length = 0;
     unlockSelect.mockClear();
   });
@@ -615,18 +569,17 @@ describe("PUT /api/stage-grants/:stageId", () => {
     expect(recordAudit).toHaveBeenCalled();
   });
 
-  it.each(["admin"])("PUT でも %s を割り当てて免除できる", async (role) => {
+  it.each(["admin"])("PUT でも %s を割り当てられる", async (role) => {
     profileLookup.mockResolvedValue([{ id: "teacher", role, disabled: false }]);
     const res = await request(app, env, "/api/stage-grants/stage-granted-1", {
       token: "t",
       method: "PUT",
-      body: JSON.stringify({ profile_ids: ["teacher"], unlocked_profile_ids: ["teacher"] }),
+      body: JSON.stringify({ profile_ids: ["teacher"], unlocked_profile_ids: [] }),
     });
     expect(res.status).toBe(200);
     expect(writtenRows()).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ stageId: "stage-granted-1", profileId: "teacher" }),
-        expect.objectContaining({ stageId: "stage-granted-1", userId: "teacher", via: "staff" }),
       ]),
     );
   });
@@ -733,7 +686,6 @@ describe("PUT /api/stage-grants/:stageId", () => {
     expect(body).toEqual({
       stage_id: "stage-child",
       profile_ids: ["seed-learner"],
-      unlocked_profile_ids: [],
       ancestor_grants: ancestorGrants,
     });
     expect(inserted().map((row) => row.stageId)).toEqual([
@@ -751,7 +703,6 @@ describe("PUT /api/stage-grants/:stageId", () => {
         action: "stage_grants_replace",
         metadata: expect.objectContaining({
           profile_ids: ["seed-learner"],
-          unlocked_profile_ids: [],
           ancestor_grants: ancestorGrants,
         }),
       }),
@@ -773,14 +724,13 @@ describe("PUT /api/stage-grants/:stageId", () => {
     expect(body).toEqual({
       stage_id: "stage-granted-1",
       profile_ids: ["seed-learner"],
-      unlocked_profile_ids: [],
       ancestor_grants: [],
     });
     expect(recordAudit).toHaveBeenCalledWith(
       expect.anything(),
       expect.anything(),
       expect.objectContaining({
-        metadata: { profile_ids: ["seed-learner"], unlocked_profile_ids: [] },
+        metadata: { profile_ids: ["seed-learner"] },
       }),
     );
   });
@@ -938,7 +888,6 @@ describe("PUT /api/stage-grants/:stageId", () => {
     expect(body).toEqual({
       stage_id: "stage-extra",
       profile_ids: ["seed-learner"],
-      unlocked_profile_ids: [],
       ancestor_grants: ancestorGrants,
     });
     expect(stageLookup).toHaveBeenCalledTimes(4);
@@ -1101,81 +1050,12 @@ describe("PUT /api/stage-grants/:stageId", () => {
       expect.anything(),
       expect.anything(),
       expect.objectContaining({
-        metadata: { profile_ids: ["seed-learner"], unlocked_profile_ids: [] },
+        metadata: { profile_ids: ["seed-learner"] },
       }),
     );
   });
 
-  it("unlocked_profile_ids を指定すると staff の前提の免除を入れ替え、skill_check は残す", async () => {
-    unlockRows.push(
-      { stageId: "stage-granted-1", userId: "old-staff", via: "staff" },
-      { stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" },
-    );
-    profileLookup.mockResolvedValue([
-      { id: "seed-learner", role: "student", disabled: false },
-      { id: "skill-learner", role: "student", disabled: false },
-    ]);
-    const res = await request(app, env, "/api/stage-grants/stage-granted-1", {
-      token: "t",
-      method: "PUT",
-      body: JSON.stringify({
-        profile_ids: ["seed-learner", "skill-learner"],
-        unlocked_profile_ids: ["seed-learner", "skill-learner"],
-      }),
-    });
-    expect(res.status).toBe(200);
-    const body = await json<{
-      stage_id: string;
-      profile_ids: string[];
-      unlocked_profile_ids: string[];
-      ancestor_grants: { stage_id: string; profile_ids: string[] }[];
-    }>(res);
-    expect(body).toEqual({
-      stage_id: "stage-granted-1",
-      profile_ids: ["seed-learner", "skill-learner"],
-      unlocked_profile_ids: ["seed-learner"],
-      ancestor_grants: [],
-    });
-    expect(recordAudit).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.anything(),
-      expect.objectContaining({
-        action: "stage_grants_replace",
-        metadata: {
-          profile_ids: ["seed-learner", "skill-learner"],
-          unlocked_profile_ids: ["seed-learner"],
-        },
-      }),
-    );
-    const unlockDelete = deleted.find((op) => op.table === stageUnlocks);
-    expect(sqlSketch(unlockDelete?.where)).toBe(
-      sqlSketch(
-        and(
-          eq(stageUnlocks.stageId, "stage-granted-1"),
-          eq(stageUnlocks.via, "staff"),
-          notInIds(stageUnlocks.userId, ["seed-learner", "skill-learner"]),
-        ),
-      ),
-    );
-    expect(unlockInserted).toEqual([
-      {
-        stageId: "stage-granted-1",
-        userId: "seed-learner",
-        via: "staff",
-        conflictTarget: [stageUnlocks.userId, stageUnlocks.stageId],
-      },
-      {
-        stageId: "stage-granted-1",
-        userId: "skill-learner",
-        via: "staff",
-        conflictTarget: [stageUnlocks.userId, stageUnlocks.stageId],
-      },
-    ]);
-    expect(columnNames(unlockInserted[0]?.conflictTarget)).toEqual(["user_id", "stage_id"]);
-  });
-
-  it("選択を変えずに保存すると、指定されていない人の staff の行だけを消す", async () => {
-    unlockRows.push({ stageId: "stage-granted-1", userId: "seed-learner", via: "staff" });
+  it("旧 PUT の unlocked_profile_ids が 割当対象の ID の場合は 400", async () => {
     const res = await request(app, env, "/api/stage-grants/stage-granted-1", {
       token: "t",
       method: "PUT",
@@ -1184,43 +1064,38 @@ describe("PUT /api/stage-grants/:stageId", () => {
         unlocked_profile_ids: ["seed-learner"],
       }),
     });
-    expect(res.status).toBe(200);
-    const unlockDelete = deleted.find((op) => op.table === stageUnlocks);
-    expect(sqlSketch(unlockDelete?.where)).toBe(
-      sqlSketch(
-        and(
-          eq(stageUnlocks.stageId, "stage-granted-1"),
-          eq(stageUnlocks.via, "staff"),
-          notInIds(stageUnlocks.userId, ["seed-learner"]),
-        ),
-      ),
-    );
+    expect(res.status).toBe(400);
+    expect(await json(res)).toEqual({ error: "前提の免除は廃止しました" });
+    expect(batchGrants).not.toHaveBeenCalled();
   });
 
-  it("profile_ids に無い人を unlocked_profile_ids に入れると 400", async () => {
+  it("旧 PUT の unlocked_profile_ids が [] の場合は 200", async () => {
+    const res = await request(app, env, "/api/stage-grants/stage-granted-1", {
+      token: "t",
+      method: "PUT",
+      body: JSON.stringify({ profile_ids: ["seed-learner"] }),
+    });
+    expect(res.status).toBe(200);
+    expect(batchGrants).toHaveBeenCalled();
+  });
+
+  it("旧 PUT の unlocked_profile_ids が 割当対象外の ID の場合は 400", async () => {
     const res = await request(app, env, "/api/stage-grants/stage-granted-1", {
       token: "t",
       method: "PUT",
       body: JSON.stringify({
         profile_ids: ["seed-learner"],
-        unlocked_profile_ids: ["seed-learner", "seed-learner2"],
+        unlocked_profile_ids: ["seed-learner2"],
       }),
     });
     expect(res.status).toBe(400);
-    expect(await json<{ error: string }>(res)).toEqual({
-      error: "前提を免除できるのは、割り当てるユーザーだけです",
-    });
+    expect(await json(res)).toEqual({ error: "前提の免除は廃止しました" });
     expect(batchGrants).not.toHaveBeenCalled();
-    expect(recordAudit).not.toHaveBeenCalled();
   });
 
-  it("unlocked_profile_ids を省くと、割当から外した人の staff の前提の免除だけを外す", async () => {
+  it("旧 PUT で割り当てを外しても腕試しの記録は操作しない", async () => {
     grantSelect.mockResolvedValue([{ profileId: "seed-learner" }, { profileId: "leaving" }]);
-    unlockRows.push(
-      { stageId: "stage-granted-1", userId: "seed-learner", via: "staff" },
-      { stageId: "stage-granted-1", userId: "leaving", via: "staff" },
-      { stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" },
-    );
+    unlockRows.push({ stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" });
     const res = await request(app, env, "/api/stage-grants/stage-granted-1", {
       token: "t",
       method: "PUT",
@@ -1230,13 +1105,11 @@ describe("PUT /api/stage-grants/:stageId", () => {
     const body = await json<{
       stage_id: string;
       profile_ids: string[];
-      unlocked_profile_ids: string[];
       ancestor_grants: { stage_id: string; profile_ids: string[] }[];
     }>(res);
     expect(body).toEqual({
       stage_id: "stage-granted-1",
       profile_ids: ["seed-learner"],
-      unlocked_profile_ids: ["seed-learner"],
       ancestor_grants: [],
     });
     expect(recordAudit).toHaveBeenCalledWith(
@@ -1245,21 +1118,10 @@ describe("PUT /api/stage-grants/:stageId", () => {
       expect.objectContaining({
         metadata: {
           profile_ids: ["seed-learner"],
-          unlocked_profile_ids: ["seed-learner"],
         },
       }),
     );
-    const unlockDelete = deleted.find((op) => op.table === stageUnlocks);
-    expect(sqlSketch(unlockDelete?.where)).toBe(
-      sqlSketch(
-        and(
-          eq(stageUnlocks.stageId, "stage-granted-1"),
-          eq(stageUnlocks.via, "staff"),
-          notInIds(stageUnlocks.userId, ["seed-learner"]),
-        ),
-      ),
-    );
-    expect(unlockInserted).toEqual([]);
+    expect(deleted.every((op) => op.table === stageGrants)).toBe(true);
   });
 });
 
@@ -1420,7 +1282,7 @@ describe("GET /api/stage-grants/:stageId/learners", () => {
     expect(nameBody.learners.map((row) => row.id)).toEqual(["ken"]);
   });
 
-  it("割り当て・免除・前提で絞り、counts は絞り込み前の人数", async () => {
+  it("割り当て・前提で絞り、counts は絞り込み前の人数", async () => {
     caller = { ...caller, id: "teacher-1", name: "講師A" };
     learnerSelect.mockResolvedValue([
       person("ada", "あ"),
@@ -1435,7 +1297,6 @@ describe("GET /api/stage-grants/:stageId/learners", () => {
       { profileId: "ken" },
       { profileId: "old" },
     ]);
-    unlockRows.push({ stageId: "stage-granted-1", userId: "ada", via: "staff" });
     enrollmentRows.push(
       { userId: "ada", stageId: "stage-pre-a", status: "completed" },
       { userId: "ada", stageId: "stage-pre-b", status: "completed" },
@@ -1450,12 +1311,12 @@ describe("GET /api/stage-grants/:stageId/learners", () => {
     );
     expect(res.status).toBe(200);
     const body = await json<{
-      counts: { learners: number; assigned: number; unassigned: number; exempted: number };
+      counts: { learners: number; assigned: number; unassigned: number };
       total: number;
       learners: { id: string }[];
       stage: { prerequisites: { slug: string; title: string }[] };
     }>(res);
-    expect(body.counts).toEqual({ learners: 6, assigned: 3, unassigned: 3, exempted: 1 });
+    expect(body.counts).toEqual({ learners: 6, assigned: 3, unassigned: 3 });
     expect(body.total).toBe(3);
     expect(body.learners.map((row) => row.id)).toEqual(["sato", "teacher-1", "teacher-2"]);
     expect(body).not.toHaveProperty("instructors");
@@ -1506,14 +1367,12 @@ describe("GET /api/stage-grants/:stageId/learners", () => {
     });
     expect(res.status).toBe(200);
     const body = await json<{
-      counts: { exempted: number };
       stage: { prerequisites: { slug: string }[] };
       learners: {
         id: string;
         prerequisite_status: string;
         prerequisites_cleared: boolean;
         unlocked_by_skill_check: boolean;
-        exempted: boolean;
       }[];
     }>(res);
     expect(body.stage.prerequisites.map((row) => row.slug)).toEqual(["pre-a", "pre-b"]);
@@ -1529,9 +1388,7 @@ describe("GET /api/stage-grants/:stageId/learners", () => {
     });
     expect(byId.get("skill")).toMatchObject({
       unlocked_by_skill_check: true,
-      exempted: false,
     });
-    expect(body.counts.exempted).toBe(0);
 
     stageLookup.mockResolvedValue([
       { ...grantedStage, prerequisites: '["pre-a","missing-stage"]' },
@@ -1622,7 +1479,6 @@ describe("PATCH /api/stage-grants/:stageId", () => {
     unlockRows.length = 0;
     unlockSelect.mockClear();
     deleted.length = 0;
-    unlockInserted.length = 0;
     conflictIgnored.length = 0;
     deleteGrants.mockClear();
     insertGrant.mockClear();
@@ -1682,47 +1538,41 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         error: "割当できないユーザーが含まれています",
       });
     }
-    const exempt = await patch({ exempt: ["missing"] });
-    expect(exempt.status).toBe(400);
-    expect(await json<{ error: string }>(exempt)).toEqual({
-      error: "割当できないユーザーが含まれています",
-    });
     expect(batchGrants).not.toHaveBeenCalled();
   });
 
-  it("割り当てが無い人の免除は 400", async () => {
+  it("廃止した解除・免除入力は 400", async () => {
     const res = await patch({ exempt: ["seed-learner"] });
     expect(res.status).toBe(400);
     expect(await json<{ error: string }>(res)).toEqual({
-      error: "前提を免除できるのは、割り当てるユーザーだけです",
+      error: "前提の免除は廃止しました",
     });
     expect(recordAudit).not.toHaveBeenCalled();
   });
 
-  it.each(["admin"])("PATCH で %s を追加・免除できる", async (role) => {
+  it.each(["admin"])("PATCH で %s を追加できる", async (role) => {
     profileLookup.mockResolvedValue([{ id: "teacher", role, disabled: false }]);
-    const res = await patch({ add: ["teacher"], exempt: ["teacher"] });
+    const res = await patch({ add: ["teacher"], exempt: [], unexempt: [] });
     expect(res.status).toBe(200);
-    expect(
-      (await json<{ counts: { learners: number; assigned: number; exempted: number } }>(res))
-        .counts,
-    ).toEqual({ learners: 1, assigned: 1, unassigned: 0, exempted: 1 });
+    expect((await json<{ counts: { learners: number; assigned: number } }>(res)).counts).toEqual({
+      learners: 1,
+      assigned: 1,
+      unassigned: 0,
+    });
     expect(writtenRows()).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ stageId: "stage-granted-1", profileId: "teacher" }),
-        expect.objectContaining({ stageId: "stage-granted-1", userId: "teacher", via: "staff" }),
       ]),
     );
   });
 
-  it.each(["admin"])("PATCH で割当済みの %s を免除できる", async (role) => {
+  it.each(["admin"])("PATCH で割当済みの %s の旧免除入力も拒否する", async (role) => {
     profileLookup.mockResolvedValue([{ id: "teacher", role, disabled: false }]);
     grantSelect.mockResolvedValue([{ profileId: "teacher" }]);
     const res = await patch({ exempt: ["teacher"] });
-    expect(res.status).toBe(200);
-    expect(writtenRows()).toEqual([
-      expect.objectContaining({ stageId: "stage-granted-1", userId: "teacher", via: "staff" }),
-    ]);
+    expect(res.status).toBe(400);
+    expect(await json(res)).toEqual({ error: "前提の免除は廃止しました" });
+    expect(writtenRows()).toEqual([]);
   });
 
   it("新しい受講者を割り当て、監査ログを残す", async () => {
@@ -1730,12 +1580,12 @@ describe("PATCH /api/stage-grants/:stageId", () => {
     expect(res.status).toBe(200);
     const body = await json<{
       stage_id: string;
-      counts: { learners: number; assigned: number; unassigned: number; exempted: number };
+      counts: { learners: number; assigned: number; unassigned: number };
       ancestor_grants: unknown[];
     }>(res);
     expect(body).toEqual({
       stage_id: "stage-granted-1",
-      counts: { learners: 1, assigned: 1, unassigned: 0, exempted: 0 },
+      counts: { learners: 1, assigned: 1, unassigned: 0 },
       ancestor_grants: [],
       descendant_grants: [],
       descendant_removals: [],
@@ -1758,8 +1608,6 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         metadata: {
           added: ["seed-learner"],
           removed: [],
-          exempted: [],
-          unexempted: [],
         },
       }),
     );
@@ -1773,24 +1621,20 @@ describe("PATCH /api/stage-grants/:stageId", () => {
     expect(batchGrants).not.toHaveBeenCalled();
   });
 
-  it("外すと staff の免除だけ消え、腕試しの行は delete の対象に入らない", async () => {
+  it("割り当てを外しても腕試しの行は削除しない", async () => {
     grantSelect.mockResolvedValue([{ profileId: "leaving" }, { profileId: "skill-learner" }]);
     profileLookup.mockResolvedValue([
       { id: "leaving", role: "student", disabled: false },
       { id: "skill-learner", role: "student", disabled: false },
     ]);
-    unlockRows.push(
-      { stageId: "stage-granted-1", userId: "leaving", via: "staff" },
-      { stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" },
-    );
+    unlockRows.push({ stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" });
     const res = await patch({ remove: ["leaving", "skill-learner"] });
     expect(res.status).toBe(200);
     const body = await json<{
-      counts: { assigned: number; exempted: number };
+      counts: { assigned: number };
     }>(res);
-    expect(body.counts).toMatchObject({ assigned: 0, exempted: 0 });
+    expect(body.counts).toMatchObject({ assigned: 0 });
     const grantDelete = deleted.find((op) => op.table === stageGrants);
-    const unlockDelete = deleted.find((op) => op.table === stageUnlocks);
     expect(sqlSketch(grantDelete?.where)).toBe(
       sqlSketch(
         and(
@@ -1799,62 +1643,22 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         ),
       ),
     );
-    expect(sqlSketch(unlockDelete?.where)).toBe(
-      sqlSketch(
-        and(
-          eq(stageUnlocks.stageId, "stage-granted-1"),
-          eq(stageUnlocks.via, "staff"),
-          inIds(stageUnlocks.userId, ["leaving", "skill-learner"]),
-        ),
-      ),
-    );
-    expect(writtenRows().filter((row) => row.userId)).toEqual([]);
+    expect(deleted.every((op) => op.table === stageGrants)).toBe(true);
   });
 
-  it("割り当て済みの免除を足し、腕試しの人は上書きしない", async () => {
-    grantSelect.mockResolvedValue([{ profileId: "seed-learner" }, { profileId: "skill-learner" }]);
-    profileLookup.mockResolvedValue([
-      { id: "seed-learner", role: "student", disabled: false },
-      { id: "skill-learner", role: "student", disabled: false },
-    ]);
-    unlockRows.push({ stageId: "stage-granted-1", userId: "skill-learner", via: "skill_check" });
-    const res = await patch({ exempt: ["seed-learner", "skill-learner"] });
-    expect(res.status).toBe(200);
-    expect(writtenRows().filter((row) => row.userId)).toEqual([
-      expect.objectContaining({
-        userId: "seed-learner",
-        stageId: "stage-granted-1",
-        via: "staff",
-      }),
-    ]);
-    expect(recordAudit).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.anything(),
-      expect.objectContaining({
-        metadata: expect.objectContaining({
-          exempted: ["seed-learner"],
-          added: [],
-        }),
-      }),
-    );
+  it("追加と旧免除を同時に指定すると書き込まずに拒否する", async () => {
+    const res = await patch({ add: ["seed-learner"], exempt: ["seed-learner"] });
+    expect(res.status).toBe(400);
+    expect(await json(res)).toEqual({ error: "前提の免除は廃止しました" });
+    expect(batchGrants).not.toHaveBeenCalled();
+    expect(recordAudit).not.toHaveBeenCalled();
   });
 
-  it("免除の解除は staff の行だけを消す", async () => {
-    grantSelect.mockResolvedValue([{ profileId: "seed-learner" }]);
-    unlockRows.push({ stageId: "stage-granted-1", userId: "seed-learner", via: "staff" });
-    const res = await patch({ unexempt: ["seed-learner"] });
-    expect(res.status).toBe(200);
-    const unlockDelete = deleted.find((op) => op.table === stageUnlocks);
-    expect(sqlSketch(unlockDelete?.where)).toBe(
-      sqlSketch(
-        and(
-          eq(stageUnlocks.stageId, "stage-granted-1"),
-          eq(stageUnlocks.via, "staff"),
-          inIds(stageUnlocks.userId, ["seed-learner"]),
-        ),
-      ),
-    );
-    expect(deleted.filter((op) => op.table === stageGrants)).toEqual([]);
+  it("旧解除を割り当ての削除に混ぜても拒否する", async () => {
+    const res = await patch({ remove: ["seed-learner"], unexempt: ["seed-learner"] });
+    expect(res.status).toBe(400);
+    expect(await json(res)).toEqual({ error: "前提の免除は廃止しました" });
+    expect(deleted).toEqual([]);
   });
 
   it("新たに割り当てると granted の祖先にも足し、既にある組は触らない", async () => {
@@ -2049,7 +1853,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
     ).toBe(400);
   });
 
-  it("続きにも追加し、既存の組は飛ばす。免除は起点だけ", async () => {
+  it("続きにも追加し、既存の組は飛ばす", async () => {
     seedDescendants();
     grantSelect.mockImplementation(async (where?: unknown) => {
       const ids = stageIdsInSketch(sqlSketch(where));
@@ -2057,7 +1861,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         (row) => !ids || ids.has(row.stageId),
       );
     });
-    const res = await patch({ add: ["seed-learner"], exempt: ["seed-learner"], descendants: true });
+    const res = await patch({ add: ["seed-learner"], descendants: true });
     expect(res.status).toBe(200);
     const body = await json<{ descendant_grants: unknown[]; descendant_removals: unknown[] }>(res);
     expect(body.descendant_grants).toEqual([
@@ -2070,9 +1874,6 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         .filter((row) => row.profileId)
         .map((row) => row.stageId),
     ).toEqual(["stage-granted-1", "optional", "grandchild"]);
-    expect(writtenRows().filter((row) => row.userId)).toEqual([
-      expect.objectContaining({ stageId: "stage-granted-1", userId: "seed-learner", via: "staff" }),
-    ]);
     expect(batchGrants).toHaveBeenCalledTimes(1);
     expect(recordAudit).toHaveBeenCalledWith(
       expect.anything(),
@@ -2126,7 +1927,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
     expect(writtenRows().map((row) => row.stageId)).toEqual(["child", "optional", "grandchild"]);
   });
 
-  it("remove は続きの割り当てと staff の免除も外す。unexempt は起点だけ", async () => {
+  it("remove は続きの割り当ても外し、腕試しの記録を操作しない", async () => {
     seedDescendants();
     grantSelect.mockImplementation(async (where?: unknown) => {
       const ids = stageIdsInSketch(sqlSketch(where));
@@ -2134,7 +1935,7 @@ describe("PATCH /api/stage-grants/:stageId", () => {
         .map((stageId) => ({ stageId, profileId: "seed-learner" }))
         .filter((row) => !ids || ids.has(row.stageId));
     });
-    const res = await patch({ remove: ["seed-learner"], unexempt: ["other"], descendants: true });
+    const res = await patch({ remove: ["seed-learner"], descendants: true });
     expect(res.status).toBe(200);
     const body = await json<{ descendant_removals: unknown[] }>(res);
     expect(body.descendant_removals).toEqual([
@@ -2151,21 +1952,8 @@ describe("PATCH /api/stage-grants/:stageId", () => {
               ),
         ),
       ).toBe(true);
-      expect(
-        deleted.some(
-          (op) =>
-            op.table === stageUnlocks &&
-            sqlSketch(op.where) ===
-              sqlSketch(
-                and(
-                  eq(stageUnlocks.stageId, id),
-                  eq(stageUnlocks.via, "staff"),
-                  inIds(stageUnlocks.userId, ["seed-learner"]),
-                ),
-              ),
-        ),
-      ).toBe(true);
     }
+    expect(deleted.every((op) => op.table === stageGrants)).toBe(true);
     expect(batchGrants).toHaveBeenCalledTimes(1);
     expect(recordAudit).toHaveBeenCalledWith(
       expect.anything(),
@@ -2249,27 +2037,24 @@ describe("stage grant writes stay within D1 bind limits", () => {
       const res = await request(app, env, "/api/stage-grants/extra", {
         method: "PUT",
         token: await signAccessToken(secret, "admin", "admin@example.test"),
-        body: JSON.stringify({ profile_ids: ids, unlocked_profile_ids: ids }),
+        body: JSON.stringify({ profile_ids: ids }),
       });
       expect(res.status).toBe(200);
       expect(await json(res)).toMatchObject({
         profile_ids: ids,
-        unlocked_profile_ids: ids,
         ancestor_grants: [{ stage_id: "parent", profile_ids: ids }],
       });
       for (const stageId of ["extra", "parent"]) {
         const grants = await db.select().from(stageGrants).where(eq(stageGrants.stageId, stageId));
         expect(grants.map((row) => row.profileId).sort()).toEqual([...ids].sort());
       }
-      const unlocks = await db.select().from(stageUnlocks);
-      expect(unlocks.map((row) => row.userId).sort()).toEqual([...ids].sort());
-      expect(unlocks.every((row) => row.stageId === "extra" && row.via === "staff")).toBe(true);
+      expect(await db.select().from(stageUnlocks)).toEqual([]);
     } finally {
       database.sqlite.close();
     }
   });
 
-  it("300 人の追加・削除・免除でも、どの文もバインドは 100 以下", () => {
+  it("300 人の追加・削除でも、どの文もバインドは 100 以下", () => {
     const ids = Array.from({ length: 300 }, (_, index) => `learner-${index}`);
     const db = dummyDb();
     const statements = planStageGrantWriteStatements(db, {
@@ -2280,8 +2065,6 @@ describe("stage grant writes stay within D1 bind limits", () => {
         ...ids.map((profileId) => ({ stageId: "ancestor", profileId })),
       ],
       removeProfileIds: ids,
-      deleteStaffUserIds: ids,
-      exemptUserIds: ids,
     });
     const grantInserts = statements.filter((stmt) =>
       stmt.toSQL().sql.includes('insert into "stage_grants"'),

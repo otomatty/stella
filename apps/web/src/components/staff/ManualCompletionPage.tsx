@@ -100,13 +100,12 @@ function TaskRow({
         </button>
       </div>
       <p className="text-sm text-ink-3">
-        {source ? `合格（${source}）` : "まだ"}
+        {source ?? (task.status === "passed" || task.status === "ai-passed" ? "完了" : "未完了")}
         {task.problems.length ? ` · ${counts.passed}/${counts.total} 問` : ""}
-        {counts.manual > 0 ? `・手で済み ${counts.manual}` : ""}
       </p>
       {task.obsoleteManualProblems > 0 ? (
         <p className="text-sm text-ink-3">
-          いまのバージョンに無い問題の手で済みが {task.obsoleteManualProblems} 件あります
+          いまのバージョンに無い問題に、完了の記録が {task.obsoleteManualProblems} 件あります
         </p>
       ) : null}
       {reasons.mixed || reasons.reason ? (
@@ -133,12 +132,12 @@ function TaskRow({
                     <span className="min-w-0 break-words">{problem.title}</span>
                     <span className="min-w-0 break-words text-xs text-ink-3">
                       {problem.status !== "passed"
-                        ? "まだ"
-                        : problem.source === "manual"
-                          ? "済み（手で）"
+                        ? "未完了"
+                        : problem.source === "tests"
+                          ? "本人が提出済み"
                           : problem.source === "legacy-pass"
                             ? LEGACY_PROBLEM_PASS_LABEL
-                            : "済み（テスト）"}
+                            : "完了"}
                       {problem.source === "manual" ? (
                         <>
                           ・{problem.manualByName ?? "管理者"}・
@@ -151,7 +150,7 @@ function TaskRow({
                   </div>
                   {reasons.mixed && problem.source === "manual" ? (
                     <p className="whitespace-pre-wrap break-words text-xs text-ink-3">
-                      理由: {problem.manualReason ?? "記録なし"}
+                      理由: {problem.manualReason || "記録なし"}
                     </p>
                   ) : null}
                 </div>
@@ -199,9 +198,9 @@ function UnitRow({
       </div>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-3 tabular-nums">
         <span>
-          {counts.passed}/{counts.total} 問・手で済み {counts.manual}
+          {counts.passed}/{counts.total} 問
         </span>
-        {counts.complete ? <span className="font-semibold text-brand">✓ すべて済み</span> : null}
+        {counts.complete ? <span className="font-semibold text-brand">✓ すべて完了</span> : null}
       </p>
       {open ? (
         <div className="mt-3 space-y-3">
@@ -313,7 +312,7 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
             ← ステージの詳細に戻る
           </Link>
         }
-        title="手で済みにする"
+        title="完了状態の変更"
         sub={
           data ? (
             <span className="break-words text-[15px] font-medium text-ink-2">
@@ -324,8 +323,7 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
         meta={
           data ? (
             <p className="text-sm text-ink-3">
-              {problems.length} 問中 {problems.filter((p) => p.status === "passed").length}{" "}
-              問済み（うち手で済み {problems.filter((p) => p.source === "manual").length} 問）
+              {problems.length} 問中 {problems.filter((p) => p.status === "passed").length} 問完了
             </p>
           ) : null
         }
@@ -383,8 +381,8 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
                 setResult(null);
               }}
             >
-              <option value="complete">済みにする</option>
-              <option value="revoke">取り消す</option>
+              <option value="complete">完了にする</option>
+              <option value="revoke">未完了に戻す</option>
             </NativeSelect>
           </label>
           <p className="text-sm">
@@ -398,7 +396,7 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
               setConfirm(true);
             }}
           >
-            {mode === "complete" ? "済みにする…" : "取り消す…"}
+            {mode === "complete" ? "完了にする…" : "未完了に戻す…"}
           </Button>
           <Button
             type="button"
@@ -411,8 +409,8 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
         </div>
         <p className="text-sm text-ink-3">
           {mode === "complete"
-            ? "まだ済んでいない問題・課題だけを選べます。"
-            : "手で済みにした問題・課題だけを選べます。"}
+            ? "未完了の問題・課題を選べます。"
+            : "管理者が完了にした問題・課題を選べます。"}
         </p>
         {data?.units.map((unit) => (
           <UnitRow key={unit.id} unit={unit} mode={mode} selected={selected} onToggle={toggle} />
@@ -423,26 +421,25 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>
-              {mode === "complete" ? "選んだ分を済みにする" : "手で済みを取り消す"}
+              {mode === "complete" ? "選んだ項目を完了にする" : "選んだ項目を未完了に戻す"}
             </DialogTitle>
             <DialogDescription>
               {selectionCount} 件（{items.length} 課題）を操作します。
               {mode === "revoke"
-                ? "課題の合格が戻り、修了証が取り消されることがあります。本人の提出やレビューで合格した課題では、いまのバージョンに無い問題の手で済みだけを取り消せます。"
-                : "理由を入力してください（必須・1,000文字まで）。"}
+                ? "課題の合格や修了証が取り消されることがあります。本人の提出やレビューで合格した課題では、いまのバージョンに無い問題の完了記録だけを取り消せます。"
+                : "理由は任意です（1,000文字まで）。"}
             </DialogDescription>
           </DialogHeader>
           {mode === "complete" ? (
             <div className="px-6">
               <label htmlFor="manual-reason" className="text-sm">
-                理由
+                理由（任意）
               </label>
               <Textarea
                 id="manual-reason"
                 maxLength={1000}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="例: 別の環境での提出を引き継ぎ"
                 className="mt-2"
               />
             </div>
@@ -458,7 +455,7 @@ export function ManualCompletionPage({ userId, stageId }: { userId: string; stag
               }
               onClick={() => void send()}
             >
-              {mode === "complete" ? "済みにする" : "取り消す"}
+              {mode === "complete" ? "完了にする" : "未完了に戻す"}
             </Button>
           </DialogFooter>
         </DialogContent>

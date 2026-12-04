@@ -23,7 +23,7 @@ import type { Env } from "../env.js";
 import { reclaimAutoCertificatesIfUnmet } from "../lib/stage-auto-complete.js";
 import { checkAiPassedSubmission } from "../lib/review-desk.js";
 import { newIntegrationToken } from "../lib/integrations.js";
-import { manualCompletionCounts } from "../lib/task-completion.js";
+import { readManualCompletion } from "../lib/task-manual-completion.js";
 import { encodePosition } from "../lib/integration-read.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { integrationsRoute } from "./integrations.js";
@@ -191,10 +191,14 @@ describe("連携の読み取り (架空データ・実SQLite)", () => {
       submissionUrl: "/submissions/pass-inside-stage",
     });
     expect(stage?.progressUrl).toBe("/task-manual-completion?userId=inside&stageId=stage");
-    const counts = await manualCompletionCounts(getDb(env), "stage", ["inside"]);
-    expect(counts.get("inside")).toEqual({
-      manual_tasks: 1,
-      manual_problems: stage?.units[0]?.tasks[0]?.problems?.passed,
+    const adminView = await readManualCompletion(getDb(env), "inside", "stage");
+    expect(adminView.units[0]?.tasks[0]).toMatchObject({
+      status: "passed",
+      reviewSource: "manual",
+      problems: [
+        { status: "passed", source: "manual" },
+        { status: "passed", source: "manual" },
+      ],
     });
     expect((await progress("?stage=other")).members[0]?.stages).toEqual([]);
     for (const forbidden of [

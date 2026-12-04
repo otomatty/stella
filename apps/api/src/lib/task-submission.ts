@@ -32,6 +32,12 @@ import type { Env } from "../env.js";
 import { ApiError, type Caller } from "./authz.js";
 import { withResourceLock } from "./resource-lock.js";
 import { reviewNotification } from "./review-notification.js";
+import { loadLivePlacementTaskAttempts } from "./placement-access.js";
+import {
+  PLACEMENT_PROBLEM_NOT_TARGET,
+  recordPlacementProblem,
+  type PlacementTaskAttempt,
+} from "./placement.js";
 import { canAccessTask } from "./task-access.js";
 import {
   assertCurrentProblemSubmission,
@@ -41,6 +47,45 @@ import {
 } from "./task-problem-submission.js";
 import { loadTaskProblemHashes } from "./task-problem-hashes.js";
 import { inIds } from "./sql-in.js";
+
+/**
+ * 書き込める課題の通常提出を、進行中の飛び級テストにも残す。
+ * 書き方の条件を満たさない提出（AI の確認待ち）は残さない。確認の結果で後から数えない。
+ * 受験への記録が失敗しても、通常の提出は成功のまま返す。
+ */
+async function recordEnrollmentPlacementProblem(
+  db: Db,
+  caller: Caller,
+  input: TaskSubmissionInput,
+  task: { id: string; stageId: string; variantOf: string | null; contentHash: string },
+  runner: string,
+  styleStatus: "pending" | undefined,
+) {
+  if (runner === "ci-deploy" || runner === "git-record") return;
+  if (input.contentHash !== task.contentHash) return;
+  if (styleStatus === "pending") return;
+  try {
+    const attempts = await loadLivePlacementTaskAttempts(db, caller, task);
+    if (
+      !attempts.some(({ problems }) =>
+        problems.some(
+          ({ task_id, problem_id }) => task_id === task.id && problem_id === input.problemId,
+        ),
+      )
+    )
+      return;
+    await recordPlacementProblem(
+      db,
+      caller,
+      attempts,
+      { task_id: task.id, problem_id: input.problemId },
+      input.contentHash,
+    );
+  } catch (error) {
+    if (error instanceof ApiError) return;
+    console.warn("[placement] 受験への記録に失敗", error);
+  }
+}
 
 export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw: unknown) {
   if (typeof raw === "object" && raw !== null && !("problemId" in raw))
@@ -68,8 +113,21 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
     .leftJoin(taskPrivate, eq(taskPrivate.taskId, tasks.id))
     .where(and(eq(tasks.id, input.taskId), eq(tasks.active, true)))
     .limit(1);
-  if (!task || !(await canAccessTask(db, caller, task, "write")))
-    throw new ApiError("課題が見つかりません", 404);
+  if (!task) throw new ApiError("課題が見つかりません", 404);
+  let placement: PlacementTaskAttempt[] | undefined;
+  if (!(await canAccessTask(db, caller, task, "write"))) {
+    if (input.mode !== "submit") throw new ApiError("課題が見つかりません", 404);
+    placement = await loadLivePlacementTaskAttempts(db, caller, task);
+    if (!placement.length) throw new ApiError("課題が見つかりません", 404);
+    if (
+      !placement.some(({ problems }) =>
+        problems.some(
+          ({ task_id, problem_id }) => task_id === task.id && problem_id === input.problemId,
+        ),
+      )
+    )
+      throw new ApiError(PLACEMENT_PROBLEM_NOT_TARGET, 400);
+  }
   const [revision] = await db
     .select({ definition: taskRevisions.definition, bundle: taskRevisions.bundle })
     .from(taskRevisions)
@@ -86,8 +144,27 @@ export async function createTaskSubmission(db: Db, caller: Caller, env: Env, raw
       assertCurrentProblemSubmission(input.contentHash, task.contentHash);
     throw error;
   }
-  if (input.mode === "submit")
-    return submitTaskProblem(db, caller, input, task, bundle, { token: env.GITHUB_API_TOKEN });
+  if (input.mode === "submit") {
+    const result = await submitTaskProblem(
+      db,
+      caller,
+      input,
+      task,
+      bundle,
+      { token: env.GITHUB_API_TOKEN },
+      placement,
+    );
+    if (placement === undefined)
+      await recordEnrollmentPlacementProblem(
+        db,
+        caller,
+        input,
+        task,
+        bundle.manifest.runner,
+        result.styleStatus,
+      );
+    return result;
+  }
   if (!bundle.manifest.problems.some(({ id }) => id === input.problemId))
     throw new ApiError("相談する問題を指定してください", 400);
   if (input.localResult.problemId !== input.problemId)

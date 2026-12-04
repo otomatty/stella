@@ -264,7 +264,7 @@ function expandAppearances(nodes: SkillMapStageNode[]): SkillMapStageNode[] {
  * サーバが locked と言った複製は開かない — 扇ごとの親が欠けている扇でも、
  * 開く条件を知っているのはサーバなので、ここで開錠に倒さない。
  *
- * 前提の免除や廃止前の飛び級で開いた実体は扇の親が 1 つも cleared でないので、扇ごとの
+ * 受講登録や廃止前の腕試しで開いた実体は扇の親が 1 つも cleared でないので、扇ごとの
  * 鍵に落とさず全複製を開いたままにする。落とすと「開いているのにどの扇でも鍵」
  * になり、受講者から始める導線が消える。
  */
@@ -669,7 +669,7 @@ function layoutCluster(nodes: SkillMapStageNode[], opts?: { fillCircle?: boolean
       edges.push({
         fromId: from.instanceId,
         toId: to.instanceId,
-        // 「満たしている」= 前提の星をクリア済み。評価器と同じ定義 (前提の免除などで
+        // 「満たしている」= 前提の星をクリア済み。評価器と同じ定義 (受講登録などで
         // 開いた星からの線は、その星をクリアするまで破線のまま)。
         satisfied: from.node.state === "cleared",
         x1: from.x,

@@ -249,8 +249,7 @@ describe("POST /api/stages/:id/start", () => {
     expect(startSelfEnrollment).not.toHaveBeenCalled();
   });
 
-  it("前提を免除した星は前提を終えていなくても始められる", async () => {
-    // staff の stage_unlocks は loadUnlockedStageIds が via で絞らずこの集合に載せる。
+  it("旧腕試しで開いた星は前提を終えていなくても始められる", async () => {
     vi.mocked(loadSkillMapSource).mockImplementation(async () => ({
       ...pathSource(),
       unlockedStageIds: new Set(["stage-b"]),
@@ -260,6 +259,14 @@ describe("POST /api/stages/:id/start", () => {
     const body = (await res.json()) as { state: string; created: boolean };
     expect(body).toMatchObject({ state: "unlocked", created: true });
     expect(startSelfEnrollment).toHaveBeenCalledWith({}, caller, "stage-b");
+  });
+
+  it("前提が未完了でも受講登録があるステージはその登録で再開できる", async () => {
+    enrolledIds.add("stage-far");
+    const res = await start("stage-far");
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ state: "unlocked", created: false });
+    expect(enrolledIds.size).toBe(1);
   });
 
   it("前提が視界の外にあるロック星では、前提名をテーマ名に伏せる", async () => {
@@ -283,8 +290,6 @@ describe("POST /api/stages/:id/start", () => {
   });
 
   it("霧の 400 はフォーカス切り替えの 400 と同じ文言", async () => {
-    // 受講登録があっても霧の星は選べない (PUT 側の登録ゲートより先に進ませる)。
-    enrolledIds.add("stage-far");
     const started = await start("stage-far");
     const focus = await putFocus({ stageId: "stage-far" });
     expect(focus.status).toBe(400);
@@ -455,20 +460,20 @@ describe("PUT /api/skill-map/active-stage", () => {
     expect(saveFocusStageId).not.toHaveBeenCalled();
   });
 
-  it("霧の中のステージは、受講登録があっても 400 で保存しない", async () => {
-    // 自分で active にすると隣接まで full になり、視界制限を操作で外せてしまう。
+  it("前提が未完了でも、受講登録があるステージをフォーカスできる", async () => {
     enrolledIds.add("stage-fog");
     const res = await putFocus({ stageId: "stage-fog" });
-    expect(res.status).toBe(400);
-    expect(saveFocusStageId).not.toHaveBeenCalled();
+    expect(res.status).toBe(200);
+    expect(saveFocusStageId).toHaveBeenCalledWith({}, caller, "stage-fog");
   });
 
-  it("霧の 400 は未受講の 400 と同じ文言 (割当の有無を漏らさない)", async () => {
-    enrolledIds.add("stage-fog");
-    const fog = await putFocus({ stageId: "stage-fog" });
+  it("道に載っていない受講済みステージと未受講ステージは同じ 400 を返す", async () => {
+    enrolledIds.add("stage-unpublished");
+    const unavailable = await putFocus({ stageId: "stage-unpublished" });
     const unknown = await putFocus({ stageId: "stage-not-mine" });
-    expect(fog.status).toBe(unknown.status);
-    expect(await fog.json()).toEqual(await unknown.json());
+    expect(unavailable.status).toBe(400);
+    expect(unavailable.status).toBe(unknown.status);
+    expect(await unavailable.json()).toEqual(await unknown.json());
   });
 
   it("道に載っていないステージも 400 (公開されていない星をフォーカスにしない)", async () => {

@@ -45,6 +45,7 @@ const LABELS = {
   // Phase 3b で **割当を廃止** した。 登録を作る入口は受講者の自己開始だけで、
   // 退役した割当の action は `DEPRECATED_LABELS` にある (記録側の型から外して、
   // 「もう記録できない」 を型で担保する)。 更新 / 解除は staff の運用操作として残る。
+  placement_pass: "飛び級テスト合格",
   stage_self_start: "ステージの自己開始",
   stage_grants_replace: "Extra ステージの割当",
   stage_grants_guidance_update: "ステージの案内を更新",
@@ -58,8 +59,8 @@ const LABELS = {
   // 課題・提出
   reflection_hide: "共有された振り返りを隠す",
   reflection_unhide: "共有された振り返りを表示に戻す",
-  task_manual_complete: "課題・問題を手で済みにする",
-  task_manual_revoke: "課題・問題の手で済みを取り消す",
+  task_manual_complete: "課題・問題を完了に変更",
+  task_manual_revoke: "課題・問題を未完了に変更",
   // 修了証 (#26)
   certificate_issue: "修了証発行",
   // 合格の取り消しで修了条件が崩れたとき、自動発行の修了証を巻き戻した記録 (PR #288)。

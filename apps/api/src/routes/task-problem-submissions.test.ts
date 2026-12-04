@@ -21,11 +21,16 @@ import {
   lessonProgress,
   enrollments,
   notifications,
+  placementAttempts,
+  placementOptions,
+  placementQuestions,
+  placementTests,
   profiles,
   resourceLocks,
   sections,
   skillEvidence,
   skills,
+  stageUnlocks,
   stages,
   studyActivity,
   submissionReviews,
@@ -41,19 +46,24 @@ import {
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import * as stageAutoComplete from "../lib/stage-auto-complete.js";
+import { loadPlacementTaskAttempts } from "../lib/placement.js";
 import { countedProblemIds, submitTaskProblem } from "../lib/task-problem-submission.js";
 import { reviewTaskSubmission } from "../lib/task-submission.js";
 import * as taskSubmission from "../lib/task-submission.js";
+import * as placementAccess from "../lib/placement-access.js";
 import * as problemSubmission from "../lib/task-problem-submission.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
+import { placementRoute } from "./placement.js";
+import { skillMapRoute } from "./skill-map.js";
+import { stageStartRoute } from "./stage-start.js";
 import { submissionsRoute } from "./submissions.js";
 import { taskManualCompletionRoute } from "./task-manual-completion.js";
 import { collectMemoMaterial } from "../lib/mentor-memo.js";
 import { readSubmissionFiles } from "../lib/task-submission.js";
 import { loadPointsMine } from "../lib/points.js";
 import { loadFocusCompletions, loadSkillProfileCountsByUser } from "../lib/skill-map-data.js";
-import { taskCompletionCounts, manualCompletionCounts } from "../lib/task-completion.js";
+import { taskCompletionCounts } from "../lib/task-completion.js";
 import { readManualCompletion } from "../lib/task-manual-completion.js";
 import { taskSubmissionLockId } from "../lib/task-submission.js";
 import { tasksRoute } from "./tasks.js";
@@ -274,6 +284,9 @@ describe("問題の提出", () => {
       certificatesRoute,
       reviewDeskRoute,
       lessonProgressRoute,
+      placementRoute,
+      skillMapRoute,
+      stageStartRoute,
     ).app;
   }
   async function post(body: unknown, as = token) {
@@ -723,6 +736,7 @@ describe("問題の提出", () => {
                   sectionTitle: "架空の単元",
                   contentHash: CURRENT,
                   stageSlug: STAGE_SLUG,
+                  variantOf: null,
                   privateFiles: null,
                 },
                 (await problemBundle(CURRENT, PROBLEMS)).bundle,
@@ -762,8 +776,11 @@ describe("問題の提出", () => {
           manualReason: null,
         });
         expect(
-          (await manualCompletionCounts(db, "stage", ["learner"])).get("learner"),
-        ).toMatchObject({ manual_tasks: withCertificate ? 1 : 0, manual_problems: 0 });
+          (await db.select().from(submissions)).filter((row) => row.reviewSource === "manual"),
+        ).toHaveLength(withCertificate ? 1 : 0);
+        expect(
+          (await db.select().from(taskProblemResults)).every((row) => row.source === "tests"),
+        ).toBe(true);
         expect((await manual(undefined, true)).status).toBe(409);
       } finally {
         vi.useRealTimers();
@@ -863,6 +880,655 @@ describe("問題の提出", () => {
     ]);
     return built;
   }
+
+  describe("飛び級テスト", () => {
+    const stagePath = "/api/placement/jump";
+    const correct = Array.from({ length: 5 }, (_, order) => ({
+      question_id: `question-${order}`,
+      selected_option_ids: [`right-${order}`],
+    }));
+
+    beforeEach(async () => {
+      await db.batch([
+        db.insert(stages).values({
+          id: "jump",
+          slug: "jump",
+          title: "飛び級先",
+          format: 2,
+          status: "published",
+          prerequisites: JSON.stringify([STAGE_SLUG]),
+        }),
+        db.insert(placementTests).values({
+          stageId: "jump",
+          passRate: 0.8,
+          contentHash: "test-hash",
+          problems: PROBLEMS.map(({ id }) => ({ task_id: TASK_ID, problem_id: id })),
+        }),
+        db.insert(placementQuestions).values(
+          correct.map(({ question_id: id }, order) => ({
+            id,
+            stageId: "jump",
+            order,
+            prompt: `問題 ${order}`,
+            body: "本文",
+            points: 1,
+            kind: "single" as const,
+          })),
+        ),
+        db.insert(placementOptions).values(
+          correct.flatMap(({ question_id }, order) => [
+            {
+              id: `right-${order}`,
+              questionId: question_id,
+              label: "選択肢 A",
+              isCorrect: true,
+              order: 0,
+            },
+            {
+              id: `wrong-${order}`,
+              questionId: question_id,
+              label: "選択肢 B",
+              isCorrect: false,
+              order: 1,
+            },
+          ]),
+        ),
+      ]);
+    });
+
+    function get(path = stagePath, as = otherToken) {
+      return request(app(), env, path, { token: as });
+    }
+
+    function quiz(answers = correct, as = otherToken) {
+      return request(app(), env, `${stagePath}/quiz`, {
+        method: "POST",
+        token: as,
+        body: JSON.stringify({ answers }),
+      });
+    }
+
+    it("飛び級テストのないステージ・始められるステージ・見えないステージを断る", async () => {
+      expect((await get("/api/placement/stage")).status).toBe(400);
+      // 入口は前提なしで開いている。飛び級テストを登録してあっても受け付けない。
+      await db.update(stages).set({ prerequisites: null }).where(eq(stages.id, "jump"));
+      expect((await get()).status).toBe(400);
+      await db
+        .update(stages)
+        .set({
+          category: "開発ラボG",
+          prerequisites: JSON.stringify([STAGE_SLUG]),
+        })
+        .where(eq(stages.id, "jump"));
+      expect((await get()).status).toBe(400);
+      await db.update(stages).set({ status: "draft", category: null }).where(eq(stages.id, "jump"));
+      expect((await get()).status).toBe(400);
+      expect((await quiz()).status).toBe(400);
+    });
+
+    it("正解を返さず、失敗から24時間は再受験できない", async () => {
+      const response = await get();
+      expect(response.status, await response.clone().text()).toBe(200);
+      const access = await json<{ questions: { options: unknown[] }[] }>(response);
+      expect(access.questions).toHaveLength(5);
+      expect(access.questions[0]).toEqual({
+        id: "question-0",
+        kind: "single",
+        prompt: "問題 0",
+        body: "本文",
+        points: 1,
+        order: 0,
+        options: [
+          { id: "right-0", label: "選択肢 A", order: 0 },
+          { id: "wrong-0", label: "選択肢 B", order: 1 },
+        ],
+      });
+      expect((await quiz(correct.slice(1))).status).toBe(400);
+      const wrong = correct.map((row, order) => ({
+        ...row,
+        selected_option_ids: [`wrong-${order}`],
+      }));
+      const failed = await quiz(wrong);
+      expect(failed.status, await failed.clone().text()).toBe(200);
+      const outcome = await json<{ retry_at: string }>(failed);
+      expect(outcome).toEqual({
+        passed: false,
+        status: "failed",
+        quiz_score: 0,
+        quiz_max: 5,
+        retry_at: expect.any(String),
+      });
+      expect(await (await get()).json()).toEqual({
+        available: false,
+        retry_at: outcome.retry_at,
+        pass_rate: 0.8,
+      });
+      expect((await quiz()).status).toBe(409);
+      expect(
+        (await json<{ skill_map: unknown }>(await get("/api/skill-map/mine"))).skill_map,
+      ).toMatchObject({
+        stages: expect.arrayContaining([
+          expect.objectContaining({
+            id: "jump",
+            state: "locked",
+            placement: { available: false, retry_at: outcome.retry_at },
+          }),
+        ]),
+      });
+      await db.update(placementAttempts).set({ finishedAt: new Date(Date.now() - 86_400_000) });
+      const results = await Promise.all([quiz(), quiz()]);
+      expect(results.map(({ status }) => status).sort()).toEqual([200, 409]);
+      expect(await db.select().from(placementAttempts)).toHaveLength(2);
+    });
+
+    it("対象問題だけを受講登録なしで提出でき、全問の合格で対象ステージを解放する", async () => {
+      const problems = [...PROBLEMS, { id: "q03-other", title: "対象外" }];
+      const built = await setupProblemSteps(problems);
+      await db.insert(lessons).values({
+        id: "step-other",
+        sectionId: "unit",
+        title: "問3 対象外",
+        type: "text",
+        order: 3,
+        problemTaskId: TASK_ID,
+        problemId: "q03-other",
+      });
+      for (const [path, outcome] of [
+        ["local-result", "passed"],
+        ["local-runs", "failed"],
+      ]) {
+        const res = await request(app(), env, `/api/tasks/${path}`, {
+          method: "POST",
+          token: otherToken,
+          body: JSON.stringify({ taskId: TASK_ID, contentHash: CURRENT, outcome }),
+        });
+        expect(res.status).toBe(404);
+      }
+      const bundlePath = (taskId: string) => `/api/tasks/bundle?taskId=${taskId}&extension=0.21.0`;
+      const problemPath = `/api/tasks/problem-results?taskId=${TASK_ID}`;
+      expect((await get(bundlePath(TASK_ID))).status).toBe(404);
+      const passed = await quiz();
+      expect(passed.status, await passed.clone().text()).toBe(200);
+      expect(await passed.json()).toEqual({
+        status: "code",
+        passed: true,
+        quiz_score: 5,
+        quiz_max: 5,
+        problems: PROBLEMS.map(({ id, title }) => ({
+          task_id: TASK_ID,
+          problem_id: id,
+          title,
+          passed: false,
+        })),
+      });
+      expect((await quiz()).status).toBe(409);
+      for (const [path, outcome] of [
+        ["local-result", "passed"],
+        ["local-runs", "failed"],
+      ]) {
+        const res = await request(app(), env, `/api/tasks/${path}`, {
+          method: "POST",
+          token: otherToken,
+          body: JSON.stringify({ taskId: TASK_ID, contentHash: CURRENT, outcome }),
+        });
+        expect(res.status).toBe(200);
+      }
+      expect(await db.select().from(taskLocalRuns)).toEqual([]);
+      expect((await get(bundlePath(TASK_ID))).status).toBe(200);
+      expect((await get(bundlePath(plain.input.taskId))).status).toBe(404);
+      expect((await get(bundlePath(TASK_ID), instructorToken)).status).toBe(404);
+      expect(
+        (
+          await get(
+            `/api/tasks/revision-files?taskId=${TASK_ID}&contentHash=${CURRENT}&extension=0.21.0`,
+          )
+        ).status,
+      ).toBe(200);
+      expect((await get(`/api/tasks/review-status?taskId=${TASK_ID}`)).status).toBe(200);
+      const input = (problemId: string) =>
+        problemInput(CURRENT, problems, problemId, undefined, built);
+      const outside = await post(await input("q03-other"), otherToken);
+      expect(outside.status).toBe(400);
+      expect(await json<{ error: string }>(outside)).toEqual({
+        error:
+          "この問題は飛び級テストの対象ではありません。飛び級テストの画面に出ている問題を提出してください。",
+      });
+      expect(await get(bundlePath(TASK_ID)).then((r) => r.status)).toBe(200);
+      expect((await get(`/api/tasks/bundle?taskId=${TASK_ID}&extension=0.20.0`)).status).toBe(426);
+      expect(
+        (
+          await get(
+            `/api/tasks/revision-files?taskId=${TASK_ID}&contentHash=${CURRENT}&extension=0.20.0`,
+          )
+        ).status,
+      ).toBe(426);
+      expect(await (await get(problemPath)).json()).toMatchObject({
+        placement: { problemIds: ["q01-add", "q02-sub"] },
+      });
+      const first = await input("q02-sub");
+      expect(
+        (await post({ ...first, mode: "consult", explanation: "相談します" }, otherToken)).status,
+      ).toBe(404);
+      expect((await post(first)).status).toBe(409);
+      const accepted = await post(first, otherToken);
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      expect(await accepted.json()).toMatchObject({
+        passedProblems: 1,
+        totalProblems: 2,
+        taskPassed: false,
+      });
+      expect(await (await get(problemPath)).json()).toMatchObject({
+        problems: [
+          { id: "q01-add", status: "not-submitted" },
+          { id: "q02-sub", status: "passed" },
+        ],
+      });
+      expect(await (await get()).json()).toMatchObject({
+        status: "code",
+        problems: [{ passed: false }, { passed: true }],
+      });
+      expect(await db.select().from(stageUnlocks)).toEqual([]);
+      const final = await post(await input("q01-add"), otherToken);
+      expect(final.status, await final.clone().text()).toBe(201);
+      expect(await final.json()).toMatchObject({
+        passedProblems: 2,
+        totalProblems: 2,
+        taskPassed: true,
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "passed", passedProblems: [`${TASK_ID}#q02-sub`, `${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(stageUnlocks)).toMatchObject([
+        { stageId: "jump", via: "placement", userId: "other" },
+      ]);
+      expect(await db.select().from(notifications)).toMatchObject([
+        { type: "placement_passed", userId: "other" },
+      ]);
+      expect(await db.select().from(auditLogs)).toMatchObject([
+        { action: "placement_pass", targetId: "jump" },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(submissions)).toEqual([]);
+      expect(await db.select().from(enrollments)).toMatchObject([
+        { userId: "learner", stageId: "stage" },
+      ]);
+      expect((await get(bundlePath(TASK_ID))).status).toBe(404);
+      expect(
+        (await json<{ skill_map: unknown }>(await get("/api/skill-map/mine"))).skill_map,
+      ).toMatchObject({
+        stages: expect.arrayContaining([
+          expect.objectContaining({ id: "stage", state: "unlocked" }),
+          expect.objectContaining({ id: "jump", state: "unlocked" }),
+        ]),
+      });
+      expect(
+        (
+          await request(app(), env, "/api/stages/jump/start", {
+            method: "POST",
+            token: otherToken,
+          })
+        ).status,
+      ).toBe(200);
+    });
+
+    it("受験の記録があっても、対象のステージが見えなくなったりロックでなくなったら配布と提出を断る", async () => {
+      const problems = [...PROBLEMS];
+      const built = await setupProblemSteps(problems);
+      expect((await quiz()).status).toBe(200);
+      const bundle = `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.21.0`;
+      const problemPath = `/api/tasks/problem-results?taskId=${TASK_ID}`;
+      const input = () => problemInput(CURRENT, problems, "q01-add", undefined, built);
+      const blocked = async () => {
+        expect((await get(bundle)).status).toBe(404);
+        expect((await get(problemPath)).status).toBe(404);
+        expect((await post(await input(), otherToken)).status).toBe(404);
+        expect(await db.select().from(placementAttempts)).toMatchObject([
+          { status: "code", passedProblems: [] },
+        ]);
+      };
+      expect((await get(bundle)).status).toBe(200);
+      // 前提を終えて、対象のステージがロックでなくなった。
+      await db.update(stages).set({ prerequisites: null }).where(eq(stages.id, "jump"));
+      await blocked();
+      // 退役・非公開になった。
+      await db
+        .update(stages)
+        .set({ prerequisites: JSON.stringify([STAGE_SLUG]), status: "draft" })
+        .where(eq(stages.id, "jump"));
+      await blocked();
+      // 対象外の島になった。
+      await db
+        .update(stages)
+        .set({ status: "published", category: "開発ラボG" })
+        .where(eq(stages.id, "jump"));
+      await blocked();
+      // 戻せば、また配布も提出もできる。
+      await db.update(stages).set({ category: null }).where(eq(stages.id, "jump"));
+      expect((await get(bundle)).status).toBe(200);
+      expect((await post(await input(), otherToken)).status).toBe(201);
+    });
+
+    it("課題のステージが受講者のスキルマップから外れたら、配布を断る", async () => {
+      await setupProblemSteps([...PROBLEMS]);
+      expect((await quiz()).status).toBe(200);
+      const bundle = `/api/tasks/bundle?taskId=${TASK_ID}&extension=0.21.0`;
+      expect((await get(bundle)).status).toBe(200);
+      await db.update(stages).set({ status: "draft" }).where(eq(stages.id, "stage"));
+      expect((await get(bundle)).status).toBe(404);
+    });
+
+    it("受講登録のある人は通常の課題に提出し、受験にも数える", async () => {
+      expect((await quiz(correct, token)).status).toBe(200);
+      const attempts = await loadPlacementTaskAttempts(db, "learner", {
+        id: TASK_ID,
+        stageId: "stage",
+        variantOf: null,
+      });
+      expect(attempts).toHaveLength(1);
+      expect(attempts[0]).toMatchObject({
+        passedProblems: [],
+        problems: PROBLEMS.map(({ id }) => ({ task_id: TASK_ID, problem_id: id })),
+      });
+      const first = await submitProblem("q01-add");
+      expect(first).toEqual({
+        problemId: "q01-add",
+        passedProblems: 1,
+        totalProblems: 2,
+        taskPassed: false,
+      });
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", contentHash: CURRENT },
+      ]);
+      expect(await db.select().from(submissions)).toEqual([]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(stageUnlocks)).toEqual([]);
+      const second = await submitProblem("q02-sub");
+      expect(second).toEqual({
+        problemId: "q02-sub",
+        passedProblems: 2,
+        totalProblems: 2,
+        taskPassed: true,
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "passed", passedProblems: [`${TASK_ID}#q01-add`, `${TASK_ID}#q02-sub`] },
+      ]);
+      expect(await db.select().from(stageUnlocks)).toMatchObject([
+        { userId: "learner", stageId: "jump", via: "placement" },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add" },
+        { userId: "learner", problemId: "q02-sub" },
+      ]);
+      expect(await db.select().from(submissions)).toMatchObject([
+        { studentId: "learner", taskId: TASK_ID, verdict: "pass", reviewSource: "tests" },
+      ]);
+    });
+
+    it("受験記録の読み込みが失敗しても、通常の提出は成功する", async () => {
+      expect((await quiz(correct, token)).status).toBe(200);
+      const load = vi
+        .spyOn(placementAccess, "loadLivePlacementTaskAttempts")
+        .mockRejectedValue(new Error("D1 が一時的に使えません"));
+      const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        expect(await submitProblem("q01-add")).toMatchObject({
+          problemId: "q01-add",
+          passedProblems: 1,
+        });
+        expect(warned).toHaveBeenCalledTimes(1);
+      } finally {
+        load.mockRestore();
+        warned.mockRestore();
+      }
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add" },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+    });
+
+    it("受験に含まれない問題と古い版は受験に残さず、通常の提出は成功する", async () => {
+      const extra = { id: "q03-other", title: "対象外" };
+      const problems = [...PROBLEMS, extra];
+      await useOriginalProblems(problems);
+      expect((await quiz(correct, token)).status).toBe(200);
+      const outside = await post(await problemInput(CURRENT, problems, extra.id));
+      expect(outside.status, await outside.clone().text()).toBe(201);
+      expect(await outside.json()).toEqual({
+        problemId: extra.id,
+        passedProblems: 1,
+        totalProblems: 3,
+        taskPassed: false,
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+
+      const oldHash = "d".repeat(64);
+      const same = await problemBundle(oldHash, problems);
+      const starterPath = "src/q01-add.ts";
+      const starter = Buffer.from(same.bundle.files[starterPath], "base64").toString("utf8");
+      same.bundle.files[starterPath] = Buffer.from(`// note\n\n${starter}`).toString("base64");
+      await db.insert(taskRevisions).values({
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        definition: JSON.stringify(same.definition),
+        bundle: JSON.stringify(same.bundle),
+      });
+      const old = await post(await problemInput(oldHash, problems, "q01-add", undefined, same));
+      expect(old.status, await old.clone().text()).toBe(201);
+      expect(await old.json()).toMatchObject({ problemId: "q01-add", taskPassed: false });
+      expect(await db.select().from(taskProblemResults)).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ problemId: extra.id, contentHash: CURRENT }),
+          expect.objectContaining({ problemId: "q01-add", contentHash: oldHash }),
+        ]),
+      );
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+      expect(await db.select().from(stageUnlocks)).toEqual([]);
+    });
+
+    const style = [
+      { kind: "avoid" as const, target: "let", description: "let を使わない" },
+      { kind: "use" as const, target: "const", description: "const を使う" },
+    ];
+    const styledProblems = [{ ...PROBLEMS[0], style }, PROBLEMS[1]];
+
+    async function styledSubmission(matched: boolean[]) {
+      const input = await problemInput(CURRENT, styledProblems, "q01-add", "export let value = 1;");
+      input.localResult.steps.push({
+        id: "style",
+        label: "書き方",
+        status: "passed",
+        durationMs: 0,
+        summary: "ok",
+      });
+      input.localResult.style = matched.map((ok, condition) => ({
+        condition,
+        matched: ok,
+        locations: [],
+      }));
+      return input;
+    }
+
+    it("書き方を満たさない受験者の提出は記録せず、満たす提出は記録する", async () => {
+      await useOriginalProblems(styledProblems);
+      expect((await quiz()).status).toBe(200);
+      const rejected = await post(await styledSubmission([false, true]), otherToken);
+      expect(rejected.status, await rejected.clone().text()).toBe(400);
+      expect(await rejected.json()).toEqual({
+        error:
+          "飛び級テストでは、書き方の条件もすべて満たしてください。\n条件に合っていません: let を使わない",
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+      expect(await db.select().from(aiReviewJobs)).toEqual([]);
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(submissions)).toEqual([]);
+
+      const accepted = await post(await styledSubmission([true, true]), otherToken);
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      expect(await accepted.json()).toMatchObject({
+        problemId: "q01-add",
+        passedProblems: 1,
+        totalProblems: 2,
+        taskPassed: false,
+      });
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(aiReviewJobs)).toEqual([]);
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(submissions)).toEqual([]);
+    });
+
+    it("受講登録済みで書き方を満たさない提出は確認待ちになり、受験には残さない", async () => {
+      await useOriginalProblems(styledProblems);
+      expect((await quiz(correct, token)).status).toBe(200);
+      const pending = await post(await styledSubmission([false, true]));
+      expect(pending.status, await pending.clone().text()).toBe(201);
+      expect(await pending.json()).toMatchObject({
+        problemId: "q01-add",
+        styleStatus: "pending",
+        passedProblems: 0,
+        taskPassed: false,
+      });
+      expect(await db.select().from(aiReviewJobs)).toHaveLength(1);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", styleStatus: "pending" },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+
+      const accepted = await post(await styledSubmission([true, true]));
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      const body = await accepted.json();
+      expect(body).toMatchObject({ problemId: "q01-add", passedProblems: 1, taskPassed: false });
+      expect(body).not.toHaveProperty("styleStatus");
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", styleStatus: null },
+      ]);
+    });
+
+    it("受験中の指定の問題だけレッスンの順番のロックを外す", async () => {
+      await db
+        .update(placementTests)
+        .set({ problems: [{ task_id: TASK_ID, problem_id: "q01-add" }] })
+        .where(eq(placementTests.stageId, "jump"));
+      await setupProblemSteps();
+      const locked = await json<{ problems: Record<string, unknown>[] }>(await problemResults());
+      expect(locked.problems).toMatchObject([
+        { id: "q02-sub", state: "locked-video", afterLessonId: "video", afterTitle: "計算の基礎" },
+        { id: "q01-add", state: "locked-video", afterLessonId: "video" },
+      ]);
+
+      expect((await quiz(correct, token)).status).toBe(200);
+      const opened = await json<{ problems: Record<string, unknown>[] }>(await problemResults());
+      expect(opened.problems[0]).toMatchObject({
+        id: "q02-sub",
+        state: "locked-video",
+        afterLessonId: "video",
+        afterTitle: "計算の基礎",
+      });
+      expect(opened.problems[1]).toMatchObject({
+        id: "q01-add",
+        state: "open",
+        stepLessonId: "step-add",
+      });
+      expect(opened.problems[1]).not.toHaveProperty("afterLessonId");
+      expect(opened.problems[1]).not.toHaveProperty("afterTitle");
+
+      const stageList = async () => {
+        const response = await request(app(), env, "/api/tasks/for-stage/stage", { token });
+        const body = await json<{ tasks: { id: string; problems?: Record<string, unknown>[] }[] }>(
+          response,
+        );
+        return body.tasks.find((task) => task.id === TASK_ID)?.problems;
+      };
+      expect(await stageList()).toMatchObject([
+        { id: "q02-sub", state: "locked-video", afterLessonId: "video" },
+        { id: "q01-add", state: "locked-video", afterLessonId: "video" },
+      ]);
+
+      await db
+        .update(lessonProgress)
+        .set({ completed: true })
+        .where(eq(lessonProgress.lessonId, "video"));
+      const previous = await json<{ problems: Record<string, unknown>[] }>(await problemResults());
+      expect(previous.problems[0]).toMatchObject({ id: "q02-sub", state: "open" });
+      expect(previous.problems[0]).not.toHaveProperty("afterLessonId");
+      expect(previous.problems[1]).toMatchObject({ id: "q01-add", state: "open" });
+      expect(previous.problems[1]).not.toHaveProperty("afterLessonId");
+      expect(previous.problems[1]).not.toHaveProperty("afterTitle");
+      expect(await stageList()).toMatchObject([
+        { id: "q02-sub", state: "open" },
+        {
+          id: "q01-add",
+          state: "locked-previous",
+          afterLessonId: "step-sub",
+          afterTitle: "問2 引く",
+        },
+      ]);
+    });
+
+    it("受講登録済みで前の動画を終えていなくても、受験中の問題は提出できる", async () => {
+      await db
+        .update(placementTests)
+        .set({ problems: [{ task_id: TASK_ID, problem_id: "q01-add" }] })
+        .where(eq(placementTests.stageId, "jump"));
+      const built = await setupProblemSteps();
+      expect((await quiz(correct, token)).status).toBe(200);
+
+      const oldHash = "d".repeat(64);
+      await db.insert(taskRevisions).values({
+        taskId: TASK_ID,
+        contentHash: oldHash,
+        definition: JSON.stringify(built.definition),
+        bundle: JSON.stringify({ ...built.bundle, contentHash: oldHash }),
+      });
+      const stale = await post(await problemInput(oldHash, PROBLEMS, "q01-add", undefined, built));
+      expect(stale.status, await stale.clone().text()).toBe(409);
+      expect(await stale.json()).toMatchObject({
+        error: "この問題はまだ解けません。先に「計算の基礎」を終えてください。",
+      });
+
+      const blocked = await post(
+        await problemInput(CURRENT, PROBLEMS, "q02-sub", undefined, built),
+      );
+      expect(blocked.status, await blocked.clone().text()).toBe(409);
+      expect(await blocked.json()).toMatchObject({
+        error: "この問題はまだ解けません。先に「計算の基礎」を終えてください。",
+      });
+      expect(await db.select().from(taskProblemResults)).toEqual([]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "code", passedProblems: [] },
+      ]);
+
+      const accepted = await post(
+        await problemInput(CURRENT, PROBLEMS, "q01-add", undefined, built),
+      );
+      expect(accepted.status, await accepted.clone().text()).toBe(201);
+      expect(await db.select().from(taskProblemResults)).toMatchObject([
+        { userId: "learner", problemId: "q01-add", contentHash: CURRENT },
+      ]);
+      expect(await db.select().from(placementAttempts)).toMatchObject([
+        { status: "passed", passedProblems: [`${TASK_ID}#q01-add`] },
+      ]);
+      expect(await db.select().from(lessonProgress)).toMatchObject([
+        { userId: "learner", lessonId: "video", completed: false },
+      ]);
+    });
+  });
 
   it("AI が確認中の問題を完了に数えず、次の問題を提出できる", async () => {
     const [next, first] = PROBLEMS;
@@ -1795,7 +2461,7 @@ describe("問題の提出", () => {
     },
   );
 
-  it("前の動画と問題の完了で解放し、管理者の引き継ぎも数える", async () => {
+  it("前の動画と問題の完了で解放し、管理者による完了も数える", async () => {
     const input = await gatedInput(await setupProblemSteps());
     async function results() {
       const response = await problemResults();
@@ -1877,9 +2543,13 @@ describe("問題の提出", () => {
           problems_passed: 1,
           problem_items: [
             expect.objectContaining({ id: "q01-add", state: "open" }),
-            expect.objectContaining({ id: "q02-sub", state: "submitted", manual: true, refs }),
+            expect.objectContaining({
+              id: "q02-sub",
+              state: "submitted",
+              resultSource: "manual",
+              refs,
+            }),
           ],
-          problems_manual: 1,
           problems: [
             {
               id: "q02-sub",
@@ -1888,7 +2558,6 @@ describe("問題の提出", () => {
               stepLessonId: "step-sub",
               state: "submitted",
               refs,
-              manual: true,
               resultSource: "manual",
               firstPassedAt: expect.any(String),
             },
@@ -1921,14 +2590,14 @@ describe("問題の提出", () => {
     const { tasks: summaries } = await json<{ tasks: TaskSummary[] }>(mixed);
     const summary = summaries.find((task) => task.id === TASK_ID);
     expect(summary).toMatchObject({
-      problems_manual: 1,
+      problems_passed: 2,
       problems: [
-        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
+        { id: "q02-sub", state: "submitted", resultSource: "manual" },
         { id: "q01-add", state: "submitted", resultSource: "tests" },
       ],
       problem_items: [
         { id: "q01-add", state: "submitted", resultSource: "tests" },
-        { id: "q02-sub", state: "submitted", resultSource: "manual", manual: true },
+        { id: "q02-sub", state: "submitted", resultSource: "manual" },
       ],
     });
     expect(summary?.problems?.[1]).not.toHaveProperty("manual");
@@ -2323,10 +2992,6 @@ describe("問題の提出", () => {
         (await db.select().from(submissions)).filter((r) => r.reviewSource === "manual"),
       ).toEqual([]);
       expect((await collectMemoMaterial(db, learner, "2026-11-09")).passedTaskCount).toBe(1);
-      expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
-        manual_tasks: 0,
-        manual_problems: 0,
-      });
       const view = await readManualCompletion(db, "learner", "stage");
       expect(
         view.units.flatMap((u) => u.tasks).find((t) => t.id === plain.input.taskId),
@@ -2565,8 +3230,29 @@ describe("問題の提出", () => {
     expect((await manual(undefined, true, TASK_ID, token)).status).toBe(403);
   });
 
+  it.each([undefined, "", "  "])("理由が空でも完了に変更できる (%j)", async (reason) => {
+    const response = await request(app(), env, "/api/task-manual-completion", {
+      method: "POST",
+      token: instructorToken,
+      body: JSON.stringify({
+        userId: "learner",
+        stageId: "stage",
+        items: [{ taskId: TASK_ID }],
+        reason,
+      }),
+    });
+    expect(response.status, await response.clone().text()).toBe(200);
+    expect(await response.json()).toMatchObject({ inserted: 2, passedTaskIds: [TASK_ID] });
+    expect(await db.select().from(taskProblemResults)).toMatchObject([
+      { source: "manual", manualReason: "", manualBy: "teacher" },
+      { source: "manual", manualReason: "", manualBy: "teacher" },
+    ]);
+    expect(await db.select().from(submissions)).toMatchObject([
+      { reviewSource: "manual", verdict: "pass", reviewNotes: "" },
+    ]);
+  });
+
   it("理由と対象を検証し、不正な指定では書き込まない", async () => {
-    expect((await manual(undefined, false, TASK_ID, instructorToken, "  ")).status).toBe(400);
     expect(
       (await manual(undefined, false, TASK_ID, instructorToken, "a".repeat(1001))).status,
     ).toBe(400);
@@ -2766,21 +3452,16 @@ describe("問題の提出", () => {
     expect((await taskCompletionCounts(db, "stage", ["learner"])).passed.get("learner")).toEqual(
       new Set([TASK_ID]),
     );
-    expect((await manualCompletionCounts(db, "stage", ["learner"])).get("learner")).toEqual({
-      manual_tasks: 1,
-      manual_problems: 2,
-    });
     expect(await readSubmissionFiles(db, env, row.id)).toEqual([]);
     const listed = await json<{ tasks: Record<string, unknown>[] }>(
       await request(app(), env, "/api/tasks/for-stage/stage", { token }),
     );
     expect(listed.tasks.find((task) => task.id === TASK_ID)).toMatchObject({
-      problems_manual: 2,
+      problems_passed: 2,
       problem_items: [
-        { id: "q01-add", state: "submitted", manual: true },
-        { id: "q02-sub", state: "submitted", manual: true },
+        { id: "q01-add", state: "submitted", resultSource: "manual" },
+        { id: "q02-sub", state: "submitted", resultSource: "manual" },
       ],
-      manual_passed: true,
       status: "passed",
     });
     const board = await request(app(), env, `/api/review-desk/task-board?taskId=${TASK_ID}`, {
@@ -2799,14 +3480,15 @@ describe("問題の提出", () => {
       gradebook: {
         rows: [
           {
-            manual_tasks: 1,
-            manual_problems: 2,
             completion: { passed_assignments: 1 },
           },
         ],
       },
     });
-    const completion = gradebookBody.gradebook.rows[0].completion;
+    const gradebookRow = gradebookBody.gradebook.rows[0];
+    expect(gradebookRow).not.toHaveProperty("manual_tasks");
+    expect(gradebookRow).not.toHaveProperty("manual_problems");
+    const completion = gradebookRow.completion;
     expect(completion).not.toHaveProperty("manual_tasks");
     expect(completion).not.toHaveProperty("manual_problems");
     for (const url of ["/api/certificates/completion/stage", "/api/certificates/completions"]) {
@@ -2908,7 +3590,7 @@ describe("問題の提出", () => {
     });
   });
 
-  it("手で済みの集計は課題ごとに一度だけ定義を読み、問題の問い合わせには全文を載せない", async () => {
+  it("成績台帳は問題の完了記録を追加で読まず、課題の合格を数える", async () => {
     const problems = Array.from({ length: 168 }, (_, index) => ({
       id: `q${index}`,
       title: `架空の問題${index}`,
@@ -2919,37 +3601,19 @@ describe("問題の提出", () => {
       .set({ definition: JSON.stringify(built.definition), bundle: JSON.stringify(built.bundle) })
       .where(eq(tasks.id, TASK_ID));
     expect((await manual()).status).toBe(200);
-    // 合格済みの課題では旧版の現行IDも数える。未合格なら旧版・廃止したIDは数えない。
-    await db
-      .update(taskProblemResults)
-      .set({ contentHash: "old" })
-      .where(eq(taskProblemResults.problemId, "q0"));
-    const [template] = await db.select().from(taskProblemResults);
-    await db.insert(taskProblemResults).values([
-      { ...template, userId: "other", problemId: "q0", contentHash: CURRENT },
-      { ...template, userId: "other", problemId: "q1", contentHash: "old" },
-      { ...template, userId: "other", problemId: "removed", contentHash: CURRENT },
-      { ...template, userId: "learner", problemId: "removed", contentHash: CURRENT },
-    ]);
-    const parse = vi.spyOn(problemSubmission, "readTaskDefinition");
     const prepare = vi.spyOn(database.binding, "prepare");
     try {
-      // 利用者を分割しても同じ定義を解析し直さない。
-      const counts = await manualCompletionCounts(db, "stage", [
-        "learner",
-        "other",
-        ...Array.from({ length: 50 }, (_, i) => `sample-${i}`),
-      ]);
-      expect(counts.get("learner")).toEqual({ manual_tasks: 1, manual_problems: 168 });
-      expect(counts.get("other")).toEqual({ manual_tasks: 0, manual_problems: 1 });
-      expect(parse).toHaveBeenCalledTimes(2); // 問題つき1課題と、問題なし1課題。
-      const problemQueries = prepare.mock.calls
-        .map(([query]) => query)
-        .filter((query) => query.includes('from "task_problem_results"'));
-      expect(problemQueries.length).toBeGreaterThan(0);
-      expect(problemQueries.every((query) => !query.includes('"definition"'))).toBe(true);
+      const response = await request(app(), env, "/api/certificates/gradebook/stage", {
+        token: instructorToken,
+      });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({
+        gradebook: { rows: [{ completion: { passed_assignments: 1 } }] },
+      });
+      expect(
+        prepare.mock.calls.some(([query]) => query.includes('from "task_problem_results"')),
+      ).toBe(false);
     } finally {
-      parse.mockRestore();
       prepare.mockRestore();
     }
   });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { SkillMapStageNode } from "@/lib/skill-map-api";
 
-import { describeStar, labelOf } from "./star-detail";
+import { describeStar, hasStarActions, labelOf } from "./star-detail";
 
 const node = (over: Partial<SkillMapStageNode> = {}): SkillMapStageNode => ({
   id: "s1",
@@ -10,6 +10,46 @@ const node = (over: Partial<SkillMapStageNode> = {}): SkillMapStageNode => ({
   visibility: "full",
   title: "SQL 入門",
   ...over,
+});
+
+describe("飛び級テストのボタン", () => {
+  it("表示範囲内のロック中のステージで挑戦できる", () => {
+    const actions = describe1({ state: "locked", placement: { available: true } }).actions;
+    expect(actions.placement).toEqual({ label: "飛び級テストに挑戦", disabled: false });
+    expect(hasStarActions(actions)).toBe(true);
+  });
+
+  it("クイズに合格済みなら続きから受けられる", () => {
+    const { actions } = describe1({
+      state: "locked",
+      placement: { available: true, in_progress: true },
+    });
+    expect(actions.placement).toEqual({ label: "飛び級テストの続き", disabled: false });
+  });
+
+  it("待ち時間中は再受験時刻を表示して押せない", () => {
+    const { actions } = describe1({
+      state: "locked",
+      placement: { available: false, retry_at: "2026-12-04T23:04:00Z" },
+    });
+    expect(actions.placement).toEqual({ label: "12月5日 8:04 から再受験できます", disabled: true });
+    expect(hasStarActions(actions)).toBe(true);
+  });
+
+  it("対象外のステージでは飛び級テストを表示しない", () => {
+    const placement = { available: true };
+    expect(describe1({ state: "locked" }).actions.placement).toBeUndefined();
+    expect(
+      describe1({ state: "locked", placement: { available: false } }).actions.placement,
+    ).toBeUndefined();
+    expect(describe1({ state: "unlocked", placement }).actions.placement).toBeUndefined();
+    for (const visibility of ["fog", "edge", "hidden"] as const) {
+      expect(
+        describe1({ visibility, state: "locked", placement }, { revealDev: true }).actions
+          .placement,
+      ).toBeUndefined();
+    }
+  });
 });
 
 const describe1 = (

@@ -675,7 +675,7 @@ function LearnersTab({ stageId }: { stageId: string }) {
                         search={{ stageId, userId: row.user_id }}
                         className="inline-flex min-h-11 items-center text-xs text-brand underline"
                       >
-                        手で済みにする
+                        完了状態の変更
                       </Link>
                     </TableCell>
                     <TableCell>

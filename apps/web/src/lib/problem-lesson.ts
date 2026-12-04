@@ -88,7 +88,6 @@ export function presentStageProblems(
               return {
                 ...item,
                 state: presented.state,
-                ...(presented.manual ? { manual: true as const } : { manual: undefined }),
                 ...(locked
                   ? { afterLessonId: presented.afterLessonId, afterTitle: presented.afterTitle }
                   : { afterLessonId: undefined, afterTitle: undefined }),

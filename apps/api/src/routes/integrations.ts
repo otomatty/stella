@@ -263,13 +263,12 @@ integrationsRoute.get(
         slug: stages.slug,
         due_at: groupStages.dueAt,
         message: groupStages.message,
-        exempt: groupStages.exempt,
       })
       .from(groupStages)
       .innerJoin(stages, eq(stages.id, groupStages.stageId))
       .where(eq(groupStages.groupId, group.id))
       .orderBy(stages.slug);
-    return c.json({ stages: rows });
+    return c.json({ stages: rows.map((row) => ({ ...row, exempt: false })) });
   },
 );
 
@@ -287,7 +286,7 @@ integrationsRoute.put(
     const result = await replaceGroupStages(db, group, body.stages, client.allowedStagePrefixes);
     if (!result.ok) return c.json({ error: "Invalid stages", errors: result.errors }, 400);
     c.set("integrationCounts", { stages: result.stages.length });
-    return c.json({ stages: result.stages });
+    return c.json({ stages: result.stages.map((stage) => ({ ...stage, exempt: false })) });
   },
 );
 

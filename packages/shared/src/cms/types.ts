@@ -317,10 +317,6 @@ export interface GradebookEntry {
   enrollment_status: EnrollmentStatus;
   due_at: string | null;
   enrolled_at: string;
-  /** 管理者が手で合格にした課題の数。 */
-  manual_tasks?: number;
-  /** 済みに数える問題のうち、管理者が手で済みにした数。 */
-  manual_problems?: number;
   completion: StageCompletion | null;
 }
 
@@ -491,6 +487,7 @@ export type NotificationType =
   // ままの受講者セッションにはレスポンス経由のクリアイベントが届かないため、
   // 永続する通知としても残す。
   | "stage_cleared"
+  | "placement_passed"
   // AI が合格にした提出に、講師が判定を変えずにコメントを足した (#34)。payload に submission_id。
   | "review_comment"
   | "lesson_comment"

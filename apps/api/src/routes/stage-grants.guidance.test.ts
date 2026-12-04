@@ -240,42 +240,23 @@ describe("割り当ての案内 (実 SQLite)", () => {
     });
   });
 
-  it("前提免除の出どころを名前順で返し、手動の免除だけ解除できる", async () => {
+  it("グループと手動の割り当てが重なっても旧免除の操作は拒否する", async () => {
     await grant();
-    const groupSources = [];
     for (const name of ["Z グループ", "A グループ"]) {
       const group = await createOrRenameGroup(db, { name, createdBy: "admin" });
-      groupSources.unshift({ id: group.id, name });
       await db.insert(groupMembers).values({ groupId: group.id, profileId: "learner" });
-      expect(
-        await replaceGroupStages(db, group, [{ slug: "sample-extra", exempt: true }]),
-      ).toMatchObject({ ok: true });
+      expect(await replaceGroupStages(db, group, [{ slug: "sample-extra" }])).toMatchObject({
+        ok: true,
+      });
     }
-
     const path = "/api/stage-grants/extra";
-    const roster = async () => json(await call(`${path}/learners?q=learner&status=exempted`));
-    expect((await call(path, "PATCH", { exempt: ["learner"] })).status).toBe(200);
-    expect(await roster()).toMatchObject({
-      learners: [
-        {
-          id: "learner",
-          exempted: true,
-          exemption_sources: { manual: true, groups: groupSources },
-        },
-      ],
-    });
-
-    expect((await call(path, "PATCH", { unexempt: ["learner"] })).status).toBe(200);
+    for (const change of [{ exempt: ["learner"] }, { unexempt: ["learner"] }]) {
+      const response = await call(path, "PATCH", change);
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: "前提の免除は廃止しました" });
+    }
     expect(await db.select().from(stageUnlocks)).toEqual([]);
-    expect(await roster()).toMatchObject({
-      learners: [
-        {
-          id: "learner",
-          exempted: true,
-          exemption_sources: { manual: false, groups: groupSources },
-        },
-      ],
-    });
+    expect(await mine()).toMatchObject({ stages: [{ status: "locked" }] });
   });
 
   it("案内の対象人数と要約は検索やページに関係なく手動の割り当てだけで求める", async () => {
@@ -322,7 +303,7 @@ describe("割り当ての案内 (実 SQLite)", () => {
     });
   });
 
-  it("手動の割り当て・免除を解除しても、管理者グループの分は残る", async () => {
+  it("手動の割り当てを解除しても、管理者グループの分は残る", async () => {
     const group = await createOrRenameGroup(db, { name: "グループ", createdBy: "admin" });
     await createOrRenameGroup(db, { id: group.id, name: "管理者のグループ" });
     await db.insert(groupMembers).values({ groupId: group.id, profileId: "learner" });
@@ -330,39 +311,35 @@ describe("割り当ての案内 (実 SQLite)", () => {
       await replaceGroupStages(
         db,
         group,
-        [{ slug: "sample-extra", message: "グループの案内", exempt: true }],
+        [{ slug: "sample-extra", message: "グループの案内" }],
         [],
       ),
     ).toMatchObject({ ok: true });
 
     expect(await mine()).toMatchObject({
-      stages: [{ status: "available", source_name: null, message: "グループの案内" }],
+      stages: [{ status: "locked", source_name: null, message: "グループの案内" }],
     });
     const path = "/api/stage-grants/extra";
-    expect((await call(path, "PATCH", { exempt: ["learner"] })).status).toBe(200);
     expect((await call(path, "PATCH", { add: ["learner"] })).status).toBe(200);
     expect(await db.select().from(stageGrants)).toHaveLength(1);
-    expect(await db.select().from(stageUnlocks)).toHaveLength(1);
     expect(await mine()).toMatchObject({ stages: [empty] });
 
     const removed = await call(path, "PATCH", { remove: ["learner"] });
     expect(removed.status).toBe(200);
-    expect(await removed.json()).toMatchObject({ counts: { assigned: 1, exempted: 1 } });
+    expect(await removed.json()).toMatchObject({ counts: { assigned: 1 } });
     expect(await db.select().from(stageGrants)).toEqual([]);
     expect(await db.select().from(stageUnlocks)).toEqual([]);
     expect(await mine()).toMatchObject({
-      stages: [{ status: "available", message: "グループの案内" }],
+      stages: [{ status: "locked", message: "グループの案内" }],
     });
 
     const roster = await call(`${path}/learners?status=assigned`);
     expect(roster.status).toBe(200);
     expect(await roster.json()).toMatchObject({
-      learners: [
-        { id: "learner", assigned: true, exempted: true, source_group: "管理者のグループ" },
-      ],
+      learners: [{ id: "learner", assigned: true, source_group: "管理者のグループ" }],
     });
   });
-  it("割り当てなし・他人だけの割り当ては空、免除・受講・修了を評価する", async () => {
+  it("割り当てなし・他人だけの割り当ては空、旧腕試し・受講・修了を評価する", async () => {
     expect(await mine()).toEqual({ stages: [] });
     await grant("other");
     expect(await mine()).toEqual({ stages: [] });
@@ -374,7 +351,7 @@ describe("割り当ての案内 (実 SQLite)", () => {
     });
     await db
       .insert(stageUnlocks)
-      .values({ userId: "learner", stageId: "extra", via: "staff", unlockedAt: new Date() });
+      .values({ userId: "learner", stageId: "extra", via: "skill_check", unlockedAt: new Date() });
     expect(await mine()).toMatchObject({
       stages: [{ status: "available", prerequisite_titles: [] }],
     });
@@ -512,17 +489,17 @@ it("前提の追加前から受講中の応募者は、STELLAの使い方のク�
   expect(await resumed.json()).toMatchObject({ created: false, state: "unlocked" });
 });
 
-it("管理者の前提免除でSTELLAの使い方のクリア前でも00章を始められる", async () => {
+it("管理者が旧免除を送っても、受講登録前の00章は前提を満たすまで開始できない", async () => {
   await db.insert(stages).values(labEntryStages);
   await grant("learner", "devlab-ts-ch00");
-  const exempted = await call("/api/stage-grants/devlab-ts-ch00", "PATCH", { exempt: ["learner"] });
-  expect(exempted.status).toBe(200);
+  const response = await call("/api/stage-grants/devlab-ts-ch00", "PATCH", { exempt: ["learner"] });
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({ error: "前提の免除は廃止しました" });
   expect((await mine()).stages).toMatchObject([
-    { stage_id: "devlab-ts-ch00", status: "available", prerequisite_titles: [] },
+    { stage_id: "devlab-ts-ch00", status: "locked", prerequisite_titles: ["STELLAの使い方"] },
   ]);
-  const started = await startLab();
-  expect(started.status).toBe(200);
-  expect(await started.json()).toMatchObject({ created: true, state: "unlocked" });
+  expect((await startLab()).status).toBe(400);
+  expect(await db.select().from(enrollments)).toEqual([]);
 });
 
 async function task(
@@ -780,7 +757,7 @@ it("始められるExtraは従来の候補に残し、新しいホームの候�
   await grant();
   await db
     .insert(stageUnlocks)
-    .values({ userId: "learner", stageId: "extra", via: "staff", unlockedAt: new Date() });
+    .values({ userId: "learner", stageId: "extra", via: "skill_check", unlockedAt: new Date() });
   const body = await json<{
     skill_map: { next_stage_ids: string[]; unguided_next_stage_ids: string[] };
   }>(await call("/api/skill-map/mine?tiers=7", "GET", undefined, learner));
@@ -797,9 +774,14 @@ it.each(["メンバー削除", "ステージ設定削除", "グループ削除"]
       .values(["learner", "other", "new"].map((profileId) => ({ groupId: group.id, profileId })));
     expect(
       await replaceGroupStages(db, group, [
-        { slug: "sample-extra", exempt: true, message: "グループの案内", due_at: "2026-12-01" },
+        { slug: "sample-extra", message: "グループの案内", due_at: "2026-12-01" },
       ]),
     ).toMatchObject({ ok: true });
+    await db.insert(enrollments).values({
+      userId: "learner",
+      stageId: "basic",
+      status: "completed",
+    });
     expect((await call("/api/stages/extra/start", "POST", undefined, learner)).status).toBe(200);
     await db.insert(enrollments).values({ userId: "new", stageId: "extra", status: "expired" });
     expect(await db.select().from(stageGrants)).toEqual([]);
@@ -835,7 +817,7 @@ it.each(["メンバー削除", "ステージ設定削除", "グループ削除"]
       stages: [{ stage_id: "extra", status: "in-progress", ...empty }],
     });
     expect(await json(await call("/api/stage-grants/extra/learners"))).toMatchObject({
-      counts: { assigned: 1, exempted: 0 },
+      counts: { assigned: 1 },
       learners: expect.arrayContaining([
         expect.objectContaining({ id: "learner", sources: { manual: true, groups: [] } }),
       ]),
@@ -868,7 +850,7 @@ it("公開外のExtraの受講登録も、通常の道の集約に混ぜない",
   expect(await mine()).toEqual({ stages: [] });
 });
 
-it("旧 API の GET を PUT に送り返してもグループ由来の割り当てと免除を手動にしない", async () => {
+it("旧 API の GET を PUT に送り返してもグループ由来の割り当てを手動にしない", async () => {
   await db.insert(stages).values({
     id: "child",
     slug: "sample-child",
@@ -881,19 +863,16 @@ it("旧 API の GET を PUT に送り返してもグループ由来の割り当�
   const group = await createOrRenameGroup(db, { name: "グループ", createdBy: "admin" });
   await db.insert(groupMembers).values({ groupId: group.id, profileId: "learner" });
   expect(
-    await replaceGroupStages(db, group, [
-      { slug: "sample-extra" },
-      { slug: "sample-child", exempt: true },
-    ]),
+    await replaceGroupStages(db, group, [{ slug: "sample-extra" }, { slug: "sample-child" }]),
   ).toMatchObject({ ok: true });
   await grant("other", "child");
   const path = "/api/stage-grants";
   const listed = await json<{
-    stages: { id: string; profile_ids: string[]; unlocked_profile_ids: string[] }[];
+    stages: { id: string; profile_ids: string[] }[];
   }>(await call(path));
   const child = listed.stages.find((stage) => stage.id === "child");
   expect(child?.profile_ids).toEqual(expect.arrayContaining(["learner", "other"]));
-  expect(child?.unlocked_profile_ids).toEqual(["learner"]);
+  expect(child).not.toHaveProperty("unlocked_profile_ids");
 
   const response = await call(`${path}/child`, "PUT", child);
   expect(response.status).toBe(200);
@@ -905,7 +884,7 @@ it("旧 API の GET を PUT に送り返してもグループ由来の割り当�
   expect(await json(await call(path))).toEqual(listed);
 });
 
-it("旧 API の PUT は手動の割り当てがあってもグループの免除を手動にしない", async () => {
+it("旧 API の PUT で割り当てを保存しても腕試しの記録を保つ", async () => {
   await grant();
   await grant("other");
   await grant("new");
@@ -914,26 +893,25 @@ it("旧 API の PUT は手動の割り当てがあってもグループの免除
     { groupId: group.id, profileId: "learner" },
     { groupId: group.id, profileId: "other" },
   ]);
-  expect(
-    await replaceGroupStages(db, group, [{ slug: "sample-extra", exempt: true }]),
-  ).toMatchObject({ ok: true });
+  expect(await replaceGroupStages(db, group, [{ slug: "sample-extra" }])).toMatchObject({
+    ok: true,
+  });
   await db.insert(stageUnlocks).values({
     stageId: "extra",
     userId: "other",
-    via: "staff",
+    via: "skill_check",
     unlockedAt: new Date("2026-01-01T00:00:00Z"),
   });
   const readManualUnlocks = () => db.select().from(stageUnlocks).orderBy(stageUnlocks.userId);
   const before = await readManualUnlocks();
   const path = "/api/stage-grants";
   const listed = await json<{
-    stages: { id: string; profile_ids: string[]; unlocked_profile_ids: string[] }[];
+    stages: { id: string; profile_ids: string[] }[];
   }>(await call(path));
   const extra = listed.stages.find((stage) => stage.id === "extra");
   if (!extra) throw new Error("割り当て一覧に extra がありません");
   expect(extra.profile_ids).toHaveLength(3);
-  expect(extra.unlocked_profile_ids).toHaveLength(2);
-  expect(extra.unlocked_profile_ids).toEqual(expect.arrayContaining(["learner", "other"]));
+  expect(extra).not.toHaveProperty("unlocked_profile_ids");
 
   const roundTrip = await call(`${path}/extra`, "PUT", extra);
   expect(roundTrip.status).toBe(200);
@@ -941,13 +919,11 @@ it("旧 API の PUT は手動の割り当てがあってもグループの免除
 
   const addManualUnlock = await call(`${path}/extra`, "PUT", {
     profile_ids: extra.profile_ids,
-    unlocked_profile_ids: [...extra.unlocked_profile_ids, "new"],
+    unlocked_profile_ids: ["new"],
   });
-  expect(addManualUnlock.status).toBe(200);
-  expect(await readManualUnlocks()).toEqual([
-    expect.objectContaining({ stageId: "extra", userId: "new", via: "staff" }),
-    ...before,
-  ]);
+  expect(addManualUnlock.status).toBe(400);
+  expect(await addManualUnlock.json()).toEqual({ error: "前提の免除は廃止しました" });
+  expect(await readManualUnlocks()).toEqual(before);
 });
 
 it("PUTの読み取り後に案内が更新されても、残る人の案内と割り当ての記録を保持する", async () => {

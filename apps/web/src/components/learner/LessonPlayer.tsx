@@ -612,9 +612,7 @@ export const LessonPlayer = ({
                             <Check size={13} aria-hidden="true" />
                             {problemLesson?.problem.resultSource === "legacy-pass"
                               ? LEGACY_PROBLEM_PASS_LABEL
-                              : problemLesson?.problem.manual
-                                ? "引き継ぎ"
-                                : "提出済み"}
+                              : "完了"}
                           </>
                         ) : (
                           "未提出"
@@ -963,11 +961,11 @@ const LessonToc = ({
                   const step = problemLessons.get(l.id)?.problem;
                   const lockReason = problemLockReason(step);
                   const details = overview
-                    ? `課題 ・ 提出 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
+                    ? `課題 ・ 完了 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
                     : step?.styleStatus
                       ? STYLE_STATUS_LABELS[step.styleStatus]
                       : step?.state === "submitted"
-                        ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "提出済み"}`
+                        ? `問題 ・ ${step.resultSource === "legacy-pass" ? LEGACY_PROBLEM_PASS_LABEL : "完了"}`
                         : step
                           ? "問題"
                           : l.duration;

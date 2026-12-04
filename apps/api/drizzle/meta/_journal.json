@@ -792,6 +792,20 @@
       "when": 1795046400031,
       "tag": "0115_drop_submission_grading_summary",
       "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "6",
+      "when": 1795046400032,
+      "tag": "0116_drop_prerequisite_exemption",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "6",
+      "when": 1795046400033,
+      "tag": "0117_placement_tests",
+      "breakpoints": true
     }
   ]
 }

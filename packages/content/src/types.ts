@@ -33,6 +33,7 @@ export type StageAudience = "catalog" | "granted";
 
 /** stages/<slug>/stage.json。slug はディレクトリ名。 */
 export interface StageConfig {
+  placement?: { problems: string[]; passRate?: number };
   format?: 1 | 2;
   review?: boolean;
   plannedHours?: number;

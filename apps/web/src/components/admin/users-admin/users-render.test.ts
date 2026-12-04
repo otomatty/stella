@@ -187,7 +187,7 @@ describe("ユーザーの詳細", () => {
       "週次の育成メモ",
       "アカウント",
       "ロールを変える",
-      "課題を手で済みにする",
+      "完了状態の変更",
       "削除する…",
     ]) {
       expect(html).toContain(text);
@@ -229,7 +229,7 @@ describe("ユーザーの詳細", () => {
     );
     expect(html).toContain("(あなた)");
     expect(html).not.toContain("ロールを変える");
-    expect(html).not.toContain("課題を手で済みにする");
+    expect(html).not.toContain("完了状態の変更");
     expect(html).not.toContain("削除する…");
   });
 

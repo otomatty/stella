@@ -38,7 +38,10 @@ import {
 } from "../../shared/src/tasks/problem-steps.js";
 import { problemFiles, type TaskProblem } from "../../shared/src/tasks/problems.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
-import { isIslandWithoutRequirements } from "../../shared/src/skill-map/islands.js";
+import {
+  isIslandWithoutRequirements,
+  SKILL_MAP_ISLANDS,
+} from "../../shared/src/skill-map/islands.js";
 import { sortNatural } from "./natural-order.mjs";
 import { parseQuiz } from "./parse-quiz.js";
 import { parseKnowledge, readKnowledgeMetadata } from "./parse-knowledge.js";
@@ -53,11 +56,18 @@ import {
 import { parseSlides } from "./parse-slides.js";
 import { splitSlides } from "./split-slides.js";
 import { type CodingRule, readCodingRules } from "./coding-rules.js";
-import type { StageColor, StageConfig, QuizSeed } from "./types.js";
+import type { StageColor, StageConfig, QuizQuestionSeed, QuizSeed } from "./types.js";
 
 export type ContentLesson = Omit<WebLesson, "type"> & { type: LessonType };
 type ContentSection = Omit<WebSection, "lessons"> & { lessons: ContentLesson[] };
-export type ContentStage = Omit<WebStage, "sections"> & { sections?: ContentSection[] };
+export type ContentStage = Omit<WebStage, "sections"> & {
+  sections?: ContentSection[];
+  placement?: {
+    problems: { task_id: string; problem_id: string }[];
+    passRate: number;
+    questions: QuizQuestionSeed[];
+  };
+};
 
 /** 既存コード互換。新ステージのテナントは stage.json の tenantId。 */
 export const TENANT_ID = "ses";
@@ -825,6 +835,7 @@ function buildOneStage(
   // 線を引く親。省略時は前提が 1 つならそれ (下流が「無い」を解釈しなくて済む)。
   // ただし appearances 持ちは補完しない — 扇ごとの親は appearancePrerequisites が持つので、
   // 全扇が同じ前提を指して和集合が 1 件になっても、このステージに parent は付かない。
+  const placement = readPlacement(stageDir, slug, config);
   const prerequisiteSlugs = (config.prerequisites ?? []).map((p) => p.trim());
   const hasAppearances = (config.appearances?.length ?? 0) > 0;
   const parent =
@@ -834,6 +845,7 @@ function buildOneStage(
   return {
     stage: {
       id: slug,
+      ...(placement ? { placement } : {}),
       ...(config.completion ? { completion: config.completion } : {}),
       ...(config.format === 2 ? { format: 2 as const, environment: config.environment } : {}),
       ...(config.plannedHours === undefined ? {} : { duration: config.plannedHours }),
@@ -863,6 +875,83 @@ function buildOneStage(
     units,
     refLessons,
   };
+}
+
+function readPlacement(
+  stageDir: string,
+  slug: string,
+  config: StageConfig,
+): ContentStage["placement"] {
+  const directory = join(stageDir, "placement");
+  const prefix = `stages/${slug}/placement`;
+  const placement = config.placement;
+  if (placement === undefined) {
+    if (existsSync(directory)) throw new Error(`${prefix}: stage.json に placement が必要です`);
+    return undefined;
+  }
+  if (
+    !placement ||
+    !Array.isArray(placement.problems) ||
+    placement.problems.length < 1 ||
+    placement.problems.length > 2 ||
+    placement.problems.some((ref) => typeof ref !== "string" || !/^[^#\s]+#[^#\s]+$/.test(ref)) ||
+    new Set(placement.problems).size !== placement.problems.length
+  ) {
+    throw new Error(`${prefix}: problems に重複のない課題 ID#問題 ID を 1〜2 件指定してください`);
+  }
+  const passRate = placement.passRate === undefined ? 0.8 : placement.passRate;
+  if (!Number.isFinite(passRate) || passRate < 0 || passRate > 1)
+    throw new Error(`${prefix}: passRate は 0〜1 で指定してください`);
+  if (!config.prerequisites?.length)
+    throw new Error(`${prefix}: 前提のあるステージにだけ設定できます`);
+  if (
+    SKILL_MAP_ISLANDS.some(
+      ({ category, revealOneAtATime }) => category === config.category && revealOneAtATime,
+    )
+  )
+    throw new Error(`${prefix}: ステージを順に公開するコースには設定できません`);
+  const file = join(directory, "quiz.md");
+  if (!existsSync(file)) throw new Error(`${prefix}/quiz.md がありません`);
+  let questions: QuizQuestionSeed[];
+  try {
+    questions = parseKnowledge(readFileSync(file, "utf8"));
+  } catch (error) {
+    throw new Error(`${prefix}/quiz.md: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (questions.length < 5) throw new Error(`${prefix}/quiz.md: 設問は 5 問以上必要です`);
+  return {
+    problems: placement.problems.map((ref) => {
+      const [task_id, problem_id] = ref.split("#");
+      return { task_id, problem_id };
+    }),
+    passRate,
+    questions,
+  };
+}
+
+function assertPlacementProblems(stages: ContentStage[], tasks: TaskSeed[]): void {
+  const bySlug = new Map(stages.map((stage) => [stage.id, stage]));
+  const byTask = new Map(tasks.map((task) => [task.definition.id, task]));
+  for (const stage of stages) {
+    if (!stage.placement) continue;
+    const ancestors = new Set<string>();
+    const pending = [...(stage.prerequisites ?? [])];
+    for (const slug of pending) {
+      if (ancestors.has(slug)) continue;
+      ancestors.add(slug);
+      pending.push(...(bySlug.get(slug)?.prerequisites ?? []));
+    }
+    for (const { task_id, problem_id } of stage.placement.problems) {
+      const prefix = `stages/${stage.id}/placement: ${task_id}#${problem_id}`;
+      const task = byTask.get(task_id);
+      if (!task?.definition.problems?.some(({ id }) => id === problem_id))
+        throw new Error(`${prefix} が存在しません`);
+      if (!ancestors.has(task.stageId))
+        throw new Error(`${prefix} は前提ステージの問題を指定してください`);
+      if (["ci-deploy", "git-record"].includes(task.bundle.manifest.runner))
+        throw new Error(`${prefix} は飛び級テストに使えない runner です`);
+    }
+  }
 }
 
 /**
@@ -1014,6 +1103,7 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
   // 閉じた granted 鎖は、循環より先に「有効な根に着かない」として落とす。
   assertGrantedAudienceGraph(stages);
   assertPrerequisiteCycles(stages);
+  assertPlacementProblems(stages, tasks);
   resolveTaskRefs(tasks, stages, refLessonsByStage);
 
   const codingRules = readCodingRules(dirname(stagesRoot));
