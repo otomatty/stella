@@ -3,10 +3,8 @@
   "brief": {
     "goal": "延滞日数の入力を数値か空でない文字列に分け、有限な数値にできる場合だけ採用できる。",
     "stuck": "同じ延滞日数が数値と文字列で届き、空欄や有限でない入力も混ざる。",
-    "points": [
-      "数値と空でない文字列から days を用意し、有限な数値だけを採用する。"
-    ],
-    "leaveOut": "日数が整数または非負であることや、文字列の数値表記の詳しい規則は扱わない。"
+    "points": ["数値と空でない文字列から days を用意し、有限な数値だけを採用する。"],
+    "leaveOut": ["日数が整数または非負であることや、文字列の数値表記の詳しい規則は扱わない。"]
   },
   "summary": [
     "数値はそのまま、空でない文字列は Number で変換する",
@@ -40,36 +38,27 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "入力",
-          "入力の型"
-        ]
+        "items": ["入力", "入力の型"]
       },
       "beats": [
         {
           "say": "貸出端末から届いた延滞日数は、数値の 3 です。",
           "speech": "貸出端末から届いた延滞日数は、数値のさんです。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "set": {
             "入力": "3"
           }
         },
         {
           "say": "紙から入力した日数は、空白付きの文字列です。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "set": {
             "入力": "\" 9 \""
           }
         },
         {
           "say": "空欄も文字列で届きます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "set": {
             "入力": "\" \""
           }
@@ -119,28 +108,17 @@
         "  return Number.isFinite(days) ? days : null;",
         "}"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "value の型",
-          "days の型",
-          "空白を除いた文字列",
-          "days"
-        ]
+        "items": ["value の型", "days の型", "空白を除いた文字列", "days"]
       },
       "beats": [
         {
           "say": "日数を入れる変数は number 型にします。",
           "speech": "日数を入れる変数はナンバー型にします。",
-          "type": [
-            1
-          ],
-          "focus": [
-            1
-          ],
+          "type": [1],
+          "focus": [1],
           "set": {
             "value の型": "unknown",
             "days の型": "number"
@@ -148,22 +126,15 @@
         },
         {
           "say": "数値と確かめた側では、その値を使います。",
-          "type": [
-            2,
-            3
-          ],
-          "focus": [
-            3
-          ],
+          "type": [2, 3],
+          "focus": [3],
           "set": {
             "value の型": "number"
           }
         },
         {
           "say": "次に、文字列かを確かめます。",
-          "type": [
-            4
-          ],
+          "type": [4],
           "part": {
             "line": 4,
             "text": "typeof value === \"string\""
@@ -186,12 +157,8 @@
         {
           "say": "文字が残っている側では Number で変換します。",
           "speech": "文字が残っている側ではナンバーで変換します。",
-          "type": [
-            5
-          ],
-          "focus": [
-            5
-          ],
+          "type": [5],
+          "focus": [5],
           "set": {
             "days": "9"
           }
@@ -199,14 +166,8 @@
         {
           "say": "空白だけの場合は、ここで null を返します。",
           "speech": "空白だけの場合は、ここでヌルを返します。",
-          "type": [
-            6,
-            7,
-            8
-          ],
-          "focus": [
-            7
-          ],
+          "type": [6, 7, 8],
+          "focus": [7],
           "set": {
             "空白を除いた文字列": "\"\"",
             "days": "未代入"
@@ -249,21 +210,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "days の型",
-          "days",
-          "判定",
-          "結果"
-        ]
+        "items": ["days の型", "days", "判定", "結果"]
       },
       "beats": [
         {
           "say": "数値の経路も、文字列から変換した経路も、ここに来ます。",
-          "focus": [
-            3,
-            5,
-            9
-          ],
+          "focus": [3, 5, 9],
           "set": {
             "days の型": "number"
           }
@@ -271,10 +223,7 @@
         {
           "say": "数値の型でも、Infinity が入る場合があります。",
           "speech": "数値の型でも、インフィニティが入る場合があります。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "set": {
             "days": "Infinity"
           }
@@ -314,24 +263,21 @@
           "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
         },
         {
-          "ref": "SRC-mdn-js-number-20261119",
-          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "This means only values of the type number and are finite return true, and non-numbers always return false."
         },
         {
-          "ref": "SRC-typescriptbook-statements-ternary-operator",
-          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
         }
       ],
       "code": [
         "function readLateDays(value: unknown): number | null {",
         "  let days: number;",
-        "  if (typeof value === \"number\") {",
-        "    days = value;",
-        "  } else if (typeof value === \"string\" && value.trim() !== \"\") {",
+        "  if (typeof value === \"number\") { days = value; }",
+        "  else if (typeof value === \"string\" && value.trim() !== \"\") {",
         "    days = Number(value);",
-        "  } else {",
-        "    return null;",
-        "  }",
+        "  } else { return null; }",
         "// A",
         "  return days;",
         "// B",
@@ -340,30 +286,12 @@
         "  return Number.isFinite(value) ? days : null;",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        15
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 12],
       "think": 5,
       "beats": [
         {
           "say": "用意した日数が有限な場合だけ、その日数を返す行はどれですか。",
-          "type": [
-            9,
-            10,
-            11,
-            12,
-            13,
-            14
-          ]
+          "type": [6, 7, 8, 9, 10, 11]
         }
       ]
     },
@@ -378,24 +306,21 @@
           "quote": "The Number.isFinite() static method determines whether the passed value is a finite number — that is, it checks that a given value is a number, and the number is neither positive Infinity, negative Infinity, nor NaN."
         },
         {
-          "ref": "SRC-mdn-js-number-20261119",
-          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+          "ref": "SRC-mdn-js-number-isfinite-20261204",
+          "quote": "This means only values of the type number and are finite return true, and non-numbers always return false."
         },
         {
-          "ref": "SRC-typescriptbook-statements-ternary-operator",
-          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
         }
       ],
       "code": [
         "function readLateDays(value: unknown): number | null {",
         "  let days: number;",
-        "  if (typeof value === \"number\") {",
-        "    days = value;",
-        "  } else if (typeof value === \"string\" && value.trim() !== \"\") {",
+        "  if (typeof value === \"number\") { days = value; }",
+        "  else if (typeof value === \"string\" && value.trim() !== \"\") {",
         "    days = Number(value);",
-        "  } else {",
-        "    return null;",
-        "  }",
+        "  } else { return null; }",
         "// A",
         "  return days;",
         "// B",
@@ -409,13 +334,10 @@
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [
-            11,
-            12
-          ],
+          "focus": [8, 9],
           "mark": [
             {
-              "line": 12,
+              "line": 9,
               "kind": "check"
             }
           ]
@@ -423,13 +345,10 @@
         {
           "say": "A は、判定がないので、Infinity も返ります。",
           "speech": "エーは、判定がないので、インフィニティも返ります。",
-          "focus": [
-            9,
-            10
-          ],
+          "focus": [6, 7],
           "mark": [
             {
-              "line": 10,
+              "line": 7,
               "kind": "cross"
             }
           ]
@@ -437,27 +356,25 @@
         {
           "say": "B は、変換したあとの日数も、有限か確かめます。",
           "speech": "ビーは、変換したあとの日数も、有限か確かめます。",
-          "focus": [
-            11,
-            12
-          ],
+          "focus": [8, 9],
           "mark": [
             {
-              "line": 12,
+              "line": 9,
               "kind": "check"
             }
-          ]
+          ],
+          "part": {
+            "line": 9,
+            "text": "Number.isFinite(days)"
+          }
         },
         {
           "say": "C は、変換前の文字列を調べるので、日数の 9 が返りません。",
           "speech": "シーは、変換前の文字列を調べるので、日数のきゅうが返りません。",
-          "focus": [
-            13,
-            14
-          ],
+          "focus": [10, 11],
           "mark": [
             {
-              "line": 14,
+              "line": 11,
               "kind": "cross"
             }
           ]
@@ -518,47 +435,30 @@
         {
           "say": "端末からの 3 は、そのまま days に入ります。",
           "speech": "端末からのさんは、そのままデイズに入ります。",
-          "focus": [
-            3
-          ]
+          "focus": [3]
         },
         {
           "say": "有限なので、結果も 3 です。",
           "speech": "有限なので、結果もさんです。",
-          "focus": [
-            9
-          ],
-          "row": [
-            0
-          ]
+          "focus": [9],
+          "row": [0]
         },
         {
           "say": "空白付きの 9 は、文字が残るため変換に進みます。",
           "speech": "空白付きのきゅうは、文字が残るため変換に進みます。",
-          "focus": [
-            4,
-            5
-          ]
+          "focus": [4, 5]
         },
         {
           "say": "変換した 9 も有限なので、日数として返ります。",
           "speech": "変換したきゅうも有限なので、日数として返ります。",
-          "focus": [
-            9
-          ],
-          "row": [
-            1
-          ]
+          "focus": [9],
+          "row": [1]
         },
         {
           "say": "空白だけの場合は、変換の前に null を返します。",
           "speech": "空白だけの場合は、変換の前にヌルを返します。",
-          "focus": [
-            7
-          ],
-          "row": [
-            2
-          ]
+          "focus": [7],
+          "row": [2]
         }
       ]
     },
@@ -616,39 +516,23 @@
         {
           "say": "数値の 0 は、有限なのでそのまま返ります。",
           "speech": "数値のゼロは、有限なのでそのまま返ります。",
-          "focus": [
-            3,
-            9
-          ],
-          "row": [
-            0
-          ]
+          "focus": [3, 9],
+          "row": [0]
         },
         {
           "say": "空の文字列も変換の前に外れます。",
-          "focus": [
-            4,
-            7
-          ],
-          "row": [
-            1
-          ]
+          "focus": [4, 7],
+          "row": [1]
         },
         {
-          "say": "文字列の休は、数値への変換までは進みます。",
-          "focus": [
-            5
-          ]
+          "say": "休という文字列も、数値への変換までは進みます。",
+          "focus": [5]
         },
         {
           "say": "変換結果は有限ではないので、null が返ります。",
           "speech": "変換結果は有限ではないので、ヌルが返ります。",
-          "focus": [
-            9
-          ],
-          "row": [
-            2
-          ]
+          "focus": [9],
+          "row": [2]
         }
       ]
     },
@@ -687,20 +571,13 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "days",
-          "判定",
-          "戻り値"
-        ]
+        "items": ["days", "判定", "戻り値"]
       },
       "beats": [
         {
           "say": "Infinity は数値を受け取る側に入ります。",
           "speech": "インフィニティは数値を受け取る側に入ります。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "set": {
             "days": "Infinity"
           }
@@ -718,9 +595,7 @@
         },
         {
           "say": "この入力は、集計する日数から外れます。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "set": {
             "戻り値": "null"
           }

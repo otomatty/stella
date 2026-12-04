@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-json-stringify-20261204]
+sourceRefs: [SRC-mdn-js-json-stringify-20261204, SRC-mdn-js-json-parse-20261204]
 id: 7-1-2
 title: 記録に添える値を JSON 文字列にする
 takeaway: "文字列の棚コードを JSON.stringify に渡すと、引用符を含む JSON 文字列になります。"

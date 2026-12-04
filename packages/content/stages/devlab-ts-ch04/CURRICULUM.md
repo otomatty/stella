@@ -245,10 +245,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6-1-1 | `l1-check-arrays/t1-is-array` | 配列かを確かめる | 図書室の受取記録を `Array.isArray` で調べ、配列だと分かった側で件数を読める。 | Array.isArray | 問1〜問3 | 未作成 |
-| 6-1-2 | `l1-check-arrays/t2-classify-values` | 個別の種類を先に拾う | 値が `null` か配列かを先に調べ、残った読取値には `typeof` の結果を使える。 | — | 問4〜問8 | 未作成 |
-| 6-1-3 | `l1-check-arrays/t3-unknown-elements` | 要素ごとに型を確認する | `readonly unknown[]` で受け取った棚札候補から、文字列の値だけを表示できる。 | — | 問9〜問13 | 未作成 |
-| 6-1-4 | `l1-check-arrays/t4-preserve-element-unknown` | 配列の中身の確認を続ける | 配列だと分かった返却記録を `readonly unknown[]` として読み、各要素の型を確かめられる。 | — | 問14〜問18 | 未作成 |
+| 6-1-1 | `l1-check-arrays/t1-is-array` | 配列かを確かめる | 図書室の受取記録を `Array.isArray` で調べ、配列だと分かった側で件数を読める。 | Array.isArray | 問1〜問3 | 新方式 |
+| 6-1-2 | `l1-check-arrays/t2-classify-values` | 個別の種類を先に拾う | 値が `null` か配列かを先に調べ、残った読取値には `typeof` の結果を使える。 | — | 問4〜問8 | 新方式 |
+| 6-1-3 | `l1-check-arrays/t3-unknown-elements` | 要素ごとに型を確認する | `readonly unknown[]` で受け取った棚札候補から、文字列の値だけを表示できる。 | — | 問9〜問13 | 新方式 |
+| 6-1-4 | `l1-check-arrays/t4-preserve-element-unknown` | 配列の中身の確認を続ける | 配列だと分かった返却記録を `readonly unknown[]` として読み、各要素の型を確かめられる。 | — | 問14〜問18 | 新方式 |
 
 問1 は 5-2-4 の復習です。問7・問8 は既習の `Date` に 5-2-5 の `instanceof` を使い、有効な日時を入力例にします。6-1-4 では `Array.isArray` の判定から要素の型までは分からないことを確かめ、単独の要素に `unknown` の注釈を付ける問17 ともつなげます。
 
@@ -256,8 +256,8 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6-2-1 | `l2-select-values/t1-object-without-array` | null と配列を除く | 読み込んだ蔵書情報が `object` に当たり、かつ `null` と配列のどちらでもないことを確かめられる。 | — | 問19・問20 | 未作成 |
-| 6-2-2 | `l2-select-values/t2-normalize-number` | 違う型の値から有限な数値を得る | 延滞日数の入力を数値か空でない文字列に分け、有限な数値にできる場合だけ採用できる。 | — | 応用問題 | 未作成 |
+| 6-2-1 | `l2-select-values/t1-object-without-array` | null と配列を除く | 読み込んだ蔵書情報が `object` に当たり、かつ `null` と配列のどちらでもないことを確かめられる。 | — | 問19・問20 | 新方式 |
+| 6-2-2 | `l2-select-values/t2-normalize-number` | 違う型の値から有限な数値を得る | 延滞日数の入力を数値か空でない文字列に分け、有限な数値にできる場合だけ採用できる。 | — | 応用問題 | 新方式 |
 
 問20では `JSON.parse` と `unknown` を 5-3-6 と同じ要領で使います。6-2-2 は空文字列や空白だけの文字列を変換前に外します。数値型になったことと有限であることはそれぞれ確かめます。
 
@@ -271,11 +271,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 7-1-1 | `l1-exhaustiveness/t1-never-return` | 呼び出し元へ値を返さない関数を書く | 読取を中断する `stopCatalogRead` に戻り値 `never` を書き、必ず例外を投げる関数を作れる。 | never | — | 未作成 |
-| 7-1-2 | `l1-exhaustiveness/t2-json-stringify` | 記録に添える値を JSON 文字列にする | 文字列の棚コードを `JSON.stringify` に渡し、引用符を含む表示で記録できる。 | JSON.stringify | — | 未作成 |
-| 7-1-3 | `l1-exhaustiveness/t3-check-unhandled` | 残りの候補が無いことを確かめる | 閲覧券の区分を `switch` で分け、`default` に残る値を `never` 型の引数に渡して分岐の漏れを検出できる。 | 網羅性のチェック | 問1〜問6 | 未作成 |
-| 7-1-4 | `l1-exhaustiveness/t4-check-tagged-record` | オブジェクト全体の候補を確かめる | `{ channel: "desk"; counterCode: string }` と `{ channel: "box"; binCode: string }` を分け、残るオブジェクト全体を `never` 型の引数に渡せる。 | — | 問7〜問14 | 未作成 |
-| 7-1-5 | `l1-exhaustiveness/t5-count-with-switch` | 分岐を確認しながら分類ごとに数える | 資料の貸出経路を `switch` で集計し、各回は `break` でその分岐を出て、未処理の経路は `default` の型の確認で見つけられる。 | — | 問15〜問20・応用問題 | 未作成 |
+| 7-1-1 | `l1-exhaustiveness/t1-never-return` | 呼び出し元へ値を返さない関数を書く | 読取を中断する `stopCatalogRead` に戻り値 `never` を書き、必ず例外を投げる関数を作れる。 | never | — | 新方式 |
+| 7-1-2 | `l1-exhaustiveness/t2-json-stringify` | 記録に添える値を JSON 文字列にする | 文字列の棚コードを `JSON.stringify` に渡し、引用符を含む表示で記録できる。 | JSON.stringify | — | 新方式 |
+| 7-1-3 | `l1-exhaustiveness/t3-check-unhandled` | 残りの候補が無いことを確かめる | 閲覧券の区分を `switch` で分け、`default` に残る値を `never` 型の引数に渡して分岐の漏れを検出できる。 | 網羅性のチェック | 問1〜問6 | 新方式 |
+| 7-1-4 | `l1-exhaustiveness/t4-check-tagged-record` | オブジェクト全体の候補を確かめる | `{ channel: "desk"; counterCode: string }` と `{ channel: "box"; binCode: string }` を分け、残るオブジェクト全体を `never` 型の引数に渡せる。 | — | 問7〜問14 | 新方式 |
+| 7-1-5 | `l1-exhaustiveness/t5-count-with-switch` | 分岐を確認しながら分類ごとに数える | 資料の貸出経路を `switch` で集計し、各回は `break` でその分岐を出て、未処理の経路は `default` の型の確認で見つけられる。 | — | 問15〜問20・応用問題 | 新方式 |
 
 7-1-1 では `void` の検証からは呼び出し元へ戻れることも、実行の行き先で振り返ります。7-1-2 の例には JSON にできる文字列を使います。7-1-3 の補助関数には問題と異なる名前 `rejectUnlistedPass` を使い、候補を 1 つ増やしたときに `default` の呼び出しが型検査で止まる箇所を示します。7-1-5 では `break` のあと次の資料へ進みます。問14 の一般の文字列の検証と問20の優先順は既習の組み合わせです。
 

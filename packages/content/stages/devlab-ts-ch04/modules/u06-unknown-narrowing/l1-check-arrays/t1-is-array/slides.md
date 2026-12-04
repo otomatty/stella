@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-array-length-20261204]
+sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-array-length-20261204, SRC-mdn-js-typeof, SRC-mdn-js-return-20261119]
 id: 6-1-1
 title: 配列かを確かめる
 takeaway: "受取記録を Array.isArray で確かめると、配列だと分かった側で件数を読めます。"

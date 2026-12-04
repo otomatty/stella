@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-never, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-switch, SRC-mdn-js-json-stringify-20261204]
+sourceRefs: [SRC-typescriptbook-statements-never, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-switch, SRC-mdn-js-json-stringify-20261204, SRC-mdn-js-switch-20261130, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-exception]
 id: 7-1-3
 title: 残りの候補が無いことを確かめる
 takeaway: "switch の default で残った値を never 型の引数に渡すと、case の書き忘れを型検査で見つけられます。"

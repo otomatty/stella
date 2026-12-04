@@ -13129,6 +13129,87 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t1-regex-boundaries/video.json",
+      "scene": "shelf-tag-results",
+      "contentHash": "706288115e410914babad292d3ee79bbd3c5164e3da307c66690c241db24ccc3",
+      "checkedAt": "2026-12-04T07:39:08.182Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t2-regex-quantity/video.json",
+      "scene": "allowed-return-ids",
+      "contentHash": "f080fb4b4865457da4733631d50b3bfee1468818848d563511136e6042af3868",
+      "checkedAt": "2026-12-04T07:40:26.791Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t2-regex-quantity/video.json",
+      "scene": "choose-return-counts-answer",
+      "contentHash": "08bb2f72f978928c2884bf4f95f086b06fbc8a9bfd05f1b7e47d869cba262c62",
+      "checkedAt": "2026-12-04T07:40:18.937Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t2-regex-quantity/video.json",
+      "scene": "choose-return-counts-quiz",
+      "contentHash": "53f5dbb27dff6a7c017fb2320255aed139c440f47a1f88d010b567b41fd9b7c0",
+      "checkedAt": "2026-12-04T07:40:12.906Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t2-regex-quantity/video.json",
+      "scene": "count-hyphen-and-digits",
+      "contentHash": "d406104b4b3ac42339b68bde4d9a23ef1a1743c0b087fd1acd38514bd3d11185",
+      "checkedAt": "2026-12-04T07:39:51.732Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t2-regex-quantity/video.json",
+      "scene": "rejected-return-ids",
+      "contentHash": "8cda21c075727347d4079f2990c72806611056eff7b1d9d760a26f6712a2cae9",
+      "checkedAt": "2026-12-04T07:40:41.755Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t2-regex-quantity/video.json",
+      "scene": "return-id-inputs",
+      "contentHash": "8d81570a05aa704b62d99888049a5c042d707a220da48f95b317479618cd9cff",
+      "checkedAt": "2026-12-04T07:39:44.435Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
+      "scene": "catalog-unavailable",
+      "contentHash": "061d10b7c59b84436c3fe5c4d10338710cfa541a6af89e3a29898c302bd07eca",
+      "checkedAt": "2026-12-04T07:40:49.327Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
+      "scene": "catch-catalog-failure",
+      "contentHash": "ec5ee53b4ebdd27dd15559620aa15ff2333a4024d8ae5dd140ebfb99af330f99",
+      "checkedAt": "2026-12-04T07:40:57.190Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@5",
+  "unitId": "devlab-ts-ch04/u06-unknown-narrowing@6",
   "contentHash": "a8d572cb34a7ceacaff3243139ece61e5ceba8a89be0e6abd922b67843e4dbec",
   "environmentRef": "ts-test-01@1",
   "uses": [
@@ -10,9 +10,11 @@
         "SRC-mdn-js-array-isarray-20261204",
         "SRC-typescriptbook-statements-unknown",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-mdn-js-array-length-20261204"
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "配列の判定、配列と分かった分岐での件数の読み取りを説明。",
+      "usedFor": "スライドと絵コンテで参照。受取記録を配列か確かめて件数を読む流れを、型検査・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -23,9 +25,12 @@
         "SRC-mdn-js-array-isarray-20261204",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-mdn-js-date"
+        "SRC-mdn-js-date",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "null と配列の個別判定、残りの typeof と instanceof による Date の確認を説明。",
+      "usedFor": "スライドと絵コンテで参照。null と配列を先に分け、残りの typeof を確認。Date の個別判定はスライドで説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -37,9 +42,11 @@
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-typescriptbook-statements-for-of"
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "読み取り専用の配列の要素を for-of と typeof で確かめ、プロパティ確認との共通点を説明。",
+      "usedFor": "スライドと絵コンテで参照。読み取り専用配列から棚札候補を一つずつ取り出し、文字列だけを表示する流れを説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -52,9 +59,13 @@
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "配列の外形と中身の判定を分け、添字で読む場合も要素を unknown として確認する例。",
+      "usedFor": "スライドと絵コンテで参照。返却記録を readonly unknown[] で受け直し、数値の要素だけを足す流れを説明。添字で読む例はスライドに掲載。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -65,9 +76,11 @@
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-mdn-js-array-isarray-20261204",
         "SRC-mdn-js-json-parse-20261204",
-        "SRC-typescriptbook-statements-unknown"
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-and-20261119"
       ],
-      "usedFor": "null と配列を除いたオブジェクトの判定と、JSON.parse の構文エラーとの区別を説明。",
+      "usedFor": "スライドと絵コンテで参照。蔵書情報の候補を選ぶ三条件を確認。JSON.parse の構文エラーとの違いはスライドで説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -79,9 +92,11 @@
         "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
         "SRC-mdn-js-number-20261119",
         "SRC-mdn-js-trim-20261119",
-        "SRC-mdn-js-number-isfinite-20261204"
+        "SRC-mdn-js-number-isfinite-20261204",
+        "SRC-mdn-js-typeof",
+        "SRC-typescriptbook-statements-ternary-operator"
       ],
-      "usedFor": "入力の型、空白を除いた文字列、数値への変換と有限性を順に確認する例。",
+      "usedFor": "スライドと絵コンテで参照。数値と文字列の分岐、空欄の除外と有限性の確認を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

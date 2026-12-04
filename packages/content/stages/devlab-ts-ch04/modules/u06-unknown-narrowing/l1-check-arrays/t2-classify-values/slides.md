@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-date]
+sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-date, SRC-mdn-js-typeof, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 6-1-2
 title: 個別の種類を先に拾う
 takeaway: "null や配列を別の種類に分けたいときは、個別に調べてから残った値に typeof を使います。"

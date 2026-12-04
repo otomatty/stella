@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-switch, SRC-mdn-js-break-20261204, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-statements-never, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-json-stringify-20261204]
+sourceRefs: [SRC-typescriptbook-statements-switch, SRC-mdn-js-break-20261204, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-statements-never, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-json-stringify-20261204, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-switch-20261130, SRC-typescriptbook-statements-exception]
 id: 7-1-5
 title: 分岐を確認しながら分類ごとに数える
 takeaway: "貸出経路ごとに switch で数え、break で次の資料へ進み、残った経路は default で確かめます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-never, SRC-typescriptbook-statements-switch, SRC-mdn-js-json-stringify-20261204]
+sourceRefs: [SRC-typescriptbook-values-types-variables-discriminated-union, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-never, SRC-typescriptbook-statements-switch, SRC-mdn-js-json-stringify-20261204, SRC-typescriptbook-statements-exception, SRC-mdn-js-switch-20261130, SRC-mdn-js-return-20261119]
 id: 7-1-4
 title: オブジェクト全体の候補を確かめる
 takeaway: "共通のプロパティで型を分け、default ではオブジェクト全体を never 型の引数に渡します。"

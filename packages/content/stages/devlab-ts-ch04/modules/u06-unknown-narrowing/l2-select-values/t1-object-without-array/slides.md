@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-array-isarray-20261204, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-unknown]
+sourceRefs: [SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-array-isarray-20261204, SRC-mdn-js-json-parse-20261204, SRC-typescriptbook-statements-unknown, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-and-20261119]
 id: 6-2-1
 title: null と配列を除く
 takeaway: "蔵書情報として扱う候補は、typeof が object で、null でも配列でもない値に絞ります。"

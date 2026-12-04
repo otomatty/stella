@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-for-of]
+sourceRefs: [SRC-typescriptbook-statements-unknown, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-for-of, SRC-mdn-js-typeof, SRC-mdn-js-comparison-20261119]
 id: 6-1-3
 title: 要素ごとに型を確認する
 takeaway: "readonly unknown[] の要素は、一つずつ型を確かめてから使います。"

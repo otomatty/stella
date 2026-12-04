@@ -3,15 +3,10 @@
   "brief": {
     "goal": "配列だと分かった返却記録を `readonly unknown[]` として読み、各要素の型を確かめられる。",
     "stuck": "返却記録が配列だと分かっても、冊数の数値と文字列のメモが同じ一覧に入っている。",
-    "points": [
-      "配列を readonly unknown[] で受け直し、数値と確かめた要素だけ合計に足す。"
-    ],
-    "leaveOut": "添字で取り出す別の例と、数値型の中での有限性の確認は扱わない。"
+    "points": ["配列を readonly unknown[] で受け直し、数値と確かめた要素だけ合計に足す。"],
+    "leaveOut": ["添字で取り出す別の例と、数値型の中での有限性の確認は扱わない。"]
   },
-  "summary": [
-    "配列を readonly unknown[] で受け直す",
-    "要素を調べ、数値だけを合計に足す"
-  ],
+  "summary": ["配列を readonly unknown[] で受け直す", "要素を調べ、数値だけを合計に足す"],
   "scenes": [
     {
       "id": "read-unchecked-return-entry",
@@ -49,19 +44,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "返却記録",
-          "entries の型",
-          "entry の型",
-          "型検査"
-        ]
+        "items": ["返却記録", "entries の型", "entry の型", "型検査"]
       },
       "beats": [
         {
           "say": "返却記録には、冊数の数値が入っています。",
-          "focus": [
-            11
-          ],
+          "focus": [11],
           "set": {
             "返却記録": "[2, \"4\", 5]"
           }
@@ -77,9 +65,7 @@
         {
           "say": "配列と分かった値を、entries で受け直します。",
           "speech": "配列と分かった値を、エントリーズで受け直します。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "set": {
             "entries の型": "readonly unknown[]"
           }
@@ -87,18 +73,14 @@
         {
           "say": "取り出した要素の型は unknown です。",
           "speech": "取り出した要素の型はアンノウンです。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "entry の型": "unknown"
           }
         },
         {
           "say": "そのまま合計に足そうとすると、型検査で止まります。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "mark": [
             {
               "line": 7,
@@ -145,47 +127,36 @@
         "  return total;",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
       "panel": {
         "kind": "values",
-        "items": [
-          "value の型",
-          "entries の型",
-          "entry の型"
-        ]
+        "items": ["value の型", "entries の型", "entry の型"]
       },
       "beats": [
         {
           "say": "受取口では、value の型は unknown です。",
           "speech": "受取口では、バリューの型はアンノウンです。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "set": {
             "value の型": "unknown"
           }
         },
         {
           "say": "最初の判定で、配列以外を外します。",
-          "focus": [
-            1,
-            2
-          ]
+          "focus": [1, 2]
         },
         {
-          "say": "配列を readonly unknown[] で受け直します。",
+          "say": "残った value の型は any の配列です。",
+          "speech": "残ったバリューの型はエニーの配列です。",
+          "focus": [4],
+          "set": {
+            "value の型": "any[]"
+          }
+        },
+        {
+          "say": "読み取り専用の unknown の配列で受け直します。",
           "speech": "配列をリードオンリーアンノウンの配列で受け直します。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "set": {
             "entries の型": "readonly unknown[]"
           }
@@ -193,35 +164,21 @@
         {
           "say": "取り出した要素の型は、まだ unknown です。",
           "speech": "取り出した要素の型は、まだアンノウンです。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "entry の型": "unknown"
           }
         },
         {
           "say": "要素を使う前に、数値かを確かめます。",
-          "type": [
-            7
-          ],
-          "focus": [
-            7
-          ]
+          "type": [7],
+          "focus": [7]
         },
         {
           "say": "条件の内側では number なので、合計に足します。",
           "speech": "条件の内側ではナンバーなので、合計に足します。",
-          "type": [
-            8,
-            9,
-            10,
-            11,
-            12
-          ],
-          "focus": [
-            8
-          ],
+          "type": [8, 9, 10, 11, 12],
+          "focus": [8],
           "set": {
             "entry の型": "number"
           }
@@ -249,9 +206,7 @@
       ],
       "code": [
         "function tallyReturns(value: unknown): number {",
-        "  if (!Array.isArray(value)) {",
-        "    return 0;",
-        "  }",
+        "  if (!Array.isArray(value)) { return 0; }",
         "// A",
         "  const entries: readonly unknown[] = [value];",
         "// B",
@@ -260,39 +215,17 @@
         "  const entries: readonly unknown[] = [];",
         "  let total = 0;",
         "  for (const entry of entries) {",
-        "    if (typeof entry === \"number\") {",
-        "      total += entry;",
-        "    }",
+        "    if (typeof entry === \"number\") { total += entry; }",
         "  }",
         "  return total;",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
+      "show": [0, 1, 8, 9, 10, 11, 12, 13],
       "think": 5,
       "beats": [
         {
           "say": "届いた要素をそのまま調べるには、どの行を書きますか。",
-          "type": [
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ]
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ]
     },
@@ -317,9 +250,7 @@
       ],
       "code": [
         "function tallyReturns(value: unknown): number {",
-        "  if (!Array.isArray(value)) {",
-        "    return 0;",
-        "  }",
+        "  if (!Array.isArray(value)) { return 0; }",
         "// A",
         "  const entries: readonly unknown[] = [value];",
         "// B",
@@ -328,9 +259,7 @@
         "  const entries: readonly unknown[] = [];",
         "  let total = 0;",
         "  for (const entry of entries) {",
-        "    if (typeof entry === \"number\") {",
-        "      total += entry;",
-        "    }",
+        "    if (typeof entry === \"number\") { total += entry; }",
         "  }",
         "  return total;",
         "}"
@@ -340,13 +269,10 @@
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [4, 5],
           "mark": [
             {
-              "line": 7,
+              "line": 5,
               "kind": "check"
             }
           ]
@@ -354,13 +280,10 @@
         {
           "say": "A は、届いた一覧全体が、一つの要素になります。",
           "speech": "エーは、届いた一覧全体が、一つの要素になります。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [2, 3],
           "mark": [
             {
-              "line": 5,
+              "line": 3,
               "kind": "cross"
             }
           ]
@@ -368,27 +291,25 @@
         {
           "say": "B は、元の配列の各要素を unknown として読めます。",
           "speech": "ビーは、元の配列の各要素をアンノウンとして読めます。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [4, 5],
           "mark": [
             {
-              "line": 7,
+              "line": 5,
               "kind": "check"
             }
-          ]
+          ],
+          "part": {
+            "line": 5,
+            "text": "= value"
+          }
         },
         {
           "say": "C は、空の配列を作るので、届いた値を調べません。",
           "speech": "シーは、空の配列を作るので、届いた値を調べません。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [6, 7],
           "mark": [
             {
-              "line": 9,
+              "line": 7,
               "kind": "cross"
             }
           ]
@@ -433,19 +354,13 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "entry",
-          "判定",
-          "total"
-        ]
+        "items": ["entry", "判定", "total"]
       },
       "beats": [
         {
           "say": "最初の数値を足したところで、合計は 2 です。",
           "speech": "最初の数値を足したところで、合計はにです。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "set": {
             "total": "2"
           }
@@ -453,18 +368,14 @@
         {
           "say": "次の要素は文字列の 4 です。",
           "speech": "次の要素は文字列のよんです。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "set": {
             "entry": "\"4\""
           }
         },
         {
           "say": "数値の条件が成り立ちません。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "set": {
             "判定": "false"
           }
@@ -472,9 +383,7 @@
         {
           "say": "この回では、合計は 2 のままです。",
           "speech": "この回では、合計はにのままです。",
-          "focus": [
-            6
-          ]
+          "focus": [6]
         }
       ]
     },
@@ -527,26 +436,17 @@
         {
           "say": "一覧の数値は、2 と 5 です。",
           "speech": "一覧の数値は、にとごです。",
-          "focus": [
-            13
-          ]
+          "focus": [13]
         },
         {
           "say": "合計に足すのは、数値と分かった要素だけです。",
-          "focus": [
-            7,
-            8
-          ]
+          "focus": [7, 8]
         },
         {
           "say": "返却冊数の合計は、7 です。",
           "speech": "返却冊数の合計は、ななです。",
-          "focus": [
-            11
-          ],
-          "row": [
-            0
-          ]
+          "focus": [11],
+          "row": [0]
         }
       ]
     }

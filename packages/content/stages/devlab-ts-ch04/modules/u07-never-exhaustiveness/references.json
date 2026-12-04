@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@6",
-  "contentHash": "5fb8256e58adad70294b7361ad12a5de739bcabe231fdf929caf9d57559511a0",
+  "unitId": "devlab-ts-ch04/u07-never-exhaustiveness@7",
+  "contentHash": "fddb2d27d5be7902d1804611fb0d4a61e14e075c76cdab8006879fc79e2ffb97",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,17 +9,23 @@
       "sourceRefs": [
         "SRC-typescriptbook-statements-never",
         "SRC-typescriptbook-functions-void-type",
-        "SRC-typescriptbook-statements-exception"
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-if-else"
       ],
-      "usedFor": "必ず Error を投げる関数の戻り値と、void から呼び出し元へ戻る経路を説明。",
+      "usedFor": "スライドと絵コンテで参照。必ず例外を投げる関数の戻り値の型と、例外処理および void の検証後に進む行を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-exhaustiveness/t2-json-stringify/slides.md",
-      "sourceRefs": ["SRC-mdn-js-json-stringify-20261204"],
-      "usedFor": "棚コードを JSON 文字列に変換し、元の表示と引用符つきの表示を比較。",
+      "sourceRefs": ["SRC-mdn-js-json-stringify-20261204", "SRC-mdn-js-json-parse-20261204"],
+      "usedFor": "スライドと絵コンテで参照。棚コードの元の表示と、JSON 文字列に変換した引用符つきの表示を比較。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -30,9 +36,12 @@
         "SRC-typescriptbook-statements-never",
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-typescriptbook-statements-switch",
-        "SRC-mdn-js-json-stringify-20261204"
+        "SRC-mdn-js-json-stringify-20261204",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-exception"
       ],
-      "usedFor": "never の引数による網羅性のチェックと、候補追加時の診断、未対応の値を添える例外を説明。",
+      "usedFor": "スライドと絵コンテで参照。閲覧券の区分の網羅性と、見学券を追加したときの型診断を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -44,9 +53,12 @@
         "SRC-typescriptlang-handbook-narrowing-20261130",
         "SRC-typescriptbook-statements-never",
         "SRC-typescriptbook-statements-switch",
-        "SRC-mdn-js-json-stringify-20261204"
+        "SRC-mdn-js-json-stringify-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "channel によるオブジェクト全体の絞り込みと、default からの網羅性のチェックを説明。",
+      "usedFor": "スライドと絵コンテで参照。受付場所による返却記録全体の絞り込みと、残った記録の渡し方を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -59,9 +71,12 @@
         "SRC-typescriptbook-statements-for-of",
         "SRC-typescriptbook-statements-never",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-mdn-js-json-stringify-20261204"
+        "SRC-mdn-js-json-stringify-20261204",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-switch-20261130",
+        "SRC-typescriptbook-statements-exception"
       ],
-      "usedFor": "for-of 内の switch と break の行き先、集計後の表示と未処理経路の型検査を説明。",
+      "usedFor": "スライドと絵コンテで参照。貸出経路ごとの集計、break の位置、残った経路の型と表示結果を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
