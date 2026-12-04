@@ -22,7 +22,6 @@ export default defineScenario({
     // vscode:// へ移動させず、入口を見せる。
     await show(t, "[data-testid=open-in-vscode]");
     await t.expect("[data-testid=open-in-vscode]");
-    await t.poster();
     await t.caption("初回は、学習フォルダーを選びます。", { hold: 5500 });
     await t.caption("自分の学習フォルダーを、信頼して開きます。", { hold: 5500 });
     await t.caption("VS Code に課題文と編集するファイルが開きます。", { hold: 5500 });

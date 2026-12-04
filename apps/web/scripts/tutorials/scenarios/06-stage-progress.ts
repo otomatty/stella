@@ -16,7 +16,6 @@ export default defineScenario({
     await t.caption("到達リストで、使い方の進み具合が分かります。", { hold: 5500 });
     await t.expect("[data-testid=stage-first-steps]");
     await show(t, "[data-testid=stage-first-steps]");
-    await t.poster();
     await t.caption("単元ごとに、教材が並んでいます。", { hold: 5500 });
     await show(t, "[data-testid=stage-syllabus]");
     await t.caption("読みたい教材を押すと、学習を始められます。", { hold: 5500 });
