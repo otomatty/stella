@@ -12079,9 +12079,72 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
+      "scene": "check-cart-results",
+      "contentHash": "4a2b14d3e2acf666d409f1d0087dfcc4762fe129a2a00c9147425f983a7f99f9",
+      "checkedAt": "2026-12-04T07:12:07.192Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
+      "scene": "choose-cart-update-answer",
+      "contentHash": "b44488fe51eefd632c586ca9061a3fe3cfb3228e9ec506250b30a7b731afb265",
+      "checkedAt": "2026-12-04T07:12:01.384Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
+      "scene": "choose-cart-update-quiz",
+      "contentHash": "0e18c486bb05d618b25d4566f7e6a6b09418df8ac6e1e438ecada5e024d0fd7c",
+      "checkedAt": "2026-12-04T07:11:56.049Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
+      "scene": "division-assignment",
+      "contentHash": "5011bcb7a3972b8a3b09a1d5099c7338aa7b29ff3b2ad53843727d444bcd3518",
+      "checkedAt": "2026-12-04T07:11:42.106Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t2-divide-assignment/video.json",
       "scene": "store-divided-count",
       "contentHash": "ff420f37c3504175482db4927be238ef708b81476e01fe76aa6bb63604cbcbaf",
       "checkedAt": "2026-12-04T07:11:06.798Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t3-next-value-limit/video.json",
+      "scene": "choose-shelf-condition-quiz",
+      "contentHash": "533654334c0346608e470f05554f074d3955964c2a67791c576ccd95a050c32b",
+      "checkedAt": "2026-12-04T07:12:31.745Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t3-next-value-limit/video.json",
+      "scene": "compare-next-weight",
+      "contentHash": "56f8a45cf7ab0c9f73b8405699fc37b45deaacdc636d435f962dbe8e0959f275",
+      "checkedAt": "2026-12-04T07:12:20.878Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u04-while-loops/l1-progress/t3-next-value-limit/video.json",
+      "scene": "current-weight-is-not-enough",
+      "contentHash": "2fe97d82b7bbd100dba7a5893a42e2cf96e28e1ef142b16f48502b0217778581",
+      "checkedAt": "2026-12-04T07:12:13.994Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
