@@ -27,14 +27,10 @@ BETTER_AUTH_URL = "https://stella.saedgewell.workers.dev"
 # --- AI Gateway (Issue #3) ---
 # wrangler.toml の account_id は deploy 専用 — ランタイムには渡らない。同値を vars に明示する。
 CLOUDFLARE_ACCOUNT_ID = "175c04a4465bcc9815b21176a852f0c0"
-# 未設定なら Anthropic 直叩き。Grok / Workers AI Unified Billing には必須。
+# 未設定なら Anthropic を直接呼ぶ。
 AI_GATEWAY_ID = "stella-ai"
-# CHAT_PROVIDER = "grok"
-# CHAT_MODEL = "grok-4.6"
-# AI_GATEWAY_CF_API_TOKEN は secret (Workers AI Read 等の最小権限。deploy 用 CLOUDFLARE_API_TOKEN と別)。
-#   wrangler secret put AI_GATEWAY_CF_API_TOKEN
 
-# AI エンドポイント (review-draft・発見教材の生成) のレート制限。
+# 発見教材の下書き生成 API のレート制限。
 [[unsafe.bindings]]
 name = "AI_RATE_LIMITER"
 type = "ratelimit"

@@ -8,9 +8,8 @@
  * ## 生成は遅延させる
  *
  * つまずきを検知した瞬間に AI を呼ばない。誰も見ない教材のために課金するうえ、採点
- * (受講者を待たせている処理) に外部 API を挟むことになる。**講師が「下書きを生成」を
- * 押したときに初めて呼ぶ** — AI 添削下書き (`routes/review-draft.ts`) が Editor を
- * 開いた時に遅延生成するのと同じ考え方。
+ * (受講者を待たせている処理) に外部 API を挟むことになる。**管理者が「下書きを生成」を
+ * 押したときに初めて呼ぶ**。
  *
  * ## 鍵が無ければ heuristic に落ちる
  *
@@ -169,7 +168,7 @@ async function buildHeuristicQuestions(
 }
 
 cmsDiscoveryRoute.post("/api/cms/discovery/requests/:id/generate", async (c) => {
-  // AI を叩く口なので、他の生成系と同じレート制限を通す。
+  // 生成リクエストを IP 単位で制限する。
   const limited = await enforceAiRateLimit(c);
   if (limited) return limited;
 
