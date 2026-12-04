@@ -309,7 +309,10 @@
           "speech": "上限ちょうどのろくを渡します。",
           "focus": [5],
           "range": [1, 6],
-          "plot": { "at": 6, "label": "6" }
+          "plot": {
+            "at": 6,
+            "label": "6"
+          }
         },
         {
           "say": "6 は下限の 1 より小さくありません。",
@@ -490,5 +493,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7c3348bd39577b5d302586212f296e2b4ad82d0c20a69f4c352fb5bc169ec733"
+  }
 }
