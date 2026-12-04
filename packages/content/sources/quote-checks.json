@@ -13195,6 +13195,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
+      "scene": "catalog-guide-results",
+      "contentHash": "61420786d2ee5bcc357eea84d45a5775456a49a64ffc80d81c23d3dfe83e716e",
+      "checkedAt": "2026-12-04T07:41:34.836Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
       "scene": "catalog-unavailable",
       "contentHash": "061d10b7c59b84436c3fe5c4d10338710cfa541a6af89e3a29898c302bd07eca",
       "checkedAt": "2026-12-04T07:40:49.327Z",
@@ -13207,6 +13216,78 @@
       "scene": "catch-catalog-failure",
       "contentHash": "ec5ee53b4ebdd27dd15559620aa15ff2333a4024d8ae5dd140ebfb99af330f99",
       "checkedAt": "2026-12-04T07:40:57.190Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
+      "scene": "choose-catalog-return-answer",
+      "contentHash": "07bdf03ec46cae36bf3c706f1de029d824689e0160207479f98f8e8344071231",
+      "checkedAt": "2026-12-04T07:41:13.489Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
+      "scene": "choose-catalog-return-quiz",
+      "contentHash": "3504375cfbf6a5cd12a7adf963f2920e27710c8f2fb528decac4066dd78ee57b",
+      "checkedAt": "2026-12-04T07:41:04.415Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t3-catch-failure/video.json",
+      "scene": "follow-catalog-failure",
+      "contentHash": "683dc3c22b04efa5e7b8bee29b663443403b0306ba5d34d5e4052ada04bf04a4",
+      "checkedAt": "2026-12-04T07:41:21.779Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t4-read-json/video.json",
+      "scene": "catch-broken-shelf-text",
+      "contentHash": "592b2d05081491bf8d4e83938a5814290c24d1f047f989155894d1c90f2e723c",
+      "checkedAt": "2026-12-04T07:42:14.104Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t4-read-json/video.json",
+      "scene": "choose-shelf-parse-answer",
+      "contentHash": "3432377d825fe6f7d05a8ecd9e6e6b0715866e382988e245afdf5381834fe566",
+      "checkedAt": "2026-12-04T07:42:06.400Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t4-read-json/video.json",
+      "scene": "choose-shelf-parse-quiz",
+      "contentHash": "f85d2b38a9616ece1983d0c2f55f51c9ec07d3522749a454cf46f770ca0f9230",
+      "checkedAt": "2026-12-04T07:41:58.350Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t4-read-json/video.json",
+      "scene": "parse-shelf-text",
+      "contentHash": "7600c004b4bedeaf16823a90d9645661196053f15849904e86a4daa8bfe8e8e1",
+      "checkedAt": "2026-12-04T07:41:51.788Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch04/modules/u05-exceptions/l1-input-checks/t4-read-json/video.json",
+      "scene": "saved-shelf-text",
+      "contentHash": "2578c30f456f13806e7e985fda4404d045a02fa092d2655fbd2e6aa74b75f8b5",
+      "checkedAt": "2026-12-04T07:41:44.678Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

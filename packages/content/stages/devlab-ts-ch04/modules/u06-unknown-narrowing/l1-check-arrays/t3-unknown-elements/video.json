@@ -364,7 +364,17 @@
           "quote": "const numbers = [1, 2, 3];\nfor (const n of numbers) {\n  console.log(n);\n}"
         }
       ],
-      "code": ["const shelfTags = [\"S4\", 6, \"S8\", null];", "showShelfTags(shelfTags);"],
+      "code": [
+        "function showShelfTags(tags: readonly unknown[]): void {",
+        "  for (const tag of tags) {",
+        "    if (typeof tag === \"string\") {",
+        "      console.log(tag);",
+        "    }",
+        "  }",
+        "}",
+        "const shelfTags = [\"S4\", 6, \"S8\", null];",
+        "showShelfTags(shelfTags);"
+      ],
       "show": true,
       "panel": {
         "kind": "values",
@@ -373,12 +383,12 @@
       "beats": [
         {
           "say": "元の一覧を、そのまま関数に渡します。",
-          "focus": [0]
+          "focus": [7]
         },
         {
           "say": "初めに表示される棚札は S4 です。",
           "speech": "初めに表示される棚札はエスよんです。",
-          "focus": [1],
+          "focus": [8],
           "set": {
             "出力の一行目": "S4"
           }
