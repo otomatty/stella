@@ -389,9 +389,12 @@ describe("教材 seed の再実行", () => {
     );
     expect(today.review.questions).toHaveLength(questionRows.length);
     expect(today.review.questions.every((q) => q.skills.length > 0)).toBe(true);
-    expect(countOf(db, "assignments")).toBe(0);
     applyScript(db, seedSql);
-    expect(countOf(db, "assignments")).toBe(0);
+    expect(
+      db
+        .prepare("select name from sqlite_schema where type = 'table' and name = 'assignments'")
+        .get(),
+    ).toBeUndefined();
     expect(db.prepare("select count(*) as n from lessons where type = 'code'").get()).toEqual({
       n: 0,
     });

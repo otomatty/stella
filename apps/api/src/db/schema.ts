@@ -729,32 +729,6 @@ export const mentorMemos = sqliteTable(
   }),
 );
 
-export const assignments = sqliteTable("assignments", {
-  id: text("id").primaryKey(),
-  tenantId: text("tenant_id")
-    .notNull()
-    .references(() => tenants.id, { onDelete: "cascade" })
-    .$defaultFn(() => LEGACY_TENANT_ID),
-  stage: text("stage").notNull(),
-  chapterId: text("chapter_id").notNull(),
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-  language: text("language").notNull(),
-  testKind: text("test_kind").notNull(),
-  starterFiles: json<unknown[]>("starter_files", []),
-  entryFile: text("entry_file"),
-  entryPoints: text("entry_points", { mode: "json" }).$type<unknown | null>(),
-  tests: json<unknown[]>("tests", []),
-  sqlSeed: text("sql_seed"),
-  lintPreset: text("lint_preset", { mode: "json" }).$type<unknown | null>(),
-  staticAnalysis: text("static_analysis", { mode: "json" }).$type<unknown | null>(),
-  mutation: text("mutation", { mode: "json" }).$type<unknown | null>(),
-  demoCall: text("demo_call"),
-  createdBy: text("created_by"),
-  createdAt: tsNow("created_at"),
-  updatedAt: tsNowUpd("updated_at"),
-});
-
 export const lessons = sqliteTable(
   "lessons",
   {
@@ -1550,8 +1524,7 @@ export const submissions = sqliteTable(
     aiReady: integer("ai_ready", { mode: "boolean" }).notNull().default(false),
     aiSuggestions: json<unknown[]>("ai_suggestions", []),
     rubric: json<unknown[]>("rubric", []),
-    /** 旧演習の採点サマリーを保存していた列。 */
-    gradingSummary: safeJson<unknown>("grading_summary"),
+    // 物理列 grading_summary は次の migration で削除する。
     reviewNotes: text("review_notes").notNull().default(""),
     verdict: text("verdict", { enum: ["pass", "resubmit", "fail"] }),
     submittedAt: tsNow("submitted_at"),
@@ -2027,7 +2000,6 @@ export const APP_TABLES = [
   "sections",
   "lessons",
   "lesson_revisions",
-  "assignments",
   "lesson_progress",
   "study_activity",
   "stage_path_events",

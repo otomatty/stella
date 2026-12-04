@@ -78,7 +78,6 @@ type AuthorProfile = Awaited<ReturnType<typeof profileFor>>;
  * だけが返す。
  */
 const {
-  gradingSummary: _gradingSummary,
   taskSnapshot: _taskSnapshot,
   localResult: _localResult,
   testHashes: _testHashes,
@@ -90,13 +89,7 @@ const {
 
 type SubmissionSummary = Omit<
   SubmissionSelect,
-  | "gradingSummary"
-  | "taskSnapshot"
-  | "localResult"
-  | "testHashes"
-  | "debuggingRecord"
-  | "supportLog"
-  | "machineCheck"
+  "taskSnapshot" | "localResult" | "testHashes" | "debuggingRecord" | "supportLog" | "machineCheck"
 >;
 
 /**

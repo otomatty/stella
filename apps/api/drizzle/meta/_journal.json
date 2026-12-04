@@ -778,6 +778,13 @@
       "when": 1795046400029,
       "tag": "0113_drop_discovery",
       "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "6",
+      "when": 1795046400030,
+      "tag": "0114_drop_assignments",
+      "breakpoints": true
     }
   ]
 }
