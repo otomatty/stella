@@ -37,8 +37,6 @@
       "!**/.wrangler",
       "!coverage",
       "!**/coverage",
-      "!packages/shared/src/problems",
-      "!**/packages/shared/src/problems",
       "!packages/content/design-system",
       "!**/packages/content/design-system",
       "!packages/content/templates/runners",

@@ -44,8 +44,7 @@ export default defineConfig({
       exclude: [
         "**/*.test.ts",
         "**/*.d.ts",
-        // 教材の問題データ・生成物・テストの足場は測っても意味がない
-        "packages/shared/src/problems/**",
+        // 生成物・テストの足場は測っても意味がない
         "apps/web/src/routeTree.gen.ts",
         "apps/api/src/testing/**",
       ],

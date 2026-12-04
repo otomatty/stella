@@ -667,7 +667,9 @@ describe("export-seed-sql (sqlite)", () => {
 
   it("既定では検証用 seed ユーザーを含む", () => {
     expect(sql).toContain("seed-admin");
-    expect(sql).toContain("seed-submission-pending-1");
+    expect(sql).toContain("seed-learner");
+    expect(sql).not.toMatch(/insert into (?:public\.)?assignments\b/i);
+    expect(sql).not.toMatch(/insert into (?:public\.)?submissions\b/i);
   });
 
   // 面談対策と営業ロールは廃止した。テーブルはマイグレーション 0067 で落としたので、
@@ -861,7 +863,7 @@ describe("export-seed-sql (sqlite, CONTENT_ONLY)", () => {
   it("検証用 fixture を出さない", () => {
     expect(sql).not.toContain("seed-admin");
     expect(sql).not.toContain("seed-learner");
-    expect(sql).not.toContain("seed-submission-pending-1");
+    expect(sql).not.toMatch(/insert into (?:public\.)?submissions\b/i);
     expect(sql).not.toContain("seed-enrollment-");
   });
 

@@ -140,16 +140,16 @@ describe("Vite build の配信境界", () => {
 
   it.each([
     [
-      "静的 import",
-      'export { assignments } from "./packages/shared/src/problems/index.js"',
-      "packages/shared/src/problems/index.js",
-      'export const assignments=[{title:"Example",solution:"answer"}]',
+      "private/ の静的 import",
+      'export { answer } from "./packages/content/stages/example/tasks/one/private/answer.js"',
+      "packages/content/stages/example/tasks/one/private/answer.js",
+      'export const answer = "Private answer"',
     ],
     [
-      "遅延 import",
-      'export const load=()=>import("./packages/shared/src/assignments.ts")',
-      "packages/shared/src/assignments.ts",
-      'export const assignments=[{solution:"answer"}]',
+      "private/ の遅延 import",
+      'export const load=()=>import("./packages/content/stages/example/tasks/one/private/answer.js")',
+      "packages/content/stages/example/tasks/one/private/answer.js",
+      'export const answer = "Private answer"',
     ],
     [
       "private/ の raw import",
@@ -169,7 +169,7 @@ describe("Vite build の配信境界", () => {
       "packages/content/stages/example/tasks/one/private/answer.txt",
       "Private answer without property names",
     ],
-  ])("%s での課題定義や private/ の取り込みを拒否する", async (_label, entry, name, content) => {
+  ])("%s での非公開教材の取り込みを拒否する", async (_label, entry, name, content) => {
     const root = fixture({ "entry.js": entry, [name]: content });
     await expect(buildFixture(root)).rejects.toThrow("[no-private-content]");
   });

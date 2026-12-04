@@ -55,7 +55,6 @@ import { splitSlides } from "./split-slides.js";
 import { type CodingRule, readCodingRules } from "./coding-rules.js";
 import type { StageColor, StageConfig, QuizSeed } from "./types.js";
 
-// 教材と seed は旧 exercises のレッスン型も読み取る。
 export type ContentLesson = Omit<WebLesson, "type"> & { type: LessonType };
 type ContentSection = Omit<WebSection, "lessons"> & { lessons: ContentLesson[] };
 export type ContentStage = Omit<WebStage, "sections"> & { sections?: ContentSection[] };
@@ -196,6 +195,10 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
     );
   }
   const raw = JSON.parse(readFileSync(file, "utf8")) as StageConfig;
+  if (Object.hasOwn(raw, "exercises"))
+    throw new Error(
+      `stages/${slug}/stage.json の exercises は廃止されました。課題は単元の tasks/ に置いてください。`,
+    );
   if (raw.format !== undefined && raw.format !== 1 && raw.format !== 2)
     throw new Error(`stages/${slug}: format は 1 / 2 にしてください`);
   if (raw.review !== undefined && typeof raw.review !== "boolean")
@@ -210,8 +213,6 @@ function readStageConfig(stageDir: string, slug: string): StageConfig & { tenant
   }
   if (raw.format === 2) {
     readEnvironment(dirname(dirname(stageDir)), raw.environment);
-    if (Object.keys(raw.exercises ?? {}).length)
-      throw new Error(`stages/${slug}: format 2 は exercises ではなく tasks を使います`);
   }
   if (typeof raw.title !== "string" || raw.title.trim() === "") {
     throw new Error(`stages/${slug}/stage.json の title が空です。`);
@@ -600,7 +601,6 @@ function buildOneStage(
   const skillIds =
     config.format === 2 ? registryIds(contentRoot, "skills.json") : new Set<string>();
   const moduleTitles = config.modules ?? {};
-  const usedExerciseKeys = new Set<string>();
   const refLessons: TaskRefLessons = new Map();
   const stepsAfterTopic = new Map<string, string>();
 
@@ -777,22 +777,6 @@ function buildOneStage(
           ...(config.format === 2 ? { source: "knowledge" as const } : {}),
         });
       }
-
-      // コード演習は VS Code 拡張で解く。stage.json の exercises が正本で、
-      // assignment 本体は seed が @stella/shared から引く。
-      // レッスン id は assignment id から作る。配列の並び位置を使うと、演習の
-      // 挿入・入れ替えで既存 id が別課題を指し、lesson_progress が付け替わる。
-      for (const ex of config.exercises?.[key] ?? []) {
-        usedExerciseKeys.add(key);
-        lessons.push({
-          id: `code-${ex.id}`,
-          title: ex.title,
-          type: "code",
-          duration: "10分",
-          status: "todo",
-          assignmentId: ex.id,
-        });
-      }
     }
 
     if (config.format === 2) {
@@ -830,16 +814,6 @@ function buildOneStage(
   }
 
   insertProblemSteps(sections, tasks, stepsAfterTopic);
-
-  // タイポしたキーの演習が黙って消えないように、未使用キーはビルドで落とす。
-  const unusedExerciseKeys = Object.keys(config.exercises ?? {}).filter(
-    (k) => !usedExerciseKeys.has(k),
-  );
-  if (unusedExerciseKeys.length > 0) {
-    throw new Error(
-      `stages/${slug}/stage.json の exercises に、対応するレッスンが無いキーがあります: ${unusedExerciseKeys.join(", ")}`,
-    );
-  }
 
   if (config.completion === "tasks" && tasks.length === 0) {
     throw new Error(`stages/${slug}/stage.json の completion: tasks には課題が必要です。`);

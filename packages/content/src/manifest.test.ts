@@ -534,54 +534,16 @@ describe("buildContentManifest — セクションの並び", () => {
   });
 });
 
-describe("buildContentManifest — コード演習の配線", () => {
-  function writeStage(root: string, exercises: unknown) {
-    const topic = join(root, "demo-stage", "modules", "m0-x", "l1-y", "t1-z");
-    mkdirSync(topic, { recursive: true });
-    writeFileSync(
-      join(root, "demo-stage", "stage.json"),
-      JSON.stringify({ title: "デモステージ", exercises }),
-    );
-    writeFileSync(
-      join(topic, "slides.md"),
-      '---\nid: 0-1-1\ntitle: テスト\ntakeaway: "て"\n---\n\n# 1枚目\n\n---\n\n# 2枚目\n',
-    );
-    writeFileSync(
-      join(root, "demo-stage", "modules", "m0-x", "l1-y", "steps.md"),
-      "# ドキュメント\n",
-    );
-    writeFileSync(join(root, "demo-stage", "modules", "m0-x", "l1-y", "practice.md"), "# 演習\n");
+it.each([{}, null])("stage.json の廃止された exercises (%j) を拒否する", (exercises) => {
+  const root = mkdtempSync(join(tmpdir(), "manifest-exercises-"));
+  try {
+    const stage = join(root, "demo-stage");
+    mkdirSync(join(stage, "modules"), { recursive: true });
+    writeFileSync(join(stage, "stage.json"), JSON.stringify({ title: "デモステージ", exercises }));
+    expect(() => buildContentManifest(root)).toThrow(/demo-stage\/stage\.json の exercises は廃止/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
-
-  it("exercises のレッスンキーから type:code のレッスンが生える", () => {
-    const root = mkdtempSync(join(tmpdir(), "manifest-code-"));
-    try {
-      writeStage(root, {
-        "0-1": [{ id: "S0-Sql-Ch00-01-select-hello", title: "SQL: 数値を SELECT する" }],
-      });
-      const { stages } = buildContentManifest(root);
-      const lessons = stages[0].sections?.[0].lessons ?? [];
-      const code = lessons.find((l) => l.type === "code");
-      // 並び位置ではなく assignment id 由来。演習の挿入・入れ替えで進捗がずれない。
-      expect(code?.id).toBe("code-S0-Sql-Ch00-01-select-hello");
-      expect(code?.title).toBe("SQL: 数値を SELECT する");
-      expect(code?.assignmentId).toBe("S0-Sql-Ch00-01-select-hello");
-      // 並びは スライド → 手順 → (クイズ) → コード演習
-      expect(lessons[lessons.length - 1]).toBe(code);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
-
-  it("対応するレッスンが無いキーはビルドで落ちる", () => {
-    const root = mkdtempSync(join(tmpdir(), "manifest-code-bad-"));
-    try {
-      writeStage(root, { "9-9": [{ id: "X", title: "宙に浮いた演習" }] });
-      expect(() => buildContentManifest(root)).toThrow(/9-9/);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
 });
 
 // CRLF でチェックアウトされたツリー（core.autocrlf=true・.gitattributes 無し）でも
