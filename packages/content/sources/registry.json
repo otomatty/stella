@@ -8046,6 +8046,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-subtraction-assignment-20261204",
+      "title": "減算代入演算子 (-=)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Subtraction_assignment",
+      "section": "構文 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": "2025-09-11"
+      },
+      "checkedAt": "2026-12-04",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
       "title": "サバイバルTypeScript: 配列要素へのアクセス",
       "publisher": "YYTypeScript",

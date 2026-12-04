@@ -32,9 +32,9 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   page,
 }) => {
   await signInAs(page, "seed-learner");
-  // 開発ラボG 04章 u01-if-else の課題レッスンの安定 UUID。
-  const taskListStageId = "a7c9efcd-f7ea-554f-ba19-bd3864c89772";
-  const taskListLessonId = "e80f682b-ee13-5db2-ad04-6a58b9a85dd5";
+  // 開発ラボG 05章 u01-function-forms の課題レッスンの安定 UUID。
+  const taskListStageId = "5118426f-4e60-54f9-88a2-51943d3b019c";
+  const taskListLessonId = "df4b2086-7ef6-59f9-98e2-033e5537cf8a";
   let firstSubmitted = false;
   let inherited = false;
   await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
@@ -47,7 +47,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
     if (task) {
       task.status = "not-started";
       for (const problem of task.problem_items ?? []) {
-        const first = problem.id === "q01-01-abs-value";
+        const first = problem.id === "q01-01-add3";
         problem.state = firstSubmitted && first ? "submitted" : "open";
         problem.manual = first && inherited ? true : undefined;
       }
@@ -57,11 +57,13 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("04章 q01 if-else文の問題");
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText(
+    "05章 q01 関数宣言・関数式・アロー関数の問題",
+  );
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
-  await expect(nextAction).toContainText("問1 絶対値を返す");
+  await expect(nextAction).toContainText("問1 【関数宣言】3つの数を足す");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
   await expect(lesson.getByRole("list", { name: "21 問中 0 問を提出済み" })).toBeVisible();
 
@@ -69,10 +71,12 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(lesson.getByRole("list", { name: "21 問中 1 問を提出済み" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("問2 大きい方を返す");
+  await expect(nextAction).toContainText("問2 【関数宣言】3乗を返す");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
   await expect(problems.getByRole("listitem")).toHaveCount(21);
-  const firstProblem = problems.getByRole("listitem").filter({ hasText: "絶対値を返す" });
+  const firstProblem = problems
+    .getByRole("listitem")
+    .filter({ hasText: "【関数宣言】3つの数を足す" });
   await expect(firstProblem).toContainText("提出済み");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
   inherited = true;
@@ -94,10 +98,10 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await expect(references.getByRole("heading", { name: "単元の参照元" })).toBeVisible();
   await expect(
     references.getByRole("link", {
-      name: "サバイバルTypeScript: if-else文 (if-else)",
+      name: "サバイバルTypeScript: 関数宣言・関数式・アロー関数 (function-declaration)",
       exact: true,
     }),
-  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/statements/if-else");
+  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/functions/function-declaration");
 });
 
 test("問題のレッスンは手元の進捗でロックし、提出は取り直す。閲覧では完了にならない", async ({
