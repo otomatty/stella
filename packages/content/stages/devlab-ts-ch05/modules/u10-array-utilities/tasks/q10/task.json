@@ -19,87 +19,108 @@
   "problems": [
     {
       "id": "q10-01-names-of",
-      "title": "名前の配列を返す"
+      "title": "名前の配列を返す",
+      "after": "10-1-1"
     },
     {
       "id": "q10-02-average-score",
-      "title": "点数の平均を返す"
+      "title": "点数の平均を返す",
+      "after": "10-1-1"
     },
     {
       "id": "q10-03-best-student",
-      "title": "点数がいちばん高い生徒を返す"
+      "title": "点数がいちばん高い生徒を返す",
+      "after": "10-1-2"
     },
     {
       "id": "q10-04-in-grade",
-      "title": "grade 年生の生徒だけを返す"
+      "title": "grade 年生の生徒だけを返す",
+      "after": "10-1-2"
     },
     {
       "id": "q10-05-passed-students",
-      "title": "border 点以上の生徒だけを返す"
+      "title": "border 点以上の生徒だけを返す",
+      "after": "10-1-2"
     },
     {
       "id": "q10-06-sort-by-score",
-      "title": "点数の高い順に並べた新しい配列を返す"
+      "title": "点数の高い順に並べた新しい配列を返す",
+      "after": "10-1-3"
     },
     {
       "id": "q10-07-rank-labels",
-      "title": "点数の高い順に「1位 佐藤」「2位 山田」…と並べた配列を返す"
+      "title": "点数の高い順に「1位 佐藤」「2位 山田」…と並べた配列を返す",
+      "after": "10-1-3"
     },
     {
       "id": "q10-08-group-by-grade",
-      "title": "学年ごとにまとめる"
+      "title": "学年ごとにまとめる",
+      "after": "10-1-4"
     },
     {
       "id": "q10-09-count-by-grade",
-      "title": "学年ごとの人数"
+      "title": "学年ごとの人数",
+      "after": "10-1-4"
     },
     {
       "id": "q10-10-average-by-grade",
-      "title": "学年ごとの平均点"
+      "title": "学年ごとの平均点",
+      "after": "10-1-5"
     },
     {
       "id": "q10-11-split-by-pass",
-      "title": "border 点以上の生徒とそれ以外に分け、[合格の配列, 不合格の配列] を返す"
+      "title": "border 点以上の生徒とそれ以外に分け、[合格の配列, 不合格の配列] を返す",
+      "after": "10-1-5"
     },
     {
       "id": "q10-12-top-students",
-      "title": "点数の高い順に n 人を返す"
+      "title": "点数の高い順に n 人を返す",
+      "after": "10-2-1"
     },
     {
       "id": "q10-13-score-table",
-      "title": "{ 名前: 点数 } のオブジェクトを返す"
+      "title": "{ 名前: 点数 } のオブジェクトを返す",
+      "after": "10-2-1"
     },
     {
       "id": "q10-14-has-perfect",
-      "title": "100点の生徒が1人でもいれば true"
+      "title": "100点の生徒が1人でもいれば true",
+      "after": "10-2-1"
     },
     {
       "id": "q10-15-everyone-passed",
-      "title": "全員が border 点以上なら true"
+      "title": "全員が border 点以上なら true",
+      "after": "10-2-1"
     },
     {
       "id": "q10-16-total-score",
-      "title": "点数の合計"
+      "title": "点数の合計",
+      "after": "10-2-1"
     },
     {
       "id": "q10-17-score-range",
-      "title": "[最低点, 最高点] を返す"
+      "title": "[最低点, 最高点] を返す",
+      "after": "10-2-1"
     },
     {
       "id": "q10-18-find-by-name",
-      "title": "名前で生徒を探す"
+      "title": "名前で生徒を探す",
+      "after": "10-2-2"
     },
     {
       "id": "q10-19-update-score",
-      "title": "name の生徒の点数だけを score にした新しい配列を返す"
+      "title": "name の生徒の点数だけを score にした新しい配列を返す",
+      "after": "10-2-3"
     },
     {
       "id": "q10-20-summary-text",
-      "title": "「人数 3、平均 78.3、最高 佐藤」の形にする"
+      "title": "「人数 3、平均 78.3、最高 佐藤」の形にする",
+      "after": "10-2-4"
     },
     {
       "id": "q10-array-utils",
-      "title": "配列のユーティリティ（総合問題）"
+      "title": "配列のユーティリティ（総合問題）",
+      "after": "10-2-6"
     }
   ],
   "submit": {

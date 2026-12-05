@@ -1,0 +1,445 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`deskLogs.find((log) => log.deskNo === 12)` で窓口 12 の最初の記録を取り出し、無ければ `undefined` を扱える。",
+    "stuck": "同じ窓口が二度出てくる記録から、最初に合う一件だけを選びたい。",
+    "points": ["窓口番号に合う最初の記録を find で受け取ります。"],
+    "leaveOut": ["filter で全件を取り出す書き方", "検索に使う番号の入力検証"]
+  },
+  "summary": ["find は最初に合う記録を返します。", "どの記録も合わなければ undefined です。"],
+  "scenes": [
+    {
+      "id": "two-logs-for-one-desk",
+      "kind": "code",
+      "role": "example",
+      "title": "窓口十二に担当の記録が二件ある",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "It calls a provided callbackFn function once for each element in an array in ascending-index order, until callbackFn returns a truthy value. find() then returns that element and stops iterating through the array. If callbackFn never returns a truthy value, find() returns undefined."
+        }
+      ],
+      "code": [
+        "const deskLogs = [",
+        "  { deskNo: 8, shiftLabel: \"朝番\" },",
+        "  { deskNo: 12, shiftLabel: \"昼番\" },",
+        "  { deskNo: 12, shiftLabel: \"夕番\" },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "受付順の先頭は、窓口 8 の朝番です。",
+          "speech": "受付順の先頭は、窓口はちの朝番です。",
+          "part": {
+            "line": 1,
+            "text": "8"
+          }
+        },
+        {
+          "say": "その次に、窓口 12 の昼番が来ます。",
+          "speech": "その次に、窓口じゅうにの昼番が来ます。",
+          "part": {
+            "line": 2,
+            "text": "12"
+          }
+        },
+        {
+          "say": "夕番でも、同じ窓口番号が出てきます。",
+          "part": {
+            "line": 3,
+            "text": "12"
+          }
+        },
+        {
+          "say": "必要なのは、窓口 12 の最初の記録です。",
+          "speech": "必要なのは、窓口じゅうにの最初の記録です。",
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "find-first-desk-log",
+      "kind": "code",
+      "role": "syntax",
+      "title": "最初の一致で探索を止める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "It calls a provided callbackFn function once for each element in an array in ascending-index order, until callbackFn returns a truthy value. find() then returns that element and stops iterating through the array. If callbackFn never returns a truthy value, find() returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "仮引数：関数側が引き受ける変数"
+        }
+      ],
+      "code": [
+        "type DeskLog = { deskNo: number; shiftLabel: string };",
+        "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
+        "  return deskLogs.find((log) => log.deskNo === deskNo);",
+        "}",
+        "const deskLogs = [",
+        "  { deskNo: 8, shiftLabel: \"朝番\" },",
+        "  { deskNo: 12, shiftLabel: \"昼番\" },",
+        "  { deskNo: 12, shiftLabel: \"夕番\" },",
+        "];",
+        "firstDesk(deskLogs, 12);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["第2引数", "deskNo", "log", "判定", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "呼び出しで指定する窓口は、12 です。",
+          "speech": "呼び出しで指定する窓口は、じゅうにです。",
+          "set": {
+            "第2引数": "12"
+          },
+          "part": {
+            "line": 9,
+            "text": "12"
+          }
+        },
+        {
+          "say": "仮引数 deskNo に、その番号が入ります。",
+          "speech": "仮引数デスクナンバーに、その番号が入ります。",
+          "set": {
+            "deskNo": "12"
+          },
+          "part": {
+            "line": 1,
+            "text": "deskNo: number"
+          }
+        },
+        {
+          "say": "find に、窓口番号を比べる関数を渡します。",
+          "speech": "ファインドに、窓口番号を比べる関数を渡します。",
+          "part": {
+            "line": 2,
+            "text": "(log) => log.deskNo === deskNo"
+          }
+        },
+        {
+          "say": "find が最初に渡す記録は、8 の朝番です。",
+          "speech": "ファインドが最初に渡す記録は、はちの朝番です。",
+          "set": {
+            "log": "8 の朝番"
+          },
+          "part": {
+            "line": 2,
+            "text": "log"
+          }
+        },
+        {
+          "say": "窓口番号が違うので、判定は false です。",
+          "speech": "窓口番号が違うので、判定はフォールスです。",
+          "set": {
+            "判定": "false"
+          },
+          "part": {
+            "line": 2,
+            "text": "==="
+          }
+        },
+        {
+          "say": "12 の昼番では、判定が true になります。",
+          "speech": "じゅうにの昼番では、判定がトゥルーになります。",
+          "set": {
+            "log": "12 の昼番",
+            "判定": "true"
+          },
+          "part": {
+            "line": 2,
+            "text": "log.deskNo === deskNo"
+          }
+        },
+        {
+          "say": "find は最初に合う記録を返します。",
+          "speech": "ファインドは最初に合う記録を返します。",
+          "term": {
+            "text": "find",
+            "ruby": "ふぁいんど",
+            "note": "最初に合う要素を返す"
+          },
+          "set": {
+            "戻り値": "12 の昼番"
+          },
+          "part": {
+            "line": 2,
+            "text": "find"
+          }
+        },
+        {
+          "say": "次の夕番の記録は調べません。",
+          "part": {
+            "line": 7,
+            "text": "夕番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-test-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "窓口番号の判定",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "It calls a provided callbackFn function once for each element in an array in ascending-index order, until callbackFn returns a truthy value. find() then returns that element and stops iterating through the array. If callbackFn never returns a truthy value, find() returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "type DeskLog = { deskNo: number; shiftLabel: string };",
+        "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
+        "  // A",
+        "  return deskLogs.find((log) => log.deskNo === deskNo);",
+        "  // B",
+        "  return deskLogs.find((log) => log.deskNo < deskNo);",
+        "  // C",
+        "  return deskLogs.find((log) => log.deskNo > deskNo);",
+        "}"
+      ],
+      "show": [0, 1, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "窓口 12 の昼番を返す行はどれでしょうか。",
+          "speech": "窓口じゅうにの昼番を返す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-test-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "窓口番号の判定の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "It calls a provided callbackFn function once for each element in an array in ascending-index order, until callbackFn returns a truthy value. find() then returns that element and stops iterating through the array. If callbackFn never returns a truthy value, find() returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "type DeskLog = { deskNo: number; shiftLabel: string };",
+        "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
+        "  // A",
+        "  return deskLogs.find((log) => log.deskNo === deskNo);",
+        "  // B",
+        "  return deskLogs.find((log) => log.deskNo < deskNo);",
+        "  // C",
+        "  return deskLogs.find((log) => log.deskNo > deskNo);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "A は、番号が等しい昼番で止まります。",
+          "speech": "エーは、番号が等しい昼番で止まります。",
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "focus": [2, 3]
+        },
+        {
+          "say": "B は、12 より小さい番号の朝番を返します。",
+          "speech": "ビーは、じゅうにより小さい番号の朝番を返します。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "focus": [4, 5]
+        },
+        {
+          "say": "C は、12 より大きい番号がなく、記録が返りません。",
+          "speech": "シーは、じゅうにより大きい番号がなく、記録が返りません。",
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "focus": [6, 7]
+        }
+      ]
+    },
+    {
+      "id": "read-matched-shift",
+      "kind": "code",
+      "role": "apply",
+      "title": "見つかった記録の担当を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "It calls a provided callbackFn function once for each element in an array in ascending-index order, until callbackFn returns a truthy value. find() then returns that element and stops iterating through the array. If callbackFn never returns a truthy value, find() returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "type DeskLog = { deskNo: number; shiftLabel: string };",
+        "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
+        "  return deskLogs.find((log) => log.deskNo === deskNo);",
+        "}",
+        "const deskLogs = [",
+        "  { deskNo: 8, shiftLabel: \"朝番\" },",
+        "  { deskNo: 12, shiftLabel: \"昼番\" },",
+        "  { deskNo: 12, shiftLabel: \"夕番\" },",
+        "];",
+        "console.log(firstDesk(deskLogs, 12)?.shiftLabel);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["deskNo", "戻り値", "表示"]
+      },
+      "beats": [
+        {
+          "say": "窓口 12 を指定します。",
+          "speech": "窓口じゅうにを指定します。",
+          "set": {
+            "deskNo": "12"
+          },
+          "part": {
+            "line": 9,
+            "text": "12"
+          }
+        },
+        {
+          "say": "戻るのは、窓口 12 の昼番の記録です。",
+          "speech": "戻るのは、窓口じゅうにの昼番の記録です。",
+          "set": {
+            "戻り値": "12 の昼番"
+          },
+          "focus": [2]
+        },
+        {
+          "say": "見つかった記録から担当の欄を読みます。",
+          "set": {
+            "表示": "\"昼番\""
+          },
+          "part": {
+            "line": 9,
+            "text": "?.shiftLabel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-missing-desk",
+      "kind": "code",
+      "role": "apply",
+      "title": "番号が見つからない場合",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "It calls a provided callbackFn function once for each element in an array in ascending-index order, until callbackFn returns a truthy value. find() then returns that element and stops iterating through the array. If callbackFn never returns a truthy value, find() returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "type DeskLog = { deskNo: number; shiftLabel: string };",
+        "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
+        "  return deskLogs.find((log) => log.deskNo === deskNo);",
+        "}",
+        "const deskLogs = [",
+        "  { deskNo: 8, shiftLabel: \"朝番\" },",
+        "  { deskNo: 12, shiftLabel: \"昼番\" },",
+        "  { deskNo: 12, shiftLabel: \"夕番\" },",
+        "];",
+        "console.log(firstDesk(deskLogs, 99));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "firstDesk(deskLogs, 99)",
+            "result": "undefined"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "今度は、窓口 99 を指定します。",
+          "speech": "今度は、窓口きゅうじゅうきゅうを指定します。",
+          "part": {
+            "line": 9,
+            "text": "99"
+          }
+        },
+        {
+          "say": "仮引数 deskNo に 99 が入ります。",
+          "speech": "仮引数デスクナンバーにきゅうじゅうきゅうが入ります。",
+          "part": {
+            "line": 1,
+            "text": "deskNo: number"
+          }
+        },
+        {
+          "say": "番号を比べても、どの記録も合いません。",
+          "part": {
+            "line": 2,
+            "text": "log.deskNo === deskNo"
+          }
+        },
+        {
+          "say": "どの記録も合わなければ undefined です。",
+          "speech": "どの記録も合わなければアンディファインドです。",
+          "row": [0],
+          "focus": [9]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "576f36da525cdec9f0eac6e4e0a8e55d315b19b532f46810e1106b86a9641bd0"
+  }
+}

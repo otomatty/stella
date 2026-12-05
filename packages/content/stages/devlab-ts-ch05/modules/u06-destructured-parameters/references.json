@@ -1,9 +1,125 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u06-destructured-parameters@5",
-  "contentHash": "0dd373dcac79d788ff46e1fc3757e518cdf97bf4248b91a5af8d93bc4f37d665",
+  "unitId": "devlab-ts-ch05/u06-destructured-parameters@10",
+  "contentHash": "7cad0f31189a4cc5c364faca68cf099f84e6c209e736c9f89177dfc891902426",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-destructured-input/t1-object-parameter/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。オブジェクトのキーを指定する位置と、引数全体の型注釈を棚番号で説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructured-input/t2-field-default/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。省略を許す型の ? と、分割代入で適用する既定値を閲覧席の予約で説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructured-input/t3-array-parameter/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。配列の位置で要素を取り出す仮引数と、要素がない場合を含む戻り値の型を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。配列型の型注釈を書く位置の根拠を絵コンテに使用。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructured-input/t4-tuple-parameter/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-number"
+      ],
+      "usedFor": "スライドと絵コンテで参照。必須要素の位置と型を決めたタプルを、取り置きの記録から取り出す例で説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。タプル型の角かっこと型の名前の根拠を絵コンテに使用。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-destructured-input/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array"
+      ],
+      "usedFor": "キーの取り出し方、省略できる項目の型、空配列の先頭、タプルの各位置に渡せる値を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-choose-fields/t1-array-remainder/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-destructuring-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。読み取り用の配列を受け取り、先頭と新しい残りの配列を分ける形を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。残りの要素を新しい配列に集める動作の根拠を絵コンテに使用。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-choose-fields/t2-rename-fields/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。二つの引数の同名プロパティを、移動元と移動先の変数に分ける形を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-choose-fields/t3-encode-query-value/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-mdn-js-encodeuricomponent-20261205",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-glossary-percent-encoding-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。省略時の検索語を決め、クエリの値だけを符号化する順序を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。百分率符号化の仕組みとアンパサンドの符号化結果の根拠を絵コンテに使用。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-choose-fields/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+        "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+        "SRC-mdn-js-encodeuricomponent-20261205"
+      ],
+      "usedFor": "残りが空のときの配列、別名で受け取った値、クエリに埋め込む前に符号化する範囲を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q06/README.md",
       "environmentRef": "ts-test-02@1",

@@ -1,0 +1,413 @@
+{
+  "schema": 2,
+  "summary": ["必須の閲覧室コードを先に書きます。", "最初の値はいつも roomCode に入ります。"],
+  "brief": {
+    "goal": "`roomCode` を `row?` より先に置き、`seatNotice(\"西\")` の 1 つ目の値を必須の部屋番号として受け取れる。",
+    "stuck": "列も閲覧室も文字列なので、西だけを渡したときにどの引数に入るか迷う。",
+    "points": ["roomCode を先に置き、その後ろに省略できる列と席番号を並べる。"],
+    "leaveOut": ["デフォルト引数を途中に置く場合", "オブジェクトで渡す引数", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "room-first-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "閲覧室だけを案内する呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "閲覧室だけが分かっているときの呼び出しです。",
+          "focus": [6],
+          "type": [6]
+        },
+        {
+          "say": "渡している値は西だけです。",
+          "part": {
+            "line": 6,
+            "text": "\"西\""
+          }
+        },
+        {
+          "say": "列が分かるときは二番目にも値を渡します。",
+          "part": {
+            "line": 9,
+            "text": "\"甲\""
+          },
+          "type": [9]
+        },
+        {
+          "say": "席番号まで渡すと値は三つになります。",
+          "part": {
+            "line": 9,
+            "text": "12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "declare-required-room-first",
+      "kind": "code",
+      "role": "syntax",
+      "title": "閲覧室を最初の位置に書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "次のようにオプション引数より後ろに普通の引数を書くと、コンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [1, 2, 3, 4, 6],
+      "beats": [
+        {
+          "say": "必須の閲覧室コードを先に書きます。",
+          "part": {
+            "line": 0,
+            "text": "roomCode: string"
+          },
+          "type": [0]
+        },
+        {
+          "say": "列の引数はその後ろに書きます。",
+          "part": {
+            "line": 0,
+            "text": "row?: string"
+          }
+        },
+        {
+          "say": "席番号の引数は最後に書きます。",
+          "part": {
+            "line": 0,
+            "text": "seatNo?: number"
+          }
+        },
+        {
+          "say": "西は最初の位置で受け取ります。",
+          "part": {
+            "line": 6,
+            "text": "\"西\""
+          },
+          "set": {
+            "roomCode": "\"西\""
+          }
+        },
+        {
+          "say": "列と席番号はどちらも省いています。",
+          "focus": [0],
+          "set": {
+            "row": "undefined",
+            "seatNo": "undefined"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "row", "seatNo"]
+      }
+    },
+    {
+      "id": "choose-required-room-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "西を必須の閲覧室で受け取る宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "次のようにオプション引数より後ろに普通の引数を書くと、コンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "オプション引数は疑問符?を引数名の後ろに書くことで表現します。"
+        }
+      ],
+      "code": [
+        "console.log(seat(\"西\"));",
+        "",
+        "// A",
+        "function seat(row?: string, roomCode: string, seatNo?: number): string {",
+        "// B",
+        "function seat(row: string, roomCode?: string, seatNo?: number): string {",
+        "// C",
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}"
+      ],
+      "show": [0, 1, 8, 9, 10, 11],
+      "beats": [
+        {
+          "say": "西を最初の必須引数で受け取る宣言はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-required-room-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閲覧室を最初に受け取る答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "次のようにオプション引数より後ろに普通の引数を書くと、コンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "オプション引数は疑問符?を引数名の後ろに書くことで表現します。"
+        }
+      ],
+      "code": [
+        "console.log(seat(\"西\"));",
+        "",
+        "// A",
+        "function seat(row?: string, roomCode: string, seatNo?: number): string {",
+        "// B",
+        "function seat(row: string, roomCode?: string, seatNo?: number): string {",
+        "// C",
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、省ける列の後ろに必須の閲覧室があります。",
+          "speech": "エーは、省ける列の後ろに必須の閲覧室があります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、最初の西が列に入る並びです。",
+          "speech": "ビーは、最初の西が列に入る並びです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、最初の西を必須の閲覧室で受け取ります。",
+          "speech": "シーは、最初の西を必須の閲覧室で受け取ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reject-late-required-room",
+      "kind": "code",
+      "role": "note",
+      "title": "必須引数を後ろに置いた診断",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "次のようにオプション引数より後ろに普通の引数を書くと、コンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "A required parameter cannot follow an optional parameter."
+        }
+      ],
+      "code": [
+        "function seat(row?: string, roomCode: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "// A required parameter cannot follow an optional parameter."
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "列を先に置く誤った宣言を見てみます。",
+          "part": {
+            "line": 0,
+            "text": "row?: string"
+          }
+        },
+        {
+          "say": "後ろの必須引数に型エラーが出ます。",
+          "part": {
+            "line": 0,
+            "text": "roomCode: string"
+          },
+          "mark": [
+            {
+              "line": 0,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "このエラーは、必須引数を省略できる引数の後ろに置けないという意味です。",
+          "part": {
+            "line": 6,
+            "text": "A required parameter cannot follow an optional parameter."
+          },
+          "type": [6]
+        }
+      ]
+    },
+    {
+      "id": "check-room-first-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "どちらの呼び出しでも閲覧室は西",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式を計算する必要があるときはテンプレートリテラル`を使用します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "最初の値はいつも roomCode に入ります。",
+          "speech": "最初の値はいつもルームコードに入ります。",
+          "part": {
+            "line": 0,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "閲覧室だけなら、西が返ります。",
+          "part": {
+            "line": 6,
+            "text": "\"西\""
+          },
+          "type": [6],
+          "row": [0]
+        },
+        {
+          "say": "列と席番号を足して呼び出します。",
+          "part": {
+            "line": 9,
+            "text": "\"甲\", 12"
+          },
+          "type": [9]
+        },
+        {
+          "say": "案内は西で始まり、その後ろに列と席が続きます。",
+          "part": {
+            "line": 3,
+            "text": "${roomCode}${rowLabel}${seatLabel}"
+          },
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "seat(\"西\")",
+            "result": "西"
+          },
+          {
+            "call": "seat(\"西\", \"甲\", 12)",
+            "result": "西甲12番"
+          }
+        ]
+      }
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4640e3262dde5fdbff61a22dd395c404d63985a29ed89b9d7691c8406dc54f35"
+  }
+}

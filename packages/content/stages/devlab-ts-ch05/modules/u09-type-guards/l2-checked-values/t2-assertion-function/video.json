@@ -1,0 +1,443 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`requireDeskNo(input: unknown): asserts input is number` の呼び出しが正常に戻ったあとで、`input` を窓口番号として使える。",
+    "stuck": "窓口番号を受け取っても、unknown のままでは数値として返せない。",
+    "points": [
+      "asserts input is number と書くと正常に戻った呼び出しの次で input が number になる。"
+    ],
+    "leaveOut": ["asserts condition の形と、例外を捕捉して案内する処理。"]
+  },
+  "summary": ["数値でなければ例外を投げます。", "正常に戻ったあとは input が number です。"],
+  "scenes": [
+    {
+      "id": "unchecked-desk-number",
+      "role": "example",
+      "title": "確認前の窓口番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "一方、unknown型の値は具体的な型へ代入できません。"
+        }
+      ],
+      "code": [
+        "function deskNo(input: unknown): number {",
+        "  return input;",
+        "}",
+        "// Type 'unknown' is not assignable to type 'number'.",
+        "console.log(deskNo(3));"
+      ],
+      "show": [0, 1, 2, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["input", "入力の型"]
+      },
+      "beats": [
+        {
+          "say": "窓口番号として 3 が渡されます。",
+          "speech": "窓口番号として三が渡されます。",
+          "part": {
+            "line": 4,
+            "text": "3"
+          },
+          "set": {
+            "input": "3"
+          }
+        },
+        {
+          "say": "引数の型は unknown です。",
+          "speech": "引数の型はアンノウンです。",
+          "part": {
+            "line": 0,
+            "text": "unknown"
+          },
+          "set": {
+            "入力の型": "unknown"
+          }
+        },
+        {
+          "say": "そのまま数値として返す行で型エラーが出ます。",
+          "type": [3],
+          "part": {
+            "line": 1,
+            "text": "input"
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assert-desk-number",
+      "role": "syntax",
+      "title": "正常に戻ったあとの型",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-assertion-functions",
+          "quote": "アサーション関数 (assertion functions)"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-assertion-functions",
+          "quote": "function isDuck(animal: Animal): asserts animal is Duck {\n  if (walksLikeDuck(animal)) {\n    if (quacksLikeDuck(animal)) {\n      return;\n    }\n  }\n  throw new Error(\"YOU ARE A FROG!!!\");\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-assertion-functions",
+          "quote": "こちらはこの関数が呼ばれた後であればいつでも変数animalはDuck型として解釈されます。"
+        }
+      ],
+      "code": [
+        "function requireDeskNo(input: unknown): asserts input is number {",
+        "  if (typeof input !== \"number\") {",
+        "    throw new Error(\"番号を確認\");",
+        "  }",
+        "}",
+        "function deskNo(input: unknown): number {",
+        "  requireDeskNo(input);",
+        "  return input;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "requireDeskNo は数値でなければ例外を投げます。",
+          "speech": "リクワイア デスク ナンバーは数値でなければ例外を投げます。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "この形の関数をアサーション関数と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "asserts"
+          },
+          "term": {
+            "text": "アサーション関数",
+            "ruby": "あさーしょんかんすう",
+            "note": "正常に戻った後の型を示す"
+          }
+        },
+        {
+          "say": "asserts のあとに確認した引数の型を書きます。",
+          "speech": "アサーツのあとに確認した引数の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": "input is number"
+          }
+        },
+        {
+          "say": "deskNo の中で先に確認の関数を呼びます。",
+          "speech": "デスク ナンバーの中で先に確認の関数を呼びます。",
+          "part": {
+            "line": 6,
+            "text": "requireDeskNo(input)"
+          }
+        },
+        {
+          "say": "正常に戻ったあとは input が number です。",
+          "speech": "正常に戻ったあとはインプットがナンバーです。",
+          "part": {
+            "line": 7,
+            "text": "input"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-rejection-quiz",
+      "role": "quiz",
+      "title": "例外を投げる条件",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1\nStrict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function requireDeskNo(input: unknown): asserts input is number {",
+        "  // A",
+        "  if (typeof input !== \"number\") { throw new Error(\"番号を確認\"); }",
+        "  // B",
+        "  if (typeof input === \"number\") { throw new Error(\"番号を確認\"); }",
+        "  // C",
+        "  if (typeof input !== \"string\") { throw new Error(\"番号を確認\"); }",
+        "}"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "数値でなければ例外を投げる行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-desk-rejection-answer",
+      "role": "answer",
+      "title": "例外を投げる条件の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1\nStrict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function requireDeskNo(input: unknown): asserts input is number {",
+        "  // A",
+        "  if (typeof input !== \"number\") { throw new Error(\"番号を確認\"); }",
+        "  // B",
+        "  if (typeof input === \"number\") { throw new Error(\"番号を確認\"); }",
+        "  // C",
+        "  if (typeof input !== \"string\") { throw new Error(\"番号を確認\"); }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "A は数値でないときに例外を投げます。",
+          "speech": "エーは数値でないときに例外を投げます。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は数値が来ると例外を投げてしまいます。",
+          "speech": "ビーは数値が来ると例外を投げてしまいます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は文字列を通してしまいます。",
+          "speech": "シーは文字列を通してしまいます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return-confirmed-number",
+      "role": "apply",
+      "title": "確認済みの窓口番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-assertion-functions",
+          "quote": "function isDuck(animal: Animal): asserts animal is Duck {\n  if (walksLikeDuck(animal)) {\n    if (quacksLikeDuck(animal)) {\n      return;\n    }\n  }\n  throw new Error(\"YOU ARE A FROG!!!\");\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-assertion-functions",
+          "quote": "こちらはこの関数が呼ばれた後であればいつでも変数animalはDuck型として解釈されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function requireDeskNo(input: unknown): asserts input is number {",
+        "  if (typeof input !== \"number\") {",
+        "    throw new Error(\"番号を確認\");",
+        "  }",
+        "}",
+        "function deskNo(input: unknown): number {",
+        "  requireDeskNo(input);",
+        "  return input;",
+        "}",
+        "console.log(deskNo(3));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["deskNo の input", "requireDeskNo の input", "条件", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "deskNo に 3 を渡します。",
+          "speech": "デスク ナンバーに三を渡します。",
+          "part": {
+            "line": 9,
+            "text": "deskNo(3)"
+          },
+          "set": {
+            "deskNo の input": "3"
+          }
+        },
+        {
+          "say": "その 3 が requireDeskNo に渡ります。",
+          "speech": "その三がリクワイア デスク ナンバーに渡ります。",
+          "part": {
+            "line": 6,
+            "text": "input"
+          },
+          "set": {
+            "requireDeskNo の input": "3"
+          }
+        },
+        {
+          "say": "3 は数値なので例外の行を通りません。",
+          "speech": "三は数値なので例外の行を通りません。",
+          "part": {
+            "line": 1,
+            "text": "typeof input !== \"number\""
+          },
+          "set": {
+            "条件": "false"
+          }
+        },
+        {
+          "say": "deskNo の戻り値は 3 です。",
+          "speech": "デスク ナンバーの戻り値は三です。",
+          "part": {
+            "line": 7,
+            "text": "return input"
+          },
+          "set": {
+            "戻り値": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject-text-desk-number",
+      "role": "apply",
+      "title": "文字の窓口番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-assertion-functions",
+          "quote": "function isDuck(animal: Animal): asserts animal is Duck {\n  if (walksLikeDuck(animal)) {\n    if (quacksLikeDuck(animal)) {\n      return;\n    }\n  }\n  throw new Error(\"YOU ARE A FROG!!!\");\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "たとえば、例外が必ず発生する関数の戻り値です。戻り値は絶対に取れません。"
+        }
+      ],
+      "code": [
+        "function requireDeskNo(input: unknown): asserts input is number {",
+        "  if (typeof input !== \"number\") {",
+        "    throw new Error(\"番号を確認\");",
+        "  }",
+        "}",
+        "function deskNo(input: unknown): number {",
+        "  requireDeskNo(input);",
+        "  return input;",
+        "}",
+        "console.log(deskNo(\"東\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["deskNo の input", "requireDeskNo の input", "条件", "結果"]
+      },
+      "beats": [
+        {
+          "say": "今度は deskNo に「東」を渡します。",
+          "speech": "今度はデスク ナンバーに東を渡します。",
+          "part": {
+            "line": 9,
+            "text": "deskNo(\"東\")"
+          },
+          "set": {
+            "deskNo の input": "\"東\""
+          }
+        },
+        {
+          "say": "requireDeskNo の input も「東」です。",
+          "speech": "リクワイア デスク ナンバーのインプットも東です。",
+          "part": {
+            "line": 0,
+            "text": "input"
+          },
+          "set": {
+            "requireDeskNo の input": "\"東\""
+          }
+        },
+        {
+          "say": "文字列なので条件は true です。",
+          "speech": "文字列なので条件はトゥルーです。",
+          "focus": [1],
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "番号を確認という例外を投げます。",
+          "part": {
+            "line": 2,
+            "text": "throw new Error"
+          },
+          "set": {
+            "結果": "Error: 番号を確認"
+          }
+        },
+        {
+          "say": "この呼び出しから戻り値は返りません。",
+          "part": {
+            "line": 7,
+            "text": "return input"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "dbfea35b5863565d5ffba1516362d5bf375491048369afbb678010b506fb1c58"
+  }
+}

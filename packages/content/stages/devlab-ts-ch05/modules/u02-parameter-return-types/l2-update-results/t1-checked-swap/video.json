@@ -1,0 +1,569 @@
+{
+  "schema": 2,
+  "summary": [
+    "入れ替える二つの位置から、先に番号を読みます。",
+    "片方が undefined なら書き込み前に例外を投げます。",
+    "確認を通ったら、保存した番号を逆の位置に戻します。"
+  ],
+  "brief": {
+    "goal": "`deskNumbers` の添字 0 と 2 に値があることを確かめ、元の配列の番号を入れ替えられる。",
+    "stuck": "先に一覧を書き換えると元の値を失ったり、片方の値が無いまま更新したりする。",
+    "points": ["両方の添字から読んだ値を確かめてから、元の配列に書き戻す。"],
+    "leaveOut": ["分割代入を使う交換", "例外を受け取る側の実装"]
+  },
+  "scenes": [
+    {
+      "id": "desk-order-request",
+      "kind": "code",
+      "role": "example",
+      "title": "入れ替えたい机の番号と位置",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        }
+      ],
+      "code": [
+        "function swapDesks(",
+        "  deskNumbers: number[], first: number, second: number,",
+        "): void {",
+        "  const left = deskNumbers[first];",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "  deskNumbers[first] = right;",
+        "  deskNumbers[second] = left;",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 2);",
+        "console.log(desks);"
+      ],
+      "show": [11],
+      "panel": {
+        "kind": "values",
+        "items": ["desks", "first", "second"]
+      },
+      "beats": [
+        {
+          "say": "受付端末には、机の番号が三つ並んでいます。",
+          "part": {
+            "line": 11,
+            "text": "[21, 34, 52]"
+          },
+          "set": {
+            "desks": "[21, 34, 52]"
+          }
+        },
+        {
+          "say": "呼び出しで最初に指定する位置は 0 です。",
+          "speech": "呼び出しで最初に指定する位置はゼロです。",
+          "part": {
+            "line": 12,
+            "text": "0"
+          },
+          "set": {
+            "first": "0"
+          },
+          "type": [12]
+        },
+        {
+          "say": "もう一つの位置は 2 です。",
+          "speech": "もう一つの位置は二です。",
+          "part": {
+            "line": 12,
+            "text": "2"
+          },
+          "set": {
+            "second": "2"
+          }
+        },
+        {
+          "say": "片方に番号が無いときも、元の一覧を保ちたいところです。",
+          "focus": [11]
+        }
+      ]
+    },
+    {
+      "id": "read-both-desk-numbers",
+      "kind": "code",
+      "role": "syntax",
+      "title": "二つの値を読んでから確認",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "配列はインデックス記法でアクセスをするとundefined型とのユニオン型と解釈されます"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function swapDesks(",
+        "  deskNumbers: number[], first: number, second: number,",
+        "): void {",
+        "  const left = deskNumbers[first];",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "  deskNumbers[first] = right;",
+        "  deskNumbers[second] = left;",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 2);",
+        "console.log(desks);"
+      ],
+      "show": [10, 11, 12, 0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["deskNumbers", "first", "second", "left", "right"]
+      },
+      "beats": [
+        {
+          "say": "desks の配列を deskNumbers が受け取ります。",
+          "speech": "デスクスの配列をデスクナンバーズが受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "deskNumbers"
+          },
+          "set": {
+            "deskNumbers": "[21, 34, 52]"
+          }
+        },
+        {
+          "say": "残りの引数が、読み取る二つの位置です。",
+          "part": {
+            "line": 12,
+            "text": "0, 2"
+          },
+          "set": {
+            "first": "0",
+            "second": "2"
+          }
+        },
+        {
+          "say": "最初の位置から読んだ番号を left に取っておきます。",
+          "speech": "最初の位置から読んだ番号をレフトに取っておきます。",
+          "part": {
+            "line": 3,
+            "text": "deskNumbers[first]"
+          },
+          "set": {
+            "left": "21"
+          },
+          "type": [3]
+        },
+        {
+          "say": "もう一つの位置から読んだ番号を right に残します。",
+          "speech": "もう一つの位置から読んだ番号をライトに残します。",
+          "part": {
+            "line": 4,
+            "text": "deskNumbers[second]"
+          },
+          "set": {
+            "right": "52"
+          },
+          "type": [4]
+        },
+        {
+          "say": "片方でも undefined なら、条件が成り立ちます。",
+          "speech": "片方でもアンディファインドなら、条件が成り立ちます。",
+          "part": {
+            "line": 5,
+            "text": "||"
+          },
+          "type": [5]
+        },
+        {
+          "say": "その場合は、書き込み前に例外を投げます。",
+          "focus": [6],
+          "type": [6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-second-desk-read-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "二つ目の指定位置を読む行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptでは存在しないインデックスで要素アクセスした場合、エラーにならず、代わりにundefinedが得られると説明しました"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "配列はインデックス記法でアクセスをするとundefined型とのユニオン型と解釈されます"
+        }
+      ],
+      "code": [
+        "function swapDesks(deskNumbers: number[], first: number, second: number): void {",
+        "  const left = deskNumbers[first];",
+        "// A",
+        "  const right = deskNumbers[first];",
+        "// B",
+        "  const right = deskNumbers[1];",
+        "// C",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 2);"
+      ],
+      "show": [0, 1, 8, 9, 10, 11, 12, 13],
+      "beats": [
+        {
+          "say": "二つ目に指定された位置に番号があるか、どの行で確かめますか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-second-desk-read-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二つ目の指定位置を読む行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptでは存在しないインデックスで要素アクセスした場合、エラーにならず、代わりにundefinedが得られると説明しました"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "配列はインデックス記法でアクセスをするとundefined型とのユニオン型と解釈されます"
+        }
+      ],
+      "code": [
+        "function swapDesks(deskNumbers: number[], first: number, second: number): void {",
+        "  const left = deskNumbers[first];",
+        "// A",
+        "  const right = deskNumbers[first];",
+        "// B",
+        "  const right = deskNumbers[1];",
+        "// C",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 2);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、最初に指定された位置をもう一度読みます。",
+          "speech": "エーは、最初に指定された位置をもう一度読みます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、呼び出しで指定した位置にかかわらず、添字一を読みます。",
+          "speech": "ビーは、呼び出しで指定した位置にかかわらず、添字一を読みます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、二つ目に指定された位置から番号を読みます。",
+          "speech": "シーは、二つ目に指定された位置から番号を読みます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "write-desk-numbers-back",
+      "kind": "code",
+      "role": "apply",
+      "title": "確認後に番号を逆の位置へ書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR (||) (logical disjunction) operator for a set of operands is true if and only if one or more of its operands is true."
+        }
+      ],
+      "code": [
+        "function swapDesks(",
+        "  deskNumbers: number[], first: number, second: number,",
+        "): void {",
+        "  const left = deskNumbers[first];",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "  deskNumbers[first] = right;",
+        "  deskNumbers[second] = left;",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 2);",
+        "console.log(desks);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["deskNumbers", "left", "right"]
+      },
+      "beats": [
+        {
+          "say": "両方に番号があるので、確認の条件は成り立ちません。",
+          "focus": [5],
+          "set": {
+            "deskNumbers": "[21, 34, 52]",
+            "left": "21",
+            "right": "52"
+          }
+        },
+        {
+          "say": "最初の位置に、右から取っておいた 52 を書きます。",
+          "speech": "最初の位置に、右から取っておいた五十二を書きます。",
+          "part": {
+            "line": 8,
+            "text": "= right"
+          },
+          "set": {
+            "deskNumbers": "[52, 34, 52]"
+          }
+        },
+        {
+          "say": "元の 21 は left に残っています。",
+          "speech": "元の二十一はレフトに残っています。",
+          "part": {
+            "line": 3,
+            "text": "left"
+          }
+        },
+        {
+          "say": "二つ目の位置に、その 21 を書き戻します。",
+          "speech": "二つ目の位置に、その二十一を書き戻します。",
+          "part": {
+            "line": 9,
+            "text": "= left"
+          },
+          "set": {
+            "deskNumbers": "[52, 34, 21]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-swapped-desk-order",
+      "kind": "code",
+      "role": "apply",
+      "title": "呼び出し元が読む机の順番",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function swapDesks(deskNumbers: number[], first: number, second: number): void {",
+        "  const left = deskNumbers[first];",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "  deskNumbers[first] = right;",
+        "  deskNumbers[second] = left;",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 2);",
+        "console.log(desks);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "swapDesks(desks, 0, 2)",
+            "result": "[52, 34, 21]",
+            "note": "呼び出し後の desks"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一覧の両端を指定して、入れ替えの関数を呼びます。",
+          "part": {
+            "line": 10,
+            "text": "0, 2"
+          }
+        },
+        {
+          "say": "呼び出し元も、書き換えた配列を指しています。",
+          "part": {
+            "line": 11,
+            "text": "desks"
+          }
+        },
+        {
+          "say": "読み直すと、一覧の両端の番号が入れ替わっています。",
+          "focus": [11],
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "check-missing-desk-position",
+      "kind": "code",
+      "role": "apply",
+      "title": "番号が無いときは書き込み前に例外",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptでは存在しないインデックスで要素アクセスした場合、エラーにならず、代わりにundefinedが得られると説明しました"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "たとえば、例外が必ず発生する関数の戻り値です。戻り値は絶対に取れません。そのため、戻り値の型はnever型になります。\nfunction throwError(): never {\n  throw new Error();\n}"
+        }
+      ],
+      "code": [
+        "function swapDesks(",
+        "  deskNumbers: number[], first: number, second: number,",
+        "): void {",
+        "  const left = deskNumbers[first];",
+        "  const right = deskNumbers[second];",
+        "  if (left === undefined || right === undefined) {",
+        "    throw new Error(\"位置を確認\");",
+        "  }",
+        "  deskNumbers[first] = right;",
+        "  deskNumbers[second] = left;",
+        "}",
+        "const desks = [21, 34, 52];",
+        "swapDesks(desks, 0, 5);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["desks", "left", "right", "例外"]
+      },
+      "beats": [
+        {
+          "say": "同じ並びに戻し、今度は添字 5 を指定します。",
+          "speech": "同じ並びに戻し、今度は添字五を指定します。",
+          "part": {
+            "line": 12,
+            "text": "5"
+          },
+          "set": {
+            "desks": "[21, 34, 52]"
+          }
+        },
+        {
+          "say": "最初の位置には机の番号 21 があります。",
+          "speech": "最初の位置には机の番号二十一があります。",
+          "part": {
+            "line": 3,
+            "text": "deskNumbers[first]"
+          },
+          "set": {
+            "left": "21"
+          }
+        },
+        {
+          "say": "添字 5 は存在しないので、right は undefined です。",
+          "speech": "添字五は存在しないので、ライトはアンディファインドです。",
+          "part": {
+            "line": 4,
+            "text": "deskNumbers[second]"
+          },
+          "set": {
+            "right": "undefined"
+          }
+        },
+        {
+          "say": "位置を確認というメッセージで例外を投げます。",
+          "part": {
+            "line": 6,
+            "text": "new Error(\"位置を確認\")"
+          },
+          "set": {
+            "例外": "位置を確認"
+          }
+        },
+        {
+          "say": "二つの書き込みには進まず、元の並びが残ります。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            },
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0769b6d63e95cde13cadea7839ee3c7a4f3de53b2d60d972714adc8cc23cca02"
+  }
+}

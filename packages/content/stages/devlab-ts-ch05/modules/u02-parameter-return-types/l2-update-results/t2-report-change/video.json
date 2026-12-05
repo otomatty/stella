@@ -1,0 +1,520 @@
+{
+  "schema": 2,
+  "summary": [
+    "予約済みなら、書き足す前に false を返します。",
+    "番号を末尾に足したあとで true を返します。",
+    "受付は戻り値で申し込みの結果を受け取ります。"
+  ],
+  "brief": {
+    "goal": "`reserveSeat` で座席番号 12 を記録できたときだけ `true` を返し、呼び出し元で受付の成否を判定できる。",
+    "stuck": "予約一覧の中身だけでは、今回の申し込みで追加したのか判別できない。",
+    "points": ["一覧を更新した場合だけ true を返し、予約済みなら false を返す。"],
+    "leaveOut": ["予約番号の検証", "案内画面の実装"]
+  },
+  "scenes": [
+    {
+      "id": "same-seat-requested-twice",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ座席への二件の申し込み",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "TypeScriptのboolean型の型注釈はbooleanを使います。"
+        }
+      ],
+      "code": [
+        "function reserveSeat(reserved: number[], seat: number): boolean {",
+        "  if (reserved.includes(seat)) {",
+        "    return false;",
+        "  }",
+        "  reserved.push(seat);",
+        "  return true;",
+        "}",
+        "const holds = [5];",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(holds);"
+      ],
+      "show": [7],
+      "panel": {
+        "kind": "values",
+        "items": ["holds", "seat"]
+      },
+      "beats": [
+        {
+          "say": "座席 5 はすでに予約済みです。",
+          "speech": "座席五はすでに予約済みです。",
+          "part": {
+            "line": 7,
+            "text": "[5]"
+          },
+          "set": {
+            "holds": "[5]"
+          }
+        },
+        {
+          "say": "最初の申し込みは、座席 12 です。",
+          "speech": "最初の申し込みは、座席十二です。",
+          "part": {
+            "line": 8,
+            "text": "12"
+          },
+          "set": {
+            "seat": "12"
+          },
+          "type": [8]
+        },
+        {
+          "say": "次の申し込みも、同じ座席 12 です。",
+          "speech": "次の申し込みも、同じ座席十二です。",
+          "part": {
+            "line": 9,
+            "text": "12"
+          },
+          "type": [9]
+        },
+        {
+          "say": "受付では、申し込みごとの結果を知る必要があります。",
+          "focus": [8, 9]
+        },
+        {
+          "say": "その結果を返す型には boolean を書きます。",
+          "speech": "その結果を返す型にはブーリアンを書きます。",
+          "part": {
+            "line": 0,
+            "text": "boolean"
+          },
+          "type": [0]
+        }
+      ]
+    },
+    {
+      "id": "return-the-reservation-outcome",
+      "kind": "code",
+      "role": "syntax",
+      "title": "追加したかどうかを真偽値で返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function reserveSeat(reserved: number[], seat: number): boolean {",
+        "  if (reserved.includes(seat)) {",
+        "    return false;",
+        "  }",
+        "  reserved.push(seat);",
+        "  return true;",
+        "}",
+        "const holds = [5];",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(holds);"
+      ],
+      "show": [0, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["reserved", "seat", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "includes で、番号が一覧にあるかを見ます。",
+          "speech": "インクルーズで、番号が一覧にあるかを見ます。",
+          "part": {
+            "line": 1,
+            "text": "includes"
+          },
+          "set": {
+            "seat": "12"
+          },
+          "type": [1]
+        },
+        {
+          "say": "予約済みなら、書き足す前に false を返します。",
+          "speech": "予約済みなら、書き足す前にフォールスを返します。",
+          "part": {
+            "line": 2,
+            "text": "return false"
+          },
+          "set": {
+            "reserved": "[5, 12]",
+            "戻り値": "false"
+          },
+          "type": [2, 3]
+        },
+        {
+          "say": "一覧にまだ 12 が無いときは、この行に進みます。",
+          "speech": "一覧にまだ十二が無いときは、この行に進みます。",
+          "part": {
+            "line": 4,
+            "text": "push"
+          },
+          "set": {
+            "reserved": "[5]",
+            "戻り値": "未確定"
+          },
+          "type": [4]
+        },
+        {
+          "say": "末尾に座席番号を足します。",
+          "part": {
+            "line": 4,
+            "text": "push(seat)"
+          },
+          "set": {
+            "reserved": "[5, 12]"
+          }
+        },
+        {
+          "say": "番号を末尾に足したあとで true を返します。",
+          "speech": "番号を末尾に足したあとでトゥルーを返します。",
+          "part": {
+            "line": 5,
+            "text": "return true"
+          },
+          "set": {
+            "戻り値": "true"
+          },
+          "type": [5]
+        }
+      ]
+    },
+    {
+      "id": "choose-duplicate-seat-result-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "予約済みのときに返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function reserveSeat(reserved: number[], seat: number): boolean {",
+        "  if (reserved.includes(seat)) {",
+        "// A",
+        "    return false;",
+        "// B",
+        "    return true;",
+        "// C",
+        "    return reserved.includes(seat);",
+        "  }",
+        "  reserved.push(seat);",
+        "  return true;",
+        "}",
+        "const holds = [5];"
+      ],
+      "show": [0, 1, 8, 9, 10, 11, 12],
+      "beats": [
+        {
+          "say": "すでに予約済みだと受付に伝える行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-duplicate-seat-result-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "予約済みのときに返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function reserveSeat(reserved: number[], seat: number): boolean {",
+        "  if (reserved.includes(seat)) {",
+        "// A",
+        "    return false;",
+        "// B",
+        "    return true;",
+        "// C",
+        "    return reserved.includes(seat);",
+        "  }",
+        "  reserved.push(seat);",
+        "  return true;",
+        "}",
+        "const holds = [5];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、予約済みを表す false を返します。",
+          "speech": "エーは、予約済みを表すフォールスを返します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、記録できたことを表す true を返しています。",
+          "speech": "ビーは、記録できたことを表すトゥルーを返しています。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、番号が見つかっているので true を返します。",
+          "speech": "シーは、番号が見つかっているのでトゥルーを返します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-two-seat-requests",
+      "kind": "code",
+      "role": "apply",
+      "title": "一件目だけを記録する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function reserveSeat(reserved: number[], seat: number): boolean {",
+        "  if (reserved.includes(seat)) {",
+        "    return false;",
+        "  }",
+        "  reserved.push(seat);",
+        "  return true;",
+        "}",
+        "const holds = [5];",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(holds);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["reserved", "seat", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初の呼び出しでは、holds に入っているのは 5 です。",
+          "speech": "最初の呼び出しでは、ホールズに入っているのは五です。",
+          "part": {
+            "line": 8,
+            "text": "holds"
+          },
+          "set": {
+            "reserved": "[5]"
+          }
+        },
+        {
+          "say": "その一覧を reserved が受け取ります。",
+          "speech": "その一覧をリザーブドが受け取ります。",
+          "part": {
+            "line": 0,
+            "text": "reserved"
+          }
+        },
+        {
+          "say": "座席 12 が、もう一つの引数 seat に入ります。",
+          "speech": "座席十二が、もう一つの引数シートに入ります。",
+          "part": {
+            "line": 0,
+            "text": "seat: number"
+          },
+          "set": {
+            "seat": "12"
+          }
+        },
+        {
+          "say": "一覧に 12 が無いので、末尾に足します。",
+          "speech": "一覧に十二が無いので、末尾に足します。",
+          "part": {
+            "line": 4,
+            "text": "push(seat)"
+          },
+          "set": {
+            "reserved": "[5, 12]"
+          }
+        },
+        {
+          "say": "一件目は true を返します。",
+          "speech": "一件目はトゥルーを返します。",
+          "part": {
+            "line": 5,
+            "text": "true"
+          },
+          "set": {
+            "戻り値": "true"
+          }
+        },
+        {
+          "say": "二件目では、同じ一覧に 12 が見つかります。",
+          "set": {
+            "戻り値": "​"
+          },
+          "speech": "二件目では、同じ一覧に十二が見つかります。",
+          "part": {
+            "line": 1,
+            "text": "includes(seat)"
+          }
+        },
+        {
+          "say": "番号は足さずに、二件目は false を返します。",
+          "speech": "番号は足さずに、二件目はフォールスを返します。",
+          "part": {
+            "line": 2,
+            "text": "false"
+          },
+          "set": {
+            "戻り値": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-reservation-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "受付で申し込みの結果を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        }
+      ],
+      "code": [
+        "function reserveSeat(reserved: number[], seat: number): boolean {",
+        "  if (reserved.includes(seat)) {",
+        "    return false;",
+        "  }",
+        "  reserved.push(seat);",
+        "  return true;",
+        "}",
+        "const holds = [5];",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(reserveSeat(holds, 12));",
+        "console.log(holds);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "reserveSeat(holds, 12)",
+            "result": "true",
+            "note": "一件目の戻り値"
+          },
+          {
+            "call": "reserveSeat(holds, 12)",
+            "result": "false",
+            "note": "二件目の戻り値"
+          },
+          {
+            "call": "console.log(holds)",
+            "result": "[5, 12]",
+            "note": "二件の処理後"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一件目の受付には、予約完了を表す true が返ります。",
+          "speech": "一件目の受付には、予約完了を表すトゥルーが返ります。",
+          "focus": [8],
+          "row": [0]
+        },
+        {
+          "say": "二件目の受付には、予約済みを表す false が返ります。",
+          "speech": "二件目の受付には、予約済みを表すフォールスが返ります。",
+          "focus": [9],
+          "row": [1]
+        },
+        {
+          "say": "受付は戻り値で申し込みの結果を受け取ります。",
+          "part": {
+            "line": 9,
+            "text": "reserveSeat(holds, 12)"
+          }
+        },
+        {
+          "say": "処理を終えた一覧に、座席 12 は一つだけです。",
+          "speech": "処理を終えた一覧に、座席十二は一つだけです。",
+          "part": {
+            "line": 10,
+            "text": "holds"
+          },
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7fc49c4b09c4b2259de1ab219fa34a8b257350d8037df9588560f356e5bbdf9b"
+  }
+}

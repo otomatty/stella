@@ -1,0 +1,457 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`deskHours(opens = 9, closes = 18)` を `deskHours(undefined, 20)` と呼び、開室は 9 時のまま閉室時刻だけを変えられる。",
+    "stuck": "閉室時刻だけを変えるつもりで、最初の引数に新しい時刻を書いてしまう。",
+    "points": ["既定値を引数ごとに書き、前の既定値を使う位置には undefined を渡します。"],
+    "leaveOut": ["引数をオブジェクトで渡す書き方"]
+  },
+  "summary": [
+    "開室と閉室の既定値を別々に書きます。",
+    "前の既定値を使う位置には undefined を渡します。"
+  ],
+  "scenes": [
+    {
+      "id": "keep-opening-time",
+      "kind": "code",
+      "role": "example",
+      "title": "閉室時刻だけを延ばす日",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x, y = 2, z) {\n  console.log(x, y, z);\n}\nfoo(1, undefined, 3);\n1 2 3"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "その際、渡されなかった引数の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function deskHours(opens = 9, closes = 18): string {",
+        "  return `${opens}〜${closes}時`;",
+        "}",
+        "console.log(deskHours());",
+        "console.log(deskHours(10));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["opens", "closes"]
+      },
+      "beats": [
+        {
+          "say": "窓口は通常、朝の 9 時に開きます。",
+          "set": {
+            "opens": "9"
+          },
+          "speech": "窓口は通常、朝のくじに開きます。",
+          "part": {
+            "line": 0,
+            "text": "opens = 9"
+          }
+        },
+        {
+          "say": "通常の閉室時刻は 18 時です。",
+          "set": {
+            "closes": "18"
+          },
+          "speech": "通常の閉室時刻はじゅうはちじです。",
+          "part": {
+            "line": 0,
+            "text": "closes = 18"
+          }
+        },
+        {
+          "say": "一つだけ値を書くと、最初の引数に入ります。",
+          "part": {
+            "line": 4,
+            "text": "10"
+          },
+          "set": {
+            "opens": "10"
+          }
+        },
+        {
+          "say": "閉室時刻だけを 20 時に変えるには、どう書きますか。",
+          "speech": "閉室時刻だけをにじゅうじに変えるには、どう書きますか。",
+          "part": {
+            "line": 1,
+            "text": "${closes}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fill-only-closing-time",
+      "kind": "code",
+      "role": "syntax",
+      "title": "二つの位置を別々に指定する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptのデフォルト引数は、引数の右に=とデフォルト値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x, y = 2, z) {\n  console.log(x, y, z);\n}\nfoo(1, undefined, 3);\n1 2 3"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        }
+      ],
+      "code": [
+        "function deskHours(opens = 9, closes = 18): string {",
+        "  return `${opens}〜${closes}時`;",
+        "}",
+        "console.log(deskHours(undefined, 20));"
+      ],
+      "show": [1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["opens", "closes"]
+      },
+      "beats": [
+        {
+          "say": "開室と閉室の既定値を別々に書きます。",
+          "part": {
+            "line": 0,
+            "text": "opens = 9, closes = 18"
+          },
+          "type": [0]
+        },
+        {
+          "say": "前の既定値を使う位置には undefined を渡します。",
+          "speech": "前の既定値を使う位置にはアンディファインドを渡します。",
+          "part": {
+            "line": 3,
+            "text": "undefined"
+          },
+          "type": [3]
+        },
+        {
+          "say": "opens には既定値の 9 が入ります。",
+          "speech": "オープンズには既定値のきゅうが入ります。",
+          "part": {
+            "line": 0,
+            "text": "opens = 9"
+          },
+          "set": {
+            "opens": "9"
+          }
+        },
+        {
+          "say": "二つ目の位置に、閉室時刻の 20 を渡します。",
+          "speech": "二つ目の位置に、閉室時刻のにじゅうを渡します。",
+          "part": {
+            "line": 3,
+            "text": "20"
+          }
+        },
+        {
+          "say": "closes には指定した 20 が入ります。",
+          "speech": "クローゼズには指定したにじゅうが入ります。",
+          "part": {
+            "line": 0,
+            "text": "closes"
+          },
+          "set": {
+            "closes": "20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-late-closing-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "閉室だけを二十時にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x, y = 2, z) {\n  console.log(x, y, z);\n}\nfoo(1, undefined, 3);\n1 2 3"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "その際、渡されなかった引数の値はundefinedになります。"
+        }
+      ],
+      "code": [
+        "function deskHours(opens = 9, closes = 18): string {",
+        "  return `${opens}〜${closes}時`;",
+        "}",
+        "",
+        "// A",
+        "deskHours(10, 20);",
+        "// B",
+        "deskHours(undefined, 20);",
+        "// C",
+        "deskHours(10);"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "閉室時刻だけを 20 時に変える呼び出しはどれですか。",
+          "speech": "閉室時刻だけをにじゅうじに変える呼び出しはどれですか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-late-closing-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閉室時刻の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x, y = 2, z) {\n  console.log(x, y, z);\n}\nfoo(1, undefined, 3);\n1 2 3"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "その際、渡されなかった引数の値はundefinedになります。"
+        }
+      ],
+      "code": [
+        "function deskHours(opens = 9, closes = 18): string {",
+        "  return `${opens}〜${closes}時`;",
+        "}",
+        "",
+        "// A",
+        "deskHours(10, 20);",
+        "// B",
+        "deskHours(undefined, 20);",
+        "// C",
+        "deskHours(10);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、開室時刻も 10 時に変わります。",
+          "speech": "エーは、開室時刻もじゅうじに変わります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、開室時刻は既定の 9 時のままです。",
+          "speech": "ビーは、開室時刻は既定のくじのままです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、閉室時刻には既定値の 18 時が入ります。",
+          "speech": "シーは、閉室時刻には既定値のじゅうはちじが入ります。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-desk-hours",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの時刻から窓口の案内を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x, y = 2, z) {\n  console.log(x, y, z);\n}\nfoo(1, undefined, 3);\n1 2 3"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function deskHours(opens = 9, closes = 18): string {",
+        "  return `${opens}〜${closes}時`;",
+        "}",
+        "console.log(deskHours(undefined, 20));",
+        "console.log(deskHours(10, 20));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["opens", "closes", "案内"]
+      },
+      "beats": [
+        {
+          "say": "催しの日も、開室は既定の 9 時です。",
+          "speech": "催しの日も、開室は既定のくじです。",
+          "part": {
+            "line": 0,
+            "text": "opens = 9"
+          },
+          "set": {
+            "opens": "9"
+          }
+        },
+        {
+          "say": "閉室時刻には指定した 20 が入ります。",
+          "speech": "閉室時刻には指定したにじゅうが入ります。",
+          "part": {
+            "line": 3,
+            "text": "20"
+          },
+          "set": {
+            "closes": "20"
+          }
+        },
+        {
+          "say": "開室と閉室の時刻を入れた案内を返します。",
+          "part": {
+            "line": 1,
+            "text": "${opens}〜${closes}時"
+          },
+          "set": {
+            "案内": "9〜20時"
+          }
+        },
+        {
+          "say": "最初の位置に 10 を書くと、開室時刻も変わります。",
+          "speech": "最初の位置にじゅうを書くと、開室時刻も変わります。",
+          "part": {
+            "line": 4,
+            "text": "10"
+          },
+          "type": [4],
+          "set": {
+            "opens": "10",
+            "案内": "​"
+          }
+        },
+        {
+          "say": "その案内では、開室が 10 時になります。",
+          "speech": "その案内では、開室がじゅうじになります。",
+          "part": {
+            "line": 1,
+            "text": "${opens}"
+          },
+          "set": {
+            "案内": "10〜20時"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desk-hours-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "端末に出る三つの窓口案内",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x, y = 2, z) {\n  console.log(x, y, z);\n}\nfoo(1, undefined, 3);\n1 2 3"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function deskHours(opens = 9, closes = 18): string {",
+        "  return `${opens}〜${closes}時`;",
+        "}",
+        "console.log(deskHours());",
+        "console.log(deskHours(10));",
+        "console.log(deskHours(undefined, 20));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "deskHours()",
+            "result": "9〜18時"
+          },
+          {
+            "call": "deskHours(10)",
+            "result": "10〜18時"
+          },
+          {
+            "call": "deskHours(undefined, 20)",
+            "result": "9〜20時"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "両方を省略すると、通常の案内が表示されます。",
+          "part": {
+            "line": 3,
+            "text": "deskHours()"
+          },
+          "row": [0]
+        },
+        {
+          "say": "10 だけを渡すと、開室時刻だけが変わります。",
+          "speech": "じゅうだけを渡すと、開室時刻だけが変わります。",
+          "part": {
+            "line": 4,
+            "text": "10"
+          },
+          "row": [1]
+        },
+        {
+          "say": "開室が 9 時のまま、閉室が 20 時になります。",
+          "part": {
+            "line": 5,
+            "text": "undefined, 20"
+          },
+          "row": [2],
+          "speech": "開室がくじのまま、閉室がにじゅうじになります。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f9b5ffb79321a82a13686506c352f7279454607dfb0e56d86064f91f83a94683"
+  }
+}

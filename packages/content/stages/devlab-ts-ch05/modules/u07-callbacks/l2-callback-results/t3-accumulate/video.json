@@ -1,0 +1,400 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "開館時間の記録を `mergeHours(totalHours, hours)` で読み、初期値 0 から 3 時間、4 時間を順に足せる。",
+    "stuck": "日ごとの時間を足すとき、前の計算結果を次の回へどう渡すか迷う。",
+    "points": ["コールバックの戻り値を合計に入れ直し、次の回の最初の引数に渡します。"],
+    "leaveOut": ["要素ごとの結果を並べる処理"]
+  },
+  "summary": [
+    "初期値の 0 から集計を始めます。",
+    "更新した合計を次の回に渡します。",
+    "空なら初期値が返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "opening-records",
+      "kind": "code",
+      "role": "example",
+      "title": "日ごとの開館時間",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const add = (total: number, hours: number): number => total + hours;",
+        "console.log(openHours([3, 4], add, 0));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "最初の日は 3 時間、次の日は 4 時間開館しました。",
+          "speech": "最初の日はさんじかん、次の日はよじかん開館しました。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "[3, 4]"
+          }
+        },
+        {
+          "say": "初期値の 0 から集計を始めます。",
+          "speech": "初期値のゼロから集計を始めます。",
+          "part": {
+            "line": 1,
+            "text": "0"
+          }
+        },
+        {
+          "say": "合計とその日の時間を足すのは add です。",
+          "speech": "合計とその日の時間を足すのはアドです。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "total + hours"
+          }
+        },
+        {
+          "say": "集計の呼び出しに add を渡します。",
+          "speech": "集計の呼び出しにアドを渡します。",
+          "part": {
+            "line": 1,
+            "text": "add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-next-total",
+      "kind": "code",
+      "role": "syntax",
+      "title": "合計を次の回へ渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        }
+      ],
+      "code": [
+        "function openHours(",
+        "  days: readonly number[],",
+        "  mergeHours: (totalHours: number, hours: number) => number,",
+        "  initial: number,",
+        "): number {",
+        "  let totalHours = initial;",
+        "  for (const hours of days) {",
+        "    totalHours = mergeHours(totalHours, hours);",
+        "  }",
+        "  return totalHours;",
+        "}",
+        "const add = (total: number, hours: number): number => total + hours;",
+        "console.log(openHours([3, 4], add, 0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["mergeHours", "totalHours", "hours"]
+      },
+      "beats": [
+        {
+          "say": "mergeHours が add を受け取ります。",
+          "speech": "マージアワーズがアドを受け取ります。",
+          "set": {
+            "mergeHours": "add"
+          },
+          "part": {
+            "line": 2,
+            "text": "mergeHours"
+          }
+        },
+        {
+          "say": "初期値の 0 が合計に入ります。",
+          "speech": "初期値のゼロが合計に入ります。",
+          "set": {
+            "totalHours": "0"
+          },
+          "part": {
+            "line": 5,
+            "text": "totalHours = initial"
+          }
+        },
+        {
+          "say": "初日の開館時間は 3 時間です。",
+          "speech": "初日の開館時間はさんじかんです。",
+          "set": {
+            "hours": "3"
+          },
+          "part": {
+            "line": 6,
+            "text": "hours"
+          }
+        },
+        {
+          "say": "最初の呼び出しには、0 と 3 を渡します。",
+          "speech": "最初の呼び出しには、ゼロとさんを渡します。",
+          "part": {
+            "line": 7,
+            "text": "mergeHours(totalHours, hours)"
+          }
+        },
+        {
+          "say": "戻り値の 3 を合計に入れ直します。",
+          "speech": "戻り値のさんを合計に入れ直します。",
+          "set": {
+            "totalHours": "3"
+          },
+          "part": {
+            "line": 7,
+            "text": "totalHours ="
+          }
+        },
+        {
+          "say": "次の日の開館時間は 4 時間です。",
+          "speech": "次の日の開館時間はよじかんです。",
+          "set": {
+            "hours": "4"
+          },
+          "part": {
+            "line": 6,
+            "text": "hours"
+          }
+        },
+        {
+          "say": "更新した合計を次の回に渡します。",
+          "part": {
+            "line": 7,
+            "text": "mergeHours(totalHours, hours)"
+          }
+        },
+        {
+          "say": "次の戻り値の 7 が新しい合計です。",
+          "speech": "次の戻り値のななが新しい合計です。",
+          "set": {
+            "totalHours": "7"
+          },
+          "part": {
+            "line": 7,
+            "text": "totalHours ="
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-hours-update-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "合計を引き継ぐ行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "  let totalHours = initial;",
+        "  for (const hours of days) {",
+        "// A",
+        "    totalHours = mergeHours(totalHours, hours);",
+        "// B",
+        "    totalHours = mergeHours(initial, hours);",
+        "// C",
+        "    mergeHours(totalHours, hours);",
+        "  }",
+        "  return totalHours;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "前の回で求めた合計を次の回に渡す行は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-hours-update-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "合計を引き継ぐ行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "  let totalHours = initial;",
+        "  for (const hours of days) {",
+        "// A",
+        "    totalHours = mergeHours(totalHours, hours);",
+        "// B",
+        "    totalHours = mergeHours(initial, hours);",
+        "// C",
+        "    mergeHours(totalHours, hours);",
+        "  }",
+        "  return totalHours;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、求めた合計を同じ変数に入れ直します。",
+          "speech": "エーは、求めた合計を同じ変数に入れ直します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、毎回 0 から足します。",
+          "speech": "ビーは、毎回ゼロから足します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、足した結果を合計に入れません。",
+          "speech": "シーは、足した結果を合計に入れません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening-hours-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "記録がある場合と空の場合",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function openHours(",
+        "  days: readonly number[],",
+        "  mergeHours: (totalHours: number, hours: number) => number,",
+        "  initial: number,",
+        "): number {",
+        "  let totalHours = initial;",
+        "  for (const hours of days) {",
+        "    totalHours = mergeHours(totalHours, hours);",
+        "  }",
+        "  return totalHours;",
+        "}",
+        "const add = (total: number, hours: number): number => total + hours;",
+        "console.log(openHours([3, 4], add, 0));",
+        "console.log(openHours([], add, 0));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "openHours([3, 4], add, 0)",
+            "result": "7"
+          },
+          {
+            "call": "openHours([], add, 0)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "二日分の合計を表示します。",
+          "type": [12]
+        },
+        {
+          "say": "二日目までの合計は 7 時間です。",
+          "speech": "二日目までの合計はななじかんです。",
+          "row": [0],
+          "part": {
+            "line": 9,
+            "text": "return totalHours"
+          }
+        },
+        {
+          "say": "記録が空なら、一度も足しません。",
+          "type": [13],
+          "part": {
+            "line": 13,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "空なら初期値が返ります。",
+          "row": [1],
+          "part": {
+            "line": 5,
+            "text": "initial"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "51577a9b2a8598bc19f9d2ceeb8057d76774cca411f327abc577faf327faff9b"
+  }
+}

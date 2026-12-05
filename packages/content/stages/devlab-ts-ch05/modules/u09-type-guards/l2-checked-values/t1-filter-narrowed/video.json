@@ -1,0 +1,426 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`filter` に棚番号の型述語を渡し、未確認の入力列から `number[]` を取り出せる。",
+    "stuck": "棚番号と棚札が混ざった配列から、数値だけの配列を取り出したい。",
+    "points": ["数値かを判定する関数に型述語を書き、filter に渡す。"],
+    "leaveOut": ["型述語の推論と、名前を付けた型ガード関数への切り出し。"]
+  },
+  "summary": [
+    "filter は判定が true の要素を残します。",
+    "value is number を書くと結果は数値の配列です。"
+  ],
+  "scenes": [
+    {
+      "id": "mixed-shelf-values",
+      "role": "example",
+      "title": "読み取った棚の値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        }
+      ],
+      "code": ["const scanned = [4, \"西\", undefined, 0];"],
+      "show": false,
+      "beats": [
+        {
+          "say": "読み取った値は scanned に入っています。",
+          "speech": "読み取った値はスキャンドに入っています。",
+          "type": [0]
+        },
+        {
+          "say": "文字の棚札は「西」です。",
+          "part": {
+            "line": 0,
+            "text": "\"西\""
+          }
+        },
+        {
+          "say": "棚番号として残したいのは 4 と 0 です。",
+          "speech": "棚番号として残したいのは四とゼロです。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "filter-with-predicate",
+      "role": "syntax",
+      "title": "数値かを判定する関数",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "The type declarations for Array.prototype.filter know about type predicates, so the net result is that you get a more precise type and the code passes the type checker."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
+        }
+      ],
+      "code": [
+        "function shelfNos(values: readonly unknown[]): number[] {",
+        "  return values.filter(",
+        "    (value): value is number => typeof value === \"number\",",
+        "  );",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["values", "結果の型"]
+      },
+      "beats": [
+        {
+          "say": "values は読み取った値の一覧です。",
+          "speech": "バリューズは読み取った値の一覧です。",
+          "part": {
+            "line": 0,
+            "text": "values"
+          },
+          "set": {
+            "values": "[4, \"西\", undefined, 0]"
+          }
+        },
+        {
+          "say": "filter に渡す判定は数値かどうかです。",
+          "speech": "フィルターに渡す判定は数値かどうかです。",
+          "part": {
+            "line": 2,
+            "text": "typeof value === \"number\""
+          }
+        },
+        {
+          "say": "filter は判定が true の要素を残します。",
+          "speech": "フィルターは判定がトゥルーの要素を残します。",
+          "part": {
+            "line": 1,
+            "text": "values.filter"
+          }
+        },
+        {
+          "say": "value is number を書くと結果は数値の配列です。",
+          "speech": "バリュー イズ ナンバーを書くと結果は数値の配列です。",
+          "part": {
+            "line": 2,
+            "text": "value is number"
+          },
+          "set": {
+            "結果の型": "number[]"
+          }
+        },
+        {
+          "say": "shelfNos の戻り値も数値の配列です。",
+          "speech": "シェルフナンバーズの戻り値も数値の配列です。",
+          "part": {
+            "line": 0,
+            "text": "number[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-number-test-quiz",
+      "role": "quiz",
+      "title": "棚番号を残す判定",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "The type declarations for Array.prototype.filter know about type predicates, so the net result is that you get a more precise type and the code passes the type checker."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function shelfNos(values: readonly unknown[]): number[] {",
+        "  return values.filter(",
+        "    // A",
+        "    (value): value is number => typeof value === \"string\",",
+        "    // B",
+        "    (value): value is number => typeof value === \"number\",",
+        "    // C",
+        "    (value): value is number => typeof value === \"undefined\",",
+        "  );",
+        "}"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "数値の棚番号だけを残す判定はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8, 9]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-number-test-answer",
+      "role": "answer",
+      "title": "棚番号を残す判定の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "The type declarations for Array.prototype.filter know about type predicates, so the net result is that you get a more precise type and the code passes the type checker."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function shelfNos(values: readonly unknown[]): number[] {",
+        "  return values.filter(",
+        "    // A",
+        "    (value): value is number => typeof value === \"string\",",
+        "    // B",
+        "    (value): value is number => typeof value === \"number\",",
+        "    // C",
+        "    (value): value is number => typeof value === \"undefined\",",
+        "  );",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は文字の棚札だけを残します。",
+          "speech": "エーは文字の棚札だけを残します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は数値だけを残します。",
+          "speech": "ビーは数値だけを残します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は undefined だけを残します。",
+          "speech": "シーはアンディファインドだけを残します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-filter-callback",
+      "role": "apply",
+      "title": "要素を渡す順番",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() メソッドは反復処理メソッドです。指定された callbackFn 関数を配列の各要素に対して一度ずつ呼び出し、 callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-iterative-methods-20261205",
+          "quote": "上記のコードは、添字の昇順で配列を反復処理します。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function shelfNos(values: readonly unknown[]): number[] {",
+        "  return values.filter(",
+        "    (value): value is number => typeof value === \"number\",",
+        "  );",
+        "}",
+        "const scanned = [4, \"西\", undefined, 0];",
+        "console.log(shelfNos(scanned));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["values", "呼び出し順", "value", "判定", "残った要素"]
+      },
+      "beats": [
+        {
+          "say": "shelfNos に scanned を渡します。",
+          "speech": "シェルフナンバーズにスキャンドを渡します。",
+          "part": {
+            "line": 6,
+            "text": "scanned"
+          }
+        },
+        {
+          "say": "この配列が values に入ります。",
+          "speech": "この配列がバリューズに入ります。",
+          "part": {
+            "line": 0,
+            "text": "values"
+          },
+          "set": {
+            "values": "[4, \"西\", undefined, 0]"
+          }
+        },
+        {
+          "say": "最初に filter が 4 を value に渡します。",
+          "speech": "最初にフィルターが四をバリューに渡します。",
+          "part": {
+            "line": 2,
+            "text": "value"
+          },
+          "set": {
+            "value": "4",
+            "呼び出し順": "1 / 4"
+          }
+        },
+        {
+          "say": "判定は true なので 4 が残ります。",
+          "speech": "判定はトゥルーなので四が残ります。",
+          "part": {
+            "line": 2,
+            "text": "typeof value === \"number\""
+          },
+          "set": {
+            "判定": "true",
+            "残った要素": "[4]"
+          }
+        },
+        {
+          "say": "次の「西」では判定が false です。",
+          "speech": "次の西では判定がフォルスです。",
+          "part": {
+            "line": 5,
+            "text": "\"西\""
+          },
+          "set": {
+            "value": "\"西\"",
+            "判定": "false",
+            "呼び出し順": "2 / 4"
+          }
+        },
+        {
+          "say": "最後の 0 は数値なので残ります。",
+          "speech": "最後のゼロは数値なので残ります。",
+          "part": {
+            "line": 5,
+            "text": "0"
+          },
+          "set": {
+            "value": "0",
+            "判定": "true",
+            "残った要素": "[4, 0]",
+            "呼び出し順": "4 / 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-results",
+      "role": "apply",
+      "title": "残った棚番号",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "The type declarations for Array.prototype.filter know about type predicates, so the net result is that you get a more precise type and the code passes the type checker."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function shelfNos(values: readonly unknown[]): number[] {",
+        "  return values.filter(",
+        "    (value): value is number => typeof value === \"number\",",
+        "  );",
+        "}",
+        "const scanned = [4, \"西\", undefined, 0];",
+        "console.log(shelfNos(scanned));",
+        "console.log(shelfNos([\"西\"]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfNos(scanned)",
+            "result": "[4, 0]"
+          },
+          {
+            "call": "shelfNos([\"西\"])",
+            "result": "[]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "shelfNos から残った要素の配列が返ります。",
+          "speech": "シェルフナンバーズから残った要素の配列が返ります。",
+          "part": {
+            "line": 1,
+            "text": "return"
+          }
+        },
+        {
+          "say": "scanned から残る棚番号は 4 と 0 です。",
+          "speech": "スキャンドから残る棚番号は四とゼロです。",
+          "focus": [6],
+          "row": [0]
+        },
+        {
+          "say": "「西」だけを渡すと空の配列が返ります。",
+          "focus": [7],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "14e6162eb4fe4fac5dcf5985ce5f015b6bb73da8e770a839eda56a40ed745ed5"
+  }
+}

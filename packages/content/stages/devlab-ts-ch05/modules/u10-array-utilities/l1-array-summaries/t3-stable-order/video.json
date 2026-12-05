@@ -1,0 +1,426 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "返却記録のコピーを冊数の多い順に `sort` し、同じ 4 冊の記録が元の受付順のまま並ぶことを確かめられる。",
+    "stuck": "冊数が同じ二件は並べ替え後の順が分かりにくい。",
+    "points": ["冊数の差がゼロなら、並べ替えでも元の順を保つ。"],
+    "leaveOut": ["並べ替え後の位置を使った順位表示。"]
+  },
+  "summary": [
+    "冊数の多い順にコピーを並べ替える",
+    "冊数の差がゼロなら元の順を保つ",
+    "元の配列は受付順のまま"
+  ],
+  "scenes": [
+    {
+      "id": "read-receipt-order",
+      "kind": "code",
+      "role": "example",
+      "title": "児童、雑誌、郷土の受付順",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "It's important to note that students that have the same grade (for example, Alex and Devlin), will remain in the same order as before calling the sort. This is what a stable sorting algorithm guarantees."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 4 },",
+        "  { shelfCode: \"雑誌\", returnedCopies: 6 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 4 },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "はじめに児童の棚へ 4 冊が返りました。",
+          "speech": "はじめに児童の棚へよんさつが返りました。",
+          "focus": [1]
+        },
+        {
+          "say": "次は雑誌の棚へ 6 冊です。",
+          "speech": "次は雑誌の棚へろくさつです。",
+          "focus": [2]
+        },
+        {
+          "say": "最後は郷土の棚へ 4 冊です。",
+          "speech": "最後は郷土の棚へよんさつです。",
+          "focus": [3]
+        },
+        {
+          "say": "冊数の多い順でも、同数の受付順は残るでしょうか。",
+          "focus": [1, 3]
+        }
+      ]
+    },
+    {
+      "id": "sort-copy-by-count",
+      "kind": "code",
+      "role": "syntax",
+      "title": "コピーを冊数の多い順に並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドを非破壊的に使うには、破壊的操作を行う前に、配列を別の配列にコピーします。配列のコピーはスプレッド構文...を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A function that determines the order of the elements."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function orderReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  return [...logs].sort((a, b) => b.returnedCopies - a.returnedCopies);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 4 },",
+        "  { shelfCode: \"雑誌\", returnedCopies: 6 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 4 },",
+        "];",
+        "const ordered = orderReturns(logs);",
+        "console.log(ordered.map((log) => log.shelfCode));",
+        "console.log(logs.map((log) => log.shelfCode));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["logs", "コピー", "a", "b", "比較結果"]
+      },
+      "beats": [
+        {
+          "say": "受付順の配列を関数に渡します。",
+          "part": {
+            "line": 9,
+            "text": "orderReturns(logs)"
+          },
+          "set": {
+            "logs": "児童、雑誌、郷土"
+          }
+        },
+        {
+          "say": "受け取った logs から配列をコピーします。",
+          "speech": "受け取ったログズから配列をコピーします。",
+          "part": {
+            "line": 2,
+            "text": "[...logs]"
+          },
+          "set": {
+            "コピー": "児童、雑誌、郷土"
+          }
+        },
+        {
+          "say": "sort に冊数を比べる関数を渡します。",
+          "speech": "ソートに冊数を比べる関数を渡します。",
+          "part": {
+            "line": 2,
+            "text": "(a, b) => b.returnedCopies - a.returnedCopies"
+          }
+        },
+        {
+          "say": "sort は比較に使う二つの記録を渡します。",
+          "speech": "ソートは比較に使う二つの記録を渡します。",
+          "part": {
+            "line": 2,
+            "text": "(a, b)"
+          },
+          "set": {
+            "a": "雑誌 6 冊",
+            "b": "児童 4 冊"
+          }
+        },
+        {
+          "say": "雑誌と児童を比べた差は、マイナス 2 です。",
+          "speech": "雑誌と児童を比べた差は、マイナスにです。",
+          "part": {
+            "line": 2,
+            "text": "b.returnedCopies - a.returnedCopies"
+          },
+          "calc": {
+            "on": "比較結果",
+            "expr": "4 - 6",
+            "result": "-2"
+          }
+        },
+        {
+          "say": "差がマイナスなので、雑誌が児童より先です。",
+          "focus": [5, 6],
+          "set": {
+            "比較結果": "-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-equal-returns",
+      "kind": "code",
+      "role": "syntax",
+      "title": "差がゼロなら元の受付順を保つ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "It's important to note that students that have the same grade (for example, Alex and Devlin), will remain in the same order as before calling the sort. This is what a stable sorting algorithm guarantees."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function orderReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  return [...logs].sort((a, b) => b.returnedCopies - a.returnedCopies);",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["a", "b", "比較結果", "同数の受付順"]
+      },
+      "beats": [
+        {
+          "say": "同じ冊数の二件で比べ方を確かめます。",
+          "part": {
+            "line": 2,
+            "text": "(a, b)"
+          },
+          "set": {
+            "a": "郷土 4 冊",
+            "b": "児童 4 冊"
+          }
+        },
+        {
+          "say": "冊数の差は 0 です。",
+          "speech": "冊数の差はゼロです。",
+          "part": {
+            "line": 2,
+            "text": "b.returnedCopies - a.returnedCopies"
+          },
+          "calc": {
+            "on": "比較結果",
+            "expr": "4 - 4",
+            "result": "0"
+          }
+        },
+        {
+          "say": "差が 0 なら、元の順を保ちます。",
+          "speech": "差がゼロなら、元の順を保ちます。",
+          "set": {
+            "同数の受付順": "児童、郷土"
+          }
+        },
+        {
+          "say": "同順位の元の順を保つ並べ替えを、安定ソートと呼びます。",
+          "focus": [2],
+          "term": {
+            "text": "安定ソート",
+            "ruby": "あんていそーと",
+            "note": "同順位の元の順を保つ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-count-comparator-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "冊数の多い順に並べる行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドを非破壊的に使うには、破壊的操作を行う前に、配列を別の配列にコピーします。配列のコピーはスプレッド構文...を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "=== 0\tkeep original order of a and b"
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function orderReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  // A",
+        "  return [...logs].sort((a, b) => a.returnedCopies - b.returnedCopies);",
+        "  // B",
+        "  return [...logs].sort((a, b) => b.returnedCopies - a.returnedCopies);",
+        "  // C",
+        "  return [...logs].sort(() => 0);",
+        "}"
+      ],
+      "show": [0, 1, 8],
+      "beats": [
+        {
+          "say": "冊数が多い順に並べて同数の受付順も保つ行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-count-comparator-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "冊数の多い順に並べる行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドを非破壊的に使うには、破壊的操作を行う前に、配列を別の配列にコピーします。配列のコピーはスプレッド構文...を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "A negative value indicates that a should come before b.\nA positive value indicates that a should come after b.\nZero or NaN indicates that a and b are considered equal."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "=== 0\tkeep original order of a and b"
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function orderReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  // A",
+        "  return [...logs].sort((a, b) => a.returnedCopies - b.returnedCopies);",
+        "  // B",
+        "  return [...logs].sort((a, b) => b.returnedCopies - a.returnedCopies);",
+        "  // C",
+        "  return [...logs].sort(() => 0);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、冊数の少ない記録を先に並べます。",
+          "speech": "エーは、冊数の少ない記録を先に並べます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、冊数の多い記録を先に並べます。",
+          "speech": "ビーは、冊数の多い記録を先に並べます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、全ての比較が 0 なので受付順のままです。",
+          "speech": "シーは、すべての比較がゼロなので受付順のままです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-sorted-and-original",
+      "kind": "code",
+      "role": "apply",
+      "title": "並べ替えた棚札と受付順を見比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "破壊的なメソッドを非破壊的に使うには、破壊的操作を行う前に、配列を別の配列にコピーします。配列のコピーはスプレッド構文...を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function orderReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  return [...logs].sort((a, b) => b.returnedCopies - a.returnedCopies);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 4 },",
+        "  { shelfCode: \"雑誌\", returnedCopies: 6 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 4 },",
+        "];",
+        "const ordered = orderReturns(logs);",
+        "console.log(ordered.map((log) => log.shelfCode));",
+        "console.log(logs.map((log) => log.shelfCode));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["ordered", "同数の受付順", "logs"]
+      },
+      "beats": [
+        {
+          "say": "orderReturns は並べ替えた配列を返します。",
+          "speech": "オーダーリターンズは並べ替えた配列を返します。",
+          "part": {
+            "line": 9,
+            "text": "orderReturns(logs)"
+          },
+          "set": {
+            "ordered": "[\"雑誌\", \"児童\", \"郷土\"]"
+          }
+        },
+        {
+          "say": "雑誌が先頭に移ります。",
+          "part": {
+            "line": 10,
+            "text": "ordered"
+          }
+        },
+        {
+          "say": "同数の児童と郷土は、元の順で並びます。",
+          "focus": [5, 7],
+          "set": {
+            "同数の受付順": "児童、郷土"
+          }
+        },
+        {
+          "say": "元の配列は受付順のままです。",
+          "focus": [11],
+          "set": {
+            "logs": "[\"児童\", \"雑誌\", \"郷土\"]"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "81a3411f23b3b3d59ee1c65035d671ae8e680de679a496ab3ac0df9a61b8d73e"
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`loanLimit(days = 14)` の `days` を関数内で `number` として使える。",
+    "stuck": "引数を省略できると、関数の中で日数をそのまま掛け算に使えるか迷う。",
+    "points": ["数値の既定値から決まる number を、関数の中でそのまま使います。"],
+    "leaveOut": ["型の推論が複数の候補を持つ場合"]
+  },
+  "summary": [
+    "数値の既定値から引数の型が number に決まります。",
+    "days を 24 倍して、日数を時間に直します。"
+  ],
+  "scenes": [
+    {
+      "id": "loan-days-to-hours",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出端末では時間を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function loanLimit(days = 14): number {",
+        "  return days * 24;",
+        "}",
+        "console.log(loanLimit());",
+        "console.log(loanLimit(7));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "町の図書室では、通常の貸出期間は 14 日です。",
+          "speech": "町の図書室では、通常の貸出期間はじゅうよっかです。",
+          "part": {
+            "line": 0,
+            "text": "14"
+          }
+        },
+        {
+          "say": "資料によっては、7 日に指定します。",
+          "speech": "資料によっては、なのかに指定します。",
+          "part": {
+            "line": 4,
+            "text": "7"
+          }
+        },
+        {
+          "say": "貸出端末では、日数を 24 倍して使います。",
+          "speech": "貸出端末では、日数をにじゅうよんばいして使います。",
+          "part": {
+            "line": 1,
+            "text": "* 24"
+          }
+        },
+        {
+          "say": "引数を省略しても、日数を掛け算に使えるでしょうか。",
+          "part": {
+            "line": 3,
+            "text": "loanLimit()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infer-days-number",
+      "kind": "code",
+      "role": "syntax",
+      "title": "日数の型を既定値から決める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "TypeScriptでは、デフォルト引数があると、引数の型推論が効きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x = 1) {}\n(parameter) x: number"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": ["function loanLimit(days = 14): number {", "  return days * 24;", "}"],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["days の型"]
+      },
+      "beats": [
+        {
+          "say": "days の既定値は 14 です。",
+          "speech": "デイズの既定値はじゅうよんです。",
+          "part": {
+            "line": 0,
+            "text": "14"
+          },
+          "type": [0]
+        },
+        {
+          "say": "数値の既定値から、引数の型が number に決まります。",
+          "speech": "数値の既定値から、引数の型がナンバーに決まります。",
+          "part": {
+            "line": 0,
+            "text": "days"
+          },
+          "set": {
+            "days の型": "number"
+          }
+        },
+        {
+          "say": "関数の中でも days は数値です。",
+          "speech": "関数の中でもデイズは数値です。",
+          "part": {
+            "line": 1,
+            "text": "days"
+          },
+          "type": [1, 2]
+        },
+        {
+          "say": "days を 24 倍して、日数を時間に直します。",
+          "speech": "デイズをにじゅうよんばいして、日数を時間に直します。",
+          "part": {
+            "line": 1,
+            "text": "days * 24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-seven-days-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "七日を指定する呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x = 1) {}\n(parameter) x: number"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function loanLimit(days = 14): number {",
+        "  return days * 24;",
+        "}",
+        "",
+        "// A",
+        "loanLimit(7);",
+        "// B",
+        "loanLimit(\"7\");",
+        "// C",
+        "loanLimit();"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "指定した 7 日を時間に直す呼び出しはどれですか。",
+          "speech": "指定したなのかを時間に直す呼び出しはどれですか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-seven-days-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "七日を指定する呼び出しの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x = 1) {}\n(parameter) x: number"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function loanLimit(days = 14): number {",
+        "  return days * 24;",
+        "}",
+        "",
+        "// A",
+        "loanLimit(7);",
+        "// B",
+        "loanLimit(\"7\");",
+        "// C",
+        "loanLimit();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、数値の 7 を days に渡します。",
+          "speech": "エーは、数値のななをデイズに渡します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列を数値の引数に渡しています。",
+          "speech": "ビーは、文字列を数値の引数に渡しています。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、既定値の 14 日を使います。",
+          "speech": "シーは、既定値のじゅうよっかを使います。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-loan-hours",
+      "kind": "code",
+      "role": "apply",
+      "title": "省略した日と七日を指定した日",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Now in the body of f, x will have type number because any undefined argument will be replaced with 10."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function loanLimit(days = 14): number {",
+        "  return days * 24;",
+        "}",
+        "console.log(loanLimit());",
+        "console.log(loanLimit(7));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["days", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "日数を省略した呼び出しを追います。",
+          "part": {
+            "line": 3,
+            "text": "loanLimit()"
+          }
+        },
+        {
+          "say": "days に既定値の 14 が入ります。",
+          "speech": "デイズに既定値のじゅうよんが入ります。",
+          "part": {
+            "line": 0,
+            "text": "14"
+          },
+          "set": {
+            "days": "14"
+          }
+        },
+        {
+          "say": "14 を 24 倍すると、336 時間です。",
+          "speech": "じゅうよんをにじゅうよんばいすると、さんびゃくさんじゅうろくじかんです。",
+          "part": {
+            "line": 1,
+            "text": "days * 24"
+          },
+          "calc": {
+            "on": "戻り値",
+            "expr": "14 * 24",
+            "result": "336"
+          }
+        },
+        {
+          "say": "次は数値の 7 を渡します。",
+          "set": {
+            "days": "​",
+            "戻り値": "​"
+          },
+          "speech": "次は数値のななを渡します。",
+          "part": {
+            "line": 4,
+            "text": "7"
+          }
+        },
+        {
+          "say": "days に指定した 7 が入ります。",
+          "speech": "デイズに指定したななが入ります。",
+          "part": {
+            "line": 0,
+            "text": "days"
+          },
+          "set": {
+            "days": "7"
+          }
+        },
+        {
+          "say": "7 を 24 倍すると、168 時間です。",
+          "speech": "ななをにじゅうよんばいすると、ひゃくろくじゅうはちじかんです。",
+          "part": {
+            "line": 1,
+            "text": "days * 24"
+          },
+          "calc": {
+            "on": "戻り値",
+            "expr": "7 * 24",
+            "result": "168"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan-hours-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの貸出時間を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Now in the body of f, x will have type number because any undefined argument will be replaced with 10."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function loanLimit(days = 14): number {",
+        "  return days * 24;",
+        "}",
+        "console.log(loanLimit());",
+        "console.log(loanLimit(7));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "loanLimit()",
+            "result": "336"
+          },
+          {
+            "call": "loanLimit(7)",
+            "result": "168"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "通常の貸出時間は 336 時間です。",
+          "speech": "通常の貸出時間はさんびゃくさんじゅうろくじかんです。",
+          "part": {
+            "line": 3,
+            "text": "loanLimit()"
+          },
+          "row": [0]
+        },
+        {
+          "say": "7 日を指定した資料では 168 時間です。",
+          "speech": "なのかを指定した資料ではひゃくろくじゅうはちじかんです。",
+          "part": {
+            "line": 4,
+            "text": "loanLimit(7)"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "reject-text-days",
+      "kind": "code",
+      "role": "note",
+      "title": "文字列の日数は型エラーになる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "function foo(x = 1) {}\n(parameter) x: number"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "一方JavaScriptでは、ダブルクォートでもシングルクォートでもまったく同じstring型になります。"
+        }
+      ],
+      "code": [
+        "function loanLimit(days = 14): number {",
+        "  return days * 24;",
+        "}",
+        "console.log(loanLimit(\"7\"));"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "引用符で囲んだ 7 は文字列です。",
+          "speech": "引用符で囲んだななは文字列です。",
+          "part": {
+            "line": 3,
+            "text": "\"7\""
+          },
+          "type": [3]
+        },
+        {
+          "say": "引数の型は number です。",
+          "speech": "引数の型はナンバーです。",
+          "part": {
+            "line": 0,
+            "text": "days = 14"
+          }
+        },
+        {
+          "say": "数値の引数に文字列を渡すと、コンパイルエラーになります。",
+          "part": {
+            "line": 3,
+            "text": "loanLimit(\"7\")"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "79413a8811e39c1fcf18223af4ca17fecdd991b831ced34d7868185044e4f2f8"
+  }
+}

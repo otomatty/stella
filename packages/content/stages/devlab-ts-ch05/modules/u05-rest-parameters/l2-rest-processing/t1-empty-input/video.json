@@ -1,0 +1,480 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "冊数の記録が 0 件なら 0 冊を返し、1 件以上なら記録から平均を求められる。",
+    "stuck": "記録が空のときにも同じ平均の式を使い、件数の 0 で割ってしまう。",
+    "points": ["記録の件数が 0 なら、割り算の前に 0 冊を返す。"],
+    "leaveOut": ["空配列での every と some の判定", "平均の丸め方"]
+  },
+  "summary": ["件数は counts.length で読みます。", "記録が空なら、割り算の前に 0 を返します。"],
+  "scenes": [
+    {
+      "id": "divide-empty-loans",
+      "kind": "code",
+      "role": "example",
+      "title": "記録が空の日の平均欄",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "If both operands are ±0, the result is NaN"
+        }
+      ],
+      "code": [
+        "function meanLoans(...counts: number[]): number {",
+        "  let sum = 0;",
+        "  for (const count of counts) {",
+        "    sum += count;",
+        "  }",
+        "  return sum / counts.length;",
+        "}",
+        "console.log(meanLoans());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["counts", "sum", "counts.length", "表示"]
+      },
+      "beats": [
+        {
+          "say": "貸出記録のない日は、引数を渡しません。",
+          "part": {
+            "line": 7,
+            "text": "meanLoans()"
+          }
+        },
+        {
+          "say": "counts には空の配列が入ります。",
+          "speech": "カウンツには空の配列が入ります。",
+          "part": {
+            "line": 0,
+            "text": "...counts"
+          },
+          "set": {
+            "counts": "[]"
+          }
+        },
+        {
+          "say": "合計は初期値の 0 です。",
+          "speech": "合計は初期値のゼロです。",
+          "part": {
+            "line": 1,
+            "text": "0"
+          },
+          "set": {
+            "sum": "0"
+          }
+        },
+        {
+          "say": "件数は counts.length で読みます。",
+          "speech": "件数はカウンツドットレングスで読みます。",
+          "part": {
+            "line": 5,
+            "text": "counts.length"
+          },
+          "set": {
+            "counts.length": "0"
+          }
+        },
+        {
+          "say": "0 を 0 で割ると、NaN が出ます。",
+          "speech": "ゼロをゼロで割ると、ナンが出ます。",
+          "set": {
+            "表示": "NaN"
+          },
+          "part": {
+            "line": 5,
+            "text": "sum / counts.length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guard-before-division",
+      "kind": "code",
+      "role": "syntax",
+      "title": "空なら割り算の前で返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS.\t3 === var1"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function meanLoans(...counts: number[]): number {",
+        "  if (counts.length === 0) {",
+        "    return 0;",
+        "  }",
+        "  let sum = 0;",
+        "  for (const count of counts) {",
+        "    sum += count;",
+        "  }",
+        "  return sum / counts.length;",
+        "}",
+        "console.log(meanLoans());",
+        "console.log(meanLoans(2, 4));"
+      ],
+      "show": [0, 4, 5, 6, 7, 8, 9, 10],
+      "beats": [
+        {
+          "say": "記録がない日の平均欄には、0 冊を出します。",
+          "speech": "記録がない日の平均欄には、ゼロ冊を出します。",
+          "part": {
+            "line": 10,
+            "text": "meanLoans()"
+          }
+        },
+        {
+          "say": "まず件数が 0 か確かめます。",
+          "speech": "まず件数がゼロか確かめます。",
+          "part": {
+            "line": 1,
+            "text": "counts.length === 0"
+          },
+          "type": [1, 2, 3]
+        },
+        {
+          "say": "記録が空なら、割り算の前に 0 を返します。",
+          "speech": "記録が空なら、割り算の前にゼロを返します。",
+          "part": {
+            "line": 2,
+            "text": "return 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-empty-guard-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "空のときに返す位置",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function meanLoans(...counts: number[]): number {",
+        "  // A",
+        "  if (counts.length === 0) { return 0; }",
+        "  let sum = 0;",
+        "  for (const count of counts) {",
+        "    // B",
+        "    if (counts.length === 0) { return 0; }",
+        "    sum += count;",
+        "  }",
+        "  return sum / counts.length;",
+        "  // C",
+        "  if (counts.length === 0) { return 0; }",
+        "}"
+      ],
+      "show": [0, 3, 4, 7, 8, 9, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "記録が空のとき、割り算の前に返せる位置はどこでしょうか。",
+          "type": [1, 2, 5, 6, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-empty-guard-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "空のときに返す位置の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261205",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order. Each operation of the loop on a value is called an iteration, and the loop is said to iterate over the iterable. Each iteration executes statements that may refer to the current sequence value."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function meanLoans(...counts: number[]): number {",
+        "  // A",
+        "  if (counts.length === 0) { return 0; }",
+        "  let sum = 0;",
+        "  for (const count of counts) {",
+        "    // B",
+        "    if (counts.length === 0) { return 0; }",
+        "    sum += count;",
+        "  }",
+        "  return sum / counts.length;",
+        "  // C",
+        "  if (counts.length === 0) { return 0; }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、集計を始める前に、空なら 0 を返します。",
+          "speech": "エーは、集計を始める前に、空ならゼロを返します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 2,
+            "text": "return 0;"
+          }
+        },
+        {
+          "say": "B の行は、配列の要素ごとに 1 回通ります。",
+          "speech": "ビーの行は、配列の要素ごとにいっかい通ります。",
+          "focus": [4, 5, 6],
+          "part": {
+            "line": 4,
+            "text": "of counts"
+          }
+        },
+        {
+          "say": "配列が空なら、一度もこの行を通りません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、割り算の結果を返したあとにあります。",
+          "speech": "シーは、割り算の結果を返したあとにあります。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-loan-counts",
+      "kind": "code",
+      "role": "apply",
+      "title": "記録がある日の合計",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+        }
+      ],
+      "code": [
+        "function meanLoans(...counts: number[]): number {",
+        "  if (counts.length === 0) {",
+        "    return 0;",
+        "  }",
+        "  let sum = 0;",
+        "  for (const count of counts) {",
+        "    sum += count;",
+        "  }",
+        "  return sum / counts.length;",
+        "}",
+        "console.log(meanLoans());",
+        "console.log(meanLoans(2, 4));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["counts", "sum"]
+      },
+      "beats": [
+        {
+          "say": "貸出冊数として 2 と 4 を渡します。",
+          "speech": "貸出冊数としてにとよんを渡します。",
+          "part": {
+            "line": 11,
+            "text": "2, 4"
+          }
+        },
+        {
+          "say": "counts に、2 と 4 が順に入ります。",
+          "speech": "カウンツに、にとよんが順に入ります。",
+          "part": {
+            "line": 0,
+            "text": "...counts"
+          },
+          "set": {
+            "counts": "[2, 4]"
+          }
+        },
+        {
+          "say": "集計は合計 0 から始めます。",
+          "speech": "集計は合計ゼロから始めます。",
+          "part": {
+            "line": 4,
+            "text": "sum = 0"
+          },
+          "set": {
+            "sum": "0"
+          }
+        },
+        {
+          "say": "最初の 2 を足すと、合計は 2 になります。",
+          "speech": "最初のにを足すと、合計はにになります。",
+          "part": {
+            "line": 6,
+            "text": "sum += count"
+          },
+          "set": {
+            "sum": "2"
+          }
+        },
+        {
+          "say": "次の 4 を足すと、合計は 6 になります。",
+          "speech": "次のよんを足すと、合計はろくになります。",
+          "part": {
+            "line": 6,
+            "text": "count"
+          },
+          "set": {
+            "sum": "6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-loan-averages",
+      "kind": "code",
+      "role": "apply",
+      "title": "件数ごとに戻り値を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function meanLoans(...counts: number[]): number {",
+        "  if (counts.length === 0) {",
+        "    return 0;",
+        "  }",
+        "  let sum = 0;",
+        "  for (const count of counts) {",
+        "    sum += count;",
+        "  }",
+        "  return sum / counts.length;",
+        "}",
+        "console.log(meanLoans());",
+        "console.log(meanLoans(2, 4));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "meanLoans()",
+            "result": "0"
+          },
+          {
+            "call": "meanLoans(2, 4)",
+            "result": "3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "引数がないときは、最初の return に進みます。",
+          "speech": "引数がないときは、最初のリターンに進みます。",
+          "part": {
+            "line": 2,
+            "text": "return 0"
+          }
+        },
+        {
+          "say": "平均欄には 0 冊が出ます。",
+          "speech": "平均欄にはゼロ冊が出ます。",
+          "part": {
+            "line": 10,
+            "text": "meanLoans()"
+          },
+          "row": [0]
+        },
+        {
+          "say": "記録がある日は、合計の 6 を件数の 2 で割ります。",
+          "speech": "記録がある日は、合計のろくを件数のにで割ります。",
+          "part": {
+            "line": 8,
+            "text": "sum / counts.length"
+          }
+        },
+        {
+          "say": "平均欄には 3 冊が出ます。",
+          "speech": "平均欄にはさん冊が出ます。",
+          "part": {
+            "line": 11,
+            "text": "meanLoans(2, 4)"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b02677a30d160ec34b5eabfc7e7d7186b8d3c73fb1f42317686debf91b25fbce"
+  }
+}

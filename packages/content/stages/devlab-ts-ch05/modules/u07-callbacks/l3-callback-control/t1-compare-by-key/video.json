@@ -1,0 +1,474 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚札のコピーを `sort((a, b) => distanceFromDesk(a) - distanceFromDesk(b))` で窓口に近い順に並べられる。",
+    "stuck": "登録順を残しながら、渡された関数で求める距離を並べ替えに使う箇所で迷う。",
+    "points": ["元の棚札をコピーし、二つの棚札の距離の差でコピーを並べ替える。"],
+    "leaveOut": ["比較の呼び出し順への依存", "降順以外の比較条件", "選別"]
+  },
+  "summary": [
+    "並べ替える前に棚札をコピーする",
+    "窓口までの距離の差で並べる",
+    "距離が同じ棚は登録順を保つ"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-register",
+      "role": "example",
+      "title": "棚札の登録順と窓口からの距離",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;\nコピー\n演算の結果は変数に代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS."
+        }
+      ],
+      "code": [
+        "const shelves = [\"奥\", \"窓\", \"入口\"];",
+        "const dist = (shelf: string): number => shelf === \"奥\" ? 8 : 2;"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["shelves", "奥", "窓", "入口"]
+      },
+      "beats": [
+        {
+          "say": "棚札は奥、窓、入口の順に登録されています。",
+          "type": [0],
+          "set": {
+            "shelves": "[\"奥\", \"窓\", \"入口\"]"
+          }
+        },
+        {
+          "say": "dist は棚札から窓口までの距離を返します。",
+          "speech": "ディストは棚札から窓口までの距離を返します。",
+          "type": [1]
+        },
+        {
+          "say": "奥の棚は窓口から 8 メートルです。",
+          "speech": "奥の棚は窓口からはちメートルです。",
+          "part": {
+            "line": 1,
+            "text": "\"奥\" ? 8"
+          },
+          "set": {
+            "奥": "8"
+          }
+        },
+        {
+          "say": "窓と入口の棚はどちらも 2 メートルです。",
+          "speech": "窓と入口の棚はどちらもにメートルです。",
+          "part": {
+            "line": 1,
+            "text": ": 2"
+          },
+          "set": {
+            "窓": "2",
+            "入口": "2"
+          }
+        },
+        {
+          "say": "巡回順を作っても、登録順はそのまま残します。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "copy-and-compare",
+      "role": "syntax",
+      "title": "棚札のコピーを距離の差で並べる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "配列のコピーを作る際に、スプレッド構文が便利な場合があります。スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function (all undefined elements are sorted to the end of the array, with no call to compareFn)."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
+        }
+      ],
+      "code": [
+        "function nearDesk(",
+        "  shelves: readonly string[],",
+        "  distanceFromDesk: (shelf: string) => number,",
+        "): string[] {",
+        "  return [...shelves].sort(",
+        "    (a, b) => distanceFromDesk(a) - distanceFromDesk(b),",
+        "  );",
+        "}",
+        "const shelves = [\"奥\", \"窓\", \"入口\"];",
+        "const dist = (shelf: string): number => shelf === \"奥\" ? 8 : 2;",
+        "console.log(nearDesk(shelves, dist));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelves", "distanceFromDesk", "コピー"]
+      },
+      "beats": [
+        {
+          "say": "nearDesk に棚札の配列を渡します。",
+          "speech": "ニアデスクに棚札の配列を渡します。",
+          "part": {
+            "line": 10,
+            "text": "shelves"
+          },
+          "set": {
+            "shelves": "[\"奥\", \"窓\", \"入口\"]"
+          }
+        },
+        {
+          "say": "dist は distanceFromDesk に入ります。",
+          "speech": "ディストはディスタンスフロムデスクに入ります。",
+          "part": {
+            "line": 2,
+            "text": "distanceFromDesk"
+          },
+          "set": {
+            "distanceFromDesk": "dist"
+          }
+        },
+        {
+          "say": "並べ替える前に棚札をコピーします。",
+          "part": {
+            "line": 4,
+            "text": "[...shelves]"
+          },
+          "set": {
+            "コピー": "[\"奥\", \"窓\", \"入口\"]"
+          }
+        },
+        {
+          "say": "sort が並べ替えるのは、そのコピーです。",
+          "speech": "ソートが並べ替えるのは、そのコピーです。",
+          "part": {
+            "line": 4,
+            "text": "sort"
+          }
+        },
+        {
+          "say": "比べる棚札を、距離を返す関数に渡します。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "distance-calls",
+      "role": "syntax",
+      "title": "異なる距離と同じ距離を比べる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a. The following function will sort the array in ascending order (if it doesn't contain NaN):"
+        }
+      ],
+      "code": [
+        "function nearDesk(",
+        "  shelves: readonly string[],",
+        "  distanceFromDesk: (shelf: string) => number,",
+        "): string[] {",
+        "  return [...shelves].sort(",
+        "    (a, b) => distanceFromDesk(a) - distanceFromDesk(b),",
+        "  );",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["a", "距離 a", "b", "距離 b", "距離の差"]
+      },
+      "beats": [
+        {
+          "say": "窓を a に入れて比べます。",
+          "speech": "窓をエーに入れて比べます。",
+          "part": {
+            "line": 5,
+            "text": "distanceFromDesk(a)"
+          },
+          "set": {
+            "a": "\"窓\"",
+            "距離 a": "2"
+          }
+        },
+        {
+          "say": "奥が b なら、その距離は 8 です。",
+          "speech": "奥がビーなら、その距離ははちです。",
+          "part": {
+            "line": 5,
+            "text": "distanceFromDesk(b)"
+          },
+          "set": {
+            "b": "\"奥\"",
+            "距離 b": "8"
+          }
+        },
+        {
+          "say": "差が -6 なので、窓が奥より先です。",
+          "speech": "差がマイナスろくなので、窓が奥より先です。",
+          "part": {
+            "line": 5,
+            "text": "-"
+          },
+          "set": {
+            "距離の差": "-6"
+          }
+        },
+        {
+          "say": "同じ距離の例では、入口を a に入れます。",
+          "speech": "同じ距離の例では、入口をエーに入れます。",
+          "part": {
+            "line": 5,
+            "text": "distanceFromDesk(a)"
+          },
+          "set": {
+            "a": "\"入口\"",
+            "距離 a": "2",
+            "b": "—",
+            "距離 b": "—",
+            "距離の差": "—"
+          }
+        },
+        {
+          "say": "窓が b なら、こちらの距離も 2 です。",
+          "speech": "窓がビーなら、こちらの距離もにです。",
+          "part": {
+            "line": 5,
+            "text": "distanceFromDesk(b)"
+          },
+          "set": {
+            "b": "\"窓\"",
+            "距離 b": "2"
+          }
+        },
+        {
+          "say": "差が 0 なら、窓と入口の並びを保ちます。",
+          "speech": "差がゼロなら、窓と入口の並びを保ちます。",
+          "part": {
+            "line": 5,
+            "text": "-"
+          },
+          "set": {
+            "距離の差": "0"
+          }
+        },
+        {
+          "say": "この引き算で、距離が小さい棚が先になります。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "choose-distance-difference-quiz",
+      "role": "quiz",
+      "title": "窓口に近い棚が先になる式",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a. The following function will sort the array in ascending order (if it doesn't contain NaN):"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function (all undefined elements are sorted to the end of the array, with no call to compareFn)."
+        }
+      ],
+      "code": [
+        "function nearDesk(",
+        "  shelves: readonly string[],",
+        "  distanceFromDesk: (shelf: string) => number,",
+        "): string[] {",
+        "  return [...shelves].sort((a, b) => {",
+        "    // A",
+        "    return 0;",
+        "    // B",
+        "    return distanceFromDesk(a) - distanceFromDesk(b);",
+        "    // C",
+        "    return distanceFromDesk(b) - distanceFromDesk(a);",
+        "  });",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "窓口に近い棚を先に置くには、どの行を選びますか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-distance-difference-answer",
+      "role": "answer",
+      "title": "窓口に近い棚が先になる式の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a. The following function will sort the array in ascending order (if it doesn't contain NaN):"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function (all undefined elements are sorted to the end of the array, with no call to compareFn)."
+        }
+      ],
+      "code": [
+        "function nearDesk(",
+        "  shelves: readonly string[],",
+        "  distanceFromDesk: (shelf: string) => number,",
+        "): string[] {",
+        "  return [...shelves].sort((a, b) => {",
+        "    // A",
+        "    return 0;",
+        "    // B",
+        "    return distanceFromDesk(a) - distanceFromDesk(b);",
+        "    // C",
+        "    return distanceFromDesk(b) - distanceFromDesk(a);",
+        "  });",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、いつも 0 なので、登録順のままです。",
+          "speech": "エーは、いつもゼロなので、登録順のままです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、距離が小さい棚を先に置きます。",
+          "speech": "ビーは、距離が小さい棚を先に置きます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、距離が大きい棚を先に置きます。",
+          "speech": "シーは、距離が大きい棚を先に置きます。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verify-shelf-order",
+      "role": "apply",
+      "title": "巡回順と登録順の出力",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "配列のコピーを作る際に、スプレッド構文が便利な場合があります。スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]\n=== 0\tkeep original order of a and b"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted."
+        }
+      ],
+      "code": [
+        "function nearDesk(",
+        "  shelves: readonly string[],",
+        "  distanceFromDesk: (shelf: string) => number,",
+        "): string[] {",
+        "  return [...shelves].sort(",
+        "    (a, b) => distanceFromDesk(a) - distanceFromDesk(b),",
+        "  );",
+        "}",
+        "const shelves = [\"奥\", \"窓\", \"入口\"];",
+        "const dist = (shelf: string): number => shelf === \"奥\" ? 8 : 2;",
+        "console.log(nearDesk(shelves, dist));",
+        "console.log(shelves);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["巡回順", "最後の棚", "shelves"]
+      },
+      "beats": [
+        {
+          "say": "窓と入口は、登録順のまま先に並びます。",
+          "part": {
+            "line": 10,
+            "text": "nearDesk(shelves, dist)"
+          },
+          "set": {
+            "巡回順": "[\"窓\", \"入口\", \"奥\"]"
+          }
+        },
+        {
+          "say": "距離がいちばん大きい奥は最後です。",
+          "focus": [4, 5],
+          "set": {
+            "最後の棚": "\"奥\""
+          }
+        },
+        {
+          "say": "元の配列には、奥から始まる登録順が残ります。",
+          "focus": [11],
+          "set": {
+            "shelves": "[\"奥\", \"窓\", \"入口\"]"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "ae3161d64ded76fe4254d50e78ed481bb488406b1b51a8d1f381df0195e8bd7e"
+  }
+}

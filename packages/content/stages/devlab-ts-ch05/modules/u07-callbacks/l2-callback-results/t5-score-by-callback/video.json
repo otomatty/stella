@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`spaceNeeded(bookCode)` で資料ごとの必要幅を求め、最も幅が必要な資料の番号を残せる。",
+    "stuck": "必要な幅を比べたあと、幅と一緒にどの資料番号を残すか迷う。",
+    "points": ["必要な幅が大きくなったときだけ、幅と資料番号を一緒に更新します。"],
+    "leaveOut": ["必要な幅の合計", "複数の基準での評価"]
+  },
+  "summary": [
+    "資料ごとの必要な幅を求めます。",
+    "幅が大きくなったら、資料番号と幅を一緒に更新します。",
+    "同じ幅なら、先に残した資料番号が返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "books-and-widths",
+      "kind": "code",
+      "role": "example",
+      "title": "資料の番号と棚に必要な幅",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "const cm = (code: number): number => code === 24 ? 2 : 4;",
+        "console.log(widest([24, 18, 31], cm));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "棚に置く資料は 24 番、18 番、31 番です。",
+          "speech": "棚に置く資料は、にじゅうよんばん、じゅうはちばん、さんじゅういちばんです。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "[24, 18, 31]"
+          }
+        },
+        {
+          "say": "cm は、資料番号から必要な幅を返します。",
+          "speech": "シーエムは、資料番号から必要な幅を返します。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "code"
+          }
+        },
+        {
+          "say": "24 番には 2 センチ必要です。",
+          "speech": "にじゅうよんばんには、にセンチ必要です。",
+          "part": {
+            "line": 0,
+            "text": "? 2"
+          }
+        },
+        {
+          "say": "残りの二つには 4 センチ必要です。",
+          "speech": "残りの二つには、よんセンチ必要です。",
+          "part": {
+            "line": 0,
+            "text": ": 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-widest-book",
+      "kind": "code",
+      "role": "syntax",
+      "title": "幅と資料番号を一緒に記録する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The value of x if x is truthy, or the value of y otherwise."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "function widest(",
+        "  codes: readonly number[], spaceNeeded: (code: number) => number,",
+        "): number | undefined {",
+        "  let best: { code: number; width: number } | undefined;",
+        "  for (const code of codes) {",
+        "    const width = spaceNeeded(code);",
+        "    if (best === undefined || width > best.width) {",
+        "      best = { code, width };",
+        "    }",
+        "  }",
+        "  return best?.code;",
+        "}",
+        "const cm = (code: number): number => code === 24 ? 2 : 4;",
+        "console.log(widest([24, 18, 31], cm));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["spaceNeeded", "code", "width", "best.code", "best.width"]
+      },
+      "beats": [
+        {
+          "say": "spaceNeeded が cm を受け取ります。",
+          "speech": "スペースニーデッドがシーエムを受け取ります。",
+          "set": {
+            "spaceNeeded": "cm"
+          },
+          "part": {
+            "line": 1,
+            "text": "spaceNeeded"
+          }
+        },
+        {
+          "say": "最初の資料番号が code に入ります。",
+          "speech": "最初の資料番号がコードに入ります。",
+          "set": {
+            "code": "24"
+          },
+          "part": {
+            "line": 4,
+            "text": "code"
+          }
+        },
+        {
+          "say": "資料ごとの必要な幅を求めます。",
+          "set": {
+            "width": "2"
+          },
+          "part": {
+            "line": 5,
+            "text": "spaceNeeded(code)"
+          }
+        },
+        {
+          "say": "最初は、幅を比べる相手がまだありません。",
+          "part": {
+            "line": 6,
+            "text": "best === undefined"
+          }
+        },
+        {
+          "say": "最初の資料番号と幅を一緒に残します。",
+          "set": {
+            "best.code": "24",
+            "best.width": "2"
+          },
+          "part": {
+            "line": 7,
+            "text": "best = { code, width }"
+          }
+        },
+        {
+          "say": "次に、18 番の資料の幅を求めます。",
+          "speech": "次に、じゅうはちばんの資料の幅を求めます。",
+          "set": {
+            "code": "18",
+            "width": "4"
+          },
+          "part": {
+            "line": 5,
+            "text": "spaceNeeded(code)"
+          }
+        },
+        {
+          "say": "今回の幅は 2 センチより大きいです。",
+          "speech": "今回の幅は、にセンチより大きいです。",
+          "part": {
+            "line": 6,
+            "text": "width > best.width"
+          }
+        },
+        {
+          "say": "幅が大きくなったら、資料番号と幅を一緒に更新します。",
+          "set": {
+            "best.code": "18",
+            "best.width": "4"
+          },
+          "part": {
+            "line": 7,
+            "text": "best = { code, width }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-width-comparison-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "同じ幅で先の資料を残す条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "let best: { code: number; width: number } | undefined;",
+        "best = { code: 18, width: 4 };",
+        "const code = 31;",
+        "const width = 4;",
+        "// A",
+        "if (best === undefined || width >= best.width) {",
+        "// B",
+        "if (best === undefined || width < best.width) {",
+        "// C",
+        "if (best === undefined || width > best.width) {",
+        "  best = { code, width };",
+        "}"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "幅が大きくなったときだけ更新する行は、どれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-width-comparison-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "同じ幅で先の資料を残す条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "let best: { code: number; width: number } | undefined;",
+        "best = { code: 18, width: 4 };",
+        "const code = 31;",
+        "const width = 4;",
+        "// A",
+        "if (best === undefined || width >= best.width) {",
+        "// B",
+        "if (best === undefined || width < best.width) {",
+        "// C",
+        "if (best === undefined || width > best.width) {",
+        "  best = { code, width };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、幅が同じ 31 番に更新します。",
+          "speech": "エーは、幅が同じさんじゅういちばんに更新します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、幅が小さいときに更新します。",
+          "speech": "ビーは、幅が小さいときに更新します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、幅が大きいときだけ更新します。",
+          "speech": "シーは、幅が大きいときだけ更新します。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-equal-width",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ幅の資料と比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        }
+      ],
+      "code": [
+        "function widest(",
+        "  codes: readonly number[], spaceNeeded: (code: number) => number,",
+        "): number | undefined {",
+        "  let best: { code: number; width: number } | undefined;",
+        "  for (const code of codes) {",
+        "    const width = spaceNeeded(code);",
+        "    if (best === undefined || width > best.width) {",
+        "      best = { code, width };",
+        "    }",
+        "  }",
+        "  return best?.code;",
+        "}",
+        "const cm = (code: number): number => code === 24 ? 2 : 4;",
+        "console.log(widest([24, 18, 31], cm));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["code", "width", "best.code", "best.width"]
+      },
+      "beats": [
+        {
+          "say": "18 番の資料を残したところから続けます。",
+          "speech": "じゅうはちばんの資料を残したところから続けます。",
+          "set": {
+            "best.code": "18",
+            "best.width": "4"
+          },
+          "part": {
+            "line": 7,
+            "text": "best = { code, width }"
+          }
+        },
+        {
+          "say": "31 番も、必要な幅は 4 センチです。",
+          "speech": "さんじゅういちばんも、必要な幅はよんセンチです。",
+          "set": {
+            "code": "31",
+            "width": "4"
+          },
+          "part": {
+            "line": 5,
+            "text": "spaceNeeded(code)"
+          }
+        },
+        {
+          "say": "幅が同じなので、ここでは更新しません。",
+          "part": {
+            "line": 6,
+            "text": "width > best.width"
+          }
+        }
+      ]
+    },
+    {
+      "id": "widest-book-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "表示される資料番号",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        }
+      ],
+      "code": [
+        "function widest(",
+        "  codes: readonly number[], spaceNeeded: (code: number) => number,",
+        "): number | undefined {",
+        "  let best: { code: number; width: number } | undefined;",
+        "  for (const code of codes) {",
+        "    const width = spaceNeeded(code);",
+        "    if (best === undefined || width > best.width) {",
+        "      best = { code, width };",
+        "    }",
+        "  }",
+        "  return best?.code;",
+        "}",
+        "const cm = (code: number): number => code === 24 ? 2 : 4;",
+        "console.log(widest([24, 18, 31], cm));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "widest([24, 18, 31], cm)",
+            "result": "18"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最後に取り出すのは、残した資料の番号です。",
+          "part": {
+            "line": 10,
+            "text": "best?.code"
+          }
+        },
+        {
+          "say": "同じ幅なら、先に残した資料番号が返ります。",
+          "row": [0],
+          "part": {
+            "line": 13,
+            "text": "widest"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3d05179c80440ed28489d25979d69dec5b7728e94658eefbfe9c8fa58dfd76bf"
+  }
+}

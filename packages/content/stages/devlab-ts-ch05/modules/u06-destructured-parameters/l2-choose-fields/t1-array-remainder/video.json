@@ -1,0 +1,447 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`showQueue([firstTicket, ...waitingTickets]: readonly string[])` と書き、先頭の受付券と、その後に待っている受付券の配列を取り出せる。",
+    "stuck": "次の券一枚と待ち一覧をどう分けるか迷う。",
+    "points": ["分割代入の先頭の変数と残りの配列に、受付券を分ける。"],
+    "leaveOut": ["残余引数の宣言と、配列を展開する呼び出し。"]
+  },
+  "summary": [
+    "次に呼ぶ券は next に入る",
+    "残りの券は waiting に配列で入る",
+    "券が無いときも waiting は空の配列"
+  ],
+  "scenes": [
+    {
+      "id": "read-queue-tickets",
+      "kind": "code",
+      "role": "example",
+      "title": "次に呼ぶ券と待ち一覧",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        }
+      ],
+      "code": [
+        "function queue(",
+        "  [next, ...waiting]: readonly string[],",
+        "): { next: string | undefined; waiting: string[] } {",
+        "  return { next, waiting };",
+        "}",
+        "console.log(queue([\"A\", \"B\", \"C\"]));",
+        "console.log(queue([]));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["受付券", "次の券", "待ち一覧"]
+      },
+      "beats": [
+        {
+          "say": "受付券は呼び出す順に並んでいます。",
+          "part": {
+            "line": 5,
+            "text": "[\"A\", \"B\", \"C\"]"
+          },
+          "type": [5],
+          "set": {
+            "受付券": "[\"A\", \"B\", \"C\"]"
+          }
+        },
+        {
+          "say": "次に呼ぶ券は A です。",
+          "speech": "次に呼ぶ券はエーです。",
+          "part": {
+            "line": 5,
+            "text": "\"A\""
+          },
+          "set": {
+            "次の券": "\"A\""
+          }
+        },
+        {
+          "say": "B は次の券より後ろにあります。",
+          "speech": "ビーは次の券より後ろにあります。",
+          "part": {
+            "line": 5,
+            "text": "\"B\""
+          },
+          "set": {
+            "待ち一覧": "[\"B\"]"
+          }
+        },
+        {
+          "say": "C も待ち一覧に載せます。",
+          "speech": "シーも待ち一覧に載せます。",
+          "part": {
+            "line": 5,
+            "text": "\"C\""
+          },
+          "set": {
+            "待ち一覧": "[\"B\", \"C\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-queue-remainder",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭とその後ろの券を分ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "const [one, ...rest] = oneToFive;\nconsole.log(one);\n1\nconsole.log(rest);\n[ 2, 3, 4, 5 ]"
+        }
+      ],
+      "code": [
+        "function queue(",
+        "  [next, ...waiting]: readonly string[],",
+        "): { next: string | undefined; waiting: string[] } {",
+        "  return { next, waiting };",
+        "}",
+        "console.log(queue([\"A\", \"B\", \"C\"]));",
+        "console.log(queue([]));"
+      ],
+      "show": [5],
+      "panel": {
+        "kind": "values",
+        "items": ["next", "waiting"]
+      },
+      "beats": [
+        {
+          "say": "引数には受付券の配列を一つ渡します。",
+          "part": {
+            "line": 5,
+            "text": "[\"A\", \"B\", \"C\"]"
+          }
+        },
+        {
+          "say": "次に呼ぶ券は next に入ります。",
+          "speech": "次に呼ぶ券はネクストに入ります。",
+          "part": {
+            "line": 1,
+            "text": "next"
+          },
+          "type": [0, 1, 2, 4],
+          "set": {
+            "next": "\"A\""
+          }
+        },
+        {
+          "say": "waiting の前に点を三つ書きます。",
+          "speech": "ウェイティングの前に点をみっつ書きます。",
+          "part": {
+            "line": 1,
+            "text": "...waiting"
+          }
+        },
+        {
+          "say": "残りの券は waiting に配列で入ります。",
+          "speech": "残りの券はウェイティングに配列で入ります。",
+          "part": {
+            "line": 5,
+            "text": "\"B\", \"C\""
+          },
+          "set": {
+            "waiting": "[\"B\", \"C\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-remaining-tickets-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭の券と残りを受ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "その場合、取り出さない要素の数だけカンマを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        }
+      ],
+      "code": [
+        "function queue(",
+        "  // ここに入る行",
+        "): { next: string | undefined; waiting: string[] } {",
+        "  return { next, waiting };",
+        "}",
+        "console.log(queue([\"A\", \"B\", \"C\"]));",
+        "",
+        "// A",
+        "  [next, ...waiting]: readonly string[],",
+        "// B",
+        "  [next, , ...waiting]: readonly string[],",
+        "// C",
+        "  [, next, ...waiting]: readonly string[],"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "think": 5,
+      "beats": [
+        {
+          "say": "先頭の券を取り出し、残りをすべて受ける行はどれですか。",
+          "type": [7, 8, 9, 10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "choose-remaining-tickets-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭の券と残りを受けるの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "その場合、取り出さない要素の数だけカンマを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        }
+      ],
+      "code": [
+        "function queue(",
+        "  // ここに入る行",
+        "): { next: string | undefined; waiting: string[] } {",
+        "  return { next, waiting };",
+        "}",
+        "console.log(queue([\"A\", \"B\", \"C\"]));",
+        "",
+        "// A",
+        "  [next, ...waiting]: readonly string[],",
+        "// B",
+        "  [next, , ...waiting]: readonly string[],",
+        "// C",
+        "  [, next, ...waiting]: readonly string[],"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [7]
+        },
+        {
+          "say": "A は A を次の券にし、残りは配列に集めます。",
+          "speech": "エーはエーを次の券にし、残りは配列に集めます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は二枚目の券を飛ばします。",
+          "speech": "ビーはにまいめの券を飛ばします。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は最初の券を飛ばします。",
+          "speech": "シーは最初の券を飛ばします。",
+          "focus": [11, 12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-queue-tickets",
+      "kind": "code",
+      "role": "apply",
+      "title": "受付券がある場合の戻り値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function queue(",
+        "  [next, ...waiting]: readonly string[],",
+        "): { next: string | undefined; waiting: string[] } {",
+        "  return { next, waiting };",
+        "}",
+        "console.log(queue([\"A\", \"B\", \"C\"]));",
+        "console.log(queue([]));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["引数", "next", "waiting", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "A から C までの受付券を渡します。",
+          "speech": "エーからシーまでの受付券を渡します。",
+          "part": {
+            "line": 5,
+            "text": "[\"A\", \"B\", \"C\"]"
+          },
+          "type": [5],
+          "set": {
+            "引数": "[\"A\", \"B\", \"C\"]"
+          }
+        },
+        {
+          "say": "next には次に呼ぶ券が入ります。",
+          "speech": "ネクストには次に呼ぶ券が入ります。",
+          "part": {
+            "line": 1,
+            "text": "next"
+          },
+          "set": {
+            "next": "\"A\""
+          }
+        },
+        {
+          "say": "waiting には二枚分の券が入ります。",
+          "speech": "ウェイティングにはにまい分の券が入ります。",
+          "part": {
+            "line": 1,
+            "text": "...waiting"
+          },
+          "set": {
+            "waiting": "[\"B\", \"C\"]"
+          }
+        },
+        {
+          "say": "二つの値をオブジェクトに入れて返します。",
+          "part": {
+            "line": 3,
+            "text": "{ next, waiting }"
+          },
+          "set": {
+            "戻り値": "{ next: \"A\", waiting: [\"B\", \"C\"] }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-empty-queue",
+      "kind": "code",
+      "role": "apply",
+      "title": "空の待ち列の場合の戻り値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-destructuring-20261205",
+          "quote": "You can end a destructuring pattern with a rest property ...rest. For array destructuring, it collects remaining elements of the iterable into a new array called rest (or any name you give it)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function queue(",
+        "  [next, ...waiting]: readonly string[],",
+        "): { next: string | undefined; waiting: string[] } {",
+        "  return { next, waiting };",
+        "}",
+        "console.log(queue([\"A\", \"B\", \"C\"]));",
+        "console.log(queue([]));"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["引数", "next", "waiting", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "次は空の配列を渡します。",
+          "part": {
+            "line": 6,
+            "text": "[]"
+          },
+          "type": [6],
+          "set": {
+            "引数": "[]"
+          }
+        },
+        {
+          "say": "先頭の券が無いので next は undefined です。",
+          "speech": "先頭の券が無いのでネクストはアンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "next"
+          },
+          "set": {
+            "next": "undefined"
+          }
+        },
+        {
+          "say": "残りを集めた新しい配列なので、残りが無ければ空の配列です。",
+          "part": {
+            "line": 1,
+            "text": "...waiting"
+          },
+          "set": {
+            "waiting": "[]"
+          }
+        },
+        {
+          "say": "このオブジェクトが空の待ち列の結果です。",
+          "part": {
+            "line": 6,
+            "text": "queue([])"
+          },
+          "set": {
+            "戻り値": "{ next: undefined, waiting: [] }"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "198143521dd25cbcee57005b270d065e2cf745f946a0b589be1b2a8422c47d84"
+  }
+}

@@ -1,9 +1,237 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u07-callbacks@4",
-  "contentHash": "8206e5f3fe13e6295838a57ef5c95a0c40f706e30d05ff3cc0a9863cc1d5ded8",
+  "unitId": "devlab-ts-ch05/u07-callbacks@10",
+  "contentHash": "0c81e5e4d1efee9183a211df1e91a34f22ab9d0921205699f382aaf587ef80b7",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-callback-input/t1-function-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。貸出日の印字を受け取る関数型とコールバック関数を、コード例・確認問題・呼び出し結果で説明。関数の型の宣言と式が一つのアロー関数の構文の根拠を絵コンテに使用。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-callback-input/t2-call-for-each/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。貸出日ごとに印字を作り、戻り値を配列に追加する流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-callback-input/t3-boolean-callback/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "スライドと絵コンテで参照。判定の結果が真のときだけ閲覧時間の候補を残す流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-callback-input/t4-void-callback/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-typescriptlang-handbook-functions-20261205",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。位置と棚札を渡し、戻り値を使わずに出力を任せる流れを、コード例・確認問題・出力結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-callback-results/t1-stop-early/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "スライドと絵コンテで参照。閲覧席の判定が最初に真になった時点で戻り、残りの呼び出しを省く流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-callback-results/t2-first-match/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-mdn-js-for-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "スライドと絵コンテで参照。最初に条件を満たした貸出日数と、一致が無い場合の戻り値を、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-callback-results/t3-accumulate/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。初期値から始め、更新した開館時間の合計を次の呼び出しに渡す流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-callback-results/t4-chain-calls/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。延長した返却日をそのまま案内を作る関数に渡す流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-callback-results/t5-score-by-callback/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。渡された関数で必要な幅を求め、資料番号と幅を一緒に更新する流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-callback-control/t1-compare-by-key/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+      ],
+      "usedFor": "スライドと絵コンテで参照。コピーした棚札を距離の差で並べ替え、距離が同じ棚では登録順を保つ流れを、コード例・確認問題・出力結果で説明。比較関数の戻り値で並べ替える動作と差を使う昇順比較の根拠を絵コンテに使用。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-callback-control/t2-partition/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。受付券ごとに一度判定し、延長できる券と確認する券を別々の配列に足す流れを、コード例・確認問題・出力結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-callback-control/t3-record-before-call/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-functions-pass-by-value"
+      ],
+      "usedFor": "スライドと絵コンテで参照。点検開始を記録してから点検の関数を呼び、点検の結果を返す流れを、コード例・確認問題・出力結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-callback-control/t4-bounded-retry/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-for-20261204",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-if-else"
+      ],
+      "usedFor": "スライドと絵コンテで参照。試行番号を一から上限まで渡し、開いた回で終了する流れを、コード例・確認問題・呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-callback-input/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-mdn-js-array-entries-20261204"
+      ],
+      "usedFor": "関数を呼ぶ位置、要素ごとの変換と選別、位置と値を渡す順序を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-callback-results/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-typescriptbook-statements-for-of"
+      ],
+      "usedFor": "早く結果を返す条件、最初の一致、集計の途中結果、呼び出し順、同じ評価値の候補の扱いを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-callback-control/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-for-20261204"
+      ],
+      "usedFor": "同じ比較値の順序、判定の回数、実行前の記録、成功までの試行番号を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q07/README.md",
       "environmentRef": "ts-test-02@1",

@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`shelfNotice(roomCode: string, ...shelfNos: number[])` と書き、少なくとも閲覧室の番号を渡す呼び出しにできる。",
+    "stuck": "棚番号はなくてもよいが、閲覧室コードまで省けると考えてしまう。",
+    "points": ["必須の閲覧室コードを先に置き、残りの棚番号は配列で受け取ります。"],
+    "leaveOut": ["残余引数に配列を広げて渡す書き方"]
+  },
+  "summary": [
+    "閲覧室コードは、先頭の必須引数です。",
+    "残りの棚番号は配列に集まります。",
+    "棚番号を渡さないと、空の配列になります。"
+  ],
+  "scenes": [
+    {
+      "id": "room-and-shelf-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "棚番号の指定をあとに回す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "console.log(shelfNotice(\"西\", 2, 5));",
+        "console.log(shelfNotice(\"西\"));"
+      ],
+      "show": false,
+      "beats": [
+        {
+          "say": "点検を始める前に、閲覧室を選びます。",
+          "part": {
+            "line": 3,
+            "text": "\"西\""
+          },
+          "type": [3]
+        },
+        {
+          "say": "点検する棚番号は、閲覧室コードのあとに並べます。",
+          "part": {
+            "line": 3,
+            "text": "2, 5"
+          }
+        },
+        {
+          "say": "棚が決まっていない日は、閲覧室だけ選びます。",
+          "part": {
+            "line": 4,
+            "text": "shelfNotice(\"西\")"
+          },
+          "type": [4]
+        }
+      ]
+    },
+    {
+      "id": "require-room-before-rest",
+      "kind": "code",
+      "role": "syntax",
+      "title": "閲覧室と棚番号を分けて受ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "A rest parameter appears after all other parameters, and uses the ... syntax:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "TypeScriptで残余引数に型注釈するには、配列の型を書きます。たとえば、残余引数がnumber型なら、number[]のように書きます。"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "console.log(shelfNotice(\"西\", 2, 5));",
+        "console.log(shelfNotice(\"西\"));"
+      ],
+      "show": [3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "shelfNos"]
+      },
+      "beats": [
+        {
+          "say": "閲覧室コードは、先頭の必須引数です。",
+          "part": {
+            "line": 0,
+            "text": "roomCode: string"
+          },
+          "type": [0, 1, 2]
+        },
+        {
+          "say": "先頭の西は roomCode に入ります。",
+          "speech": "先頭の西はルームコードに入ります。",
+          "part": {
+            "line": 3,
+            "text": "\"西\""
+          },
+          "set": {
+            "roomCode": "\"西\""
+          }
+        },
+        {
+          "say": "残余引数は、必須引数のあとに書きます。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos: number[]"
+          }
+        },
+        {
+          "say": "西のあとには、数値の 2 と 5 が並びます。",
+          "speech": "西のあとには、数値のにとごが並びます。",
+          "part": {
+            "line": 3,
+            "text": "2, 5"
+          }
+        },
+        {
+          "say": "残りの棚番号は配列に集まります。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos"
+          },
+          "set": {
+            "shelfNos": "[2, 5]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-only-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "閲覧室だけを指定する行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数の数が一致していないとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "",
+        "// A",
+        "shelfNotice(\"西\");",
+        "// B",
+        "shelfNotice();",
+        "// C",
+        "shelfNotice(\"西\", 2, 5);"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "西の閲覧室だけを指定して、棚番号を渡さない行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-only-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閲覧室だけを指定する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数の数が一致していないとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "",
+        "// A",
+        "shelfNotice(\"西\");",
+        "// B",
+        "shelfNotice();",
+        "// C",
+        "shelfNotice(\"西\", 2, 5);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、閲覧室コードだけを渡しています。",
+          "speech": "エーは、閲覧室コードだけを渡しています。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、必須の閲覧室コードがありません。",
+          "speech": "ビーは、必須の閲覧室コードがありません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、閲覧室コードに続けて棚番号も渡しています。",
+          "speech": "シーは、閲覧室コードに続けて棚番号も渡しています。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-required-room-error",
+      "kind": "code",
+      "role": "note",
+      "title": "引数をすべて省いたときの型エラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "A rest parameter appears after all other parameters, and uses the ... syntax:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数の数が一致していないとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "shelfNotice();"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "引数をすべて省いた呼び出しを確かめます。",
+          "part": {
+            "line": 3,
+            "text": "shelfNotice()"
+          },
+          "type": [3]
+        },
+        {
+          "say": "必須の引数が足りないので、コンパイルエラーになります。",
+          "part": {
+            "line": 3,
+            "text": "shelfNotice"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "足りないのは、先頭の閲覧室コードです。",
+          "part": {
+            "line": 0,
+            "text": "roomCode: string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-empty-shelf-nos",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚番号なしの呼び出しを追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "console.log(shelfNotice(\"西\", 2, 5));",
+        "console.log(shelfNotice(\"西\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "shelfNos", "棚の数"]
+      },
+      "beats": [
+        {
+          "say": "引数を一つだけ渡すと、その値が roomCode に入ります。",
+          "speech": "引数を一つだけ渡すと、その値がルームコードに入ります。",
+          "part": {
+            "line": 4,
+            "text": "\"西\""
+          },
+          "set": {
+            "roomCode": "\"西\""
+          }
+        },
+        {
+          "say": "棚番号を渡さないと、空の配列になります。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos"
+          },
+          "set": {
+            "shelfNos": "[]"
+          }
+        },
+        {
+          "say": "空の配列の length は 0 です。",
+          "speech": "空の配列のレングスはゼロです。",
+          "part": {
+            "line": 1,
+            "text": "shelfNos.length"
+          },
+          "set": {
+            "棚の数": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-shelf-notice-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚の数を案内に入れて返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "console.log(shelfNotice(\"西\", 2, 5));",
+        "console.log(shelfNotice(\"西\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfNotice(\"西\", 2, 5)",
+            "result": "西2棚"
+          },
+          {
+            "call": "shelfNotice(\"西\")",
+            "result": "西0棚"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚番号が二つなら、棚の数は 2 です。",
+          "speech": "棚番号が二つなら、棚の数はにです。",
+          "part": {
+            "line": 1,
+            "text": "shelfNos.length"
+          }
+        },
+        {
+          "say": "閲覧室コードと棚の数を、案内の文字列に入れます。",
+          "part": {
+            "line": 1,
+            "text": "`${roomCode}${shelfNos.length}棚`"
+          }
+        },
+        {
+          "say": "棚番号を二つ渡した呼び出しは、西2棚を返します。",
+          "speech": "棚番号を二つ渡した呼び出しは、にしにたなを返します。",
+          "part": {
+            "line": 3,
+            "text": "shelfNotice(\"西\", 2, 5)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "閲覧室だけ渡した呼び出しは、西0棚を返します。",
+          "speech": "閲覧室だけ渡した呼び出しは、にしゼロたなを返します。",
+          "part": {
+            "line": 4,
+            "text": "shelfNotice(\"西\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c6b0a8ca05e3596876a16734944fa965d5f3f174bd9a35093c2341703b9d95e9"
+  }
+}

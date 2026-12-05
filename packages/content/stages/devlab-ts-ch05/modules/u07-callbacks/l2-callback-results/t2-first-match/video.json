@@ -1,0 +1,385 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`isOverdue(loanDays)` が初めて真になった記録の日数を返し、該当する記録が無ければ `undefined` を返せる。",
+    "stuck": "判定結果と、最初に条件を満たした貸出日数のどちらを戻すか迷う。",
+    "points": ["最初に一致したところで、判定に使った貸出日数を返します。"],
+    "leaveOut": ["一致した要素の位置を返す処理", "指定回数の呼び出し"]
+  },
+  "summary": ["最初に一致した貸出日数を返します。", "一致が無ければ undefined が返ります。"],
+  "scenes": [
+    {
+      "id": "loan-records",
+      "kind": "code",
+      "role": "example",
+      "title": "古い順に並んだ貸出日数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const late = (days: number): boolean => days > 14;",
+        "const loans = [5, 16, 20];",
+        "console.log(overdueDays(loans, late));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "貸出日数は、古い記録から順に並んでいます。",
+          "type": [1]
+        },
+        {
+          "say": "確認の対象は、14 日を超えた貸出です。",
+          "speech": "確認の対象は、じゅうよっかを超えた貸出です。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "days > 14"
+          }
+        },
+        {
+          "say": "呼び出しでは、日数を判定する late を渡します。",
+          "speech": "呼び出しでは、日数を判定するレイトを渡します。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "late"
+          }
+        },
+        {
+          "say": "担当者が受け取るのは、最初に一致した貸出日数です。",
+          "part": {
+            "line": 2,
+            "text": "overdueDays"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-matching-days",
+      "kind": "code",
+      "role": "syntax",
+      "title": "最初の一致で日数を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "function overdueDays(",
+        "  loans: readonly number[], isOverdue: (loanDays: number) => boolean,",
+        "): number | undefined {",
+        "  for (const loanDays of loans) {",
+        "    if (isOverdue(loanDays)) {",
+        "      return loanDays;",
+        "    }",
+        "  }",
+        "  return undefined;",
+        "}",
+        "const late = (days: number): boolean => days > 14;",
+        "const loans = [5, 16, 20];",
+        "console.log(overdueDays(loans, late));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["isOverdue", "loanDays", "判定", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "isOverdue が late を受け取ります。",
+          "speech": "イズオーバーデューがレイトを受け取ります。",
+          "set": {
+            "isOverdue": "late"
+          },
+          "part": {
+            "line": 1,
+            "text": "isOverdue"
+          }
+        },
+        {
+          "say": "最初の貸出日数が loanDays に入ります。",
+          "speech": "最初の貸出日数がローンデイズに入ります。",
+          "set": {
+            "loanDays": "5"
+          },
+          "part": {
+            "line": 3,
+            "text": "loanDays"
+          }
+        },
+        {
+          "say": "5 日の判定は false です。",
+          "speech": "いつかの判定はフォールスです。",
+          "set": {
+            "判定": "false"
+          },
+          "part": {
+            "line": 4,
+            "text": "isOverdue(loanDays)"
+          }
+        },
+        {
+          "say": "次の記録に進みます。",
+          "part": {
+            "line": 3,
+            "text": "of loans"
+          }
+        },
+        {
+          "say": "16 日の判定は true です。",
+          "speech": "じゅうろくにちの判定はトゥルーです。",
+          "set": {
+            "loanDays": "16",
+            "判定": "true"
+          },
+          "part": {
+            "line": 4,
+            "text": "isOverdue(loanDays)"
+          }
+        },
+        {
+          "say": "最初に一致した貸出日数を返します。",
+          "set": {
+            "戻り値": "16"
+          },
+          "part": {
+            "line": 5,
+            "text": "return loanDays"
+          }
+        },
+        {
+          "say": "関数から戻るので、20 日の記録は調べません。",
+          "speech": "関数から戻るので、はつかの記録は調べません。",
+          "part": {
+            "line": 11,
+            "text": "20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-matching-days-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "一致したときに返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "  for (const loanDays of loans) {",
+        "    if (isOverdue(loanDays)) {",
+        "// A",
+        "      return 20;",
+        "// B",
+        "      return undefined;",
+        "// C",
+        "      return loanDays;",
+        "    }",
+        "  }",
+        "  return undefined;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "最初に一致した貸出日数を返す行は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-matching-days-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "一致したときに返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "  for (const loanDays of loans) {",
+        "    if (isOverdue(loanDays)) {",
+        "// A",
+        "      return 20;",
+        "// B",
+        "      return undefined;",
+        "// C",
+        "      return loanDays;",
+        "    }",
+        "  }",
+        "  return undefined;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、16 日で一致しても 20 を返します。",
+          "speech": "エーは、じゅうろくにちで一致しても、にじゅうを返します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、一致したときに undefined を返します。",
+          "speech": "ビーは、一致したときにアンディファインドを返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、その回の貸出日数を返します。",
+          "speech": "シーは、その回の貸出日数を返します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loan-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "一致する記録の有無",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "function overdueDays(",
+        "  loans: readonly number[], isOverdue: (loanDays: number) => boolean,",
+        "): number | undefined {",
+        "  for (const loanDays of loans) {",
+        "    if (isOverdue(loanDays)) {",
+        "      return loanDays;",
+        "    }",
+        "  }",
+        "  return undefined;",
+        "}",
+        "const late = (days: number): boolean => days > 14;",
+        "const loans = [5, 16, 20];",
+        "console.log(overdueDays(loans, late));",
+        "console.log(overdueDays([5], late));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "overdueDays(loans, late)",
+            "result": "16"
+          },
+          {
+            "call": "overdueDays([5], late)",
+            "result": "undefined"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初に一致する日数を表示します。",
+          "type": [12]
+        },
+        {
+          "say": "この記録では、16 が表示されます。",
+          "speech": "この記録では、じゅうろくが表示されます。",
+          "row": [0],
+          "part": {
+            "line": 5,
+            "text": "loanDays"
+          }
+        },
+        {
+          "say": "次は、貸出日数が 5 日だけの記録です。",
+          "speech": "次は、貸出日数がいつかだけの記録です。",
+          "type": [13],
+          "part": {
+            "line": 13,
+            "text": "[5]"
+          }
+        },
+        {
+          "say": "一致が無ければ undefined が返ります。",
+          "speech": "一致が無ければアンディファインドが返ります。",
+          "row": [1],
+          "part": {
+            "line": 8,
+            "text": "return undefined"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c5bd3fb8526ebceca646c1070900abe980780cdcd82c187cdfc0a43af3cd3266"
+  }
+}

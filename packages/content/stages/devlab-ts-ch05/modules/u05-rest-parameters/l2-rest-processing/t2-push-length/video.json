@@ -1,0 +1,407 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`waitingSeats` に追加の席番号を `push(...newSeats)` で足し、その呼び出しが返した人数を使える。",
+    "stuck": "追加した席の数と、追加後に並んでいる席の数を混同する。",
+    "points": ["push の戻り値を、追加後の待ち人数として受け取る。"],
+    "leaveOut": ["配列を結合するほかの方法", "引数の件数上限"]
+  },
+  "summary": ["新しい席番号は waiting の末尾に入ります。", "push が返すのは、追加後の人数です。"],
+  "scenes": [
+    {
+      "id": "seats-before-adding",
+      "kind": "code",
+      "role": "example",
+      "title": "追加前の席番号と新しい席番号",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": ["const waiting = [4];", "const newSeats = [7, 9];"],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["waiting", "newSeats", "waiting.length"]
+      },
+      "beats": [
+        {
+          "say": "待っているのは、4 番の席です。",
+          "speech": "待っているのは、よん番の席です。",
+          "part": {
+            "line": 0,
+            "text": "[4]"
+          },
+          "type": [0],
+          "set": {
+            "waiting": "[4]"
+          }
+        },
+        {
+          "say": "新しく並ぶのは、7 番と 9 番です。",
+          "speech": "新しく並ぶのは、なな番ときゅう番です。",
+          "part": {
+            "line": 1,
+            "text": "[7, 9]"
+          },
+          "type": [1],
+          "set": {
+            "newSeats": "[7, 9]"
+          }
+        },
+        {
+          "say": "待ち人数は、追加前には 1 人です。",
+          "speech": "待ち人数は、追加前にはひとりです。",
+          "part": {
+            "line": 0,
+            "text": "waiting"
+          },
+          "set": {
+            "waiting.length": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-new-seat-count",
+      "kind": "code",
+      "role": "syntax",
+      "title": "追加して新しい長さを受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        }
+      ],
+      "code": [
+        "const waiting = [4];",
+        "const newSeats = [7, 9];",
+        "const waitingCount = waiting.push(...newSeats);"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["waiting", "引数", "waitingCount"]
+      },
+      "beats": [
+        {
+          "say": "待ち席の配列に対して push を呼びます。",
+          "type": [2],
+          "focus": [2],
+          "set": {
+            "waiting": "[4]"
+          },
+          "speech": "待ち席の配列に対してプッシュを呼びます。"
+        },
+        {
+          "say": "展開した 7 と 9 が別々の引数になります。",
+          "speech": "展開したななときゅうが別々の引数になります。",
+          "part": {
+            "line": 2,
+            "text": "...newSeats"
+          },
+          "set": {
+            "引数": "7, 9"
+          }
+        },
+        {
+          "say": "新しい席番号は waiting の末尾に入ります。",
+          "speech": "新しい席番号はウェイティングの末尾に入ります。",
+          "part": {
+            "line": 2,
+            "text": "push"
+          },
+          "set": {
+            "waiting": "[4, 7, 9]"
+          }
+        },
+        {
+          "say": "push が返すのは、追加後の人数です。",
+          "speech": "プッシュが返すのは、追加後の人数です。",
+          "part": {
+            "line": 2,
+            "text": "waitingCount"
+          },
+          "set": {
+            "waitingCount": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-waiting-count-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "追加後の待ち人数を受け取る行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "const waiting = [4];",
+        "const newSeats = [7, 9];",
+        "",
+        "// A",
+        "const waitingCount = newSeats.length;",
+        "// B",
+        "const waitingCount = waiting.push(...newSeats);",
+        "// C",
+        "const waitingCount = waiting.length;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "席番号を追加して、追加後の人数も受け取る行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-waiting-count-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "待ち人数の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "const waiting = [4];",
+        "const newSeats = [7, 9];",
+        "",
+        "// A",
+        "const waitingCount = newSeats.length;",
+        "// B",
+        "const waitingCount = waiting.push(...newSeats);",
+        "// C",
+        "const waitingCount = waiting.length;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、新しく並ぶ 2 人だけを数えます。",
+          "speech": "エーは、新しく並ぶふたりだけを数えます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、席番号を足したあとの 3 人を受け取ります。",
+          "speech": "ビーは、席番号を足したあとのさん人を受け取ります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、追加する前の 1 人を数えます。",
+          "speech": "シーは、追加する前のひとりを数えます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-seat-lengths",
+      "kind": "code",
+      "role": "apply",
+      "title": "追加前と追加後で件数を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        }
+      ],
+      "code": [
+        "const waiting = [4];",
+        "const newSeats = [7, 9];",
+        "const waitingCount = waiting.push(...newSeats);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["waiting.length", "newSeats.length", "waitingCount"]
+      },
+      "beats": [
+        {
+          "say": "追加前の waiting の長さは 1 です。",
+          "speech": "追加前のウェイティングの長さはいちです。",
+          "part": {
+            "line": 0,
+            "text": "[4]"
+          },
+          "set": {
+            "waiting.length": "1"
+          }
+        },
+        {
+          "say": "新しく渡した席番号は 2 個です。",
+          "speech": "新しく渡した席番号はに個です。",
+          "part": {
+            "line": 1,
+            "text": "[7, 9]"
+          },
+          "set": {
+            "newSeats.length": "2"
+          }
+        },
+        {
+          "say": "追加後の waiting の長さは 3 です。",
+          "speech": "追加後のウェイティングの長さはさんです。",
+          "part": {
+            "line": 2,
+            "text": "push"
+          },
+          "set": {
+            "waiting.length": "3"
+          }
+        },
+        {
+          "say": "その長さが waitingCount に入ります。",
+          "speech": "その長さがウェイティングカウントに入ります。",
+          "part": {
+            "line": 2,
+            "text": "waitingCount"
+          },
+          "set": {
+            "waitingCount": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "print-seats-and-count",
+      "kind": "code",
+      "role": "apply",
+      "title": "人数と席番号の並びを表示する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        }
+      ],
+      "code": [
+        "const waiting = [4];",
+        "const newSeats = [7, 9];",
+        "const waitingCount = waiting.push(...newSeats);",
+        "console.log(waitingCount);",
+        "console.log(waiting); // [4, 7, 9]"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "waiting.push(...newSeats)",
+            "result": "3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "newSeats を展開して引数に渡します。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "...newSeats"
+          }
+        },
+        {
+          "say": "席番号が waiting の末尾に入ります。",
+          "speech": "席番号がウェイティングの末尾に入ります。",
+          "part": {
+            "line": 2,
+            "text": "waiting.push"
+          }
+        },
+        {
+          "say": "待ち人数として 3 が表示されます。",
+          "speech": "待ち人数としてさんが表示されます。",
+          "part": {
+            "line": 3,
+            "text": "waitingCount"
+          },
+          "type": [3],
+          "row": [0]
+        },
+        {
+          "say": "追加後の席番号の並びも表示します。",
+          "part": {
+            "line": 4,
+            "text": "[4, 7, 9]"
+          },
+          "type": [4]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b7d5609d0faf54ac668fc8f8195dc93cbb8ee34d9e8a21e2b4cd8cd8d1b52f3d"
+  }
+}

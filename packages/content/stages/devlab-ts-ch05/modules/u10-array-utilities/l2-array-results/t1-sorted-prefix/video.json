@@ -1,0 +1,386 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "返却記録を冊数の多い順にコピー上で並べ、`slice(0, 2)` で先頭 2 件を取り出せる。",
+    "stuck": "受付順の先頭を取ると、冊数が多い棚を取りこぼす。",
+    "points": ["受付順の配列をコピーし、冊数順に並べてから先頭を切り出します。"],
+    "leaveOut": ["同じ冊数の並びの詳しい確認", "配列のコピーの深さ"]
+  },
+  "summary": ["コピーの上で冊数順に並べます。", "位置 0 から位置 2 の手前までを取ります。"],
+  "scenes": [
+    {
+      "id": "returns-in-arrival-order",
+      "kind": "code",
+      "role": "example",
+      "title": "返却記録は受付順",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 7 },",
+        "  { shelfCode: \"雑誌\", returnedCopies: 4 },",
+        "];",
+        "const first = logs.slice(0, 2);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["first", "冊数の多い二つ"]
+      },
+      "beats": [
+        {
+          "say": "最初に届いたのは、児童の 2 冊です。",
+          "speech": "最初に届いたのは、児童のにさつです。",
+          "part": {
+            "line": 1,
+            "text": "2"
+          }
+        },
+        {
+          "say": "次に、郷土の 7 冊が届きます。",
+          "speech": "次に、郷土のななさつが届きます。",
+          "part": {
+            "line": 2,
+            "text": "7"
+          }
+        },
+        {
+          "say": "最後は、雑誌の 4 冊です。",
+          "speech": "最後は、雑誌のよんさつです。",
+          "part": {
+            "line": 3,
+            "text": "4"
+          }
+        },
+        {
+          "say": "受付順の先頭から取ると、児童が入ります。",
+          "set": {
+            "first": "児童、郷土"
+          },
+          "focus": [5]
+        },
+        {
+          "say": "冊数が多い二つの棚には、雑誌が入ります。",
+          "focus": [2, 3],
+          "set": {
+            "冊数の多い二つ": "郷土、雑誌"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-sort-slice",
+      "kind": "code",
+      "role": "syntax",
+      "title": "コピーを冊数順にして切り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "Alternatively, you can do a shallow copy before calling sort(), using the spread syntax or Array.from()."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "compareFn(a, b) return value\tsort order\n> 0\tsort a after b, e.g., [b, a]\n< 0\tsort a before b, e.g., [a, b]"
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function firstReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  const ordered = [...logs].sort(",
+        "    (a, b) => b.returnedCopies - a.returnedCopies,",
+        "  );",
+        "  return ordered.slice(0, 2);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 7 },",
+        "  { shelfCode: \"雑誌\", returnedCopies: 4 },",
+        "];",
+        "firstReturns(logs);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["渡す配列", "logs", "ordered", "比較結果", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "呼び出しでは、受付順の記録を渡します。",
+          "set": {
+            "渡す配列": "児童、郷土、雑誌"
+          },
+          "part": {
+            "line": 12,
+            "text": "logs"
+          }
+        },
+        {
+          "say": "仮引数 logs がその配列を受け取ります。",
+          "speech": "仮引数ログズがその配列を受け取ります。",
+          "set": {
+            "logs": "児童、郷土、雑誌"
+          },
+          "part": {
+            "line": 1,
+            "text": "logs"
+          }
+        },
+        {
+          "say": "並べ替える前に、配列をコピーします。",
+          "set": {
+            "ordered": "児童、郷土、雑誌"
+          },
+          "part": {
+            "line": 2,
+            "text": "[...logs]"
+          }
+        },
+        {
+          "say": "sort に、返却冊数を比べる関数を渡します。",
+          "speech": "ソートに、返却冊数を比べる関数を渡します。",
+          "focus": [3]
+        },
+        {
+          "say": "郷土と児童を比べると、郷土が先に来ます。",
+          "calc": {
+            "on": "比較結果",
+            "expr": "2 - 7",
+            "result": "-5"
+          },
+          "part": {
+            "line": 3,
+            "text": "b.returnedCopies - a.returnedCopies"
+          }
+        },
+        {
+          "say": "コピーの上で冊数順に並べます。",
+          "set": {
+            "ordered": "郷土、雑誌、児童"
+          },
+          "part": {
+            "line": 2,
+            "text": "sort"
+          }
+        },
+        {
+          "say": "位置 0 から位置 2 の手前までを取ります。",
+          "speech": "位置ゼロから位置にの手前までを取ります。",
+          "set": {
+            "戻り値": "郷土、雑誌"
+          },
+          "part": {
+            "line": 5,
+            "text": "slice(0, 2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-sorted-prefix-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭二件を返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function firstReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  const ordered = [...logs].sort(",
+        "    (a, b) => b.returnedCopies - a.returnedCopies,",
+        "  );",
+        "  // A",
+        "  return ordered.slice(0, 1);",
+        "  // B",
+        "  return ordered.slice(0, 2);",
+        "  // C",
+        "  return ordered.slice(1, 2);",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 11],
+      "think": 5,
+      "beats": [
+        {
+          "say": "冊数順の先頭二件を返す行はどれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-sorted-prefix-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭二件を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function firstReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  const ordered = [...logs].sort(",
+        "    (a, b) => b.returnedCopies - a.returnedCopies,",
+        "  );",
+        "  // A",
+        "  return ordered.slice(0, 1);",
+        "  // B",
+        "  return ordered.slice(0, 2);",
+        "  // C",
+        "  return ordered.slice(1, 2);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "focus": [7, 8]
+        },
+        {
+          "say": "A は、位置 0 の郷土だけを返します。",
+          "speech": "エーは、位置ゼロの郷土だけを返します。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 6]
+        },
+        {
+          "say": "B は、位置 0 と位置 1 の記録を返します。",
+          "speech": "ビーは、位置ゼロと位置いちの記録を返します。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "focus": [7, 8]
+        },
+        {
+          "say": "C は、位置 1 の雑誌だけを返します。",
+          "speech": "シーは、位置いちの雑誌だけを返します。",
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ],
+          "focus": [9, 10]
+        }
+      ]
+    },
+    {
+      "id": "check-prefix-and-input",
+      "kind": "code",
+      "role": "apply",
+      "title": "切り出した棚札と受付順",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A function to execute for each element in the array. Its return value is added as a single element in the new array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "Alternatively, you can do a shallow copy before calling sort(), using the spread syntax or Array.from()."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function firstReturns(logs: readonly ReturnLog[]): ReturnLog[] {",
+        "  const ordered = [...logs].sort(",
+        "    (a, b) => b.returnedCopies - a.returnedCopies,",
+        "  );",
+        "  return ordered.slice(0, 2);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 7 },",
+        "  { shelfCode: \"雑誌\", returnedCopies: 4 },",
+        "];",
+        "console.log(firstReturns(logs).map((log) => log.shelfCode));",
+        "console.log(logs.map((log) => log.shelfCode));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["位置 2", "切り出し", "出力", "元の棚札"]
+      },
+      "beats": [
+        {
+          "say": "並べ替えた配列の位置 2 は児童です。",
+          "speech": "並べ替えた配列の位置には児童です。",
+          "set": {
+            "位置 2": "児童"
+          },
+          "part": {
+            "line": 5,
+            "text": "2"
+          }
+        },
+        {
+          "say": "切り出すとき、位置 2 の記録は入りません。",
+          "speech": "切り出すとき、位置にの記録は入りません。",
+          "set": {
+            "切り出し": "郷土、雑誌"
+          },
+          "part": {
+            "line": 5,
+            "text": "ordered.slice"
+          }
+        },
+        {
+          "say": "map では、返った記録から棚札だけを読みます。",
+          "speech": "マップでは、返った記録から棚札だけを読みます。",
+          "part": {
+            "line": 12,
+            "text": "log.shelfCode"
+          }
+        },
+        {
+          "say": "出力には、郷土と雑誌の棚札が並びます。",
+          "set": {
+            "出力": "[\"郷土\", \"雑誌\"]"
+          },
+          "focus": [12]
+        },
+        {
+          "say": "受付順の配列には、児童が先頭に残っています。",
+          "set": {
+            "元の棚札": "児童、郷土、雑誌"
+          },
+          "focus": [13]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "cb8c020875b39a0a432d1e97546219c1968db090f8837e3a35617366af45df42"
+  }
+}

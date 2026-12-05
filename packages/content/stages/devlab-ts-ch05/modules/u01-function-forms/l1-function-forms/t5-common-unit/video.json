@@ -1,0 +1,564 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧席の利用枠をまず分にそろえ、その分数を `toQuarterHours` に渡して 15 分枠の数へ変換できる。",
+    "stuck": "時間と分を同じ数値として枠の計算に渡してしまう。",
+    "points": ["入力を分にそろえ、同じ枠数の計算に渡す。"],
+    "leaveOut": ["15 分で割り切れない予約の丸め", "単位の種類を増やす方法"]
+  },
+  "summary": ["利用時間を分にそろえる", "同じ関数に分数を渡す", "15 で割って 15 分枠の数を返す"],
+  "scenes": [
+    {
+      "id": "booking-input-units",
+      "kind": "code",
+      "role": "example",
+      "title": "単位の違う予約票",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "  return toQuarterHours(minutes);",
+        "};",
+        "console.log(seatQuarters(1.5, \"hour\"));",
+        "console.log(seatQuarters(45, \"min\"));"
+      ],
+      "show": [3, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["予約時間"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の利用時間が、時間で届くことがあります。",
+          "part": {
+            "line": 8,
+            "text": "1.5, \"hour\""
+          },
+          "set": {
+            "予約時間": "1.5 時間"
+          }
+        },
+        {
+          "say": "別の予約票には、45 分とあります。",
+          "speech": "別の予約票には、よんじゅうごふんとあります。",
+          "part": {
+            "line": 9,
+            "text": "45, \"min\""
+          },
+          "set": {
+            "予約時間": "45 分"
+          }
+        },
+        {
+          "say": "枠の数は、分数を 15 で割って出します。",
+          "speech": "枠の数は、分数をじゅうごで割って出します。",
+          "part": {
+            "line": 3,
+            "text": "minutes / 15"
+          }
+        },
+        {
+          "say": "時間で届いた予約は、何を渡せばよいでしょうか。",
+          "part": {
+            "line": 8,
+            "text": "\"hour\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "normalize-booking-minutes",
+      "kind": "code",
+      "role": "syntax",
+      "title": "二つの入力を分にそろえる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "That is, x = f() is an assignment expression that assigns the value of f() to x."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "  return toQuarterHours(minutes);",
+        "};"
+      ],
+      "show": [3, 4, 7],
+      "beats": [
+        {
+          "say": "時間から分に直す計算を、別の関数に置きます。",
+          "type": [0, 1, 2],
+          "part": {
+            "line": 0,
+            "text": "hoursAsMinutes"
+          }
+        },
+        {
+          "say": "この関数は、時間に 60 を掛けます。",
+          "speech": "この関数は、時間にろくじゅうを掛けます。",
+          "part": {
+            "line": 1,
+            "text": "hours * 60"
+          }
+        },
+        {
+          "say": "単位が hour のときは、時間を分に直します。",
+          "speech": "単位がアワーのときは、時間を分に直します。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "hoursAsMinutes(value)"
+          }
+        },
+        {
+          "say": "すでに分なら、受け取った値をそのまま使います。",
+          "part": {
+            "line": 5,
+            "text": ": value"
+          }
+        },
+        {
+          "say": "どちらも、分にそろえた値を minutes に入れます。",
+          "speech": "どちらも、分にそろえた値をミニッツに入れます。",
+          "part": {
+            "line": 5,
+            "text": "const minutes"
+          }
+        },
+        {
+          "say": "同じ関数に分数を渡します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "toQuarterHours(minutes)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-quarter-input-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "枠を数える関数に渡す値",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "// A",
+        "  return toQuarterHours(value);",
+        "// B",
+        "  return toQuarterHours(hoursAsMinutes(value));",
+        "// C",
+        "  return toQuarterHours(minutes);",
+        "};"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "どちらの単位でも、正しい枠数を返す行はどれですか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-quarter-input-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "枠を数える関数に渡す値の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "// A",
+        "  return toQuarterHours(value);",
+        "// B",
+        "  return toQuarterHours(hoursAsMinutes(value));",
+        "// C",
+        "  return toQuarterHours(minutes);",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、時間で届いた数値も、そのまま渡します。",
+          "speech": "エーは、時間で届いた数値も、そのまま渡します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 7,
+            "text": "toQuarterHours(value)"
+          }
+        },
+        {
+          "say": "B は、すでに分の値にも 60 を掛けます。",
+          "speech": "ビーは、すでに分の値にもろくじゅうを掛けます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 9,
+            "text": "hoursAsMinutes(value)"
+          }
+        },
+        {
+          "say": "C は、分にそろえた値を渡します。",
+          "speech": "シーは、分にそろえた値を渡します。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 11,
+            "text": "toQuarterHours(minutes)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-hour-booking",
+      "kind": "code",
+      "role": "apply",
+      "title": "時間から分を経て枠へ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "That is, x = f() is an assignment expression that assigns the value of f() to x."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "  return toQuarterHours(minutes);",
+        "};",
+        "console.log(seatQuarters(1.5, \"hour\"));",
+        "console.log(seatQuarters(45, \"min\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["value", "unit", "hours", "minutes", "枠数"]
+      },
+      "beats": [
+        {
+          "say": "時間で届いた予約は 1.5 時間です。",
+          "speech": "時間で届いた予約はいってんごじかんです。",
+          "part": {
+            "line": 8,
+            "text": "1.5, \"hour\""
+          },
+          "set": {
+            "value": "1.5",
+            "unit": "\"hour\""
+          }
+        },
+        {
+          "say": "時間を分に直す関数に 1.5 を渡します。",
+          "speech": "時間を分に直す関数にいってんごを渡します。",
+          "part": {
+            "line": 5,
+            "text": "hoursAsMinutes(value)"
+          }
+        },
+        {
+          "say": "渡した 1.5 が hours に入ります。",
+          "speech": "渡したいってんごがアワーズに入ります。",
+          "part": {
+            "line": 0,
+            "text": "hours: number"
+          },
+          "set": {
+            "hours": "1.5"
+          }
+        },
+        {
+          "say": "時間に 60 を掛けると、90 分です。",
+          "speech": "時間にろくじゅうを掛けると、きゅうじゅっぷんです。",
+          "part": {
+            "line": 1,
+            "text": "hours * 60"
+          },
+          "calc": {
+            "on": "minutes",
+            "expr": "1.5 * 60",
+            "result": "90"
+          }
+        },
+        {
+          "say": "返った 90 を、枠を数える関数に渡します。",
+          "speech": "返ったきゅうじゅうを、枠を数える関数に渡します。",
+          "part": {
+            "line": 6,
+            "text": "toQuarterHours(minutes)"
+          }
+        },
+        {
+          "say": "90 を 15 で割ると、6 枠です。",
+          "speech": "きゅうじゅうをじゅうごで割ると、ろくわくです。",
+          "part": {
+            "line": 3,
+            "text": "minutes / 15"
+          },
+          "calc": {
+            "on": "枠数",
+            "expr": "90 / 15",
+            "result": "6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-minute-booking",
+      "kind": "code",
+      "role": "apply",
+      "title": "分からそのまま枠へ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "  return toQuarterHours(minutes);",
+        "};",
+        "console.log(seatQuarters(1.5, \"hour\"));",
+        "console.log(seatQuarters(45, \"min\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["value", "unit", "minutes", "枠数"]
+      },
+      "beats": [
+        {
+          "say": "次の予約は、45 分です。",
+          "speech": "次の予約は、よんじゅうごふんです。",
+          "part": {
+            "line": 9,
+            "text": "45, \"min\""
+          },
+          "set": {
+            "value": "45",
+            "unit": "\"min\""
+          }
+        },
+        {
+          "say": "今回は、単位が hour と一致しません。",
+          "speech": "今回は、単位がアワーと一致しません。",
+          "part": {
+            "line": 5,
+            "text": "unit === \"hour\""
+          }
+        },
+        {
+          "say": "受け取った 45 を minutes に入れます。",
+          "speech": "受け取ったよんじゅうごをミニッツに入れます。",
+          "part": {
+            "line": 5,
+            "text": ": value"
+          },
+          "set": {
+            "minutes": "45"
+          }
+        },
+        {
+          "say": "同じ関数に 45 を渡します。",
+          "speech": "同じ関数によんじゅうごを渡します。",
+          "part": {
+            "line": 6,
+            "text": "toQuarterHours(minutes)"
+          }
+        },
+        {
+          "say": "45 を 15 で割ると、3 枠です。",
+          "speech": "よんじゅうごをじゅうごで割ると、さんわくです。",
+          "part": {
+            "line": 3,
+            "text": "minutes / 15"
+          },
+          "calc": {
+            "on": "枠数",
+            "expr": "45 / 15",
+            "result": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-quarter-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "予約に必要な枠数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function hoursAsMinutes(hours: number): number {",
+        "  return hours * 60;",
+        "}",
+        "const toQuarterHours = (minutes: number): number => minutes / 15;",
+        "const seatQuarters = (value: number, unit: \"hour\" | \"min\"): number => {",
+        "  const minutes = unit === \"hour\" ? hoursAsMinutes(value) : value;",
+        "  return toQuarterHours(minutes);",
+        "};",
+        "console.log(seatQuarters(1.5, \"hour\"));",
+        "console.log(seatQuarters(45, \"min\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "seatQuarters(1.5, \"hour\")",
+            "result": "6"
+          },
+          {
+            "call": "seatQuarters(45, \"min\")",
+            "result": "3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "1.5 時間の予約には、6 枠が必要です。",
+          "speech": "いってんごじかんの予約には、ろくわくが必要です。",
+          "focus": [8],
+          "row": [0]
+        },
+        {
+          "say": "45 分の予約には、3 枠が必要です。",
+          "speech": "よんじゅうごふんの予約には、さんわくが必要です。",
+          "focus": [9],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "eb38a3f76045560ce1614b794dd34d047d15c70d544e6471d9f27e7a5d0b09ba"
+  }
+}

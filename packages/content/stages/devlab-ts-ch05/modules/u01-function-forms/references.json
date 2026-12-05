@@ -1,9 +1,91 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u01-function-forms@4",
-  "contentHash": "40ad9340858a394e075d17df21c00c127130f6811830a4871da46b488e6ef031",
+  "unitId": "devlab-ts-ch05/u01-function-forms@10",
+  "contentHash": "b066c33a1e64beb4eda4c9d6b9cf736820417b1854effebf34d59634e6e30ea0",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-function-forms/t1-declaration/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-functions-function-is-a-value",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptlang-handbook-functions-20261205",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。名前で宣言した関数を呼び、引数から残り閲覧時間が返る流れを説明。絵コンテの annotate-minutes-left で引数と戻り値の型注釈を、call-named-minutes-left で関数名を使った呼び出しとコンソール出力を示す。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-forms/t2-expression/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-expression",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-pass-by-value"
+      ],
+      "usedFor": "スライドと絵コンテで参照。関数式を変数に入れ、変数名で呼び出して残り閲覧時間を計算する流れを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-forms/t3-arrow-expression/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-pass-by-value"
+      ],
+      "usedFor": "スライドと絵コンテで参照。式本体のアロー関数の型注釈の位置と、式の値を返す流れを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-forms/t4-arrow-block/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-if-else"
+      ],
+      "usedFor": "スライドと絵コンテで参照。ブロック本体のアロー関数で、条件に応じて残り閲覧時間を返す流れを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-forms/t5-common-unit/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。利用時間を分にそろえ、その値を枠を数える関数に渡す流れを説明。 予約情報を渡す呼び出しと、枠数のコンソール出力を示す。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-forms/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-functions-function-expression",
+        "SRC-typescriptbook-functions-arrow-functions"
+      ],
+      "usedFor": "型注釈の位置、関数式の呼び出し、アロー関数の戻り値、共通の単位を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",
