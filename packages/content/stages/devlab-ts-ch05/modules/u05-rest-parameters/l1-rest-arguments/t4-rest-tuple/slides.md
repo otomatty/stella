@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119, SRC-typescriptlang-handbook-object-types-20261205]
+sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119, SRC-typescriptlang-handbook-object-types-20261205, SRC-mdn-js-rest-parameters-20261205]
 id: 5-1-4
 title: タプル型で残りの要素を表す
 takeaway: "タプル型の末尾に `...number[]` を置くと、その位置から数値が 0 個以上並ぶ形を表せます。"

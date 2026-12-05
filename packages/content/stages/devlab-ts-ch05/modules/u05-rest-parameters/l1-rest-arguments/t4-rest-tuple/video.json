@@ -73,7 +73,7 @@
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-object-types-20261205",
-          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
+          "quote": "type StringNumberBooleans = [string, number, ...boolean[]];"
         },
         {
           "ref": "SRC-typescriptlang-handbook-object-types-20261205",
@@ -309,8 +309,8 @@
       "title": "タプルの値を順に引数へ渡す",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
-          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
         },
         {
           "ref": "SRC-typescriptlang-handbook-object-types-20261205",
@@ -368,7 +368,7 @@
         {
           "say": "room を広げても、閲覧室コードは西です。",
           "set": {
-            "shelfNos": "\u200b"
+            "shelfNos": "​"
           },
           "speech": "ルームを広げても、閲覧室コードは西です。",
           "part": {

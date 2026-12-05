@@ -212,8 +212,8 @@
           "quote": "The length data property of an Array instance represents the number of slots in that array."
         },
         {
-          "ref": "SRC-typescriptbook-statements-for-of",
-          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+          "ref": "SRC-mdn-js-for-of-20261205",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order. Each operation of the loop on a value is called an iteration, and the loop is said to iterate over the iterable. Each iteration executes statements that may refer to the current sequence value."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
@@ -264,8 +264,16 @@
           }
         },
         {
-          "say": "B は、配列が空だとその位置に届きません。",
-          "speech": "ビーは、配列が空だとその位置に届きません。",
+          "say": "B の行は、配列の要素ごとに 1 回通ります。",
+          "speech": "ビーの行は、配列の要素ごとにいっかい通ります。",
+          "focus": [4, 5, 6],
+          "part": {
+            "line": 4,
+            "text": "of counts"
+          }
+        },
+        {
+          "say": "配列が空なら、一度もこの行を通りません。",
           "focus": [5, 6],
           "mark": [
             {

@@ -9304,6 +9304,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-for-of-20261205",
+      "title": "for...of",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "section": "for...of",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-05",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-destructuring-20261205",
       "title": "Destructuring",
       "publisher": "MDN Web Docs contributors",

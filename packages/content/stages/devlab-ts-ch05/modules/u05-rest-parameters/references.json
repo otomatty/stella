@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u05-rest-parameters@9",
-  "contentHash": "4977139abd59da63f9dd6752319a668a9bc3e6f63275227922f4bc0cd8bf12d0",
+  "unitId": "devlab-ts-ch05/u05-rest-parameters@10",
+  "contentHash": "4020607da8d87e1e9f5c04495f8eb14e22e0e5da63c7a4c35056b5db45e463cd",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -56,9 +56,10 @@
         "SRC-mdn-js-array-length-20261204",
         "SRC-typescriptbook-values-types-variables-string",
         "SRC-mdn-js-return-20261119",
-        "SRC-typescriptlang-handbook-object-types-20261205"
+        "SRC-typescriptlang-handbook-object-types-20261205",
+        "SRC-mdn-js-rest-parameters-20261205"
       ],
-      "usedFor": "呼び出しに必要な文字列とその後に並ぶ任意個の数値を、タプル型で読む。 絵コンテでは、タプルの先頭と残りを読み、案内の関数に渡した結果を確認する。 タプルの必須の先頭要素と、配列型で指定する残りの要素を示す。",
+      "usedFor": "呼び出しに必要な文字列とその後に並ぶ任意個の数値を、タプル型で読む。 絵コンテでは、タプルの先頭と残りを読み、案内の関数に渡した結果を確認する。 タプルの必須の先頭要素と、配列型で指定する残りの要素を示す。 タプル型の残り要素にドットを三つ付ける構文と、残余引数に渡す値がないときに空の配列になることを示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -89,9 +90,10 @@
         "SRC-mdn-js-addition-assignment-20261203",
         "SRC-mdn-js-division-assignment-20261204",
         "SRC-mdn-js-rest-parameters-20261205",
-        "SRC-mdn-js-division-20261205"
+        "SRC-mdn-js-division-20261205",
+        "SRC-mdn-js-for-of-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。空なら先に戻る冊数の平均と、空配列に対する every・some の判定を確かめる。空のときに返す位置を選び、空の記録と二日分の記録の平均を確かめる。 空の残余引数を使ったときのゼロ除算と、記録があるときの除算を区別する。",
+      "usedFor": "スライドと絵コンテで参照。空なら先に戻る冊数の平均と、空配列に対する every・some の判定を確かめる。空のときに返す位置を選び、空の記録と二日分の記録の平均を確かめる。 空の残余引数を使ったときのゼロ除算と、記録があるときの除算を区別する。 配列の要素ごとにループ本体を実行し、配列が空なら本体を通らないことを示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -158,7 +160,9 @@
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",
-      "sourceRefs": ["SRC-typescriptbook-functions-rest-parameters"],
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters"
+      ],
       "usedFor": "教材独自の課題。サバイバルTypeScript の関数の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
