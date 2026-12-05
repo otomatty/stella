@@ -40,7 +40,7 @@
           "type": [4]
         },
         {
-          "say": "日数の指定が無ければ七日延長する決まりです。",
+          "say": "日数の指定がなければ 7 日延長する決まりです。",
           "set": {
             "指定なし": "7 日"
           }
@@ -402,6 +402,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "0d4edd169d0b9cb0f9a1cf321ac05f980bbfaf93a2364206914bf132ea1bab06"
+    "sayHash": "f24ba5a99594de4497d8014e7080ac91fd7dd84599136d2c7e123f01f84cbe1a"
   }
 }

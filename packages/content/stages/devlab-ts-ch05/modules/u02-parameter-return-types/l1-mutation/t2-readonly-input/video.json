@@ -84,7 +84,7 @@
           "type": [5]
         },
         {
-          "say": "呼び出しに渡す二つの一覧のうち、どちらを更新しますか。",
+          "say": "渡す二つの一覧のうち、どちらを更新しますか。",
           "focus": [11],
           "type": [11]
         }
@@ -558,6 +558,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "dede2d823db9b164d397cfdbde15ccf978b34bf9727e10c2adc33784c63c3976"
+    "sayHash": "f74a42fe8d85d5a5b92f48977e2d3295a47d94584a8087058d36d37646d83ab3"
   }
 }

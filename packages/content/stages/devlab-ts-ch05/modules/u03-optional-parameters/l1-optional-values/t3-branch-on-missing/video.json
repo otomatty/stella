@@ -41,7 +41,7 @@
       "show": [0, 1, 2, 3, 4, 5, 8],
       "beats": [
         {
-          "say": "北が決まっていれば窓口名を渡します。",
+          "say": "窓口が北と決まっていれば、窓口名を渡します。",
           "set": {
             "returnDesk": "\"北\""
           },
@@ -423,6 +423,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "136df2d31e76d3e38c134597984d6f93bc9984e49bdb0547df9d93d61e986a39"
+    "sayHash": "825aa725fa7e40ffafef0c1f3dc7270d0ae3633d85068469d9cb4a6904bf4ddf"
   }
 }

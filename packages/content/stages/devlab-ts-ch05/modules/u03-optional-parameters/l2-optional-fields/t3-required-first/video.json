@@ -315,7 +315,7 @@
           ]
         },
         {
-          "say": "診断は、必須引数をこの後ろに置けないという意味です。",
+          "say": "このエラーは、必須引数を省略できる引数の後ろに置けないという意味です。",
           "part": {
             "line": 6,
             "text": "A required parameter cannot follow an optional parameter."
@@ -408,6 +408,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "54e7fd98b732b6ef5afa4d72cdf967a8a5f5b63d155b96821783d8da6025557c"
+    "sayHash": "4640e3262dde5fdbff61a22dd395c404d63985a29ed89b9d7691c8406dc54f35"
   }
 }

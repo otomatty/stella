@@ -391,7 +391,7 @@
           }
         },
         {
-          "say": "次は窓口コードとして北を渡します。",
+          "say": "次は窓口として北を渡します。",
           "set": {
             "戻り値の deskCode": "​"
           },
@@ -421,6 +421,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "dc84c368d52a56358d630efc4e0825591e64720b67853b27b68ee5ffefc2891b"
+    "sayHash": "33f7262c07bc8620cb2561a860a516f0574b0b0c6c82433afbfbd894cf1936b3"
   }
 }

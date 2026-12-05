@@ -354,7 +354,7 @@
           "row": [0]
         },
         {
-          "say": "次の呼び出しは、案内の表示を増やしません。",
+          "say": "次の呼び出しでは、案内を表示しません。",
           "part": {
             "line": 4,
             "text": "skipDeskNotice()"
@@ -377,6 +377,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "5f4b89550a8bda9331b5d556f9a68b41b7d8de404d8718222acdc7db8aabbf18"
+    "sayHash": "dbd8d49e43aea8b1fb31487e83a94acdb1b415bf7be28865a86dc312495ec69e"
   }
 }

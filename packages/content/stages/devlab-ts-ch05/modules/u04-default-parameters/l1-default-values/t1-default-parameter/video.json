@@ -386,7 +386,7 @@
       },
       "beats": [
         {
-          "say": "窓口を省略すると、「北窓口へ」が返ります。",
+          "say": "窓口を省略すると、北窓口への案内が返ります。",
           "part": {
             "line": 3,
             "text": "showDesk()"
@@ -394,7 +394,7 @@
           "row": [0]
         },
         {
-          "say": "南を指定すると、「南窓口へ」が返ります。",
+          "say": "南を指定すると、南窓口への案内が返ります。",
           "part": {
             "line": 4,
             "text": "showDesk(\"南\")"
@@ -406,6 +406,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "b57e3f78908af9d108ba19bfb2015baca09b058144e3767f4dc40c1a71b9371f"
+    "sayHash": "57a0cae1f91a36f2502e6f28eb28c6cf043c46242e042c2964a9c29aadb61c7a"
   }
 }
