@@ -20826,9 +20826,27 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t3-keep-state/video.json",
+      "scene": "seat-issue-results",
+      "contentHash": "65584f4dff702ea298cef4d1f5fbaea176f57d8ec0a0a0dc33733faae318cdda",
+      "checkedAt": "2026-12-05T08:28:37.720Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t3-keep-state/video.json",
       "scene": "successive-seat-requests",
       "contentHash": "95692717d77b35fc5786757516cc8f5254e57f68d106c64c90eea8c60063669f",
       "checkedAt": "2026-12-05T08:27:58.605Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t3-keep-state/video.json",
+      "scene": "trace-seat-state",
+      "contentHash": "fd448e890602f35afb09457461b0a8d8bfd7e571831ea31dc0b51a57bbabb96a",
+      "checkedAt": "2026-12-05T08:28:28.614Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
