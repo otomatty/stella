@@ -23,10 +23,7 @@
           "quote": "In a plain function, the call to that function evaluates to the return value."
         }
       ],
-      "code": [
-        "const stamp = makeShelfStamp();",
-        "console.log(stamp(3));"
-      ],
+      "code": ["const stamp = makeShelfStamp();", "console.log(stamp(3));"],
       "show": [],
       "beats": [
         {
