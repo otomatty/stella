@@ -18526,8 +18526,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u04-default-parameters/l1-default-values/t1-default-parameter/video.json",
       "scene": "choose-north-parameter-answer",
-      "contentHash": "8ee5ab3babe39f2388b5d2ab971cce230115f129b1f500ceebbd2a94997c5d5d",
-      "checkedAt": "2026-12-05T07:43:05.671Z",
+      "contentHash": "1ca7c703e544cf6920933357705eacaa2acb4f3d9ec4dc363712b3b760f0e258",
+      "checkedAt": "2026-12-05T08:15:24.547Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18535,8 +18535,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u04-default-parameters/l1-default-values/t1-default-parameter/video.json",
       "scene": "choose-north-parameter-quiz",
-      "contentHash": "a0d0138d3cd8710ae4785fcaaf4c4ff54a819fb1ab7d40e0d0e19aad935602f9",
-      "checkedAt": "2026-12-05T07:43:01.160Z",
+      "contentHash": "9cb72a1036ac6724c092b60abe58651b5bb2f44e3d09544666b91acb4b973f66",
+      "checkedAt": "2026-12-05T08:15:19.345Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
