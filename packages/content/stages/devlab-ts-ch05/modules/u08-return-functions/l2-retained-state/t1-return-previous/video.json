@@ -346,6 +346,11 @@
           "part": {
             "line": 10,
             "text": "nextStop"
+          },
+          "set": {
+            "nextShelf": "7",
+            "currentShelf": "​",
+            "戻り値": "​"
           }
         },
         {

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-mdn-js-encodeuricomponent-20261205, SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-string]
+sourceRefs: [SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-mdn-js-encodeuricomponent-20261205, SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-string, SRC-mdn-glossary-percent-encoding-20261205]
 id: 6-2-3
 title: URL に入れる値を符号化する
 takeaway: "クエリに検索語を入れるときは、値を encodeURIComponent で符号化します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-return-20261119, SRC-mdn-js-destructuring-20261205]
 id: 6-2-1
 title: 残りを配列で受ける
 takeaway: "仮引数を [先頭, ...残り] の形で書くと、先頭の値とそれ以降の配列を取り出せます。"

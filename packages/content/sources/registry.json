@@ -9304,6 +9304,40 @@
       }
     },
     {
+      "id": "SRC-mdn-js-destructuring-20261205",
+      "title": "Destructuring",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+      "section": "Rest properties and rest elements",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-05",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-glossary-percent-encoding-20261205",
+      "title": "Percent-encoding",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding",
+      "section": "Percent-encoding",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-05",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-rest-parameters-20261205",
       "title": "Rest parameters",
       "publisher": "MDN Web Docs contributors",

@@ -72,8 +72,8 @@
           "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
         },
         {
-          "ref": "SRC-typescriptbook-functions-callback-functions",
-          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "TypeScriptでは、関数の型を宣言できます。関数の型の宣言とは、関数の実装を示さずに、関数のインターフェースを定義することです。"
         },
         {
           "ref": "SRC-typescriptbook-functions-arrow-functions",
@@ -90,8 +90,8 @@
       "show": [3, 4],
       "beats": [
         {
-          "say": "stamp の仮引数には関数型を書きます。",
-          "speech": "スタンプの仮引数にはかんすうがたを書きます。",
+          "say": "stamp の仮引数には関数の型を書きます。",
+          "speech": "スタンプの仮引数には関数の型を書きます。",
           "type": [0],
           "part": {
             "line": 0,
@@ -119,11 +119,12 @@
           }
         },
         {
-          "say": "アロー関数では矢印の右に印字を作る式を書きます。",
+          "say": "式が 1 つなので、中かっこと return を省きます。",
           "part": {
             "line": 3,
             "text": "`貸出${day}日`"
-          }
+          },
+          "speech": "式がひとつなので、中かっことリターンを省きます。"
         },
         {
           "say": "引数として渡す関数をコールバック関数と呼びます。",
@@ -280,7 +281,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["day", "stamp"]
+        "items": ["day", "stamp", "呼び出し"]
       },
       "beats": [
         {
@@ -313,7 +314,7 @@
             "text": "stamp(day)"
           },
           "set": {
-            "stamp": "stamp(7)"
+            "呼び出し": "stamp(7)"
           }
         },
         {

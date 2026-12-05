@@ -372,8 +372,8 @@
           "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-          "quote": "JavaScriptの配列を分割代入するときに、残余パターン(...)を用いて、配列の残りの部分を取り出して変数に代入できます。"
+          "ref": "SRC-mdn-js-destructuring-20261205",
+          "quote": "You can end a destructuring pattern with a rest property ...rest. For array destructuring, it collects remaining elements of the iterable into a new array called rest (or any name you give it)."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
@@ -418,8 +418,7 @@
           }
         },
         {
-          "say": "券が無いときも waiting は空の配列です。",
-          "speech": "券が無いときもウェイティングは空の配列です。",
+          "say": "残りを集めた新しい配列なので、残りが無ければ空の配列です。",
           "part": {
             "line": 1,
             "text": "...waiting"

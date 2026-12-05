@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u06-destructured-parameters@7",
-  "contentHash": "69de88643785597dab1494bfab1f95f89c92436a8baf4832e156bb3b66a14054",
+  "unitId": "devlab-ts-ch05/u06-destructured-parameters@8",
+  "contentHash": "973aa92535ae27525e7fbe9b5273f270cb1b6b6714189b6f0a54c96fb94759e1",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -36,7 +36,7 @@
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドと絵コンテで参照。配列の位置で要素を取り出す仮引数と、要素がない場合を含む戻り値の型を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "usedFor": "スライドと絵コンテで参照。配列の位置で要素を取り出す仮引数と、要素がない場合を含む戻り値の型を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。配列型の型注釈を書く位置の根拠を絵コンテに使用。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -46,9 +46,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-destructuring-assignment-parameters",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-values-types-variables-string"
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-tuple",
+        "SRC-typescriptbook-values-types-variables-number"
       ],
-      "usedFor": "スライドと絵コンテで参照。必須要素の位置と型を決めたタプルを、取り置きの記録から取り出す例で説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "usedFor": "スライドと絵コンテで参照。必須要素の位置と型を決めたタプルを、取り置きの記録から取り出す例で説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。タプル型の角かっこと型の名前の根拠を絵コンテに使用。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -70,9 +72,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-destructuring-assignment-parameters",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-destructuring-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。読み取り用の配列を受け取り、先頭と新しい残りの配列を分ける形を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "usedFor": "スライドと絵コンテで参照。読み取り用の配列を受け取り、先頭と新しい残りの配列を分ける形を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。残りの要素を新しい配列に集める動作の根拠を絵コンテに使用。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -96,9 +99,10 @@
         "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
         "SRC-mdn-js-encodeuricomponent-20261205",
         "SRC-typescriptbook-functions-destructuring-assignment-parameters",
-        "SRC-typescriptbook-values-types-variables-string"
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-glossary-percent-encoding-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。省略時の検索語を決め、クエリの値だけを符号化する順序を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。",
+      "usedFor": "スライドと絵コンテで参照。省略時の検索語を決め、クエリの値だけを符号化する順序を説明し、絵コンテでは確認問題と呼び出しの結果で確かめる。百分率符号化の仕組みとアンパサンドの符号化結果の根拠を絵コンテに使用。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

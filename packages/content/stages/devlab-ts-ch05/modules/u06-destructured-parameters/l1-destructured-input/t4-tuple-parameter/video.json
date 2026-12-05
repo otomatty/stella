@@ -86,16 +86,16 @@
       "title": "位置と型を対応させる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
-          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
-          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-string",
-          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+          "quote": "string型 (文字列型)"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "number型 (数値型)"
         }
       ],
       "code": [
@@ -112,7 +112,7 @@
       },
       "beats": [
         {
-          "say": "受け取る組の型を角かっこに書きます。",
+          "say": "受け取るタプルの型を角かっこに書きます。",
           "part": {
             "line": 0,
             "text": "[string, number]"
@@ -120,27 +120,49 @@
           "type": [0, 2]
         },
         {
-          "say": "先頭の shelf は文字列です。",
-          "speech": "先頭のシェルフは文字列です。",
+          "say": "タプル型の 1 番目は string です。",
+          "speech": "タプル型のいちばんめはストリングです。",
           "part": {
             "line": 0,
-            "text": "shelf"
+            "text": "string"
           },
           "set": {
             "shelf": "string"
           }
         },
         {
-          "say": "次の days は数値です。",
-          "speech": "次のデイズは数値です。",
+          "say": "タプル型の 2 番目は number です。",
+          "speech": "タプル型のにばんめはナンバーです。",
           "part": {
             "line": 0,
-            "text": "days"
+            "text": "number"
           },
           "set": {
             "days": "number"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "format-hold-tag",
+      "kind": "code",
+      "role": "explain",
+      "title": "棚の名前から札に入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "console.log(holdTag([\"資料\", 5]));"
+      ],
+      "show": [0, 2, 3],
+      "beats": [
         {
           "say": "札の文字列には棚の名前から入れます。",
           "part": {

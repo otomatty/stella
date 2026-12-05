@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u07-callbacks@8",
-  "contentHash": "b2c072be1f81856efef9a211b25eabc877026566e3f8b4a7be92e2c3862390cd",
+  "unitId": "devlab-ts-ch05/u07-callbacks@9",
+  "contentHash": "cbb6b555df6592a5b66b139e9c24ebf72ed9fc8d0ded325e2058d19a0b0caea0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -13,7 +13,7 @@
         "SRC-typescriptbook-values-types-variables-string",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドと絵コンテで参照。貸出日の印字を受け取る関数型とコールバック関数を、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。貸出日の印字を受け取る関数型とコールバック関数を、コード例・確認問題・呼び出し結果で説明。関数の型の宣言と式が一つのアロー関数の構文の根拠を絵コンテに使用。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -142,7 +142,7 @@
         "SRC-mdn-js-comparison-20261119",
         "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
       ],
-      "usedFor": "スライドと絵コンテで参照。コピーした棚札を距離の差で並べ替え、距離が同じ棚では登録順を保つ流れを、コード例・確認問題・出力結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。コピーした棚札を距離の差で並べ替え、距離が同じ棚では登録順を保つ流れを、コード例・確認問題・出力結果で説明。比較関数の戻り値で並べ替える動作と差を使う昇順比較の根拠を絵コンテに使用。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

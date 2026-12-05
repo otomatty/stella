@@ -92,12 +92,12 @@
           "quote": "Use encodeURIComponent() on user-entered fields from forms sent to the server — this will encode & symbols that may inadvertently be generated during data entry for character references or other characters that require encoding/decoding."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-string",
-          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "The encoding consists of a substitution: A '%' followed by the hexadecimal representation of the ASCII value of the replaced character."
         },
         {
-          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
-          "quote": "It escapes all characters except:\nA–Z a–z 0–9 - _ . ! ~ * ' ( )"
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "'&'\t%26"
         }
       ],
       "code": [
@@ -363,15 +363,15 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-encodeuricomponent-20261205",
-          "quote": "Use encodeURIComponent() on user-entered fields from forms sent to the server — this will encode & symbols that may inadvertently be generated during data entry for character references or other characters that require encoding/decoding."
-        },
-        {
-          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
           "quote": "It escapes all characters except:\nA–Z a–z 0–9 - _ . ! ~ * ' ( )"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-string",
-          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "The encoding consists of a substitution: A '%' followed by the hexadecimal representation of the ASCII value of the replaced character."
+        },
+        {
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "'&'\t%26"
         }
       ],
       "code": [

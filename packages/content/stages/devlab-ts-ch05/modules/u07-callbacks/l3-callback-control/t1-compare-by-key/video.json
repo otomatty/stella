@@ -90,11 +90,11 @@
         },
         {
           "ref": "SRC-mdn-js-array-sort-20261203",
-          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted."
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function (all undefined elements are sorted to the end of the array, with no call to compareFn)."
         },
         {
-          "ref": "SRC-typescriptbook-functions-callback-functions",
-          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
         }
       ],
       "code": [

@@ -337,7 +337,8 @@
             "text": "=> pending"
           },
           "set": {
-            "pending": "4"
+            "pending": "4",
+            "戻り値": "4"
           }
         },
         {
@@ -345,6 +346,9 @@
           "part": {
             "line": 12,
             "text": "markReturned"
+          },
+          "set": {
+            "戻り値": "​"
           }
         },
         {

@@ -96,8 +96,8 @@
           "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列を分割代入する場合も、分割代入引数の右に配列型の型注釈を書きます。"
         },
         {
           "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",

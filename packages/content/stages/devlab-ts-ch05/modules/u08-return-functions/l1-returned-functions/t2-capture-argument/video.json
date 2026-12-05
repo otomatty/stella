@@ -86,7 +86,7 @@
         "}",
         "const west = makeShelfStamp(\"西\");"
       ],
-      "show": [2, 3],
+      "show": [3],
       "panel": {
         "kind": "values",
         "items": ["wing"]
@@ -106,7 +106,7 @@
             "line": 0,
             "text": "wing: string"
           },
-          "type": [0],
+          "type": [0, 2],
           "set": {
             "wing": "\"西\""
           }
