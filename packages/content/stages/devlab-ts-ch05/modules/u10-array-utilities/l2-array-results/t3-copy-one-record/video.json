@@ -1,0 +1,435 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`map` の中で窓口 12 の記録だけを `{ ...log, isOpen: false }` に差し替え、元のデータを保てる。",
+    "stuck": "新しい一覧だけを変えたいのに、変更前の記録まで書き換えてしまう。",
+    "points": [
+      "map に渡す関数で、窓口12の記録だけをコピーして差し替えます。"
+    ],
+    "leaveOut": [
+      "入れ子のオブジェクトのコピー",
+      "複数の欄の更新"
+    ]
+  },
+  "summary": [
+    "窓口 8 の記録は、そのまま返します。",
+    "窓口 12 のコピーだけを閉じます。",
+    "元の一覧では、両方とも開いたままです。"
+  ],
+  "scenes": [
+    {
+      "id": "open-desks-before-change",
+      "kind": "code",
+      "role": "example",
+      "title": "閉じる前の一覧も残す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "const deskLogs = [",
+        "  { deskNo: 8, isOpen: true },",
+        "  { deskNo: 12, isOpen: true },",
+        "];"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "窓口 8",
+          "窓口 12"
+        ]
+      },
+      "beats": [
+        {
+          "say": "窓口 8 は開いています。",
+          "speech": "窓口はちは開いています。",
+          "set": {
+            "窓口 8": "true"
+          },
+          "part": {
+            "line": 1,
+            "text": "true"
+          }
+        },
+        {
+          "say": "窓口 12 も開いています。",
+          "speech": "窓口じゅうにも開いています。",
+          "set": {
+            "窓口 12": "true"
+          },
+          "part": {
+            "line": 2,
+            "text": "true"
+          }
+        },
+        {
+          "say": "新しい一覧で閉じたいのは、窓口 12 です。",
+          "speech": "新しい一覧で閉じたいのは、窓口じゅうにです。",
+          "part": {
+            "line": 2,
+            "text": "12"
+          }
+        },
+        {
+          "say": "元の一覧は、開いていた履歴として残します。",
+          "focus": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map-one-replacement",
+      "kind": "code",
+      "role": "syntax",
+      "title": "窓口番号で返す記録を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method is an iterative method. It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "code": [
+        "type DeskState = { deskNo: number; isOpen: boolean };",
+        "function closeDesk12(logs: readonly DeskState[]): DeskState[] {",
+        "  return logs.map((log) =>",
+        "    log.deskNo === 12 ? { ...log, isOpen: false } : log,",
+        "  );",
+        "}",
+        "const deskLogs = [",
+        "  { deskNo: 8, isOpen: true },",
+        "  { deskNo: 12, isOpen: true },",
+        "];",
+        "const closed = closeDesk12(deskLogs);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "渡す配列",
+          "logs",
+          "log",
+          "新しい一覧"
+        ]
+      },
+      "beats": [
+        {
+          "say": "呼び出しでは、変更前の一覧を渡します。",
+          "set": {
+            "渡す配列": "8 は開、12 も開"
+          },
+          "part": {
+            "line": 10,
+            "text": "deskLogs"
+          }
+        },
+        {
+          "say": "仮引数 logs にその一覧が入ります。",
+          "speech": "仮引数ログズにその一覧が入ります。",
+          "set": {
+            "logs": "8 は開、12 も開"
+          },
+          "part": {
+            "line": 1,
+            "text": "logs"
+          }
+        },
+        {
+          "say": "map に、記録を一つ受け取る関数を渡します。",
+          "speech": "マップに、記録を一つ受け取る関数を渡します。",
+          "focus": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "map が先に渡すのは、窓口 8 の記録です。",
+          "speech": "マップが先に渡すのは、窓口はちの記録です。",
+          "set": {
+            "log": "8 は開"
+          },
+          "part": {
+            "line": 2,
+            "text": "(log)"
+          }
+        },
+        {
+          "say": "窓口 8 の記録は、そのまま返します。",
+          "speech": "窓口はちの記録は、そのまま返します。",
+          "set": {
+            "新しい一覧": "8 は開"
+          },
+          "part": {
+            "line": 3,
+            "text": " : log"
+          }
+        },
+        {
+          "say": "次の窓口 12 では、条件が成り立ちます。",
+          "speech": "次の窓口じゅうにでは、条件が成り立ちます。",
+          "set": {
+            "log": "12 は開"
+          },
+          "part": {
+            "line": 3,
+            "text": "log.deskNo === 12"
+          }
+        },
+        {
+          "say": "窓口 12 のコピーだけを閉じます。",
+          "speech": "窓口じゅうにのコピーだけを閉じます。",
+          "set": {
+            "新しい一覧": "8 は開、12 は閉"
+          },
+          "part": {
+            "line": 3,
+            "text": "{ ...log, isOpen: false }"
+          }
+        },
+        {
+          "say": "新しい一覧が、呼び出し元に返ります。",
+          "part": {
+            "line": 10,
+            "text": "closed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-closed-copy-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "窓口十二だけを閉じる行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "type DeskState = { deskNo: number; isOpen: boolean };",
+        "function closeDesk12(logs: readonly DeskState[]): DeskState[] {",
+        "  return logs.map((log) =>",
+        "// A",
+        "    log.deskNo === 12 ? { isOpen: false, ...log } : log,",
+        "// B",
+        "    log.deskNo === 8 ? { ...log, isOpen: false } : log,",
+        "// C",
+        "    log.deskNo === 12 ? { ...log, isOpen: false } : log,",
+        "  );",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        9,
+        10
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "元の記録を保ち、窓口 12 だけを閉じる行はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-closed-copy-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "窓口十二だけを閉じる行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "type DeskState = { deskNo: number; isOpen: boolean };",
+        "function closeDesk12(logs: readonly DeskState[]): DeskState[] {",
+        "  return logs.map((log) =>",
+        "// A",
+        "    log.deskNo === 12 ? { isOpen: false, ...log } : log,",
+        "// B",
+        "    log.deskNo === 8 ? { ...log, isOpen: false } : log,",
+        "// C",
+        "    log.deskNo === 12 ? { ...log, isOpen: false } : log,",
+        "  );",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "focus": [
+            7,
+            8
+          ]
+        },
+        {
+          "say": "A は、あとから元の値が入るので、窓口は開いたままです。",
+          "speech": "エーは、あとから元の値が入るので、窓口は開いたままです。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "B は、条件に合う窓口 8 が閉じます。",
+          "speech": "ビーは、条件に合う窓口はちが閉じます。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "focus": [
+            6
+          ]
+        },
+        {
+          "say": "C は、窓口 12 のコピーに、閉じた状態が残ります。",
+          "speech": "シーは、窓口じゅうにのコピーに、閉じた状態が残ります。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ],
+          "focus": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-old-and-new-states",
+      "kind": "code",
+      "role": "apply",
+      "title": "変更後と変更前の一覧を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A function to execute for each element in the array. Its return value is added as a single element in the new array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "type DeskState = { deskNo: number; isOpen: boolean };",
+        "function closeDesk12(logs: readonly DeskState[]): DeskState[] {",
+        "  return logs.map((log) =>",
+        "    log.deskNo === 12 ? { ...log, isOpen: false } : log,",
+        "  );",
+        "}",
+        "const deskLogs = [",
+        "  { deskNo: 8, isOpen: true },",
+        "  { deskNo: 12, isOpen: true },",
+        "];",
+        "const closed = closeDesk12(deskLogs);",
+        "console.log(closed.map((log) => log.isOpen));",
+        "console.log(deskLogs.map((log) => log.isOpen));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "閉じたあとの一覧",
+          "元の一覧"
+        ]
+      },
+      "beats": [
+        {
+          "say": "新しい一覧から、開いているかを読みます。",
+          "part": {
+            "line": 11,
+            "text": "log.isOpen"
+          }
+        },
+        {
+          "say": "新しい一覧で、窓口 12 は閉じています。",
+          "speech": "新しい一覧で、窓口じゅうには閉じています。",
+          "set": {
+            "閉じたあとの一覧": "[true, false]"
+          },
+          "focus": [
+            11
+          ]
+        },
+        {
+          "say": "次は、元の一覧の同じ欄を読みます。",
+          "part": {
+            "line": 12,
+            "text": "log.isOpen"
+          }
+        },
+        {
+          "say": "元の一覧では、両方とも開いたままです。",
+          "set": {
+            "元の一覧": "[true, true]"
+          },
+          "focus": [
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

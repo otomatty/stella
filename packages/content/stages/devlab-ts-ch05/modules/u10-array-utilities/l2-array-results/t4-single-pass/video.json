@@ -1,0 +1,518 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "返却記録を 1 回ずつ読み、`totalCopies` と `busiestShelf` を同じループで更新できる。",
+    "stuck": "一つの記録で二つの集計を進める際に、合計も最多の条件の中で更新してしまう。",
+    "points": [
+      "同じループの中で、合計は毎回足し、最多の候補は必要な回だけ入れ替えます。"
+    ],
+    "leaveOut": [
+      "平均や表示の丸め",
+      "同数の棚がある場合の扱い"
+    ]
+  },
+  "summary": [
+    "合計には、その回の返却冊数を足します。",
+    "最多の候補には、棚の記録を残します。"
+  ],
+  "scenes": [
+    {
+      "id": "two-values-from-returns",
+      "kind": "code",
+      "role": "example",
+      "title": "返却記録から二つの数え方を考える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "let totalCopies = 0;",
+        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "totalCopies",
+          "busiestShelf"
+        ]
+      },
+      "beats": [
+        {
+          "say": "児童の棚には、2 冊の返却がありました。",
+          "speech": "児童の棚には、にさつの返却がありました。",
+          "part": {
+            "line": 1,
+            "text": "2"
+          }
+        },
+        {
+          "say": "郷土の棚には、5 冊の返却がありました。",
+          "speech": "郷土の棚には、ごさつの返却がありました。",
+          "part": {
+            "line": 2,
+            "text": "5"
+          }
+        },
+        {
+          "say": "報告する合計は、どちらの冊数も使います。",
+          "set": {
+            "totalCopies": "0"
+          },
+          "part": {
+            "line": 4,
+            "text": "totalCopies"
+          }
+        },
+        {
+          "say": "最多の棚を示す欄は、まだ空です。",
+          "set": {
+            "busiestShelf": "undefined"
+          },
+          "part": {
+            "line": 5,
+            "text": "busiestShelf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "update-both-in-one-loop",
+      "kind": "code",
+      "role": "syntax",
+      "title": "一回のループで合計と最多の棚を更新する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical NOT (!)\t!expr\tReturns false if its single operand can be converted to true; otherwise, returns true.\nExamples of expressions that can be converted to false are those that evaluate to null, 0, 0n, NaN, the empty string (\"\"), or undefined."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "let totalCopies = 0;",
+        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "for (const log of logs) {",
+        "  totalCopies += log.returnedCopies;",
+        "  if (!busiestShelf || log.returnedCopies > busiestShelf.returnedCopies) {",
+        "    busiestShelf = log;",
+        "  }",
+        "}",
+        "console.log(totalCopies);",
+        "console.log(busiestShelf?.shelfCode);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "log",
+          "totalCopies",
+          "busiestShelf"
+        ]
+      },
+      "beats": [
+        {
+          "say": "集計を始める時点の合計は、0 冊です。",
+          "speech": "集計を始める時点の合計は、ゼロさつです。",
+          "set": {
+            "totalCopies": "0"
+          },
+          "part": {
+            "line": 4,
+            "text": "0"
+          }
+        },
+        {
+          "say": "まだ最多の棚の記録はありません。",
+          "set": {
+            "busiestShelf": "undefined"
+          },
+          "part": {
+            "line": 5,
+            "text": "busiestShelf"
+          }
+        },
+        {
+          "say": "ループは、児童の記録を先に受け取ります。",
+          "set": {
+            "log": "児童 2 冊"
+          },
+          "part": {
+            "line": 6,
+            "text": "log of logs"
+          }
+        },
+        {
+          "say": "合計には、その回の返却冊数を足します。",
+          "calc": {
+            "on": "totalCopies",
+            "expr": "0 + 2",
+            "result": "2"
+          },
+          "part": {
+            "line": 7,
+            "text": "+="
+          }
+        },
+        {
+          "say": "まだ候補がないので、最初の条件が成り立ちます。",
+          "part": {
+            "line": 8,
+            "text": "!busiestShelf"
+          }
+        },
+        {
+          "say": "最多の候補には、棚の記録を残します。",
+          "set": {
+            "busiestShelf": "児童 2 冊"
+          },
+          "part": {
+            "line": 9,
+            "text": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-running-total-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "その回の冊数を合計に反映する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "let totalCopies = 0;",
+        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "for (const log of logs) {",
+        "// A",
+        "  totalCopies = log.returnedCopies;",
+        "// B",
+        "  totalCopies += log.returnedCopies;",
+        "// C",
+        "  totalCopies -= log.returnedCopies;",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        13
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "これまでの合計に、その回の冊数を足す行はどれでしょうか。",
+          "type": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-running-total-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "その回の冊数を合計に反映する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "let totalCopies = 0;",
+        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "for (const log of logs) {",
+        "// A",
+        "  totalCopies = log.returnedCopies;",
+        "// B",
+        "  totalCopies += log.returnedCopies;",
+        "// C",
+        "  totalCopies -= log.returnedCopies;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ],
+          "focus": [
+            9,
+            10
+          ]
+        },
+        {
+          "say": "A は、最後の 5 冊で、合計を置き換えます。",
+          "speech": "エーは、最後のごさつで、合計を置き換えます。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ],
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "B は、2 冊に 5 冊を足して、合計は 7 冊です。",
+          "speech": "ビーは、にさつにごさつを足して、合計はななさつです。",
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ],
+          "focus": [
+            10
+          ]
+        },
+        {
+          "say": "C は、両方の冊数を引いて、合計はマイナス 7 冊です。",
+          "speech": "シーは、両方の冊数を引いて、合計はマイナスななさつです。",
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ],
+          "focus": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update-from-next-return",
+      "kind": "code",
+      "role": "explain",
+      "title": "次の記録で合計と候補が進む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "let totalCopies = 0;",
+        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "for (const log of logs) {",
+        "  totalCopies += log.returnedCopies;",
+        "  if (!busiestShelf || log.returnedCopies > busiestShelf.returnedCopies) {",
+        "    busiestShelf = log;",
+        "  }",
+        "}",
+        "console.log(totalCopies);",
+        "console.log(busiestShelf?.shelfCode);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "log",
+          "totalCopies",
+          "busiestShelf"
+        ]
+      },
+      "beats": [
+        {
+          "say": "次に読むのは、郷土の 5 冊です。",
+          "speech": "次に読むのは、郷土のごさつです。",
+          "set": {
+            "log": "郷土 5 冊",
+            "totalCopies": "2",
+            "busiestShelf": "児童 2 冊"
+          },
+          "part": {
+            "line": 6,
+            "text": "log of logs"
+          }
+        },
+        {
+          "say": "今までの 2 冊に、5 冊を足します。",
+          "speech": "今までのにさつに、ごさつを足します。",
+          "calc": {
+            "on": "totalCopies",
+            "expr": "2 + 5",
+            "result": "7"
+          },
+          "part": {
+            "line": 7,
+            "text": "log.returnedCopies"
+          }
+        },
+        {
+          "say": "児童の 2 冊より、郷土の 5 冊が多いです。",
+          "speech": "児童のにさつより、郷土のごさつが多いです。",
+          "part": {
+            "line": 8,
+            "text": ">"
+          }
+        },
+        {
+          "say": "最多の候補を、郷土の記録に入れ替えます。",
+          "set": {
+            "busiestShelf": "郷土 5 冊"
+          },
+          "focus": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-total-and-shelf",
+      "kind": "code",
+      "role": "apply",
+      "title": "合計冊数と最多の棚札を出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "let totalCopies = 0;",
+        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "for (const log of logs) {",
+        "  totalCopies += log.returnedCopies;",
+        "  if (!busiestShelf || log.returnedCopies > busiestShelf.returnedCopies) {",
+        "    busiestShelf = log;",
+        "  }",
+        "}",
+        "console.log(totalCopies);",
+        "console.log(busiestShelf?.shelfCode);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "console.log(totalCopies)",
+            "result": "7"
+          },
+          {
+            "call": "busiestShelf?.shelfCode",
+            "result": "\"郷土\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "二つの記録を読み終えたときの合計は、7 冊です。",
+          "speech": "二つの記録を読み終えたときの合計は、ななさつです。",
+          "row": [
+            0
+          ],
+          "part": {
+            "line": 12,
+            "text": "totalCopies"
+          }
+        },
+        {
+          "say": "最多の記録からは、棚札を読みます。",
+          "part": {
+            "line": 13,
+            "text": "?.shelfCode"
+          }
+        },
+        {
+          "say": "二つ目の出力は、郷土です。",
+          "row": [
+            1
+          ],
+          "focus": [
+            13
+          ]
+        }
+      ]
+    }
+  ]
+}
