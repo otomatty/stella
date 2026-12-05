@@ -393,7 +393,7 @@
         {
           "say": "次は窓口コードとして北を渡します。",
           "set": {
-            "戻り値の deskCode": "\u200b"
+            "戻り値の deskCode": "​"
           },
           "part": {
             "line": 8,
@@ -418,5 +418,9 @@
         "items": ["戻り値の bookCode", "戻り値の deskCode"]
       }
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "dc84c368d52a56358d630efc4e0825591e64720b67853b27b68ee5ffefc2891b"
+  }
 }
