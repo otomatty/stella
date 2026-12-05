@@ -1,9 +1,185 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u08-return-functions@4",
-  "contentHash": "04707556581c41b544ffac05a6687182bb2c980a8dbbb20940e990654b384f73",
+  "unitId": "devlab-ts-ch05/u08-return-functions@5",
+  "contentHash": "f135ebaf38a77f997214512da8d7fef3051a9a30859435a5541e34df50b669d3",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-returned-functions/t1-function-result/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-is-a-value",
+        "SRC-typescriptbook-functions-function-type-declaration"
+      ],
+      "usedFor": "外側の戻り値に関数型を注釈し、受け取った関数を別に呼ぶ手順を棚札の例で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-returned-functions/t2-capture-argument/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-functions-function-type-declaration"
+      ],
+      "usedFor": "返した関数が作られた場所の引数を、外側の呼び出しが終わったあとも参照する仕組みを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-returned-functions/t3-keep-state/slides.md",
+      "sourceRefs": ["SRC-mdn-js-closures-20261205"],
+      "usedFor": "返した関数が外側の変数を更新し、同じ関数の次の呼び出しでその値を読むことを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-returned-functions/t4-separate-state/slides.md",
+      "sourceRefs": ["SRC-mdn-js-closures-20261205"],
+      "usedFor": "作成時のローカル変数が呼び出しごとに分かれることを、二つの窓口の発行結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-returned-functions/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-is-a-value",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-mdn-js-closures-20261205"
+      ],
+      "usedFor": "関数型の読み方、外側の引数、更新の保持、窓口ごとの状態の独立を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retained-state/t1-return-previous/slides.md",
+      "sourceRefs": ["SRC-mdn-js-closures-20261205"],
+      "usedFor": "外側に持つ次回の棚番号を更新しつつ、退避した更新前の番号を返す順序を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retained-state/t2-call-once/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-functions-callback-functions"
+      ],
+      "usedFor": "関数を引数として受け取り、実行済みの印と保存結果を別の外側の変数で管理する方法を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retained-state/t3-share-state/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-functions-function-type-declaration"
+      ],
+      "usedFor": "同じ外側の変数を更新する関数と読む関数をオブジェクトにまとめ、各プロパティを関数型で注釈する例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retained-state/t4-copy-on-read/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-mdn-js-closures-20261205"
+      ],
+      "usedFor": "文字列の内部配列をスプレッド構文で浅くコピーし、受け取った配列への追加から元の記録を守る例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retained-state/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+      ],
+      "usedFor": "更新前の値、空文字列と実行済みの印、共有する状態、配列のコピーを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-state-operations/t1-pop-last/slides.md",
+      "sourceRefs": ["SRC-mdn-js-array-pop-20261205", "SRC-mdn-js-closures-20261205"],
+      "usedFor": "pop の戻り値、元の配列の変更、空配列での undefined を返却資料で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-state-operations/t2-cache-by-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-functions-callback-functions"
+      ],
+      "usedFor": "インデックス型のオブジェクトに入力別の幅を保持し、0 を含む登録済みの結果を再利用する例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-state-operations/t3-cycle-index/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-closures-20261205"
+      ],
+      "usedFor": "配列の長さと余りで添字を回す処理と、空配列の拒否や添字アクセスで残る undefined の確認を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-state-operations/t4-bind-first-argument/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-mdn-js-closures-20261205"
+      ],
+      "usedFor": "受け取った関数の先頭引数をクロージャで固定し、残りが届いてから呼ぶ部分適用の例。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-state-operations/t5-nullish-assignment/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+        "SRC-mdn-js-closures-20261205"
+      ],
+      "usedFor": "左辺が null または undefined の場合だけ右辺を評価して代入する仕組みと、保存済みの結果の再利用を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-state-operations/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-pop-20261205",
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-mdn-js-nullish-coalescing-assignment-20261205"
+      ],
+      "usedFor": "pop、保存済みの 0、余りによる添字、部分適用、??= の評価条件を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q08/README.md",
       "environmentRef": "ts-test-02@1",
