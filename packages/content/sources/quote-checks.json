@@ -19455,6 +19455,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
+      "scene": "choose-remaining-tickets-answer",
+      "contentHash": "ead3884862dd18f1d6addbcb6cca2a7f39d929ea5f9047015d7579ebf84ad671",
+      "checkedAt": "2026-12-05T08:00:12.668Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
       "scene": "choose-remaining-tickets-quiz",
       "contentHash": "4b61c8df53a1457640c24ae6b6181915b8c502b0e6b7d36c58f4b1a26e058d7e",
       "checkedAt": "2026-12-05T08:00:07.388Z",
@@ -19476,6 +19485,47 @@
       "scene": "split-queue-remainder",
       "contentHash": "4c2c56b4c197961befb57912bf62c80b5cf3c016268adadfcf935b89605eb861",
       "checkedAt": "2026-12-05T07:59:59.122Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
+      "scene": "trace-empty-queue",
+      "contentHash": "6ff8315065fb55c466821e85b2a22acd7b582198aad287939692d809bbd815c7",
+      "checkedAt": "2026-12-05T08:00:26.815Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "券が無いときも waiting は空の配列です。",
+          "reason": "引用には残余パターン(...)で配列の残りの部分を取り出せることと、存在しない要素への分割代入でundefinedが代入されることは示されていますが、要素が無いときに残余パターンの変数が空の配列([])になることは書かれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
+      "scene": "trace-queue-tickets",
+      "contentHash": "e202cbcfa371d76e32670c2d4944e722a99db1937e59d0c6626cc6cc724348ae",
+      "checkedAt": "2026-12-05T08:00:19.828Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t2-rename-fields/video.json",
+      "scene": "bind-move-aliases",
+      "contentHash": "7bf59bb9fa3b8486a7aa217e3bc0da123ac8385cfd3c6c44b8df4737411a1321",
+      "checkedAt": "2026-12-05T08:00:43.898Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t2-rename-fields/video.json",
+      "scene": "read-move-shelves",
+      "contentHash": "69698237645162b4dea999ae8df89ca355b2c2559ccaeeddfa42a2b2c35ac340",
+      "checkedAt": "2026-12-05T08:00:37.034Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

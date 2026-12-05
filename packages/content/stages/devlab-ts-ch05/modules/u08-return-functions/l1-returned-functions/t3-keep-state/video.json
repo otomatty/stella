@@ -1,0 +1,532 @@
+{
+  "schema": 2,
+  "summary": [
+    "外側に置く nextSeat は、関数を作るときに用意します。",
+    "次の呼び出しは前に更新した番号から始まります。"
+  ],
+  "brief": {
+    "goal": "—",
+    "stuck": "同じ発行関数を呼んだとき、どこに前回の席番号を残すか迷う。",
+    "points": [
+      "外側に置いた変数を返した関数で更新すると、次も同じ変数から読み始めます。"
+    ],
+    "leaveOut": [
+      "窓口ごとの番号",
+      "更新前の値を返す順序"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "successive-seat-requests",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ発行ボタンを二度押す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this case, myFunc is a reference to the instance of the function displayName that is created when makeFunc is run."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function makeSeatIssuer(): () => number {",
+        "  let nextSeat = 10;",
+        "  return () => {",
+        "    nextSeat += 1;",
+        "    return nextSeat;",
+        "  };",
+        "}",
+        "const issue = makeSeatIssuer();",
+        "console.log(issue());",
+        "console.log(issue());"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "閲覧席の発行関数を用意します。",
+          "part": {
+            "line": 7,
+            "text": "makeSeatIssuer()"
+          },
+          "type": [
+            7
+          ]
+        },
+        {
+          "say": "最初の人には席番号の 11 を発行します。",
+          "speech": "最初の人には席番号のじゅういちを発行します。",
+          "part": {
+            "line": 8,
+            "text": "issue()"
+          },
+          "type": [
+            8
+          ]
+        },
+        {
+          "say": "次の呼び出しは、どこから続きの番号を読むのでしょうか。",
+          "part": {
+            "line": 9,
+            "text": "issue()"
+          },
+          "type": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-next-seat-outside",
+      "kind": "code",
+      "role": "syntax",
+      "title": "外側に席番号を置く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this case, myFunc is a reference to the instance of the function displayName that is created when makeFunc is run."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function makeSeatIssuer(): () => number {",
+        "  let nextSeat = 10;",
+        "  return () => {",
+        "    nextSeat += 1;",
+        "    return nextSeat;",
+        "  };",
+        "}",
+        "const issue = makeSeatIssuer();"
+      ],
+      "show": [
+        0,
+        6,
+        7
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "nextSeat"
+        ]
+      },
+      "beats": [
+        {
+          "say": "発行関数を作るときに、席番号を用意します。",
+          "part": {
+            "line": 7,
+            "text": "makeSeatIssuer()"
+          }
+        },
+        {
+          "say": "外側に置く nextSeat の初期値は 10 です。",
+          "speech": "外側に置くネクストシートの初期値はじゅうです。",
+          "part": {
+            "line": 1,
+            "text": "let nextSeat = 10"
+          },
+          "type": [
+            1
+          ],
+          "set": {
+            "nextSeat": "10"
+          }
+        },
+        {
+          "say": "この内側の関数が、発行するときに呼ばれます。",
+          "part": {
+            "line": 2,
+            "text": "return () =>"
+          },
+          "type": [
+            2,
+            5
+          ]
+        },
+        {
+          "say": "内側で同じ変数の席番号を一つ進めます。",
+          "part": {
+            "line": 3,
+            "text": "nextSeat += 1"
+          },
+          "type": [
+            3
+          ],
+          "set": {
+            "nextSeat": "11"
+          }
+        },
+        {
+          "say": "進めた席番号の 11 を返します。",
+          "speech": "進めた席番号のじゅういちを返します。",
+          "part": {
+            "line": 4,
+            "text": "return nextSeat"
+          },
+          "type": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-seat-update-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "呼び出すたびに席番号を進める行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
+        }
+      ],
+      "code": [
+        "function makeSeatIssuer(): () => number {",
+        "  let nextSeat = 10;",
+        "  return () => {",
+        "// A",
+        "    nextSeat += 1;",
+        "// B",
+        "    nextSeat = 10;",
+        "// C",
+        "    nextSeat = 11;",
+        "    return nextSeat;",
+        "  };",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "呼び出すたびに席番号を一つ進める行はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-seat-update-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "呼び出すたびに席番号を進める行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "x += y is equivalent to x = x + y, except that the expression x is only evaluated once."
+        }
+      ],
+      "code": [
+        "function makeSeatIssuer(): () => number {",
+        "  let nextSeat = 10;",
+        "  return () => {",
+        "// A",
+        "    nextSeat += 1;",
+        "// B",
+        "    nextSeat = 10;",
+        "// C",
+        "    nextSeat = 11;",
+        "    return nextSeat;",
+        "  };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、いまの番号に 1 を足して書き戻します。",
+          "speech": "エーは、いまの番号にいちを足して書き戻します。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、呼ぶたびに番号を 10 に戻します。",
+          "speech": "ビーは、呼ぶたびに番号をじゅうに戻します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、呼ぶたびに番号を 11 にします。",
+          "speech": "シーは、呼ぶたびに番号をじゅういちにします。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-seat-state",
+      "kind": "code",
+      "role": "explain",
+      "title": "更新した席番号を次の呼び出しで読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function makeSeatIssuer(): () => number {",
+        "  let nextSeat = 10;",
+        "  return () => {",
+        "    nextSeat += 1;",
+        "    return nextSeat;",
+        "  };",
+        "}",
+        "const issue = makeSeatIssuer();",
+        "console.log(issue());",
+        "console.log(issue());"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "nextSeat"
+        ]
+      },
+      "beats": [
+        {
+          "say": "発行関数を作った時点の番号は 10 です。",
+          "speech": "発行関数を作った時点の番号はじゅうです。",
+          "part": {
+            "line": 1,
+            "text": "10"
+          },
+          "set": {
+            "nextSeat": "10"
+          }
+        },
+        {
+          "say": "最初の呼び出しが、いまの番号を読みます。",
+          "part": {
+            "line": 8,
+            "text": "issue()"
+          },
+          "type": [
+            8
+          ]
+        },
+        {
+          "say": "番号が 11 に変わります。",
+          "speech": "番号がじゅういちに変わります。",
+          "part": {
+            "line": 3,
+            "text": "+= 1"
+          },
+          "set": {
+            "nextSeat": "11"
+          }
+        },
+        {
+          "say": "更新した 11 が返ります。",
+          "speech": "更新したじゅういちが返ります。",
+          "part": {
+            "line": 4,
+            "text": "return nextSeat"
+          }
+        },
+        {
+          "say": "次の呼び出しは、更新した 11 から始まります。",
+          "speech": "次の呼び出しは、更新したじゅういちから始まります。",
+          "part": {
+            "line": 9,
+            "text": "issue()"
+          },
+          "type": [
+            9
+          ]
+        },
+        {
+          "say": "番号が 12 に変わります。",
+          "speech": "番号がじゅうにに変わります。",
+          "part": {
+            "line": 3,
+            "text": "+= 1"
+          },
+          "set": {
+            "nextSeat": "12"
+          }
+        },
+        {
+          "say": "今度は 12 が返ります。",
+          "speech": "今度はじゅうにが返ります。",
+          "part": {
+            "line": 4,
+            "text": "return nextSeat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seat-issue-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ発行関数の二つの結果",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function makeSeatIssuer(): () => number {",
+        "  let nextSeat = 10;",
+        "  return () => {",
+        "    nextSeat += 1;",
+        "    return nextSeat;",
+        "  };",
+        "}",
+        "const issue = makeSeatIssuer();",
+        "console.log(issue());",
+        "console.log(issue());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "1回目 issue()",
+            "result": "11"
+          },
+          {
+            "call": "2回目 issue()",
+            "result": "12"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "用意した発行関数は issue に入っています。",
+          "speech": "用意した発行関数はイシューに入っています。",
+          "part": {
+            "line": 7,
+            "text": "const issue"
+          }
+        },
+        {
+          "say": "一度目は席番号の 11 が表示されます。",
+          "speech": "一度目は席番号のじゅういちが表示されます。",
+          "part": {
+            "line": 8,
+            "text": "issue()"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "二度目は続きの 12 が表示されます。",
+          "speech": "二度目は続きのじゅうにが表示されます。",
+          "part": {
+            "line": 9,
+            "text": "issue()"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

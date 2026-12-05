@@ -1,0 +1,452 @@
+{
+  "schema": 2,
+  "summary": [
+    "外側の戻り値に、返す関数の型を書きます。",
+    "取り出した関数に棚番号を渡します。"
+  ],
+  "brief": {
+    "goal": "—",
+    "stuck": "端末を開くときと棚番号を入力するときで、どの呼び出しに番号を渡すか迷う。",
+    "points": [
+      "外側の戻り値の型に、返す関数の引数と戻り値の型を書きます。"
+    ],
+    "leaveOut": [
+      "型エイリアス",
+      "外側の引数を使う関数"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "stamp-before-printing",
+      "kind": "code",
+      "role": "example",
+      "title": "棚番号は印刷するときに渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(): (shelfNo: number) => string {",
+        "  return (shelfNo) => `棚${shelfNo}`;",
+        "}",
+        "const stamp = makeShelfStamp();",
+        "console.log(stamp(3));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "棚札を印刷する端末を開きます。",
+          "type": [
+            3
+          ]
+        },
+        {
+          "say": "端末を開く時点では、棚番号は決まっていません。",
+          "part": {
+            "line": 3,
+            "text": "makeShelfStamp()"
+          }
+        },
+        {
+          "say": "印刷するときに棚番号の 3 を渡します。",
+          "speech": "印刷するときに棚番号のさんを渡します。",
+          "part": {
+            "line": 4,
+            "text": "3"
+          },
+          "type": [
+            4
+          ]
+        },
+        {
+          "say": "先に用意する stamp には、何が入るのでしょうか。",
+          "speech": "先に用意するスタンプには、何が入るのでしょうか。",
+          "part": {
+            "line": 3,
+            "text": "stamp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "annotate-returned-function",
+      "kind": "code",
+      "role": "syntax",
+      "title": "外側の戻り値に関数型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "type 型の名前 = (引数名: 引数の型) => 戻り値の型;"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(): (shelfNo: number) => string {",
+        "  return (shelfNo) => `棚${shelfNo}`;",
+        "}"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "最初の空の括弧は、外側の引数が無いことを表します。",
+          "part": {
+            "line": 0,
+            "text": "()"
+          },
+          "type": [
+            0
+          ]
+        },
+        {
+          "say": "外側の戻り値に、返す関数の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": "(shelfNo: number) => string"
+          }
+        },
+        {
+          "say": "棚番号を受け取る引数は number 型です。",
+          "speech": "棚番号を受け取る引数はナンバー型です。",
+          "part": {
+            "line": 0,
+            "text": "shelfNo: number"
+          }
+        },
+        {
+          "say": "矢印の右の string が、棚札の戻り値の型です。",
+          "speech": "矢印の右のストリングが、棚札の戻り値の型です。",
+          "part": {
+            "line": 0,
+            "text": "string"
+          }
+        },
+        {
+          "say": "return のあとに書いたアロー関数が返ります。",
+          "speech": "リターンのあとに書いたアロー関数が返ります。",
+          "part": {
+            "line": 1,
+            "text": "return"
+          },
+          "type": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-stamp-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚3を表示する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(): (shelfNo: number) => string {",
+        "  return (shelfNo) => `棚${shelfNo}`;",
+        "}",
+        "const stamp = makeShelfStamp();",
+        "",
+        "// A",
+        "console.log(makeShelfStamp());",
+        "// B",
+        "console.log(stamp(3));",
+        "// C",
+        "console.log(3);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚番号の 3 を渡して棚3を表示する行はどれでしょうか。",
+          "type": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-stamp-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚3を表示する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(): (shelfNo: number) => string {",
+        "  return (shelfNo) => `棚${shelfNo}`;",
+        "}",
+        "const stamp = makeShelfStamp();",
+        "",
+        "// A",
+        "console.log(makeShelfStamp());",
+        "// B",
+        "console.log(stamp(3));",
+        "// C",
+        "console.log(3);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、外側を呼び出すので棚札を作る関数を表示します。",
+          "speech": "エーは、外側を呼び出すので棚札を作る関数を表示します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、取り出した関数に棚番号を渡します。",
+          "speech": "ビーは、取り出した関数に棚番号を渡します。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、棚番号の 3 をそのまま表示します。",
+          "speech": "シーは、棚番号のさんをそのまま表示します。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-shelf-number",
+      "kind": "code",
+      "role": "explain",
+      "title": "返した関数が棚番号を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(): (shelfNo: number) => string {",
+        "  return (shelfNo) => `棚${shelfNo}`;",
+        "}",
+        "const stamp = makeShelfStamp();",
+        "console.log(stamp(3));"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "shelfNo",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "返った関数が stamp に入ります。",
+          "speech": "返った関数がスタンプに入ります。",
+          "part": {
+            "line": 3,
+            "text": "stamp"
+          },
+          "type": [
+            3
+          ]
+        },
+        {
+          "say": "取り出した関数に棚番号を渡します。",
+          "part": {
+            "line": 4,
+            "text": "stamp(3)"
+          },
+          "type": [
+            4
+          ]
+        },
+        {
+          "say": "引数の shelfNo に 3 が入ります。",
+          "speech": "引数のシェルフナンバーにさんが入ります。",
+          "part": {
+            "line": 1,
+            "text": "(shelfNo)"
+          },
+          "set": {
+            "shelfNo": "3"
+          }
+        },
+        {
+          "say": "棚のあとに 3 を入れた文字列が返ります。",
+          "speech": "棚のあとにさんを入れた文字列が返ります。",
+          "part": {
+            "line": 1,
+            "text": "`棚${shelfNo}`"
+          },
+          "set": {
+            "戻り値": "\"棚3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "stamp-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚札を用意する呼び出しと印刷の呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(): (shelfNo: number) => string {",
+        "  return (shelfNo) => `棚${shelfNo}`;",
+        "}",
+        "const stamp = makeShelfStamp();",
+        "console.log(stamp(3));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "makeShelfStamp()",
+            "result": "関数"
+          },
+          {
+            "call": "stamp(3)",
+            "result": "棚3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の呼び出しで戻るのは、棚札を作る関数です。",
+          "part": {
+            "line": 3,
+            "text": "makeShelfStamp()"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "次の呼び出しで戻るのは、棚札の文字列です。",
+          "part": {
+            "line": 4,
+            "text": "stamp(3)"
+          },
+          "row": [
+            1
+          ]
+        },
+        {
+          "say": "表示は棚3です。",
+          "speech": "表示はたなさんです。",
+          "part": {
+            "line": 4,
+            "text": "console.log"
+          }
+        }
+      ]
+    }
+  ]
+}
