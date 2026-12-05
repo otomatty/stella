@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u05-rest-parameters@10",
-  "contentHash": "4020607da8d87e1e9f5c04495f8eb14e22e0e5da63c7a4c35056b5db45e463cd",
+  "unitId": "devlab-ts-ch05/u05-rest-parameters@11",
+  "contentHash": "24805ca9187c349ce26de088e1ac032007bb893db7796ab4cae3281aa3a7c024",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -160,9 +160,7 @@
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",
-      "sourceRefs": [
-        "SRC-typescriptbook-functions-rest-parameters"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-functions-rest-parameters"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の関数の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
