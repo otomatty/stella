@@ -1,9 +1,64 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u04-default-parameters@4",
-  "contentHash": "4b0f2b85f4bb66d308f0732e3c517fd12fa25254cf553a1f2f228ac926294498",
+  "unitId": "devlab-ts-ch05/u04-default-parameters@5",
+  "contentHash": "ff8e7176ae77f7e9e74b74baebb271cb3c3ce2ba54c2d84528e1380a9c287afb",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-default-values/t1-default-parameter/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
+      "usedFor": "引数の右に既定値を書き、窓口を省略した場合と指定した場合の案内を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t2-inferred-type/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
+      "usedFor": "数値の既定値から引数の型が決まり、本文で日数を時間に換算できることを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t3-explicit-undefined/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
+      "usedFor": "省略と明示的な undefined で既定値を使い、指定した 0 をそのまま返すことを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t4-multiple-defaults/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
+      "usedFor": "開室・閉室の既定値を別々に書き、閉室だけ指定する呼び出しを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t5-page-offset/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-array-slice-20261203",
+        "SRC-mdn-js-array-from"
+      ],
+      "usedFor": "予約番号を用意し、既定のページ番号と件数を使って開始添字を計算し、配列を切り出す処理を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-array-slice-20261203"
+      ],
+      "usedFor": "引数の省略、型の推論、0 を渡す場合、後ろの引数だけ指定する方法、ページの開始添字を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",
