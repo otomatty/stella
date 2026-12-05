@@ -1,0 +1,401 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const minutesLeft = function (used: number): number { return 60 - used; }` の形で関数を書き、変数の名前で呼べる。",
+    "stuck": "計算結果を変数に入れることと、計算する関数を変数に入れることを混同する。",
+    "points": ["代入の右に関数式を書き、左の変数名で関数を呼び出す。"],
+    "leaveOut": ["名前付き関数式の内部からの参照", "巻き上げ"]
+  },
+  "summary": ["関数式を代入の右に書く", "変数名で関数を呼ぶ", "呼び出したときに残り時間を計算する"],
+  "scenes": [
+    {
+      "id": "stored-result",
+      "kind": "code",
+      "role": "example",
+      "title": "一人分の計算結果が入った変数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": ["const minutesLeft = 60 - 20;"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["minutesLeft"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席を 20 分使った人がいます。",
+          "speech": "閲覧席をにじゅっぷん使った人がいます。",
+          "part": {
+            "line": 0,
+            "text": "20"
+          }
+        },
+        {
+          "say": "60 分枠から使った分数を引きます。",
+          "speech": "ろくじゅっぷん枠から使った分数を引きます。",
+          "part": {
+            "line": 0,
+            "text": "60 - 20"
+          },
+          "calc": {
+            "on": "minutesLeft",
+            "expr": "60 - 20",
+            "result": "40"
+          }
+        },
+        {
+          "say": "この変数に入るのは、一人分の計算結果です。",
+          "part": {
+            "line": 0,
+            "text": "minutesLeft"
+          }
+        },
+        {
+          "say": "使った分数を渡すたびに計算するには、何を入れますか。",
+          "part": {
+            "line": 0,
+            "text": "="
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-function-expression",
+      "kind": "code",
+      "role": "syntax",
+      "title": "関数式を変数に入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "関数式はJavaScriptで関数を作る方法のひとつで、function式を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "関数式は値になるので、変数に直接代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "const increment = function (n) {"
+        }
+      ],
+      "code": [
+        "const minutesLeft = function (used: number): number {",
+        "  return 60 - used;",
+        "};",
+        "console.log(minutesLeft(20));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "代入の右に、計算する関数を書きます。",
+          "type": [0, 1, 2],
+          "focus": [0]
+        },
+        {
+          "say": "この function を使った式が、関数式です。",
+          "speech": "このファンクションを使った式が、関数式です。",
+          "part": {
+            "line": 0,
+            "text": "function"
+          },
+          "term": {
+            "text": "関数式",
+            "ruby": "かんすうしき",
+            "note": "評価すると関数になる"
+          }
+        },
+        {
+          "say": "この書き方では、function の後ろは引数のかっこです。",
+          "speech": "この書き方では、ファンクションの後ろは引数のかっこです。",
+          "part": {
+            "line": 0,
+            "text": "(used: number)"
+          }
+        },
+        {
+          "say": "作った関数は、const の後ろの変数に入ります。",
+          "speech": "作った関数は、コンストの後ろの変数に入ります。",
+          "part": {
+            "line": 0,
+            "text": "const minutesLeft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-stored-function-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "残り時間を求める関数式",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "関数式は値になるので、変数に直接代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "// A",
+        "const minutesLeft = 60 - 20;",
+        "// B",
+        "const minutesLeft = function (used: number) { return 60 - used; };",
+        "// C",
+        "const minutesLeft = function (used: number) { return used; };"
+      ],
+      "show": [],
+      "think": 5,
+      "beats": [
+        {
+          "say": "使った分数を受け取り、残りを返す関数式はどれですか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-stored-function-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "残り時間を求める関数式の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "関数式は値になるので、変数に直接代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "// A",
+        "const minutesLeft = 60 - 20;",
+        "// B",
+        "const minutesLeft = function (used: number) { return 60 - used; };",
+        "// C",
+        "const minutesLeft = function (used: number) { return used; };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、変数に入るのは数値です。",
+          "speech": "エーは、変数に入るのは数値です。",
+          "focus": [0, 1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 1,
+            "text": "60 - 20"
+          }
+        },
+        {
+          "say": "B は、その人の残り時間を返す関数が入ります。",
+          "speech": "ビーは、その人の残り時間を返す関数が入ります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 3,
+            "text": "return 60 - used"
+          }
+        },
+        {
+          "say": "C は、使った分数がそのまま返ります。",
+          "speech": "シーは、使った分数がそのまま返ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 5,
+            "text": "return used"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-variable-name",
+      "kind": "code",
+      "role": "apply",
+      "title": "変数名で呼び出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "関数式を呼び出すには、変数名を使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "JavaScript の関数の引数は値渡しです。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = function (used: number): number {",
+        "  return 60 - used;",
+        "};",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(35));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["used"]
+      },
+      "beats": [
+        {
+          "say": "関数が入っている変数の名前を使います。",
+          "part": {
+            "line": 3,
+            "text": "minutesLeft"
+          }
+        },
+        {
+          "say": "名前に続くかっこに引数を書きます。",
+          "part": {
+            "line": 3,
+            "text": "(20)"
+          }
+        },
+        {
+          "say": "最初の呼び出しでは、20 が used に入ります。",
+          "speech": "最初の呼び出しでは、にじゅうがユーズドに入ります。",
+          "part": {
+            "line": 0,
+            "text": "used"
+          },
+          "set": {
+            "used": "20"
+          }
+        },
+        {
+          "say": "呼び出したときに残り時間を計算します。",
+          "part": {
+            "line": 1,
+            "text": "60 - used"
+          }
+        },
+        {
+          "say": "return で残り時間を返します。",
+          "speech": "リターンで残り時間を返します。",
+          "part": {
+            "line": 1,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-function-one-value",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ関数を二度呼び出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-expression",
+          "quote": "関数式を呼び出すには、変数名を使います。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = function (used: number): number {",
+        "  return 60 - used;",
+        "};",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(35));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "minutesLeft(20)",
+            "result": "40"
+          },
+          {
+            "call": "minutesLeft(35)",
+            "result": "25"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "20 分使った人は、残り 40 分です。",
+          "speech": "にじゅっぷん使った人は、残りよんじゅっぷんです。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "次も同じ変数名で呼び出します。",
+          "part": {
+            "line": 4,
+            "text": "minutesLeft"
+          }
+        },
+        {
+          "say": "次に渡す分数は 35 です。",
+          "speech": "次に渡す分数はさんじゅうごです。",
+          "part": {
+            "line": 4,
+            "text": "35"
+          }
+        },
+        {
+          "say": "35 分使った人は、残り 25 分です。",
+          "speech": "さんじゅうごふん使った人は、残りにじゅうごふんです。",
+          "focus": [4],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

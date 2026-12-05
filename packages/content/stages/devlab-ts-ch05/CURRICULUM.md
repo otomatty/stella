@@ -94,11 +94,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1-1-1 | `l1-function-forms/t1-declaration` | 宣言した関数を名前で呼ぶ | 残り閲覧時間を返す `function minutesLeft(used: number): number` を書き、`minutesLeft(20)` で 60 分枠の残り 40 分を求められる。 | 関数宣言 | 問1〜問7 | 未作成 |
-| 1-1-2 | `l1-function-forms/t2-expression` | 関数式を変数に入れる | `const minutesLeft = function (used: number): number { return 60 - used; }` の形で関数を書き、変数の名前で呼べる。 | 関数式 | 問8〜問14 | 未作成 |
-| 1-1-3 | `l1-function-forms/t3-arrow-expression` | 式を返すアロー関数に型を書く | `const minutesLeft = (used: number): number => 60 - used` と書いて残り閲覧時間を返せる。 | — | 問15〜問19 | 未作成 |
-| 1-1-4 | `l1-function-forms/t4-arrow-block` | アロー関数のブロックから値を返す | `minutesLeft` の本体を `{ }` にし、60 分以上使ったときは `return 0` で残り時間を返せる。 | — | 問20 | 未作成 |
-| 1-1-5 | `l1-function-forms/t5-common-unit` | 中間の単位をそろえる | 閲覧席の利用枠をまず分にそろえ、その分数を `toQuarterHours` に渡して 15 分枠の数へ変換できる。 | — | 応用問題 | 未作成 |
+| 1-1-1 | `l1-function-forms/t1-declaration` | 宣言した関数を名前で呼ぶ | 残り閲覧時間を返す `function minutesLeft(used: number): number` を書き、`minutesLeft(20)` で 60 分枠の残り 40 分を求められる。 | 関数宣言 | 問1〜問7 | 新方式 |
+| 1-1-2 | `l1-function-forms/t2-expression` | 関数式を変数に入れる | `const minutesLeft = function (used: number): number { return 60 - used; }` の形で関数を書き、変数の名前で呼べる。 | 関数式 | 問8〜問14 | 新方式 |
+| 1-1-3 | `l1-function-forms/t3-arrow-expression` | 式を返すアロー関数に型を書く | `const minutesLeft = (used: number): number => 60 - used` と書いて残り閲覧時間を返せる。 | — | 問15〜問19 | 新方式 |
+| 1-1-4 | `l1-function-forms/t4-arrow-block` | アロー関数のブロックから値を返す | `minutesLeft` の本体を `{ }` にし、60 分以上使ったときは `return 0` で残り時間を返せる。 | — | 問20 | 新方式 |
+| 1-1-5 | `l1-function-forms/t5-common-unit` | 中間の単位をそろえる | 閲覧席の利用枠をまず分にそろえ、その分数を `toQuarterHours` に渡して 15 分枠の数へ変換できる。 | — | 応用問題 | 新方式 |
 
 1-1-1 は 01章の関数宣言を読み直します。1-1-3・1-1-4 では 02〜03章のアロー関数の形を、単独で呼び出す例で復習します。応用問題のコメントでは、例えば関数宣言は `function` の直後に名前を書き、アロー関数は `const` の変数に入れて名前で呼ぶ、という違いを説明できます。変換では単位ごとに処理を分担し、中間の単位から目的の単位へ進みます。
 
@@ -112,10 +112,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2-1-1 | `l1-mutation/t1-shared-array` | 呼び出し元の配列に書き足す | `markSeatUsed(takenSeats: number[]): void` で座席番号 12 を追加し、呼び出した側の配列に 12 が残ることを確かめられる。 | — | 問1 | 未作成 |
-| 2-1-2 | `l1-mutation/t2-readonly-input` | 読み取る引数を readonly にする | `recordReturns(deskIds: number[], returnedTitles: readonly string[]): void` の型で、番号を書き足す配列から返却された題名の配列を区別できる。 | — | 問2 | 未作成 |
-| 2-1-3 | `l1-mutation/t3-clear-length` | 長さを 0 にして空にする | `seatQueue.length = 0` で、呼び出し元が持つ座席待ちの配列を空にできる。 | — | 問3 | 未作成 |
-| 2-1-4 | `l1-mutation/t4-shared-object` | 渡されたオブジェクトの中身を更新する | `{ renewalsLeft: 2 }` を受け取る関数で `loan.renewalsLeft -= 1` と書き、呼び出し元から残り 1 回を読める。 | — | 問4〜問7 | 未作成 |
+| 2-1-1 | `l1-mutation/t1-shared-array` | 呼び出し元の配列に書き足す | `markSeatUsed(takenSeats: number[]): void` で座席番号 12 を追加し、呼び出した側の配列に 12 が残ることを確かめられる。 | — | 問1 | 新方式 |
+| 2-1-2 | `l1-mutation/t2-readonly-input` | 読み取る引数を readonly にする | `recordReturns(deskIds: number[], returnedTitles: readonly string[]): void` の型で、番号を書き足す配列から返却された題名の配列を区別できる。 | — | 問2 | 新方式 |
+| 2-1-3 | `l1-mutation/t3-clear-length` | 長さを 0 にして空にする | `seatQueue.length = 0` で、呼び出し元が持つ座席待ちの配列を空にできる。 | — | 問3 | 新方式 |
+| 2-1-4 | `l1-mutation/t4-shared-object` | 渡されたオブジェクトの中身を更新する | `{ renewalsLeft: 2 }` を受け取る関数で `loan.renewalsLeft -= 1` と書き、呼び出し元から残り 1 回を読める。 | — | 問4〜問7 | 新方式 |
 
 2-1-1 と 2-1-4 では、引数が指す中身の更新と、引数の変数に別の値を代入する場合を比べます。問5・問7 の添字やキーから読んだ値に `undefined` が残る点は、02章と同じです。
 
@@ -123,9 +123,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2-2-1 | `l2-update-results/t1-checked-swap` | 両方の値を読んでから入れ替える | `deskNumbers` の添字 0 と 2 に値があることを確かめ、元の配列の番号を入れ替えられる。 | — | 問8 | 未作成 |
-| 2-2-2 | `l2-update-results/t2-report-change` | 更新したかどうかを返す | `reserveSeat` で座席番号 12 を記録できたときだけ `true` を返し、呼び出し元で受付の成否を判定できる。 | — | 問9〜問13 | 未作成 |
-| 2-2-3 | `l2-update-results/t3-empty-function` | 処理が空の関数を書く | 呼んでも何も行わない `function skipDeskNotice(): void {}` を書ける。 | — | 問14〜問20・応用問題 | 未作成 |
+| 2-2-1 | `l2-update-results/t1-checked-swap` | 両方の値を読んでから入れ替える | `deskNumbers` の添字 0 と 2 に値があることを確かめ、元の配列の番号を入れ替えられる。 | — | 問8 | 新方式 |
+| 2-2-2 | `l2-update-results/t2-report-change` | 更新したかどうかを返す | `reserveSeat` で座席番号 12 を記録できたときだけ `true` を返し、呼び出し元で受付の成否を判定できる。 | — | 問9〜問13 | 新方式 |
+| 2-2-3 | `l2-update-results/t3-empty-function` | 処理が空の関数を書く | 呼んでも何も行わない `function skipDeskNotice(): void {}` を書ける。 | — | 問14〜問20・応用問題 | 新方式 |
 
 問8 はどちらかの値が無い場合に例外を投げるので、最初の書き込みより前に両方を確かめます。応用問題では範囲の検証、ログ配列の更新、秒数の分解を別々の関数に書きます。時間ごとの余りの計算や文字列の組み立ては 01章で扱っています。
 

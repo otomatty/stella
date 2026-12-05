@@ -1,0 +1,530 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`minutesLeft` の本体を `{ }` にし、60 分以上使ったときは `return 0` で残り時間を返せる。",
+    "stuck": "式だけで残りを計算すると、枠を過ぎた利用者の残りが負の数になる。",
+    "points": ["波かっこの中で条件を調べ、通った return の値を返す。"],
+    "leaveOut": ["複数条件の組み合わせ", "Math.max を使う書き方"]
+  },
+  "summary": [
+    "波かっこの中では return で値を返す",
+    "60 分以上なら 0 を返す",
+    "枠に余りがあれば使った分数を引く"
+  ],
+  "scenes": [
+    {
+      "id": "past-seat-limit",
+      "kind": "code",
+      "role": "example",
+      "title": "枠を過ぎると残り時間が負になる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => 60 - used;",
+        "console.log(minutesLeft(75));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["残り"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の予約枠は 60 分です。",
+          "speech": "閲覧席の予約枠はろくじゅっぷんです。",
+          "part": {
+            "line": 0,
+            "text": "60"
+          }
+        },
+        {
+          "say": "枠を過ぎて 75 分使いました。",
+          "speech": "枠を過ぎてななじゅうごふん使いました。",
+          "part": {
+            "line": 1,
+            "text": "75"
+          }
+        },
+        {
+          "say": "60 から 75 を引くと、負の数になります。",
+          "speech": "ろくじゅうからななじゅうごを引くと、負の数になります。",
+          "part": {
+            "line": 0,
+            "text": "60 - used"
+          },
+          "calc": {
+            "on": "残り",
+            "expr": "60 - 75",
+            "result": "-15"
+          }
+        },
+        {
+          "say": "受付の表示では、枠を使い切ったら残りは 0 分です。",
+          "speech": "受付の表示では、枠を使い切ったら残りはゼロ分です。",
+          "set": {
+            "残り": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-from-braces",
+      "kind": "code",
+      "role": "syntax",
+      "title": "波かっこの中に条件と戻り値を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "カッコに引数のリスト、アロー記号=>、中カッコに処理内容を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => {",
+        "  if (used >= 60) {",
+        "    return 0;",
+        "  }",
+        "  return 60 - used;",
+        "};"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "矢印の右を波かっこで囲みます。",
+          "type": [0, 5],
+          "focus": [0, 5]
+        },
+        {
+          "say": "使った分数が 60 以上かを調べます。",
+          "speech": "使った分数がろくじゅう以上かを調べます。",
+          "type": [1, 3],
+          "part": {
+            "line": 1,
+            "text": "used >= 60"
+          }
+        },
+        {
+          "say": "60 分以上なら 0 を返します。",
+          "speech": "ろくじゅっぷん以上ならゼロを返します。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "0"
+          }
+        },
+        {
+          "say": "波かっこの中では return で値を返します。",
+          "speech": "波かっこの中ではリターンで値を返します。",
+          "part": {
+            "line": 2,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-limit-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "枠を使い切ったときの戻り値",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => {",
+        "  if (used >= 60) {",
+        "// A",
+        "    return 0;",
+        "// B",
+        "    return 60 - used;",
+        "// C",
+        "    return used;",
+        "  }",
+        "  return 60 - used;",
+        "};"
+      ],
+      "show": [0, 1, 8, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "枠を使い切ったときに、残りを 0 にする行はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7],
+          "speech": "枠を使い切ったときに、残りをゼロにする行はどれですか。"
+        }
+      ]
+    },
+    {
+      "id": "choose-limit-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "枠を使い切ったときの戻り値の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => {",
+        "  if (used >= 60) {",
+        "// A",
+        "    return 0;",
+        "// B",
+        "    return 60 - used;",
+        "// C",
+        "    return used;",
+        "  }",
+        "  return 60 - used;",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、枠を過ぎても残りを 0 にします。",
+          "speech": "エーは、枠を過ぎても残りをゼロにします。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 3,
+            "text": "return 0"
+          }
+        },
+        {
+          "say": "B は、75 分使うと、負の値を返します。",
+          "speech": "ビーは、ななじゅうごふん使うと、負の値を返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 5,
+            "text": "60 - used"
+          }
+        },
+        {
+          "say": "C は、使った分数をそのまま返します。",
+          "speech": "シーは、使った分数をそのまま返します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 7,
+            "text": "return used"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-time-remaining",
+      "kind": "code",
+      "role": "apply",
+      "title": "枠に余りがあるとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => {",
+        "  if (used >= 60) {",
+        "    return 0;",
+        "  }",
+        "  return 60 - used;",
+        "};",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(60));",
+        "console.log(minutesLeft(75));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["used", "条件", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初の呼び出しでは、20 を渡します。",
+          "speech": "最初の呼び出しでは、にじゅうを渡します。",
+          "part": {
+            "line": 6,
+            "text": "20"
+          }
+        },
+        {
+          "say": "渡した 20 が used に入ります。",
+          "speech": "渡したにじゅうがユーズドに入ります。",
+          "part": {
+            "line": 0,
+            "text": "used"
+          },
+          "set": {
+            "used": "20"
+          }
+        },
+        {
+          "say": "20 は 60 未満なので、条件は偽です。",
+          "speech": "にじゅうはろくじゅう未満なので、条件はぎです。",
+          "part": {
+            "line": 1,
+            "text": "used >= 60"
+          },
+          "set": {
+            "条件": "false"
+          }
+        },
+        {
+          "say": "枠に余りがあれば使った分数を引きます。",
+          "part": {
+            "line": 4,
+            "text": "60 - used"
+          },
+          "calc": {
+            "on": "戻り値",
+            "expr": "60 - 20",
+            "result": "40"
+          }
+        },
+        {
+          "say": "最後の return から 40 が返ります。",
+          "speech": "最後のリターンからよんじゅうが返ります。",
+          "part": {
+            "line": 4,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-time-exhausted",
+      "kind": "code",
+      "role": "apply",
+      "title": "枠を使い切ったとき",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => {",
+        "  if (used >= 60) {",
+        "    return 0;",
+        "  }",
+        "  return 60 - used;",
+        "};",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(60));",
+        "console.log(minutesLeft(75));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["used", "条件", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "次の呼び出しでは、60 を渡します。",
+          "speech": "次の呼び出しでは、ろくじゅうを渡します。",
+          "part": {
+            "line": 7,
+            "text": "60"
+          }
+        },
+        {
+          "say": "渡した 60 が used に入ります。",
+          "speech": "渡したろくじゅうがユーズドに入ります。",
+          "part": {
+            "line": 0,
+            "text": "used"
+          },
+          "set": {
+            "used": "60"
+          }
+        },
+        {
+          "say": "60 ちょうどでも、条件は真です。",
+          "speech": "ろくじゅうちょうどでも、条件はしんです。",
+          "part": {
+            "line": 1,
+            "text": "used >= 60"
+          },
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "条件の内側で 0 を返します。",
+          "speech": "条件の内側でゼロを返します。",
+          "part": {
+            "line": 2,
+            "text": "0"
+          },
+          "set": {
+            "戻り値": "0"
+          }
+        },
+        {
+          "say": "ここで関数の実行が終わります。",
+          "part": {
+            "line": 2,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "block-return-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "三つの呼び出しの結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => {",
+        "  if (used >= 60) {",
+        "    return 0;",
+        "  }",
+        "  return 60 - used;",
+        "};",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(60));",
+        "console.log(minutesLeft(75));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "minutesLeft(20)",
+            "result": "40"
+          },
+          {
+            "call": "minutesLeft(60)",
+            "result": "0"
+          },
+          {
+            "call": "minutesLeft(75)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "20 分使ったときは、残り 40 分です。",
+          "speech": "にじゅっぷん使ったときは、残りよんじゅっぷんです。",
+          "focus": [6],
+          "row": [0]
+        },
+        {
+          "say": "60 分ちょうどなら、残り 0 分です。",
+          "speech": "ろくじゅっぷんちょうどなら、残りゼロ分です。",
+          "focus": [7],
+          "row": [1]
+        },
+        {
+          "say": "75 分のときも、条件は真です。",
+          "speech": "ななじゅうごふんのときも、条件はしんです。",
+          "part": {
+            "line": 1,
+            "text": "used >= 60"
+          }
+        },
+        {
+          "say": "枠を過ぎても、残りは 0 分です。",
+          "speech": "枠を過ぎても、残りはゼロ分です。",
+          "focus": [8],
+          "row": [2]
+        }
+      ]
+    }
+  ]
+}

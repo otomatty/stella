@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-arrow-functions]
+sourceRefs: [SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-arrow-functions, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 1-1-5
 title: 中間の単位をそろえる
 takeaway: "利用時間をいったん分にそろえ、その戻り値を次の関数に渡して 15 分枠の数を求めます。"

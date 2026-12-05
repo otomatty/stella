@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-arrow-functions]
+sourceRefs: [SRC-typescriptbook-functions-arrow-functions, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-pass-by-value]
 id: 1-1-3
 title: 式を返すアロー関数に型を書く
 takeaway: "式を返すアロー関数では、引数の閉じかっこと => の間に戻り値の型を書きます。"

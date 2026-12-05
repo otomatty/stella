@@ -1,0 +1,381 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const minutesLeft = (used: number): number => 60 - used` と書いて残り閲覧時間を返せる。",
+    "stuck": "仮引数と戻り値がどちらも number なので、型注釈の位置を取り違える。",
+    "points": ["式を返すアロー関数では、引数の閉じかっこと矢印の間に戻り値の型を書く。"],
+    "leaveOut": ["ブロック本体", "型注釈を省略したときの推論"]
+  },
+  "summary": [
+    "かっこの中に受け取る分数の型を書く",
+    "閉じかっこと矢印の間に戻り値の型を書く",
+    "矢印の右に書いた式の値が返る"
+  ],
+  "scenes": [
+    {
+      "id": "single-subtraction",
+      "kind": "code",
+      "role": "example",
+      "title": "一つの式で残り時間を計算する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": ["const minutesLeft = (used: number) => 60 - used;", "console.log(minutesLeft(20));"],
+      "show": true,
+      "beats": [
+        {
+          "say": "閲覧席を 20 分使った人の残り時間を出します。",
+          "speech": "閲覧席をにじゅっぷん使った人の残り時間を出します。",
+          "part": {
+            "line": 1,
+            "text": "20"
+          }
+        },
+        {
+          "say": "計算は、60 から使った分数を引く式一つです。",
+          "speech": "計算は、ろくじゅうから使った分数を引く式一つです。",
+          "part": {
+            "line": 0,
+            "text": "60 - used"
+          }
+        },
+        {
+          "say": "受け取る分数の型は、かっこの中にあります。",
+          "part": {
+            "line": 0,
+            "text": "used: number"
+          }
+        },
+        {
+          "say": "返す分数の型を書く場所はどこでしょうか。",
+          "part": {
+            "line": 0,
+            "text": "=>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "annotate-arrow-result",
+      "kind": "code",
+      "role": "syntax",
+      "title": "矢印の前に戻り値の型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => 60 - used;",
+        "console.log(minutesLeft(20));"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "かっこの中の number は、受け取る分数の型です。",
+          "speech": "かっこの中のナンバーは、受け取る分数の型です。",
+          "part": {
+            "line": 0,
+            "text": "used: number"
+          }
+        },
+        {
+          "say": "戻り値の型は、閉じかっこと矢印の間に書きます。",
+          "part": {
+            "line": 0,
+            "text": "): number =>"
+          }
+        },
+        {
+          "say": "ここでは、残りの分数も number です。",
+          "speech": "ここでは、残りの分数もナンバーです。",
+          "part": {
+            "line": 0,
+            "text": ": number",
+            "nth": 2
+          }
+        },
+        {
+          "say": "矢印の右には、引き算の式を書きます。",
+          "part": {
+            "line": 0,
+            "text": "60 - used"
+          }
+        },
+        {
+          "say": "矢印の右に書いた式の値が返ります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "minutesLeft(20)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-arrow-return-type-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "戻り値の型注釈を書く場所",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        }
+      ],
+      "code": [
+        "const minutesLeft =",
+        "  // A",
+        "  (",
+        "    used: number",
+        "    // B",
+        "  ) /* C */ => 60 - used;"
+      ],
+      "show": [0, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "戻り値の型注釈は、どの位置に書きますか。",
+          "type": [1, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-arrow-return-type-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "戻り値の型注釈を書く場所の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "const increment = (num: number): number => num + 1;"
+        }
+      ],
+      "code": [
+        "const minutesLeft =",
+        "  // A",
+        "  (",
+        "    used: number",
+        "    // B",
+        "  ) /* C */ => 60 - used;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引数の開きかっこより前です。",
+          "speech": "エーは、引数の開きかっこより前です。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 1,
+            "text": "// A"
+          }
+        },
+        {
+          "say": "B は、まだ引数のかっこの内側です。",
+          "speech": "ビーは、まだ引数のかっこの内側です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "// B"
+          }
+        },
+        {
+          "say": "C は、閉じかっこと矢印の間です。",
+          "speech": "シーは、閉じかっこと矢印の間です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 5,
+            "text": "/* C */"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-arrow-expression",
+      "kind": "code",
+      "role": "apply",
+      "title": "矢印の右の式を計算する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "JavaScript の関数の引数は値渡しです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => 60 - used;",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(35));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["used", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初の呼び出しで、20 を渡します。",
+          "speech": "最初の呼び出しで、にじゅうを渡します。",
+          "part": {
+            "line": 1,
+            "text": "20"
+          }
+        },
+        {
+          "say": "渡した 20 が used に入ります。",
+          "speech": "渡したにじゅうがユーズドに入ります。",
+          "part": {
+            "line": 0,
+            "text": "used: number"
+          },
+          "set": {
+            "used": "20"
+          }
+        },
+        {
+          "say": "矢印の右で、60 から 20 を引きます。",
+          "speech": "矢印の右で、ろくじゅうからにじゅうを引きます。",
+          "part": {
+            "line": 0,
+            "text": "60 - used"
+          },
+          "calc": {
+            "on": "戻り値",
+            "expr": "60 - 20",
+            "result": "40"
+          }
+        },
+        {
+          "say": "この式の値の 40 が呼び出し元に返ります。",
+          "speech": "この式の値のよんじゅうが呼び出し元に返ります。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "arrow-expression-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "呼び出し結果を確認する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "const minutesLeft = (used: number): number => 60 - used;",
+        "console.log(minutesLeft(20));",
+        "console.log(minutesLeft(35));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "minutesLeft(20)",
+            "result": "40"
+          },
+          {
+            "call": "minutesLeft(35)",
+            "result": "25"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の呼び出しの結果は 40 です。",
+          "speech": "最初の呼び出しの結果はよんじゅうです。",
+          "focus": [1],
+          "row": [0]
+        },
+        {
+          "say": "二つ目の呼び出しでは、35 を渡します。",
+          "speech": "二つ目の呼び出しでは、さんじゅうごを渡します。",
+          "part": {
+            "line": 2,
+            "text": "35"
+          }
+        },
+        {
+          "say": "二つ目は、矢印の右で 60 から 35 を引きます。",
+          "speech": "二つ目は、矢印の右でろくじゅうからさんじゅうごを引きます。",
+          "part": {
+            "line": 0,
+            "text": "60 - used"
+          }
+        },
+        {
+          "say": "二つ目の呼び出しの結果は 25 です。",
+          "speech": "二つ目の呼び出しの結果はにじゅうごです。",
+          "focus": [2],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

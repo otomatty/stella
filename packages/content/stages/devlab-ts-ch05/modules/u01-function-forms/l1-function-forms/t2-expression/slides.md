@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-expression]
+sourceRefs: [SRC-typescriptbook-functions-function-expression, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-pass-by-value]
 id: 1-1-2
 title: 関数式を変数に入れる
 takeaway: "関数式は値になるので、const の変数に入れて変数名で呼び出せます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-arrow-functions]
+sourceRefs: [SRC-typescriptbook-functions-arrow-functions, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-if-else]
 id: 1-1-4
 title: アロー関数のブロックから値を返す
 takeaway: "アロー関数の本体を波かっこで囲んだら、返す値を return で指定します。"
