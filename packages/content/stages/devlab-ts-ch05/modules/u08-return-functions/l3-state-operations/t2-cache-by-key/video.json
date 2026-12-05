@@ -162,6 +162,7 @@
         {
           "say": "読み出した幅が undefined か確かめます。",
           "speech": "読み出した幅がアンディファインドか確かめます。",
+          "focus": [4, 5],
           "set": {
             "saved": "undefined"
           },
