@@ -17180,6 +17180,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t3-clear-length/video.json",
+      "scene": "choose-queue-length-answer",
+      "contentHash": "4decc941d66fdceba0a489d6183d204c8dd02a4b7781dca46169b9c6c2eb7886",
+      "checkedAt": "2026-12-05T07:30:48.360Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t3-clear-length/video.json",
       "scene": "choose-queue-length-quiz",
       "contentHash": "9b3bc61da68ef878c4bde8cd095f9b9d7f165687c583d7cd5c48ab12c389dec7",
       "checkedAt": "2026-12-05T07:30:43.286Z",
@@ -17198,9 +17207,45 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t3-clear-length/video.json",
+      "scene": "queue-display-after-closing",
+      "contentHash": "98aec1267002847ef26ca7da92d79193cde6e8de7e650010147073852dae3c49",
+      "checkedAt": "2026-12-05T07:30:56.774Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t3-clear-length/video.json",
+      "scene": "read-shortened-queue",
+      "contentHash": "4b408046690a62afb1c77e61522b02a39df67929263a4477c5070068e02ff83a",
+      "checkedAt": "2026-12-05T07:31:02.017Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t3-clear-length/video.json",
       "scene": "shorten-queue-to-zero",
       "contentHash": "92239c05a00d65ea0b69960f0b574388269d19d7e170e9f9d5eeed2bbebbb42e",
       "checkedAt": "2026-12-05T07:30:37.652Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t4-shared-object/video.json",
+      "scene": "loan-before-renewal",
+      "contentHash": "dbe886bf9c9eab867e39d7302e5db63419b8f12d2c3a299450e1a57df7bc595d",
+      "checkedAt": "2026-12-05T07:31:08.341Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t4-shared-object/video.json",
+      "scene": "subtract-from-loan-field",
+      "contentHash": "4294effdc4014f2d3a7dd36c54b89bbf5598203e599c788e80e5bc0bd4d505e4",
+      "checkedAt": "2026-12-05T07:31:14.307Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
