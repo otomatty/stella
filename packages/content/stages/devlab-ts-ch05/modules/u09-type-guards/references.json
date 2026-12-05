@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u09-type-guards@10",
-  "contentHash": "47d653d408d0811d8e622296b7e7e49b688c014fa652e116d9ed552ccfd7b83b",
+  "unitId": "devlab-ts-ch05/u09-type-guards@11",
+  "contentHash": "3b3f3363d1de0e37fc916a120685dd7006655d16775db3b463bc58b0f773797f",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -15,7 +15,7 @@
         "SRC-mdn-js-typeof",
         "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドと絵コンテで参照。席番号を計算する真の分岐と、型述語の注釈を選ぶ確認問題。",
+      "usedFor": "スライドと絵コンテで参照。席番号を計算する真の分岐と、型述語の注釈を選ぶ確認問題。型述語を持つ型ガード関数の絞り込みと、型述語の書式の説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -94,9 +94,12 @@
         "SRC-typescriptbook-functions-type-guard-functions",
         "SRC-typescriptlang-release-notes-5-5-20261205",
         "SRC-mdn-js-typeof",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-array-iterative-methods-20261205",
+        "SRC-mdn-js-array-filter"
       ],
-      "usedFor": "スライドと絵コンテで参照。filter のコールバックに型述語を明記し、数値の棚番号の配列を作る例。型述語を渡した filter の要素の判定と、結果の配列の型をコードと確認問題で説明。",
+      "usedFor": "スライドと絵コンテで参照。filter のコールバックに型述語を明記し、数値の棚番号の配列を作る例。型述語を渡した filter の要素の判定と、結果の配列の型をコードと確認問題で説明。型述語の書式と、filter が配列の要素を添字の昇順に判定する流れの説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

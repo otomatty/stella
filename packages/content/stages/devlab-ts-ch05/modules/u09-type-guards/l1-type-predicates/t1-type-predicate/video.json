@@ -92,7 +92,7 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-type-guard-functions",
-          "quote": "ユーザー定義の型ガード関数を作るためには型述語(type predicate)と呼ばれる特殊な注釈を使用します。型述語の注釈は戻り値がboolean型の関数に対して適用でき、戻り値の型の注釈部分を次のように記述します。"
+          "quote": "このように型述語を持つ型ガード関数は制御フローにおいて静的に型の絞り込みを行うことができますが、単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
         },
         {
           "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
@@ -163,7 +163,7 @@
           "term": {
             "text": "型ガード関数",
             "ruby": "かたがーどかんすう",
-            "note": "型の絞り込みに使う関数"
+            "note": "型述語で型を絞り込む関数"
           }
         }
       ]
@@ -227,8 +227,8 @@
           "quote": "If the function returns true then x has the type T."
         },
         {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value"
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
         }
       ],
       "code": [
@@ -298,15 +298,15 @@
           ]
         },
         {
-          "say": "C は、真偽値を数値として返せないので型エラーです。",
-          "speech": "シーは、真偽値を数値として返せないので型エラーです。",
-          "focus": [4, 5, 6],
+          "say": "C は、戻り値の注釈が number なので、型述語ではありません。",
+          "speech": "シーは、戻り値の注釈がナンバーなので、型述語ではありません。",
+          "focus": [4, 5],
           "part": {
-            "line": 6,
-            "text": "return typeof input === \"number\""
+            "line": 5,
+            "text": "): number"
           },
           "set": {
-            "C": "真偽値は数値として返せない"
+            "C": "型述語ではない"
           },
           "mark": [
             {

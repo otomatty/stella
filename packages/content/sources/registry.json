@@ -9506,6 +9506,23 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-mdn-js-array-iterative-methods-20261205",
+      "title": "Array",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "section": "反復処理メソッド",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-05",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

@@ -398,6 +398,10 @@
         {
           "ref": "SRC-mdn-js-return-20261119",
           "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-let-20261205",
+          "quote": "If no initial value was specified with the variable declaration, it will be initialized with a value of undefined."
         }
       ],
       "code": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u10-array-utilities@8",
-  "contentHash": "e0e6fc9a7ed44e863528f0da2af4061a9853457a550f65ee67576e444c0e5caf",
+  "unitId": "devlab-ts-ch05/u10-array-utilities@9",
+  "contentHash": "f2173322f51002d27cb75605b16a1e4ff9f3ca173519e506d5c653dceabea74d",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -22,9 +22,10 @@
         "SRC-typescriptbook-statements-for-of",
         "SRC-mdn-js-comparison-20261119",
         "SRC-mdn-js-return-20261119",
-        "SRC-mdn-api-console-log-20261205"
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-mdn-js-let-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。返却冊数の比較、選んだ記録の保持、棚札と空入力の戻り値を確認。",
+      "usedFor": "スライドと絵コンテで参照。返却冊数の比較、選んだ記録の保持、棚札と空入力の戻り値を確認。初期値のない let 宣言で best が undefined になる説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

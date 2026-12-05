@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-release-notes-5-5-20261205, SRC-mdn-js-typeof, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-release-notes-5-5-20261205, SRC-mdn-js-typeof, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-array-iterative-methods-20261205, SRC-mdn-js-array-filter]
 id: 9-2-1
 title: 絞った要素型で配列を返す
 takeaway: "filter に型述語を持つ関数を渡すと、残した要素の型も絞り込まれます。"

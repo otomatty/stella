@@ -63,8 +63,8 @@
           "quote": "The type declarations for Array.prototype.filter know about type predicates, so the net result is that you get a more precise type and the code passes the type checker."
         },
         {
-          "ref": "SRC-mdn-js-typeof",
-          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
         }
       ],
       "code": [
@@ -254,12 +254,12 @@
       "kind": "code",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
-          "quote": "filter\t与えられた関数によって実装されたテストに合格したすべての配列からなる新しい配列を返す"
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() メソッドは反復処理メソッドです。指定された callbackFn 関数を配列の各要素に対して一度ずつ呼び出し、 callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
         },
         {
-          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
-          "quote": "The type declarations for Array.prototype.filter know about type predicates, so the net result is that you get a more precise type and the code passes the type checker."
+          "ref": "SRC-mdn-js-array-iterative-methods-20261205",
+          "quote": "上記のコードは、添字の昇順で配列を反復処理します。"
         },
         {
           "ref": "SRC-mdn-js-typeof",
