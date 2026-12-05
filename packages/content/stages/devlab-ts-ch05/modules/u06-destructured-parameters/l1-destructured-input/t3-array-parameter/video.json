@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`firstWaitingSeat([seatNo]: readonly number[])` と書き、空の待ち列では `seatNo` が `undefined` になることを戻り値の型に反映できる。",
     "stuck": "配列には必ず先頭の席番号があると思いやすい。",
-    "points": [
-      "先頭を角かっこで取り出し、空の配列で返り得る undefined を型に含める。"
-    ],
-    "leaveOut": [
-      "先頭以外の席の選び方と、既定値で補う実装。"
-    ]
+    "points": ["先頭を角かっこで取り出し、空の配列で返り得る undefined を型に含める。"],
+    "leaveOut": ["先頭以外の席の選び方と、既定値で補う実装。"]
   },
   "summary": [
     "角かっこの最初の変数に先頭の要素が入る",
@@ -41,10 +37,7 @@
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "待ち列",
-          "案内する席"
-        ]
+        "items": ["待ち列", "案内する席"]
       },
       "beats": [
         {
@@ -53,9 +46,7 @@
             "line": 3,
             "text": "[4, 8]"
           },
-          "type": [
-            3
-          ],
+          "type": [3],
           "set": {
             "待ち列": "[4, 8]"
           }
@@ -77,9 +68,7 @@
             "line": 4,
             "text": "[]"
           },
-          "type": [
-            4
-          ],
+          "type": [4],
           "set": {
             "待ち列": "[]"
           }
@@ -122,10 +111,7 @@
         "console.log(firstSeat([4, 8]));",
         "console.log(firstSeat([]));"
       ],
-      "show": [
-        3,
-        4
-      ],
+      "show": [3, 4],
       "beats": [
         {
           "say": "角かっこの最初の変数に先頭の要素が入ります。",
@@ -133,10 +119,7 @@
             "line": 0,
             "text": "[seatNo]"
           },
-          "type": [
-            0,
-            2
-          ]
+          "type": [0, 2]
         },
         {
           "say": "受け取る配列の型は角かっこの右に書きます。",
@@ -152,9 +135,7 @@
             "line": 1,
             "text": "seatNo"
           },
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "戻り値の型にも undefined を含めます。",
@@ -199,27 +180,13 @@
         "// C",
         "function firstSeat([seatNo]: readonly number[]): number | undefined {"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
+      "show": [0, 1, 2, 3, 4, 5],
       "think": 5,
       "beats": [
         {
           "say": "先頭を取り出し、空なら undefined を返す行はどれですか。",
           "speech": "先頭を取り出し、空ならアンディファインドを返す行はどれですか。",
-          "type": [
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
-          ]
+          "type": [6, 7, 8, 9, 10, 11]
         }
       ]
     },
@@ -261,17 +228,12 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            10
-          ]
+          "focus": [10]
         },
         {
           "say": "A は一つ目を飛ばして 8 を取り出します。",
           "speech": "エーはひとつめを飛ばしてはちを取り出します。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -282,10 +244,7 @@
         {
           "say": "B は待ち列が空だと既定値の 8 を入れます。",
           "speech": "ビーは待ち列が空だと既定値のはちを入れます。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -296,10 +255,7 @@
         {
           "say": "C は待ち列が空だと undefined を返します。",
           "speech": "シーは待ち列が空だとアンディファインドを返します。",
-          "focus": [
-            10,
-            11
-          ],
+          "focus": [10, 11],
           "mark": [
             {
               "line": 11,
@@ -335,18 +291,10 @@
         "console.log(firstSeat([4, 8]));",
         "console.log(firstSeat([]));"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "panel": {
         "kind": "values",
-        "items": [
-          "引数",
-          "seatNo",
-          "戻り値"
-        ]
+        "items": ["引数", "seatNo", "戻り値"]
       },
       "beats": [
         {
@@ -355,9 +303,7 @@
             "line": 3,
             "text": "[4, 8]"
           },
-          "type": [
-            3
-          ],
+          "type": [3],
           "set": {
             "引数": "[4, 8]"
           }
@@ -420,12 +366,7 @@
         "console.log(firstSeat([4, 8]));",
         "console.log(firstSeat([]));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -447,9 +388,7 @@
             "line": 3,
             "text": "firstSeat([4, 8])"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "次は空の配列を渡します。",
@@ -457,9 +396,7 @@
             "line": 4,
             "text": "[]"
           },
-          "type": [
-            4
-          ]
+          "type": [4]
         },
         {
           "say": "空の配列では seatNo は undefined です。",
@@ -476,9 +413,7 @@
             "line": 4,
             "text": "firstSeat([])"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects]
+sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-string]
 id: 6-2-2
 title: 同じキーを別々の変数で受ける
 takeaway: "分割代入でキーの右に別名を書くと、同じキーの値を引数ごとに区別できます。"

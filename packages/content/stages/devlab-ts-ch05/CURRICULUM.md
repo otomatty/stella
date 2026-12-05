@@ -211,10 +211,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6-1-1 | `l1-destructured-input/t1-object-parameter` | 引数からプロパティを取り出す | `showShelf({ shelfCode }: { shelfCode: string })` と書き、渡された資料の棚番号を `shelfCode` で読める。 | 分割代入引数 | 問1〜問3 | 未作成 |
-| 6-1-2 | `l1-destructured-input/t2-field-default` | 省略できる項目に既定値を使う | `reserveDesk({ deskNo, loanDays = 7 }: { deskNo: number; loanDays?: number })` で、`loanDays` を省略すると 7 を使える。 | — | 問4〜問6 | 未作成 |
-| 6-1-3 | `l1-destructured-input/t3-array-parameter` | 配列の先頭を引数で取り出す | `firstWaitingSeat([seatNo]: readonly number[])` と書き、空の待ち列では `seatNo` が `undefined` になることを戻り値の型に反映できる。 | — | 問7 | 未作成 |
-| 6-1-4 | `l1-destructured-input/t4-tuple-parameter` | 位置が決まった組を引数で受ける | `showHold([shelfCode, daysLeft]: [string, number])` と書き、棚番号を `string`、取り置き日数を `number` として使える。 | — | 問8〜問15 | 未作成 |
+| 6-1-1 | `l1-destructured-input/t1-object-parameter` | 引数からプロパティを取り出す | `showShelf({ shelfCode }: { shelfCode: string })` と書き、渡された資料の棚番号を `shelfCode` で読める。 | 分割代入引数 | 問1〜問3 | 新方式 |
+| 6-1-2 | `l1-destructured-input/t2-field-default` | 省略できる項目に既定値を使う | `reserveDesk({ deskNo, loanDays = 7 }: { deskNo: number; loanDays?: number })` で、`loanDays` を省略すると 7 を使える。 | — | 問4〜問6 | 新方式 |
+| 6-1-3 | `l1-destructured-input/t3-array-parameter` | 配列の先頭を引数で取り出す | `firstWaitingSeat([seatNo]: readonly number[])` と書き、空の待ち列では `seatNo` が `undefined` になることを戻り値の型に反映できる。 | — | 問7 | 新方式 |
+| 6-1-4 | `l1-destructured-input/t4-tuple-parameter` | 位置が決まった組を引数で受ける | `showHold([shelfCode, daysLeft]: [string, number])` と書き、棚番号を `string`、取り置き日数を `number` として使える。 | — | 問8〜問15 | 新方式 |
 
 6-1-2 では `?` を引数全体の型のプロパティに書き、`=` を取り出す変数に書きます。指定されたプロパティの省略を扱います。6-1-3・6-1-4 は、02章の配列とタプルの要素の有無を、関数の入口で確かめます。
 
@@ -222,9 +222,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6-2-1 | `l2-choose-fields/t1-array-remainder` | 残りを配列で受ける | `showQueue([firstTicket, ...waitingTickets]: readonly string[])` と書き、先頭の受付券と、その後に待っている受付券の配列を取り出せる。 | — | 問16・問17 | 未作成 |
-| 6-2-2 | `l2-choose-fields/t2-rename-fields` | 同じキーを別々の変数で受ける | 2 冊の `shelfCode` を `{ shelfCode: oldShelf }` と `{ shelfCode: newShelf }` で取り出し、移動元と移動先を区別できる。 | — | 問18〜問20 | 未作成 |
-| 6-2-3 | `l2-choose-fields/t3-encode-query-value` | URL に入れる値を符号化する | `encodeURIComponent("本&雑誌")` を使い、`&` を蔵書検索の値の一部としてクエリに入れられる。 | encodeURIComponent | 応用問題 | 未作成 |
+| 6-2-1 | `l2-choose-fields/t1-array-remainder` | 残りを配列で受ける | `showQueue([firstTicket, ...waitingTickets]: readonly string[])` と書き、先頭の受付券と、その後に待っている受付券の配列を取り出せる。 | — | 問16・問17 | 新方式 |
+| 6-2-2 | `l2-choose-fields/t2-rename-fields` | 同じキーを別々の変数で受ける | 2 冊の `shelfCode` を `{ shelfCode: oldShelf }` と `{ shelfCode: newShelf }` で取り出し、移動元と移動先を区別できる。 | — | 問18〜問20 | 新方式 |
+| 6-2-3 | `l2-choose-fields/t3-encode-query-value` | URL に入れる値を符号化する | `encodeURIComponent("本&雑誌")` を使い、`&` を蔵書検索の値の一部としてクエリに入れられる。 | encodeURIComponent | 応用問題 | 新方式 |
 
 問16 の `...` は配列の残りの要素を受ける 02章の形を、仮引数に移したものです。問19 では分割する引数のあとに q04 の既定値のある引数を書けます。応用問題では名前で指定するプロパティに先に既定値を補い、符号化するのはクエリに埋め込む値の部分です。
 

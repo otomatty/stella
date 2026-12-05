@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`showShelf({ shelfCode }: { shelfCode: string })` と書き、渡された資料の棚番号を `shelfCode` で読める。",
     "stuck": "棚番号がオブジェクトの中にあり、どこで取り出すか迷う。",
-    "points": [
-      "オブジェクトを受け取る位置に、取り出すキーとオブジェクト全体の型を書く。"
-    ],
-    "leaveOut": [
-      "ネストした分割代入と既定値。"
-    ]
+    "points": ["オブジェクトを受け取る位置に、取り出すキーとオブジェクト全体の型を書く。"],
+    "leaveOut": ["ネストした分割代入と既定値。"]
   },
   "summary": [
     "入口の波かっこに取り出すキーを書く",
@@ -40,24 +36,15 @@
         "console.log(showShelf(atlas));",
         "console.log(showShelf(guide));"
       ],
-      "show": [
-        0,
-        2
-      ],
+      "show": [0, 2],
       "panel": {
         "kind": "values",
-        "items": [
-          "atlas",
-          "guide"
-        ]
+        "items": ["atlas", "guide"]
       },
       "beats": [
         {
           "say": "返却先の札に、資料の棚番号を表示します。",
-          "type": [
-            3,
-            4
-          ]
+          "type": [3, 4]
         },
         {
           "say": "atlas の棚番号は A1 です。",
@@ -88,9 +75,7 @@
             "line": 5,
             "text": "atlas"
           },
-          "type": [
-            5
-          ]
+          "type": [5]
         }
       ]
     },
@@ -122,10 +107,7 @@
         "console.log(showShelf(atlas));",
         "console.log(showShelf(guide));"
       ],
-      "show": [
-        3,
-        5
-      ],
+      "show": [3, 5],
       "beats": [
         {
           "say": "入口の波かっこに取り出すキーを書きます。",
@@ -133,10 +115,7 @@
             "line": 0,
             "text": "{ shelfCode }"
           },
-          "type": [
-            0,
-            2
-          ]
+          "type": [0, 2]
         },
         {
           "say": "左の波かっこが分割代入引数です。",
@@ -164,9 +143,7 @@
             "line": 1,
             "text": "shelfCode"
           },
-          "type": [
-            1
-          ]
+          "type": [1]
         }
       ]
     },
@@ -203,26 +180,12 @@
         "// C",
         "  return guide.shelfCode;"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
+      "show": [0, 1, 2, 3, 4, 5],
       "think": 5,
       "beats": [
         {
           "say": "渡された資料の棚番号を返す行はどれでしょうか。",
-          "type": [
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
-          ]
+          "type": [6, 7, 8, 9, 10, 11]
         }
       ]
     },
@@ -264,17 +227,12 @@
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [
-            8
-          ]
+          "focus": [8]
         },
         {
           "say": "A はいつも atlas の棚番号を返します。",
           "speech": "エーはいつもアトラスの棚番号を返します。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -285,10 +243,7 @@
         {
           "say": "B は入口で取り出した棚番号を返します。",
           "speech": "ビーは入口で取り出した棚番号を返します。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -299,10 +254,7 @@
         {
           "say": "C はいつも guide の棚番号を返します。",
           "speech": "シーはいつもガイドの棚番号を返します。",
-          "focus": [
-            10,
-            11
-          ],
+          "focus": [10, 11],
           "mark": [
             {
               "line": 11,
@@ -336,19 +288,10 @@
         "console.log(showShelf(atlas));",
         "console.log(showShelf(guide));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "panel": {
         "kind": "values",
-        "items": [
-          "引数",
-          "shelfCode",
-          "戻り値"
-        ]
+        "items": ["引数", "shelfCode", "戻り値"]
       },
       "beats": [
         {
@@ -358,9 +301,7 @@
             "line": 5,
             "text": "atlas"
           },
-          "type": [
-            5
-          ],
+          "type": [5],
           "set": {
             "引数": "{ shelfCode: \"A1\" }"
           }
@@ -420,14 +361,7 @@
         "console.log(showShelf(atlas));",
         "console.log(showShelf(guide));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
+      "show": [0, 1, 2, 3, 4, 5],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -449,9 +383,7 @@
             "line": 5,
             "text": "showShelf(atlas)"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "次は guide の記録を渡します。",
@@ -460,9 +392,7 @@
             "line": 6,
             "text": "guide"
           },
-          "type": [
-            6
-          ]
+          "type": [6]
         },
         {
           "say": "guide の棚番号は B2 です。",
@@ -479,9 +409,7 @@
             "line": 6,
             "text": "showShelf(guide)"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

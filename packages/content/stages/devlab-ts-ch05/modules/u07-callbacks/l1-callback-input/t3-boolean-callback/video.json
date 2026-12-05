@@ -3,19 +3,10 @@
   "brief": {
     "goal": "閲覧時間 `[15, 30, 45]` から `fitsSlot(minutes)` が真の要素だけを残せる。",
     "stuck": "閲覧時間の候補を集めるとき、追加する値と判定が返す真偽値を混同しやすい。",
-    "points": [
-      "各候補を渡して判定を呼び、true のときだけ元の分数を足す。"
-    ],
-    "leaveOut": [
-      "Array.prototype.filter",
-      "型述語",
-      "複数の条件の組み合わせ"
-    ]
+    "points": ["各候補を渡して判定を呼び、true のときだけ元の分数を足す。"],
+    "leaveOut": ["Array.prototype.filter", "型述語", "複数の条件の組み合わせ"]
   },
-  "summary": [
-    "判定の戻り値を if の条件に使う",
-    "true のときだけ元の分数を足す"
-  ],
+  "summary": ["判定の戻り値を if の条件に使う", "true のときだけ元の分数を足す"],
   "scenes": [
     {
       "id": "reading-slot-candidates",
@@ -48,24 +39,16 @@
         "const slots = [15, 30, 45];",
         "console.log(slotOptions(slots, fits));"
       ],
-      "show": [
-        11,
-        12,
-        13
-      ],
+      "show": [11, 12, 13],
       "panel": {
         "kind": "values",
-        "items": [
-          "slots"
-        ]
+        "items": ["slots"]
       },
       "beats": [
         {
           "say": "閲覧時間の候補は 15 分、30 分、45 分です。",
           "speech": "閲覧時間の候補はじゅうごふん、さんじゅっぷん、よんじゅうごふんです。",
-          "focus": [
-            12
-          ],
+          "focus": [12],
           "set": {
             "slots": "[15, 30, 45]"
           }
@@ -130,25 +113,10 @@
         "const slots = [15, 30, 45];",
         "console.log(slotOptions(slots, fits));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-      ],
+      "show": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13],
       "panel": {
         "kind": "values",
-        "items": [
-          "fitsSlot"
-        ]
+        "items": ["fitsSlot"]
       },
       "beats": [
         {
@@ -173,9 +141,7 @@
         {
           "say": "判定の戻り値を if の条件に使います。",
           "speech": "判定の戻り値をイフの条件に使います。",
-          "type": [
-            5
-          ],
+          "type": [5],
           "part": {
             "line": 5,
             "text": "fitsSlot(minutes)"
@@ -184,9 +150,7 @@
         {
           "say": "true のときだけ元の分数を足します。",
           "speech": "トゥルーのときだけ元の分数を足します。",
-          "type": [
-            6
-          ],
+          "type": [6],
           "part": {
             "line": 6,
             "text": "available.push(minutes)"
@@ -223,22 +187,12 @@
         "// C",
         "  if (fitsSlot(minutes)) {"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "think": 5,
       "beats": [
         {
           "say": "候補の分数を毎回判定する行はどれでしょうか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ]
     },
@@ -276,10 +230,7 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -290,10 +241,7 @@
         {
           "say": "A は毎回 45 分を判定します。",
           "speech": "エーは毎回よんじゅうごふんを判定します。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "mark": [
             {
               "line": 3,
@@ -304,10 +252,7 @@
         {
           "say": "B は毎回 30 分を判定します。",
           "speech": "ビーは毎回さんじゅっぷんを判定します。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -404,9 +349,7 @@
             "line": 5,
             "text": "fitsSlot(minutes)"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "最後に取り出す候補は 45 分です。",
@@ -423,9 +366,7 @@
             "line": 11,
             "text": "minutes <= 30"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     },
@@ -467,9 +408,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "available"
-        ]
+        "items": ["available"]
       },
       "beats": [
         {
@@ -497,17 +436,12 @@
         {
           "say": "45 分では追加する行を通りません。",
           "speech": "よんじゅうごふんでは追加する行を通りません。",
-          "focus": [
-            5
-          ]
+          "focus": [5]
         },
         {
           "say": "戻る配列には 15 分と 30 分が残ります。",
           "speech": "戻る配列にはじゅうごふんとさんじゅっぷんが残ります。",
-          "focus": [
-            9,
-            13
-          ]
+          "focus": [9, 13]
         }
       ]
     }

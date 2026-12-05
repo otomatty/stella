@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern]
+sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects, SRC-typescriptbook-values-types-variables-string]
 id: 6-1-2
 title: 省略できる項目に既定値を使う
 takeaway: "型のプロパティに ? を付け、取り出す変数に = で既定値を指定します。"

@@ -3,12 +3,8 @@
   "brief": {
     "goal": "2 冊の `shelfCode` を `{ shelfCode: oldShelf }` と `{ shelfCode: newShelf }` で取り出し、移動元と移動先を区別できる。",
     "stuck": "二つの引数が同じキーを持つので、どちらの値かを本体で区別しにくい。",
-    "points": [
-      "二つの引数にある同名のキーを別名で受け、移動の向きを区別する。"
-    ],
-    "leaveOut": [
-      "別名と既定値を組み合わせる書き方。"
-    ]
+    "points": ["二つの引数にある同名のキーを別名で受け、移動の向きを区別する。"],
+    "leaveOut": ["別名と既定値を組み合わせる書き方。"]
   },
   "summary": [
     "記録側のキーはどちらも shelfCode",
@@ -46,18 +42,12 @@
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "kids",
-          "archive"
-        ]
+        "items": ["kids", "archive"]
       },
       "beats": [
         {
           "say": "資料の移動元と移動先を札に載せます。",
-          "type": [
-            6,
-            7
-          ]
+          "type": [6, 7]
         },
         {
           "say": "移動元の棚の記録は kids です。",
@@ -84,10 +74,7 @@
         {
           "say": "記録側のキーはどちらも shelfCode です。",
           "speech": "記録側のキーはどちらもシェルフコードです。",
-          "focus": [
-            6,
-            7
-          ]
+          "focus": [6, 7]
         }
       ]
     },
@@ -122,10 +109,7 @@
         "console.log(moveTag(kids, archive));",
         "console.log(moveTag(archive, kids));"
       ],
-      "show": [
-        6,
-        7
-      ],
+      "show": [6, 7],
       "beats": [
         {
           "say": "一つ目のキーの右に from を書きます。",
@@ -134,12 +118,7 @@
             "line": 1,
             "text": "shelfCode: from"
           },
-          "type": [
-            0,
-            1,
-            3,
-            5
-          ]
+          "type": [0, 1, 3, 5]
         },
         {
           "say": "二つ目のキーの右に to を書きます。",
@@ -148,9 +127,7 @@
             "line": 2,
             "text": "shelfCode: to"
           },
-          "type": [
-            2
-          ]
+          "type": [2]
         },
         {
           "say": "右の型注釈では元のキーを書きます。",
@@ -166,9 +143,7 @@
             "line": 4,
             "text": "${from}→${to}"
           },
-          "type": [
-            4
-          ]
+          "type": [4]
         }
       ]
     },
@@ -207,28 +182,12 @@
         "// C",
         "  return `${from}→${to}`;"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
       "think": 5,
       "beats": [
         {
           "say": "移動元から移動先の順に並べる行はどれでしょうか。",
-          "type": [
-            8,
-            9,
-            10,
-            11,
-            12,
-            13
-          ]
+          "type": [8, 9, 10, 11, 12, 13]
         }
       ]
     },
@@ -272,17 +231,12 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            12
-          ]
+          "focus": [12]
         },
         {
           "say": "A は移動先から移動元へ並べます。",
           "speech": "エーは移動先から移動元へ並べます。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -293,10 +247,7 @@
         {
           "say": "B は移動元を両側に置きます。",
           "speech": "ビーは移動元を両側に置きます。",
-          "focus": [
-            10,
-            11
-          ],
+          "focus": [10, 11],
           "mark": [
             {
               "line": 11,
@@ -307,10 +258,7 @@
         {
           "say": "C は移動元から移動先へ並べます。",
           "speech": "シーは移動元から移動先へ並べます。",
-          "focus": [
-            12,
-            13
-          ],
+          "focus": [12, 13],
           "mark": [
             {
               "line": 13,
@@ -351,24 +299,10 @@
         "console.log(moveTag(kids, archive));",
         "console.log(moveTag(archive, kids));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
       "panel": {
         "kind": "values",
-        "items": [
-          "一つ目",
-          "from",
-          "to",
-          "戻り値"
-        ]
+        "items": ["一つ目", "from", "to", "戻り値"]
       },
       "beats": [
         {
@@ -378,9 +312,7 @@
             "line": 8,
             "text": "kids"
           },
-          "type": [
-            8
-          ],
+          "type": [8],
           "set": {
             "一つ目": "{ shelfCode: \"児\" }"
           }
@@ -451,17 +383,7 @@
         "console.log(moveTag(kids, archive));",
         "console.log(moveTag(archive, kids));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -482,9 +404,7 @@
             "line": 8,
             "text": "moveTag(kids, archive)"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "今度は archive を一つ目に渡します。",
@@ -493,9 +413,7 @@
             "line": 9,
             "text": "archive"
           },
-          "type": [
-            9
-          ]
+          "type": [9]
         },
         {
           "say": "二つ目に渡した kids は移動先になります。",
@@ -511,9 +429,7 @@
             "line": 9,
             "text": "moveTag(archive, kids)"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

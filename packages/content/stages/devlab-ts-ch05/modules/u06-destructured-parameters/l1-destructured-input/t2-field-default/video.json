@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`reserveDesk({ deskNo, loanDays = 7 }: { deskNo: number; loanDays?: number })` で、`loanDays` を省略すると 7 を使える。",
     "stuck": "日数を省いた予約と、日数にゼロを指定した予約を混同しやすい。",
-    "points": [
-      "型で省略を許す項目と、分割代入で指定する既定値を対応させる。"
-    ],
-    "leaveOut": [
-      "引数全体の既定値と、複数の項目の既定値。"
-    ]
+    "points": ["型で省略を許す項目と、分割代入で指定する既定値を対応させる。"],
+    "leaveOut": ["引数全体の既定値と、複数の項目の既定値。"]
   },
   "summary": [
     "型の days に疑問符を付ける",
@@ -44,17 +40,12 @@
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "席番号",
-          "日数の指定"
-        ]
+        "items": ["席番号", "日数の指定"]
       },
       "beats": [
         {
           "say": "予約した閲覧席に日数を書いた札を出します。",
-          "type": [
-            6
-          ]
+          "type": [6]
         },
         {
           "say": "どちらの予約も 2 番席です。",
@@ -84,10 +75,7 @@
             "line": 5,
             "text": "days: 0"
           },
-          "type": [
-            5,
-            7
-          ],
+          "type": [5, 7],
           "set": {
             "日数の指定": "0"
           }
@@ -123,9 +111,7 @@
         "console.log(deskTag({ deskNo: 2 }));",
         "console.log(deskTag(sameDay));"
       ],
-      "show": [
-        6
-      ],
+      "show": [6],
       "beats": [
         {
           "say": "型の days に疑問符を付けます。",
@@ -134,12 +120,7 @@
             "line": 1,
             "text": "days?"
           },
-          "type": [
-            0,
-            1,
-            2,
-            4
-          ]
+          "type": [0, 1, 2, 4]
         },
         {
           "say": "呼び出し側では日数を省けます。",
@@ -163,9 +144,7 @@
             "line": 3,
             "text": "${days}"
           },
-          "type": [
-            3
-          ]
+          "type": [3]
         }
       ]
     },
@@ -203,27 +182,12 @@
         "// C",
         "  { deskNo, days = 2 }: { deskNo: number; days?: number },"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
       "think": 5,
       "beats": [
         {
           "say": "日数を省いた予約に 7 日を使う仮引数はどれですか。",
-          "type": [
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ]
+          "type": [7, 8, 9, 10, 11, 12]
         }
       ]
     },
@@ -266,17 +230,12 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            7
-          ]
+          "focus": [7]
         },
         {
           "say": "A は日数が無いときに 7 を入れます。",
           "speech": "エーは日数が無いときにななを入れます。",
-          "focus": [
-            7,
-            8
-          ],
+          "focus": [7, 8],
           "mark": [
             {
               "line": 8,
@@ -287,10 +246,7 @@
         {
           "say": "B は日数が無いときに 0 を入れます。",
           "speech": "ビーは日数が無いときにゼロを入れます。",
-          "focus": [
-            9,
-            10
-          ],
+          "focus": [9, 10],
           "mark": [
             {
               "line": 10,
@@ -301,10 +257,7 @@
         {
           "say": "C は日数が無いときに 2 を入れます。",
           "speech": "シーは日数が無いときににを入れます。",
-          "focus": [
-            11,
-            12
-          ],
+          "focus": [11, 12],
           "mark": [
             {
               "line": 12,
@@ -343,21 +296,10 @@
         "console.log(deskTag({ deskNo: 2 }));",
         "console.log(deskTag(sameDay));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
+      "show": [0, 1, 2, 3, 4],
       "panel": {
         "kind": "values",
-        "items": [
-          "引数",
-          "deskNo",
-          "days",
-          "戻り値"
-        ]
+        "items": ["引数", "deskNo", "days", "戻り値"]
       },
       "beats": [
         {
@@ -366,9 +308,7 @@
             "line": 6,
             "text": "{ deskNo: 2 }"
           },
-          "type": [
-            6
-          ],
+          "type": [6],
           "set": {
             "引数": "{ deskNo: 2 }"
           }
@@ -433,15 +373,7 @@
         "console.log(deskTag({ deskNo: 2 }));",
         "console.log(deskTag(sameDay));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
       "panel": {
         "kind": "calls",
         "rows": [
@@ -463,9 +395,7 @@
             "line": 6,
             "text": "deskTag({ deskNo: 2 })"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "次に日数を 0 にした予約を渡します。",
@@ -474,9 +404,7 @@
             "line": 7,
             "text": "sameDay"
           },
-          "type": [
-            7
-          ]
+          "type": [7]
         },
         {
           "say": "指定された 0 はそのまま使います。",
@@ -493,9 +421,7 @@
             "line": 7,
             "text": "deskTag(sameDay)"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array]
+sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-mdn-js-return-20261119]
 id: 6-1-3
 title: 配列の先頭を引数で取り出す
 takeaway: "配列の先頭を仮引数の角かっこで取り出し、空の配列では undefined を返します。"
