@@ -21668,8 +21668,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
       "scene": "compute-first-width",
-      "contentHash": "7e114b8b1754c5da187b79a36cc32d1ac7d1412cc6a35216333b0c8453a512ed",
-      "checkedAt": "2026-12-05T08:33:29.442Z",
+      "contentHash": "929b97863f6b11e9109feabf865d53f53b7b3b9b7f5c4f41e33d35f7fa835b52",
+      "checkedAt": "2026-12-05T09:20:08.180Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21704,8 +21704,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
       "scene": "width-for-c3",
-      "contentHash": "d46bb33d66d3131ffcf6902ce76914a334530d9f737593985f2fc8ccd5b2bb7f",
-      "checkedAt": "2026-12-05T08:33:36.052Z",
+      "contentHash": "3c2d88c2ab651ab7342934cd92366a4375b95f4ec42e52a779934d82b0fd0c9d",
+      "checkedAt": "2026-12-05T09:20:14.787Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
