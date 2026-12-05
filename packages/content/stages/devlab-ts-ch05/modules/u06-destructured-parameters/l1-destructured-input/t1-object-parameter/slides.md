@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters]
+sourceRefs: [SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects]
 id: 6-1-1
 title: 引数からプロパティを取り出す
 takeaway: "分割代入引数を使うと、受け取ったオブジェクトのプロパティを関数の入口で取り出せます。"

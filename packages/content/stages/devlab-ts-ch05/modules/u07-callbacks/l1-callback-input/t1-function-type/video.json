@@ -1,0 +1,442 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`stamp: (day: number) => string` と書き、貸出日 7 を渡したときに文字列の印字を返す処理を受け取れる。",
+    "stuck": "日付が同じでも窓口で印字が変わるとき、処理そのものをどこで渡すか迷う。",
+    "points": [
+      "関数型に引数と戻り値の型を書き、印字する関数を引数で受け取る。"
+    ],
+    "leaveOut": [
+      "型エイリアス",
+      "関数型の互換性",
+      "非同期のコールバック"
+    ]
+  },
+  "summary": [
+    "関数型は矢印の左に引数、右に戻り値の型を書く",
+    "コールバック関数は引数として渡す関数"
+  ],
+  "scenes": [
+    {
+      "id": "loan-day-and-stamp",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出日の印字を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function loanSlip(day: number, stamp: (day: number) => string): string {",
+        "  return stamp(day);",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(loanSlip(7, stamp));"
+      ],
+      "show": [
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "控えに載せる貸出日は 7 日です。",
+          "speech": "控えに載せる貸出日はなのかです。",
+          "part": {
+            "line": 4,
+            "text": "7"
+          }
+        },
+        {
+          "say": "印字の文言を作るのは stamp です。",
+          "speech": "印字の文言を作るのはスタンプです。",
+          "part": {
+            "line": 3,
+            "text": "`貸出${day}日`"
+          }
+        },
+        {
+          "say": "この処理を受付に渡すには、どこに書くのでしょうか。",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stamp-parameter-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "仮引数に印字の型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        }
+      ],
+      "code": [
+        "function loanSlip(day: number, stamp: (day: number) => string): string {",
+        "  return stamp(day);",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(loanSlip(7, stamp));"
+      ],
+      "show": [
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "stamp の仮引数には関数型を書きます。",
+          "speech": "スタンプの仮引数にはかんすうがたを書きます。",
+          "type": [
+            0
+          ],
+          "part": {
+            "line": 0,
+            "text": "(day: number) => string"
+          },
+          "term": {
+            "text": "関数型",
+            "ruby": "かんすうがた",
+            "note": "引数と戻り値の型"
+          }
+        },
+        {
+          "say": "矢印の左に引数の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": "day: number",
+            "nth": 2
+          }
+        },
+        {
+          "say": "矢印の右は戻り値の型です。",
+          "part": {
+            "line": 0,
+            "text": "=> string"
+          }
+        },
+        {
+          "say": "アロー関数では矢印の右に印字を作る式を書きます。",
+          "part": {
+            "line": 3,
+            "text": "`貸出${day}日`"
+          }
+        },
+        {
+          "say": "引数として渡す関数をコールバック関数と呼びます。",
+          "part": {
+            "line": 4,
+            "text": "stamp"
+          },
+          "term": {
+            "text": "コールバック関数",
+            "ruby": "こーるばっくかんすう",
+            "note": "引数として渡す関数"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-stamp-type-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "印字を受け取る関数型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "関数の型の宣言とは、関数の実装を示さずに、関数のインターフェースを定義することです。"
+        }
+      ],
+      "code": [
+        "function loanSlip(",
+        "  day: number,",
+        "",
+        "// A",
+        "  stamp: (day: number) => number,",
+        "// B",
+        "  stamp: (day: number) => string,",
+        "// C",
+        "  stamp: (day: string) => string,"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "数値を受け取って文字列を返す関数型はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-stamp-type-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "印字を受け取る関数型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "関数の型の宣言とは、関数の実装を示さずに、関数のインターフェースを定義することです。"
+        }
+      ],
+      "code": [
+        "function loanSlip(",
+        "  day: number,",
+        "",
+        "// A",
+        "  stamp: (day: number) => number,",
+        "// B",
+        "  stamp: (day: number) => string,",
+        "// C",
+        "  stamp: (day: string) => string,"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A の戻り値の型は数値です。",
+          "speech": "エーの戻り値の型は数値です。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は数値を受け取って文字列を返す関数型です。",
+          "speech": "ビーは数値を受け取って文字列を返すかんすうがたです。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 6,
+            "text": "stamp: (day: number) => string,"
+          }
+        },
+        {
+          "say": "C の引数の型は文字列です。",
+          "speech": "シーの引数の型は文字列です。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-stamp-and-day",
+      "kind": "code",
+      "role": "syntax",
+      "title": "日付と印字の処理を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "function greetNewUser(func: (name: string) => string) {\n  console.log(func(\"ご新規\"));\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        }
+      ],
+      "code": [
+        "function loanSlip(day: number, stamp: (day: number) => string): string {",
+        "  return stamp(day);",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(loanSlip(7, stamp));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "day",
+          "stamp"
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の引数の 7 が day に入ります。",
+          "speech": "最初の引数のなながデイに入ります。",
+          "part": {
+            "line": 4,
+            "text": "7"
+          },
+          "set": {
+            "day": "7"
+          }
+        },
+        {
+          "say": "二つ目の引数には stamp を渡します。",
+          "speech": "ふたつめの引数にはスタンプを渡します。",
+          "part": {
+            "line": 4,
+            "text": "stamp"
+          },
+          "set": {
+            "stamp": "印字する関数"
+          }
+        },
+        {
+          "say": "受け取った stamp を貸出日で呼びます。",
+          "speech": "受け取ったスタンプを貸出日で呼びます。",
+          "part": {
+            "line": 1,
+            "text": "stamp(day)"
+          },
+          "set": {
+            "stamp": "stamp(7)"
+          }
+        },
+        {
+          "say": "貸出日が印字する関数の day に届きます。",
+          "speech": "貸出日が印字する関数のデイに届きます。",
+          "part": {
+            "line": 3,
+            "text": "day: number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan-slip-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "控えの印字を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function loanSlip(day: number, stamp: (day: number) => string): string {",
+        "  return stamp(day);",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(loanSlip(7, stamp));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "stamp(7)",
+            "result": "貸出7日"
+          },
+          {
+            "call": "loanSlip(7, stamp)",
+            "result": "貸出7日"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "stamp は貸出7日という文字列を作ります。",
+          "speech": "スタンプは貸出なのかという文字列を作ります。",
+          "part": {
+            "line": 3,
+            "text": "`貸出${day}日`"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "return で印字を呼び出し元に返します。",
+          "speech": "リターンで印字を呼び出し元に返します。",
+          "part": {
+            "line": 1,
+            "text": "return stamp(day)"
+          }
+        },
+        {
+          "say": "loanSlip の戻り値は貸出7日です。",
+          "speech": "ローンスリップの戻り値は貸出なのかです。",
+          "part": {
+            "line": 4,
+            "text": "loanSlip(7, stamp)"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

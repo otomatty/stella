@@ -238,10 +238,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 7-1-1 | `l1-callback-input/t1-function-type` | 引数に関数の型を書く | `stamp: (day: number) => string` と書き、貸出日 7 を渡したときに文字列の印字を返す処理を受け取れる。 | 関数型・コールバック関数 | — | 未作成 |
-| 7-1-2 | `l1-callback-input/t2-call-for-each` | 要素ごとに受け取った処理を呼ぶ | 貸出日の `[3, 7]` を `for-of` で読み、`stamp(day)` の結果を順に新しい配列へ追加できる。 | — | 問1 | 未作成 |
-| 7-1-3 | `l1-callback-input/t3-boolean-callback` | 判定を関数に任せる | 閲覧時間 `[15, 30, 45]` から `fitsSlot(minutes)` が真の要素だけを残せる。 | — | 問2 | 未作成 |
-| 7-1-4 | `l1-callback-input/t4-void-callback` | 結果を受け取らずに呼ぶ | `writeLabel: (slot: number, code: string) => void` を位置と棚札で呼び、出力処理を任せられる。 | — | 問3・問4 | 未作成 |
+| 7-1-1 | `l1-callback-input/t1-function-type` | 引数に関数の型を書く | `stamp: (day: number) => string` と書き、貸出日 7 を渡したときに文字列の印字を返す処理を受け取れる。 | 関数型・コールバック関数 | — | 新方式 |
+| 7-1-2 | `l1-callback-input/t2-call-for-each` | 要素ごとに受け取った処理を呼ぶ | 貸出日の `[3, 7]` を `for-of` で読み、`stamp(day)` の結果を順に新しい配列へ追加できる。 | — | 問1 | 新方式 |
+| 7-1-3 | `l1-callback-input/t3-boolean-callback` | 判定を関数に任せる | 閲覧時間 `[15, 30, 45]` から `fitsSlot(minutes)` が真の要素だけを残せる。 | — | 問2 | 新方式 |
+| 7-1-4 | `l1-callback-input/t4-void-callback` | 結果を受け取らずに呼ぶ | `writeLabel: (slot: number, code: string) => void` を位置と棚札で呼び、出力処理を任せられる。 | — | 問3・問4 | 新方式 |
 
 7-1-1 は `=>` の右に型を書く関数型と、実行する処理を書くアロー関数を、同じ貸出日の例で見比べます。7-1-4 は 04章の `entries()` で得た組を分け、関数の型が指定する順に渡します。
 

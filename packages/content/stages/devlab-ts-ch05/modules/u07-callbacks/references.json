@@ -1,16 +1,19 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u07-callbacks@5",
-  "contentHash": "89d10e67bc125088ad067194d5bb5c7f830010dce3f90e917d599eda86b23f3a",
+  "unitId": "devlab-ts-ch05/u07-callbacks@6",
+  "contentHash": "f4780a368f6a67c5703227f1c02fc350202a6a314fd747b0b6e8addb64ed5593",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-callback-input/t1-function-type/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-function-type-declaration",
-        "SRC-typescriptbook-functions-callback-functions"
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドで参照。貸出日を受け取る処理を渡す例で、矢印の右側を読み分ける方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。貸出日の印字を受け取る関数型とコールバック関数を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -19,9 +22,12 @@
       "contentId": "l1-callback-input/t2-call-for-each/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
-        "SRC-typescriptbook-statements-for-of"
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドで参照。貸出日ごとに印字を作る例で、呼んだ順に印字が並ぶ方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。貸出日ごとに印字を作り、戻り値を配列に追加する流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -30,9 +36,12 @@
       "contentId": "l1-callback-input/t3-boolean-callback/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
-        "SRC-typescriptbook-statements-if-else"
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-for-of"
       ],
-      "usedFor": "スライドで参照。残りの閲覧枠に収まる分数を集める例で、判定の結果で追加するかを決める方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。判定の結果が真のときだけ閲覧時間の候補を残す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -43,9 +52,11 @@
         "SRC-typescriptbook-functions-void-type",
         "SRC-mdn-js-array-entries-20261204",
         "SRC-typescriptlang-handbook-functions-20261205",
-        "SRC-typescriptbook-functions-callback-functions"
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
-      "usedFor": "スライドで参照。位置と棚札を渡して出力する例で、結果を使う処理では戻り値の型を選ぶ方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。位置と棚札を渡し、戻り値を使わずに出力を任せる流れを、コード例・確認問題・出力結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

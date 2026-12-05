@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-for-of]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-array-push, SRC-mdn-js-return-20261119]
 id: 7-1-2
 title: 要素ごとに受け取った処理を呼ぶ
 takeaway: "配列を先頭から読み、要素ごとにコールバック関数を呼んで戻り値を新しい配列に集めます。"

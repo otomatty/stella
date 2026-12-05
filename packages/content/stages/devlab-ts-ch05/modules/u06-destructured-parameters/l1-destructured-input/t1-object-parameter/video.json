@@ -1,0 +1,489 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`showShelf({ shelfCode }: { shelfCode: string })` と書き、渡された資料の棚番号を `shelfCode` で読める。",
+    "stuck": "棚番号がオブジェクトの中にあり、どこで取り出すか迷う。",
+    "points": [
+      "オブジェクトを受け取る位置に、取り出すキーとオブジェクト全体の型を書く。"
+    ],
+    "leaveOut": [
+      "ネストした分割代入と既定値。"
+    ]
+  },
+  "summary": [
+    "入口の波かっこに取り出すキーを書く",
+    "右の波かっこにはオブジェクト全体の型を書く",
+    "本体では shelfCode を返す"
+  ],
+  "scenes": [
+    {
+      "id": "return-shelf-records",
+      "kind": "code",
+      "role": "example",
+      "title": "返却する資料の棚番号",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        }
+      ],
+      "code": [
+        "function showShelf({ shelfCode }: { shelfCode: string }): string {",
+        "  return shelfCode;",
+        "}",
+        "const atlas = { shelfCode: \"A1\" };",
+        "const guide = { shelfCode: \"B2\" };",
+        "console.log(showShelf(atlas));",
+        "console.log(showShelf(guide));"
+      ],
+      "show": [
+        0,
+        2
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "atlas",
+          "guide"
+        ]
+      },
+      "beats": [
+        {
+          "say": "返却先の札に、資料の棚番号を表示します。",
+          "type": [
+            3,
+            4
+          ]
+        },
+        {
+          "say": "atlas の棚番号は A1 です。",
+          "speech": "アトラスの棚番号はエーいちです。",
+          "part": {
+            "line": 3,
+            "text": "\"A1\""
+          },
+          "set": {
+            "atlas": "{ shelfCode: \"A1\" }"
+          }
+        },
+        {
+          "say": "guide の棚番号は B2 です。",
+          "speech": "ガイドの棚番号はビーにです。",
+          "part": {
+            "line": 4,
+            "text": "\"B2\""
+          },
+          "set": {
+            "guide": "{ shelfCode: \"B2\" }"
+          }
+        },
+        {
+          "say": "返却する atlas の記録を関数に渡します。",
+          "speech": "返却するアトラスの記録を関数に渡します。",
+          "part": {
+            "line": 5,
+            "text": "atlas"
+          },
+          "type": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "take-shelf-at-entry",
+      "kind": "code",
+      "role": "syntax",
+      "title": "入口の波かっこで棚番号を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "分割代入引数 (destructuring assignment parameter)"
+        }
+      ],
+      "code": [
+        "function showShelf({ shelfCode }: { shelfCode: string }): string {",
+        "  return shelfCode;",
+        "}",
+        "const atlas = { shelfCode: \"A1\" };",
+        "const guide = { shelfCode: \"B2\" };",
+        "console.log(showShelf(atlas));",
+        "console.log(showShelf(guide));"
+      ],
+      "show": [
+        3,
+        5
+      ],
+      "beats": [
+        {
+          "say": "入口の波かっこに取り出すキーを書きます。",
+          "part": {
+            "line": 0,
+            "text": "{ shelfCode }"
+          },
+          "type": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "左の波かっこが分割代入引数です。",
+          "part": {
+            "line": 0,
+            "text": "shelfCode"
+          },
+          "term": {
+            "text": "分割代入引数",
+            "ruby": "ぶんかつだいにゅうひきすう",
+            "note": "入口で値を取り出す"
+          }
+        },
+        {
+          "say": "右の波かっこにはオブジェクト全体の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": "{ shelfCode: string }"
+          }
+        },
+        {
+          "say": "本体では shelfCode を返します。",
+          "speech": "本体ではシェルフコードを返します。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode"
+          },
+          "type": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "渡された記録に合う棚番号",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "次の分割代入のサンプルコードは、上のプロパティアクセサーを使ったコードと同等の処理になります。"
+        }
+      ],
+      "code": [
+        "const atlas = { shelfCode: \"A1\" };",
+        "const guide = { shelfCode: \"B2\" };",
+        "function showShelf({ shelfCode }: { shelfCode: string }): string {",
+        "  // ここに入る行",
+        "}",
+        "",
+        "// A",
+        "  return atlas.shelfCode;",
+        "// B",
+        "  return shelfCode;",
+        "// C",
+        "  return guide.shelfCode;"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "渡された資料の棚番号を返す行はどれでしょうか。",
+          "type": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "渡された記録に合う棚番号の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "次の分割代入のサンプルコードは、上のプロパティアクセサーを使ったコードと同等の処理になります。"
+        }
+      ],
+      "code": [
+        "const atlas = { shelfCode: \"A1\" };",
+        "const guide = { shelfCode: \"B2\" };",
+        "function showShelf({ shelfCode }: { shelfCode: string }): string {",
+        "  // ここに入る行",
+        "}",
+        "",
+        "// A",
+        "  return atlas.shelfCode;",
+        "// B",
+        "  return shelfCode;",
+        "// C",
+        "  return guide.shelfCode;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "say": "A はいつも atlas の棚番号を返します。",
+          "speech": "エーはいつもアトラスの棚番号を返します。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は入口で取り出した棚番号を返します。",
+          "speech": "ビーは入口で取り出した棚番号を返します。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C はいつも guide の棚番号を返します。",
+          "speech": "シーはいつもガイドの棚番号を返します。",
+          "focus": [
+            10,
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-atlas-shelf",
+      "kind": "code",
+      "role": "apply",
+      "title": "アトラスの棚番号が戻るまで",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function showShelf({ shelfCode }: { shelfCode: string }): string {",
+        "  return shelfCode;",
+        "}",
+        "const atlas = { shelfCode: \"A1\" };",
+        "const guide = { shelfCode: \"B2\" };",
+        "console.log(showShelf(atlas));",
+        "console.log(showShelf(guide));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "引数",
+          "shelfCode",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "atlas を渡します。",
+          "speech": "アトラスを渡します。",
+          "part": {
+            "line": 5,
+            "text": "atlas"
+          },
+          "type": [
+            5
+          ],
+          "set": {
+            "引数": "{ shelfCode: \"A1\" }"
+          }
+        },
+        {
+          "say": "入口で A1 が shelfCode に入ります。",
+          "speech": "入口でエーいちがシェルフコードに入ります。",
+          "part": {
+            "line": 0,
+            "text": "{ shelfCode }"
+          },
+          "set": {
+            "shelfCode": "\"A1\""
+          }
+        },
+        {
+          "say": "本体が読むのは棚番号の文字列です。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode"
+          }
+        },
+        {
+          "say": "戻り値は A1 です。",
+          "speech": "戻り値はエーいちです。",
+          "part": {
+            "line": 5,
+            "text": "showShelf(atlas)"
+          },
+          "set": {
+            "戻り値": "\"A1\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-shelf-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの資料の棚番号を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function showShelf({ shelfCode }: { shelfCode: string }): string {",
+        "  return shelfCode;",
+        "}",
+        "const atlas = { shelfCode: \"A1\" };",
+        "const guide = { shelfCode: \"B2\" };",
+        "console.log(showShelf(atlas));",
+        "console.log(showShelf(guide));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "showShelf(atlas)",
+            "result": "A1"
+          },
+          {
+            "call": "showShelf(guide)",
+            "result": "B2"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一つ目の呼び出しは A1 を返します。",
+          "speech": "ひとつめの呼び出しはエーいちを返します。",
+          "part": {
+            "line": 5,
+            "text": "showShelf(atlas)"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "次は guide の記録を渡します。",
+          "speech": "次はガイドの記録を渡します。",
+          "part": {
+            "line": 6,
+            "text": "guide"
+          },
+          "type": [
+            6
+          ]
+        },
+        {
+          "say": "guide の棚番号は B2 です。",
+          "speech": "ガイドの棚番号はビーにです。",
+          "part": {
+            "line": 4,
+            "text": "\"B2\""
+          }
+        },
+        {
+          "say": "二つ目の呼び出しは B2 を返します。",
+          "speech": "ふたつめの呼び出しはビーにを返します。",
+          "part": {
+            "line": 6,
+            "text": "showShelf(guide)"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

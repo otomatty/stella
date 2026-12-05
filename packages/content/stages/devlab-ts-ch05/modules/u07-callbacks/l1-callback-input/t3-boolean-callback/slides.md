@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-if-else]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-if-else, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-push, SRC-typescriptbook-statements-for-of]
 id: 7-1-3
 title: 判定を関数に任せる
 takeaway: "判定をコールバック関数に任せ、戻り値が true のときだけ元の要素を集めます。"

@@ -1,0 +1,544 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "貸出日の `[3, 7]` を `for-of` で読み、`stamp(day)` の結果を順に新しい配列へ追加できる。",
+    "stuck": "貸出日をまとめて渡したあと、印字の処理を何回呼び、どこに結果を残すか迷う。",
+    "points": [
+      "貸出日を一つずつ取り出し、毎回の印字を結果の配列の末尾に足す。"
+    ],
+    "leaveOut": [
+      "Array.prototype.map",
+      "添字をコールバックの引数として渡す書き方"
+    ]
+  },
+  "summary": [
+    "貸出日を先頭から一つずつ取り出す",
+    "stamp を貸出日ごとに呼ぶ",
+    "印字を配列の末尾に足す"
+  ],
+  "scenes": [
+    {
+      "id": "days-on-one-slip",
+      "kind": "code",
+      "role": "example",
+      "title": "二つの貸出日を一つの控えに載せる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function slips(",
+        "  days: readonly number[], stamp: (day: number) => string,",
+        "): string[] {",
+        "  const lines: string[] = [];",
+        "  for (const day of days) {",
+        "    lines.push(stamp(day));",
+        "  }",
+        "  return lines;",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(slips([3, 7], stamp));",
+        "console.log(slips([], stamp));"
+      ],
+      "show": [
+        9,
+        10
+      ],
+      "beats": [
+        {
+          "say": "最初に載せる貸出日は 3 日です。",
+          "speech": "最初に載せる貸出日はみっかです。",
+          "part": {
+            "line": 10,
+            "text": "3"
+          }
+        },
+        {
+          "say": "次に載せる貸出日は 7 日です。",
+          "speech": "次に載せる貸出日はなのかです。",
+          "part": {
+            "line": 10,
+            "text": "7"
+          }
+        },
+        {
+          "say": "印字を作る処理は stamp 一つです。",
+          "speech": "印字を作る処理はスタンプひとつです。",
+          "focus": [
+            9
+          ]
+        },
+        {
+          "say": "二つの日付を一つの控えに載せるにはどう書くのでしょうか。",
+          "part": {
+            "line": 10,
+            "text": "[3, 7]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-stamp-in-the-loop",
+      "kind": "code",
+      "role": "syntax",
+      "title": "貸出日ごとに印字を足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function slips(",
+        "  days: readonly number[], stamp: (day: number) => string,",
+        "): string[] {",
+        "  const lines: string[] = [];",
+        "  for (const day of days) {",
+        "    lines.push(stamp(day));",
+        "  }",
+        "  return lines;",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(slips([3, 7], stamp));",
+        "console.log(slips([], stamp));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "days",
+          "day",
+          "lines"
+        ]
+      },
+      "beats": [
+        {
+          "say": "貸出日の配列が days に入ります。",
+          "speech": "貸出日の配列がデイズに入ります。",
+          "part": {
+            "line": 1,
+            "text": "days"
+          },
+          "set": {
+            "days": "[3, 7]"
+          }
+        },
+        {
+          "say": "印字を入れる lines は空の配列です。",
+          "speech": "印字を入れるラインズは空の配列です。",
+          "type": [
+            3
+          ],
+          "focus": [
+            3
+          ],
+          "set": {
+            "lines": "[]"
+          }
+        },
+        {
+          "say": "貸出日を先頭から一つずつ取り出します。",
+          "type": [
+            4
+          ],
+          "part": {
+            "line": 4,
+            "text": "day of days"
+          },
+          "set": {
+            "day": "3"
+          }
+        },
+        {
+          "say": "取り出した day で stamp を呼びます。",
+          "speech": "取り出したデイでスタンプを呼びます。",
+          "type": [
+            5
+          ],
+          "part": {
+            "line": 5,
+            "text": "stamp(day)"
+          }
+        },
+        {
+          "say": "戻ってきた印字を配列の末尾に足します。",
+          "part": {
+            "line": 5,
+            "text": "lines.push"
+          },
+          "set": {
+            "lines": "[\"貸出3日\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-slip-append-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "日付ごとに印字を追加する行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "const lines: string[] = [];",
+        "for (const day of days) {",
+        "",
+        "// A",
+        "  lines.push(stamp(day));",
+        "// B",
+        "  lines.push(stamp(3));",
+        "// C",
+        "  stamp(day);"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "取り出した日付の印字を毎回追加する行はどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-slip-append-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "日付ごとに印字を追加する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "const lines: string[] = [];",
+        "for (const day of days) {",
+        "",
+        "// A",
+        "  lines.push(stamp(day));",
+        "// B",
+        "  lines.push(stamp(3));",
+        "// C",
+        "  stamp(day);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は取り出した日付の印字を末尾に足します。",
+          "speech": "エーは取り出した日付の印字を末尾に足します。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "lines.push(stamp(day));"
+          }
+        },
+        {
+          "say": "B は毎回 3 日の印字を足します。",
+          "speech": "ビーは毎回みっかの印字を足します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は印字を配列に足しません。",
+          "speech": "シーは印字を配列に足しません。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-two-stamps",
+      "kind": "code",
+      "role": "apply",
+      "title": "二回の印字を順に追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function slips(",
+        "  days: readonly number[], stamp: (day: number) => string,",
+        "): string[] {",
+        "  const lines: string[] = [];",
+        "  for (const day of days) {",
+        "    lines.push(stamp(day));",
+        "  }",
+        "  return lines;",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(slips([3, 7], stamp));",
+        "console.log(slips([], stamp));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "stamp(3)",
+            "result": "貸出3日"
+          },
+          {
+            "call": "stamp(7)",
+            "result": "貸出7日"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "受け取る処理は呼び出し元の stamp です。",
+          "speech": "受け取る処理は呼び出し元のスタンプです。",
+          "focus": [
+            9,
+            10
+          ]
+        },
+        {
+          "say": "一回目の day は 3 です。",
+          "speech": "いっかいめのデイはさんです。",
+          "part": {
+            "line": 4,
+            "text": "day"
+          }
+        },
+        {
+          "say": "一回目には貸出3日が返ります。",
+          "speech": "いっかいめには貸出みっかが返ります。",
+          "part": {
+            "line": 5,
+            "text": "stamp(day)"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "二回目の day は 7 です。",
+          "speech": "にかいめのデイはななです。",
+          "part": {
+            "line": 4,
+            "text": "day"
+          }
+        },
+        {
+          "say": "二回目には貸出7日が返ります。",
+          "speech": "にかいめには貸出なのかが返ります。",
+          "part": {
+            "line": 5,
+            "text": "stamp(day)"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slips-result-and-empty",
+      "kind": "code",
+      "role": "apply",
+      "title": "印字の配列を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "function slips(",
+        "  days: readonly number[], stamp: (day: number) => string,",
+        "): string[] {",
+        "  const lines: string[] = [];",
+        "  for (const day of days) {",
+        "    lines.push(stamp(day));",
+        "  }",
+        "  return lines;",
+        "}",
+        "const stamp = (day: number): string => `貸出${day}日`;",
+        "console.log(slips([3, 7], stamp));",
+        "console.log(slips([], stamp));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "days",
+          "lines"
+        ]
+      },
+      "beats": [
+        {
+          "say": "一回目を足した時点では貸出3日だけです。",
+          "speech": "いっかいめを足した時点では貸出みっかだけです。",
+          "part": {
+            "line": 5,
+            "text": "lines.push"
+          },
+          "set": {
+            "lines": "[\"貸出3日\"]"
+          }
+        },
+        {
+          "say": "二回目で貸出7日を末尾に足します。",
+          "speech": "にかいめで貸出なのかを末尾に足します。",
+          "part": {
+            "line": 5,
+            "text": "stamp(day)"
+          },
+          "set": {
+            "lines": "[\"貸出3日\", \"貸出7日\"]"
+          }
+        },
+        {
+          "say": "印字は足した順のまま返ります。",
+          "focus": [
+            7,
+            10
+          ]
+        },
+        {
+          "say": "空の配列なら stamp を一度も呼びません。",
+          "speech": "空の配列ならスタンプをいちども呼びません。",
+          "focus": [
+            4,
+            11
+          ],
+          "set": {
+            "days": "[]",
+            "lines": "[]"
+          }
+        },
+        {
+          "say": "空のままの lines が返ります。",
+          "speech": "空のままのラインズが返ります。",
+          "part": {
+            "line": 7,
+            "text": "return lines"
+          }
+        }
+      ]
+    }
+  ]
+}

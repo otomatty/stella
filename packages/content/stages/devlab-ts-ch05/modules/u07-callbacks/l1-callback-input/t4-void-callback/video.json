@@ -1,0 +1,514 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`writeLabel: (slot: number, code: string) => void` を位置と棚札で呼び、出力処理を任せられる。",
+    "stuck": "棚札を出力する際、位置と棚札を渡す順や、呼び出しのあとに戻り値が要るかで迷う。",
+    "points": [
+      "位置と棚札を引数に渡し、出力を任せるコールバック関数の戻り値は使わない。"
+    ],
+    "leaveOut": [
+      "戻り値を持つ関数を void に割り当てられる条件",
+      "出力先の切り替え"
+    ]
+  },
+  "summary": [
+    "entries で位置と棚札の組を取り出す",
+    "位置、棚札の順に渡す",
+    "void のコールバック関数の戻り値は使いません"
+  ],
+  "scenes": [
+    {
+      "id": "codes-need-positions",
+      "kind": "code",
+      "role": "example",
+      "title": "位置も添えて棚札を出力する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) {\n  console.log(index, word);\n}\n0 I\n1 love\n2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "function greeter(fn: (a: string) => void) {\n  fn(\"Hello, World\");\n}\nfunction printToConsole(s: string) {\n  console.log(s);\n}\ngreeter(printToConsole);"
+        }
+      ],
+      "code": [
+        "function labels(",
+        "  codes: readonly string[],",
+        "  writeLabel: (slot: number, code: string) => void,",
+        "): void {",
+        "  for (const [slot, code] of codes.entries()) {",
+        "    writeLabel(slot, code);",
+        "  }",
+        "}",
+        "const codes = [\"文庫\", \"郷土\"];",
+        "const show = (slot: number, code: string): void => {",
+        "  console.log(`${slot}:${code}`);",
+        "};",
+        "labels(codes, show);"
+      ],
+      "show": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "codes"
+        ]
+      },
+      "beats": [
+        {
+          "say": "配列の最初の棚札は文庫です。",
+          "part": {
+            "line": 8,
+            "text": "\"文庫\""
+          },
+          "set": {
+            "codes": "[\"文庫\", \"郷土\"]"
+          }
+        },
+        {
+          "say": "次の棚札は郷土です。",
+          "part": {
+            "line": 8,
+            "text": "\"郷土\""
+          }
+        },
+        {
+          "say": "棚札を出力する処理は show にあります。",
+          "speech": "棚札を出力する処理はショウにあります。",
+          "focus": [
+            10
+          ]
+        },
+        {
+          "say": "棚札の位置は、どう渡せばよいのでしょうか。",
+          "part": {
+            "line": 12,
+            "text": "show"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-writer-with-entry",
+      "kind": "code",
+      "role": "syntax",
+      "title": "組の二つの値を型に合わせて渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) {\n  console.log(index, word);\n}\n0 I\n1 love\n2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "function greeter(fn: (a: string) => void) {\n  fn(\"Hello, World\");\n}\nfunction printToConsole(s: string) {\n  console.log(s);\n}\ngreeter(printToConsole);"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Another way to say this is a contextual function type with a void return type (type voidFunc = () => void), when implemented, can return any other value, but it will be ignored."
+        }
+      ],
+      "code": [
+        "function labels(",
+        "  codes: readonly string[],",
+        "  writeLabel: (slot: number, code: string) => void,",
+        "): void {",
+        "  for (const [slot, code] of codes.entries()) {",
+        "    writeLabel(slot, code);",
+        "  }",
+        "}",
+        "const codes = [\"文庫\", \"郷土\"];",
+        "const show = (slot: number, code: string): void => {",
+        "  console.log(`${slot}:${code}`);",
+        "};",
+        "labels(codes, show);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "slot",
+          "code"
+        ]
+      },
+      "beats": [
+        {
+          "say": "entries で位置と棚札の組を取り出します。",
+          "speech": "エントリーズで位置と棚札の組を取り出します。",
+          "part": {
+            "line": 4,
+            "text": "codes.entries()"
+          }
+        },
+        {
+          "say": "位置の 0 が slot に入ります。",
+          "speech": "位置のゼロがスロットに入ります。",
+          "part": {
+            "line": 4,
+            "text": "slot"
+          },
+          "set": {
+            "slot": "0"
+          }
+        },
+        {
+          "say": "棚札の文庫が code に入ります。",
+          "speech": "棚札の文庫がコードに入ります。",
+          "part": {
+            "line": 4,
+            "text": "code"
+          },
+          "set": {
+            "code": "\"文庫\""
+          }
+        },
+        {
+          "say": "位置、棚札の順に渡します。",
+          "type": [
+            5
+          ],
+          "part": {
+            "line": 5,
+            "text": "(slot, code)"
+          }
+        },
+        {
+          "say": "void のコールバック関数の戻り値は使いません。",
+          "speech": "ボイドのコールバック関数の戻り値は使いません。",
+          "part": {
+            "line": 2,
+            "text": "=> void"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-label-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "取り出した位置と棚札を渡す行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) {\n  console.log(index, word);\n}\n0 I\n1 love\n2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "function greeter(fn: (a: string) => void) {\n  fn(\"Hello, World\");\n}\nfunction printToConsole(s: string) {\n  console.log(s);\n}\ngreeter(printToConsole);"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "code": [
+        "for (const [slot, code] of codes.entries()) {",
+        "",
+        "// A",
+        "  writeLabel(0, code);",
+        "// B",
+        "  writeLabel(slot, code);",
+        "// C",
+        "  writeLabel(slot, \"文庫\");"
+      ],
+      "show": [
+        0,
+        1
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "取り出した位置と棚札を出力に渡す行はどれでしょうか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-label-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "位置と棚札を渡す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) {\n  console.log(index, word);\n}\n0 I\n1 love\n2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "function greeter(fn: (a: string) => void) {\n  fn(\"Hello, World\");\n}\nfunction printToConsole(s: string) {\n  console.log(s);\n}\ngreeter(printToConsole);"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "code": [
+        "for (const [slot, code] of codes.entries()) {",
+        "",
+        "// A",
+        "  writeLabel(0, code);",
+        "// B",
+        "  writeLabel(slot, code);",
+        "// C",
+        "  writeLabel(slot, \"文庫\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は後ろの棚札にも位置 0 を渡します。",
+          "speech": "エーは後ろの棚札にも位置ゼロを渡します。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は組から取り出した位置と棚札を渡します。",
+          "speech": "ビーは組から取り出した位置と棚札を渡します。",
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 5,
+            "text": "writeLabel(slot, code);"
+          }
+        },
+        {
+          "say": "C は後ろの位置にも文庫を渡します。",
+          "speech": "シーは後ろの位置にも文庫を渡します。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-the-writer",
+      "kind": "code",
+      "role": "apply",
+      "title": "出力を受け持つ関数を追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "function greeter(fn: (a: string) => void) {\n  fn(\"Hello, World\");\n}\nfunction printToConsole(s: string) {\n  console.log(s);\n}\ngreeter(printToConsole);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function labels(",
+        "  codes: readonly string[],",
+        "  writeLabel: (slot: number, code: string) => void,",
+        "): void {",
+        "  for (const [slot, code] of codes.entries()) {",
+        "    writeLabel(slot, code);",
+        "  }",
+        "}",
+        "const codes = [\"文庫\", \"郷土\"];",
+        "const show = (slot: number, code: string): void => {",
+        "  console.log(`${slot}:${code}`);",
+        "};",
+        "labels(codes, show);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "codes",
+          "writeLabel"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚札の配列を最初の引数に渡します。",
+          "part": {
+            "line": 12,
+            "text": "codes"
+          },
+          "set": {
+            "codes": "[\"文庫\", \"郷土\"]"
+          }
+        },
+        {
+          "say": "出力する show が二つ目の引数です。",
+          "speech": "出力するショウがふたつめの引数です。",
+          "part": {
+            "line": 12,
+            "text": "show"
+          }
+        },
+        {
+          "say": "受け取った show を writeLabel で呼びます。",
+          "speech": "受け取ったショウをライトラベルで呼びます。",
+          "part": {
+            "line": 5,
+            "text": "writeLabel"
+          },
+          "set": {
+            "writeLabel": "show"
+          }
+        },
+        {
+          "say": "show の引数に位置と棚札が届きます。",
+          "speech": "ショウの引数に位置と棚札が届きます。",
+          "part": {
+            "line": 9,
+            "text": "(slot: number, code: string)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-label-output-order",
+      "kind": "code",
+      "role": "apply",
+      "title": "二行が出る順を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "for (const [index, word] of words.entries()) {\n  console.log(index, word);\n}\n0 I\n1 love\n2 TypeScript"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "function greeter(fn: (a: string) => void) {\n  fn(\"Hello, World\");\n}\nfunction printToConsole(s: string) {\n  console.log(s);\n}\ngreeter(printToConsole);"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function labels(",
+        "  codes: readonly string[],",
+        "  writeLabel: (slot: number, code: string) => void,",
+        "): void {",
+        "  for (const [slot, code] of codes.entries()) {",
+        "    writeLabel(slot, code);",
+        "  }",
+        "}",
+        "const codes = [\"文庫\", \"郷土\"];",
+        "const show = (slot: number, code: string): void => {",
+        "  console.log(`${slot}:${code}`);",
+        "};",
+        "labels(codes, show);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "show(0, \"文庫\")",
+            "result": "0:文庫"
+          },
+          {
+            "call": "show(1, \"郷土\")",
+            "result": "1:郷土"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一回目は位置 0 と文庫を渡します。",
+          "speech": "いっかいめは位置ゼロと文庫を渡します。",
+          "part": {
+            "line": 5,
+            "text": "(slot, code)"
+          }
+        },
+        {
+          "say": "出力の一行目は位置 0 の文庫です。",
+          "speech": "出力のいちぎょうめは位置ゼロの文庫です。",
+          "focus": [
+            10
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "二回目は位置 1 と郷土を渡します。",
+          "speech": "にかいめは位置いちと郷土を渡します。",
+          "part": {
+            "line": 4,
+            "text": "[slot, code]"
+          }
+        },
+        {
+          "say": "出力の二行目は位置 1 の郷土です。",
+          "speech": "出力のにぎょうめは位置いちの郷土です。",
+          "focus": [
+            10
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

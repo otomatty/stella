@@ -1,0 +1,521 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "2 冊の `shelfCode` を `{ shelfCode: oldShelf }` と `{ shelfCode: newShelf }` で取り出し、移動元と移動先を区別できる。",
+    "stuck": "二つの引数が同じキーを持つので、どちらの値かを本体で区別しにくい。",
+    "points": [
+      "二つの引数にある同名のキーを別名で受け、移動の向きを区別する。"
+    ],
+    "leaveOut": [
+      "別名と既定値を組み合わせる書き方。"
+    ]
+  },
+  "summary": [
+    "記録側のキーはどちらも shelfCode",
+    "キーの右に from と to を書く",
+    "札には from から to の順に並べる"
+  ],
+  "scenes": [
+    {
+      "id": "read-move-shelves",
+      "kind": "code",
+      "role": "example",
+      "title": "移動元と移動先に同じキーがある",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、オブジェクトの分割代入引数の構文は中カッコ中に、オブジェクトのプロパティ名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        }
+      ],
+      "code": [
+        "function moveTag(",
+        "  { shelfCode: from }: { shelfCode: string },",
+        "  { shelfCode: to }: { shelfCode: string },",
+        "): string {",
+        "  return `${from}→${to}`;",
+        "}",
+        "const kids = { shelfCode: \"児\" };",
+        "const archive = { shelfCode: \"資\" };",
+        "console.log(moveTag(kids, archive));",
+        "console.log(moveTag(archive, kids));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "kids",
+          "archive"
+        ]
+      },
+      "beats": [
+        {
+          "say": "資料の移動元と移動先を札に載せます。",
+          "type": [
+            6,
+            7
+          ]
+        },
+        {
+          "say": "移動元の棚の記録は kids です。",
+          "speech": "移動元の棚の記録はキッズです。",
+          "part": {
+            "line": 6,
+            "text": "kids"
+          },
+          "set": {
+            "kids": "{ shelfCode: \"児\" }"
+          }
+        },
+        {
+          "say": "移動先の棚の記録は archive です。",
+          "speech": "移動先の棚の記録はアーカイブです。",
+          "part": {
+            "line": 7,
+            "text": "archive"
+          },
+          "set": {
+            "archive": "{ shelfCode: \"資\" }"
+          }
+        },
+        {
+          "say": "記録側のキーはどちらも shelfCode です。",
+          "speech": "記録側のキーはどちらもシェルフコードです。",
+          "focus": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bind-move-aliases",
+      "kind": "code",
+      "role": "syntax",
+      "title": "同じキーの右に異なる名前を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "プロパティ名を別の引数名で受け取るには、:の後に引数名を指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "オブジェクトの分割代入では、コロン:のあとに変数名を指定すると、その名前の変数に代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでオブジェクトを分割代入する場合、分割代入引数の右にオブジェクトの型注釈を書きます。"
+        }
+      ],
+      "code": [
+        "function moveTag(",
+        "  { shelfCode: from }: { shelfCode: string },",
+        "  { shelfCode: to }: { shelfCode: string },",
+        "): string {",
+        "  return `${from}→${to}`;",
+        "}",
+        "const kids = { shelfCode: \"児\" };",
+        "const archive = { shelfCode: \"資\" };",
+        "console.log(moveTag(kids, archive));",
+        "console.log(moveTag(archive, kids));"
+      ],
+      "show": [
+        6,
+        7
+      ],
+      "beats": [
+        {
+          "say": "一つ目のキーの右に from を書きます。",
+          "speech": "ひとつめのキーの右にフロムを書きます。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode: from"
+          },
+          "type": [
+            0,
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "say": "二つ目のキーの右に to を書きます。",
+          "speech": "ふたつめのキーの右にトゥーを書きます。",
+          "part": {
+            "line": 2,
+            "text": "shelfCode: to"
+          },
+          "type": [
+            2
+          ]
+        },
+        {
+          "say": "右の型注釈では元のキーを書きます。",
+          "part": {
+            "line": 2,
+            "text": "{ shelfCode: string }"
+          }
+        },
+        {
+          "say": "本体では別名で受けた値を読みます。",
+          "speech": "本体では別名で受けた値を読みます。",
+          "part": {
+            "line": 4,
+            "text": "${from}→${to}"
+          },
+          "type": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-move-direction-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "移動元から並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "プロパティ名を別の引数名で受け取るには、:の後に引数名を指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function moveTag(",
+        "  { shelfCode: from }: { shelfCode: string },",
+        "  { shelfCode: to }: { shelfCode: string },",
+        "): string {",
+        "  // ここに入る行",
+        "}",
+        "console.log(moveTag(kids, archive));",
+        "",
+        "// A",
+        "  return `${to}→${from}`;",
+        "// B",
+        "  return `${from}→${from}`;",
+        "// C",
+        "  return `${from}→${to}`;"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "移動元から移動先の順に並べる行はどれでしょうか。",
+          "type": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-move-direction-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "移動元から並べるの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "プロパティ名を別の引数名で受け取るには、:の後に引数名を指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function moveTag(",
+        "  { shelfCode: from }: { shelfCode: string },",
+        "  { shelfCode: to }: { shelfCode: string },",
+        "): string {",
+        "  // ここに入る行",
+        "}",
+        "console.log(moveTag(kids, archive));",
+        "",
+        "// A",
+        "  return `${to}→${from}`;",
+        "// B",
+        "  return `${from}→${from}`;",
+        "// C",
+        "  return `${from}→${to}`;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            12
+          ]
+        },
+        {
+          "say": "A は移動先から移動元へ並べます。",
+          "speech": "エーは移動先から移動元へ並べます。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は移動元を両側に置きます。",
+          "speech": "ビーは移動元を両側に置きます。",
+          "focus": [
+            10,
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は移動元から移動先へ並べます。",
+          "speech": "シーは移動元から移動先へ並べます。",
+          "focus": [
+            12,
+            13
+          ],
+          "mark": [
+            {
+              "line": 13,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-move-aliases",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの棚の値が札に入るまで",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "プロパティ名を別の引数名で受け取るには、:の後に引数名を指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function moveTag(",
+        "  { shelfCode: from }: { shelfCode: string },",
+        "  { shelfCode: to }: { shelfCode: string },",
+        "): string {",
+        "  return `${from}→${to}`;",
+        "}",
+        "const kids = { shelfCode: \"児\" };",
+        "const archive = { shelfCode: \"資\" };",
+        "console.log(moveTag(kids, archive));",
+        "console.log(moveTag(archive, kids));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "一つ目",
+          "from",
+          "to",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "kids を一つ目の引数に渡します。",
+          "speech": "キッズをひとつめの引数に渡します。",
+          "part": {
+            "line": 8,
+            "text": "kids"
+          },
+          "type": [
+            8
+          ],
+          "set": {
+            "一つ目": "{ shelfCode: \"児\" }"
+          }
+        },
+        {
+          "say": "児の値が from に入ります。",
+          "speech": "じの値がフロムに入ります。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode: from"
+          },
+          "set": {
+            "from": "\"児\""
+          }
+        },
+        {
+          "say": "次の archive から資が to に入ります。",
+          "speech": "次のアーカイブからしがトゥーに入ります。",
+          "part": {
+            "line": 2,
+            "text": "shelfCode: to"
+          },
+          "set": {
+            "to": "\"資\""
+          }
+        },
+        {
+          "say": "札には from から to の順に並べます。",
+          "speech": "札にはフロムからトゥーの順に並べます。",
+          "part": {
+            "line": 4,
+            "text": "${from}→${to}"
+          },
+          "set": {
+            "戻り値": "\"児→資\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-move-directions",
+      "kind": "code",
+      "role": "apply",
+      "title": "引数を入れ替えたときの札",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "プロパティ名を別の引数名で受け取るには、:の後に引数名を指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function moveTag(",
+        "  { shelfCode: from }: { shelfCode: string },",
+        "  { shelfCode: to }: { shelfCode: string },",
+        "): string {",
+        "  return `${from}→${to}`;",
+        "}",
+        "const kids = { shelfCode: \"児\" };",
+        "const archive = { shelfCode: \"資\" };",
+        "console.log(moveTag(kids, archive));",
+        "console.log(moveTag(archive, kids));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "moveTag(kids, archive)",
+            "result": "児→資"
+          },
+          {
+            "call": "moveTag(archive, kids)",
+            "result": "資→児"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の札は児の棚から資の棚へ向かいます。",
+          "part": {
+            "line": 8,
+            "text": "moveTag(kids, archive)"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "今度は archive を一つ目に渡します。",
+          "speech": "今度はアーカイブをひとつめに渡します。",
+          "part": {
+            "line": 9,
+            "text": "archive"
+          },
+          "type": [
+            9
+          ]
+        },
+        {
+          "say": "二つ目に渡した kids は移動先になります。",
+          "speech": "ふたつめに渡したキッズは移動先になります。",
+          "part": {
+            "line": 9,
+            "text": "kids"
+          }
+        },
+        {
+          "say": "二つ目の札は資の棚から児の棚へ向かいます。",
+          "part": {
+            "line": 9,
+            "text": "moveTag(archive, kids)"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`reserveDesk({ deskNo, loanDays = 7 }: { deskNo: number; loanDays?: number })` で、`loanDays` を省略すると 7 を使える。",
+    "stuck": "日数を省いた予約と、日数にゼロを指定した予約を混同しやすい。",
+    "points": [
+      "型で省略を許す項目と、分割代入で指定する既定値を対応させる。"
+    ],
+    "leaveOut": [
+      "引数全体の既定値と、複数の項目の既定値。"
+    ]
+  },
+  "summary": [
+    "型の days に疑問符を付ける",
+    "days を省くと既定値の 7 が入る",
+    "指定された 0 はそのまま使う"
+  ],
+  "scenes": [
+    {
+      "id": "read-desk-reservations",
+      "kind": "code",
+      "role": "example",
+      "title": "日数を省いた予約と当日の予約",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、分割代入引数に対応するオブジェクトプロパティや配列要素が無い場合、undefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでデフォルト引数を型注釈する場合、オブジェクトではプロパティを?でオプションにします。"
+        }
+      ],
+      "code": [
+        "function deskTag(",
+        "  { deskNo, days = 7 }: { deskNo: number; days?: number },",
+        "): string {",
+        "  return `${deskNo}席${days}日`;",
+        "}",
+        "const sameDay = { deskNo: 2, days: 0 };",
+        "console.log(deskTag({ deskNo: 2 }));",
+        "console.log(deskTag(sameDay));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "席番号",
+          "日数の指定"
+        ]
+      },
+      "beats": [
+        {
+          "say": "予約した閲覧席に日数を書いた札を出します。",
+          "type": [
+            6
+          ]
+        },
+        {
+          "say": "どちらの予約も 2 番席です。",
+          "speech": "どちらの予約もに番席です。",
+          "part": {
+            "line": 6,
+            "text": "deskNo: 2"
+          },
+          "set": {
+            "席番号": "2"
+          }
+        },
+        {
+          "say": "この予約では日数の項目を省いています。",
+          "part": {
+            "line": 6,
+            "text": "{ deskNo: 2 }"
+          },
+          "set": {
+            "日数の指定": "なし"
+          }
+        },
+        {
+          "say": "当日の予約では日数に 0 を指定します。",
+          "speech": "当日の予約では日数にゼロを指定します。",
+          "part": {
+            "line": 5,
+            "text": "days: 0"
+          },
+          "type": [
+            5,
+            7
+          ],
+          "set": {
+            "日数の指定": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-desk-days-default",
+      "kind": "code",
+      "role": "syntax",
+      "title": "省略できる日数に既定値を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでデフォルト引数を型注釈する場合、オブジェクトではプロパティを?でオプションにします。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function deskTag(",
+        "  { deskNo, days = 7 }: { deskNo: number; days?: number },",
+        "): string {",
+        "  return `${deskNo}席${days}日`;",
+        "}",
+        "const sameDay = { deskNo: 2, days: 0 };",
+        "console.log(deskTag({ deskNo: 2 }));",
+        "console.log(deskTag(sameDay));"
+      ],
+      "show": [
+        6
+      ],
+      "beats": [
+        {
+          "say": "型の days に疑問符を付けます。",
+          "speech": "型のデイズに疑問符を付けます。",
+          "part": {
+            "line": 1,
+            "text": "days?"
+          },
+          "type": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "say": "呼び出し側では日数を省けます。",
+          "part": {
+            "line": 6,
+            "text": "{ deskNo: 2 }"
+          }
+        },
+        {
+          "say": "取り出す側の days に既定値の 7 を書きます。",
+          "speech": "取り出す側のデイズに既定値のななを書きます。",
+          "part": {
+            "line": 1,
+            "text": "days = 7"
+          }
+        },
+        {
+          "say": "決まった日数を札の文字列に入れます。",
+          "speech": "決まった日数を札の文字列に入れます。",
+          "part": {
+            "line": 3,
+            "text": "${days}"
+          },
+          "type": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-days-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "省略時に七日を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでデフォルト引数を型注釈する場合、オブジェクトではプロパティを?でオプションにします。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入では、=のあとにデフォルト値が指定できます。デフォルト値は値が、undefinedのときに代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function deskTag(",
+        "  // ここに入る行",
+        "): string {",
+        "  return `${deskNo}席${days}日`;",
+        "}",
+        "console.log(deskTag({ deskNo: 2 }));",
+        "",
+        "// A",
+        "  { deskNo, days = 7 }: { deskNo: number; days?: number },",
+        "// B",
+        "  { deskNo, days = 0 }: { deskNo: number; days?: number },",
+        "// C",
+        "  { deskNo, days = 2 }: { deskNo: number; days?: number },"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "日数を省いた予約に 7 日を使う仮引数はどれですか。",
+          "type": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-days-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "省略時に七日を使うの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "TypeScriptでデフォルト引数を型注釈する場合、オブジェクトではプロパティを?でオプションにします。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入では、=のあとにデフォルト値が指定できます。デフォルト値は値が、undefinedのときに代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function deskTag(",
+        "  // ここに入る行",
+        "): string {",
+        "  return `${deskNo}席${days}日`;",
+        "}",
+        "console.log(deskTag({ deskNo: 2 }));",
+        "",
+        "// A",
+        "  { deskNo, days = 7 }: { deskNo: number; days?: number },",
+        "// B",
+        "  { deskNo, days = 0 }: { deskNo: number; days?: number },",
+        "// C",
+        "  { deskNo, days = 2 }: { deskNo: number; days?: number },"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "say": "A は日数が無いときに 7 を入れます。",
+          "speech": "エーは日数が無いときにななを入れます。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は日数が無いときに 0 を入れます。",
+          "speech": "ビーは日数が無いときにゼロを入れます。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は日数が無いときに 2 を入れます。",
+          "speech": "シーは日数が無いときににを入れます。",
+          "focus": [
+            11,
+            12
+          ],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-omitted-days",
+      "kind": "code",
+      "role": "apply",
+      "title": "日数を省いた予約を札にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptでは、分割代入引数に対応するオブジェクトプロパティや配列要素が無い場合、undefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入では、=のあとにデフォルト値が指定できます。デフォルト値は値が、undefinedのときに代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function deskTag(",
+        "  { deskNo, days = 7 }: { deskNo: number; days?: number },",
+        "): string {",
+        "  return `${deskNo}席${days}日`;",
+        "}",
+        "const sameDay = { deskNo: 2, days: 0 };",
+        "console.log(deskTag({ deskNo: 2 }));",
+        "console.log(deskTag(sameDay));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "引数",
+          "deskNo",
+          "days",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "席番号だけを渡します。",
+          "part": {
+            "line": 6,
+            "text": "{ deskNo: 2 }"
+          },
+          "type": [
+            6
+          ],
+          "set": {
+            "引数": "{ deskNo: 2 }"
+          }
+        },
+        {
+          "say": "deskNo には 2 が入ります。",
+          "speech": "デスクナンバーにはにが入ります。",
+          "part": {
+            "line": 1,
+            "text": "deskNo"
+          },
+          "set": {
+            "deskNo": "2"
+          }
+        },
+        {
+          "say": "days を省くと既定値の 7 が入ります。",
+          "speech": "デイズを省くと既定値のななが入ります。",
+          "part": {
+            "line": 1,
+            "text": "days = 7"
+          },
+          "set": {
+            "days": "7"
+          }
+        },
+        {
+          "say": "札の文字列は 2 席 7 日です。",
+          "speech": "札の文字列はにせきなのかです。",
+          "part": {
+            "line": 3,
+            "text": "`${deskNo}席${days}日`"
+          },
+          "set": {
+            "戻り値": "\"2席7日\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-desk-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "省略した日数とゼロの結果を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-destructuring-assignment-from-objects",
+          "quote": "分割代入では、=のあとにデフォルト値が指定できます。デフォルト値は値が、undefinedのときに代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function deskTag(",
+        "  { deskNo, days = 7 }: { deskNo: number; days?: number },",
+        "): string {",
+        "  return `${deskNo}席${days}日`;",
+        "}",
+        "const sameDay = { deskNo: 2, days: 0 };",
+        "console.log(deskTag({ deskNo: 2 }));",
+        "console.log(deskTag(sameDay));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "deskTag({ deskNo: 2 })",
+            "result": "2席7日"
+          },
+          {
+            "call": "deskTag(sameDay)",
+            "result": "2席0日"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "日数を省いた予約は 2 席 7 日と返ります。",
+          "speech": "日数を省いた予約はにせきなのかと返ります。",
+          "part": {
+            "line": 6,
+            "text": "deskTag({ deskNo: 2 })"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "次に日数を 0 にした予約を渡します。",
+          "speech": "次に日数をゼロにした予約を渡します。",
+          "part": {
+            "line": 7,
+            "text": "sameDay"
+          },
+          "type": [
+            7
+          ]
+        },
+        {
+          "say": "指定された 0 はそのまま使います。",
+          "speech": "指定されたゼロはそのまま使います。",
+          "part": {
+            "line": 5,
+            "text": "days: 0"
+          }
+        },
+        {
+          "say": "この予約は 2 席 0 日と返ります。",
+          "speech": "この予約はにせきゼロにちと返ります。",
+          "part": {
+            "line": 7,
+            "text": "deskTag(sameDay)"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

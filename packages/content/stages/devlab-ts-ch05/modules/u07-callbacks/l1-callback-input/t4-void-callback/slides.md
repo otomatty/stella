@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-void-type, SRC-mdn-js-array-entries-20261204, SRC-typescriptlang-handbook-functions-20261205, SRC-typescriptbook-functions-callback-functions]
+sourceRefs: [SRC-typescriptbook-functions-void-type, SRC-mdn-js-array-entries-20261204, SRC-typescriptlang-handbook-functions-20261205, SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-string]
 id: 7-1-4
 title: 結果を受け取らずに呼ぶ
 takeaway: "戻り値を使わない処理は void のコールバック関数で受け取り、必要な値を引数に渡して呼びます。"

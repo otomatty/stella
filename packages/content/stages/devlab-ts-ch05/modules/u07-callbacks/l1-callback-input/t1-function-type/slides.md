@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-type-declaration, SRC-typescriptbook-functions-callback-functions]
+sourceRefs: [SRC-typescriptbook-functions-function-type-declaration, SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-arrow-functions, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119]
 id: 7-1-1
 title: 引数に関数の型を書く
 takeaway: "関数型の左に受け取る値の型、右に返す値の型を書き、呼び出したい処理を引数で受け取ります。"
