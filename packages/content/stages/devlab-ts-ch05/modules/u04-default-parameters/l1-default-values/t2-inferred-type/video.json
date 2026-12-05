@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`loanLimit(days = 14)` の `days` を関数内で `number` として使える。",
     "stuck": "引数を省略できると、関数の中で日数をそのまま掛け算に使えるか迷う。",
-    "points": [
-      "数値の既定値から決まる number を、関数の中でそのまま使います。"
-    ],
-    "leaveOut": [
-      "型の推論が複数の候補を持つ場合"
-    ]
+    "points": ["数値の既定値から決まる number を、関数の中でそのまま使います。"],
+    "leaveOut": ["型の推論が複数の候補を持つ場合"]
   },
   "summary": [
     "数値の既定値から引数の型が number に決まります。",
@@ -76,7 +72,7 @@
       "id": "infer-days-number",
       "kind": "code",
       "role": "syntax",
-      "title": "既定値から days の型が決まる",
+      "title": "日数の型を既定値から決める",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
@@ -91,17 +87,11 @@
           "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
         }
       ],
-      "code": [
-        "function loanLimit(days = 14): number {",
-        "  return days * 24;",
-        "}"
-      ],
+      "code": ["function loanLimit(days = 14): number {", "  return days * 24;", "}"],
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "days の型"
-        ]
+        "items": ["days の型"]
       },
       "beats": [
         {
@@ -111,9 +101,7 @@
             "line": 0,
             "text": "14"
           },
-          "type": [
-            0
-          ]
+          "type": [0]
         },
         {
           "say": "数値の既定値から、引数の型が number に決まります。",
@@ -133,10 +121,7 @@
             "line": 1,
             "text": "days"
           },
-          "type": [
-            1,
-            2
-          ]
+          "type": [1, 2]
         },
         {
           "say": "days を 24 倍して、日数を時間に直します。",
@@ -179,25 +164,13 @@
         "// C",
         "loanLimit();"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "think": 5,
       "beats": [
         {
           "say": "指定した 7 日を時間に直す呼び出しはどれですか。",
           "speech": "指定したなのかを時間に直す呼び出しはどれですか。",
-          "type": [
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ]
+          "type": [4, 5, 6, 7, 8, 9]
         }
       ]
     },
@@ -237,10 +210,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 5,
@@ -251,10 +221,7 @@
         {
           "say": "A は、数値の 7 を days に渡します。",
           "speech": "エーは、数値のななをデイズに渡します。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -265,10 +232,7 @@
         {
           "say": "B は、文字列を数値の引数に渡しています。",
           "speech": "ビーは、文字列を数値の引数に渡しています。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -279,10 +243,7 @@
         {
           "say": "C は、既定値の 14 日を使います。",
           "speech": "シーは、既定値のじゅうよっかを使います。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -321,10 +282,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "days",
-          "戻り値"
-        ]
+        "items": ["days", "戻り値"]
       },
       "beats": [
         {
@@ -440,9 +398,7 @@
             "line": 3,
             "text": "loanLimit()"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "7 日を指定した資料では 168 時間です。",
@@ -451,9 +407,7 @@
             "line": 4,
             "text": "loanLimit(7)"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     },
@@ -480,12 +434,7 @@
         "",
         "// Argument of type 'string' is not assignable to parameter of type 'number'."
       ],
-      "show": [
-        0,
-        1,
-        2,
-        4
-      ],
+      "show": [0, 1, 2, 4],
       "beats": [
         {
           "say": "引用符で囲んだ 7 は文字列です。",
@@ -494,9 +443,7 @@
             "line": 3,
             "text": "\"7\""
           },
-          "type": [
-            3
-          ],
+          "type": [3],
           "mark": [
             {
               "line": 3,
@@ -514,12 +461,8 @@
         },
         {
           "say": "文字列は数値の引数に渡せないと表示されます。",
-          "type": [
-            5
-          ],
-          "focus": [
-            5
-          ]
+          "type": [5],
+          "focus": [5]
         }
       ]
     }

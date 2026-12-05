@@ -165,11 +165,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4-1-1 | `l1-default-values/t1-default-parameter` | 引数に既定値を書く | `showDesk(deskCode: string = "北")` と書き、`showDesk()` で「北」の窓口案内を作れる。 | デフォルト引数 | — | 未作成 |
-| 4-1-2 | `l1-default-values/t2-inferred-type` | 既定値から引数の型を決める | `loanLimit(days = 14)` の `days` を関数内で `number` として使える。 | — | 問1〜問4 | 未作成 |
-| 4-1-3 | `l1-default-values/t3-explicit-undefined` | undefined を渡して既定値を使う | `openingHour(hour = 9)` に `undefined` を渡すと 9、`0` を渡すと 0 を使うことを確かめられる。 | — | — | 未作成 |
-| 4-1-4 | `l1-default-values/t4-multiple-defaults` | 引数ごとに既定値を書く | `deskHours(opens = 9, closes = 18)` を `deskHours(undefined, 20)` と呼び、開室は 9 時のまま閉室時刻だけを変えられる。 | — | 問5〜問20 | 未作成 |
-| 4-1-5 | `l1-default-values/t5-page-offset` | ページ番号を添字に直す | 1 ページ 6 件の予約一覧で `(pageNo - 1) * batchSize` から 2 ページ目の開始添字 6 を求めて切り出せる。 | — | 応用問題 | 未作成 |
+| 4-1-1 | `l1-default-values/t1-default-parameter` | 引数に既定値を書く | `showDesk(deskCode: string = "北")` と書き、`showDesk()` で「北」の窓口案内を作れる。 | デフォルト引数 | — | 新方式 |
+| 4-1-2 | `l1-default-values/t2-inferred-type` | 既定値から引数の型を決める | `loanLimit(days = 14)` の `days` を関数内で `number` として使える。 | — | 問1〜問4 | 新方式 |
+| 4-1-3 | `l1-default-values/t3-explicit-undefined` | undefined を渡して既定値を使う | `openingHour(hour = 9)` に `undefined` を渡すと 9、`0` を渡すと 0 を使うことを確かめられる。 | — | — | 新方式 |
+| 4-1-4 | `l1-default-values/t4-multiple-defaults` | 引数ごとに既定値を書く | `deskHours(opens = 9, closes = 18)` を `deskHours(undefined, 20)` と呼び、開室は 9 時のまま閉室時刻だけを変えられる。 | — | 問5〜問20 | 新方式 |
+| 4-1-5 | `l1-default-values/t5-page-offset` | ページ番号を添字に直す | 1 ページ 6 件の予約一覧で `(pageNo - 1) * batchSize` から 2 ページ目の開始添字 6 を求めて切り出せる。 | — | 応用問題 | 新方式 |
 
 問1 の型テストは引数を省略できることと、戻り値が `string` であることを確かめます。既定値の評価後は本文でその型の値を使えます。4-1-3 の明示的な `undefined` は、問5 で既定値を持つ引数を複数扱う際に先に確認します。ページが範囲を超える場合や 1 未満の場合は、応用問題の条件に沿って確かめます。
 
@@ -183,10 +183,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5-1-1 | `l1-rest-arguments/t1-rest-array` | 並んだ引数を配列で受ける | `collectShelfMarks(...marks: string[])` に `"A"` と `"C"` を渡し、関数内で `marks` を配列として読める。 | 残余引数 | 問1 | 未作成 |
-| 5-1-2 | `l1-rest-arguments/t2-first-required` | 先頭の引数を必須にする | `shelfNotice(roomCode: string, ...shelfNos: number[])` と書き、少なくとも閲覧室の番号を渡す呼び出しにできる。 | — | — | 未作成 |
-| 5-1-3 | `l1-rest-arguments/t3-spread-call` | 配列を呼び出しの引数に広げる | `const shelfNos = [2, 5]` を `shelfNotice("西", ...shelfNos)` で個別の棚番号として渡せる。 | — | — | 未作成 |
-| 5-1-4 | `l1-rest-arguments/t4-rest-tuple` | タプル型で残りの要素を表す | `[string, ...number[]]` と書き、`["西", 2, 5]` と `["西"]` を受け付ける引数の並びを表せる。 | — | 問2〜問6 | 未作成 |
+| 5-1-1 | `l1-rest-arguments/t1-rest-array` | 並んだ引数を配列で受ける | `collectShelfMarks(...marks: string[])` に `"A"` と `"C"` を渡し、関数内で `marks` を配列として読める。 | 残余引数 | 問1 | 新方式 |
+| 5-1-2 | `l1-rest-arguments/t2-first-required` | 先頭の引数を必須にする | `shelfNotice(roomCode: string, ...shelfNos: number[])` と書き、少なくとも閲覧室の番号を渡す呼び出しにできる。 | — | — | 新方式 |
+| 5-1-3 | `l1-rest-arguments/t3-spread-call` | 配列を呼び出しの引数に広げる | `const shelfNos = [2, 5]` を `shelfNotice("西", ...shelfNos)` で個別の棚番号として渡せる。 | — | — | 新方式 |
+| 5-1-4 | `l1-rest-arguments/t4-rest-tuple` | タプル型で残りの要素を表す | `[string, ...number[]]` と書き、`["西", 2, 5]` と `["西"]` を受け付ける引数の並びを表せる。 | — | 問2〜問6 | 新方式 |
 
 問1 は引数 0 個で呼ぶと空配列を受け取ります。問2・問3 は先頭の値だけを必須にし、解答例は残りを `Math.max`・`Math.min` に広げます。5-1-4 のタプル型はテストの引数の並びを読むためにも使います。
 
@@ -194,10 +194,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5-2-1 | `l2-rest-processing/t1-empty-input` | 引数が 0 個のときの結果を決める | 冊数の記録が 0 件なら 0 冊を返し、1 件以上なら記録から平均を求められる。 | — | 問7〜問15 | 未作成 |
-| 5-2-2 | `l2-rest-processing/t2-push-length` | 追加後の長さを受け取る | `waitingSeats` に追加の席番号を `push(...newSeats)` で足し、その呼び出しが返した人数を使える。 | — | 問16・問17 | 未作成 |
-| 5-2-3 | `l2-rest-processing/t3-array-arguments` | 配列を何個でも受け取る | `collectShelves(...rooms: (readonly string[])[])` と書き、閲覧室ごとの棚札の配列を順に取り出せる。 | — | 問18〜問20 | 未作成 |
-| 5-2-4 | `l2-rest-processing/t4-trim-delimiters` | 両端の区切りだけを消す | `"--児童-閲覧--".replace(/^-+\|-+$/g, "")` で内側のハイフンを残して棚札を「児童-閲覧」に整えられる。 | — | 応用問題 | 未作成 |
+| 5-2-1 | `l2-rest-processing/t1-empty-input` | 引数が 0 個のときの結果を決める | 冊数の記録が 0 件なら 0 冊を返し、1 件以上なら記録から平均を求められる。 | — | 問7〜問15 | 新方式 |
+| 5-2-2 | `l2-rest-processing/t2-push-length` | 追加後の長さを受け取る | `waitingSeats` に追加の席番号を `push(...newSeats)` で足し、その呼び出しが返した人数を使える。 | — | 問16・問17 | 新方式 |
+| 5-2-3 | `l2-rest-processing/t3-array-arguments` | 配列を何個でも受け取る | `collectShelves(...rooms: (readonly string[])[])` と書き、閲覧室ごとの棚札の配列を順に取り出せる。 | — | 問18〜問20 | 新方式 |
+| 5-2-4 | `l2-rest-processing/t4-trim-delimiters` | 両端の区切りだけを消す | `"--児童-閲覧--".replace(/^-+\|-+$/g, "")` で内側のハイフンを残して棚札を「児童-閲覧」に整えられる。 | — | 応用問題 | 新方式 |
 
 問8・問9 は `every`・`some`、問12 はユニオン型の配列と早期 `return`、問20 は最初に出た順で重複を除く 04章の書き方を使います。問17 は配列を 1 個受け取り、呼び出しのときだけ展開します。応用問題の区切りの除去は、置き換えた後に空になった項目も確かめます。
 

@@ -3,18 +3,10 @@
   "brief": {
     "goal": "`showDesk(deskCode: string = \"北\")` と書き、`showDesk()` で「北」の窓口案内を作れる。",
     "stuck": "通常の北窓口の案内で、呼び出すたびに窓口を指定する手間を省きたい。",
-    "points": [
-      "引数の右に = と既定値を書くと、その引数を省略できます。"
-    ],
-    "leaveOut": [
-      "既定値から引数の型を推論する仕組み",
-      "undefined を明示する呼び出し"
-    ]
+    "points": ["引数の右に = と既定値を書くと、その引数を省略できます。"],
+    "leaveOut": ["既定値から引数の型を推論する仕組み", "undefined を明示する呼び出し"]
   },
-  "summary": [
-    "引数の右に等号と既定値を書きます。",
-    "引数を省略すると、既定値が入ります。"
-  ],
+  "summary": ["引数の右に等号と既定値を書きます。", "引数を省略すると、既定値が入ります。"],
   "scenes": [
     {
       "id": "desk-code-at-call",
@@ -32,19 +24,19 @@
         }
       ],
       "code": [
-        "function showDesk(deskCode: string): string {",
+        "function showDesk(deskCode = \"北\"): string {",
         "  return `${deskCode}窓口へ`;",
         "}",
-        "console.log(showDesk(\"北\"));",
+        "console.log(showDesk());",
         "console.log(showDesk(\"南\"));"
       ],
-      "show": true,
+      "show": [3, 4],
       "beats": [
         {
           "say": "町の図書室では、通常は北の窓口を案内します。",
           "part": {
             "line": 3,
-            "text": "\"北\""
+            "text": "showDesk()"
           }
         },
         {
@@ -59,13 +51,12 @@
           "part": {
             "line": 1,
             "text": "${deskCode}"
-          }
+          },
+          "type": [0, 1, 2]
         },
         {
-          "say": "通常の北は、関数の中で決めておけるでしょうか。",
-          "focus": [
-            0
-          ]
+          "say": "窓口を省略した日は、どこで北を指定するのでしょうか。",
+          "focus": [0]
         }
       ]
     },
@@ -94,15 +85,10 @@
         "}",
         "console.log(showDesk());"
       ],
-      "show": [
-        1,
-        2
-      ],
+      "show": [1, 2],
       "panel": {
         "kind": "values",
-        "items": [
-          "deskCode"
-        ]
+        "items": ["deskCode"]
       },
       "beats": [
         {
@@ -111,9 +97,7 @@
             "line": 0,
             "text": "= \"北\""
           },
-          "type": [
-            0
-          ]
+          "type": [0]
         },
         {
           "say": "呼び出しでは窓口の指定を省略できます。",
@@ -121,9 +105,7 @@
             "line": 3,
             "text": "showDesk()"
           },
-          "type": [
-            3
-          ]
+          "type": [3]
         },
         {
           "say": "引数を省略すると、既定値が入ります。",
@@ -174,21 +156,16 @@
         "// B",
         "function showDesk(deskCode: string = \"北\"): string {",
         "// C",
-        "function showDesk(deskCode: string = \"南\"): string {"
+        "function showDesk(deskCode: string = \"南\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}"
       ],
-      "show": [],
+      "show": [6, 7],
       "think": 5,
       "beats": [
         {
           "say": "型注釈も書くなら、北を既定値にする行はどれですか。",
-          "type": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5
-          ]
+          "type": [0, 1, 2, 3, 4, 5]
         }
       ]
     },
@@ -217,17 +194,16 @@
         "// B",
         "function showDesk(deskCode: string = \"北\"): string {",
         "// C",
-        "function showDesk(deskCode: string = \"南\"): string {"
+        "function showDesk(deskCode: string = \"南\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}"
       ],
       "show": true,
       "beats": [
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 3,
@@ -238,10 +214,7 @@
         {
           "say": "A は、型注釈だけで、既定値がありません。",
           "speech": "エーは、型注釈だけで、既定値がありません。",
-          "focus": [
-            0,
-            1
-          ],
+          "focus": [0, 1],
           "mark": [
             {
               "line": 1,
@@ -252,10 +225,7 @@
         {
           "say": "B は、型注釈のあとに、既定値の北を書いています。",
           "speech": "ビーは、型注釈のあとに、既定値の北を書いています。",
-          "focus": [
-            2,
-            3
-          ],
+          "focus": [2, 3],
           "mark": [
             {
               "line": 3,
@@ -266,10 +236,7 @@
         {
           "say": "C は、既定値が南です。",
           "speech": "シーは、既定値が南です。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -308,10 +275,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "deskCode",
-          "案内"
-        ]
+        "items": ["deskCode", "案内"]
       },
       "beats": [
         {
@@ -414,32 +378,20 @@
       },
       "beats": [
         {
-          "say": "窓口を省略した日は、北窓口へと表示されます。",
+          "say": "窓口を省略すると、「北窓口へ」が表示されます。",
           "part": {
             "line": 3,
             "text": "showDesk()"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
-          "say": "南を指定した日は、南窓口へと表示されます。",
+          "say": "南を指定すると、「南窓口へ」が表示されます。",
           "part": {
             "line": 4,
             "text": "showDesk(\"南\")"
           },
-          "row": [
-            1
-          ]
-        },
-        {
-          "say": "どちらの案内も、戻り値の型は string です。",
-          "speech": "どちらの案内も、戻り値の型はストリングです。",
-          "part": {
-            "line": 0,
-            "text": "string"
-          }
+          "row": [1]
         }
       ]
     }

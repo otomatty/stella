@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-default-parameters]
+sourceRefs: [SRC-typescriptbook-functions-default-parameters, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119]
 id: 4-1-1
 title: 引数に既定値を書く
 takeaway: "引数の右に = と既定値を書くと、呼び出しでその引数を省略できます。"

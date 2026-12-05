@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-default-parameters]
+sourceRefs: [SRC-typescriptbook-functions-default-parameters, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-functions-function-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-mdn-js-return-20261119]
 id: 4-1-2
 title: 既定値から引数の型を決める
 takeaway: "数値の既定値を書いた引数は、関数の中で number として使えます。"

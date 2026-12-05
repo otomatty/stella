@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-default-parameters]
+sourceRefs: [SRC-typescriptbook-functions-default-parameters, SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-string]
 id: 4-1-4
 title: 引数ごとに既定値を書く
 takeaway: "既定値を引数ごとに書くと、変えたい位置にだけ値を渡せます。"

@@ -312,6 +312,10 @@
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
           "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "Property 'push' does not exist on type 'readonly number[]'."
         }
       ],
       "code": [

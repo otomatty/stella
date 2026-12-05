@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`deskHours(opens = 9, closes = 18)` を `deskHours(undefined, 20)` と呼び、開室は 9 時のまま閉室時刻だけを変えられる。",
     "stuck": "閉室時刻だけを変えるつもりで、最初の引数に新しい時刻を書いてしまう。",
-    "points": [
-      "既定値を引数ごとに書き、前の既定値を使う位置には undefined を渡します。"
-    ],
-    "leaveOut": [
-      "引数をオブジェクトで渡す書き方"
-    ]
+    "points": ["既定値を引数ごとに書き、前の既定値を使う位置には undefined を渡します。"],
+    "leaveOut": ["引数をオブジェクトで渡す書き方"]
   },
   "summary": [
     "開室と閉室の既定値を別々に書きます。",
@@ -44,9 +40,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "opens"
-        ]
+        "items": ["opens"]
       },
       "beats": [
         {
@@ -110,16 +104,10 @@
         "}",
         "console.log(deskHours(undefined, 20));"
       ],
-      "show": [
-        1,
-        2
-      ],
+      "show": [1, 2],
       "panel": {
         "kind": "values",
-        "items": [
-          "opens",
-          "closes"
-        ]
+        "items": ["opens", "closes"]
       },
       "beats": [
         {
@@ -128,9 +116,7 @@
             "line": 0,
             "text": "opens = 9, closes = 18"
           },
-          "type": [
-            0
-          ]
+          "type": [0]
         },
         {
           "say": "前の既定値を使う位置には undefined を渡します。",
@@ -139,9 +125,7 @@
             "line": 3,
             "text": "undefined"
           },
-          "type": [
-            3
-          ]
+          "type": [3]
         },
         {
           "say": "opens には既定値の 9 が入ります。",
@@ -179,7 +163,7 @@
       "id": "choose-late-closing-quiz",
       "kind": "code",
       "role": "quiz",
-      "title": "閉室だけを二十時にする呼び出し",
+      "title": "閉室だけを二十時にする",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
@@ -206,25 +190,13 @@
         "// C",
         "deskHours(10);"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "think": 5,
       "beats": [
         {
           "say": "閉室時刻だけを 20 時に変える呼び出しはどれですか。",
           "speech": "閉室時刻だけをにじゅうじに変える呼び出しはどれですか。",
-          "type": [
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ]
+          "type": [4, 5, 6, 7, 8, 9]
         }
       ]
     },
@@ -232,7 +204,7 @@
       "id": "choose-late-closing-answer",
       "kind": "code",
       "role": "answer",
-      "title": "閉室だけを二十時にする呼び出しの答え",
+      "title": "閉室時刻の答え",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
@@ -264,10 +236,7 @@
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6],
           "mark": [
             {
               "line": 7,
@@ -278,10 +247,7 @@
         {
           "say": "A は、開室時刻も 10 時に変わります。",
           "speech": "エーは、開室時刻もじゅうじに変わります。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -292,10 +258,7 @@
         {
           "say": "B は、開室時刻は既定の 9 時のままです。",
           "speech": "ビーは、開室時刻は既定のくじのままです。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -306,10 +269,7 @@
         {
           "say": "C は、閉室時刻には既定値の 18 時が入ります。",
           "speech": "シーは、閉室時刻には既定値のじゅうはちじが入ります。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -345,19 +305,10 @@
         "console.log(deskHours(undefined, 20));",
         "console.log(deskHours(10, 20));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "panel": {
         "kind": "values",
-        "items": [
-          "opens",
-          "closes",
-          "案内"
-        ]
+        "items": ["opens", "closes", "案内"]
       },
       "beats": [
         {
@@ -372,10 +323,10 @@
           }
         },
         {
-          "say": "指定した 20 は閉室時刻に入ります。",
-          "speech": "指定したにじゅうは閉室時刻に入ります。",
+          "say": "閉室時刻には指定した 20 が入ります。",
+          "speech": "閉室時刻には指定したにじゅうが入ります。",
           "part": {
-            "line": 4,
+            "line": 3,
             "text": "20"
           },
           "set": {
@@ -399,9 +350,7 @@
             "line": 4,
             "text": "10"
           },
-          "type": [
-            4
-          ],
+          "type": [4],
           "set": {
             "opens": "10"
           }
@@ -471,9 +420,7 @@
             "line": 3,
             "text": "deskHours()"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "10 だけを渡すと、開室時刻だけが変わります。",
@@ -482,19 +429,16 @@
             "line": 4,
             "text": "10"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         },
         {
-          "say": "催しの日は、通常の開室時刻のまま閉室を延ばせます。",
+          "say": "開室が 9 時のまま、閉室が 20 時になります。",
           "part": {
             "line": 5,
             "text": "undefined, 20"
           },
-          "row": [
-            2
-          ]
+          "row": [2],
+          "speech": "開室がくじのまま、閉室がにじゅうじになります。"
         }
       ]
     }

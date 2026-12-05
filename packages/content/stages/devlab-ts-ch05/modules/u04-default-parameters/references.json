@@ -1,37 +1,54 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u04-default-parameters@5",
-  "contentHash": "ff8e7176ae77f7e9e74b74baebb271cb3c3ce2ba54c2d84528e1380a9c287afb",
+  "unitId": "devlab-ts-ch05/u04-default-parameters@6",
+  "contentHash": "9b74b4dd02f5f3480c4428a238987aadf285f4b5cf5080823b707ce83886df13",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-default-values/t1-default-parameter/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
-      "usedFor": "引数の右に既定値を書き、窓口を省略した場合と指定した場合の案内を説明。",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。関数定義で窓口の既定値を指定し、呼び出しで窓口を省略した場合と指定した場合を絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-default-values/t2-inferred-type/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
-      "usedFor": "数値の既定値から引数の型が決まり、本文で日数を時間に換算できることを説明。",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptlang-handbook-functions-20261205",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。既定値から日数の型を推論し、数値と文字列を渡した場合の違いを絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-default-values/t3-explicit-undefined/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
-      "usedFor": "省略と明示的な undefined で既定値を使い、指定した 0 をそのまま返すことを説明。",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。省略と明示的な undefined で既定値を使い、数値の 0 を渡した場合と絵コンテで比較。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-default-values/t4-multiple-defaults/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-functions-default-parameters"],
-      "usedFor": "開室・閉室の既定値を別々に書き、閉室だけ指定する呼び出しを説明。",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。開室と閉室の既定値を別々に書き、閉室だけを指定する呼び出しを絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -41,9 +58,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-default-parameters",
         "SRC-mdn-js-array-slice-20261203",
-        "SRC-mdn-js-array-from"
+        "SRC-mdn-js-array-from",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-statements-exception"
       ],
-      "usedFor": "予約番号を用意し、既定のページ番号と件数を使って開始添字を計算し、配列を切り出す処理を説明。",
+      "usedFor": "スライドと絵コンテで参照。ページ番号を開始添字に換算し、配列の切り出しと範囲外の挙動を絵コンテで確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

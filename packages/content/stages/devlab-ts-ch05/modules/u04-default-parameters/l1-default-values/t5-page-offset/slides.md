@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-default-parameters, SRC-mdn-js-array-slice-20261203, SRC-mdn-js-array-from]
+sourceRefs: [SRC-typescriptbook-functions-default-parameters, SRC-mdn-js-array-slice-20261203, SRC-mdn-js-array-from, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-if-else, SRC-typescriptbook-statements-exception]
 id: 4-1-5
 title: ページ番号を添字に直す
 takeaway: "ページ番号から 1 を引いて 1 ページの件数を掛けると、切り出しの開始添字が求まります。"

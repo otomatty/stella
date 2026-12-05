@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-default-parameters]
+sourceRefs: [SRC-typescriptbook-functions-default-parameters, SRC-mdn-js-return-20261119]
 id: 4-1-3
 title: undefined を渡して既定値を使う
 takeaway: "デフォルト引数に undefined を渡すと、引数を省略したときと同じ既定値が使われます。"

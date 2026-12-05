@@ -3,13 +3,8 @@
   "brief": {
     "goal": "1 ページ 6 件の予約一覧で `(pageNo - 1) * batchSize` から 2 ページ目の開始添字 6 を求めて切り出せる。",
     "stuck": "一から数えるページ番号をそのまま添字に使うと、切り出す先頭がずれる。",
-    "points": [
-      "ページ番号から 1 を引いた数にページの件数を掛け、開始添字を求めます。"
-    ],
-    "leaveOut": [
-      "一ページの件数を変える呼び出し",
-      "配列の負の添字の使い方"
-    ]
+    "points": ["ページ番号から 1 を引いた数にページの件数を掛け、開始添字を求めます。"],
+    "leaveOut": ["一ページの件数を変える呼び出し", "配列の負の添字の使い方"]
   },
   "summary": [
     "ページ番号から 1 を引きます。",
@@ -49,14 +44,10 @@
         "console.log(holdPage());",
         "console.log(holdPage(2));"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "panel": {
         "kind": "values",
-        "items": [
-          "holds"
-        ]
+        "items": ["holds"]
       },
       "beats": [
         {
@@ -85,21 +76,16 @@
             "line": 2,
             "text": "batchSize = 6"
           },
-          "type": [
-            2,
-            11
-          ]
+          "type": [2, 9]
         },
         {
           "say": "2 ページ目は、どの添字から始まるでしょうか。",
           "speech": "にページ目は、どの添字から始まるでしょうか。",
           "part": {
-            "line": 12,
+            "line": 10,
             "text": "holdPage(2)"
           },
-          "type": [
-            12
-          ]
+          "type": [10]
         }
       ]
     },
@@ -107,7 +93,7 @@
       "id": "calculate-page-start",
       "kind": "code",
       "role": "syntax",
-      "title": "前のページの件数から開始添字を求める",
+      "title": "前のページから開始添字を求める",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
@@ -133,23 +119,10 @@
         "}",
         "console.log(holdPage(2));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        7,
-        8
-      ],
+      "show": [0, 1, 2, 3, 4, 7, 8],
       "panel": {
         "kind": "values",
-        "items": [
-          "pageNo",
-          "batchSize",
-          "前のページ数",
-          "start"
-        ]
+        "items": ["pageNo", "batchSize", "前のページ数", "start"]
       },
       "beats": [
         {
@@ -189,9 +162,7 @@
             "line": 5,
             "text": "(pageNo - 1)"
           },
-          "type": [
-            5
-          ],
+          "type": [5],
           "calc": {
             "on": "前のページ数",
             "expr": "2 - 1",
@@ -217,9 +188,7 @@
             "line": 6,
             "text": "slice(start"
           },
-          "type": [
-            6
-          ]
+          "type": [6]
         }
       ]
     },
@@ -257,28 +226,13 @@
         "}",
         "console.log(holdPage(2));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        10,
-        11,
-        12
-      ],
+      "show": [0, 1, 2, 3, 10, 11, 12],
       "think": 5,
       "beats": [
         {
           "say": "2 ページ目の開始添字を求める行はどれですか。",
           "speech": "にページ目の開始添字を求める行はどれですか。",
-          "type": [
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ]
+          "type": [4, 5, 6, 7, 8, 9]
         }
       ]
     },
@@ -286,7 +240,7 @@
       "id": "choose-page-start-answer",
       "kind": "code",
       "role": "answer",
-      "title": "二ページ目の開始添字を求める行の答え",
+      "title": "開始添字を求める行の答え",
       "sources": [
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -321,10 +275,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 5,
@@ -335,46 +286,50 @@
         {
           "say": "A は、前の 1 ページ分の 6 件を飛ばします。",
           "speech": "エーは、前のいちページ分のろっけんを飛ばします。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
               "kind": "check"
             }
-          ]
+          ],
+          "set": {
+            "開始添字": "6"
+          }
         },
         {
-          "say": "B は、2 ページ分を掛けるので、開始添字は 12 です。",
-          "speech": "ビーは、にページ分を掛けるので、開始添字はじゅうにです。",
-          "focus": [
-            6,
-            7
-          ],
+          "say": "B は、2 ページ分を飛ばす式です。",
+          "speech": "ビーは、にページぶんを飛ばす式です。",
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
               "kind": "cross"
             }
-          ]
+          ],
+          "set": {
+            "開始添字": "12"
+          }
         },
         {
           "say": "C は、前のページ数の 1 がそのまま開始添字になります。",
           "speech": "シーは、前のページ数のいちがそのまま開始添字になります。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
               "kind": "cross"
             }
-          ]
+          ],
+          "set": {
+            "開始添字": "1"
+          }
         }
-      ]
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["開始添字"]
+      }
     },
     {
       "id": "slice-second-page",
@@ -409,11 +364,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "start",
-          "終了位置",
-          "戻り値"
-        ]
+        "items": ["start", "終了位置", "戻り値"]
       },
       "beats": [
         {
@@ -503,11 +454,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "pageNo",
-          "start",
-          "戻り値"
-        ]
+        "items": ["pageNo", "start", "戻り値"]
       },
       "beats": [
         {
@@ -597,22 +544,10 @@
         "}",
         "console.log(holdPage(0));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
       "panel": {
         "kind": "values",
-        "items": [
-          "pageNo",
-          "メッセージ"
-        ]
+        "items": ["pageNo", "メッセージ"]
       },
       "beats": [
         {
@@ -622,9 +557,7 @@
             "line": 8,
             "text": "0"
           },
-          "type": [
-            8
-          ]
+          "type": [8]
         },
         {
           "say": "pageNo に入った 0 は 1 より小さい値です。",
