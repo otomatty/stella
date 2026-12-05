@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u08-return-functions@13",
-  "contentHash": "0a3b45f1536f0e34394a37d5fe364aa48c0a3409e4b9a42650d6c89ab564d41c",
+  "unitId": "devlab-ts-ch05/u08-return-functions@14",
+  "contentHash": "1dd0dfccec37e99d7b227103682a4601778fe3b8359077133e4a773e0e00f16b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -14,7 +14,7 @@
         "SRC-typescriptbook-values-types-variables-string",
         "SRC-typescriptbook-functions-arrow-functions"
       ],
-      "usedFor": "スライドと絵コンテで参照。棚札を作る関数の戻り値の型と、取り出した関数に棚番号を渡す流れを、コード例・確認問題・呼び出し結果で説明。",
+      "usedFor": "スライドと絵コンテで参照。棚札を作る関数の戻り値の型と、取り出した関数に棚番号を渡す流れを、コード例・確認問題・呼び出し結果で説明。アロー関数が値になる式であることの説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

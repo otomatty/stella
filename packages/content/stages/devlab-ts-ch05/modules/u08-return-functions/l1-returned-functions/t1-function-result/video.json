@@ -74,8 +74,8 @@
           "quote": "type 型の名前 = (引数名: 引数の型) => 戻り値の型;"
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "In a plain function, the call to that function evaluates to the return value."
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "アロー関数は式です。式とは、評価した結果が値になるものを言います。"
         }
       ],
       "code": [
