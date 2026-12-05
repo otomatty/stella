@@ -19050,34 +19050,20 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "check-empty-tuple-error",
-      "contentHash": "c748b2288c8a8b3721889083c969619f3bae3a58f526c117f31259cd785a3741",
-      "checkedAt": "2026-12-05T07:50:11.899Z",
+      "contentHash": "a13e2cb7679ffea699418d2d706a02808a9a537919e94fd6d9580dac16274f87",
+      "checkedAt": "2026-12-05T08:17:55.260Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "[string, ...number[]] 型に空の配列 [] を代入すると型エラーになり、`Type '[]' is not assignable to type '[string, ...number[]]'.` および `Source has 0 element(s) but target requires 1.` という診断が出ること",
-          "reason": "sources および previousSources の引用には関数の残余引数（rest parameter）や2要素のタプルに関する記述しかなく、タプル型の残余要素構文や、空配列を代入した際に型エラーが発生すること、およびその具体的なエラーメッセージの裏付けがない。"
-        },
-        {
-          "claim": "診断が指している不足分は先頭の文字列であること",
-          "reason": "該当のエラー診断自体が根拠の引用に含まれておらず、不足分が先頭の文字列を指していることの裏付けがない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "choose-room-tuple-value-answer",
-      "contentHash": "f5b66447890fad5b08544be6ee7930c35318adeab77e840d029a31ac7d93bbf6",
-      "checkedAt": "2026-12-05T07:49:59.179Z",
+      "contentHash": "a910278441f00c19df95a1e5b9e8812587504f78a05ba7b44192d6498cfbc709",
+      "checkedAt": "2026-12-05T08:17:48.293Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "[string, ...number[]] のような残余要素を含むタプル型の記法と、先頭の文字列が必須で後続に0個以上の数値が続くという型制約（[] や [\"西\", \"2\"] が誤りで [\"西\"] が正しいこと）",
-          "reason": "sources と previousSources の引用には、関数の残余引数（...params）や as const による2要素タプルの推論、\"an array with zero or more numbers\" という断片しか含まれておらず、タプル型に ...number[] を書く構文やその型チェックの規則を裏付ける記述がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
@@ -19109,14 +19095,14 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "trace-tuple-call",
-      "contentHash": "92f0d67c980c2b4416cc1d4ad0ee62635445036e0dbb17a9eeccfb4af1e38b7f",
-      "checkedAt": "2026-12-05T07:50:22.043Z",
+      "contentHash": "ac0ec321e8ba4840c6774217545c1de94d949d9741a4247a30049f4b50593edc",
+      "checkedAt": "2026-12-05T08:18:01.129Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "const visit: [string, ...number[]] = [\"西\", 2, 5]; / const room: [string, ...number[]] = [\"西\"];（タプル型に ...number[] のような残余要素を書く記法）",
-          "reason": "引用には関数の残余引数（...params）や固定長のタプル（2-length tuple）、スプレッド引数に関する記述はあるが、タプル型の中に ...number[] のように残余要素を含めて可変長のタプル型を定義できることの根拠がない。"
+          "claim": "渡す棚番号がないので、shelfNos は空の配列です。（shelfNos = []）",
+          "reason": "引用には残余引数に複数の値が渡されて配列になる例はあるが、渡す値がないときに残余引数が空の配列 [] になるという根拠がない。"
         }
       ]
     },
