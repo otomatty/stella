@@ -97,6 +97,9 @@
           "part": {
             "line": 9,
             "text": "orderReturns(logs)"
+          },
+          "set": {
+            "logs": "児童、雑誌、郷土"
           }
         },
         {
@@ -107,7 +110,6 @@
             "text": "[...logs]"
           },
           "set": {
-            "logs": "児童、雑誌、郷土",
             "コピー": "児童、雑誌、郷土"
           }
         },
@@ -125,6 +127,10 @@
           "part": {
             "line": 2,
             "text": "(a, b)"
+          },
+          "set": {
+            "a": "雑誌 6 冊",
+            "b": "児童 4 冊"
           }
         },
         {
@@ -133,10 +139,6 @@
           "part": {
             "line": 2,
             "text": "b.returnedCopies - a.returnedCopies"
-          },
-          "set": {
-            "a": "雑誌 6 冊",
-            "b": "児童 4 冊"
           },
           "calc": {
             "on": "比較結果",
@@ -388,6 +390,9 @@
           "part": {
             "line": 9,
             "text": "orderReturns(logs)"
+          },
+          "set": {
+            "ordered": "[\"雑誌\", \"児童\", \"郷土\"]"
           }
         },
         {
@@ -395,9 +400,6 @@
           "part": {
             "line": 10,
             "text": "ordered"
-          },
-          "set": {
-            "ordered": "[\"雑誌\", \"児童\", \"郷土\"]"
           }
         },
         {

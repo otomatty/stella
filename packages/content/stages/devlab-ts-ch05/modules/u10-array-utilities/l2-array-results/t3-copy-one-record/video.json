@@ -71,7 +71,7 @@
         },
         {
           "say": "元の一覧は、開いていた履歴として残します。",
-          "focus": [0]
+          "focus": [0, 1, 2, 3]
         }
       ]
     },
@@ -215,11 +215,11 @@
         "type DeskState = { deskNo: number; isOpen: boolean };",
         "function closeDesk12(logs: readonly DeskState[]): DeskState[] {",
         "  return logs.map((log) =>",
-        "// A",
+        "    // A",
         "    log.deskNo === 12 ? { ...{ isOpen: false }, ...log } : log,",
-        "// B",
+        "    // B",
         "    log.deskNo === 8 ? { ...log, isOpen: false } : log,",
-        "// C",
+        "    // C",
         "    log.deskNo === 12 ? { ...log, isOpen: false } : log,",
         "  );",
         "}"
@@ -257,11 +257,11 @@
         "type DeskState = { deskNo: number; isOpen: boolean };",
         "function closeDesk12(logs: readonly DeskState[]): DeskState[] {",
         "  return logs.map((log) =>",
-        "// A",
+        "    // A",
         "    log.deskNo === 12 ? { ...{ isOpen: false }, ...log } : log,",
-        "// B",
+        "    // B",
         "    log.deskNo === 8 ? { ...log, isOpen: false } : log,",
-        "// C",
+        "    // C",
         "    log.deskNo === 12 ? { ...log, isOpen: false } : log,",
         "  );",
         "}"
@@ -288,7 +288,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [4]
+          "focus": [3, 4]
         },
         {
           "say": "B は、条件に合う窓口 8 が閉じます。",
@@ -299,7 +299,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [6]
+          "focus": [5, 6]
         },
         {
           "say": "C は、窓口 12 のコピーに、閉じた状態が残ります。",
@@ -310,7 +310,7 @@
               "kind": "check"
             }
           ],
-          "focus": [8]
+          "focus": [7, 8]
         }
       ]
     },

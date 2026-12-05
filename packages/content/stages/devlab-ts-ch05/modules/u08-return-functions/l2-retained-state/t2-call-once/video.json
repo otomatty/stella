@@ -360,7 +360,8 @@
           },
           "set": {
             "読み出し回数": "0",
-            "ready": "false"
+            "ready": "false",
+            "notice": "\"\""
           }
         },
         {

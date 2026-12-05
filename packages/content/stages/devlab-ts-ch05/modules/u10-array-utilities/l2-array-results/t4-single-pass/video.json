@@ -24,12 +24,11 @@
         }
       ],
       "code": [
-        "const logs = [",
-        "  { shelfCode: \"児童\", returnedCopies: 2 },",
-        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
-        "];",
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [{ shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 }];",
         "let totalCopies = 0;",
-        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;"
+        "let busiestShelf: ReturnLog | undefined;"
       ],
       "show": true,
       "panel": {
@@ -55,11 +54,8 @@
         },
         {
           "say": "報告する合計は、どちらの冊数も使います。",
-          "set": {
-            "totalCopies": "0"
-          },
           "part": {
-            "line": 4,
+            "line": 3,
             "text": "totalCopies"
           }
         },
@@ -69,7 +65,7 @@
             "busiestShelf": "undefined"
           },
           "part": {
-            "line": 5,
+            "line": 4,
             "text": "busiestShelf"
           }
         }
@@ -95,12 +91,11 @@
         }
       ],
       "code": [
-        "const logs = [",
-        "  { shelfCode: \"児童\", returnedCopies: 2 },",
-        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
-        "];",
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [{ shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 }];",
         "let totalCopies = 0;",
-        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "let busiestShelf: ReturnLog | undefined;",
         "for (const log of logs) {",
         "  totalCopies += log.returnedCopies;",
         "  if (!busiestShelf || log.returnedCopies > busiestShelf.returnedCopies) {",
@@ -123,7 +118,7 @@
             "totalCopies": "0"
           },
           "part": {
-            "line": 4,
+            "line": 3,
             "text": "0"
           }
         },
@@ -133,7 +128,7 @@
             "busiestShelf": "undefined"
           },
           "part": {
-            "line": 5,
+            "line": 4,
             "text": "busiestShelf"
           }
         },
@@ -143,7 +138,7 @@
             "log": "児童 2 冊"
           },
           "part": {
-            "line": 6,
+            "line": 5,
             "text": "log of logs"
           }
         },
@@ -155,14 +150,14 @@
             "result": "2"
           },
           "part": {
-            "line": 7,
+            "line": 6,
             "text": "+="
           }
         },
         {
           "say": "まだ候補がないので、最初の条件が成り立ちます。",
           "part": {
-            "line": 8,
+            "line": 7,
             "text": "!busiestShelf"
           }
         },
@@ -172,7 +167,7 @@
             "busiestShelf": "児童 2 冊"
           },
           "part": {
-            "line": 9,
+            "line": 8,
             "text": "log"
           }
         }
@@ -198,27 +193,26 @@
         }
       ],
       "code": [
-        "const logs = [",
-        "  { shelfCode: \"児童\", returnedCopies: 2 },",
-        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
-        "];",
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [{ shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 }];",
         "let totalCopies = 0;",
-        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "let busiestShelf: ReturnLog | undefined;",
         "for (const log of logs) {",
-        "// A",
+        "  // A",
         "  totalCopies = log.returnedCopies;",
-        "// B",
+        "  // B",
         "  totalCopies += log.returnedCopies;",
-        "// C",
+        "  // C",
         "  totalCopies -= log.returnedCopies;",
         "}"
       ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 13],
+      "show": [0, 1, 2, 3, 4, 5, 12],
       "think": 5,
       "beats": [
         {
           "say": "これまでの合計に、その回の冊数を足す行はどれでしょうか。",
-          "type": [7, 8, 9, 10, 11, 12]
+          "type": [6, 7, 8, 9, 10, 11]
         }
       ]
     },
@@ -242,18 +236,17 @@
         }
       ],
       "code": [
-        "const logs = [",
-        "  { shelfCode: \"児童\", returnedCopies: 2 },",
-        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
-        "];",
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [{ shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 }];",
         "let totalCopies = 0;",
-        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "let busiestShelf: ReturnLog | undefined;",
         "for (const log of logs) {",
-        "// A",
+        "  // A",
         "  totalCopies = log.returnedCopies;",
-        "// B",
+        "  // B",
         "  totalCopies += log.returnedCopies;",
-        "// C",
+        "  // C",
         "  totalCopies -= log.returnedCopies;",
         "}"
       ],
@@ -264,44 +257,44 @@
           "speech": "答えはビーです。",
           "mark": [
             {
-              "line": 10,
+              "line": 9,
               "kind": "check"
             }
           ],
-          "focus": [9, 10]
+          "focus": [8, 9]
         },
         {
           "say": "A は、最後の 5 冊で、合計を置き換えます。",
           "speech": "エーは、最後のごさつで、合計を置き換えます。",
           "mark": [
             {
-              "line": 8,
+              "line": 7,
               "kind": "cross"
             }
           ],
-          "focus": [8]
+          "focus": [6, 7]
         },
         {
           "say": "B は、2 冊に 5 冊を足して、合計は 7 冊です。",
           "speech": "ビーは、にさつにごさつを足して、合計はななさつです。",
           "mark": [
             {
-              "line": 10,
+              "line": 9,
               "kind": "check"
             }
           ],
-          "focus": [10]
+          "focus": [8, 9]
         },
         {
           "say": "C は、両方の冊数を引いて、合計はマイナス 7 冊です。",
           "speech": "シーは、両方の冊数を引いて、合計はマイナスななさつです。",
           "mark": [
             {
-              "line": 12,
+              "line": 11,
               "kind": "cross"
             }
           ],
-          "focus": [12]
+          "focus": [10, 11]
         }
       ]
     },
@@ -325,12 +318,11 @@
         }
       ],
       "code": [
-        "const logs = [",
-        "  { shelfCode: \"児童\", returnedCopies: 2 },",
-        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
-        "];",
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [{ shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 }];",
         "let totalCopies = 0;",
-        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "let busiestShelf: ReturnLog | undefined;",
         "for (const log of logs) {",
         "  totalCopies += log.returnedCopies;",
         "  if (!busiestShelf || log.returnedCopies > busiestShelf.returnedCopies) {",
@@ -355,7 +347,7 @@
             "busiestShelf": "児童 2 冊"
           },
           "part": {
-            "line": 6,
+            "line": 5,
             "text": "log of logs"
           }
         },
@@ -368,7 +360,7 @@
             "result": "7"
           },
           "part": {
-            "line": 7,
+            "line": 6,
             "text": "log.returnedCopies"
           }
         },
@@ -376,7 +368,7 @@
           "say": "児童の 2 冊より、郷土の 5 冊が多いです。",
           "speech": "児童のにさつより、郷土のごさつが多いです。",
           "part": {
-            "line": 8,
+            "line": 7,
             "text": ">"
           }
         },
@@ -385,7 +377,7 @@
           "set": {
             "busiestShelf": "郷土 5 冊"
           },
-          "focus": [9]
+          "focus": [8]
         }
       ]
     },
@@ -409,12 +401,11 @@
         }
       ],
       "code": [
-        "const logs = [",
-        "  { shelfCode: \"児童\", returnedCopies: 2 },",
-        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
-        "];",
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [{ shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 }];",
         "let totalCopies = 0;",
-        "let busiestShelf: { shelfCode: string; returnedCopies: number } | undefined;",
+        "let busiestShelf: ReturnLog | undefined;",
         "for (const log of logs) {",
         "  totalCopies += log.returnedCopies;",
         "  if (!busiestShelf || log.returnedCopies > busiestShelf.returnedCopies) {",
@@ -437,14 +428,14 @@
             "合計の表示": "7"
           },
           "part": {
-            "line": 12,
+            "line": 11,
             "text": "totalCopies"
           }
         },
         {
           "say": "最多の記録からは、棚札を読みます。",
           "part": {
-            "line": 13,
+            "line": 12,
             "text": "?.shelfCode"
           }
         },
@@ -453,7 +444,7 @@
           "set": {
             "棚札の表示": "\"郷土\""
           },
-          "focus": [13]
+          "focus": [12]
         }
       ]
     }

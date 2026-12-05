@@ -214,23 +214,28 @@
         }
       ],
       "code": [
-        "const widths: { [key: string]: number } = {};",
-        "  const key = `棚札:${code}`;",
-        "  const saved = widths[key];",
-        "  // A",
-        "  if (saved === 4) { return saved; }",
-        "  // B",
-        "  if (saved !== undefined) { return saved; }",
-        "  // C",
-        "  if (saved === 0) { return saved; }"
+        "function keepWidths(calc: (code: string) => number): (code: string) => number {",
+        "  const widths: { [key: string]: number } = {};",
+        "  return (code) => {",
+        "    const key = `棚札:${code}`;",
+        "    const saved = widths[key];",
+        "    // A",
+        "    if (saved === 4) { return saved; }",
+        "    // B",
+        "    if (saved !== undefined) { return saved; }",
+        "    // C",
+        "    if (saved === 0) { return saved; }",
+        "    // …",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2],
+      "show": [0, 1, 2, 3, 4, 11, 12, 13],
       "think": 5,
       "beats": [
         {
           "say": "幅が 4 でも 0 でも、保存済みなら返す行はどれでしょうか。",
           "speech": "幅が四でもゼロでも、保存済みなら返す行はどれでしょうか。",
-          "type": [3, 4, 5, 6, 7, 8]
+          "type": [5, 6, 7, 8, 9, 10]
         }
       ]
     },
@@ -254,25 +259,30 @@
         }
       ],
       "code": [
-        "const widths: { [key: string]: number } = {};",
-        "  const key = `棚札:${code}`;",
-        "  const saved = widths[key];",
-        "  // A",
-        "  if (saved === 4) { return saved; }",
-        "  // B",
-        "  if (saved !== undefined) { return saved; }",
-        "  // C",
-        "  if (saved === 0) { return saved; }"
+        "function keepWidths(calc: (code: string) => number): (code: string) => number {",
+        "  const widths: { [key: string]: number } = {};",
+        "  return (code) => {",
+        "    const key = `棚札:${code}`;",
+        "    const saved = widths[key];",
+        "    // A",
+        "    if (saved === 4) { return saved; }",
+        "    // B",
+        "    if (saved !== undefined) { return saved; }",
+        "    // C",
+        "    if (saved === 0) { return saved; }",
+        "    // …",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [5, 6],
+          "focus": [7, 8],
           "mark": [
             {
-              "line": 6,
+              "line": 8,
               "kind": "check"
             }
           ]
@@ -280,10 +290,10 @@
         {
           "say": "A は、幅 4 だけを保存済みとして扱います。",
           "speech": "エーは、幅四だけを保存済みとして扱います。",
-          "focus": [3, 4],
+          "focus": [5, 6],
           "mark": [
             {
-              "line": 4,
+              "line": 6,
               "kind": "cross"
             }
           ]
@@ -291,14 +301,14 @@
         {
           "say": "B は、undefined と異なる幅をすべて返します。",
           "speech": "ビーは、アンディファインドと異なる幅をすべて返します。",
-          "focus": [5, 6],
+          "focus": [7, 8],
           "part": {
-            "line": 6,
+            "line": 8,
             "text": "if (saved !== undefined) { return saved; }"
           },
           "mark": [
             {
-              "line": 6,
+              "line": 8,
               "kind": "check"
             }
           ]
@@ -306,10 +316,10 @@
         {
           "say": "C は、幅 0 だけを保存済みとして扱います。",
           "speech": "シーは、幅ゼロだけを保存済みとして扱います。",
-          "focus": [7, 8],
+          "focus": [9, 10],
           "mark": [
             {
-              "line": 8,
+              "line": 10,
               "kind": "cross"
             }
           ]

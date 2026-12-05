@@ -54,7 +54,7 @@
         {
           "say": "必要なのは、窓口 12 の最初の記録です。",
           "speech": "必要なのは、窓口じゅうにの最初の記録です。",
-          "focus": [2, 3]
+          "focus": [2]
         }
       ]
     },
@@ -206,11 +206,11 @@
       "code": [
         "type DeskLog = { deskNo: number; shiftLabel: string };",
         "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
-        "// A",
+        "  // A",
         "  return deskLogs.find((log) => log.deskNo === deskNo);",
-        "// B",
+        "  // B",
         "  return deskLogs.find((log) => log.deskNo < deskNo);",
-        "// C",
+        "  // C",
         "  return deskLogs.find((log) => log.deskNo > deskNo);",
         "}"
       ],
@@ -246,11 +246,11 @@
       "code": [
         "type DeskLog = { deskNo: number; shiftLabel: string };",
         "function firstDesk(deskLogs: readonly DeskLog[], deskNo: number) {",
-        "// A",
+        "  // A",
         "  return deskLogs.find((log) => log.deskNo === deskNo);",
-        "// B",
+        "  // B",
         "  return deskLogs.find((log) => log.deskNo < deskNo);",
-        "// C",
+        "  // C",
         "  return deskLogs.find((log) => log.deskNo > deskNo);",
         "}"
       ],
@@ -276,7 +276,7 @@
               "kind": "check"
             }
           ],
-          "focus": [3]
+          "focus": [2, 3]
         },
         {
           "say": "B は、12 より小さい番号の朝番を返します。",
@@ -287,7 +287,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [5]
+          "focus": [4, 5]
         },
         {
           "say": "C は、12 より大きい番号がなく、記録が返りません。",
@@ -298,7 +298,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [7]
+          "focus": [6, 7]
         }
       ]
     },

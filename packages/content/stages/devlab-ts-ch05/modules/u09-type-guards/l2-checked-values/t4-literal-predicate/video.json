@@ -35,9 +35,9 @@
         "function shelfGuide(use: ShelfUse): string {",
         "  return use === \"閲覧\" ? \"館内のみ\" : \"貸出可\";",
         "}",
-        "console.log(useGuide(\"閲覧\"));",
-        "console.log(useGuide(\"貸出\"));",
-        "console.log(useGuide(\"展示\"));"
+        "console.log(shelfGuide(\"閲覧\"));",
+        "console.log(shelfGuide(\"貸出\"));",
+        "const terminalInput = \"展示\";"
       ],
       "show": true,
       "beats": [
@@ -238,7 +238,7 @@
         {
           "say": "B はどちらかに一致すると true です。",
           "speech": "ビーはどちらかに一致するとトゥルーです。",
-          "focus": [5]
+          "focus": [4, 5]
         },
         {
           "say": "C は貸出しか通しません。",

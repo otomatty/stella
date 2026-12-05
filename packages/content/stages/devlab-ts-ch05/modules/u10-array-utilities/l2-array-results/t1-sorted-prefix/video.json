@@ -30,7 +30,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["first"]
+        "items": ["first", "冊数の多い二つ"]
       },
       "beats": [
         {
@@ -66,7 +66,10 @@
         },
         {
           "say": "冊数が多い二つの棚には、雑誌が入ります。",
-          "focus": [2, 3]
+          "focus": [2, 3],
+          "set": {
+            "冊数の多い二つ": "郷土、雑誌"
+          }
         }
       ]
     },
@@ -198,11 +201,11 @@
         "  const ordered = [...logs].sort(",
         "    (a, b) => b.returnedCopies - a.returnedCopies,",
         "  );",
-        "// A",
+        "  // A",
         "  return ordered.slice(0, 1);",
-        "// B",
+        "  // B",
         "  return ordered.slice(0, 2);",
-        "// C",
+        "  // C",
         "  return ordered.slice(1, 2);",
         "}"
       ],
@@ -232,11 +235,11 @@
         "  const ordered = [...logs].sort(",
         "    (a, b) => b.returnedCopies - a.returnedCopies,",
         "  );",
-        "// A",
+        "  // A",
         "  return ordered.slice(0, 1);",
-        "// B",
+        "  // B",
         "  return ordered.slice(0, 2);",
-        "// C",
+        "  // C",
         "  return ordered.slice(1, 2);",
         "}"
       ],
@@ -262,7 +265,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [6]
+          "focus": [5, 6]
         },
         {
           "say": "B は、位置 0 と位置 1 の記録を返します。",
@@ -273,7 +276,7 @@
               "kind": "check"
             }
           ],
-          "focus": [8]
+          "focus": [7, 8]
         },
         {
           "say": "C は、位置 1 の雑誌だけを返します。",
@@ -284,7 +287,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [10]
+          "focus": [9, 10]
         }
       ]
     },

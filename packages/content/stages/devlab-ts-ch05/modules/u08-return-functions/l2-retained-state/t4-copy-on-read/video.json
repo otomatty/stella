@@ -219,23 +219,23 @@
         "function openShelfLog(): ShelfLog {",
         "  const todayShelfCodes: string[] = [];",
         "  return {",
-        "    record: (code) => {",
-        "      todayShelfCodes.push(code);",
-        "    },",
+        "    record: (code) => { todayShelfCodes.push(code); },",
         "",
         "// A",
-        "  forPrint: () => todayShelfCodes,",
+        "    forPrint: () => todayShelfCodes,",
         "// B",
-        "  forPrint: () => [...todayShelfCodes],",
+        "    forPrint: () => [...todayShelfCodes],",
         "// C",
-        "  forPrint: () => [],"
+        "    forPrint: () => [],",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "show": [0, 1, 2, 3, 4, 5, 12, 13],
       "think": 5,
       "beats": [
         {
           "say": "元の記録から印刷用の配列を作る行はどれでしょうか。",
-          "type": [8, 9, 10, 11, 12, 13]
+          "type": [6, 7, 8, 9, 10, 11]
         }
       ]
     },
@@ -263,26 +263,26 @@
         "function openShelfLog(): ShelfLog {",
         "  const todayShelfCodes: string[] = [];",
         "  return {",
-        "    record: (code) => {",
-        "      todayShelfCodes.push(code);",
-        "    },",
+        "    record: (code) => { todayShelfCodes.push(code); },",
         "",
         "// A",
-        "  forPrint: () => todayShelfCodes,",
+        "    forPrint: () => todayShelfCodes,",
         "// B",
-        "  forPrint: () => [...todayShelfCodes],",
+        "    forPrint: () => [...todayShelfCodes],",
         "// C",
-        "  forPrint: () => [],"
+        "    forPrint: () => [],",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [10, 11],
+          "focus": [8, 9],
           "mark": [
             {
-              "line": 11,
+              "line": 9,
               "kind": "check"
             }
           ]
@@ -290,10 +290,10 @@
         {
           "say": "A は、元の配列をそのまま返します。",
           "speech": "エーは、元の配列をそのまま返します。",
-          "focus": [8, 9],
+          "focus": [6, 7],
           "mark": [
             {
-              "line": 9,
+              "line": 7,
               "kind": "cross"
             }
           ]
@@ -301,10 +301,10 @@
         {
           "say": "B は、元の要素を入れた新しい配列を返します。",
           "speech": "ビーは、元の要素を入れた新しい配列を返します。",
-          "focus": [10, 11],
+          "focus": [8, 9],
           "mark": [
             {
-              "line": 11,
+              "line": 9,
               "kind": "check"
             }
           ]
@@ -312,10 +312,10 @@
         {
           "say": "C は、空の配列を返します。",
           "speech": "シーは、空の配列を返します。",
-          "focus": [12, 13],
+          "focus": [10, 11],
           "mark": [
             {
-              "line": 13,
+              "line": 11,
               "kind": "cross"
             }
           ]

@@ -226,7 +226,13 @@
         {
           "say": "B は数値だけを残します。",
           "speech": "ビーは数値だけを残します。",
-          "focus": [5]
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
         },
         {
           "say": "C は undefined だけを残します。",

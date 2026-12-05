@@ -232,7 +232,7 @@
         {
           "say": "A は配列の中身も isPickup で調べます。",
           "speech": "エーは配列の中身もイズ ピックアップで調べます。",
-          "focus": [2]
+          "focus": [1, 2]
         },
         {
           "say": "B は配列なら中身に関係なく通します。",
@@ -367,6 +367,7 @@
         "  }",
         "  return data;",
         "}",
+        "const json = JSON.stringify([{ pickupDesk: \"東口\", ready: true }]);",
         "console.log(readDesks(json)[0]?.pickupDesk);"
       ],
       "show": true,
@@ -411,7 +412,7 @@
         {
           "say": "先頭の要素から窓口名の「東口」が取れます。",
           "part": {
-            "line": 10,
+            "line": 11,
             "text": "pickupDesk"
           },
           "set": {

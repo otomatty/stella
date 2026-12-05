@@ -31,43 +31,37 @@
         }
       ],
       "code": [
-        "function makeSeatIssuer(): () => number {",
-        "  let nextSeat = 10;",
-        "  return () => {",
-        "    nextSeat += 1;",
-        "    return nextSeat;",
-        "  };",
-        "}",
+        "// …",
         "const issue = makeSeatIssuer();",
         "console.log(issue());",
         "console.log(issue());"
       ],
-      "show": [],
+      "show": [0],
       "beats": [
         {
           "say": "閲覧席の発行関数を用意します。",
           "part": {
-            "line": 7,
+            "line": 1,
             "text": "makeSeatIssuer()"
           },
-          "type": [7]
+          "type": [1]
         },
         {
           "say": "最初の人には席番号の 11 を発行します。",
           "speech": "最初の人には席番号のじゅういちを発行します。",
           "part": {
-            "line": 8,
+            "line": 2,
             "text": "issue()"
           },
-          "type": [8]
+          "type": [2]
         },
         {
           "say": "次の呼び出しは、どこから続きの番号を読むのでしょうか。",
           "part": {
-            "line": 9,
+            "line": 3,
             "text": "issue()"
           },
-          "type": [9]
+          "type": [3]
         }
       ]
     },
@@ -248,7 +242,13 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [9]
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
         },
         {
           "say": "A は、同じ発行関数で前に更新した番号を使います。",
