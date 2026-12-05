@@ -172,11 +172,11 @@
       ],
       "code": [
         "function requireDeskNo(input: unknown): asserts input is number {",
-        "// A",
+        "  // A",
         "  if (typeof input !== \"number\") { throw new Error(\"番号を確認\"); }",
-        "// B",
+        "  // B",
         "  if (typeof input === \"number\") { throw new Error(\"番号を確認\"); }",
-        "// C",
+        "  // C",
         "  if (typeof input !== \"string\") { throw new Error(\"番号を確認\"); }",
         "}"
       ],
@@ -210,11 +210,11 @@
       ],
       "code": [
         "function requireDeskNo(input: unknown): asserts input is number {",
-        "// A",
+        "  // A",
         "  if (typeof input !== \"number\") { throw new Error(\"番号を確認\"); }",
-        "// B",
+        "  // B",
         "  if (typeof input === \"number\") { throw new Error(\"番号を確認\"); }",
-        "// C",
+        "  // C",
         "  if (typeof input !== \"string\") { throw new Error(\"番号を確認\"); }",
         "}"
       ],

@@ -210,13 +210,16 @@
         "  return () => {",
         "",
         "// A",
-        "  if (!notice) { notice = readNotice(); ready = true; }",
+        "    if (!notice) { notice = readNotice(); ready = true; }",
         "// B",
-        "  if (ready) { notice = readNotice(); ready = true; }",
+        "    if (ready) { notice = readNotice(); ready = true; }",
         "// C",
-        "  if (!ready) { notice = readNotice(); ready = true; }"
+        "    if (!ready) { notice = readNotice(); ready = true; }",
+        "    return notice;",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2, 3, 4],
+      "show": [0, 1, 2, 3, 4, 11, 12, 13],
       "think": 5,
       "beats": [
         {
@@ -251,11 +254,14 @@
         "  return () => {",
         "",
         "// A",
-        "  if (!notice) { notice = readNotice(); ready = true; }",
+        "    if (!notice) { notice = readNotice(); ready = true; }",
         "// B",
-        "  if (ready) { notice = readNotice(); ready = true; }",
+        "    if (ready) { notice = readNotice(); ready = true; }",
         "// C",
-        "  if (!ready) { notice = readNotice(); ready = true; }"
+        "    if (!ready) { notice = readNotice(); ready = true; }",
+        "    return notice;",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [
@@ -325,6 +331,9 @@
         }
       ],
       "code": [
+        "function keepNotice(readNotice: () => string): () => string {",
+        "  let ready = false;",
+        "  let notice = \"\";",
         "  return () => {",
         "    if (!ready) {",
         "      notice = readNotice();",
@@ -333,10 +342,7 @@
         "    return notice;",
         "  };",
         "}",
-        "const show = keepNotice(() => {",
-        "  console.log(\"読込\");",
-        "  return \"\";",
-        "});",
+        "const show = keepNotice(() => { console.log(\"読込\"); return \"\"; });",
         "console.log(JSON.stringify(show()));"
       ],
       "show": true,
@@ -360,14 +366,14 @@
         {
           "say": "まだ読み出していないので、分岐に入ります。",
           "part": {
-            "line": 1,
+            "line": 4,
             "text": "!ready"
           }
         },
         {
           "say": "渡した関数が動き、読込と表示されます。",
           "part": {
-            "line": 9,
+            "line": 11,
             "text": "\"読込\""
           },
           "set": {
@@ -379,7 +385,7 @@
           "say": "読み出した空文字列を notice に保存します。",
           "speech": "読み出した空文字列をノーティスに保存します。",
           "part": {
-            "line": 2,
+            "line": 5,
             "text": "notice"
           },
           "set": {
@@ -389,7 +395,7 @@
         {
           "say": "読み出し済みの印を付けます。",
           "part": {
-            "line": 3,
+            "line": 6,
             "text": "ready = true"
           },
           "set": {
@@ -399,7 +405,7 @@
         {
           "say": "保存した空文字列を返します。",
           "part": {
-            "line": 5,
+            "line": 8,
             "text": "return notice"
           }
         },
@@ -436,6 +442,9 @@
         }
       ],
       "code": [
+        "function keepNotice(readNotice: () => string): () => string {",
+        "  let ready = false;",
+        "  let notice = \"\";",
         "  return () => {",
         "    if (!ready) {",
         "      notice = readNotice();",
@@ -444,10 +453,7 @@
         "    return notice;",
         "  };",
         "}",
-        "const show = keepNotice(() => {",
-        "  console.log(\"読込\");",
-        "  return \"\";",
-        "});",
+        "const show = keepNotice(() => { console.log(\"読込\"); return \"\"; });",
         "console.log(JSON.stringify(show()));",
         "console.log(JSON.stringify(show()));"
       ],
@@ -479,14 +485,14 @@
         {
           "say": "二回目は、読み出し済みなので分岐に入りません。",
           "part": {
-            "line": 1,
+            "line": 4,
             "text": "!ready"
           }
         },
         {
           "say": "二回目は、保存した空文字列を返します。",
           "part": {
-            "line": 5,
+            "line": 8,
             "text": "notice"
           }
         },

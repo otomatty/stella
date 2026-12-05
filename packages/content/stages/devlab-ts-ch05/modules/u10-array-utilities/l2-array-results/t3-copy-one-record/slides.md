@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-map-20261203, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
+sourceRefs: [SRC-mdn-js-array-map-20261203, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-ternary-operator, SRC-mdn-api-console-log-20261205]
 id: 10-2-3
 title: 条件に合う記録だけを更新する
 takeaway: "map で条件に合う記録をコピーして差し替えると、元の記録を保ったまま新しい一覧を作れます。"

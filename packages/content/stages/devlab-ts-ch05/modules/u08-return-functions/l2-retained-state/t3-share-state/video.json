@@ -179,19 +179,18 @@
         "      pending -= 1;",
         "    },",
         "",
-        "// A",
-        "  pendingCount: () => pending,",
-        "// B",
-        "  pendingCount: () => 4,",
-        "// C",
-        "  pendingCount: () => 3,"
+        "    pendingCount: () => pending, // A",
+        "    pendingCount: () => 4, // B",
+        "    pendingCount: () => 3, // C",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 11, 12],
       "think": 5,
       "beats": [
         {
           "say": "返却の記録が反映される読み方はどれでしょうか。",
-          "type": [8, 9, 10, 11, 12, 13]
+          "type": [8, 9, 10]
         }
       ]
     },
@@ -223,22 +222,21 @@
         "      pending -= 1;",
         "    },",
         "",
-        "// A",
-        "  pendingCount: () => pending,",
-        "// B",
-        "  pendingCount: () => 4,",
-        "// C",
-        "  pendingCount: () => 3,"
+        "    pendingCount: () => pending, // A",
+        "    pendingCount: () => 4, // B",
+        "    pendingCount: () => 3, // C",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [8, 9],
+          "focus": [8],
           "mark": [
             {
-              "line": 9,
+              "line": 8,
               "kind": "check"
             }
           ]
@@ -248,22 +246,22 @@
           "speech": "エーは、呼ぶたびに今の未返却数を読みます。",
           "mark": [
             {
-              "line": 9,
+              "line": 8,
               "kind": "check"
             }
           ],
           "part": {
-            "line": 9,
+            "line": 8,
             "text": "=> pending"
           }
         },
         {
           "say": "B は、返却のあとも 4 を返します。",
           "speech": "ビーは、返却のあともよんを返します。",
-          "focus": [10, 11],
+          "focus": [9],
           "mark": [
             {
-              "line": 11,
+              "line": 9,
               "kind": "cross"
             }
           ]
@@ -271,10 +269,10 @@
         {
           "say": "C は、返却の前から 3 を返します。",
           "speech": "シーは、返却の前からさんを返します。",
-          "focus": [12, 13],
+          "focus": [10],
           "mark": [
             {
-              "line": 13,
+              "line": 10,
               "kind": "cross"
             }
           ]

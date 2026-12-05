@@ -169,9 +169,10 @@
         "// B",
         "  return () => returnedTitles.shift();",
         "// C",
-        "  return () => returnedTitles[0];"
+        "  return () => returnedTitles[0];",
+        "}"
       ],
-      "show": [0, 1],
+      "show": [0, 1, 8],
       "think": 5,
       "beats": [
         {
@@ -207,7 +208,8 @@
         "// B",
         "  return () => returnedTitles.shift();",
         "// C",
-        "  return () => returnedTitles[0];"
+        "  return () => returnedTitles[0];",
+        "}"
       ],
       "show": true,
       "beats": [
@@ -330,7 +332,7 @@
           "type": [6],
           "focus": [6],
           "set": {
-            "戻り値": "未取得"
+            "戻り値": "​"
           }
         },
         {

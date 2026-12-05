@@ -186,7 +186,7 @@
         },
         {
           "say": "保存済みなら前の幅を返します。",
-          "focus": [4, 5, 6],
+          "focus": [4, 5, 6, 7],
           "set": {
             "saved": "4"
           }
@@ -213,15 +213,15 @@
         }
       ],
       "code": [
-        "  const widths: { [key: string]: number } = {};",
-        "    const key = `棚札:${code}`;",
-        "    const saved = widths[key];",
-        "// A",
-        "if (saved === 4) { return saved; }",
-        "// B",
-        "if (saved !== undefined) { return saved; }",
-        "// C",
-        "if (saved === 0) { return saved; }"
+        "const widths: { [key: string]: number } = {};",
+        "  const key = `棚札:${code}`;",
+        "  const saved = widths[key];",
+        "  // A",
+        "  if (saved === 4) { return saved; }",
+        "  // B",
+        "  if (saved !== undefined) { return saved; }",
+        "  // C",
+        "  if (saved === 0) { return saved; }"
       ],
       "show": [0, 1, 2],
       "think": 5,
@@ -253,15 +253,15 @@
         }
       ],
       "code": [
-        "  const widths: { [key: string]: number } = {};",
-        "    const key = `棚札:${code}`;",
-        "    const saved = widths[key];",
-        "// A",
-        "if (saved === 4) { return saved; }",
-        "// B",
-        "if (saved !== undefined) { return saved; }",
-        "// C",
-        "if (saved === 0) { return saved; }"
+        "const widths: { [key: string]: number } = {};",
+        "  const key = `棚札:${code}`;",
+        "  const saved = widths[key];",
+        "  // A",
+        "  if (saved === 4) { return saved; }",
+        "  // B",
+        "  if (saved !== undefined) { return saved; }",
+        "  // C",
+        "  if (saved === 0) { return saved; }"
       ],
       "show": true,
       "beats": [
@@ -400,12 +400,19 @@
           }
         },
         {
-          "say": "次も同じ widths から幅を探します。",
-          "speech": "次も同じウィズスから幅を探します。",
-          "focus": [4, 9],
+          "say": "幅の 4 を、棚札:C3 のキーで widths に入れます。",
           "set": {
             "widths": "{\"棚札:C3\": 4}"
+          },
+          "part": {
+            "line": 9,
+            "text": "widths[key] = width"
           }
+        },
+        {
+          "say": "次も同じ widths から幅を探します。",
+          "speech": "次も同じウィズスから幅を探します。",
+          "focus": [4, 9]
         }
       ]
     },

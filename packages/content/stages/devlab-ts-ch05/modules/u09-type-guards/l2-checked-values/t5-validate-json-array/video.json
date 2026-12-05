@@ -68,7 +68,7 @@
           },
           "set": {
             "先頭の要素": "{}",
-            "pickupDesk": "項目なし"
+            "pickupDesk": "undefined"
           }
         }
       ]
@@ -170,11 +170,11 @@
       ],
       "code": [
         "function isPickupList(input: unknown): input is Pickup[] {",
-        "// A",
+        "  // A",
         "  return Array.isArray(input) && input.every(isPickup);",
-        "// B",
+        "  // B",
         "  return Array.isArray(input);",
-        "// C",
+        "  // C",
         "  return Array.isArray(input) && input.every(() => false);",
         "}"
       ],
@@ -208,11 +208,11 @@
       ],
       "code": [
         "function isPickupList(input: unknown): input is Pickup[] {",
-        "// A",
+        "  // A",
         "  return Array.isArray(input) && input.every(isPickup);",
-        "// B",
+        "  // B",
         "  return Array.isArray(input);",
-        "// C",
+        "  // C",
         "  return Array.isArray(input) && input.every(() => false);",
         "}"
       ],
@@ -291,7 +291,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["json", "data", "isPickupList の input"]
+        "items": ["json", "data", "判定の入力"]
       },
       "beats": [
         {
@@ -302,7 +302,7 @@
             "text": "JSON.stringify"
           },
           "set": {
-            "json": "[{\"pickupDesk\":\"東口\",\"ready\":true}]"
+            "json": "配列のJSON文字列"
           }
         },
         {
@@ -321,7 +321,7 @@
             "text": "JSON.parse(json)"
           },
           "set": {
-            "data": "[{ pickupDesk: \"東口\", ready: true }]"
+            "data": "窓口データの配列"
           }
         },
         {
@@ -332,7 +332,7 @@
             "text": "isPickupList(data)"
           },
           "set": {
-            "isPickupList の input": "[{ pickupDesk: \"東口\", ready: true }]"
+            "判定の入力": "窓口データの配列"
           }
         }
       ]

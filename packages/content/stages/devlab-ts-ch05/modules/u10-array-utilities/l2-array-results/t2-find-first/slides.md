@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-find-20261205]
+sourceRefs: [SRC-mdn-js-array-find-20261205, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-functions-pass-by-value, SRC-mdn-api-console-log-20261205]
 id: 10-2-2
 title: 最初に合う要素を探す
 takeaway: "窓口番号に合う最初の記録を find で探し、見つからなければ undefined を受け取ります。"

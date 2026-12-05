@@ -32,20 +32,13 @@
         }
       ],
       "code": [
-        "function isShelfList(input: unknown): input is number[] {",
-        "  return (",
-        "    Array.isArray(input) &&",
-        "    input.every((item: unknown): boolean => typeof item === \"number\")",
-        "  );",
-        "}",
         "function shelfCount(input: unknown): number | null {",
         "  return isShelfList(input) ? input.length : null;",
         "}",
         "console.log(shelfCount([4, 8]));",
-        "console.log(shelfCount([4, \"西\"]));",
-        "console.log(shelfCount([]));"
+        "console.log(shelfCount([4, \"西\"]));"
       ],
-      "show": [6, 9, 10],
+      "show": true,
       "panel": {
         "kind": "values",
         "items": ["input"]
@@ -55,7 +48,7 @@
           "say": "届いた一覧は unknown で受け取ります。",
           "speech": "届いた一覧はアンノウンで受け取ります。",
           "part": {
-            "line": 6,
+            "line": 0,
             "text": "input: unknown"
           }
         },
@@ -63,7 +56,7 @@
           "say": "4 と 8 は番号で指定する棚です。",
           "speech": "よんとはちは番号で指定する棚です。",
           "part": {
-            "line": 9,
+            "line": 3,
             "text": "[4, 8]"
           },
           "set": {
@@ -73,7 +66,7 @@
         {
           "say": "別の一覧では、二つ目が文字の西です。",
           "part": {
-            "line": 10,
+            "line": 4,
             "text": "[4, \"西\"]"
           },
           "set": {
@@ -82,7 +75,7 @@
         },
         {
           "say": "棚番号として受け付けられるのはどちらでしょうか。",
-          "focus": [9, 10]
+          "focus": [3, 4]
         }
       ]
     },
@@ -202,11 +195,11 @@
         "function isShelfList(input: unknown): input is number[] {",
         "  return (",
         "    Array.isArray(input) &&",
-        "// A",
+        "    // A",
         "    true",
-        "// B",
+        "    // B",
         "    input.every((item: unknown): boolean => typeof item === \"string\")",
-        "// C",
+        "    // C",
         "    input.every((item: unknown): boolean => typeof item === \"number\")",
         "  );",
         "}"
@@ -243,11 +236,11 @@
         "function isShelfList(input: unknown): input is number[] {",
         "  return (",
         "    Array.isArray(input) &&",
-        "// A",
+        "    // A",
         "    true",
-        "// B",
+        "    // B",
         "    input.every((item: unknown): boolean => typeof item === \"string\")",
-        "// C",
+        "    // C",
         "    input.every((item: unknown): boolean => typeof item === \"number\")",
         "  );",
         "}"

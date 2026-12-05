@@ -199,9 +199,12 @@
         "// B",
         "    notice ??= \"開館中\";",
         "// C",
-        "    notice ??= readNotice();"
+        "    notice ??= readNotice();",
+        "    return notice;",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2],
+      "show": [0, 1, 2, 9, 10, 11],
       "think": 5,
       "beats": [
         {
@@ -238,7 +241,10 @@
         "// B",
         "    notice ??= \"開館中\";",
         "// C",
-        "    notice ??= readNotice();"
+        "    notice ??= readNotice();",
+        "    return notice;",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [

@@ -28,9 +28,6 @@
         }
       ],
       "code": [
-        "function isNumericInput(input: unknown): input is number {",
-        "  return typeof input === \"number\";",
-        "}",
         "function shelfLabel(shelfMark: number | string): string {",
         "  if (isNumericInput(shelfMark)) {",
         "    return Number.isNaN(shelfMark) ? \"番号を確認\" : \"番号棚\";",
@@ -38,10 +35,9 @@
         "  return shelfMark.slice(0, 6);",
         "}",
         "console.log(shelfLabel(12));",
-        "console.log(shelfLabel(\"西\"));",
-        "console.log(shelfLabel(NaN));"
+        "console.log(shelfLabel(\"西\"));"
       ],
-      "show": [3, 7, 8, 9, 10],
+      "show": true,
       "panel": {
         "kind": "values",
         "items": ["shelfMark"]
@@ -50,7 +46,7 @@
         {
           "say": "棚を指定する欄には二種類の値が来ます。",
           "part": {
-            "line": 3,
+            "line": 0,
             "text": "number | string"
           }
         },
@@ -58,7 +54,7 @@
           "say": "12 は番号で指定する棚です。",
           "speech": "じゅうには番号で指定する棚です。",
           "part": {
-            "line": 9,
+            "line": 6,
             "text": "shelfLabel(12)"
           },
           "set": {
@@ -68,7 +64,7 @@
         {
           "say": "西は文字で指定する棚です。",
           "part": {
-            "line": 10,
+            "line": 7,
             "text": "shelfLabel(\"西\")"
           },
           "set": {
@@ -78,7 +74,7 @@
         {
           "say": "文字の棚札はどこで読み取れるでしょうか。",
           "part": {
-            "line": 7,
+            "line": 4,
             "text": "shelfMark.slice"
           }
         }
@@ -196,11 +192,11 @@
       ],
       "code": [
         "function isNumericInput(input: unknown): input is number {",
-        "// A",
+        "  // A",
         "  return typeof input === \"number\";",
-        "// B",
+        "  // B",
         "  return Number.isNaN(input);",
-        "// C",
+        "  // C",
         "  return typeof input === \"number\" && !Number.isNaN(input);",
         "}"
       ],
@@ -234,11 +230,11 @@
       ],
       "code": [
         "function isNumericInput(input: unknown): input is number {",
-        "// A",
+        "  // A",
         "  return typeof input === \"number\";",
-        "// B",
+        "  // B",
         "  return Number.isNaN(input);",
-        "// C",
+        "  // C",
         "  return typeof input === \"number\" && !Number.isNaN(input);",
         "}"
       ],

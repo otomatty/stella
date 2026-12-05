@@ -359,12 +359,12 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10-2-1 | `l2-array-results/t1-sorted-prefix` | 並べ替えた先頭を切り出す | 返却記録を冊数の多い順にコピー上で並べ、`slice(0, 2)` で先頭 2 件を取り出せる。 | — | 問12〜問17 | 未作成 |
-| 10-2-2 | `l2-array-results/t2-find-first` | 最初に合う要素を探す | `deskLogs.find((log) => log.deskNo === 12)` で窓口 12 の最初の記録を取り出し、無ければ `undefined` を扱える。 | find | 問18 | 未作成 |
-| 10-2-3 | `l2-array-results/t3-copy-one-record` | 条件に合う記録だけを更新する | `map` の中で窓口 12 の記録だけを `{ ...log, isOpen: false }` に差し替え、元のデータを保てる。 | — | 問19 | 未作成 |
-| 10-2-4 | `l2-array-results/t4-single-pass` | 1 回の走査で集計を進める | 返却記録を 1 回ずつ読み、`totalCopies` と `busiestShelf` を同じループで更新できる。 | — | 問20 | 未作成 |
-| 10-2-5 | `l2-array-results/t5-limit-count` | 切り出す件数を範囲に収める | 閲覧席の点検件数 `requested` を 0 以上 `deskLogs.length` 以下に収めてから切り出せる。 | — | — | 未作成 |
-| 10-2-6 | `l2-array-results/t6-use-grouped-results` | グループを次の集計へ渡す | `groupDeskLogs` が返した部屋ごとの記録を使い、部屋別の平均閲覧時間を求められる。 | — | 総合問題 | 未作成 |
+| 10-2-1 | `l2-array-results/t1-sorted-prefix` | 並べ替えた先頭を切り出す | 返却記録を冊数の多い順にコピー上で並べ、`slice(0, 2)` で先頭 2 件を取り出せる。 | — | 問12〜問17 | 新方式 |
+| 10-2-2 | `l2-array-results/t2-find-first` | 最初に合う要素を探す | `deskLogs.find((log) => log.deskNo === 12)` で窓口 12 の最初の記録を取り出し、無ければ `undefined` を扱える。 | find | 問18 | 新方式 |
+| 10-2-3 | `l2-array-results/t3-copy-one-record` | 条件に合う記録だけを更新する | `map` の中で窓口 12 の記録だけを `{ ...log, isOpen: false }` に差し替え、元のデータを保てる。 | — | 問19 | 新方式 |
+| 10-2-4 | `l2-array-results/t4-single-pass` | 1 回の走査で集計を進める | 返却記録を 1 回ずつ読み、`totalCopies` と `busiestShelf` を同じループで更新できる。 | — | 問20 | 新方式 |
+| 10-2-5 | `l2-array-results/t5-limit-count` | 切り出す件数を範囲に収める | 閲覧席の点検件数 `requested` を 0 以上 `deskLogs.length` 以下に収めてから切り出せる。 | — | — | 新方式 |
+| 10-2-6 | `l2-array-results/t6-use-grouped-results` | グループを次の集計へ渡す | `groupDeskLogs` が返した部屋ごとの記録を使い、部屋別の平均閲覧時間を求められる。 | — | 総合問題 | 新方式 |
 
 問13〜問17 は辞書への書き込み、`some`・`every`、合計、空配列の確認と展開を組み合わせます。問18 は q07 でループから返した「最初の一致」を `find` で書きます。問19 は 02章の要素の差し替えとオブジェクトのコピーを組み合わせます。総合問題では、判定やキーの計算を渡された関数に任せ、グループの点数を集めてから q05 の合計関数に広げて渡します。件数に負の値が来た場合は、`slice` に渡す前に 0 にします。
 

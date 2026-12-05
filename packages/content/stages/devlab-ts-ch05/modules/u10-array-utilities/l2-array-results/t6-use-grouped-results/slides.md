@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-object-entries-20261203, SRC-mdn-js-array-map-20261203, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-statements-for-of, SRC-mdn-js-nullish-coalescing-assignment-20261205]
+sourceRefs: [SRC-mdn-js-object-entries-20261203, SRC-mdn-js-array-map-20261203, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-statements-for-of, SRC-mdn-js-nullish-coalescing-assignment-20261205, SRC-mdn-js-array-push, SRC-mdn-js-division-20261205, SRC-mdn-js-array-length-20261204, SRC-mdn-api-console-log-20261205]
 id: 10-2-6
 title: グループを次の集計へ渡す
 takeaway: "部屋ごとにまとめた閲覧記録を Object.entries で取り出し、その部屋の平均閲覧時間を求めます。"

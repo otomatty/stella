@@ -176,11 +176,11 @@
         "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
         "  const rooms: { [room: string]: SeatLog[] } = {};",
         "  for (const log of logs) {",
-        "// A",
+        "    // A",
         "    (rooms[String(log.roomCode)] ??= []).push(log);",
-        "// B",
+        "    // B",
         "    rooms[String(log.roomCode)] = [log];",
-        "// C",
+        "    // C",
         "    (rooms[\"34\"] ??= []).push(log);",
         "  }",
         "  return rooms;",
@@ -219,11 +219,11 @@
         "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
         "  const rooms: { [room: string]: SeatLog[] } = {};",
         "  for (const log of logs) {",
-        "// A",
+        "    // A",
         "    (rooms[String(log.roomCode)] ??= []).push(log);",
-        "// B",
+        "    // B",
         "    rooms[String(log.roomCode)] = [log];",
-        "// C",
+        "    // C",
         "    (rooms[\"34\"] ??= []).push(log);",
         "  }",
         "  return rooms;",
@@ -234,7 +234,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [4],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -325,7 +325,17 @@
             "text": "log of logs"
           },
           "set": {
-            "log": "21 窓側",
+            "log": "21 窓側"
+          }
+        },
+        {
+          "say": "窓側の記録を部屋 21 の配列に入れます。",
+          "speech": "窓側の記録を部屋にじゅういちの配列に入れます。",
+          "part": {
+            "line": 4,
+            "text": "push(log)"
+          },
+          "set": {
             "rooms[\"21\"]": "窓側"
           }
         },

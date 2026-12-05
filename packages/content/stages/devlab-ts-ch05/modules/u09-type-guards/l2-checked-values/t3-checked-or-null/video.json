@@ -185,11 +185,11 @@
       "code": [
         "type Pickup = { pickupDesk: string; ready: boolean };",
         "function pickDesk(input: unknown): Pickup | null {",
-        "// A",
+        "  // A",
         "  return null;",
-        "// B",
+        "  // B",
         "  return isPickup(input) ? input : { pickupDesk: \"東口\", ready: true };",
-        "// C",
+        "  // C",
         "  return isPickup(input) ? input : null;",
         "}"
       ],
@@ -224,11 +224,11 @@
       "code": [
         "type Pickup = { pickupDesk: string; ready: boolean };",
         "function pickDesk(input: unknown): Pickup | null {",
-        "// A",
+        "  // A",
         "  return null;",
-        "// B",
+        "  // B",
         "  return isPickup(input) ? input : { pickupDesk: \"東口\", ready: true };",
-        "// C",
+        "  // C",
         "  return isPickup(input) ? input : null;",
         "}"
       ],

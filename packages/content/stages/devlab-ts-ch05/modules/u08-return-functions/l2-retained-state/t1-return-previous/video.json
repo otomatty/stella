@@ -207,13 +207,15 @@
         "    nextShelf += 1;",
         "",
         "// A",
-        "  return nextShelf;",
+        "    return nextShelf;",
         "// B",
-        "  return currentShelf;",
+        "    return currentShelf;",
         "// C",
-        "  return 6;"
+        "    return 6;",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2, 3, 4, 5],
+      "show": [0, 1, 2, 3, 4, 5, 12, 13],
       "think": 5,
       "beats": [
         {
@@ -249,11 +251,13 @@
         "    nextShelf += 1;",
         "",
         "// A",
-        "  return nextShelf;",
+        "    return nextShelf;",
         "// B",
-        "  return currentShelf;",
+        "    return currentShelf;",
         "// C",
-        "  return 6;"
+        "    return 6;",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [

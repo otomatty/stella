@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-slice-20261203, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-mdn-js-array-slice-20261203, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-statements-ternary-operator, SRC-mdn-js-comparison-20261119]
 id: 10-2-5
 title: 切り出す件数を範囲に収める
 takeaway: "点検する件数を 0 以上かつ記録数以下に収めてから、slice で先頭から切り出します。"

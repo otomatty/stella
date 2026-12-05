@@ -119,9 +119,6 @@
         {
           "say": "部屋は bindRoom で先に固定します。",
           "speech": "部屋はバインドルームで先に固定します。",
-          "set": {
-            "room": "\"東\""
-          },
           "part": {
             "line": 7,
             "text": "\"東\""
@@ -130,6 +127,9 @@
         {
           "say": "東が仮引数 room に入ります。",
           "speech": "東が仮引数ルームに入ります。",
+          "set": {
+            "room": "\"東\""
+          },
           "part": {
             "line": 1,
             "text": "room: string"
@@ -188,9 +188,10 @@
         "// B",
         "  return (no) => label(room, no);",
         "// C",
-        "  return (no) => label(room, 3);"
+        "  return (no) => label(room, 3);",
+        "}"
       ],
-      "show": [0, 1],
+      "show": [0, 1, 8],
       "think": 5,
       "beats": [
         {
@@ -226,7 +227,8 @@
         "// B",
         "  return (no) => label(room, no);",
         "// C",
-        "  return (no) => label(room, 3);"
+        "  return (no) => label(room, 3);",
+        "}"
       ],
       "show": true,
       "beats": [

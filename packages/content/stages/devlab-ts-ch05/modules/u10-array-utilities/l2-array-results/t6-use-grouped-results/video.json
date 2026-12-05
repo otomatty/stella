@@ -17,65 +17,7 @@
       "id": "visits-mixed-by-room",
       "kind": "code",
       "role": "example",
-      "title": "同じ部屋の記録が離れている",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-statements-for-of",
-          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
-        },
-        {
-          "ref": "SRC-mdn-js-division-20261205",
-          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-rest-parameters",
-          "quote": "受け取った残余引数は配列になります。"
-        }
-      ],
-      "code": [
-        "const logs = [{ roomCode: 1, minutes: 10 },",
-        "  { roomCode: 2, minutes: 6 },",
-        "  { roomCode: 1, minutes: 20 },",
-        "];"
-      ],
-      "show": true,
-      "beats": [
-        {
-          "say": "最初の記録は、部屋 1 の 10 分です。",
-          "speech": "最初の記録は、部屋いちのじゅっぷんです。",
-          "part": {
-            "line": 0,
-            "text": "minutes: 10"
-          }
-        },
-        {
-          "say": "次の記録は、部屋 2 の 6 分です。",
-          "speech": "次の記録は、部屋にのろっぷんです。",
-          "part": {
-            "line": 1,
-            "text": "minutes: 6"
-          }
-        },
-        {
-          "say": "そのあとに、部屋 1 の記録がまた出てきます。",
-          "speech": "そのあとに、部屋いちの記録がまた出てきます。",
-          "part": {
-            "line": 2,
-            "text": "roomCode: 1"
-          }
-        },
-        {
-          "say": "部屋 1 の平均には、離れた二件を使います。",
-          "speech": "部屋いちの平均には、離れた二件を使います。",
-          "focus": [0, 2]
-        }
-      ]
-    },
-    {
-      "id": "return-room-groups",
-      "kind": "code",
-      "role": "syntax",
-      "title": "部屋番号ごとに集めた記録を返す",
+      "title": "離れた記録を部屋ごとにまとめる",
       "sources": [
         {
           "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
@@ -86,8 +28,8 @@
           "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
         },
         {
-          "ref": "SRC-mdn-js-string-function",
-          "quote": "String() が関数として（new なしで）呼び出された場合、 value が文字列プリミティブに変換されたものを返します。"
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
         }
       ],
       "code": [
@@ -99,29 +41,45 @@
         "  }",
         "  return rooms;",
         "}",
-        "const logs = [{ roomCode: 1, minutes: 10 }, { roomCode: 2, minutes: 6 },",
-        "  { roomCode: 1, minutes: 20 }];",
+        "const logs = [",
+        "  { roomCode: 1, minutes: 10 },",
+        "  { roomCode: 2, minutes: 6 },",
+        "  { roomCode: 1, minutes: 20 },",
+        "];",
         "groupDeskLogs(logs);"
       ],
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["渡す記録", "logs", "キー", "部屋 1", "部屋 2"]
+        "items": ["渡す記録", "logs", "部屋 1", "部屋 2"]
       },
       "beats": [
         {
-          "say": "呼び出しでは、三件の閲覧記録を渡します。",
+          "say": "最初の記録は、部屋 1 の 10 分です。",
+          "speech": "最初の記録は、部屋いちのじゅっぷんです。",
+          "part": {
+            "line": 9,
+            "text": "minutes: 10"
+          }
+        },
+        {
+          "say": "部屋 2 のあとに、また部屋 1 が出てきます。",
+          "speech": "部屋にのあとに、また部屋いちが出てきます。",
+          "focus": [10, 11]
+        },
+        {
+          "say": "三件の記録を、グループ化の関数に渡します。",
           "set": {
             "渡す記録": "1番、2番、1番"
           },
           "part": {
-            "line": 10,
+            "line": 13,
             "text": "logs"
           }
         },
         {
-          "say": "仮引数 logs に、その記録が入ります。",
-          "speech": "仮引数ログズに、その記録が入ります。",
+          "say": "仮引数 logs が、三件の記録を受け取ります。",
+          "speech": "仮引数ログズが、三件の記録を受け取ります。",
           "set": {
             "logs": "1番、2番、1番"
           },
@@ -131,52 +89,11 @@
           }
         },
         {
-          "say": "部屋番号を文字列にして、キーに使います。",
+          "say": "部屋ごとの配列が、呼び出し元へ返ります。",
           "set": {
-            "キー": "\"1\""
-          },
-          "part": {
-            "line": 4,
-            "text": "String(log.roomCode)"
-          }
-        },
-        {
-          "say": "最初の部屋 1 の記録は、新しい配列に入ります。",
-          "speech": "最初の部屋いちの記録は、新しい配列に入ります。",
-          "set": {
-            "部屋 1": "10 分の記録"
-          },
-          "part": {
-            "line": 4,
-            "text": "??= []"
-          }
-        },
-        {
-          "say": "部屋 2 にも、記録が一件入ります。",
-          "speech": "部屋ににも、記録がいっけん入ります。",
-          "set": {
-            "キー": "\"2\"",
+            "部屋 1": "10 分と 20 分の記録",
             "部屋 2": "6 分の記録"
           },
-          "part": {
-            "line": 4,
-            "text": "push(log)"
-          }
-        },
-        {
-          "say": "次の部屋 1 の記録は、同じ配列に足します。",
-          "speech": "次の部屋いちの記録は、同じ配列に足します。",
-          "set": {
-            "キー": "\"1\"",
-            "部屋 1": "10 分と 20 分の記録"
-          },
-          "part": {
-            "line": 4,
-            "text": "push"
-          }
-        },
-        {
-          "say": "部屋ごとの配列が、呼び出し元へ返ります。",
           "part": {
             "line": 6,
             "text": "rooms"
@@ -199,8 +116,8 @@
           "quote": "Using array destructuring, you can iterate through objects easily."
         },
         {
-          "ref": "SRC-typescriptbook-statements-for-of",
-          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
         }
       ],
       "code": [
@@ -391,7 +308,7 @@
           }
         },
         {
-          "say": "平均を出すときは、この部屋の件数で割ります。",
+          "say": "その部屋の合計を、その部屋の件数で割ります。",
           "set": {
             "group.length": "2"
           },
@@ -530,7 +447,7 @@
       "id": "check-first-room-average",
       "kind": "code",
       "role": "apply",
-      "title": "部屋一の合計を二件で割る",
+      "title": "部屋一の平均を表示する",
       "sources": [
         {
           "ref": "SRC-mdn-js-division-20261205",
@@ -580,18 +497,11 @@
           }
         },
         {
-          "say": "その部屋の合計を、その部屋の件数で割ります。",
+          "say": "二件で割ると、平均は 15 分です。",
+          "speech": "二件で割ると、平均はじゅうごふんです。",
           "set": {
             "group.length": "2"
           },
-          "part": {
-            "line": 12,
-            "text": "group.length"
-          }
-        },
-        {
-          "say": "部屋 1 の平均は、15 分です。",
-          "speech": "部屋いちの平均は、じゅうごふんです。",
           "calc": {
             "on": "平均",
             "expr": "30 ÷ 2",
@@ -603,7 +513,7 @@
           }
         },
         {
-          "say": "部屋番号と平均時間が並んで表示されます。",
+          "say": "一行目に、部屋番号と平均時間が出ます。",
           "set": {
             "表示": "1 15"
           },
@@ -679,19 +589,11 @@
           }
         },
         {
-          "say": "部屋 2 の記録は、一件です。",
-          "speech": "部屋にの記録は、いっけんです。",
+          "say": "平均は、6 を 1 で割った 6 分です。",
+          "speech": "平均は、ろくをいちで割ったろっぷんです。",
           "set": {
             "group.length": "1"
           },
-          "part": {
-            "line": 12,
-            "text": "group.length"
-          }
-        },
-        {
-          "say": "平均は、6 を 1 で割った 6 分です。",
-          "speech": "平均は、ろくをいちで割ったろっぷんです。",
           "calc": {
             "on": "平均",
             "expr": "6 ÷ 1",

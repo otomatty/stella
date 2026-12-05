@@ -33,21 +33,13 @@
       ],
       "code": [
         "type Pickup = { pickupDesk: string; ready: boolean };",
-        "function isPickup(input: unknown): input is Pickup {",
-        "  return (",
-        "    typeof input === \"object\" && input !== null &&",
-        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
-        "    \"ready\" in input && typeof input.ready === \"boolean\"",
-        "  );",
-        "}",
         "function deskLabel(input: unknown): string {",
         "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
         "}",
         "const desk = { pickupDesk: \"東口\", ready: false };",
-        "console.log(deskLabel(desk));",
-        "console.log(deskLabel(null));"
+        "console.log(deskLabel(desk));"
       ],
-      "show": [0, 8, 11, 12],
+      "show": true,
       "panel": {
         "kind": "values",
         "items": ["pickupDesk", "ready"]
@@ -57,7 +49,7 @@
           "say": "端末に届く値の型は unknown です。",
           "speech": "端末に届く値の型はアンノウンです。",
           "part": {
-            "line": 8,
+            "line": 1,
             "text": "input: unknown"
           }
         },
@@ -65,7 +57,7 @@
           "say": "窓口名は pickupDesk に入っています。",
           "speech": "窓口名はピックアップデスクに入っています。",
           "part": {
-            "line": 11,
+            "line": 4,
             "text": "pickupDesk: \"東口\""
           },
           "set": {
@@ -76,7 +68,7 @@
           "say": "ready は準備ができたかを表します。",
           "speech": "レディは準備ができたかを表します。",
           "part": {
-            "line": 11,
+            "line": 4,
             "text": "ready: false"
           },
           "set": {
@@ -211,12 +203,9 @@
         "    \"ready\" in input && typeof input.ready === \"boolean\"",
         "  );",
         "}",
-        "function deskLabel(input: unknown): string {",
-        "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
-        "}",
         "const desk = { pickupDesk: \"東口\", ready: false };"
       ],
-      "show": [0, 1, 2, 3, 6, 7, 11],
+      "show": [0, 1, 2, 3, 6, 7, 8],
       "panel": {
         "kind": "values",
         "items": ["pickupDesk の有無", "pickupDesk", "ready の有無", "ready", "判定"]
@@ -301,11 +290,11 @@
         "  return (",
         "    typeof input === \"object\" && input !== null &&",
         "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
-        "// A",
+        "    // A",
         "    \"ready\" in input && input.ready === true",
-        "// B",
+        "    // B",
         "    \"ready\" in input && typeof input.ready === \"boolean\"",
-        "// C",
+        "    // C",
         "    \"ready\" in input && typeof input.ready === \"string\"",
         "  );",
         "}"
@@ -344,11 +333,11 @@
         "  return (",
         "    typeof input === \"object\" && input !== null &&",
         "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
-        "// A",
+        "    // A",
         "    \"ready\" in input && input.ready === true",
-        "// B",
+        "    // B",
         "    \"ready\" in input && typeof input.ready === \"boolean\"",
-        "// C",
+        "    // C",
         "    \"ready\" in input && typeof input.ready === \"string\"",
         "  );",
         "}"
@@ -459,8 +448,7 @@
             "text": "isPickup(input)"
           },
           "set": {
-            "判定": "true",
-            "絞った型": "Pickup"
+            "判定": "true"
           }
         },
         {
@@ -470,7 +458,8 @@
             "text": "input.pickupDesk"
           },
           "set": {
-            "pickupDesk": "\"東口\""
+            "pickupDesk": "\"東口\"",
+            "絞った型": "Pickup"
           }
         },
         {

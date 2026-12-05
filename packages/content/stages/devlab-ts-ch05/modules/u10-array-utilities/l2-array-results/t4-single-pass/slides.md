@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-comparison-20261119, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-subtraction-assignment-20261204, SRC-mdn-api-console-log-20261205]
 id: 10-2-4
 title: 1 回の走査で集計を進める
 takeaway: "返却記録を一つ読むたびに、合計冊数と最多の棚の記録を同じループで更新します。"

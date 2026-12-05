@@ -195,9 +195,14 @@
         "// B",
         "    const code = deskCodes[0];",
         "// C",
-        "    const code = deskCodes[turn % deskCodes.length];"
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    if (code === undefined) { throw new Error(\"窓口なし\"); }",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}"
       ],
-      "show": [0, 1, 2],
+      "show": [0, 1, 2, 9, 10, 11, 12, 13],
       "think": 5,
       "beats": [
         {
@@ -234,7 +239,12 @@
         "// B",
         "    const code = deskCodes[0];",
         "// C",
-        "    const code = deskCodes[turn % deskCodes.length];"
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    if (code === undefined) { throw new Error(\"窓口なし\"); }",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}"
       ],
       "show": true,
       "beats": [
@@ -306,19 +316,11 @@
       "code": [
         "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
         "  if (deskCodes.length === 0) { throw new Error(\"窓口なし\"); }",
-        "  let turn = 0;",
-        "  return () => {",
-        "    const code = deskCodes[turn % deskCodes.length];",
-        "    if (code === undefined) {",
-        "      throw new Error(\"窓口なし\");",
-        "    }",
-        "    turn += 1;",
-        "    return code;",
-        "  };",
+        "  // …",
         "}",
         "makeDeskGuide([]);"
       ],
-      "show": [0, 1, 11],
+      "show": [0, 1, 2, 3],
       "panel": {
         "kind": "values",
         "items": ["deskCodes", "窓口の数", "エラー"]
@@ -327,12 +329,12 @@
         {
           "say": "空の配列を makeDeskGuide に渡します。",
           "speech": "空の配列をメイクデスクガイドに渡します。",
-          "type": [12],
+          "type": [4],
           "set": {
             "deskCodes": "[]"
           },
           "part": {
-            "line": 12,
+            "line": 4,
             "text": "[]"
           }
         },
@@ -404,6 +406,7 @@
           "say": "code をそのまま返すと型エラーになります。",
           "speech": "コードをそのまま返すと型エラーになります。",
           "type": [11, 12, 13],
+          "focus": [5, 11, 12, 13],
           "part": {
             "line": 5,
             "text": "return () =>"

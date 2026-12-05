@@ -44,10 +44,7 @@
         {
           "say": "棚番号として残したいのは 4 と 0 です。",
           "speech": "棚番号として残したいのは四とゼロです。",
-          "part": {
-            "line": 0,
-            "text": "4, \"西\", undefined, 0"
-          }
+          "focus": [0]
         }
       ]
     },
@@ -116,6 +113,9 @@
           "part": {
             "line": 2,
             "text": "value is number"
+          },
+          "set": {
+            "結果の型": "number[]"
           }
         },
         {
@@ -124,9 +124,6 @@
           "part": {
             "line": 0,
             "text": "number[]"
-          },
-          "set": {
-            "結果の型": "number[]"
           }
         }
       ]
@@ -153,11 +150,11 @@
       "code": [
         "function shelfNos(values: readonly unknown[]): number[] {",
         "  return values.filter(",
-        "// A",
+        "    // A",
         "    (value): value is number => typeof value === \"string\",",
-        "// B",
+        "    // B",
         "    (value): value is number => typeof value === \"number\",",
-        "// C",
+        "    // C",
         "    (value): value is number => typeof value === \"undefined\",",
         "  );",
         "}"
@@ -193,11 +190,11 @@
       "code": [
         "function shelfNos(values: readonly unknown[]): number[] {",
         "  return values.filter(",
-        "// A",
+        "    // A",
         "    (value): value is number => typeof value === \"string\",",
-        "// B",
+        "    // B",
         "    (value): value is number => typeof value === \"number\",",
-        "// C",
+        "    // C",
         "    (value): value is number => typeof value === \"undefined\",",
         "  );",
         "}"
@@ -284,9 +281,6 @@
           "part": {
             "line": 6,
             "text": "scanned"
-          },
-          "set": {
-            "values": "[4, \"西\", undefined, 0]"
           }
         },
         {
@@ -295,6 +289,9 @@
           "part": {
             "line": 0,
             "text": "values"
+          },
+          "set": {
+            "values": "[4, \"西\", undefined, 0]"
           }
         },
         {

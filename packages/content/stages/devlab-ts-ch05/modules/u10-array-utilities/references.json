@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u10-array-utilities@6",
-  "contentHash": "c991503f6ba619d417a458d8b376152ad83015d9c4f5fe29b7d7303a5eeb7744",
+  "unitId": "devlab-ts-ch05/u10-array-utilities@7",
+  "contentHash": "4f14bcd860eb647bbd578138a39ead342b013f8f0653e4e16cfeb4bb358779b2",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -97,17 +97,23 @@
       "sourceRefs": [
         "SRC-mdn-js-array-sort-20261203",
         "SRC-mdn-js-array-slice-20261203",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-array-map-20261203"
       ],
-      "usedFor": "スライドで参照。返却冊数の多い 2 件を取るには、コピーを並べ替えてから slice(0, 2) を使います。",
+      "usedFor": "スライドと絵コンテで参照。返却記録のコピーと冊数順の並べ替え、先頭二件の切り出しを、コード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-array-results/t2-find-first/slides.md",
-      "sourceRefs": ["SRC-mdn-js-array-find-20261205"],
-      "usedFor": "スライドで参照。窓口番号に合う最初の記録を find で探し、見つからなければ undefined を受け取ります。",
+      "sourceRefs": [
+        "SRC-mdn-js-array-find-20261205",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。窓口番号の比較、最初の一致での探索終了、該当なしの戻り値を、コード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -116,17 +122,26 @@
       "contentId": "l2-array-results/t3-copy-one-record/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-array-map-20261203",
-        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "スライドで参照。map で条件に合う記録をコピーして差し替えると、元の記録を保ったまま新しい一覧を作れます。",
+      "usedFor": "スライドと絵コンテで参照。窓口番号ごとの分岐と記録のコピー、変更前後の開閉状態を、コード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-array-results/t4-single-pass/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-statements-for-of", "SRC-mdn-js-comparison-20261119"],
-      "usedFor": "スライドで参照。返却記録を一つ読むたびに、合計冊数と最多の棚の記録を同じループで更新します。",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-subtraction-assignment-20261204",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。同じループ内での冊数の加算と最多の記録の更新を、コード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -135,9 +150,13 @@
       "contentId": "l2-array-results/t5-limit-count/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-array-slice-20261203",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "スライドで参照。点検する件数を 0 以上かつ記録数以下に収めてから、slice で先頭から切り出します。",
+      "usedFor": "スライドと絵コンテで参照。負の終了位置、点検件数の下限と上限、範囲を収めたあとの切り出しを、コード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -151,9 +170,13 @@
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-typescriptbook-functions-rest-parameters",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-mdn-js-nullish-coalescing-assignment-20261205"
+        "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-division-20261205",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "スライドで参照。部屋ごとにまとめた閲覧記録を Object.entries で取り出し、その部屋の平均閲覧時間を求めます。",
+      "usedFor": "スライドと絵コンテで参照。部屋番号と閲覧記録の組、部屋別の時間と件数による平均を、コード例・確認問題・結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

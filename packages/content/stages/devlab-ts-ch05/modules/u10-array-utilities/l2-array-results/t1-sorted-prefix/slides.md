@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-mdn-js-array-slice-20261203, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-mdn-js-array-slice-20261203, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-map-20261203]
 id: 10-2-1
 title: 並べ替えた先頭を切り出す
 takeaway: "返却冊数の多い 2 件を取るには、コピーを並べ替えてから slice(0, 2) を使います。"

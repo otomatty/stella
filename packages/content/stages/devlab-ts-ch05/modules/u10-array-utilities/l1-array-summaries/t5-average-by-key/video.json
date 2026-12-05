@@ -277,11 +277,11 @@
       "code": [
         "type Tally = { total: number; count: number };",
         "function meanTally(tally: Tally): number {",
-        "// A",
+        "  // A",
         "  return tally.total;",
-        "// B",
+        "  // B",
         "  return tally.total / tally.count;",
-        "// C",
+        "  // C",
         "  return tally.count / tally.total;",
         "}"
       ],
@@ -312,11 +312,11 @@
       "code": [
         "type Tally = { total: number; count: number };",
         "function meanTally(tally: Tally): number {",
-        "// A",
+        "  // A",
         "  return tally.total;",
-        "// B",
+        "  // B",
         "  return tally.total / tally.count;",
-        "// C",
+        "  // C",
         "  return tally.count / tally.total;",
         "}"
       ],
@@ -325,7 +325,7 @@
         {
           "say": "答えは B です。",
           "speech": "答えはビーです。",
-          "focus": [4],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -430,7 +430,7 @@
           },
           "set": {
             "tally": "{ total: 2, count: 1 }",
-            "平均": "—"
+            "平均": "​"
           }
         },
         {
