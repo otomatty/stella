@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-if-else]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-if-else, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-ternary-operator, SRC-mdn-js-array-push, SRC-typescriptbook-statements-for-of, SRC-mdn-js-return-20261119]
 id: 7-3-2
 title: 1 回の判定で振り分ける
 takeaway: "要素ごとに判定を一度だけ呼び、結果が true か false かで追加先の配列を選びます。"

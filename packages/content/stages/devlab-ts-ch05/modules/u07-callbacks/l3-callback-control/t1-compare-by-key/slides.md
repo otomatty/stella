@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-logical-not-20261119]
+sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-logical-not-20261119, SRC-typescriptbook-statements-ternary-operator, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
 id: 7-3-1
 title: 渡された基準で並べ替える
 takeaway: "配列をコピーし、コールバック関数で求めた数値の差を比較に使って小さい順に並べ替えます。"

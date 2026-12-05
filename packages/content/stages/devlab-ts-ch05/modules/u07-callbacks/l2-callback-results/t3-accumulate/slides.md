@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-for-of, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-for-of, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119]
 id: 7-2-3
 title: 前の結果を次の引数に渡す
 takeaway: "初期値から始め、コールバック関数にここまでの結果と次の要素を渡して集計を更新します。"

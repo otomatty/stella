@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-return-20261119, SRC-mdn-js-array-entries-20261204, SRC-mdn-js-for-20261204]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-return-20261119, SRC-mdn-js-array-entries-20261204, SRC-mdn-js-for-20261204, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-for-of]
 id: 7-2-2
 title: 最初の一致を結果にする
 takeaway: "最初に判定が true になったときは要素を返し、一致がなければ undefined を返します。"

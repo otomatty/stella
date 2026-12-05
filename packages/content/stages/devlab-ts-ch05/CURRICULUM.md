@@ -249,11 +249,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 7-2-1 | `l2-callback-results/t1-stop-early` | 判定が決まったら呼び出しを止める | `canUseDesk(seatNo)` が最初に真になった時点で返り、その後の席の判定を省ける。 | — | 問5・問6 | 未作成 |
-| 7-2-2 | `l2-callback-results/t2-first-match` | 最初の一致を結果にする | `isOverdue(loanDays)` が初めて真になった記録の日数を返し、該当する記録が無ければ `undefined` を返せる。 | — | 問7〜問9 | 未作成 |
-| 7-2-3 | `l2-callback-results/t3-accumulate` | 前の結果を次の引数に渡す | 開館時間の記録を `mergeHours(totalHours, hours)` で読み、初期値 0 から 3 時間、4 時間を順に足せる。 | — | 問10・問11 | 未作成 |
-| 7-2-4 | `l2-callback-results/t4-chain-calls` | 関数の結果を次の関数に渡す | 返却日 `dueDay` を `extendDay` で延ばし、その戻り値を `stampDay(extendDay(dueDay))` で案内文にできる。 | — | 問12 | 未作成 |
-| 7-2-5 | `l2-callback-results/t5-score-by-callback` | 渡された基準で候補を評価する | `spaceNeeded(bookCode)` で資料ごとの必要幅を求め、最も幅が必要な資料の番号を残せる。 | — | 問13・問14 | 未作成 |
+| 7-2-1 | `l2-callback-results/t1-stop-early` | 判定が決まったら呼び出しを止める | `canUseDesk(seatNo)` が最初に真になった時点で返り、その後の席の判定を省ける。 | — | 問5・問6 | 新方式 |
+| 7-2-2 | `l2-callback-results/t2-first-match` | 最初の一致を結果にする | `isOverdue(loanDays)` が初めて真になった記録の日数を返し、該当する記録が無ければ `undefined` を返せる。 | — | 問7〜問9 | 新方式 |
+| 7-2-3 | `l2-callback-results/t3-accumulate` | 前の結果を次の引数に渡す | 開館時間の記録を `mergeHours(totalHours, hours)` で読み、初期値 0 から 3 時間、4 時間を順に足せる。 | — | 問10・問11 | 新方式 |
+| 7-2-4 | `l2-callback-results/t4-chain-calls` | 関数の結果を次の関数に渡す | 返却日 `dueDay` を `extendDay` で延ばし、その戻り値を `stampDay(extendDay(dueDay))` で案内文にできる。 | — | 問12 | 新方式 |
+| 7-2-5 | `l2-callback-results/t5-score-by-callback` | 渡された基準で候補を評価する | `spaceNeeded(bookCode)` で資料ごとの必要幅を求め、最も幅が必要な資料の番号を残せる。 | — | 問13・問14 | 新方式 |
 
 問5・問6 は停止条件と空の結果が対になります。問7 は値を、問8 は位置を返すので、一致しなかった場合の `undefined` と `-1` が異なります。問10 の初期値は空配列の結果にもなります。問12 は同じ関数を 2 回、問20 は異なる関数を順に適用します。
 
@@ -261,10 +261,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 7-3-1 | `l3-callback-control/t1-compare-by-key` | 渡された基準で並べ替える | 棚札のコピーを `sort((a, b) => distanceFromDesk(a) - distanceFromDesk(b))` で窓口に近い順に並べられる。 | — | 問15・問16 | 未作成 |
-| 7-3-2 | `l3-callback-control/t2-partition` | 1 回の判定で振り分ける | `canRenew(ticket)` を受付券ごとに 1 回呼び、延長できる券と確認が要る券を別々の配列へ入れられる。 | — | 問17 | 未作成 |
-| 7-3-3 | `l3-callback-control/t3-record-before-call` | 呼び出す前に記録を残す | 閲覧席 12 の「点検開始」を記録へ足してから `inspectSeat(12)` を呼び、その結果を返せる。 | — | 問18 | 未作成 |
-| 7-3-4 | `l3-callback-control/t4-bounded-retry` | 回数を決めて成功まで試す | `openLocker(attempt)` を 1 回目から最大 3 回呼び、開いた回で止められる。 | — | 問19・問20・応用問題 | 未作成 |
+| 7-3-1 | `l3-callback-control/t1-compare-by-key` | 渡された基準で並べ替える | 棚札のコピーを `sort((a, b) => distanceFromDesk(a) - distanceFromDesk(b))` で窓口に近い順に並べられる。 | — | 問15・問16 | 新方式 |
+| 7-3-2 | `l3-callback-control/t2-partition` | 1 回の判定で振り分ける | `canRenew(ticket)` を受付券ごとに 1 回呼び、延長できる券と確認が要る券を別々の配列へ入れられる。 | — | 問17 | 新方式 |
+| 7-3-3 | `l3-callback-control/t3-record-before-call` | 呼び出す前に記録を残す | 閲覧席 12 の「点検開始」を記録へ足してから `inspectSeat(12)` を呼び、その結果を返せる。 | — | 問18 | 新方式 |
+| 7-3-4 | `l3-callback-control/t4-bounded-retry` | 回数を決めて成功まで試す | `openLocker(attempt)` を 1 回目から最大 3 回呼び、開いた回で止められる。 | — | 問19・問20・応用問題 | 新方式 |
 
 問15 は並べ替える要素と、その順番の基準を返す関数を分けます。問18 の記録はコールバックの実行前に足します。応用問題では `map`・`filter` を使わず、各要素に対する処理をループから直接呼びます。繰り返す処理の番号は問題が指定した起点から数えます。
 

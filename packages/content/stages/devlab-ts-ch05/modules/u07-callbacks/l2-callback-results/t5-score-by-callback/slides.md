@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-if-else, SRC-typescriptbook-statements-for-of]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-statements-if-else, SRC-typescriptbook-statements-for-of, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-or-20261119, SRC-mdn-js-return-20261119]
 id: 7-2-5
 title: 渡された基準で候補を評価する
 takeaway: "候補ごとの評価値をコールバック関数で求め、最も大きい値とその候補を一緒に残します。"

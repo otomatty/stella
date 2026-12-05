@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-function-type-declaration, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-function-type-declaration, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-string]
 id: 7-2-4
 title: 関数の結果を次の関数に渡す
 takeaway: "最初の関数の戻り値を次の関数の引数に入れると、二つの処理を順につなげられます。"

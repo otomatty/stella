@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-ternary-operator, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-push, SRC-typescriptbook-functions-pass-by-value]
 id: 7-3-3
 title: 呼び出す前に記録を残す
 takeaway: "処理を始めた記録を先に追加し、そのあとにコールバック関数を呼んで結果を返します。"

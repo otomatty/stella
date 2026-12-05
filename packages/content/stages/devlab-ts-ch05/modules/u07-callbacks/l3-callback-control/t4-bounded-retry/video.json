@@ -1,0 +1,495 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`openLocker(attempt)` を 1 回目から最大 3 回呼び、開いた回で止められる。",
+    "stuck": "試行番号を一から渡すときに、上限を含める条件と成功時の終了位置が分かりにくい。",
+    "points": ["一から上限まで試行番号を渡し、開いた回で true を返して終わる。"],
+    "leaveOut": ["ゼロ始まりの繰り返し", "非同期の再試行", "待ち時間"]
+  },
+  "summary": [
+    "試行番号は一から上限の回まで",
+    "開いた回で true を返す",
+    "開かなければ最後の false を返す"
+  ],
+  "scenes": [
+    {
+      "id": "locker-open-condition",
+      "role": "example",
+      "title": "試してみるまで分からない開錠結果",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "code": [
+        "const opens = (attempt: number): boolean => attempt === 2;",
+        "console.log(unlock(3, opens));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["limit", "openLocker", "開く回"]
+      },
+      "beats": [
+        {
+          "say": "ロッカーを開ける操作は最大 3 回です。",
+          "speech": "ロッカーを開ける操作は最大さんかいです。",
+          "type": [1],
+          "set": {
+            "limit": "3"
+          }
+        },
+        {
+          "say": "opens は、開錠を試す関数です。",
+          "speech": "オープンズは、開錠を試す関数です。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "opens"
+          },
+          "set": {
+            "openLocker": "opens"
+          }
+        },
+        {
+          "say": "この例で開くのは 2 回目です。",
+          "speech": "この例で開くのはにかいめです。",
+          "part": {
+            "line": 0,
+            "text": "attempt === 2"
+          },
+          "set": {
+            "開く回": "2"
+          }
+        },
+        {
+          "say": "開いたあとに、次の操作はどうなるでしょうか。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "bound-attempts",
+      "role": "syntax",
+      "title": "試行番号の始まりと上限",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression (including assignment expressions) or variable declaration evaluated once before the loop begins. Typically used to initialize a counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated before each loop iteration. If this expression evaluates to true, statement is executed. If the expression evaluates to false, execution exits the loop and goes to the first statement after the for construct."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2\n\"2\" < 12\nLess than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand.\tvar1 <= var2\nvar2 <= 5"
+        }
+      ],
+      "code": [
+        "function unlock(",
+        "  limit: number, openLocker: (attempt: number) => boolean,",
+        "): boolean {",
+        "  for (let attempt = 1; attempt <= limit; attempt++) {",
+        "    if (openLocker(attempt)) {",
+        "      return true;",
+        "    }",
+        "  }",
+        "  return false;",
+        "}",
+        "const opens = (attempt: number): boolean => attempt === 2;",
+        "console.log(unlock(3, opens));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["limit", "attempt", "条件", "範囲"]
+      },
+      "beats": [
+        {
+          "say": "unlock の最初の引数が上限です。",
+          "speech": "アンロックの最初の引数が上限です。",
+          "part": {
+            "line": 11,
+            "text": "3"
+          },
+          "set": {
+            "limit": "3"
+          }
+        },
+        {
+          "say": "引数の 3 は limit に入ります。",
+          "speech": "引数のさんはリミットに入ります。",
+          "part": {
+            "line": 1,
+            "text": "limit"
+          }
+        },
+        {
+          "say": "試行番号 attempt は 1 から始めます。",
+          "speech": "試行番号アテンプトはいちから始めます。",
+          "part": {
+            "line": 3,
+            "text": "attempt = 1"
+          },
+          "set": {
+            "attempt": "1"
+          }
+        },
+        {
+          "say": "試行番号が上限以下なら、ループに入ります。",
+          "part": {
+            "line": 3,
+            "text": "attempt <= limit"
+          },
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "上限と同じ番号も、実行する範囲に入ります。",
+          "focus": [3, 4],
+          "set": {
+            "範囲": "1、2、3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-attempt-range-quiz",
+      "role": "quiz",
+      "title": "一回目から上限まで",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression (including assignment expressions) or variable declaration evaluated once before the loop begins. Typically used to initialize a counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated before each loop iteration. If this expression evaluates to true, statement is executed. If the expression evaluates to false, execution exits the loop and goes to the first statement after the for construct."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2\n\"2\" < 12\nLess than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand.\tvar1 <= var2\nvar2 <= 5"
+        }
+      ],
+      "code": [
+        "function unlock(",
+        "  limit: number, openLocker: (attempt: number) => boolean,",
+        "): boolean {",
+        "  // A",
+        "  for (let attempt = 0; attempt <= limit; attempt++) {",
+        "  // B",
+        "  for (let attempt = 1; attempt <= limit; attempt++) {",
+        "  // C",
+        "  for (let attempt = 1; attempt < limit; attempt++) {",
+        "    if (openLocker(attempt)) {",
+        "      return true;",
+        "    }",
+        "  }",
+        "  return false;"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "1 回目から上限の回までを含める行はどれですか。",
+          "speech": "いっかいめから上限の回までを含める行はどれですか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-attempt-range-answer",
+      "role": "answer",
+      "title": "一回目から上限までの答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression (including assignment expressions) or variable declaration evaluated once before the loop begins. Typically used to initialize a counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated before each loop iteration. If this expression evaluates to true, statement is executed. If the expression evaluates to false, execution exits the loop and goes to the first statement after the for construct."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2\n\"2\" < 12\nLess than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand.\tvar1 <= var2\nvar2 <= 5"
+        }
+      ],
+      "code": [
+        "function unlock(",
+        "  limit: number, openLocker: (attempt: number) => boolean,",
+        "): boolean {",
+        "  // A",
+        "  for (let attempt = 0; attempt <= limit; attempt++) {",
+        "  // B",
+        "  for (let attempt = 1; attempt <= limit; attempt++) {",
+        "  // C",
+        "  for (let attempt = 1; attempt < limit; attempt++) {",
+        "    if (openLocker(attempt)) {",
+        "      return true;",
+        "    }",
+        "  }",
+        "  return false;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、最初の試行番号が 0 です。",
+          "speech": "エーは、最初の試行番号がゼロです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、1 から始まり、上限の回も含めます。",
+          "speech": "ビーは、いちから始まり、上限の回も含めます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、上限と同じ番号ではループに入りません。",
+          "speech": "シーは、上限と同じ番号ではループに入りません。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-at-success",
+      "role": "apply",
+      "title": "二回目の成功で止まる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function unlock(",
+        "  limit: number, openLocker: (attempt: number) => boolean,",
+        "): boolean {",
+        "  for (let attempt = 1; attempt <= limit; attempt++) {",
+        "    if (openLocker(attempt)) {",
+        "      return true;",
+        "    }",
+        "  }",
+        "  return false;",
+        "}",
+        "const opens = (attempt: number): boolean => attempt === 2;",
+        "console.log(unlock(3, opens));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["openLocker", "limit", "attempt", "判定", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "opens が openLocker に入ります。",
+          "speech": "オープンズがオープンロッカーに入ります。",
+          "part": {
+            "line": 1,
+            "text": "openLocker"
+          },
+          "set": {
+            "openLocker": "opens",
+            "limit": "3"
+          }
+        },
+        {
+          "say": "最初の呼び出しに渡す試行番号は 1 です。",
+          "speech": "最初の呼び出しに渡す試行番号はいちです。",
+          "part": {
+            "line": 4,
+            "text": "openLocker(attempt)"
+          },
+          "set": {
+            "attempt": "1"
+          }
+        },
+        {
+          "say": "1 回目は false なので、内側には入りません。",
+          "speech": "いっかいめはフォールスなので、内側には入りません。",
+          "part": {
+            "line": 4,
+            "text": "if"
+          },
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "次の呼び出しには試行番号の 2 を渡します。",
+          "speech": "次の呼び出しには試行番号のにを渡します。",
+          "part": {
+            "line": 4,
+            "text": "(attempt)"
+          },
+          "set": {
+            "attempt": "2",
+            "判定": "—"
+          }
+        },
+        {
+          "say": "2 回目は true です。",
+          "speech": "にかいめはトゥルーです。",
+          "part": {
+            "line": 10,
+            "text": "attempt === 2"
+          },
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "ここで true を返します。",
+          "speech": "ここでトゥルーを返します。",
+          "focus": [5],
+          "set": {
+            "戻り値": "true"
+          }
+        },
+        {
+          "say": "関数を抜けるので、3 回目の呼び出しはありません。",
+          "speech": "関数を抜けるので、さんかいめの呼び出しはありません。",
+          "part": {
+            "line": 5,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "verify-open-results",
+      "role": "apply",
+      "title": "上限を変えて開錠の結果を確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated before each loop iteration. If this expression evaluates to true, statement is executed. If the expression evaluates to false, execution exits the loop and goes to the first statement after the for construct."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than (<)\tReturns true if the left operand is less than the right operand.\tvar1 < var2\n\"2\" < 12\nLess than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand.\tvar1 <= var2\nvar2 <= 5"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function unlock(",
+        "  limit: number, openLocker: (attempt: number) => boolean,",
+        "): boolean {",
+        "  for (let attempt = 1; attempt <= limit; attempt++) {",
+        "    if (openLocker(attempt)) {",
+        "      return true;",
+        "    }",
+        "  }",
+        "  return false;",
+        "}",
+        "const opens = (attempt: number): boolean => attempt === 2;",
+        "console.log(unlock(3, opens));",
+        "console.log(unlock(1, opens));",
+        "console.log(unlock(0, opens));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "unlock(3, opens)",
+            "result": "true"
+          },
+          {
+            "call": "unlock(1, opens)",
+            "result": "false"
+          },
+          {
+            "call": "unlock(0, opens)",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "上限が 3 なら、開錠の結果は true です。",
+          "speech": "上限がさんなら、開錠の結果はトゥルーです。",
+          "focus": [11],
+          "row": [0]
+        },
+        {
+          "say": "上限が 1 なら、試すのは最初の 1 回だけです。",
+          "speech": "上限がいちなら、試すのは最初のいっかいだけです。",
+          "focus": [3, 12]
+        },
+        {
+          "say": "開かなかったので、最後の false を返します。",
+          "speech": "開かなかったので、最後のフォールスを返します。",
+          "focus": [8, 12],
+          "row": [1]
+        },
+        {
+          "say": "上限が 0 なら、最初から条件が成り立ちません。",
+          "speech": "上限がゼロなら、最初から条件が成り立ちません。",
+          "part": {
+            "line": 13,
+            "text": "0"
+          }
+        },
+        {
+          "say": "一度も試さずに、最後の false を返します。",
+          "speech": "いちども試さずに、最後のフォールスを返します。",
+          "focus": [8, 13],
+          "row": [2]
+        }
+      ]
+    }
+  ]
+}

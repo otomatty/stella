@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u07-callbacks@6",
-  "contentHash": "887d794a76f178b5e6a9132e012ff0b15dfbf964a85aef1b892fce9cdf4d231e",
+  "unitId": "devlab-ts-ch05/u07-callbacks@8",
+  "contentHash": "b2c072be1f81856efef9a211b25eabc877026566e3f8b4a7be92e2c3862390cd",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -66,9 +66,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-mdn-js-return-20261119",
-        "SRC-mdn-js-logical-not-20261119"
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-for-of"
       ],
-      "usedFor": "スライドで参照。利用できる席が見つかったら戻る例で、どちらの結果で止めるかを決める方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。閲覧席の判定が最初に真になった時点で戻り、残りの呼び出しを省く流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -79,9 +81,11 @@
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-mdn-js-return-20261119",
         "SRC-mdn-js-array-entries-20261204",
-        "SRC-mdn-js-for-20261204"
+        "SRC-mdn-js-for-20261204",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-for-of"
       ],
-      "usedFor": "スライドで参照。対象になった記録の日数を返す例で、日数が必要か、位置が必要かを決める方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。最初に条件を満たした貸出日数と、一致が無い場合の戻り値を、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -91,9 +95,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "スライドで参照。初期値から開館時間を積み上げる例で、更新した値を受け渡す方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。初期値から始め、更新した開館時間の合計を次の呼び出しに渡す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -103,9 +108,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-typescriptbook-functions-function-type-declaration",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
-      "usedFor": "スライドで参照。延長した日付を印字へ渡す例で、内側の結果を外側の引数と照らし合わせる方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。延長した返却日をそのまま案内を作る関数に渡す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -115,9 +122,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-typescriptbook-statements-if-else",
-        "SRC-typescriptbook-statements-for-of"
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドで参照。幅と資料番号を一緒に更新する例で、同じ幅なら先に見つけた資料を残す方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。渡された関数で必要な幅を求め、資料番号と幅を一緒に更新する流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -127,9 +137,12 @@
       "sourceRefs": [
         "SRC-mdn-js-array-sort-20261203",
         "SRC-typescriptbook-functions-callback-functions",
-        "SRC-mdn-js-logical-not-20261119"
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
       ],
-      "usedFor": "スライドで参照。コピーした棚札を距離の小さい順に並べる例で、比較の結果の符号を読む方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。コピーした棚札を距離の差で並べ替え、距離が同じ棚では登録順を保つ流れを、コード例・確認問題・出力結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -138,9 +151,14 @@
       "contentId": "l3-callback-control/t2-partition/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
-        "SRC-typescriptbook-statements-if-else"
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "スライドで参照。延長できる券と確認する券を集める例で、券ごとの行き先を追う方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。受付券ごとに一度判定し、延長できる券と確認する券を別々の配列に足す流れを、コード例・確認問題・出力結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -149,9 +167,13 @@
       "contentId": "l3-callback-control/t3-record-before-call/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-functions-pass-by-value"
       ],
-      "usedFor": "スライドで参照。開始の記録を追加してから点検する例で、呼び出した時点の記録を確かめる方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。点検開始を記録してから点検の関数を呼び、点検の結果を返す流れを、コード例・確認問題・出力結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -161,9 +183,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-mdn-js-for-20261204",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-if-else"
       ],
-      "usedFor": "スライドで参照。回数を伝えて開錠を試す例で、開始番号と終了条件をそろえる方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。試行番号を一から上限まで渡し、開いた回で終了する流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

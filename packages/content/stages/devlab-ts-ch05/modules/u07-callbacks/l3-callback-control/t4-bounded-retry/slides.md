@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-for-20261204, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-for-20261204, SRC-mdn-js-return-20261119, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-if-else]
 id: 7-3-4
 title: 回数を決めて成功まで試す
 takeaway: "試行番号を 1 から上限まで渡し、コールバック関数が true を返した回で終わります。"
