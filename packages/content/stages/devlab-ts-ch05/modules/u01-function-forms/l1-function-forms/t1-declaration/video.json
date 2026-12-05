@@ -79,12 +79,12 @@
           "quote": "関数宣言はJavaScriptで関数を定義する構文です。"
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "Note that the syntax is slightly different compared to a function type expression - use : between the parameter list and the return type rather than =>."
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "JavaScriptの関数宣言はfunction構文を使います。"
         },
         {
           "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "const value = increment(1);"
+          "quote": "function hello() {"
         }
       ],
       "code": [
@@ -104,8 +104,8 @@
           }
         },
         {
-          "say": "function の直後に名前を書きます。",
-          "speech": "ファンクションの直後に名前を書きます。",
+          "say": "function のあとに、関数の名前 minutesLeft を書きます。",
+          "speech": "ファンクションのあとに、関数の名前ミニッツレフトを書きます。",
           "part": {
             "line": 0,
             "text": "minutesLeft"
@@ -119,10 +119,39 @@
             "ruby": "かんすうせんげん",
             "note": "function で定義"
           }
+        }
+      ]
+    },
+    {
+      "id": "annotate-minutes-left",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引数と戻り値の型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
         },
         {
-          "say": "かっこの中に、使った分数を受け取る used を書きます。",
-          "speech": "かっこの中に、使った分数を受け取るユーズドを書きます。",
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Note that the syntax is slightly different compared to a function type expression - use : between the parameter list and the return type rather than =>."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "const value = increment(1);"
+        }
+      ],
+      "code": [
+        "function minutesLeft(used: number): number {",
+        "  return 60 - used;",
+        "}",
+        "console.log(minutesLeft(20));"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "かっこの中に、使った分数を受け取る引数 used と型を書きます。",
+          "speech": "かっこの中に、使った分数を受け取る引数ユーズドと型を書きます。",
           "part": {
             "line": 0,
             "text": "used: number"
