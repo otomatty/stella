@@ -364,7 +364,7 @@
       },
       "beats": [
         {
-          "say": "新しい席番号の並びを引数に広げます。",
+          "say": "newSeats を展開して引数に渡します。",
           "type": [2],
           "part": {
             "line": 2,
@@ -402,6 +402,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "d7f7ed527f1308e788a7a227dd8ef8a0e9f4905e3a08552a0ae5a495d698dfd1"
+    "sayHash": "b7d5609d0faf54ac668fc8f8195dc93cbb8ee34d9e8a21e2b4cd8cd8d1b52f3d"
   }
 }

@@ -3,18 +3,10 @@
   "brief": {
     "goal": "返却記録を 1 回ずつ読み、`totalCopies` と `busiestShelf` を同じループで更新できる。",
     "stuck": "一つの記録で二つの集計を進める際に、合計も最多の条件の中で更新してしまう。",
-    "points": [
-      "同じループの中で、合計は毎回足し、最多の候補は必要な回だけ入れ替えます。"
-    ],
-    "leaveOut": [
-      "平均や表示の丸め",
-      "同数の棚がある場合の扱い"
-    ]
+    "points": ["同じループの中で、合計は毎回足し、最多の候補は必要な回だけ入れ替えます。"],
+    "leaveOut": ["平均や表示の丸め", "同数の棚がある場合の扱い"]
   },
-  "summary": [
-    "合計には、その回の返却冊数を足します。",
-    "最多の候補には、棚の記録を残します。"
-  ],
+  "summary": ["合計には、その回の返却冊数を足します。", "最多の候補には、棚の記録を残します。"],
   "scenes": [
     {
       "id": "two-values-from-returns",
@@ -42,10 +34,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "totalCopies",
-          "busiestShelf"
-        ]
+        "items": ["totalCopies", "busiestShelf"]
       },
       "beats": [
         {
@@ -90,7 +79,7 @@
       "id": "update-both-in-one-loop",
       "kind": "code",
       "role": "syntax",
-      "title": "一回のループで合計と最多の棚を更新する",
+      "title": "同じループで二つを更新",
       "sources": [
         {
           "ref": "SRC-typescriptbook-statements-for-of",
@@ -124,11 +113,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "log",
-          "totalCopies",
-          "busiestShelf"
-        ]
+        "items": ["log", "totalCopies", "busiestShelf"]
       },
       "beats": [
         {
@@ -197,7 +182,7 @@
       "id": "choose-running-total-quiz",
       "kind": "code",
       "role": "quiz",
-      "title": "その回の冊数を合計に反映する行",
+      "title": "その回の冊数を足す行",
       "sources": [
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -228,28 +213,12 @@
         "  totalCopies -= log.returnedCopies;",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        13
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 13],
       "think": 5,
       "beats": [
         {
           "say": "これまでの合計に、その回の冊数を足す行はどれでしょうか。",
-          "type": [
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ]
+          "type": [7, 8, 9, 10, 11, 12]
         }
       ]
     },
@@ -257,7 +226,7 @@
       "id": "choose-running-total-answer",
       "kind": "code",
       "role": "answer",
-      "title": "その回の冊数を合計に反映する行の答え",
+      "title": "その回の冊数を足す行の答え",
       "sources": [
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -299,10 +268,7 @@
               "kind": "check"
             }
           ],
-          "focus": [
-            9,
-            10
-          ]
+          "focus": [9, 10]
         },
         {
           "say": "A は、最後の 5 冊で、合計を置き換えます。",
@@ -313,9 +279,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [
-            8
-          ]
+          "focus": [8]
         },
         {
           "say": "B は、2 冊に 5 冊を足して、合計は 7 冊です。",
@@ -326,9 +290,7 @@
               "kind": "check"
             }
           ],
-          "focus": [
-            10
-          ]
+          "focus": [10]
         },
         {
           "say": "C は、両方の冊数を引いて、合計はマイナス 7 冊です。",
@@ -339,9 +301,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [
-            12
-          ]
+          "focus": [12]
         }
       ]
     },
@@ -383,11 +343,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "log",
-          "totalCopies",
-          "busiestShelf"
-        ]
+        "items": ["log", "totalCopies", "busiestShelf"]
       },
       "beats": [
         {
@@ -429,9 +385,7 @@
           "set": {
             "busiestShelf": "郷土 5 冊"
           },
-          "focus": [
-            9
-          ]
+          "focus": [9]
         }
       ]
     },
@@ -472,25 +426,16 @@
       ],
       "show": true,
       "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "console.log(totalCopies)",
-            "result": "7"
-          },
-          {
-            "call": "busiestShelf?.shelfCode",
-            "result": "\"郷土\""
-          }
-        ]
+        "kind": "values",
+        "items": ["合計の表示", "棚札の表示"]
       },
       "beats": [
         {
           "say": "二つの記録を読み終えたときの合計は、7 冊です。",
           "speech": "二つの記録を読み終えたときの合計は、ななさつです。",
-          "row": [
-            0
-          ],
+          "set": {
+            "合計の表示": "7"
+          },
           "part": {
             "line": 12,
             "text": "totalCopies"
@@ -505,12 +450,10 @@
         },
         {
           "say": "二つ目の出力は、郷土です。",
-          "row": [
-            1
-          ],
-          "focus": [
-            13
-          ]
+          "set": {
+            "棚札の表示": "\"郷土\""
+          },
+          "focus": [13]
         }
       ]
     }

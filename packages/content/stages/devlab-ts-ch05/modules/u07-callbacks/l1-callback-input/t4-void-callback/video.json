@@ -9,7 +9,7 @@
   "summary": [
     "entries で位置と棚札の組を取り出す",
     "位置、棚札の順に渡す",
-    "void のコールバック関数の戻り値は使いません"
+    "void のコールバック関数の戻り値は使わない"
   ],
   "scenes": [
     {
@@ -450,6 +450,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "24045e72bc19a27ddbd72afd3b0d72ad59e0570b9ec39e7cd41ec7f2c982d25f"
+    "sayHash": "054f76003d587970691c4e8e9caab5c349a6124d2cd8f4fdf74b59372103edca"
   }
 }

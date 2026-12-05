@@ -6,10 +6,7 @@
     "points": [
       "グループ化の結果から部屋番号と記録の配列を受け取り、その配列だけで平均を求めます。"
     ],
-    "leaveOut": [
-      "グループ化の基準を引数にする書き方",
-      "平均時間の丸め"
-    ]
+    "leaveOut": ["グループ化の基準を引数にする書き方", "平均時間の丸め"]
   },
   "summary": [
     "各組には、部屋番号と記録の配列が入ります。",
@@ -29,6 +26,10 @@
         {
           "ref": "SRC-mdn-js-division-20261205",
           "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
         }
       ],
       "code": [
@@ -66,10 +67,7 @@
         {
           "say": "部屋 1 の平均には、離れた二件を使います。",
           "speech": "部屋いちの平均には、離れた二件を使います。",
-          "focus": [
-            0,
-            2
-          ]
+          "focus": [0, 2]
         }
       ]
     },
@@ -108,13 +106,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す記録",
-          "logs",
-          "キー",
-          "部屋 1",
-          "部屋 2"
-        ]
+        "items": ["渡す記録", "logs", "キー", "部屋 1", "部屋 2"]
       },
       "beats": [
         {
@@ -230,13 +222,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す値",
-          "部屋 1 の組",
-          "部屋 2 の組",
-          "room",
-          "group"
-        ]
+        "items": ["渡す値", "部屋 1 の組", "部屋 2 の組", "room", "group"]
       },
       "beats": [
         {
@@ -286,152 +272,6 @@
       ]
     },
     {
-      "id": "choose-room-average-quiz",
-      "kind": "code",
-      "role": "quiz",
-      "title": "部屋の平均を出す式",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-division-20261205",
-          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
-        },
-        {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "The length data property of an Array instance represents the number of slots in that array."
-        },
-        {
-          "ref": "SRC-mdn-api-console-log-20261205",
-          "quote": "The console.log() static method outputs a message to the console."
-        }
-      ],
-      "code": [
-        "const logs = [{ roomCode: 1, minutes: 10 }, { roomCode: 2, minutes: 6 },",
-        "  { roomCode: 1, minutes: 20 }];",
-        "const room = \"1\";",
-        "const group = [{ roomCode: 1, minutes: 10 }, { roomCode: 1, minutes: 20 }];",
-        "const sumTime = (...mins: number[]): number => mins.reduce((a, b) => a + b, 0);",
-        "const total = sumTime(...group.map((log) => log.minutes));",
-        "// A",
-        "console.log(room, total / logs.length);",
-        "// B",
-        "console.log(room, total);",
-        "// C",
-        "console.log(room, total / group.length);"
-      ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "think": 5,
-      "beats": [
-        {
-          "say": "部屋 1 の平均時間を出す行はどれでしょうか。",
-          "type": [
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
-          ]
-        }
-      ]
-    },
-    {
-      "id": "choose-room-average-answer",
-      "kind": "code",
-      "role": "answer",
-      "title": "部屋の平均を出す式の答え",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-division-20261205",
-          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
-        },
-        {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "The length data property of an Array instance represents the number of slots in that array."
-        },
-        {
-          "ref": "SRC-mdn-api-console-log-20261205",
-          "quote": "The console.log() static method outputs a message to the console."
-        }
-      ],
-      "code": [
-        "const logs = [{ roomCode: 1, minutes: 10 }, { roomCode: 2, minutes: 6 },",
-        "  { roomCode: 1, minutes: 20 }];",
-        "const room = \"1\";",
-        "const group = [{ roomCode: 1, minutes: 10 }, { roomCode: 1, minutes: 20 }];",
-        "const sumTime = (...mins: number[]): number => mins.reduce((a, b) => a + b, 0);",
-        "const total = sumTime(...group.map((log) => log.minutes));",
-        "// A",
-        "console.log(room, total / logs.length);",
-        "// B",
-        "console.log(room, total);",
-        "// C",
-        "console.log(room, total / group.length);"
-      ],
-      "show": true,
-      "beats": [
-        {
-          "say": "答えは C です。",
-          "speech": "答えはシーです。",
-          "mark": [
-            {
-              "line": 11,
-              "kind": "check"
-            }
-          ],
-          "focus": [
-            10,
-            11
-          ]
-        },
-        {
-          "say": "A は、全部屋の件数で割るので、10 分になります。",
-          "speech": "エーは、全部屋の件数で割るので、じゅっぷんになります。",
-          "mark": [
-            {
-              "line": 7,
-              "kind": "cross"
-            }
-          ],
-          "focus": [
-            7
-          ]
-        },
-        {
-          "say": "B は、割らずに、合計の 30 分を表示します。",
-          "speech": "ビーは、割らずに、合計のさんじゅっぷんを表示します。",
-          "mark": [
-            {
-              "line": 9,
-              "kind": "cross"
-            }
-          ],
-          "focus": [
-            9
-          ]
-        },
-        {
-          "say": "C は、部屋 1 の二件で割るので、15 分になります。",
-          "speech": "シーは、部屋いちの二件で割るので、じゅうごふんになります。",
-          "mark": [
-            {
-              "line": 11,
-              "kind": "check"
-            }
-          ],
-          "focus": [
-            11
-          ]
-        }
-      ]
-    },
-    {
       "id": "sum-one-room",
       "kind": "code",
       "role": "explain",
@@ -469,14 +309,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "group",
-          "log",
-          "時間の配列",
-          "渡す引数",
-          "mins",
-          "合計"
-        ]
+        "items": ["group", "log", "時間の配列", "渡す引数", "mins", "合計", "group.length"]
       },
       "beats": [
         {
@@ -556,6 +389,140 @@
             "line": 10,
             "text": "mins.reduce"
           }
+        },
+        {
+          "say": "平均を出すときは、この部屋の件数で割ります。",
+          "set": {
+            "group.length": "2"
+          },
+          "part": {
+            "line": 12,
+            "text": "/ group.length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-average-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "部屋の平均を出す式",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "const logs = [{ roomCode: 1, minutes: 10 }, { roomCode: 2, minutes: 6 },",
+        "  { roomCode: 1, minutes: 20 }];",
+        "const room = \"1\";",
+        "const group = [{ roomCode: 1, minutes: 10 }, { roomCode: 1, minutes: 20 }];",
+        "const sumTime = (...mins: number[]): number => mins.reduce((a, b) => a + b, 0);",
+        "const total = sumTime(...group.map((log) => log.minutes));",
+        "// A",
+        "console.log(room, total / logs.length);",
+        "// B",
+        "console.log(room, total);",
+        "// C",
+        "console.log(room, total / group.length);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "部屋 1 の平均時間を出す行はどれでしょうか。",
+          "speech": "部屋いちの平均時間を出す行はどれでしょうか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-average-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "部屋の平均を出す式の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "const logs = [{ roomCode: 1, minutes: 10 }, { roomCode: 2, minutes: 6 },",
+        "  { roomCode: 1, minutes: 20 }];",
+        "const room = \"1\";",
+        "const group = [{ roomCode: 1, minutes: 10 }, { roomCode: 1, minutes: 20 }];",
+        "const sumTime = (...mins: number[]): number => mins.reduce((a, b) => a + b, 0);",
+        "const total = sumTime(...group.map((log) => log.minutes));",
+        "// A",
+        "console.log(room, total / logs.length);",
+        "// B",
+        "console.log(room, total);",
+        "// C",
+        "console.log(room, total / group.length);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ],
+          "focus": [10, 11]
+        },
+        {
+          "say": "A は、全部屋の件数で割るので、10 分になります。",
+          "speech": "エーは、全部屋の件数で割るので、じゅっぷんになります。",
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "focus": [7]
+        },
+        {
+          "say": "B は、割らずに、合計の 30 分を表示します。",
+          "speech": "ビーは、割らずに、合計のさんじゅっぷんを表示します。",
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ],
+          "focus": [9]
+        },
+        {
+          "say": "C は、部屋 1 の二件で割るので、15 分になります。",
+          "speech": "シーは、部屋いちの二件で割るので、じゅうごふんになります。",
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ],
+          "focus": [11]
         }
       ]
     },
@@ -597,13 +564,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "room",
-          "合計",
-          "group.length",
-          "平均",
-          "表示"
-        ]
+        "items": ["room", "合計", "group.length", "平均", "表示"]
       },
       "beats": [
         {
@@ -691,14 +652,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "room",
-          "group",
-          "合計",
-          "group.length",
-          "平均",
-          "表示"
-        ]
+        "items": ["room", "group", "合計", "group.length", "平均", "表示"]
       },
       "beats": [
         {

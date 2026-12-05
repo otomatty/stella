@@ -113,7 +113,7 @@
           }
         },
         {
-          "say": "残りの数値の配列の前に、ドットを三つ書きます。",
+          "say": "残りを表す配列の前に、ドットを三つ書きます。",
           "part": {
             "line": 0,
             "text": "...number[]"
@@ -462,6 +462,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "0762878d182ade7eea9623e097e479896edaa21645fa4a942f7c71c0fde66aef"
+    "sayHash": "8ee3a6ae5bd842611eea3cb298957db0176571a76060844865b0d398cdb46148"
   }
 }

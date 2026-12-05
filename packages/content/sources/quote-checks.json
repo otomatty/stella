@@ -21151,6 +21151,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t1-pop-last/video.json",
+      "scene": "empty-box-result",
+      "contentHash": "93e30a5bfe3df5b9c39f845a0bd81ae5d24584c9b3ea44874637e8cd89cd7064",
+      "checkedAt": "2026-12-05T08:32:52.408Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t1-pop-last/video.json",
       "scene": "remove-last-title",
       "contentHash": "a93d90c4a2f6f4f47e62feffd4e6b0548fcbd986ab5466c820e5f02a67b2f5c2",
       "checkedAt": "2026-12-05T08:32:24.261Z",
@@ -21163,6 +21172,164 @@
       "scene": "return-box-order",
       "contentHash": "654fddd635f6b663498dcf009042ec5e49596d9201e93ae03e34980e2c0ba50a",
       "checkedAt": "2026-12-05T08:32:18.119Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t1-pop-last/video.json",
+      "scene": "take-two-titles",
+      "contentHash": "f16c8e18f92b3b406ce83d662c62a100ffe7b78a94992682807cce954f03305c",
+      "checkedAt": "2026-12-05T08:32:43.741Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "choose-saved-width-answer",
+      "contentHash": "36bba82c8d70418593a592a08f7a3aca2ff0ff6c9353894b4fa0758f6e690692",
+      "checkedAt": "2026-12-05T08:33:21.828Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "choose-saved-width-quiz",
+      "contentHash": "60408f028002258bd368ed047169a9cb8a441b278ef5ccf80c0d3496efcba0f2",
+      "checkedAt": "2026-12-05T08:33:17.151Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "compute-first-width",
+      "contentHash": "7e114b8b1754c5da187b79a36cc32d1ac7d1412cc6a35216333b0c8453a512ed",
+      "checkedAt": "2026-12-05T08:33:29.442Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "repeat-shelf-print",
+      "contentHash": "76557e080c694cb6640e569c1690a1eca5bb6096d52ddd61ab429496004ffa22",
+      "checkedAt": "2026-12-05T08:32:58.143Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "reuse-zero-width",
+      "contentHash": "e86f220531171872fc6b6d8072d8b8f770e5c6eec61017110352b5e459e33011",
+      "checkedAt": "2026-12-05T08:33:43.766Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "store-width-by-key",
+      "contentHash": "3374ff48aa5864b6664e1fa6b2b1c1d2a6fd4edaf93b6fead0047760f78b49bf",
+      "checkedAt": "2026-12-05T08:33:05.374Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "キャッシュ: 結果を保存して使う",
+          "reason": "sourcesおよびpreviousSourcesの引用に、キャッシュという用語やその定義（結果を保存して使うこと）についての記載がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t2-cache-by-key/video.json",
+      "scene": "width-for-c3",
+      "contentHash": "d46bb33d66d3131ffcf6902ce76914a334530d9f737593985f2fc8ccd5b2bb7f",
+      "checkedAt": "2026-12-05T08:33:36.052Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "check-desk-code",
+      "contentHash": "61b533706e1ae4c80e59cb98fd553ed47e077359e461c8b77bf1b76f4cc8b2e9",
+      "checkedAt": "2026-12-05T08:34:28.729Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "choose-desk-index-answer",
+      "contentHash": "b4b14e6ccd7d6891652643e62b3be6f100fe51c9baf443876c6c6dcd5538e438",
+      "checkedAt": "2026-12-05T08:34:06.145Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "choose-desk-index-quiz",
+      "contentHash": "b7624270c48bfb0579d3c939bb00cda45096f45c9ab3659f3707016899aba9e5",
+      "checkedAt": "2026-12-05T08:34:02.163Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "read-unchecked-desk-code",
+      "contentHash": "7726edb168453232083e43edea4a3fbde74a0b3fb3f009c87286d8e201ce04ea",
+      "checkedAt": "2026-12-05T08:34:20.813Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "reject-empty-desks",
+      "contentHash": "3ab217502aef477b08494239d43c7cfd1f860b00343d0651f1217382e71012b2",
+      "checkedAt": "2026-12-05T08:34:15.269Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "return-to-east-desk",
+      "contentHash": "3cbb6f8bf278924bec5463d5b2e70115de32cf8f84cf24e5e2d88661a8e9529a",
+      "checkedAt": "2026-12-05T08:34:35.429Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "three-desks",
+      "contentHash": "05c7aec71165ad4d5d7d67ad0ddee25d35908eebd25c74f2aef7fbb7856ecd22",
+      "checkedAt": "2026-12-05T08:33:48.527Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t3-cycle-index/video.json",
+      "scene": "wrap-desk-index",
+      "contentHash": "563a927e75b8de6f795fd16a10b4357b1e204f95318e7bc2d28e8cf04c48c43c",
+      "checkedAt": "2026-12-05T08:33:55.297Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l3-state-operations/t4-bind-first-argument/video.json",
+      "scene": "shelf-label-inputs",
+      "contentHash": "472bfda0990825be6f052eea5ce851f219b97acbc985cabe7be7752e9d5665f6",
+      "checkedAt": "2026-12-05T08:34:43.107Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

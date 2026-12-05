@@ -3,18 +3,10 @@
   "brief": {
     "goal": "`deskLogs.find((log) => log.deskNo === 12)` で窓口 12 の最初の記録を取り出し、無ければ `undefined` を扱える。",
     "stuck": "同じ窓口が二度出てくる記録から、最初に合う一件だけを選びたい。",
-    "points": [
-      "窓口番号に合う最初の記録を find で受け取ります。"
-    ],
-    "leaveOut": [
-      "filter で全件を取り出す書き方",
-      "検索に使う番号の入力検証"
-    ]
+    "points": ["窓口番号に合う最初の記録を find で受け取ります。"],
+    "leaveOut": ["filter で全件を取り出す書き方", "検索に使う番号の入力検証"]
   },
-  "summary": [
-    "find は最初に合う記録を返します。",
-    "どの記録も合わなければ undefined です。"
-  ],
+  "summary": ["find は最初に合う記録を返します。", "どの記録も合わなければ undefined です。"],
   "scenes": [
     {
       "id": "two-logs-for-one-desk",
@@ -62,10 +54,7 @@
         {
           "say": "必要なのは、窓口 12 の最初の記録です。",
           "speech": "必要なのは、窓口じゅうにの最初の記録です。",
-          "focus": [
-            2,
-            3
-          ]
+          "focus": [2, 3]
         }
       ]
     },
@@ -103,13 +92,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "第2引数",
-          "deskNo",
-          "log",
-          "判定",
-          "戻り値"
-        ]
+        "items": ["第2引数", "deskNo", "log", "判定", "戻り値"]
       },
       "beats": [
         {
@@ -213,11 +196,11 @@
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the operands are equal and of the same type."
+          "quote": "Returns true if the left operand is less than the right operand."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "A comparison operator compares its operands and returns a logical value based on whether the comparison is true."
+          "quote": "Returns true if the left operand is greater than the right operand."
         }
       ],
       "code": [
@@ -231,23 +214,13 @@
         "  return deskLogs.find((log) => log.deskNo > deskNo);",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        8
-      ],
+      "show": [0, 1, 8],
       "think": 5,
       "beats": [
         {
           "say": "窓口 12 の昼番を返す行はどれでしょうか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "speech": "窓口じゅうにの昼番を返す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
         }
       ]
     },
@@ -263,11 +236,11 @@
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the operands are equal and of the same type."
+          "quote": "Returns true if the left operand is less than the right operand."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "A comparison operator compares its operands and returns a logical value based on whether the comparison is true."
+          "quote": "Returns true if the left operand is greater than the right operand."
         }
       ],
       "code": [
@@ -292,10 +265,7 @@
               "kind": "check"
             }
           ],
-          "focus": [
-            2,
-            3
-          ]
+          "focus": [2, 3]
         },
         {
           "say": "A は、番号が等しい昼番で止まります。",
@@ -306,9 +276,7 @@
               "kind": "check"
             }
           ],
-          "focus": [
-            3
-          ]
+          "focus": [3]
         },
         {
           "say": "B は、12 より小さい番号の朝番を返します。",
@@ -319,9 +287,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [
-            5
-          ]
+          "focus": [5]
         },
         {
           "say": "C は、12 より大きい番号がなく、記録が返りません。",
@@ -332,9 +298,7 @@
               "kind": "cross"
             }
           ],
-          "focus": [
-            7
-          ]
+          "focus": [7]
         }
       ]
     },
@@ -372,11 +336,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "deskNo",
-          "戻り値",
-          "表示"
-        ]
+        "items": ["deskNo", "戻り値", "表示"]
       },
       "beats": [
         {
@@ -396,9 +356,7 @@
           "set": {
             "戻り値": "12 の昼番"
           },
-          "focus": [
-            2
-          ]
+          "focus": [2]
         },
         {
           "say": "見つかった記録から担当の欄を読みます。",
@@ -480,12 +438,8 @@
         {
           "say": "どの記録も合わなければ undefined です。",
           "speech": "どの記録も合わなければアンディファインドです。",
-          "row": [
-            0
-          ],
-          "focus": [
-            9
-          ]
+          "row": [0],
+          "focus": [9]
         }
       ]
     }

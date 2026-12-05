@@ -3,13 +3,8 @@
   "brief": {
     "goal": "閲覧席の点検件数 `requested` を 0 以上 `deskLogs.length` 以下に収めてから切り出せる。",
     "stuck": "負の件数をそのまま slice に渡すと、末尾から数えた位置で切ってしまう。",
-    "points": [
-      "点検する件数をゼロ以上かつ記録数以下にしてから、先頭を切り出します。"
-    ],
-    "leaveOut": [
-      "小数や NaN の扱い",
-      "範囲の上下限を引数で指定する場合"
-    ]
+    "points": ["点検する件数をゼロ以上かつ記録数以下にしてから、先頭を切り出します。"],
+    "leaveOut": ["小数や NaN の扱い", "範囲の上下限を引数で指定する場合"]
   },
   "summary": [
     "負の指定は 0 件になります。",
@@ -44,12 +39,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "記録数",
-          "requested",
-          "終わりの位置",
-          "表示"
-        ]
+        "items": ["記録数", "requested", "終わりの位置", "表示"]
       },
       "beats": [
         {
@@ -58,9 +48,7 @@
           "set": {
             "記録数": "3"
           },
-          "focus": [
-            0
-          ]
+          "focus": [0]
         },
         {
           "say": "受付で、マイナス 1 件を指定したとします。",
@@ -89,9 +77,7 @@
           "set": {
             "表示": "[\"窓側\", \"中央\"]"
           },
-          "focus": [
-            2
-          ]
+          "focus": [2]
         }
       ]
     },
@@ -127,13 +113,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す件数",
-          "requested",
-          "nonNegative",
-          "deskLogs.length",
-          "count"
-        ]
+        "items": ["渡す件数", "requested", "nonNegative", "deskLogs.length", "count", "戻り値"]
       },
       "beats": [
         {
@@ -184,12 +164,13 @@
           "set": {
             "count": "3"
           },
-          "focus": [
-            3
-          ]
+          "focus": [3]
         },
         {
           "say": "決まった件数で、先頭から切り出します。",
+          "set": {
+            "戻り値": "[\"窓側\", \"中央\", \"奥\"]"
+          },
           "part": {
             "line": 4,
             "text": "slice(0, count)"
@@ -219,35 +200,22 @@
       "code": [
         "function desksToCheck(deskLogs: readonly string[], requested: number) {",
         "  const nonNegative = Math.max(0, requested);",
+        "  const available = deskLogs.length;",
         "// A",
-        "  const count = nonNegative < deskLogs.length",
+        "  const count = nonNegative < available ? nonNegative : available;",
         "// B",
-        "  const count = nonNegative > deskLogs.length",
+        "  const count = nonNegative > available ? nonNegative : available;",
         "// C",
-        "  const count = nonNegative === deskLogs.length",
-        "    ? nonNegative : deskLogs.length;",
+        "  const count = available;",
         "  return deskLogs.slice(0, count);",
         "}"
       ],
-      "show": [
-        0,
-        1,
-        8,
-        9,
-        10
-      ],
+      "show": [0, 1, 2, 9, 10],
       "think": 5,
       "beats": [
         {
           "say": "記録数を上限にし、範囲内の件数を保つ行はどれでしょうか。",
-          "type": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "type": [3, 4, 5, 6, 7, 8]
         }
       ]
     },
@@ -273,13 +241,13 @@
       "code": [
         "function desksToCheck(deskLogs: readonly string[], requested: number) {",
         "  const nonNegative = Math.max(0, requested);",
+        "  const available = deskLogs.length;",
         "// A",
-        "  const count = nonNegative < deskLogs.length",
+        "  const count = nonNegative < available ? nonNegative : available;",
         "// B",
-        "  const count = nonNegative > deskLogs.length",
+        "  const count = nonNegative > available ? nonNegative : available;",
         "// C",
-        "  const count = nonNegative === deskLogs.length",
-        "    ? nonNegative : deskLogs.length;",
+        "  const count = available;",
         "  return deskLogs.slice(0, count);",
         "}"
       ],
@@ -290,53 +258,44 @@
           "speech": "答えはエーです。",
           "mark": [
             {
-              "line": 3,
+              "line": 4,
               "kind": "check"
             }
           ],
-          "focus": [
-            2,
-            3
-          ]
+          "focus": [3, 4]
         },
         {
           "say": "A は、件数が長さより小さいときは、その件数を使います。",
           "speech": "エーは、件数が長さより小さいときは、その件数を使います。",
           "mark": [
             {
-              "line": 3,
+              "line": 4,
               "kind": "check"
             }
           ],
-          "focus": [
-            3
-          ]
+          "focus": [4]
         },
         {
           "say": "B は、6 件を指定すると、件数が 6 のままです。",
           "speech": "ビーは、ろっけんを指定すると、件数がろくのままです。",
           "mark": [
             {
-              "line": 5,
+              "line": 6,
               "kind": "cross"
             }
           ],
-          "focus": [
-            5
-          ]
+          "focus": [6]
         },
         {
           "say": "C は、2 件を指定すると、件数が 3 に増えます。",
           "speech": "シーは、にけんを指定すると、件数がさんに増えます。",
           "mark": [
             {
-              "line": 7,
+              "line": 8,
               "kind": "cross"
             }
           ],
-          "focus": [
-            7
-          ]
+          "focus": [8]
         }
       ]
     },
@@ -372,13 +331,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す件数",
-          "requested",
-          "nonNegative",
-          "count",
-          "戻り値"
-        ]
+        "items": ["渡す件数", "requested", "nonNegative", "count", "戻り値"]
       },
       "beats": [
         {
@@ -468,13 +421,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す件数",
-          "requested",
-          "nonNegative",
-          "count",
-          "戻り値"
-        ]
+        "items": ["渡す件数", "requested", "nonNegative", "count", "戻り値"]
       },
       "beats": [
         {
@@ -564,13 +511,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す件数",
-          "requested",
-          "nonNegative",
-          "count",
-          "戻り値"
-        ]
+        "items": ["渡す件数", "requested", "nonNegative", "count", "戻り値"]
       },
       "beats": [
         {
