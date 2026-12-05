@@ -1,0 +1,442 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`roomCode` が同じ閲覧席の記録を、部屋番号をキーにした配列へ集められる。",
+    "stuck": "同じ部屋の記録が離れていて、配列からまとめて読み取りにくい。",
+    "points": ["部屋番号をキーにして、その部屋の配列へ記録を足す。"],
+    "leaveOut": ["部屋ごとの記録件数の集計。"]
+  },
+  "summary": [
+    "部屋番号を文字列にしてキーにする",
+    "最初だけ空の配列を作る",
+    "同じ部屋の配列に記録を足す"
+  ],
+  "scenes": [
+    {
+      "id": "find-separated-seat-records",
+      "kind": "code",
+      "role": "example",
+      "title": "元の配列で離れた部屋の記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { roomCode: 21, seatLabel: \"窓側\" },",
+        "  { roomCode: 34, seatLabel: \"入口側\" },",
+        "  { roomCode: 21, seatLabel: \"奥\" },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "部屋 21 の窓側が最初です。",
+          "speech": "部屋にじゅういちの窓側が最初です。",
+          "focus": [1]
+        },
+        {
+          "say": "次に部屋 34 の入口側が記録されます。",
+          "speech": "次に部屋さんじゅうよんの入口側が記録されます。",
+          "focus": [2]
+        },
+        {
+          "say": "部屋 21 の記録は離れています。",
+          "speech": "部屋にじゅういちの記録は離れています。",
+          "focus": [1, 3]
+        },
+        {
+          "say": "部屋番号から同じ部屋の席を探せるでしょうか。",
+          "part": {
+            "line": 3,
+            "text": "roomCode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-array-once",
+      "kind": "code",
+      "role": "syntax",
+      "title": "部屋番号ごとに最初の配列を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "String() が関数として（new なしで）呼び出された場合、 value が文字列プリミティブに変換されたものを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The value of y if the original value of x is null or undefined, or the original value of x otherwise."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "type SeatLog = { roomCode: number; seatLabel: string };",
+        "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
+        "  const rooms: { [room: string]: SeatLog[] } = {};",
+        "  for (const log of logs) {",
+        "    (rooms[String(log.roomCode)] ??= []).push(log);",
+        "  }",
+        "  return rooms;",
+        "}",
+        "const logs = [",
+        "  { roomCode: 21, seatLabel: \"窓側\" },",
+        "  { roomCode: 34, seatLabel: \"入口側\" },",
+        "  { roomCode: 21, seatLabel: \"奥\" },",
+        "];",
+        "console.log(roomSeats(logs)[\"21\"]?.map((s) => s.seatLabel));"
+      ],
+      "show": [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      "panel": {
+        "kind": "values",
+        "items": ["logs", "キー", "rooms[\"21\"]"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の記録を関数に渡します。",
+          "part": {
+            "line": 13,
+            "text": "roomSeats(logs)"
+          }
+        },
+        {
+          "say": "logs が閲覧席の記録を受け取ります。",
+          "speech": "ログズが閲覧席の記録を受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "logs"
+          },
+          "set": {
+            "logs": "21 窓側、34 入口側、21 奥"
+          }
+        },
+        {
+          "say": "部屋番号を文字列にしてキーにします。",
+          "part": {
+            "line": 4,
+            "text": "String(log.roomCode)"
+          },
+          "set": {
+            "キー": "\"21\""
+          },
+          "type": [4]
+        },
+        {
+          "say": "最初だけ空の配列を作ります。",
+          "part": {
+            "line": 4,
+            "text": "??= []"
+          },
+          "set": {
+            "rooms[\"21\"]": "[]"
+          }
+        },
+        {
+          "say": "その部屋の配列に記録を足します。",
+          "part": {
+            "line": 4,
+            "text": "push(log)"
+          },
+          "set": {
+            "rooms[\"21\"]": "窓側"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-append-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "部屋ごとに記録を足す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The value of y if the original value of x is null or undefined, or the original value of x otherwise."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        }
+      ],
+      "code": [
+        "type SeatLog = { roomCode: number; seatLabel: string };",
+        "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
+        "  const rooms: { [room: string]: SeatLog[] } = {};",
+        "  for (const log of logs) {",
+        "// A",
+        "    (rooms[String(log.roomCode)] ??= []).push(log);",
+        "// B",
+        "    rooms[String(log.roomCode)] = [log];",
+        "// C",
+        "    (rooms[\"34\"] ??= []).push(log);",
+        "  }",
+        "  return rooms;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10, 11, 12],
+      "beats": [
+        {
+          "say": "前に入れた席を残し、同じ部屋に足す行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-room-append-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "部屋ごとに記録を足す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The value of y if the original value of x is null or undefined, or the original value of x otherwise."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        }
+      ],
+      "code": [
+        "type SeatLog = { roomCode: number; seatLabel: string };",
+        "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
+        "  const rooms: { [room: string]: SeatLog[] } = {};",
+        "  for (const log of logs) {",
+        "// A",
+        "    (rooms[String(log.roomCode)] ??= []).push(log);",
+        "// B",
+        "    rooms[String(log.roomCode)] = [log];",
+        "// C",
+        "    (rooms[\"34\"] ??= []).push(log);",
+        "  }",
+        "  return rooms;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、部屋番号で選んだ配列に席を足します。",
+          "speech": "エーは、部屋番号で選んだ配列に席を足します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、毎回今の記録だけの配列に置き換えます。",
+          "speech": "ビーは、毎回今の記録だけの配列に置き換えます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、部屋 21 の席も部屋 34 に入れます。",
+          "speech": "シーは、部屋にじゅういちの席も部屋さんじゅうよんに入れます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-second-room-and-return",
+      "kind": "code",
+      "role": "apply",
+      "title": "別の部屋を分け、同じ部屋に足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The value of y if the original value of x is null or undefined, or the original value of x otherwise."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "type SeatLog = { roomCode: number; seatLabel: string };",
+        "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
+        "  const rooms: { [room: string]: SeatLog[] } = {};",
+        "  for (const log of logs) {",
+        "    (rooms[String(log.roomCode)] ??= []).push(log);",
+        "  }",
+        "  return rooms;",
+        "}",
+        "const logs = [",
+        "  { roomCode: 21, seatLabel: \"窓側\" },",
+        "  { roomCode: 34, seatLabel: \"入口側\" },",
+        "  { roomCode: 21, seatLabel: \"奥\" },",
+        "];",
+        "console.log(roomSeats(logs)[\"21\"]?.map((s) => s.seatLabel));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["log", "rooms[\"21\"]", "rooms[\"34\"]"]
+      },
+      "beats": [
+        {
+          "say": "記録を受付順に読みます。",
+          "part": {
+            "line": 3,
+            "text": "log of logs"
+          },
+          "set": {
+            "log": "21 窓側",
+            "rooms[\"21\"]": "窓側"
+          }
+        },
+        {
+          "say": "入口側は部屋 34 の配列に足します。",
+          "speech": "入口側は部屋さんじゅうよんの配列に足します。",
+          "part": {
+            "line": 4,
+            "text": "push(log)"
+          },
+          "set": {
+            "log": "34 入口側",
+            "rooms[\"34\"]": "入口側"
+          }
+        },
+        {
+          "say": "最後の記録は部屋 21 の奥です。",
+          "speech": "最後の記録は部屋にじゅういちの奥です。",
+          "focus": [11],
+          "set": {
+            "log": "21 奥"
+          }
+        },
+        {
+          "say": "部屋 21 にある配列をそのまま使います。",
+          "speech": "部屋にじゅういちにある配列をそのまま使います。",
+          "part": {
+            "line": 4,
+            "text": "??= []"
+          }
+        },
+        {
+          "say": "同じ配列の末尾に奥の記録を足します。",
+          "part": {
+            "line": 4,
+            "text": "push(log)"
+          },
+          "set": {
+            "rooms[\"21\"]": "窓側、奥"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-seats-by-room",
+      "kind": "code",
+      "role": "apply",
+      "title": "部屋番号で席を表示する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        }
+      ],
+      "code": [
+        "type SeatLog = { roomCode: number; seatLabel: string };",
+        "function roomSeats(logs: readonly SeatLog[]): { [room: string]: SeatLog[] } {",
+        "  const rooms: { [room: string]: SeatLog[] } = {};",
+        "  for (const log of logs) {",
+        "    (rooms[String(log.roomCode)] ??= []).push(log);",
+        "  }",
+        "  return rooms;",
+        "}",
+        "const logs = [",
+        "  { roomCode: 21, seatLabel: \"窓側\" },",
+        "  { roomCode: 34, seatLabel: \"入口側\" },",
+        "  { roomCode: 21, seatLabel: \"奥\" },",
+        "];",
+        "console.log(roomSeats(logs)[\"21\"]?.map((s) => s.seatLabel));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["rooms[\"21\"]", "rooms[\"34\"]", "表示結果"]
+      },
+      "beats": [
+        {
+          "say": "関数は部屋ごとの配列を返します。",
+          "focus": [6],
+          "set": {
+            "rooms[\"21\"]": "窓側、奥",
+            "rooms[\"34\"]": "入口側"
+          }
+        },
+        {
+          "say": "キーを指定して部屋 21 の配列を読みます。",
+          "speech": "キーを指定して部屋にじゅういちの配列を読みます。",
+          "part": {
+            "line": 13,
+            "text": "[\"21\"]"
+          }
+        },
+        {
+          "say": "席の名前は窓側、奥の順です。",
+          "part": {
+            "line": 13,
+            "text": "map((s) => s.seatLabel)"
+          },
+          "set": {
+            "表示結果": "[\"窓側\", \"奥\"]"
+          }
+        }
+      ]
+    }
+  ]
+}

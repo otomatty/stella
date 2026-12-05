@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-typescriptbook-statements-for-of, SRC-mdn-js-nullish-coalescing-assignment-20261205, SRC-mdn-js-object-entries-20261203]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-typescriptbook-statements-for-of, SRC-mdn-js-nullish-coalescing-assignment-20261205, SRC-mdn-js-object-entries-20261203, SRC-mdn-js-division-20261205, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-functions-pass-by-value, SRC-mdn-js-return-20261119, SRC-mdn-js-array-map-20261203]
 id: 10-1-5
 title: キーごとに平均を求める
 takeaway: "棚札ごとに冊数の合計と記録件数を持ち、その棚の合計を件数で割って平均を出します。"

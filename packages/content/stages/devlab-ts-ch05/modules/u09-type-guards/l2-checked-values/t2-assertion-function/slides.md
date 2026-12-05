@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-assertion-functions, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-typescriptbook-functions-assertion-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-unknown, SRC-mdn-js-typeof, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-exception, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-never]
 id: 9-2-2
 title: 正常に戻ったあとで型を絞る
 takeaway: "asserts 引数 is 型と書くと、関数が正常に戻ったあとで引数をその型として使えます。"

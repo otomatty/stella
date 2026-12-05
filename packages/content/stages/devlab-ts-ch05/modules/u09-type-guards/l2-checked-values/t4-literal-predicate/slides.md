@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-comparison-20261119, SRC-mdn-js-logical-or-20261119, SRC-typescriptlang-release-notes-5-5-20261205]
 id: 9-2-4
 title: 許可した文字列の型に絞る
 takeaway: "候補と厳密に比べる型述語で、文字列を許可した値のユニオン型に絞れます。"

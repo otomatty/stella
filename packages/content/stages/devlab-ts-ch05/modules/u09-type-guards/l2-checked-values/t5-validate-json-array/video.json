@@ -1,0 +1,589 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`JSON.parse` で読んだ値を `unknown` で受け、受取窓口の配列と確かめてから案内に渡せる。",
+    "stuck": "読み取れた JSON でも、受取窓口の一覧として必要な項目がそろっているか分からない。",
+    "points": ["JSON.parse の結果を unknown で受け、配列と全要素を型ガードで確認する。"],
+    "leaveOut": ["JSON の構文エラーの捕捉と、失敗した要素を特定する方法。"]
+  },
+  "summary": [
+    "JSON.parse の結果を unknown で受けます。",
+    "配列だと確認してから every で全要素を調べます。",
+    "確認を通った配列を Pickup の配列として返します。"
+  ],
+  "scenes": [
+    {
+      "id": "parse-unchecked-desk-list",
+      "role": "example",
+      "title": "項目が欠けた窓口一覧",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The JSON.parse() static method parses a JSON string, constructing the JavaScript value or object described by the string."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        }
+      ],
+      "code": ["const data: unknown = JSON.parse(\"[{}]\");", "console.log(data);"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "data", "先頭の要素", "pickupDesk"]
+      },
+      "beats": [
+        {
+          "say": "一覧は JSON の文字列で届きます。",
+          "speech": "一覧はジェイソンの文字列で届きます。",
+          "part": {
+            "line": 0,
+            "text": "\"[{}]\""
+          },
+          "set": {
+            "入力": "\"[{}]\""
+          }
+        },
+        {
+          "say": "JSON.parse の結果を unknown で受けます。",
+          "speech": "ジェイソン パースの結果をアンノウンで受けます。",
+          "part": {
+            "line": 0,
+            "text": "data: unknown"
+          },
+          "set": {
+            "data": "[{}]"
+          }
+        },
+        {
+          "say": "読み取れた値には空の要素が入っています。",
+          "focus": [1],
+          "set": {
+            "先頭の要素": "{}"
+          }
+        },
+        {
+          "say": "この要素には受取窓口の名前がありません。",
+          "part": {
+            "line": 0,
+            "text": "{}"
+          },
+          "set": {
+            "pickupDesk": "項目なし"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guard-each-pickup",
+      "role": "syntax",
+      "title": "配列と全要素の確認",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array, until the callbackFn returns a falsy value. If such an element is found, every() immediately returns false and stops iterating through the array."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND expression is a short-circuit operator. As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function isPickupList(input: unknown): input is Pickup[] {",
+        "  return Array.isArray(input) && input.every(isPickup);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "isPickup は窓口のデータを一件確かめます。",
+          "speech": "イズ ピックアップは窓口のデータを一件確かめます。",
+          "part": {
+            "line": 1,
+            "text": "isPickup"
+          }
+        },
+        {
+          "say": "Array.isArray で配列かどうかを確かめます。",
+          "speech": "アレイ イズアレイで配列かどうかを確かめます。",
+          "part": {
+            "line": 9,
+            "text": "Array.isArray(input)"
+          }
+        },
+        {
+          "say": "配列だと分かったら every に進みます。",
+          "speech": "配列だと分かったらエブリーに進みます。",
+          "part": {
+            "line": 9,
+            "text": "input.every"
+          }
+        },
+        {
+          "say": "every に渡す判定は isPickup です。",
+          "speech": "エブリーに渡す判定はイズ ピックアップです。",
+          "part": {
+            "line": 9,
+            "text": "isPickup"
+          }
+        },
+        {
+          "say": "every が各要素を isPickup に渡します。",
+          "speech": "エブリーが各要素をイズ ピックアップに渡します。",
+          "part": {
+            "line": 1,
+            "text": "input: unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-array-test-quiz",
+      "role": "quiz",
+      "title": "窓口一覧を確かめる式",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "true unless callbackFn returns a falsy value for an array element, in which case false is immediately returned."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND expression is a short-circuit operator. As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        }
+      ],
+      "code": [
+        "function isPickupList(input: unknown): input is Pickup[] {",
+        "// A",
+        "  return Array.isArray(input) && input.every(isPickup);",
+        "// B",
+        "  return Array.isArray(input);",
+        "// C",
+        "  return Array.isArray(input) && input.every(() => false);",
+        "}"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "配列の全要素が窓口の形かを調べる行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-array-test-answer",
+      "role": "answer",
+      "title": "窓口一覧を確かめる式の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "true if value is an Array; otherwise, false."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "true unless callbackFn returns a falsy value for an array element, in which case false is immediately returned."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND expression is a short-circuit operator. As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        }
+      ],
+      "code": [
+        "function isPickupList(input: unknown): input is Pickup[] {",
+        "// A",
+        "  return Array.isArray(input) && input.every(isPickup);",
+        "// B",
+        "  return Array.isArray(input);",
+        "// C",
+        "  return Array.isArray(input) && input.every(() => false);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は配列の中身も isPickup で調べます。",
+          "speech": "エーは配列の中身もイズ ピックアップで調べます。",
+          "focus": [2]
+        },
+        {
+          "say": "B は配列なら中身に関係なく通します。",
+          "speech": "ビーは配列なら中身に関係なく通します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は正しい窓口の要素にも false を返します。",
+          "speech": "シーは正しい窓口の要素にもフォルスを返します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-json-input",
+      "role": "apply",
+      "title": "読み取った値を確認に渡す",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "The JSON.parse() static method parses a JSON string, constructing the JavaScript value or object described by the string."
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "The JSON.stringify() static method converts a JavaScript value to a JSON string"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "TypeScriptのunknown型は、型が何かわからないときに使う型です。"
+        }
+      ],
+      "code": [
+        "function readDesks(json: string): Pickup[] {",
+        "  const data: unknown = JSON.parse(json);",
+        "  if (!isPickupList(data)) {",
+        "    throw new Error(\"窓口を確認\");",
+        "  }",
+        "  return data;",
+        "}",
+        "const json = JSON.stringify([{ pickupDesk: \"東口\", ready: true }]);",
+        "console.log(readDesks(json)[0]?.pickupDesk);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["json", "data", "isPickupList の input"]
+      },
+      "beats": [
+        {
+          "say": "json には窓口一覧の文字列を入れます。",
+          "speech": "ジェイソンには窓口一覧の文字列を入れます。",
+          "part": {
+            "line": 7,
+            "text": "JSON.stringify"
+          },
+          "set": {
+            "json": "[{\"pickupDesk\":\"東口\",\"ready\":true}]"
+          }
+        },
+        {
+          "say": "readDesks にその文字列を渡します。",
+          "speech": "リード デスクスにその文字列を渡します。",
+          "part": {
+            "line": 8,
+            "text": "readDesks(json)"
+          }
+        },
+        {
+          "say": "JSON.parse が文字列を配列に読み取ります。",
+          "speech": "ジェイソン パースが文字列を配列に読み取ります。",
+          "part": {
+            "line": 1,
+            "text": "JSON.parse(json)"
+          },
+          "set": {
+            "data": "[{ pickupDesk: \"東口\", ready: true }]"
+          }
+        },
+        {
+          "say": "読み取った data を isPickupList に渡します。",
+          "speech": "読み取ったデータをイズ ピックアップ リストに渡します。",
+          "part": {
+            "line": 2,
+            "text": "isPickupList(data)"
+          },
+          "set": {
+            "isPickupList の input": "[{ pickupDesk: \"東口\", ready: true }]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-pickup-list",
+      "role": "apply",
+      "title": "確認した配列と空の配列",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array, until the callbackFn returns a falsy value. If such an element is found, every() immediately returns false and stops iterating through the array."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        }
+      ],
+      "code": [
+        "function isPickupList(input: unknown): input is Pickup[] {",
+        "  return Array.isArray(input) && input.every(isPickup);",
+        "}",
+        "function readDesks(json: string): Pickup[] {",
+        "  const data: unknown = JSON.parse(json);",
+        "  if (!isPickupList(data)) {",
+        "    throw new Error(\"窓口を確認\");",
+        "  }",
+        "  return data;",
+        "}",
+        "console.log(readDesks(json)[0]?.pickupDesk);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["呼び出し順", "isPickup の input", "要素の判定", "戻り値", "表示"]
+      },
+      "beats": [
+        {
+          "say": "最初の要素は東口の窓口データです。",
+          "part": {
+            "line": 1,
+            "text": "input.every(isPickup)"
+          },
+          "set": {
+            "isPickup の input": "{ pickupDesk: \"東口\", ready: true }",
+            "呼び出し順": "1 / 1"
+          }
+        },
+        {
+          "say": "この要素の判定は true です。",
+          "speech": "この要素の判定はトゥルーです。",
+          "part": {
+            "line": 1,
+            "text": "isPickup"
+          },
+          "set": {
+            "要素の判定": "true"
+          }
+        },
+        {
+          "say": "確認を通った配列を Pickup の配列として返します。",
+          "speech": "確認を通った配列をピックアップの配列として返します。",
+          "part": {
+            "line": 8,
+            "text": "return data"
+          },
+          "set": {
+            "戻り値": "[{ pickupDesk: \"東口\", ready: true }]"
+          }
+        },
+        {
+          "say": "先頭の要素から窓口名の「東口」が取れます。",
+          "part": {
+            "line": 10,
+            "text": "pickupDesk"
+          },
+          "set": {
+            "表示": "東口"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-empty-pickup-list",
+      "role": "apply",
+      "title": "空の配列も確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "In particular, for an empty array, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array, until the callbackFn returns a falsy value. If such an element is found, every() immediately returns false and stops iterating through the array."
+        }
+      ],
+      "code": [
+        "function isPickupList(input: unknown): input is Pickup[] {",
+        "  return Array.isArray(input) && input.every(isPickup);",
+        "}",
+        "function readDesks(json: string): Pickup[] {",
+        "  const data: unknown = JSON.parse(json);",
+        "  if (!isPickupList(data)) {",
+        "    throw new Error(\"窓口を確認\");",
+        "  }",
+        "  return data;",
+        "}",
+        "console.log(readDesks(\"[]\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readDesks(\"[]\")",
+            "result": "[]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "空の配列では 1 件も判定しません。",
+          "speech": "空の配列では一件も判定しません。",
+          "part": {
+            "line": 10,
+            "text": "\"[]\""
+          }
+        },
+        {
+          "say": "every は空の配列でも true です。",
+          "speech": "エブリーは空の配列でもトゥルーです。",
+          "part": {
+            "line": 1,
+            "text": "every"
+          }
+        },
+        {
+          "say": "この呼び出しでは空の配列が返ります。",
+          "part": {
+            "line": 8,
+            "text": "return data"
+          },
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "reject-incomplete-list",
+      "role": "apply",
+      "title": "窓口の項目がない配列",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array, until the callbackFn returns a falsy value. If such an element is found, every() immediately returns false and stops iterating through the array."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。例外として投げるオブジェクトはErrorオブジェクトを使うのが一般的です。"
+        }
+      ],
+      "code": [
+        "function isPickupList(input: unknown): input is Pickup[] {",
+        "  return Array.isArray(input) && input.every(isPickup);",
+        "}",
+        "function readDesks(json: string): Pickup[] {",
+        "  const data: unknown = JSON.parse(json);",
+        "  if (!isPickupList(data)) {",
+        "    throw new Error(\"窓口を確認\");",
+        "  }",
+        "  return data;",
+        "}",
+        "console.log(readDesks(\"[{}]\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["呼び出し順", "json", "data", "isPickup の input", "every の結果", "結果"]
+      },
+      "beats": [
+        {
+          "say": "空の要素が入った文字列を渡します。",
+          "part": {
+            "line": 10,
+            "text": "\"[{}]\""
+          },
+          "set": {
+            "json": "\"[{}]\""
+          }
+        },
+        {
+          "say": "読み取った配列が data に入ります。",
+          "speech": "読み取った配列がデータに入ります。",
+          "part": {
+            "line": 4,
+            "text": "data"
+          },
+          "set": {
+            "data": "[{}]"
+          }
+        },
+        {
+          "say": "every が空の要素を isPickup に渡します。",
+          "speech": "エブリーが空の要素をイズ ピックアップに渡します。",
+          "part": {
+            "line": 1,
+            "text": "input.every(isPickup)"
+          },
+          "set": {
+            "isPickup の input": "{}",
+            "呼び出し順": "1 / 1"
+          }
+        },
+        {
+          "say": "窓口名が無いので every は false です。",
+          "speech": "窓口名が無いのでエブリーはフォルスです。",
+          "part": {
+            "line": 1,
+            "text": "every"
+          },
+          "set": {
+            "every の結果": "false"
+          }
+        },
+        {
+          "say": "「窓口を確認」という例外を投げます。",
+          "part": {
+            "line": 6,
+            "text": "throw new Error"
+          },
+          "set": {
+            "結果": "Error: 窓口を確認"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`returnedCopies` が最多の棚の記録を残し、結果からその棚札も読める。",
+    "stuck": "最多の冊数だけを残すと、その棚が分からない。",
+    "points": ["冊数で比べ、選んだ記録を丸ごと残す。"],
+    "leaveOut": ["同数の記録の並べ替え。"]
+  },
+  "summary": [
+    "冊数で比べて記録を丸ごと残す",
+    "選んだ記録から棚札を読む",
+    "入力が空なら undefined を返す"
+  ],
+  "scenes": [
+    {
+      "id": "need-shelf-of-maximum",
+      "kind": "code",
+      "role": "example",
+      "title": "最多の冊数から棚を知りたい",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        }
+      ],
+      "code": [
+        "const kids = { shelfCode: \"児童\", returnedCopies: 2 };",
+        "const local = { shelfCode: \"郷土\", returnedCopies: 5 };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "児童の棚は 2 冊です。",
+          "speech": "児童の棚はにさつです。",
+          "focus": [0]
+        },
+        {
+          "say": "郷土の棚は 5 冊です。",
+          "speech": "郷土の棚はごさつです。",
+          "focus": [1]
+        },
+        {
+          "say": "最多の 5 冊と一緒に、どの欄を残しますか。",
+          "speech": "最多のごさつと一緒に、どの欄を残しますか。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-whole-return-record",
+      "kind": "code",
+      "role": "syntax",
+      "title": "冊数で比べて記録を丸ごと残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function busiest(logs: readonly ReturnLog[]): ReturnLog | undefined {",
+        "  let best: ReturnLog | undefined;",
+        "  for (const log of logs) {",
+        "    if (best === undefined || log.returnedCopies > best.returnedCopies) {",
+        "      best = log;",
+        "    }",
+        "  }",
+        "  return best;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 6, 7, 8, 9],
+      "beats": [
+        {
+          "say": "候補を入れる変数は best です。",
+          "speech": "候補を入れる変数はベストです。",
+          "focus": [2]
+        },
+        {
+          "say": "記録を選ぶときは冊数で比べます。",
+          "part": {
+            "line": 4,
+            "text": "log.returnedCopies > best.returnedCopies"
+          }
+        },
+        {
+          "say": "選んだ記録は丸ごと best に入れます。",
+          "speech": "選んだ記録は丸ごとベストに入れます。",
+          "part": {
+            "line": 5,
+            "text": "best = log"
+          },
+          "type": [5]
+        },
+        {
+          "say": "棚札も残った記録を返します。",
+          "part": {
+            "line": 8,
+            "text": "return best"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-retained-record-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "候補を入れ替える行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const kids = { shelfCode: \"児童\", returnedCopies: 2 };",
+        "const local = { shelfCode: \"郷土\", returnedCopies: 5 };",
+        "let best: ReturnLog | undefined = kids;",
+        "const log = local;",
+        "// A",
+        "best = undefined;",
+        "// B",
+        "best = kids;",
+        "// C",
+        "best = log;"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "冊数の多い郷土を候補に残す行はどれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-retained-record-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "候補を入れ替える行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const kids = { shelfCode: \"児童\", returnedCopies: 2 };",
+        "const local = { shelfCode: \"郷土\", returnedCopies: 5 };",
+        "let best: ReturnLog | undefined = kids;",
+        "const log = local;",
+        "// A",
+        "best = undefined;",
+        "// B",
+        "best = kids;",
+        "// C",
+        "best = log;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、候補を undefined に戻します。",
+          "speech": "エーは、候補をアンディファインドに戻します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、前の候補の児童を入れます。",
+          "speech": "ビーは、前の候補の児童を入れます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、郷土の記録を丸ごと入れます。",
+          "speech": "シーは、郷土の記録を丸ごと入れます。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-best-candidate",
+      "kind": "code",
+      "role": "apply",
+      "title": "児童から郷土の記録に入れ替える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "truthy || anything is short-circuit evaluated to the truthy value."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function busiest(logs: readonly ReturnLog[]): ReturnLog | undefined {",
+        "  let best: ReturnLog | undefined;",
+        "  for (const log of logs) {",
+        "    if (best === undefined || log.returnedCopies > best.returnedCopies) {",
+        "      best = log;",
+        "    }",
+        "  }",
+        "  return best;",
+        "}",
+        "const kids = { shelfCode: \"児童\", returnedCopies: 2 };",
+        "const local = { shelfCode: \"郷土\", returnedCopies: 5 };",
+        "console.log(busiest([kids, local])?.shelfCode);",
+        "console.log(busiest([]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["log", "best"]
+      },
+      "beats": [
+        {
+          "say": "児童と郷土の記録を関数に渡します。",
+          "part": {
+            "line": 12,
+            "text": "[kids, local]"
+          }
+        },
+        {
+          "say": "logs の先頭から児童の記録を読みます。",
+          "speech": "ログズの先頭から児童の記録を読みます。",
+          "part": {
+            "line": 3,
+            "text": "log of logs"
+          },
+          "set": {
+            "log": "児童 2 冊",
+            "best": "undefined"
+          }
+        },
+        {
+          "say": "候補が空なので、児童の記録を入れます。",
+          "part": {
+            "line": 5,
+            "text": "best = log"
+          },
+          "set": {
+            "best": "児童 2 冊"
+          }
+        },
+        {
+          "say": "次は郷土の 5 冊を比べます。",
+          "speech": "次は郷土のごさつを比べます。",
+          "part": {
+            "line": 4,
+            "text": "log.returnedCopies > best.returnedCopies"
+          },
+          "set": {
+            "log": "郷土 5 冊"
+          }
+        },
+        {
+          "say": "5 冊のほうが多いので候補を入れ替えます。",
+          "speech": "ごさつのほうが多いので候補を入れ替えます。",
+          "focus": [5],
+          "set": {
+            "best": "郷土 5 冊"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-best-shelf",
+      "kind": "code",
+      "role": "apply",
+      "title": "郷土の記録から棚札を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function busiest(logs: readonly ReturnLog[]): ReturnLog | undefined {",
+        "  let best: ReturnLog | undefined;",
+        "  for (const log of logs) {",
+        "    if (best === undefined || log.returnedCopies > best.returnedCopies) {",
+        "      best = log;",
+        "    }",
+        "  }",
+        "  return best;",
+        "}",
+        "const kids = { shelfCode: \"児童\", returnedCopies: 2 };",
+        "const local = { shelfCode: \"郷土\", returnedCopies: 5 };",
+        "console.log(busiest([kids, local])?.shelfCode);",
+        "console.log(busiest([]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["戻り値", "棚札", "表示結果"]
+      },
+      "beats": [
+        {
+          "say": "busiest は郷土の記録を返します。",
+          "speech": "ビジエストは郷土の記録を返します。",
+          "focus": [8],
+          "set": {
+            "戻り値": "郷土 5 冊"
+          }
+        },
+        {
+          "say": "選んだ記録から棚札を読みます。",
+          "part": {
+            "line": 12,
+            "text": "?.shelfCode"
+          },
+          "set": {
+            "棚札": "\"郷土\""
+          }
+        },
+        {
+          "say": "郷土が表示されます。",
+          "focus": [12],
+          "set": {
+            "表示結果": "\"郷土\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-empty-candidate",
+      "kind": "code",
+      "role": "apply",
+      "title": "記録が無いときの戻り値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function busiest(logs: readonly ReturnLog[]): ReturnLog | undefined {",
+        "  let best: ReturnLog | undefined;",
+        "  for (const log of logs) {",
+        "    if (best === undefined || log.returnedCopies > best.returnedCopies) {",
+        "      best = log;",
+        "    }",
+        "  }",
+        "  return best;",
+        "}",
+        "const kids = { shelfCode: \"児童\", returnedCopies: 2 };",
+        "const local = { shelfCode: \"郷土\", returnedCopies: 5 };",
+        "console.log(busiest([kids, local])?.shelfCode);",
+        "console.log(busiest([]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "busiest([])",
+            "result": "undefined"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "次は空の配列を渡します。",
+          "part": {
+            "line": 13,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "ループで読む記録がありません。",
+          "focus": [3]
+        },
+        {
+          "say": "入力が空なら undefined を返します。",
+          "speech": "入力が空ならアンディファインドを返します。",
+          "focus": [8],
+          "row": [0]
+        }
+      ]
+    }
+  ]
+}

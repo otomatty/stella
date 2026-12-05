@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-json-parse-20261204, SRC-mdn-js-array-isarray-20261204, SRC-mdn-js-array-every-20261203, SRC-typescriptbook-functions-type-guard-functions]
+sourceRefs: [SRC-mdn-js-json-parse-20261204, SRC-mdn-js-array-isarray-20261204, SRC-mdn-js-array-every-20261203, SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptbook-statements-unknown, SRC-typescriptlang-handbook-narrowing-20261130, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-json-stringify-20261204, SRC-typescriptlang-release-notes-5-5-20261205, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-exception]
 id: 9-2-5
 title: JSON の要素判定に型ガードを使う
 takeaway: "JSON から読んだ値を unknown で受け、配列の型ガードで全要素を確かめてから使います。"

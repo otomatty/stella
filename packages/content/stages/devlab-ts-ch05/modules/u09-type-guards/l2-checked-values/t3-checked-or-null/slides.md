@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptlang-release-notes-5-5-20261205]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptlang-release-notes-5-5-20261205, SRC-mdn-js-typeof, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-mdn-js-logical-and-20261119]
 id: 9-2-3
 title: 確認できた値だけを返す
 takeaway: "型ガードの判定が true なら元の値を返し、false なら null を返せます。"

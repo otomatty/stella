@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-typescriptbook-statements-for-of, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-mdn-api-console-log-20261205]
 id: 10-1-2
 title: 比較で選んだオブジェクトを残す
 takeaway: "冊数が最大の棚札をあとで読めるように、比較で選んだ返却記録を丸ごと残します。"

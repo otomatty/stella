@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-map-20261203]
+sourceRefs: [SRC-mdn-js-array-map-20261203, SRC-typescriptbook-functions-pass-by-value, SRC-mdn-js-return-20261119]
 id: 10-1-1
 title: 必要な欄だけ取り出す
 takeaway: "返却記録から棚札だけの配列を作るには、map の中で各記録の棚札を返します。"

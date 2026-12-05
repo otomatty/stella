@@ -1,0 +1,449 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "受取窓口のデータに型ガードを使い、確認できたときは元のオブジェクト、できなければ `null` を返せる。",
+    "stuck": "窓口名と準備状況がそろった値だけを案内へ渡し、項目が欠けたときは保留したい。",
+    "points": ["型ガードが true なら元の input を返し、false なら null を返す。"],
+    "leaveOut": ["呼び出し側での null の除外と、特定の値だけを通す条件。"]
+  },
+  "summary": [
+    "判定が true なら元のオブジェクトを返します。",
+    "項目が欠けていれば null を返します。"
+  ],
+  "scenes": [
+    {
+      "id": "compare-desk-data",
+      "role": "example",
+      "title": "案内に使う窓口データ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "operand の型を示す文字列です。\n型\t結果\nUndefined\t\"undefined\"\nNull\t\"object\" (理由)\n論理型\t\"boolean\"\n数値型\t\"number\"\n長整数型\t\"bigint\"\n文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical AND (&&)\texpr1 && expr2\tReturns expr1 if it can be converted to false; otherwise, returns expr2. Thus, when used with Boolean values, && returns true if both operands are true; otherwise, returns false."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: true };"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["desk", "pickupDesk", "ready"]
+      },
+      "beats": [
+        {
+          "say": "東口の窓口データが desk に入っています。",
+          "speech": "東口の窓口データがデスクに入っています。",
+          "part": {
+            "line": 8,
+            "text": "desk"
+          },
+          "set": {
+            "desk": "{ pickupDesk: \"東口\", ready: true }"
+          }
+        },
+        {
+          "say": "窓口名 pickupDesk は文字列です。",
+          "speech": "窓口名ピックアップ デスクは文字列です。",
+          "part": {
+            "line": 4,
+            "text": "\"string\""
+          },
+          "set": {
+            "pickupDesk": "\"東口\""
+          }
+        },
+        {
+          "say": "準備状況 ready は真偽値です。",
+          "speech": "準備状況レディーは真偽値です。",
+          "part": {
+            "line": 5,
+            "text": "\"boolean\""
+          },
+          "set": {
+            "ready": "true"
+          }
+        },
+        {
+          "say": "isPickup で二つの項目を確かめます。",
+          "speech": "イズ ピックアップで二つの項目を確かめます。",
+          "focus": [4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-checked-value",
+      "role": "syntax",
+      "title": "確認の結果で返す値を選ぶ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "Up until this point, we’ve gone through some basic examples of how TypeScript narrows within specific branches. But there’s a bit more going on than just walking up from every variable and looking for type guards in ifs, whiles, conditionals, etc. For example"
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function pickDesk(input: unknown): Pickup | null {",
+        "  return isPickup(input) ? input : null;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "pickDesk は未確認の値を受け取ります。",
+          "speech": "ピック デスクは未確認の値を受け取ります。",
+          "part": {
+            "line": 8,
+            "text": "input: unknown"
+          }
+        },
+        {
+          "say": "まず isPickup にその値を渡します。",
+          "speech": "まずイズ ピックアップにその値を渡します。",
+          "part": {
+            "line": 9,
+            "text": "isPickup(input)"
+          }
+        },
+        {
+          "say": "判定が true なら元のオブジェクトを返します。",
+          "speech": "判定がトゥルーなら元のオブジェクトを返します。",
+          "part": {
+            "line": 9,
+            "text": "? input"
+          }
+        },
+        {
+          "say": "項目が欠けていれば null を返します。",
+          "speech": "項目が欠けていればヌルを返します。",
+          "part": {
+            "line": 9,
+            "text": ": null"
+          }
+        },
+        {
+          "say": "戻り値の型には Pickup と null を並べます。",
+          "speech": "戻り値の型にはピックアップとヌルを並べます。",
+          "part": {
+            "line": 8,
+            "text": "Pickup | null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-pickup-return-quiz",
+      "role": "quiz",
+      "title": "確認後に返す値",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function pickDesk(input: unknown): Pickup | null {",
+        "// A",
+        "  return null;",
+        "// B",
+        "  return isPickup(input) ? input : { pickupDesk: \"東口\", ready: true };",
+        "// C",
+        "  return isPickup(input) ? input : null;",
+        "}"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "確認に成功したときだけ元の窓口を返す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-pickup-return-answer",
+      "role": "answer",
+      "title": "確認後に返す値の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function pickDesk(input: unknown): Pickup | null {",
+        "// A",
+        "  return null;",
+        "// B",
+        "  return isPickup(input) ? input : { pickupDesk: \"東口\", ready: true };",
+        "// C",
+        "  return isPickup(input) ? input : null;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は確認済みの窓口でも null を返します。",
+          "speech": "エーは確認済みの窓口でもヌルを返します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は項目が欠けていても窓口を返します。",
+          "speech": "ビーは項目が欠けていても窓口を返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は確認できた場合にだけ元の値を返します。",
+          "speech": "シーは確認できた場合にだけ元の値を返します。",
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "trace-confirmed-desk",
+      "role": "apply",
+      "title": "元の窓口データが返る",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function pickDesk(input: unknown): Pickup | null {",
+        "  return isPickup(input) ? input : null;",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: true };",
+        "console.log(pickDesk(desk) === desk);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["desk", "input", "判定", "戻り値", "比較"]
+      },
+      "beats": [
+        {
+          "say": "pickDesk に desk を渡します。",
+          "speech": "ピック デスクにデスクを渡します。",
+          "part": {
+            "line": 12,
+            "text": "pickDesk(desk)"
+          },
+          "set": {
+            "desk": "{ pickupDesk: \"東口\", ready: true }"
+          }
+        },
+        {
+          "say": "そのオブジェクトが input に入ります。",
+          "speech": "そのオブジェクトがインプットに入ります。",
+          "part": {
+            "line": 8,
+            "text": "input"
+          },
+          "set": {
+            "input": "{ pickupDesk: \"東口\", ready: true }"
+          }
+        },
+        {
+          "say": "isPickup の判定は true です。",
+          "speech": "イズ ピックアップの判定はトゥルーです。",
+          "part": {
+            "line": 9,
+            "text": "isPickup(input)"
+          },
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "戻り値は input に入ったオブジェクトです。",
+          "speech": "戻り値はインプットに入ったオブジェクトです。",
+          "part": {
+            "line": 9,
+            "text": "? input"
+          },
+          "set": {
+            "戻り値": "{ pickupDesk: \"東口\", ready: true }"
+          }
+        },
+        {
+          "say": "元の desk と同じなので比較は true です。",
+          "speech": "元のデスクと同じなので比較はトゥルーです。",
+          "part": {
+            "line": 12,
+            "text": "=== desk"
+          },
+          "set": {
+            "比較": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-missing-desk",
+      "role": "apply",
+      "title": "窓口名がない入力",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator. TypeScript takes this into account as a way to narrow down potential types."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND expression is a short-circuit operator. As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function pickDesk(input: unknown): Pickup | null {",
+        "  return isPickup(input) ? input : null;",
+        "}",
+        "console.log(pickDesk({}));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["input", "判定", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "pickDesk に空のオブジェクトを渡します。",
+          "speech": "ピック デスクに空のオブジェクトを渡します。",
+          "part": {
+            "line": 11,
+            "text": "pickDesk({})"
+          },
+          "set": {
+            "input": "{}"
+          }
+        },
+        {
+          "say": "pickupDesk が無いので判定は false です。",
+          "speech": "ピックアップ デスクが無いので判定はフォルスです。",
+          "part": {
+            "line": 4,
+            "text": "\"pickupDesk\" in input"
+          },
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "この呼び出しの戻り値は null です。",
+          "speech": "この呼び出しの戻り値はヌルです。",
+          "part": {
+            "line": 9,
+            "text": ": null"
+          },
+          "set": {
+            "戻り値": "null"
+          }
+        }
+      ]
+    }
+  ]
+}

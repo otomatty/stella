@@ -1,21 +1,30 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u10-array-utilities@5",
-  "contentHash": "aee03ba17c41dfd0ba6c4f856965c416414bd57f7e35557c38dff2b98e6296aa",
+  "unitId": "devlab-ts-ch05/u10-array-utilities@6",
+  "contentHash": "c991503f6ba619d417a458d8b376152ad83015d9c4f5fe29b7d7303a5eeb7744",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-array-summaries/t1-project-field/slides.md",
-      "sourceRefs": ["SRC-mdn-js-array-map-20261203"],
-      "usedFor": "スライドで参照。返却記録から棚札だけの配列を作るには、map の中で各記録の棚札を返します。",
+      "sourceRefs": [
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。各記録の棚札を map で取り出す処理と、空配列での戻り値を確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-array-summaries/t2-keep-best-object/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-statements-for-of", "SRC-mdn-js-comparison-20261119"],
-      "usedFor": "スライドで参照。冊数が最大の棚札をあとで読めるように、比較で選んだ返却記録を丸ごと残します。",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。返却冊数の比較、選んだ記録の保持、棚札と空入力の戻り値を確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -25,9 +34,10 @@
       "sourceRefs": [
         "SRC-mdn-js-array-sort-20261203",
         "SRC-typescriptbook-values-types-variables-array-array-operations",
-        "SRC-mdn-js-array-map-20261203"
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "スライドで参照。冊数を比べて差が 0 の記録は、安定ソートによって元の受付順に並びます。",
+      "usedFor": "スライドと絵コンテで参照。コピー上の並べ替え、比較結果がゼロのときの受付順を確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -37,9 +47,14 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-index-signature",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-mdn-js-nullish-coalescing-assignment-20261205"
+        "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+        "SRC-mdn-js-string-function",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-map-20261203"
       ],
-      "usedFor": "スライドで参照。部屋番号をキーにして、同じ部屋の閲覧席の記録を一つの配列に集めます。",
+      "usedFor": "スライドと絵コンテで参照。部屋番号ごとに配列を用意し、同じ部屋の閲覧席の記録を追加する処理を確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -50,9 +65,14 @@
         "SRC-typescriptbook-values-types-variables-object-index-signature",
         "SRC-typescriptbook-statements-for-of",
         "SRC-mdn-js-nullish-coalescing-assignment-20261205",
-        "SRC-mdn-js-object-entries-20261203"
+        "SRC-mdn-js-object-entries-20261203",
+        "SRC-mdn-js-division-20261205",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-array-map-20261203"
       ],
-      "usedFor": "スライドで参照。棚札ごとに冊数の合計と記録件数を持ち、その棚の合計を件数で割って平均を出します。",
+      "usedFor": "スライドと絵コンテで参照。棚札ごとに合計と件数を更新し、平均を計算する処理を確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

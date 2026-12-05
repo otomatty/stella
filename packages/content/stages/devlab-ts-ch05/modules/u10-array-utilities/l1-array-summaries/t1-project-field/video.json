@@ -1,0 +1,384 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`{ shelfCode, returnedCopies }` を並べた返却記録から、`map` で棚札だけの配列を作れる。",
+    "stuck": "返却記録を一覧にすると、冊数まで付いてくる。",
+    "points": ["各記録から棚札を返す関数を map に渡す。"],
+    "leaveOut": ["合計や平均の計算。"]
+  },
+  "summary": ["各記録から棚札だけを返す", "棚札は受付順に並ぶ", "入力が空なら戻り値も空"],
+  "scenes": [
+    {
+      "id": "read-return-fields",
+      "kind": "code",
+      "role": "example",
+      "title": "棚札と冊数が入った返却記録",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "児童の棚には 2 冊が返りました。",
+          "speech": "児童の棚にはにさつが返りました。",
+          "focus": [1]
+        },
+        {
+          "say": "次に郷土の棚へ 5 冊が返りました。",
+          "speech": "次に郷土の棚へごさつが返りました。",
+          "focus": [2]
+        },
+        {
+          "say": "棚の案内に使う欄は、どちらでしょうか。",
+          "part": {
+            "line": 2,
+            "text": "shelfCode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass-shelf-selector",
+      "kind": "code",
+      "role": "syntax",
+      "title": "記録から棚札を選ぶ関数を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The current element being processed in the array."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "仮引数：関数側が引き受ける変数"
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function shelfCodes(logs: readonly ReturnLog[]): string[] {",
+        "  return logs.map((log) => log.shelfCode);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "console.log(shelfCodes(logs));",
+        "console.log(shelfCodes([]));"
+      ],
+      "show": [0, 1, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["logs"]
+      },
+      "beats": [
+        {
+          "say": "返却記録の配列を関数に渡します。",
+          "part": {
+            "line": 8,
+            "text": "shelfCodes(logs)"
+          }
+        },
+        {
+          "say": "受け取った配列が logs に入ります。",
+          "speech": "受け取った配列がログズに入ります。",
+          "part": {
+            "line": 1,
+            "text": "logs"
+          },
+          "set": {
+            "logs": "児童 2 冊、郷土 5 冊"
+          }
+        },
+        {
+          "say": "map に、棚札を選ぶ関数を渡します。",
+          "speech": "マップに、棚札を選ぶ関数を渡します。",
+          "part": {
+            "line": 2,
+            "text": "(log) => log.shelfCode"
+          },
+          "type": [2]
+        },
+        {
+          "say": "map は記録ごとにその関数を呼びます。",
+          "speech": "マップは記録ごとにその関数を呼びます。",
+          "part": {
+            "line": 2,
+            "text": "logs.map"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-field-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚札だけを並べる行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "// A",
+        "const codes = logs.map((log) => log.returnedCopies);",
+        "// B",
+        "const codes = logs.map((log) => log.shelfCode);",
+        "// C",
+        "const codes = logs.map((log) => log);"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "棚札だけの配列を作る行はどれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-shelf-field-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚札だけを並べる行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "// A",
+        "const codes = logs.map((log) => log.returnedCopies);",
+        "// B",
+        "const codes = logs.map((log) => log.shelfCode);",
+        "// C",
+        "const codes = logs.map((log) => log);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、冊数を 2、5 の順に並べます。",
+          "speech": "エーは、冊数をに、ごの順に並べます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、棚札を児童、郷土の順に並べます。",
+          "speech": "ビーは、棚札を児童、郷土の順に並べます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、棚札と冊数を含む記録を並べます。",
+          "speech": "シーは、棚札と冊数を含む記録を並べます。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-shelf-selector",
+      "kind": "code",
+      "role": "apply",
+      "title": "児童と郷土の棚札を順に返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function shelfCodes(logs: readonly ReturnLog[]): string[] {",
+        "  return logs.map((log) => log.shelfCode);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "console.log(shelfCodes(logs));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["log", "棚札の配列"]
+      },
+      "beats": [
+        {
+          "say": "最初の log は児童の記録です。",
+          "speech": "最初のログは児童の記録です。",
+          "part": {
+            "line": 2,
+            "text": "(log)"
+          },
+          "set": {
+            "log": "児童 2 冊"
+          }
+        },
+        {
+          "say": "最初の呼び出しは児童を返します。",
+          "part": {
+            "line": 2,
+            "text": "log.shelfCode"
+          },
+          "set": {
+            "棚札の配列": "[\"児童\"]"
+          }
+        },
+        {
+          "say": "次の log は郷土の記録です。",
+          "speech": "次のログは郷土の記録です。",
+          "part": {
+            "line": 2,
+            "text": "(log)"
+          },
+          "set": {
+            "log": "郷土 5 冊"
+          }
+        },
+        {
+          "say": "次の呼び出しは郷土を返します。",
+          "part": {
+            "line": 2,
+            "text": "log.shelfCode"
+          },
+          "set": {
+            "棚札の配列": "[\"児童\", \"郷土\"]"
+          }
+        },
+        {
+          "say": "棚札は受付順に並びます。",
+          "focus": [8]
+        }
+      ]
+    },
+    {
+      "id": "check-empty-logs",
+      "kind": "code",
+      "role": "apply",
+      "title": "返却記録が空のときの戻り値",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "type ReturnLog = { shelfCode: string; returnedCopies: number };",
+        "function shelfCodes(logs: readonly ReturnLog[]): string[] {",
+        "  return logs.map((log) => log.shelfCode);",
+        "}",
+        "const logs = [",
+        "  { shelfCode: \"児童\", returnedCopies: 2 },",
+        "  { shelfCode: \"郷土\", returnedCopies: 5 },",
+        "];",
+        "console.log(shelfCodes(logs));",
+        "console.log(shelfCodes([]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfCodes([])",
+            "result": "[]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "次は空の配列を渡します。",
+          "part": {
+            "line": 9,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "棚札を選ぶ関数は一度も呼ばれません。",
+          "part": {
+            "line": 2,
+            "text": "(log) => log.shelfCode"
+          }
+        },
+        {
+          "say": "入力が空なら戻り値も空です。",
+          "focus": [9],
+          "row": [0]
+        }
+      ]
+    }
+  ]
+}

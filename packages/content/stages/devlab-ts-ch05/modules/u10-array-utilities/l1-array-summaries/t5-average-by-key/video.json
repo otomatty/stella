@@ -1,0 +1,462 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚札ごとに返却冊数の合計と記録件数を持ち、棚 B の 3 冊と 8 冊の平均を 5.5 冊と求められる。",
+    "stuck": "棚ごとの平均を出したいのに、すべての棚の件数で割ってしまう。",
+    "points": ["棚札ごとに冊数の合計と記録件数を持ち、その棚の件数で割る。"],
+    "leaveOut": ["平均の丸め。"]
+  },
+  "summary": [
+    "棚札ごとに冊数の合計と記録件数を持つ",
+    "その棚の合計をその棚の件数で割る",
+    "棚 B の平均は 5.5 冊"
+  ],
+  "scenes": [
+    {
+      "id": "read-three-return-logs",
+      "kind": "code",
+      "role": "example",
+      "title": "棚ごとの返却記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        }
+      ],
+      "code": [
+        "const logs = [",
+        "  { shelfCode: \"B\", returnedCopies: 3 },",
+        "  { shelfCode: \"A\", returnedCopies: 2 },",
+        "  { shelfCode: \"B\", returnedCopies: 8 },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "棚 B に 3 冊が返りました。",
+          "speech": "棚ビーにさんさつが返りました。",
+          "focus": [1]
+        },
+        {
+          "say": "次に棚 A に 2 冊が返りました。",
+          "speech": "次に棚エーににさつが返りました。",
+          "focus": [2]
+        },
+        {
+          "say": "棚 B にもう一度、8 冊が返りました。",
+          "speech": "棚ビーにもう一度、はっさつが返りました。",
+          "focus": [3]
+        },
+        {
+          "say": "棚 B の平均には、どの件数を使いますか。",
+          "speech": "棚ビーの平均には、どの件数を使いますか。",
+          "focus": [1, 3]
+        }
+      ]
+    },
+    {
+      "id": "accumulate-by-shelf",
+      "kind": "code",
+      "role": "syntax",
+      "title": "棚札ごとに合計と記録件数を持つ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The value of y if the original value of x is null or undefined, or the original value of x otherwise."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Addition assignment\tx += f()\tx = x + f()"
+        }
+      ],
+      "code": [
+        "type Tally = { total: number; count: number };",
+        "const meanTally = (tally: Tally): number => tally.total / tally.count;",
+        "const logs = [",
+        "  { shelfCode: \"B\", returnedCopies: 3 },",
+        "  { shelfCode: \"A\", returnedCopies: 2 },",
+        "  { shelfCode: \"B\", returnedCopies: 8 },",
+        "];",
+        "const tallies: { [shelf: string]: Tally } = {};",
+        "for (const { shelfCode, returnedCopies } of logs) {",
+        "  const tally = (tallies[shelfCode] ??= { total: 0, count: 0 });",
+        "  tally.total += returnedCopies;",
+        "  tally.count += 1;",
+        "}",
+        "console.log(Object.entries(tallies).map(([key, t]) => [key, meanTally(t)]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfCode", "returnedCopies", "棚 B", "棚 A"]
+      },
+      "beats": [
+        {
+          "say": "最初に棚 B の記録を読みます。",
+          "speech": "最初に棚ビーの記録を読みます。",
+          "focus": [8],
+          "set": {
+            "shelfCode": "\"B\"",
+            "returnedCopies": "3"
+          }
+        },
+        {
+          "say": "棚 B の合計と件数を 0 で用意します。",
+          "speech": "棚ビーの合計と件数をゼロで用意します。",
+          "part": {
+            "line": 9,
+            "text": "{ total: 0, count: 0 }"
+          },
+          "set": {
+            "棚 B": "合計 0、件数 0"
+          }
+        },
+        {
+          "say": "合計に返却された 3 冊を足します。",
+          "speech": "合計に返却されたさんさつを足します。",
+          "part": {
+            "line": 10,
+            "text": "+= returnedCopies"
+          },
+          "set": {
+            "棚 B": "合計 3、件数 0"
+          }
+        },
+        {
+          "say": "棚 B の件数に 1 を足します。",
+          "speech": "棚ビーの件数にいちを足します。",
+          "part": {
+            "line": 11,
+            "text": "+= 1"
+          },
+          "set": {
+            "棚 B": "合計 3、件数 1"
+          }
+        },
+        {
+          "say": "棚 A の合計と件数は別に持ちます。",
+          "speech": "棚エーの合計と件数は別に持ちます。",
+          "part": {
+            "line": 9,
+            "text": "tallies[shelfCode]"
+          },
+          "set": {
+            "shelfCode": "\"A\"",
+            "returnedCopies": "2",
+            "棚 A": "合計 2、件数 1"
+          }
+        },
+        {
+          "say": "棚 B に戻ると、合計は 11 冊になります。",
+          "speech": "棚ビーに戻ると、合計はじゅういっさつになります。",
+          "focus": [10],
+          "set": {
+            "shelfCode": "\"B\"",
+            "returnedCopies": "8",
+            "棚 B": "合計 11、件数 1"
+          }
+        },
+        {
+          "say": "棚 B の記録はこれで 2 件です。",
+          "speech": "棚ビーの記録はこれでにけんです。",
+          "focus": [11],
+          "set": {
+            "棚 B": "合計 11、件数 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "divide-shelf-total",
+      "kind": "code",
+      "role": "syntax",
+      "title": "一つの棚の合計を件数で割る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "仮引数：関数側が引き受ける変数"
+        }
+      ],
+      "code": [
+        "type Tally = { total: number; count: number };",
+        "const meanTally = (tally: Tally): number => tally.total / tally.count;",
+        "const logs = [",
+        "  { shelfCode: \"B\", returnedCopies: 3 },",
+        "  { shelfCode: \"A\", returnedCopies: 2 },",
+        "  { shelfCode: \"B\", returnedCopies: 8 },",
+        "];",
+        "const tallies: { [shelf: string]: Tally } = {};",
+        "for (const { shelfCode, returnedCopies } of logs) {",
+        "  const tally = (tallies[shelfCode] ??= { total: 0, count: 0 });",
+        "  tally.total += returnedCopies;",
+        "  tally.count += 1;",
+        "}",
+        "console.log(Object.entries(tallies).map(([key, t]) => [key, meanTally(t)]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["t", "tally", "平均"]
+      },
+      "beats": [
+        {
+          "say": "Object.entries で棚札と集計の組を取り出します。",
+          "speech": "オブジェクトエントリーズで棚札と集計の組を取り出します。",
+          "part": {
+            "line": 13,
+            "text": "Object.entries(tallies)"
+          }
+        },
+        {
+          "say": "棚 B の集計を meanTally に渡します。",
+          "speech": "棚ビーの集計をミーンタリーに渡します。",
+          "part": {
+            "line": 13,
+            "text": "meanTally(t)"
+          },
+          "set": {
+            "t": "{ total: 11, count: 2 }"
+          }
+        },
+        {
+          "say": "棚 B の集計が tally に入ります。",
+          "speech": "棚ビーの集計がタリーに入ります。",
+          "part": {
+            "line": 1,
+            "text": "tally: Tally"
+          },
+          "set": {
+            "tally": "{ total: 11, count: 2 }"
+          }
+        },
+        {
+          "say": "その棚の合計をその棚の件数で割ります。",
+          "part": {
+            "line": 1,
+            "text": "tally.total / tally.count"
+          },
+          "calc": {
+            "on": "平均",
+            "expr": "11 / 2",
+            "result": "5.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-mean-expression-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "同じ棚の平均を返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "type Tally = { total: number; count: number };",
+        "function meanTally(tally: Tally): number {",
+        "// A",
+        "  return tally.total;",
+        "// B",
+        "  return tally.total / tally.count;",
+        "// C",
+        "  return tally.count / tally.total;",
+        "}"
+      ],
+      "show": [0, 1, 8],
+      "beats": [
+        {
+          "say": "棚ごとの平均を求める行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-mean-expression-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "同じ棚の平均を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "type Tally = { total: number; count: number };",
+        "function meanTally(tally: Tally): number {",
+        "// A",
+        "  return tally.total;",
+        "// B",
+        "  return tally.total / tally.count;",
+        "// C",
+        "  return tally.count / tally.total;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚 B では合計の 11 を返します。",
+          "speech": "エーは、棚ビーでは合計のじゅういちを返します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、棚 B では 11 を 2 で割ります。",
+          "speech": "ビーは、棚ビーではじゅういちをにで割ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、棚 B では 2 を 11 で割ります。",
+          "speech": "シーは、棚ビーではにをじゅういちで割ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-both-shelf-averages",
+      "kind": "code",
+      "role": "apply",
+      "title": "両方の棚札と平均を表示する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "An array of the given object's own enumerable string-keyed property key-value pairs. Each key-value pair is an array with two elements: the first element is the property key (which is always a string), and the second element is the property value."
+        },
+        {
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        }
+      ],
+      "code": [
+        "type Tally = { total: number; count: number };",
+        "const meanTally = (tally: Tally): number => tally.total / tally.count;",
+        "const logs = [",
+        "  { shelfCode: \"B\", returnedCopies: 3 },",
+        "  { shelfCode: \"A\", returnedCopies: 2 },",
+        "  { shelfCode: \"B\", returnedCopies: 8 },",
+        "];",
+        "const tallies: { [shelf: string]: Tally } = {};",
+        "for (const { shelfCode, returnedCopies } of logs) {",
+        "  const tally = (tallies[shelfCode] ??= { total: 0, count: 0 });",
+        "  tally.total += returnedCopies;",
+        "  tally.count += 1;",
+        "}",
+        "console.log(Object.entries(tallies).map(([key, t]) => [key, meanTally(t)]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["tally", "平均", "表示結果"]
+      },
+      "beats": [
+        {
+          "say": "棚 B の平均は 5.5 冊です。",
+          "speech": "棚ビーの平均はごてんごさつです。",
+          "part": {
+            "line": 1,
+            "text": "tally.total / tally.count"
+          },
+          "set": {
+            "tally": "{ total: 11, count: 2 }",
+            "平均": "5.5"
+          }
+        },
+        {
+          "say": "次に棚 A の集計を渡します。",
+          "speech": "次に棚エーの集計を渡します。",
+          "part": {
+            "line": 13,
+            "text": "meanTally(t)"
+          },
+          "set": {
+            "tally": "{ total: 2, count: 1 }",
+            "平均": "—"
+          }
+        },
+        {
+          "say": "棚 A は 2 冊を 1 件で割ります。",
+          "speech": "棚エーはにさつをいっけんで割ります。",
+          "part": {
+            "line": 1,
+            "text": "tally.total / tally.count"
+          },
+          "calc": {
+            "on": "平均",
+            "expr": "2 / 1",
+            "result": "2"
+          }
+        },
+        {
+          "say": "棚札と平均の組が並びます。",
+          "part": {
+            "line": 13,
+            "text": "[key, meanTally(t)]"
+          },
+          "set": {
+            "表示結果": "[[\"B\", 5.5], [\"A\", 2]]"
+          }
+        }
+      ]
+    }
+  ]
+}

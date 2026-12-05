@@ -1,0 +1,437 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "任意の棚区分を受け取り、真の分岐では `\"閲覧\" | \"貸出\"` の型として案内に使える。",
+    "stuck": "端末は任意の文字列を受け取るが、棚の案内が受け取る区分は二つだけ。",
+    "points": ["二つの候補と照合して true になる型述語を作り、確認した区分を案内へ渡す。"],
+    "leaveOut": ["候補の配列を使った判定と、ユニオン型の自動生成。"]
+  },
+  "summary": [
+    "閲覧と貸出を ShelfUse の候補に並べます。",
+    "どちらかに一致した入力を棚の案内へ渡します。"
+  ],
+  "scenes": [
+    {
+      "id": "compare-terminal-inputs",
+      "role": "example",
+      "title": "端末に入力される区分",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "Notice we’re using a union of string literal types: \"circle\" and \"square\" to tell us whether we should treat the shape as a circle or square respectively. By using \"circle\" | \"square\" instead of string, we can avoid misspelling issues."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        }
+      ],
+      "code": [
+        "type ShelfUse = \"閲覧\" | \"貸出\";",
+        "function isShelfUse(input: string): input is ShelfUse {",
+        "  return input === \"閲覧\" || input === \"貸出\";",
+        "}",
+        "function shelfGuide(use: ShelfUse): string {",
+        "  return use === \"閲覧\" ? \"館内のみ\" : \"貸出可\";",
+        "}",
+        "function useGuide(input: string): string {",
+        "  return isShelfUse(input) ? shelfGuide(input) : \"区分を確認\";",
+        "}",
+        "console.log(useGuide(\"閲覧\"));",
+        "console.log(useGuide(\"貸出\"));",
+        "console.log(useGuide(\"展示\"));"
+      ],
+      "show": [0, 4, 5, 6, 10, 11, 12],
+      "beats": [
+        {
+          "say": "端末には「閲覧」や「貸出」が入力されます。",
+          "focus": [10, 11]
+        },
+        {
+          "say": "「展示」と入力されることもあります。",
+          "part": {
+            "line": 12,
+            "text": "\"展示\""
+          }
+        },
+        {
+          "say": "shelfGuide が受け取るのは ShelfUse です。",
+          "speech": "シェルフ ガイドが受け取るのはシェルフ ユースです。",
+          "part": {
+            "line": 4,
+            "text": "use: ShelfUse"
+          }
+        },
+        {
+          "say": "閲覧と貸出を ShelfUse の候補に並べます。",
+          "speech": "閲覧と貸出をシェルフ ユースの候補に並べます。",
+          "part": {
+            "line": 0,
+            "text": "\"閲覧\" | \"貸出\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-shelf-use",
+      "role": "syntax",
+      "title": "許可する値と照合する",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-or-20261119",
+          "quote": "The logical OR expression is evaluated left to right, it is tested for possible \"short-circuit\" evaluation using the following rule:\n(some truthy expression) || expr is short-circuit evaluated to the truthy expression."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        }
+      ],
+      "code": [
+        "type ShelfUse = \"閲覧\" | \"貸出\";",
+        "function isShelfUse(input: string): input is ShelfUse {",
+        "  return input === \"閲覧\" || input === \"貸出\";",
+        "}",
+        "function shelfGuide(use: ShelfUse): string {",
+        "  return use === \"閲覧\" ? \"館内のみ\" : \"貸出可\";",
+        "}",
+        "function useGuide(input: string): string {",
+        "  return isShelfUse(input) ? shelfGuide(input) : \"区分を確認\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "isShelfUse は文字列を受け取ります。",
+          "speech": "イズ シェルフ ユースは文字列を受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "input: string"
+          }
+        },
+        {
+          "say": "まず入力を「閲覧」と比べます。",
+          "part": {
+            "line": 2,
+            "text": "input === \"閲覧\""
+          }
+        },
+        {
+          "say": "一致しなければ「貸出」と比べます。",
+          "part": {
+            "line": 2,
+            "text": "input === \"貸出\""
+          }
+        },
+        {
+          "say": "判定が true の側で input は ShelfUse です。",
+          "speech": "判定がトゥルーの側でインプットはシェルフ ユースです。",
+          "part": {
+            "line": 1,
+            "text": "input is ShelfUse"
+          }
+        },
+        {
+          "say": "どちらかに一致した入力を棚の案内へ渡します。",
+          "part": {
+            "line": 8,
+            "text": "shelfGuide(input)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-use-test-quiz",
+      "role": "quiz",
+      "title": "二つの区分を通す条件",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical OR (||)\texpr1 || expr2\tReturns expr1 if it can be converted to true; otherwise, returns expr2. Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        }
+      ],
+      "code": [
+        "type ShelfUse = \"閲覧\" | \"貸出\";",
+        "function isShelfUse(input: string): input is ShelfUse {",
+        "// A",
+        "  return input === \"閲覧\";",
+        "// B",
+        "  return input === \"閲覧\" || input === \"貸出\";",
+        "// C",
+        "  return input === \"貸出\";",
+        "}"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "閲覧と貸出のどちらも通す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7, 8]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-shelf-use-test-answer",
+      "role": "answer",
+      "title": "二つの区分を通す条件の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical OR (||)\texpr1 || expr2\tReturns expr1 if it can be converted to true; otherwise, returns expr2. Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        }
+      ],
+      "code": [
+        "type ShelfUse = \"閲覧\" | \"貸出\";",
+        "function isShelfUse(input: string): input is ShelfUse {",
+        "// A",
+        "  return input === \"閲覧\";",
+        "// B",
+        "  return input === \"閲覧\" || input === \"貸出\";",
+        "// C",
+        "  return input === \"貸出\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は閲覧しか通しません。",
+          "speech": "エーは閲覧しか通しません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B はどちらかに一致すると true です。",
+          "speech": "ビーはどちらかに一致するとトゥルーです。",
+          "focus": [5]
+        },
+        {
+          "say": "C は貸出しか通しません。",
+          "speech": "シーは貸出しか通しません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-allowed-shelf-use",
+      "role": "apply",
+      "title": "確認できた区分の案内",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "code": [
+        "type ShelfUse = \"閲覧\" | \"貸出\";",
+        "function isShelfUse(input: string): input is ShelfUse {",
+        "  return input === \"閲覧\" || input === \"貸出\";",
+        "}",
+        "function shelfGuide(use: ShelfUse): string {",
+        "  return use === \"閲覧\" ? \"館内のみ\" : \"貸出可\";",
+        "}",
+        "function useGuide(input: string): string {",
+        "  return isShelfUse(input) ? shelfGuide(input) : \"区分を確認\";",
+        "}",
+        "console.log(useGuide(\"閲覧\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["input", "isShelfUse の input", "判定", "use", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "「閲覧」という入力が useGuide に届きます。",
+          "speech": "閲覧という入力がユース ガイドに届きます。",
+          "part": {
+            "line": 10,
+            "text": "\"閲覧\""
+          },
+          "set": {
+            "input": "\"閲覧\""
+          }
+        },
+        {
+          "say": "isShelfUse にも「閲覧」が渡ります。",
+          "speech": "イズ シェルフ ユースにも閲覧が渡ります。",
+          "part": {
+            "line": 8,
+            "text": "isShelfUse(input)"
+          },
+          "set": {
+            "isShelfUse の input": "\"閲覧\""
+          }
+        },
+        {
+          "say": "「閲覧」と一致するので判定は true です。",
+          "speech": "閲覧と一致するので判定はトゥルーです。",
+          "part": {
+            "line": 2,
+            "text": "input === \"閲覧\""
+          },
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "shelfGuide の use に「閲覧」が入ります。",
+          "speech": "シェルフ ガイドのユースに閲覧が入ります。",
+          "part": {
+            "line": 4,
+            "text": "use: ShelfUse"
+          },
+          "set": {
+            "use": "\"閲覧\""
+          }
+        },
+        {
+          "say": "この案内では「館内のみ」が返ります。",
+          "part": {
+            "line": 5,
+            "text": "\"館内のみ\""
+          },
+          "set": {
+            "戻り値": "館内のみ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-guide-results",
+      "role": "apply",
+      "title": "一致しない区分も確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2. You can use the conditional operator anywhere you would use a standard operator."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Logical OR (||)\texpr1 || expr2\tReturns expr1 if it can be converted to true; otherwise, returns expr2. Thus, when used with Boolean values, || returns true if either operand is true; if both are false, returns false."
+        }
+      ],
+      "code": [
+        "type ShelfUse = \"閲覧\" | \"貸出\";",
+        "function isShelfUse(input: string): input is ShelfUse {",
+        "  return input === \"閲覧\" || input === \"貸出\";",
+        "}",
+        "function shelfGuide(use: ShelfUse): string {",
+        "  return use === \"閲覧\" ? \"館内のみ\" : \"貸出可\";",
+        "}",
+        "function useGuide(input: string): string {",
+        "  return isShelfUse(input) ? shelfGuide(input) : \"区分を確認\";",
+        "}",
+        "console.log(useGuide(\"閲覧\"));",
+        "console.log(useGuide(\"貸出\"));",
+        "console.log(useGuide(\"展示\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "useGuide(\"閲覧\")",
+            "result": "館内のみ"
+          },
+          {
+            "call": "useGuide(\"貸出\")",
+            "result": "貸出可"
+          },
+          {
+            "call": "useGuide(\"展示\")",
+            "result": "区分を確認"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "「閲覧」の案内は「館内のみ」です。",
+          "focus": [10],
+          "row": [0]
+        },
+        {
+          "say": "「貸出」の案内は「貸出可」です。",
+          "focus": [11],
+          "row": [1]
+        },
+        {
+          "say": "「展示」はどちらにも一致しません。",
+          "part": {
+            "line": 2,
+            "text": "input === \"閲覧\" || input === \"貸出\""
+          }
+        },
+        {
+          "say": "「区分を確認」が返ります。",
+          "part": {
+            "line": 8,
+            "text": "\"区分を確認\""
+          },
+          "row": [2]
+        }
+      ]
+    }
+  ]
+}

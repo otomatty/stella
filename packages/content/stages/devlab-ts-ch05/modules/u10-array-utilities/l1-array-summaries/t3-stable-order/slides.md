@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-map-20261203]
+sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-mdn-js-array-map-20261203, SRC-mdn-js-comparison-20261119]
 id: 10-1-3
 title: 同順位の元の順を保つ
 takeaway: "冊数を比べて差が 0 の記録は、安定ソートによって元の受付順に並びます。"
