@@ -3,18 +3,10 @@
   "brief": {
     "goal": "冊数の記録が 0 件なら 0 冊を返し、1 件以上なら記録から平均を求められる。",
     "stuck": "記録が空のときにも同じ平均の式を使い、件数の 0 で割ってしまう。",
-    "points": [
-      "記録の件数が 0 なら、割り算の前に 0 冊を返す。"
-    ],
-    "leaveOut": [
-      "空配列での every と some の判定",
-      "平均の丸め方"
-    ]
+    "points": ["記録の件数が 0 なら、割り算の前に 0 冊を返す。"],
+    "leaveOut": ["空配列での every と some の判定", "平均の丸め方"]
   },
-  "summary": [
-    "件数は counts.length で読みます。",
-    "記録が空なら、割り算の前に 0 を返します。"
-  ],
+  "summary": ["件数は counts.length で読みます。", "記録が空なら、割り算の前に 0 を返します。"],
   "scenes": [
     {
       "id": "divide-empty-loans",
@@ -48,12 +40,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "counts",
-          "sum",
-          "counts.length",
-          "表示"
-        ]
+        "items": ["counts", "sum", "counts.length", "表示"]
       },
       "beats": [
         {
@@ -99,11 +86,12 @@
         {
           "say": "0 を 0 で割ると、NaN が出ます。",
           "speech": "ゼロをゼロで割ると、ナンが出ます。",
-          "focus": [
-            7
-          ],
           "set": {
             "表示": "NaN"
+          },
+          "part": {
+            "line": 5,
+            "text": "sum / counts.length"
           }
         }
       ]
@@ -141,16 +129,7 @@
         "console.log(meanLoans());",
         "console.log(meanLoans(2, 4));"
       ],
-      "show": [
-        0,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
+      "show": [0, 4, 5, 6, 7, 8, 9, 10],
       "beats": [
         {
           "say": "記録がない日の平均欄には、0 冊を出します。",
@@ -167,11 +146,7 @@
             "line": 1,
             "text": "counts.length === 0"
           },
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         },
         {
           "say": "記録が空なら、割り算の前に 0 を返します。",
@@ -204,11 +179,11 @@
       ],
       "code": [
         "function meanLoans(...counts: number[]): number {",
-        "  // B",
+        "  // A",
         "  if (counts.length === 0) { return 0; }",
         "  let sum = 0;",
         "  for (const count of counts) {",
-        "    // A",
+        "    // B",
         "    if (counts.length === 0) { return 0; }",
         "    sum += count;",
         "  }",
@@ -217,27 +192,12 @@
         "  if (counts.length === 0) { return 0; }",
         "}"
       ],
-      "show": [
-        0,
-        3,
-        4,
-        7,
-        8,
-        9,
-        12
-      ],
+      "show": [0, 3, 4, 7, 8, 9, 12],
       "think": 5,
       "beats": [
         {
           "say": "記録が空のとき、割り算の前に返せる位置はどこでしょうか。",
-          "type": [
-            1,
-            2,
-            5,
-            6,
-            10,
-            11
-          ]
+          "type": [1, 2, 5, 6, 10, 11]
         }
       ]
     },
@@ -262,11 +222,11 @@
       ],
       "code": [
         "function meanLoans(...counts: number[]): number {",
-        "  // B",
+        "  // A",
         "  if (counts.length === 0) { return 0; }",
         "  let sum = 0;",
         "  for (const count of counts) {",
-        "    // A",
+        "    // B",
         "    if (counts.length === 0) { return 0; }",
         "    sum += count;",
         "  }",
@@ -278,12 +238,9 @@
       "show": true,
       "beats": [
         {
-          "say": "答えは B です。",
-          "speech": "答えはビーです。",
-          "focus": [
-            1,
-            2
-          ],
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2],
           "mark": [
             {
               "line": 2,
@@ -292,12 +249,24 @@
           ]
         },
         {
-          "say": "A は、空の配列では、ループの中に入りません。",
-          "speech": "エーは、空の配列では、ループの中に入りません。",
-          "focus": [
-            5,
-            6
+          "say": "A は、集計を始める前に、空なら 0 を返します。",
+          "speech": "エーは、集計を始める前に、空ならゼロを返します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
           ],
+          "part": {
+            "line": 2,
+            "text": "return 0;"
+          }
+        },
+        {
+          "say": "B は、配列が空だとその位置に届きません。",
+          "speech": "ビーは、配列が空だとその位置に届きません。",
+          "focus": [5, 6],
           "mark": [
             {
               "line": 6,
@@ -306,26 +275,9 @@
           ]
         },
         {
-          "say": "B は、集計を始める前に、空なら 0 を返します。",
-          "speech": "ビーは、集計を始める前に、空ならゼロを返します。",
-          "focus": [
-            1,
-            2
-          ],
-          "mark": [
-            {
-              "line": 2,
-              "kind": "check"
-            }
-          ]
-        },
-        {
           "say": "C は、割り算の結果を返したあとにあります。",
           "speech": "シーは、割り算の結果を返したあとにあります。",
-          "focus": [
-            10,
-            11
-          ],
+          "focus": [10, 11],
           "mark": [
             {
               "line": 11,
@@ -371,15 +323,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "counts",
-          "sum"
-        ]
+        "items": ["counts", "sum"]
       },
       "beats": [
         {
           "say": "貸出冊数として 2 と 4 を渡します。",
-          "speech": "貸出冊数としてニとヨンを渡します。",
+          "speech": "貸出冊数としてにとよんを渡します。",
           "part": {
             "line": 11,
             "text": "2, 4"
@@ -387,7 +336,7 @@
         },
         {
           "say": "counts に、2 と 4 が順に入ります。",
-          "speech": "カウンツに、ニとヨンが順に入ります。",
+          "speech": "カウンツに、にとよんが順に入ります。",
           "part": {
             "line": 0,
             "text": "...counts"
@@ -409,7 +358,7 @@
         },
         {
           "say": "最初の 2 を足すと、合計は 2 になります。",
-          "speech": "最初のニを足すと、合計はニになります。",
+          "speech": "最初のにを足すと、合計はにになります。",
           "part": {
             "line": 6,
             "text": "sum += count"
@@ -420,7 +369,7 @@
         },
         {
           "say": "次の 4 を足すと、合計は 6 になります。",
-          "speech": "次のヨンを足すと、合計はロクになります。",
+          "speech": "次のよんを足すと、合計はろくになります。",
           "part": {
             "line": 6,
             "text": "count"
@@ -494,13 +443,11 @@
             "line": 10,
             "text": "meanLoans()"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "記録がある日は、合計の 6 を件数の 2 で割ります。",
-          "speech": "記録がある日は、合計のロクを件数のニで割ります。",
+          "speech": "記録がある日は、合計のろくを件数のにで割ります。",
           "part": {
             "line": 8,
             "text": "sum / counts.length"
@@ -508,14 +455,12 @@
         },
         {
           "say": "平均欄には 3 冊が出ます。",
-          "speech": "平均欄にはサン冊が出ます。",
+          "speech": "平均欄にはさん冊が出ます。",
           "part": {
             "line": 11,
             "text": "meanLoans(2, 4)"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

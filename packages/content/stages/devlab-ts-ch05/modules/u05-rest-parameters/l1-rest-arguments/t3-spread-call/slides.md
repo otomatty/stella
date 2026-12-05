@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
+sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptlang-handbook-functions-20261205, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119]
 id: 5-1-3
 title: 配列を呼び出しの引数に広げる
 takeaway: "呼び出すときに配列の名前の前に `...` を付けると、配列の要素を順に一つずつ渡せます。"

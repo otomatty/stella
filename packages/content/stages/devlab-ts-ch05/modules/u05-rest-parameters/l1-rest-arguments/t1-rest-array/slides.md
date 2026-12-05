@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-rest-parameters]
+sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-mdn-js-return-20261119]
 id: 5-1-1
 title: 並んだ引数を配列で受ける
 takeaway: "引数の名前の前に `...` を付けると、並べて渡された値を関数の中で配列として受け取れます。"

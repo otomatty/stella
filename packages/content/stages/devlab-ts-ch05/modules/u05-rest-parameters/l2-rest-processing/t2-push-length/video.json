@@ -3,18 +3,10 @@
   "brief": {
     "goal": "`waitingSeats` に追加の席番号を `push(...newSeats)` で足し、その呼び出しが返した人数を使える。",
     "stuck": "追加した席の数と、追加後に並んでいる席の数を混同する。",
-    "points": [
-      "push の戻り値を、追加後の待ち人数として受け取る。"
-    ],
-    "leaveOut": [
-      "配列を結合するほかの方法",
-      "引数の件数上限"
-    ]
+    "points": ["push の戻り値を、追加後の待ち人数として受け取る。"],
+    "leaveOut": ["配列を結合するほかの方法", "引数の件数上限"]
   },
-  "summary": [
-    "新しい席番号は waiting の末尾に入ります。",
-    "push が返すのは、追加後の人数です。"
-  ],
+  "summary": ["新しい席番号は waiting の末尾に入ります。", "push が返すのは、追加後の人数です。"],
   "scenes": [
     {
       "id": "seats-before-adding",
@@ -27,51 +19,40 @@
           "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
-      "code": [
-        "const waiting = [4];",
-        "const newSeats = [7, 9];"
-      ],
+      "code": ["const waiting = [4];", "const newSeats = [7, 9];"],
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "waiting",
-          "newSeats",
-          "waiting.length"
-        ]
+        "items": ["waiting", "newSeats", "waiting.length"]
       },
       "beats": [
         {
           "say": "待っているのは、4 番の席です。",
-          "speech": "待っているのは、ヨン番の席です。",
+          "speech": "待っているのは、よん番の席です。",
           "part": {
             "line": 0,
             "text": "[4]"
           },
-          "type": [
-            0
-          ],
+          "type": [0],
           "set": {
             "waiting": "[4]"
           }
         },
         {
           "say": "新しく並ぶのは、7 番と 9 番です。",
-          "speech": "新しく並ぶのは、ナナ番とキュウ番です。",
+          "speech": "新しく並ぶのは、なな番ときゅう番です。",
           "part": {
             "line": 1,
             "text": "[7, 9]"
           },
-          "type": [
-            1
-          ],
+          "type": [1],
           "set": {
             "newSeats": "[7, 9]"
           }
         },
         {
           "say": "待ち人数は、追加前には 1 人です。",
-          "speech": "待ち人数は、追加前にはヒトリです。",
+          "speech": "待ち人数は、追加前にはひとりです。",
           "part": {
             "line": 0,
             "text": "waiting"
@@ -86,7 +67,7 @@
       "id": "read-new-seat-count",
       "kind": "code",
       "role": "syntax",
-      "title": "末尾に追加して新しい長さを受け取る",
+      "title": "追加して新しい長さを受け取る",
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
@@ -106,35 +87,24 @@
         "const newSeats = [7, 9];",
         "const waitingCount = waiting.push(...newSeats);"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "panel": {
         "kind": "values",
-        "items": [
-          "waiting",
-          "引数",
-          "waitingCount"
-        ]
+        "items": ["waiting", "引数", "waitingCount"]
       },
       "beats": [
         {
-          "say": "waiting の末尾に新しい席番号を足します。",
-          "speech": "ウェイティングの末尾に新しい席番号を足します。",
-          "type": [
-            2
-          ],
-          "focus": [
-            2
-          ],
+          "say": "待ち席の配列に対して push を呼びます。",
+          "type": [2],
+          "focus": [2],
           "set": {
             "waiting": "[4]"
-          }
+          },
+          "speech": "待ち席の配列に対してプッシュを呼びます。"
         },
         {
           "say": "展開した 7 と 9 が別々の引数になります。",
-          "speech": "展開したナナとキュウが別々の引数になります。",
+          "speech": "展開したななときゅうが別々の引数になります。",
           "part": {
             "line": 2,
             "text": "...newSeats"
@@ -191,29 +161,18 @@
         "const newSeats = [7, 9];",
         "",
         "// A",
-        "const waitingCount = waiting.push(...newSeats);",
-        "// B",
         "const waitingCount = newSeats.length;",
+        "// B",
+        "const waitingCount = waiting.push(...newSeats);",
         "// C",
         "const waitingCount = waiting.length;"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "think": 5,
       "beats": [
         {
           "say": "席番号を追加して、追加後の人数も受け取る行はどれでしょうか。",
-          "type": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8
-          ]
+          "type": [3, 4, 5, 6, 7, 8]
         }
       ]
     },
@@ -221,7 +180,7 @@
       "id": "choose-waiting-count-answer",
       "kind": "code",
       "role": "answer",
-      "title": "追加後の待ち人数を受け取る行の答え",
+      "title": "待ち人数の答え",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-push",
@@ -241,63 +200,51 @@
         "const newSeats = [7, 9];",
         "",
         "// A",
-        "const waitingCount = waiting.push(...newSeats);",
-        "// B",
         "const waitingCount = newSeats.length;",
+        "// B",
+        "const waitingCount = waiting.push(...newSeats);",
         "// C",
         "const waitingCount = waiting.length;"
       ],
       "show": true,
       "beats": [
         {
-          "say": "答えは A です。",
-          "speech": "答えはエーです。",
-          "focus": [
-            3,
-            4
-          ],
-          "mark": [
-            {
-              "line": 4,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "A は、追加後の 3 人を受け取ります。",
-          "speech": "エーは、追加後のサン人を受け取ります。",
-          "focus": [
-            3,
-            4
-          ],
-          "mark": [
-            {
-              "line": 4,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "B は、新しく並ぶ 2 人だけを数えます。",
-          "speech": "ビーは、新しく並ぶフタリだけを数えます。",
-          "focus": [
-            5,
-            6
-          ],
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
           "mark": [
             {
               "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、新しく並ぶ 2 人だけを数えます。",
+          "speech": "エーは、新しく並ぶふたりだけを数えます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
               "kind": "cross"
             }
           ]
         },
         {
+          "say": "B は、席番号を足したあとの 3 人を受け取ります。",
+          "speech": "ビーは、席番号を足したあとのさん人を受け取ります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
           "say": "C は、追加する前の 1 人を数えます。",
-          "speech": "シーは、追加する前のヒトリを数えます。",
-          "focus": [
-            7,
-            8
-          ],
+          "speech": "シーは、追加する前のひとりを数えます。",
+          "focus": [7, 8],
           "mark": [
             {
               "line": 8,
@@ -334,16 +281,12 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "waiting.length",
-          "newSeats.length",
-          "waitingCount"
-        ]
+        "items": ["waiting.length", "newSeats.length", "waitingCount"]
       },
       "beats": [
         {
           "say": "追加前の waiting の長さは 1 です。",
-          "speech": "追加前のウェイティングの長さはイチです。",
+          "speech": "追加前のウェイティングの長さはいちです。",
           "part": {
             "line": 0,
             "text": "[4]"
@@ -354,7 +297,7 @@
         },
         {
           "say": "新しく渡した席番号は 2 個です。",
-          "speech": "新しく渡した席番号はニ個です。",
+          "speech": "新しく渡した席番号はに個です。",
           "part": {
             "line": 1,
             "text": "[7, 9]"
@@ -365,7 +308,7 @@
         },
         {
           "say": "追加後の waiting の長さは 3 です。",
-          "speech": "追加後のウェイティングの長さはサンです。",
+          "speech": "追加後のウェイティングの長さはさんです。",
           "part": {
             "line": 2,
             "text": "push"
@@ -407,48 +350,52 @@
         "const newSeats = [7, 9];",
         "const waitingCount = waiting.push(...newSeats);",
         "console.log(waitingCount);",
-        "console.log(waiting);"
+        "console.log(waiting); // [4, 7, 9]"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1],
       "panel": {
-        "kind": "values",
-        "items": [
-          "waitingCount",
-          "waiting"
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "waiting.push(...newSeats)",
+            "result": "3"
+          }
         ]
       },
       "beats": [
         {
+          "say": "新しい席番号の並びを引数に広げます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "...newSeats"
+          }
+        },
+        {
+          "say": "席番号が waiting の末尾に入ります。",
+          "speech": "席番号がウェイティングの末尾に入ります。",
+          "part": {
+            "line": 2,
+            "text": "waiting.push"
+          }
+        },
+        {
           "say": "待ち人数として 3 が表示されます。",
-          "speech": "待ち人数としてサンが表示されます。",
+          "speech": "待ち人数としてさんが表示されます。",
           "part": {
             "line": 3,
             "text": "waitingCount"
           },
-          "type": [
-            3
-          ],
-          "set": {
-            "waitingCount": "3"
-          }
+          "type": [3],
+          "row": [0]
         },
         {
-          "say": "席番号は 4、7、9 の順で残ります。",
-          "speech": "席番号はヨン、ナナ、キュウの順で残ります。",
+          "say": "追加後の席番号の並びも表示します。",
           "part": {
             "line": 4,
-            "text": "waiting"
+            "text": "[4, 7, 9]"
           },
-          "type": [
-            4
-          ],
-          "set": {
-            "waiting": "[4, 7, 9]"
-          }
+          "type": [4]
         }
       ]
     }

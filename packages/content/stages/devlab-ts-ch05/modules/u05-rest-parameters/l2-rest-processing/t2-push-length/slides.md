@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-push, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
+sourceRefs: [SRC-mdn-js-array-push, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-mdn-js-array-length-20261204]
 id: 5-2-2
 title: 追加後の長さを受け取る
 takeaway: "`push(...newSeats)` で席番号を末尾に追加すると、その呼び出しから追加後の人数を受け取れます。"

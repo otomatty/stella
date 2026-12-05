@@ -3,16 +3,11 @@
   "brief": {
     "goal": "`const shelfNos = [2, 5]` を `shelfNotice(\"西\", ...shelfNos)` で個別の棚番号として渡せる。",
     "stuck": "保存した棚番号の配列を、そのまま数値の位置に渡そうとしてしまう。",
-    "points": [
-      "呼び出すときに配列の前にドットを三つ書き、要素を順に一つずつ渡します。"
-    ],
-    "leaveOut": [
-      "Math.max と Math.min への展開",
-      "タプルの展開"
-    ]
+    "points": ["呼び出すときに配列の前にドットを三つ書き、要素を順に一つずつ渡します。"],
+    "leaveOut": ["Math.max と Math.min への展開", "タプルの展開"]
   },
   "summary": [
-    "呼び出し側のドット三つで、配列の要素を広げます。",
+    "配列の前にドットを三つ書いて、要素を広げます。",
     "一つずつ並べたときと、同じ案内が返ります。"
   ],
   "scenes": [
@@ -39,17 +34,10 @@
         "console.log(shelfNotice(\"西\", ...nos));",
         "console.log(shelfNotice(\"西\", 2, 5));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "panel": {
         "kind": "values",
-        "items": [
-          "nos"
-        ]
+        "items": ["nos"]
       },
       "beats": [
         {
@@ -69,9 +57,7 @@
             "line": 5,
             "text": "2, 5"
           },
-          "type": [
-            5
-          ]
+          "type": [5]
         },
         {
           "say": "手元の配列から、どう渡せばよいでしょうか。",
@@ -109,18 +95,10 @@
         "console.log(shelfNotice(\"西\", ...nos));",
         "console.log(shelfNotice(\"西\", 2, 5));"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "panel": {
         "kind": "values",
-        "items": [
-          "渡す棚番号",
-          "shelfNos"
-        ]
+        "items": ["渡す棚番号", "shelfNos"]
       },
       "beats": [
         {
@@ -130,9 +108,7 @@
             "line": 4,
             "text": "...nos"
           },
-          "type": [
-            4
-          ]
+          "type": [4]
         },
         {
           "say": "配列の先頭の 2 が、一つ目の棚番号になります。",
@@ -172,7 +148,7 @@
       "id": "choose-saved-nos-call-quiz",
       "kind": "code",
       "role": "quiz",
-      "title": "保存した棚番号を一つずつ渡す行",
+      "title": "棚番号を一つずつ渡す行",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-rest-parameters",
@@ -200,26 +176,13 @@
         "// C",
         "shelfNotice(\"西\", ...nos);"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
+      "show": [0, 1, 2, 3, 4],
       "think": 5,
       "beats": [
         {
           "say": "nos にある棚番号を一つずつ渡す行は、どれでしょうか。",
           "speech": "ノズにある棚番号を一つずつ渡す行は、どれでしょうか。",
-          "type": [
-            5,
-            6,
-            7,
-            8,
-            9,
-            10
-          ]
+          "type": [5, 6, 7, 8, 9, 10]
         }
       ]
     },
@@ -227,7 +190,7 @@
       "id": "choose-saved-nos-call-answer",
       "kind": "code",
       "role": "answer",
-      "title": "保存した棚番号を一つずつ渡す行の答え",
+      "title": "棚番号を渡す行の答え",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-rest-parameters",
@@ -260,10 +223,7 @@
         {
           "say": "答えは C です。",
           "speech": "答えはシーです。",
-          "focus": [
-            9,
-            10
-          ],
+          "focus": [10],
           "mark": [
             {
               "line": 10,
@@ -274,10 +234,7 @@
         {
           "say": "A は、配列を一つの引数として渡そうとしています。",
           "speech": "エーは、配列を一つの引数として渡そうとしています。",
-          "focus": [
-            5,
-            6
-          ],
+          "focus": [5, 6],
           "mark": [
             {
               "line": 6,
@@ -288,10 +245,7 @@
         {
           "say": "B は、閲覧室だけを渡すので、棚番号は渡りません。",
           "speech": "ビーは、閲覧室だけを渡すので、棚番号は渡りません。",
-          "focus": [
-            7,
-            8
-          ],
+          "focus": [7, 8],
           "mark": [
             {
               "line": 8,
@@ -302,10 +256,7 @@
         {
           "say": "C は、配列の要素が順に一つずつ渡ります。",
           "speech": "シーは、配列の要素が順に一つずつ渡ります。",
-          "focus": [
-            9,
-            10
-          ],
+          "focus": [9, 10],
           "mark": [
             {
               "line": 10,
@@ -319,7 +270,7 @@
       "id": "check-unspread-array-error",
       "kind": "code",
       "role": "note",
-      "title": "配列をそのまま渡したときの型エラー",
+      "title": "配列を直接渡した型エラー",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-rest-parameters",
@@ -343,12 +294,7 @@
         "// Argument of type 'number[]' is not assignable to parameter of type",
         "// 'number'."
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "beats": [
         {
           "say": "ドットを付けずに、配列を置いてみます。",
@@ -356,9 +302,7 @@
             "line": 4,
             "text": "nos"
           },
-          "type": [
-            4
-          ]
+          "type": [4]
         },
         {
           "say": "棚番号一つに求められる型は number です。",
@@ -374,10 +318,7 @@
             "line": 4,
             "text": "nos"
           },
-          "type": [
-            5,
-            6
-          ],
+          "type": [5, 6],
           "mark": [
             {
               "line": 4,
@@ -391,7 +332,7 @@
       "id": "trace-spread-notice",
       "kind": "code",
       "role": "apply",
-      "title": "広げた棚番号を受け取って案内を返す",
+      "title": "広げた棚番号を受け取る",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-rest-parameters",
@@ -417,11 +358,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "roomCode",
-          "shelfNos",
-          "棚の数"
-        ]
+        "items": ["roomCode", "shelfNos", "棚の数"]
       },
       "beats": [
         {
@@ -515,9 +452,7 @@
             "line": 4,
             "text": "...nos"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "同じ順に、棚番号を直接書いてみます。",
@@ -532,9 +467,7 @@
             "line": 5,
             "text": "shelfNotice(\"西\", 2, 5)"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

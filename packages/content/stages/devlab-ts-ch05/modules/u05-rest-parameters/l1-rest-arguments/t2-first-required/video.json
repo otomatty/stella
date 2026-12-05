@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`shelfNotice(roomCode: string, ...shelfNos: number[])` と書き、少なくとも閲覧室の番号を渡す呼び出しにできる。",
     "stuck": "棚番号はなくてもよいが、閲覧室コードまで省けると考えてしまう。",
-    "points": [
-      "必須の閲覧室コードを先に置き、残りの棚番号は配列で受け取ります。"
-    ],
-    "leaveOut": [
-      "残余引数に配列を広げて渡す書き方"
-    ]
+    "points": ["必須の閲覧室コードを先に置き、残りの棚番号は配列で受け取ります。"],
+    "leaveOut": ["残余引数に配列を広げて渡す書き方"]
   },
   "summary": [
     "閲覧室コードは、先頭の必須引数です。",
@@ -46,9 +42,7 @@
             "line": 3,
             "text": "\"西\""
           },
-          "type": [
-            3
-          ]
+          "type": [3]
         },
         {
           "say": "点検する棚番号は、閲覧室コードのあとに並べます。",
@@ -63,9 +57,7 @@
             "line": 4,
             "text": "shelfNotice(\"西\")"
           },
-          "type": [
-            4
-          ]
+          "type": [4]
         }
       ]
     },
@@ -73,7 +65,7 @@
       "id": "require-room-before-rest",
       "kind": "code",
       "role": "syntax",
-      "title": "閲覧室コードと棚番号を分けて受ける",
+      "title": "閲覧室と棚番号を分けて受ける",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-functions-20261205",
@@ -95,16 +87,10 @@
         "console.log(shelfNotice(\"西\", 2, 5));",
         "console.log(shelfNotice(\"西\"));"
       ],
-      "show": [
-        3,
-        4
-      ],
+      "show": [3, 4],
       "panel": {
         "kind": "values",
-        "items": [
-          "roomCode",
-          "shelfNos"
-        ]
+        "items": ["roomCode", "shelfNos"]
       },
       "beats": [
         {
@@ -113,11 +99,7 @@
             "line": 0,
             "text": "roomCode: string"
           },
-          "type": [
-            0,
-            1,
-            2
-          ]
+          "type": [0, 1, 2]
         },
         {
           "say": "先頭の西は roomCode に入ります。",
@@ -188,24 +170,12 @@
         "// C",
         "shelfNotice(\"西\", 2, 5);"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3
-      ],
+      "show": [0, 1, 2, 3],
       "think": 5,
       "beats": [
         {
           "say": "西の閲覧室だけを指定して、棚番号を渡さない行はどれでしょうか。",
-          "type": [
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ]
+          "type": [4, 5, 6, 7, 8, 9]
         }
       ]
     },
@@ -245,10 +215,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [5],
           "mark": [
             {
               "line": 5,
@@ -259,10 +226,7 @@
         {
           "say": "A は、閲覧室コードだけを渡しています。",
           "speech": "エーは、閲覧室コードだけを渡しています。",
-          "focus": [
-            4,
-            5
-          ],
+          "focus": [4, 5],
           "mark": [
             {
               "line": 5,
@@ -273,10 +237,7 @@
         {
           "say": "B は、必須の閲覧室コードがありません。",
           "speech": "ビーは、必須の閲覧室コードがありません。",
-          "focus": [
-            6,
-            7
-          ],
+          "focus": [6, 7],
           "mark": [
             {
               "line": 7,
@@ -287,10 +248,7 @@
         {
           "say": "C は、閲覧室コードに続けて棚番号も渡しています。",
           "speech": "シーは、閲覧室コードに続けて棚番号も渡しています。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -326,11 +284,7 @@
         "shelfNotice();",
         "// Expected at least 1 arguments, but got 0."
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "beats": [
         {
           "say": "引数をすべて省いた呼び出しを確かめます。",
@@ -338,9 +292,7 @@
             "line": 3,
             "text": "shelfNotice()"
           },
-          "type": [
-            3
-          ]
+          "type": [3]
         },
         {
           "say": "この呼び出しは、引数が足りず型エラーになります。",
@@ -348,9 +300,7 @@
             "line": 3,
             "text": "shelfNotice"
           },
-          "type": [
-            4
-          ],
+          "type": [4],
           "mark": [
             {
               "line": 3,
@@ -396,11 +346,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "roomCode",
-          "shelfNos",
-          "棚の数"
-        ]
+        "items": ["roomCode", "shelfNos", "棚の数"]
       },
       "beats": [
         {
@@ -500,9 +446,7 @@
             "line": 3,
             "text": "shelfNotice(\"西\", 2, 5)"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "閲覧室だけ渡した呼び出しは、西0棚を返します。",
@@ -511,9 +455,7 @@
             "line": 4,
             "text": "shelfNotice(\"西\")"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }

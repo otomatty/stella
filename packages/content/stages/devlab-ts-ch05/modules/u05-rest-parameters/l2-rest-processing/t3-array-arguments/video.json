@@ -3,13 +3,8 @@
   "brief": {
     "goal": "`collectShelves(...rooms: (readonly string[])[])` と書き、閲覧室ごとの棚札の配列を順に取り出せる。",
     "stuck": "棚札を一つずつ渡す型と、部屋ごとの配列を渡す型を取り違える。",
-    "points": [
-      "残余引数の外側の配列に、一部屋分の棚札の配列が一つずつ入る。"
-    ],
-    "leaveOut": [
-      "棚札の重複を除く処理",
-      "読み取り専用の配列を作る別の書き方"
-    ]
+    "points": ["残余引数の外側の配列に、一部屋分の棚札の配列が一つずつ入る。"],
+    "leaveOut": ["棚札の重複を除く処理", "読み取り専用の配列を作る別の書き方"]
   },
   "summary": [
     "一部屋分の配列が、rooms の要素一つになります。",
@@ -31,18 +26,11 @@
           "quote": "TypeScriptで残余引数に型注釈するには、配列の型を書きます。たとえば、残余引数がnumber型なら、number[]のように書きます。"
         }
       ],
-      "code": [
-        "const art = [\"A\", \"D\"];",
-        "const kids = [\"C\"];"
-      ],
+      "code": ["const art = [\"A\", \"D\"];", "const kids = [\"C\"];"],
       "show": [],
       "panel": {
         "kind": "values",
-        "items": [
-          "art",
-          "kids",
-          "点検する順"
-        ]
+        "items": ["art", "kids", "点検する順"]
       },
       "beats": [
         {
@@ -52,9 +40,7 @@
             "line": 0,
             "text": "[\"A\", \"D\"]"
           },
-          "type": [
-            0
-          ],
+          "type": [0],
           "set": {
             "art": "[\"A\", \"D\"]"
           }
@@ -66,19 +52,14 @@
             "line": 1,
             "text": "[\"C\"]"
           },
-          "type": [
-            1
-          ],
+          "type": [1],
           "set": {
             "kids": "[\"C\"]"
           }
         },
         {
           "say": "点検一覧には、美術室の棚札を先に並べます。",
-          "focus": [
-            0,
-            1
-          ],
+          "focus": [0, 1],
           "set": {
             "点検する順": "美術室、児童室"
           }
@@ -119,9 +100,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "rooms"
-        ]
+        "items": ["rooms"]
       },
       "beats": [
         {
@@ -188,23 +167,12 @@
         "// C",
         "collectShelves(art);"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "think": 5,
       "beats": [
         {
           "say": "美術室のあとに児童室の棚札を集める呼び出しはどれでしょうか。",
-          "type": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8
-          ]
+          "type": [3, 4, 5, 6, 7, 8]
         }
       ]
     },
@@ -212,7 +180,7 @@
       "id": "choose-room-order-answer",
       "kind": "code",
       "role": "answer",
-      "title": "美術室から棚札を集める呼び出しの答え",
+      "title": "部屋を渡す順番の答え",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-rest-parameters",
@@ -243,10 +211,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            3,
-            4
-          ],
+          "focus": [3, 4],
           "mark": [
             {
               "line": 4,
@@ -257,24 +222,22 @@
         {
           "say": "A は、美術室、児童室の順に渡します。",
           "speech": "エーは、美術室、児童室の順に渡します。",
-          "focus": [
-            3,
-            4
-          ],
+          "focus": [3, 4],
           "mark": [
             {
               "line": 4,
               "kind": "check"
             }
-          ]
+          ],
+          "part": {
+            "line": 4,
+            "text": "art, kids"
+          }
         },
         {
           "say": "B は、児童室の棚札が一覧の先頭に来ます。",
           "speech": "ビーは、児童室の棚札が一覧の先頭に来ます。",
-          "focus": [
-            5,
-            6
-          ],
+          "focus": [5, 6],
           "mark": [
             {
               "line": 6,
@@ -285,10 +248,7 @@
         {
           "say": "C は、美術室の配列だけを渡します。",
           "speech": "シーは、美術室の配列だけを渡します。",
-          "focus": [
-            7,
-            8
-          ],
+          "focus": [7, 8],
           "mark": [
             {
               "line": 8,
@@ -332,10 +292,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "room",
-          "marks"
-        ]
+        "items": ["room", "marks"]
       },
       "beats": [
         {
@@ -430,11 +387,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "二部屋の結果",
-          "rooms",
-          "部屋なしの結果"
-        ]
+        "items": ["二部屋の結果", "rooms", "部屋なしの結果"]
       },
       "beats": [
         {
