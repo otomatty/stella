@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u09-type-guards@7",
-  "contentHash": "3506e4e7fe39571ec8f8d2ff2da7e2df66e5f6c38ada308ae8e1a30656b7c851",
+  "unitId": "devlab-ts-ch05/u09-type-guards@8",
+  "contentHash": "388f145bc1c25d1ef7377d0f22cb3dbc9e205d55408fc7e42f4cc4c70c77dd02",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -92,9 +92,11 @@
       "contentId": "l2-checked-values/t1-filter-narrowed/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-type-guard-functions",
-        "SRC-typescriptlang-release-notes-5-5-20261205"
+        "SRC-typescriptlang-release-notes-5-5-20261205",
+        "SRC-mdn-js-typeof",
+        "SRC-typescriptbook-values-types-variables-array-array-operations"
       ],
-      "usedFor": "スライドで参照。filter のコールバックに型述語を明記し、数値の棚番号の配列を作る例。",
+      "usedFor": "スライドと絵コンテで参照。filter のコールバックに型述語を明記し、数値の棚番号の配列を作る例。型述語を渡した filter の要素の判定と、結果の配列の型をコードと確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -103,9 +105,15 @@
       "contentId": "l2-checked-values/t2-assertion-function/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-assertion-functions",
-        "SRC-typescriptlang-handbook-narrowing-20261130"
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-statements-never"
       ],
-      "usedFor": "スライドで参照。窓口番号を確認するアサーション関数と、正常復帰後の型の絞り込み。",
+      "usedFor": "スライドと絵コンテで参照。窓口番号を確認するアサーション関数と、正常復帰後の型の絞り込み。asserts の宣言、正常に戻ったあとの絞り込み、例外が起きる入力をコードと確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -115,9 +123,13 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-type-guard-functions",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-typescriptlang-release-notes-5-5-20261205"
+        "SRC-typescriptlang-release-notes-5-5-20261205",
+        "SRC-mdn-js-typeof",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-logical-and-20261119"
       ],
-      "usedFor": "スライドで参照。受取窓口の形を確かめ、元の値または null を返す例と、型の判定と内容の確認の区別。",
+      "usedFor": "スライドと絵コンテで参照。受取窓口の形を確かめ、元の値または null を返す例と、型の判定と内容の確認の区別。型ガードで元の窓口データか null を選ぶ処理をコードと確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -126,9 +138,12 @@
       "contentId": "l2-checked-values/t4-literal-predicate/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-type-guard-functions",
-        "SRC-typescriptlang-handbook-narrowing-20261130"
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-typescriptlang-release-notes-5-5-20261205"
       ],
-      "usedFor": "スライドで参照。棚区分を照合し、許可した二つのリテラル型に絞って案内へ渡す例。",
+      "usedFor": "スライドと絵コンテで参照。棚区分を照合し、許可した二つのリテラル型に絞って案内へ渡す例。二つのリテラルとの照合と、確認した区分の案内をコードと確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -139,9 +154,16 @@
         "SRC-mdn-js-json-parse-20261204",
         "SRC-mdn-js-array-isarray-20261204",
         "SRC-mdn-js-array-every-20261203",
-        "SRC-typescriptbook-functions-type-guard-functions"
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-mdn-js-json-stringify-20261204",
+        "SRC-typescriptlang-release-notes-5-5-20261205",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-exception"
       ],
-      "usedFor": "スライドで参照。JSON の読み取りと、受取窓口の配列と各要素の形の確認。",
+      "usedFor": "スライドと絵コンテで参照。JSON の読み取りと、受取窓口の配列と各要素の形の確認。JSON の読み取りと受取窓口の配列・全要素の検査をコードと確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
