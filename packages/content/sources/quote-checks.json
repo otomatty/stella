@@ -20691,9 +20691,99 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t1-function-result/video.json",
+      "scene": "annotate-returned-function",
+      "contentHash": "aa3a621246ee0b163f1b41d4cc4ab84b0e6cb53e374783918ab0a13d0ac751fe",
+      "checkedAt": "2026-12-05T08:26:34.143Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t1-function-result/video.json",
+      "scene": "choose-stamp-call-answer",
+      "contentHash": "a01619d290ead4d9db3b4c192c24877f6a008608e05d1ed36826ce8ea66c36f2",
+      "checkedAt": "2026-12-05T08:26:58.289Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t1-function-result/video.json",
+      "scene": "choose-stamp-call-quiz",
+      "contentHash": "34f39e7ef5309a03473106ea6b152728a71f24404aa45f23d8975447862072f0",
+      "checkedAt": "2026-12-05T08:26:51.886Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t1-function-result/video.json",
       "scene": "stamp-before-printing",
       "contentHash": "6a786eed869730de7bfe55e0f664d0321f037733a6a8bceb67fa807ea8b5f3af",
       "checkedAt": "2026-12-05T08:26:25.541Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t1-function-result/video.json",
+      "scene": "stamp-results",
+      "contentHash": "acbf59dfd190e149e0f60f6710d4a6d2d30ad7f4d0fbe9ddaf2f2834815c862e",
+      "checkedAt": "2026-12-05T08:27:11.034Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t1-function-result/video.json",
+      "scene": "trace-shelf-number",
+      "contentHash": "9777301f1b233610c02e4f17424fb08cd1b5a9837f2709e6635acbb09d67e37b",
+      "checkedAt": "2026-12-05T08:27:05.218Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t2-capture-argument/video.json",
+      "scene": "choose-west-stamp-answer",
+      "contentHash": "6d76f9977917ca39817fb12481f27c61858fb2ceac81fc1bb8c2da94b8dcd425",
+      "checkedAt": "2026-12-05T08:27:36.986Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t2-capture-argument/video.json",
+      "scene": "choose-west-stamp-quiz",
+      "contentHash": "9ec15548adbe24b263cf94b7e920fbe7567ed04b05002dfe2888b5fec8c487ff",
+      "checkedAt": "2026-12-05T08:27:30.724Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t2-capture-argument/video.json",
+      "scene": "read-outer-wing",
+      "contentHash": "c406825d87a1a2dbafc9c8fda76fdc18541180443d7cea055b27ed758634fcbb",
+      "checkedAt": "2026-12-05T08:27:24.389Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t2-capture-argument/video.json",
+      "scene": "trace-west-three",
+      "contentHash": "245ffd14c19f85a42d1a5ced403abb37014031dd0ad9f81703153927423d2a53",
+      "checkedAt": "2026-12-05T08:27:45.808Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t2-capture-argument/video.json",
+      "scene": "west-desk-inputs",
+      "contentHash": "0aba88bf66eff157ac41367665092792c3f5f1035f17b5db992d3056b9998c19",
+      "checkedAt": "2026-12-05T08:27:18.289Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
