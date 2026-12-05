@@ -147,7 +147,7 @@
           }
         },
         {
-          "say": "差が負なので、雑誌が児童より先です。",
+          "say": "差がマイナスなので、雑誌が児童より先です。",
           "focus": [5, 6],
           "set": {
             "比較結果": "-2"
@@ -421,6 +421,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "aa02f56bf37bd6f2bfa6e4733f3aab1df2d1ca6a9f9c4df565946150b88b0952"
+    "sayHash": "81a3411f23b3b3d59ee1c65035d671ae8e680de679a496ab3ac0df9a61b8d73e"
   }
 }

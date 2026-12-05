@@ -6,7 +6,7 @@
     "points": ["各記録から棚札を返す関数を map に渡す。"],
     "leaveOut": ["合計や平均の計算。"]
   },
-  "summary": ["各記録から棚札だけを返す", "棚札は受付順に並ぶ", "入力が空なら戻り値も空"],
+  "summary": ["各記録から棚札だけを返す", "棚札は記録の順に並ぶ", "入力が空なら戻り値も空"],
   "scenes": [
     {
       "id": "read-return-fields",
@@ -309,7 +309,7 @@
           }
         },
         {
-          "say": "棚札は受付順に並びます。",
+          "say": "棚札は記録の順に並びます。",
           "focus": [8]
         }
       ]
@@ -380,6 +380,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "0f766333fdd1bac7d40f42357131c3644723073c43dfdd4dc76c018d95c7f460"
+    "sayHash": "d06b012cca442b39d5e1427bc7d93eec66c3f0edaf4ed3fbc0347ac26196ae6d"
   }
 }

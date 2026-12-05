@@ -6,7 +6,7 @@
     "points": ["数値の型ガードが偽なら数値が候補から外れ、残った文字列を棚札の表示に使える。"],
     "leaveOut": ["型述語の自動推論や、三つ以上の候補がある型は扱わない。"]
   },
-  "summary": ["偽の分岐では number が候補から外れます", "NaN の確認は数値の分岐で行います"],
+  "summary": ["偽の分岐では number が候補から外れます", "NaN の確認は数値の分岐でします"],
   "scenes": [
     {
       "id": "shelf-mark-inputs",
@@ -456,6 +456,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "93d46b9889ffc41b3f96ae3f992f4cb5497a95460f0657027d6ce577d6f93be9"
+    "sayHash": "15e9358921335bde7e1afa79f7fbd47439e5c92eddd360d810a2e931201106a7"
   }
 }

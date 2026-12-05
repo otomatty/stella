@@ -410,7 +410,7 @@
           }
         },
         {
-          "say": "先頭の要素から窓口名の「東口」が取れます。",
+          "say": "先頭の要素から窓口名の東口が取れます。",
           "part": {
             "line": 11,
             "text": "pickupDesk"
@@ -569,7 +569,7 @@
           }
         },
         {
-          "say": "「窓口を確認」という例外を投げます。",
+          "say": "窓口を確認という例外を投げます。",
           "part": {
             "line": 6,
             "text": "throw new Error"
@@ -583,6 +583,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "13f499f9634a2d4606b9d4fb8bf43233a9168fbe7eda4f168d45e1716725979e"
+    "sayHash": "f7fe8a5141f8864c0c825da98f6a63941fd901e64b28f5769333e97534d2336e"
   }
 }
