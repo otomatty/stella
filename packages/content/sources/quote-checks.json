@@ -20014,6 +20014,105 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t1-stop-early/video.json",
+      "scene": "choose-desk-return-answer",
+      "contentHash": "cc6c4f0012052219148b99922f157a3e0fa5f00e34959e22265845b6e543cea5",
+      "checkedAt": "2026-12-05T08:05:55.444Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t1-stop-early/video.json",
+      "scene": "choose-desk-return-quiz",
+      "contentHash": "4c93f0572ee114bc9f700424eb422e43f0d1009b691b985ee7f0c4ef90d26040",
+      "checkedAt": "2026-12-05T08:05:49.071Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t1-stop-early/video.json",
+      "scene": "desk-candidates",
+      "contentHash": "f8c816249509b27d391725d0c5b9b84dce67ba7a377307c0ff46987ce669dff4",
+      "checkedAt": "2026-12-05T08:05:35.627Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t1-stop-early/video.json",
+      "scene": "desk-results",
+      "contentHash": "2ecbd3a59302205fa06308d8aaabb36a8c539f8894180b61cdc3f25790b3b60d",
+      "checkedAt": "2026-12-05T08:06:03.352Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t1-stop-early/video.json",
+      "scene": "return-at-free-desk",
+      "contentHash": "b2674376450783a966b21e28bd9895feee1fcd5bbf1750f2510d15445b1efc96",
+      "checkedAt": "2026-12-05T08:05:43.549Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t2-first-match/video.json",
+      "scene": "choose-matching-days-answer",
+      "contentHash": "d97ab1eee43bb8a95c466918220d838b4a49cf33b75326f4f652093430540b16",
+      "checkedAt": "2026-12-05T08:06:35.692Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t2-first-match/video.json",
+      "scene": "choose-matching-days-quiz",
+      "contentHash": "a9c68090efd8723541dbd96c4bd1b86c537c5918b22e84f9454166c5dfc1cabc",
+      "checkedAt": "2026-12-05T08:06:28.610Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t2-first-match/video.json",
+      "scene": "loan-records",
+      "contentHash": "e86a17ffd00c97a267db6715e51509ce9ccad117f586a5207017e84315f5cdb2",
+      "checkedAt": "2026-12-05T08:06:13.607Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t2-first-match/video.json",
+      "scene": "loan-results",
+      "contentHash": "707e23d34854f55c2790ff047167283bc788ebf7ccbed967c2364a6f26cb368e",
+      "checkedAt": "2026-12-05T08:06:42.909Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t2-first-match/video.json",
+      "scene": "return-matching-days",
+      "contentHash": "06ef33d953dea8407f0db19cf3e01b505d97188a88546fab982a45e211027d41",
+      "checkedAt": "2026-12-05T08:06:20.493Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l2-callback-results/t3-accumulate/video.json",
+      "scene": "opening-records",
+      "contentHash": "ce63bd73f20a1829e2f35f42fe498f634875116b76a2b7fd71e4f4bd3aa12313",
+      "checkedAt": "2026-12-05T08:06:54.010Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }
