@@ -1,9 +1,128 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u05-rest-parameters@4",
-  "contentHash": "956a11d543e2a1280c54b243e6074478cef1cec390e7ba0e0756a674d537f407",
+  "unitId": "devlab-ts-ch05/u05-rest-parameters@5",
+  "contentHash": "a06b4d5459ea86e7986014c9b9b86dbd7e5a602c119723ad0b00a3b055a34f01",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-rest-arguments/t1-rest-array/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-functions-rest-parameters"],
+      "usedFor": "個数が決まっていない棚札を配列で受け取り、0 個の呼び出しも確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-rest-arguments/t2-first-required/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-typescriptlang-handbook-functions-20261205"
+      ],
+      "usedFor": "必須の閲覧室コードと、0 個以上の棚番号を別々に受け取る。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-rest-arguments/t3-spread-call/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+      ],
+      "usedFor": "保存した棚番号の配列を展開し、個別の数値を渡す呼び出しと結果を比べる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-rest-arguments/t4-rest-tuple/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-typescriptlang-handbook-functions-20261205"
+      ],
+      "usedFor": "呼び出しに必要な文字列とその後に並ぶ任意個の数値を、タプル型で読む。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-rest-arguments/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptlang-handbook-functions-20261205"
+      ],
+      "usedFor": "残余引数に集まる値、必須引数の位置、配列を展開する呼び出し、タプル型が許す並びを確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-rest-processing/t1-empty-input/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-array-every-20261203",
+        "SRC-mdn-js-array-some"
+      ],
+      "usedFor": "空なら先に戻る冊数の平均と、空配列に対する every・some の判定を確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-rest-processing/t2-push-length/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+      ],
+      "usedFor": "待ち席の配列を更新する push から、更新後の長さが返ることを確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-rest-processing/t3-array-arguments/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "読み取り専用の棚札配列を複数受け取り、部屋順に別の配列へ集める。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-rest-processing/t4-trim-delimiters/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-disjunction-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204"
+      ],
+      "usedFor": "先頭と末尾の条件を組み合わせ、内側の区切りを残す正規表現を読む。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-rest-processing/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-rest-parameters",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-array-every-20261203",
+        "SRC-mdn-js-array-some",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-regexp-input-boundary-20261204",
+        "SRC-mdn-js-regexp-disjunction-20261204",
+        "SRC-mdn-js-regexp-quantifier-20261204"
+      ],
+      "usedFor": "空の記録での計算と判定、push の戻り値、配列を複数受け取る型、両端を置き換える結果を確かめる。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",
