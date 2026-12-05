@@ -98,11 +98,11 @@
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
-          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+          "quote": "インデックス型では設定時はどのようなキーも自由に設定できてしまい、アクセス時は毎回undefinedかどうかの型チェックが必要です。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
-          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+          "ref": "SRC-mdn-glossary-cache-20261205",
+          "quote": "A cache (web cache or HTTP cache) is a component that stores HTTP responses temporarily so that it can be used for subsequent HTTP requests as long as it meets certain conditions."
         }
       ],
       "code": [
@@ -160,8 +160,8 @@
           }
         },
         {
-          "say": "未登録のキーを読むと undefined です。",
-          "speech": "未登録のキーを読むとアンディファインドです。",
+          "say": "読み出した幅が undefined か確かめます。",
+          "speech": "読み出した幅がアンディファインドか確かめます。",
           "set": {
             "saved": "undefined"
           },
@@ -177,7 +177,7 @@
           },
           "term": {
             "text": "キャッシュ",
-            "note": "結果を保存して使う"
+            "note": "保存して次に使う"
           },
           "part": {
             "line": 9,

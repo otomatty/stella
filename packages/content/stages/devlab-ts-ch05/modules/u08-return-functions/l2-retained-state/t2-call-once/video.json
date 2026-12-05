@@ -410,8 +410,8 @@
           }
         },
         {
-          "say": "JSON.stringify で空文字列に引用符が付きます。",
-          "speech": "ジェイソン ドット ストリンギファイ で空文字列に引用符が付きます。",
+          "say": "JSON.stringify で空文字列を JSON の表記にします。",
+          "speech": "ジェイソン ドット ストリンギファイで空文字列をジェイソンの表記にします。",
           "part": {
             "line": 12,
             "text": "JSON.stringify"

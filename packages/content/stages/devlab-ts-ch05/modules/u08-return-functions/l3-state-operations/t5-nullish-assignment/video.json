@@ -19,8 +19,8 @@
       "title": "案内を表示する前の状態",
       "sources": [
         {
-          "ref": "SRC-mdn-js-closures-20261205",
-          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+          "ref": "SRC-mdn-js-let-20261205",
+          "quote": "If no initial value was specified with the variable declaration, it will be initialized with a value of undefined."
         },
         {
           "ref": "SRC-typescriptbook-functions-callback-functions",

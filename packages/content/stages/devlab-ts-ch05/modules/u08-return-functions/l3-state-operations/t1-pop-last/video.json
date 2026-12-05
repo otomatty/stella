@@ -158,7 +158,7 @@
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
-          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。たとえば、string[]型から0番目の要素の型はstringになります。"
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
         }
       ],
       "code": [
@@ -251,8 +251,8 @@
           ]
         },
         {
-          "say": "C は、先頭の地図を読むだけです。",
-          "speech": "シーは、先頭の地図を読むだけです。",
+          "say": "C は、添字 0 で先頭の地図にアクセスします。",
+          "speech": "シーは、添字ゼロで先頭の地図にアクセスします。",
           "focus": [6, 7],
           "mark": [
             {

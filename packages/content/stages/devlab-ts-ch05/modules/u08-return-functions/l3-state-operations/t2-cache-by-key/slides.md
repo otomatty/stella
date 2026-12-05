@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-string-length-20261130, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-string, SRC-mdn-api-console-log-20261205]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-index-signature, SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-string-length-20261130, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-string, SRC-mdn-api-console-log-20261205, SRC-mdn-glossary-cache-20261205]
 id: 8-3-2
 title: 入力ごとの結果を覚える
 takeaway: "計算結果を入力ごとに保存すると、同じ入力が来たときに前の結果を返せます。"

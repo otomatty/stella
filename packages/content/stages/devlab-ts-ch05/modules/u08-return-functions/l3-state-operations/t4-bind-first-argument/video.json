@@ -84,8 +84,8 @@
           "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
         },
         {
-          "ref": "SRC-mdn-js-closures-20261205",
-          "quote": "Running this code has exactly the same effect as the previous example of the init() function above. What's different (and interesting) is that the displayName() inner function is returned from the outer function before being executed."
+          "ref": "SRC-mdn-js-function-bind-20261205",
+          "quote": "Partially applied functions\n\nAnother use of bind() is to make a function with pre-specified initial arguments."
         }
       ],
       "code": [

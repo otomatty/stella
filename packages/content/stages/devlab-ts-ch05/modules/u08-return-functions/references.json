@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u08-return-functions@10",
+  "unitId": "devlab-ts-ch05/u08-return-functions@11",
   "contentHash": "7b35607a5df0e914263621023f3644acd85a293aca1134a7dd2e33e5477558a4",
   "environmentRef": "ts-test-01@1",
   "uses": [
@@ -93,7 +93,7 @@
         "SRC-typescriptbook-statements-if-else",
         "SRC-mdn-js-json-stringify-20261204"
       ],
-      "usedFor": "スライドと絵コンテで参照。開館案内を読む関数を受け取り、空文字列でも読み出し済みの印で次の呼び出しを分ける。",
+      "usedFor": "スライドと絵コンテで参照。開館案内を読む関数を受け取り、空文字列でも読み出し済みの印で次の呼び出しを分ける。JSON.stringify で空文字列を JSON の表記にする説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -148,7 +148,7 @@
         "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
         "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。返却箱の末尾を取り出し、残った配列と空のときの戻り値をコード例と確認問題で説明。",
+      "usedFor": "スライドと絵コンテで参照。返却箱の末尾を取り出し、残った配列と空のときの戻り値をコード例と確認問題で説明。確認問題では、添字 0 で先頭の要素にアクセスする選択肢も説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -162,9 +162,10 @@
         "SRC-mdn-js-string-length-20261130",
         "SRC-mdn-js-comparison-20261119",
         "SRC-typescriptbook-values-types-variables-string",
-        "SRC-mdn-api-console-log-20261205"
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-mdn-glossary-cache-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。棚札をキーにして幅を保存し、空欄の幅も再利用する流れをコード例と確認問題で説明。",
+      "usedFor": "スライドと絵コンテで参照。棚札をキーにして幅を保存し、空欄の幅も再利用する流れをコード例と確認問題で説明。保存した値を次に使うキャッシュの用語説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -194,9 +195,10 @@
         "SRC-typescriptbook-functions-function-type-declaration",
         "SRC-mdn-js-closures-20261205",
         "SRC-typescriptbook-values-types-variables-string",
-        "SRC-mdn-api-console-log-20261205"
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-mdn-js-function-bind-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。先に固定した部屋と、あとから届く棚番号を元の関数に渡す流れをコード例と確認問題で説明。",
+      "usedFor": "スライドと絵コンテで参照。先に固定した部屋と、あとから届く棚番号を元の関数に渡す流れをコード例と確認問題で説明。先頭の引数を先に指定する部分適用の用語説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -208,9 +210,10 @@
         "SRC-mdn-js-closures-20261205",
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-mdn-api-console-log-20261205",
-        "SRC-mdn-js-comparison-20261119"
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-let-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。開館案内の初回作成と保存済みの案内の再利用をコード例と確認問題で説明。",
+      "usedFor": "スライドと絵コンテで参照。開館案内の初回作成と保存済みの案内の再利用をコード例と確認問題で説明。初期値のない let 宣言で値が undefined になる説明にも参照。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
