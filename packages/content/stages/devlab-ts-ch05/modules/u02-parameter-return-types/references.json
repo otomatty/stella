@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u02-parameter-return-types@5",
-  "contentHash": "18f594978519dfc29672a44d1906a15ee7fe22ea306803f9cf7d1a0c9d495e89",
+  "unitId": "devlab-ts-ch05/u02-parameter-return-types@6",
+  "contentHash": "995e7a9e2c0b708c33df90e91c33e94c8eb7ad1bdc648589689e206939dca3d7",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -10,9 +10,11 @@
         "SRC-typescriptbook-functions-function-parameters",
         "SRC-typescriptbook-functions-pass-by-value",
         "SRC-typescriptbook-functions-void-type",
-        "SRC-mdn-js-array-push"
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array"
       ],
-      "usedFor": "同じ配列に座席番号を書き足す操作と、引数への再代入の違いを説明。",
+      "usedFor": "スライドと絵コンテで参照。同じ配列に座席番号を書き足す操作と、引数への再代入の違いを説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -22,9 +24,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-function-parameters",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-mdn-js-array-push"
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-for-of"
       ],
-      "usedFor": "返却記録に書き込む配列と、読み取り専用で受け取る題名の配列の型を説明。",
+      "usedFor": "スライドと絵コンテで参照。返却記録に書き込む配列と、読み取り専用で受け取る題名の配列の型を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -34,9 +37,10 @@
       "sourceRefs": [
         "SRC-mdn-js-array-length-20261204",
         "SRC-typescriptbook-functions-pass-by-value",
-        "SRC-typescriptbook-functions-void-type"
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-typescriptbook-values-types-variables-array-array-as-a-object"
       ],
-      "usedFor": "配列の length を 0 にしたときに共有中の配列から全要素が消えることを説明。",
+      "usedFor": "スライドと絵コンテで参照。配列の length を 0 にしたときに共有中の配列から全要素が消えることを説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -46,9 +50,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-function-parameters",
         "SRC-typescriptbook-functions-pass-by-value",
-        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-subtraction-assignment-20261204"
       ],
-      "usedFor": "貸出記録のプロパティ更新と引数への再代入を比べ、添字やキーから読む値の型を補足。",
+      "usedFor": "スライドと絵コンテで参照。貸出記録のプロパティ更新と引数への再代入を比べ、添字やキーから読む値の型を補足。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -71,9 +76,13 @@
       "sourceRefs": [
         "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
         "SRC-typescriptbook-statements-exception",
-        "SRC-typescriptbook-functions-pass-by-value"
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-mdn-js-logical-or-20261119",
+        "SRC-typescriptbook-statements-never"
       ],
-      "usedFor": "配列の添字二つから値を読み、存在を確認したあとで元の配列へ書き戻す流れを説明。",
+      "usedFor": "スライドと絵コンテで参照。配列の添字二つから値を読み、存在を確認したあとで元の配列へ書き戻す流れを説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -84,9 +93,11 @@
         "SRC-typescriptbook-functions-function-parameters",
         "SRC-typescriptbook-functions-pass-by-value",
         "SRC-mdn-js-array-includes-20261204",
-        "SRC-mdn-js-array-push"
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-values-types-variables-boolean",
+        "SRC-mdn-js-return-20261119"
       ],
-      "usedFor": "予約一覧の更新と、更新の有無を表す boolean の戻り値を説明。",
+      "usedFor": "スライドと絵コンテで参照。予約一覧の更新と、更新の有無を表す boolean の戻り値を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -95,9 +106,11 @@
       "contentId": "l2-update-results/t3-empty-function/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-function-parameters",
-        "SRC-typescriptbook-functions-void-type"
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-functions-function-is-a-value"
       ],
-      "usedFor": "引数と処理が空の void 関数の宣言、呼び出し、実行時の結果を説明。",
+      "usedFor": "スライドと絵コンテで参照。引数と処理が空の void 関数の宣言、呼び出し、実行時の結果を説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

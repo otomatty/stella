@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-pass-by-value, SRC-mdn-js-array-includes-20261204, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-pass-by-value, SRC-mdn-js-array-includes-20261204, SRC-mdn-js-array-push, SRC-typescriptbook-values-types-variables-boolean, SRC-mdn-js-return-20261119]
 id: 2-2-2
 title: 更新したかどうかを返す
 takeaway: "記録を更新したときは true、更新せず終えたときは false を返すと、呼び出し元で結果を判定できます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-void-type]
+sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-void-type, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-functions-function-is-a-value]
 id: 2-2-3
 title: 処理が空の関数を書く
 takeaway: "呼び出しても何も行わない関数は、引数と本体を空にして戻り値の型を void にします。"

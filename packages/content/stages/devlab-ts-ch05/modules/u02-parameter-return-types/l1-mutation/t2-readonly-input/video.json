@@ -1,0 +1,555 @@
+{
+  "schema": 2,
+  "summary": [
+    "番号を書き足す配列には number[] を使います。",
+    "題名を読む配列の型に readonly を付けます。",
+    "読み取り専用の配列に push は使えません。"
+  ],
+  "brief": {
+    "goal": "`recordReturns(deskIds: number[], returnedTitles: readonly string[]): void` の型で、番号を書き足す配列から返却された題名の配列を区別できる。",
+    "stuck": "番号の一覧と題名の一覧のどちらに書き込むかが、二つの引数だけでは伝わりにくい。",
+    "points": ["読み取る題名の配列の型にだけ readonly を付ける。"],
+    "leaveOut": ["実行時に配列の変更を防ぐ方法", "読み取り専用配列の複製"]
+  },
+  "scenes": [
+    {
+      "id": "returns-at-desk",
+      "kind": "code",
+      "role": "example",
+      "title": "二冊を受け付けた窓口",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  for (const title of returnedTitles) {",
+        "    deskIds.push(4);",
+        "    console.log(title);",
+        "  }",
+        "}",
+        "const ids = [2];",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);",
+        "console.log(ids);",
+        "console.log(books);"
+      ],
+      "show": [9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["ids", "books"]
+      },
+      "beats": [
+        {
+          "say": "受付の記録には、窓口番号 2 が入っています。",
+          "speech": "受付の記録には、窓口番号二が入っています。",
+          "part": {
+            "line": 9,
+            "text": "[2]"
+          },
+          "set": {
+            "ids": "[2]"
+          }
+        },
+        {
+          "say": "返された本は、雲と月です。",
+          "part": {
+            "line": 10,
+            "text": "[\"雲\", \"月\"]"
+          },
+          "set": {
+            "books": "[\"雲\", \"月\"]"
+          }
+        },
+        {
+          "say": "今回の窓口番号は 4 です。",
+          "speech": "今回の窓口番号は四です。",
+          "part": {
+            "line": 5,
+            "text": "4"
+          },
+          "type": [5]
+        },
+        {
+          "say": "呼び出しに渡す二つの一覧のうち、どちらを更新しますか。",
+          "focus": [11],
+          "type": [11]
+        }
+      ]
+    },
+    {
+      "id": "type-the-two-inputs",
+      "kind": "code",
+      "role": "syntax",
+      "title": "書く配列と読む配列の型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  for (const title of returnedTitles) {",
+        "    deskIds.push(4);",
+        "    console.log(title);",
+        "  }",
+        "}",
+        "const ids = [2];",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);",
+        "console.log(ids);",
+        "console.log(books);"
+      ],
+      "show": [9, 10, 11],
+      "panel": {
+        "kind": "values",
+        "items": ["deskIds", "returnedTitles"]
+      },
+      "beats": [
+        {
+          "say": "ids は書き込み先として渡します。",
+          "speech": "アイディーズは書き込み先として渡します。",
+          "part": {
+            "line": 11,
+            "text": "ids"
+          }
+        },
+        {
+          "say": "番号を書き足す引数には、数値の配列を指定します。",
+          "part": {
+            "line": 1,
+            "text": "number[]"
+          },
+          "set": {
+            "deskIds": "[2]"
+          },
+          "type": [0, 1]
+        },
+        {
+          "say": "books は題名を読むために渡します。",
+          "speech": "ブックスは題名を読むために渡します。",
+          "part": {
+            "line": 11,
+            "text": "books"
+          }
+        },
+        {
+          "say": "題名を読む配列の型に readonly を付けます。",
+          "speech": "題名を読む配列の型にリードオンリーを付けます。",
+          "part": {
+            "line": 2,
+            "text": "readonly"
+          },
+          "set": {
+            "returnedTitles": "[\"雲\", \"月\"]"
+          },
+          "type": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": "choose-title-parameter-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "題名を読み取り専用にする型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "TypeScriptの読み取り専用配列を普通の配列に代入することはできません。代入しようとするとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "// A",
+        "  returnedTitles: string[],",
+        "// B",
+        "  returnedTitles: readonly number[],",
+        "// C",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  for (const title of returnedTitles) {",
+        "  }",
+        "}",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);"
+      ],
+      "show": [0, 1, 8, 9, 10, 11, 12, 13],
+      "beats": [
+        {
+          "say": "雲と月を読み取り専用で受け取る行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-title-parameter-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "題名を読み取り専用にする型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "TypeScriptの読み取り専用配列を普通の配列に代入することはできません。代入しようとするとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "// A",
+        "  returnedTitles: string[],",
+        "// B",
+        "  returnedTitles: readonly number[],",
+        "// C",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  for (const title of returnedTitles) {",
+        "  }",
+        "}",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列を受け取りますが、型は書き込みを許します。",
+          "speech": "エーは、文字列を受け取りますが、型は書き込みを許します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、読み取り専用ですが、要素の型が数値です。",
+          "speech": "ビーは、読み取り専用ですが、要素の型が数値です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、文字列の配列を読み取り専用で受け取ります。",
+          "speech": "シーは、文字列の配列を読み取り専用で受け取ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reject-title-push",
+      "kind": "code",
+      "role": "note",
+      "title": "題名への追加を型検査で止める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "読み取り専用の配列には、配列に対して破壊的操作をするpushメソッドやpopメソッドが、コンパイル時には無いことになります。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  returnedTitles.push(\"星\");",
+        "}",
+        "const ids = [2];",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);",
+        "// Property 'push' does not exist on type 'readonly string[]'."
+      ],
+      "show": [0, 1, 2, 3, 5, 6, 7, 8],
+      "beats": [
+        {
+          "say": "題名の引数は読み取り専用です。",
+          "part": {
+            "line": 2,
+            "text": "readonly"
+          }
+        },
+        {
+          "say": "ここで題名に星を足そうとします。",
+          "part": {
+            "line": 4,
+            "text": "push(\"星\")"
+          },
+          "type": [4]
+        },
+        {
+          "say": "型の確認では、この push がエラーになります。",
+          "speech": "型の確認では、このプッシュがエラーになります。",
+          "part": {
+            "line": 4,
+            "text": "push"
+          },
+          "type": [9],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "診断は、読み取り専用の型に push が無いと示します。",
+          "speech": "診断は、読み取り専用の型にプッシュが無いと示します。",
+          "focus": [9]
+        }
+      ]
+    },
+    {
+      "id": "record-each-returned-book",
+      "kind": "code",
+      "role": "apply",
+      "title": "題名を順に読んで窓口番号を記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  for (const title of returnedTitles) {",
+        "    deskIds.push(4);",
+        "    console.log(title);",
+        "  }",
+        "}",
+        "const ids = [2];",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);",
+        "console.log(ids);",
+        "console.log(books);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["title", "deskIds", "returnedTitles"]
+      },
+      "beats": [
+        {
+          "say": "題名を、渡された順に一つずつ読みます。",
+          "part": {
+            "line": 4,
+            "text": "of returnedTitles"
+          },
+          "set": {
+            "deskIds": "[2]",
+            "returnedTitles": "[\"雲\", \"月\"]"
+          }
+        },
+        {
+          "say": "最初の題名は雲です。",
+          "part": {
+            "line": 4,
+            "text": "title"
+          },
+          "set": {
+            "title": "雲"
+          }
+        },
+        {
+          "say": "雲の分として、窓口番号 4 を末尾に足します。",
+          "speech": "雲の分として、窓口番号四を末尾に足します。",
+          "part": {
+            "line": 5,
+            "text": "push(4)"
+          },
+          "set": {
+            "deskIds": "[2, 4]"
+          }
+        },
+        {
+          "say": "雲の題名を一行に表示します。",
+          "focus": [6]
+        },
+        {
+          "say": "次の題名は月です。",
+          "part": {
+            "line": 4,
+            "text": "title"
+          },
+          "set": {
+            "title": "月"
+          }
+        },
+        {
+          "say": "月の分として、窓口番号 4 をもう一つ足します。",
+          "speech": "月の分として、窓口番号四をもう一つ足します。",
+          "part": {
+            "line": 5,
+            "text": "push(4)"
+          },
+          "set": {
+            "deskIds": "[2, 4, 4]"
+          }
+        },
+        {
+          "say": "次の行には月が出ます。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "check-recorded-return-values",
+      "kind": "code",
+      "role": "apply",
+      "title": "返却の表示と更新された記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "function recordReturns(",
+        "  deskIds: number[],",
+        "  returnedTitles: readonly string[],",
+        "): void {",
+        "  for (const title of returnedTitles) {",
+        "    deskIds.push(4);",
+        "    console.log(title);",
+        "  }",
+        "}",
+        "const ids = [2];",
+        "const books: readonly string[] = [\"雲\", \"月\"];",
+        "recordReturns(ids, books);",
+        "console.log(ids);",
+        "console.log(books);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "recordReturns(ids, books)",
+            "result": "雲、月",
+            "note": "題名の表示順"
+          },
+          {
+            "call": "console.log(ids)",
+            "result": "[2, 4, 4]",
+            "note": "窓口の記録"
+          },
+          {
+            "call": "console.log(books)",
+            "result": "[\"雲\", \"月\"]",
+            "note": "返された題名"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "呼び出すと、雲と月が一行ずつ表示されます。",
+          "focus": [11],
+          "row": [0]
+        },
+        {
+          "say": "ids には窓口番号 4 が二つ増えています。",
+          "speech": "アイディーズには窓口番号四が二つ増えています。",
+          "part": {
+            "line": 12,
+            "text": "ids"
+          },
+          "row": [1]
+        },
+        {
+          "say": "books の題名は雲と月のままです。",
+          "speech": "ブックスの題名は雲と月のままです。",
+          "part": {
+            "line": 13,
+            "text": "books"
+          },
+          "row": [2]
+        }
+      ]
+    }
+  ]
+}

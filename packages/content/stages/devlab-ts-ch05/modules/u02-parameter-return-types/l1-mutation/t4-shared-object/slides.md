@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess]
+sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-subtraction-assignment-20261204]
 id: 2-1-4
 title: 渡されたオブジェクトの中身を更新する
 takeaway: "受け取ったオブジェクトのプロパティに代入すると、呼び出し元からも更新した値を読めます。"

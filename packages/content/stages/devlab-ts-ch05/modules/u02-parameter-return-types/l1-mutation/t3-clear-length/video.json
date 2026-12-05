@@ -1,0 +1,433 @@
+{
+  "schema": 2,
+  "summary": [
+    "queue と seatQueue は同じ配列を指します。",
+    "length に 0 を代入すると、全要素が消えます。",
+    "呼び出し元の queue も空になります。"
+  ],
+  "brief": {
+    "goal": "`seatQueue.length = 0` で、呼び出し元が持つ座席待ちの配列を空にできる。",
+    "stuck": "表示だけ隠す操作と、呼び出し元が持つ一覧自体を空にする操作を混同する。",
+    "points": ["共有する配列の length を 0 にして要素をすべて消す。"],
+    "leaveOut": ["疎配列の作り方", "不正な長さの指定"]
+  },
+  "scenes": [
+    {
+      "id": "queue-at-closing",
+      "kind": "code",
+      "role": "example",
+      "title": "閉館時に残っている順番待ち",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function closeQueue(seatQueue: number[]): void {",
+        "  seatQueue.length = 0;",
+        "}",
+        "const queue = [7, 15];",
+        "closeQueue(queue);",
+        "console.log(queue);",
+        "console.log(queue.length);"
+      ],
+      "show": [3],
+      "panel": {
+        "kind": "values",
+        "items": ["queue", "queue.length"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の順番待ちに、受付番号 7 が残っています。",
+          "speech": "閲覧席の順番待ちに、受付番号七が残っています。",
+          "part": {
+            "line": 3,
+            "text": "7"
+          },
+          "set": {
+            "queue": "[7, 15]"
+          }
+        },
+        {
+          "say": "その次は受付番号 15 です。",
+          "speech": "その次は受付番号十五です。",
+          "part": {
+            "line": 3,
+            "text": "15"
+          }
+        },
+        {
+          "say": "この待ち一覧の長さは 2 です。",
+          "speech": "この待ち一覧の長さは二です。",
+          "part": {
+            "line": 6,
+            "text": "queue.length"
+          },
+          "type": [6],
+          "set": {
+            "queue.length": "2"
+          }
+        },
+        {
+          "say": "閉館したら、この一覧から両方の番号を消します。",
+          "focus": [4],
+          "type": [4]
+        }
+      ]
+    },
+    {
+      "id": "shorten-queue-to-zero",
+      "kind": "code",
+      "role": "syntax",
+      "title": "共有する配列の長さをゼロにする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
+          "quote": "配列はオブジェクトです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        }
+      ],
+      "code": [
+        "function closeQueue(seatQueue: number[]): void {",
+        "  seatQueue.length = 0;",
+        "}",
+        "const queue = [7, 15];",
+        "closeQueue(queue);",
+        "console.log(queue);",
+        "console.log(queue.length);"
+      ],
+      "show": [0, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["queue", "seatQueue", "queue.length"]
+      },
+      "beats": [
+        {
+          "say": "閉館の処理に queue を渡します。",
+          "speech": "閉館の処理にキューを渡します。",
+          "part": {
+            "line": 4,
+            "text": "queue"
+          },
+          "set": {
+            "queue": "[7, 15]",
+            "queue.length": "2"
+          }
+        },
+        {
+          "say": "seatQueue も同じ配列を指します。",
+          "speech": "シートキューも同じ配列を指します。",
+          "part": {
+            "line": 0,
+            "text": "seatQueue"
+          },
+          "set": {
+            "seatQueue": "[7, 15]"
+          }
+        },
+        {
+          "say": "配列の length に 0 を代入します。",
+          "speech": "配列のレングスにゼロを代入します。",
+          "part": {
+            "line": 1,
+            "text": "length = 0"
+          },
+          "type": [1],
+          "set": {
+            "queue.length": "0"
+          }
+        },
+        {
+          "say": "新しい長さから外れるので、全要素が消えます。",
+          "part": {
+            "line": 1,
+            "text": "0"
+          },
+          "set": {
+            "seatQueue": "[]",
+            "queue": "[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-queue-length-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "待ち一覧を空にする行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function closeQueue(seatQueue: number[]): void {",
+        "// A",
+        "  seatQueue.length = 0;",
+        "// B",
+        "  seatQueue.length = 1;",
+        "// C",
+        "  seatQueue = [];",
+        "}",
+        "const queue = [7, 15];",
+        "closeQueue(queue);"
+      ],
+      "show": [0, 7, 8, 9],
+      "beats": [
+        {
+          "say": "呼び出し元の待ち一覧が空になる行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-queue-length-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "待ち一覧を空にする行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function closeQueue(seatQueue: number[]): void {",
+        "// A",
+        "  seatQueue.length = 0;",
+        "// B",
+        "  seatQueue.length = 1;",
+        "// C",
+        "  seatQueue = [];",
+        "}",
+        "const queue = [7, 15];",
+        "closeQueue(queue);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、長さをゼロにするので、両方の番号が消えます。",
+          "speech": "エーは、長さをゼロにするので、両方の番号が消えます。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、長さを一にするので、先頭の番号が残ります。",
+          "speech": "ビーは、長さを一にするので、先頭の番号が残ります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、引数を空の配列に替えるので、元の一覧は残ります。",
+          "speech": "シーは、引数を空の配列に替えるので、元の一覧は残ります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "queue-display-after-closing",
+      "kind": "code",
+      "role": "explain",
+      "title": "閉館の処理で長さが変わる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function closeQueue(seatQueue: number[]): void {",
+        "  seatQueue.length = 0;",
+        "}",
+        "const queue = [7, 15];",
+        "closeQueue(queue);",
+        "console.log(queue);",
+        "console.log(queue.length);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["queue", "seatQueue", "queue.length"]
+      },
+      "beats": [
+        {
+          "say": "閉館の呼び出しで、二つの番号が入った一覧を渡します。",
+          "part": {
+            "line": 4,
+            "text": "queue"
+          },
+          "set": {
+            "queue": "[7, 15]",
+            "seatQueue": "[7, 15]"
+          }
+        },
+        {
+          "say": "長さをゼロにすると、残る位置がありません。",
+          "part": {
+            "line": 1,
+            "text": "length = 0"
+          },
+          "set": {
+            "queue.length": "0"
+          }
+        },
+        {
+          "say": "同じ配列から、二つの番号がなくなります。",
+          "part": {
+            "line": 0,
+            "text": "seatQueue"
+          },
+          "set": {
+            "queue": "[]",
+            "seatQueue": "[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-shortened-queue",
+      "kind": "code",
+      "role": "apply",
+      "title": "閉館後に元の配列を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "function closeQueue(seatQueue: number[]): void {",
+        "  seatQueue.length = 0;",
+        "}",
+        "const queue = [7, 15];",
+        "closeQueue(queue);",
+        "console.log(queue);",
+        "console.log(queue.length);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "closeQueue(queue)",
+            "result": "[]",
+            "note": "呼び出し後の queue"
+          },
+          {
+            "call": "console.log(queue.length)",
+            "result": "0",
+            "note": "呼び出し後の長さ"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "閉館前の一覧には、受付番号が二つあります。",
+          "part": {
+            "line": 3,
+            "text": "[7, 15]"
+          }
+        },
+        {
+          "say": "閉館の呼び出しには、その一覧を渡します。",
+          "part": {
+            "line": 4,
+            "text": "queue"
+          }
+        },
+        {
+          "say": "呼び出しが更新したのは、渡された配列の長さです。",
+          "part": {
+            "line": 1,
+            "text": "length"
+          }
+        },
+        {
+          "say": "受付が同じ一覧を読むと、番号はありません。",
+          "part": {
+            "line": 5,
+            "text": "queue"
+          },
+          "row": [0]
+        },
+        {
+          "say": "その一覧の長さを読むと、結果はゼロです。",
+          "part": {
+            "line": 6,
+            "text": "queue.length"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

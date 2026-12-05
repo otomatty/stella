@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-functions-void-type, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-functions-void-type, SRC-mdn-js-array-push, SRC-typescriptbook-values-types-variables-array-array-as-a-object, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array]
 id: 2-1-1
 title: 呼び出し元の配列に書き足す
 takeaway: "呼び出し元の配列を更新するときは、引数で受け取った配列に要素を書き足します。"

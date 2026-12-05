@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-typescriptbook-statements-exception, SRC-typescriptbook-functions-pass-by-value]
+sourceRefs: [SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-typescriptbook-statements-exception, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-typescriptbook-functions-function-parameters, SRC-mdn-js-logical-or-20261119, SRC-typescriptbook-statements-never]
 id: 2-2-1
 title: 両方の値を読んでから入れ替える
 takeaway: "配列で二つの値を入れ替える前に、両方を読み取り、それぞれの値があることを確かめます。"

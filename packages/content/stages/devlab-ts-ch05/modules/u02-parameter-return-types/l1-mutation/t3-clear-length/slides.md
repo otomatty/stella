@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-length-20261204, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-functions-void-type]
+sourceRefs: [SRC-mdn-js-array-length-20261204, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-functions-void-type, SRC-typescriptbook-values-types-variables-array-array-as-a-object]
 id: 2-1-3
 title: 長さを 0 にして空にする
 takeaway: "配列の length に 0 を代入すると、呼び出し元と共有している配列の要素がすべて消えます。"

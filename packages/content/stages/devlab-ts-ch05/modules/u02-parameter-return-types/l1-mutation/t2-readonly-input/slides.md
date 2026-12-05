@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-functions-function-parameters, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-array-push, SRC-typescriptbook-statements-for-of]
 id: 2-1-2
 title: 読み取る引数を readonly にする
 takeaway: "書き足す配列は書き込み可能な型で受け取り、読むだけの配列には readonly を付けます。"
