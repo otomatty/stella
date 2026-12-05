@@ -1,9 +1,120 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u02-parameter-return-types@4",
-  "contentHash": "ff891caddc34c1f465b74b30cc16b5a4ce3928c259b1386f5900ab82d5880055",
+  "unitId": "devlab-ts-ch05/u02-parameter-return-types@5",
+  "contentHash": "18f594978519dfc29672a44d1906a15ee7fe22ea306803f9cf7d1a0c9d495e89",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-mutation/t1-shared-array/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptbook-functions-void-type",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "同じ配列に座席番号を書き足す操作と、引数への再代入の違いを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-mutation/t2-readonly-input/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "返却記録に書き込む配列と、読み取り専用で受け取る題名の配列の型を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-mutation/t3-clear-length/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptbook-functions-void-type"
+      ],
+      "usedFor": "配列の length を 0 にしたときに共有中の配列から全要素が消えることを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-mutation/t4-shared-object/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
+      "usedFor": "貸出記録のプロパティ更新と引数への再代入を比べ、添字やキーから読む値の型を補足。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-mutation/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "共有した配列やオブジェクトへの書き込み、読み取り専用配列の型、長さへの代入を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-update-results/t1-checked-swap/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-functions-pass-by-value"
+      ],
+      "usedFor": "配列の添字二つから値を読み、存在を確認したあとで元の配列へ書き戻す流れを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-update-results/t2-report-change/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-mdn-js-array-includes-20261204",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "予約一覧の更新と、更新の有無を表す boolean の戻り値を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-update-results/t3-empty-function/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-functions-void-type"
+      ],
+      "usedFor": "引数と処理が空の void 関数の宣言、呼び出し、実行時の結果を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-update-results/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-array-includes-20261204",
+        "SRC-typescriptbook-functions-void-type"
+      ],
+      "usedFor": "交換前の値の確認、予約結果の真偽値、処理が空の関数の呼び出しを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",
