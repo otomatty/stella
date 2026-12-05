@@ -133,6 +133,9 @@
       "beats": [
         {
           "say": "ids は書き込み先として渡します。",
+          "set": {
+            "deskIds": "[2]"
+          },
           "speech": "アイディーズは書き込み先として渡します。",
           "part": {
             "line": 11,
@@ -145,13 +148,13 @@
             "line": 1,
             "text": "number[]"
           },
-          "set": {
-            "deskIds": "[2]"
-          },
           "type": [0, 1]
         },
         {
           "say": "books は題名を読むために渡します。",
+          "set": {
+            "returnedTitles": "[\"雲\", \"月\"]"
+          },
           "speech": "ブックスは題名を読むために渡します。",
           "part": {
             "line": 11,
@@ -164,9 +167,6 @@
           "part": {
             "line": 2,
             "text": "readonly"
-          },
-          "set": {
-            "returnedTitles": "[\"雲\", \"月\"]"
           },
           "type": [2, 3]
         }

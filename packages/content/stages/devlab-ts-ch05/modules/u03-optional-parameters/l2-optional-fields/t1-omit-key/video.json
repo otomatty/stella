@@ -38,6 +38,9 @@
       "beats": [
         {
           "say": "この伝票には本の番号だけがあります。",
+          "set": {
+            "bookCode キー": "あり"
+          },
           "part": {
             "line": 1,
             "text": "bookCode"
@@ -48,7 +51,6 @@
           "focus": [3],
           "type": [3],
           "set": {
-            "bookCode キー": "あり",
             "deskCode キー": "なし"
           }
         },
@@ -390,6 +392,9 @@
         },
         {
           "say": "次は窓口コードとして北を渡します。",
+          "set": {
+            "戻り値の deskCode": "\u200b"
+          },
           "part": {
             "line": 8,
             "text": "\"北\""

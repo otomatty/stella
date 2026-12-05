@@ -40,11 +40,14 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["opens"]
+        "items": ["opens", "closes"]
       },
       "beats": [
         {
           "say": "窓口は通常、朝の 9 時に開きます。",
+          "set": {
+            "opens": "9"
+          },
           "speech": "窓口は通常、朝のくじに開きます。",
           "part": {
             "line": 0,
@@ -53,6 +56,9 @@
         },
         {
           "say": "通常の閉室時刻は 18 時です。",
+          "set": {
+            "closes": "18"
+          },
           "speech": "通常の閉室時刻はじゅうはちじです。",
           "part": {
             "line": 0,
@@ -352,7 +358,8 @@
           },
           "type": [4],
           "set": {
-            "opens": "10"
+            "opens": "10",
+            "案内": "\u200b"
           }
         },
         {
