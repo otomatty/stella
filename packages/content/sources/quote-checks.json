@@ -21781,6 +21781,24 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u09-type-guards/l1-type-predicates/t2-false-branch/video.json",
+      "scene": "shelf-mark-inputs",
+      "contentHash": "c1d1db39d617eaae4cf525030e89d97f3f3694e1a6c905d6dc32ed5df41a931b",
+      "checkedAt": "2026-12-05T09:01:33.748Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u09-type-guards/l1-type-predicates/t2-false-branch/video.json",
+      "scene": "trace-false-shelf-mark",
+      "contentHash": "325e630a66f621296ffe254e3c69ba035018356357f52a2b4ab993fafa691fa3",
+      "checkedAt": "2026-12-05T09:01:40.515Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }

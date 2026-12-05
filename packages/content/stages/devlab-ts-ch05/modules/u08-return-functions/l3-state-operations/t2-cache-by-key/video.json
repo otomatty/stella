@@ -411,7 +411,7 @@
           }
         },
         {
-          "say": "幅の 4 を、棚札:C3 のキーで widths に入れます。",
+          "say": "幅 4 を、棚札 C3 のキーで widths に入れます。",
           "set": {
             "widths": "{\"棚札:C3\": 4}"
           },
@@ -574,6 +574,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "60519d5507cb7b8b355a5b8fb803f4b4cfa608b17afece1dd226de8c7df568d3"
+    "sayHash": "62eb4db8144af4750e269c35a10d75e4455c5f39af3b99678b4f77d06df86436"
   }
 }

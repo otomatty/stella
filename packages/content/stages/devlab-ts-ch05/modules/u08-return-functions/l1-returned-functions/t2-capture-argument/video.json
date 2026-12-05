@@ -391,7 +391,7 @@
       },
       "beats": [
         {
-          "say": "外側を呼ぶと、西棟用の関数が返ります。",
+          "say": "外側の関数を呼ぶと、西棟用の関数が返ります。",
           "part": {
             "line": 3,
             "text": "makeShelfStamp(\"西\")"
@@ -438,6 +438,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "aba74b72bdf76023c5272cb5dc8b5f38a62a01ebf6c8fcfe44a5dd70fe6b0c70"
+    "sayHash": "bbfd34f3ce4af2c54f44ec6a361257cf1449e153363d2160367454e54d9e4ead"
   }
 }
