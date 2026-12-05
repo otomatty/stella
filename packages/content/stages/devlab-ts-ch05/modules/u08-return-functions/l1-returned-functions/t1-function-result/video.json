@@ -24,9 +24,6 @@
         }
       ],
       "code": [
-        "function makeShelfStamp(): (shelfNo: number) => string {",
-        "  return (shelfNo) => `棚${shelfNo}`;",
-        "}",
         "const stamp = makeShelfStamp();",
         "console.log(stamp(3));"
       ],
@@ -34,12 +31,12 @@
       "beats": [
         {
           "say": "棚札を印刷する端末を開きます。",
-          "type": [3]
+          "type": [0]
         },
         {
           "say": "端末を開く時点では、棚番号は決まっていません。",
           "part": {
-            "line": 3,
+            "line": 0,
             "text": "makeShelfStamp()"
           }
         },
@@ -47,16 +44,16 @@
           "say": "印刷するときに棚番号の 3 を渡します。",
           "speech": "印刷するときに棚番号のさんを渡します。",
           "part": {
-            "line": 4,
+            "line": 1,
             "text": "3"
           },
-          "type": [4]
+          "type": [1]
         },
         {
           "say": "先に用意する stamp には、何が入るのでしょうか。",
           "speech": "先に用意するスタンプには、何が入るのでしょうか。",
           "part": {
-            "line": 3,
+            "line": 0,
             "text": "stamp"
           }
         }
@@ -124,7 +121,7 @@
           "speech": "リターンのあとに書いたアロー関数が返ります。",
           "part": {
             "line": 1,
-            "text": "return"
+            "text": "(shelfNo) => `棚${shelfNo}`"
           },
           "type": [1, 2]
         }

@@ -24,9 +24,6 @@
         }
       ],
       "code": [
-        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
-        "  return (shelfNo) => `${wing}-${shelfNo}`;",
-        "}",
         "const west = makeShelfStamp(\"西\");",
         "console.log(west(3));",
         "console.log(west(8));"
@@ -36,28 +33,28 @@
         {
           "say": "西棟の端末を開くときに、棟を渡します。",
           "part": {
-            "line": 3,
+            "line": 0,
             "text": "\"西\""
           },
-          "type": [3]
+          "type": [0]
         },
         {
           "say": "最初の印刷では、棚番号の 3 を渡します。",
           "speech": "最初の印刷では、棚番号のさんを渡します。",
           "part": {
-            "line": 4,
+            "line": 1,
             "text": "3"
           },
-          "type": [4]
+          "type": [1]
         },
         {
           "say": "棚番号が 8 に変わっても、どこから西を読めるでしょうか。",
           "speech": "棚番号がはちに変わっても、どこから西を読めるでしょうか。",
           "part": {
-            "line": 5,
+            "line": 2,
             "text": "8"
           },
-          "type": [5]
+          "type": [2]
         }
       ]
     },

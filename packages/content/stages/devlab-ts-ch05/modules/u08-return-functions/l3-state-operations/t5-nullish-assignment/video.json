@@ -35,7 +35,6 @@
         "function prepareNotice(readNotice: () => string): () => string {",
         "  let notice: string | undefined;",
         "  return () => {",
-        "    notice ??= readNotice();",
         "    return notice;",
         "  };",
         "}",
@@ -46,7 +45,7 @@
         "console.log(show());",
         "console.log(show());"
       ],
-      "show": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "panel": {
         "kind": "values",
         "items": ["notice"]
@@ -66,20 +65,20 @@
         {
           "say": "案内を作る関数を prepareNotice に渡します。",
           "speech": "案内を作る関数をプリペアノーティスに渡します。",
-          "focus": [7, 8, 9]
+          "focus": [6, 7, 8]
         },
         {
           "say": "案内を作ったときは作成と表示します。",
           "part": {
-            "line": 8,
+            "line": 7,
             "text": "\"作成\""
           }
         },
         {
           "say": "2 回目の表示では、前の案内を使いたいところです。",
           "speech": "二回目の表示では、前の案内を使いたいところです。",
-          "type": [12],
-          "focus": [12]
+          "type": [11],
+          "focus": [11]
         }
       ]
     },

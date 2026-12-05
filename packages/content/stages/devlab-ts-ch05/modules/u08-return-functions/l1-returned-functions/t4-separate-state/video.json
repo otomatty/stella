@@ -24,15 +24,7 @@
         }
       ],
       "code": [
-        "function makeSeatIssuer(): () => number {",
-        "  let nextSeat = 10;",
-        "  return () => {",
-        "    nextSeat += 1;",
-        "    return nextSeat;",
-        "  };",
-        "}",
         "const east = makeSeatIssuer();",
-        "const west = makeSeatIssuer();",
         "console.log(east());",
         "console.log(east());",
         "console.log(west());"
@@ -55,39 +47,39 @@
         {
           "say": "東の窓口の発行関数を用意します。",
           "part": {
-            "line": 7,
+            "line": 0,
             "text": "const east"
           },
-          "type": [7]
+          "type": [0]
         },
         {
           "say": "東の最初の席番号は 11 です。",
           "speech": "東の最初の席番号はじゅういちです。",
           "part": {
-            "line": 9,
+            "line": 1,
             "text": "east()"
           },
-          "type": [9],
+          "type": [1],
           "row": [0]
         },
         {
           "say": "次の席番号は 12 です。",
           "speech": "次の席番号はじゅうにです。",
           "part": {
-            "line": 10,
+            "line": 2,
             "text": "east()"
           },
-          "type": [10],
+          "type": [2],
           "row": [1]
         },
         {
           "say": "西を最初の 11 から始めるには、どう作るのでしょうか。",
           "speech": "西を最初のじゅういちから始めるには、どう作るのでしょうか。",
           "part": {
-            "line": 11,
+            "line": 3,
             "text": "west()"
           },
-          "type": [11]
+          "type": [3]
         }
       ]
     },
