@@ -19132,8 +19132,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "choose-room-tuple-value-quiz",
-      "contentHash": "4e79f11a4ef650e4d4c0af02d2c99ae6bc5d6a7d6bd9a1e263a19ba5f7c751e4",
-      "checkedAt": "2026-12-05T08:17:41.884Z",
+      "contentHash": "f685fcaf9160aba3da28d9e4d65342586b752a1834591bda940772d994eb6dad",
+      "checkedAt": "2026-12-05T08:24:54.999Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
