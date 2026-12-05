@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-callback-functions]
+sourceRefs: [SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-callback-functions, SRC-mdn-api-console-log-20261205, SRC-mdn-js-return-20261119, SRC-mdn-js-logical-not-20261119, SRC-typescriptbook-statements-if-else, SRC-mdn-js-json-stringify-20261204]
 id: 8-2-2
 title: 初回だけ実行した結果を覚える
 takeaway: "処理を終えたかと結果を別々に覚えると、初回の結果を次の呼び出しでも返せます。"

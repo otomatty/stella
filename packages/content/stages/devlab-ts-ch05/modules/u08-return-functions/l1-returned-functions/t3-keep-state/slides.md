@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-mdn-js-closures-20261205, SRC-mdn-js-return-20261119, SRC-mdn-js-addition-assignment-20261203, SRC-typescriptbook-functions-function-is-a-value]
 id: 8-1-3
 title: 呼び出したあとも更新を覚える
 takeaway: "更新する変数を外側で用意すると、返した関数の次の呼び出しに更新が引き継がれます。"

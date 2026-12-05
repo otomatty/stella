@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-mdn-js-closures-20261205, SRC-typescriptbook-values-types-variables-array-array-as-a-object, SRC-typescriptbook-values-types-variables-array-array-operations]
 id: 8-2-4
 title: 内部の配列のコピーを返す
 takeaway: "読み出すたびに配列のコピーを返すと、受け取った配列の変更から元の記録を守れます。"

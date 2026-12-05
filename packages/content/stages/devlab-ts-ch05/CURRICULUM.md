@@ -278,10 +278,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8-1-1 | `l1-returned-functions/t1-function-result` | 戻り値の型に関数を書く | `makeShelfStamp(): (shelfNo: number) => string` と書き、取り出した関数で棚番号 3 を「棚3」と表示できる。 | — | — | 未作成 |
-| 8-1-2 | `l1-returned-functions/t2-capture-argument` | 返す関数で外側の引数を使う | `makeShelfStamp("西")` から返した関数で、あとから棚番号 3 を渡して「西-3」を作れる。 | クロージャ | 問1〜問3 | 未作成 |
-| 8-1-3 | `l1-returned-functions/t3-keep-state` | 呼び出したあとも更新を覚える | `makeSeatIssuer` の内側で `nextSeat` を更新し、同じ関数を続けて呼ぶと席番号 11、12 が発行されるようにできる。 | — | — | 未作成 |
-| 8-1-4 | `l1-returned-functions/t4-separate-state` | 作るたびに状態を分ける | `makeSeatIssuer()` を 2 回呼んで窓口ごとに発行関数を作り、片方を進めてももう片方は席番号 11 から発行できる。 | — | 問4 | 未作成 |
+| 8-1-1 | `l1-returned-functions/t1-function-result` | 戻り値の型に関数を書く | `makeShelfStamp(): (shelfNo: number) => string` と書き、取り出した関数で棚番号 3 を「棚3」と表示できる。 | — | — | 新方式 |
+| 8-1-2 | `l1-returned-functions/t2-capture-argument` | 返す関数で外側の引数を使う | `makeShelfStamp("西")` から返した関数で、あとから棚番号 3 を渡して「西-3」を作れる。 | クロージャ | 問1〜問3 | 新方式 |
+| 8-1-3 | `l1-returned-functions/t3-keep-state` | 呼び出したあとも更新を覚える | `makeSeatIssuer` の内側で `nextSeat` を更新し、同じ関数を続けて呼ぶと席番号 11、12 が発行されるようにできる。 | — | — | 新方式 |
+| 8-1-4 | `l1-returned-functions/t4-separate-state` | 作るたびに状態を分ける | `makeSeatIssuer()` を 2 回呼んで窓口ごとに発行関数を作り、片方を進めてももう片方は席番号 11 から発行できる。 | — | 問4 | 新方式 |
 
 外側の関数が終わっても、返された関数から同じ外側の変数を参照できます。8-1-4 は応用問題のテストで確かめる状態の独立を、問4 の最初のカウンターで先に確認します。
 
@@ -289,10 +289,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8-2-1 | `l2-retained-state/t1-return-previous` | 更新前の値を返す | 次の棚番号が 6 のとき、棚番号 6 を退避してから 7 に進め、今回の結果として 6 を返せる。 | — | 問5〜問8 | 未作成 |
-| 8-2-2 | `l2-retained-state/t2-call-once` | 初回だけ実行した結果を覚える | 開館案内を作る `readNotice` を初回だけ呼び、次からは保存した案内を返せる。 | — | 問9・問10 | 未作成 |
-| 8-2-3 | `l2-retained-state/t3-share-state` | 複数の関数から同じ状態を使う | `markReturned` と `pendingCount` を入れたオブジェクトを返し、返却を記録したあとの未返却数を読める。 | — | — | 未作成 |
-| 8-2-4 | `l2-retained-state/t4-copy-on-read` | 内部の配列のコピーを返す | `todayShelfCodes` の読み出し用関数から `[...todayShelfCodes]` を返し、受け取った配列を変えても元の記録を保てる。 | — | 問11 | 未作成 |
+| 8-2-1 | `l2-retained-state/t1-return-previous` | 更新前の値を返す | 次の棚番号が 6 のとき、棚番号 6 を退避してから 7 に進め、今回の結果として 6 を返せる。 | — | 問5〜問8 | 新方式 |
+| 8-2-2 | `l2-retained-state/t2-call-once` | 初回だけ実行した結果を覚える | 開館案内を作る `readNotice` を初回だけ呼び、次からは保存した案内を返せる。 | — | 問9・問10 | 新方式 |
+| 8-2-3 | `l2-retained-state/t3-share-state` | 複数の関数から同じ状態を使う | `markReturned` と `pendingCount` を入れたオブジェクトを返し、返却を記録したあとの未返却数を読める。 | — | — | 新方式 |
+| 8-2-4 | `l2-retained-state/t4-copy-on-read` | 内部の配列のコピーを返す | `todayShelfCodes` の読み出し用関数から `[...todayShelfCodes]` を返し、受け取った配列を変えても元の記録を保てる。 | — | 問11 | 新方式 |
 
 問5 は値を返す順序が問4 と異なります。問6〜問8・問10 は同じ状態を更新する練習です。8-2-2 では空文字列や 0 でも実行済みと区別できるように、解答例と同じく実行済みかを別に覚えます。
 

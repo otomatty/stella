@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-function-type-declaration]
+sourceRefs: [SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-function-type-declaration, SRC-typescriptbook-values-types-variables-string]
 id: 8-1-2
 title: 返す関数で外側の引数を使う
 takeaway: "返した関数から外側の引数を参照すれば、あとで呼ぶときにもその引数を使えます。"

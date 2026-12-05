@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-is-a-value, SRC-typescriptbook-functions-function-type-declaration]
+sourceRefs: [SRC-typescriptbook-functions-function-is-a-value, SRC-typescriptbook-functions-function-type-declaration, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-function-declaration, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-functions-arrow-functions]
 id: 8-1-1
 title: 戻り値の型に関数を書く
 takeaway: "関数を返すときは、外側の関数の戻り値に、返す関数の引数と戻り値の型を書きます。"

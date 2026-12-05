@@ -1,16 +1,20 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u08-return-functions@5",
-  "contentHash": "f135ebaf38a77f997214512da8d7fef3051a9a30859435a5541e34df50b669d3",
+  "unitId": "devlab-ts-ch05/u08-return-functions@7",
+  "contentHash": "103705f2ecfa38ba1aa324330e671bdfea43a1e47af0c87ab24de08291c02329",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-returned-functions/t1-function-result/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-functions-function-is-a-value",
-        "SRC-typescriptbook-functions-function-type-declaration"
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-function-declaration",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-functions-arrow-functions"
       ],
-      "usedFor": "外側の戻り値に関数型を注釈し、受け取った関数を別に呼ぶ手順を棚札の例で説明。",
+      "usedFor": "スライドと絵コンテで参照。棚札を作る関数の戻り値の型と、取り出した関数に棚番号を渡す流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -19,25 +23,37 @@
       "contentId": "l1-returned-functions/t2-capture-argument/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-closures-20261205",
-        "SRC-typescriptbook-functions-function-type-declaration"
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
-      "usedFor": "返した関数が作られた場所の引数を、外側の呼び出しが終わったあとも参照する仕組みを説明。",
+      "usedFor": "スライドと絵コンテで参照。西棟の引数を外側で受け取り、返した関数で棚番号と組み合わせる流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-returned-functions/t3-keep-state/slides.md",
-      "sourceRefs": ["SRC-mdn-js-closures-20261205"],
-      "usedFor": "返した関数が外側の変数を更新し、同じ関数の次の呼び出しでその値を読むことを説明。",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-typescriptbook-functions-function-is-a-value"
+      ],
+      "usedFor": "スライドと絵コンテで参照。発行する席番号を外側の変数に置き、同じ関数の次の呼び出しで使う流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-returned-functions/t4-separate-state/slides.md",
-      "sourceRefs": ["SRC-mdn-js-closures-20261205"],
-      "usedFor": "作成時のローカル変数が呼び出しごとに分かれることを、二つの窓口の発行結果で説明。",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-function-is-a-value",
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-mdn-js-addition-assignment-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。東と西の発行関数を個別に作り、それぞれが持つ席番号を進める流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -56,8 +72,12 @@
     },
     {
       "contentId": "l2-retained-state/t1-return-previous/slides.md",
-      "sourceRefs": ["SRC-mdn-js-closures-20261205"],
-      "usedFor": "外側に持つ次回の棚番号を更新しつつ、退避した更新前の番号を返す順序を説明。",
+      "sourceRefs": [
+        "SRC-mdn-js-closures-20261205",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。棚番号を更新する前に別の変数に取り、二回の呼び出しで今回と次回の棚番号を追う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -66,9 +86,14 @@
       "contentId": "l2-retained-state/t2-call-once/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-closures-20261205",
-        "SRC-typescriptbook-functions-callback-functions"
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-mdn-js-json-stringify-20261204"
       ],
-      "usedFor": "関数を引数として受け取り、実行済みの印と保存結果を別の外側の変数で管理する方法を説明。",
+      "usedFor": "スライドと絵コンテで参照。開館案内を読む関数を受け取り、空文字列でも読み出し済みの印で次の呼び出しを分ける。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -77,9 +102,13 @@
       "contentId": "l2-retained-state/t3-share-state/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-closures-20261205",
-        "SRC-typescriptbook-functions-function-type-declaration"
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-mdn-js-subtraction-assignment-20261204",
+        "SRC-typescriptbook-functions-arrow-functions",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "同じ外側の変数を更新する関数と読む関数をオブジェクトにまとめ、各プロパティを関数型で注釈する例。",
+      "usedFor": "スライドと絵コンテで参照。未返却数を読み書きする二つの関数を返し、一方の更新がもう一方の読み出しに反映される過程を追う。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -88,9 +117,11 @@
       "contentId": "l2-retained-state/t4-copy-on-read/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-        "SRC-mdn-js-closures-20261205"
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
+        "SRC-typescriptbook-values-types-variables-array-array-operations"
       ],
-      "usedFor": "文字列の内部配列をスプレッド構文で浅くコピーし、受け取った配列への追加から元の記録を守る例。",
+      "usedFor": "スライドと絵コンテで参照。棚の記録をコピーしてから印刷用の配列だけに控えを足し、二つの一覧を比べる。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

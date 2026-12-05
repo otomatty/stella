@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-mdn-js-closures-20261205, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-return-20261119]
 id: 8-2-1
 title: 更新前の値を返す
 takeaway: "今回使う番号を別の変数に取っておくと、次の番号に更新してから今回の番号を返せます。"

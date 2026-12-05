@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-mdn-js-closures-20261205, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-function-is-a-value, SRC-typescriptbook-functions-arrow-functions, SRC-mdn-js-addition-assignment-20261203]
 id: 8-1-4
 title: 作るたびに状態を分ける
 takeaway: "外側の関数を呼び直すと、新しい変数を使う別の関数を作れます。"

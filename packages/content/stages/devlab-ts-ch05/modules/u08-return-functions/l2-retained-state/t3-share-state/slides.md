@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-function-type-declaration]
+sourceRefs: [SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-function-type-declaration, SRC-mdn-js-subtraction-assignment-20261204, SRC-typescriptbook-functions-arrow-functions, SRC-mdn-js-return-20261119, SRC-mdn-api-console-log-20261205]
 id: 8-2-3
 title: 複数の関数から同じ状態を使う
 takeaway: "同じ外側の変数を使う関数をまとめて返すと、一方の更新をもう一方から読めます。"

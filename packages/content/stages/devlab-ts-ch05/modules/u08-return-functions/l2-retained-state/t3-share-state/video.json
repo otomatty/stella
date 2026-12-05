@@ -3,24 +3,16 @@
   "brief": {
     "goal": "`markReturned` と `pendingCount` を入れたオブジェクトを返し、返却を記録したあとの未返却数を読める。",
     "stuck": "返却を記録する操作と残りの件数を読む操作で、別々の件数を使ってしまう。",
-    "points": [
-      "同じ pending を使う二つの関数をまとめて返します。"
-    ],
-    "leaveOut": [
-      "窓口を二つ作る場合",
-      "未返却数がゼロになったあとの扱い"
-    ]
+    "points": ["同じ pending を使う二つの関数をまとめて返します。"],
+    "leaveOut": ["窓口を二つ作る場合", "未返却数がゼロになったあとの扱い"]
   },
-  "summary": [
-    "二つの関数は同じ pending を使います。",
-    "返却を記録したあとの未返却数を読みます。"
-  ],
+  "summary": ["二つの関数は同じ pending を使います。", "返却を記録したあとの未返却数を読みます。"],
   "scenes": [
     {
       "id": "two-return-desk-actions",
       "kind": "code",
       "role": "example",
-      "title": "窓口で返却を記録してから件数を読む",
+      "title": "返却の記録と件数の確認",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -40,9 +32,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "未返却数"
-        ]
+        "items": ["返却前の件数"]
       },
       "beats": [
         {
@@ -53,7 +43,7 @@
             "text": "pendingCount"
           },
           "set": {
-            "未返却数": "4"
+            "返却前の件数": "4"
           }
         },
         {
@@ -107,9 +97,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "pending"
-        ]
+        "items": ["pending"]
       },
       "beats": [
         {
@@ -151,10 +139,7 @@
         },
         {
           "say": "二つの関数を一つのオブジェクトにまとめて返します。",
-          "focus": [
-            3,
-            8
-          ]
+          "focus": [3, 8]
         },
         {
           "say": "呼び出し側では、そのオブジェクトを desk に入れます。",
@@ -181,8 +166,8 @@
           "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
         }
       ],
       "code": [
@@ -201,28 +186,12 @@
         "// C",
         "  pendingCount: () => 3,"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
       "think": 5,
       "beats": [
         {
           "say": "返却の記録が反映される読み方はどれでしょうか。",
-          "type": [
-            8,
-            9,
-            10,
-            11,
-            12,
-            13
-          ]
+          "type": [8, 9, 10, 11, 12, 13]
         }
       ]
     },
@@ -230,7 +199,7 @@
       "id": "choose-current-pending-answer",
       "kind": "code",
       "role": "answer",
-      "title": "返却前後で未返却数を読む関数の答え",
+      "title": "返却前後の件数を読む答え",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -241,8 +210,8 @@
           "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
         }
       ],
       "code": [
@@ -266,10 +235,7 @@
         {
           "say": "答えは A です。",
           "speech": "答えはエーです。",
-          "focus": [
-            8,
-            9
-          ],
+          "focus": [8, 9],
           "mark": [
             {
               "line": 9,
@@ -280,24 +246,21 @@
         {
           "say": "A は、呼ぶたびに今の未返却数を読みます。",
           "speech": "エーは、呼ぶたびに今の未返却数を読みます。",
-          "focus": [
-            8,
-            9
-          ],
           "mark": [
             {
               "line": 9,
               "kind": "check"
             }
-          ]
+          ],
+          "part": {
+            "line": 9,
+            "text": "=> pending"
+          }
         },
         {
           "say": "B は、返却のあとも 4 を返します。",
           "speech": "ビーは、返却のあともよんを返します。",
-          "focus": [
-            10,
-            11
-          ],
+          "focus": [10, 11],
           "mark": [
             {
               "line": 11,
@@ -308,10 +271,7 @@
         {
           "say": "C は、返却の前から 3 を返します。",
           "speech": "シーは、返却の前からさんを返します。",
-          "focus": [
-            12,
-            13
-          ],
+          "focus": [12, 13],
           "mark": [
             {
               "line": 13,
@@ -325,7 +285,7 @@
       "id": "apply-one-return",
       "kind": "code",
       "role": "explain",
-      "title": "記録する関数から同じ未返却数を減らす",
+      "title": "一つの未返却数を追う",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -359,10 +319,7 @@
       "show": true,
       "panel": {
         "kind": "values",
-        "items": [
-          "pending",
-          "戻り値"
-        ]
+        "items": ["pending", "戻り値"]
       },
       "beats": [
         {
@@ -437,8 +394,8 @@
           "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
         },
         {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
         }
       ],
       "code": [
@@ -471,9 +428,7 @@
             "line": 1,
             "text": "pendingCount"
           },
-          "row": [
-            0
-          ]
+          "row": [0]
         },
         {
           "say": "表示の間に、返却を一つ記録します。",
@@ -489,9 +444,7 @@
             "line": 3,
             "text": "pendingCount"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ]
     }
