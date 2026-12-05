@@ -19960,6 +19960,60 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t4-void-callback/video.json",
+      "scene": "call-writer-with-entry",
+      "contentHash": "b72ff8bff6589eda6c95343ba4a37eec6aefb158b47069b09bbf22117ac5de62",
+      "checkedAt": "2026-12-05T08:05:00.053Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t4-void-callback/video.json",
+      "scene": "choose-shelf-label-call-answer",
+      "contentHash": "d78a0f6815f1b943aa5d28f542da1437129c5fe25c5c21719c4eec686a62c81d",
+      "checkedAt": "2026-12-05T08:05:10.376Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t4-void-callback/video.json",
+      "scene": "choose-shelf-label-call-quiz",
+      "contentHash": "309e264dee52157c943c26cd62e3c58ddd9d22c343df99061cf849dc50abeed7",
+      "checkedAt": "2026-12-05T08:05:05.481Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t4-void-callback/video.json",
+      "scene": "codes-need-positions",
+      "contentHash": "c03f8e6a7b0b085ae1a720481f27355006c6ef4a72411aa4e3cefb4c6e44ec7d",
+      "checkedAt": "2026-12-05T08:04:50.175Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t4-void-callback/video.json",
+      "scene": "follow-the-writer",
+      "contentHash": "c663af5c191dd249a0eff6dea2a6104c11b8146d62df797c3b84da4c95385aaa",
+      "checkedAt": "2026-12-05T08:05:17.605Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t4-void-callback/video.json",
+      "scene": "shelf-label-output-order",
+      "contentHash": "c2e8b10a6d56fa19ec32c11f6d06b6f5202a2bf4b25bddf7c8580c1eab67f0f0",
+      "checkedAt": "2026-12-05T08:05:27.520Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
     }
   ]
 }
