@@ -19114,8 +19114,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "check-empty-tuple-error",
-      "contentHash": "a13e2cb7679ffea699418d2d706a02808a9a537919e94fd6d9580dac16274f87",
-      "checkedAt": "2026-12-05T08:17:55.260Z",
+      "contentHash": "92eef8b2a92bb0a58092b4d0ef9b49069af13e6941cd4cf2b2f869d611aa7c5b",
+      "checkedAt": "2026-12-05T08:25:08.439Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19123,8 +19123,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "choose-room-tuple-value-answer",
-      "contentHash": "a910278441f00c19df95a1e5b9e8812587504f78a05ba7b44192d6498cfbc709",
-      "checkedAt": "2026-12-05T08:17:48.293Z",
+      "contentHash": "4dbb26e7030c9ea35b00ee35172ca463562c2045ea0c0531125138702213b90f",
+      "checkedAt": "2026-12-05T08:25:00.556Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19150,8 +19150,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "show-tuple-notices",
-      "contentHash": "2537e99d9b21ff4fd508c9dd831449fda47a8a2ee2ea23163ae562a7d14db172",
-      "checkedAt": "2026-12-05T08:18:17.489Z",
+      "contentHash": "53080a70253665eb29b68ea0ec4105cfb03b2b1aabb4d6e725c744ee57636dc5",
+      "checkedAt": "2026-12-05T08:25:22.135Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19159,16 +19159,11 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
       "scene": "trace-tuple-call",
-      "contentHash": "ac0ec321e8ba4840c6774217545c1de94d949d9741a4247a30049f4b50593edc",
-      "checkedAt": "2026-12-05T08:18:01.129Z",
+      "contentHash": "ca64f99c50336a16210d8796f5a8b856b7448523892cb870ab71738b5d7454de",
+      "checkedAt": "2026-12-05T08:25:12.952Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "渡す棚番号がないので、shelfNos は空の配列です。（shelfNos = []）",
-          "reason": "引用には残余引数に複数の値が渡されて配列になる例はあるが、渡す値がないときに残余引数が空の配列 [] になるという根拠がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l1-rest-arguments/t4-rest-tuple/video.json",
@@ -19182,8 +19177,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l2-rest-processing/t1-empty-input/video.json",
       "scene": "check-loan-averages",
-      "contentHash": "e07b96b327bfdc3e61d588eb0f40345ad3aca5087c74e55d309cda0a7bbd8716",
-      "checkedAt": "2026-12-05T08:19:07.157Z",
+      "contentHash": "9775fdad3784744fe34bfcb17409e4ef013f571352f7be492ee2683043608a7e",
+      "checkedAt": "2026-12-05T08:25:43.407Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19191,16 +19186,11 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l2-rest-processing/t1-empty-input/video.json",
       "scene": "choose-empty-guard-answer",
-      "contentHash": "04e324cb96e66e3ed43cb0432f29e63b3a0446d9f7907c3d35e4203e236c1f1e",
-      "checkedAt": "2026-12-05T08:18:47.892Z",
+      "contentHash": "82d5c88eb00f0053597ca40a03e885931492631c8ade562da54778bf9201d51e",
+      "checkedAt": "2026-12-05T08:25:30.853Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "B は、配列が空だとその位置に届きません。",
-          "reason": "for-of構文に関する引用には「JavaScriptで配列をループするのに使えるのがfor-of構文です」としか書かれておらず、配列が空の場合にループ本体が実行されない（その位置に届かない）という挙動についての根拠がありません。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l2-rest-processing/t1-empty-input/video.json",
@@ -19223,8 +19213,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u05-rest-parameters/l2-rest-processing/t1-empty-input/video.json",
       "scene": "follow-loan-counts",
-      "contentHash": "9fbc54266588658d0f21f0de14d35486e42df9f235a91c054a084e907ca279dc",
-      "checkedAt": "2026-12-05T08:19:02.421Z",
+      "contentHash": "d5e7d336c701317dced542bf46cca220fc4afa430c6a0278b439f2c6c41da9a4",
+      "checkedAt": "2026-12-05T08:25:37.420Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

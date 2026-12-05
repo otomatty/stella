@@ -358,7 +358,7 @@
         {
           "say": "次は、北を二番目に渡します。",
           "set": {
-            "戻り値の deskCode": "\u200b"
+            "戻り値の deskCode": "​"
           },
           "part": {
             "line": 6,
@@ -389,5 +389,9 @@
         "items": ["戻り値の bookCode", "戻り値の deskCode"]
       }
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "358647f99159e298e29e58fbf20185e3569782f5c55eb996581806547f2982de"
+  }
 }
