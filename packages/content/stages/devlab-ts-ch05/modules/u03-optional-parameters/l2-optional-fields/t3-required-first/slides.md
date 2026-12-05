@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-optional-parameters]
+sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119]
 id: 3-2-3
 title: 必須引数を先に置く
 takeaway: "必須引数を先に置くと、最初に渡した値をいつも閲覧室のコードとして受け取れます。"

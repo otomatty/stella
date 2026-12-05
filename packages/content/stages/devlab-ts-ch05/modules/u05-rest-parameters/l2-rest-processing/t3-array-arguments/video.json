@@ -1,0 +1,483 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`collectShelves(...rooms: (readonly string[])[])` と書き、閲覧室ごとの棚札の配列を順に取り出せる。",
+    "stuck": "棚札を一つずつ渡す型と、部屋ごとの配列を渡す型を取り違える。",
+    "points": [
+      "残余引数の外側の配列に、一部屋分の棚札の配列が一つずつ入る。"
+    ],
+    "leaveOut": [
+      "棚札の重複を除く処理",
+      "読み取り専用の配列を作る別の書き方"
+    ]
+  },
+  "summary": [
+    "一部屋分の配列が、rooms の要素一つになります。",
+    "各部屋の棚札は、marks の末尾に足します。"
+  ],
+  "scenes": [
+    {
+      "id": "shelves-by-room",
+      "kind": "code",
+      "role": "example",
+      "title": "部屋ごとに分かれた棚札",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "TypeScriptで残余引数に型注釈するには、配列の型を書きます。たとえば、残余引数がnumber型なら、number[]のように書きます。"
+        }
+      ],
+      "code": [
+        "const art = [\"A\", \"D\"];",
+        "const kids = [\"C\"];"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "art",
+          "kids",
+          "点検する順"
+        ]
+      },
+      "beats": [
+        {
+          "say": "美術室の棚札は A と D です。",
+          "speech": "美術室の棚札はエーとディーです。",
+          "part": {
+            "line": 0,
+            "text": "[\"A\", \"D\"]"
+          },
+          "type": [
+            0
+          ],
+          "set": {
+            "art": "[\"A\", \"D\"]"
+          }
+        },
+        {
+          "say": "児童室の棚札は C です。",
+          "speech": "児童室の棚札はシーです。",
+          "part": {
+            "line": 1,
+            "text": "[\"C\"]"
+          },
+          "type": [
+            1
+          ],
+          "set": {
+            "kids": "[\"C\"]"
+          }
+        },
+        {
+          "say": "点検一覧には、美術室の棚札を先に並べます。",
+          "focus": [
+            0,
+            1
+          ],
+          "set": {
+            "点検する順": "美術室、児童室"
+          }
+        }
+      ]
+    },
+    {
+      "id": "receive-room-arrays",
+      "kind": "code",
+      "role": "syntax",
+      "title": "棚札の配列を部屋ごとに受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "TypeScriptで残余引数に型注釈するには、配列の型を書きます。たとえば、残余引数がnumber型なら、number[]のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。たとえば、readonly number[]と書くと、その変数の型はnumberの読み取り専用配列型になります。"
+        }
+      ],
+      "code": [
+        "function collectShelves(...rooms: (readonly string[])[]): string[] {",
+        "  const marks: string[] = [];",
+        "  for (const room of rooms) {",
+        "    marks.push(...room);",
+        "  }",
+        "  return marks;",
+        "}",
+        "const art = [\"A\", \"D\"];",
+        "const kids = [\"C\"];",
+        "console.log(collectShelves(art, kids));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "rooms"
+        ]
+      },
+      "beats": [
+        {
+          "say": "美術室と児童室の配列を順に渡します。",
+          "part": {
+            "line": 9,
+            "text": "art, kids"
+          }
+        },
+        {
+          "say": "一部屋分の配列が、rooms の要素一つになります。",
+          "speech": "一部屋分の配列が、ルームズの要素一つになります。",
+          "part": {
+            "line": 0,
+            "text": "...rooms"
+          },
+          "set": {
+            "rooms": "[[\"A\", \"D\"], [\"C\"]]"
+          }
+        },
+        {
+          "say": "外側の配列には、二部屋分が入っています。",
+          "part": {
+            "line": 0,
+            "text": "(readonly string[])[]"
+          }
+        },
+        {
+          "say": "内側は、読み取り専用の棚札の配列です。",
+          "part": {
+            "line": 0,
+            "text": "readonly string[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "美術室から棚札を集める呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        }
+      ],
+      "code": [
+        "const art = [\"A\", \"D\"];",
+        "const kids = [\"C\"];",
+        "",
+        "// A",
+        "collectShelves(art, kids);",
+        "// B",
+        "collectShelves(kids, art);",
+        "// C",
+        "collectShelves(art);"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "美術室のあとに児童室の棚札を集める呼び出しはどれでしょうか。",
+          "type": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "美術室から棚札を集める呼び出しの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "この例ではスプレッド構文を使用して、二番目の配列から最初の配列へすべての要素を挿入します。"
+        }
+      ],
+      "code": [
+        "const art = [\"A\", \"D\"];",
+        "const kids = [\"C\"];",
+        "",
+        "// A",
+        "collectShelves(art, kids);",
+        "// B",
+        "collectShelves(kids, art);",
+        "// C",
+        "collectShelves(art);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、美術室、児童室の順に渡します。",
+          "speech": "エーは、美術室、児童室の順に渡します。",
+          "focus": [
+            3,
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、児童室の棚札が一覧の先頭に来ます。",
+          "speech": "ビーは、児童室の棚札が一覧の先頭に来ます。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、美術室の配列だけを渡します。",
+          "speech": "シーは、美術室の配列だけを渡します。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "append-room-marks",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚札を一部屋ずつ一覧に足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        }
+      ],
+      "code": [
+        "function collectShelves(...rooms: (readonly string[])[]): string[] {",
+        "  const marks: string[] = [];",
+        "  for (const room of rooms) {",
+        "    marks.push(...room);",
+        "  }",
+        "  return marks;",
+        "}",
+        "const art = [\"A\", \"D\"];",
+        "const kids = [\"C\"];",
+        "console.log(collectShelves(art, kids));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "room",
+          "marks"
+        ]
+      },
+      "beats": [
+        {
+          "say": "点検一覧の marks は空から始めます。",
+          "speech": "点検一覧のマークスは空から始めます。",
+          "part": {
+            "line": 1,
+            "text": "[]"
+          },
+          "set": {
+            "marks": "[]"
+          }
+        },
+        {
+          "say": "最初の room は美術室の配列です。",
+          "speech": "最初のルームは美術室の配列です。",
+          "part": {
+            "line": 2,
+            "text": "const room"
+          },
+          "set": {
+            "room": "[\"A\", \"D\"]"
+          }
+        },
+        {
+          "say": "各部屋の棚札は、marks の末尾に足します。",
+          "speech": "各部屋の棚札は、マークスの末尾に足します。",
+          "part": {
+            "line": 3,
+            "text": "marks.push(...room)"
+          },
+          "set": {
+            "marks": "[\"A\", \"D\"]"
+          }
+        },
+        {
+          "say": "次の room は児童室の配列です。",
+          "speech": "次のルームは児童室の配列です。",
+          "part": {
+            "line": 2,
+            "text": "const room"
+          },
+          "set": {
+            "room": "[\"C\"]"
+          }
+        },
+        {
+          "say": "児童室の C が一覧の末尾に入ります。",
+          "speech": "児童室のシーが一覧の末尾に入ります。",
+          "part": {
+            "line": 3,
+            "text": "...room"
+          },
+          "set": {
+            "marks": "[\"A\", \"D\", \"C\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-lists",
+      "kind": "code",
+      "role": "apply",
+      "title": "二部屋の一覧と空の一覧を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。PHPのforeachやPythonのfor inと使い勝手が似ている構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function collectShelves(...rooms: (readonly string[])[]): string[] {",
+        "  const marks: string[] = [];",
+        "  for (const room of rooms) {",
+        "    marks.push(...room);",
+        "  }",
+        "  return marks;",
+        "}",
+        "const art = [\"A\", \"D\"];",
+        "const kids = [\"C\"];",
+        "console.log(collectShelves(art, kids));",
+        "console.log(collectShelves());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "二部屋の結果",
+          "rooms",
+          "部屋なしの結果"
+        ]
+      },
+      "beats": [
+        {
+          "say": "二部屋の棚札が入った marks を返します。",
+          "speech": "二部屋の棚札が入ったマークスを返します。",
+          "part": {
+            "line": 5,
+            "text": "return marks"
+          }
+        },
+        {
+          "say": "点検一覧には、A、D、C の順に出ます。",
+          "speech": "点検一覧には、エー、ディー、シーの順に出ます。",
+          "part": {
+            "line": 9,
+            "text": "collectShelves(art, kids)"
+          },
+          "set": {
+            "二部屋の結果": "[\"A\", \"D\", \"C\"]"
+          }
+        },
+        {
+          "say": "引数がないと、rooms は空です。",
+          "speech": "引数がないと、ルームズは空です。",
+          "part": {
+            "line": 0,
+            "text": "...rooms"
+          },
+          "set": {
+            "rooms": "[]"
+          }
+        },
+        {
+          "say": "一部屋も渡さなければ、空の一覧が出ます。",
+          "part": {
+            "line": 10,
+            "text": "collectShelves()"
+          },
+          "set": {
+            "部屋なしの結果": "[]"
+          }
+        }
+      ]
+    }
+  ]
+}

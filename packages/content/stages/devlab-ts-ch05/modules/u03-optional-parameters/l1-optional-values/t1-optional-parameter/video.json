@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "summary": [
+    "引数名の後ろに疑問符を書きます。",
+    "省略した窓口コードは undefined です。"
+  ],
+  "brief": {
+    "goal": "`loanLabel(bookCode: string, deskCode?: string)` と書き、`loanLabel(\"B42\")` と `loanLabel(\"B42\", \"北\")` の両方で呼べる。",
+    "stuck": "窓口が未定でも、本の番号だけで貸出ラベルを作りたい。",
+    "points": [
+      "窓口コードの引数名の後ろに ? を書くと、窓口を省略しても呼べる。"
+    ],
+    "leaveOut": [
+      "未定の窓口に値を補う処理",
+      "戻り値からキーを省く処理",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "loan-label-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "窓口が未定の貸出ラベル",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "位置引数を採用した関数では、場合によってはデフォルト引数が省略できません。たとえば、デフォルト引数を持つ位置引数3つを持つ関数で、1番目を2番目をデフォルトにしたい場合、それぞれにundefinedを書く必要があります。"
+        }
+      ],
+      "code": [
+        "type LoanLabel = { bookCode: string; deskCode: string | undefined };",
+        "function loanLabel(bookCode: string, deskCode?: string): LoanLabel {",
+        "  return { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanLabel(\"B42\"));",
+        "console.log(loanLabel(\"B42\", \"北\"));"
+      ],
+      "show": [
+        5
+      ],
+      "beats": [
+        {
+          "say": "貸出ラベルには本の番号が必要です。",
+          "part": {
+            "line": 5,
+            "text": "\"B42\""
+          }
+        },
+        {
+          "say": "窓口が北なら、二番目に渡します。",
+          "part": {
+            "line": 6,
+            "text": "\"北\""
+          },
+          "type": [
+            6
+          ]
+        },
+        {
+          "say": "本の番号だけの呼び出しを見てみます。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mark-desk-optional",
+      "kind": "code",
+      "role": "syntax",
+      "title": "窓口だけ省ける宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "オプション引数は疑問符?を引数名の後ろに書くことで表現します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "オプション引数(optional parameter)は、渡す引数を省略できるようにするTypeScript固有の機能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        }
+      ],
+      "code": [
+        "type LoanLabel = { bookCode: string; deskCode: string | undefined };",
+        "function loanLabel(bookCode: string, deskCode?: string): LoanLabel {",
+        "  return { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanLabel(\"B42\"));",
+        "console.log(loanLabel(\"B42\", \"北\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "最初の引数で本の番号を受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "bookCode: string"
+          }
+        },
+        {
+          "say": "引数名の後ろに疑問符を書きます。",
+          "part": {
+            "line": 1,
+            "text": "?"
+          }
+        },
+        {
+          "say": "これをオプション引数と呼びます。",
+          "part": {
+            "line": 1,
+            "text": "deskCode?: string"
+          },
+          "term": {
+            "text": "オプション引数",
+            "ruby": "おぷしょんひきすう",
+            "note": "呼び出しで省ける引数"
+          }
+        },
+        {
+          "say": "窓口コードを省いても呼び出せます。",
+          "focus": [
+            5
+          ],
+          "type": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-label-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "本の番号だけで呼ぶ行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "位置引数を採用した関数では、場合によってはデフォルト引数が省略できません。たとえば、デフォルト引数を持つ位置引数3つを持つ関数で、1番目を2番目をデフォルトにしたい場合、それぞれにundefinedを書く必要があります。"
+        }
+      ],
+      "code": [
+        "type LoanLabel = { bookCode: string; deskCode: string | undefined };",
+        "function loanLabel(bookCode: string, deskCode?: string): LoanLabel {",
+        "  return { bookCode, deskCode };",
+        "}",
+        "",
+        "// A",
+        "loanLabel(\"B42\");",
+        "// B",
+        "loanLabel(\"B42\", \"北\");",
+        "// C",
+        "loanLabel(\"北\");"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "窓口が未定の本 B42 に使う呼び出しはどれでしょうか。",
+          "speech": "窓口が未定の本ビーよんにに使う呼び出しはどれでしょうか。",
+          "type": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-label-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "本の番号だけで呼ぶ行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "位置引数を採用した関数では、場合によってはデフォルト引数が省略できません。たとえば、デフォルト引数を持つ位置引数3つを持つ関数で、1番目を2番目をデフォルトにしたい場合、それぞれにundefinedを書く必要があります。"
+        }
+      ],
+      "code": [
+        "type LoanLabel = { bookCode: string; deskCode: string | undefined };",
+        "function loanLabel(bookCode: string, deskCode?: string): LoanLabel {",
+        "  return { bookCode, deskCode };",
+        "}",
+        "",
+        "// A",
+        "loanLabel(\"B42\");",
+        "// B",
+        "loanLabel(\"B42\", \"北\");",
+        "// C",
+        "loanLabel(\"北\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、本の番号だけを渡します。",
+          "speech": "エーは、本の番号だけを渡します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 6,
+            "text": "\"B42\""
+          }
+        },
+        {
+          "say": "B は、二番目に窓口コードを渡します。",
+          "speech": "ビーは、二番目に窓口コードを渡します。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、北を本の番号として渡しています。",
+          "speech": "シーは、北を本の番号として渡しています。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-missing-desk",
+      "kind": "code",
+      "role": "explain",
+      "title": "窓口を省いたときに受け取る値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "位置引数を採用した関数では、場合によってはデフォルト引数が省略できません。たとえば、デフォルト引数を持つ位置引数3つを持つ関数で、1番目を2番目をデフォルトにしたい場合、それぞれにundefinedを書く必要があります。"
+        }
+      ],
+      "code": [
+        "type LoanLabel = { bookCode: string; deskCode: string | undefined };",
+        "function loanLabel(bookCode: string, deskCode?: string): LoanLabel {",
+        "  return { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanLabel(\"B42\"));",
+        "console.log(loanLabel(\"B42\", \"北\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "beats": [
+        {
+          "say": "この呼び出しで渡す値は一つです。",
+          "part": {
+            "line": 5,
+            "text": "\"B42\""
+          }
+        },
+        {
+          "say": "B42 は最初の引数に入ります。",
+          "speech": "ビーよんには最初の引数に入ります。",
+          "part": {
+            "line": 1,
+            "text": "bookCode"
+          },
+          "set": {
+            "bookCode": "\"B42\""
+          }
+        },
+        {
+          "say": "呼び出しには二番目の値がありません。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "省略した窓口コードは undefined です。",
+          "speech": "省略した窓口コードはアンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "deskCode"
+          },
+          "set": {
+            "deskCode": "undefined"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "bookCode",
+          "deskCode"
+        ]
+      }
+    },
+    {
+      "id": "compare-label-fields",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの貸出ラベルを比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "bmi({ height: height, weight: weight }); // プロパティ名を省略した呼び出し bmi({ weight, height });"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "type LoanLabel = { bookCode: string; deskCode: string | undefined };",
+        "function loanLabel(bookCode: string, deskCode?: string): LoanLabel {",
+        "  return { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanLabel(\"B42\"));",
+        "console.log(loanLabel(\"B42\", \"北\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "beats": [
+        {
+          "say": "ラベルには受け取った本の番号が入ります。",
+          "part": {
+            "line": 2,
+            "text": "bookCode"
+          },
+          "set": {
+            "戻り値の bookCode": "\"B42\""
+          }
+        },
+        {
+          "say": "窓口が未定のラベルにも窓口のキーはあります。",
+          "part": {
+            "line": 2,
+            "text": "deskCode"
+          },
+          "set": {
+            "戻り値の deskCode": "undefined"
+          }
+        },
+        {
+          "say": "次は、北を二番目に渡します。",
+          "part": {
+            "line": 6,
+            "text": "\"北\""
+          },
+          "type": [
+            6
+          ]
+        },
+        {
+          "say": "二番目の値は窓口コードとして入ります。",
+          "part": {
+            "line": 1,
+            "text": "deskCode"
+          }
+        },
+        {
+          "say": "今度はラベルの窓口コードに北が入ります。",
+          "part": {
+            "line": 2,
+            "text": "deskCode"
+          },
+          "set": {
+            "戻り値の deskCode": "\"北\""
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "戻り値の bookCode",
+          "戻り値の deskCode"
+        ]
+      }
+    }
+  ]
+}

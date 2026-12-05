@@ -1,0 +1,447 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`collectShelfMarks(...marks: string[])` に `\"A\"` と `\"C\"` を渡し、関数内で `marks` を配列として読める。",
+    "stuck": "棚札がある日とない日で個数が異なり、同じ関数でどう受ければよいか迷う。",
+    "points": [
+      "並べて渡した棚札を、残余引数で一つの配列に集めます。"
+    ],
+    "leaveOut": [
+      "配列を呼び出し側で広げる書き方",
+      "棚札の集計"
+    ]
+  },
+  "summary": [
+    "残余引数は、並べた値を配列で受け取ります。",
+    "渡す棚札がない日は、空の配列が返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-mark-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "点検した棚札がある日とない日",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(...params) {\n  console.log(params);\n}\nfunc(1, 2, 3);\n[ 1, 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        }
+      ],
+      "code": [
+        "console.log(shelfMarks(\"A\", \"C\"));",
+        "console.log(shelfMarks());"
+      ],
+      "show": false,
+      "beats": [
+        {
+          "say": "点検した棚札を、受付端末に記録します。",
+          "part": {
+            "line": 0,
+            "text": "shelfMarks"
+          },
+          "type": [
+            0
+          ]
+        },
+        {
+          "say": "点検した順に、A と C を渡します。",
+          "speech": "点検した順に、エーとシーを渡します。",
+          "part": {
+            "line": 0,
+            "text": "\"A\", \"C\""
+          }
+        },
+        {
+          "say": "点検した棚がない日は、引数を空にします。",
+          "part": {
+            "line": 1,
+            "text": "shelfMarks()"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "棚札の個数が違う呼び出しを、同じ関数で受けます。",
+          "focus": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collect-marks-in-array",
+      "kind": "code",
+      "role": "syntax",
+      "title": "棚札を受け取る仮引数を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "JavaScriptで残余引数を書くには、引数の前に...を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "TypeScriptで残余引数に型注釈するには、配列の型を書きます。たとえば、残余引数がnumber型なら、number[]のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "JavaScriptでは可変長引数は残余引数(rest parameter)と呼びます。"
+        }
+      ],
+      "code": [
+        "function shelfMarks(...marks: string[]): string[] {",
+        "  return marks;",
+        "}",
+        "console.log(shelfMarks(\"A\", \"C\"));",
+        "console.log(shelfMarks());"
+      ],
+      "show": [
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "棚札を受け取る名前を marks にします。",
+          "speech": "棚札を受け取る名前をマークスにします。",
+          "part": {
+            "line": 0,
+            "text": "marks"
+          },
+          "type": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "名前の前にドットを三つ書きます。",
+          "part": {
+            "line": 0,
+            "text": "..."
+          }
+        },
+        {
+          "say": "型には、文字列の配列と書きます。",
+          "part": {
+            "line": 0,
+            "text": "string[]"
+          }
+        },
+        {
+          "say": "この仮引数を、残余引数と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "...marks: string[]"
+          },
+          "term": {
+            "text": "残余引数",
+            "ruby": "ざんよひきすう",
+            "note": "渡された値を配列で受ける"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-mark-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚札を点検順に渡す行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(...params) {\n  console.log(params);\n}\nfunc(1, 2, 3);\n[ 1, 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfMarks(...marks: string[]): string[] {",
+        "  return marks;",
+        "}",
+        "",
+        "// A",
+        "shelfMarks();",
+        "// B",
+        "shelfMarks(\"A\", \"C\");",
+        "// C",
+        "shelfMarks(\"C\", \"A\");"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "A と C をこの順に入れた配列が返る呼び出しはどれでしょうか。",
+          "speech": "エーとシーをこの順に入れた配列が返る呼び出しはどれでしょうか。",
+          "type": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-mark-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚札を点検順に渡す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(...params) {\n  console.log(params);\n}\nfunc(1, 2, 3);\n[ 1, 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfMarks(...marks: string[]): string[] {",
+        "  return marks;",
+        "}",
+        "",
+        "// A",
+        "shelfMarks();",
+        "// B",
+        "shelfMarks(\"A\", \"C\");",
+        "// C",
+        "shelfMarks(\"C\", \"A\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚札を渡していないので、配列は空です。",
+          "speech": "エーは、棚札を渡していないので、配列は空です。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、A と C が渡した順に配列に入ります。",
+          "speech": "ビーは、エーとシーが渡した順に配列に入ります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、C を先に渡すので、配列も C が先です。",
+          "speech": "シーは、シーを先に渡すので、配列もシーが先です。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-marks-into-return",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚札が入った配列をそのまま返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(...params) {\n  console.log(params);\n}\nfunc(1, 2, 3);\n[ 1, 2, 3 ]"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfMarks(...marks: string[]): string[] {",
+        "  return marks;",
+        "}",
+        "console.log(shelfMarks(\"A\", \"C\"));",
+        "console.log(shelfMarks());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "marks",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "呼び出しで渡す最初の棚札は A です。",
+          "speech": "呼び出しで渡す最初の棚札はエーです。",
+          "part": {
+            "line": 3,
+            "text": "\"A\""
+          }
+        },
+        {
+          "say": "その次に C を渡します。",
+          "speech": "その次にシーを渡します。",
+          "part": {
+            "line": 3,
+            "text": "\"C\""
+          }
+        },
+        {
+          "say": "残余引数は、並べた値を配列で受け取ります。",
+          "part": {
+            "line": 0,
+            "text": "...marks"
+          },
+          "set": {
+            "marks": "[\"A\", \"C\"]"
+          }
+        },
+        {
+          "say": "return は、その配列をそのまま返します。",
+          "speech": "リターンは、その配列をそのまま返します。",
+          "part": {
+            "line": 1,
+            "text": "return marks"
+          },
+          "set": {
+            "戻り値": "[\"A\", \"C\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-mark-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "引数の有無で返る配列を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "受け取った残余引数は配列になります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfMarks(...marks: string[]): string[] {",
+        "  return marks;",
+        "}",
+        "console.log(shelfMarks(\"A\", \"C\"));",
+        "console.log(shelfMarks());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfMarks(\"A\", \"C\")",
+            "result": "[\"A\", \"C\"]"
+          },
+          {
+            "call": "shelfMarks()",
+            "result": "[]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚札を渡した日は、A と C が入った配列が返ります。",
+          "speech": "棚札を渡した日は、エーとシーが入った配列が返ります。",
+          "part": {
+            "line": 3,
+            "text": "shelfMarks(\"A\", \"C\")"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "点検した棚がない日の呼び出しには、引数がありません。",
+          "part": {
+            "line": 4,
+            "text": "shelfMarks()"
+          }
+        },
+        {
+          "say": "引数がないと、marks に入る値もありません。",
+          "speech": "引数がないと、マークスに入る値もありません。",
+          "part": {
+            "line": 0,
+            "text": "...marks"
+          }
+        },
+        {
+          "say": "渡す棚札がない日は、空の配列が返ります。",
+          "part": {
+            "line": 1,
+            "text": "return marks"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`\"--児童-閲覧--\".replace(/^-+|-+$/g, \"\")` で内側のハイフンを残して棚札を「児童-閲覧」に整えられる。",
+    "stuck": "ハイフンの位置を指定せずに取り除くと、棚札の内側の区切りまで消してしまう。",
+    "points": [
+      "先頭か末尾に続くハイフンだけを対象にして、空文字列へ置き換える。"
+    ],
+    "leaveOut": [
+      "正規表現のほかのフラグ",
+      "棚札が空になったあとの一覧処理"
+    ]
+  },
+  "summary": [
+    "先頭と末尾を縦棒でつなぎます。",
+    "一致した部分を空文字列に置き換えます。",
+    "内側のハイフンは残ります。"
+  ],
+  "scenes": [
+    {
+      "id": "read-decorated-mark",
+      "kind": "code",
+      "role": "example",
+      "title": "ハイフンの付いた棚札",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "The following example removes trailing slashes from a URL string:"
+        }
+      ],
+      "code": [
+        "function trimMark(mark: string): string {",
+        "  return mark.replace(ends, \"\");",
+        "}",
+        "console.log(trimMark(\"--児童-閲覧--\"));"
+      ],
+      "show": [
+        3
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "入力",
+          "欲しい棚札"
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚札を台帳へ移す前に、端の飾りを外します。",
+          "part": {
+            "line": 3,
+            "text": "--児童-閲覧--"
+          },
+          "set": {
+            "入力": "--児童-閲覧--"
+          }
+        },
+        {
+          "say": "児童と閲覧の間にも、ハイフンがあります。",
+          "part": {
+            "line": 3,
+            "text": "児童-閲覧"
+          }
+        },
+        {
+          "say": "内側のハイフンを残した形が、台帳用の棚札です。",
+          "focus": [
+            3
+          ],
+          "set": {
+            "欲しい棚札": "児童-閲覧"
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-both-ends",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭と末尾のハイフンを指定する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-disjunction-20261204",
+          "quote": "A disjunction specifies multiple alternatives. Any alternative matching the input causes the entire disjunction to be matched."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity"
+        }
+      ],
+      "code": [
+        "function trimMark(mark: string): string {",
+        "  const ends = /^-+|-+$/g;",
+        "  return mark.replace(ends, \"\");",
+        "}"
+      ],
+      "show": [
+        0,
+        3
+      ],
+      "beats": [
+        {
+          "say": "プラスは、直前のハイフンが一つ以上という意味です。",
+          "part": {
+            "line": 1,
+            "text": "-+"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "左の条件は、先頭のハイフンの並びです。",
+          "part": {
+            "line": 1,
+            "text": "^-+"
+          }
+        },
+        {
+          "say": "右の条件は、末尾のハイフンの並びです。",
+          "part": {
+            "line": 1,
+            "text": "-+$"
+          }
+        },
+        {
+          "say": "先頭と末尾を縦棒でつなぎます。",
+          "part": {
+            "line": 1,
+            "text": "|"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-edge-pattern-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "両端の飾りを対象にする行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-disjunction-20261204",
+          "quote": "A disjunction specifies multiple alternatives. Any alternative matching the input causes the entire disjunction to be matched."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity"
+        }
+      ],
+      "code": [
+        "function trimMark(mark: string): string {",
+        "",
+        "// A",
+        "  const ends = /^-+/g;",
+        "// B",
+        "  const ends = /-+$/g;",
+        "// C",
+        "  const ends = /^-+|-+$/g;",
+        "",
+        "  return mark.replace(ends, \"\");",
+        "}",
+        "console.log(trimMark(\"--児童-閲覧--\"));"
+      ],
+      "show": [
+        0,
+        1,
+        8,
+        9,
+        10,
+        11
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "先頭と末尾のハイフンに当てはまる行はどれでしょうか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-edge-pattern-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "両端の飾りを対象にする行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-disjunction-20261204",
+          "quote": "A disjunction specifies multiple alternatives. Any alternative matching the input causes the entire disjunction to be matched."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity"
+        }
+      ],
+      "code": [
+        "function trimMark(mark: string): string {",
+        "",
+        "// A",
+        "  const ends = /^-+/g;",
+        "// B",
+        "  const ends = /-+$/g;",
+        "// C",
+        "  const ends = /^-+|-+$/g;",
+        "",
+        "  return mark.replace(ends, \"\");",
+        "}",
+        "console.log(trimMark(\"--児童-閲覧--\"));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、先頭だけに当てはまります。",
+          "speech": "エーは、先頭だけに当てはまります。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、末尾だけに当てはまります。",
+          "speech": "ビーは、末尾だけに当てはまります。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先頭と末尾のどちらにも当てはまります。",
+          "speech": "シーは、先頭と末尾のどちらにも当てはまります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replace-mark-ends",
+      "kind": "code",
+      "role": "apply",
+      "title": "一致した両端を空文字列に置き換える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-reference-20261204",
+          "quote": "g\tGlobal search.\tglobal"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "The following example removes trailing slashes from a URL string:"
+        }
+      ],
+      "code": [
+        "function trimMark(mark: string): string {",
+        "  const ends = /^-+|-+$/g;",
+        "  return mark.replace(ends, \"\");",
+        "}",
+        "console.log(trimMark(\"--児童-閲覧--\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "mark",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "飾りの付いた棚札を mark に渡します。",
+          "speech": "飾りの付いた棚札をマークに渡します。",
+          "part": {
+            "line": 4,
+            "text": "--児童-閲覧--"
+          }
+        },
+        {
+          "say": "mark には、台帳へ移す前の棚札が入ります。",
+          "speech": "マークには、台帳へ移す前の棚札が入ります。",
+          "part": {
+            "line": 0,
+            "text": "mark: string"
+          },
+          "set": {
+            "mark": "--児童-閲覧--"
+          }
+        },
+        {
+          "say": "g を付けて、両端の一致を拾います。",
+          "speech": "ジーを付けて、両端の一致を拾います。",
+          "part": {
+            "line": 1,
+            "text": "g"
+          }
+        },
+        {
+          "say": "一致した部分を空文字列に置き換えます。",
+          "part": {
+            "line": 2,
+            "text": "\"\""
+          }
+        },
+        {
+          "say": "内側のハイフンは残ります。",
+          "part": {
+            "line": 4,
+            "text": "児童-閲覧"
+          },
+          "set": {
+            "戻り値": "児童-閲覧"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-trimmed-marks",
+      "kind": "code",
+      "role": "apply",
+      "title": "飾りがない場合と飾りだけの場合を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "^ asserts that the current position is the start of input. $ asserts that the current position is the end of input."
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-quantifier-20261204",
+          "quote": "+\t1\tInfinity"
+        },
+        {
+          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
+          "quote": "The following example removes trailing slashes from a URL string:"
+        }
+      ],
+      "code": [
+        "function trimMark(mark: string): string {",
+        "  const ends = /^-+|-+$/g;",
+        "  return mark.replace(ends, \"\");",
+        "}",
+        "console.log(trimMark(\"--児童-閲覧--\"));",
+        "console.log(trimMark(\"児童-閲覧\"));",
+        "console.log(trimMark(\"---\"));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "飾りなし",
+          "飾りだけ"
+        ]
+      },
+      "beats": [
+        {
+          "say": "飾りがない棚札も確かめます。",
+          "part": {
+            "line": 5,
+            "text": "trimMark(\"児童-閲覧\")"
+          },
+          "type": [
+            5
+          ]
+        },
+        {
+          "say": "端に一致がなく、児童-閲覧が返ります。",
+          "speech": "端に一致がなく、児童ハイフン閲覧が返ります。",
+          "part": {
+            "line": 5,
+            "text": "児童-閲覧"
+          },
+          "set": {
+            "飾りなし": "児童-閲覧"
+          }
+        },
+        {
+          "say": "ハイフンだけの棚札も渡します。",
+          "part": {
+            "line": 6,
+            "text": "---"
+          },
+          "type": [
+            6
+          ]
+        },
+        {
+          "say": "全部が一致するので、空文字列が返ります。",
+          "part": {
+            "line": 6,
+            "text": "trimMark(\"---\")"
+          },
+          "set": {
+            "飾りだけ": "\"\""
+          }
+        }
+      ]
+    }
+  ]
+}

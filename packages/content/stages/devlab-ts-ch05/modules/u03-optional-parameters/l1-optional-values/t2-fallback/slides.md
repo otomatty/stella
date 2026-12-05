@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-mdn-js-nullish-coalescing-20261203]
+sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-mdn-js-nullish-coalescing-20261203, SRC-mdn-js-return-20261119]
 id: 3-1-2
 title: 省略した引数に値を補う
 takeaway: "延長日数を `??` で補うと、省略時は 7 日になり、指定した 0 日はそのまま残ります。"

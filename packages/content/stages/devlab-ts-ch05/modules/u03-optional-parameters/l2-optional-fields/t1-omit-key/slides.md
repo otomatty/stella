@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-typescriptbook-values-types-variables-object-optional-property]
+sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-mdn-js-object-keys-20261203, SRC-typescriptbook-statements-ternary-operator, SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-mdn-js-comparison-20261119]
 id: 3-2-1
 title: 値が無ければキーを省く
 takeaway: "窓口コードを省略したときは、`deskCode` キーを持たないオブジェクトを返します。"

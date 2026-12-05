@@ -1,0 +1,533 @@
+{
+  "schema": 2,
+  "summary": [
+    "列の位置に undefined を渡します。",
+    "12 は三番目の席番号に入ります。"
+  ],
+  "brief": {
+    "goal": "`seatNotice(roomCode: string, row?: string, seatNo?: number)` に `seatNotice(\"西\", undefined, 12)` と渡し、途中の欄を省ける。",
+    "stuck": "列が未定でも席番号だけは決まっているとき、12 を三番目に渡したい。",
+    "points": [
+      "途中にある列を省くときは、二番目に undefined を渡して席番号の位置を保つ。"
+    ],
+    "leaveOut": [
+      "オブジェクトで渡す引数",
+      "デフォルト引数",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "seat-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "列が未定の座席案内",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [
+        9
+      ],
+      "beats": [
+        {
+          "say": "座席案内の最初の値は閲覧室のコードです。",
+          "part": {
+            "line": 9,
+            "text": "\"西\""
+          }
+        },
+        {
+          "say": "列が分かるときは二番目に渡します。",
+          "part": {
+            "line": 9,
+            "text": "\"甲\""
+          }
+        },
+        {
+          "say": "席番号は三番目に渡す値です。",
+          "part": {
+            "line": 9,
+            "text": "12"
+          }
+        },
+        {
+          "say": "席番号だけ分かったときの並びを考えます。",
+          "part": {
+            "line": 9,
+            "text": "\"甲\", 12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leave-row-position",
+      "kind": "code",
+      "role": "syntax",
+      "title": "列の位置に渡す値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "オプション引数は疑問符?を引数名の後ろに書くことで表現します。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Note that when a parameter is optional, callers can always pass undefined, as this simply simulates a “missing” argument:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "列と席番号は省ける引数です。",
+          "part": {
+            "line": 0,
+            "text": "row?: string, seatNo?: number"
+          }
+        },
+        {
+          "say": "西は一番目の閲覧室コードです。",
+          "part": {
+            "line": 8,
+            "text": "\"西\""
+          },
+          "type": [
+            8
+          ],
+          "set": {
+            "roomCode": "\"西\""
+          }
+        },
+        {
+          "say": "列の位置に undefined を渡します。",
+          "speech": "列の位置にアンディファインドを渡します。",
+          "part": {
+            "line": 8,
+            "text": "undefined"
+          },
+          "set": {
+            "row": "undefined"
+          }
+        },
+        {
+          "say": "12 は三番目の席番号に入ります。",
+          "speech": "十二は三番目の席番号に入ります。",
+          "part": {
+            "line": 0,
+            "text": "seatNo"
+          },
+          "set": {
+            "seatNo": "12"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "roomCode",
+          "row",
+          "seatNo"
+        ]
+      }
+    },
+    {
+      "id": "choose-seat-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "列だけを省く呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Note that when a parameter is optional, callers can always pass undefined, as this simply simulates a “missing” argument:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "// A",
+        "seat(\"西\");",
+        "// B",
+        "seat(\"西\", undefined, 12);",
+        "// C",
+        "seat(\"西\", \"甲\", 12);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "西の 12 番を案内し、列だけを省く行はどれでしょうか。",
+          "speech": "西の十二番を案内し、列だけを省く行はどれでしょうか。",
+          "type": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-seat-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "列だけを省く呼び出しの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Note that when a parameter is optional, callers can always pass undefined, as this simply simulates a “missing” argument:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "findProducts(undefined, undefined, true); false false true"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "// A",
+        "seat(\"西\");",
+        "// B",
+        "seat(\"西\", undefined, 12);",
+        "// C",
+        "seat(\"西\", \"甲\", 12);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、席番号も省いています。",
+          "speech": "エーは、席番号も省いています。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、二番目に undefined を渡します。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ],
+          "speech": "ビーは、二番目にアンディファインドを渡します。"
+        },
+        {
+          "say": "C は、列の甲も渡しています。",
+          "speech": "シーは、列の甲も渡しています。",
+          "focus": [
+            10,
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-seat-label",
+      "kind": "code",
+      "role": "explain",
+      "title": "列を省いた座席案内の組み立て",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式を計算する必要があるときはテンプレートリテラル`を使用します。"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "beats": [
+        {
+          "say": "列の値は undefined です。",
+          "speech": "列の値はアンディファインドです。",
+          "part": {
+            "line": 8,
+            "text": "undefined"
+          },
+          "set": {
+            "row": "undefined"
+          }
+        },
+        {
+          "say": "列の表示には空の文字列を使います。",
+          "part": {
+            "line": 1,
+            "text": "row ?? \"\""
+          },
+          "set": {
+            "rowLabel": "\"\""
+          }
+        },
+        {
+          "say": "席番号 12 には番を付けます。",
+          "speech": "席番号十二には番を付けます。",
+          "part": {
+            "line": 2,
+            "text": "${seatNo}番"
+          },
+          "set": {
+            "seatLabel": "\"12番\""
+          }
+        },
+        {
+          "say": "閲覧室のコードを案内の先頭に置きます。",
+          "part": {
+            "line": 3,
+            "text": "${roomCode}"
+          }
+        },
+        {
+          "say": "列を省いた案内は西 12 番です。",
+          "speech": "列を省いた案内は西十二番です。",
+          "focus": [
+            3
+          ],
+          "set": {
+            "戻り値": "西12番"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "row",
+          "rowLabel",
+          "seatLabel",
+          "戻り値"
+        ]
+      }
+    },
+    {
+      "id": "check-seat-labels",
+      "kind": "code",
+      "role": "apply",
+      "title": "末尾も省ける呼び出しを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        }
+      ],
+      "code": [
+        "function seat(roomCode: string, row?: string, seatNo?: number): string {",
+        "  const rowLabel = row ?? \"\";",
+        "  const seatLabel = seatNo === undefined ? \"\" : `${seatNo}番`;",
+        "  return `${roomCode}${rowLabel}${seatLabel}`;",
+        "}",
+        "",
+        "console.log(seat(\"西\"));",
+        "console.log(seat(\"西\", \"甲\"));",
+        "console.log(seat(\"西\", undefined, 12));",
+        "console.log(seat(\"西\", \"甲\", 12));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "閲覧室だけを渡すと、西が返ります。",
+          "focus": [
+            6
+          ],
+          "type": [
+            6
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "列まで渡すと、西甲が返ります。",
+          "speech": "列まで渡すと、西こうが返ります。",
+          "part": {
+            "line": 7,
+            "text": "\"甲\""
+          },
+          "type": [
+            7
+          ],
+          "row": [
+            1
+          ]
+        },
+        {
+          "say": "この呼び出しは列の甲も指定しています。",
+          "speech": "この呼び出しは列のこうも指定しています。",
+          "part": {
+            "line": 9,
+            "text": "\"甲\""
+          },
+          "type": [
+            9
+          ]
+        },
+        {
+          "say": "席番号まで渡すと、西甲 12 番が返ります。",
+          "speech": "席番号まで渡すと、西こう十二番が返ります。",
+          "part": {
+            "line": 9,
+            "text": "12"
+          },
+          "row": [
+            2
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "seat(\"西\")",
+            "result": "西"
+          },
+          {
+            "call": "seat(\"西\", \"甲\")",
+            "result": "西甲"
+          },
+          {
+            "call": "seat(\"西\", \"甲\", 12)",
+            "result": "西甲12番"
+          }
+        ]
+      }
+    }
+  ]
+}

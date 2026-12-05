@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-typescriptlang-handbook-functions-20261205]
+sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-mdn-js-nullish-coalescing-20261203, SRC-typescriptbook-statements-ternary-operator, SRC-typescriptbook-values-types-variables-string]
 id: 3-2-2
 title: 省略できる引数を並べる
 takeaway: "途中のオプション引数だけを省くときは、その位置に `undefined` を渡します。"

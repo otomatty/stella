@@ -1,0 +1,542 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const shelfNos = [2, 5]` を `shelfNotice(\"西\", ...shelfNos)` で個別の棚番号として渡せる。",
+    "stuck": "保存した棚番号の配列を、そのまま数値の位置に渡そうとしてしまう。",
+    "points": [
+      "呼び出すときに配列の前にドットを三つ書き、要素を順に一つずつ渡します。"
+    ],
+    "leaveOut": [
+      "Math.max と Math.min への展開",
+      "タプルの展開"
+    ]
+  },
+  "summary": [
+    "呼び出し側のドット三つで、配列の要素を広げます。",
+    "一つずつ並べたときと、同じ案内が返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "saved-shelf-nos",
+      "kind": "code",
+      "role": "example",
+      "title": "選んだ棚番号が配列で届く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "JavaScript の配列ではスプレッド構文「...」を使うことで、要素を展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "console.log(shelfNotice(\"西\", ...nos));",
+        "console.log(shelfNotice(\"西\", 2, 5));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "nos"
+        ]
+      },
+      "beats": [
+        {
+          "say": "端末で選んだ棚番号は、配列 nos に入っています。",
+          "speech": "端末で選んだ棚番号は、配列ノズに入っています。",
+          "part": {
+            "line": 3,
+            "text": "nos"
+          },
+          "set": {
+            "nos": "[2, 5]"
+          }
+        },
+        {
+          "say": "案内の関数には、棚番号を一つずつ渡します。",
+          "part": {
+            "line": 5,
+            "text": "2, 5"
+          },
+          "type": [
+            5
+          ]
+        },
+        {
+          "say": "手元の配列から、どう渡せばよいでしょうか。",
+          "part": {
+            "line": 3,
+            "text": "[2, 5]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spread-nos-in-call",
+      "kind": "code",
+      "role": "syntax",
+      "title": "呼び出し側で配列の中身を広げる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "const arr1 = [1, 2, 3];\nconst arr2 = [4, 5, 6];\narr1.push(...arr2);"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "console.log(shelfNotice(\"西\", ...nos));",
+        "console.log(shelfNotice(\"西\", 2, 5));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "渡す棚番号",
+          "shelfNos"
+        ]
+      },
+      "beats": [
+        {
+          "say": "呼び出し側で、nos の前にドットを三つ書きます。",
+          "speech": "呼び出し側で、ノズの前にドットを三つ書きます。",
+          "part": {
+            "line": 4,
+            "text": "...nos"
+          },
+          "type": [
+            4
+          ]
+        },
+        {
+          "say": "配列の先頭の 2 が、一つ目の棚番号になります。",
+          "speech": "配列の先頭のにが、一つ目の棚番号になります。",
+          "part": {
+            "line": 3,
+            "text": "2"
+          },
+          "set": {
+            "渡す棚番号": "2"
+          }
+        },
+        {
+          "say": "次の 5 が、そのあとに並びます。",
+          "speech": "次のごが、そのあとに並びます。",
+          "part": {
+            "line": 3,
+            "text": "5"
+          },
+          "set": {
+            "渡す棚番号": "2, 5"
+          }
+        },
+        {
+          "say": "定義側は、渡された棚番号を配列に集めます。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos"
+          },
+          "set": {
+            "shelfNos": "[2, 5]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-saved-nos-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "保存した棚番号を一つずつ渡す行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数は、引数受取時には配列になりますが、関数呼び出しのときにひとつの配列にまとめて渡すことはできません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "",
+        "// A",
+        "shelfNotice(\"西\", nos);",
+        "// B",
+        "shelfNotice(\"西\");",
+        "// C",
+        "shelfNotice(\"西\", ...nos);"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "nos にある棚番号を一つずつ渡す行は、どれでしょうか。",
+          "speech": "ノズにある棚番号を一つずつ渡す行は、どれでしょうか。",
+          "type": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-saved-nos-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "保存した棚番号を一つずつ渡す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数は、引数受取時には配列になりますが、関数呼び出しのときにひとつの配列にまとめて渡すことはできません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "",
+        "// A",
+        "shelfNotice(\"西\", nos);",
+        "// B",
+        "shelfNotice(\"西\");",
+        "// C",
+        "shelfNotice(\"西\", ...nos);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、配列を一つの引数として渡そうとしています。",
+          "speech": "エーは、配列を一つの引数として渡そうとしています。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、閲覧室だけを渡すので、棚番号は渡りません。",
+          "speech": "ビーは、閲覧室だけを渡すので、棚番号は渡りません。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、配列の要素が順に一つずつ渡ります。",
+          "speech": "シーは、配列の要素が順に一つずつ渡ります。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-unspread-array-error",
+      "kind": "code",
+      "role": "note",
+      "title": "配列をそのまま渡したときの型エラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数は、引数受取時には配列になりますが、関数呼び出しのときにひとつの配列にまとめて渡すことはできません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "TypeScriptで残余引数に型注釈するには、配列の型を書きます。たとえば、残余引数がnumber型なら、number[]のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "Argument of type 'number[]' is not assignable to parameter of type 'number'."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "shelfNotice(\"西\", nos);",
+        "// Argument of type 'number[]' is not assignable to parameter of type",
+        "// 'number'."
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "ドットを付けずに、配列を置いてみます。",
+          "part": {
+            "line": 4,
+            "text": "nos"
+          },
+          "type": [
+            4
+          ]
+        },
+        {
+          "say": "棚番号一つに求められる型は number です。",
+          "speech": "棚番号一つに求められる型はナンバーです。",
+          "part": {
+            "line": 0,
+            "text": "number[]"
+          }
+        },
+        {
+          "say": "その位置に配列を渡すと、型エラーになります。",
+          "part": {
+            "line": 4,
+            "text": "nos"
+          },
+          "type": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-spread-notice",
+      "kind": "code",
+      "role": "apply",
+      "title": "広げた棚番号を受け取って案内を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "console.log(shelfNotice(\"西\", ...nos));",
+        "console.log(shelfNotice(\"西\", 2, 5));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "roomCode",
+          "shelfNos",
+          "棚の数"
+        ]
+      },
+      "beats": [
+        {
+          "say": "先頭の西が、閲覧室コードとして渡ります。",
+          "part": {
+            "line": 4,
+            "text": "\"西\""
+          },
+          "set": {
+            "roomCode": "\"西\""
+          }
+        },
+        {
+          "say": "続けて、配列から 2 と 5 が渡ります。",
+          "speech": "続けて、配列からにとごが渡ります。",
+          "part": {
+            "line": 4,
+            "text": "...nos"
+          }
+        },
+        {
+          "say": "二つの棚番号が shelfNos に集まります。",
+          "speech": "二つの棚番号がシェルフナンバーズに集まります。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos"
+          },
+          "set": {
+            "shelfNos": "[2, 5]"
+          }
+        },
+        {
+          "say": "棚の数は、集めた配列の length で読み取ります。",
+          "speech": "棚の数は、集めた配列のレングスで読み取ります。",
+          "part": {
+            "line": 1,
+            "text": "shelfNos.length"
+          },
+          "set": {
+            "棚の数": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-spread-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの書き方で案内を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const nos = [2, 5];",
+        "console.log(shelfNotice(\"西\", ...nos));",
+        "console.log(shelfNotice(\"西\", 2, 5));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfNotice(\"西\", ...nos)",
+            "result": "西2棚"
+          },
+          {
+            "call": "shelfNotice(\"西\", 2, 5)",
+            "result": "西2棚"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "nos を広げた呼び出しは、西2棚を返します。",
+          "speech": "ノズを広げた呼び出しは、にしにたなを返します。",
+          "part": {
+            "line": 4,
+            "text": "...nos"
+          },
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "同じ順に、棚番号を直接書いてみます。",
+          "part": {
+            "line": 5,
+            "text": "2, 5"
+          }
+        },
+        {
+          "say": "一つずつ並べたときと、同じ案内が返ります。",
+          "part": {
+            "line": 5,
+            "text": "shelfNotice(\"西\", 2, 5)"
+          },
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

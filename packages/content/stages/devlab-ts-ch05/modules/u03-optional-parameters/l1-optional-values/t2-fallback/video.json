@@ -1,0 +1,481 @@
+{
+  "schema": 2,
+  "summary": [
+    "日数を省くと 7 が返ります。",
+    "0 日を指定すると 0 が返ります。"
+  ],
+  "brief": {
+    "goal": "延長日数の `extraDays?: number` を `extraDays ?? 7` で補い、指定された 0 日もそのまま使える。",
+    "stuck": "延長日数の指定なしと、延長不要を表す 0 日を区別したい。",
+    "points": [
+      "?? で省略された延長日数だけを 7 で補う。"
+    ],
+    "leaveOut": [
+      "デフォルト引数",
+      "null を受け取る型",
+      "課題の解答"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "extension-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "指定なしと零日の呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        }
+      ],
+      "code": [
+        "function extension(extraDays?: number): number {",
+        "  return extraDays ?? 7;",
+        "}",
+        "",
+        "console.log(extension());",
+        "console.log(extension(3));",
+        "console.log(extension(0));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "この呼び出しでは延長日数を省いています。",
+          "focus": [
+            4
+          ],
+          "type": [
+            4
+          ]
+        },
+        {
+          "say": "日数の指定が無ければ七日延長する決まりです。",
+          "set": {
+            "指定なし": "7 日"
+          }
+        },
+        {
+          "say": "この 0 は延長しないという指定です。",
+          "speech": "このゼロは延長しないという指定です。",
+          "part": {
+            "line": 6,
+            "text": "0"
+          },
+          "type": [
+            6
+          ],
+          "set": {
+            "零日の指定": "0 日"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "指定なし",
+          "零日の指定"
+        ]
+      }
+    },
+    {
+      "id": "write-day-fallback",
+      "kind": "code",
+      "role": "syntax",
+      "title": "省略した日数を補う式",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        }
+      ],
+      "code": [
+        "function extension(extraDays?: number): number {",
+        "  return extraDays ?? 7;",
+        "}",
+        "",
+        "console.log(extension());",
+        "console.log(extension(3));",
+        "console.log(extension(0));"
+      ],
+      "show": [
+        0,
+        2,
+        4
+      ],
+      "beats": [
+        {
+          "say": "日数を省くと、extraDays は undefined です。",
+          "speech": "日数を省くと、エクストラデイズはアンディファインドです。",
+          "part": {
+            "line": 0,
+            "text": "extraDays"
+          },
+          "set": {
+            "extraDays": "undefined"
+          }
+        },
+        {
+          "say": "疑問符二つの左に受け取った日数を書きます。",
+          "part": {
+            "line": 1,
+            "text": "extraDays"
+          },
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "疑問符二つの右には補う日数を書きます。",
+          "part": {
+            "line": 1,
+            "text": "7"
+          }
+        },
+        {
+          "say": "左が undefined なら右の値を使います。",
+          "speech": "左がアンディファインドなら右の値を使います。",
+          "part": {
+            "line": 1,
+            "text": "??"
+          },
+          "set": {
+            "戻り値": "7"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "extraDays",
+          "戻り値"
+        ]
+      }
+    },
+    {
+      "id": "choose-day-fallback-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "省略時に補う式",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "However, due to || being a boolean logical operator, the left-hand-side operand was coerced to a boolean for the evaluation and any falsy value (including 0, '', NaN, false, etc.) was not returned."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function extension(extraDays?: number): number {",
+        "",
+        "// A",
+        "  return extraDays || 7;",
+        "// B",
+        "  return extraDays ?? 7;",
+        "// C",
+        "  return 7;",
+        "}"
+      ],
+      "show": [
+        0,
+        1,
+        8
+      ],
+      "beats": [
+        {
+          "say": "省略時は 7 を使い、指定した 0 を残す行はどれでしょうか。",
+          "speech": "省略時は七を使い、指定したゼロを残す行はどれでしょうか。",
+          "type": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-day-fallback-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "省略時に補う式の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "However, due to || being a boolean logical operator, the left-hand-side operand was coerced to a boolean for the evaluation and any falsy value (including 0, '', NaN, false, etc.) was not returned."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function extension(extraDays?: number): number {",
+        "",
+        "// A",
+        "  return extraDays || 7;",
+        "// B",
+        "  return extraDays ?? 7;",
+        "// C",
+        "  return 7;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A では、指定した 0 も 7 に変わります。",
+          "speech": "エーでは、指定したゼロも七に変わります。",
+          "focus": [
+            2,
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B では、指定した 0 がそのまま残ります。",
+          "speech": "ビーでは、指定したゼロがそのまま残ります。",
+          "focus": [
+            4,
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C では、どの日数を渡しても 7 が返ります。",
+          "speech": "シーでは、どの日数を渡しても七が返ります。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-zero-days",
+      "kind": "code",
+      "role": "explain",
+      "title": "零日を指定したときの値",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function extension(extraDays?: number): number {",
+        "  return extraDays ?? 7;",
+        "}",
+        "",
+        "console.log(extension());",
+        "console.log(extension(3));",
+        "console.log(extension(0));"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "beats": [
+        {
+          "say": "今度は 0 日を指定して呼び出します。",
+          "speech": "今度はゼロ日を指定して呼び出します。",
+          "part": {
+            "line": 6,
+            "text": "0"
+          }
+        },
+        {
+          "say": "0 は extraDays に入ります。",
+          "speech": "ゼロはエクストラデイズに入ります。",
+          "part": {
+            "line": 0,
+            "text": "extraDays"
+          },
+          "set": {
+            "extraDays": "0"
+          }
+        },
+        {
+          "say": "疑問符二つの左には指定した日数があります。",
+          "part": {
+            "line": 1,
+            "text": "extraDays"
+          }
+        },
+        {
+          "say": "右の 7 は使わず、左の値を返します。",
+          "speech": "右の七は使わず、左の値を返します。",
+          "focus": [
+            1
+          ],
+          "set": {
+            "戻り値": "0"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": [
+          "extraDays",
+          "戻り値"
+        ]
+      }
+    },
+    {
+      "id": "check-extension-days",
+      "kind": "code",
+      "role": "apply",
+      "title": "三つの延長日数を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function extension(extraDays?: number): number {",
+        "  return extraDays ?? 7;",
+        "}",
+        "",
+        "console.log(extension());",
+        "console.log(extension(3));",
+        "console.log(extension(0));"
+      ],
+      "show": [
+        0,
+        1,
+        2
+      ],
+      "beats": [
+        {
+          "say": "日数を省くと 7 が返ります。",
+          "speech": "日数を省くと七が返ります。",
+          "focus": [
+            4
+          ],
+          "type": [
+            4
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "3 日を指定すると 3 が返ります。",
+          "speech": "三日を指定すると三が返ります。",
+          "part": {
+            "line": 5,
+            "text": "3"
+          },
+          "type": [
+            5
+          ],
+          "row": [
+            1
+          ]
+        },
+        {
+          "say": "0 日を指定すると 0 が返ります。",
+          "speech": "ゼロ日を指定するとゼロが返ります。",
+          "part": {
+            "line": 6,
+            "text": "0"
+          },
+          "type": [
+            6
+          ],
+          "row": [
+            2
+          ]
+        },
+        {
+          "say": "どの呼び出しでも、日数はこの行から返ります。",
+          "part": {
+            "line": 1,
+            "text": "return"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "extension()",
+            "result": "7"
+          },
+          {
+            "call": "extension(3)",
+            "result": "3"
+          },
+          {
+            "call": "extension(0)",
+            "result": "0"
+          }
+        ]
+      }
+    }
+  ]
+}

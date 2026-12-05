@@ -139,9 +139,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3-1-1 | `l1-optional-values/t1-optional-parameter` | 省略できる引数を書く | `loanLabel(bookCode: string, deskCode?: string)` と書き、`loanLabel("B42")` と `loanLabel("B42", "北")` の両方で呼べる。 | オプション引数 | — | 未作成 |
-| 3-1-2 | `l1-optional-values/t2-fallback` | 省略した引数に値を補う | 延長日数の `extraDays?: number` を `extraDays ?? 7` で補い、指定された 0 日もそのまま使える。 | — | 問1・問2 | 未作成 |
-| 3-1-3 | `l1-optional-values/t3-branch-on-missing` | 省略したときだけ表示を変える | `returnDesk === undefined` で分岐し、省略時は「返却場所未定」、指定時は「北窓口へ返却」といった案内を返せる。 | — | 問3〜問9 | 未作成 |
+| 3-1-1 | `l1-optional-values/t1-optional-parameter` | 省略できる引数を書く | `loanLabel(bookCode: string, deskCode?: string)` と書き、`loanLabel("B42")` と `loanLabel("B42", "北")` の両方で呼べる。 | オプション引数 | — | 新方式 |
+| 3-1-2 | `l1-optional-values/t2-fallback` | 省略した引数に値を補う | 延長日数の `extraDays?: number` を `extraDays ?? 7` で補い、指定された 0 日もそのまま使える。 | — | 問1・問2 | 新方式 |
+| 3-1-3 | `l1-optional-values/t3-branch-on-missing` | 省略したときだけ表示を変える | `returnDesk === undefined` で分岐し、省略時は「返却場所未定」、指定時は「北窓口へ返却」といった案内を返せる。 | — | 問3〜問9 | 新方式 |
 
 省略した引数を関数の中で読むと `undefined` になります。3-1-2 は別の値で埋める場合、3-1-3 は値があるときだけ行う処理を示します。
 
@@ -149,9 +149,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3-2-1 | `l2-optional-fields/t1-omit-key` | 値が無ければキーを省く | `deskCode` が省略されたら `{ bookCode: "B42" }` を、指定されたら `deskCode` を足したオブジェクトを返せる。 | — | 問10〜問16 | 未作成 |
-| 3-2-2 | `l2-optional-fields/t2-multiple-optional` | 省略できる引数を並べる | `seatNotice(roomCode: string, row?: string, seatNo?: number)` に `seatNotice("西", undefined, 12)` と渡し、途中の欄を省ける。 | — | 問17〜問20 | 未作成 |
-| 3-2-3 | `l2-optional-fields/t3-required-first` | 必須引数を先に置く | `roomCode` を `row?` より先に置き、`seatNotice("西")` の 1 つ目の値を必須の部屋番号として受け取れる。 | — | 応用問題 | 未作成 |
+| 3-2-1 | `l2-optional-fields/t1-omit-key` | 値が無ければキーを省く | `deskCode` が省略されたら `{ bookCode: "B42" }` を、指定されたら `deskCode` を足したオブジェクトを返せる。 | — | 問10〜問16 | 新方式 |
+| 3-2-2 | `l2-optional-fields/t2-multiple-optional` | 省略できる引数を並べる | `seatNotice(roomCode: string, row?: string, seatNo?: number)` に `seatNotice("西", undefined, 12)` と渡し、途中の欄を省ける。 | — | 問17〜問20 | 新方式 |
+| 3-2-3 | `l2-optional-fields/t3-required-first` | 必須引数を先に置く | `roomCode` を `row?` より先に置き、`seatNotice("西")` の 1 つ目の値を必須の部屋番号として受け取れる。 | — | 応用問題 | 新方式 |
 
 問10 の解答例では `age` が無いときにキーごと省きます。応用問題には、戻り値のキーを残しながら値を補う場合もあります。複数のオプション引数は左から対応し、途中だけを省きたいときはその位置に `undefined` を渡します。
 

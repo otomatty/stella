@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-optional-parameters]
+sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern, SRC-typescriptbook-functions-destructuring-assignment-parameters, SRC-mdn-js-return-20261119]
 id: 3-1-1
 title: 省略できる引数を書く
 takeaway: "引数名の後ろに `?` を付けると、呼び出すときにその引数を省略できます。"

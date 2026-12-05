@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-optional-parameters]
+sourceRefs: [SRC-typescriptbook-functions-optional-parameters, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-values-types-variables-string]
 id: 3-1-3
 title: 省略したときだけ表示を変える
 takeaway: "引数が `undefined` なら未定の案内を返し、窓口名があるときは返却先を案内します。"
