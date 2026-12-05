@@ -19356,6 +19356,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
+      "scene": "compare-seat-results",
+      "contentHash": "c108acbf535ff5004ae510cefe4d569a14b54d7a69bcbc991f3c81b3e62a17a7",
+      "checkedAt": "2026-12-05T07:57:53.052Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
       "scene": "read-seat-lines",
       "contentHash": "c0367d290839d3f8bc5405c0dc4a684fdbb7ab7231461e82421c1bb7b418db67",
       "checkedAt": "2026-12-05T07:57:12.755Z",
@@ -19368,6 +19377,105 @@
       "scene": "trace-seat-number",
       "contentHash": "59be86d4092fc13ec0e089f3b9a1f396ab22d6546186ad763a8a62828ae8adcb",
       "checkedAt": "2026-12-05T07:57:45.151Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "bind-hold-tuple",
+      "contentHash": "65fe49dae8967bdd8f6dc0e977b51dd3b01c878240568c216e74b3d1afb3d8f4",
+      "checkedAt": "2026-12-05T07:58:47.970Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "受け取る組の型を角かっこに書きます。",
+          "reason": "引用には配列の分割代入引数で変数名をカギカッコの中に書くことや、型注釈をタプル型にすることは記載されていますが、タプル型（組の型）を角かっこで記述する構文の根拠がありません。"
+        },
+        {
+          "claim": "位置と型を対応させる（先頭の shelf は文字列です。 / 次の days は数値です。）",
+          "reason": "タプル型の各位置の型が分割代入の同じ位置の変数に対応することや、stringが文字列・numberが数値であることを示す記述が引用に含まれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "choose-hold-tag-answer",
+      "contentHash": "76f3ecf69907e6ec4c8496c39fcb165491a453dbc93b16bdc72e3c28b1367653",
+      "checkedAt": "2026-12-05T07:59:15.575Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "choose-hold-tag-quiz",
+      "contentHash": "c41542c76eb93440f1bd5ba4ab410c36284dc1bcc5eec8b979df5be5bda3d6a8",
+      "checkedAt": "2026-12-05T07:59:08.078Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "compare-hold-results",
+      "contentHash": "6147b835c878af9d4eeb7b1e31f05e67e5e418ed8f84caf690ddc59a38f279c3",
+      "checkedAt": "2026-12-05T07:59:43.609Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "read-hold-records",
+      "contentHash": "27a3b1c73d5fadf0cdb293a9d718d0f220d1e574a4408dd948dd6ec01f589c12",
+      "checkedAt": "2026-12-05T07:58:40.799Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "reject-short-hold",
+      "contentHash": "65c34ca77d5df11edb590171c851232cdd6a3982ea721a1c12b27bbb979580c9",
+      "checkedAt": "2026-12-05T07:59:32.649Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t4-tuple-parameter/video.json",
+      "scene": "trace-hold-tag",
+      "contentHash": "f08d9784da487d2569dfb3fdbac7928596234f940195eaa00ed2a9b015aafe58",
+      "checkedAt": "2026-12-05T07:59:24.412Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
+      "scene": "choose-remaining-tickets-quiz",
+      "contentHash": "4b61c8df53a1457640c24ae6b6181915b8c502b0e6b7d36c58f4b1a26e058d7e",
+      "checkedAt": "2026-12-05T08:00:07.388Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
+      "scene": "read-queue-tickets",
+      "contentHash": "c6930600b9ac9d8d8e92adf2e53ad47a19457f055143245f8e5dae0bbbfc3f1f",
+      "checkedAt": "2026-12-05T07:59:49.885Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l2-choose-fields/t1-array-remainder/video.json",
+      "scene": "split-queue-remainder",
+      "contentHash": "4c2c56b4c197961befb57912bf62c80b5cf3c016268adadfcf935b89605eb861",
+      "checkedAt": "2026-12-05T07:59:59.122Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

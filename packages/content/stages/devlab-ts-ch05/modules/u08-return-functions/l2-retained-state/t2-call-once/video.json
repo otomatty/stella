@@ -1,0 +1,549 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "開館案内を作る `readNotice` を初回だけ呼び、次からは保存した案内を返せる。",
+    "stuck": "空文字列を読み出したとき、空かどうかだけで読み出し済みかを判定してしまう。",
+    "points": [
+      "読み出し済みかを案内文とは別に覚えると、空文字列も次の呼び出しで返せます。"
+    ],
+    "leaveOut": [
+      "読み出しに失敗した場合の扱い"
+    ]
+  },
+  "summary": [
+    "ready は読み出し済みかを覚えます。",
+    "二回目は、保存した空文字列を返します。"
+  ],
+  "scenes": [
+    {
+      "id": "pass-notice-reader",
+      "kind": "code",
+      "role": "example",
+      "title": "開館案内を読み出す関数を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "const show = keepNotice(() => {",
+        "  console.log(\"読込\");",
+        "  return \"\";",
+        "});",
+        "console.log(JSON.stringify(show()));",
+        "console.log(JSON.stringify(show()));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "引数",
+          "案内文"
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室の受付端末で、開館案内を表示します。",
+          "focus": [
+            0,
+            3
+          ]
+        },
+        {
+          "say": "開館案内を読み出す関数を keepNotice に渡します。",
+          "speech": "開館案内を読み出す関数をキープノーティスに渡します。",
+          "part": {
+            "line": 0,
+            "text": "keepNotice"
+          },
+          "set": {
+            "引数": "読み出す関数"
+          }
+        },
+        {
+          "say": "読み出しが動くと、読込と表示されます。",
+          "part": {
+            "line": 1,
+            "text": "\"読込\""
+          }
+        },
+        {
+          "say": "案内が無い日は空文字列を返します。",
+          "part": {
+            "line": 2,
+            "text": "\"\""
+          },
+          "set": {
+            "案内文": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "remember-read-status",
+      "kind": "code",
+      "role": "syntax",
+      "title": "案内文と読み出し済みの印を分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        }
+      ],
+      "code": [
+        "function keepNotice(readNotice: () => string): () => string {",
+        "  let ready = false;",
+        "  let notice = \"\";",
+        "  return () => {",
+        "    if (!ready) {",
+        "      notice = readNotice();",
+        "      ready = true;",
+        "    }",
+        "    return notice;",
+        "  };",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "readNotice",
+          "ready",
+          "notice"
+        ]
+      },
+      "beats": [
+        {
+          "say": "受け取った関数は readNotice に入ります。",
+          "speech": "受け取った関数はリードノーティスに入ります。",
+          "part": {
+            "line": 0,
+            "text": "readNotice"
+          },
+          "set": {
+            "readNotice": "読み出す関数"
+          }
+        },
+        {
+          "say": "ready は読み出し済みかを覚えます。",
+          "speech": "レディは読み出し済みかを覚えます。",
+          "part": {
+            "line": 1,
+            "text": "ready"
+          },
+          "set": {
+            "ready": "false"
+          }
+        },
+        {
+          "say": "notice は案内文を覚えます。",
+          "speech": "ノーティスは案内文を覚えます。",
+          "part": {
+            "line": 2,
+            "text": "notice"
+          },
+          "set": {
+            "notice": "\"\""
+          }
+        },
+        {
+          "say": "まだ読み出していないときだけ、分岐に入ります。",
+          "part": {
+            "line": 4,
+            "text": "!ready"
+          }
+        },
+        {
+          "say": "分岐の中で受け取った関数を呼びます。",
+          "part": {
+            "line": 5,
+            "text": "readNotice()"
+          }
+        },
+        {
+          "say": "読み出したあとで ready を true にします。",
+          "speech": "読み出したあとでレディをトゥルーにします。",
+          "part": {
+            "line": 6,
+            "text": "ready = true"
+          },
+          "set": {
+            "ready": "true"
+          }
+        },
+        {
+          "say": "最後に、保存した案内文を返します。",
+          "part": {
+            "line": 8,
+            "text": "return notice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-notice-guard-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "最初だけ読み出す条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Examples of expressions that can be converted to false are:\nnull;\nNaN;\n0;\nempty string (\"\" or '' or ``);\nundefined."
+        }
+      ],
+      "code": [
+        "function keepNotice(readNotice: () => string): () => string {",
+        "  let ready = false;",
+        "  let notice = \"\";",
+        "  return () => {",
+        "",
+        "// A",
+        "  if (!notice) { notice = readNotice(); ready = true; }",
+        "// B",
+        "  if (ready) { notice = readNotice(); ready = true; }",
+        "// C",
+        "  if (!ready) { notice = readNotice(); ready = true; }"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "空の案内を読み直さずに済む条件はどれでしょうか。",
+          "type": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-notice-guard-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "最初だけ読み出す条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Examples of expressions that can be converted to false are:\nnull;\nNaN;\n0;\nempty string (\"\" or '' or ``);\nundefined."
+        }
+      ],
+      "code": [
+        "function keepNotice(readNotice: () => string): () => string {",
+        "  let ready = false;",
+        "  let notice = \"\";",
+        "  return () => {",
+        "",
+        "// A",
+        "  if (!notice) { notice = readNotice(); ready = true; }",
+        "// B",
+        "  if (ready) { notice = readNotice(); ready = true; }",
+        "// C",
+        "  if (!ready) { notice = readNotice(); ready = true; }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、案内が空文字列だと、二回目も読み出します。",
+          "speech": "エーは、案内が空文字列だと、二回目も読み出します。",
+          "focus": [
+            5,
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、最初の ready は false なので、読み出しません。",
+          "speech": "ビーは、最初のレディはフォールスなので、読み出しません。",
+          "focus": [
+            7,
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、まだ読み出していないときだけ読み出します。",
+          "speech": "シーは、まだ読み出していないときだけ読み出します。",
+          "focus": [
+            9,
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-notice-read",
+      "kind": "code",
+      "role": "explain",
+      "title": "一回目の表示で読み出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        }
+      ],
+      "code": [
+        "  return () => {",
+        "    if (!ready) {",
+        "      notice = readNotice();",
+        "      ready = true;",
+        "    }",
+        "    return notice;",
+        "  };",
+        "}",
+        "const show = keepNotice(() => {",
+        "  console.log(\"読込\");",
+        "  return \"\";",
+        "});",
+        "console.log(JSON.stringify(show()));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "ready",
+          "notice",
+          "読み出し回数",
+          "画面の表示"
+        ]
+      },
+      "beats": [
+        {
+          "say": "一回目に show を呼び出します。",
+          "speech": "一回目にショウを呼び出します。",
+          "part": {
+            "line": 12,
+            "text": "show()"
+          },
+          "set": {
+            "読み出し回数": "0",
+            "ready": "false"
+          }
+        },
+        {
+          "say": "まだ読み出していないので、分岐に入ります。",
+          "part": {
+            "line": 1,
+            "text": "!ready"
+          }
+        },
+        {
+          "say": "渡した関数が動き、読込と表示されます。",
+          "part": {
+            "line": 9,
+            "text": "\"読込\""
+          },
+          "set": {
+            "読み出し回数": "1"
+          }
+        },
+        {
+          "say": "読み出した空文字列を notice に保存します。",
+          "speech": "読み出した空文字列をノーティスに保存します。",
+          "part": {
+            "line": 2,
+            "text": "notice"
+          },
+          "set": {
+            "notice": "\"\""
+          }
+        },
+        {
+          "say": "読み出し済みの印を付けます。",
+          "part": {
+            "line": 3,
+            "text": "ready = true"
+          },
+          "set": {
+            "ready": "true"
+          }
+        },
+        {
+          "say": "JSON.stringify で空文字列に引用符が付きます。",
+          "speech": "ジェイソン ドット ストリンギファイ で空文字列に引用符が付きます。",
+          "part": {
+            "line": 12,
+            "text": "JSON.stringify"
+          },
+          "set": {
+            "画面の表示": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "display-saved-notice",
+      "kind": "code",
+      "role": "apply",
+      "title": "二回目の表示で保存した案内を使う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "The logical NOT (!) (logical complement, negation) operator takes truth to falsity and vice versa."
+        },
+        {
+          "ref": "SRC-mdn-js-json-stringify-20261204",
+          "quote": "JSON.stringify() converts a value to the JSON notation that the value represents."
+        }
+      ],
+      "code": [
+        "  return () => {",
+        "    if (!ready) {",
+        "      notice = readNotice();",
+        "      ready = true;",
+        "    }",
+        "    return notice;",
+        "  };",
+        "}",
+        "const show = keepNotice(() => {",
+        "  console.log(\"読込\");",
+        "  return \"\";",
+        "});",
+        "console.log(JSON.stringify(show()));",
+        "console.log(JSON.stringify(show()));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "readNotice()",
+            "result": "読込",
+            "note": "一回目の出力"
+          },
+          {
+            "call": "show()",
+            "result": "\"\"",
+            "note": "一回目の表示"
+          },
+          {
+            "call": "show()",
+            "result": "\"\"",
+            "note": "二回目の表示"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一回目は、読込のあとに空文字列が表示されます。",
+          "part": {
+            "line": 12,
+            "text": "show()"
+          },
+          "row": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "二回目は、読み出し済みなので分岐に入りません。",
+          "part": {
+            "line": 1,
+            "text": "!ready"
+          }
+        },
+        {
+          "say": "二回目は、保存した空文字列を返します。",
+          "part": {
+            "line": 5,
+            "text": "notice"
+          }
+        },
+        {
+          "say": "二回目の表示には読込が出ません。",
+          "part": {
+            "line": 13,
+            "text": "show()"
+          },
+          "row": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

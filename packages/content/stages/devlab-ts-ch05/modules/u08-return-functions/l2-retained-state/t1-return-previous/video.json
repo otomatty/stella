@@ -1,0 +1,517 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "次の棚番号が 6 のとき、棚番号 6 を退避してから 7 に進め、今回の結果として 6 を返せる。",
+    "stuck": "次回の棚番号を進めたあと、その番号を今回の案内にも返してしまう。",
+    "points": [
+      "今回の棚番号を別の変数に取っておき、次回の番号を進めてから返します。"
+    ],
+    "leaveOut": [
+      "複数の点検順を作る場合"
+    ]
+  },
+  "summary": [
+    "今回の棚番号を currentShelf に取っておきます。",
+    "次回の番号を進めてから、今回の棚番号を返します。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-number-after-update",
+      "kind": "code",
+      "role": "example",
+      "title": "更新した番号をそのまま返す場合",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function makeShelfRound(): () => number {",
+        "  let nextShelf = 6;",
+        "  return () => {",
+        "    nextShelf += 1;",
+        "    return nextShelf;",
+        "  };",
+        "}",
+        "const nextStop = makeShelfRound();",
+        "console.log(nextStop());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "nextShelf",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室で次に点検するのは、6 番の棚です。",
+          "speech": "図書室で次に点検するのは、ろく番の棚です。",
+          "part": {
+            "line": 1,
+            "text": "6"
+          },
+          "set": {
+            "nextShelf": "6"
+          }
+        },
+        {
+          "say": "最初の点検案内を取り出します。",
+          "part": {
+            "line": 8,
+            "text": "nextStop"
+          }
+        },
+        {
+          "say": "次回の棚番号は 7 に進みます。",
+          "speech": "次回の棚番号はななに進みます。",
+          "part": {
+            "line": 3,
+            "text": "nextShelf += 1"
+          },
+          "set": {
+            "nextShelf": "7"
+          }
+        },
+        {
+          "say": "この書き方では、最初から 7 番を案内します。",
+          "speech": "この書き方では、最初からなな番を案内します。",
+          "part": {
+            "line": 4,
+            "text": "nextShelf"
+          },
+          "set": {
+            "戻り値": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "save-current-shelf",
+      "kind": "code",
+      "role": "syntax",
+      "title": "今回の棚番号を保存して返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function makeShelfRound(): () => number {",
+        "  let nextShelf = 6;",
+        "  return () => {",
+        "    const currentShelf = nextShelf;",
+        "    nextShelf += 1;",
+        "    return currentShelf;",
+        "  };",
+        "}",
+        "const nextStop = makeShelfRound();",
+        "console.log(nextStop());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "nextShelf",
+          "currentShelf",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "初めて呼び出す時点では、次回の棚番号は 6 です。",
+          "speech": "初めて呼び出す時点では、次回の棚番号はろくです。",
+          "part": {
+            "line": 1,
+            "text": "6"
+          },
+          "set": {
+            "nextShelf": "6"
+          }
+        },
+        {
+          "say": "今回の棚番号を currentShelf に取っておきます。",
+          "speech": "今回の棚番号をカレントシェルフに取っておきます。",
+          "part": {
+            "line": 3,
+            "text": "currentShelf"
+          },
+          "set": {
+            "currentShelf": "6"
+          }
+        },
+        {
+          "say": "次回の棚番号は 7 に進みます。",
+          "speech": "次回の棚番号はななに進みます。",
+          "part": {
+            "line": 4,
+            "text": "nextShelf += 1"
+          },
+          "set": {
+            "nextShelf": "7"
+          }
+        },
+        {
+          "say": "今回の棚番号として、取っておいた 6 を返します。",
+          "speech": "今回の棚番号として、取っておいたろくを返します。",
+          "part": {
+            "line": 5,
+            "text": "currentShelf"
+          },
+          "set": {
+            "戻り値": "6"
+          }
+        },
+        {
+          "say": "最初の案内に 6 が表示されます。",
+          "speech": "最初の案内にろくが表示されます。",
+          "part": {
+            "line": 9,
+            "text": "nextStop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "今回の棚番号を返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function makeShelfRound(): () => number {",
+        "  let nextShelf = 6;",
+        "  return () => {",
+        "    const currentShelf = nextShelf;",
+        "    nextShelf += 1;",
+        "",
+        "// A",
+        "  return nextShelf;",
+        "// B",
+        "  return currentShelf;",
+        "// C",
+        "  return 6;"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "呼ぶたびに今回の棚番号を返す行はどれでしょうか。",
+          "type": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "今回の棚番号を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In other words, a closure gives a function access to its outer scope."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function makeShelfRound(): () => number {",
+        "  let nextShelf = 6;",
+        "  return () => {",
+        "    const currentShelf = nextShelf;",
+        "    nextShelf += 1;",
+        "",
+        "// A",
+        "  return nextShelf;",
+        "// B",
+        "  return currentShelf;",
+        "// C",
+        "  return 6;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、更新後の番号を返します。",
+          "speech": "エーは、更新後の番号を返します。",
+          "focus": [
+            6,
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、取っておいた今回の棚番号を返します。",
+          "speech": "ビーは、取っておいた今回の棚番号を返します。",
+          "focus": [
+            8,
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、二回目も 6 を返します。",
+          "speech": "シーは、二回目もろくを返します。",
+          "focus": [
+            10,
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advance-on-second-call",
+      "kind": "code",
+      "role": "explain",
+      "title": "二回目の棚番号を追う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function makeShelfRound(): () => number {",
+        "  let nextShelf = 6;",
+        "  return () => {",
+        "    const currentShelf = nextShelf;",
+        "    nextShelf += 1;",
+        "    return currentShelf;",
+        "  };",
+        "}",
+        "const nextStop = makeShelfRound();",
+        "console.log(nextStop());",
+        "console.log(nextStop());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "nextShelf",
+          "currentShelf",
+          "戻り値"
+        ]
+      },
+      "beats": [
+        {
+          "say": "同じ関数をもう一度呼びます。",
+          "part": {
+            "line": 10,
+            "text": "nextStop"
+          }
+        },
+        {
+          "say": "前の呼び出しで、次回の棚番号は 7 になりました。",
+          "speech": "前の呼び出しで、次回の棚番号はななになりました。",
+          "part": {
+            "line": 1,
+            "text": "nextShelf"
+          },
+          "set": {
+            "nextShelf": "7"
+          }
+        },
+        {
+          "say": "二回目の棚番号として 7 を取っておきます。",
+          "speech": "二回目の棚番号としてななを取っておきます。",
+          "part": {
+            "line": 3,
+            "text": "currentShelf"
+          },
+          "set": {
+            "currentShelf": "7"
+          }
+        },
+        {
+          "say": "次の点検に備えて、次回の番号を 8 に進めます。",
+          "speech": "次の点検に備えて、次回の番号をはちに進めます。",
+          "part": {
+            "line": 4,
+            "text": "nextShelf += 1"
+          },
+          "set": {
+            "nextShelf": "8"
+          }
+        },
+        {
+          "say": "二回目は 7 を返します。",
+          "speech": "二回目はななを返します。",
+          "part": {
+            "line": 5,
+            "text": "currentShelf"
+          },
+          "set": {
+            "戻り値": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-stop-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二回の点検案内",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function makeShelfRound(): () => number {",
+        "  let nextShelf = 6;",
+        "  return () => {",
+        "    const currentShelf = nextShelf;",
+        "    nextShelf += 1;",
+        "    return currentShelf;",
+        "  };",
+        "}",
+        "const nextStop = makeShelfRound();",
+        "console.log(nextStop());",
+        "console.log(nextStop());"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "nextStop()",
+            "result": "6",
+            "note": "一回目"
+          },
+          {
+            "call": "nextStop()",
+            "result": "7",
+            "note": "二回目"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "点検案内の関数を、最初に一度作ります。",
+          "part": {
+            "line": 8,
+            "text": "makeShelfRound"
+          }
+        },
+        {
+          "say": "一回目の点検先は 6 番です。",
+          "speech": "一回目の点検先はろく番です。",
+          "focus": [
+            9
+          ],
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "二回目の点検先は 7 番です。",
+          "speech": "二回目の点検先はなな番です。",
+          "focus": [
+            10
+          ],
+          "row": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}
