@@ -72,16 +72,16 @@
       "title": "タプル型を先頭と残りに分けて読む",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "// Inferred as 2-length tuple\nconst args = [8, 5] as const;\n// OK\nconst angle = Math.atan2(...args);"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "an array with zero or more numbers"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "A rest parameter appears after all other parameters, and uses the ... syntax:"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "const a: StringNumberBooleans = [\"hello\", 1];"
         }
       ],
       "code": [
@@ -150,16 +150,12 @@
       "title": "棚番号を省いたタプルの行",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "// Inferred as 2-length tuple\nconst args = [8, 5] as const;\n// OK\nconst angle = Math.atan2(...args);"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "an array with zero or more numbers"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-rest-parameters",
-          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
         }
       ],
       "code": [
@@ -188,16 +184,12 @@
       "title": "棚番号を省いたタプルの行の答え",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "// Inferred as 2-length tuple\nconst args = [8, 5] as const;\n// OK\nconst angle = Math.atan2(...args);"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "an array with zero or more numbers"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-rest-parameters",
-          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
         }
       ],
       "code": [
@@ -265,23 +257,17 @@
       "title": "先頭も省いたときの型エラー",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "// Inferred as 2-length tuple\nconst args = [8, 5] as const;\n// OK\nconst angle = Math.atan2(...args);"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "A rest parameter appears after all other parameters, and uses the ... syntax:"
-        },
-        {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "an array with zero or more numbers"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
         }
       ],
       "code": [
         "const room: [string, ...number[]] = [\"西\"];",
-        "const visit: [string, ...number[]] = [];",
-        "// Type '[]' is not assignable to type '[string, ...number[]]'.",
-        "//   Source has 0 element(s) but target requires 1."
+        "const visit: [string, ...number[]] = [];"
       ],
       "show": [0],
       "beats": [
@@ -297,10 +283,9 @@
           "say": "空の配列では、この型に代入できません。",
           "part": {
             "line": 1,
-            "text": "[]"
+            "text": "[]",
+            "nth": 2
           },
-          "nth": 2,
-          "type": [2, 3],
           "mark": [
             {
               "line": 1,
@@ -309,7 +294,7 @@
           ]
         },
         {
-          "say": "診断が指している不足分は、先頭の文字列です。",
+          "say": "このタプル型では、先頭の要素に文字列が要ります。",
           "part": {
             "line": 1,
             "text": "string"
@@ -324,16 +309,16 @@
       "title": "タプルの値を順に引数へ渡す",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "A spread argument must either have a tuple type or be passed to a rest parameter."
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
         },
         {
           "ref": "SRC-typescriptbook-functions-rest-parameters",
           "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-rest-parameters",
-          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
         }
       ],
       "code": [
@@ -383,7 +368,7 @@
         {
           "say": "room を広げても、閲覧室コードは西です。",
           "set": {
-            "shelfNos": "\u200b"
+            "shelfNos": "​"
           },
           "speech": "ルームを広げても、閲覧室コードは西です。",
           "part": {

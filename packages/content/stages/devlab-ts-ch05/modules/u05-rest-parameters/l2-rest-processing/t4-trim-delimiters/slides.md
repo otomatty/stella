@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-regexp-disjunction-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-mdn-js-regexp-reference-20261204]
+sourceRefs: [SRC-mdn-js-regexp-input-boundary-20261204, SRC-mdn-js-regexp-disjunction-20261204, SRC-mdn-js-regexp-quantifier-20261204, SRC-mdn-js-regexp-reference-20261204, SRC-mdn-js-string-replace-20261205]
 id: 5-2-4
 title: 両端の区切りだけを消す
 takeaway: "先頭か末尾に続くハイフンを空文字列に置き換えると、棚札の内側のハイフンを残せます。"

@@ -19288,6 +19288,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t2-field-default/video.json",
+      "scene": "compare-desk-results",
+      "contentHash": "4210c13d2fcdf51835e6efe23239cd0230636e3ef3c1bb5c78854817f3e51c84",
+      "checkedAt": "2026-12-05T07:57:05.041Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t2-field-default/video.json",
       "scene": "read-desk-reservations",
       "contentHash": "3fd75a980ec28d297731d0fbe2ee9536da745d862e0a2d5773d6874f6940fee4",
       "checkedAt": "2026-12-05T07:56:27.148Z",
@@ -19300,6 +19309,65 @@
       "scene": "set-desk-days-default",
       "contentHash": "98e98fb6ed2a67eaaf4f894794a7ecf6834cebd4e9366afbf6e98189ed7074a1",
       "checkedAt": "2026-12-05T07:56:34.673Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t2-field-default/video.json",
+      "scene": "trace-omitted-days",
+      "contentHash": "cb698521f5adb0292432ad3e149f27a90858e9791eece0c6fc3982d0a0717736",
+      "checkedAt": "2026-12-05T07:56:57.500Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
+      "scene": "bind-first-seat",
+      "contentHash": "3954dbef6a4e32961de376618e58d1851c888d9e85c4e471d2b76dfc3b036508",
+      "checkedAt": "2026-12-05T07:57:22.239Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "受け取る配列の型は角かっこの右に書きます。",
+          "reason": "提供された根拠には、配列の分割代入引数において受け取る配列の型注釈を角かっこの右に書くという構文上の記述が含まれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
+      "scene": "choose-first-seat-answer",
+      "contentHash": "949536bc197bb12f317833cb740041e424a2b3e7533f26af4ac7445c75bdf929",
+      "checkedAt": "2026-12-05T07:57:38.219Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
+      "scene": "choose-first-seat-quiz",
+      "contentHash": "7bf3675efc5be6a59b4cdc22f626ea14eedd6a6b70bf7d73a97c39daa3b93683",
+      "checkedAt": "2026-12-05T07:57:31.162Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
+      "scene": "read-seat-lines",
+      "contentHash": "c0367d290839d3f8bc5405c0dc4a684fdbb7ab7231461e82421c1bb7b418db67",
+      "checkedAt": "2026-12-05T07:57:12.755Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch05/modules/u06-destructured-parameters/l1-destructured-input/t3-array-parameter/video.json",
+      "scene": "trace-seat-number",
+      "contentHash": "59be86d4092fc13ec0e089f3b9a1f396ab22d6546186ad763a8a62828ae8adcb",
+      "checkedAt": "2026-12-05T07:57:45.151Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

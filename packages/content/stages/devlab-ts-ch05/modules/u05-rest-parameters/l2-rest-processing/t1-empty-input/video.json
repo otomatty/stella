@@ -15,16 +15,16 @@
       "title": "記録が空の日の平均欄",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-functions-rest-parameters",
-          "quote": "受け取った残余引数は配列になります。"
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
         },
         {
           "ref": "SRC-mdn-js-array-length-20261204",
           "quote": "The length data property of an Array instance represents the number of slots in that array."
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-number",
-          "quote": "JavaScriptでは、処理の結果、数値にならない場合にNaNを返すことがあります。"
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "If both operands are ±0, the result is NaN"
         }
       ],
       "code": [
@@ -391,8 +391,8 @@
           "quote": "The length data property of an Array instance represents the number of slots in that array."
         },
         {
-          "ref": "SRC-mdn-js-division-assignment-20261204",
-          "quote": "The division assignment (/=) operator performs division on the two operands and assigns the result to the left operand."
+          "ref": "SRC-mdn-js-division-20261205",
+          "quote": "The division (/) operator produces the quotient of its operands where the left operand is the dividend and the right operand is the divisor."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",

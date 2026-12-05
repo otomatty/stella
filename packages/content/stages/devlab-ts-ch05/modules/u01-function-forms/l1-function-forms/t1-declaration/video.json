@@ -129,8 +129,8 @@
       "title": "引数と戻り値の型を書く",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。型注釈を書いておくと、引数に意図しない型を書くとコンパイルエラーになります。"
         },
         {
           "ref": "SRC-typescriptlang-handbook-functions-20261205",
@@ -138,16 +138,11 @@
         },
         {
           "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "const value = increment(1);"
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
         }
       ],
-      "code": [
-        "function minutesLeft(used: number): number {",
-        "  return 60 - used;",
-        "}",
-        "console.log(minutesLeft(20));"
-      ],
-      "show": [0, 1, 2],
+      "code": ["function minutesLeft(used: number): number {"],
+      "show": true,
       "beats": [
         {
           "say": "かっこの中に、使った分数を受け取る引数 used と型を書きます。",
@@ -165,7 +160,36 @@
             "text": ": number",
             "nth": 2
           }
+        }
+      ]
+    },
+    {
+      "id": "call-named-minutes-left",
+      "kind": "code",
+      "role": "syntax",
+      "title": "関数名で使った分数を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "const value = increment(1);"
         },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function minutesLeft(used: number): number {",
+        "  return 60 - used;",
+        "}",
+        "console.log(minutesLeft(20));"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
         {
           "say": "その名前で使った分数を渡します。",
           "type": [3],

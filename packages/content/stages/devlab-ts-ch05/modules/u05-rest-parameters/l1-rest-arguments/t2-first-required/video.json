@@ -271,18 +271,13 @@
         {
           "ref": "SRC-typescriptbook-functions-function-parameters",
           "quote": "TypeScriptでは、関数の引数の数が一致していないとコンパイルエラーになります。"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-function-parameters",
-          "quote": "increment(); // 引数が足りない\nExpected 1 arguments, but got 0."
         }
       ],
       "code": [
         "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
         "  return `${roomCode}${shelfNos.length}棚`;",
         "}",
-        "shelfNotice();",
-        "// Expected at least 1 arguments, but got 0."
+        "shelfNotice();"
       ],
       "show": [0, 1, 2],
       "beats": [
@@ -295,12 +290,11 @@
           "type": [3]
         },
         {
-          "say": "この呼び出しは、引数が足りず型エラーになります。",
+          "say": "必須の引数が足りないので、コンパイルエラーになります。",
           "part": {
             "line": 3,
             "text": "shelfNotice"
           },
-          "type": [4],
           "mark": [
             {
               "line": 3,
@@ -328,8 +322,8 @@
           "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
         },
         {
           "ref": "SRC-mdn-js-array-length-20261204",

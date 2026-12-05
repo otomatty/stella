@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u05-rest-parameters@8",
-  "contentHash": "2285652851c5e50417eea38a978fda66d40cd9dfea5479a448be0e151aae27d3",
+  "unitId": "devlab-ts-ch05/u05-rest-parameters@9",
+  "contentHash": "98f2c7ac18edf9bf0b97b27e6d172b7be79283d7ac554cd3251ed0c20d2fe4e1",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,9 +9,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-rest-parameters",
         "SRC-typescriptlang-handbook-functions-20261205",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-rest-parameters-20261205"
       ],
-      "usedFor": "個数が決まっていない棚札を配列で受け取り、0 個の呼び出しも確かめる。 絵コンテでは、棚札が配列に集まる順番と引数を渡さない場合の結果を確認する。",
+      "usedFor": "個数が決まっていない棚札を配列で受け取り、0 個の呼び出しも確かめる。 絵コンテでは、棚札が配列に集まる順番と引数を渡さない場合の結果を確認する。 引数を渡さないと残余引数が空配列になることを示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -24,9 +25,10 @@
         "SRC-typescriptbook-functions-function-parameters",
         "SRC-mdn-js-array-length-20261204",
         "SRC-typescriptbook-values-types-variables-string",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-rest-parameters-20261205"
       ],
-      "usedFor": "必須の閲覧室コードと、0 個以上の棚番号を別々に受け取る。 絵コンテでは、必須の閲覧室コードと残る棚番号を分け、引数不足の型エラーを確認する。",
+      "usedFor": "必須の閲覧室コードと、0 個以上の棚番号を別々に受け取る。 絵コンテでは、必須の閲覧室コードと残る棚番号を分け、引数不足の型エラーを確認する。 必須引数だけを渡すと棚番号の配列は空になることを示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -53,9 +55,10 @@
         "SRC-typescriptlang-handbook-functions-20261205",
         "SRC-mdn-js-array-length-20261204",
         "SRC-typescriptbook-values-types-variables-string",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptlang-handbook-object-types-20261205"
       ],
-      "usedFor": "呼び出しに必要な文字列とその後に並ぶ任意個の数値を、タプル型で読む。 絵コンテでは、タプルの先頭と残りを読み、案内の関数に渡した結果を確認する。",
+      "usedFor": "呼び出しに必要な文字列とその後に並ぶ任意個の数値を、タプル型で読む。 絵コンテでは、タプルの先頭と残りを読み、案内の関数に渡した結果を確認する。 タプルの必須の先頭要素と、配列型で指定する残りの要素を示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -84,9 +87,11 @@
         "SRC-mdn-js-return-20261119",
         "SRC-typescriptbook-statements-for-of",
         "SRC-mdn-js-addition-assignment-20261203",
-        "SRC-mdn-js-division-assignment-20261204"
+        "SRC-mdn-js-division-assignment-20261204",
+        "SRC-mdn-js-rest-parameters-20261205",
+        "SRC-mdn-js-division-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。空なら先に戻る冊数の平均と、空配列に対する every・some の判定を確かめる。空のときに返す位置を選び、空の記録と二日分の記録の平均を確かめる。",
+      "usedFor": "スライドと絵コンテで参照。空なら先に戻る冊数の平均と、空配列に対する every・some の判定を確かめる。空のときに返す位置を選び、空の記録と二日分の記録の平均を確かめる。 空の残余引数を使ったときのゼロ除算と、記録があるときの除算を区別する。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -110,9 +115,10 @@
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
         "SRC-mdn-js-array-push",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-js-rest-parameters-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。読み取り専用の棚札配列を複数受け取り、部屋順に別の配列へ集める。棚札の配列を部屋ごとに受け取り、呼び出しの順に点検一覧へ加える。",
+      "usedFor": "スライドと絵コンテで参照。読み取り専用の棚札配列を複数受け取り、部屋順に別の配列へ集める。棚札の配列を部屋ごとに受け取り、呼び出しの順に点検一覧へ加える。 部屋を渡さないと残余引数が空配列になることを示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -123,9 +129,10 @@
         "SRC-mdn-js-regexp-input-boundary-20261204",
         "SRC-mdn-js-regexp-disjunction-20261204",
         "SRC-mdn-js-regexp-quantifier-20261204",
-        "SRC-mdn-js-regexp-reference-20261204"
+        "SRC-mdn-js-regexp-reference-20261204",
+        "SRC-mdn-js-string-replace-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。先頭と末尾の条件を組み合わせ、内側の区切りを残す正規表現を読む。両端の位置を指定する正規表現を選び、内側の区切りと空文字列の結果を確かめる。",
+      "usedFor": "スライドと絵コンテで参照。先頭と末尾の条件を組み合わせ、内側の区切りを残す正規表現を読む。両端の位置を指定する正規表現を選び、内側の区切りと空文字列の結果を確かめる。 正規表現の選択肢を区切る記号と、文字列の一致部分を置き換える操作を示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

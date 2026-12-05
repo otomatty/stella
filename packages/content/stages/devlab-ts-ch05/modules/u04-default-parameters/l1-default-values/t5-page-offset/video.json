@@ -411,12 +411,12 @@
           }
         },
         {
-          "say": "端末には、予約番号 107 と 108 が表示されます。",
-          "speech": "端末には、予約番号ひゃくななとひゃくはちが表示されます。",
+          "say": "戻り値は、予約番号の 107 と 108 が入った配列です。",
           "part": {
             "line": 8,
             "text": "holdPage(2)"
-          }
+          },
+          "speech": "戻り値は、予約番号のひゃくななとひゃくはちが入った配列です。"
         }
       ]
     },
@@ -500,7 +500,7 @@
           "set": {
             "pageNo": "3",
             "start": "12",
-            "戻り値": "\u200b"
+            "戻り値": "​"
           }
         },
         {
@@ -526,8 +526,8 @@
           "quote": "Returns true if the left operand is less than the right operand."
         },
         {
-          "ref": "SRC-typescriptbook-statements-if-else",
-          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "message Optional\n\nA human-readable description of the error."
         },
         {
           "ref": "SRC-typescriptbook-statements-exception",
@@ -548,7 +548,7 @@
       "show": [0, 1, 2, 3, 4, 5, 6, 7],
       "panel": {
         "kind": "values",
-        "items": ["pageNo", "メッセージ"]
+        "items": ["pageNo", "エラーの説明"]
       },
       "beats": [
         {
@@ -579,15 +579,15 @@
           }
         },
         {
-          "say": "例外のメッセージは「頁を確認」です。",
-          "speech": "例外のメッセージはページを確認です。",
+          "say": "new Error に渡した文字列が、エラーの説明になります。",
           "part": {
             "line": 3,
             "text": "\"頁を確認\""
           },
           "set": {
-            "メッセージ": "頁を確認"
-          }
+            "エラーの説明": "頁を確認"
+          },
+          "speech": "ニューエラーに渡した文字列が、エラーの説明になります。"
         }
       ]
     }

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-mdn-js-array-length-20261204, SRC-mdn-js-array-every-20261203, SRC-mdn-js-array-some, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-for-of, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-division-assignment-20261204]
+sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-mdn-js-array-length-20261204, SRC-mdn-js-array-every-20261203, SRC-mdn-js-array-some, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-typescriptbook-statements-for-of, SRC-mdn-js-addition-assignment-20261203, SRC-mdn-js-division-assignment-20261204, SRC-mdn-js-rest-parameters-20261205, SRC-mdn-js-division-20261205]
 id: 5-2-1
 title: 引数が 0 個のときの結果を決める
 takeaway: "冊数の記録が空なら先に 0 を返し、記録があるときだけ合計を件数で割ります。"

@@ -196,8 +196,8 @@
           "quote": "function func(...params) {\n  console.log(params);\n}\nfunc(1, 2, 3);\n[ 1, 2, 3 ]"
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
@@ -346,8 +346,8 @@
           "quote": "受け取った残余引数は配列になります。"
         },
         {
-          "ref": "SRC-typescriptlang-handbook-functions-20261205",
-          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",

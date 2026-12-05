@@ -78,7 +78,7 @@
         },
         {
           "ref": "SRC-mdn-js-regexp-disjunction-20261204",
-          "quote": "A disjunction specifies multiple alternatives. Any alternative matching the input causes the entire disjunction to be matched."
+          "quote": "The | regular expression operator separates two or more alternatives."
         },
         {
           "ref": "SRC-mdn-js-regexp-quantifier-20261204",
@@ -262,8 +262,8 @@
           "quote": "g\tGlobal search.\tglobal"
         },
         {
-          "ref": "SRC-mdn-js-regexp-input-boundary-20261204",
-          "quote": "The following example removes trailing slashes from a URL string:"
+          "ref": "SRC-mdn-js-string-replace-20261205",
+          "quote": "The replace() method of String values returns a new string with one, some, or all matches of a pattern replaced by a replacement. The pattern can be a string or a RegExp, and the replacement can be a string or a function called for each match."
         }
       ],
       "code": [

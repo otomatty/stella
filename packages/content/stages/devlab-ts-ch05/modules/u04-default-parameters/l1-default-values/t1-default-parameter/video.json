@@ -12,15 +12,19 @@
       "id": "desk-code-at-call",
       "kind": "code",
       "role": "example",
-      "title": "北を呼び出し側で指定する",
+      "title": "既定値の北を定義に書く",
       "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptのデフォルト引数は、引数の右に=とデフォルト値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
         {
           "ref": "SRC-typescriptbook-values-types-variables-string",
           "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
-        },
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
         }
       ],
       "code": [
@@ -309,8 +313,8 @@
         {
           "say": "南を指定する日は、呼び出しに南を書きます。",
           "set": {
-            "deskCode": "\u200b",
-            "案内": "\u200b"
+            "deskCode": "​",
+            "案内": "​"
           },
           "part": {
             "line": 4,
@@ -344,7 +348,7 @@
       "id": "show-desk-results",
       "kind": "code",
       "role": "apply",
-      "title": "端末に出る二つの窓口案内",
+      "title": "二つの窓口案内を確かめる",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
@@ -382,7 +386,7 @@
       },
       "beats": [
         {
-          "say": "窓口を省略すると、「北窓口へ」が表示されます。",
+          "say": "窓口を省略すると、「北窓口へ」が返ります。",
           "part": {
             "line": 3,
             "text": "showDesk()"
@@ -390,7 +394,7 @@
           "row": [0]
         },
         {
-          "say": "南を指定すると、「南窓口へ」が表示されます。",
+          "say": "南を指定すると、「南窓口へ」が返ります。",
           "part": {
             "line": 4,
             "text": "showDesk(\"南\")"

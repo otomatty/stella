@@ -319,8 +319,8 @@
         {
           "say": "次は数値の 7 を渡します。",
           "set": {
-            "days": "\u200b",
-            "戻り値": "\u200b"
+            "days": "​",
+            "戻り値": "​"
           },
           "speech": "次は数値のななを渡します。",
           "part": {
@@ -358,7 +358,7 @@
       "id": "loan-hours-results",
       "kind": "code",
       "role": "apply",
-      "title": "端末に表示される貸出時間",
+      "title": "二つの貸出時間を確かめる",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-functions-20261205",
@@ -428,17 +428,19 @@
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
           "quote": "function foo(x = 1) {}\n(parameter) x: number"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "一方JavaScriptでは、ダブルクォートでもシングルクォートでもまったく同じstring型になります。"
         }
       ],
       "code": [
         "function loanLimit(days = 14): number {",
         "  return days * 24;",
         "}",
-        "console.log(loanLimit(\"7\"));",
-        "",
-        "// Argument of type 'string' is not assignable to parameter of type 'number'."
+        "console.log(loanLimit(\"7\"));"
       ],
-      "show": [0, 1, 2, 4],
+      "show": [0, 1, 2],
       "beats": [
         {
           "say": "引用符で囲んだ 7 は文字列です。",
@@ -447,13 +449,7 @@
             "line": 3,
             "text": "\"7\""
           },
-          "type": [3],
-          "mark": [
-            {
-              "line": 3,
-              "kind": "cross"
-            }
-          ]
+          "type": [3]
         },
         {
           "say": "引数の型は number です。",
@@ -464,9 +460,17 @@
           }
         },
         {
-          "say": "文字列は数値の引数に渡せないと表示されます。",
-          "type": [5],
-          "focus": [5]
+          "say": "数値の引数に文字列を渡すと、コンパイルエラーになります。",
+          "part": {
+            "line": 3,
+            "text": "loanLimit(\"7\")"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u01-function-forms@8",
-  "contentHash": "2562e9441c6cf706e4e2b89e8f292a2e7260e36b5fefc4501d1bdf5a50f3bd45",
+  "unitId": "devlab-ts-ch05/u01-function-forms@9",
+  "contentHash": "1dec6a56e46253330b8540de15a1d16666d66c9111a25dcdb15200eb94d9c8ea",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -12,9 +12,11 @@
         "SRC-typescriptbook-functions-function-is-a-value",
         "SRC-mdn-js-return-20261119",
         "SRC-typescriptbook-functions-pass-by-value",
-        "SRC-typescriptlang-handbook-functions-20261205"
+        "SRC-typescriptlang-handbook-functions-20261205",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。名前で宣言した関数を呼び、引数から残り閲覧時間が返る流れを説明。絵コンテの declare-minutes-left では function と関数名の位置を、annotate-minutes-left では引数と戻り値の型注釈、閉じかっこの後ろのコロン、関数名を使った呼び出しを説明。",
+      "usedFor": "スライドと絵コンテで参照。名前で宣言した関数を呼び、引数から残り閲覧時間が返る流れを説明。絵コンテの annotate-minutes-left で引数と戻り値の型注釈を、call-named-minutes-left で関数名を使った呼び出しとコンソール出力を示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -64,9 +66,10 @@
         "SRC-typescriptbook-functions-function-declaration",
         "SRC-typescriptbook-functions-arrow-functions",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-mdn-js-return-20261119"
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。利用時間を分にそろえ、その値を枠を数える関数に渡す流れを説明。",
+      "usedFor": "スライドと絵コンテで参照。利用時間を分にそろえ、その値を枠を数える関数に渡す流れを説明。 予約情報を渡す呼び出しと、枠数のコンソール出力を示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

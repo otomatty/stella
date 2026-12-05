@@ -21,6 +21,10 @@
         {
           "ref": "SRC-mdn-js-comparison-20261119",
           "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
         }
       ],
       "code": [
@@ -505,6 +509,10 @@
         {
           "ref": "SRC-mdn-js-return-20261119",
           "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
         }
       ],
       "code": [

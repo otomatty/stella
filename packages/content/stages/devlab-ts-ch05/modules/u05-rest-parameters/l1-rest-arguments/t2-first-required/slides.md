@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-typescriptbook-functions-function-parameters, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptlang-handbook-functions-20261205, SRC-typescriptbook-functions-function-parameters, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-values-types-variables-string, SRC-mdn-js-return-20261119, SRC-mdn-js-rest-parameters-20261205]
 id: 5-1-2
 title: 先頭の引数を必須にする
 takeaway: "必須の引数を残余引数の前に置くと、先頭の値を受け取ったうえで残りを配列に集められます。"

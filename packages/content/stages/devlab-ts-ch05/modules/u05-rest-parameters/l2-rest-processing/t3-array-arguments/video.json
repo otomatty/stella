@@ -359,8 +359,8 @@
       "title": "二部屋の一覧と空の一覧を確かめる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-functions-rest-parameters",
-          "quote": "受け取った残余引数は配列になります。"
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
         },
         {
           "ref": "SRC-typescriptbook-statements-for-of",

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-array-push, SRC-typescriptbook-statements-for-of, SRC-mdn-js-return-20261119]
+sourceRefs: [SRC-typescriptbook-functions-rest-parameters, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-array-push, SRC-typescriptbook-statements-for-of, SRC-mdn-js-return-20261119, SRC-mdn-js-rest-parameters-20261205]
 id: 5-2-3
 title: 配列を何個でも受け取る
 takeaway: "残余引数の要素型を配列にすると、閲覧室ごとの棚札の配列を必要な数だけ受け取れます。"

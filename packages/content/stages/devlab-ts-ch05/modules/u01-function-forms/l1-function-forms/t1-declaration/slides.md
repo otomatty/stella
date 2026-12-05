@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-function-declaration, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-functions-function-is-a-value, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptlang-handbook-functions-20261205]
+sourceRefs: [SRC-typescriptbook-functions-function-declaration, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-functions-function-is-a-value, SRC-mdn-js-return-20261119, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptlang-handbook-functions-20261205, SRC-typescriptbook-functions-function-parameters, SRC-mdn-api-console-log-20261205]
 id: 1-1-1
 title: 宣言した関数を名前で呼ぶ
 takeaway: "関数宣言では function の直後に名前を書き、その名前で呼び出します。"
