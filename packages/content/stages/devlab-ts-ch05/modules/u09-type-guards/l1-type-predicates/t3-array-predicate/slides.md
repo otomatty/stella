@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-mdn-js-array-every-20261203, SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-mdn-js-array-isarray-20261204, SRC-mdn-js-array-every-20261203, SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-unknown, SRC-mdn-js-logical-and-20261119, SRC-mdn-js-typeof, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-length-20261204, SRC-typescriptlang-release-notes-5-5-20261205]
 id: 9-1-3
 title: 要素を確認した配列に絞る
 takeaway: "配列かどうかと各要素の型を順に確かめると、型述語で配列全体の型を絞れます。"

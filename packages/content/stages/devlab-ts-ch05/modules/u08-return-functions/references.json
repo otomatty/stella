@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u08-return-functions@7",
-  "contentHash": "103705f2ecfa38ba1aa324330e671bdfea43a1e47af0c87ab24de08291c02329",
+  "unitId": "devlab-ts-ch05/u08-return-functions@8",
+  "contentHash": "06dfbeb0fdee762e176a4daa342fc9fb08c1771a98021ad37ceff9b2ba58c7a1",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -141,8 +141,14 @@
     },
     {
       "contentId": "l3-state-operations/t1-pop-last/slides.md",
-      "sourceRefs": ["SRC-mdn-js-array-pop-20261205", "SRC-mdn-js-closures-20261205"],
-      "usedFor": "pop の戻り値、元の配列の変更、空配列での undefined を返却資料で説明。",
+      "sourceRefs": [
+        "SRC-mdn-js-array-pop-20261205",
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。返却箱の末尾を取り出し、残った配列と空のときの戻り値をコード例と確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -152,9 +158,13 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-index-signature",
         "SRC-mdn-js-closures-20261205",
-        "SRC-typescriptbook-functions-callback-functions"
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-js-string-length-20261130",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "インデックス型のオブジェクトに入力別の幅を保持し、0 を含む登録済みの結果を再利用する例。",
+      "usedFor": "スライドと絵コンテで参照。棚札をキーにして幅を保存し、空欄の幅も再利用する流れをコード例と確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -164,9 +174,15 @@
       "sourceRefs": [
         "SRC-mdn-js-array-length-20261204",
         "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
-        "SRC-mdn-js-closures-20261205"
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-addition-assignment-20261203",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "配列の長さと余りで添字を回す処理と、空配列の拒否や添字アクセスで残る undefined の確認を説明。",
+      "usedFor": "スライドと絵コンテで参照。窓口の数で割った余りと、空配列や添字で取得できない場合の扱いをコード例と確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -176,9 +192,11 @@
       "sourceRefs": [
         "SRC-typescriptbook-functions-callback-functions",
         "SRC-typescriptbook-functions-function-type-declaration",
-        "SRC-mdn-js-closures-20261205"
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "受け取った関数の先頭引数をクロージャで固定し、残りが届いてから呼ぶ部分適用の例。",
+      "usedFor": "スライドと絵コンテで参照。先に固定した部屋と、あとから届く棚番号を元の関数に渡す流れをコード例と確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -187,9 +205,12 @@
       "contentId": "l3-state-operations/t5-nullish-assignment/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-nullish-coalescing-assignment-20261205",
-        "SRC-mdn-js-closures-20261205"
+        "SRC-mdn-js-closures-20261205",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "左辺が null または undefined の場合だけ右辺を評価して代入する仕組みと、保存済みの結果の再利用を説明。",
+      "usedFor": "スライドと絵コンテで参照。開館案内の初回作成と保存済みの案内の再利用をコード例と確認問題で説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

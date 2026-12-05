@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚番号 `shelfMark: number | string` を数値の型ガードで調べ、偽の分岐では文字列の棚札として扱える。",
+    "stuck": "数値の型ガードが偽になったあとに、棚札を文字列として扱えるか迷う。",
+    "points": ["数値の型ガードが偽なら数値が候補から外れ、残った文字列を棚札の表示に使える。"],
+    "leaveOut": ["型述語の自動推論や、三つ以上の候補がある型は扱わない。"]
+  },
+  "summary": ["偽の分岐では number が候補から外れます", "NaN の確認は数値の分岐で行います"],
+  "scenes": [
+    {
+      "id": "shelf-mark-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "棚を指定する番号と文字",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "slice() は 1 つの文字列からテキストを取り出し、新しい文字列を返します。"
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function shelfLabel(shelfMark: number | string): string {",
+        "  if (isNumericInput(shelfMark)) {",
+        "    return Number.isNaN(shelfMark) ? \"番号を確認\" : \"番号棚\";",
+        "  }",
+        "  return shelfMark.slice(0, 6);",
+        "}",
+        "console.log(shelfLabel(12));",
+        "console.log(shelfLabel(\"西\"));",
+        "console.log(shelfLabel(NaN));"
+      ],
+      "show": [3, 7, 8, 9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["shelfMark"]
+      },
+      "beats": [
+        {
+          "say": "棚を指定する欄には二種類の値が来ます。",
+          "part": {
+            "line": 3,
+            "text": "number | string"
+          }
+        },
+        {
+          "say": "12 は番号で指定する棚です。",
+          "speech": "じゅうには番号で指定する棚です。",
+          "part": {
+            "line": 9,
+            "text": "shelfLabel(12)"
+          },
+          "set": {
+            "shelfMark": "12"
+          }
+        },
+        {
+          "say": "西は文字で指定する棚です。",
+          "part": {
+            "line": 10,
+            "text": "shelfLabel(\"西\")"
+          },
+          "set": {
+            "shelfMark": "\"西\""
+          }
+        },
+        {
+          "say": "文字の棚札はどこで読み取れるでしょうか。",
+          "part": {
+            "line": 7,
+            "text": "shelfMark.slice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-false-shelf-mark",
+      "kind": "code",
+      "role": "syntax",
+      "title": "偽の分岐に残る文字列",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns false then x does not have type T."
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "slice() は 1 つの文字列からテキストを取り出し、新しい文字列を返します。"
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function shelfLabel(shelfMark: number | string): string {",
+        "  if (isNumericInput(shelfMark)) {",
+        "    return Number.isNaN(shelfMark) ? \"番号を確認\" : \"番号棚\";",
+        "  }",
+        "  return shelfMark.slice(0, 6);",
+        "}",
+        "console.log(shelfLabel(12));",
+        "console.log(shelfLabel(\"西\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfMark", "判定の input", "判定", "絞った型"]
+      },
+      "beats": [
+        {
+          "say": "文字の西が shelfMark に入ります。",
+          "speech": "文字の西がシェルフマークに入ります。",
+          "part": {
+            "line": 10,
+            "text": "shelfLabel(\"西\")"
+          },
+          "set": {
+            "shelfMark": "\"西\""
+          }
+        },
+        {
+          "say": "棚札を数値の判定に渡します。",
+          "part": {
+            "line": 4,
+            "text": "isNumericInput(shelfMark)"
+          },
+          "set": {
+            "判定の input": "\"西\""
+          }
+        },
+        {
+          "say": "文字列を調べると、数値の判定は false です。",
+          "speech": "文字列を調べると、数値の判定はフォールスです。",
+          "part": {
+            "line": 1,
+            "text": "typeof input === \"number\""
+          },
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "偽の分岐では number が候補から外れます。",
+          "speech": "偽の分岐ではナンバーが候補から外れます。",
+          "part": {
+            "line": 0,
+            "text": "input is number"
+          }
+        },
+        {
+          "say": "残った string として棚札を読めます。",
+          "speech": "残ったストリングとして棚札を読めます。",
+          "part": {
+            "line": 7,
+            "text": "shelfMark.slice"
+          },
+          "set": {
+            "絞った型": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-number-only-test-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "偽の分岐に文字列だけを残す判定",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型には、NaNとInfinityという特殊な値があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "値がNaNであるかのチェックはNumber.isNaNを用います。"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns false then x does not have type T."
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "// A",
+        "  return typeof input === \"number\";",
+        "// B",
+        "  return Number.isNaN(input);",
+        "// C",
+        "  return typeof input === \"number\" && !Number.isNaN(input);",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "数値をすべて真にする行はどれですか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-number-only-test-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "数値を判定する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型には、NaNとInfinityという特殊な値があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "値がNaNであるかのチェックはNumber.isNaNを用います。"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns false then x does not have type T."
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "// A",
+        "  return typeof input === \"number\";",
+        "// B",
+        "  return Number.isNaN(input);",
+        "// C",
+        "  return typeof input === \"number\" && !Number.isNaN(input);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、NaN も数値として真になります。",
+          "speech": "エーは、ナンも数値として真になります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 2,
+            "text": "typeof input"
+          }
+        },
+        {
+          "say": "B は、12 も偽になり、文字列の分岐に進みます。",
+          "speech": "ビーは、じゅうにも偽になり、文字列の分岐に進みます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、NaN が偽になり、文字列の分岐に進みます。",
+          "speech": "シーは、ナンが偽になり、文字列の分岐に進みます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-nan-after-narrowing",
+      "kind": "code",
+      "role": "apply",
+      "title": "数値の分岐で番号を確認",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型には、NaNとInfinityという特殊な値があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "値がNaNであるかのチェックはNumber.isNaNを用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function shelfLabel(shelfMark: number | string): string {",
+        "  if (isNumericInput(shelfMark)) {",
+        "    return Number.isNaN(shelfMark) ? \"番号を確認\" : \"番号棚\";",
+        "  }",
+        "  return shelfMark.slice(0, 6);",
+        "}",
+        "console.log(shelfLabel(12));",
+        "console.log(shelfLabel(\"西\"));",
+        "console.log(shelfLabel(NaN));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfMark", "判定の input", "数値の判定", "NaN の確認", "結果"]
+      },
+      "beats": [
+        {
+          "say": "NaN が shelfMark に入ります。",
+          "speech": "ナンがシェルフマークに入ります。",
+          "part": {
+            "line": 11,
+            "text": "shelfLabel(NaN)"
+          },
+          "set": {
+            "shelfMark": "NaN"
+          }
+        },
+        {
+          "say": "数値の判定にも NaN を渡します。",
+          "speech": "数値の判定にもナンを渡します。",
+          "part": {
+            "line": 4,
+            "text": "isNumericInput(shelfMark)"
+          },
+          "set": {
+            "判定の input": "NaN"
+          }
+        },
+        {
+          "say": "NaN は number の値なので、判定は true です。",
+          "speech": "ナンはナンバーの値なので、判定はトゥルーです。",
+          "focus": [1],
+          "set": {
+            "数値の判定": "true"
+          }
+        },
+        {
+          "say": "NaN の確認は数値の分岐で行います。",
+          "speech": "ナンの確認は数値の分岐で行います。",
+          "part": {
+            "line": 5,
+            "text": "Number.isNaN(shelfMark)"
+          },
+          "set": {
+            "NaN の確認": "true"
+          }
+        },
+        {
+          "say": "番号を確認という案内を返します。",
+          "part": {
+            "line": 5,
+            "text": "\"番号を確認\""
+          },
+          "set": {
+            "結果": "番号を確認"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-labels",
+      "kind": "code",
+      "role": "apply",
+      "title": "番号棚と文字の棚札の表示",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "値がNaNであるかのチェックはNumber.isNaNを用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function shelfLabel(shelfMark: number | string): string {",
+        "  if (isNumericInput(shelfMark)) {",
+        "    return Number.isNaN(shelfMark) ? \"番号を確認\" : \"番号棚\";",
+        "  }",
+        "  return shelfMark.slice(0, 6);",
+        "}",
+        "console.log(shelfLabel(12));",
+        "console.log(shelfLabel(\"西\"));",
+        "console.log(shelfLabel(NaN));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfLabel(12)",
+            "result": "番号棚"
+          },
+          {
+            "call": "shelfLabel(\"西\")",
+            "result": "西"
+          },
+          {
+            "call": "shelfLabel(NaN)",
+            "result": "番号を確認"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "12 は番号棚という案内になります。",
+          "speech": "じゅうには番号棚という案内になります。",
+          "focus": [9],
+          "row": [0]
+        },
+        {
+          "say": "西は一文字の棚札なので、そのまま返ります。",
+          "focus": [10],
+          "row": [1]
+        },
+        {
+          "say": "NaN だけは、番号を確認という案内になります。",
+          "speech": "ナンだけは、番号を確認という案内になります。",
+          "focus": [11],
+          "row": [2]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptlang-release-notes-5-5-20261205, SRC-typescriptbook-values-types-variables-number]
+sourceRefs: [SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptlang-release-notes-5-5-20261205, SRC-typescriptbook-values-types-variables-number, SRC-mdn-js-typeof, SRC-mdn-js-string-slice, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 9-1-2
 title: 偽の分岐の型を確かめる
 takeaway: "型述語の判定が false なら、呼び出し側の型からその候補が外れます。"

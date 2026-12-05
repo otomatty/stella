@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-function-type-declaration, SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-function-type-declaration, SRC-mdn-js-closures-20261205, SRC-typescriptbook-values-types-variables-string, SRC-mdn-api-console-log-20261205]
 id: 8-3-4
 title: 最初の引数の値を先に固定する
 takeaway: "最初の引数を固定した関数を返すと、残りの引数だけで元の処理を呼べます。"

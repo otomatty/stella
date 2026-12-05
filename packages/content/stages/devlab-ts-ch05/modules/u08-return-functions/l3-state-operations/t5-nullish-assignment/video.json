@@ -1,0 +1,468 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`notice ??= readNotice()` と書き、まだ無い場合だけ開館案内を作って保存できる。",
+    "stuck": "保存した案内があるのに、表示のたびに作り直してしまう。",
+    "points": ["notice が未作成のときだけ readNotice を呼び、戻った案内を同じ変数に保存する。"],
+    "leaveOut": ["null や undefined 自体を計算済みの結果として保存する方法。"]
+  },
+  "summary": [
+    "値が無いときだけ代入します。",
+    "最初の呼び出しで開館中を保存します。",
+    "保存済みなら右の関数を呼びません。"
+  ],
+  "scenes": [
+    {
+      "id": "notice-before-display",
+      "kind": "code",
+      "role": "example",
+      "title": "案内を表示する前の状態",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function prepareNotice(readNotice: () => string): () => string {",
+        "  let notice: string | undefined;",
+        "  return () => {",
+        "    notice ??= readNotice();",
+        "    return notice;",
+        "  };",
+        "}",
+        "const show = prepareNotice(() => {",
+        "  console.log(\"作成\");",
+        "  return \"開館中\";",
+        "});",
+        "console.log(show());",
+        "console.log(show());"
+      ],
+      "show": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11],
+      "panel": {
+        "kind": "values",
+        "items": ["notice"]
+      },
+      "beats": [
+        {
+          "say": "案内を保存する notice は初めは undefined です。",
+          "speech": "案内を保存するノーティスは初めはアンディファインドです。",
+          "set": {
+            "notice": "undefined"
+          },
+          "part": {
+            "line": 1,
+            "text": "notice"
+          }
+        },
+        {
+          "say": "案内を作る関数を prepareNotice に渡します。",
+          "speech": "案内を作る関数をプリペアノーティスに渡します。",
+          "focus": [7, 8, 9]
+        },
+        {
+          "say": "案内を作ったときは作成と表示します。",
+          "part": {
+            "line": 8,
+            "text": "\"作成\""
+          }
+        },
+        {
+          "say": "2 回目の表示では、前の案内を使いたいところです。",
+          "speech": "二回目の表示では、前の案内を使いたいところです。",
+          "type": [12],
+          "focus": [12]
+        }
+      ]
+    },
+    {
+      "id": "assign-missing-notice",
+      "kind": "code",
+      "role": "syntax",
+      "title": "案内が無いときだけ作って入れる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The nullish coalescing assignment (??=) operator, also known as the logical nullish assignment operator, only evaluates the right operand and assigns to the left if the left operand is nullish (null or undefined)."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "In fact, if x is not nullish, y is not evaluated at all."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        }
+      ],
+      "code": [
+        "function prepareNotice(readNotice: () => string): () => string {",
+        "  let notice: string | undefined;",
+        "  return () => {",
+        "    notice ??= readNotice();",
+        "    return notice;",
+        "  };",
+        "}",
+        "const show = prepareNotice(() => {",
+        "  console.log(\"作成\");",
+        "  return \"開館中\";",
+        "});"
+      ],
+      "show": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["notice", "右の関数"]
+      },
+      "beats": [
+        {
+          "say": "返した関数が外側の notice を使います。",
+          "speech": "返した関数が外側のノーティスを使います。",
+          "focus": [1, 2],
+          "set": {
+            "notice": "undefined"
+          }
+        },
+        {
+          "say": "値が無いときだけ代入します。",
+          "type": [3],
+          "term": {
+            "text": "??=",
+            "note": "値が無いときだけ代入"
+          },
+          "part": {
+            "line": 3,
+            "text": "??="
+          }
+        },
+        {
+          "say": "左が undefined か null なら右の式を実行します。",
+          "speech": "左がアンディファインドかヌルなら右の式を実行します。",
+          "set": {
+            "右の関数": "実行する"
+          },
+          "part": {
+            "line": 3,
+            "text": "readNotice()"
+          }
+        },
+        {
+          "say": "最初の呼び出しで開館中を保存します。",
+          "set": {
+            "notice": "\"開館中\""
+          },
+          "part": {
+            "line": 3,
+            "text": "notice"
+          }
+        },
+        {
+          "say": "保存済みなら右の関数を呼びません。",
+          "focus": [3, 4],
+          "set": {
+            "右の関数": "実行しない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-notice-assignment-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "案内を一度だけ作る行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The nullish coalescing assignment (??=) operator, also known as the logical nullish assignment operator, only evaluates the right operand and assigns to the left if the left operand is nullish (null or undefined)."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "In fact, if x is not nullish, y is not evaluated at all."
+        }
+      ],
+      "code": [
+        "function prepareNotice(readNotice: () => string): () => string {",
+        "  let notice: string | undefined;",
+        "  return () => {",
+        "// A",
+        "    notice = readNotice();",
+        "// B",
+        "    notice ??= \"開館中\";",
+        "// C",
+        "    notice ??= readNotice();"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "案内が無いときだけ右の関数を呼ぶ行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-notice-assignment-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "案内を一度だけ作る行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An assignment operator assigns a value to its left operand based on the value of its right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The nullish coalescing assignment (??=) operator, also known as the logical nullish assignment operator, only evaluates the right operand and assigns to the left if the left operand is nullish (null or undefined)."
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "In fact, if x is not nullish, y is not evaluated at all."
+        }
+      ],
+      "code": [
+        "function prepareNotice(readNotice: () => string): () => string {",
+        "  let notice: string | undefined;",
+        "  return () => {",
+        "// A",
+        "    notice = readNotice();",
+        "// B",
+        "    notice ??= \"開館中\";",
+        "// C",
+        "    notice ??= readNotice();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、保存済みでも右の関数を呼びます。",
+          "speech": "エーは、保存済みでも右の関数を呼びます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列をそのまま入れるので、関数は呼びません。",
+          "speech": "ビーは、文字列をそのまま入れるので、関数は呼びません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、案内が無いときだけ右の関数を呼びます。",
+          "speech": "シーは、案内が無いときだけ右の関数を呼びます。",
+          "focus": [7, 8],
+          "part": {
+            "line": 8,
+            "text": "notice ??= readNotice();"
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-first-notice",
+      "kind": "code",
+      "role": "explain",
+      "title": "初回の案内を作る順番",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "The nullish coalescing assignment (??=) operator, also known as the logical nullish assignment operator, only evaluates the right operand and assigns to the left if the left operand is nullish (null or undefined)."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function prepareNotice(readNotice: () => string): () => string {",
+        "  let notice: string | undefined;",
+        "  return () => {",
+        "    notice ??= readNotice();",
+        "    return notice;",
+        "  };",
+        "}",
+        "const show = prepareNotice(() => {",
+        "  console.log(\"作成\");",
+        "  return \"開館中\";",
+        "});",
+        "console.log(show());"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "values",
+        "items": ["notice", "右の関数", "表示", "show の戻り値"]
+      },
+      "beats": [
+        {
+          "say": "初回は show を呼ぶ前の notice が undefined です。",
+          "speech": "初回はショウを呼ぶ前のノーティスがアンディファインドです。",
+          "type": [11],
+          "set": {
+            "notice": "undefined"
+          },
+          "part": {
+            "line": 11,
+            "text": "show()"
+          }
+        },
+        {
+          "say": "渡した関数を readNotice から呼びます。",
+          "speech": "渡した関数をリードノーティスから呼びます。",
+          "set": {
+            "右の関数": "実行する"
+          },
+          "part": {
+            "line": 3,
+            "text": "readNotice()"
+          }
+        },
+        {
+          "say": "作成と表示されます。",
+          "set": {
+            "表示": "作成"
+          },
+          "part": {
+            "line": 8,
+            "text": "\"作成\""
+          }
+        },
+        {
+          "say": "右の関数が返した開館中が notice に入ります。",
+          "speech": "右の関数が返した開館中がノーティスに入ります。",
+          "set": {
+            "notice": "\"開館中\""
+          },
+          "part": {
+            "line": 9,
+            "text": "\"開館中\""
+          }
+        },
+        {
+          "say": "show の戻り値も開館中です。",
+          "speech": "ショウの戻り値も開館中です。",
+          "set": {
+            "show の戻り値": "\"開館中\""
+          },
+          "part": {
+            "line": 4,
+            "text": "return notice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuse-made-notice",
+      "kind": "code",
+      "role": "apply",
+      "title": "保存した案内をもう一度出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-assignment-20261205",
+          "quote": "In fact, if x is not nullish, y is not evaluated at all."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function prepareNotice(readNotice: () => string): () => string {",
+        "  let notice: string | undefined;",
+        "  return () => {",
+        "    notice ??= readNotice();",
+        "    return notice;",
+        "  };",
+        "}",
+        "const show = prepareNotice(() => {",
+        "  console.log(\"作成\");",
+        "  return \"開館中\";",
+        "});",
+        "console.log(show());",
+        "console.log(show());"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "show()",
+            "result": "\"開館中\"",
+            "note": "作成あり"
+          },
+          {
+            "call": "show()",
+            "result": "\"開館中\"",
+            "note": "作成なし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "1 回目は作成のあとに開館中が表示されます。",
+          "speech": "一回目は作成のあとに開館中が表示されます。",
+          "type": [11],
+          "row": [0]
+        },
+        {
+          "say": "2 回目は右の関数を飛ばします。",
+          "speech": "二回目は右の関数を飛ばします。",
+          "type": [12],
+          "part": {
+            "line": 3,
+            "text": "readNotice()"
+          }
+        },
+        {
+          "say": "保存していた開館中だけが表示されます。",
+          "row": [1],
+          "part": {
+            "line": 4,
+            "text": "return notice"
+          }
+        }
+      ]
+    }
+  ]
+}

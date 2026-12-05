@@ -1,0 +1,442 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`labelFor(roomCode, shelfNo)` の `roomCode` を `\"東\"` に固定し、棚番号だけで表示を作れる関数を返せる。",
+    "stuck": "元の関数を渡す時点と、固定した部屋で呼ぶ時点を混同しやすい。",
+    "points": ["部屋だけを外側で固定して、あとから届く棚番号と一緒に元の関数に渡す。"],
+    "leaveOut": ["複数の引数を固定する汎用の関数。"]
+  },
+  "summary": [
+    "部屋は bindRoom で先に固定します。",
+    "east に渡すのは棚番号だけです。",
+    "labelFor には部屋と棚番号が届きます。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-label-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "元の表示には部屋と番号が必要",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "type 型の名前 = (引数名: 引数の型) => 戻り値の型;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "type ShelfLabel = (roomCode: string, shelfNo: number) => string;",
+        "function labelFor(roomCode: string, shelfNo: number): string {",
+        "  return `${roomCode}棚${shelfNo}`;",
+        "}"
+      ],
+      "show": [1, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "元の labelFor は部屋と棚番号を受け取ります。",
+          "speech": "元のレーベルフォーは部屋と棚番号を受け取ります。",
+          "focus": [1]
+        },
+        {
+          "say": "東の部屋なら、部屋の値はいつも東です。",
+          "set": {
+            "roomCode": "\"東\""
+          },
+          "part": {
+            "line": 2,
+            "text": "${roomCode}"
+          }
+        },
+        {
+          "say": "棚番号だけを端末で入力したいところです。",
+          "part": {
+            "line": 2,
+            "text": "${shelfNo}"
+          }
+        },
+        {
+          "say": "表示を作る処理の型が ShelfLabel です。",
+          "speech": "表示を作る処理の型がシェルフレーベルです。",
+          "type": [0],
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "fix-east-room",
+      "kind": "code",
+      "role": "syntax",
+      "title": "部屋を先に固定する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Running this code has exactly the same effect as the previous example of the init() function above. What's different (and interesting) is that the displayName() inner function is returned from the outer function before being executed."
+        }
+      ],
+      "code": [
+        "type ShelfLabel = (roomCode: string, shelfNo: number) => string;",
+        "function bindRoom(label: ShelfLabel, room: string): (no: number) => string {",
+        "  return (no) => label(room, no);",
+        "}",
+        "function labelFor(roomCode: string, shelfNo: number): string {",
+        "  return `${roomCode}棚${shelfNo}`;",
+        "}",
+        "const east = bindRoom(labelFor, \"東\");"
+      ],
+      "show": [0, 1, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["label", "room", "呼び出し回数"]
+      },
+      "beats": [
+        {
+          "say": "labelFor を関数のまま渡します。",
+          "speech": "レーベルフォーを関数のまま渡します。",
+          "type": [7],
+          "set": {
+            "label": "labelFor"
+          },
+          "part": {
+            "line": 7,
+            "text": "labelFor"
+          }
+        },
+        {
+          "say": "部屋は bindRoom で先に固定します。",
+          "speech": "部屋はバインドルームで先に固定します。",
+          "set": {
+            "room": "\"東\""
+          },
+          "part": {
+            "line": 7,
+            "text": "\"東\""
+          }
+        },
+        {
+          "say": "東が仮引数 room に入ります。",
+          "speech": "東が仮引数ルームに入ります。",
+          "part": {
+            "line": 1,
+            "text": "room: string"
+          }
+        },
+        {
+          "say": "返す関数が受け取るのは棚番号だけです。",
+          "type": [2],
+          "term": {
+            "text": "部分適用",
+            "ruby": "ぶぶんてきよう",
+            "note": "一部の引数を先に固定"
+          },
+          "part": {
+            "line": 2,
+            "text": "(no)"
+          }
+        },
+        {
+          "say": "この時点では labelFor はまだ呼ばれません。",
+          "speech": "この時点ではレーベルフォーはまだ呼ばれません。",
+          "set": {
+            "呼び出し回数": "0"
+          },
+          "part": {
+            "line": 2,
+            "text": "label(room, no)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-fixed-room-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚番号をあとから渡す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "hello関数とgoodMorning関数をそれぞれコールバック関数として渡すことで、どのように挨拶するかの振る舞いを制御しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "type ShelfLabel = (roomCode: string, shelfNo: number) => string;",
+        "function bindRoom(label: ShelfLabel, room: string): (no: number) => string {",
+        "// A",
+        "  return (no) => label(room, 8);",
+        "// B",
+        "  return (no) => label(room, no);",
+        "// C",
+        "  return (no) => label(room, 3);"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "東の部屋を固定し、届いた棚番号を使う行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-fixed-room-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚番号をあとから渡す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "hello関数とgoodMorning関数をそれぞれコールバック関数として渡すことで、どのように挨拶するかの振る舞いを制御しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "type ShelfLabel = (roomCode: string, shelfNo: number) => string;",
+        "function bindRoom(label: ShelfLabel, room: string): (no: number) => string {",
+        "// A",
+        "  return (no) => label(room, 8);",
+        "// B",
+        "  return (no) => label(room, no);",
+        "// C",
+        "  return (no) => label(room, 3);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚番号 3 を渡しても東棚8が返ります。",
+          "speech": "エーは、棚番号三を渡しても、東棚八が返ります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、固定した部屋と、届いた棚番号を渡します。",
+          "speech": "ビーは、固定した部屋と、届いた棚番号を渡します。",
+          "focus": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "return (no) => label(room, no);"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、棚番号 8 を渡しても東棚3が返ります。",
+          "speech": "シーは、棚番号八を渡しても、東棚三が返ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "send-room-and-number",
+      "kind": "code",
+      "role": "explain",
+      "title": "二つの値が元の関数に届く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "type ShelfLabel = (roomCode: string, shelfNo: number) => string;",
+        "function bindRoom(label: ShelfLabel, room: string): (no: number) => string {",
+        "  return (no) => label(room, no);",
+        "}",
+        "function labelFor(roomCode: string, shelfNo: number): string {",
+        "  return `${roomCode}棚${shelfNo}`;",
+        "}",
+        "const east = bindRoom(labelFor, \"東\");",
+        "console.log(east(3));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["棚番号", "no", "room", "呼び出し", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "east に渡すのは棚番号だけです。",
+          "speech": "イーストに渡すのは棚番号だけです。",
+          "type": [8],
+          "set": {
+            "棚番号": "3"
+          },
+          "part": {
+            "line": 8,
+            "text": "east(3)"
+          }
+        },
+        {
+          "say": "棚番号 3 が仮引数 no に入ります。",
+          "speech": "棚番号三が仮引数ナンバーに入ります。",
+          "set": {
+            "no": "3"
+          },
+          "part": {
+            "line": 2,
+            "text": "(no)"
+          }
+        },
+        {
+          "say": "固定した room の値は東です。",
+          "speech": "固定したルームの値は東です。",
+          "set": {
+            "room": "\"東\""
+          },
+          "part": {
+            "line": 2,
+            "text": "room"
+          }
+        },
+        {
+          "say": "labelFor には部屋と棚番号が届きます。",
+          "speech": "レーベルフォーには部屋と棚番号が届きます。",
+          "set": {
+            "呼び出し": "labelFor(\"東\", 3)"
+          },
+          "part": {
+            "line": 4,
+            "text": "roomCode: string, shelfNo: number"
+          }
+        },
+        {
+          "say": "返る文字列は東棚3です。",
+          "speech": "返る文字列は東棚三です。",
+          "focus": [5],
+          "set": {
+            "戻り値": "\"東棚3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-east-labels",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ部屋で棚番号を変える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "type ShelfLabel = (roomCode: string, shelfNo: number) => string;",
+        "function bindRoom(label: ShelfLabel, room: string): (no: number) => string {",
+        "  return (no) => label(room, no);",
+        "}",
+        "function labelFor(roomCode: string, shelfNo: number): string {",
+        "  return `${roomCode}棚${shelfNo}`;",
+        "}",
+        "const east = bindRoom(labelFor, \"東\");",
+        "console.log(east(3));",
+        "console.log(east(8));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "east(3)",
+            "result": "\"東棚3\""
+          },
+          {
+            "call": "east(8)",
+            "result": "\"東棚8\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚番号 3 では東棚3が返ります。",
+          "speech": "棚番号三では東棚三が返ります。",
+          "type": [8],
+          "row": [0]
+        },
+        {
+          "say": "棚番号 8 では東棚8が返ります。",
+          "speech": "棚番号八では東棚八が返ります。",
+          "type": [9],
+          "row": [1]
+        },
+        {
+          "say": "どちらの呼び出しも部屋は東です。",
+          "part": {
+            "line": 7,
+            "text": "\"東\""
+          }
+        }
+      ]
+    }
+  ]
+}

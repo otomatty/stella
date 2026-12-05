@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-pop-20261205, SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-mdn-js-array-pop-20261205, SRC-mdn-js-closures-20261205, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-api-console-log-20261205]
 id: 8-3-1
 title: 末尾の要素を取り出して消す
 takeaway: "配列の pop を呼ぶと、末尾の要素を取り出して消し、空なら undefined を返します。"

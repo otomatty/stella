@@ -300,11 +300,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8-3-1 | `l3-state-operations/t1-pop-last` | 末尾の要素を取り出して消す | `returnedTitles.pop()` で最後の返却資料を取り出し、空なら `undefined` を受け取れる。 | pop | 問12 | 未作成 |
-| 8-3-2 | `l3-state-operations/t2-cache-by-key` | 入力ごとの結果を覚える | 棚札 `"C3"` の表示幅をキー別に保存し、同じ棚札が来たら計算済みの幅を返せる。 | キャッシュ | 問13 | 未作成 |
-| 8-3-3 | `l3-state-operations/t3-cycle-index` | 余りで先頭に戻る | 3 つの窓口を順に案内する関数で `turn % deskCodes.length` を添字に使い、4 回目に先頭の窓口へ戻れる。 | — | 問14〜問18 | 未作成 |
-| 8-3-4 | `l3-state-operations/t4-bind-first-argument` | 最初の引数の値を先に固定する | `labelFor(roomCode, shelfNo)` の `roomCode` を `"東"` に固定し、棚番号だけで表示を作れる関数を返せる。 | 部分適用 | 問19・問20 | 未作成 |
-| 8-3-5 | `l3-state-operations/t5-nullish-assignment` | 値が無いときだけ代入する | `notice ??= readNotice()` と書き、まだ無い場合だけ開館案内を作って保存できる。 | ??= | 応用問題 | 未作成 |
+| 8-3-1 | `l3-state-operations/t1-pop-last` | 末尾の要素を取り出して消す | `returnedTitles.pop()` で最後の返却資料を取り出し、空なら `undefined` を受け取れる。 | pop | 問12 | 新方式 |
+| 8-3-2 | `l3-state-operations/t2-cache-by-key` | 入力ごとの結果を覚える | 棚札 `"C3"` の表示幅をキー別に保存し、同じ棚札が来たら計算済みの幅を返せる。 | キャッシュ | 問13 | 新方式 |
+| 8-3-3 | `l3-state-operations/t3-cycle-index` | 余りで先頭に戻る | 3 つの窓口を順に案内する関数で `turn % deskCodes.length` を添字に使い、4 回目に先頭の窓口へ戻れる。 | — | 問14〜問18 | 新方式 |
+| 8-3-4 | `l3-state-operations/t4-bind-first-argument` | 最初の引数の値を先に固定する | `labelFor(roomCode, shelfNo)` の `roomCode` を `"東"` に固定し、棚番号だけで表示を作れる関数を返せる。 | 部分適用 | 問19・問20 | 新方式 |
+| 8-3-5 | `l3-state-operations/t5-nullish-assignment` | 値が無いときだけ代入する | `notice ??= readNotice()` と書き、まだ無い場合だけ開館案内を作って保存できる。 | ??= | 応用問題 | 新方式 |
 
 問13 は辞書から値を読んでから計算するので、値が 0 でも計算済みとして扱えます。問14 は空配列を外側の関数で拒み、添字アクセスに残る `undefined` も扱います。問19 は渡された関数の引数の一部を固定し、残りが届いたときに呼びます。応用問題の一度だけ実行する処理は、8-2-2 の形でも書けます。8-3-5 では解答例の `??=` で右辺を評価する条件を確認します。
 
@@ -318,10 +318,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 9-1-1 | `l1-type-predicates/t1-type-predicate` | 型述語で真の分岐を絞る | `isNumericInput(input: unknown): input is number` で数値かを調べ、真の分岐で `input` を席番号の計算に使える。 | 型述語・型ガード関数 | 問1 | 未作成 |
-| 9-1-2 | `l1-type-predicates/t2-false-branch` | 偽の分岐の型を確かめる | 棚番号 `shelfMark: number \| string` を数値の型ガードで調べ、偽の分岐では文字列の棚札として扱える。 | — | 問2・問3 | 未作成 |
-| 9-1-3 | `l1-type-predicates/t3-array-predicate` | 要素を確認した配列に絞る | `unknown` の値が配列で、すべての要素が数値なら、呼び出し側で棚番号の `number[]` として使える。 | — | 問4〜問6 | 未作成 |
-| 9-1-4 | `l1-type-predicates/t4-object-predicate` | 使える形かを関数で判定する | `pickupDesk` が文字列、`ready` が真偽値のオブジェクトを見分け、真の分岐で受取窓口を読める。 | — | 問7〜問10 | 未作成 |
+| 9-1-1 | `l1-type-predicates/t1-type-predicate` | 型述語で真の分岐を絞る | `isNumericInput(input: unknown): input is number` で数値かを調べ、真の分岐で `input` を席番号の計算に使える。 | 型述語・型ガード関数 | 問1 | 新方式 |
+| 9-1-2 | `l1-type-predicates/t2-false-branch` | 偽の分岐の型を確かめる | 棚番号 `shelfMark: number \| string` を数値の型ガードで調べ、偽の分岐では文字列の棚札として扱える。 | — | 問2・問3 | 新方式 |
+| 9-1-3 | `l1-type-predicates/t3-array-predicate` | 要素を確認した配列に絞る | `unknown` の値が配列で、すべての要素が数値なら、呼び出し側で棚番号の `number[]` として使える。 | — | 問4〜問6 | 新方式 |
+| 9-1-4 | `l1-type-predicates/t4-object-predicate` | 使える形かを関数で判定する | `pickupDesk` が文字列、`ready` が真偽値のオブジェクトを見分け、真の分岐で受取窓口を読める。 | — | 問7〜問10 | 新方式 |
 
 9-1-2 では、数値かを確かめる段階と、利用できる番号かを確かめる段階を分けます。型述語は偽の側でも候補を除くためです。9-1-3 は 04章の配列と要素の確認を使い、空配列も確認します。問8 は宣言された候補の中でキーの有無、問9・問10 は判別用のリテラルで絞り込みます。
 

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-unknown, SRC-mdn-js-typeof, SRC-typescriptbook-values-types-variables-boolean, SRC-mdn-js-logical-and-20261119, SRC-typescriptlang-release-notes-5-5-20261205, SRC-mdn-js-string-slice, SRC-mdn-js-comparison-20261119]
 id: 9-1-4
 title: 使える形かを関数で判定する
 takeaway: "オブジェクトの型述語では、呼び出し側で使う項目があり、その値が必要な型かを確かめます。"

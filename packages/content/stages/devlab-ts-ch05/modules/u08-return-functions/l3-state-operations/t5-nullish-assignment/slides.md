@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-nullish-coalescing-assignment-20261205, SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-mdn-js-nullish-coalescing-assignment-20261205, SRC-mdn-js-closures-20261205, SRC-typescriptbook-functions-callback-functions, SRC-mdn-api-console-log-20261205, SRC-mdn-js-comparison-20261119]
 id: 8-3-5
 title: 値が無いときだけ代入する
 takeaway: "??= は左の値が undefined か null のときだけ、右の式を実行して代入します。"

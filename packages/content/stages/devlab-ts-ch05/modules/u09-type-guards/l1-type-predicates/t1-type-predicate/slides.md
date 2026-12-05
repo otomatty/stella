@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-statements-unknown, SRC-mdn-js-comparison-20261119, SRC-typescriptlang-release-notes-5-5-20261205, SRC-mdn-js-typeof, SRC-mdn-js-return-20261119]
 id: 9-1-1
 title: 型述語で真の分岐を絞る
 takeaway: "引数 is 型と書いた判定が true なら、呼び出し側で引数をその型として使えます。"

@@ -1,0 +1,557 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "棚札 `\"C3\"` の表示幅をキー別に保存し、同じ棚札が来たら計算済みの幅を返せる。",
+    "stuck": "未登録の値と保存済みの幅 0 を同じ条件で扱いやすい。",
+    "points": ["棚札ごとのキーに幅を保存し、undefined のときだけ計算する。"],
+    "leaveOut": ["古い結果の削除とキャッシュサイズの上限。"]
+  },
+  "summary": [
+    "幅を棚札ごとのキーに保存します。",
+    "保存済みなら前の幅を返します。",
+    "幅が 0 でも保存済みの値です。"
+  ],
+  "scenes": [
+    {
+      "id": "repeat-shelf-print",
+      "kind": "code",
+      "role": "example",
+      "title": "同じ棚札を印刷するときの幅",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-length-20261130",
+          "quote": "length データプロパティは、String オブジェクトの文字列長を UTF-16 コード単位の数で表します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "For example, 3 + 4 or x * y. This form is called an infix binary operator, because the operator is placed between two operands. All binary operators in JavaScript are infix."
+        }
+      ],
+      "code": [
+        "const widthOf = keepWidths((code) => {",
+        "  console.log(\"計算\");",
+        "  return code.length * 2;",
+        "});",
+        "console.log(widthOf(\"C3\"));",
+        "console.log(widthOf(\"C3\"));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["code", "文字数", "幅"]
+      },
+      "beats": [
+        {
+          "say": "棚札 C3 の表示幅を求めます。",
+          "speech": "棚札シースリーの表示幅を求めます。",
+          "type": [4],
+          "set": {
+            "code": "\"C3\""
+          },
+          "part": {
+            "line": 4,
+            "text": "\"C3\""
+          }
+        },
+        {
+          "say": "この棚札の文字数は 2 です。",
+          "speech": "この棚札の文字数は二です。",
+          "set": {
+            "文字数": "2"
+          },
+          "part": {
+            "line": 2,
+            "text": "code.length"
+          }
+        },
+        {
+          "say": "文字数を 2 倍した幅は 4 です。",
+          "speech": "文字数を二倍した幅は四です。",
+          "set": {
+            "幅": "4"
+          },
+          "part": {
+            "line": 2,
+            "text": "* 2"
+          }
+        },
+        {
+          "say": "同じ棚札を刷るときは、この幅を再利用したいところです。",
+          "type": [5],
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "store-width-by-key",
+      "kind": "code",
+      "role": "syntax",
+      "title": "棚札のキーで幅を保存する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型のオブジェクトであれば、フィールド名が定義されていないプロパティも代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        }
+      ],
+      "code": [
+        "function keepWidths(calc: (code: string) => number): (code: string) => number {",
+        "  const widths: { [key: string]: number } = {};",
+        "  return (code) => {",
+        "    const key = `棚札:${code}`;",
+        "    const saved = widths[key];",
+        "    if (saved !== undefined) {",
+        "      return saved;",
+        "    }",
+        "    const width = calc(code);",
+        "    widths[key] = width;",
+        "    return width;",
+        "  };",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["code", "key", "saved", "widths"]
+      },
+      "beats": [
+        {
+          "say": "外側の widths は空のオブジェクトです。",
+          "speech": "外側のウィズスは空のオブジェクトです。",
+          "set": {
+            "widths": "{}"
+          },
+          "part": {
+            "line": 1,
+            "text": "widths"
+          }
+        },
+        {
+          "say": "C3 が仮引数 code に入ります。",
+          "speech": "シースリーが仮引数コードに入ります。",
+          "set": {
+            "code": "\"C3\""
+          },
+          "part": {
+            "line": 2,
+            "text": "code"
+          }
+        },
+        {
+          "say": "key には棚札の目印が付きます。",
+          "speech": "キーには棚札の目印が付きます。",
+          "set": {
+            "key": "\"棚札:C3\""
+          },
+          "part": {
+            "line": 3,
+            "text": "${code}"
+          }
+        },
+        {
+          "say": "未登録のキーを読むと undefined です。",
+          "speech": "未登録のキーを読むとアンディファインドです。",
+          "set": {
+            "saved": "undefined"
+          },
+          "part": {
+            "line": 4,
+            "text": "widths[key]"
+          }
+        },
+        {
+          "say": "幅を棚札ごとのキーに保存します。",
+          "set": {
+            "widths": "{\"棚札:C3\": 4}"
+          },
+          "term": {
+            "text": "キャッシュ",
+            "note": "結果を保存して使う"
+          },
+          "part": {
+            "line": 9,
+            "text": "widths[key]"
+          }
+        },
+        {
+          "say": "保存済みなら前の幅を返します。",
+          "focus": [4, 5, 6],
+          "set": {
+            "saved": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-saved-width-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "保存済みの幅を返す条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        }
+      ],
+      "code": [
+        "  const widths: { [key: string]: number } = {};",
+        "    const key = `棚札:${code}`;",
+        "    const saved = widths[key];",
+        "// A",
+        "if (saved === 4) { return saved; }",
+        "// B",
+        "if (saved !== undefined) { return saved; }",
+        "// C",
+        "if (saved === 0) { return saved; }"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "幅が 4 でも 0 でも、保存済みなら返す行はどれでしょうか。",
+          "speech": "幅が四でもゼロでも、保存済みなら返す行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-saved-width-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "保存済みの幅を返す条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        }
+      ],
+      "code": [
+        "  const widths: { [key: string]: number } = {};",
+        "    const key = `棚札:${code}`;",
+        "    const saved = widths[key];",
+        "// A",
+        "if (saved === 4) { return saved; }",
+        "// B",
+        "if (saved !== undefined) { return saved; }",
+        "// C",
+        "if (saved === 0) { return saved; }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、幅 4 だけを保存済みとして扱います。",
+          "speech": "エーは、幅四だけを保存済みとして扱います。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、undefined と異なる幅をすべて返します。",
+          "speech": "ビーは、アンディファインドと異なる幅をすべて返します。",
+          "focus": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "if (saved !== undefined) { return saved; }"
+          },
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、幅 0 だけを保存済みとして扱います。",
+          "speech": "シーは、幅ゼロだけを保存済みとして扱います。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compute-first-width",
+      "kind": "code",
+      "role": "explain",
+      "title": "最初だけ計算する流れ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "hello関数とgoodMorning関数をそれぞれコールバック関数として渡すことで、どのように挨拶するかの振る舞いを制御しています。"
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        }
+      ],
+      "code": [
+        "function keepWidths(calc: (code: string) => number): (code: string) => number {",
+        "  const widths: { [key: string]: number } = {};",
+        "  return (code) => {",
+        "    const key = `棚札:${code}`;",
+        "    const saved = widths[key];",
+        "    if (saved !== undefined) {",
+        "      return saved;",
+        "    }",
+        "    const width = calc(code);",
+        "    widths[key] = width;",
+        "    return width;",
+        "  };",
+        "}",
+        "console.log(widthOf(\"C3\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "panel": {
+        "kind": "values",
+        "items": ["code", "saved", "width", "widths"]
+      },
+      "beats": [
+        {
+          "say": "widthOf に棚札 C3 を渡します。",
+          "speech": "ウィズオブに棚札シースリーを渡します。",
+          "type": [13],
+          "set": {
+            "code": "\"C3\"",
+            "widths": "{}"
+          },
+          "part": {
+            "line": 13,
+            "text": "\"C3\""
+          }
+        },
+        {
+          "say": "最初に探した幅は undefined です。",
+          "speech": "最初に探した幅はアンディファインドです。",
+          "set": {
+            "saved": "undefined"
+          },
+          "part": {
+            "line": 4,
+            "text": "widths[key]"
+          }
+        },
+        {
+          "say": "未登録なので、calc に code を渡します。",
+          "speech": "未登録なので、カルクにコードを渡します。",
+          "part": {
+            "line": 8,
+            "text": "calc(code)"
+          }
+        },
+        {
+          "say": "計算された幅 4 が width に入ります。",
+          "speech": "計算された幅四がウィズに入ります。",
+          "set": {
+            "width": "4"
+          },
+          "part": {
+            "line": 8,
+            "text": "width"
+          }
+        },
+        {
+          "say": "次も同じ widths から幅を探します。",
+          "speech": "次も同じウィズスから幅を探します。",
+          "focus": [4, 9],
+          "set": {
+            "widths": "{\"棚札:C3\": 4}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "width-for-c3",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚札 C3 の二度の呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "const widthOf = keepWidths((code) => {",
+        "  console.log(\"計算\");",
+        "  return code.length * 2;",
+        "});",
+        "console.log(widthOf(\"C3\"));",
+        "console.log(widthOf(\"C3\"));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "widthOf(\"C3\")",
+            "result": "4",
+            "note": "計算あり"
+          },
+          {
+            "call": "widthOf(\"C3\")",
+            "result": "4",
+            "note": "計算なし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "幅を計算する関数を keepWidths に渡します。",
+          "speech": "幅を計算する関数をキープウィズスに渡します。",
+          "part": {
+            "line": 0,
+            "text": "keepWidths"
+          }
+        },
+        {
+          "say": "渡した関数を呼ぶと計算と表示されます。",
+          "focus": [1]
+        },
+        {
+          "say": "棚札 C3 の最初の呼び出しで計算します。",
+          "speech": "棚札シースリーの最初の呼び出しで計算します。",
+          "type": [4],
+          "row": [0]
+        },
+        {
+          "say": "同じ棚札なら保存済みの 4 が返ります。",
+          "speech": "同じ棚札なら保存済みの四が返ります。",
+          "type": [5],
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "reuse-zero-width",
+      "kind": "code",
+      "role": "apply",
+      "title": "空欄の幅も再利用する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-length-20261130",
+          "quote": "空文字列の場合、length は 0 になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type.\tvar1 !== \"3\""
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "const widthOf = keepWidths((code) => {",
+        "  console.log(\"計算\");",
+        "  return code.length * 2;",
+        "});",
+        "console.log(widthOf(\"\"));",
+        "console.log(widthOf(\"\"));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "widthOf(\"\")",
+            "result": "0",
+            "note": "計算あり"
+          },
+          {
+            "call": "widthOf(\"\")",
+            "result": "0",
+            "note": "計算なし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "空文字列を棚札として渡します。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "\"\""
+          }
+        },
+        {
+          "say": "空文字列の長さは 0 です。",
+          "speech": "空文字列の長さはゼロです。",
+          "part": {
+            "line": 2,
+            "text": "code.length"
+          }
+        },
+        {
+          "say": "最初に計算した幅は 0 です。",
+          "speech": "最初に計算した幅はゼロです。",
+          "focus": [2],
+          "row": [0]
+        },
+        {
+          "say": "幅が 0 でも保存済みの値です。",
+          "speech": "幅がゼロでも保存済みの値です。",
+          "type": [5],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

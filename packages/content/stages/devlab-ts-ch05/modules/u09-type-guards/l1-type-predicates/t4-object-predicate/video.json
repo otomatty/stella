@@ -1,0 +1,570 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`pickupDesk` が文字列、`ready` が真偽値のオブジェクトを見分け、真の分岐で受取窓口を読める。",
+    "stuck": "項目の有無だけを確かめたり、ready が false のデータを退けたりする。",
+    "points": ["オブジェクトに必要な項目があり、値が必要な型なら、真の分岐で窓口名を読める。"],
+    "leaveOut": ["既知の候補を共通項目の値で分ける書き方は扱わない。"]
+  },
+  "summary": [
+    "項目があることを確かめてから値を調べます",
+    "ready の false も真偽値です",
+    "真の分岐で窓口名を読みます"
+  ],
+  "scenes": [
+    {
+      "id": "desk-input-fields",
+      "kind": "code",
+      "role": "example",
+      "title": "端末に届く受取窓口のデータ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function deskLabel(input: unknown): string {",
+        "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: false };",
+        "console.log(deskLabel(desk));",
+        "console.log(deskLabel(null));"
+      ],
+      "show": [0, 8, 11, 12],
+      "panel": {
+        "kind": "values",
+        "items": ["pickupDesk", "ready"]
+      },
+      "beats": [
+        {
+          "say": "端末に届く値の型は unknown です。",
+          "speech": "端末に届く値の型はアンノウンです。",
+          "part": {
+            "line": 8,
+            "text": "input: unknown"
+          }
+        },
+        {
+          "say": "窓口名は pickupDesk に入っています。",
+          "speech": "窓口名はピックアップデスクに入っています。",
+          "part": {
+            "line": 11,
+            "text": "pickupDesk: \"東口\""
+          },
+          "set": {
+            "pickupDesk": "\"東口\""
+          }
+        },
+        {
+          "say": "ready は準備ができたかを表します。",
+          "speech": "レディは準備ができたかを表します。",
+          "part": {
+            "line": 11,
+            "text": "ready: false"
+          },
+          "set": {
+            "ready": "false"
+          }
+        },
+        {
+          "say": "窓口名を読むには、どの項目を確かめますか。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "guard-desk-object",
+      "kind": "code",
+      "role": "explain",
+      "title": "項目を調べる前に対象を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function deskLabel(input: unknown): string {",
+        "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: false };",
+        "console.log(deskLabel(desk));",
+        "console.log(deskLabel(null));"
+      ],
+      "show": [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12],
+      "panel": {
+        "kind": "values",
+        "items": ["deskLabel の input", "判定の input", "typeof input", "null 以外"]
+      },
+      "beats": [
+        {
+          "say": "窓口のデータが deskLabel の input に入ります。",
+          "speech": "窓口のデータがデスクラベルのインプットに入ります。",
+          "part": {
+            "line": 12,
+            "text": "deskLabel(desk)"
+          },
+          "set": {
+            "deskLabel の input": "desk"
+          }
+        },
+        {
+          "say": "そのデータを判定関数に渡します。",
+          "part": {
+            "line": 9,
+            "text": "isPickup(input)"
+          },
+          "set": {
+            "判定の input": "desk"
+          }
+        },
+        {
+          "say": "まず typeof の結果が object かを比べます。",
+          "speech": "まずタイプオブの結果がオブジェクトかを比べます。",
+          "part": {
+            "line": 3,
+            "text": "typeof input === \"object\""
+          },
+          "set": {
+            "typeof input": "\"object\""
+          }
+        },
+        {
+          "say": "null でも typeof の結果は object です。",
+          "speech": "ヌルでもタイプオブの結果はオブジェクトです。",
+          "part": {
+            "line": 3,
+            "text": "\"object\""
+          }
+        },
+        {
+          "say": "項目を調べる前に null を除きます。",
+          "speech": "項目を調べる前にヌルを除きます。",
+          "part": {
+            "line": 3,
+            "text": "input !== null"
+          },
+          "set": {
+            "null 以外": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-desk-property-types",
+      "kind": "code",
+      "role": "syntax",
+      "title": "二つの項目の有無と型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "JavaScript has an operator for determining if an object or its prototype chain has a property with a name: the in operator."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "論理型\t\"boolean\""
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function deskLabel(input: unknown): string {",
+        "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: false };"
+      ],
+      "show": [0, 1, 2, 3, 6, 7, 11],
+      "panel": {
+        "kind": "values",
+        "items": ["pickupDesk の有無", "pickupDesk", "ready の有無", "ready", "判定"]
+      },
+      "beats": [
+        {
+          "say": "項目があることを確かめてから値を調べます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "\"pickupDesk\" in input"
+          },
+          "set": {
+            "pickupDesk の有無": "true"
+          }
+        },
+        {
+          "say": "窓口名の東口は文字列です。",
+          "part": {
+            "line": 4,
+            "text": "typeof input.pickupDesk === \"string\""
+          },
+          "set": {
+            "pickupDesk": "\"東口\""
+          }
+        },
+        {
+          "say": "ready があることも確かめます。",
+          "speech": "レディがあることも確かめます。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "\"ready\" in input"
+          },
+          "set": {
+            "ready の有無": "true"
+          }
+        },
+        {
+          "say": "ready の false も真偽値です。",
+          "speech": "レディのフォールスも真偽値です。",
+          "part": {
+            "line": 5,
+            "text": "typeof input.ready === \"boolean\""
+          },
+          "set": {
+            "ready": "false"
+          }
+        },
+        {
+          "say": "すべて通ったので、判定は true です。",
+          "speech": "すべて通ったので、判定はトゥルーです。",
+          "focus": [3, 4, 5],
+          "set": {
+            "判定": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-ready-type-test-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "準備前でも使える受取窓口のデータ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "論理型\t\"boolean\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "// A",
+        "    \"ready\" in input && input.ready === true",
+        "// B",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "// C",
+        "    \"ready\" in input && typeof input.ready === \"string\"",
+        "  );",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 11, 12],
+      "think": 5,
+      "beats": [
+        {
+          "say": "準備前の窓口も受け付ける行はどれですか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-ready-type-test-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "準備前の窓口も受け付ける答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-boolean",
+          "quote": "JavaScriptのboolean型は、trueとfalseの論理値からなる型です。"
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "論理型\t\"boolean\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "// A",
+        "    \"ready\" in input && input.ready === true",
+        "// B",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "// C",
+        "    \"ready\" in input && typeof input.ready === \"string\"",
+        "  );",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、準備前の false を退けます。",
+          "speech": "エーは、準備前のフォールスを退けます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、false も真偽値として受け付けます。",
+          "speech": "ビーは、フォールスも真偽値として受け付けます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、文字列かを調べるので、真偽値は通りません。",
+          "speech": "シーは、文字列かを調べるので、真偽値は通りません。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-confirmed-desk",
+      "kind": "code",
+      "role": "apply",
+      "title": "確認できた窓口名を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        },
+        {
+          "ref": "SRC-mdn-js-string-slice",
+          "quote": "indexEnd が省略されているか、undefined であるか、indexEnd >= str.length の場合、slice() は文字列の末尾まで抽出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function deskLabel(input: unknown): string {",
+        "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: false };",
+        "console.log(deskLabel(desk));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["deskLabel の input", "判定", "絞った型", "pickupDesk", "結果"]
+      },
+      "beats": [
+        {
+          "say": "東口の窓口データを渡します。",
+          "part": {
+            "line": 12,
+            "text": "deskLabel(desk)"
+          },
+          "set": {
+            "deskLabel の input": "desk"
+          }
+        },
+        {
+          "say": "窓口の判定から true が返ります。",
+          "speech": "窓口の判定からトゥルーが返ります。",
+          "part": {
+            "line": 9,
+            "text": "isPickup(input)"
+          },
+          "set": {
+            "判定": "true",
+            "絞った型": "Pickup"
+          }
+        },
+        {
+          "say": "真の分岐で窓口名を読みます。",
+          "part": {
+            "line": 9,
+            "text": "input.pickupDesk"
+          },
+          "set": {
+            "pickupDesk": "\"東口\""
+          }
+        },
+        {
+          "say": "表示される窓口名は東口です。",
+          "part": {
+            "line": 9,
+            "text": "slice(0, 6)"
+          },
+          "set": {
+            "結果": "東口"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-desk-labels",
+      "kind": "code",
+      "role": "apply",
+      "title": "窓口名と確認の案内",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "But it turns out that in JavaScript, typeof null is actually \"object\"!"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        }
+      ],
+      "code": [
+        "type Pickup = { pickupDesk: string; ready: boolean };",
+        "function isPickup(input: unknown): input is Pickup {",
+        "  return (",
+        "    typeof input === \"object\" && input !== null &&",
+        "    \"pickupDesk\" in input && typeof input.pickupDesk === \"string\" &&",
+        "    \"ready\" in input && typeof input.ready === \"boolean\"",
+        "  );",
+        "}",
+        "function deskLabel(input: unknown): string {",
+        "  return isPickup(input) ? input.pickupDesk.slice(0, 6) : \"窓口を確認\";",
+        "}",
+        "const desk = { pickupDesk: \"東口\", ready: false };",
+        "console.log(deskLabel(desk));",
+        "console.log(deskLabel(null));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "deskLabel(desk)",
+            "result": "東口"
+          },
+          {
+            "call": "deskLabel(null)",
+            "result": "窓口を確認"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "準備前でも窓口名の東口が返ります。",
+          "focus": [12],
+          "row": [0]
+        },
+        {
+          "say": "次は null を窓口の判定に渡します。",
+          "speech": "次はヌルを窓口の判定に渡します。",
+          "part": {
+            "line": 13,
+            "text": "deskLabel(null)"
+          }
+        },
+        {
+          "say": "null はここで判定が偽になります。",
+          "speech": "ヌルはここで判定が偽になります。",
+          "part": {
+            "line": 3,
+            "text": "input !== null"
+          }
+        },
+        {
+          "say": "窓口を確認という案内が返ります。",
+          "part": {
+            "line": 9,
+            "text": "\"窓口を確認\""
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

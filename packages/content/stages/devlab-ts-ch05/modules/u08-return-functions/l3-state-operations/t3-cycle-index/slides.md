@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-length-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-closures-20261205]
+sourceRefs: [SRC-mdn-js-array-length-20261204, SRC-typescriptbook-tsconfig-nouncheckedindexedaccess, SRC-mdn-js-closures-20261205, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-mdn-js-comparison-20261119, SRC-mdn-js-addition-assignment-20261203, SRC-typescriptbook-statements-exception, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-api-console-log-20261205]
 id: 8-3-3
 title: 余りで先頭に戻る
 takeaway: "呼び出し回数を配列の長さで割った余りを添字にすると、末尾の次に先頭へ戻れます。"
