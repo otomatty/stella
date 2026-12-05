@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u02-parameter-return-types@8",
-  "contentHash": "a0413166c1f620e6d2336b7e9b1b53bb1966c1f22d9bd036ad9a05810c6ea4f7",
+  "unitId": "devlab-ts-ch05/u02-parameter-return-types@9",
+  "contentHash": "3cbd486eb96cf1a85b6e3d7d25ed2e8af091cf12373b4a244e87e25feae56d79",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -108,9 +108,10 @@
         "SRC-typescriptbook-functions-function-parameters",
         "SRC-typescriptbook-functions-void-type",
         "SRC-typescriptbook-functions-function-declaration",
-        "SRC-typescriptbook-functions-function-is-a-value"
+        "SRC-typescriptbook-functions-function-is-a-value",
+        "SRC-mdn-api-console-log-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。引数と処理が空の void 関数の宣言、呼び出し、実行時の結果を説明。",
+      "usedFor": "スライドと絵コンテで参照。引数と処理が空の void 関数の宣言、呼び出し、実行時の結果を説明。絵コンテでは console.log() がコンソールにメッセージを出力することを確認。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

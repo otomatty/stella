@@ -321,8 +321,8 @@
           "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
         },
         {
-          "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "function hello() {\n  return \"hello\";\n}"
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
         }
       ],
       "code": [
