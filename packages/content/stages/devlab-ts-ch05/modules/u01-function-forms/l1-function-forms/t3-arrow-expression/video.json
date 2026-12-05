@@ -23,8 +23,8 @@
           "quote": "さらに、関数内のコードが式1つだけの場合は、中カッコ{}とreturnが省略できます。"
         },
         {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+          "ref": "SRC-typescriptbook-functions-arrow-functions",
+          "quote": "TypeScriptのアロー関数では、引数に型注釈が書けます。"
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
@@ -51,7 +51,8 @@
           }
         },
         {
-          "say": "受け取る分数の型は、かっこの中にあります。",
+          "say": "引数の型注釈は、かっこの中の used の後ろにあります。",
+          "speech": "引数の型注釈は、かっこの中のユーズドの後ろにあります。",
           "part": {
             "line": 0,
             "text": "used: number"

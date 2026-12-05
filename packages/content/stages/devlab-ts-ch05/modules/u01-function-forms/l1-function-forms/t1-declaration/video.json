@@ -79,8 +79,8 @@
           "quote": "関数宣言はJavaScriptで関数を定義する構文です。"
         },
         {
-          "ref": "SRC-typescriptbook-functions-function-declaration",
-          "quote": "function increment(num: number): number {"
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "Note that the syntax is slightly different compared to a function type expression - use : between the parameter list and the return type rather than =>."
         },
         {
           "ref": "SRC-typescriptbook-functions-function-declaration",
@@ -129,8 +129,8 @@
           }
         },
         {
-          "say": "閉じかっこの後ろの number は戻り値の型です。",
-          "speech": "閉じかっこの後ろのナンバーは戻り値の型です。",
+          "say": "閉じかっこの後ろのコロンに続く number が戻り値の型です。",
+          "speech": "閉じかっこの後ろのコロンに続くナンバーが戻り値の型です。",
           "part": {
             "line": 0,
             "text": ": number",

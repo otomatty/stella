@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u01-function-forms@6",
-  "contentHash": "c64413dbfa8494cd95ba1a9aef6706bbf87dba0ae12f209a7bdb2b5c907ccaca",
+  "unitId": "devlab-ts-ch05/u01-function-forms@7",
+  "contentHash": "1be22b5aa619f8b22933cfffbf55f607083d64fd5fe31f453e8f62e24ec25074",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -11,9 +11,10 @@
         "SRC-mdn-js-comparison-20261119",
         "SRC-typescriptbook-functions-function-is-a-value",
         "SRC-mdn-js-return-20261119",
-        "SRC-typescriptbook-functions-pass-by-value"
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptlang-handbook-functions-20261205"
       ],
-      "usedFor": "スライドと絵コンテで参照。名前で宣言した関数を呼び、引数から残り閲覧時間が返る流れを説明。",
+      "usedFor": "スライドと絵コンテで参照。名前で宣言した関数を呼び、引数から残り閲覧時間が返る流れを説明。絵コンテでは引数の並びと戻り値の型を区切るコロンも説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
