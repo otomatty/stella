@@ -3,9 +3,9 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { beatElapsed } from "../../../../../../../remotion/lib/beat-clock";
 import type { MotionProps } from "../../../../../../../remotion/motions";
 
-const blue = "#2563EB";
-const violet = "#8330C7";
-const pink = "#E62F9A";
+export const blue = "#2563EB";
+export const violet = "#8330C7";
+export const pink = "#E62F9A";
 const grey = "#DDDDE2";
 const ink = "#0E0E10";
 const white = "#FFFFFF";
@@ -14,20 +14,37 @@ const monoStyle = { fontVariantLigatures: "none" } as const;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const names = {
-  seats: { x: 440, color: blue, label: "呼び出し元" },
-  takenSeats: { x: 1480, color: violet, label: "関数の中" },
+  seats: { x: 1190, width: 260, color: blue, label: "呼び出し元" },
+  takenSeats: { x: 1690, width: 340, color: violet, label: "関数の中" },
 };
-const cardY = 310;
-const cardWidth = 400;
-const cardHeight = 112;
-const boxWidth = 340;
-const boxHeight = 144;
-const boxY = 642;
-export const sharedArray = { x: 790, y: boxY };
-export const newArray = { x: 1310, y: 710 };
-export const seatsTarget = { x: 865, y: boxY - 10 };
-export const takenSeatsTarget = { x: 1055, y: boxY - 10 };
-export const newArrayTarget = { x: 1480, y: newArray.y - 10 };
+// 右半分 (x 1020〜1896) に収める。左の半分はコードの枠。
+const labelY = 262;
+const cardY = 290;
+const cardHeight = 92;
+const boxWidth = 300;
+const boxHeight = 130;
+const boxY = 560;
+export const sharedArray = { x: 1230, y: boxY };
+export const newArray = { x: 1580, y: 640 };
+export const seatsTarget = { x: 1310, y: boxY - 10 };
+export const takenSeatsTarget = { x: 1450, y: boxY - 10 };
+export const newArrayTarget = { x: 1730, y: newArray.y - 10 };
+
+export const codeLines = [
+  "function markSeatUsed(takenSeats: number[]): void {",
+  "  takenSeats = [12];",
+  "}",
+  "const seats = [5];",
+  "markSeatUsed(seats);",
+];
+/** 左半分のコードの枠。いちばん長い行 (51 字) が 30px で収まる幅。縦は画面の中央 (480) にそろえる。 */
+export const codePane = { x: 24, y: 340, width: 976, fontSize: 30 };
+
+export function useSeconds() {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return frame / fps;
+}
 
 export function useBeatProgress(beats: MotionProps["beats"]) {
   const frame = useCurrentFrame();
@@ -68,11 +85,11 @@ export function NameCard({
   show: number;
   opacity?: number;
 }) {
-  const { x, color, label } = names[name];
+  const { x, color, label, width: cardWidth } = names[name];
   const centerY = cardY + cardHeight / 2;
   return (
     <g opacity={show * opacity} transform={appear(x, centerY, show)}>
-      <text x={x} y={266} textAnchor="middle" fontSize={36}>
+      <text x={x} y={labelY} textAnchor="middle" fontSize={36}>
         {label}
       </text>
       <rect
@@ -90,7 +107,7 @@ export function NameCard({
         dominantBaseline="central"
         fontFamily={mono}
         style={monoStyle}
-        fontSize={56}
+        fontSize={48}
         fill={white}
       >
         {name}
@@ -221,25 +238,6 @@ export function ArrayBox({
           </>
         )}
       </g>
-    </g>
-  );
-}
-
-export function PushCode({ show }: { show: number }) {
-  return (
-    <g opacity={show} transform={appear(960, 132, show)}>
-      <rect x={580} y={82} width={760} height={100} rx={20} fill={grey} />
-      <text
-        x={960}
-        y={132}
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontFamily={mono}
-        style={monoStyle}
-        fontSize={48}
-      >
-        takenSeats.push(12);
-      </text>
     </g>
   );
 }

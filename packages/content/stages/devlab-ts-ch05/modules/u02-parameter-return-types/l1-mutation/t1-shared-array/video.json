@@ -78,10 +78,48 @@
       ]
     },
     {
+      "id": "one-list-two-people",
+      "kind": "motion",
+      "role": "explain",
+      "title": "一覧は 1 枚、指す人は 2 人",
+      "motion": "local:shared-list-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "参照型変数：参照値のコピーが渡され、参照先の値はコピーされずに共有される（参照の値渡し、共有渡し、値共有）"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "引数の場合も、変数の再代入の仕様と同様に、変数yに別の値を代入した場合は、変数xと変数yは同じオブジェクトを参照しなくなるため、変数yへの変更は変数xに影響しなくなります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付には、座席の一覧が 1 枚あります。"
+        },
+        {
+          "say": "関数を呼ぶと、もう一人が同じ一覧を指します。"
+        },
+        {
+          "say": "一覧の写しは作られません。"
+        },
+        {
+          "say": "新しい紙に 12 を書いても、元の一覧は 5 のままです。"
+        },
+        {
+          "say": "同じ一覧に書き足せば、受付からも 12 が見えます。"
+        }
+      ]
+    },
+    {
       "id": "two-names-one-array",
       "kind": "motion",
       "role": "explain",
-      "title": "二つの名前が一つの配列を指す",
+      "title": "代入すると、別の配列を指す",
       "motion": "local:shared-array-assign",
       "sources": [
         {
@@ -95,22 +133,16 @@
       ],
       "beats": [
         {
-          "say": "seats という名前は、配列を指しています。"
+          "say": "コードでは、seats が 5 の配列を指しています。"
         },
         {
-          "say": "関数を呼ぶと、takenSeats も同じ配列を指します。"
+          "say": "呼び出すと、takenSeats も同じ配列を指します。"
         },
         {
-          "say": "配列はコピーされず、二つの名前で共有されます。"
-        },
-        {
-          "say": "代入すると、takenSeats だけが新しい配列を指します。"
+          "say": "代入の行で、takenSeats は新しい配列を指します。"
         },
         {
           "say": "seats が指す配列は、5 のままです。"
-        },
-        {
-          "say": "関数が終わっても、新しい配列は受付に渡りません。"
         }
       ]
     },
@@ -132,7 +164,7 @@
       ],
       "beats": [
         {
-          "say": "今度は、代入の代わりに push を使います。"
+          "say": "代入の行を、push に書き換えます。"
         },
         {
           "say": "push は、takenSeats が指す配列の末尾に 12 を足します。"
@@ -292,9 +324,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "377c78fbdf99b8e10393f2fe6600e9620c510f26ac483ee75081886a5b98498e"
-  }
+  ]
 }
